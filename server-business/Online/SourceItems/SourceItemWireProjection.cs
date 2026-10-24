@@ -8,7 +8,7 @@ internal static class SourceItemWireProjection
         var result = new SourceItemGrantCapability(d.Key.Genre, d.Key.Detail, d.Key.Particular, d.Name, d.Weight,
             d.RequiredLevelMetadata, o.Authority, o.Commit, o.SourcePath, o.Bytes, o.SourceSha256, o.GitBlob,
             o.PhysicalLine, o.RowSha256, o.Identity, d.Identity, d.PolicyIdentity, SourceItemCatalog.PolicyId,
-            SourceItemCatalog.Mechanism, !d.CanEquip, d.CanEquip, false, false) {SourceEquipmentSlot=d.Equipment?.NativeSlot??0,EquipmentSlot=d.Equipment?.InventorySlot??0,EquipmentMechanism=d.Equipment?.Mechanism??""};
+            SourceItemCatalog.Mechanism, !d.CanEquip, d.CanEquip, false, false) {SourceArgumentCount=d.SourceArgumentCount,SourceEquipmentSlot=d.Equipment?.NativeSlot??0,EquipmentSlot=d.Equipment?.InventorySlot??0,EquipmentMechanism=d.Equipment?.Mechanism??""};
         return SourceItemGrantContract.IsCapabilityValid(result) ? result : throw new InvalidDataException("source_item_wire_capability");
     }
     internal static SourceItemGrantReceiptView Receipt(SourceItemGrantReceipt r)

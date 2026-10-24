@@ -42,6 +42,7 @@ internal sealed class SourceItemGrantDefinition
     internal string Description { get; }
     internal int Quantity { get; }
     internal IReadOnlyList<int> NativeArgumentTail { get; }
+    internal int SourceArgumentCount => 4 + NativeArgumentTail.Count;
     internal bool CanGrant => true;
     internal bool CanShowInBag => true;
     internal SourceEquipmentCapability? Equipment {get;}
@@ -107,17 +108,18 @@ internal sealed class SourceItemCatalog
     }
 
     // Pure action capability resolution for the task compiler. It DOES NOT authorize a grant.
+    // NEW grant-only reconstruction: raw4 remains raw4, with no invented native defaults.
     // Argument 4 is the literal source count, currently singleton only. Arguments 5..11 are preserved
     // exact native pass-through values; their original semantics are unknown and are NOT executed.
     internal SourceItemGrantDefinition ResolveGrantArguments(string sourceArguments, string sourceRewardName)
     {
         if (sourceArguments is not { Length: >= 1 and <= 512 }) throw new InvalidOperationException("source_item_reward_arguments");
         string[] cells = sourceArguments.Split(',');
-        if (cells.Length != 11 || cells.Any(c => !int.TryParse(c, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int n) ||
+        if (cells.Length is not (4 or 11) || cells.Any(c => !int.TryParse(c, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int n) ||
             n.ToString(CultureInfo.InvariantCulture) != c)) throw new InvalidOperationException("source_item_reward_arguments");
         int[] args = cells.Select(c => int.Parse(c, CultureInfo.InvariantCulture)).ToArray();
         var definition = RequireGrant(new(args[0], args[1], args[2]));
-        if (args[3] != definition.Quantity || !args.Skip(4).SequenceEqual(definition.NativeArgumentTail) || sourceRewardName != definition.Name)
+        if (args.Length != definition.SourceArgumentCount || args[3] != definition.Quantity || !args.Skip(4).SequenceEqual(definition.NativeArgumentTail) || sourceRewardName != definition.Name)
             throw new InvalidOperationException("source_item_reward_not_admitted");
         return definition;
     }
@@ -153,6 +155,9 @@ internal sealed class SourceItemCatalog
             if (headers.Count != source.ColumnCount) throw new InvalidDataException("source_item_header_columns");
             for (int i = 1; i < lines.Length; i++)
             {
+                // Pinned other.txt contains an empty physical line7849. Ignore only empty records;
+                // retain the physical index for every subsequent row and reject malformed nonempty rows.
+                if (lines[i].Length == 0) continue;
                 var cells = Array.AsReadOnly(lines[i].Split('\t'));
                 if (cells.Count != source.ColumnCount) throw new InvalidDataException($"source_item_row_columns:{source.SourcePath}:{i + 1}");
                 SourceItemKey? key = TryNumber(cells[source.GenreColumn], out int g) && TryNumber(cells[source.DetailColumn], out int d) &&
@@ -169,8 +174,10 @@ internal sealed class SourceItemCatalog
         {
             if (grant is null || grant.Key is null || !sources.TryGetValue(grant.SourcePath, out var source) || !Hash(grant.RowSha256) ||
                 grant.PhysicalLine <= 1 || grant.Capabilities is null || !grant.Capabilities.SequenceEqual(grant.Equipment is null ? new[] { "grant", "bag-view" } : new[] { "grant", "bag-view", "equip-location" }) ||
-                grant.Quantity != 1 || grant.NativeArgumentTail is not { Length: 7 } ||
-                !grant.NativeArgumentTail.SequenceEqual(new[] { 1, -1, -1, -1, -1, -1, -1 }))
+                grant.Quantity != 1 || !(grant.SourceArgumentCount == 4
+                    ? grant.NativeArgumentTail is { Length: 0 } && grant.Equipment is null
+                    : grant.SourceArgumentCount == 11 && grant.NativeArgumentTail is { Length: 7 } &&
+                      grant.NativeArgumentTail.SequenceEqual(new[] { 1, -1, -1, -1, -1, -1, -1 })))
                 throw new InvalidDataException("source_item_capability_unsupported");
             var key = new SourceItemKey(grant.Key.Genre, grant.Key.Detail, grant.Key.Particular);
             var candidates = rows.Where(r => r.Key == key).ToArray();
@@ -216,5 +223,5 @@ internal sealed class SourceItemCatalog
         int NameColumn, int WeightColumn, int RequiredLevelColumn, int SmallArtColumn, int LargeArtColumn, int DescriptionColumn);
     private sealed record Descriptor(int Genre, int Detail, int Particular);
     private sealed record Capability(Descriptor Key, string SourcePath, int PhysicalLine, string RowSha256,
-        string[] Capabilities, int Quantity, int[] NativeArgumentTail, SourceEquipmentCapability? Equipment);
+        string[] Capabilities, int Quantity, int[] NativeArgumentTail, SourceEquipmentCapability? Equipment, int SourceArgumentCount = 11);
 }

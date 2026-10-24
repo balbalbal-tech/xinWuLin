@@ -24,6 +24,26 @@
       "smallArtColumn": 18,
       "largeArtColumn": 19,
       "descriptionColumn": 20
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "file": "other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "encoding": "gb18030",
+      "headerLine": 1,
+      "columnCount": 34,
+      "headerSha256": "59613128d24b0e174ee623e2f4715e7eed8fab8394b1def84d56e67de6646c95",
+      "genreColumn": 1,
+      "detailColumn": 2,
+      "particularColumn": 3,
+      "nameColumn": 0,
+      "weightColumn": 4,
+      "requiredLevelColumn": 24,
+      "smallArtColumn": 18,
+      "largeArtColumn": 19,
+      "descriptionColumn": 20
     }
   ],
   "grants": [
@@ -56,6 +76,23 @@
         "inventorySlot": 2,
         "mechanism": "NEW-source-fist-location-only-v1"
       }
+    },
+    {
+      "key": {
+        "genre": 2,
+        "detail": 96,
+        "particular": 1
+      },
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 5597,
+      "rowSha256": "939d04ade1db436d5924ef8ad3727d2afc5179d331dbe30329cd60c7a957a21d",
+      "capabilities": [
+        "grant",
+        "bag-view"
+      ],
+      "quantity": 1,
+      "nativeArgumentTail": [],
+      "sourceArgumentCount": 4
     }
   ]
 }

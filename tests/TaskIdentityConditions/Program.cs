@@ -18,7 +18,7 @@ object Symbols(string dll){using var pe=new PEReader(File.OpenRead(dll));var cv=
 var symbols=new[]{Symbols(typeof(BusinessStore).Assembly.Location),Symbols(Assembly.GetExecutingAssembly().Location)};
 File.WriteAllText(Path.Combine(output,"symbols.json"),JsonSerializer.Serialize(symbols,new JsonSerializerOptions{WriteIndented=true}));
 var original=StarterStoryMobileV2Catalog.Load(Path.Combine(root,"server-business/Online/StarterStory/Resources"),2);
-Check(original.Identity=="c4bf4ba1626ca96967f13c086dc4d5baa1a7814265bafb530453f53f5dfbaa05","unchanged original catalog identity preserves existing history binding");
+Check(original.Identity=="4e7995a5029db3bbea5cd1b47b4b2c851c59f502e205d39bd71cd2a4d1b795f1","shipping catalog identity binds the explicit bundle policy; historical identity causality is verified by SourceBundleGrant");
 Check(original.Story.Definitions.Keys.Where(x=>original.Capability(x)=="").Order().SequenceEqual(new[]{261,262,263}),"original enabled tasks unchanged exactly261 262 263");
 foreach(int id in new[]{264,265,266,267})Check(original.Capability(id)!="","original future task still denied "+id);
 Check(StarterStoryConditionRules.MatchesPlayerSex(1,"male")&&StarterStoryConditionRules.MatchesPlayerSex(2,"female"),"canonical source Sex1 male Sex2 female");

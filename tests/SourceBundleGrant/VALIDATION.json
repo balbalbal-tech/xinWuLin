@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "behaviorChecks": 48,
+  "sourceCapabilityChecks": 24,
+  "parserChecks": 35,
+  "sourceDocuments": 752,
+  "pdbGuidChecks": 3,
+  "symbolVerificationChecks": 755,
+  "sourceChecksExcludedFromBehavior": true,
+  "legacyCatalogIdentity": "c4bf4ba1626ca96967f13c086dc4d5baa1a7814265bafb530453f53f5dfbaa05",
+  "legacySourcePolicyIdentity": "284802d3eb0c8fd76ff7a02ef777a6196cebe2be0f64c8ed43b2e1b471d41e2b",
+  "shippingCatalogIdentity": "4e7995a5029db3bbea5cd1b47b4b2c851c59f502e205d39bd71cd2a4d1b795f1",
+  "shippingSourcePolicyIdentity": "10988792c68c43eb055d3798f8cea5549c1382868286b0e27771c23bcd16564b",
+  "isolatedNewCatalogIdentity": "c29f752986949284d9ae09185648d6110013b95743a873b4c2a03a156f7ba2ea",
+  "shippingEnabled": [
+    261,
+    262,
+    263
+  ],
+  "isolatedNewTasks": [
+    250,
+    251
+  ],
+  "rawSourceArguments": "2,96,1,1",
+  "grantedInstances": [
+    10,
+    11
+  ],
+  "quantityPerInstance": 1,
+  "sourcePrize": 253,
+  "originalTasks264To267Enabled": false,
+  "manufacturedSuccessHistory": false,
+  "originalExecutableRun": false,
+  "listenerStarted": false,
+  "baseCommit": "3d671cd33d8394c15e60e2a446385a8ac5e9f433",
+  "status": "FROZEN_PASS",
+  "productionLeaves": 6,
+  "build": "Host and final-layout test projects freshly compiled with .NET8.0.415; 0 warnings/errors.",
+  "pdbAssemblies": [
+    {
+      "assembly": "Jianxia2.BusinessHost.dll",
+      "documents": 585,
+      "dllSha256": "4653c5f844c147b6d93ef4761031f18a558e8b5ae9277a7aa51d01b08f85c19d",
+      "pdbSha256": "213f0dcd115b187cb7e1726f5e297d101fb30c33365928f91692f86a4a869fdf"
+    },
+    {
+      "assembly": "Jianxia2.Shared.dll",
+      "documents": 163,
+      "dllSha256": "e8e337644604386220018499ed5b3da30bc57f57c75b5542a8ea053f4284c180",
+      "pdbSha256": "483be3ccf1163601f56d57b982bb602dee77be9f78d73c5d4da38558948be472"
+    },
+    {
+      "assembly": "Jianxia2.BusinessHost.Tests.dll",
+      "documents": 4,
+      "dllSha256": "59118a39271c3e5883d00a60bdc468c998bfcbf9e0c3f3712b29bf718e747fe7",
+      "pdbSha256": "f405c41c948ec564c94c824f16d08c8a231acc1b5f339ba664f409fbfb482503"
+    }
+  ],
+  "original261to263Regression": {
+    "passed": true,
+    "transactionChecks": 25,
+    "sourceCapabilityChecks": 8,
+    "sourceDocuments": 589,
+    "pdbGuidAndPresenceChecks": 4,
+    "aggregateNotBusinessCount": 626
+  },
+  "taskIdentitySexRegression": {
+    "passed": true,
+    "behaviorAndParserChecks": 56,
+    "sourceDocuments": 589,
+    "onlySourceChange": "Expected catalog identity and descriptive assertion updated; all task order, sex and denial logic unchanged."
+  },
+  "logSha256": {
+    "build.log": "bc02a047e3dc69db68f2f5dbc4a29172a3b07302958de47a35804073e435cc7f",
+    "bundle-final-build.log": "f80374cb23de31df34b7307ee9f1b5def54ca5903a6c9354ba4e82f5ea414ff2",
+    "bundle-final-run.log": "0915e975794db8e7c2d178d88b98397e0d81ba8a443182d64d4e76790097db61",
+    "original-build.log": "e2e0379bc2e90ecbc3055a08221f87a97cb311c38152774aafc393253367050f",
+    "original-run.log": "a2c823316ebc473a5e0cfa8d034ee9d1a261b96529c64c850dfb2e315a9e4268",
+    "conditions-build.log": "cf482fb1bea9e224829d29683e5801d884f42c74e3f71d5815493a4fc8766d23",
+    "conditions-run.log": "7b75b40d39e6f651463a083bef598bec72e70a5c0aeae84a4117289cb93f5af3"
+  },
+  "intermediateFailures": "Earlier negative test expected a later source-binding error; quantity2 was correctly rejected earlier by adventure_item_schema. Only the test expectation was corrected."
+}

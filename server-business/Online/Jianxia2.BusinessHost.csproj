@@ -57,5 +57,7 @@
   <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/type1-primary-parameters.v1.json" LogicalName="SourceType1Primary.Parameters" /></ItemGroup>
   <ItemGroup><Content Update="CombatTestItems/Resources/new-consumable-cooldown.v1.json" CopyToPublishDirectory="PreserveNewest" /><EmbeddedResource Include="CombatTestItems/Resources/new-consumable-cooldown.v1.json" LogicalName="NewConsumableCooldown.Policy" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/type1-primary-execution.v1.json" LogicalName="Type1Primary.ExecutionRegistry" /></ItemGroup>
+  <!-- Reuse the existing pinned GS table; raw4 admission is grant-only, not item-use execution. -->
+  <ItemGroup><Content Include="CityTour/Resources/original/settings/item/other.txt" Link="SourceItems/Resources/original/settings/item/other.txt" TargetPath="SourceItems/Resources/original/settings/item/other.txt" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
 

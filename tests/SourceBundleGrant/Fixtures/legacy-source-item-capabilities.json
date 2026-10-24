@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "policyId": "NEW-source-item-capabilities-v2",
+  "mechanism": "NEW-singleton-source-items-v2",
+  "authority": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sources": [
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "file": "weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "encoding": "gb18030",
+      "headerLine": 1,
+      "columnCount": 30,
+      "headerSha256": "ef6db1a60bea45b15da63a27a6f3c5be3a84c1b18bdd86c9609ba02b0dee3717",
+      "genreColumn": 1,
+      "detailColumn": 2,
+      "particularColumn": 3,
+      "nameColumn": 0,
+      "weightColumn": 4,
+      "requiredLevelColumn": 14,
+      "smallArtColumn": 18,
+      "largeArtColumn": 19,
+      "descriptionColumn": 20
+    }
+  ],
+  "grants": [
+    {
+      "key": {
+        "genre": 0,
+        "detail": 0,
+        "particular": 10015
+      },
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 988,
+      "rowSha256": "3bccd6028091577f2a4cc7e2d5ec134d3d95ded8faa2a5e38b9185c26a5006ab",
+      "capabilities": [
+        "grant",
+        "bag-view",
+        "equip-location"
+      ],
+      "quantity": 1,
+      "nativeArgumentTail": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "equipment": {
+        "nativeSlot": 2,
+        "inventorySlot": 2,
+        "mechanism": "NEW-source-fist-location-only-v1"
+      }
+    }
+  ]
+}

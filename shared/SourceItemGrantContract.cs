@@ -9,7 +9,10 @@ public sealed record SourceItemGrantCapability(int Genre, int Detail, int Partic
     string SourceSha256, string GitBlob, int PhysicalLine, string RowSha256, string SourceIdentity,
     string DefinitionIdentity, string PolicyIdentity, string PolicyId, string Mechanism,
     bool GrantOnly, bool CanEquip, bool CanUse, bool CombatStatsAvailable)
-{ public int SourceEquipmentSlot {get;init;} public int EquipmentSlot {get;init;} public string EquipmentMechanism {get;init;}=""; }
+{
+    // Source call shape, not inferred native binding/quality/default flags. Legacy definitions are raw11.
+    public int SourceArgumentCount {get;init;} = 11;
+    public int SourceEquipmentSlot {get;init;} public int EquipmentSlot {get;init;} public string EquipmentMechanism {get;init;}=""; }
 public sealed record SourceItemTaskGrantBinding(int TaskId, int ActionSourceId, string TaskDefinitionIdentity,
     string DefinitionIdentity, string RawSourceArguments);
 public sealed record SourceItemGrantReceiptView(uint OwnerId, int OwnerGeneration, long Sequence, int TaskId,
@@ -42,11 +45,13 @@ public static class SourceItemGrantContract
             d.SourcePath.Any(char.IsControl) || d.SourcePath.Split('/').Any(s => s.Length == 0 || s is "." or "..") ||
             d.SourceBytes is < 1 or > 32 * 1024 * 1024 || !Hash(d.SourceSha256) || d.GitBlob is not { Length: 40 } || !Hex(d.GitBlob) ||
             d.PhysicalLine < 2 || !Hash(d.RowSha256) || !Hash(d.SourceIdentity) || !Hash(d.DefinitionIdentity) || !Hash(d.PolicyIdentity) ||
-            d.PolicyId != PolicyId || d.Mechanism != Mechanism || d.GrantOnly == d.CanEquip || d.CanUse || d.CombatStatsAvailable ||
+            d.PolicyId != PolicyId || d.Mechanism != Mechanism ||
+            d.SourceArgumentCount is not (4 or 11) || (d.SourceArgumentCount == 4 && !d.GrantOnly) || d.GrantOnly == d.CanEquip || d.CanUse || d.CombatStatsAvailable ||
             (d.CanEquip ? d.Genre!=0 || d.Detail!=0 || d.SourceEquipmentSlot!=2 || d.EquipmentSlot!=2 || d.EquipmentMechanism!=SourceItemLocationContract.Mechanism : d.SourceEquipmentSlot!=0 || d.EquipmentSlot!=0 || d.EquipmentMechanism.Length!=0)) return false;
         string source = Digest($"{d.Authority}\n{d.Commit}\n{d.SourcePath}\n{N(d.SourceBytes)}\n{d.SourceSha256}\n{d.GitBlob}\n{N(d.PhysicalLine)}\n{d.RowSha256}");
-        return d.SourceIdentity == source && d.DefinitionIdentity == Digest($"{d.PolicyIdentity}\n{source}\n{CapabilityText(d)}\n1\n{NativeArgumentTail}\n{N(d.Genre)},{N(d.Detail)},{N(d.Particular)}\n{d.Name}\n{N(d.Weight)}\n{N(d.RequiredLevelMetadata)}");
+        return d.SourceIdentity == source && d.DefinitionIdentity == Digest($"{d.PolicyIdentity}\n{source}\n{CapabilityText(d)}\n1\n{ArgumentTail(d)}\n{N(d.Genre)},{N(d.Detail)},{N(d.Particular)}\n{d.Name}\n{N(d.Weight)}\n{N(d.RequiredLevelMetadata)}");
     }
+    private static string ArgumentTail(SourceItemGrantCapability d) => d.SourceArgumentCount == 4 ? "" : NativeArgumentTail;
     public static string CapabilityText(SourceItemGrantCapability d)=>d.CanEquip ? $"grant,bag-view,equip-location\n{d.SourceEquipmentSlot}\n{d.EquipmentSlot}\n{d.EquipmentMechanism}" : "grant,bag-view\n0\n0\n";
     public static bool AreCapabilitiesValid(IReadOnlyList<SourceItemGrantCapability>? definitions, string expectedPolicyIdentity)
     {
@@ -60,7 +65,7 @@ public static class SourceItemGrantContract
             definitions.Select(d => d.DefinitionIdentity).Distinct(StringComparer.Ordinal).Count() != definitions.Count ||
             b is null || b.TaskId < 1 || b.ActionSourceId < 1 || !Hash(b.TaskDefinitionIdentity) || !Hash(b.DefinitionIdentity)) return false;
         var d = definitions.SingleOrDefault(d => d.DefinitionIdentity == b.DefinitionIdentity);
-        return d is not null && b.RawSourceArguments == $"{N(d.Genre)},{N(d.Detail)},{N(d.Particular)},1,{NativeArgumentTail}";
+        return d is not null && b.RawSourceArguments == $"{N(d.Genre)},{N(d.Detail)},{N(d.Particular)},1" + (d.SourceArgumentCount == 4 ? "" : "," + NativeArgumentTail);
     }
     public static string ReceiptIdentity(SourceItemGrantReceiptView r) => Digest(
         $"{Producer}\n{N(r.OwnerId)}\n{N(r.OwnerGeneration)}\n{N(r.Sequence)}\n{N(r.TaskId)}\n{N(r.ActionSourceId)}\n" +
