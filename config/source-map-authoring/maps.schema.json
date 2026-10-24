@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEW all-source map authoring catalog, decoded gzip content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "profile",
+    "stage",
+    "sourceRevisionSha1",
+    "definitionPlanIdentitySha256",
+    "inputWitnesses",
+    "mapCount",
+    "selectedServer1Count",
+    "explicitNewClientBindings",
+    "blockedUnknownClientBindings",
+    "allOriginalRegionPayloadsVerified",
+    "allClientResourcesVerified",
+    "runtimeActivation",
+    "maps"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "const": "NEW-all-source-map-authoring-catalog-v1"
+    },
+    "stage": {
+      "const": "configuration-only-no-runtime-activation"
+    },
+    "sourceRevisionSha1": {
+      "const": "5988037fa7f800370581c30c23d3b12a37655a9c"
+    },
+    "definitionPlanIdentitySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputWitnesses": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "mapCount": {
+      "const": 693
+    },
+    "selectedServer1Count": {
+      "const": 318
+    },
+    "explicitNewClientBindings": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16
+    },
+    "blockedUnknownClientBindings": {
+      "type": "integer",
+      "minimum": 677,
+      "maximum": 693
+    },
+    "allOriginalRegionPayloadsVerified": {
+      "const": false
+    },
+    "allClientResourcesVerified": {
+      "const": false
+    },
+    "runtimeActivation": {
+      "const": false
+    },
+    "maps": {
+      "type": "array",
+      "minItems": 693,
+      "maxItems": 693,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "sourceGsMapId",
+          "sourceRevisionSha1",
+          "sourceDefinitionIdentitySha256",
+          "sourceStemIdentitySha256",
+          "sourceStem",
+          "selectedByServer1",
+          "configurationCoverage",
+          "sourceEvidence",
+          "clientBinding",
+          "readiness",
+          "runtimeActivation",
+          "originalNativeFootprint",
+          "npcAndMonsterPlacementPolicy",
+          "sourceModelMapping",
+          "unknownModelPolicy",
+          "taskContactPolicy"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "sourceGsMapId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceRevisionSha1": {
+            "const": "5988037fa7f800370581c30c23d3b12a37655a9c"
+          },
+          "sourceDefinitionIdentitySha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sourceStemIdentitySha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sourceStem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selectedByServer1": {
+            "type": "boolean"
+          },
+          "configurationCoverage": {
+            "const": "SourceDefinitionConfigured"
+          },
+          "sourceEvidence": {
+            "type": "object"
+          },
+          "clientBinding": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "readiness": {
+            "enum": [
+              "BlockedUntilPopulationAndResourcesAndRuntimeAdmission",
+              "BlockedUnknownClientAssociationProjectionNavigationEntry"
+            ]
+          },
+          "runtimeActivation": {
+            "const": false
+          },
+          "originalNativeFootprint": {
+            "type": "null"
+          },
+          "npcAndMonsterPlacementPolicy": {
+            "const": "PreserveNativeSourceCoordinatesAndFullOriginIdentity"
+          },
+          "sourceModelMapping": {
+            "type": "null"
+          },
+          "unknownModelPolicy": {
+            "const": "NEW-explicit-unified-client-fallback-not-original-mapping"
+          },
+          "taskContactPolicy": {
+            "const": "RequireExactSourceOriginAndCurrentRuntimeContact-NoNameOnlyJoin"
+          }
+        }
+      }
+    }
+  }
+}
