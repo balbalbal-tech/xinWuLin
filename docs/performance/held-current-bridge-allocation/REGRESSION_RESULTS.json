@@ -1,0 +1,23 @@
+{
+  "maintenance": {
+    "assertions": 528,
+    "exit": 0
+  },
+  "finite": {
+    "productionPassedGroups": 8,
+    "baselinePassedGroups": 8,
+    "productionExit": 134,
+    "baselineExit": 134,
+    "fullSuitePassed": false,
+    "failure": "Held-root registration is no longer live, Fixture.Observe -> Snapshot after Invalidate"
+  },
+  "walkAuthority": {
+    "productionPassedCases": 23,
+    "baselinePassedCases": 23,
+    "productionExit": 134,
+    "baselineExit": 134,
+    "fullSuitePassed": false,
+    "failure": "Missing test fault target <Revision>k__BackingField"
+  },
+  "testSourceFilesVerified": 15
+}

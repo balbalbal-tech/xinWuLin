@@ -52,15 +52,27 @@ public sealed partial class FiniteWalkAuthority
                 if(offset>=0x74&&offset<0x78&&metricWorldSlot?.Invoke() is {} worldSlot)
                     return D(0x74,worldSlot,out value);
                 var l=s.Location;
-                foreach(var field in new[]{(0x74,l.Value.Map),(0x7c,l.Value.Region),(0x80,l.Value.CellX),
-                    (0x84,l.Value.CellY),(0x8c,l.Value.OffsetX),(0x90,l.Value.OffsetY)})
-                    if(Scalar(field.Item1,4,l.IsKnown,unchecked((uint)field.Item2),out value))return true;
+                // Preserve eager, ordered reads from the original tuple-array initializer.
+                // Dispatch remains sequential; no current-state value is cached across calls.
+                int map=l.Value.Map,region=l.Value.Region,cellX=l.Value.CellX,
+                    cellY=l.Value.CellY,offsetX=l.Value.OffsetX,offsetY=l.Value.OffsetY;
+                if(Scalar(0x74,4,l.IsKnown,unchecked((uint)map),out value) ||
+                    Scalar(0x7c,4,l.IsKnown,unchecked((uint)region),out value) ||
+                    Scalar(0x80,4,l.IsKnown,unchecked((uint)cellX),out value) ||
+                    Scalar(0x84,4,l.IsKnown,unchecked((uint)cellY),out value) ||
+                    Scalar(0x8c,4,l.IsKnown,unchecked((uint)offsetX),out value) ||
+                    Scalar(0x90,4,l.IsKnown,unchecked((uint)offsetY),out value))return true;
                 if(Scalar(0x94,1,l.IsKnown,unchecked((byte)l.Value.Direction),out value))return true;
                 var c=s.Context;
-                foreach(var field in new[]{(0x128,c.Value.Word10),(0x12c,c.Value.Word14),(0x130,c.Value.Word18),(0x134,c.Value.Word1C)})
-                    if(Scalar(field.Item1,4,c.IsKnown,unchecked((uint)field.Item2),out value))return true;
-                foreach(var field in new[]{(0x12f0,s.C),(0x1308,s.D),(0x1320,s.S)})
-                    if(Command(field.Item1,field.Item2,offset,out value))return true;
+                int word10=c.Value.Word10,word14=c.Value.Word14,word18=c.Value.Word18,word1C=c.Value.Word1C;
+                if(Scalar(0x128,4,c.IsKnown,unchecked((uint)word10),out value) ||
+                    Scalar(0x12c,4,c.IsKnown,unchecked((uint)word14),out value) ||
+                    Scalar(0x130,4,c.IsKnown,unchecked((uint)word18),out value) ||
+                    Scalar(0x134,4,c.IsKnown,unchecked((uint)word1C),out value))return true;
+                var commandC=s.C;var commandD=s.D;var commandS=s.S;
+                if(Command(0x12f0,commandC,offset,out value) ||
+                    Command(0x1308,commandD,offset,out value) ||
+                    Command(0x1320,commandS,offset,out value))return true;
                 // Untouched CLR allocation slots are source-unknown. Complete writes
                 // establish words, and pop/clear retain knownness and preserved operands.
                 if(offset>=0x144c && offset<0x14c4)

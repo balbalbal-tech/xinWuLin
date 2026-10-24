@@ -1,0 +1,29 @@
+{
+  "sourceCandidate": "core-with-fixed-tasks/candidate",
+  "sourceManifestSha256": "e3734ff6c6739ded4a87deff2f165d9c9f96d7a58121fa830c2dec36a5afd0b7",
+  "sourceManifestLeafCount": 221,
+  "requiredPublicationOrder": "after approved map and fixed-task adapter B leaves",
+  "reviewedInputs": 569,
+  "copiedInputsMatchCandidateExceptOptimizedLeaf": true,
+  "inputInventorySha256": "98907fab5c1238392535189fb61c1c1cf7d68474a6b140c4541b6d2c782c7972",
+  "productionLeafSha256": "e7806996f2217aeb2ed97c903bf1dd60fd653d324363758efcb26a06a27c47fe",
+  "newSharedInputs": [
+    {
+      "path": "shared/CombatTestEquipmentDirectory.cs",
+      "sha256": "7e271353b7ea47a6e3b80d694c2daf8231bfa441b9108a424a9633be51e1f95e"
+    },
+    {
+      "path": "shared/SourceFixedTaskAdapterContract.cs",
+      "sha256": "9558a4e7d8c9e43b5284244db1e7d9815f9109a7e90b3fc6770b15eeb5214d8a"
+    },
+    {
+      "path": "shared/SourceWorld/SourceFixedTextPreviewWire.cs",
+      "sha256": "78ca8c02388fe6a1c02f7ef31723ae930fabc6df793fee046b693cf2f3fc272d"
+    },
+    {
+      "path": "shared/SourceWorld/SourceSingleMapPlayerContract.cs",
+      "sha256": "394a5fcf149f4d97e449ea2a9a3dbf0f4b699b1ac6644e2e783711a4407d3ac8"
+    }
+  ],
+  "preimageSha256": "ec30ea7d8c33e5637e178cc349ff461d4ea2cee9131128e72f4bb1d8603151e3"
+}
