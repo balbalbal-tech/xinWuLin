@@ -7,7 +7,7 @@ using Jianxia2.Server.GS.Files;
 using Jianxia2.Server.GS.SourceSpawnCatalog;
 
 // NEW configuration authoring only. No runtime activation, display mapping or Lua execution.
-if(args.Length!=4)throw new ArgumentException("usage: source-root maps-package effective-map-catalog output-directory (absolute paths)");
+if(args.Length is not (4 or 5))throw new ArgumentException("usage: source-root maps-package effective-map-catalog output-directory [explicit-loose-overlay-root] (absolute paths)");
 if(args.Any(p=>!Path.IsPathFullyQualified(p)))throw new ArgumentException("absolute_paths_required");
 string root=args[0],output=args[3];
 var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){WriteIndented=true};json.Converters.Add(new JsonStringEnumConverter());
@@ -20,9 +20,26 @@ string[] paths=["maps/map_list.ini","settings/npcs.txt","settings/npc/npc_replac
 var inputs=paths.ToDictionary(p=>p,p=>Input(Path.Combine(root,p),16*1024*1024));
 byte[] package=Input(args[1],32*1024*1024),inventoryBytes=Input(args[2],16*1024*1024);
 var pak=new Recovered_KapkArchive(package);
-var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"sha256:"+ComputeSha(package),pak)],paths.Select(p=>new Recovered_LooseMemoryFile(gbk.GetBytes("\\"+p.Replace('/','\\')),inputs[p],"sha256:"+ComputeSha(inputs[p]))));
+var loose=paths.Select(p=>new Recovered_LooseMemoryFile(gbk.GetBytes("\\"+p.Replace('/','\\')),inputs[p],"sha256:"+ComputeSha(inputs[p]))).ToList();
 using var inventory=JsonDocument.Parse(inventoryBytes);
 var inventoryMaps=inventory.RootElement.GetProperty("maps").EnumerateArray().ToDictionary(m=>m.GetProperty("mapId").GetInt32(),m=>m.Clone());
+if(args.Length==5)
+{
+ var seen=new Dictionary<string,string>(StringComparer.Ordinal);
+ foreach(var map in inventoryMaps.Values)foreach(var property in map.GetProperty("sources").EnumerateObject())
+ {
+  var witness=property.Value;if(witness.ValueKind==JsonValueKind.Null||witness.GetProperty("origin").GetString()!="loose")continue;
+  string path=witness.GetProperty("path").GetString()!,expected=witness.GetProperty("sha256").GetString()!;
+  if(!path.StartsWith("maps/",StringComparison.Ordinal)||path.Split('/').Any(p=>p is "" or "." or "..")||path.Contains('\\')||path.Contains(':'))throw new InvalidDataException("loose_overlay_path");
+  if(seen.TryGetValue(path,out var prior)){if(prior!=expected)throw new InvalidDataException("loose_overlay_conflicting_pin");continue;}seen.Add(path,expected);
+  byte[] data=Read(Path.Combine(args[4],path),16*1024*1024);string sha=ComputeSha(data);
+  using var blob=IncrementalHash.CreateHash(HashAlgorithmName.SHA1);blob.AppendData(Encoding.ASCII.GetBytes("blob "+data.Length.ToString(System.Globalization.CultureInfo.InvariantCulture)+"\0"));blob.AppendData(data);
+  if(sha!=expected||data.Length!=witness.GetProperty("bytes").GetInt32()||Convert.ToHexString(blob.GetHashAndReset()).ToLowerInvariant()!=witness.GetProperty("blob").GetString())throw new InvalidDataException("loose_overlay_source_pin");
+  inputPins.Add(new{logicalInput=path,sha256=sha,bytes=data.Length});loose.Add(new(gbk.GetBytes("\\"+path.Replace('/','\\')),data,"sha256:"+sha));
+ }
+}
+var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"sha256:"+ComputeSha(package),pak)],loose);
+
 var mapList=New_GsSpawnCatalogParser.Ini(inputs[paths[0]])["List"];
 var ids=mapList.Keys.Where(k=>int.TryParse(k,out _)).Select(int.Parse).Order().ToArray();
 if(ids.Length!=inventoryMaps.Count||ids.Distinct().Count()!=ids.Length||ids.Any(id=>!inventoryMaps.ContainsKey(id)))throw new InvalidDataException("map_inventory_set_mismatch");

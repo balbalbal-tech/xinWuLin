@@ -17,3 +17,9 @@ Import/verify exported configuration using `python3 verify_configuration.py OUTP
 - `coverage.json` separates imported source counts, blocked maps and runtime enabled count (always zero). `manifest.json` hashes all output shards and inputs.
 
 The current explicit reader compatibility allows only an existing Main section with absent NpcSorts to mean zero dynamic sorts. Other missing fields, duplicate sections, missing source bytes and unresolved names are not silently repaired. Unknown client models stay null and runtime activation stays false.
+
+## Explicit recovered loose source overlay
+
+A fifth optional argument supplies a separate loose-source root. Only `origin: loose` entries explicitly listed by the pinned effective-map inventory are consumed. Every file must exactly match its recorded byte count, SHA256, and Git blob SHA1 before it enters the ordinary loose-before-package adapter. All listed witnesses are required when this mode is selected. There are no map-ID exceptions and no guessed encoding transforms in the importer. Materialize the original verified bytes before invoking it.
+
+Use `pack_configuration.py RAW_OUTPUT FRESH_COMPRESSED_OUTPUT` for deterministic gzip shards. It preserves all counts and exact source identities, recursively splits map groups until each compressed blob is at most 200 KiB where a single map permits, and records encoded/decoded hashes and lengths. The strict importer reads either raw or compressed bundles with a 32 MiB per-document decoded limit.
