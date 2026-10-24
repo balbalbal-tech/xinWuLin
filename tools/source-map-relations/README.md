@@ -32,3 +32,37 @@ Python 3 standard library only. The existing repository `tools/decode_unity_worl
 `consume(path, expected)` is the strict authoring consumer. `verify` re-derives every value from pinned source inputs, rejects duplicate/non-finite JSON, enforces 2 MiB compressed / 16 MiB decoded budgets, and compares both the complete document and canonical deterministic gzip bytes. It is not a permissive runtime loader. Export uses create-new files and never overwrites existing output. Root paths are locators and are not embedded in exported identity. Original checkout files are treated as caller-owned authoring inputs; this tool does not claim the secure portable runtime reader's adversarial filesystem containment guarantees.
 
 This batch ran syntax compilation and source/configuration integrity export/re-import only. No gameplay, GUI, listener, connection, or broad functional regression was run.
+
+
+## Offline configuration queries
+
+The existing authoring CLI now also exposes `query`, backed by `query_configuration.py`.
+It authenticates the three published compressed catalogs by full SHA-256 before decoding,
+with 2 MiB compressed / 16 MiB decoded limits. It does not need the original private
+worlddb/schema locators. This is a read-only pinned configuration consumer, not a runtime
+loader or an alternative source derivation. Future catalog revisions require explicit
+review and pin updates; arbitrary edited catalogs are rejected.
+
+    python tools/source-map-relations/author_relations.py query --config-root config
+    python tools/source-map-relations/author_relations.py query --config-root config --namespace gs-map --key 5988037fa7f800370581c30c23d3b12a37655a9c:100
+    python tools/source-map-relations/author_relations.py query --config-root config --namespace client-map --key 10997606fbcb870f23762487239e6a5fa9f7db72:25
+    python tools/source-map-relations/author_relations.py query --config-root config --namespace teleport --key 10997606fbcb870f23762487239e6a5fa9f7db72:74
+
+Namespaces are mandatory with keys, including `scene`. IDs are canonical decimal integers
+qualified by the exact source revision; bare IDs, foreign revisions and padded keys fail.
+Client map results include their exact original scene, teleport points and zones. Teleport
+results identify the original client `map_id`, not an inferred destination, GS transfer edge
+or fresh entry. Scene queries return all referencing client-map keys, without assuming map
+and scene IDs are equal. Missing identities return `NotFoundInPinnedCatalog`, not a guessed
+fallback. Python callers can use `MapConfiguration(root).query(namespace, key)`; returned
+rows are detached copies and cannot alter future queries.
+
+GS map queries preserve full source evidence, explicit NEW binding details and separately
+labelled blocked name candidates. They deliberately do not join those candidates to a
+runtime map. Each result reports unresolved projection/resource/admission boundaries.
+There are still 2 explicit NEW associations, 691 unknown client bindings and zero newly
+admitted bindings. No default launch, listener, runtime configuration or gameplay changed.
+
+Validation is Python syntax compilation and bounded pinned configuration/schema/index
+integrity only, including all 693 GS / 189 client / 189 scene / 652 teleport key lookups.
+No gameplay, GUI, network, or broad functional regression is implied.

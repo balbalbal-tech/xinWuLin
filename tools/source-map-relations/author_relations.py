@@ -165,6 +165,12 @@ def consume(path,expected):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'query':
+        # The read-only published-catalog path does not require private source locators.
+        from query_configuration import main as query_main
+        del sys.argv[1]
+        query_main()
+        return
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=['export','verify'])
     for name in ('decoder','unity-source-root','worlddb','gs-maps','output-dir'):
@@ -185,3 +191,4 @@ def main():
         'newAdmittedMappings':0,'runtimeActivation':False,'files':receipts},sort_keys=True))
 
 if __name__=='__main__': main()
+
