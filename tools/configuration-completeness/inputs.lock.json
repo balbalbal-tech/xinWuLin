@@ -20,13 +20,13 @@
     },
     {
       "path": "config/source-monster-authoring/coverage.json.gz",
-      "bytes": 5600,
-      "sha256": "eeeab10676c343e8007447bc2d4b0e63f6057d12cbfea96b3343fbc3f19c4b03"
+      "bytes": 5586,
+      "sha256": "e875dd4ba835cb468b89ade855cb1111d4fa0981b50aceb1d363fc1aacdc6805"
     },
     {
       "path": "config/source-monster-authoring/manifest.json",
-      "bytes": 24745,
-      "sha256": "a30a0242452637c1388910d8f5d4032fc225e7074227148b7e81d37916390c35"
+      "bytes": 24884,
+      "sha256": "148cbf3fdc0df715fa1353407b3542b135065af55ea112dc336c4447a6b8ce1d"
     },
     {
       "path": "config/source-monster-authoring/placements-000.json.gz",
@@ -65,8 +65,8 @@
     },
     {
       "path": "config/source-monster-authoring/placements-007.json.gz",
-      "bytes": 12140,
-      "sha256": "a6eaea01c6feb222088149f10359b9d5d84c431a67ad159db431578db4c9f93f"
+      "bytes": 12030,
+      "sha256": "958369f81bd78575d6a2a5bef14931493c5bef6ed25f8b5683a16e681a183fff"
     },
     {
       "path": "config/source-monster-authoring/placements-008.json.gz",
@@ -344,14 +344,24 @@
       "sha256": "ee9a6547cdc8a41e3a81fe7d6bb2a1309b845ecca8016797ca2d27105a8a0625"
     },
     {
+      "path": "config/source-monster-overlays/bytes/c2f34e00d3c5f0d10fff580a5af413d43489dd6e.bin",
+      "bytes": 141,
+      "sha256": "990b81f0a461abc65512fa1bd1808270766268108a28debd73e323ce3f65b985"
+    },
+    {
+      "path": "config/source-monster-overlays/map813-source-witness.v1.json",
+      "bytes": 990,
+      "sha256": "d05cf2b4d57ed597850798f7fbed565b79e6f7e43cb8609f868ef02adc9473de"
+    },
+    {
       "path": "config/source-monster-unlinked/unlinked-components.v1.json.gz",
-      "bytes": 37003,
-      "sha256": "a3a78633701d53ad2645f8302dc245c58e66dc5e8e44a0ffd74ef467b5395b9a"
+      "bytes": 36864,
+      "sha256": "34d8b93a7798b05b0d188c3051690fb2350d89c570dfc0c4cb412d65ae14814a"
     },
     {
       "path": "config/source-monster-unlinked/unlinked-components.v1.receipt.json",
       "bytes": 277,
-      "sha256": "1f37b390cc0d789d247541e1ac53b8721a0985663df7a30d9dc75ca315db3a5e"
+      "sha256": "7246f7f2a5a516aa672bdcaf5bc7aecf88b5fde70f7b466ba35134e7004b0468"
     },
     {
       "path": "config/source-npc-presentation/README.md",
@@ -560,8 +570,13 @@
     },
     {
       "path": "config/source-task-authoring/contact-candidates.v1.json.gz",
-      "bytes": 133131,
-      "sha256": "c2d6ee9caa9dfd258860da87e96c4db6fc30645f0ed2b9da2d205026c01dca45"
+      "bytes": 133116,
+      "sha256": "59f6e5136effba5b0086eb05c71567e570c5d0e98ac9a4682d07970793cd3bb7"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "bytes": 10172,
+      "sha256": "7bf2ed5a2d570362f52ca479e7e388cebc689c0429ea08de1211e59570b39c69"
     },
     {
       "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
@@ -677,11 +692,6 @@
       "path": "tools/source-task-configuration/source-pins.json",
       "bytes": 1549,
       "sha256": "b821052ecb3d8b2808b93f399e2218b436ba8407ed71739bfb9be31b60223102"
-    },
-    {
-      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
-      "bytes": 10172,
-      "sha256": "7bf2ed5a2d570362f52ca479e7e388cebc689c0429ea08de1211e59570b39c69"
     }
   ],
   "optionalItemFiles": [

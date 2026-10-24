@@ -2,7 +2,7 @@
 
 This is authoring evidence only. All 1272 task rows retain their source line and both exact raw NPC-name fields. Every matching fixed source record retains its full origin key, source map ID/revision key, virtual path, source/record hashes, offset/index, template candidates, native coordinates and raw script bytes. Names only locate candidates; they never authorize a contact.
 
-This revision imports the final main inventory (631 strict maps, 3716 fixed records) plus explicitly UNLINKED_SOURCE_RECORDS from the remaining 62 maps (98 fixed records). The complete recovered3814 fixed records enter the candidate lookup. The 62 original geometry/strict-map blockers remain recorded, not silently healed. Candidate sourceLinkStatus distinguishes strict map records and unlinked records; unlinked candidate records keep mapBlocker, no inferred template selection or runtime contact.
+This revision imports the final main inventory (632 strict maps, 3716 fixed records) plus explicitly UNLINKED_SOURCE_RECORDS from the remaining 61 maps (98 fixed records). The complete recovered3814 fixed records enter the candidate lookup. The 61 original geometry/strict-map blockers remain recorded, not silently healed. Candidate sourceLinkStatus distinguishes strict map records and unlinked records; unlinked candidate records keep mapBlocker, no inferred template selection or runtime contact.
 
 A unique name match is still not proven script dispatch or a selectable runtime contact. Every sourceContact is null and automaticBindingAllowed is false. Dynamic monsters/anchors are not fixed NPC contact evidence and are deliberately not converted into contacts. The existing runtime task-map gate is unchanged.
 
