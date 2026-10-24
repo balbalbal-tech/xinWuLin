@@ -163,7 +163,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         foreach(var group in entries.Values.GroupBy(e=>e.MapId))
         {
-            if(group.Count(e=>!e.SourceDisplayOnly)>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc&&!(configuredSpawns?.Any(d=>d.Role==Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)??false),includeCombatDensity,includeCombatField).Count+(configuredSpawns?.Count(d=>d.MapId==group.Key)??0)+(includeEnduranceCamp&&group.Key==8?Jianxia2.Shared.MobileBladeEnduranceCampContract.CampTargets:0)||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+            if(group.Count(e=>!e.SourceDisplayOnly)>(group.All(e=>e.SourceDisplayOnly)&&sourceBinding is not null&&sourceBinding.MobileMapId==group.Key?0:Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true,includeCombatNpc&&!(configuredSpawns?.Any(d=>d.Role==Jianxia2.Shared.MobileConfiguredSpawnRole.CombatMonster)??false),includeCombatDensity,includeCombatField).Count)+(configuredSpawns?.Count(d=>d.MapId==group.Key)??0)+(includeEnduranceCamp&&group.Key==8?Jianxia2.Shared.MobileBladeEnduranceCampContract.CampTargets:0)||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
             var world=group.First().LoadedWorld;
             if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 4,
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "sourceTemplates": [
+    {
+      "sourceGsMapId": 108,
+      "sourceTemplateKey": "流氓",
+      "sourceTemplateLookupHash": 3986116048,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "8cf8202e940840e706dd75d01d57d2ef2557cadaaf3724f40c6b06a606397a26",
+      "templatePhysicalLine": 46,
+      "rawRowIncludingNewlineSha256": "da66db96e6d3359a2cd9c31e4ccc18cec6fe07b0dc218964abd63397ed7c7281",
+      "npcResType": "流氓"
+    },
+    {
+      "sourceGsMapId": 108,
+      "sourceTemplateKey": "铁甲",
+      "sourceTemplateLookupHash": 3984907816,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "2f3b14682fab7cc9c68361bf6be69b4d94c43dd5daee110ecaeeec8e6e3a7877",
+      "templatePhysicalLine": 26,
+      "rawRowIncludingNewlineSha256": "21ca97aed58192b89b37a156120460ca4773b4bd69c583af414c1aa925ea5fdf",
+      "npcResType": "铁甲"
+    },
+    {
+      "sourceGsMapId": 108,
+      "sourceTemplateKey": "小土狼",
+      "sourceTemplateLookupHash": 2840957903,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "7bb8bb4dfd46f0b73265ce0a4f7e011714343dab2b10a854f49000e062a33ebf",
+      "templatePhysicalLine": 332,
+      "rawRowIncludingNewlineSha256": "f5234e435b199c8ed8bf8fbe946bd178ae70f3c2491968421a7c1d388a07c278",
+      "npcResType": "小土狼"
+    },
+    {
+      "sourceGsMapId": 108,
+      "sourceTemplateKey": "小青狼",
+      "sourceTemplateLookupHash": 2843074321,
+      "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "templateRowSha256": "59a000e3c1a893cb3815e0c5835b61885e401577db49a75d14cb01419915cda5",
+      "templatePhysicalLine": 333,
+      "rawRowIncludingNewlineSha256": "e5d053e9980178789ffe3ea6cb062a33b7e5d73025e1b6983460f8776176ee07",
+      "npcResType": "小青狼"
+    }
+  ],
+  "clientDescriptors": [
+    {
+      "descriptorId": "NEW-gs108-map9-npc10070-unknown-mapping-placeholder-v1",
+      "mobileMapId": 9,
+      "prototypeId": 1439,
+      "modelId": 4116,
+      "clientName": "药店老板",
+      "prototypeRowSha256": "c3d1790a19140e9169bb1015f21644386b5907ee1ab51328ba6866903577148d",
+      "modelRowSha256": "73d2fa007c3e4f68e81ed9f4b9554d5953a1d87f60b490a0720fa529857c69ee",
+      "resourceName": "npc_10070",
+      "modelScale": 1,
+      "scene": "res://assets/characters/npc_10070.gltf",
+      "sceneGitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6",
+      "bufferPath": "res://assets/characters/npc_10070.bin",
+      "bufferGitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1",
+      "bufferByteLength": 88016,
+      "texturePath": "res://assets/characters/textures/158eccdb9efa506b.png",
+      "textureGitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb",
+      "originalResources": [
+        {
+          "role": "prefab",
+          "path": "Assets/AssetUse/NPC/npc_10070.prefab",
+          "gitBlob": "2a9e2c1e36fe02128b5bf3745d2d5fb83b62146d"
+        },
+        {
+          "role": "material",
+          "path": "Assets/Material/npc_10070.mat",
+          "gitBlob": "4577d2c7471275bc69f7ebff819b80b283f9b0bf"
+        },
+        {
+          "role": "mesh",
+          "path": "Assets/Mesh/npc_10070_2.asset",
+          "gitBlob": "e0b91503354b5be24d84a5cbba098b2a625caaad"
+        },
+        {
+          "role": "texture",
+          "path": "Assets/Texture2D/npc_10070.png",
+          "gitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb"
+        },
+        {
+          "role": "animation:idle",
+          "path": "Assets/Resources/stand_156.anim",
+          "gitBlob": "2fa80a510d0d8a3eda0eb1f8e956c8fe91b1e27a"
+        }
+      ],
+      "animations": [
+        "idle"
+      ],
+      "presentationKind": "FixedIdleOnly"
+    }
+  ]
+}

@@ -98,6 +98,15 @@ public static class SourceRuntimeMapBindingCompiler
         string? SourceDefinitionIdentitySha256, string? Admission, string? ProjectionState,
         string? ProjectionPolicyId, string? ProjectionIdentitySha256,ExplicitAffine? Affine=null);
 
+    internal static SourceRuntimeMapBindingPlan FromSingleMap(Jianxia2.Shared.SourceWorld.SourceSingleMapDisplayPlan domain,SourceMapDefinitionPlan definitions)
+    {
+        var source=definitions.Find(domain.Definition.SourceGsMapId)??throw Bad("single_map_definition_missing");
+        if(definitions.IdentitySha256!=domain.DefinitionPlanIdentitySha256||source.IdentitySha256!=domain.SourceDefinitionIdentitySha256||source.SourceRevisionSha1!=domain.SourceRevisionSha1)
+            throw Bad("single_map_definition_identity");
+        const string key="NEW-prepared-single-map-source-binding";
+        var binding=new SourceRuntimeMapBinding(key,source,domain.Definition,domain.Projection,definitions.IdentitySha256,domain.Identity.ConfigurationSha256);
+        return new(domain.Identity.ConfigurationSha256,definitions.IdentitySha256,[binding],key,true);
+    }
     public static SourceRuntimeMapBindingPlan Compile(ReadOnlyMemory<byte> json, SourceMapDefinitionPlan definitions)
     {
         ArgumentNullException.ThrowIfNull(definitions);
@@ -329,3 +338,4 @@ public sealed class SourceMapCandidateDiagnostic
         NewSourceSpawnDisplayProjection projection,string navigationHash)
     {ConfigurationSha256=hash;SourceDefinition=source;MobileMap=map;Projection=projection;NavigationSha256=navigationHash;}
 }
+

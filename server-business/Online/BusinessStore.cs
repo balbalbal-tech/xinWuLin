@@ -37,6 +37,7 @@ internal sealed partial class OnlineState
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
     [JsonRequired]public Dictionary<string,LocalAccount> Accounts{get;set;}=[];[JsonRequired]public Dictionary<uint,OwnedCharacter> Characters{get;set;}=[];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public Jianxia2.Shared.SourceWorld.SourceSingleMapPlanIdentity? SingleMapIdentity {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]public SourceSingleMapPopulationIdentity? SingleMapPopulationIdentity {get;set;}
     [JsonRequired]public LearningState Gameplay{get;set;}=new(){Parties=[],WorldProfile=TransferWorldCatalog.PackageSha256};
     // Additive optional field: old saves contain no training rounds. This never
     // supplies missing production actor HP or combat initialization values.
@@ -116,8 +117,8 @@ internal sealed partial class BusinessStore:IDisposable
         try{
             if(_singleMapFresh){_singleMapLockIdentity=FreshFileIdentity(_lease);_singleMapLockToken=Guid.NewGuid().ToByteArray();_lease.Write(_singleMapLockToken);_lease.Flush(true);}
             if(_singleMapFresh&&File.Exists(_file))throw new InvalidDataException("single_map_store_existing_world");
-            State=_singleMapFresh?new(){SingleMapIdentity=singleMap!.Plan.Identity}:File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
-            if(!_singleMapFresh&&State.SingleMapIdentity is not null)throw new InvalidDataException("single_map_save_not_legacy_domain");
+            State=_singleMapFresh?new(){SingleMapIdentity=singleMap!.Plan.Identity,SingleMapPopulationIdentity=singleMap.Population?.Identity}:File.Exists(_file)?JsonSerializer.Deserialize<OnlineState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_world_save"):new();
+            if(!_singleMapFresh&&(State.SingleMapIdentity is not null||State.SingleMapPopulationIdentity is not null))throw new InvalidDataException("single_map_save_not_legacy_domain");
             NpcLifecyclePersistence.Open(State,openedNpcLifecycleDomain,File.Exists(_file));
             RegisteredSkillTargetStore.Open(State,registeredSkillTargets,File.Exists(_file));
             MobileTaskFlowPolicy.Open(State,_mobileTaskFlowCatalog,File.Exists(_file));

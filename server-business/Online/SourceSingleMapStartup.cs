@@ -12,13 +12,13 @@ namespace Jianxia2.BusinessHost;
 public sealed class SourceSingleMapPreparation
 {
     public SourceSingleMapDisplayPlan Plan { get; }
-    internal readonly byte[] Package, MapList, Worldset, Wor, Stem;
+    internal readonly byte[] Package, MapList, Worldset, Wor, Stem, NavigationBytes;
     internal readonly MetricNavigation Navigation;
     internal readonly string WorSha256, SourceStem;
     internal SourceSingleMapPreparation(SourceSingleMapDisplayPlan plan, byte[] package, byte[] mapList,
-        byte[] worldset, byte[] wor, byte[] stem, string worSha, string sourceStem, MetricNavigation navigation)
+        byte[] worldset, byte[] wor, byte[] stem, string worSha, string sourceStem, MetricNavigation navigation, byte[] navigationBytes)
     { Plan=plan; Package=package; MapList=mapList; Worldset=worldset; Wor=wor; Stem=stem;
-      WorSha256=worSha; SourceStem=sourceStem; Navigation=navigation; }
+      WorSha256=worSha; SourceStem=sourceStem; Navigation=navigation; NavigationBytes=navigationBytes; }
 }
 
 /// <summary>Inputs for the actual BusinessServer deferred startup. No Start, listener, save or roots here.</summary>
@@ -27,7 +27,8 @@ public sealed class SourceSingleMapStartup
     public const string HostStage="NEW-single-map-host-initialize-only-v1";
     public SourceSingleMapDisplayPlan Plan => Prepared.Plan;
     internal SourceSingleMapPreparation Prepared { get; }
-    private SourceSingleMapStartup(SourceSingleMapPreparation prepared) { Prepared=prepared; }
+    public SourceSingleMapPopulationPreparation? Population {get;}
+    private SourceSingleMapStartup(SourceSingleMapPreparation prepared,SourceSingleMapPopulationPreparation? population=null) { Prepared=prepared; Population=population; }
     public static SourceSingleMapPreparation Prepare(ReadOnlyMemory<byte> configuration, string configurationSha256,
         SourceMapDefinitionPlan definitions, ReadOnlyMemory<byte> navigation, ReadOnlyMemory<byte> mapsPackage)
     {
@@ -56,13 +57,21 @@ public sealed class SourceSingleMapStartup
         // Explicit NEW one-world deployment, not original server-selection recovery.
         byte[] worldset=Encoding.ASCII.GetBytes($"[WorldList]\nWorld_{plan.Definition.SourceGsMapId}=1\n");
         using var catalog=TransferWorldCatalog.LoadSingleMapSnapshot(package,plan.Definition.SourceGsMapId,definition.SourceStem,worSha);
-        return new(plan,package,mapList,worldset,wor,stem,worSha,definition.SourceStem,nav);
+        return new(plan,package,mapList,worldset,wor,stem,worSha,definition.SourceStem,nav,navigationSnapshot);
     }
     public static SourceSingleMapStartup Load(SourceSingleMapPreparation preparation, SourceSingleMapPlanIdentity expectedIdentity)
     {
         ArgumentNullException.ThrowIfNull(preparation); ArgumentNullException.ThrowIfNull(expectedIdentity);
         if(preparation.Plan.Identity!=expectedIdentity)throw new InvalidDataException("single_map_load_identity");
         return new(preparation);
+    }
+    public static SourceSingleMapStartup Load(SourceSingleMapPreparation preparation,SourceSingleMapPlanIdentity expectedIdentity,
+        SourceSingleMapPopulationPreparation population,SourceSingleMapPopulationIdentity expectedPopulation)
+    {
+        _=Load(preparation,expectedIdentity);ArgumentNullException.ThrowIfNull(population);
+        if(!ReferenceEquals(population.Domain,preparation)||population.Identity!=expectedPopulation)
+            throw new InvalidDataException("single_map_population_load_identity");
+        return new(preparation,population);
     }
     internal TransferWorldCatalog LoadWorlds()=>TransferWorldCatalog.LoadSingleMapSnapshot(Prepared.Package,
         Plan.Definition.SourceGsMapId,Prepared.SourceStem,Prepared.WorSha256);

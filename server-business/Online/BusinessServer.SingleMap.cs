@@ -10,6 +10,8 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private readonly SourceSingleMapStartup? _singleMapStartup;
+    private bool _singleMapPopulationComplete;
+    internal IReadOnlyList<uint>? SingleMapOccupiedUidsForTest {get;set;}
     private static void ValidateSingleMapOptions(BusinessServerOptions options)
     {
         BusinessStore.RequireSafeFreshDirectory(options.SaveDirectory);
@@ -29,11 +31,49 @@ public sealed partial class BusinessServer
         if(!ReferenceEquals(startup,_singleMapStartup)||!ReferenceEquals(_mobileMetricNavigation,startup.Prepared.Navigation))
             throw new InvalidDataException("single_map_host_snapshot_identity");
         _mobileActiveMap=startup.Plan.Definition;
-        _mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation!,NewMobileAdmissionMode.MetricV1,capacity:1,
-            readSaveOwnerFrame:ReadMobileSaveOwnerFrame);
+        _sourceWorldStartup=startup.Population?.Startup;
+        if(_sourceWorldStartup is null)
+            _mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation!,NewMobileAdmissionMode.MetricV1,capacity:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);
+        else
+        {
+            _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(_sourceWorldStartup.Budget());
+            _mobileRegistry=_mobilePortalPlayerPool.CreateRegistry(_mobileMetricNavigation!,rootCapacity:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);
+        }
         InitializeSingleMapTypedRegions(startup);
-        // No retained creature, ordinary spawn, source population, scheduler or game loop.
-        _mobileSampler=new StableCurrentRegionSampler(0,0,0,0,0,Array.Empty<StableSourceSubject>());
+        if(_sourceWorldStartup is not null)
+        {
+            var world=_mobileTypedMembers[startup.Plan.Definition.MobileMapId].World;
+            try
+            {
+                _sourceWorldPopulation=SourceWorldPopulation.Create(_sourceWorldStartup,_time,_mobileRegistry!,world,
+                    _store.State.Characters.Keys.Concat(SingleMapOccupiedUidsForTest??Array.Empty<uint>()),population=>_sourceWorldPopulation=population);
+                SharedProfileFaultForTest?.Invoke("single-map-after-population");
+                int expected=0;
+                for(int i=0;i<_sourceWorldStartup.Plan.Attempts.Count;i++)
+                {
+                    var attempt=_sourceWorldStartup.Plan.Attempts[i];
+                    bool eligible=attempt.Display.Status==SourceNewDisplayAdmissionStatus.WithinNewNavigation&&attempt.Sort.Template.Capabilities.StationaryDisplayPlan;
+                    if(eligible)expected++;
+                    if(_sourceWorldPopulation.Outcomes[i].Allocated!=eligible)
+                        throw new InvalidDataException("single_map_population_incomplete_allocation");
+                }
+                _mobileOrdinaryMaps=new(_sourceWorldPopulation.Entries,sourcePlan:_sourceWorldStartup.Plan,
+                    sourceBinding:_sourceWorldStartup.RuntimeMapBinding,fixedPlan:_sourceWorldStartup.PlanV2!.FixedPart);
+                _sourceWorldPopulation.CommitMembership();
+                if(_sourceWorldPopulation.Receipts.Count!=expected||_sourceWorldPopulation.Outcomes.Count(x=>x.Attached)!=expected||
+                    _sourceWorldPopulation.Entries.Count!=expected||_sourceWorldPopulation.Entries.Any(x=>!x.Creature.Live))
+                    throw new InvalidDataException("single_map_population_incomplete_membership");
+                _singleMapPopulationComplete=true;
+            }
+            catch(Exception error)
+            {
+                if(_mobileOrdinaryMaps is null&&_sourceWorldPopulation is not null)
+                    SourceWorldPopulation.CleanupAfterStartupFailure(_sourceWorldPopulation.Entries,error);
+                throw;
+            }
+        }
+        // Source roots remain unpublished: no retained fixture, scheduler, observer or game loop.
+        _mobileSampler=_mobileOrdinaryMaps?.Find(startup.Plan.Definition.MobileMapId)?.Sampler??new StableCurrentRegionSampler(0,0,0,0,0,Array.Empty<StableSourceSubject>());
     }
     public object InspectSingleMapInitialization()
     {
@@ -43,7 +83,8 @@ public sealed partial class BusinessServer
             return new {stage=SourceSingleMapStartup.HostStage,identity=_singleMapStartup.Plan.Identity,
                 sourceGsMapId=MobileMap.SourceGsMapId,mobileMapId=MobileMap.MobileMapId,worlds=_worlds.Snapshot().Count,
                 typedWorlds=_mobileTypedWorlds?.Count,playerCapacity=1,retainedFixtures=0,hostInitialized=true,
-                listenerOpened=_started,clientActivated=false,gameRun=false,populationVerified=false};
+                listenerOpened=_started,clientActivated=false,gameRun=false,populationVerified=_singleMapPopulationComplete,
+                populationIdentity=_singleMapStartup.Population?.Identity,population=_sourceWorldPopulation?.Diagnostics()};
         }
     }
 }
