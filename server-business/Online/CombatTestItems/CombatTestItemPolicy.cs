@@ -21,7 +21,7 @@ internal sealed class CombatTestItemPolicy
         _ = new ConfiguredConsumableCatalog(sourceRoot); // Verify separate deployment/source identity before any item mutation.
     }
     // The independent catalogs share source item structure, never a persistence hash or grant group.
-    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredCombatTestItemCatalog.Registry.Definitions).Concat(ConfiguredConsumableCatalog.Registry.Definitions);
+    private static IEnumerable<CombatTestItemDefinition> AllDefinitions => CombatTestItemPins.Items.Concat(CombatTestAppearanceWeaponCatalog.Pins).Concat(ConfiguredEquipmentDirectory.Current.Definitions).Concat(ConfiguredConsumableCatalog.Registry.Definitions);
     private sealed record GrantPlan(IReadOnlyList<CombatTestItemDefinition> Definitions,int TargetQuantity,bool OnceOnly,string? Identity);
     private static GrantPlan Plan(string action)
     {
@@ -78,7 +78,8 @@ internal sealed class CombatTestItemPolicy
     internal static CombatTestItemDefinition? Definition(int genre,int detail,int particular) => AllDefinitions.SingleOrDefault(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular);
     private static CombatTestItemDefinition? Definition(StoredAdventureItem item) => Definition(item.Genre,item.Detail,item.Particular);
     internal static CombatTestItemDefinition? Definition(string key) => AllDefinitions.SingleOrDefault(d=>d.Key==key);
-    internal static bool Matches(StoredAdventureItem i,CombatTestItemDefinition d) => i.InstanceId>0&&i.Generation==1&&i.Genre==d.Genre&&i.Detail==d.Detail&&i.Particular==d.Particular&&i.Name==d.Name&&i.Weight==d.Weight&&i.RequiredLevel==d.RequiredLevel&&i.EquipmentSlot==d.EquipmentSlot&&i.SourceCatalogSha256==d.SourceSha256&&i.Quantity>=1&&i.Quantity<=d.MaximumStack;
+    internal static bool DefinitionAdmitted(CombatTestItemDefinition d)=>!ConfiguredEquipmentDirectory.Current.Definitions.Any(x=>x.Key==d.Key)||(ConfiguredEquipmentDirectory.Current.GrantEligible(d.Key)&&ConfiguredEquipmentDirectory.Current.Presentation(d.Key)!="unproven");
+    internal static bool Matches(StoredAdventureItem i,CombatTestItemDefinition d) => DefinitionAdmitted(d)&&i.InstanceId>0&&i.Generation==1&&i.Genre==d.Genre&&i.Detail==d.Detail&&i.Particular==d.Particular&&i.Name==d.Name&&i.Weight==d.Weight&&i.RequiredLevel==d.RequiredLevel&&i.EquipmentSlot==d.EquipmentSlot&&i.SourceCatalogSha256==d.SourceSha256&&i.Quantity>=1&&i.Quantity<=d.MaximumStack;
     private static T Clone<T>(T value) => JsonSerializer.Deserialize<T>(JsonSerializer.SerializeToUtf8Bytes(value,BusinessStore.Json),BusinessStore.Json)!;
     private static bool ValidOperation(string value) => value is {Length:32} && value.All(char.IsAsciiHexDigit);
 
@@ -139,6 +140,7 @@ internal sealed class CombatTestItemPolicy
         if(TryConfiguredConsumable(action,out _)&&ConsumableGrantUnavailable(t,action) is{} consumedGrant)return consumedGrant;
         if(appearance&&t.Grants.Any(g=>g.Action==action))return "combat_test_appearance_weapons_already_owned";
         var definitions=plan.Definitions;
+        if(definitions.Any(d=>!DefinitionAdmitted(d)))return "combat_test_configured_definition_not_grantable";
         Dictionary<string,int> missing=[];
         foreach(var d in definitions)
         {
@@ -184,6 +186,7 @@ internal sealed class CombatTestItemPolicy
         if(hp<=0)return "combat_test_item_actor_dead";
         if(!i.Items.TryGetValue(id,out var item)||item.Generation!=generation||!i.BagSlots.Contains(id))return "combat_test_item_not_in_bag";
         var d=Definition(item);if(d is null||d.IsPotion||d.EquipmentSlot!=slot)return "combat_test_item_equipment_slot";
+        if(!DefinitionAdmitted(d))return "combat_test_configured_definition_not_grantable";
         if(ConfiguredEquipmentBodyPolicy.Unavailable(player,d) is{} denied)return denied;
         if(level<d.RequiredLevel)return "combat_test_item_level_required";
         int cell=i.BagSlots.IndexOf(id);long old=i.Equipment.GetValueOrDefault(slot);

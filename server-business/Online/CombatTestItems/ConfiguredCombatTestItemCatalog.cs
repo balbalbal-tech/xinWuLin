@@ -17,8 +17,8 @@ internal sealed class ConfiguredCombatTestItemCatalog
     internal const string Profile="static-base-weapon-v1";
     internal const string UnmappedProfile="static-base-weapon-unmapped-v1";
     internal const string CanonicalSourceManifestSha256="4855bfbe3ae89b609e94af84218813edd78ca7a84174dc1e56bf32b26b48d4c6";
-    private static readonly Lazy<ConfiguredItemRegistry> snapshot=new(()=>ParseSelection(Embedded("ConfiguredEquipment.Selection")));
-    internal static ConfiguredItemRegistry Registry=>snapshot.Value;
+    // The immutable bounded grant plan is distinct from the complete definition directory.
+    internal static ConfiguredItemRegistry Registry=>ConfiguredEquipmentDirectory.Current.DefaultPlan;
     internal IReadOnlyList<CombatTestItemDefinition> Items {get;}
     internal ConfiguredCombatTestItemCatalog(string root)
     {
@@ -35,7 +35,8 @@ internal sealed class ConfiguredCombatTestItemCatalog
             if(stream.Length is <1 or >4194304)throw new InvalidDataException("configured_equipment_source_budget");
             var bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw new InvalidDataException("configured_equipment_source_changed");sources.Add(path,bytes);
         }
-        Items=VerifySources(Registry,sourceManifest,sources);
+        ConfiguredEquipmentDirectory.Current.Verify(sourceManifest,sources);
+        Items=Registry.Definitions;
     }
     internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(ConfiguredItemRegistry registry,byte[] manifest,IReadOnlyDictionary<string,byte[]> sources)
     {
