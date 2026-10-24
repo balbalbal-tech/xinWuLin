@@ -1,0 +1,70 @@
+using System.Security.Cryptography;
+using System.Text;
+using Jianxia2.BusinessScripts;
+using Jianxia2.GS;
+using Jianxia2.MobileMetric;
+using Jianxia2.Shared.SourceWorld;
+using Jianxia2.SourceMapDefinitions;
+
+namespace Jianxia2.BusinessHost;
+
+// Preparation is immutable input validation, not Host initialization or client admission.
+public sealed class SourceSingleMapPreparation
+{
+    public SourceSingleMapDisplayPlan Plan { get; }
+    internal readonly byte[] Package, MapList, Worldset, Wor, Stem;
+    internal readonly MetricNavigation Navigation;
+    internal readonly string WorSha256, SourceStem;
+    internal SourceSingleMapPreparation(SourceSingleMapDisplayPlan plan, byte[] package, byte[] mapList,
+        byte[] worldset, byte[] wor, byte[] stem, string worSha, string sourceStem, MetricNavigation navigation)
+    { Plan=plan; Package=package; MapList=mapList; Worldset=worldset; Wor=wor; Stem=stem;
+      WorSha256=worSha; SourceStem=sourceStem; Navigation=navigation; }
+}
+
+/// <summary>Inputs for the actual BusinessServer deferred startup. No Start, listener, save or roots here.</summary>
+public sealed class SourceSingleMapStartup
+{
+    public const string HostStage="NEW-single-map-host-initialize-only-v1";
+    public SourceSingleMapDisplayPlan Plan => Prepared.Plan;
+    internal SourceSingleMapPreparation Prepared { get; }
+    private SourceSingleMapStartup(SourceSingleMapPreparation prepared) { Prepared=prepared; }
+    public static SourceSingleMapPreparation Prepare(ReadOnlyMemory<byte> configuration, string configurationSha256,
+        SourceMapDefinitionPlan definitions, ReadOnlyMemory<byte> navigation, ReadOnlyMemory<byte> mapsPackage)
+    {
+        if(mapsPackage.Length!=27_162_910)throw new InvalidDataException("single_map_package_budget");
+        if(navigation.Length is <1 or >SourceSingleMapDisplayProfile.MaximumNavigationBytes)throw new InvalidDataException("single_map_navigation_budget");
+        byte[] navigationSnapshot=navigation.ToArray();
+        var plan=SourceRuntimeMapBindingCompiler.CompileSingleMapPlan(configuration,configurationSha256,definitions,navigationSnapshot);
+        // The same pinned navigation snapshot is decoded once for the Host, never reopened from a path.
+        var nav=MetricNavigation.LoadSnapshot(navigationSnapshot,true,plan.Definition);
+        byte[] package=mapsPackage.ToArray();
+        if(Sha(package)!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("single_map_package_identity");
+        var definition=definitions.Find(plan.Definition.SourceGsMapId)!;
+        string worSha=definition.Wor.ObservedSha256??throw new InvalidDataException("single_map_wor_witness_missing");
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        byte[] stem=gbk.GetBytes(definition.SourceStem);
+        var archive=new Recovered_KapkArchive(package);
+        byte[] Read(byte[] path)
+        {
+            if(!archive.TryFind(path,out var entry)||entry.DecodedSize is <1 or >65536)throw new InvalidDataException("single_map_metadata_budget");
+            return archive.Extract(entry);
+        }
+        byte[] mapList=Read("\\maps\\map_list.ini"u8.ToArray());
+        byte[] wor=Read(gbk.GetBytes("\\maps\\"+definition.SourceStem+".wor"));
+        if(Sha(wor)!=worSha)throw new InvalidDataException("single_map_wor_identity");
+        // Explicit NEW one-world deployment, not original server-selection recovery.
+        byte[] worldset=Encoding.ASCII.GetBytes($"[WorldList]\nWorld_{plan.Definition.SourceGsMapId}=1\n");
+        using var catalog=TransferWorldCatalog.LoadSingleMapSnapshot(package,plan.Definition.SourceGsMapId,definition.SourceStem,worSha);
+        return new(plan,package,mapList,worldset,wor,stem,worSha,definition.SourceStem,nav);
+    }
+    public static SourceSingleMapStartup Load(SourceSingleMapPreparation preparation, SourceSingleMapPlanIdentity expectedIdentity)
+    {
+        ArgumentNullException.ThrowIfNull(preparation); ArgumentNullException.ThrowIfNull(expectedIdentity);
+        if(preparation.Plan.Identity!=expectedIdentity)throw new InvalidDataException("single_map_load_identity");
+        return new(preparation);
+    }
+    internal TransferWorldCatalog LoadWorlds()=>TransferWorldCatalog.LoadSingleMapSnapshot(Prepared.Package,
+        Plan.Definition.SourceGsMapId,Prepared.SourceStem,Prepared.WorSha256);
+    private static string Sha(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+}

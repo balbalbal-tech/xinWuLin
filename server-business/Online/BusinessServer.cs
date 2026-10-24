@@ -67,6 +67,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
         :this(options,time,taskFlowFixture,false) {}
     private BusinessServer(BusinessServerOptions options,TimeProvider? time,StarterStory.StarterStoryMobileV2Catalog? taskFlowFixture,bool deferred)
     {
+        if(!deferred&&options.MobileBootstrap?.SingleMap is not null)
+            throw new InvalidOperationException("single_map_startup_scope_required");
+        _singleMapStartup=options.MobileBootstrap?.SingleMap;
+        if(_singleMapStartup is not null)ValidateSingleMapOptions(options);
         if(!deferred&&options.MobileBootstrap?.SourceWorld?.FixedPopulation?.MembershipProfile is not null)
             throw new InvalidOperationException("fixed_shared_startup_scope_required");
         _sourceSkills = global::Jianxia2.BusinessHost.ActiveSkills.SourceSkillConfiguration.Current;
@@ -105,6 +109,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _adventureMaps=new(_adventureNavigation,options.ShaolinNavigationPath is null?null:FactionTravel.ShaolinTravelProfile.Load(options.ShaolinNavigationPath),_combatTestMap?.Navigation);
         }
         if(options.MobileBootstrap is { } skillOptions&&(skillOptions.EnableBladeRootCombat||skillOptions.EnableBladeRootField||skillOptions.EnableBladeRootEndurance))RuntimeSkillCostSource.ValidateStartup();
+        if(_singleMapStartup is not null){_mobileActiveMap=_singleMapStartup.Plan.Definition;_mobileMetricNavigation=_singleMapStartup.Prepared.Navigation;}
         IReadOnlyCollection<int> requestedWorlds=options.WantedLifecycleRoot is null?WantedLifecycleWorlds.Default:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot);
         if(options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)
         {
@@ -116,10 +121,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _mobileMetricNavigation=_mobilePortalNavigations[options.MobileBootstrap.MobileMapId];
         }
         else if(options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission)_mobileMetricNavigation=Jianxia2.MobileMetric.MetricNavigation.Load(options.AdventureNavigationPath!,Jianxia2.Shared.MobileMapDefinition.Default);
-        else if(options.MobileBootstrap?.MobileMapId==8)_mobileMetricNavigation=Jianxia2.MobileMetric.MetricNavigation.Load(options.MobileBootstrap.MobileNavigationPath!,Jianxia2.Shared.MobileMapDefinition.Resolve(8));
+        else if(_singleMapStartup is null&&options.MobileBootstrap?.MobileMapId==8)_mobileMetricNavigation=Jianxia2.MobileMetric.MetricNavigation.Load(options.MobileBootstrap.MobileNavigationPath!,Jianxia2.Shared.MobileMapDefinition.Resolve(8));
         if(options.CombatTestEnabled||options.MobileBootstrap?.MobileMapId==8||_mobilePortalNavigations is not null)requestedWorlds=requestedWorlds.Append(105).Distinct().ToHashSet();
-        _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.ShaolinNavigationPath is null?requestedWorlds:requestedWorlds.Append(204).Distinct().ToHashSet());
-        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled,_mobileMetricNavigation,_mobilePortalNavigations,weaponSupplyEnabled:options.MobileBootstrap?.EnableWeaponSupply==true,weaponInstanceEnabled:options.MobileBootstrap?.EnableWeaponInstance==true,equipmentCombatEnabled:options.MobileBootstrap?.EnableEquipmentCombat==true,femaleProfileEnabled:options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,femaleEquipmentEnabled:options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,femaleTwoPlayersEnabled:options.MobileBootstrap?.Audience==MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,tumoDemoEnabled:options.MobileBootstrap?.EnableBladeActionDemo==true||options.MobileBootstrap?.EnableBladeRootCombat==true,bladeRootCombatEnabled:options.MobileBootstrap?.EnableBladeRootCombat==true,bladeRootFieldEnabled:options.MobileBootstrap?.EnableBladeRootField==true,bladeRootEnduranceEnabled:options.MobileBootstrap?.EnableBladeRootEndurance==true,mobileTaskFlowCatalog:_mobileTaskFlowV2Catalog,npcLifecycleDomain:options.MobileBootstrap is{EnableGsNpcHealthV2:true} or{EnableRegisteredSkillTargets:true}?OrdinaryGsLifecycleDomains.Current.For(OrdinaryGsHealthDomains.Current.Active):null,registeredSkillTargets:options.MobileBootstrap?.EnableRegisteredSkillTargets==true);}catch{_worlds.Dispose();throw;}
+        _worlds=_singleMapStartup?.LoadWorlds()??TransferWorldCatalog.Load(options.MapsPackage,options.ShaolinNavigationPath is null?requestedWorlds:requestedWorlds.Append(204).Distinct().ToHashSet());
+        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled,_mobileMetricNavigation,_mobilePortalNavigations,weaponSupplyEnabled:options.MobileBootstrap?.EnableWeaponSupply==true,weaponInstanceEnabled:options.MobileBootstrap?.EnableWeaponInstance==true,equipmentCombatEnabled:options.MobileBootstrap?.EnableEquipmentCombat==true,femaleProfileEnabled:options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotFemaleMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,femaleEquipmentEnabled:options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotFemaleEquipmentMap25Admission or MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,femaleTwoPlayersEnabled:options.MobileBootstrap?.Audience==MobileBootstrapAudience.GodotFemaleEquipmentTwoPlayerMap25Admission,tumoDemoEnabled:options.MobileBootstrap?.EnableBladeActionDemo==true||options.MobileBootstrap?.EnableBladeRootCombat==true,bladeRootCombatEnabled:options.MobileBootstrap?.EnableBladeRootCombat==true,bladeRootFieldEnabled:options.MobileBootstrap?.EnableBladeRootField==true,bladeRootEnduranceEnabled:options.MobileBootstrap?.EnableBladeRootEndurance==true,mobileTaskFlowCatalog:_mobileTaskFlowV2Catalog,npcLifecycleDomain:options.MobileBootstrap is{EnableGsNpcHealthV2:true} or{EnableRegisteredSkillTargets:true}?OrdinaryGsLifecycleDomains.Current.For(OrdinaryGsHealthDomains.Current.Active):null,registeredSkillTargets:options.MobileBootstrap?.EnableRegisteredSkillTargets==true,singleMap:_singleMapStartup);}catch{_worlds.Dispose();throw;}
         try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time,
             entry=>OnlineSnapshotCapacity.NpcAdmission(_store.State,entry));}catch{_store.Dispose();_worlds.Dispose();throw;}
         _training=new(_store,_npc);
@@ -267,7 +272,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void InitializeDeferredMobile(BusinessServerOptions options)
     {
         InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath,options.MapsPackage);
-        if(UsesSharedFixedProfile)SharedProfileFaultForTest?.Invoke("after-bootstrap");
+        if(UsesSharedFixedProfile||_singleMapStartup is not null)SharedProfileFaultForTest?.Invoke("after-bootstrap");
         _store.ConfigureMobileGrowth(options.MobileBootstrap?.EnableManualLevelUp==true);
         _store.ConfigureMobilePractice(options.MobileBootstrap?.EnableCombatPractice==true);
         _store.ConfigureMobileBasicAttack(options.MobileBootstrap?.EnableCombatBasicAttack==true,options.MobileBootstrap?.EnableGsNpcHealthV2==true?OrdinaryGsHealthDomains.Current.Active:null);
@@ -280,7 +285,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         InitializeOriginalNpcDialogueStartup(options);
         _initializationComplete=true;
     }
-    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(!_initializationComplete)throw new InvalidOperationException("business_initialization_incomplete");if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_singleMapStartup is not null)throw new InvalidOperationException("single_map_start_forbidden");if(!_initializationComplete)throw new InvalidOperationException("business_initialization_incomplete");if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
     public sealed class StartupCleanupFailure : AggregateException
     {
         public StartupScope Scope {get;}
@@ -296,7 +301,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         private StartupScope(BusinessServer server,BusinessServerOptions options){this.server=server;this.options=options;}
         internal static StartupScope Create(BusinessServerOptions options,TimeProvider? time)
         {
-            if(options.MobileBootstrap?.SourceWorld?.FixedPopulation?.MembershipProfile!=SourceFixedPopulationPlan.SharedStationaryMembershipProfile)
+            if(options.MobileBootstrap?.SingleMap is null && options.MobileBootstrap?.SourceWorld?.FixedPopulation?.MembershipProfile!=SourceFixedPopulationPlan.SharedStationaryMembershipProfile)
                 throw new InvalidOperationException("shared_profile_scope_required");
             return new(new BusinessServer(options,time,null,true),options);
         }
@@ -306,6 +311,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             {
                 if(attempted||closed||transferred)throw new InvalidOperationException("business_startup_scope_state");
                 attempted=true;server!.InitializeDeferredMobile(options);
+                server._store.CommitSingleMapInitialization();
                 var result=server;transferred=true;server=null;return result;
             }
         }
@@ -1251,7 +1257,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     try{if(!RetryHostWholeProposals())errors.Add(ExceptionDispatchInfo.Capture(new IOException("active_shutdown_proposal_pending")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                     if(!ObserveUnpublishedRecovery())try{if(_activeSkills is not null&&!_activeSkills.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("active_shutdown_checkpoint_pending")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                     if(!ObserveUnpublishedRecovery())try{if(_combatSkills is not null&&!_combatSkills.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("combat_shutdown_checkpoint_pending")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
-                    if(!ObserveUnpublishedRecovery())try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                    if(_singleMapStartup is null&&!ObserveUnpublishedRecovery())try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 }
                 if(_unpublishedRecoveryRequired&&!errors.Any(e=>e.SourceException.Message=="ordinary_unpublished_snapshot_shutdown"))
                     errors.Add(ExceptionDispatchInfo.Capture(new InvalidOperationException("ordinary_unpublished_snapshot_shutdown")));
@@ -1287,3 +1293,4 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(errors.Count>1)throw new AggregateException("business_shutdown_failures",errors.Select(e=>e.SourceException));
     }
 }
+

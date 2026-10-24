@@ -20,6 +20,10 @@ public sealed class New_MobileWorldRegionSet : IDisposable
         ArgumentNullException.ThrowIfNull(actualMapList); ArgumentNullException.ThrowIfNull(deploymentWorldset);
         ArgumentNullException.ThrowIfNull(localServerIndices); ArgumentNullException.ThrowIfNull(sources);
         if (sources.Count is < 1 or > 2) throw new ArgumentException("supported_world_source_count");
+        if (actualMapList.Length is <1 or >65536 || deploymentWorldset.Length is <1 or >65536 ||
+            localServerIndices.Count is <1 or >64 || sources.Any(x => x is null || x.OriginalWorBytes is null || x.OriginalWorBytes.Length is <1 or >65536))
+            throw new ArgumentException("world_source_input_budget");
+        if (sources.Count is < 1 or > 2) throw new ArgumentException("supported_world_source_count");
         byte[] mapList = (byte[])actualMapList.Clone(), worldset = (byte[])deploymentWorldset.Clone();
         int[] local = localServerIndices.ToArray();
         var inputs = new Dictionary<int,(MetricNavigation Navigation,byte[] Wor)>();
@@ -57,6 +61,36 @@ public sealed class New_MobileWorldRegionSet : IDisposable
         catch { result.Dispose(); throw; }
     }
 
+    public static New_MobileWorldRegionSet LoadSingleMap(byte[] actualMapList, byte[] deploymentWorldset,
+        MetricNavigation navigation, byte[] originalWor, string expectedWorSha256, byte[] expectedStem)
+    {
+        ArgumentNullException.ThrowIfNull(actualMapList); ArgumentNullException.ThrowIfNull(deploymentWorldset);
+        ArgumentNullException.ThrowIfNull(navigation); ArgumentNullException.ThrowIfNull(originalWor);
+        ArgumentNullException.ThrowIfNull(expectedStem);
+        if(actualMapList.Length is <1 or >65536 || deploymentWorldset.Length is <1 or >65536 ||
+            originalWor.Length is <1 or >65536 || expectedStem.Length is <1 or >1024)
+            throw new ArgumentException("single_map_region_input_budget");
+        byte[] mapList=(byte[])actualMapList.Clone(), worldset=(byte[])deploymentWorldset.Clone();
+        byte[] wor=(byte[])originalWor.Clone(), stem=(byte[])expectedStem.Clone();
+        if(navigation.Map.AllowsPortalTravel || navigation.Map.AllowsOrdinaryCreature ||
+            Convert.ToHexString(SHA256.HashData(wor)).ToLowerInvariant()!=expectedWorSha256)
+            throw new InvalidDataException("single_map_region_identity");
+        var result=new New_MobileWorldRegionSet(1);
+        try
+        {
+            result._allocation.Load(worldset,1,[1],request =>
+            {
+                if(request.MapId!=navigation.Map.SourceGsMapId)throw new InvalidDataException("single_map_region_scope");
+                var descriptor=Recovered_MapInputs.DescribeMap(request.MapId,mapList,worldset,wor,1,[1]);
+                if(!descriptor.CopyMapStemBytes().AsSpan().SequenceEqual(stem))throw new InvalidDataException("single_map_region_stem");
+                return new(descriptor,new New_MobileWorldRegionOwner(request.Slot,navigation,descriptor));
+            });
+            if(result.Count!=1)throw new InvalidDataException("single_map_region_count");
+            return result;
+        }
+        catch { result.Dispose(); throw; }
+    }
+
     public New_MobileWorldRegionOwner? FindBySourceMapId(int sourceMapId)
     {
         RequireLive();
@@ -78,3 +112,4 @@ public sealed class New_MobileWorldRegionSet : IDisposable
         foreach (var slot in _allocation.Slots) slot.Owner.Retire();
     }
 }
+

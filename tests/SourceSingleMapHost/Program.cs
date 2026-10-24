@@ -1,0 +1,94 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.BusinessHost;
+using Jianxia2.Shared;
+using Jianxia2.SourceMapDefinitions;
+
+if(args.Length!=8)throw new ArgumentException("definitions config navigation maps script-data projection scratch result");
+string Sha(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+byte[] Read(string p,int max){using var f=File.OpenRead(p);if(f.Length is <1||f.Length>max)throw new InvalidDataException("test_input_budget");byte[] b=new byte[(int)f.Length];f.ReadExactly(b);if(f.ReadByte()!=-1)throw new InvalidDataException("test_input_changed");return b;}
+int checks=0;var refusals=new List<string>();
+void Check(bool v,string label){checks++;if(!v)throw new InvalidDataException("failed:"+label);}
+void Reject(Action action,string label){try{action();}catch(Exception e)when(e is InvalidDataException or ArgumentException or InvalidOperationException or IOException){refusals.Add(label);return;}throw new InvalidDataException("accepted:"+label);}
+var defs=SourceMapDefinitionCompiler.Compile(new(Read(Path.Combine(args[0],"raw/maps__map_list.ini"),16000000),Read(Path.Combine(args[0],"raw/servercfg.ini"),16000000),Read(Path.Combine(args[0],"raw/maps__worldset_1.ini"),16000000),Read(Path.Combine(args[0],"effective-map-catalog.json"),16000000)));
+byte[] config=Read(args[1],32768),nav=Read(args[2],64*1024*1024),maps=Read(args[3],27162910);
+var prepared=SourceSingleMapStartup.Prepare(config,Sha(config),defs,nav,maps);
+var identity=prepared.Plan.Identity;
+Reject(()=>SourceSingleMapStartup.Load(prepared,identity with{PlanSha256=new string('0',64)}),"load_identity_drift");
+Array.Fill(nav,(byte)0);Array.Fill(maps,(byte)0);Array.Fill(config,(byte)0);
+var startup=SourceSingleMapStartup.Load(prepared,identity);
+Check(startup.Plan.Identity==identity,"retained_input_snapshot");
+using var projectionDoc=JsonDocument.Parse(Read(args[5],32768));
+var projection=projectionDoc.RootElement.GetProperty("projection").Deserialize<MobileBootstrapProjection>(new JsonSerializerOptions(JsonSerializerDefaults.Web))??throw new InvalidDataException("projection");
+string scratch=Path.GetFullPath(args[6]);Directory.CreateDirectory(scratch);
+string NewPath(string name)=>Path.Combine(scratch,name+"-"+Guid.NewGuid().ToString("N"));
+BusinessServerOptions Options(string save)=>new(args[4],save,args[3],Port:0,MobileBootstrap:new(projection,MobileMapId:startup.Plan.Definition.MobileMapId,SingleMap:startup));
+var options=Options(NewPath("valid"));
+Reject(()=>new BusinessServer(options),"constructor_cannot_skip_scope");
+foreach(var bad in new[]{options with {Port=9001},options with{AdventurePathEnabled=true},options with{MobileBootstrap=options.MobileBootstrap! with{EnableBoundedPortalLifetimeTransfer=true}},options with{MobileBootstrap=options.MobileBootstrap! with{MobileMapId=25}},options with{MobileBootstrap=options.MobileBootstrap! with{EnableCombatPractice=true}},options with{MobileBootstrap=options.MobileBootstrap! with{EnableSourceLoop=true}}})
+    Reject(()=>BusinessServer.CreateUninitialized(bad),"scope_or_capability_denied");
+Check(!Directory.Exists(options.SaveDirectory),"invalid_options_no_save_side_effect");
+string occupied=NewPath("occupied");Directory.CreateDirectory(occupied);File.WriteAllText(Path.Combine(occupied,"business-world.json"),"DO NOT READ OR MODIFY");
+Reject(()=>BusinessServer.CreateUninitialized(Options(occupied)),"existing_world_denied");
+Check(File.ReadAllText(Path.Combine(occupied,"business-world.json"))=="DO NOT READ OR MODIFY","old_world_unchanged");
+using(var scope=BusinessServer.CreateUninitialized(options))
+{
+    await using var host=scope.Initialize();
+    Reject(()=>scope.Initialize(),"double_initialize_denied");
+    Reject(()=>host.StartAsync().GetAwaiter().GetResult(),"start_forbidden");
+    var inspection=JsonSerializer.SerializeToElement(host.InspectSingleMapInitialization());
+    Check(inspection.GetProperty("worlds").GetInt32()==1&&inspection.GetProperty("typedWorlds").GetInt32()==1,"one_real_catalog_and_typed_world");
+    Check(!inspection.GetProperty("listenerOpened").GetBoolean()&&inspection.GetProperty("retainedFixtures").GetInt32()==0,"zero_listener_and_fixture");
+    Check(File.Exists(Path.Combine(options.SaveDirectory,"business-world.json")),"real_fresh_business_store_created");
+}
+Reject(()=>BusinessServer.CreateUninitialized(options),"fresh_session_reopen_denied");
+string abandoned=NewPath("abandoned");
+using(var scope=BusinessServer.CreateUninitialized(Options(abandoned))){}
+Check(!File.Exists(Path.Combine(abandoned,"business-world.json"))&&!File.Exists(Path.Combine(abandoned,"business-world.lock")),"uninitialized_scope_owned_files_cleanup");
+string failed=NewPath("initialize-failure");
+var failedScope=BusinessServer.CreateUninitialized(Options(failed));
+var failedHost=(BusinessServer)typeof(BusinessServer.StartupScope).GetField("server",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(failedScope)!;
+Jianxia2.MobileWorldRegions.New_MobileWorldRegionSet? failedWorlds=null;
+failedHost.SharedProfileFaultForTest=stage=>
+{
+    if(stage!="after-bootstrap")return;
+    failedWorlds=(Jianxia2.MobileWorldRegions.New_MobileWorldRegionSet)typeof(BusinessServer).GetField("_mobileTypedWorlds",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(failedHost)!;
+    throw new InvalidOperationException("test_injected_single_map_initialization_failure");
+};
+Reject(()=>failedScope.Initialize(),"mid_initialize_failure");failedHost.SharedProfileFaultForTest=null;
+failedScope.Dispose();failedScope.Dispose();
+Check(!File.Exists(Path.Combine(failed,"business-world.json"))&&!File.Exists(Path.Combine(failed,"business-world.lock")),"failed_initialize_owned_files_removed");
+Check(failedWorlds is not null,"failed_initialize_had_real_typed_world");
+Reject(()=>{_=failedWorlds!.Count;},"failed_initialize_typed_world_retired");
+// Same-byte replacement is a different file and must survive scope cleanup.
+string replaced=NewPath("replaced");
+using(var scope=BusinessServer.CreateUninitialized(Options(replaced)))
+{
+    string world=Path.Combine(replaced,"business-world.json"),other=Path.Combine(replaced,"replacement.tmp");
+    File.Copy(world,other);File.Move(other,world,true);
+}
+Check(File.Exists(Path.Combine(replaced,"business-world.json")),"same_bytes_replacement_preserved");
+// Simulate an in-place modification through the retained handle: identity alone must not authorize deletion.
+string modified=NewPath("modified-in-place");
+using(var scope=BusinessServer.CreateUninitialized(Options(modified)))
+{
+    var host=(BusinessServer)typeof(BusinessServer.StartupScope).GetField("server",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(scope)!;
+    var store=typeof(BusinessServer).GetField("_store",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(host)!;
+    var handle=(FileStream)store.GetType().GetField("_singleMapOwnedWorldHandle",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(store)!;
+    handle.Position=0;handle.WriteByte((byte)'!');handle.Flush(true);
+}
+Check(File.Exists(Path.Combine(modified,"business-world.json"))&&File.ReadAllBytes(Path.Combine(modified,"business-world.json"))[0]==(byte)'!',"same_inode_modified_contents_preserved");
+if(OperatingSystem.IsLinux())
+{
+    string linked=NewPath("linked"),target=NewPath("external.json");
+    using(var scope=BusinessServer.CreateUninitialized(Options(linked)))
+    {
+        string world=Path.Combine(linked,"business-world.json");File.Copy(world,target);File.Delete(world);File.CreateSymbolicLink(world,target);
+    }
+    Check(File.Exists(target)&&(File.GetAttributes(Path.Combine(linked,"business-world.json"))&FileAttributes.ReparsePoint)!=0,"external_target_and_link_preserved");
+    string real=NewPath("real");Directory.CreateDirectory(real);string alias=NewPath("alias");Directory.CreateSymbolicLink(alias,real);
+    Reject(()=>BusinessServer.CreateUninitialized(Options(Path.Combine(alias,"child"))),"parent_directory_link_rejected");
+    Check(!Directory.Exists(Path.Combine(real,"child")),"link_rejection_before_write");
+}
+var output=new{status="passed",checks,rejections=refusals.Count,refusals,identity,hostInitialized=true,listenerOpened=false,clientActivated=false,gameRun=false,sourcePopulationVerified=false,kind0PopulationAdmitted=false};
+File.WriteAllText(args[7],JsonSerializer.Serialize(output,new JsonSerializerOptions{WriteIndented=true})+"\n");Console.WriteLine(JsonSerializer.Serialize(output));

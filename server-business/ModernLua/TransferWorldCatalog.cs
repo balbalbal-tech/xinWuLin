@@ -39,8 +39,21 @@ public sealed class TransferWorldCatalog : IDisposable
     /// Missing/disabled/conflicting optional assignments appear in SnapshotAvailability and
     /// never become active. Missing individual region members are counted, never synthesized.</summary>
     public static TransferWorldCatalog Load(string packagePath,IReadOnlyCollection<int>? additionalWorlds=null)
+        => LoadCore(ReadPackage(packagePath), additionalWorlds, null);
+
+    // Same pinned original package; a single-map Host must not silently retain the four legacy worlds.
+    public static TransferWorldCatalog LoadSingleMapSnapshot(ReadOnlyMemory<byte> package, int sourceMapId,
+        string sourceStem, string expectedWorSha256)
     {
-        int[] requested=NormalizeAdditionalWorlds(additionalWorlds);
+        if (sourceMapId <= 0 || string.IsNullOrWhiteSpace(sourceStem) || expectedWorSha256.Length != 64)
+            throw new ArgumentException("single_map_catalog_identity");
+        var result = LoadCore(package, [sourceMapId], (sourceMapId, sourceStem));
+        if (result.Snapshot() is not { Count: 1 } worlds || worlds[0].Map != sourceMapId || worlds[0].WorSha256 != expectedWorSha256)
+        { result.Dispose(); throw new InvalidDataException("single_map_catalog_world_identity"); }
+        return result;
+    }
+    private static byte[] ReadPackage(string packagePath)
+    {
         byte[] bytes=new byte[PackageBytes];
         // One handle supplies the length-checked and hashed bytes subsequently parsed.
         using(var stream=new FileStream(packagePath,FileMode.Open,FileAccess.Read,FileShare.Read))
@@ -49,6 +62,14 @@ public sealed class TransferWorldCatalog : IDisposable
             stream.ReadExactly(bytes);
             if(stream.ReadByte()!=-1)throw new InvalidDataException("map_package_size_mismatch");
         }
+        return bytes;
+    }
+    private static TransferWorldCatalog LoadCore(ReadOnlyMemory<byte> package, IReadOnlyCollection<int>? additionalWorlds,
+        (int Map, string Stem)? singleWorld)
+    {
+        int[] requested=NormalizeAdditionalWorlds(additionalWorlds);
+        if(package.Length!=PackageBytes)throw new InvalidDataException("map_package_size_mismatch");
+        byte[] bytes=package.ToArray();
         if(Hash(bytes)!=PackageSha256)throw new InvalidDataException("map_package_hash_mismatch");
         var archive=new Recovered_KapkArchive(bytes);
         var catalog=new TransferWorldCatalog();
@@ -60,8 +81,8 @@ public sealed class TransferWorldCatalog : IDisposable
         byte[] worldset=ReadMetadata(archive,"\\maps\\worldset_1.ini"u8,ref resourceBytes);
         try
         {
-            foreach(var world in DefaultWorlds)
-                LoadWorld(world.Map,world.Stem);
+            if(singleWorld is {} single) LoadWorld(single.Map, single.Stem);
+            else foreach(var world in DefaultWorlds) LoadWorld(world.Map,world.Stem);
             foreach(int map in requested)
                 if(!catalog._worlds.ContainsKey(map))LoadWorld(map,null);
             return catalog;
@@ -193,3 +214,4 @@ public sealed class TransferWorldCatalog : IDisposable
         return matches.ToArray();
     }
 }
+

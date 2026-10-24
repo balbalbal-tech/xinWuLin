@@ -64,6 +64,20 @@ public sealed partial class BusinessServer
         }
         catch{DisposeMobileTypedRegions();throw;}
     }
+    private void InitializeSingleMapTypedRegions(SourceSingleMapStartup startup)
+    {
+        var input=startup.Prepared;
+        try
+        {
+            _mobileTypedWorlds=New_MobileWorldRegionSet.LoadSingleMap(input.MapList,input.Worldset,input.Navigation,
+                input.Wor,input.WorSha256,input.Stem);
+            var world=_mobileTypedWorlds.FindBySourceMapId(startup.Plan.Definition.SourceGsMapId)
+                ??throw new InvalidDataException("single_map_typed_world_missing");
+            _mobileTypedMembers.Add(startup.Plan.Definition.MobileMapId,_mobileRegistry!.CreateTypedRegionMembership(world,
+                NewRegionObserverDomain.DisabledForFiniteAvatarDeployment));
+        }
+        catch { DisposeMobileTypedRegions(); throw; }
+    }
     private void AttachMobileTypedRegion(MobileSelection scope)
     {
         if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled)return;
@@ -142,3 +156,4 @@ public sealed partial class BusinessServer
     {get{lock(_gate)return(_mobileTypedWorlds?.Count??0,_mobileTypedStates.Values.Count(x=>x.Lease is not null),
         _mobileTypedStates.Values.Count(x=>x.Ticket is not null),_mobileTypedStates.Values.Count(x=>x.Unsupported is not null));}}
 }
+
