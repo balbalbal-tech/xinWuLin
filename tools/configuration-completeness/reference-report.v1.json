@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "configuration-integrity-complete-not-runtime-acceptance",
+  "status": "historical-configuration-integrity-report-before-recovered-item-repack",
   "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
   "catalogs": {
     "maps": {
@@ -83,5 +83,36 @@
     "runtimeAdmissionGranted": false,
     "issuancePlanChanged": false
   },
-  "functionalTestsRun": false
+  "functionalTestsRun": false,
+  "receiptScope": "Retained original full cross-catalog execution result. optionalItems remains historical and has not been relabeled as a current full-catalog run.",
+  "currentItemReaderValidation": {
+    "status": "ACTUAL_EMBEDDED_READER_SCHEMA_PASS",
+    "coverage": {
+      "inventoriedFiles": 195,
+      "exactByteFiles": 195,
+      "decodedFiles": 180,
+      "opaqueByteFiles": 15,
+      "unavailableFiles": 0,
+      "physicalRowsIncludingHeaders": 94425,
+      "numericDescriptorRows": 38339,
+      "missingSources": []
+    },
+    "numericRows": 38339,
+    "compileWarnings": 0,
+    "compileErrors": 0,
+    "validationProvenance": "Fresh cloud verification on 2026-10-24T20:30:23Z using .NET SDK 8.0.415.",
+    "scope": "Actual production item reader and new embedded manifest/32 chunks only; full cross-catalog command and cumulative Shared/Host build not rerun.",
+    "functionalRegressionExecuted": false,
+    "cliCompile": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "executed": false
+    }
+  },
+  "expectedCurrentDescriptorKeys": {
+    "uniqueDescriptorKeys": 30247,
+    "ambiguousDescriptorKeys": 7646,
+    "basis": "All 193 other tables preserved; recovered tables introduce zero numeric descriptors. Not a fresh full cross-catalog run."
+  }
 }

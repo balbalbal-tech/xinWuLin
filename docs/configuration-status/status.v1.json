@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_GAPS_AND_CUMULATIVE_COMPILE_PASS",
-  "asOfUtc": "2026-10-24T07:36:00Z",
+  "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_SEMANTIC_GAPS_ITEM_READER_SCHEMA_PASS",
+  "asOfUtc": "2026-10-24T20:30:23Z",
   "meaning": {
     "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
     "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
-    "functionalTested": "Functional regression and GUI/gameplay acceptance are deferred under the requested configuration-first sequence. Compile and bounded resource/schema integrity are completed."
+    "functionalTested": "Functional regression and GUI/gameplay acceptance remain deferred. Fresh narrow production-reader and CLI compilations passed; the actual embedded item reader passed strict resource/schema validation. Full Shared/Host and full cross-catalog checks were not rerun."
   },
   "source": {
     "repository": "balbalbal-tech/gs",
@@ -40,26 +40,23 @@
     },
     "items": {
       "inventoriedFiles": 195,
-      "exactByteFiles": 193,
-      "decodedFiles": 179,
-      "opaqueByteFiles": 14,
-      "unavailableFiles": 2,
-      "physicalRowsIncludingHeaders": 94395,
+      "exactByteFiles": 195,
+      "decodedFiles": 180,
+      "opaqueByteFiles": 15,
+      "unavailableFiles": 0,
+      "physicalRowsIncludingHeaders": 94425,
       "numericDescriptorRows": 38339,
-      "missingSources": [
-        "settings/item/item_use_add.ini",
-        "settings/item/pet_summon.txt"
-      ],
+      "missingSources": [],
       "resourceParts": 32,
       "maximumPartBytes": 204800,
-      "compressedBytes": 6493197,
-      "expandedBytes": 50460324,
+      "compressedBytes": 6496233,
+      "expandedBytes": 50469371,
       "runtimeAdmissionChanged": false,
       "existingEquipmentDefinitions": 87,
       "existingGrantPlanEntries": 28,
       "gaps": [
-        "Fourteen exact-byte files remain opaque because text decoding is unsupported.",
-        "Two source files are unavailable to this snapshot; this does not establish repository absence.",
+        "Fifteen exact-byte files remain opaque because strict text decoding is unsupported.",
+        "No item source bytes remain unavailable; byte recovery is not semantic execution support.",
         "Imported item descriptors do not become grants, equipment capabilities or executable effects."
       ],
       "evidence": [
@@ -67,7 +64,8 @@
         "config/item-configuration/source-inventory.v1.json",
         "docs/item-configuration/COVERAGE.json",
         "server-business/Online/SourceItems/SourceItemConfiguration.cs"
-      ]
+      ],
+      "storage": "Canonical 32-part bundle regenerated from the authenticated full base, replacing only two exact missing-source placeholders with same-exporter recovered tables."
     },
     "tasks": {
       "mainRows": 1272,
@@ -172,7 +170,7 @@
     }
   },
   "compileReceipt": {
-    "status": "PASS",
+    "status": "HISTORICAL_PASS_BEFORE_RECOVERED_ITEM_REPACK",
     "includes": [
       "published portable preparation",
       "published performance leaf",
@@ -208,15 +206,16 @@
     "functionalTestsExecutedInClosure": false,
     "assemblyInitializersExecutedInClosure": false,
     "listenerOpened": false,
-    "defaultLaunchChanged": false
+    "defaultLaunchChanged": false,
+    "scope": "Original 32-part base and original reader only; this receipt does not cover the recovered-item resources or new reader pins."
   },
   "supersession": {
-    "scope": "Final cumulative compilation/resource linkage only",
+    "scope": "Historical cumulative compilation/resource linkage only",
     "supersedesOlderPendingCompileTextIn": [
       "docs/item-configuration/COVERAGE.json",
       "docs/item-configuration/README.md"
     ],
-    "explanation": "The final 32-part item resources and actual production consumers compiled together with Shared and Host. Earlier pending cumulative-compile wording is historical; source gaps and deferred functional-test claims remain unchanged."
+    "explanation": "The original 32-part resources compiled with Shared and Host. This historical receipt does not establish a new cumulative build for the recovered-item repack."
   },
   "sourceDataRevision": {
     "sourceGsMapId": 813,
@@ -230,5 +229,39 @@
     "remainingMissingObservations": 56,
     "remainingUniquePathsAbsentFromExactCompleteParents": 38,
     "evidence": "config/source-monster-overlays/map813-source-witness.v1.json"
+  },
+  "itemRecoveryValidation": {
+    "coverage": {
+      "inventoriedFiles": 195,
+      "exactByteFiles": 195,
+      "decodedFiles": 180,
+      "opaqueByteFiles": 15,
+      "unavailableFiles": 0,
+      "physicalRowsIncludingHeaders": 94425,
+      "numericDescriptorRows": 38339,
+      "missingSources": []
+    },
+    "unchangedTablesComparedByteIdenticalJson": 193,
+    "fullBaseReconstructionPerformed": true,
+    "sameExporterCanonicalReproductionMatched": true,
+    "productionReaderExecuted": true,
+    "readerCompile": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Actual production item reader and linked catalog sources with the new manifest and 32 embedded chunks, not full Shared/Host."
+    },
+    "validationProvenance": "Fresh cloud verification on 2026-10-24T20:30:23Z using .NET SDK 8.0.415; deterministic regeneration matched all 33 resource leaves.",
+    "rawSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+    "compressedSha256": "3482eed7f3144270cf319b7ba764e6304df8f1d6353b314bd10b7b370f81b45c",
+    "fullSharedHostCompileRerun": false,
+    "fullCrossCatalogRerun": false,
+    "functionalTestsExecuted": false,
+    "cliCompile": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "executed": false
+    }
   }
 }
