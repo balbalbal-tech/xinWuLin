@@ -1,0 +1,74 @@
+{
+  "base": "8632ca1149fcd256f9cbb6f52817c0af0deb62e8",
+  "passed": true,
+  "productionLeaves": 4,
+  "newConditionChecks": 56,
+  "originalTaskRegression": {
+    "behavior": 25,
+    "sourceAndCapabilities": 8,
+    "pdbStructure": 4,
+    "sourceDocuments": 588
+  },
+  "symbols": [
+    {
+      "assembly": "Jianxia2.BusinessHost.dll",
+      "documents": 584,
+      "dllSha256": "65902e034c72250afeca13efc89bcce432a9bfb56a8352a6e9dca6f95fe54da9",
+      "pdbSha256": "2d542dd29bc5cc3dda8bc7eca08300a8ea093d7bcc69c2c2570dba57b921d206"
+    },
+    {
+      "assembly": "Jianxia2.BusinessHost.Tests.dll",
+      "documents": 4,
+      "dllSha256": "09d5deed9896da375395ba44e196035ae93f20193e6885cd8bbf43050c24a1ee",
+      "pdbSha256": "4ce0e743a632a9f79e2ae534135b8d14d1cd23f7a4a0d65a6d3c67d1860dbb64"
+    }
+  ],
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "sdk": "8.0.415"
+  },
+  "originalCatalogIdentityUnchanged": "c4bf4ba1626ca96967f13c086dc4d5baa1a7814265bafb530453f53f5dfbaa05",
+  "originalEnabledTasks": [
+    261,
+    262,
+    263
+  ],
+  "femaleFreshProfileEnabled": false,
+  "taskIdStatesImplemented": [
+    1
+  ],
+  "taskIdStatesStillDenied": [
+    0,
+    2
+  ],
+  "limits": [
+    "No original tasks264–267 activation",
+    "No NPC/item/bundle/configuration default changes",
+    "No TCP/listener/GUI/original ELF execution",
+    "Positive female mapping is consumer-only; real MobileV2 fresh profile stays male-only",
+    "Cold corruptions are explicitly invalid copies of newly generated test worlds, not legitimate business histories"
+  ],
+  "logs": [
+    {
+      "name": "build.log",
+      "bytes": 76,
+      "sha256": "4e85c4d619482064c9ca0d3601561ced16f5cf856ed0bdf40991ac66cae9c0b6"
+    },
+    {
+      "name": "run1.log",
+      "bytes": 2939,
+      "sha256": "3215bcf8e20ba7b18991db8639382ee5381c51790de55c26c27052f1ced835cc"
+    },
+    {
+      "name": "regression-build.log",
+      "bytes": 76,
+      "sha256": "0950ecbcb9fc7606259fea59f6c9d9c7ba564aea49133be84c95fd0d6f8b626e"
+    },
+    {
+      "name": "regression-run.log",
+      "bytes": 39841,
+      "sha256": "9bdde9df7543f92e4390d39c045c3256e91d41fae356f00195ab4120874c9da2"
+    }
+  ]
+}

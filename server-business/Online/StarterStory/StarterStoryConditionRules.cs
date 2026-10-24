@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
-internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment }
+internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex }
 internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null);
 
 // Bounded interpretation of verified gtask_condition rows, not general Lua execution.
@@ -41,6 +41,11 @@ internal sealed class StarterStoryConditionRules
                     condition=new(id,StarterStoryConditionKind.NoPlayerRoute); break;
                 case "ExTask":
                     Tail(2); condition=new(id,StarterStoryConditionKind.PreviousTaskComplete); break;
+                case "TaskID":
+                    Tail(4); if(c[3]!="1") throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.SpecifiedTaskComplete,Key:Number(c[2],1,1240)); break;
+                case "Sex":
+                    Tail(3); condition=new(id,StarterStoryConditionKind.PlayerSex,Value:Number(c[2],1,2)); break;
                 case "Equip":
                     Tail(6); condition=new(id,StarterStoryConditionKind.SourceEquipment,Number(c[2],0,11),
                         Item:new SourceItemKey(Number(c[3],0,1_000_000),Number(c[4],0,1_000_000),Number(c[5],0,1_000_000))); break;
@@ -65,6 +70,10 @@ internal sealed class StarterStoryConditionRules
         }
         return new(References(accept,true),References(finish,false));
     }
+    // Original GetSex source values: 1 male, 2 female. Do not accept aliases,
+    // missing identity, or a mutable client supplied sex field.
+    internal static bool MatchesPlayerSex(int sourceSex,string? canonicalGender) =>
+        sourceSex switch { 1 => canonicalGender == "male", 2 => canonicalGender == "female", _ => false };
     private static int Number(string s,int min,int max) =>
         s.Length>0 && s.All(char.IsAsciiDigit) && int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out int n) && n>=min && n<=max && n.ToString(CultureInfo.InvariantCulture)==s ? n : throw Invalid();
     private static InvalidDataException Invalid()=>new("starter_condition_domain");

@@ -125,7 +125,10 @@ internal static class MobileTaskFlowPolicy
                     StarterStoryConditionKind.MinimumLevel=>level>=x.Value,
                     StarterStoryConditionKind.TaskVariableEquals=>tasks.GetValueOrDefault(x.Key)==x.Value,
                     StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
-                    StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),StarterStoryConditionKind.SourceEquipment=>Equipment(x),_=>false});
+                    StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),
+                    StarterStoryConditionKind.SpecifiedTaskComplete=>completed.Contains(x.Key),
+                    StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(x.Value,p.Gender),
+                    StarterStoryConditionKind.SourceEquipment=>Equipment(x),_=>false});
                 if(!conditions||!proved.SequenceEqual(r.EquipmentProofs))throw new InvalidDataException("mobile_task_v2_receipt_prerequisite");
                 if(!r.Finish)
                 {

@@ -12,6 +12,8 @@ internal sealed partial class StarterStoryService
         StarterStoryConditionKind.TaskVariableEquals=>p.Tasks.GetValueOrDefault(c.Key)==c.Value,
         StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
         StarterStoryConditionKind.PreviousTaskComplete=>Complete(p,id-1),
+        StarterStoryConditionKind.SpecifiedTaskComplete=>Complete(p,c.Key),
+        StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(c.Value,p.Gender),
         StarterStoryConditionKind.SourceEquipment=>mobileTaskFlow is not null&&MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow,p,c) is not null,_=>false});
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish)
     {

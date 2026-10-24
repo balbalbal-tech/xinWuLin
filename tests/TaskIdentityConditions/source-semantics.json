@@ -1,0 +1,28 @@
+{
+  "base": "8632ca1149fcd256f9cbb6f52817c0af0deb62e8",
+  "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+  "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+  "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+  "excerpts": [
+    {
+      "firstLine": 1161,
+      "lastLine": 1177,
+      "text": "--检测任务ID为nTaskID的任务状态\n--nValue为1表示检测是否已经完成该任务，为0表示未接该任务（一般用于分支选择），2表示是否接了\nfunction tGtCondition:check_taskid(nTaskID,nValue)\n\tnTaskID = tonumber(nTaskID);\n\tnValue = tonumber(nValue);\n\tif nTaskID == nil or nValue == nil then\n\t\treturn nil;\n\tend\n\tlocal nTabIdx,nBit = 0,0;\n\tnTabIdx = ceil(nTaskID/31);\n\tnBit = mod(nTaskID,31);\n\tif nBit == 0 then\n\t\tnBit = 31;\n\tend\n\tlocal nResult = gf_GetTaskBit(tGtTask.tGtTaskID[nTabIdx],nBit);\n\tif nValue == 1 and nResult == nValue then\n\t\treturn 1;"
+    },
+    {
+      "firstLine": 1236,
+      "lastLine": 1248,
+      "text": "--检测前一个任务是否已经完成\nfunction tGtCondition:check_ex_task()\n\tlocal nTaskID = GetTaskTemp(tGtTask.GT_TEMP_TASK_ID);\n\tif nTaskID == 0 then\n\t\treturn nil;\n\telse\n\t\tlocal nCheck = self:check_taskid(nTaskID-1,1);\n\t\tif nCheck == 1 then\n\t\t\treturn 1;\n\t\telse\n\t\t\treturn nil;\n\t\tend\n\tend"
+    },
+    {
+      "firstLine": 1258,
+      "lastLine": 1269,
+      "text": "--nValue 为 1 验证是男，2为女\nfunction tGtCondition:sex(nValue)\n\tnValue = tonumber(nValue);\n\tif nValue == 1 or nValue == 2 then\n\t\tlocal nSex = GetSex();\n\t\tif nSex == nValue then\n\t\t\treturn 1\n\t\tend\n\tend\n\n\treturn nil;\nend"
+    },
+    {
+      "firstLine": 1491,
+      "lastLine": 1499,
+      "text": "tGtCondition.tConditionType = {\n\tTaskID = tGtCondition.check_taskid,  --检测任务ID\n\tLv = tGtCondition.check_lv,\t\t\t--检测等级\n\tItem = tGtCondition.check_item,\t\t--检测物品\n\tTv = tGtCondition.check_tv,\t\t\t--检测任务变量值\n\tTvBit = tGtCondition.check_tv_bit,\t--检测任务变量值(Bit)\n\tExTask = tGtCondition.check_ex_task,\n\tKiller = tGtCondition.check_kill,\n\tSex = tGtCondition.sex,"
+    }
+  ]
+}
