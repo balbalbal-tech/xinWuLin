@@ -15,8 +15,10 @@ internal sealed class SourceItemConfiguration
  private readonly IReadOnlyDictionary<string,JsonElement> origins;
  private readonly IReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>> keys;
  internal int NumericDescriptorRows{get;}
+ private readonly Lazy<SourcePetSummonConfiguration> petSummon;
+ internal SourcePetSummonConfiguration PetSummon => petSummon.Value;
  private SourceItemConfiguration(JsonElement document,Dictionary<string,JsonElement> origins,Dictionary<SourceItemKey,List<ConfiguredSourceItemDescriptor>> keys)
- {Document=document;this.origins=new ReadOnlyDictionary<string,JsonElement>(origins);this.keys=new ReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>>(keys.ToDictionary(p=>p.Key,p=>(IReadOnlyList<ConfiguredSourceItemDescriptor>)Array.AsReadOnly(p.Value.ToArray())));NumericDescriptorRows=keys.Values.Sum(x=>x.Count);}
+ {Document=document;petSummon=new(() => SourcePetSummonConfiguration.Load(this));this.origins=new ReadOnlyDictionary<string,JsonElement>(origins);this.keys=new ReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>>(keys.ToDictionary(p=>p.Key,p=>(IReadOnlyList<ConfiguredSourceItemDescriptor>)Array.AsReadOnly(p.Value.ToArray())));NumericDescriptorRows=keys.Values.Sum(x=>x.Count);}
  internal IReadOnlyList<ConfiguredSourceItemDescriptor> FindAll(SourceItemKey key)=>keys.TryGetValue(key,out var rows)?rows:Array.Empty<ConfiguredSourceItemDescriptor>();
  internal ConfiguredSourceItemDescriptor RequireUnique(SourceItemKey key){var rows=FindAll(key);return rows.Count==1?rows[0]:throw new InvalidDataException(rows.Count==0?"item_configuration_key_missing":"item_configuration_key_ambiguous");}
  internal JsonElement RequireOrigin(string path,int physicalLine)=>origins.TryGetValue(path+"\n"+physicalLine.ToString(CultureInfo.InvariantCulture),out var row)?row:throw new InvalidDataException("item_configuration_origin_missing_or_unsupported");
@@ -76,4 +78,100 @@ internal sealed class SourceItemConfiguration
  }
  private static bool Number(string s,out int n)=>int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out n)&&n>=0;
  private static bool Hex(string? s,int length)=>s?.Length==length&&s.All(char.IsAsciiHexDigit);
+}
+
+// Typed configuration only. Particular is a table-local key, NOT a complete item tuple.
+// No template resolution, stage selection, summoning, or capability admission is implied.
+internal sealed record SourcePetSummonStage(int Ordinal, int? Level, int? Ability, string? Template);
+internal sealed record SourcePetSummonOrigin(string Repository, string Commit, string SourcePath,
+    int SourceBytes, string SourceSha256, string GitBlob, int PhysicalLine, string RawRowSha256);
+internal sealed record SourcePetSummonDefinition(int Particular, string DefaultTemplate,
+    IReadOnlyList<SourcePetSummonStage> Stages, SourcePetSummonOrigin Origin, JsonElement RawConfiguration)
+{
+    internal bool UnsupportedRuntime => true;
+    internal string RuntimeStatus => "unsupported-pet-summon-runtime";
+}
+
+internal sealed class SourcePetSummonConfiguration
+{
+    internal const string SourcePath = "settings/item/pet_summon.txt";
+    internal const string SourceCommit = "5988037fa7f800370581c30c23d3b12a37655a9c";
+    internal const string SourceSha256 = "9242ba5fce1245b7b0dfe32a96328bcf43aed9e9251e0fee562497c5cc2bc5e8";
+    internal const string SourceGitBlob = "0592b5900113290a74d67b4ebd1177e622e98c78";
+    private static readonly string[] Headers = ["Particular", "defaultTemplate",
+        "Level_1", "Ability_1", "Template_1", "Level_2", "Ability_2", "Template_2",
+        "Level_3", "Ability_3", "Template_3", "Level_4", "Ability_4", "Template_4"];
+    private readonly IReadOnlyDictionary<int, IReadOnlyList<SourcePetSummonDefinition>> particulars;
+    internal IReadOnlyList<SourcePetSummonDefinition> Rows { get; }
+    private SourcePetSummonConfiguration(List<SourcePetSummonDefinition> rows)
+    {
+        Rows = Array.AsReadOnly(rows.ToArray());
+        particulars = new ReadOnlyDictionary<int, IReadOnlyList<SourcePetSummonDefinition>>(
+            rows.GroupBy(row => row.Particular).ToDictionary(group => group.Key,
+                group => (IReadOnlyList<SourcePetSummonDefinition>)Array.AsReadOnly(group.ToArray())));
+    }
+    // Duplicates remain observable; no first/last-row-wins lookup.
+    internal IReadOnlyList<SourcePetSummonDefinition> FindAll(int particular) =>
+        particulars.TryGetValue(particular, out var matches) ? matches : Array.Empty<SourcePetSummonDefinition>();
+    internal SourcePetSummonDefinition RequireUnique(int particular)
+    {
+        var matches = FindAll(particular);
+        return matches.Count == 1 ? matches[0] : throw new InvalidDataException(matches.Count == 0
+            ? "pet_summon_particular_missing" : "pet_summon_particular_ambiguous");
+    }
+    internal static SourcePetSummonConfiguration Load(SourceItemConfiguration configuration)
+    {
+        var document = configuration.Document;
+        if (document.GetProperty("repository").GetString() != "balbalbal-tech/gs" ||
+            document.GetProperty("commit").GetString() != SourceCommit)
+            throw new InvalidDataException("pet_summon_source_authority");
+        var tables = document.GetProperty("tables").EnumerateArray()
+            .Where(table => table.GetProperty("sourcePath").GetString() == SourcePath).ToArray();
+        if (tables.Length != 1) throw new InvalidDataException("pet_summon_source_missing_or_ambiguous");
+        var table = tables[0];
+        if (table.GetProperty("status").GetString() != "raw-configuration-imported-no-capabilities" ||
+            table.GetProperty("encoding").GetString() != "gb18030" ||
+            table.GetProperty("sha256").GetString() != SourceSha256 ||
+            table.GetProperty("gitBlob").GetString() != SourceGitBlob ||
+            table.GetProperty("bytes").GetInt32() != 1198 ||
+            !table.GetProperty("columns").EnumerateArray().Select(cell => cell.GetString()).SequenceEqual(Headers))
+            throw new InvalidDataException("pet_summon_source_schema");
+        var physicalRows = table.GetProperty("rows");
+        if (physicalRows.GetArrayLength() != 30) throw new InvalidDataException("pet_summon_row_count");
+        var rows = new List<SourcePetSummonDefinition>();
+        int line = 0;
+        foreach (var raw in physicalRows.EnumerateArray())
+        {
+            line++;
+            string[] cells = raw.GetProperty("cells").EnumerateArray().Select(cell => cell.GetString()!).ToArray();
+            if (cells.Length != Headers.Length || raw.GetProperty("physicalLine").GetInt32() != line ||
+                raw.GetProperty("sourceKey").ValueKind != JsonValueKind.Null)
+                throw new InvalidDataException("pet_summon_row_schema");
+            if (line == 1)
+            {
+                if (!cells.SequenceEqual(Headers)) throw new InvalidDataException("pet_summon_header");
+                continue;
+            }
+            int particular = RequiredNumber(cells[0]);
+            if (string.IsNullOrEmpty(cells[1])) throw new InvalidDataException("pet_summon_default_template");
+            var stages = new List<SourcePetSummonStage>();
+            for (int ordinal = 1; ordinal <= 4; ordinal++)
+            {
+                int offset = 2 + (ordinal - 1) * 3;
+                int? level = OptionalNumber(cells[offset]);
+                int? ability = OptionalNumber(cells[offset + 1]);
+                string? template = cells[offset + 2].Length == 0 ? null : cells[offset + 2];
+                // Fully blank stages remain explicit and ordered. Blank Ability is not zero.
+                stages.Add(new(ordinal, level, ability, template));
+            }
+            var origin = new SourcePetSummonOrigin("balbalbal-tech/gs", SourceCommit, SourcePath,
+                1198, SourceSha256, SourceGitBlob, line, raw.GetProperty("rawRowSha256").GetString()!);
+            rows.Add(new(particular, cells[1], Array.AsReadOnly(stages.ToArray()), origin, raw));
+        }
+        return new(rows);
+    }
+    private static int? OptionalNumber(string value) => value.Length == 0 ? null : RequiredNumber(value);
+    private static int RequiredNumber(string value) =>
+        int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number >= 0
+            ? number : throw new InvalidDataException("pet_summon_numeric_cell");
 }
