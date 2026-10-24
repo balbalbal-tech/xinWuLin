@@ -55,6 +55,8 @@ internal sealed class GsTaskSourceCatalog
             }
             tables.Add(name, rows.AsReadOnly());
         }
+        string sourceConfiguration = Path.Combine(resourceRoot, "source-task-configuration.v1.json.gz");
+        if (File.Exists(sourceConfiguration)) tables = SourceTaskConfiguration.LoadFile(sourceConfiguration, tables);
         byte[] bindingBytes = ReadBounded(Path.Combine(resourceRoot, "task-runtime-bindings.json"));
         using(var bindingDoc=JsonDocument.Parse(bindingBytes))RequireUniqueProperties(bindingDoc.RootElement);
         var bindings = JsonSerializer.Deserialize<TaskRuntimeBindings>(bindingBytes, new JsonSerializerOptions { PropertyNameCaseInsensitive = true, UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow })
