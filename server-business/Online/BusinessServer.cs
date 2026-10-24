@@ -358,6 +358,16 @@ public sealed partial class BusinessServer:IAsyncDisposable
             Once("npc",_npc.Dispose);Once("store",_store.Dispose);Once("catalog",_worlds.Dispose);Once("stop",_stop.Dispose);
         }
     }
+    private sealed class OwnedTransportOwner(IDisposable resource) : IDisposable
+    {
+        private IDisposable? current=resource;
+        public void Dispose()
+        {
+            var owner=Interlocked.Exchange(ref current,null);if(owner is null)return;
+            try{owner.Dispose();}catch(Exception e)when(e is IOException or ObjectDisposedException){}
+        }
+    }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Stream,object> _ownedTransports=new();
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
     private async Task AcceptLoop()
     {
@@ -366,17 +376,50 @@ public sealed partial class BusinessServer:IAsyncDisposable
             while(!_stop.IsCancellationRequested)
             {
                 var client=await _listener.AcceptTcpClientAsync(_stop.Token);
-                try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
-                lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client,ObserveUnpublishedRecovery,(op,ct)=>BeforeOutboundWriteForTest?.Invoke(op,ct)??Task.CompletedTask,
-                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now,_mobileOptions is not null,_mobileOptions?.EnableSourceMovementBuffer==true);_peers.Add(peer.Id,peer);}}
-                if(peer is null){client.Dispose();continue;}
-                // An async method can execute synchronously up to its first
-                // incomplete await. Never enter a peer loop while holding gate.
-                Task task=Task.Run(()=>Run(peer));lock(_gate){_tasks.RemoveAll(t=>t.IsCompletedSuccessfully);_tasks.Add(task);}
+                try{client.NoDelay=true;AfterAccept?.Invoke();_=StartOwnedTransport(client.GetStream(),client);}
+                catch{client.Dispose();throw;}
             }
         }
         catch(Exception e)when(e is OperationCanceledException or SocketException or ObjectDisposedException){if(!_stop.IsCancellationRequested)throw;}
     }
+    // Internal transport seam only: ownership is transferred, never authentication or world authority.
+    // Tests supply a bounded duplex Stream; production still uses AcceptTcpClient/NoDelay/GetStream.
+    internal Task AttachOwnedStreamAsync(Stream transport)
+    {
+        ArgumentNullException.ThrowIfNull(transport);
+        return StartOwnedTransport(transport,transport);
+    }
+    private Task StartOwnedTransport(Stream transport,IDisposable owner)
+    {
+        lock(_ownedTransports){if(_ownedTransports.TryGetValue(transport,out _))throw new InvalidOperationException("transport_already_owned");_ownedTransports.Add(transport,new object());}
+        try{if(!transport.CanRead||!transport.CanWrite)throw new ArgumentException("duplex_transport_required");}catch{owner.Dispose();throw;}
+        owner=new OwnedTransportOwner(owner);
+        var start=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        Task? task=null;
+        try
+        {
+            lock(_gate)
+            {
+                if(_singleMapStartup is not null)throw new InvalidOperationException("single_map_transport_forbidden");
+                if(_initializationComplete&&!_disposed&&!_stop.IsCancellationRequested&&_peers.Count<16)
+                {
+                    var peer=new Peer(checked(++_nextPeer),transport,owner,ObserveUnpublishedRecovery,
+                        (op,ct)=>BeforeOutboundWriteForTest?.Invoke(op,ct)??Task.CompletedTask,
+                        (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now,
+                        _mobileOptions is not null,_mobileOptions?.EnableSourceMovementBuffer==true);
+                    _peers.Add(peer.Id,peer);
+                    // Track before allowing Run to start, so concurrent disposal cannot miss this owner.
+                    task=Task.Run(async()=>{await start.Task;await Run(peer);});
+                    _tasks.RemoveAll(t=>t.IsCompletedSuccessfully);_tasks.Add(task);
+                }
+            }
+        }
+        catch{owner.Dispose();throw;}
+        // Stream disposal may wake arbitrary continuations: never call it while holding the Host mutex.
+        if(task is null){owner.Dispose();return Task.CompletedTask;}
+        start.SetResult();return task;
+    }
+
     private async Task Run(Peer p)
     {
         using var linked=CancellationTokenSource.CreateLinkedTokenSource(_stop.Token,p.Stop.Token);Task close=p.CloseLoop();Task writer=p.WriteLoop(linked.Token);
@@ -421,7 +464,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         {
             lock(_gate){p.ReportClose();Unselect(p);_peers.Remove(p.Id);}p.Close();
             try{await close;}
-            finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.Client.Dispose();p.Stop.Dispose();}}
+            finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.TransportOwner.Dispose();p.Stop.Dispose();}}
         }
     }
     private static T Read<T>(Packet p)=>JsonSerializer.Deserialize<T>(p.Payload,Strict)??throw new InvalidDataException("null_request");
@@ -939,7 +982,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
     private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket,object SessionStamp,long SourceOrderSequence=0);
-    private sealed partial class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false,bool sourceMovementBuffer=false)
+    private sealed partial class Peer(long id,Stream transport,IDisposable transportOwner,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false,bool sourceMovementBuffer=false)
     {
         internal readonly bool MobileBootstrap=mobileBootstrap;
         internal bool TaskValueNotificationsAccepted;
@@ -1022,7 +1065,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         private bool ConnectionOnlyReply(ushort op)=>(MobileBootstrap&&op==4)||op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult
             or AdventureOp.CreationCatalog or AdventureOp.CreateResult;
 
-        internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();
+        internal readonly long Id=id;internal readonly IDisposable TransportOwner=transportOwner;internal readonly Stream Stream=transport;internal readonly CancellationTokenSource Stop=new();
         private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly Channel<OutboundFrame> _out=Channel.CreateBounded<OutboundFrame>(64);private int _queuedBytes,_cachedBytes,_recoveryMode;
         private readonly object _sendGate=new();
@@ -1215,7 +1258,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void ReportClose()=>_diagnostics.ReportClose(Id,DiagnosticPhase,Console.Error);
         internal void ReportAdmission(Exception error)=>_diagnostics.ReportAdmission(Id,DiagnosticPhase,error,Console.Error);
         internal void Close(MobileCloseReason? reason=null){if(reason is {} value)RecordCloseReason(value);CloseSourceOrder();_close.TrySetResult();}
-        internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
+        internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();TransportOwner.Dispose();}}
     }
     private readonly SemaphoreSlim _sharedDisposeGate=new(1,1);
     public async ValueTask DisposeAsync()
