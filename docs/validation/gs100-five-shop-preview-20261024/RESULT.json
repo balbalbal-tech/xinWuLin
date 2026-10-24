@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "observations": [
+    {
+      "OriginIdentitySha256": "1c3d3f88c34100cc3f40d41081a88cddd59f4b47b2cf2c8f1f82f8a574c3eb2e",
+      "SaleArgument": 39,
+      "offers": 23,
+      "pages": 2
+    },
+    {
+      "OriginIdentitySha256": "89820157cb8cd3b96b718a8ae797955a42085d025309b1f571faa6e7dfb89094",
+      "SaleArgument": 42,
+      "offers": 38,
+      "pages": 2
+    },
+    {
+      "OriginIdentitySha256": "98f72cc43367a114a4b2341468e320ba2652e46d2c5db2c59fa10809a0ac1a24",
+      "SaleArgument": 35,
+      "offers": 58,
+      "pages": 3
+    },
+    {
+      "OriginIdentitySha256": "b0f0fb23c322c4b51a51ee2180e205f7040cf74e27fb728b9d0fe1e4b45a8c92",
+      "SaleArgument": 30,
+      "offers": 24,
+      "pages": 2
+    },
+    {
+      "OriginIdentitySha256": "db86bc0f227ba9a084af3c44ae262df6e3f0e7d6fde432a53034f5f09d28fe11",
+      "SaleArgument": 33,
+      "offers": 33,
+      "pages": 2
+    }
+  ],
+  "totalOffers": 176,
+  "totalPages": 11,
+  "catalogIdentity": {
+    "Version": 1,
+    "Profile": "NEW-fixed-source-shop-preview-v1",
+    "Fixed": {
+      "Version": 2,
+      "Profile": "NEW-fixed-region-presentation-v2",
+      "SourceInventorySha256": "981217b14fe443ecc1499b77c8fd06492843b9bbcbfb913da4ff1df4ee466cef",
+      "FixedPlanSha256": "4b64d4dba0b1da8df99b25132f828e610d86faa1922ac7131270ac60393783c1",
+      "VisualCatalogSha256": "7c55cf269c99f0fa23904c1b15cbec276f90699160f867d634f0b33ec45a288d",
+      "InitializationPolicySha256": "ad579dec2d2bcc607bfd4f24ba4b71e002a24d1fde7732904d91369fea25330c",
+      "ProjectionSha256": "f43323a74edeb3cd39cd65491181d5d2b9d8dc71499eaf840d7f453206bf9da7",
+      "NavigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    "CatalogSha256": "bce6f6d8e6d1c47685f58564f0e594d17d09001a320f727c35783e2c22a2579c"
+  },
+  "publicContractSha256": "7e81bc3cacb91aa2d0be2845125de8e3e1c634d28de8cef028f60c7bb778feb0",
+  "normalLoadAndRevalidate": true,
+  "actualPublicContractRoundtrip": true,
+  "canTransact": false,
+  "fixedRecords": 38,
+  "allFixedLogicallyReady": true,
+  "allModelsUnmapped": true,
+  "gameRun": false,
+  "listenerOpened": false,
+  "nativeRootsAllocated": false,
+  "liveTargetsResolved": false,
+  "pageSlicesOnly": true,
+  "hostPageProtocolExecuted": false,
+  "baseCommit": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "executedUtc": "2026-10-24T00:02:00Z",
+  "sdk": "8.0.415",
+  "fixedContractUnchanged": true,
+  "fixedOriginsUnchanged": true,
+  "negativeChecks": [
+    {
+      "case": "female-return",
+      "rejected": true,
+      "reason": "fixed_shop_preview_source_unsupported_script_shape",
+      "outputPublished": false
+    },
+    {
+      "case": "missing-origin",
+      "rejected": true,
+      "reason": "fixed_shop_preview_source_origin_missing",
+      "outputPublished": false
+    },
+    {
+      "case": "wrong-script-pin",
+      "rejected": true,
+      "reason": "fixed_shop_preview_source_source_hash",
+      "outputPublished": false
+    }
+  ],
+  "originalSourcesBundled": false,
+  "productionCodeChanged": false,
+  "privateEvidenceSha256": {
+    "build-source-audit-03.log": "9dfd2f8c24db6e1a4f0292f2642b1c7fa08487e88d213d6e02cb59830fdaeaf4",
+    "build-preparation.log": "873543b30082a51b357fed110ba3f9d92fd0b2bedde26751cc84157e344e2f72",
+    "build-five-shop.log": "3ab71dbf5c4474d0edc6d11b91cd893ea0729a97ead34ee89557079510abf6e4",
+    "source-parser-result.json": "e0afd6e3b3bcea3a144365ab5f3fde3c5989e597c13a0a382e6a2937b0a1beac",
+    "prepare-base-02.log": "72dd581a9afa476dcd59eba2d7c1478f078c2d8c63e6bc580d4ef5ece941f222",
+    "prepare-five-shop.log": "72dd581a9afa476dcd59eba2d7c1478f078c2d8c63e6bc580d4ef5ece941f222",
+    "five-shop-result.json": "e681d21975b345882764e029a309e2db96362f39e44b5a2dce2a29adebfbc279",
+    "negative-results.json": "61082cebce189862390cb489e853f1e0c1ab07d5c1958a5a39a6a5fb876ecde7"
+  }
+}
