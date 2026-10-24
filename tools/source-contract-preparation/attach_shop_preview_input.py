@@ -3,6 +3,7 @@ import argparse, ctypes, errno, hashlib, json, os, re, shutil, tempfile
 from pathlib import Path
 REVISION='5988037fa7f800370581c30c23d3b12a37655a9c'
 PROFILE='GS-ecc28850-static-sale-index-v1'
+TERMINAL_RETURN_PROFILE='GS-ecc28850-static-sale-terminal-return-v2'
 PINS={'buySell':'73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee','goods':'b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56'}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def pairs(rows):
@@ -41,7 +42,7 @@ def prepare(envelope_bytes,spec_bytes,source_root,mode):
  if not isinstance(inputs,dict) or type(inputs.get('planVersion')) is not int or type(inputs.get('launchSchemaVersion')) is not int or inputs.get('planVersion')!=2 or inputs.get('launchSchemaVersion')!=2 or not isinstance(inputs.get('fixedPopulation'),dict):raise ValueError('fixed_v2_required')
  if 'shopPreview' in inputs or 'expectedPlanSha256' in inputs or 'expectedPlanSha256' in inputs['fixedPopulation']:raise ValueError('already_configured_or_derived')
  spec=parse(spec_bytes);fields(spec,'version sourceRevisionSha1 nativeSemantics buySell goods bindings')
- if type(spec['version']) is not int or spec['version']!=1 or spec['sourceRevisionSha1']!=REVISION or spec['nativeSemantics']!=PROFILE or inputs.get('sourceRevisionSha1')!=REVISION:raise ValueError('source_profile')
+ if type(spec['version']) is not int or (spec['version'],spec['nativeSemantics']) not in ((1,PROFILE),(2,TERMINAL_RETURN_PROFILE)) or spec['sourceRevisionSha1']!=REVISION or inputs.get('sourceRevisionSha1')!=REVISION:raise ValueError('source_profile')
  if source_root.is_symlink() or not source_root.is_dir():raise ValueError('source_root')
  # Reject symlink ancestors too; only canonical explicit root is accepted.
  root=source_root.absolute()

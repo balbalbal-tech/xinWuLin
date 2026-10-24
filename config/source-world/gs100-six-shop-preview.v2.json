@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "nativeSemantics": "GS-ecc28850-static-sale-terminal-return-v2",
+  "buySell": {
+    "relativePath": "settings/buysell.txt",
+    "sha256": "73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee"
+  },
+  "goods": {
+    "relativePath": "settings/goods.txt",
+    "sha256": "b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56"
+  },
+  "bindings": [
+    {
+      "originIdentitySha256": "b0f0fb23c322c4b51a51ee2180e205f7040cf74e27fb728b9d0fe1e4b45a8c92",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\药店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/药店老板.lua",
+        "sha256": "096f89b8e97a8b58cdd36b4e10da22b265585b576fb9c584a782a43c05a9682e"
+      },
+      "saleArgument": 30
+    },
+    {
+      "originIdentitySha256": "1c3d3f88c34100cc3f40d41081a88cddd59f4b47b2cf2c8f1f82f8a574c3eb2e",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\饰品店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/饰品店老板.lua",
+        "sha256": "7624d4fb051418482615ea2af1d59c7ac479e4fd862ac4276630e4013edef454"
+      },
+      "saleArgument": 39
+    },
+    {
+      "originIdentitySha256": "db86bc0f227ba9a084af3c44ae262df6e3f0e7d6fde432a53034f5f09d28fe11",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\武器店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/武器店老板.lua",
+        "sha256": "bf09c463b704a3ee613bddc464a84a32e62d92b813e9a1aace353051b12ed56e"
+      },
+      "saleArgument": 33
+    },
+    {
+      "originIdentitySha256": "98f72cc43367a114a4b2341468e320ba2652e46d2c5db2c59fa10809a0ac1a24",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\杂货店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/杂货店老板.lua",
+        "sha256": "0f7a61514f52c5350ddd53cdc177a46a14ca6b366530004d4eca1f63fbda9b01"
+      },
+      "saleArgument": 35
+    },
+    {
+      "originIdentitySha256": "89820157cb8cd3b96b718a8ae797955a42085d025309b1f571faa6e7dfb89094",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\男服装店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/男服装店老板.lua",
+        "sha256": "85cb7975f4d8d57c2389bf44318e398854d58ff036e4a22869322564b4147782"
+      },
+      "saleArgument": 42
+    },
+    {
+      "originIdentitySha256": "2cd48c9d93874197eeecb5bf6c7797c7a5c6d85826f8fdd682fae0a64c3ead2f",
+      "scriptVirtualPath": "\\script\\江南区\\泉州\\npc\\服装店老板.lua",
+      "script": {
+        "relativePath": "script/江南区/泉州/npc/服装店老板.lua",
+        "sha256": "48165cb176459cfb59fbc41a8b7e7d862177c8b209209fe7ff348f109f4cbc4d"
+      },
+      "saleArgument": 34
+    }
+  ]
+}

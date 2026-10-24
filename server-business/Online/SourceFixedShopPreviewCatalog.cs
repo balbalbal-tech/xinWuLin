@@ -18,6 +18,7 @@ public sealed record SourceFixedShopPreviewBlocked(string OriginIdentitySha256,s
 public sealed class SourceFixedShopPreviewCatalog
 {
     public const string Semantics="GS-ecc28850-static-sale-index-v1";
+    public const string TerminalReturnSemantics="GS-ecc28850-static-sale-terminal-return-v2";
     private const string BuySellSha="73d8b0c48bccb5b234cd17662d1b84452055e29e61c159e862cf982780a32bee";
     private const string GoodsSha="b368949e7c9bbfacaea258cc0ee4f74e9c11e5fe7130548892f29516d4535a56";
     private const string Revision="5988037fa7f800370581c30c23d3b12a37655a9c";
@@ -35,8 +36,8 @@ public sealed class SourceFixedShopPreviewCatalog
     public static SourceFixedShopPreviewCatalog Compile(SourceFixedShopPreviewConfiguration config,
         SourceFixedPopulationPlan population,SourceFixedPublicContract fixedContract)
     {
-        if(config is null||population is null||fixedContract is null||config.Version!=1||config.SourceRevisionSha1!=Revision||
-            config.NativeSemantics!=Semantics||config.Bindings is null||config.Bindings.Length>SourceFixedShopPreviewWire.MaximumCapabilities)
+        if(config is null||population is null||fixedContract is null||config.SourceRevisionSha1!=Revision||
+            !((config.Version==1&&config.NativeSemantics==Semantics)||(config.Version==2&&config.NativeSemantics==TerminalReturnSemantics))||config.Bindings is null||config.Bindings.Length>SourceFixedShopPreviewWire.MaximumCapabilities)
             throw Bad("configuration");
         SourceFixedWire.ValidatePublicContract(fixedContract);
         if(fixedContract.Identity.FixedPlanSha256!=population.IdentitySha256||
@@ -63,7 +64,7 @@ public sealed class SourceFixedShopPreviewCatalog
             string scriptPath=ScriptPath(plan.ScriptRawHex);
             if(scriptPath!=binding.ScriptVirtualPath)throw Bad("record_script_path");
             byte[] script=Read(binding.Script,null,65536);
-            int actualSale=LiteralSale(script);
+            int actualSale=config.Version==1?LiteralSale(script):LiteralSaleV2(script);
             if(binding.SaleArgument!=actualSale||actualSale<1||actualSale>=buyRows.Length)throw Bad("sale_argument");
             byte[] stockRow=buyRows[actualSale];var cells=Cells(stockRow);if(cells.Length!=200)throw Bad("stock_width");
             var selected=new List<SourceFixedShopPreviewOffer>();
@@ -78,7 +79,7 @@ public sealed class SourceFixedShopPreviewCatalog
                 selected.Add(new(slot,reference,Sha(row),Integer(fields[0]),Integer(fields[1]),Integer(fields[2]),Integer(fields[3]),
                     fields[4].Length==0?null:Integer(fields[4]),quantity,fields[6].Length==0,fields[10],null,null));
             }
-            string stock=SourceWorldPlanningIdentity.Digest(w=>{w.Write(Semantics);w.Write(BuySellSha);w.Write(GoodsSha);w.Write(actualSale);
+            string stock=SourceWorldPlanningIdentity.Digest(w=>{w.Write(config.NativeSemantics);w.Write(BuySellSha);w.Write(GoodsSha);w.Write(actualSale);
                 w.Write(Sha(stockRow));w.Write(selected.Count);foreach(var item in selected){w.Write(item.SourceSlot);w.Write(item.GoodsReference);w.Write(item.GoodsRowSha256);}});
             sourceEvidence.Add((binding.OriginIdentitySha256,Sha(script),stock));
             if(source.Preallocation is null){blocked.Add(new(binding.OriginIdentitySha256,source.Blocker));continue;}
@@ -86,7 +87,7 @@ public sealed class SourceFixedShopPreviewCatalog
             caps.Add(new(binding.OriginIdentitySha256,Sha(script),stock,actualSale));values.Add(binding.OriginIdentitySha256,selected.ToArray());
         }
         string digest=SourceWorldPlanningIdentity.Digest(w=>{
-            w.Write(SourceFixedShopPreviewWire.Profile);w.Write(Revision);w.Write(Semantics);w.Write(BuySellSha);w.Write(GoodsSha);
+            w.Write(SourceFixedShopPreviewWire.Profile);w.Write(Revision);w.Write(config.NativeSemantics);w.Write(BuySellSha);w.Write(GoodsSha);
             w.Write(fixedContract.Identity.FixedPlanSha256);w.Write(sourceEvidence.Count);
             foreach(var item in sourceEvidence.OrderBy(e=>e.Origin,StringComparer.Ordinal)){w.Write(item.Origin);w.Write(item.Script);w.Write(item.Stock);}
             w.Write(caps.Count);foreach(var cap in caps.OrderBy(c=>c.OriginIdentitySha256,StringComparer.Ordinal))w.Write(cap.OriginIdentitySha256);
@@ -136,6 +137,15 @@ public sealed class SourceFixedShopPreviewCatalog
         foreach(string line in text.Replace("\r\n","\n").Replace('\r','\n').Split('\n'))
         {int comment=line.IndexOf("--",StringComparison.Ordinal);if(comment>=0&&line.AsSpan(comment+2).StartsWith("["))throw Bad("unsupported_long_comment");retained.Append(comment<0?line:line[..comment]);retained.Append('\n');}
         var match=Regex.Match(retained.ToString(),@"\A[ \t\r\n\f\v]*function[ \t\r\n\f\v]+main[ \t\r\n\f\v]*\([ \t\r\n\f\v]*\)[ \t\r\n\f\v]*Sale[ \t\r\n\f\v]*\([ \t\r\n\f\v]*([1-9][0-9]*)[ \t\r\n\f\v]*\)[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*end[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*\z",RegexOptions.CultureInvariant|RegexOptions.NonBacktracking,TimeSpan.FromMilliseconds(100));
+        if(!match.Success||!int.TryParse(match.Groups[1].Value,NumberStyles.None,CultureInfo.InvariantCulture,out int sale))throw Bad("unsupported_script_shape");return sale;
+    }
+    private static int LiteralSaleV2(byte[] bytes)
+    {
+        string text=Gbk.GetString(bytes);var retained=new StringBuilder();
+        // Explicit v2 only: optionally one terminal bare return after Sale. Only line comments are admitted. Long comments/strings and other Lua forms are rejected.
+        foreach(string line in text.Replace("\r\n","\n").Replace('\r','\n').Split('\n'))
+        {int comment=line.IndexOf("--",StringComparison.Ordinal);if(comment>=0&&line.AsSpan(comment+2).StartsWith("["))throw Bad("unsupported_long_comment");retained.Append(comment<0?line:line[..comment]);retained.Append('\n');}
+        var match=Regex.Match(retained.ToString(),@"\A[ \t\r\n\f\v]*function[ \t\r\n\f\v]+main[ \t\r\n\f\v]*\([ \t\r\n\f\v]*\)[ \t\r\n\f\v]*Sale[ \t\r\n\f\v]*\([ \t\r\n\f\v]*([1-9][0-9]*)[ \t\r\n\f\v]*\)[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*(?:return(?:[ \t\r\n\f\v]+|[ \t\r\n\f\v]*;[ \t\r\n\f\v]*))?end[ \t\r\n\f\v]*;?[ \t\r\n\f\v]*\z",RegexOptions.CultureInvariant|RegexOptions.NonBacktracking,TimeSpan.FromMilliseconds(100));
         if(!match.Success||!int.TryParse(match.Groups[1].Value,NumberStyles.None,CultureInfo.InvariantCulture,out int sale))throw Bad("unsupported_script_shape");return sale;
     }
     private static void Hash(string value)=>_=SourceWorldPlanningIdentity.Hex(value,64,"preview_sha");
