@@ -1,0 +1,954 @@
+{
+  "status": "CONFIGURATION_EXPORT_WITH_EXPLICIT_SOURCE_GAPS",
+  "coverage": {
+    "inventoriedFiles": 195,
+    "exactByteFiles": 193,
+    "decodedFiles": 179,
+    "opaqueByteFiles": 14,
+    "unavailableFiles": 2,
+    "physicalRowsIncludingHeaders": 94395,
+    "numericDescriptorRows": 38339,
+    "missingSources": [
+      "settings/item/item_use_add.ini",
+      "settings/item/pet_summon.txt"
+    ]
+  },
+  "rawSha256": "5950adb79031913c3a4fd70549aafb96dc6f9b5ee1b76decf1d6ccc02d8d6717",
+  "rawBytes": 50460324,
+  "gzipSha256": "3e49dbf79387ba7778feb5977a950d650fb9652d945af7f076d06f51bb0b414c",
+  "gzipBytes": 6493197,
+  "perTable": [
+    {
+      "sourcePath": "settings/item/abrade_rate.ini",
+      "physicalRows": 43,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/activity_item.txt",
+      "physicalRows": 37,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/AddendaAttribute.txt",
+      "physicalRows": 262,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "physicalRows": 345,
+      "numericDescriptorRows": 340
+    },
+    {
+      "sourcePath": "settings/item/attr_magic_2_desc.ini",
+      "physicalRows": 184,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/AttributeLevelValue.txt",
+      "physicalRows": 112,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/attrtransform.txt",
+      "physicalRows": 77,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ba_gua_attr_active.txt",
+      "physicalRows": 103,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ba_gua_suit_raw_stone.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ba_gua_suit_scatter.txt",
+      "physicalRows": 103,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ba_gua_suit_take_out_rate.txt",
+      "physicalRows": 103,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ba_gua_suit.txt",
+      "physicalRows": 76,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/badge.txt",
+      "physicalRows": 19,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_addenda_quality.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_appendix.txt",
+      "physicalRows": 23,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_compose.txt",
+      "physicalRows": 134,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_level_up.txt",
+      "physicalRows": 99,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_quality.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book_skill_rate.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalRows": 279,
+      "numericDescriptorRows": 273
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalRows": 3452,
+      "numericDescriptorRows": 3444
+    },
+    {
+      "sourcePath": "settings/item/cape.txt",
+      "physicalRows": 19,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalRows": 361,
+      "numericDescriptorRows": 352
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalRows": 3647,
+      "numericDescriptorRows": 3639
+    },
+    {
+      "sourcePath": "settings/item/coat_enchants.txt",
+      "physicalRows": 464,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/coin.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/coat_enchants_convert.txt",
+      "physicalRows": 61,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/coat_enchants.txt",
+      "physicalRows": 366,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/coat.txt",
+      "physicalRows": 1891,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/horse_upgrade.txt",
+      "physicalRows": 154,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/horse.txt",
+      "physicalRows": 181,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/ornament_enchants.txt",
+      "physicalRows": 28,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/ornament.txt",
+      "physicalRows": 746,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/collect/yunlbox.lua",
+      "physicalRows": 70,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/common_enhance_embroidery.txt",
+      "physicalRows": 4,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/compose/siling_mount_baseitem.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/compose/siling_mount_chance.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/compose/siling_mount_material.txt",
+      "physicalRows": 4,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/composeprice.txt",
+      "physicalRows": 1,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/composerate.txt",
+      "physicalRows": 9,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_award_group.txt",
+      "physicalRows": 279,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_award_lis1t.txt",
+      "physicalRows": 57,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_award_list_activity.txt",
+      "physicalRows": 9,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_award_list--.txt",
+      "physicalRows": 57,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_award_list.txt",
+      "physicalRows": 28,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/custom_award/custom_consume_list.txt",
+      "physicalRows": 53,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/armory_advance.txt",
+      "physicalRows": 6,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/armory_level.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/armory_quality.txt",
+      "physicalRows": 5,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/armory_rebuild.txt",
+      "physicalRows": 30,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/badge_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/cap_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/cape_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/cloth_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/cut_block_level.txt",
+      "physicalRows": 7,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/foot_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/lucky_enhance.txt",
+      "physicalRows": 15,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/pet_sword_level.txt",
+      "physicalRows": 102,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/shoe_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/enhance/weapon_enhance.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/epurate_odds.txt",
+      "physicalRows": 6,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/epurate_type.txt",
+      "physicalRows": 6,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/common_enhance_ef_feed.txt",
+      "physicalRows": 7,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/common_enhance_ef_reset_grow.txt",
+      "physicalRows": 7,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/common_enhance_ef_reset_unlock.txt",
+      "physicalRows": 7,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/equip_evolution.txt",
+      "physicalRows": 27,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/equip_feed_attr_group.txt",
+      "physicalRows": 2883,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/equip_feed_exp.txt",
+      "physicalRows": 24,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/equip_feed_grow.txt",
+      "physicalRows": 129,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_feed/equip_feed_unlock.txt",
+      "physicalRows": 89,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_magic_attr_restrictions.txt",
+      "physicalRows": 8,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_recycle_enhance.txt",
+      "physicalRows": 18,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_recycle.txt",
+      "physicalRows": 449,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_shop/equip_shop_exchange.txt",
+      "physicalRows": 9129,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_shop/equip_shop_goods.txt",
+      "physicalRows": 12504,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equip_shop/equip_shop.txt",
+      "physicalRows": 26,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equiplingqi.txt",
+      "physicalRows": 136,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/equipsocket.txt",
+      "physicalRows": 103,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/exchange/faction_prestige_armory.txt",
+      "physicalRows": 26,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/exchange/faction_prestige_equip.txt",
+      "physicalRows": 30,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "physicalRows": 18,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/fu_info.txt",
+      "physicalRows": 122,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/fu.txt",
+      "physicalRows": 9,
+      "numericDescriptorRows": 8
+    },
+    {
+      "sourcePath": "settings/item/gang_tokens.txt",
+      "physicalRows": 22,
+      "numericDescriptorRows": 20
+    },
+    {
+      "sourcePath": "settings/item/gather_drop_item.ini",
+      "physicalRows": 721,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gem.txt",
+      "physicalRows": 29,
+      "numericDescriptorRows": 28
+    },
+    {
+      "sourcePath": "settings/item/gem/common_enhance_gem.txt",
+      "physicalRows": 50,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gem/item_gem.txt",
+      "physicalRows": 26,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gu_insect.txt",
+      "physicalRows": 32,
+      "numericDescriptorRows": 31
+    },
+    {
+      "sourcePath": "settings/item/gu_matrix_title.txt",
+      "physicalRows": 7,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gu_matrix.txt",
+      "physicalRows": 45,
+      "numericDescriptorRows": 44
+    },
+    {
+      "sourcePath": "settings/item/gu_setting.ini",
+      "physicalRows": 31,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gua2series.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/hb.txt",
+      "physicalRows": 48,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/hbsort.ini",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/horse.txt",
+      "physicalRows": 289,
+      "numericDescriptorRows": 288
+    },
+    {
+      "sourcePath": "settings/item/ib.txt",
+      "physicalRows": 85,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ibsort.ini",
+      "physicalRows": 15,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_attribute.txt",
+      "physicalRows": 4816,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_effect.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_inhesion_attr.txt",
+      "physicalRows": 8858,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_knife_stone.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_restrictions.txt",
+      "physicalRows": 59,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/item_setting.ini",
+      "physicalRows": 29,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/itemfilterrule.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/itemvalue.txt",
+      "physicalRows": 1468,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/jue.txt",
+      "physicalRows": 262,
+      "numericDescriptorRows": 261
+    },
+    {
+      "sourcePath": "settings/item/left_pearl.txt",
+      "physicalRows": 880,
+      "numericDescriptorRows": 879
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_attr_group.txt",
+      "physicalRows": 745,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_attr.txt",
+      "physicalRows": 106,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_disassembly_whitelist.txt",
+      "physicalRows": 14,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_disassembly.txt",
+      "physicalRows": 240,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_quench.txt",
+      "physicalRows": 52,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_quenchmaxnum.txt",
+      "physicalRows": 9,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/left_pearl/left_pearl_suit.txt",
+      "physicalRows": 202,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/anqi.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/bengdai.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/bi.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/biaohan.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/biaozhun.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/caiyao.txt",
+      "physicalRows": 5,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/chuansong.txt",
+      "physicalRows": 3,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/dao.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/gun.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/hushou.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/ItemInfo.txt",
+      "physicalRows": 1,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/jian.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/jianding.txt",
+      "physicalRows": 8,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/jiaoxiao.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/jiben.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/meijiu.txt",
+      "physicalRows": 5,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/qin.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/wotou.txt",
+      "physicalRows": 2,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/xingan.txt",
+      "physicalRows": 17,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/xizhang.txt",
+      "physicalRows": 12,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/zhuangtai.txt",
+      "physicalRows": 16,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lifeskill/zhushi.txt",
+      "physicalRows": 5,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lingshiattr_taishi.txt",
+      "physicalRows": 52,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lingshiattr.txt",
+      "physicalRows": 138,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/lingshipeifang.txt",
+      "physicalRows": 687,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/magic_effect.txt",
+      "physicalRows": 9,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ornament.txt",
+      "physicalRows": 1060,
+      "numericDescriptorRows": 1058
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalRows": 7850,
+      "numericDescriptorRows": 7814
+    },
+    {
+      "sourcePath": "settings/item/other1.txt",
+      "physicalRows": 7709,
+      "numericDescriptorRows": 7689
+    },
+    {
+      "sourcePath": "settings/item/pet_book.txt",
+      "physicalRows": 107,
+      "numericDescriptorRows": 106
+    },
+    {
+      "sourcePath": "settings/item/pet_feed_interactive.txt",
+      "physicalRows": 5,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet_feed.txt",
+      "physicalRows": 3,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet_level_up.txt",
+      "physicalRows": 100,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet_settings.ini",
+      "physicalRows": 66,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet.txt",
+      "physicalRows": 30,
+      "numericDescriptorRows": 29
+    },
+    {
+      "sourcePath": "settings/item/plate_item.txt",
+      "physicalRows": 115,
+      "numericDescriptorRows": 114
+    },
+    {
+      "sourcePath": "settings/item/quest.txt",
+      "physicalRows": 1574,
+      "numericDescriptorRows": 1572
+    },
+    {
+      "sourcePath": "settings/item/random_item.txt",
+      "physicalRows": 382,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/random_npc.txt",
+      "physicalRows": 146,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalRows": 2121,
+      "numericDescriptorRows": 2108
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalRows": 3242,
+      "numericDescriptorRows": 3234
+    },
+    {
+      "sourcePath": "settings/item/skill_app.txt",
+      "physicalRows": 11,
+      "numericDescriptorRows": 10
+    },
+    {
+      "sourcePath": "settings/item/stone.txt",
+      "physicalRows": 1263,
+      "numericDescriptorRows": 1262
+    },
+    {
+      "sourcePath": "settings/item/stonelim.txt",
+      "physicalRows": 112,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/suit_attribute.txt",
+      "physicalRows": 3203,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/surface.txt",
+      "physicalRows": 70,
+      "numericDescriptorRows": 69
+    },
+    {
+      "sourcePath": "settings/item/taishilingshiattr.txt",
+      "physicalRows": 168,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/twin_diagram.txt",
+      "physicalRows": 65,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/upgrade/cixiu.txt",
+      "physicalRows": 450,
+      "numericDescriptorRows": 449
+    },
+    {
+      "sourcePath": "settings/item/upgrade/upgrade_sc_equipment_chance.txt",
+      "physicalRows": 29,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/upgrade/upgrade_sc_equipment_cost.txt",
+      "physicalRows": 6,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/upgrade/upgrade_sc_equipment.txt",
+      "physicalRows": 25,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/usable.txt",
+      "physicalRows": 481,
+      "numericDescriptorRows": 480
+    },
+    {
+      "sourcePath": "settings/item/weapon_effect.txt",
+      "physicalRows": 72,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_common.txt",
+      "physicalRows": 53,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_dajiangshi.txt",
+      "physicalRows": 199,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_kuzi.txt",
+      "physicalRows": 199,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_maozi.txt",
+      "physicalRows": 53,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_pifeng.txt",
+      "physicalRows": 53,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_shoushi.txt",
+      "physicalRows": 53,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_skill.txt",
+      "physicalRows": 41,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_wuqi.txt",
+      "physicalRows": 32,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon_kf_xiezi.txt",
+      "physicalRows": 111,
+      "numericDescriptorRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalRows": 2773,
+      "numericDescriptorRows": 2738
+    }
+  ],
+  "runtimeAdmissionChanged": false,
+  "issuancePlanChanged": false,
+  "actualExistingParserConsumerIntegrity": {
+    "status": "CONFIGURATION_SCHEMA_AND_EXISTING_PARSER_INTEGRITY_PASS_WITH_SOURCE_GAPS",
+    "coverage": {
+      "inventoriedFiles": 195,
+      "exactByteFiles": 193,
+      "decodedFiles": 179,
+      "opaqueByteFiles": 14,
+      "unavailableFiles": 2,
+      "physicalRowsIncludingHeaders": 94395,
+      "numericDescriptorRows": 38339,
+      "missingSources": [
+        "settings/item/item_use_add.ini",
+        "settings/item/pet_summon.txt"
+      ]
+    },
+    "existingSixTableRows": 15710,
+    "existingSourceItemRows": 10620,
+    "existingSourceGrantDefinitions": 2,
+    "configuredNumericDescriptorRows": 38339,
+    "runtimeAdmissionChanged": false,
+    "issuancePlanChanged": false,
+    "functionalRegressionExecuted": false
+  },
+  "fullHostCompile": "pending-cumulative-worker",
+  "deterministicShardRegenerationMatched": true,
+  "shardManifest": {
+    "sha256": "5f1e3fb9bf13e0c2d0944a7e3c6859f5618708427e49a271049440faf24395bc",
+    "gitBlob": "50b9faff09cf1b227c2577a5d06f934749cd7101",
+    "bytes": 4144
+  },
+  "shardCount": 32,
+  "maxShardBytes": 204800,
+  "sourceRowCountIncludesHeadersAndBlankLines": true,
+  "oldConfiguredEquipmentDirectoryAndGrantPlanUnchanged": true,
+  "supersedesUnpublishedMonolithicGzip": true
+}

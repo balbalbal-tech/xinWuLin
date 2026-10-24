@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildProjectDirectory)/../..</RepositoryRoot></PropertyGroup>
+<ItemGroup>
+<Compile Include="../../server-business/Online/SourceItems/SourceItemConfiguration.cs" Link="SourceItemConfiguration.cs" />
+<Compile Include="../../server-business/Online/SourceItems/SourceItemCatalog.cs" Link="SourceItemCatalog.cs" />
+<Compile Include="$(RepositoryRoot)/server-business/Online/SourceItems/SourceEquipmentCatalog.cs" Link="SourceEquipmentCatalog.cs" />
+<Compile Include="$(RepositoryRoot)/server-business/Online/CombatTestItems/GsFullItemCatalog.cs" Link="GsFullItemCatalog.cs" />
+<EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+<EmbeddedResource Include="../../config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" />
+<ProjectReference Include="$(RepositoryRoot)/shared/Jianxia2.Shared.csproj" Condition="'$(SharedAssemblyPath)' == ''" />
+<Reference Include="Jianxia2.Shared" Condition="'$(SharedAssemblyPath)' != ''"><HintPath>$(SharedAssemblyPath)</HintPath></Reference>
+</ItemGroup></Project>

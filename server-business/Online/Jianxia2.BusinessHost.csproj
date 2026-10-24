@@ -66,5 +66,7 @@
     <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-definitions-3.v1.json" LogicalName="ConfiguredEquipment.Definitions.3" />
   </ItemGroup>
   <ItemGroup><EmbeddedResource Include="../../config/skill-configuration/all-source-skills.v1.json.gz" LogicalName="SourceSkills.ConfigurationCoverage" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+<EmbeddedResource Include="../../config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" /></ItemGroup>
 </Project>
 

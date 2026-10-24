@@ -59,6 +59,7 @@ internal sealed class SourceItemCatalog
     private readonly IReadOnlyDictionary<SourceItemKey, SourceItemGrantDefinition> _grants;
     private SourceItemCatalog(string identity, SourceItemRow[] rows, Dictionary<SourceItemKey, SourceItemGrantDefinition> grants)
     { Identity = identity; Rows = Array.AsReadOnly(rows); _grants = new ReadOnlyDictionary<SourceItemKey, SourceItemGrantDefinition>(grants); }
+    internal SourceItemConfiguration? FullConfiguration { get; private set; }
     internal string Identity { get; }
     internal IReadOnlyList<SourceItemRow> Rows { get; }
     internal IReadOnlyDictionary<SourceItemKey, SourceItemGrantDefinition> Grants => _grants;
@@ -73,9 +74,25 @@ internal sealed class SourceItemCatalog
         NoLinks(hashFile);
         if (new FileInfo(hashFile).Length is < 64 or > 66) throw new InvalidDataException("source_item_policy_pin_file");
         // Trusted deployment file. Never use a client/save field as this authority.
-        return LoadDirectory(root, File.ReadAllText(hashFile, Encoding.ASCII).Trim());
+        var catalog = LoadDirectory(root, File.ReadAllText(hashFile, Encoding.ASCII).Trim());
+        catalog.BindFullConfiguration(SourceItemConfiguration.Current);
+        return catalog;
     });
     internal static SourceItemCatalog Shipping => ShippingCatalog.Value;
+    internal void BindFullConfiguration(SourceItemConfiguration configuration)
+    {
+        foreach (var row in Rows)
+        {
+            var configured = configuration.RequireOrigin(row.Origin.SourcePath,row.Origin.PhysicalLine);
+            // Existing SourceItemOrigin hashes decoded UTF-8 lines, not original GB18030 row bytes.
+            // Preserve that identity scheme; the new configuration separately retains raw byte hashes.
+            if (Digest(string.Join("\t",configured.GetProperty("cells").EnumerateArray().Select(x=>x.GetString())))!=row.Origin.RowSha256 ||
+                !configured.GetProperty("cells").EnumerateArray().Select(x=>x.GetString()).SequenceEqual(row.Cells))
+                throw new InvalidDataException("source_item_full_configuration_row_binding");
+        }
+        FullConfiguration=configuration; // No change to _grants or equipment capability checks.
+    }
+
     internal static SourceItemCatalog LoadDirectory(string directory, string trustedPolicySha256)
     {
         string root = Path.GetFullPath(directory), policyPath = Path.Combine(root, "source-item-capabilities.json");
