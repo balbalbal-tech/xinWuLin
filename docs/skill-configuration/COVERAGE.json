@@ -1,0 +1,41 @@
+{
+  "status": "CONFIGURATION_SCHEMA_INTEGRITY_PASS_NOT_FUNCTIONAL_TEST",
+  "masterRows": 2895,
+  "learnListRows": 1245,
+  "rootCandidates": 733,
+  "derivedStages": 512,
+  "configuredCostRecords": 26,
+  "sourceRowHashesVerified": 2895,
+  "configurationImportedRows": 2895,
+  "sha256": "112ae1da85dcfb422087ec03a82bc98cada612e167945f5c2db268f56a34c132",
+  "bytes": 10482609,
+  "runtimeAdmissionChanged": false,
+  "functionalRegressionExecuted": false,
+  "actualConsumer": {
+    "status": "ACTUAL_CATALOG_CONSUMER_SCHEMA_PASS",
+    "rows": 2895,
+    "coverageRows": 2895,
+    "runtimeAdmissionChanged": false
+  },
+  "gzip": {
+    "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484",
+    "gitBlob": "319e64d51a37780b0d4178b4ca11f495ea4c40ee",
+    "bytes": 350162
+  },
+  "raw": {
+    "sha256": "112ae1da85dcfb422087ec03a82bc98cada612e167945f5c2db268f56a34c132",
+    "gitBlob": "3ccf1d342455feddd3305a06abd0bd3efd120ff8",
+    "bytes": 10482609
+  },
+  "relationSlots": 14475,
+  "resolvedEdges": 949,
+  "unresolvedEdges": 3,
+  "deterministicRegenerationMatched": true,
+  "gzipMtime": 0,
+  "gzipFilename": false,
+  "compressedBudgetBytes": 2097152,
+  "decompressedBudgetBytes": 16777216,
+  "fullHostBuildExecuted": false,
+  "exactModifiedCatalogConsumerCompiledAndLoaded": true,
+  "scope": "configuration-only; no runtime registration changes or functional regressions"
+}

@@ -1,0 +1,17 @@
+# All-row skill configuration coverage v1
+
+This batch completes a data-only configuration view of all2895 pinned GS master rows and the existing1245 learn-list rows (733 root candidates,512 derived stages). It does not make1245 skills executable. The existing six Type1-primary L1 entries and five source-primary visual entries are unchanged; those counts are not asserted to cover every legacy executor in the game.
+
+The existing `SourceSkillConfiguration.LoadEmbedded` now imports the compressed configuration through `Jianxia2.Shared.SourceSkills.SkillConfigurationCoverage`, validates its trusted raw SHA256, and compares every row/column against the existing master catalog before publishing `Current`. Its `Coverage` property exposes the imported configuration. The Host project embeds the new gzip under `SourceSkills.ConfigurationCoverage`. This is a real catalog-read path, not an unused audit file. Standalone compilation links that exact consumer source and embeds both actual resources, then invokes the actual `Current` loader for schema/source-integrity verification; no gameplay is executed.
+
+The configuration preserves all61 cell positions, including unnamed columns. Field groups describe identity, conditions, effects, scripts, missile presentation, and relation parameters without evaluating them. Former/following/next/subskill1/subskill2 edges preserve raw values and distinguish resolved source IDs from unresolved IDs and uninterpreted/empty values. Existing learn-list root/derived classifications and declared derived IDs are retained, not inferred as cast permissions. Script paths/source IDs/row hashes remain source identity, not effect formulas.
+
+All26 existing bounded cost records are copied intact with source/level/hash provenance. Unconfigured costs and unreviewed levels are explicitly unsupported, never zero/free defaults. Generic Lua evaluation, target conditions, effects/states, trigger timing, all-level costs and renderer capability remain unsupported unless a separate existing runtime executor admits them. This configuration grants no learning, ownership, cast, persistence or visual permission and changes no default launch mode.
+
+## Regeneration and import
+
+Build `tools/skill-configuration/SkillConfiguration.csproj` using .NET8. Its default RepositoryRoot is the repository root. Run the resulting tool with `<repository-root> <new-output.json.gz>`; existing outputs are refused. Input master and learn-list file hashes are pinned and changed inputs require explicit source review. All2895 original GB18030 line hashes are checked against retained raw source bytes. Run `--verify-embedded` to perform configuration-only integrity loading through the exact existing catalog consumer.
+
+The gzip has no timestamp, filename, comment or extra-header field and uses OS byte255. Same source and pinned SDK produce identical bytes; portability across different compression-library versions is not promised. Runtime reads enforce2MiB compressed and16MiB decompressed budgets plus the trusted raw SHA256. Aggregate gameplay/package budgets are outside this reader. The checked-in gzip is generated configuration, not executable code; regenerate to inspect/edit the JSON rather than manually changing compressed bytes.
+
+Validation for this batch is compilation, source pins, schema, complete row coverage and actual embedded-consumer import only. No functional regression matrix, listener, GUI, original GS process or user-computer action was run. Configuration coverage is not runtime-semantic completion.

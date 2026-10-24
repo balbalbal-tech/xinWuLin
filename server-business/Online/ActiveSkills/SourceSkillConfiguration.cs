@@ -13,6 +13,7 @@ internal sealed class SourceSkillConfiguration
     private static readonly Lazy<SourceSkillConfiguration> current = new(LoadEmbedded);
     internal static SourceSkillConfiguration Current => current.Value;
     private readonly IReadOnlyDictionary<int, SourceSkillDefinition> byId;
+    internal Jianxia2.Shared.SourceSkills.SkillConfigurationCoverage? Coverage { get; private set; }
     internal IReadOnlyList<string> Columns { get; }
     internal IReadOnlyCollection<SourceSkillDefinition> Skills { get; }
     private SourceSkillConfiguration(string[] columns, Dictionary<int, SourceSkillDefinition> rows)
@@ -27,7 +28,25 @@ internal sealed class SourceSkillConfiguration
     {
         using var stream = typeof(SourceSkillConfiguration).Assembly.GetManifestResourceStream(ResourceName)
             ?? throw new InvalidDataException("source_skill_catalog_missing");
-        return Load(stream);
+        var configuration = Load(stream);
+        using var compressed = typeof(SourceSkillConfiguration).Assembly.GetManifestResourceStream("SourceSkills.ConfigurationCoverage")
+            ?? throw new InvalidDataException("source_skill_configuration_coverage_missing");
+        if (!compressed.CanSeek || compressed.Length < 18 || compressed.Length > 2 * 1024 * 1024)
+            throw new InvalidDataException("source_skill_configuration_compressed_budget");
+        using var expanded = new System.IO.Compression.GZipStream(compressed, System.IO.Compression.CompressionMode.Decompress);
+        var coverage = Jianxia2.Shared.SourceSkills.SkillConfigurationCoverage.Load(expanded,
+            Convert.FromHexString("112ae1da85dcfb422087ec03a82bc98cada612e167945f5c2db268f56a34c132"));
+        if (coverage.Document.GetProperty("skills").GetArrayLength() != configuration.Skills.Count)
+            throw new InvalidDataException("source_skill_configuration_coverage_count");
+        foreach (var row in configuration.Skills)
+        {
+            var configured = coverage.Require(row.SourceSkillId);
+            if (configured.GetProperty("sourceLine").GetInt32() != row.SourceLine || configured.GetProperty("rawRowSha256").GetString() != row.RawRowSha256 ||
+                !configured.GetProperty("fields").EnumerateArray().OrderBy(x => x.GetProperty("columnIndex").GetInt32()).Select(x => x.GetProperty("raw").GetString()).SequenceEqual(row.Cells))
+                throw new InvalidDataException("source_skill_configuration_coverage_identity");
+        }
+        configuration.Coverage = coverage;
+        return configuration;
     }
     internal static SourceSkillConfiguration Load(Stream stream)
     {
