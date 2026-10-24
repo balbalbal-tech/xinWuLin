@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "totalAssertions": 625,
+  "pdbDocumentChecksumChecks": 588,
+  "productionChanges": 0,
+  "pin": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32",
+  "limitations": [
+    "No TCP/listener/client/GUI acceptance",
+    "Test contact position uses production CommitMetricRecord via reflection; no movement acceptance claim",
+    "Task variables, task/item/equipment receipts are created only by production creation and task operations",
+    "264\u2013267 remain denied; read-only plan only"
+  ],
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "sdk": "8.0.415"
+  },
+  "binaries": [
+    {
+      "name": "Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "309982fde80fc1614d1e509a295b1ee89aa4858fdc6f9abc4ec79d78a1c49791"
+    },
+    {
+      "name": "Jianxia2.BusinessHost.Tests.pdb",
+      "sha256": "33e63c6dfbc3f58f1b342ff9238966adfd6b6031b4c52cd430774388cf98f660"
+    },
+    {
+      "name": "Jianxia2.BusinessHost.dll",
+      "sha256": "eebe818bfd6d2aacc1d32cb3b68d9f9c0ce5d49ba7af0d2b4013d1ce7e2362c4"
+    },
+    {
+      "name": "Jianxia2.BusinessHost.pdb",
+      "sha256": "a3259dfa294f01835fcad29d33ca8ff06802ed98887d82daec3d71fba88eccd4"
+    }
+  ],
+  "behaviorChecks": 25,
+  "sourceAndCapabilityChecks": 8,
+  "pdbGuidAndDocumentPresenceChecks": 4,
+  "pdbSourceDocuments": {
+    "host": 584,
+    "test": 4
+  },
+  "countExplanation": "625 aggregate assertions = 25 behavior + 8 source/capability + 4 PDB GUID/presence + 588 PDB document checksums; not 625 gameplay tests.",
+  "finalProjectLayout": "tests/OriginalTaskItemFlowRecovery/OriginalTaskItemFlowRecovery.csproj",
+  "finalProjectBuildPassed": true,
+  "finalProjectRunPassed": true,
+  "logs": [
+    {
+      "name": "final-build.log",
+      "sha256": "b26d4f931c88398b86c3c3697db18ffa310060f321385f0f742993506868e977",
+      "bytes": 60
+    },
+    {
+      "name": "final-run.log",
+      "sha256": "9bdde9df7543f92e4390d39c045c3256e91d41fae356f00195ab4120874c9da2",
+      "bytes": 39841
+    }
+  ],
+  "sourceFiles": [
+    {
+      "name": "Program.cs",
+      "sha256": "5ca86ae9ef44db7079836e89377739c9ee642069193cd4ba5401c86d41ff844a"
+    },
+    {
+      "name": "OriginalTaskItemFlowRecovery.csproj",
+      "sha256": "d675a192a25c785eab88eec3e6b303e44635a95ca22fb6ab65b530b9ed6677c3"
+    }
+  ]
+}
