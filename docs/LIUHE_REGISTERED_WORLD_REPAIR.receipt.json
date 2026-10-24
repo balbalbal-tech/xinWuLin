@@ -1,0 +1,19 @@
+{
+  "baselineCommit": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32",
+  "baselineReproduction": "3/3 actual current-world captures reject liuhe_attribute_owner_fence; 9 checks",
+  "candidateChecks": 85,
+  "hostPdbSourceDocumentsMatched": 584,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "worldVersions": [
+    61,
+    62,
+    63
+  ],
+  "producerHash": "f8b959f755c143bef0831111b604d252f3f917e692b049ae3ae5e48cf7d9c4db",
+  "arithmeticHash": "855d3aa8fee35a2d67c333359d3eda8898a70aaad9739d6f7da8bb3c7b618bc1",
+  "scope": "Real fresh Open, original weapon construction and StageSwap, finite producer, snapshot/history, isolated Store ValidateAccepted and cast JSON only; no server/listener, full transaction, old-save, client or deployment test.",
+  "nativeLibrarySha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+}

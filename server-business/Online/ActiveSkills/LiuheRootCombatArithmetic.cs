@@ -81,16 +81,16 @@ internal static class LiuheRootCombatArithmetic
         51=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2Hash,
         52=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2FieldHash,
         53=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.V2EnduranceHash,
-        54=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostHash,
-        55=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostFieldHash,
-        56=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
+        MobileBladeRootCombatPolicy.RegisteredCostVersion=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostHash,
+        MobileBladeRootCombatPolicy.RegisteredCostFieldVersion=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostFieldHash,
+        MobileBladeRootCombatPolicy.RegisteredCostEnduranceVersion=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
         _=>false
     };
     private static bool KnownEnduranceWorld(LiuheAttributeWitness a)=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&(a.WorldVersion switch
     {
         50=>a.WorldHash==MobileBladeRootCombatPolicy.EnduranceHash,
         53=>a.WorldHash==MobileBladeRootCombatPolicy.V2EnduranceHash,
-        56=>a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
+        MobileBladeRootCombatPolicy.RegisteredCostEnduranceVersion=>a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
         _=>false
     });
     private static ProjectedPlayerAttack Project(BladePhysicalAttackSnapshot g)=>SourceAttack.Project(
