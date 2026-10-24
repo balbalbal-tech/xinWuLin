@@ -37,6 +37,7 @@ using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-service-save")
  Denied(q with{OperationId=10.ToString("x32"),EquipmentSlot=2},"combat_test_item_target_invalid","client grant slot forbidden");
  var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved&&!result.WasReplay,"actual Service grant durable commit");
  var inventory=f.Store.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"every configured source definition committed exactly once");
+ Check(inventory.CurrentWeight==2010&&inventory.MaximumWeight==100000&&inventory.BagSlots.Count==64&&inventory.FreeCells==45,"nineteen grant retains existing100000 weight and64-cell capacity");
  BusinessStore.Validate(f.Store.State);checks++;string granted=Snapshot();
  var replay=f.Service.Command(f.Caller,q);Check(replay.Accepted&&replay.WasReplay,"identical request observational replay");Check(Snapshot()==granted,"replay cannot regrant/change revisions");
  Denied(q with{TargetMap=1},"combat_test_operation_conflict","same operation changed intent");
@@ -275,7 +276,8 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-config
  BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);checks++;
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
 }
-// Two source-only entries exercise actual saved equipment state, never a reused user store.
+// Source-only entries exercise real level60 Service, actual cast116, cold reads and level gates.
+int addedEquipped=0,addedDenied=0;
 foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Appearance(d.Key) is null))
 {
  string path=Path.Combine(runDirectory,"source-only-"+d.Detail+"-"+d.Particular);long instance;
@@ -288,13 +290,44 @@ foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Ap
    var r=f.Service.Command(f.Caller,q);Check(r.Accepted&&r.Saved,"source-only durable "+a+": "+r.Code);
   }
   Commit(CombatTestItemPolicy.ConfiguredSingleAction(d.Key));instance=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single().InstanceId;
+  Commit("level-60");
+  if(d.RequiredLevel>60)
+  {
+   Check(f.Service.Open(f.Caller).Accepted,"high-level menu open");
+   string before=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+   var denied=f.Service.Command(f.Caller,f.Request("equip",++nonce) with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
+   Check(!denied.Accepted&&denied.Code=="combat_test_item_level_required","actual Service rejects level64+ "+d.Key);
+   Check(JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==before,"level refusal atomic "+d.Key);
+   addedDenied++;
+  }
+  else
+  {
   Commit("equip",q=>q with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
-  Check(CombatTestItemPolicy.EquippedStats(f.Store.State.AdventurePlayers[1]).WeaponType==d.Detail,"unknown visual retains source equipped weapon type");
+  if(d.Detail==5)
+  {
+   Commit("learn-all-skills");Commit("travel-out",q=>q with{TargetMap=105});
+   var state=f.Store.State;var player=state.AdventurePlayers[1];var actor=state.Gameplay.Actors[1];var test=state.CombatTestWorld!.Players[1];
+   var target=test.Combat!.Monsters.Values.OrderBy(m=>m.EntityId).First();
+   // Fixture positioning on a legal source spawn; not a movement/pathfinding test.
+   player.Position=target.Position;actor.X=target.Position.ScriptX;actor.Y=target.Position.ScriptY;
+   BusinessStore.Validate(state);f.Store.ValidateCombatTestExtra!(state);
+   Commit("cast-skill",q=>q with{SkillId=116,SkillLevel=1,CombatEpoch=test.Combat.Epoch,TargetId=target.EntityId,TargetGeneration=target.Generation,ExpectedTargetRevision=target.Revision});
+   Check(f.Store.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Single(r=>r.Intent.Action=="cast-skill").Equipment[2]==instance,"cast116 captures selected source instance "+d.Key);
+   if(d.Particular<10000)addedEquipped++;
+  }
+  }
+  if(d.RequiredLevel<=60)Check(CombatTestItemPolicy.EquippedStats(f.Store.State.AdventurePlayers[1]).WeaponType==d.Detail,"unknown visual retains source equipped weapon type");
  }
  using(var reopened=QaEnvironment.OpenStore(path,true))
  {
   BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);
-  var p=reopened.State.AdventurePlayers[1];Check(p.Inventory.Equipment[2]==instance,"new store reopens equipped unknown visual");
+  var p=reopened.State.AdventurePlayers[1];
+  if(d.RequiredLevel>60)
+  {
+   Check(p.Inventory.Equipment.Count==0&&p.Inventory.BagSlots.Contains(instance),"high-level refused item survives cold read in bag "+d.Key);
+   continue;
+  }
+  Check(p.Inventory.Equipment[2]==instance,"new store reopens equipped unknown visual");
   Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(d.Detail,d.PhysicalMin,d.PhysicalMax,d.MagicMin,d.MagicMax,0,0),"reopened source damage independent of null appearance");
   var clock=new TestClock();var rules=CombatTestCombatRules.Load(null);var service=new CombatTestService(reopened,true,(_,_)=>null,_=>null,()=>true,clock);QaEnvironment.HookService(service,rules,clock);
   var caller=new CombatTestCaller(1,1,"testowner",1);Check(service.Open(caller).Accepted,"reopened unequip menu");var v=service.View(caller)!;
@@ -306,6 +339,7 @@ foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Ap
   BusinessStore.Validate(reopened.State);Check(reopened.State.AdventurePlayers[1].Inventory.Equipment.Count==0&&reopened.State.AdventurePlayers[1].Inventory.BagSlots.Contains(instance),"unequip survives second cold reopen");
  }
 }
+Check(addedEquipped==9&&addedDenied==5,"nine added sticks cast at60; five remain level-rejected, not artificial Service growth");
 // Actual durable service history for both loadout ordering paths; never mutate resources to fake history.
 foreach(bool grantFirst in new[]{true,false})
 {
@@ -339,5 +373,28 @@ foreach(bool grantFirst in new[]{true,false})
   BusinessStore.Validate(store.State);store.ValidateCombatTestExtra!(store.State);checks++;
   Check(store.State.AdventurePlayers[1].Inventory.Equipment.Count==5&&store.State.CombatTestWorld!.Players[1].Items!.DefaultLoadoutApplied,"default loadout normal Store reopen");
  }
+}
+// Real capacity history: all grant families may no longer fit simultaneously.
+using(var f=new Fixture(Path.Combine(runDirectory,"configured-capacity-save"),true))
+{
+ int nonce=4000;
+ void Grant(string name,bool accepted)
+ {
+  Check(f.Service.Open(f.Caller).Accepted,"capacity menu open");
+  string before=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+  var result=f.Service.Command(f.Caller,f.Request(name,++nonce));
+  Check(accepted?result.Accepted&&result.Saved:!result.Accepted&&result.Code=="combat_test_item_bag_full","actual Service capacity "+name+": "+result.Code);
+  if(!accepted)Check(JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==before,"capacity refusal no mutation");
+ }
+ foreach(string name in new[]{"grant-equipment","grant-potions","grant-appearance-weapons"})Grant(name,true);
+ Grant(action,false); // Only13 cells remain: the19-item group must not partially insert.
+ foreach(var d in configured)Grant(CombatTestItemPolicy.ConfiguredSingleAction(d.Key),f.Store.State.AdventurePlayers[1].Inventory.FreeCells>0);
+ Check(f.Store.State.AdventurePlayers[1].Inventory.FreeCells==0,"real Service fills exactly64 cells");
+ Grant(consumableAction,false);
+}
+using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"configured-capacity-save"),true))
+{
+ BusinessStore.Validate(reopened.State);reopened.ValidateCombatTestExtra!(reopened.State);
+ Check(reopened.State.AdventurePlayers[1].Inventory.FreeCells==0&&reopened.State.AdventurePlayers[1].Inventory.BagSlots.Count==64,"valid full bag cold read");
 }
 Console.WriteLine($"PASS actual Service and Store {checks} checks; auth/owner/near-NPC/menu/request-shape/replay/conservation/durable-reopen/actual-cast/history. Service menu coverage included; rendered client GUI remains out of scope.");

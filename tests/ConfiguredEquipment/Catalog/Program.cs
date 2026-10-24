@@ -20,11 +20,20 @@ foreach(string key in new[]{"0/5/10003","0/14/10002"})
  var d=registry.Require(key);Check(registry.Appearance(key) is null&&registry.AppearanceAlias(key) is null,"unknown visual remains absent "+key);
  Check(d.PhysicalMin==(d.Detail==5?18:60)&&d.PhysicalMax==(d.Detail==5?36:120),"new source exact damage "+key);
 }
-Check(actual.Count==5,"bounded five active configured items");
+Check(actual.Count==19,"bounded nineteen active configured items");
+Check(actual.Sum(d=>d.Weight)==2010,"nineteen exact source weights total2010");
+int[] addedParticulars=[28,30,31,32,33,34,35,36,37,38,39,40,41,42];
+int[] addedLevels=[6,16,22,28,34,40,46,52,58,64,70,76,86,96];
+foreach(var pair in addedParticulars.Zip(addedLevels))
+{
+ var d=registry.Require("0/5/"+pair.First);
+ Check(d.RequiredLevel==pair.Second&&d.Detail==5,"source required level "+d.Key);
+ Check(registry.Appearance(d.Key) is null&&registry.AppearanceAlias(d.Key) is null,"new batch does not invent historical mapping "+d.Key);
+}
 Check(registry.Require(item.Key)==item,"expected all derived fields equal actual");Check(registry.Appearance(item.Key) is{UnityItem:1009,Model:4226,HandType:2,Resource:"wea_stick_4"},"exact existing model binding");
 Check(registry.GrantDefinitions(ConfiguredCombatTestItemCatalog.Action).SequenceEqual(actual),"same grant definitions");Check(registry.Identity==GsFullItemCatalog.Hash(selection),"snapshot bytes identity");registry.RequireIdentity(registry.Identity);checks++;
 Reject(()=>registry.Appearance("0/5/999999"),"unknown key still fails instead of null visual");
-Reject(()=>registry.RequireIdentity(new string('0',64)),"changed snapshot rejected");Reject(()=>registry.GrantDefinitions("anything"),"unknown group");Reject(()=>registry.Require("0/5/30"),"no implicit alltable admission");
+Reject(()=>registry.RequireIdentity(new string('0',64)),"changed snapshot rejected");Reject(()=>registry.GrantDefinitions("anything"),"unknown group");Reject(()=>registry.Require("0/5/43"),"no implicit alltable admission");
 byte[] Change(Action<JsonObject> change){var j=JsonNode.Parse(selection)!.AsObject();change(j);return Encoding.UTF8.GetBytes(j.ToJsonString());}
 JsonObject Entry(JsonObject j)=>j["entries"]![0]!.AsObject();
 Reject(()=>ConfiguredCombatTestItemCatalog.ParseSelection(Change(j=>Entry(j)["profile"]=ConfiguredCombatTestItemCatalog.UnmappedProfile)),"cannot conceal known historical visual as unknown");

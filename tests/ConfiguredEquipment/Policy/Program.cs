@@ -94,9 +94,28 @@ Check(Apply(lotus,lotusAction)=="combat_test_configured_consumable_already_owned
 Check(Apply(lotus,consumableAction) is null,"first selection remains independent of second action");
 Check(lotus.CombatTestWorld!.Players[id].Items!.Grants.Count==2&&lotus.CombatTestWorld.Players[id].Items!.Grants.All(g=>g.CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity),"distinct actions share correct consumable catalog identity, not equipment identity");
 Validate(Clone(lotus));checks++;
-// Current deployments cannot honestly fill64 cells by normal grants: verify the bound.
+// Nineteen configured items can exceed64 total grant cells. Fill a valid bag through real grants.
 int maximumGrantCells=CombatTestItemPins.Items.Count(d=>!d.IsPotion)+CombatTestItemPins.Items.Where(d=>d.IsPotion).Sum(d=>(CombatTestItemPolicy.PotionStock+d.MaximumStack-1)/d.MaximumStack)+CombatTestAppearanceWeaponCatalog.Pins.Count+configured.Count+ConfiguredConsumableCatalog.Registry.Definitions.Count;
-Check(maximumGrantCells<64,"current deployed grants fit bag; valid full-capacity branch is not claimed tested");
+Check(maximumGrantCells>64,"combined deployed grants exceed unchanged64-cell bag");
+var full=Fresh();
+foreach(string grant in new[]{"grant-equipment","grant-potions","grant-appearance-weapons"})Check(Apply(full,grant) is null,"legal capacity fixture "+grant);
+string beforeBatchFull=JsonSerializer.Serialize(full,BusinessStore.Json);
+Check(Apply(full,ConfiguredCombatTestItemCatalog.Action)=="combat_test_item_bag_full","whole nineteen batch refused when only13 cells remain");
+Check(JsonSerializer.Serialize(full,BusinessStore.Json)==beforeBatchFull,"whole batch capacity refusal never partially inserts");
+foreach(var d in configured)
+{
+ string single=CombatTestItemPolicy.ConfiguredSingleAction(d.Key);
+ string beforeFull=JsonSerializer.Serialize(full,BusinessStore.Json);
+ bool space=full.AdventurePlayers[id].Inventory.FreeCells>0;
+ var code=Apply(full,single);
+ Check(space?code is null:code=="combat_test_item_bag_full","single obeys actual capacity "+d.Key);
+ if(!space)Check(JsonSerializer.Serialize(full,BusinessStore.Json)==beforeFull,"full bag grant refusal atomic");
+}
+Check(full.AdventurePlayers[id].Inventory.FreeCells==0&&full.AdventurePlayers[id].Inventory.BagSlots.Count==64,"valid sixty-four occupied cells without forged items");
+Validate(Clone(full));checks++;
+string validFullBefore=JsonSerializer.Serialize(full,BusinessStore.Json);
+Check(Apply(full,consumableAction)=="combat_test_item_bag_full","valid full bag refuses new consumable");
+Check(JsonSerializer.Serialize(full,BusinessStore.Json)==validFullBefore,"full bag consumable refusal atomic");
 var malformedFull=Clone(medicine);malformedFull.AdventurePlayers[id].Inventory.BagSlots=Enumerable.Repeat(malformedFull.AdventurePlayers[id].Inventory.Items.Keys.First(),64).ToList();
 string malformedBefore=JsonSerializer.Serialize(malformedFull,BusinessStore.Json);
 Check(Apply(malformedFull,consumableAction)=="combat_test_item_state_invalid","fabricated full bag fails ledger authority, not a valid capacity fixture");
@@ -123,6 +142,8 @@ Check(Apply(s,"equip",instance,1,2) is null,"actual equip");Check(p.Inventory.Eq
 Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(5,18,36,0,0,0,0),"GS derived damage reaches real stats");Check(CombatTestItemPolicy.View(s,id,2000).Single(i=>i.InstanceId==instance) is{CanEquip:false,CanUse:false,CanUnequip:true,EquipmentSlot:2},"equipped view");
 var roundtrip=Clone(s);Validate(roundtrip);checks++;Check(CombatTestItemPolicy.EquippedStats(roundtrip.AdventurePlayers[id])==CombatTestItemPolicy.EquippedStats(p),"serialize/revalidate preserves combat stats");
 Check(Apply(s,"unequip",instance,1,2) is null,"actual unequip");Check(p.Inventory.Items.Count==configured.Count&&p.Inventory.FreeCells==64-configured.Count&&p.Inventory.Equipment.Count==0&&p.Inventory.CurrentWeight==configuredWeight,"unequip conservation");Check(CombatTestItemPolicy.EquippedStats(p)==new CombatTestEquipmentStats(-1,0,0,0,0,0,0),"unequip clears stats");
+// Pure Policy boundary probe only; this does not claim Service progression above60.
+s.Gameplay.Actors[id].Level=100;
 foreach(var definition in configured)
 {
  long selected=p.Inventory.Items.Values.Single(i=>CombatTestItemPolicy.Matches(i,definition)).InstanceId;
