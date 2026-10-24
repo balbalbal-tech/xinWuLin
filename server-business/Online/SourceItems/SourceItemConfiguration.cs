@@ -8,7 +8,7 @@ internal sealed record ConfiguredSourceItemDescriptor(SourceItemKey Key,string S
 internal sealed class SourceItemConfiguration
 {
  internal const string ResourceName="SourceItems.FullConfiguration";
- internal const string TrustedRawSha256="5950adb79031913c3a4fd70549aafb96dc6f9b5ee1b76decf1d6ccc02d8d6717";
+ internal const string TrustedRawSha256="a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7";
  private static readonly Lazy<SourceItemConfiguration> current=new(LoadEmbedded);
  internal static SourceItemConfiguration Current=>current.Value;
  internal JsonElement Document{get;}
@@ -26,7 +26,7 @@ internal sealed class SourceItemConfiguration
   using var manifest=assembly.GetManifestResourceStream(ResourceName+".Manifest")??throw new InvalidDataException("item_configuration_manifest_missing");
   if(!manifest.CanSeek||manifest.Length is <1 or >65536)throw new InvalidDataException("item_configuration_manifest_budget");
   byte[] manifestBytes=new byte[(int)manifest.Length];manifest.ReadExactly(manifestBytes);
-  if(Convert.ToHexString(SHA256.HashData(manifestBytes)).ToLowerInvariant()!="5f1e3fb9bf13e0c2d0944a7e3c6859f5618708427e49a271049440faf24395bc")throw new InvalidDataException("item_configuration_manifest_pin");
+  if(Convert.ToHexString(SHA256.HashData(manifestBytes)).ToLowerInvariant()!="c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed")throw new InvalidDataException("item_configuration_manifest_pin");
   using var parsed=JsonDocument.Parse(manifestBytes);var m=parsed.RootElement;
   int compressedSize=m.GetProperty("compressedBytes").GetInt32();
   if(m.GetProperty("schemaVersion").GetInt32()!=1||compressedSize is <18 or >8*1024*1024||m.GetProperty("expandedBytes").GetInt32() is <1 or >128*1024*1024||m.GetProperty("expandedSha256").GetString()!=TrustedRawSha256||m.GetProperty("parts").GetArrayLength() is <1 or >64)throw new InvalidDataException("item_configuration_manifest_schema");

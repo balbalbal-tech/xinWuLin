@@ -1,22 +1,21 @@
 {
-  "status": "CONFIGURATION_EXPORT_WITH_EXPLICIT_SOURCE_GAPS",
+  "status": "CONFIGURATION_EXACT_BYTES_COMPLETE_WITH_OPAQUE_SOURCES",
   "coverage": {
     "inventoriedFiles": 195,
-    "exactByteFiles": 193,
-    "decodedFiles": 179,
-    "opaqueByteFiles": 14,
-    "unavailableFiles": 2,
-    "physicalRowsIncludingHeaders": 94395,
+    "exactByteFiles": 195,
+    "decodedFiles": 180,
+    "opaqueByteFiles": 15,
+    "unavailableFiles": 0,
+    "physicalRowsIncludingHeaders": 94425,
     "numericDescriptorRows": 38339,
-    "missingSources": [
-      "settings/item/item_use_add.ini",
-      "settings/item/pet_summon.txt"
-    ]
+    "missingSources": []
   },
-  "rawSha256": "5950adb79031913c3a4fd70549aafb96dc6f9b5ee1b76decf1d6ccc02d8d6717",
-  "rawBytes": 50460324,
-  "gzipSha256": "3e49dbf79387ba7778feb5977a950d650fb9652d945af7f076d06f51bb0b414c",
-  "gzipBytes": 6493197,
+  "rawSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "rawBytes": 50469371,
+  "gzipSha256": "3482eed7f3144270cf319b7ba764e6304df8f1d6353b314bd10b7b370f81b45c",
+  "gzipBytes": 6496233,
+  "manifestSha256": "c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed",
+  "unchangedTables": 193,
   "perTable": [
     {
       "sourcePath": "settings/item/abrade_rate.ini",
@@ -764,6 +763,11 @@
       "numericDescriptorRows": 0
     },
     {
+      "sourcePath": "settings/item/pet_summon.txt",
+      "physicalRows": 30,
+      "numericDescriptorRows": 0
+    },
+    {
       "sourcePath": "settings/item/pet.txt",
       "physicalRows": 30,
       "numericDescriptorRows": 29
@@ -916,39 +920,5 @@
   ],
   "runtimeAdmissionChanged": false,
   "issuancePlanChanged": false,
-  "actualExistingParserConsumerIntegrity": {
-    "status": "CONFIGURATION_SCHEMA_AND_EXISTING_PARSER_INTEGRITY_PASS_WITH_SOURCE_GAPS",
-    "coverage": {
-      "inventoriedFiles": 195,
-      "exactByteFiles": 193,
-      "decodedFiles": 179,
-      "opaqueByteFiles": 14,
-      "unavailableFiles": 2,
-      "physicalRowsIncludingHeaders": 94395,
-      "numericDescriptorRows": 38339,
-      "missingSources": [
-        "settings/item/item_use_add.ini",
-        "settings/item/pet_summon.txt"
-      ]
-    },
-    "existingSixTableRows": 15710,
-    "existingSourceItemRows": 10620,
-    "existingSourceGrantDefinitions": 2,
-    "configuredNumericDescriptorRows": 38339,
-    "runtimeAdmissionChanged": false,
-    "issuancePlanChanged": false,
-    "functionalRegressionExecuted": false
-  },
-  "fullHostCompile": "pending-cumulative-worker",
-  "deterministicShardRegenerationMatched": true,
-  "shardManifest": {
-    "sha256": "5f1e3fb9bf13e0c2d0944a7e3c6859f5618708427e49a271049440faf24395bc",
-    "gitBlob": "50b9faff09cf1b227c2577a5d06f934749cd7101",
-    "bytes": 4144
-  },
-  "shardCount": 32,
-  "maxShardBytes": 204800,
-  "sourceRowCountIncludesHeadersAndBlankLines": true,
-  "oldConfiguredEquipmentDirectoryAndGrantPlanUnchanged": true,
-  "supersedesUnpublishedMonolithicGzip": true
+  "functionalRegressionExecuted": false
 }

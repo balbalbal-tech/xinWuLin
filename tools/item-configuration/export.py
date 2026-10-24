@@ -50,4 +50,4 @@ for i,start in enumerate(range(0,len(encoded),200*1024)):
 manifest=dict(schemaVersion=1,compressedBytes=len(encoded),compressedSha256=sha(encoded),expandedBytes=len(raw),expandedSha256=sha(raw),parts=parts)
 (output/'all-source-items.v1.parts.json').write_text(json.dumps(manifest,separators=(',',':')))
 
-print(json.dumps(dict(status='CONFIGURATION_EXPORT_WITH_EXPLICIT_SOURCE_GAPS',coverage=result['coverage'],rawSha256=sha(raw),rawBytes=len(raw),gzipSha256=sha(encoded),gzipBytes=len(encoded),perTable=counts,runtimeAdmissionChanged=False,issuancePlanChanged=False),ensure_ascii=False,indent=2))
+print(json.dumps(dict(status=('CONFIGURATION_EXPORT_WITH_EXPLICIT_SOURCE_GAPS' if missing else 'CONFIGURATION_EXACT_BYTES_COMPLETE_WITH_OPAQUE_SOURCES' if opaque_count else 'CONFIGURATION_EXACT_BYTES_AND_TEXT_COMPLETE'),coverage=result['coverage'],rawSha256=sha(raw),rawBytes=len(raw),gzipSha256=sha(encoded),gzipBytes=len(encoded),perTable=counts,runtimeAdmissionChanged=False,issuancePlanChanged=False),ensure_ascii=False,indent=2))
