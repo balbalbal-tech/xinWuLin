@@ -1,0 +1,18 @@
+[
+  {
+    "source": "LuohanRootCombatArithmetic.cs",
+    "sourceSha256": "5fb514134a66399b01681ee90fc38c2dd491245a965a5e48e765c3ab4459622d",
+    "oracle": "PinnedType1PrimaryOracle.cs",
+    "transform": "Keep original usings, namespace and class body. Rename LuohanRootCombatArithmetic to PinnedType1PrimaryOracle and Type1PrimaryExecutionPlan to PinnedType1PrimaryPlan. Omit shared record declarations already referenced from Host.",
+    "sourceBlob": "9d88e2af9b4a32a56e6ee8987978a32171308ea4",
+    "sourceCommit": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32"
+  },
+  {
+    "source": "Type1PrimaryExecutionPlan.cs",
+    "sourceSha256": "b25c68874c58d2b9eb7585cb06faa43e119687088539c99bdf8b58f5dbbacde8",
+    "oracle": "PinnedType1PrimaryPlan.cs",
+    "transform": "Keep original usings, namespace and class body. Rename LuohanRootCombatArithmetic to PinnedType1PrimaryOracle and Type1PrimaryExecutionPlan to PinnedType1PrimaryPlan. Omit shared record declarations already referenced from Host.",
+    "sourceBlob": "f9c394eb359e9be5f9c3f492a75152318d387215",
+    "sourceCommit": "0bc20f8dc69ec9a884c7194096eaa58ce5bdfb32"
+  }
+]

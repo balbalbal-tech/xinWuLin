@@ -8,4 +8,5 @@
     <Content Include="../../config/runtime-skill-sources/gas/35.lua;../../config/runtime-skill-sources/gas/36.lua;../../config/runtime-skill-sources/gas/38.lua;../../config/runtime-skill-sources/gas/39.lua;../../config/runtime-skill-sources/gas/41.lua" Link="config/runtime-skill-sources/gas/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../config/runtime-skill-sources/fuhu/46.lua" Link="config/runtime-skill-sources/fuhu/46.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup><Compile Remove="LegacyType1PrimaryOracle.cs" /></ItemGroup>
 </Project>

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "baseCommit": "8632ca1149fcd256f9cbb6f52817c0af0deb62e8",
+  "productionChanges": [
+    "embedded fixed JSON registry",
+    "strict lazy first-lookup parser and closed named capability bindings",
+    "actual existing Plan table constructed from parsed entries",
+    "Host embeds registry resource"
+  ],
+  "existingSourceIds": [
+    35,
+    36,
+    38,
+    39,
+    41,
+    46
+  ],
+  "traceCombinations": 9252,
+  "traceCombinationDimensions": {
+    "skills": 6,
+    "probabilitySeeds": 257,
+    "externalSeeds": 3,
+    "hpBoundaries": 2
+  },
+  "primaryChecks": 28348,
+  "primaryPdbDocuments": {
+    "Host": 585,
+    "test": 6
+  },
+  "cumulativeRegression": {
+    "equipmentCatalog": 75,
+    "equipmentPolicy": 767,
+    "equipmentServiceStore": 710,
+    "liuhe": 85,
+    "taskFlowAggregate": 626,
+    "taskFlowPdbDocuments": {
+      "Host": 585,
+      "test": 4
+    }
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "equipmentSelectionSha256": "a71f12a7a2d6059097c25b82fae08fd73a666222061f40d03a3234dadf392352",
+  "registryResourceSha256": "22d0f3e4fe4afea855b80dcf0d065a74b1368324e942763322ab7e641ea465cf",
+  "bounds": "Only fixed equivalent six L1 primary registrations. No new skill/level permission, arbitrary registration, runtime reload, source input mutation, world/receipt identity change, original GS executable, listener, client GUI or deployment. Aggregate task count includes PDB checks, not that many gameplay cases.",
+  "oracle": "Current pinned Luohan arithmetic and pre-registry hardcoded plan class, test-only identifier renaming. Older legacy fixed4/3 oracle excluded from compilation, not used to change current v3 source-defense input.",
+  "parserInputIsolation": "Private byte snapshot shared by parsing and seal; post-call mutation and 300 concurrent-mutation attempts checked."
+}

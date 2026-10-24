@@ -17,15 +17,9 @@ internal sealed class Type1PrimaryExecutionPlan
         DefenseKind defense, Action validate)
     { SourceId=source; DisplayId=display; Contract=contract; Snapshot=snapshot; Defense=defense; validateSource=validate; }
     private static readonly IReadOnlyDictionary<int,Type1PrimaryExecutionPlan> Existing =
-        new Dictionary<int,Type1PrimaryExecutionPlan>
-        {
-            [35]=new(35,11069,LuohanRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,LuohanRootCombatArithmetic.ValidateSource),
-            [36]=new(36,11070,JiayeRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,JiayeRootCombatArithmetic.ValidateSource),
-            [38]=new(38,11072,WeituoRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,WeituoRootCombatArithmetic.ValidateSource),
-            [39]=new(39,11073,WenshuRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.SourceInitialWrites,WenshuRootCombatArithmetic.ValidateSource),
-            [41]=new(41,11075,DaxumiRootCombatArithmetic.Contract,SnapshotKind.Glove,DefenseKind.ExistingDaxumiWitness,DaxumiRootCombatArithmetic.ValidateSource),
-            [46]=new(46,11046,FuhuRootCombatArithmetic.Contract,SnapshotKind.Staff,DefenseKind.SourceInitialWrites,FuhuRootCombatArithmetic.ValidateSource)
-        };
+        new System.Collections.ObjectModel.ReadOnlyDictionary<int,Type1PrimaryExecutionPlan>(
+            Type1PrimaryExecutionRegistry.Current.Entries.ToDictionary(e=>e.SourceId,
+                e=>new Type1PrimaryExecutionPlan(e.SourceId,e.DisplayId,e.Contract,e.Snapshot,e.Defense,e.ValidateSource)));
     internal static Type1PrimaryExecutionPlan? Find(int source)=>Existing.GetValueOrDefault(source);
     internal static Type1PrimaryExecutionPlan Require(int source,int level)
     {
