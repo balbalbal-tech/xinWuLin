@@ -82,6 +82,11 @@ public sealed partial class SourceWorldStartup
 /// <summary>Read-only production reader audit; never a startup, admission, or executable plan.</summary>
 public static class SourcePopulationAudit
 {
+    /// <summary>Explicit full configuration import for population authoring/query only.
+    /// This never creates a runtime policy, allocates a population, or opens a listener.</summary>
+    public static SourceMonsterConfiguration LoadImportedConfiguration(SourceMonsterConfigurationReference input)
+        => SourceMonsterConfiguration.Load(input);
+
     public const string Kind="NEW-source-population-reader-audit-v1";
     /// <returns>The number of maps rejected by the original reader or catalog comparison.</returns>
     public static int Prepare(string inputPath,string outputDirectory)
