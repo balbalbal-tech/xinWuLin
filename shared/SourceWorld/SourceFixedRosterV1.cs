@@ -42,6 +42,7 @@ public static class SourceFixedWire
     public const string PresentationProfile = "NEW-fixed-region-presentation-v2";
     public const string InitializationProfile = "NEW-fixed-noncombat-display-v1";
     public const string SourceScalarInitializationProfile = "NEW-fixed-source-hp-level-display-v1";
+    public const string Kind0PositiveInitializationProfile = "NEW-fixed-source-kind0-positive-scalars-display-v1";
     public const string SourceDefaultInitializationProfile = "NEW-fixed-source-default-scalars-display-v1";
     public static string HpDefaultRule(int? sourceHp) => sourceHp is null?"source-empty-loader0-nonpositive-hp1":
         sourceHp<=0?"source-nonpositive-hp1":"source-positive-hp";
@@ -218,7 +219,7 @@ public static class SourceFixedWire
                 !ids.Add(t.FixedTemplateIdentitySha256)) throw Bad("template");
             Hash(t.FixedTemplateIdentitySha256); Text(t.VisualDescriptorId, 160, false);
             var p = t.Initialization;
-            if (p is null || p.Profile is not (InitializationProfile or SourceScalarInitializationProfile or SourceDefaultInitializationProfile) ||
+            if (p is null || p.Profile is not (InitializationProfile or SourceScalarInitializationProfile or SourceDefaultInitializationProfile or Kind0PositiveInitializationProfile) ||
                 p.InternalLevel < (p.Profile==SourceDefaultInitializationProfile?0:1) || p.InternalLevel > 65535 ||
                 p.InternalHp is < 1 or > 1000000 || p.InternalKind != 0 || p.InternalHpRecoveryGate != 0)
                 throw Bad("initialization");
@@ -230,8 +231,8 @@ public static class SourceFixedWire
                     p.InternalLevel!=level||p.InternalHp!=(hp<=0?1:hp)||p.HpSourceRule!=HpDefaultRule(t.SourceHp)||
                     p.LevelSourceRule!=LevelDefaultRule(t.SourceLevel))throw Bad("source_default_initialization");
             }
-            if(p.Profile==SourceScalarInitializationProfile&&
-                (t.SourceKind is not (3 or 6)||t.SourceLevel is not (>=1 and <=65535)||t.SourceHp is not (>=1 and <=1000000)||
+            if((p.Profile is SourceScalarInitializationProfile or Kind0PositiveInitializationProfile)&&
+                ((p.Profile==Kind0PositiveInitializationProfile?t.SourceKind!=0:t.SourceKind is not (3 or 6))||t.SourceLevel is not (>=1 and <=65535)||t.SourceHp is not (>=1 and <=1000000)||
                  p.InternalLevel!=t.SourceLevel||p.InternalHp!=t.SourceHp))throw Bad("source_scalar_initialization");
             if (identity.Version == Version)
             {

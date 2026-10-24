@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 3,
+  "adapterPolicy": "NEW",
+  "adapterId": "NEW-gs108-kind0-unmapped-client-placeholder-v3",
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "ordinaryWorldActivation": false,
+  "matchingPolicy": "explicit-fixed-origin-identity-only",
+  "missingMappingPolicy": "client-placeholder-only",
+  "evidenceSha256": "dc2220a2f557eb6d559d4f796c3767fc0233a67250f1b8219d3d98ef87232918",
+  "pins": {
+    "sourceRepository": "balbalbal-tech/gs",
+    "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "templateTablePath": "settings/npcs.txt",
+    "templateTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "templateTableGitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+    "clientRepository": "balbalbal-tech/jianxia2",
+    "clientRevisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "clientWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "assetRepository": "balbalbal-tech/xinWuLin",
+    "assetRevisionSha1": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+    "assetManifestGitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+  },
+  "mappings": [],
+  "clientPlaceholder": {
+    "profile": "NEW-client-unmapped-presentation-v1",
+    "sourceInventorySha256": "b4251001040a6ecfa6fdcaaa6bbb7b7614b1a6b409a14b71bde34f27ee4b4d4e",
+    "sourceGsMapId": 108,
+    "descriptorId": "NEW-gs108-shared-client-placeholder-v1",
+    "mobileMapId": 9,
+    "reason": "Explicit client presentation placeholder for unknown GS-to-client mapping; not a source mapping, profession, or interaction grant."
+  }
+}

@@ -97,11 +97,13 @@ public sealed class NewFixedNoncombatPolicy
     public const string Profile="NEW-fixed-noncombat-display-v1";
     public const string SourceScalarsProfile=SourceFixedWire.SourceScalarInitializationProfile;
     public const string SourceDefaultsProfile=SourceFixedWire.SourceDefaultInitializationProfile;
+    // NEW safety budget only: kind0 positive HP/level display, never original combat/AI initialization.
+    public const string Kind0PositiveProfile=SourceFixedWire.Kind0PositiveInitializationProfile;
     public bool UsesSourceDefaults=>SelectedProfile==SourceDefaultsProfile;
     public string? HpSourceRule { get; }
     public string? LevelSourceRule { get; }
     public string SelectedProfile { get; }
-    public bool UsesSourceScalars=>SelectedProfile is SourceScalarsProfile or SourceDefaultsProfile;
+    public bool UsesSourceScalars=>SelectedProfile is SourceScalarsProfile or SourceDefaultsProfile or Kind0PositiveProfile;
     public string? ResolvedTemplateIdentitySha256 { get; }
     public int InternalLevel { get; }
     public int InternalHp { get; }
@@ -116,11 +118,12 @@ public sealed class NewFixedNoncombatPolicy
     {
         ArgumentNullException.ThrowIfNull(acceptedSourceKinds);
         var kinds=acceptedSourceKinds.Take(257).ToArray();
-        bool source=profile is SourceScalarsProfile or SourceDefaultsProfile;
+        bool source=profile is SourceScalarsProfile or SourceDefaultsProfile or Kind0PositiveProfile;
         bool defaults=profile==SourceDefaultsProfile;
         bool scalarDomain=source&&resolvedTemplate is null ? internalLevel==0&&internalHp==0 :
             internalLevel>=(defaults?0:1)&&internalLevel<=ushort.MaxValue&&internalHp is >=1 and <=1_000_000;
-        if(profile is not (Profile or SourceScalarsProfile or SourceDefaultsProfile)||!scalarDomain||
+        if(profile is not (Profile or SourceScalarsProfile or SourceDefaultsProfile or Kind0PositiveProfile)||!scalarDomain||
+            (profile==Kind0PositiveProfile&&(kinds.Length!=1||kinds[0]!=0))||
             kinds.Length is <1 or >256||kinds.Any(k=>k is <0 or >255)||kinds.Distinct().Count()!=kinds.Length||
             string.IsNullOrWhiteSpace(reason)||reason.Length>1024)throw new SourceSpawnDescriptorException("fixed_noncombat_policy");
         Array.Sort(kinds);SelectedProfile=profile;ResolvedTemplateIdentitySha256=resolvedTemplate;
@@ -154,7 +157,7 @@ public sealed class NewFixedNoncombatPolicy
             }
             return new(SelectedProfile,level,hp,AcceptedSourceKinds,Reason,template.IdentitySha256,hpRule,levelRule);
         }
-        if(template.SourceKind is not (3 or 6)||template.SourceLevel is not (>=1 and <=ushort.MaxValue)||
+        if((SelectedProfile==Kind0PositiveProfile?template.SourceKind!=0:template.SourceKind is not (3 or 6))||template.SourceLevel is not (>=1 and <=ushort.MaxValue)||
             template.SourceHp is not (>=1 and <=1_000_000))
             throw new SourceSpawnDescriptorException("fixed_preallocation_source_scalar_domain");
         if(ResolvedTemplateIdentitySha256 is not null)
