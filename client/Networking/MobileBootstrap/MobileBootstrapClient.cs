@@ -100,13 +100,16 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false, bool enableGsNpcHealthV2 = false, int taskFlowVersion = 0, bool enableRegisteredSkillTargets = false, SourceNpcClientConfiguration? sourceWorldConfiguration = null, SourceFixedClientConfiguration? sourceFixedConfiguration = null, MobileFixedShopPreviewConfiguration? fixedShopPreviewConfiguration = null)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false, bool enableGsNpcHealthV2 = false, int taskFlowVersion = 0, bool enableRegisteredSkillTargets = false, SourceNpcClientConfiguration? sourceWorldConfiguration = null, SourceFixedClientConfiguration? sourceFixedConfiguration = null, MobileFixedShopPreviewConfiguration? fixedShopPreviewConfiguration = null, MobileFixedTextPreviewConfiguration? fixedTextPreviewConfiguration = null)
     {
         SourceWorldConfiguration = sourceWorldConfiguration;
         SourceFixedConfiguration = sourceFixedConfiguration;
         if(fixedShopPreviewConfiguration is not null&&(sourceFixedConfiguration is null||fixedShopPreviewConfiguration.Identity.Fixed!=sourceFixedConfiguration.Identity))
             throw new InvalidDataException("fixed_preview_requires_matching_fixed_configuration");
         FixedShopPreviewConfiguration=fixedShopPreviewConfiguration;
+        if(fixedTextPreviewConfiguration is not null&&(sourceFixedConfiguration is null||fixedTextPreviewConfiguration.Identity.Fixed!=sourceFixedConfiguration.Identity))
+            throw new InvalidDataException("fixed_text_preview_fixed_identity");
+        FixedTextPreviewConfiguration=fixedTextPreviewConfiguration;
         if (sourceFixedConfiguration is not null && sourceWorldConfiguration is null) throw new ArgumentException("fixed_requires_source_world");
         if (sourceWorldConfiguration?.RequiredFixedIdentity is { } requiredFixed && sourceFixedConfiguration?.Identity != requiredFixed)
             throw new ArgumentException("fixed_world_configuration_required");
@@ -234,18 +237,45 @@ public sealed partial class MobileBootstrapClient : IDisposable
         var packet=expected.Begin(item);_equipmentRequestedAt=_milliseconds();
         _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_movementScope.Token);return true;
     }
-    public async Task<bool> ConnectAsync(string host, int port)
+    private readonly object _connectionLifecycle=new();
+    private bool _disposed;
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Stream,object> _ownedFacadeStreams=new();
+    // Shared setup/completion for TCP and the internal, unauthenticated Stream test entry.
+    private long BeginConnection()
     {
+        ObjectDisposedException.ThrowIf(_disposed,this);
         ResetAuthenticationCapabilities(); ResetSourceWorldAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         ResetNpcDialogueConnection(); ResetLifeSkillConnection();
-        long generation = ++ConnectionGeneration; AuthenticationGeneration++;
-        bool result = await Connection.ConnectAsync(host, port);
-        if (generation != ConnectionGeneration) return false;
-        Phase = result ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Disconnected;
-        if(result && EnableNativeClock) NativeClock.Bind(generation);
-        DriveNativeClock(); DriveKeepalive();
-        return result;
+        ObjectDisposedException.ThrowIf(_disposed,this);
+        AuthenticationGeneration++;return ++ConnectionGeneration;
+    }
+    private bool CompleteConnection(long generation,bool result)
+    {
+        if(_disposed||generation!=ConnectionGeneration)return false;
+        Phase=result?MobileBootstrapPhase.Connected:MobileBootstrapPhase.Disconnected;
+        if(result&&EnableNativeClock)NativeClock.Bind(generation);
+        DriveNativeClock();DriveKeepalive();return result&&!_disposed&&generation==ConnectionGeneration&&Connection.Connected;
+    }
+    public async Task<bool> ConnectAsync(string host,int port)
+    {
+        long generation;Task<bool> connect;
+        lock(_connectionLifecycle){generation=BeginConnection();connect=Connection.ConnectAsync(host,port);}
+        bool result=await connect;
+        lock(_connectionLifecycle)return CompleteConnection(generation,result);
+    }
+    internal void AttachOwnedStream(Stream transport)
+    {
+        ArgumentNullException.ThrowIfNull(transport);
+        lock(_connectionLifecycle)
+        {
+            lock(_ownedFacadeStreams){if(_ownedFacadeStreams.TryGetValue(transport,out _))throw new InvalidOperationException("transport_already_owned");_ownedFacadeStreams.Add(transport,new object());}
+            long generation;
+            try{generation=BeginConnection();}catch{transport.Dispose();throw;}
+            Connection.AttachOwnedStream(transport);
+            if(!CompleteConnection(generation,Connection.Connected)&&_disposed)
+            {Connection.Disconnect(false);throw new ObjectDisposedException(nameof(MobileBootstrapClient));}
+        }
     }
 
     public string SendControl(ushort opcode, Versioned value)
@@ -330,7 +360,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     public void Pump()
     {
         if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
-        TickSourceWorldRoster(); TickFixedShopPreview();
+        TickSourceWorldRoster(); TickFixedShopPreview(); TickFixedTextPreview();
         if (Phase == MobileBootstrapPhase.Failed) return;
         long pumpGeneration = ConnectionGeneration;
         if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
@@ -367,6 +397,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             try
             {
                 if (TryReceiveFixedShopPreview(packet)) continue;
+                if (TryReceiveFixedTextPreview(packet)) continue;
                 if (TryReceiveSourceOwnerMotion(packet)) continue;
                 if (TryReceiveSourceWorldControl(packet)) continue;
                 if (packet.Opcode == TaskValueNotificationCodec.Opcode) { ReceiveTaskValueNotification(packet); continue; }
@@ -1085,10 +1116,19 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
-        ResetAuthenticationCapabilities(); ResetSourceWorldAuthentication();
-        NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
-        Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
-        while (Connection.Notices.TryDequeue(out _)) { }
+        lock(_connectionLifecycle)
+        {
+            try
+            {
+                ResetAuthenticationCapabilities();ResetSourceWorldAuthentication();
+                NativeClock.Retire();RetireScope();_pending.Clear();_controlDeadline.Clear();ClearControlReplies();
+            }
+            finally
+            {
+                ConnectionGeneration++;AuthenticationGeneration++;
+                try{Connection.Disconnect(false);}finally{Phase=MobileBootstrapPhase.Disconnected;while(Connection.Notices.TryDequeue(out _)){}}
+            }
+        }
     }
     private void RetireMovement()
     {
@@ -1146,7 +1186,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create || IsStarter261Request(op)||IsCombatPracticeRequest(op)||IsMedicineRequest(op)||IsIronSpearRequest(op)||IsFemaleEquipmentRequest(op)||op==MobileTumoDemoOp.StateRequest||op==MobileBladeGasSupplyContract.Request||op==MobileRootMedicineContract.Request||MobileRootWeaponSupplyContract.IsRequestOpcode(op);
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult or StarterStoryOp.Reply;
-    public void Dispose() { Disconnect(); Connection.Dispose(); }
+    public void Dispose() { lock(_connectionLifecycle) { if(_disposed)return;_disposed=true;try{Disconnect();}finally{Connection.Dispose();} } }
 }
 
 

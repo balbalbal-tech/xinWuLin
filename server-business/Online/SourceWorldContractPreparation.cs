@@ -8,7 +8,7 @@ namespace Jianxia2.BusinessHost;
 public sealed record SourceWorldPreparationEnvelope(int Version,string Kind,SourceWorldLaunchConfiguration Inputs);
 internal sealed record SourceWorldPreparedContracts(SourceWorldLaunchConfiguration Launch,SourceWorldPublicContract Dynamic,
     SourceFixedPublicContract? Fixed,string InputEnvelopeSha256,string BindingIdentitySha256,
-    SourceFixedShopPreviewPublicContract? ShopPreview=null,SourceFixedOriginPreparation? FixedOrigins=null,SourceJoinExclusionPolicy? JoinExclusions=null);
+    SourceFixedShopPreviewPublicContract? ShopPreview=null,SourceFixedOriginPreparation? FixedOrigins=null,SourceJoinExclusionPolicy? JoinExclusions=null,SourceFixedTextPreviewPublicContract? TextPreview=null);
 
 public sealed record SourceFixedOriginPreparation(string Kind,SourceFixedIdentity Identity,
     SourceFixedOriginPreparationRow[] Records,string[] MissingRegions);
@@ -38,7 +38,7 @@ public sealed partial class SourceWorldStartup
                 population.MissingRegions.ToArray());
         }
         return new(launch,prepared.PublicContract,prepared.FixedPublicContract,prepared.configurationInputSha256,
-            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract,origins,prepared.PlanV2?.JoinExclusions);
+            prepared.RuntimeMapBindings.IdentitySha256,prepared.ShopPreview?.PublicContract,origins,prepared.PlanV2?.JoinExclusions,prepared.TextPreview?.PublicContract);
     }
 }
 
@@ -83,6 +83,8 @@ public static class SourceWorldContractPreparation
                 sourceCapabilities=prepared.ShopPreview.Capabilities.Length,
                 canTransact=false,liveTargetsResolved=false,hostHandshakeRun=false,gameRun=false},json));
         }
+        if(prepared.TextPreview is not null)
+            files.Add("public-contract.json.text-preview.json",SourceFixedTextPreviewWire.Encode(prepared.TextPreview));
         if(prepared.JoinExclusions is {} exclusions)
             files.Add("join-exclusions-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {
                 kind=SourceJoinExclusionPolicy.Profile,policyIdentitySha256=exclusions.IdentitySha256,

@@ -75,7 +75,7 @@ public sealed partial class MobileBootstrapClient
                 AcceptFixedEpoch);
         }
     }
-    private void RetireSourceWorldMap() { RetireFixedShopPreview(); ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapRetired, SourceWorldRoster?.Instance.MapId ?? 0); _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; SourceFixedRoster?.Retire(); SourceFixedRoster = null; }
+    private void RetireSourceWorldMap() { RetireFixedShopPreview(); RetireFixedTextPreview(); ObserveSourceMap(Jianxia2.Shared.SourceWorld.SourceMovementDiagnosticKind.MapRetired, SourceWorldRoster?.Instance.MapId ?? 0); _sourceRetiredDrainBytes = 0; _sourceRosterStartedAt = null; SourceWorldRoster?.Retire(); SourceWorldRoster = null; SourceFixedRoster?.Retire(); SourceFixedRoster = null; }
     private void TickSourceWorldRoster()
     { if (_sourceRosterStartedAt is { } start && _milliseconds() - start >= 120_000) Fail("source_world_roster_timeout"); }
     private bool TryReceiveSourceWorldControl(LegacyPacket packet)
@@ -132,7 +132,7 @@ public sealed partial class MobileBootstrapClient
         OrdinaryScope = new(HeroGuid, roster.Instance, generations.Count, OrdinaryAdmissionPolicy.SourceNpcDisplayV1, sourceRoster: roster, fixedRoster: fixedRoster);
         foreach (var row in generations) _sourceGenerationHighWater[row.RuntimeUid] = row.Generation;
         _sourceRosterStartedAt = null;
-        InitializeFixedShopPreview();
+        InitializeFixedShopPreview(); InitializeFixedTextPreview();
     }
     private void ValidateSourceWorldImmutablePacket(MobilePacket packet)
     {

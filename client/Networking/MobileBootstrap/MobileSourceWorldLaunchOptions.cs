@@ -64,7 +64,7 @@ public static class MobileSourceWorldLaunchOptions
         if (mode is not null && evidencePin is null)
             throw new InvalidDataException("source_world_fixed_dynamic_pin_required");
         var allowed = new HashSet<string>(StringComparer.Ordinal) { ProfileFlag, ContractFlag, CatalogFlag, EvidenceFlag, EvidencePinFlag, DynamicCatalogModeFlag };
-        if (args.Any(x => x.StartsWith("--mobile-", StringComparison.Ordinal) && !allowed.Contains(x) && !MobileSourceFixedLaunchOptions.IsFlag(x) && !MobileFixedShopPreviewLaunchOptions.IsFlag(x)))
+        if (args.Any(x => x.StartsWith("--mobile-", StringComparison.Ordinal) && !allowed.Contains(x) && !MobileSourceFixedLaunchOptions.IsFlag(x) && !MobileFixedShopPreviewLaunchOptions.IsFlag(x) && !MobileFixedTextPreviewLaunchOptions.IsFlag(x)))
             throw new InvalidDataException("source_world_launch_mixed_profile");
         static byte[] FileBytes(string path, int budget)
         {

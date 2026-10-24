@@ -382,8 +382,27 @@ public sealed partial class BusinessServer
     }
     // Read lazily at actual Prepare, after Start initialized Core and before accept.
     private uint ReadMobileSaveOwnerFrame()=>checked((uint)(_mobileCore??throw new InvalidOperationException("mobile_core_not_initialized")).Frame);
+    // NEW internal validation entry. No listener, timer, identity or scheduler injection.
+    // Deliberately restricted to the existing GS100/client25 shared source profile;
+    // a future single-map merge must additionally reject its activation mode here.
+    private bool _offlineMobileCoreAttempted,_offlineMobileCoreInitialized;
+    internal void InitializeMobileCoreForOfflineTransportTest()
+    {
+        lock(_gate)
+        {
+            if(_singleMapStartup is not null||!_initializationComplete||_started||_disposed||_stop.IsCancellationRequested||_peers.Count!=0||_offlineMobileCoreAttempted||
+                _mobileCore is null||_mobileOptions is not{MobileMapId:25,EnableSourceMovementBuffer:false}||!UsesSharedFixedProfile||
+                _sourceWorldStartup?.TextPreview is null||_sourceWorldStartup.RuntimeMapBinding.SourceGsMapId!=100||
+                _sourceWorldStartup.RuntimeMapBinding.MobileMapId!=25)
+                throw new InvalidOperationException("offline_mobile_core_scope");
+            _offlineMobileCoreAttempted=true;
+            try{_mobileCore.Init();_offlineMobileCoreInitialized=true;}
+            catch{_initializationComplete=false;_stop.Cancel();throw;}
+        }
+    }
     private void StartMobileBootstrapLoop()
     {
+        if(_offlineMobileCoreAttempted)throw new InvalidOperationException("offline_mobile_core_cannot_start_scheduler");
         if(_mobileCore is null)return;
         _mobileCore.Init();_mobileLoop=Task.Run(MobileBootstrapLoop);
     }
@@ -408,7 +427,7 @@ public sealed partial class BusinessServer
         }
     }
     // Both production timer and controlled-clock tests use this one Breathe path.
-    internal void PollMobileBootstrapOnce() { lock(_gate) { if(_mobileOptions?.EnableSourceMovementBuffer==true)throw new InvalidOperationException("source_buffer_requires_single_production_scheduler");if(!_disposed)PollMobileBootstrapCore(); } }
+    internal void PollMobileBootstrapOnce() { lock(_gate) { if(_offlineMobileCoreAttempted&&!_offlineMobileCoreInitialized)throw new InvalidOperationException("offline_mobile_core_faulted");if(_mobileOptions?.EnableSourceMovementBuffer==true)throw new InvalidOperationException("source_buffer_requires_single_production_scheduler");if(!_disposed)PollMobileBootstrapCore(); } }
     private void PollMobileBootstrapCore()
     {
         if(!PrepareMobileCoreStep())return;
@@ -502,6 +521,8 @@ public sealed partial class BusinessServer
         // Recognized even when preview config is absent: typed local refusal, never old241/unknown-op.
         if(packet.Opcode is SourceFixedShopPreviewWire.CapabilitiesRequest or SourceFixedShopPreviewWire.OpenOrPage or SourceFixedShopPreviewWire.Close)
             return HandleFixedShopPreview(peer,packet);
+        if(packet.Opcode is SourceFixedTextPreviewWire.CapabilitiesRequest or SourceFixedTextPreviewWire.Open or SourceFixedTextPreviewWire.Close)
+            return HandleFixedTextPreview(peer,packet);
         if(IsChanyuanTypedEnvelope(packet))
         {if(MobileBladeRootCombatEnabled&&peer.ChanyuanAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}
         if(MobileRootWeaponSupplyContract.IsRequestOpcode(packet.Opcode))

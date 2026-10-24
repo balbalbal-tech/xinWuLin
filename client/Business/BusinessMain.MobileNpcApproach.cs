@@ -137,9 +137,9 @@ public partial class BusinessMain
             // target into the legacy no-target RPC that always addresses fixture24860.
             if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
             {
-                if(selected.Owner.TryOpenFixedShopPreview(selected.Entry))
-                    _ui.SetAdventureNotice("正在读取 GS 商店来源预览；交易未启用。",prominent:true);
-                else _ui.SetAdventureNotice("已靠近固定NPC；当前没有已协商的只读商店能力，未发送旧对话请求。", prominent:true);
+                if(selected.Owner.TryOpenFixedShopPreview(selected.Entry)||selected.Owner.TryOpenFixedTextPreview(selected.Entry))
+                    _ui.SetAdventureNotice("正在读取 GS 来源只读预览；任务、回调和交易未启用。",prominent:true);
+                else _ui.SetAdventureNotice("已靠近固定NPC；当前没有已协商的只读预览能力，未发送旧对话请求。", prominent:true);
             }
             return;
         }

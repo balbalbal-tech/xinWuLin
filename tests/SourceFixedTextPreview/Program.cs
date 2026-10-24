@@ -1,0 +1,37 @@
+using System.Text;using System.Text.Json;using System.Security.Cryptography;
+using Jianxia2.BusinessHost;using Jianxia2.Shared.SourceWorld;using Jianxia2.Client.Networking.MobileBootstrap;
+if(args.Length!=5)throw new ArgumentException("preparation envelope, maps, navigation, fresh bundle output, raw source script");
+int checks=0;void Check(bool b,string name){if(!b)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}void Refuse(Action a,string name){try{a();}catch(InvalidDataException){checks++;Console.WriteLine("REFUSE "+name);return;}throw new Exception("accepted "+name);}
+SourceWorldContractPreparation.PrepareBundle(args[0],args[1],args[2],args[3],true);
+var startup=SourceWorldStartup.Load(Path.Combine(args[3],"launch.json"),args[1],args[2]);var again=startup.Revalidate(args[1],args[2]);var catalog=startup.TextPreview??throw new Exception("text missing");
+Check(catalog.Identity==again.TextPreview?.Identity,"formal PrepareBundle Load Revalidate");
+Check(startup.FixedPopulation!.Entries.Count==38&&startup.FixedPopulation.Entries.All(e=>e.Preallocation is not null),"actual 38 ready source fixed records");
+Check(startup.FixedPublicContract!.Templates.All(t=>t.MappedVisualIdentitySha256 is null&&t.FallbackPolicySha256 is not null),"unknown models remain null fallback");
+Check(catalog.PublicContract.Capabilities.Length==2&&catalog.Blocked.Count==0,"two true guard origins admitted");
+var raw=File.ReadAllBytes(args[4]);Check(Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant()=="69f0752db0da4fe9fcc9f0f46fef5e3c8ab11e32ed6f784fcec53821e379956f","exact 87-byte GS script");
+var body=SourceFixedTextPreviewCatalog.LiteralText(raw);Check(body=="<color=green>衙门卫兵<color>：官府重地，不要乱闯。","source body preserved literally");
+Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936);string source=gbk.GetString(raw);
+foreach(var invalid in new[]{source.Replace("Talk(1", "Talk(2"),source.Replace("Talk(1,\"\"", "Talk(1,\"callback\""),source.Replace("Talk(", "Say("),source.Replace("end;", "return\nend;"),source+"\nmain()",source.Replace("Talk(", "if true then Talk(")+" end",source.Replace("Talk(", "Other(); Talk("),"Include(\"x\")\n"+source,source.Replace("function main()", "function other()"),source.Replace("end;", "end; function callback() end"),source.Replace("官府", "\\n官府"),source.Replace("Talk(1,\"\",", "Talk(1,\"\",x .. "),source.Replace("end;", "--comment\nend;"),source.Replace(body, "")} )Refuse(()=>SourceFixedTextPreviewCatalog.LiteralText(gbk.GetBytes(invalid)),"unsupported complete script shape");
+var launch=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(File.ReadAllBytes(Path.Combine(args[3],"launch.json")),new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+var input=launch.TextPreview!;var first=input.Bindings[0];
+foreach(var bad in new[]{input with{Profile="unknown"},input with{SourceRevisionSha1=new string('0',40)},input with{Bindings=[first,first]},input with{Bindings=[first with{OriginIdentitySha256=new string('0',64)}]},input with{Bindings=[first with{ScriptVirtualPath=first.ScriptVirtualPath+"x"}]},input with{Bindings=[first with{Script=first.Script with{Sha256=new string('0',64)}}]},input with{Bindings=[first with{BodySha256=new string('0',64)}]}})
+ Refuse(()=>SourceFixedTextPreviewCatalog.Compile(bad,startup.FixedPopulation,startup.FixedPublicContract),"strict real source catalog identity");
+byte[] contractBytes=File.ReadAllBytes(Path.Combine(args[3],"public-contract.json.text-preview.json"));var config=new MobileFixedTextPreviewConfiguration(contractBytes,Convert.ToHexString(SHA256.HashData(contractBytes)).ToLowerInvariant(),startup.FixedPublicContract.Identity);
+Check(config.Identity==catalog.Identity,"client consumes pinned formal public contract");
+var scope=new SourceFixedTextPreviewScope(Guid.NewGuid().ToString("N"),1,1);var target=new SourceFixedTextPreviewTarget(100,1,catalog.PublicContract.Capabilities[0].OriginIdentitySha256);object creation=new();bool owner=true,live=true;
+var state=new MobileFixedTextPreviewState(config,scope,()=>owner,(_,c)=>live&&ReferenceEquals(c,creation));var negotiation=state.BeginCapabilities()!;
+Check(!state.ReceiveCapabilities(new(config.Identity,scope with{SelectionEpoch=2},negotiation.Sequence,true,"",catalog.PublicContract.Capabilities)),"wrong epoch capabilities rejected");
+Check(state.ReceiveCapabilities(new(config.Identity,scope,negotiation.Sequence,true,"",catalog.PublicContract.Capabilities))&&state.Accepted,"actual client capability state");
+var request=state.Open(target,creation)!;var page=new SourceFixedTextPreviewPage(config.Identity,scope,target,request.Sequence,"open","",new string('a',32),body);
+Check(!state.ReceivePage(page with{Target=target with{Generation=2}}),"wrong target generation rejected");
+Check(!state.ReceivePage(page with{Scope=scope with{WorldEpoch=Guid.NewGuid().ToString("N")}}),"wrong world epoch rejected");
+var encoded=SourceFixedTextPreviewWire.Encode(page);Check(SourceFixedTextPreviewWire.Decode<SourceFixedTextPreviewPage>(encoded)==page,"real text wire codec roundtrip");
+Check(state.ReceivePage(page)&&state.Page!.Body==body&&!state.Page.CanTransact&&!state.Page.CanExecuteCallbacks,"pure text consumer preserves literal markup without authority");
+Check(state.Close(new object()) is null&&state.Page is not null,"stale view cannot close current view");
+Check(state.Close(state.Page!.ViewIdentity) is not null&&state.Page is null,"current view local close");
+request=state.Open(target,creation)!;Check(!state.ReceivePage(page with{Sequence=request.Sequence,Body=body+"altered"})&&state.Page is null,"body digest mismatch rejected");
+request=state.Open(target,creation)!;live=false;Check(!state.ReceivePage(page with{Sequence=request.Sequence})&&state.Page is null,"exact target retirement invalidates late page");
+live=true;request=state.Open(target,creation)!;owner=false;Check(!state.ReceivePage(page with{Sequence=request.Sequence})&&!state.Accepted,"owner retirement invalidates late page");
+string json=Encoding.UTF8.GetString(encoded);Refuse(()=>SourceFixedTextPreviewWire.Decode<SourceFixedTextPreviewPage>(Encoding.UTF8.GetBytes(json.Replace("\"canTransact\":false","\"canTransact\":true"))),"cannot grant transaction flag");
+Refuse(()=>SourceFixedTextPreviewWire.Decode<SourceFixedTextPreviewPage>(Encoding.UTF8.GetBytes(json.Insert(1,"\"injected\":1,"))),"unknown wire field");
+Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks,formalPreparation=true,realSourceOrigins=2,pureClientConsumer=true,hostLiveAdmissionExecuted=false,guiRun=false,listenerOpened=false}));
