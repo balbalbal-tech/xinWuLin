@@ -94,13 +94,13 @@ Check(Apply(lotus,lotusAction)=="combat_test_configured_consumable_already_owned
 Check(Apply(lotus,consumableAction) is null,"first selection remains independent of second action");
 Check(lotus.CombatTestWorld!.Players[id].Items!.Grants.Count==2&&lotus.CombatTestWorld.Players[id].Items!.Grants.All(g=>g.CatalogSha256==ConfiguredConsumableCatalog.Registry.Identity),"distinct actions share correct consumable catalog identity, not equipment identity");
 Validate(Clone(lotus));checks++;
-// Nineteen configured items can exceed64 total grant cells. Fill a valid bag through real grants.
+// Twenty-eight configured items can exceed64 total grant cells. Fill a valid bag through real grants.
 int maximumGrantCells=CombatTestItemPins.Items.Count(d=>!d.IsPotion)+CombatTestItemPins.Items.Where(d=>d.IsPotion).Sum(d=>(CombatTestItemPolicy.PotionStock+d.MaximumStack-1)/d.MaximumStack)+CombatTestAppearanceWeaponCatalog.Pins.Count+configured.Count+ConfiguredConsumableCatalog.Registry.Definitions.Count;
 Check(maximumGrantCells>64,"combined deployed grants exceed unchanged64-cell bag");
 var full=Fresh();
 foreach(string grant in new[]{"grant-equipment","grant-potions","grant-appearance-weapons"})Check(Apply(full,grant) is null,"legal capacity fixture "+grant);
 string beforeBatchFull=JsonSerializer.Serialize(full,BusinessStore.Json);
-Check(Apply(full,ConfiguredCombatTestItemCatalog.Action)=="combat_test_item_bag_full","whole nineteen batch refused when only13 cells remain");
+Check(Apply(full,ConfiguredCombatTestItemCatalog.Action)=="combat_test_item_bag_full","whole twenty-eight batch refused when only13 cells remain");
 Check(JsonSerializer.Serialize(full,BusinessStore.Json)==beforeBatchFull,"whole batch capacity refusal never partially inserts");
 foreach(var d in configured)
 {

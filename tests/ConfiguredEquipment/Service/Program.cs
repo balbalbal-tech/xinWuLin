@@ -37,7 +37,7 @@ using(var f=new Fixture(Path.Combine(runDirectory,"new-configured-service-save")
  Denied(q with{OperationId=10.ToString("x32"),EquipmentSlot=2},"combat_test_item_target_invalid","client grant slot forbidden");
  var result=f.Service.Command(f.Caller,q);Check(result.Accepted&&result.Saved&&!result.WasReplay,"actual Service grant durable commit");
  var inventory=f.Store.State.AdventurePlayers[1].Inventory;Check(inventory.Items.Count==configured.Count&&configured.All(d=>inventory.Items.Values.Count(i=>CombatTestItemPolicy.Matches(i,d))==1),"every configured source definition committed exactly once");
- Check(inventory.CurrentWeight==2010&&inventory.MaximumWeight==100000&&inventory.BagSlots.Count==64&&inventory.FreeCells==45,"nineteen grant retains existing100000 weight and64-cell capacity");
+ Check(inventory.CurrentWeight==2745&&inventory.MaximumWeight==100000&&inventory.BagSlots.Count==64&&inventory.FreeCells==36,"twenty-eight grant retains existing100000 weight and64-cell capacity");
  BusinessStore.Validate(f.Store.State);checks++;string granted=Snapshot();
  var replay=f.Service.Command(f.Caller,q);Check(replay.Accepted&&replay.WasReplay,"identical request observational replay");Check(Snapshot()==granted,"replay cannot regrant/change revisions");
  Denied(q with{TargetMap=1},"combat_test_operation_conflict","same operation changed intent");
@@ -277,7 +277,7 @@ using(var reopened=QaEnvironment.OpenStore(Path.Combine(runDirectory,"new-config
  Check(reopened.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Count(r=>r.Intent.Action=="cast-skill")==1,"configured cast durable historical replay on reopen");
 }
 // Source-only entries exercise real level60 Service, actual cast116, cold reads and level gates.
-int addedEquipped=0,addedDenied=0;
+int addedEquipped=0,addedDenied=0,daggerAdmissions=0;
 foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Appearance(d.Key) is null))
 {
  string path=Path.Combine(runDirectory,"source-only-"+d.Detail+"-"+d.Particular);long instance;
@@ -290,6 +290,13 @@ foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Ap
    var r=f.Service.Command(f.Caller,q);Check(r.Accepted&&r.Saved,"source-only durable "+a+": "+r.Code);
   }
   Commit(CombatTestItemPolicy.ConfiguredSingleAction(d.Key));instance=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single().InstanceId;
+  if(d.Detail==14&&d.Particular!=10002)
+  {
+   Check(f.Store.State.Gameplay.Actors[1].Level==1,"new dagger source level1 tested before service growth");
+   Commit("equip",q=>q with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
+   Check(CombatTestItemPolicy.EquippedStats(f.Store.State.AdventurePlayers[1])==new CombatTestEquipmentStats(14,d.PhysicalMin,d.PhysicalMax,d.MagicMin,d.MagicMax,0,0),"new dagger equips with exact source stats atlevel1");
+   Commit("unequip",q=>q with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
+  }
   Commit("level-60");
   if(d.RequiredLevel>60)
   {
@@ -315,6 +322,37 @@ foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Ap
    Check(f.Store.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Single(r=>r.Intent.Action=="cast-skill").Equipment[2]==instance,"cast116 captures selected source instance "+d.Key);
    if(d.Particular<10000)addedEquipped++;
   }
+  if(d.Detail==14&&d.Particular!=10002)
+  {
+   Commit(CombatTestItemPolicy.ConfiguredSingleAction("0/5/29"));
+   long stick=f.Store.State.AdventurePlayers[1].Inventory.Items.Values.Single(i=>i.Detail==5&&i.Particular==29).InstanceId;
+   Commit("equip",q=>q with{ItemInstanceId=stick,ItemGeneration=1,EquipmentSlot=2});
+   Check(f.Store.State.AdventurePlayers[1].Inventory.BagSlots.Contains(instance),"dagger swapped back into existing bag cell");
+   Commit("learn-all-skills");Commit("travel-out",q=>q with{TargetMap=105});
+   var state=f.Store.State;var player=state.AdventurePlayers[1];var actor=state.Gameplay.Actors[1];var test=state.CombatTestWorld!.Players[1];
+   var target=test.Combat!.Monsters.Values.OrderBy(m=>m.EntityId).First();
+   player.Position=target.Position;actor.X=target.Position.ScriptX;actor.Y=target.Position.ScriptY;
+   BusinessStore.Validate(state);f.Store.ValidateCombatTestExtra!(state);
+   CombatTestActionRequest SkillRequest(int skill)=>f.Request("cast-skill",++nonce) with{SkillId=skill,SkillLevel=1,CombatEpoch=test.Combat.Epoch,TargetId=target.EntityId,TargetGeneration=target.Generation,ExpectedTargetRevision=target.Revision};
+   void DenyWeapon(int skill)
+   {
+    string before=JsonSerializer.Serialize(f.Store.State,BusinessStore.Json);
+    var denied=f.Service.Command(f.Caller,SkillRequest(skill));
+    Check(!denied.Accepted&&denied.Code=="combat_test_weapon_required","real weapon admission refusal "+skill+": "+denied.Code);
+    Check(JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==before,"weapon refusal no consumption/mutation");
+   }
+   DenyWeapon(2307);
+   Commit("equip",q=>q with{ItemInstanceId=instance,ItemGeneration=1,EquipmentSlot=2});
+   Check(f.Store.State.AdventurePlayers[1].Inventory.BagSlots.Contains(stick),"stick swapped back into bag without new instance");
+   DenyWeapon(116);
+   var resources=f.Store.State.CombatTestWorld!.Players[1].Resources;int mana=resources.Mana,stamina=resources.Stamina;
+   var result=f.Service.Command(f.Caller,SkillRequest(2307));
+   Check(result.Accepted&&result.Saved,"NEW2307 weapon admission and consumption only: "+result.Code);
+   resources=f.Store.State.CombatTestWorld!.Players[1].Resources;
+   Check(resources.Mana==mana-f.Rules.ManaCost&&resources.Stamina==stamina-f.Rules.StaminaCost,"NEW2307 consumes existing configured costs, not original Huifeng proof");
+   Check(f.Store.State.CombatTestWorld!.Players[1].Combat!.Resolutions.Single(r=>r.Intent.Action=="cast-skill").Equipment[2]==instance,"NEW2307 records actual dagger instance");
+   daggerAdmissions++;
+  }
   }
   if(d.RequiredLevel<=60)Check(CombatTestItemPolicy.EquippedStats(f.Store.State.AdventurePlayers[1]).WeaponType==d.Detail,"unknown visual retains source equipped weapon type");
  }
@@ -339,6 +377,7 @@ foreach(var d in configured.Where(d=>ConfiguredCombatTestItemCatalog.Registry.Ap
   BusinessStore.Validate(reopened.State);Check(reopened.State.AdventurePlayers[1].Inventory.Equipment.Count==0&&reopened.State.AdventurePlayers[1].Inventory.BagSlots.Contains(instance),"unequip survives second cold reopen");
  }
 }
+Check(daggerAdmissions==9,"all nine newly selected daggers use actual admission and consumption path");
 Check(addedEquipped==9&&addedDenied==5,"nine added sticks cast at60; five remain level-rejected, not artificial Service growth");
 // Actual durable service history for both loadout ordering paths; never mutate resources to fake history.
 foreach(bool grantFirst in new[]{true,false})
@@ -387,7 +426,7 @@ using(var f=new Fixture(Path.Combine(runDirectory,"configured-capacity-save"),tr
   if(!accepted)Check(JsonSerializer.Serialize(f.Store.State,BusinessStore.Json)==before,"capacity refusal no mutation");
  }
  foreach(string name in new[]{"grant-equipment","grant-potions","grant-appearance-weapons"})Grant(name,true);
- Grant(action,false); // Only13 cells remain: the19-item group must not partially insert.
+ Grant(action,false); // Only13 cells remain: the28-item group must not partially insert.
  foreach(var d in configured)Grant(CombatTestItemPolicy.ConfiguredSingleAction(d.Key),f.Store.State.AdventurePlayers[1].Inventory.FreeCells>0);
  Check(f.Store.State.AdventurePlayers[1].Inventory.FreeCells==0,"real Service fills exactly64 cells");
  Grant(consumableAction,false);

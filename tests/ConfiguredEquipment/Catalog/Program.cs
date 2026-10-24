@@ -20,8 +20,8 @@ foreach(string key in new[]{"0/5/10003","0/14/10002"})
  var d=registry.Require(key);Check(registry.Appearance(key) is null&&registry.AppearanceAlias(key) is null,"unknown visual remains absent "+key);
  Check(d.PhysicalMin==(d.Detail==5?18:60)&&d.PhysicalMax==(d.Detail==5?36:120),"new source exact damage "+key);
 }
-Check(actual.Count==19,"bounded nineteen active configured items");
-Check(actual.Sum(d=>d.Weight)==2010,"nineteen exact source weights total2010");
+Check(actual.Count==28,"bounded twenty-eight active configured items");
+Check(actual.Sum(d=>d.Weight)==2745,"twenty-eight exact source weights total2745");
 int[] addedParticulars=[28,30,31,32,33,34,35,36,37,38,39,40,41,42];
 int[] addedLevels=[6,16,22,28,34,40,46,52,58,64,70,76,86,96];
 foreach(var pair in addedParticulars.Zip(addedLevels))
@@ -29,6 +29,13 @@ foreach(var pair in addedParticulars.Zip(addedLevels))
  var d=registry.Require("0/5/"+pair.First);
  Check(d.RequiredLevel==pair.Second&&d.Detail==5,"source required level "+d.Key);
  Check(registry.Appearance(d.Key) is null&&registry.AppearanceAlias(d.Key) is null,"new batch does not invent historical mapping "+d.Key);
+}
+int[] daggerParticulars=[10001,10003,10004,10005,10006,10007,10008,10009,10010];
+foreach(int particular in daggerParticulars)
+{
+ var d=registry.Require("0/14/"+particular);
+ Check(d.RequiredLevel==1&&d.Detail==14,"source dagger level1 "+d.Key);
+ Check(registry.Appearance(d.Key) is null&&registry.AppearanceAlias(d.Key) is null,"dagger source appearance remains absent "+d.Key);
 }
 Check(registry.Require(item.Key)==item,"expected all derived fields equal actual");Check(registry.Appearance(item.Key) is{UnityItem:1009,Model:4226,HandType:2,Resource:"wea_stick_4"},"exact existing model binding");
 Check(registry.GrantDefinitions(ConfiguredCombatTestItemCatalog.Action).SequenceEqual(actual),"same grant definitions");Check(registry.Identity==GsFullItemCatalog.Hash(selection),"snapshot bytes identity");registry.RequireIdentity(registry.Identity);checks++;
