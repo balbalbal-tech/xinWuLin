@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "authority": "configuration-only-not-execution-admission",
+  "sourceRows": 2895,
+  "relationFieldSlots": 14475,
+  "positiveNumericCandidates": 952,
+  "resolvedCandidates": 949,
+  "unresolvedCandidates": [
+    {
+      "SourceSkillId": 38,
+      "Field": "FormerSkillID",
+      "Raw": "35876",
+      "CandidateTargetSourceSkillId": 35876,
+      "TargetRowExists": false
+    },
+    {
+      "SourceSkillId": 39,
+      "Field": "FormerSkillID",
+      "Raw": "35876",
+      "CandidateTargetSourceSkillId": 35876,
+      "TargetRowExists": false
+    },
+    {
+      "SourceSkillId": 42,
+      "Field": "FormerSkillID",
+      "Raw": "38951",
+      "CandidateTargetSourceSkillId": 38951,
+      "TargetRowExists": false
+    }
+  ],
+  "learnListDeclaredEdges": 604,
+  "actualEmbeddedConsumer": {
+    "status": "ACTUAL_CATALOG_CONSUMER_SCHEMA_PASS",
+    "rows": 2895,
+    "coverageRows": 2895,
+    "positiveNumericReferenceCandidates": 952,
+    "learnListDeclaredEdges": 604,
+    "unresolvedNumericCandidates": 3,
+    "runtimeAdmissionChanged": false
+  },
+  "realSharedBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualCompilerConsumerBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "sourcePdbPassed": true,
+  "hostSourceChanged": false,
+  "functionalRegressionExecuted": false
+}

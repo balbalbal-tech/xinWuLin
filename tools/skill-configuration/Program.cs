@@ -7,7 +7,7 @@ if(args.Length==1&&args[0]=="--verify-embedded")
 {
  var actual=SourceSkillConfiguration.Current;
  if(actual.Coverage is null||actual.Skills.Count!=2895)throw new InvalidDataException("actual_embedded_consumer_missing");
- Console.WriteLine(JsonSerializer.Serialize(new{status="ACTUAL_CATALOG_CONSUMER_SCHEMA_PASS",rows=actual.Skills.Count,coverageRows=actual.Coverage.Document.GetProperty("skills").GetArrayLength(),runtimeAdmissionChanged=false}));return;
+ Console.WriteLine(JsonSerializer.Serialize(new{status="ACTUAL_CATALOG_CONSUMER_SCHEMA_PASS",rows=actual.Skills.Count,coverageRows=actual.Coverage.Document.GetProperty("skills").GetArrayLength(),positiveNumericReferenceCandidates=actual.Coverage.Relations.PositiveReferenceCount,learnListDeclaredEdges=actual.Coverage.Relations.LearnListDeclaredEdgeCount,unresolvedNumericCandidates=actual.Coverage.Relations.UnresolvedNumericReferences.Count,runtimeAdmissionChanged=false}));return;
 }
 if(args.Length!=2)throw new ArgumentException("Usage: SkillConfiguration <repository-root> <new-output-json>");
 string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[1]);
