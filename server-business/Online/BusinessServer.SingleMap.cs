@@ -57,11 +57,23 @@ public sealed partial class BusinessServer
                     if(_sourceWorldPopulation.Outcomes[i].Allocated!=eligible)
                         throw new InvalidDataException("single_map_population_incomplete_allocation");
                 }
+                int expectedFixed=0;
+                var fixedEntries=_sourceWorldStartup.FixedPopulation!.Entries;
+                if(_sourceWorldPopulation.FixedOutcomes.Count!=fixedEntries.Count)
+                    throw new InvalidDataException("single_map_fixed_outcome_count");
+                for(int i=0;i<fixedEntries.Count;i++)
+                {
+                    bool eligible=fixedEntries[i].ReadyForAllocation;
+                    if(eligible)expectedFixed++;
+                    if(_sourceWorldPopulation.FixedOutcomes[i].Allocated!=eligible)
+                        throw new InvalidDataException("single_map_fixed_incomplete_allocation");
+                }
                 _mobileOrdinaryMaps=new(_sourceWorldPopulation.Entries,sourcePlan:_sourceWorldStartup.Plan,
                     sourceBinding:_sourceWorldStartup.RuntimeMapBinding,fixedPlan:_sourceWorldStartup.PlanV2!.FixedPart);
                 _sourceWorldPopulation.CommitMembership();
                 if(_sourceWorldPopulation.Receipts.Count!=expected||_sourceWorldPopulation.Outcomes.Count(x=>x.Attached)!=expected||
-                    _sourceWorldPopulation.Entries.Count!=expected||_sourceWorldPopulation.Entries.Any(x=>!x.Creature.Live))
+                    _sourceWorldPopulation.FixedReceipts.Count!=expectedFixed||_sourceWorldPopulation.FixedOutcomes.Count(x=>x.Attached)!=expectedFixed||
+                    _sourceWorldPopulation.Entries.Count!=checked(expected+expectedFixed)||_sourceWorldPopulation.Entries.Any(x=>!x.Creature.Live))
                     throw new InvalidDataException("single_map_population_incomplete_membership");
                 _singleMapPopulationComplete=true;
             }

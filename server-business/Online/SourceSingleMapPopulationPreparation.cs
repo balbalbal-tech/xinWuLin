@@ -44,9 +44,11 @@ public sealed class SourceSingleMapPopulationPreparation
             c.MapSourceOverlays is not null||c.JoinExclusions is not null||c.ShopPreview is not null||c.PopulationCatalog is not null||c.ReaderCompatibilityMode is not null||
             c.FixedPopulation.MembershipProfile is not null||c.SourceRevisionSha1!=domain.Plan.SourceRevisionSha1||c.NavigationSha256!=domain.Plan.Identity.NavigationSha256)
             throw new InvalidDataException("single_map_population_scope");
-        // Fixed kind0 is not silently promoted to the existing kind6 noncombat policy.
-        if(c.FixedPopulation.Initialization is not{} initialization||initialization.AcceptedSourceKinds is not{Length:1}||initialization.AcceptedSourceKinds[0]!=6)
-            throw new InvalidDataException("single_map_fixed_policy_separate_batch_required");
+        var initialization=c.FixedPopulation.Initialization??throw new InvalidDataException("single_map_fixed_initialization_required");
+        bool kind0Positive=initialization.Profile==NewFixedNoncombatPolicy.Kind0PositiveProfile&&
+            initialization.InternalLevel==0&&initialization.InternalHp==0&&initialization.AcceptedSourceKinds is{Length:1}&&initialization.AcceptedSourceKinds[0]==0;
+        bool legacyKind6=initialization.AcceptedSourceKinds is{Length:1}&&initialization.AcceptedSourceKinds[0]==6;
+        if(!kind0Positive&&!legacyKind6)throw new InvalidDataException("single_map_fixed_policy_scope");
         result.snapshots.Add(result.ConfigurationPath,config);
         result.snapshots.Add(result.MapsPath,domain.Package);result.snapshots.Add(result.NavigationPath,domain.NavigationBytes);
         long total=0;
@@ -64,7 +66,7 @@ public sealed class SourceSingleMapPopulationPreparation
         Capture(c.FixedPopulation.VisualCatalogPath,16*1024*1024);Capture(c.FixedPopulation.VisualEvidencePath,16*1024*1024);
         result.Startup=SourceWorldStartup.PrepareSingleMap(result);
         var budget=result.Startup.RuntimeBudgetRequirements;
-        if(budget.PlayerCapacity!=1||budget.RetainedOrdinaryCapacity!=0||result.Startup.FixedPopulation!.ReadyCount!=0)
+        if(budget.PlayerCapacity!=1||budget.RetainedOrdinaryCapacity!=0||!kind0Positive&&result.Startup.FixedPopulation!.ReadyCount!=0)
             throw new InvalidDataException("single_map_population_budget_or_fixed_admission");
         result.Identity=new(IdentityDomain,domain.Plan.Identity,expectedSha256,result.Bindings.IdentitySha256,result.Startup.Identity);
         return result;

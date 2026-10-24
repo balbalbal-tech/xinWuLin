@@ -1,0 +1,9 @@
+# Single-map fixed kind0 initialization regression
+
+Exercises the actual Prepare → Load → CreateUninitialized → Initialize path using GS108 source inputs and pinned map9 navigation. Requires the reviewed B1/C1 candidates and the kind0-positive policy published at 92778872eea37a87004decb1fc7261ce46bedf47. B1 and C1 are not published; this test does not authorize publishing them.
+
+Arguments: definition directory, domain JSON, navigation.gz, maps_s.pak, reconstructed Lua script-data directory, legacy projection JSON, fresh scratch directory, result JSON, population envelope JSON. The envelope reuses the published gs108-kind0 empty mappings, source evidence and positive initialization configuration, alongside C1 dynamic inputs. All files are bounded and copied into the preparation snapshot before initialization. The test corrupts private input copies after Prepare, never shared inputs.
+
+Checks actual dynamic and fixed allocations, membership, canonical roots, source native/metric coordinates, original HP and level, unknown visual mapping, fresh-store identity and cleanup. The two fixed records retain 8250/18 and 3456/10 through Canonical capture and an opcode82 body codec roundtrip. Body construction is not client delivery: queued82 remains zero, generic non-negotiated create refuses, Start remains forbidden, and no listener/client/game loop is activated. The profile supplies initialization display only, not combat, task or shop capabilities.
+
+Negative cases include malformed policy tuples, identity drift, unsupported options, old-save rejection, dynamic and fixed UID collisions, initialization faults and owned-file/link cleanup. Eligible allocation failure must fail the whole initialization and retire all roots. Conservative partial-temp retention, malicious concurrent rename races and untested Windows ownership behavior retain B1's documented limitations.
