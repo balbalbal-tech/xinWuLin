@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup>
 <Compile Include="../../shared/SourceVisuals/SourceNpcPresentationConfiguration.cs" Link="SourceNpcPresentationConfiguration.cs" />
 <Compile Include="../../shared/SourceSkills/SkillConfigurationCoverage.cs" Link="SkillConfigurationCoverage.cs" />
+<Compile Include="../../shared/SourceSkills/SkillConfigurationParameters.cs" Link="SkillConfigurationParameters.cs" />
 <Compile Include="../../shared/SourceSkills/SkillConfigurationRelations.cs" Link="SkillConfigurationRelations.cs" />
 <Compile Include="../../server-business/Online/StarterStory/SourceTaskConfiguration.cs" Link="SourceTaskConfiguration.cs" />
+<Compile Include="../../server-business/Online/StarterStory/GsTaskExpressionSyntax.cs" Link="GsTaskExpressionSyntax.cs" />
 <Compile Include="../../server-business/Online/StarterStory/GsTaskReferenceIndex.cs" Link="GsTaskReferenceIndex.cs" />
 <Compile Include="../../server-business/Online/SourceItems/SourceItemConfiguration.cs" Link="SourceItemConfiguration.cs" />
 <EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />

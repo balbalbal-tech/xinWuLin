@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_SEMANTIC_GAPS_ITEM_READER_SCHEMA_PASS",
-  "asOfUtc": "2026-10-24T20:30:23Z",
+  "asOfUtc": "2026-10-24T20:41:00Z",
   "meaning": {
     "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
     "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
@@ -262,6 +262,77 @@
       "warnings": 0,
       "errors": 0,
       "executed": false
+    }
+  },
+  "fiveLaneConfigurationProgress": {
+    "snapshotCommit": "e15e281759865dd5e95440cc8631060ed69fa2c7",
+    "lanes": {
+      "maps": {
+        "commit": "7565c5caf0be5cba661dabe81916cbfbb3760739",
+        "sourceKeyLookups": 1723,
+        "namespaces": {
+          "gsMap": 693,
+          "clientMap": 189,
+          "scene": 189,
+          "teleport": 652
+        },
+        "unknownClientBindings": 691,
+        "newBindingsAdmitted": 0,
+        "validation": "Python syntax and bounded pinned catalog/schema/query integrity only.",
+        "evidence": "docs/map-configuration-query/integrity.json"
+      },
+      "petItems": {
+        "commit": "4221f0af80b51f72a186096b944b5f55b7a7b65b",
+        "dataRows": 29,
+        "stageSlots": 116,
+        "populatedStageSlots": 36,
+        "populatedStagesWithNullAbility": 6,
+        "runtimeSummoningEnabled": false,
+        "validation": "Isolated actual embedded reader compile and typed configuration/schema checks; no summon/issuance execution.",
+        "evidence": "docs/item-configuration/PET-SUMMON-TYPED-CONFIGURATION.md"
+      },
+      "npcMonster": {
+        "commit": "5f1c97f3254baf33989ed66678e4ebf138d0f8a5",
+        "physicalRows": 4952,
+        "fieldsPerRow": 54,
+        "sourceFields": 267408,
+        "runtimeEnabled": false,
+        "validation": "Original template shards/fields verified. Isolated two-production-file compile uses external dependency signature substitutes; not full Host or runtime verification.",
+        "evidence": "docs/source-monster-behavior/README.md"
+      },
+      "tasks": {
+        "commit": "085957f118b4544338ac6cd147cd41334542a9d7",
+        "expressionSlots": 6360,
+        "legacyUninterpretedExpressionsWithStructure": 38,
+        "legacyUninterpretedStatusPreserved": true,
+        "evaluationEnabled": false,
+        "validation": "Isolated actual parser/index compilation and source syntax/cell/reference integrity; structural parsing is not evaluation.",
+        "evidence": "tools/source-task-configuration/syntax-integrity.v1.json"
+      },
+      "skills": {
+        "commit": "e15e281759865dd5e95440cc8631060ed69fa2c7",
+        "rows": 2895,
+        "rawFields": 176595,
+        "existingBoundedCostRecords": 26,
+        "genericExecutionEnabled": false,
+        "validation": "Isolated actual embedded configuration reader compile and parameter/schema integrity. Shared compile inclusion checked; no full Shared/Host/client build.",
+        "evidence": "docs/skill-configuration/PARAMETERS.md"
+      }
+    },
+    "globalCatalogCountsChanged": false,
+    "productionProjectCompileInclusionVerified": true,
+    "fullCrossCatalogRerun": false,
+    "fullSharedHostClientBuildRerun": false,
+    "functionalGameplayTestsRun": false,
+    "runtimeAdmissionChanged": false,
+    "integrationClosure": "Updated source locks and explicit probe links for new skill/task reader dependencies. Exact updated ConfigurationCompleteness.csproj MSBuild evaluation includes both new types; isolated cross-catalog probe compilation passed with zero warnings/errors. Full probe execution and historical reference report were not rerun.",
+    "configurationProbeCompile": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "compileItems": 9,
+      "executed": false,
+      "scope": "Updated actual probe project, pinned production reader sources and item resources in a cloud check tree; not a full Shared/Host/client build."
     }
   }
 }

@@ -20,7 +20,7 @@ Cross-checks include exact revision:mapId sets, NPC full source-row IDs versus m
 
 The report separates imported configuration, unknown mappings, blocked source/runtime readiness and runtimeAdmissionGranted=false. Existing separately admitted gameplay remains unchanged and is not counted by this command. The reference report covers693 maps,4952 NPC rows,461 dynamic records/32933 anchors/3814 fixed records,1272 tasks and2895 skills. Known gaps include691 unknown client-map associations,4952 unknown source-model mappings,61 unlinked map components,22 missing task references/38 uninterpreted task expressions/104 missing dialogue keys, and3 unresolved numeric skill references. This is complete inventory accounting, not a claim that all content is playable.
 
-The base lock contains138 real source/configuration inputs (including the item reader source), plus33 optional item inputs (one parts manifest and32 configuration-data shards). Transient __pycache__, compiled DLL/PDB, bin and obj build outputs are never source inputs. The explicitly declared chunks/*.bin files are pinned configuration bytes, not build binaries. The coordinator disables Python bytecode-cache writes and uses a fresh temporary cache prefix before importing the strict readers, so stale adjacent bytecode is not consumed either.
+The base lock contains142 real source/configuration inputs (including the item reader source), plus33 optional item inputs (one parts manifest and32 configuration-data shards). Transient __pycache__, compiled DLL/PDB, bin and obj build outputs are never source inputs. The explicitly declared chunks/*.bin files are pinned configuration bytes, not build binaries. The coordinator disables Python bytecode-cache writes and uses a fresh temporary cache prefix before importing the strict readers, so stale adjacent bytecode is not consumed either.
 
 ## Optional sharded items
 
@@ -33,3 +33,11 @@ All32 original parts and aggregate/raw hashes were authenticated before canonica
 The narrower reader and configuration CLI compilations both had zero warnings/errors and the actual Current loader passed strict resource/schema validation. Full Shared/Host compilation and the full cross-catalog coordinator were not rerun. The recovered tables introduce no numeric tuples, preserving the expected30247 distinct descriptor keys and7646 ambiguous keys. These are not item grants or capabilities. No gameplay, GUI or deployment validation is claimed.
 
 The CLI was compiled only; its existing parser cross-comparison workflow was not executed in this rerun.
+
+## Five-lane source integration snapshot
+
+At `e15e281759865dd5e95440cc8631060ed69fa2c7`, the lock refreshes the item reader, task reference index and skill coverage source, and adds task syntax, skill parameter, monster configuration and monster behavior sources. The probe explicitly links the two new task/skill dependency files. Monster C# sources are pinned integration evidence, not a claim that this probe executes that C# consumer; its existing Python monster verification route remains unchanged.
+
+No base catalog counts change. Maps expose1723 source-qualified keys while691 bindings remain unknown; pet configuration exposes29 rows/116 slots/36 populated slots with6 null Ability values; NPC/monster exposes54 fields across4952 rows; task syntax retains6360 slots and structure for38 legacy uninterpreted expressions without evaluation; skill parameters retain2895 rows/176595 fields and26 existing bounded costs. Per-lane isolated validation is described in docs/configuration-status/status.v1.json. NPC compilation used external signature substitutes, not a full Host build.
+
+This closure validates lock identities and project-link XML, evaluates the actual updated probe project with MSBuild (nine compile items including both new types), and compiles that project against the pinned production readers and item resources with zero warnings/errors. The probe was not executed; reference-report.v1.json remains explicitly historical. No gameplay, full Shared/Host/client build, or runtime admission is claimed.
