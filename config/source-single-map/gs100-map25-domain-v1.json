@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "profile": "NEW-source-single-map-display-v1",
+  "stage": "domain-plan-only",
+  "associationPolicy": "NEW-manual-cross-version-semantic-npc-anchor-pair",
+  "historicalForeignKeyStatus": "UNKNOWN",
+  "source": {
+    "gsMapId": 100,
+    "revisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "definitionPlanIdentitySha256": "f2495470ad8562181f91a73e151835ddf6d5c55a4e37509405dc586b4d5768e0",
+    "definitionIdentitySha256": "bcbf3964552da27568cb07544f6578a2abe4dc25c563312cdead333883a011e8"
+  },
+  "client": {
+    "mapId": 25,
+    "resourceMapId": 10025,
+    "resourceName": "quanzhou",
+    "scene": "Assets/AssetUse/Scene/10025_quanzhou.unity",
+    "revisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "sceneSha256": "45f662b274c95d140e8c868e928c8b36052c751e338c14667ab126c04d8b8441"
+  },
+  "navigation": {
+    "exportSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "nativeAsset": "Assets/NavMeshData/NavMesh_16.asset",
+    "nativeSha256": "586871d03e094f9f70f80ab5746b73ec350618a083ce6e4f5ed1b288de35b4bb",
+    "nativeGuid": "f2106a57214aa5041b247d0026093a4f"
+  },
+  "projection": {
+    "policyId": "NEW-gs100-map25-affine-fixed-display-v1",
+    "units": "native-int32-div32-to-unity-xz-metres",
+    "nativeAnchorX": 51424,
+    "nativeAnchorY": 95040,
+    "metricAnchorX": 125.55599975585938,
+    "metricAnchorZ": 52.40060043334961,
+    "metricUnitsPerScriptX": 0.32,
+    "metricUnitsPerScriptY": -0.16
+  },
+  "entry": {
+    "policyId": "NEW-existing-gs100-projected-fresh-entry-v1",
+    "evidenceKind": "NEW-audited-npc-anchor-projected-fresh-entry",
+    "originalArrivalId": null,
+    "referenceNpcSpawnId": 24860,
+    "sourceScriptGitBlob": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+    "nativeX": 46400,
+    "nativeY": 89760,
+    "metricX": 75.31600189208984,
+    "metricZ": 78.80059814453125
+  },
+  "capabilities": {
+    "travel": false,
+    "combat": false,
+    "tasks": false,
+    "equipmentPreview": false,
+    "sourceOwnerMotion": false
+  },
+  "budget": {
+    "players": 1,
+    "retainedFixtures": 0
+  },
+  "savePolicy": "NEW-single-map-fresh-only-v1",
+  "populationState": "RequiresSourceInventoryAndVisualPlan"
+}

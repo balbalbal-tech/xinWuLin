@@ -1,0 +1,9 @@
+# Second real single-map Host: GS100 / client25
+
+This independent regression uses the same single-map Prepare / Load / CreateUninitialized / Initialize implementation as GS108/client9, without changing the legacy default two-map profile. It depends on the unpublished reviewed B1/C1/C2 candidates and the published kind0 policy, not a deployed server.
+
+The new domain configuration uses an explicitly NEW manual NPC semantic reference pair: source autoexec CreateNpc(100,1607,2970) and client NPC spawn24860. This is not an original arrival. The entry uses the previously documented NEW fresh spawn (1450,2805), projected using the unchanged .32/- .16 affine scale. It must be on pinned navigation and at least 1 metric unit from every allocated fixed root. No player is connected or spawned through network.
+
+The population envelope reuses the GS100 source-default kind6 initialization policy with unresolved 0/0 markers, empty fixed-world dynamic catalog, 38 original fixed records and explicit unknown-model fallback mappings. Actual source values/default rules are resolved by the existing shared policy, not invented by the test. The test verifies actual loaded-world/source/mobile ownership, source native coordinates, scalar contracts, Canonical snapshots, fixed bodies and codec roundtrips, and complete root cleanup after an eligible UID conflict or injected initialization failure.
+
+Nine arguments: definition directory, new domain config, nav25.gz, original maps_s.pak, reconstructed Lua data directory, compatibility projection config, fresh scratch directory, result JSON, preparation envelope. Input copies are corrupted after Prepare to prove retained snapshot use. Old saves are never read; Start and listeners remain forbidden. queued82=0 means bodies were never delivered to a client.

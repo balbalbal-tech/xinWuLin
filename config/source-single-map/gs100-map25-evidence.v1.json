@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "classification": "NEW manual cross-version NPC semantic anchor and projected fresh-entry; not an original arrival or foreign key",
+  "source": {
+    "repository": "balbalbal-tech/gs",
+    "revisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "script/global/autoexec.lua",
+    "gitBlob": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+    "sha256": "39e50c66afd883ed467946785292c1a0a022e7b54445ad5187db41b5a665b736",
+    "line": 423,
+    "call": "local npcIndexLfs = CreateNpc(\"村中少年\", \"李丰收\", 100, 1607, 2970);"
+  },
+  "client": {
+    "repository": "balbalbal-tech/jianxia2",
+    "revisionSha1": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "convertedNpcFile": "server/data/unity_npcs.json",
+    "convertedNpcFileSha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+    "referenceNpcSpawnId": 24860,
+    "prototypeId": 1449,
+    "mapId": 25,
+    "metricX": 125.55599975585938,
+    "metricZ": 52.40060043334961,
+    "sceneSha256": "45f662b274c95d140e8c868e928c8b36052c751e338c14667ab126c04d8b8441"
+  },
+  "navigation": {
+    "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "source": {
+      "asset": "Assets/NavMeshData/NavMesh_16.asset",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "guid": "f2106a57214aa5041b247d0026093a4f",
+      "scene": "Assets/AssetUse/Scene/10025_quanzhou.unity",
+      "serializedVersion": 22,
+      "sha256": "586871d03e094f9f70f80ab5746b73ec350618a083ce6e4f5ed1b288de35b4bb",
+      "tileVersion": 16,
+      "unity": "2020.3.49f1c1"
+    }
+  },
+  "projection": {
+    "policyId": "NEW-gs100-map25-affine-fixed-display-v1",
+    "nativeAnchorX": 51424,
+    "nativeAnchorY": 95040,
+    "metricUnitsPerScriptX": 0.32,
+    "metricUnitsPerScriptY": -0.16
+  },
+  "freshEntry": {
+    "classification": "NEW existing projected fresh spawn, NOT original arrival and NOT the NPC reference point",
+    "scriptX": 1450,
+    "scriptY": 2805,
+    "metricX": 75.31600189208984,
+    "metricZ": 78.80059814453125,
+    "evidence": "published quanzhou-navigation-provenance.json newSpawnGs + MobileMapDefinition.Default offsets; actual pinned navigation and allocated-root separation are required by the new Host test"
+  },
+  "limitations": [
+    "NPC semantic pairing is explicitly NEW, not a historical foreign key.",
+    "Reference NPC coordinates do not constitute an original player arrival.",
+    "No client model mapping is inferred from the reference NPC.",
+    "Host test must prove retained nav containment and separation from actual allocated fixed roots.",
+    "No listener, client, gameplay activation or opcode delivery."
+  ]
+}

@@ -40,7 +40,7 @@ public sealed class SourceSingleMapPopulationPreparation
         var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(config,options)??throw new InvalidDataException("single_map_population_envelope");
         var c=envelope.Inputs??throw new InvalidDataException("single_map_population_inputs");
         if(envelope.Version!=1||envelope.Kind!=SourceWorldContractPreparation.Kind||c.PlanVersion!=2||c.InputPinMode!="explicit-source-v2"||
-            c.RuntimeMapBinding is not null||c.DynamicCatalogMode!="source-presentation-v2"||c.FixedPopulation is null||c.LooseFiles is not{Length:4}||c.LooseFiles.Any(x=>x is null||x.Gzip)||
+            c.RuntimeMapBinding is not null||c.DynamicCatalogMode is not ("source-presentation-v2" or "fixed-world-v2")||c.FixedPopulation is null||c.LooseFiles is not{Length:4}||c.LooseFiles.Any(x=>x is null||x.Gzip)||
             c.MapSourceOverlays is not null||c.JoinExclusions is not null||c.ShopPreview is not null||c.PopulationCatalog is not null||c.ReaderCompatibilityMode is not null||
             c.FixedPopulation.MembershipProfile is not null||c.SourceRevisionSha1!=domain.Plan.SourceRevisionSha1||c.NavigationSha256!=domain.Plan.Identity.NavigationSha256)
             throw new InvalidDataException("single_map_population_scope");
@@ -48,6 +48,8 @@ public sealed class SourceSingleMapPopulationPreparation
         bool kind0Positive=initialization.Profile==NewFixedNoncombatPolicy.Kind0PositiveProfile&&
             initialization.InternalLevel==0&&initialization.InternalHp==0&&initialization.AcceptedSourceKinds is{Length:1}&&initialization.AcceptedSourceKinds[0]==0;
         bool legacyKind6=initialization.AcceptedSourceKinds is{Length:1}&&initialization.AcceptedSourceKinds[0]==6;
+        bool kind6SourceDefaults=legacyKind6&&initialization.Profile==NewFixedNoncombatPolicy.SourceDefaultsProfile&&initialization.InternalLevel==0&&initialization.InternalHp==0;
+        if(c.DynamicCatalogMode=="fixed-world-v2"&&!kind6SourceDefaults)throw new InvalidDataException("single_map_fixed_world_policy_scope");
         if(!kind0Positive&&!legacyKind6)throw new InvalidDataException("single_map_fixed_policy_scope");
         result.snapshots.Add(result.ConfigurationPath,config);
         result.snapshots.Add(result.MapsPath,domain.Package);result.snapshots.Add(result.NavigationPath,domain.NavigationBytes);
@@ -65,8 +67,10 @@ public sealed class SourceSingleMapPopulationPreparation
         Capture(c.VisualCatalogPath,16*1024*1024);Capture(c.VisualEvidencePath,16*1024*1024);
         Capture(c.FixedPopulation.VisualCatalogPath,16*1024*1024);Capture(c.FixedPopulation.VisualEvidencePath,16*1024*1024);
         result.Startup=SourceWorldStartup.PrepareSingleMap(result);
+        if(c.DynamicCatalogMode=="fixed-world-v2"&&(result.Startup.Plan.Sorts.Count!=0||result.Startup.Plan.Templates.Count!=0||result.Startup.Plan.Attempts.Count!=0))
+            throw new InvalidDataException("single_map_fixed_world_requires_empty_dynamic");
         var budget=result.Startup.RuntimeBudgetRequirements;
-        if(budget.PlayerCapacity!=1||budget.RetainedOrdinaryCapacity!=0||!kind0Positive&&result.Startup.FixedPopulation!.ReadyCount!=0)
+        if(budget.PlayerCapacity!=1||budget.RetainedOrdinaryCapacity!=0||!(kind0Positive||kind6SourceDefaults&&c.DynamicCatalogMode=="fixed-world-v2")&&result.Startup.FixedPopulation!.ReadyCount!=0)
             throw new InvalidDataException("single_map_population_budget_or_fixed_admission");
         result.Identity=new(IdentityDomain,domain.Plan.Identity,expectedSha256,result.Bindings.IdentitySha256,result.Startup.Identity);
         return result;

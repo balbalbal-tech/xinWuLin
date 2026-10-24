@@ -40,7 +40,7 @@ public static class SourceSingleMapDisplayProfile
     private sealed record Client(uint? MapId,uint? ResourceMapId,string? ResourceName,string? Scene,string? RevisionSha1,string? WorlddbSha256,string? SceneSha256);
     private sealed record Navigation(string? ExportSha256,string? NativeAsset,string? NativeSha256,string? NativeGuid);
     private sealed record Projection(string? PolicyId,string? Units,int? NativeAnchorX,int? NativeAnchorY,double? MetricAnchorX,double? MetricAnchorZ,double? MetricUnitsPerScriptX,double? MetricUnitsPerScriptY);
-    private sealed record Entry(string? PolicyId,string? EvidenceKind,int? OriginalArrivalId,string? SourceScriptGitBlob,int? NativeX,int? NativeY,double? MetricX,double? MetricZ);
+    private sealed record Entry(string? PolicyId,string? EvidenceKind,int? OriginalArrivalId,string? SourceScriptGitBlob,int? NativeX,int? NativeY,double? MetricX,double? MetricZ,int? ReferenceNpcSpawnId);
     private sealed record Capabilities(bool? Travel,bool? Combat,bool? Tasks,bool? EquipmentPreview,bool? SourceOwnerMotion);
     private sealed record Budget(int? Players,int? RetainedFixtures);
     public static SourceSingleMapDisplayPlan Compile(ReadOnlyMemory<byte> configuration,string expectedConfigurationSha256,ReadOnlyMemory<byte> navigation)
@@ -57,7 +57,7 @@ public static class SourceSingleMapDisplayProfile
             {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=8})??throw Bad("null");
         }
         catch(JsonException parseError){throw new InvalidDataException("single_map_json",parseError);}
-        if(c.Version!=1||c.Profile!=Profile||c.Stage!="domain-plan-only"||c.AssociationPolicy!="NEW-manual-cross-version-semantic-arrival-pair"||
+        if(c.Version!=1||c.Profile!=Profile||c.Stage!="domain-plan-only"||c.AssociationPolicy is not ("NEW-manual-cross-version-semantic-arrival-pair" or "NEW-manual-cross-version-semantic-npc-anchor-pair")||
             c.HistoricalForeignKeyStatus!="UNKNOWN"||c.SavePolicy!="NEW-single-map-fresh-only-v1"||c.PopulationState!="RequiresSourceInventoryAndVisualPlan")throw Bad("policy");
         var s=c.Source??throw Bad("source_missing");var client=c.Client??throw Bad("client_missing");var n=c.Navigation??throw Bad("navigation_missing");
         var p=c.Projection??throw Bad("projection_missing");var e=c.Entry??throw Bad("entry_missing");var caps=c.Capabilities??throw Bad("capabilities_missing");var budget=c.Budget??throw Bad("budget_missing");
@@ -72,7 +72,9 @@ public static class SourceSingleMapDisplayProfile
         NewPolicy(p.PolicyId);NewPolicy(e.PolicyId);
         if(p.Units!="native-int32-div32-to-unity-xz-metres"||p.NativeAnchorX is not int ax||p.NativeAnchorY is not int ay||
             !Metric(p.MetricAnchorX)||!Metric(p.MetricAnchorZ)||!Scale(p.MetricUnitsPerScriptX)||!Scale(p.MetricUnitsPerScriptY))throw Bad("projection");
-        if(e.EvidenceKind!="original-client-arrival-with-gs-script-semantic-pair"||e.OriginalArrivalId is not >0||e.NativeX is not int nx||e.NativeY is not int ny||
+        bool arrival=c.AssociationPolicy=="NEW-manual-cross-version-semantic-arrival-pair"&&e.EvidenceKind=="original-client-arrival-with-gs-script-semantic-pair"&&e.OriginalArrivalId is >0&&e.ReferenceNpcSpawnId is null;
+        bool npcAnchor=c.AssociationPolicy=="NEW-manual-cross-version-semantic-npc-anchor-pair"&&e.EvidenceKind=="NEW-audited-npc-anchor-projected-fresh-entry"&&e.OriginalArrivalId is null&&e.ReferenceNpcSpawnId is >0;
+        if((!arrival&&!npcAnchor)||e.NativeX is not int nx||e.NativeY is not int ny||
             nx%32!=0||ny%32!=0||!Metric(e.MetricX)||!Metric(e.MetricZ))throw Bad("entry");
         Hex(e.SourceScriptGitBlob,40);
         // Match Project's binary32 display semantics exactly, not an unbounded relative tolerance.
@@ -114,3 +116,4 @@ public static class SourceSingleMapDisplayProfile
     }
     private static InvalidDataException Bad(string code)=>new("single_map_"+code);
 }
+
