@@ -142,7 +142,9 @@ public sealed partial class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false, bool enableGsNpcHealthV2 = false, int taskFlowVersion = 0, bool enableRegisteredSkillTargets = false, SourceNpcClientConfiguration? sourceWorldConfiguration = null, SourceFixedClientConfiguration? sourceFixedConfiguration = null, MobileFixedShopPreviewConfiguration? fixedShopPreviewConfiguration = null, MobileFixedTextPreviewConfiguration? fixedTextPreviewConfiguration = null, SourceSingleMapDisplayPlan? singleMapPlan = null, SourceSingleMapPlayerIdentity? singleMapPlayerIdentity = null, ReadOnlyMemory<byte>? singleMapNavigation = null)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false, bool enableNpcDialogue = false, bool enableTaskValueNotifications = false, bool enableManualLevelUp = false, bool enableStarter261 = false, bool enableCombatPractice = false, bool enableCombatDensity = false, bool enableCombatSecond = false, bool enableCombatField = false, bool enableCombatRetaliation = false, bool enableCombatRevive = false, bool enableCombatRemoteLife = false, bool enableCombatFuhu = false, bool enableCombatWenshu = false, bool enableCombatMedicine = false, bool enableCombatWander = false, bool enableCombatMedicineShortcut = false, bool enableCombatDensityWander = false, bool enableCombatHpMedicine = false, bool enableCombatChase = false, bool enableCombatFieldWander = false, bool enableCombatHpMedicineShortcut = false, bool enableCombatDensityChase = false, bool enableCombatWeituo = false, bool enableIronSpear = false, bool enableCombatDaxumi = false, bool enableWeaponSupply = false, bool enableCombatFuhuTiming = false, bool enableCombatLuohanTiming = false, bool enableCombatJiayeTiming = false, bool enableWeaponInstance = false, bool enableCombatBasicAttack = false, bool enableEquipmentCombat = false, bool enableRemoteCombatPreview = false, bool enableRemoteCombatJiayePreview = false, bool enableRemoteCombatFuhuPreview = false, bool enableCombatLuohanStop = false, bool enableCombatJiayeStop = false, bool enableCombatFuhuStop = false, bool enableMultiCornerPath = false, bool femaleProfile = false, bool femaleEquipment = false, bool femaleTwoPlayer = false, bool enableTumoDemo = false, bool enableBladeActionDemo = false, bool enableBladeRootCombat = false, bool enableBladeRootField = false, bool enableBladeRootEndurance = false, bool enableGsNpcHealthV2 = false, int taskFlowVersion = 0, bool enableRegisteredSkillTargets = false, SourceNpcClientConfiguration? sourceWorldConfiguration = null, SourceFixedClientConfiguration? sourceFixedConfiguration = null, MobileFixedShopPreviewConfiguration? fixedShopPreviewConfiguration = null, MobileFixedTextPreviewConfiguration? fixedTextPreviewConfiguration = null
+, SourceSingleMapDisplayPlan? singleMapPlan = null, SourceSingleMapPlayerIdentity? singleMapPlayerIdentity = null, ReadOnlyMemory<byte>? singleMapNavigation = null, SourceFixedTaskAdapterIdentity? fixedTaskAdapter = null
+)
     {
 
         if (singleMapPlan is not null || singleMapPlayerIdentity is not null || singleMapNavigation is not null)
@@ -152,7 +154,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             SourceSingleMapPlayerContract.Validate(singleMapPlayerIdentity);
             if (singleMapPlayerIdentity.Domain != singleMapPlan.Identity)
                 throw new InvalidDataException("single_map_player_domain_mismatch");
-            if (enableOnePath || enableOwnerHpAdmission || enableOrdinaryCreature || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableTwoPlayerCrossMap || enableEquipmentPreview || enableEquipmentCrossMap || enableNpcDialogue || enableTaskValueNotifications || enableManualLevelUp || enableStarter261 || enableCombatPractice || enableCombatDensity || enableCombatSecond || enableCombatField || enableCombatRetaliation || enableCombatRevive || enableCombatRemoteLife || enableCombatFuhu || enableCombatWenshu || enableCombatMedicine || enableCombatWander || enableCombatMedicineShortcut || enableCombatDensityWander || enableCombatHpMedicine || enableCombatChase || enableCombatFieldWander || enableCombatHpMedicineShortcut || enableCombatDensityChase || enableCombatWeituo || enableIronSpear || enableCombatDaxumi || enableWeaponSupply || enableCombatFuhuTiming || enableCombatLuohanTiming || enableCombatJiayeTiming || enableWeaponInstance || enableCombatBasicAttack || enableEquipmentCombat || enableRemoteCombatPreview || enableRemoteCombatJiayePreview || enableRemoteCombatFuhuPreview || enableCombatLuohanStop || enableCombatJiayeStop || enableCombatFuhuStop || enableMultiCornerPath || femaleProfile || femaleEquipment || femaleTwoPlayer || enableTumoDemo || enableBladeActionDemo || enableBladeRootCombat || enableBladeRootField || enableBladeRootEndurance || enableGsNpcHealthV2 || enableRegisteredSkillTargets || taskFlowVersion != 0 || sourceWorldConfiguration is not null || sourceFixedConfiguration is not null || fixedShopPreviewConfiguration is not null || fixedTextPreviewConfiguration is not null)
+            if (enableOnePath || enableOwnerHpAdmission || enableOrdinaryCreature || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableTwoPlayerCrossMap || enableEquipmentPreview || enableEquipmentCrossMap || enableNpcDialogue || enableTaskValueNotifications || enableManualLevelUp || enableStarter261 || enableCombatPractice || enableCombatDensity || enableCombatSecond || enableCombatField || enableCombatRetaliation || enableCombatRevive || enableCombatRemoteLife || enableCombatFuhu || enableCombatWenshu || enableCombatMedicine || enableCombatWander || enableCombatMedicineShortcut || enableCombatDensityWander || enableCombatHpMedicine || enableCombatChase || enableCombatFieldWander || enableCombatHpMedicineShortcut || enableCombatDensityChase || enableCombatWeituo || enableIronSpear || enableCombatDaxumi || enableWeaponSupply || enableCombatFuhuTiming || enableCombatLuohanTiming || enableCombatJiayeTiming || enableWeaponInstance || enableCombatBasicAttack || enableEquipmentCombat || enableRemoteCombatPreview || enableRemoteCombatJiayePreview || enableRemoteCombatFuhuPreview || enableCombatLuohanStop || enableCombatJiayeStop || enableCombatFuhuStop || enableMultiCornerPath || femaleProfile || femaleEquipment || femaleTwoPlayer || enableTumoDemo || enableBladeActionDemo || enableBladeRootCombat || enableBladeRootField || enableBladeRootEndurance || enableGsNpcHealthV2 || enableRegisteredSkillTargets || taskFlowVersion != 0 || sourceWorldConfiguration is not null || sourceFixedConfiguration is not null || fixedShopPreviewConfiguration is not null || fixedTextPreviewConfiguration is not null || fixedTaskAdapter is not null)
                 throw new ArgumentException("single_map_player_isolated_client_profile");
             SingleMapPlan = singleMapPlan;
             SingleMapPlayerIdentity = singleMapPlayerIdentity;
@@ -161,6 +163,14 @@ public sealed partial class MobileBootstrapClient : IDisposable
         }
         SourceWorldConfiguration = sourceWorldConfiguration;
         SourceFixedConfiguration = sourceFixedConfiguration;
+        if(fixedTaskAdapter is not null)
+        {
+            SourceFixedTaskAdapterContract.ValidateIdentity(fixedTaskAdapter);
+            if(sourceWorldConfiguration?.Identity!=fixedTaskAdapter.SourceWorld||sourceFixedConfiguration?.Identity!=fixedTaskAdapter.SourceFixed||
+                taskFlowVersion!=MobileTaskFlowContract.Version||!enableStarter261||!enableManualLevelUp)
+                throw new ArgumentException("fixed_task_client_options");
+        }
+        FixedTaskAdapter=fixedTaskAdapter;
         if(fixedShopPreviewConfiguration is not null&&(sourceFixedConfiguration is null||fixedShopPreviewConfiguration.Identity.Fixed!=sourceFixedConfiguration.Identity))
             throw new InvalidDataException("fixed_preview_requires_matching_fixed_configuration");
         FixedShopPreviewConfiguration=fixedShopPreviewConfiguration;
@@ -172,7 +182,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             throw new ArgumentException("fixed_world_configuration_required");
         if (sourceWorldConfiguration is not null)
         {
-            if (taskFlowVersion != 0 || enableOnePath || enableOwnerHpAdmission || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableEquipmentPreview || enableEquipmentCrossMap || enableNpcDialogue || enableTaskValueNotifications || enableManualLevelUp || enableStarter261 || enableCombatPractice || enableCombatDensity || enableCombatSecond || enableCombatField || enableCombatRetaliation || enableCombatRevive || enableCombatRemoteLife || enableCombatFuhu || enableCombatWenshu || enableCombatMedicine || enableCombatWander || enableCombatMedicineShortcut || enableCombatDensityWander || enableCombatHpMedicine || enableCombatChase || enableCombatFieldWander || enableCombatHpMedicineShortcut || enableCombatDensityChase || enableCombatWeituo || enableIronSpear || enableCombatDaxumi || enableWeaponSupply || enableCombatFuhuTiming || enableCombatLuohanTiming || enableCombatJiayeTiming || enableWeaponInstance || enableCombatBasicAttack || enableEquipmentCombat || enableRemoteCombatPreview || enableRemoteCombatJiayePreview || enableRemoteCombatFuhuPreview || enableCombatLuohanStop || enableCombatJiayeStop || enableCombatFuhuStop || enableMultiCornerPath || femaleProfile || femaleEquipment || femaleTwoPlayer || enableTumoDemo || enableBladeActionDemo || enableBladeRootCombat || enableBladeRootField || enableBladeRootEndurance || enableGsNpcHealthV2 || enableRegisteredSkillTargets) throw new ArgumentException("source_world_isolated_client_profile");
+            if (fixedTaskAdapter is null && taskFlowVersion != 0 || enableOnePath || enableOwnerHpAdmission || enableCrossMap || enableNpcWalk || enableTwoPlayer || enableEquipmentPreview || enableEquipmentCrossMap || enableNpcDialogue || enableTaskValueNotifications || fixedTaskAdapter is null && (enableManualLevelUp || enableStarter261) || enableCombatPractice || enableCombatDensity || enableCombatSecond || enableCombatField || enableCombatRetaliation || enableCombatRevive || enableCombatRemoteLife || enableCombatFuhu || enableCombatWenshu || enableCombatMedicine || enableCombatWander || enableCombatMedicineShortcut || enableCombatDensityWander || enableCombatHpMedicine || enableCombatChase || enableCombatFieldWander || enableCombatHpMedicineShortcut || enableCombatDensityChase || enableCombatWeituo || enableIronSpear || enableCombatDaxumi || enableWeaponSupply || enableCombatFuhuTiming || enableCombatLuohanTiming || enableCombatJiayeTiming || enableWeaponInstance || enableCombatBasicAttack || enableEquipmentCombat || enableRemoteCombatPreview || enableRemoteCombatJiayePreview || enableRemoteCombatFuhuPreview || enableCombatLuohanStop || enableCombatJiayeStop || enableCombatFuhuStop || enableMultiCornerPath || femaleProfile || femaleEquipment || femaleTwoPlayer || enableTumoDemo || enableBladeActionDemo || enableBladeRootCombat || enableBladeRootField || enableBladeRootEndurance || enableGsNpcHealthV2 || enableRegisteredSkillTargets) throw new ArgumentException("source_world_isolated_client_profile");
             requireGodotPresentation = true; enableRepeatedPath = true; enableNativeClock = true;
             enableOrdinaryCreature = true; enableTwoPlayerCrossMap = true;
         }
@@ -194,7 +204,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             enableManualLevelUp || enableStarter261 || enableCombatPractice || enableMultiCornerPath))
             throw new ArgumentException("mobile_female_profile_isolated_map25_required");
         if(enableEquipmentCombat&&enableCombatBasicAttack)throw new ArgumentException("mobile_equipment_combat_basic_attack_incompatible");
-        if(enableManualLevelUp && !enableEquipmentCrossMap)throw new ArgumentException("mobile_manual_level_profile_conflict");
+        if(enableManualLevelUp && !enableEquipmentCrossMap && fixedTaskAdapter is null)throw new ArgumentException("mobile_manual_level_profile_conflict");
         if(enableStarter261&&!enableManualLevelUp)throw new ArgumentException("mobile_starter261_profile_conflict");
         EnableStarter261=enableStarter261;
         if(enableCombatPractice&&!enableStarter261)throw new ArgumentException("mobile_combat_profile_conflict");
@@ -302,7 +312,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     {
         ObjectDisposedException.ThrowIf(_disposed,this);
         if (EnableSingleMapPlayer&&!ownedStream) throw new InvalidOperationException("single_map_player_owned_stream_only");
-        ResetAuthenticationCapabilities(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication();
+        ResetAuthenticationCapabilities(); ResetFixedTaskAuthentication(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication();
         NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Failure = "";
         ResetNpcDialogueConnection(); ResetLifeSkillConnection();
         ObjectDisposedException.ThrowIf(_disposed,this);
@@ -361,6 +371,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         value = PrepareTaskNotificationRequest(opcode, value);
         value = PrepareManualLevelUpAuthentication(opcode,value);
         value = PrepareStarter261Authentication(opcode,value);
+        value = PrepareFixedTaskAuthentication(opcode,value);
         value = PrepareCombatPracticeAuthentication(opcode,value);
         value = PrepareCombatLuohanStopAuthentication(opcode,value);
         value = PrepareRemoteCombatPreviewAuthentication(opcode,value);
@@ -391,7 +402,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
             _rootMedicineRetired = rootMedicineLeavingPrefix;
             _rootWeaponRetired = rootWeaponLeavingPrefix;
             _chanyuanRetired = chanyuanLeavingPrefix;
-            if (opcode == Op.Logout) { AuthenticationGeneration++; ResetAuthenticationCapabilities(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication(); }
+            if (opcode == Op.Logout) { AuthenticationGeneration++; ResetAuthenticationCapabilities(); ResetFixedTaskAuthentication(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication(); }
         }
         _controlDeadline.Begin(id, _milliseconds());
         if(opcode==MobileTumoDemoOp.StateRequest || opcode==MobileBladeGasSupplyContract.Request)
@@ -1195,7 +1206,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         {
             try
             {
-                ResetAuthenticationCapabilities();ResetSourceWorldAuthentication();
+                ResetAuthenticationCapabilities(); ResetFixedTaskAuthentication();ResetSourceWorldAuthentication();
                  ResetSingleMapPlayerAuthentication();
         NativeClock.Retire();RetireScope();_pending.Clear();_controlDeadline.Clear();ClearControlReplies();
             }
@@ -1213,6 +1224,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
+        RetireFixedTaskSelection();
         RetireSourceWorldMap();
         RetireTumoDemo();
         RetireRemoteCombatPreview();
@@ -1234,7 +1246,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; ResetAuthenticationCapabilities(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; ResetAuthenticationCapabilities(); ResetFixedTaskAuthentication(); ResetSourceWorldAuthentication(); ResetSingleMapPlayerAuthentication(); NativeClock.Retire(); RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
         ushort opcode = _pending[keepId]; _pending.Clear(); _controlDeadline.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();

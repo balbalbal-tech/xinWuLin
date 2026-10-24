@@ -25,7 +25,8 @@ public sealed record SourceWorldLaunchConfiguration(int Version,string Profile,s
     [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceWorldLooseInput[]? MapSourceOverlays=null,
     [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceJoinExclusionConfiguration? JoinExclusions=null,
     [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ReaderCompatibilityMode=null,
-    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedTextPreviewConfiguration? TextPreview=null);
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedTextPreviewConfiguration? TextPreview=null,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] SourceFixedTaskAdapterConfiguration? FixedTasks=null);
 
 /// <summary>Validated immutable startup snapshot. Reading this never opens a save or listener.</summary>
 public sealed partial class SourceWorldStartup
@@ -64,6 +65,7 @@ public sealed partial class SourceWorldStartup
             fixedWorldV2||presentationV2?dynamicVisuals.ConfigurationSha256:visuals.Select(t=>t.VisualCatalogIdentitySha256).Distinct().Single(),plan.PlacementPolicyIdentitySha256,plan.DisplayPolicyIdentitySha256);
         SourceWorldWire.ValidateIdentity(Identity);PublicContract=new(Identity,templates);
         FixedPublicContract=CreateFixedPublicContract();
+        InitializeFixedTasks(configuration.FixedTasks);
         if(fixedWorldV2&&FixedPublicContract is null)throw new InvalidDataException("fixed_world_v2_contract_required");
         if(configuration.ShopPreview is not null)
         {
@@ -87,7 +89,7 @@ public sealed partial class SourceWorldStartup
         if(singleMapSnapshot)throw new InvalidOperationException("single_map_snapshot_no_path_revalidation");
         if(Path.GetFullPath(maps)!=mapsPath||Path.GetFullPath(nav)!=navigationPath)throw new InvalidDataException("source_world_startup_input_changed");
         var current=Load(ConfigurationPath,maps,nav);
-        if(current.ReaderCompatibilityMode!=ReaderCompatibilityMode||current.Plan.Map.ReadCompatibilityProfile!=Plan.Map.ReadCompatibilityProfile||current.PlanV2?.JoinExclusions?.IdentitySha256!=PlanV2?.JoinExclusions?.IdentitySha256||current.TextPreview?.Identity!=TextPreview?.Identity||current.ShopPreview?.Identity!=ShopPreview?.Identity||current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
+        if(current.FixedTaskContacts?.Identity!=FixedTaskContacts?.Identity||current.FixedTaskResourceRoot!=FixedTaskResourceRoot||current.ReaderCompatibilityMode!=ReaderCompatibilityMode||current.Plan.Map.ReadCompatibilityProfile!=Plan.Map.ReadCompatibilityProfile||current.PlanV2?.JoinExclusions?.IdentitySha256!=PlanV2?.JoinExclusions?.IdentitySha256||current.TextPreview?.Identity!=TextPreview?.Identity||current.ShopPreview?.Identity!=ShopPreview?.Identity||current.ExplicitSourcePins!=ExplicitSourcePins||current.FixedWorldV2Mode!=FixedWorldV2Mode||current.FixedPublicContract?.Identity!=FixedPublicContract?.Identity||current.FixedPopulation?.IdentitySha256!=FixedPopulation?.IdentitySha256||current.PopulationCatalog?.ConfigurationSha256!=PopulationCatalog?.ConfigurationSha256||current.RuntimeMapBindings.IdentitySha256!=RuntimeMapBindings.IdentitySha256||current.Identity!=Identity||!current.PublicContract.Templates.SequenceEqual(PublicContract.Templates))throw new InvalidDataException("source_world_startup_identity_changed");
         return current;
     }
     public static SourceWorldStartup Load(string configPath,string mapsPath,string navigationPath)
@@ -237,7 +239,7 @@ public sealed partial class SourceWorldStartup
         {using var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);output.Write(bytes);output.Flush(true);}
         if(FixedPublicContract is not null)ExportFixedPublicContract(path+".fixed.json");
     }
-    private static void RequireUnique(JsonElement value)
+    internal static void RequireUnique(JsonElement value)
     {
         if(value.ValueKind==JsonValueKind.Object)
         {var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var property in value.EnumerateObject()){if(!names.Add(property.Name))throw new InvalidDataException("source_world_duplicate_property");RequireUnique(property.Value);}}

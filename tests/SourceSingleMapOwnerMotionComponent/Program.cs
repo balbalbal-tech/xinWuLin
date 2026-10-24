@@ -149,6 +149,15 @@ foreach(int unsupported in new[]{0,1,3})
     Check(!denied.Success&&denied.SourceOwnerMotionVersionAccepted==0&&host.Store.State.Accounts.Count==beforeAccounts,"progress_auth_wrong_version_"+unsupported+"_has_no_authority");
     raw.Disconnect();FinishSession(session);
 }
+// Cross-slice probe: an E2 owned stream cannot acquire B task authority.
+var foreignTaskIdentity = new SourceFixedTaskAdapterIdentity(1, "cross-slice-negative", "", "", null!, null!);
+{
+    var pair=BoundedDuplex.Pair();Task session=host.AttachOwnedStreamAsync(pair.A);using var raw=new GameConnection();raw.AttachOwnedStream(pair.B);
+    int beforeAccounts=host.Store.State.Accounts.Count;
+    var denied=RawCall<AuthResult>(raw,Op.AuthRegister,new AuthRequest{Username="task"+Guid.NewGuid().ToString("N")[..12],Password=Guid.NewGuid().ToString("N"),SingleMapPlayer=identity,SourceOwnerMotionVersion=2,FixedTaskAdapter=foreignTaskIdentity},Op.AuthResult);
+    Check(!denied.Success&&denied.Error=="fixed_task_adapter_mismatch"&&denied.FixedTaskAdapterAccepted is null&&host.Store.State.Accounts.Count==beforeAccounts,"progress_auth_fixed_task_mix_has_no_authority");
+    raw.Disconnect();FinishSession(session);
+}
 byte[] clientNavigationSource = (byte[])navigationBytes.Clone();
 using var clientOwner = new MobileBootstrapClient(monotonicMilliseconds:clientMonotonic,unixMilliseconds:clientUnix,singleMapPlan: startup.Plan, singleMapPlayerIdentity: identity, singleMapNavigation: clientNavigationSource);
 Array.Fill(clientNavigationSource, (byte)0); // Actual entry/movement below must use the retained validated snapshot.
@@ -305,6 +314,11 @@ try
         var denied=RawCall<AuthResult>(raw,Op.AuthResume,new ResumeRequest{Token=registered.Token,SingleMapPlayer=identity,SourceOwnerMotionVersion=unsupported},Op.AuthResult);
         Check(!denied.Success&&denied.SourceOwnerMotionVersionAccepted==0,"progress_resume_wrong_version_"+unsupported+"_has_no_authority");raw.Disconnect();FinishSession(session);
     }
+    {
+        var pair=BoundedDuplex.Pair();Task session=host.AttachOwnedStreamAsync(pair.A);using var raw=new GameConnection();raw.AttachOwnedStream(pair.B);
+        var denied=RawCall<AuthResult>(raw,Op.AuthResume,new ResumeRequest{Token=registered.Token,SingleMapPlayer=identity,SourceOwnerMotionVersion=2,FixedTaskAdapter=foreignTaskIdentity},Op.AuthResult);
+        Check(!denied.Success&&denied.Error=="fixed_task_adapter_mismatch"&&denied.FixedTaskAdapterAccepted is null,"progress_resume_fixed_task_mix_has_no_authority");raw.Disconnect();FinishSession(session);
+    }
     Disconnect();Attach();
     var resumed=Call<AuthResult>(Op.AuthResume,new ResumeRequest{Token=registered.Token});
     Check(resumed.Success&&resumed.SingleMapPlayerAccepted==identity&&resumed.SourceOwnerMotionVersionAccepted==2,"actual_resume_revalidates_exact_progress_profile_and_version");
@@ -446,6 +460,9 @@ try
     Check(RequestTarget(saveFaultTarget),"movement_save_fault_actual_goal_sent");
     Until(()=>!client.Connection.Connected&&!Live(saveFaultOwner)&&TypedLeases()==0,"movement_save_fault_retires_actual_root",allowClosed:true);
     host.Store.BeforeReplace=null;FinishSession(connectedSession!);
+    // Transport EOF may race after this turn's Pump. Observe the real facade's
+    // next Pump retirement instead of assuming Connected=false already did it.
+    Until(()=>(client.Phase is MobileBootstrapPhase.Disconnected or MobileBootstrapPhase.Failed)&&saveFaultPath.IsRetired,"movement_save_fault_retires_actual_facade",allowClosed:true);
     Check(actualMovingAtFault&&durableBeforeFailure is not null&&saveFaultCalls>0&&Volatile.Read(ref progressWrites)==beforeProgressFailure&&Volatile.Read(ref terminalWrites)==beforeTerminalFailure,"failed_commit_publishes_neither_progress_nor_terminal");
     Check(File.ReadAllBytes(Path.Combine(save,"business-world.json")).SequenceEqual(durableBeforeFailure!),"failed_motion_commit_preserves_previous_world_bytes");
     Check(saveFaultPath.IsRetired&&saveFaultPath.ConfirmedSampleCount==0&&saveFaultPath.LastConfirmedProgress is null,"failed_commit_retires_confirmed_client_samples");

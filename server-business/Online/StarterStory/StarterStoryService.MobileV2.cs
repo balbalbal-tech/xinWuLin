@@ -15,11 +15,11 @@ internal sealed partial class StarterStoryService
         StarterStoryConditionKind.SpecifiedTaskComplete=>Complete(p,c.Key),
         StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(c.Value,p.Gender),
         StarterStoryConditionKind.SourceEquipment=>mobileTaskFlow is not null&&MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow,p,c) is not null,_=>false});
-    private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish)
+    private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";
         string code=mobileTaskFlow.Capability(id);if(code.Length!=0)return code;
-        var d=catalog.Definitions[id];code=ContactCode(p,npc,finish?d.ToKey:d.FromKey);if(code.Length!=0)return code;
+        var d=catalog.Definitions[id];code=contact is null?ContactCode(p,npc,finish?d.ToKey:d.FromKey):contact.Contact(p,mobileTaskFlow.Identity,npc,finish?d.ToKey:d.FromKey,id,finish);if(code.Length!=0)return code;
         if(Complete(p,id))return "starter_task_completed";
         if(finish ? ActiveSlot(p,id)==0 : ActiveSlot(p,id)!=0)return finish?"starter_task_not_accepted":"starter_task_already_accepted";
         if(!finish&&mobileTaskFlow.ActiveSlots.Any(slot=>p.Tasks[slot]!=0))return "mobile_task_v2_active_task_exists";
@@ -48,8 +48,8 @@ internal sealed partial class StarterStoryService
         catch(Exception e) when(e is OverflowException or InvalidDataException or InvalidOperationException){return "mobile_task_v2_reward_domain";}
         return "";
     }
-    private StarterStoryReply ExecuteMobileV2(StarterStoryCaller caller,string npc,int id,long revision,bool finish)=>
-        Execute(caller,revision,(p,a)=>MobileV2Code(p,a,npc,id,finish),(next,p,a,effects)=>
+    private StarterStoryReply ExecuteMobileV2(StarterStoryCaller caller,string npc,int id,long revision,bool finish,StarterStoryFixedContactProof? contact=null)=>
+        Execute(caller,revision,(p,a)=>MobileV2Code(p,a,npc,id,finish,contact),(next,p,a,effects)=>
         {
             var rules=mobileTaskFlow!;var d=catalog.Definitions[id];var cell=rules.Storage[id];
             int slot=finish?ActiveSlot(p,id):rules.ActiveSlots.First(s=>p.Tasks[s]==0);

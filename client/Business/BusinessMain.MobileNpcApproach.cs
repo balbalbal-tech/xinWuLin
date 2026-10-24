@@ -133,8 +133,11 @@ public partial class BusinessMain
         if (!MobileNpcSelectionCurrent(selected)) return;
         if (selected.Scope.FindSourcePresentation(selected.Entry.Guid) is SourceFixedPresentation)
         {
-            // No fixed interaction capability is negotiated yet. Never route this
-            // target into the legacy no-target RPC that always addresses fixture24860.
+            // The NEW exact-source task capability is checked before readonly
+            // preview. It never aliases this root to a fixture UID or no-target RPC.
+            if(selected.Owner.IsFixedTaskNpc(selected.Entry)&&selected.Owner.TrySelectTaskFlowNpc(selected.Entry))
+            { OpenMobileStarter261(selected); return; }
+            // Missing or refused negotiation leaves the old readonly path intact.
             if (MobileFixedNpcTargetCurrent(selected.Owner,selected.Entry))
             {
                 if(selected.Owner.TryOpenFixedShopPreview(selected.Entry)||selected.Owner.TryOpenFixedTextPreview(selected.Entry))

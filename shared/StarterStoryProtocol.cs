@@ -80,13 +80,20 @@ public sealed record StarterTrainingStoryState(string PolicyId, string SourceCat
     int KillCount, int RequiredKills, bool TriggerCompleted, int MainTaskNew11B);
 public sealed record StarterStoryMenu(string Session, uint CharacterId, int Generation, long Revision,
     string NpcKey, string NpcName, uint SourceSpawnId, uint SourceEntryId, long ExpiresUnixMs,
-    IReadOnlyList<StarterStoryTaskState> Tasks);
+    IReadOnlyList<StarterStoryTaskState> Tasks)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public SourceFixedTaskTarget? Target {get;init;}
+}
 // A different opaque purpose-bound context. Only Equip/Unequip use this token;
 // Accept/Finish require Menu.Session and cannot substitute InventoryContext.Session.
 public sealed record StarterStoryInventoryContext(string Session, uint CharacterId, int Generation,
-    long Revision, long ExpiresUnixMs);
+    long Revision, long ExpiresUnixMs)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public SourceFixedTaskTarget? Target {get;init;}
+}
 public sealed record StarterStoryReply : Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public SourceFixedTaskTarget? Target {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int TaskFlowVersion {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? TaskFlowCatalogIdentity {get;init;}
     public ushort RequestOpcode { get; init; }

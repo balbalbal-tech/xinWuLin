@@ -19,6 +19,8 @@ public partial class BusinessMain
         ReferenceEquals(selected.Entry.CreationIdentity, selected.Creation) &&
         ReferenceEquals(selected.Entry.DeathIdentity, _mobileStarter261Death) && !selected.Entry.Snapshot().Body.Unit.IsDead &&
         selected.Owner.RepeatedPath is { ActiveOperation: null } path &&
+        (!selected.Owner.EnableSourceWorld || selected.Owner.SelectedFixedTaskTarget is not null &&
+         (!path.SourceOwnerMotionEnabled || path.SourceOwnerGoalSettled)) &&
         selected.Owner.MovementWritesCompleted && !selected.Owner.MovementWritesFailed &&
         MobileNpcDistance(path.Motion.Position, selected.Entry.Snapshot().Body.Locatable.Position) <= 2d;
 
@@ -55,6 +57,8 @@ public partial class BusinessMain
         if (!MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Open)
         { CloseMobileStarter261(); return; }
         var snapshot = selected.Owner.Starter261;
+        if(selected.Owner.EnableSourceWorld&&selected.Owner.SelectedFixedTaskTarget is null)
+        { CloseMobileStarter261(); return; }
         if(_mobileTaskEquipmentRefresh&&snapshot.State==MobileStarter261LoadState.Ready&&snapshot.Reply is{Accepted:true,RequestOpcode:StarterStoryOp.Equip or StarterStoryOp.Unequip})
         { _mobileTaskEquipmentRefresh=false;_mobileStarter261OpenAfterState=true;if(!selected.Owner.TryRequestStarter261State())_mobileStarter261OpenAfterState=false;return; }
         if (_mobileStarter261OpenAfterState && snapshot.State == MobileStarter261LoadState.Ready &&
@@ -71,7 +75,7 @@ public partial class BusinessMain
     {
         var snapshot = selected.Owner.Starter261;
         var reply = snapshot.Reply;
-        string signature = $"{snapshot.State}:{snapshot.PendingOpcode}:{snapshot.Error}:{reply?.RequestId}:{reply?.RequestOpcode}:{reply?.Menu?.Session}:{reply?.Menu?.Revision}";
+        string signature = $"{snapshot.State}:{snapshot.PendingOpcode}:{snapshot.Error}:{reply?.RequestId}:{reply?.RequestOpcode}:{reply?.Menu?.Session}:{reply?.Menu?.Revision}:{reply?.Target?.WorldEpoch}:{reply?.Target?.SelectionEpoch}:{reply?.Target?.RootGeneration}:{reply?.Target?.RuntimeGuidRaw}";
         if (signature == _mobileStarter261ViewSignature) return;
         _mobileStarter261ViewSignature = signature;
         var token = new object(); _mobileStarter261ViewToken = token;

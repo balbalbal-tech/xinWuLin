@@ -20,8 +20,8 @@ public sealed partial class MobileBootstrapClient
     private string _starter261Error="";
     private CancellationTokenSource _starter261Cancellation=new();
     private New_OrdinaryObject? CurrentStarter261Npc => CanMutateLivingHero && EnableStarter261 && _starter261Accepted &&
-        EnableManualLevelUp && _manualLevelUpAccepted && EnableEquipmentCrossMap && WorldOwnerCurrent &&
-        Connection.Connected && Phase==MobileBootstrapPhase.InMap && EnteredMap?.InstanceGuid.MapId==25 &&
+        EnableManualLevelUp && _manualLevelUpAccepted && (EnableSourceWorld?FixedTaskAdapterAccepted:EnableEquipmentCrossMap) && WorldOwnerCurrent &&
+        Connection.Connected && Phase==MobileBootstrapPhase.InMap && (EnableSourceWorld||EnteredMap?.InstanceGuid.MapId==25) &&
         OrdinaryScope is { Registry.Active:true } scope ? (TaskFlowVersion==0?scope.Registry.FindController(ObjGuid.Create(24849,10)):SelectedTaskFlowNpc) : null;
     public bool CanUseStarter261 => CurrentStarter261Npc is { Alive:true } npc && !npc.Snapshot().Body.Unit.IsDead;
     public MobileStarter261Snapshot Starter261
@@ -78,19 +78,21 @@ public sealed partial class MobileBootstrapClient
     }
     private void ReceiveStarter261(StarterStoryReply reply)
     {
-        ValidateTaskFlowReply(reply);
+        if(!EnableSourceWorld)ValidateTaskFlowReply(reply); // Preserve strict legacy preflight ordering.
         if(!EnableStarter261||!_starter261Accepted)throw new InvalidDataException("mobile_starter261_capability");
         if(_starter261Pending!=reply.RequestId)return;
         if(_starter261Opcode!=reply.RequestOpcode||!IsStarter261Request(reply.RequestOpcode))
             throw new InvalidDataException("mobile_starter261_correlation");
         TickStarter261();if(_starter261Pending!=reply.RequestId)return;
+        if(EnableSourceWorld)ValidateTaskFlowReply(reply);
         if(reply.State is {} state && (state.CharacterId!=_selectingCharacter||state.Generation<1||state.Revision<1||
             !ValidTaskFlowTasks(state.Tasks)))
             throw new InvalidDataException("mobile_starter261_state_owner");
         if(reply.State is {} itemState)ValidateTaskItemState(itemState);
         if(reply.Menu is {} menu && (reply.State is not {} owner||menu.CharacterId!=owner.CharacterId||
             menu.Generation!=owner.Generation||
-            (TaskFlowVersion==0?menu.NpcKey!="yesou"||menu.SourceSpawnId!=24849:
+            (EnableSourceWorld?menu.Target!=_fixedTaskTarget||menu.SourceSpawnId!=0||menu.SourceEntryId!=0||menu.NpcKey!=_taskFlowNpcKey:
+             TaskFlowVersion==0?menu.NpcKey!="yesou"||menu.SourceSpawnId!=24849:
              !_taskFlowNpcRoles.Any(r=>r.Key==menu.NpcKey&&r.Key==_taskFlowNpcKey&&r.SourceSpawnId==menu.SourceSpawnId&&r.EntryId==menu.SourceEntryId))||menu.Revision<1||
             string.IsNullOrEmpty(menu.Session)||!ValidTaskFlowTasks(menu.Tasks)))
             throw new InvalidDataException("mobile_starter261_menu_owner");
@@ -109,7 +111,10 @@ public sealed partial class MobileBootstrapClient
     }
     private void TickStarter261()
     {
-        if(_starter261Npc is not null && (!CanUseStarter261||!ReferenceEquals(_starter261Npc,CurrentStarter261Npc)))RetireStarter261();
+        if(_starter261Npc is not null && (!CanUseStarter261||!ReferenceEquals(_starter261Npc,CurrentStarter261Npc)||
+            EnableSourceWorld&&(_starter261Reply?.Menu is{} menu&&menu.ExpiresUnixMs<=_unixMilliseconds()||
+            _starter261Reply?.InventoryContext is{} inventory&&inventory.ExpiresUnixMs<=_unixMilliseconds())))
+        {RetireStarter261();RetireFixedTaskSelection();}
     }
     private void RetireStarter261()
     {

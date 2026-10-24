@@ -8,6 +8,9 @@ public sealed partial class BusinessServer
     partial void CollectConfiguredTaskNpcDescriptors(List<MobileConfiguredSpawnDescriptor> result)
     {
         if(_mobileTaskFlowV2Catalog is null)return;
+        // The explicit NEW source adapter uses only already loaded exact GS roots.
+        // Do not append the old task-only fixture. Default/readonly/legacy unchanged.
+        if(_sourceWorldStartup?.FixedTaskContacts is not null)return;
         foreach(var role in _mobileTaskFlowV2Catalog.MobileNpcRoles)
         {
             var configured=MobileConfiguredSpawnCatalog.NonCombatNpcs.SingleOrDefault(x=>x.RuntimeUid==role.SourceSpawnId);

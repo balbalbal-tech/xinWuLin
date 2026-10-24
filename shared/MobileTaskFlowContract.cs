@@ -35,6 +35,7 @@ public sealed record MobileTaskFlowExperienceDomain(long Quantum,long Maximum)
 }
 public sealed record MobileTaskFlowRequest : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public SourceFixedTaskTarget? Target {get;init;}
     public int TaskFlowVersion {get;init;}
     public string CatalogIdentity {get;init;}="";
     public string NpcKey {get;init;}="";

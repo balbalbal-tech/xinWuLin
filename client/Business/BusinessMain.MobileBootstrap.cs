@@ -14,6 +14,7 @@ public partial class BusinessMain
     private BusinessWorldProfile _worldProfile;
     private bool _worldProfileConfigured, _worldProfileRejected, _mobileExiting, _mobileConnecting;
     private int _mobileTaskFlowVersion;
+    private SourceFixedTaskAdapterIdentity? _mobileFixedTaskAdapter;
     private bool _mobileRegisteredSkillTargetsEnabled;
     private bool _mobileOnePathEnabled;
     private bool _mobileRepeatedEnabled;
@@ -115,13 +116,15 @@ public partial class BusinessMain
     {
         try
         {
+            var fixedTaskLaunch=MobileFixedTaskLaunchOptions.Parse(args,out var sourceArguments);
             _mobileTaskFlowVersion=MobileTaskFlowContract.ParseLaunchArguments(args);
             _mobileRegisteredSkillTargetsEnabled=RegisteredSkillTargetsLaunch.ParseArguments(args);
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
-            (_mobileSourceWorldConfiguration, _mobileSourceFixedConfiguration) = MobileSourceWorldLaunchOptions.ParseConfigurations(args,
+            (_mobileSourceWorldConfiguration, _mobileSourceFixedConfiguration) = MobileSourceWorldLaunchOptions.ParseConfigurations(sourceArguments,
                 _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1);
-            _mobileFixedShopPreviewConfiguration=MobileFixedShopPreviewLaunchOptions.Parse(args,_mobileSourceFixedConfiguration);
-            _mobileFixedTextPreviewConfiguration=MobileFixedTextPreviewLaunchOptions.Parse(args,_mobileSourceFixedConfiguration);
+            _mobileFixedTaskAdapter=fixedTaskLaunch?.Bind(_mobileSourceWorldConfiguration,_mobileSourceFixedConfiguration);
+            _mobileFixedShopPreviewConfiguration=MobileFixedShopPreviewLaunchOptions.Parse(sourceArguments,_mobileSourceFixedConfiguration);
+            _mobileFixedTextPreviewConfiguration=MobileFixedTextPreviewLaunchOptions.Parse(sourceArguments,_mobileSourceFixedConfiguration);
             _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
             if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
                 throw new InvalidDataException("mobile_repeated_profile_conflict");
@@ -182,9 +185,9 @@ public partial class BusinessMain
             if (_mobileTaskValueNotificationsEnabled) GD.Print("NEW task-value notifications requested; requires an explicitly enabled compatible server and authentication acceptance. Unsupported versions are not downgraded automatically.");
             _mobileNpcDialogueEnabled = MobileNpcDialogueLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
             if (_mobileNpcDialogueEnabled) GD.Print("NEW NPC network test enabled: explicit rendered Li Fengshou click or facade calls with the retained NPC menu; no automatic RPC. Host must separately enable bounded NPC dialogue.");
-            _mobileManualLevelUpEnabled = MobileManualLevelUpLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled);
-            if (_mobileManualLevelUpEnabled) GD.Print("NEW manual level-up requested: original role button sends 622; bounded equipment-crossmap Host must explicitly accept. Server attributes alone establish progression.");
-            _mobileStarter261Enabled = MobileStarter261LaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileManualLevelUpEnabled);
+            _mobileManualLevelUpEnabled = MobileManualLevelUpLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled || _mobileFixedTaskAdapter is not null);
+            if (_mobileManualLevelUpEnabled && _mobileFixedTaskAdapter is null) GD.Print("NEW manual level-up requested: original role button sends 622; bounded equipment-crossmap Host must explicitly accept. Server attributes alone establish progression.");
+            _mobileStarter261Enabled = MobileStarter261LaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled || _mobileFixedTaskAdapter is not null, _mobileManualLevelUpEnabled);
             if (_mobileStarter261Enabled) GD.Print("NEW finite Starter261 requested: click the actual nearby Ye Sou; only accepted server receipts and own attributes establish task reward and progress.");
             _mobileCombatPracticeEnabled = MobileCombatPracticeLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileManualLevelUpEnabled, _mobileStarter261Enabled);
             if (_mobileCombatPracticeEnabled) GD.Print("NEW explicit combat practice requested; actual Ye Sou lesson receipt is required before original skill input can cast.");
@@ -244,7 +247,7 @@ public partial class BusinessMain
                 !int.TryParse(args[ports[0].index + 1], out _port) || _port is < 1 or > 65535))
                 throw new InvalidDataException("business_port_flag_invalid");
             if(_mobileTaskFlowVersion!=0&&(_worldProfile!=BusinessWorldProfile.MobileDecompressedBootstrapV1||
-                !_mobileEquipmentCrossMapEnabled||!_mobileStarter261Enabled||!_mobileManualLevelUpEnabled||
+                (!_mobileEquipmentCrossMapEnabled&&_mobileFixedTaskAdapter is null)||!_mobileStarter261Enabled||!_mobileManualLevelUpEnabled||
                 _mobileCombatPracticeEnabled||_mobileCombatBasicAttackEnabled||_mobileCombatMedicineEnabled||_mobileCombatHpMedicineEnabled||
                 _mobileWeaponSupplyEnabled||_mobileWeaponInstanceEnabled||_mobileEquipmentCombatEnabled||_mobileBladeActionDemoEnabled||
                 _mobileBladeRootCombatEnabled||_mobileBladeRootFieldEnabled||_mobileBladeRootEnduranceEnabled))
@@ -256,6 +259,7 @@ public partial class BusinessMain
             if (_mobileSourceWorldConfiguration is not null)
             {
                 _mobileRepeatedEnabled = true; _mobileOrdinaryCreatureEnabled = true; _mobileTwoPlayerCrossMapEnabled = true;
+                if(_mobileFixedTaskAdapter is not null)GD.Print(MobileFixedTaskLaunchOptions.Notice);
                 GD.Print(MobileSourceWorldLaunchOptions.Notice + "；仅完整服务器实际名单可显示，不启用普通攻击、技能、AI、掉落或复活。");
             }
             _worldProfileConfigured = true;
@@ -289,7 +293,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin(_mobileSourceWorldConfiguration is not null ? MobileSourceWorldLaunchOptions.Notice + " · 独立测试档；仅显示服务器成功建立的原GS配置实例；不是完整原版战斗。" : _mobileBladeRootEnduranceEnabled ? "NEW 单个耐打目标试验 · 独立新档；I装本档戒刀，图8手动选无赖，K选刀法、1提交；测试血量策略待服务器确认" : _mobileBladeRootFieldEnabled ? "NEW 野外29人形怪单主根试验 · 独立新档；I装本档戒刀，K选刀法；图8手动选当前目标、1提交。原机制未完整" : _mobileBladeRootCombatEnabled ? "NEW 两刀单主根试验战斗 · 独立新档；先I装备真戒刀，K选刀法、1提交；真实耗蓝与目标生命，原机制未完整" : _mobileBladeActionDemoEnabled ? "NEW 刀法动作演示v2 · 新档真戒刀；K明确选择屠魔或无怖、1提交；真实耗蓝，无伤害" : _mobileFemaleTwoPlayerEnabled ? "NEW 双女侠外观互看 · 两个不同账号/角色；泉州野叟领三武器；仅一位远端，无战斗" : _mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileFixedTaskAdapter is not null ? MobileFixedTaskLaunchOptions.Notice : _mobileSourceWorldConfiguration is not null ? MobileSourceWorldLaunchOptions.Notice + " · 独立测试档；仅显示服务器成功建立的原GS配置实例；不是完整原版战斗。" : _mobileBladeRootEnduranceEnabled ? "NEW 单个耐打目标试验 · 独立新档；I装本档戒刀，图8手动选无赖，K选刀法、1提交；测试血量策略待服务器确认" : _mobileBladeRootFieldEnabled ? "NEW 野外29人形怪单主根试验 · 独立新档；I装本档戒刀，K选刀法；图8手动选当前目标、1提交。原机制未完整" : _mobileBladeRootCombatEnabled ? "NEW 两刀单主根试验战斗 · 独立新档；先I装备真戒刀，K选刀法、1提交；真实耗蓝与目标生命，原机制未完整" : _mobileBladeActionDemoEnabled ? "NEW 刀法动作演示v2 · 新档真戒刀；K明确选择屠魔或无怖、1提交；真实耗蓝，无伤害" : _mobileFemaleTwoPlayerEnabled ? "NEW 双女侠外观互看 · 两个不同账号/角色；泉州野叟领三武器；仅一位远端，无战斗" : _mobileFemaleEquipmentEnabled ? "NEW 女侠三武器外观测试 · 新档泉州；点击野叟领取，I键打开背包装备；不启用战斗" : _mobileFemaleProfileEnabled ? "NEW 女侠10212展示与移动 · 仅新建女角色/泉州；空格停止。无任务、战斗或装备领取" : _mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private readonly MobileSelectionRejectionNotice _mobileSelectionRejectionNotice = new();

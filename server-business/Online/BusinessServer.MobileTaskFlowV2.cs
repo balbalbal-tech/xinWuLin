@@ -49,8 +49,9 @@ public sealed partial class BusinessServer
     {
         decision=new(0,null,null,null,null,null,null,false,null);error="mobile_task_flow_version_mismatch";
         if(_mobileTaskFlowV2Catalog is null){if(version!=0)return false;error="";return true;}
+        if(_sourceWorldStartup?.FixedTaskContacts is not null&&version==0&&!starter&&!manual){error="";return true;}
         if(version!=MobileTaskFlowContract.Version||!starter||!manual)return false;
-        decision=new(version,_mobileTaskFlowV2Catalog.Identity,_mobileTaskFlowV2Catalog.ExperienceDomain,Array.AsReadOnly(_mobileTaskFlowV2Catalog.MobileNpcRoles.Select(x=>new MobileTaskNpcRole(x.Key,x.Name,x.SourceSpawnId,checked((uint)x.EntryId),x.ModelId,x.MapId)).ToArray()),_mobileTaskFlowV2Catalog.SourceItems.Identity,_mobileTaskFlowV2Catalog.ItemCapabilities,_mobileTaskFlowV2Catalog.ItemBindings,_mobileTaskFlowV2Catalog.EquipmentEnabled,_mobileTaskFlowV2Catalog.CashCapabilities);error="";return true;
+        decision=new(version,_mobileTaskFlowV2Catalog.Identity,_mobileTaskFlowV2Catalog.ExperienceDomain,_sourceWorldStartup?.FixedTaskContacts is not null?null:Array.AsReadOnly(_mobileTaskFlowV2Catalog.MobileNpcRoles.Select(x=>new MobileTaskNpcRole(x.Key,x.Name,x.SourceSpawnId,checked((uint)x.EntryId),x.ModelId,x.MapId)).ToArray()),_mobileTaskFlowV2Catalog.SourceItems.Identity,_mobileTaskFlowV2Catalog.ItemCapabilities,_mobileTaskFlowV2Catalog.ItemBindings,_mobileTaskFlowV2Catalog.EquipmentEnabled,_mobileTaskFlowV2Catalog.CashCapabilities);error="";return true;
     }
     private static void CommitMobileTaskFlowDecision(Peer peer,TaskFlowAuthenticationDecision decision)
     {peer.TaskFlowVersionAccepted=decision.Version;peer.TaskFlowCatalogIdentity=decision.Identity;peer.TaskFlowExperienceDomain=decision.ExperienceDomain;peer.TaskFlowNpcRoles=decision.NpcRoles;peer.TaskItemPolicyIdentity=decision.ItemPolicy;peer.TaskItemCapabilities=decision.ItemCapabilities;peer.TaskItemBindings=decision.ItemBindings;peer.TaskEquipmentEnabled=decision.EquipmentEnabled;peer.TaskCashCapabilities=decision.CashCapabilities;}
@@ -75,8 +76,10 @@ public sealed partial class BusinessServer
     }
     private void HandleMobileTaskFlowV2(Peer peer,Packet packet,string id)
     {
-        if(packet.Opcode is StarterStoryOp.Equip or StarterStoryOp.Unequip){HandleMobileTaskEquipment(peer,packet,id);return;}
+        if(_sourceWorldStartup?.FixedTaskContacts is not null){HandleSourceFixedTask(peer,packet,id);return;}
+        if(packet.Opcode is StarterStoryOp.Equip or StarterStoryOp.Unequip){if(Read<MobileTaskEquipmentRequest>(packet).Target is not null){SendMobileTaskFlow(peer,packet.Opcode,id,false,"fixed_task_not_negotiated",null);return;}HandleMobileTaskEquipment(peer,packet,id);return;}
         var request=Read<MobileTaskFlowRequest>(packet);var caller=StarterCaller(peer);
+        if(request.Target is not null){SendMobileTaskFlow(peer,packet.Opcode,id,false,"fixed_task_not_negotiated",null);return;}
         string? code=!HasMobileTaskFlow(peer)||request.TaskFlowVersion!=MobileTaskFlowContract.Version||
             request.CatalogIdentity!=_mobileTaskFlowV2Catalog!.Identity?"mobile_task_flow_version_mismatch":
             caller is null?"starter_owner_required":MobileStarter261Admission(caller);
@@ -127,6 +130,7 @@ public sealed partial class BusinessServer
     }
     private bool ReplayMobileTaskFlowV2(Peer peer,Cached cached)
     {
+        if(_sourceWorldStartup?.FixedTaskContacts is not null)return ReplaySourceFixedTask(peer,cached);
         if(cached.Op is not(StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Close or StarterStoryOp.Equip or StarterStoryOp.Unequip))return false;
         var caller=StarterCaller(peer);var code=!HasMobileTaskFlow(peer)?"mobile_task_flow_version_mismatch":caller is null?"starter_owner_required":MobileStarter261Admission(caller);
         foreach(var frame in cached.Frames){if(BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))!=StarterStoryOp.Reply)continue;

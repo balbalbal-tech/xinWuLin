@@ -36,12 +36,13 @@ public sealed class SourceSingleMapPopulationPreparation
         var result=new SourceSingleMapPopulationPreparation(domain,definitions,envelopePath);
         byte[] config=SourceWorldStartup.ReadBounded(envelopePath,65536);
         if(Hash(config)!=expectedSha256)throw new InvalidDataException("single_map_population_configuration_pin");
+        using(var raw=JsonDocument.Parse(config,new JsonDocumentOptions{MaxDepth=8}))SourceWorldStartup.RequireUnique(raw.RootElement);
         var options=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=8};
         var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(config,options)??throw new InvalidDataException("single_map_population_envelope");
         var c=envelope.Inputs??throw new InvalidDataException("single_map_population_inputs");
         if(envelope.Version!=1||envelope.Kind!=SourceWorldContractPreparation.Kind||c.PlanVersion!=2||c.InputPinMode!="explicit-source-v2"||
             c.RuntimeMapBinding is not null||c.DynamicCatalogMode is not ("source-presentation-v2" or "fixed-world-v2")||c.FixedPopulation is null||c.LooseFiles is not{Length:4}||c.LooseFiles.Any(x=>x is null||x.Gzip)||
-            c.MapSourceOverlays is not null||c.JoinExclusions is not null||c.ShopPreview is not null||c.TextPreview is not null||c.PopulationCatalog is not null||c.ReaderCompatibilityMode is not null||
+            c.MapSourceOverlays is not null||c.JoinExclusions is not null||c.FixedTasks is not null||c.ShopPreview is not null||c.TextPreview is not null||c.PopulationCatalog is not null||c.ReaderCompatibilityMode is not null||
             c.FixedPopulation.MembershipProfile is not null||c.SourceRevisionSha1!=domain.Plan.SourceRevisionSha1||c.NavigationSha256!=domain.Plan.Identity.NavigationSha256)
             throw new InvalidDataException("single_map_population_scope");
         var initialization=c.FixedPopulation.Initialization??throw new InvalidDataException("single_map_fixed_initialization_required");

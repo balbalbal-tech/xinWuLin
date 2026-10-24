@@ -146,13 +146,15 @@ public sealed partial class BusinessServer
     private static void ValidateSourceWorldOptions(MobileBootstrapOptions value)
     {
         if(value.SourceWorld is null)return;
+        bool tasks=value.SourceWorld.FixedTaskContacts is not null;
+        if(tasks&&(value.MobileMapId!=25||!value.EnableStarter261||!value.EnableManualLevelUp))throw new InvalidDataException("fixed_task_source_options");
         if(value.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||!value.EnableBoundedPortalLifetimeTransfer||
             value.MobileMapId is not(25 or 8)||value.MobileNavigationPath is null||value.NpcStopAfterSteps is not null||
-            value.OriginalNpcRealmPath is not null||value.TaskFlowVersion!=0||value.TaskExperienceRulesVersion!=1)
+            value.OriginalNpcRealmPath is not null||value.TaskFlowVersion!=(tasks?MobileTaskFlowContract.Version:0)||value.TaskExperienceRulesVersion!=(tasks?2:1))
             throw new InvalidDataException("source_world_isolated_profile");
         // Only the pre-existing network/portal substrate may be combined. New option flags fail closed by default.
         foreach(var p in typeof(MobileBootstrapOptions).GetProperties())
-            if(p.PropertyType==typeof(bool)&&p.Name!=nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer)&&p.GetValue(value) is true)
+            if(p.PropertyType==typeof(bool)&&p.Name!=nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer)&&!(tasks&&p.Name is nameof(MobileBootstrapOptions.EnableStarter261) or nameof(MobileBootstrapOptions.EnableManualLevelUp))&&p.GetValue(value) is true)
                 throw new InvalidDataException("source_world_incompatible_option:"+p.Name);
     }
 }

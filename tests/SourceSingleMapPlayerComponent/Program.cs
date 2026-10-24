@@ -67,6 +67,7 @@ Reject(() => { using var client = new MobileBootstrapClient(singleMapPlan: start
 byte[] badNav = (byte[])navigationBytes.Clone(); badNav[0] ^= 1;
 Reject(() => { using var client = new MobileBootstrapClient(singleMapPlan: startup.Plan, singleMapPlayerIdentity: identity, singleMapNavigation: badNav); }, "client_navigation_pin_mismatch_refused");
 Reject(() => { using var client = new MobileBootstrapClient(singleMapPlan: startup.Plan, singleMapPlayerIdentity: identity, singleMapNavigation: navigationBytes, enableMultiCornerPath: true); }, "client_multicorner_mix_refused");
+Reject(() => { using var client = new MobileBootstrapClient(singleMapPlan: startup.Plan, singleMapPlayerIdentity: identity, singleMapNavigation: navigationBytes, fixedTaskAdapter: new SourceFixedTaskAdapterIdentity(1, "isolated-negative", "", "", null!, null!)); }, "client_fixed_task_mix_refused");
 using (var connectionProbe = NewClient()) Reject(() => connectionProbe.ConnectAsync("127.0.0.1", 1).GetAwaiter().GetResult(), "component_cannot_open_tcp");
 var missingStartupOptions = Options(Fresh("missing-single-map"));
 missingStartupOptions = missingStartupOptions with { MobileBootstrap = missingStartupOptions.MobileBootstrap! with { SingleMap = null } };

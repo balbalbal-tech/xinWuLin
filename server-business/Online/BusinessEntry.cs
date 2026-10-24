@@ -87,7 +87,9 @@ public static class BusinessEntry
         if(mobile is { } skillOptions&&(skillOptions.EnableBladeRootCombat||skillOptions.EnableBladeRootField||skillOptions.EnableBladeRootEndurance))RuntimeSkillCostSource.ValidateStartup();
         if(mobile?.SourceWorld is{} sourceStartup)
         {
-            sourceStartup=sourceStartup.Revalidate(maps,mobile.MobileNavigationPath!);
+            sourceStartup=sourceStartup.Revalidate(maps,mobile.MobileMapId==25?Value("--adventure-navigation")??throw new InvalidDataException("source_world_navigation_required"):mobile.MobileNavigationPath!);
+            if(sourceStartup.FixedTaskContacts is not null&&(Value("--starter-story-data")!=sourceStartup.FixedTaskResourceRoot||Value("--ordinary-growth-data") is null||Value("--ordinary-growth-experience-data") is null))throw new InvalidDataException("fixed_task_entry_sources");
+            BusinessServer.ValidateSourceFixedTaskInputs(sourceStartup,Value("--starter-story-data"),Value("--ordinary-growth-data"),Value("--ordinary-growth-experience-data"));
             if(mobile.SourceWorldContractOutputPath is{} contractOutput)sourceStartup.ExportPublicContract(contractOutput);
             MobileBootstrapLaunch.PrepareSourceWorldSave(save,sourceStartup);
         }
