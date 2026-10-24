@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "configuration-integrity-complete-not-runtime-acceptance",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "catalogs": {
+    "maps": {
+      "imported": 693,
+      "unknownClientAssociations": 691,
+      "blockedRuntimeMaps": 693,
+      "runtimeAdmissionGranted": false
+    },
+    "npc": {
+      "imported": 4952,
+      "unknownSourceModelMappings": 4952,
+      "lookupStates": {
+        "EmptySourceName": 7,
+        "UniqueSourceName": 4646,
+        "AmbiguousSourceName": 299
+      },
+      "runtimeAdmissionGranted": false
+    },
+    "monster": {
+      "importedMaps": 693,
+      "strictMaps": 631,
+      "unlinkedBlockedMaps": 62,
+      "dynamicRecords": 461,
+      "nativeCandidateAnchors": 32933,
+      "fixedRecords": 3814,
+      "runtimeAdmissionGranted": false
+    },
+    "task": {
+      "imported": 1272,
+      "tables": {
+        "main": 1272,
+        "condition": 1870,
+        "prize": 1648,
+        "dialog": 3756
+      },
+      "missingReferences": 22,
+      "ambiguousReferences": 0,
+      "uninterpretedExpressions": 38,
+      "missingDialogKeys": 104,
+      "runtimeAdmissionGranted": false,
+      "contactCandidateOccurrences": 2610,
+      "explicitContactsAdmitted": 0
+    },
+    "skill": {
+      "imported": 2895,
+      "unresolvedRelations": 3,
+      "positiveSourceReferences": 952,
+      "declaredLearnEdges": 604,
+      "unsupportedSemantics": [
+        "generic-level-script-evaluation",
+        "generic-target-condition-execution",
+        "generic-effect-and-state-algebra",
+        "relation-trigger-and-timing-runtime",
+        "all-level-cost-closure",
+        "full-renderer-capability"
+      ],
+      "runtimeAdmissionGranted": false
+    }
+  },
+  "crossReferences": "exact revision/map IDs, template row IDs, fixed origin records and task IDs verified; unresolved semantics retained",
+  "optionalItems": "not-in-this-command",
+  "functionalTestsRun": false
+}
