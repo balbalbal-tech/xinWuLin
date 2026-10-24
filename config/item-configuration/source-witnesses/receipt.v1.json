@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "verification": "Uploaded bytes match the exact source revision directory Git blob and size.",
+  "files": [
+    {
+      "sourcePath": "settings/item/item_use_add.ini",
+      "witnessPath": "config/item-configuration/source-witnesses/item_use_add.ini",
+      "bytes": 1673,
+      "sha256": "d6e58ecea57643381aa1708615c0d8befc64b3224a39472467f81a4c71a1cad6",
+      "gitBlob": "13ba90c9293e558b479e60d8c154fea362b8042d"
+    },
+    {
+      "sourcePath": "settings/item/pet_summon.txt",
+      "witnessPath": "config/item-configuration/source-witnesses/pet_summon.txt",
+      "bytes": 1198,
+      "sha256": "9242ba5fce1245b7b0dfe32a96328bcf43aed9e9251e0fee562497c5cc2bc5e8",
+      "gitBlob": "0592b5900113290a74d67b4ebd1177e622e98c78"
+    }
+  ],
+  "runtimeAdmissionChanged": false,
+  "configurationRegeneration": "Pending a separate follow-up commit; existing configuration still reports two unavailable entries.",
+  "encodingNote": "item_use_add.ini fails strict whole-file GBK/GB18030 decoding; retain opaque exact bytes. pet_summon.txt decodes strictly as GB18030. No replacement decoding is allowed."
+}
