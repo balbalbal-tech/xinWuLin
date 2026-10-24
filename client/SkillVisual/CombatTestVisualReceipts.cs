@@ -22,10 +22,12 @@ internal sealed class CombatTestLearnedExecutionContext
     internal CombatTestLearnedExecutionSkill Skill { get; }
     internal int BeforeHp { get; }
     internal int BeforeMana { get; }
+    internal int BeforeStamina { get; }
+    internal long BeforeServerTime { get; }
     private CombatTestLearnedExecutionContext(CombatTestState state, string session, CombatTestLearnedExecutionSkill skill)
     { _character=state.CharacterId; _generation=state.Generation; _weapon=state.EquippedWeaponType; _learnedCount=state.LearnedSkillCount;
       _session=session; _catalog=state.SkillCatalogSha256; _learned=state.LearnedSkillsSha256;
-      _revision=state.Revision; Skill=skill; BeforeHp=state.Hp; BeforeMana=state.Mana; }
+      _revision=state.Revision; Skill=skill; BeforeHp=state.Hp; BeforeMana=state.Mana; BeforeStamina=state.Stamina; BeforeServerTime=state.Combat?.ServerTimeMs ?? -1; }
 
     internal static CombatTestLearnedExecutionContext? Capture(CombatTestState? beforeState,
         string movementSession, IReadOnlyList<CombatTestLearnedExecutionSkill>? completeSkills, int skillId)
@@ -44,9 +46,10 @@ internal sealed class CombatTestLearnedExecutionContext
             return null;
         var skill=copied.SingleOrDefault(s=>s.SkillId==skillId);
         if (skill is not { Supported:true, Passive:false } ||
-            !(skill.ExecutionKind=="test-proxy-single-impact" || skill is {SkillId:2439, SourceClientSkillId:11392, ExecutionKind:"test-proxy-circle-pulse"}) ||
+            !(skill.ExecutionKind=="test-proxy-single-impact" || CombatTestVisualReceipts.SourcePrimaryMapping(skill.SkillId,skill.SourceClientSkillId,skill.Level,skill.MaximumExecutableLevel,skill.ExecutionKind) || skill is {SkillId:2439, SourceClientSkillId:11392, ExecutionKind:"test-proxy-circle-pulse"}) ||
             skill.MaximumExecutableLevel<1 || skill.MaximumExecutableLevel>skill.Level ||
             !WeaponMatches(skill.WeaponRequirementMask,state.EquippedWeaponType)) return null;
+        if (skill.ExecutionKind=="new-level60-source-type1-primary" && (state.Level!=60 || state.Potential!=0)) return null;
         return new(state,movementSession,skill);
     }
     internal bool Matches(CombatTestViewBinding binding, CombatTestState after, CombatTestActionRequest command) =>
@@ -70,6 +73,9 @@ internal sealed record CombatTestVisualBatch(CombatTestViewBinding Binding, stri
     // from a UI name, icon family or another skill's available effect.
     internal int SourceClientSkillId { get; init; }
     internal string ExecutionKind { get; init; } = "";
+    // Record clones retain origin, but never inherit admission object identity.
+    internal bool SourcePrimaryOrigin { get; private set; }
+    internal void MarkSourcePrimaryOrigin() => SourcePrimaryOrigin = true;
     internal IReadOnlyList<CombatTestAreaTargetReceipt> AreaTargets { get; init; } = Array.Empty<CombatTestAreaTargetReceipt>();
     internal long FirstEventId => Events[0].EventId;
     internal long LastEventId => Events[^1].EventId;
@@ -81,6 +87,18 @@ internal sealed record CombatTestVisualBatch(CombatTestViewBinding Binding, stri
 /// watermarks without presenting history. Rejected visuals are never retried.</summary>
 internal sealed partial class CombatTestVisualReceipts
 {
+    // Transient presentation admission, NOT the server arithmetic stamp. Only a
+    // fully validated Saved current-command receipt below can mint this identity.
+    // Weak object identity deliberately rejects `with` copies and hand-built
+    // source-kind batches, even when all visible strings happen to match.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CombatTestVisualBatch, object> SourceAdmissions = new();
+    internal static bool SourcePrimaryMapping(int id, int source, int level, int maximum, string kind) =>
+        kind == "new-level60-source-type1-primary" && id is (35 or 36 or 38 or 39 or 41) && level == 1 && maximum == 1 &&
+        source == (id switch { 35 => 11069, 36 => 11070, 38 => 11072, 39 => 11073, 41 => 11075, _ => -1 });
+    internal static bool AdmittedSingleImpact(CombatTestVisualBatch batch) =>
+        batch.ExecutionKind == "test-proxy-single-impact" && !batch.SourcePrimaryOrigin ||
+        SourcePrimaryMapping(batch.SkillId,batch.SourceClientSkillId,batch.SkillLevel,1,batch.ExecutionKind) &&
+        batch.SourcePrimaryOrigin && SourceAdmissions.TryGetValue(batch,out _);
     private readonly CombatTestMonsterProjection _projection = new();
     private long _watermark;
     internal string Diagnostic { get; private set; } = "inactive";
@@ -160,6 +178,12 @@ internal sealed partial class CombatTestVisualReceipts
                 e.Damage < 0 || e.HpBefore < 0 || e.HpAfter < 0 || e.PlayerHpBefore < 0 || e.PlayerHpAfter < 0)
                 return Reject("inconsistent_visual_event_identity");
         }
+        if (!legacyFixture && learned!.Skill.ExecutionKind=="new-level60-source-type1-primary" &&
+            (state.Level!=60 || state.Potential!=0 || command.ExpectedActorRevision!=before.ActorRevision ||
+             command.ExpectedPlayerRevision!=before.PlayerRevision || events[0].PlayerHpBefore!=learned.BeforeHp ||
+             events[0].ManaBefore!=learned.BeforeMana || learned.BeforeMana-state.Mana!=1 ||
+             learned.BeforeStamina-state.Stamina!=1 || events[0].ServerTimeMs<learned.BeforeServerTime))
+            return Reject("source_primary_saved_receipt_baseline_mismatch");
         if (!OrderedSingleImpact(events, oldTarget.Hp, target.Hp, state.Hp))
             return Reject("invalid_single_impact_visual_sequence");
         batch = new(captured, combat.Epoch, command.OperationId, command.SkillId, command.SkillLevel,
@@ -169,6 +193,9 @@ internal sealed partial class CombatTestVisualReceipts
             SourceClientSkillId = legacyFixture ? command.SkillId switch {35=>11069,36=>11070,39=>11073,_=>0} : learned!.Skill.SourceClientSkillId,
             ExecutionKind = legacyFixture ? "test-proxy-single-impact" : learned!.Skill.ExecutionKind
         };
+        if (!legacyFixture && SourcePrimaryMapping(batch.SkillId,batch.SourceClientSkillId,
+            batch.SkillLevel,learned!.Skill.MaximumExecutableLevel,batch.ExecutionKind))
+        { batch.MarkSourcePrimaryOrigin(); SourceAdmissions.Add(batch,new object()); }
         Diagnostic = "current_saved_command_visual_batch"; return true;
     }
 

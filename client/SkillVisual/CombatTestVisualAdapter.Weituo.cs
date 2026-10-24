@@ -32,7 +32,7 @@ internal partial class CombatTestVisualAdapter
     }
     private CombatTestVisualResult PlayWeituo(CombatTestVisualBatch batch, ActorView caster, ActorView target, int generation)
     {
-        if (batch.SourceClientSkillId != 11072 || batch.ExecutionKind != "test-proxy-single-impact")
+        if (batch.SourceClientSkillId != 11072 || !CombatTestVisualReceipts.AdmittedSingleImpact(batch))
             return new(batch, false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
         if (!WeituoUnityVisuals.Supports(caster.ModelPath) || caster.Dead || target.Dead)
             return new(batch, false, false, false, false, "original_caster_unbound", "original_cast_actor_unavailable");

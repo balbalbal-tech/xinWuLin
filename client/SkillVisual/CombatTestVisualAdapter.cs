@@ -143,6 +143,8 @@ internal partial class CombatTestVisualAdapter : Node
         { Diagnostic = diagnostic; return new(batch, cast, impact, hurt, death, coverage, diagnostic)
             { CasterCastRetired = cast && batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0) }; }
         const string none = "original_visual_not_played";
+        if (!CombatTestVisualReceipts.AdmittedSingleImpact(batch))
+            return Finish(false,false,false,false,none,"single_impact_execution_receipt_not_admitted");
         if (batch.SkillId == 2439 || batch.ExecutionKind == "test-proxy-circle-pulse" || batch.AreaTargets.Count != 0)
             return Finish(false, false, false, false, none, "single_entry_rejects_area");
         if (_binding is null || batch.Binding != _binding || batch.CombatEpoch != _combatEpoch ||
@@ -170,7 +172,7 @@ internal partial class CombatTestVisualAdapter : Node
         }
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
-        if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
+        if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || !CombatTestVisualReceipts.AdmittedSingleImpact(batch)))
             return Finish(false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
         if (caster.Dead || target.Dead || coverage is "original_skill_unbound" or "original_caster_unbound")
             return Finish(false, false, false, false, coverage, "original_cast_actor_unavailable");

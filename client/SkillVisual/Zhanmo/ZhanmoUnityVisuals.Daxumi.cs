@@ -18,7 +18,7 @@ internal partial class ZhanmoUnityVisuals
     {
         if (!Active || !_daxumiActive || owner != _owner || !CastDue || _daxumiDamageAttempted ||
             !BindingValid || _caster!.Dead || _target!.Dead || batch.SkillId != 41 ||
-            batch.SourceClientSkillId != 11075 || batch.ExecutionKind != "test-proxy-single-impact" ||
+            batch.SourceClientSkillId != 11075 || !CombatTestVisualReceipts.AdmittedSingleImpact(batch) ||
             batch.TargetId != _target.EntityId || batch.TargetGeneration != generation ||
             batch.Binding.CharacterId != _caster.EntityId || batch.Events.Any(e => e.Kind == "Miss")) return false;
         var damage = batch.Events.SingleOrDefault(e => e.Kind == "Damage");
