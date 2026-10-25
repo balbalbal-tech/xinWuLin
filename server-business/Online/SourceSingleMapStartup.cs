@@ -29,6 +29,25 @@ public sealed class SourceSingleMapStartup
     internal SourceSingleMapPreparation Prepared { get; }
     public SourceSingleMapPopulationPreparation? Population {get;}
     private SourceSingleMapStartup(SourceSingleMapPreparation prepared,SourceSingleMapPopulationPreparation? population=null) { Prepared=prepared; Population=population; }
+    /// <summary>Generic catalog-selected preparation. Explicit byte witnesses remain mandatory;
+    /// unknown source associations cannot enter the existing preparation pipeline.</summary>
+    public static SourceSingleMapPreparation PrepareConfiguredMap(ReadOnlyMemory<byte> catalog, string sourceKey,
+        SourceMapDefinitionPlan definitions, IReadOnlyDictionary<string,ReadOnlyMemory<byte>> witnesses,
+        ReadOnlyMemory<byte> mapsPackage)
+    {
+        ArgumentNullException.ThrowIfNull(definitions);
+        var selected=SourceMapConfigurationSelection.Select(catalog,sourceKey);
+        var source=definitions.Find(selected.SourceGsMapId)??throw new InvalidDataException("map_configuration_source_missing");
+        if(definitions.IdentitySha256!=selected.DefinitionPlanIdentitySha256||
+            source.IdentitySha256!=selected.SourceDefinitionIdentitySha256||source.SourceRevisionSha1!=SourceMapConfigurationSelection.SourceRevision)
+            throw new InvalidDataException("map_configuration_definition_identity");
+        var bytes=selected.ResolveSnapshots(witnesses,SourceSingleMapDisplayProfile.MaximumConfigurationBytes,
+            SourceSingleMapDisplayProfile.MaximumNavigationBytes);
+        var prepared=Prepare(bytes.Configuration,selected.ConfigurationSha256,definitions,bytes.Navigation,mapsPackage);
+        if(prepared.Plan.Definition.SourceGsMapId!=selected.SourceGsMapId||prepared.Plan.Identity.PlanSha256!=selected.DomainPlanSha256)
+            throw new InvalidDataException("map_configuration_domain_identity");
+        return prepared;
+    }
     public static SourceSingleMapPreparation Prepare(ReadOnlyMemory<byte> configuration, string configurationSha256,
         SourceMapDefinitionPlan definitions, ReadOnlyMemory<byte> navigation, ReadOnlyMemory<byte> mapsPackage)
     {
