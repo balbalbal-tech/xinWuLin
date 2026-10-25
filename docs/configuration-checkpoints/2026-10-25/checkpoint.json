@@ -759,5 +759,18 @@
   "deferredValidation": {
     "legacySkill35": "Deferred: mutation, replay and source-load order require an explicit safe original-source binding design.",
     "broadGameplay": "Deferred under configuration-first scope. Configuration results do not claim gameplay, natural AI, rendering or entry acceptance."
-  }
+  },
+  "deferredEngineeringNotes": [
+    {
+      "skillId": 35,
+      "scope": "legacy isolated QA live and persistence replay",
+      "status": "deferred-no-implementation",
+      "originalInputsAvailable": true,
+      "note": "docs/skill-configuration/gs35-legacy-qa-binding-boundary.md",
+      "blocker": "No existing single preload boundary preserves all current mutation, dependency and validation-error ordering constraints across live and replay.",
+      "liveOnlySplitImplemented": false,
+      "validationRefactorImplemented": false,
+      "runtimeTestsExecuted": false
+    }
+  ]
 }
