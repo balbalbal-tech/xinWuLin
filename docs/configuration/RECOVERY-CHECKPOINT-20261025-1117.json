@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "checkpointId": "RECOVERY-CHECKPOINT-20261025-1117",
+  "checkpointAtUtc": "2026-10-25T11:17:00Z",
+  "scope": "cloud-only source configuration recovery; build/resource/static evidence; not gameplay acceptance",
+  "repository": "balbalbal-tech/xinWuLin",
+  "verifiedMain": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+  "sourceRevisions": {
+    "gs": {
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c"
+    },
+    "originalUnity": {
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    "independentExportPng": {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "c68294fadf3699c5e9892bf28839a628f893071d"
+    },
+    "derivedNativeElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "sourceInventory": {
+    "items": {
+      "tables": 195,
+      "numericDescriptors": 38339,
+      "notAnAdmissionCount": true
+    },
+    "skills": {
+      "masterRows": 2895,
+      "indexedMasterRows": 2835,
+      "uniqueIndexedScripts": 2420,
+      "aliasExtraMasterRows": 415,
+      "masterRowsWithoutLevelScript": 41,
+      "masterRowsMissingExactPath": 19,
+      "masterRowsWithUnknownMaximum": 5,
+      "knownMaximumMasterRowLevels": 30602,
+      "nonIndexedKnownMaximumMasterRowLevels": 617
+    },
+    "tasks": {
+      "numericMainRows": 1272,
+      "numericConditionRows": 1870,
+      "numericPrizeRows": 1648,
+      "notATaskCompletionCount": true
+    },
+    "maps": {
+      "gsMaps": 693,
+      "clientMaps": 189,
+      "existingExplicitGsClientAssociations": 2,
+      "unknownGsClientAssociations": 691,
+      "exactOriginalSceneNavPairs": 29
+    },
+    "npc": {
+      "importedWidthRowsIncludingRetainedDescriptionRow": 4952,
+      "columns": 54,
+      "sourceSlots": 19808,
+      "nativeEligibilityProven": false
+    }
+  },
+  "pureConfigurationConsumers": {
+    "items": {
+      "partialRestrictionFamilies": [
+        "weapon",
+        "cloth",
+        "cap",
+        "shoe",
+        "ring",
+        "horse",
+        "ornament",
+        "armory"
+      ],
+      "familyCount": 8,
+      "partialViews": 16849,
+      "unsupportedTableFamilyViews": 21490,
+      "viewsByStatus": {
+        "RecoveredArmorySubset": 340,
+        "UnsupportedTableFamily": 21490,
+        "RecoveredCapSubset": 3444,
+        "RecoveredClothSubset": 3639,
+        "RecoveredHorseSubset": 288,
+        "RecoveredOrnamentSubset": 1058,
+        "RecoveredRingSubset": 2108,
+        "RecoveredShoeSubset": 3234,
+        "RecoveredOrdinaryWeaponSubset": 2738
+      },
+      "fullCanEquip": false,
+      "equipmentAdmission": false
+    },
+    "skills": {
+      "inputFiles": 51,
+      "indexedMasterRowLevels": 29985,
+      "uniqueScriptLevels": 24210,
+      "readableMasterRowLevels": 29946,
+      "readableUniqueScriptLevels": 24191,
+      "unsupportedMasterRowLevels": 39,
+      "unsupportedUniqueScriptLevels": 19,
+      "invalidUniqueLevelReasons": {
+        "curveResultDomain": 11,
+        "malformedMagicRecord": 8
+      },
+      "nativeEmptyScriptDefaultsProof": "pending-not-complete",
+      "nativeDefaultsMerged": false,
+      "grantsRuntimeAdmission": false
+    },
+    "tasks": {
+      "projectableFinishPlans": 1268,
+      "blockedFinishPlanIds": [
+        924,
+        949,
+        1007,
+        1009
+      ],
+      "missingConditionsByMainId": {
+        "924": 7001,
+        "949": 7002
+      },
+      "unresolvedHandlerByMainId": {
+        "1007": "Plate",
+        "1009": "Plate"
+      },
+      "finishItemOccurrences": 746,
+      "orderedSourceLinks": 2934,
+      "finishItemCanonicalCandidates": {
+        "one": 254,
+        "multiple": 479,
+        "none": 13
+      },
+      "itemPrizeRows": 386,
+      "supportedPrizeTuplePrefixes": 377,
+      "unsupportedPrizeRows": 9,
+      "unsupportedPrizeIds": [
+        4011,
+        5160,
+        5161,
+        5162,
+        5163,
+        5164,
+        5165,
+        5346,
+        5347
+      ],
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    "maps": {
+      "staticClosureScope": "pinned converter-declared static active-render source sets, not complete Unity scenes",
+      "closedMapCount": 7,
+      "maps": [
+        {
+          "clientMapId": 25,
+          "sourcePayloads": 2191,
+          "applicableMetadata": 2189,
+          "originalExportPngIdentityOccurrences": 887,
+          "independentConvertedWitnesses": 887,
+          "sharedPayloadWitnesses": 0,
+          "publishedCommit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a"
+        },
+        {
+          "clientMapId": 8,
+          "sourcePayloads": 1068,
+          "applicableMetadata": 1066,
+          "originalExportPngIdentityOccurrences": 382,
+          "independentConvertedWitnesses": 382,
+          "sharedPayloadWitnesses": 0,
+          "publishedCommit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a"
+        },
+        {
+          "clientMapId": 9,
+          "sourcePayloads": 689,
+          "applicableMetadata": 687,
+          "originalExportPngIdentityOccurrences": 187,
+          "independentConvertedWitnesses": 187,
+          "sharedPayloadWitnesses": 0,
+          "publishedCommit": "93d641c9f81d854f1a9444066f0262f5f9366000"
+        },
+        {
+          "clientMapId": 105,
+          "sourcePayloads": 318,
+          "applicableMetadata": 316,
+          "originalExportPngIdentityOccurrences": 113,
+          "independentConvertedWitnesses": 112,
+          "sharedPayloadWitnesses": 1,
+          "publishedCommit": "1eceacb7dc4ca6aabd1396f52ff216ed361b55e9"
+        },
+        {
+          "clientMapId": 67,
+          "sourcePayloads": 472,
+          "applicableMetadata": 470,
+          "originalExportPngIdentityOccurrences": 171,
+          "independentConvertedWitnesses": 171,
+          "sharedPayloadWitnesses": 0,
+          "publishedCommit": "bdb3f92c446d905a79f9aa75e060718b1a8147fb"
+        },
+        {
+          "clientMapId": 38,
+          "sourcePayloads": 1139,
+          "applicableMetadata": 1137,
+          "originalExportPngIdentityOccurrences": 482,
+          "independentConvertedWitnesses": 481,
+          "sharedPayloadWitnesses": 1,
+          "publishedCommit": "5d3552dd3251e6c916ee0504e9976da55b4de937"
+        },
+        {
+          "clientMapId": 71,
+          "sourcePayloads": 689,
+          "applicableMetadata": 687,
+          "originalExportPngIdentityOccurrences": 223,
+          "independentConvertedWitnesses": 223,
+          "sharedPayloadWitnesses": 0,
+          "publishedCommit": "d38d4701e443bf513cc9adf20f7a3c5dc4cc8cf0"
+        }
+      ],
+      "pngIdentityOccurrenceTotal": 2445,
+      "independentConvertedWitnessTotal": 2443,
+      "sharedPayloadWitnessTotal": 2,
+      "countDomain": "sum of per-map identity occurrences; not globally deduplicated payloads",
+      "map9OriginalNullTextureCellPreserved": true,
+      "map9TilemapSourceSemanticallyComplete": false,
+      "map8DisabledExternalMaterialPathResolved": false,
+      "renderReady": false,
+      "runtimeActivation": false
+    },
+    "npc": {
+      "positiveRawSkillIdReferences": 6104,
+      "constructorConditionalCopiedSlots": 6100,
+      "constructorConditionalClearedSlots": 13708,
+      "positiveIdsClearedForEmptyLevel": 4,
+      "idNarrowingChangesInPinnedCorpus": 0,
+      "raw500ChanceSlots": 3,
+      "rawToStoredToSignedWeight": [
+        500,
+        244,
+        -12
+      ],
+      "defaultActorState": "unavailable",
+      "requiresExplicitStateAssumption": true,
+      "requiresExplicitDrawObservationsWhenNeeded": true,
+      "rngCreatedOrCalled": false,
+      "nativeCallerContext": "KActiveAttack2AI member; selector 0x58b442; call 0xe09e6f",
+      "commonLoopInvocationClosed": false,
+      "naturalAiActivated": false,
+      "conditionalKeyPrelude": {
+        "emptyNameSkips": 123,
+        "emptyGenreSkips": 4,
+        "newKeys": 0,
+        "loadSuccess": "Unknown",
+        "rowEligibility": "Unknown",
+        "nativeDuplicateOutcome": "Unknown"
+      }
+    }
+  },
+  "deployedOutputAndAdmissionBoundary": {
+    "deploymentPerformed": false,
+    "deployedTermMeans": "configuration/resources in build output, not a live service probe",
+    "runtimeCostRows": 26,
+    "runtimeConfigurationSha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed",
+    "admissionExpanded": false,
+    "defaultSpecificStarterStorySourceCatalogIds": [
+      261,
+      262,
+      263
+    ],
+    "starterStoryScopeIsNotWholeGameTaskCount": true,
+    "newTaskTransactions": false,
+    "newMapAssociations": 0,
+    "newNaturalAi": false
+  },
+  "verification": {
+    "host": {
+      "scope": "actual integrated Host Release after NPC selector; not client or CI",
+      "sourceHead": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "warnings": 0,
+      "errors": 0,
+      "pdbSourceDocuments": 660,
+      "pdbSourceMismatches": 0,
+      "checkpointSourceFileRehashAtUtc": "2026-10-25T11:20:11Z",
+      "laterSharedMirrorChangesExcluded": true,
+      "checkpointSourceFileRehashDocuments": 660,
+      "checkpointSourceFileRehashMismatches": 0,
+      "dllSha256": "35367f4bab334452a823292f6dcd9ba20d05f4ae7c38913efbfb8c7a629b4237",
+      "pdbSha256": "86edade81c79d11c918b7cdbaa2531b437694daf11c8af6114771c9b1a1fa122"
+    },
+    "preflight": {
+      "runLabel": "integrated1103",
+      "scope": "read-only production configuration startup; not all-new-configuration traversal or gameplay",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalStatus": "pass",
+      "stderrBytes": 0,
+      "jsonlBytes": 13978,
+      "jsonlSha256": "ca5d94d3f5385108720d7d33f3c2d886e8ca8ab29c86cc0b96238d9132dd5ed1",
+      "byteIdenticalToV4Run": true,
+      "byteIdenticalToPublishedEvidenceJsonl": true,
+      "reviewedProductionSourcePins": 19,
+      "embeddedResourcePins": 38,
+      "runtimeSourcePins": 29,
+      "runtimeCostRows": 26,
+      "separateFromLatestHostGraphProof": true
+    },
+    "checkpointWork": "read published receipts and actual overlays/reports; rehash existing proof inputs and preflight bytes; new documentation only; no claim every referenced checker was rerun",
+    "currentCiClaim": null,
+    "clientBuildClaim": null,
+    "globalCompletionClaim": null,
+    "completionPercentage": null
+  },
+  "outstandingEvidence": [
+    {
+      "status": "pending",
+      "action": "close native empty-script table-default loader and precedence proof before publication",
+      "target": "41 empty-script master rows",
+      "reason": "empty LvlSetScript does not establish implemented default-only behavior",
+      "completedWork": "raw cells and maximum/unknown statuses preserved"
+    },
+    {
+      "status": "unresolved",
+      "action": "continue exact-identity/provenance source recovery or prove native path-resolution semantics without aliases",
+      "target": "19 missing-exact-path master rows",
+      "reason": "0 recovered; native normalization remains unproven; prior parent 404 is not a global absence or permission-denial proof",
+      "completedWork": "fixed-commit parent inventories and already supplied backup script index checked",
+      "requiresUserUploadNow": false
+    },
+    {
+      "status": "unresolved",
+      "action": "recover condition definitions and Plate initialization/handler source",
+      "target": "main 924/949: condition 7001/7002; main 1007/1009: Plate",
+      "reason": "whole plans fail closed; matching other Item leaves cannot remove diagnostics",
+      "completedWork": "all plans and 746 Item occurrences retain provenance and candidates"
+    },
+    {
+      "status": "pending",
+      "action": "extend authenticated field/load/consumer contracts without promoting partial evidence",
+      "target": "unsupported item families/full CanEquip and NPC actor/RNG/caller continuation/common loop",
+      "reason": "source/load/selection evidence does not establish live equip or natural AI",
+      "completedWork": "8 partial item families; conditional key prelude; explicit-state/draw signed selector"
+    },
+    {
+      "status": "pending",
+      "action": "continue exact static-source sets and original Addressables binding evidence",
+      "target": "remaining client source sets and 691 unknown GS-client associations",
+      "reason": "7 declared-source closures and 29 scene/nav pairs are not render/runtime admission",
+      "completedWork": "per-map identity/provenance checks; map9 null and map105/map38 shared witnesses preserved"
+    }
+  ],
+  "deferredGameplayAcceptance": {
+    "status": "deferred-per-user",
+    "notRunOrClaimed": [
+      "original GS execution",
+      "Lua execution",
+      "Host server/listener",
+      "client GUI acceptance",
+      "live networking",
+      "inventory grant/equip/use/delete",
+      "NPC natural AI/cast/damage/drop",
+      "map entry/navigation/render acceptance",
+      "save/rollback/end-to-end task completion",
+      "full runtime regression"
+    ]
+  },
+  "operationBoundary": {
+    "sourceEdits": false,
+    "gitWrites": false,
+    "originalSourceBackupGeneratedOrReuploaded": false,
+    "deniedActionsInCheckpointWork": [],
+    "uncertainExecutionActionsInCheckpointWork": [],
+    "followUpDenialRule": "record exact action/target/reason/completed work; inspect uncertain outcomes first; no cross-channel bypass; one retry only with materially new relevant evidence and confirmed non-execution"
+  },
+  "publishedEvidence": [
+    {
+      "path": "docs/item-configuration/native-restrictions/armory-configuration-check-result.json",
+      "commit": "87d203f888c17b322816e6585c0f53cc326db590",
+      "bytes": 1081,
+      "sha256": "edeef5168b34f184f88e83e2403196382ff2dcdf5b7ac1af034065bc2430aeb6",
+      "gitBlob": "dff7ed7b0c3fe72b51c546bece27f55cec34c801"
+    },
+    {
+      "path": "docs/item-configuration/native-restrictions/ARMORY_ADAPTER.md",
+      "commit": "87d203f888c17b322816e6585c0f53cc326db590",
+      "bytes": 7333,
+      "sha256": "e29a19faf227008e41737177448a00219fbbc6d29b0c3a5fba583d08862d75ca",
+      "gitBlob": "97f021a7d40c371ac679711bd0045fd4cb3a2d07"
+    },
+    {
+      "path": "tools/skill-configuration-query/README.md",
+      "commit": "197b846ff88ede3e3d9fdea0300264ea800d234e",
+      "bytes": 8169,
+      "sha256": "ad8ac5fbe22af876e158e50ed1a90728e95e9472cd9a3c34ac31d1a24cf6b633",
+      "gitBlob": "d16fe83690322f8763979e8eddbd96812bcfd399"
+    },
+    {
+      "path": "tools/skill-configuration-query/input-catalog.v1.json",
+      "commit": "197b846ff88ede3e3d9fdea0300264ea800d234e",
+      "bytes": 24564,
+      "sha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "gitBlob": "f099619b7e8e58da94cafc1de6a71bc824a0a522"
+    },
+    {
+      "path": "tools/skill-configuration-query/verification-report.v1.json",
+      "commit": "197b846ff88ede3e3d9fdea0300264ea800d234e",
+      "bytes": 22736,
+      "sha256": "17e1c9ca433cb938bcd51daaa352c0da5ab8871592a995044288c6775c08e7b8",
+      "gitBlob": "d7e3f7c39c3d243b70b6e1f22ec0e4f303a11a05"
+    },
+    {
+      "path": "docs/skill-configuration/missing-exact-source-v1/inventory.json",
+      "commit": "b303cc589a006f843ad925e19b7012cdc629593b",
+      "bytes": 26753,
+      "sha256": "4603089130de37f9df46ac8c2ecc5e50928e23683821f36a177b59f28d9057bb",
+      "gitBlob": "8804689c4bdf1e61d1bbc7819e84cc827fd664f5"
+    },
+    {
+      "path": "docs/source-task-finish-consumption/README.md",
+      "commit": "d3fe58b9caa2d23af7251db85a0386aff4f34627",
+      "bytes": 7751,
+      "sha256": "f0235d140eb2c6e1dcddeeaeb1c6e5045ac9f3e95350d1466b13570de6b2b408",
+      "gitBlob": "6f8d18e73a148f4568823ea36d77f07efd89b517"
+    },
+    {
+      "path": "docs/source-task-finish-consumption/verification.json",
+      "commit": "d3fe58b9caa2d23af7251db85a0386aff4f34627",
+      "bytes": 6385,
+      "sha256": "2c854bd881f2d4e00fcaf325bf7a5980552c2eaa9e8d01ca83b03ff0cf3d9108",
+      "gitBlob": "bee7e73900f7305117c697d938ff1ec8b0c2e61f"
+    },
+    {
+      "path": "docs/source-task-finish-item-links/README.md",
+      "commit": "1585106b20d8781961468814524f260874aa14d1",
+      "bytes": 7880,
+      "sha256": "3274103141c7f38a813c1c5f0a0d2903a35f47a4103d6aad5988ad01693a38ce",
+      "gitBlob": "e3733d6f48fec4ef27982d4d441db517f5599376"
+    },
+    {
+      "path": "docs/source-task-finish-item-links/verification.json",
+      "commit": "1585106b20d8781961468814524f260874aa14d1",
+      "bytes": 15644,
+      "sha256": "2ac82ce6e5d07937a3b6350e13420dad0115257e993958859b5ca2b88783b348",
+      "gitBlob": "1fc3d8eca11387331b4b2e14d64b9e9b15b61c12"
+    },
+    {
+      "path": "docs/map-source-linkage/GUID-LINKAGE.md",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 5434,
+      "sha256": "7a3a64c766346bce2f242dcfdde8ae1e6909577043880a8b76bca59fd5e0b3de",
+      "gitBlob": "a490ce553a887e5566aebcaa2eaee2aaa1384652"
+    },
+    {
+      "path": "docs/map-source-linkage/guid-integrity.json",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 279,
+      "sha256": "d2f27fa96f1036ab4cf19730e2c52899874f9f0847d2fab4e01af21f035838c4",
+      "gitBlob": "c1b41a041bd4c62201fc9c83465c735da768f1ac"
+    },
+    {
+      "path": "docs/map-source-linkage/STATIC-RENDER-CLOSURE.md",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 7368,
+      "sha256": "8ddf601756ba0c3fa5be95a612d3ae0c00b758742a9d81087d4d4040cc1e00ad",
+      "gitBlob": "7deed3eab2a9c216f8fce789b484f3227485af9b"
+    },
+    {
+      "path": "docs/map-source-linkage/static-render-closure-integrity.json",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 937,
+      "sha256": "f72750b5ea7b4313b127211a4c47ffcaa8913de06f530cd10c66b4c6b0f51cde",
+      "gitBlob": "c4dc73cd536f91d5a93ae762f56c88ef7ed06b14"
+    },
+    {
+      "path": "docs/map-source-linkage/map9-static-closure-integrity.json",
+      "commit": "93d641c9f81d854f1a9444066f0262f5f9366000",
+      "bytes": 638,
+      "sha256": "544f3cfeda3f662548d779ceda2e69c8b78cdaad3b2c900d5539650466c35777",
+      "gitBlob": "877cf7af86bcbbb006f4f9fdf0ef8cf0e9b1a197"
+    },
+    {
+      "path": "docs/map-source-linkage/map105-static-closure-integrity.json",
+      "commit": "1eceacb7dc4ca6aabd1396f52ff216ed361b55e9",
+      "bytes": 563,
+      "sha256": "5f6ffeff69d8807659940bd9010a9076567f88585cb16b0f3d1252b3279f7217",
+      "gitBlob": "360f729fba0b332697b4b579d49e40eb7d5c595e"
+    },
+    {
+      "path": "docs/map-source-linkage/map67-static-closure-integrity.json",
+      "commit": "bdb3f92c446d905a79f9aa75e060718b1a8147fb",
+      "bytes": 468,
+      "sha256": "3f92b7d30529f930dd741d2312a8bbaa1ddbdfea5ae0d2a868abc88539f0f167",
+      "gitBlob": "3f860843f4dc4899197108bbee8d9591cccb64c6"
+    },
+    {
+      "path": "docs/map-source-linkage/map38-static-closure-integrity.json",
+      "commit": "5d3552dd3251e6c916ee0504e9976da55b4de937",
+      "bytes": 594,
+      "sha256": "9884385dbb691d6bbe809040652b1b1692702d022275e994e98d774afe59464b",
+      "gitBlob": "d0b5acd0c7af41d31ae5ccada474fb181857d58e"
+    },
+    {
+      "path": "docs/map-source-linkage/map71-static-closure-integrity.json",
+      "commit": "d38d4701e443bf513cc9adf20f7a3c5dc4cc8cf0",
+      "bytes": 508,
+      "sha256": "d034ef3abade2dc4631f1db767c3291f966389cc157065f92fea1074f6b29b53",
+      "gitBlob": "0f7f0c88cb6531557fdea21c74d6c2ea13df2fc1"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/native-key-prelude-v2/README.md",
+      "commit": "ad85941666c407becb2234db68e914dc6780de2d",
+      "bytes": 8611,
+      "sha256": "103b78dc48f81df72bfb57f048ec190fd9ba75999567c27d06880bbbc4abc690",
+      "gitBlob": "65901ada01929bd32a5c8748aa725491af5b44bf"
+    },
+    {
+      "path": "docs/source-monster-skill-selection/README.md",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 12021,
+      "sha256": "d272423888c50093a5567b1a81fd706245afe9eaef7bdf5b6c7135ce97472f10",
+      "gitBlob": "f38b1d0e2cf7de752eafdbf4c906e9020e44406a"
+    },
+    {
+      "path": "docs/source-monster-skill-selection/native-pins.json",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 5162,
+      "sha256": "1345c824d92fc4a84b035eedf927e2a56c10556653535375efc22bafbe1180cd",
+      "gitBlob": "445bda4449ff9b12f2b068feab8c3bc35ccb8a86"
+    },
+    {
+      "path": "docs/source-monster-skill-selection/configuration-check-result.json",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 2021,
+      "sha256": "fe1c8aa023278c16951454f67547893fd9169749a619fe76ec2667173aff4d98",
+      "gitBlob": "e0bf2768b1472de977f48e0d8e34fffb743fb3c2"
+    },
+    {
+      "path": "docs/source-monster-skill-selection/source-inspection.json",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 2042,
+      "sha256": "7fe21259babc8c186378bbf1441693156b27fa0832df1dc39a6065f4d003c3b9",
+      "gitBlob": "48b7072ab1bda8604f11240b7e327ecc57d39b0e"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "commit": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+      "bytes": 13206,
+      "sha256": "bd7c60586c04c9033b571cbeb2063a943db6f1a25538f41c656ae6df9082f370",
+      "gitBlob": "8b1733c610ca560a9424b40dbcc90b5791fee2ce"
+    },
+    {
+      "path": "docs/verification/configuration-startup-preflight-20261025.evidence.jsonl",
+      "commit": "f320cb049c5b6b31f8399610e9a0020f39c596bf",
+      "bytes": 13978,
+      "sha256": "ca5d94d3f5385108720d7d33f3c2d886e8ca8ab29c86cc0b96238d9132dd5ed1",
+      "gitBlob": "fdc79941d324df48b5007b0c48e5eff7cac24567"
+    }
+  ],
+  "newFilePreimages": [
+    {
+      "path": "docs/configuration/RECOVERY-CHECKPOINT-20261025-1117.md",
+      "preimage": null
+    },
+    {
+      "path": "docs/configuration/RECOVERY-CHECKPOINT-20261025-1117.json",
+      "preimage": null
+    }
+  ],
+  "preimageVerification": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "ref": "0af8ebd33df5b63bb9aad07c08e54da96fd6430a",
+    "method": "exact-path read for each new file returned NOT_FOUND/404; existing STATIC-RENDER-CLOSURE.md successfully read at the same ref",
+    "parentMustRecheckIfBaseChanges": true
+  },
+  "markdown": {
+    "path": "docs/configuration/RECOVERY-CHECKPOINT-20261025-1117.md",
+    "bytes": 9901,
+    "sha256": "ba72ba18df1ad1e827ccc2872acf911eca6ff418eb1cca3c6909f13b86b8e391"
+  }
+}
