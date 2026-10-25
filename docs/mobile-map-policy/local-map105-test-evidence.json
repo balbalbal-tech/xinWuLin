@@ -1,0 +1,70 @@
+{
+  "configurationSha256": "eae8dcfbb1bb81f6f10d23ea2244b834a7f41e6c33dd08bae914a96ace870667",
+  "fileCount": 117,
+  "totalPinnedBytes": 12035652,
+  "maximumFileBytes": 4584516,
+  "groundGitBlob": "b8eb56adf59b3b95b25e9bd02b0d2adacd1226e1",
+  "groundSha256": "b1dc0f83d0574de14e00061a67af89ecfbd5985204e73e321f305cf3b6d5b53a",
+  "projectGodotSha256": "55ac9659b43822e3549e3541cddc255a67484655592e1229b2935b68bc3395d2",
+  "projectGodotChanged": false,
+  "autoloadPresent": false,
+  "defaultMainChanged": false,
+  "existingMapAdmissionChanged": false,
+  "engineExecuted": false,
+  "graphicsAcceptanceComplete": false,
+  "cpuResult": {
+    "passed": true,
+    "checks": 12,
+    "result": {
+      "MapPath": "res://assets/maps/10105_huashan/map.json",
+      "X": 32.49,
+      "Z": 55.56,
+      "GroundY": 0,
+      "GroundShapes": 518,
+      "GroundSurfaces": 970
+    },
+    "verifiedFiles": 117,
+    "nonzeroNativeSegment": true,
+    "engineExecuted": false,
+    "gpuExecuted": false,
+    "wholeScenePhysicsVerified": false
+  },
+  "unchangedConsumerPins": {
+    "client/project.godot": "55ac9659b43822e3549e3541cddc255a67484655592e1229b2935b68bc3395d2",
+    "client/Main.cs": "2120a0cbbce116b61b126bec4e1ae49207ea928a822ee68280b344cbb33fa5bd",
+    "client/World/MapLoader.cs": "6554e32086fe7f9225aaba6c579ae3f27262c1bba2f9e10441e777f0329e6a80",
+    "client/World/SourceGroundSampler.cs": "fe0639636deeb6e50ac1a248aea0f5239917e6c45dc23303f9104f60702ec5a2",
+    "client/World/SourceMaterials.cs": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541",
+    "client/World/SourceRenderOrder.cs": "d8d499db86192719ce8f794752b322b33aca9fade72f0970e7afe74f4fea27a3",
+    "client/Jianxia2.Client.csproj": "fd7081701b2213975c0c3e9f5ec04f755f92991ec9659c0a82fd639c387ad229",
+    "shared/New_MobileMapDefinition.cs": "d80952446c2a23d6d06a89d9d540aa17cddd4e57f090310bd9ff144b4cbe44a1",
+    "shared/MobileMapDefinitionConfiguration.cs": "7d8d29993ac9260f74a360342b191c75007480bcc7b504ff465db6014157bfd1"
+  },
+  "fullClientBuild": {
+    "passed": true,
+    "errors": 0,
+    "warnings": [
+      "NU1900 existing read-only vulnerability cache; not suppressed"
+    ],
+    "clientDllSha256": "9665f7c74b644356849a2b34a3249a98c1db1c449e26c287a4d96140eff92414",
+    "engineExecuted": false
+  },
+  "publishedToolResult": {
+    "passed": true,
+    "checks": 12,
+    "result": {
+      "MapPath": "res://assets/maps/10105_huashan/map.json",
+      "X": 32.49,
+      "Z": 55.56,
+      "GroundY": 0,
+      "GroundShapes": 518,
+      "GroundSurfaces": 970
+    },
+    "verifiedFiles": 117,
+    "nonzeroNativeSegment": true,
+    "engineExecuted": false,
+    "gpuExecuted": false,
+    "wholeScenePhysicsVerified": false
+  },
+  "sourceBaseline": "Previously full Git-verified client tree at d691463087b51dc7c6570d24c1e686123504ce97, plus published map bundle/loader patches and this additive QA source."
+}
