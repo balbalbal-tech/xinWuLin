@@ -14,7 +14,8 @@ internal enum SourceItemRestrictionCompleteness
     RecoveredRingSubset,
     RecoveredHorseSubset,
     RecoveredOrnamentSubset,
-    RecoveredArmorySubset
+    RecoveredArmorySubset,
+    RecoveredBookSubset
 }
 
 // The descriptor retains all raw cells, including blank versus numeric zero.
@@ -24,6 +25,10 @@ internal sealed record SourceItemRestrictionView(
     SourceEquipmentRestrictionEvidence? Equipment)
 {
     internal OrdinaryWeaponRestrictionEvidence? OrdinaryWeapon => Equipment as OrdinaryWeaponRestrictionEvidence;
+    // Books have constructor constants, not three authored restriction cells.
+    // Null suppression preserves the serialized shape of every pre-book view.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public SourceBookRestrictionEvidence? Book { get; init; }
 }
 
 // Evidence query, deliberately separate from the grant/equipment policy catalog.
@@ -41,7 +46,8 @@ internal sealed class SourceItemRestrictionConfiguration
         new("settings/item/ring.txt","a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448","b6bd08d80bb7cc86d883544db5ef7707e36980d3",[102],SourceItemRestrictionCompleteness.RecoveredRingSubset),
         new("settings/item/horse.txt","df600ad11a587baf5ea010d653013bf8b4cae36ed4fb05e0c6cebe10ee72bcdb","d0d0cdb65d5c1e30dc2da3dec01c778e7b9b3c59",[105],SourceItemRestrictionCompleteness.RecoveredHorseSubset),
         new("settings/item/ornament.txt","7ec3832551d47282cc68db876f8622021fc48bce18435d109f621b819f5a0570","8dd3305bee736c4bb8caf464c366d5798e6d12e4",[119,120,121],SourceItemRestrictionCompleteness.RecoveredOrnamentSubset),
-        new("settings/item/armory.txt","5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc","f141d65e3d94744287d87fa379bc9f34fffce81c",[113,114,115,116,117],SourceItemRestrictionCompleteness.RecoveredArmorySubset)
+        new("settings/item/armory.txt","5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc","f141d65e3d94744287d87fa379bc9f34fffce81c",[113,114,115,116,117],SourceItemRestrictionCompleteness.RecoveredArmorySubset),
+        new("settings/item/book.txt","f7208c755495b2018bebd0611b08ca8d26f7aa1adf070ea0bdeb6dc8865166bc","e91595b73ad6776a441ef4cc75519721f9fb21bb",[107,112],SourceItemRestrictionCompleteness.RecoveredBookSubset)
     ];
     private readonly IReadOnlyDictionary<string,Lazy<byte[]>> familyBytes;
     private readonly SourceItemConfiguration configuration;
@@ -82,10 +88,16 @@ internal sealed class SourceItemRestrictionConfiguration
             if(origin.GetProperty("rawRowSha256").GetString()!=source.RawRowSha256||
                 origin.GetRawText()!=source.RawConfiguration.GetRawText())
                 throw new InvalidDataException("item_restriction_row_identity");
-            try{return new(source,family.Status,
-                OrdinaryWeaponRestrictionEvidenceView.ReadAuthenticated(source.PhysicalLine,source.RawRowSha256,
-                    source.Key.Detail,cells.Select(c=>c!).ToArray()));}
-            catch(InvalidDataException e) when(e.Message=="weapon_restriction_numeric_evidence_domain")
+            try
+            {
+                if(family.Status==SourceItemRestrictionCompleteness.RecoveredBookSubset)
+                    return new(source,family.Status,null) { Book=SourceBookRestrictionEvidenceView.ReadAuthenticated(
+                        source.PhysicalLine,source.RawRowSha256,source.Key.Detail,cells.Select(c=>c!).ToArray()) };
+                return new(source,family.Status,
+                    OrdinaryWeaponRestrictionEvidenceView.ReadAuthenticated(source.PhysicalLine,source.RawRowSha256,
+                        source.Key.Detail,cells.Select(c=>c!).ToArray()));
+            }
+            catch(InvalidDataException e) when(e.Message is "weapon_restriction_numeric_evidence_domain" or "book_restriction_numeric_evidence_domain")
             {return Unsupported(SourceItemRestrictionCompleteness.UnsupportedNumericDomain);}
         }
         var rows=weapons.Value.Rows;

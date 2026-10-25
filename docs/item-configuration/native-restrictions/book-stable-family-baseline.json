@@ -1,0 +1,40 @@
+{
+  "rows": 16849,
+  "sha256": "a51bbef0d72f956cc90e18af695d62f749bc85f0dd4195f788ca32cf0f0e46b4",
+  "priorHostDllSha256": "874c08525cd8e716f5f195f069bd6d62823cd09128cb04ec6d5dedba04322e12",
+  "snapshotSourceSha256": "a538a6706bba47cec6e0a06866ad5e043b72dc85240040ef04d777ff51b106b8",
+  "sourceBindings": [
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "sourceSha256": "0ecef7d5a3c01ddde62126a13ae55ddfc2fc8d2b4e9fdaf04d90122529dc06e3",
+      "compiledBaselineSha256": "0ecef7d5a3c01ddde62126a13ae55ddfc2fc8d2b4e9fdaf04d90122529dc06e3",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "sourceSha256": "1a59f964c4be451f74c32e3550f3a438b108edd71aaa76175e116d9fb8588960",
+      "compiledBaselineSha256": "1a59f964c4be451f74c32e3550f3a438b108edd71aaa76175e116d9fb8588960",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceRestrictionInteger.cs",
+      "sourceSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "compiledBaselineSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "sourceSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "compiledBaselineSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "sourceSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "compiledBaselineSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "match": true
+    }
+  ],
+  "scope": "complete prior eight-family raw/numeric/typed evidence AND default System.Text.Json serialized query shape",
+  "runtimeAdmissionChanged": false
+}

@@ -1,0 +1,955 @@
+{
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "canonicalExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "canonicalDescriptors": 38339,
+  "previousRecoveredDescriptors": 16849,
+  "previousUnsupportedDescriptors": 21490,
+  "inventory": [
+    {
+      "sourcePath": "settings/item/book.txt",
+      "descriptors": 273,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 107,
+          "descriptors": 246,
+          "nativeDefaultSlotIndices": [
+            11
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 112,
+          "descriptors": 27,
+          "nativeDefaultSlotIndices": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "descriptors": 352,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 148,
+          "descriptors": 116,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 0,
+          "detail": 149,
+          "descriptors": 120,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 0,
+          "detail": 150,
+          "descriptors": 116,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/fu.txt",
+      "descriptors": 8,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 5,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 19,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/gang_tokens.txt",
+      "descriptors": 20,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 155,
+          "descriptors": 20,
+          "nativeDefaultSlotIndices": [
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/gem.txt",
+      "descriptors": 28,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 22,
+          "descriptors": 28,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/gu_insect.txt",
+      "descriptors": 31,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 17,
+          "descriptors": 31,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/gu_matrix.txt",
+      "descriptors": 44,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 16,
+          "descriptors": 44,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/jue.txt",
+      "descriptors": 261,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 6,
+          "descriptors": 261,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/left_pearl.txt",
+      "descriptors": 879,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 122,
+          "descriptors": 879,
+          "nativeDefaultSlotIndices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "descriptors": 7814,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 200,
+          "descriptors": 43,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 0,
+          "descriptors": 8,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 1,
+          "descriptors": 2367,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 2,
+          "descriptors": 85,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 3,
+          "descriptors": 22,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 7,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 8,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 9,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 10,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 11,
+          "descriptors": 10,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        },
+        {
+          "genre": 2,
+          "detail": 12,
+          "descriptors": 15,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 13,
+          "descriptors": 25,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 14,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 15,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        },
+        {
+          "genre": 2,
+          "detail": 18,
+          "descriptors": 12,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 35,
+          "descriptors": 23,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 66,
+          "descriptors": 11,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 80,
+          "descriptors": 230,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 88,
+          "descriptors": 16,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 89,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 92,
+          "descriptors": 8,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 93,
+          "descriptors": 66,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 94,
+          "descriptors": 13,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 95,
+          "descriptors": 2880,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 96,
+          "descriptors": 142,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 97,
+          "descriptors": 281,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 99,
+          "descriptors": 2,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 100,
+          "descriptors": 12,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 101,
+          "descriptors": 4,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 102,
+          "descriptors": 244,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 103,
+          "descriptors": 38,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 111,
+          "descriptors": 186,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 114,
+          "descriptors": 183,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 130,
+          "descriptors": 26,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 131,
+          "descriptors": 78,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 132,
+          "descriptors": 194,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 144,
+          "descriptors": 463,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 160,
+          "descriptors": 45,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 196,
+          "descriptors": 51,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other1.txt",
+      "descriptors": 7689,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 0,
+          "descriptors": 8,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 1,
+          "descriptors": 2410,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 2,
+          "descriptors": 85,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 3,
+          "descriptors": 22,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 7,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 8,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 9,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 10,
+          "descriptors": 7,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 11,
+          "descriptors": 10,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        },
+        {
+          "genre": 2,
+          "detail": 12,
+          "descriptors": 15,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 13,
+          "descriptors": 25,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 14,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 15,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        },
+        {
+          "genre": 2,
+          "detail": 18,
+          "descriptors": 12,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 35,
+          "descriptors": 23,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 66,
+          "descriptors": 11,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 80,
+          "descriptors": 105,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 88,
+          "descriptors": 16,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 89,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 92,
+          "descriptors": 8,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 93,
+          "descriptors": 66,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 94,
+          "descriptors": 13,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 95,
+          "descriptors": 2880,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 96,
+          "descriptors": 142,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 97,
+          "descriptors": 281,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 99,
+          "descriptors": 2,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 100,
+          "descriptors": 12,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 101,
+          "descriptors": 4,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 102,
+          "descriptors": 244,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 103,
+          "descriptors": 38,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 111,
+          "descriptors": 186,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 114,
+          "descriptors": 183,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 130,
+          "descriptors": 26,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 131,
+          "descriptors": 78,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 132,
+          "descriptors": 194,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 144,
+          "descriptors": 463,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 160,
+          "descriptors": 45,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 196,
+          "descriptors": 51,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/pet_book.txt",
+      "descriptors": 106,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 150,
+          "descriptors": 106,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/pet.txt",
+      "descriptors": 29,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 20,
+          "descriptors": 29,
+          "nativeDefaultSlotIndices": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/plate_item.txt",
+      "descriptors": 114,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 200,
+          "descriptors": 8,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 201,
+          "descriptors": 21,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 202,
+          "descriptors": 85,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/quest.txt",
+      "descriptors": 1572,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 0,
+          "descriptors": 933,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 21,
+          "descriptors": 639,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/skill_app.txt",
+      "descriptors": 10,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 22,
+          "descriptors": 10,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/stone.txt",
+      "descriptors": 1262,
+      "tupleGroups": [
+        {
+          "genre": 2,
+          "detail": 4,
+          "descriptors": 14,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 23,
+          "descriptors": 1248,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/surface.txt",
+      "descriptors": 69,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 0,
+          "descriptors": 6,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 1,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 2,
+          "descriptors": 9,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 3,
+          "descriptors": 6,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 4,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 5,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 6,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 7,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 8,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 9,
+          "descriptors": 6,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 10,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 11,
+          "descriptors": 6,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 12,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 13,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            2
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 100,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            1
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 101,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            3
+          ]
+        },
+        {
+          "genre": 0,
+          "detail": 103,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/upgrade/cixiu.txt",
+      "descriptors": 449,
+      "tupleGroups": [
+        {
+          "genre": 0,
+          "detail": 145,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 144,
+          "descriptors": 446,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/usable.txt",
+      "descriptors": 480,
+      "tupleGroups": [
+        {
+          "genre": 1,
+          "detail": 0,
+          "descriptors": 275,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 1,
+          "descriptors": 42,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 2,
+          "descriptors": 16,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 3,
+          "descriptors": 29,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 5,
+          "descriptors": 108,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 6,
+          "descriptors": 1,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 1,
+          "detail": 7,
+          "descriptors": 6,
+          "nativeDefaultSlotIndices": []
+        },
+        {
+          "genre": 2,
+          "detail": 0,
+          "descriptors": 3,
+          "nativeDefaultSlotIndices": []
+        }
+      ]
+    }
+  ],
+  "classificationOnly": true,
+  "sourceRowsAreNotLoadedTemplates": true,
+  "slotMapIsNotEquipmentAdmission": true,
+  "runtimeEnabled": false
+}
