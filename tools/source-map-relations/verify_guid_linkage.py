@@ -6,9 +6,9 @@ from guid_linkage import scene_reference
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root)
- assert c.summary()['sourceGuidLinkageSummary']=={'clientMaps':189,'navigationMetaGuidVerified':29,'sceneMetaGuidVerified':29,'sceneToNavReferenceVerified':2,'renderReady':0,'newGsClientAssociations':0}
+ assert c.summary()['sourceGuidLinkageSummary']=={'clientMaps':189,'navigationMetaGuidVerified':29,'sceneMetaGuidVerified':29,'sceneToNavReferenceVerified':29,'renderReady':0,'newGsClientAssociations':0}
  for mid in c._clients:
-  e=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceGuidEvidence'];assert e['clientMapId']==mid and not e['physicalSceneBindingProven'] and e['sceneToNavReferenceVerified'] == (mid in (8,25)) and not e['runtimeActivation']
+  e=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceGuidEvidence'];assert e['clientMapId']==mid and not e['physicalSceneBindingProven'] and e['sceneToNavReferenceVerified'] == e['navigationMetaGuidVerified'] and not e['runtimeActivation']
  for mid,expected in [(25,'f2106a57214aa5041b247d0026093a4f'),(8,'1d3f4674f9c4ba642a6d92c5618f0391')]:
   e=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceGuidEvidence'];assert e['navigationMetaGuidVerified'] and e['sceneMetaGuidVerified'];assert e['expectedNavigationGuid']==expected;assert e['navigationMainObjectFileId']==23800000;assert e['sceneReference']=={'fileID':23800000,'guid':expected,'type':2};assert e['status']=='ExactSceneNavMeshSettingsReferenceVerified'
  # Synthetic lexical fixtures exercise strict structure only; they are NOT source-scene evidence.
@@ -28,5 +28,5 @@ def main():
   try:MapConfiguration(root)
   except ValueError:pass
   else:raise AssertionError('bad linkage snapshot accepted')
- print(json.dumps({'status':'PASS','originalMetaFilesVerified':58,'mapEvidenceRows':189,'sourceSceneNavReferencesActuallyVerified':2,'syntheticParserRejections':rejected,'optionalAbsenceSupported':True,'tamperedSnapshotRejected':True,'runtimeActivation':False,'gameplayTestsRun':False}))
+ print(json.dumps({'status':'PASS','originalMetaFilesVerified':58,'mapEvidenceRows':189,'sourceSceneNavReferencesActuallyVerified':29,'syntheticParserRejections':rejected,'optionalAbsenceSupported':True,'tamperedSnapshotRejected':True,'runtimeActivation':False,'gameplayTestsRun':False}))
 if __name__=='__main__':main()

@@ -5,7 +5,7 @@ from query_configuration import MapConfiguration,UNITY,GS,PINS,RESOURCE_PATH,REA
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root);s=c.summary()['resourceReadinessSummary']
- assert s=={'clientMaps':189,'conversionKeyMatches':39,'convertedManifestMatches':29,'navigationByteWitnesses':29,'originalNavigationByteWitnesses':29,'godotMapByteWitnesses':1,'renderingByteWitnesses':1,'groundByteWitnesses':1,'originalSceneByteWitnesses':2,'existingReviewedProfileMatches':2,'renderReady':0,'newGsClientAssociations':0}
+ assert s=={'clientMaps':189,'conversionKeyMatches':39,'convertedManifestMatches':29,'navigationByteWitnesses':29,'originalNavigationByteWitnesses':29,'godotMapByteWitnesses':1,'renderingByteWitnesses':1,'groundByteWitnesses':1,'originalSceneByteWitnesses':29,'existingReviewedProfileMatches':2,'renderReady':0,'newGsClientAssociations':0}
  for mid in c._clients:
   row=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['resourceReadinessEvidence'];assert row['clientMapId']==mid;assert not row['runtimeActivation'] and not row['renderReady'] and not row['physicalSceneBindingProven']
  q=c.query('gs-map',GS+':100');e=q['resourceEvidence']['explicitNewBindingResource']['resourceReadinessEvidence'];assert e['identityStatus'].startswith('ExistingReviewedNEW');assert e['witnesses']['godotMap']['bytesVerified'];assert e['witnesses']['originalScene']['bytesVerified'];assert q['gsForeignKeyProven'] is False

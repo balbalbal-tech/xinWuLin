@@ -1,0 +1,830 @@
+{
+  "status": "OriginalAddressableRegistryNotLocatedInInspectedSources",
+  "originalKeyToSceneBindingProven": false,
+  "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "decompiledCodeRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "path": "AddressableManager.cs",
+      "gitBlob": "a36ff6c328c54cf91a69ab98631f082e4244b13b",
+      "bytes": 8774,
+      "sha256": "593e12fe5424082b9a6c7f220d1206d1e9f9850b12d18d5a60ed00e623cb2358",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "AddressablesInfo.cs",
+      "gitBlob": "449a35b434b71085cc29ed4d6704d38ed696e4bd",
+      "bytes": 448,
+      "sha256": "cbc5d6a218b49fd7225601094fd86daf788ff4eedaa57054dbf823c1b7955230",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "ResourceManager.cs",
+      "gitBlob": "b990dd30ff6fec4f2b41e23f45e96e1fe67d204a",
+      "bytes": 19559,
+      "sha256": "92fc35c1110f617ca83152b2becf26a6f9f47ec6d1e239eda7b2d3366836bf61",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "BundleDir.cs",
+      "gitBlob": "8239edf898595a634e6ebf4be6045f83180446c5",
+      "bytes": 773,
+      "sha256": "00168c20e8e23f580220bf1b013514ad90dfe9f2170d70c2b2d5391126362b5d",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "SceneLoader.cs",
+      "gitBlob": "ecb652b3de00842dda9dc0cf2a391594350bcf3c",
+      "bytes": 9525,
+      "sha256": "7bdfc45d9f61827cfb3741428cf4c8ff9d5ad8cfe9e8633cb59cb735e3938a76",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "UpdateController.cs",
+      "gitBlob": "a67ada5214ac714d62141627faa6d76ab52975da",
+      "bytes": 380,
+      "sha256": "a696b7f0c930177a6f84a504ba01731cb95f8d4e79db85f09626e1a2b7db2a05",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "UpdateMgr1.cs",
+      "gitBlob": "02ae17a1088b53c56259d1c3ac6d281de2d328da",
+      "bytes": 7410,
+      "sha256": "bfcb444c9d24790e9598f3a45252c94077ee7ab602ef04412d553f8d668e3d76",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "MainBehaviour.cs",
+      "gitBlob": "31a04ea6e5dfecb10d01ffc42a9b17c5eff44b7f",
+      "bytes": 1664,
+      "sha256": "7d7c526b8c995245b0c18625c8e7bc2c8788e68c5a9853637c456512c51e2070",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "ResourcePath.cs",
+      "gitBlob": "d0dcea6c41af9544b5cd0498ca569cbfc7a30d9a",
+      "bytes": 1089,
+      "sha256": "4072ea3eacb9af3dcd1cfbc14864609c1344365f80f998efcf08f210948c0dcb",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "ResUpdateForm.cs",
+      "gitBlob": "5b3a295fc7aed70a11ca8a0659c33d457288f3f2",
+      "bytes": 4472,
+      "sha256": "cc4cd84fd98fb8234b4df43bfd8cd13350beaa9584664267b805d49733279726",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "gitBlob": "0865104034db96d8857cb70a5fc075261731188e",
+      "bytes": 5156,
+      "sha256": "37f4e138417054176c6f62307427e8d9e0a5dc06d7dd96ec79f2780474bc2a2a",
+      "repository": "balbalbal-tech/jianxia2"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "gitBlob": "009f1c64e74f9a5783807bf7ffacd4fca5e3b0a3",
+      "bytes": 2065,
+      "sha256": "08eb800a71b9c669f49d15909360c46ecd474b558e58d59869b4fd8c53cab538",
+      "repository": "balbalbal-tech/jianxia2"
+    },
+    {
+      "path": "AppGame.cs",
+      "gitBlob": "1d1666b862a1d3f22a4cf9fd9a493e34bc41859f",
+      "bytes": 54039,
+      "sha256": "63e8edcbd7c0e88ac0ef39d3ab0690ff06f857b386a0cfa08448b71a45d8a047",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "ResHotfixMgr.cs",
+      "gitBlob": "4e1392bfd611c7e81515876ca155bf2ecffe5fe5",
+      "bytes": 6029,
+      "sha256": "f9efcf7c05131f3d0eccbc1e3cb9a8e1f09488f28aa99e33c702b45b55cc72c3",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "HotfixMgrBase.cs",
+      "gitBlob": "5319cc79cdb1fc8be3bf8d150771721c22494e05",
+      "bytes": 6600,
+      "sha256": "b94e92cdcd971dc79ad779bd3723152fd51f451b7a6c8c7036caa224dddd0c35",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "AppState.cs",
+      "gitBlob": "5a97af62c6f960767a13eb35a145ecf32ee5bd49",
+      "bytes": 1462,
+      "sha256": "2e25b64a91a599cbf211625f9941a00b083a7cbb4e4cabd7759416337a8cc888",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "MapState.cs",
+      "gitBlob": "ab714ba9b525f09460a58e8fb24841eb020a9e0f",
+      "bytes": 2026,
+      "sha256": "0def60d1c7cbc9bdde7c41490459525ad1d4bad0817bb0ece84c3b57b9d3a58a",
+      "repository": "balbalbal-tech/jian2Code"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Boot/AppStart.cs",
+      "gitBlob": "2aad53d4dda85634ee7cb588653c411ddeb05ff0",
+      "bytes": 1790,
+      "sha256": "a7178b9444c6743f517d605b86fa64694c23fcf653239a524a71dc50a2296b69",
+      "repository": "balbalbal-tech/jianxia2"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Core/UnityEngine.AddressableAssets.cs",
+      "gitBlob": "587502239f9d077311ca1fb7415a6be3edc729c6",
+      "bytes": 5226,
+      "sha256": "194584f07d3614a2995f6cee19be8706556f9611151d3b9735608b6648252208",
+      "repository": "balbalbal-tech/jianxia2"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Resource/ResPathBase.cs",
+      "gitBlob": "28fb6aded6ed5825f31d352dea91a6db8f042dcf",
+      "bytes": 894,
+      "sha256": "a246504b1cc1847b02bb25e76bf6910af38951cc2d8bd6d5d65187ee92c57801",
+      "repository": "balbalbal-tech/jianxia2"
+    }
+  ],
+  "searchedTrees": {
+    "unity": [
+      {
+        "path": "Assets",
+        "sha": "f43465145031dce3f672518e43bb981dadf7f65a",
+        "truncated": false,
+        "count": 46,
+        "candidatePaths": [],
+        "topLevel": [
+          {
+            "path": "AnimationClip.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "116a5591eddeed8279d73243a38d46d834a13c68",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/116a5591eddeed8279d73243a38d46d834a13c68"
+          },
+          {
+            "path": "AnimatorController.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da93c6a635fc199ce63f70a1facaaf30819bbecb",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/da93c6a635fc199ce63f70a1facaaf30819bbecb"
+          },
+          {
+            "path": "AnimatorController",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7072f7a5fbb4923302fa2c7a99b86cfc7a1350b1",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/7072f7a5fbb4923302fa2c7a99b86cfc7a1350b1"
+          },
+          {
+            "path": "Art.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bfbf7dad6ae29702678261541d48975a7b5004f0",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/bfbf7dad6ae29702678261541d48975a7b5004f0"
+          },
+          {
+            "path": "Art",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "66ae15a54a0bf414a89b9ba58c0ac2500639c743",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/66ae15a54a0bf414a89b9ba58c0ac2500639c743"
+          },
+          {
+            "path": "AssetUse.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3a2e731c8ef91c874184fdbc136b7665b931c87a",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/3a2e731c8ef91c874184fdbc136b7665b931c87a"
+          },
+          {
+            "path": "AssetUse",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a19bc4facc4cd71542e08d985443013948119bcc",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/a19bc4facc4cd71542e08d985443013948119bcc"
+          },
+          {
+            "path": "Avatar.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "935004e6ffd2d97fa83a1bb17d57d2545d53e149",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/935004e6ffd2d97fa83a1bb17d57d2545d53e149"
+          },
+          {
+            "path": "Avatar",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ed6c1fd0030fc1de4e253ed930da4d0ea10558be",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/ed6c1fd0030fc1de4e253ed930da4d0ea10558be"
+          },
+          {
+            "path": "Editor.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "95a35bf5418c75fa7f84e89db6ec8e096d2ab36f",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/95a35bf5418c75fa7f84e89db6ec8e096d2ab36f"
+          },
+          {
+            "path": "Editor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8273d5d79c12e525c44b0f5672f2b09f9ddedb49",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/8273d5d79c12e525c44b0f5672f2b09f9ddedb49"
+          },
+          {
+            "path": "FakeServer.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "28a530bf3d758143ae6b2adbd17790ea4849fb9c",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/28a530bf3d758143ae6b2adbd17790ea4849fb9c"
+          },
+          {
+            "path": "FakeServer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "009490782fa4372a5081425a0f85fe7c2e743376",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/009490782fa4372a5081425a0f85fe7c2e743376"
+          },
+          {
+            "path": "Font.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ee97b9fe6672b4d6c8b88da8bbbd377923c3c82f",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/ee97b9fe6672b4d6c8b88da8bbbd377923c3c82f"
+          },
+          {
+            "path": "Font",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "84d47d6956ba19544faa9cb0c9c9f9a3a4b57d76",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/84d47d6956ba19544faa9cb0c9c9f9a3a4b57d76"
+          },
+          {
+            "path": "LightingDataAsset.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "51bd13ecf80536171e0711bbeeb296c43847ae40",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/51bd13ecf80536171e0711bbeeb296c43847ae40"
+          },
+          {
+            "path": "LightingDataAsset",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a2bda831e69c50c88f0125c2da02ba44d2ae4ac0",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/a2bda831e69c50c88f0125c2da02ba44d2ae4ac0"
+          },
+          {
+            "path": "Material.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b02afebace45a025cb5a58c2ccfe8ebfdf23c434",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/b02afebace45a025cb5a58c2ccfe8ebfdf23c434"
+          },
+          {
+            "path": "Material",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "19f6d546016043dc98e599ae5814d054e4f2144b",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/19f6d546016043dc98e599ae5814d054e4f2144b"
+          },
+          {
+            "path": "Mesh.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ca4d64f38bb2f931fcccf3fb153c98527a07b299",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/ca4d64f38bb2f931fcccf3fb153c98527a07b299"
+          },
+          {
+            "path": "Mesh",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ce7ba2632fc061e4856d9e3169eab72aaf5efc40",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/ce7ba2632fc061e4856d9e3169eab72aaf5efc40"
+          },
+          {
+            "path": "MonoBehaviour.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3e3518a34b6640ca2af41e2efd4dda8eb034e711",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/3e3518a34b6640ca2af41e2efd4dda8eb034e711"
+          },
+          {
+            "path": "MonoBehaviour",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d1b3eed037ab274b336fa187a0066410bf0c6ac2",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/d1b3eed037ab274b336fa187a0066410bf0c6ac2"
+          },
+          {
+            "path": "NavMeshData.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8874e8329ab378747919d862fd00fb81b043c877",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/8874e8329ab378747919d862fd00fb81b043c877"
+          },
+          {
+            "path": "NavMeshData",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "06c915336d3014cebc0cfadda1fdbcc06213a363",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/06c915336d3014cebc0cfadda1fdbcc06213a363"
+          },
+          {
+            "path": "OtherAssets.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94e7da2c120f73f35fcabfced1bd17bede17e899",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/94e7da2c120f73f35fcabfced1bd17bede17e899"
+          },
+          {
+            "path": "OtherAssets",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/a88b73d3c3b652098299ea6a7fbbc2ad18294d0c"
+          },
+          {
+            "path": "Plugins.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c5e7a3743c006ee6bca900f9c363b8195d98e855",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/c5e7a3743c006ee6bca900f9c363b8195d98e855"
+          },
+          {
+            "path": "Plugins",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "59f9d2af34267686aef011af847091d4cc9f93db",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/59f9d2af34267686aef011af847091d4cc9f93db"
+          },
+          {
+            "path": "Resources.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "630ed25a1476f3a5c904ea21e5fca8a22b6912d8",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/630ed25a1476f3a5c904ea21e5fca8a22b6912d8"
+          },
+          {
+            "path": "Resources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/8adadf4ba1a619e3cbcf4dc7740194c0a4102595"
+          },
+          {
+            "path": "Scene.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e031517f8a83004e5b9e085f80a3481f46cdd6ca",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/e031517f8a83004e5b9e085f80a3481f46cdd6ca"
+          },
+          {
+            "path": "Scene",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c91d1bba972cc52323500562a2f9671ef3dd5a62",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/c91d1bba972cc52323500562a2f9671ef3dd5a62"
+          },
+          {
+            "path": "Screenshots.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc805d9d9bf4fc933a7cd7534a44e066a8673ef7",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/fc805d9d9bf4fc933a7cd7534a44e066a8673ef7"
+          },
+          {
+            "path": "Scripts.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df87415bc21a42ec373b8a7ad660df4ccc129bfc",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/df87415bc21a42ec373b8a7ad660df4ccc129bfc"
+          },
+          {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "488373e6f5475efb2988b69383a80bc1f48ca657",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/488373e6f5475efb2988b69383a80bc1f48ca657"
+          },
+          {
+            "path": "Shader.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bbd3ef2a872bfd776812d0234120230de9ffcaed",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/bbd3ef2a872bfd776812d0234120230de9ffcaed"
+          },
+          {
+            "path": "Shader",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "00c5c1658cdc2527839e720c2a48498288265f76",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/00c5c1658cdc2527839e720c2a48498288265f76"
+          },
+          {
+            "path": "Sprite.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e21176b004318017e87497bcc0e633f50cf65596",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/e21176b004318017e87497bcc0e633f50cf65596"
+          },
+          {
+            "path": "Sprite",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a819a44f80aa68b855b2c3f032a7ad45f6a8fc99",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/a819a44f80aa68b855b2c3f032a7ad45f6a8fc99"
+          },
+          {
+            "path": "TextMesh Pro.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f9da8b5e3a1204a3ff0f6062a2684ab860b46b9b",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/f9da8b5e3a1204a3ff0f6062a2684ab860b46b9b"
+          },
+          {
+            "path": "TextMesh Pro",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb1b03af84f352903a919541b8f84ca5ad0e3965",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/eb1b03af84f352903a919541b8f84ca5ad0e3965"
+          },
+          {
+            "path": "Texture2D.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "55925fd5a5170dcdff969802b08c3dfa0627af65",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/55925fd5a5170dcdff969802b08c3dfa0627af65"
+          },
+          {
+            "path": "Texture2D",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "03ee7b172fd75011336c474855c8d924be73e738",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/03ee7b172fd75011336c474855c8d924be73e738"
+          },
+          {
+            "path": "XLua.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c94af21126925f770e568d7ea0454cb2a91bf4e",
+            "size": 172,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/2c94af21126925f770e568d7ea0454cb2a91bf4e"
+          },
+          {
+            "path": "XLua",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "65698bccf2b1d2509a933c8ebafa20effa904a3e",
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/trees/65698bccf2b1d2509a933c8ebafa20effa904a3e"
+          }
+        ]
+      },
+      {
+        "path": "Assets/Resources",
+        "sha": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+        "truncated": false,
+        "count": 10568,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/OtherAssets",
+        "sha": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+        "truncated": false,
+        "count": 1854,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/MonoBehaviour",
+        "sha": "d1b3eed037ab274b336fa187a0066410bf0c6ac2",
+        "truncated": false,
+        "count": 1182,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/AssetUse",
+        "sha": "a19bc4facc4cd71542e08d985443013948119bcc",
+        "truncated": false,
+        "count": 4002,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/Editor",
+        "sha": "8273d5d79c12e525c44b0f5672f2b09f9ddedb49",
+        "truncated": false,
+        "count": 14,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/Scripts",
+        "sha": "488373e6f5475efb2988b69383a80bc1f48ca657",
+        "truncated": false,
+        "count": 1469,
+        "candidatePaths": [
+          {
+            "path": "Assembly-CSharp/Boot/AppStart.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2aad53d4dda85634ee7cb588653c411ddeb05ff0",
+            "size": 1790,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/2aad53d4dda85634ee7cb588653c411ddeb05ff0"
+          },
+          {
+            "path": "Assembly-CSharp/Boot/AppStart.cs.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b2e46b29e5ad159be2d2a95be0a46a4e0980b1a5",
+            "size": 236,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/b2e46b29e5ad159be2d2a95be0a46a4e0980b1a5"
+          },
+          {
+            "path": "Assembly-CSharp/Core/UnityEngine.AddressableAssets.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "587502239f9d077311ca1fb7415a6be3edc729c6",
+            "size": 5226,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/587502239f9d077311ca1fb7415a6be3edc729c6"
+          },
+          {
+            "path": "Assembly-CSharp/Core/UnityEngine.AddressableAssets.cs.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b470c02246c136a487640d607966f0289d2af13",
+            "size": 236,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/8b470c02246c136a487640d607966f0289d2af13"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/AddressableManager.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1291ac7ba794612089eda8c57cc8ba0e2dd5187",
+            "size": 4566,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/f1291ac7ba794612089eda8c57cc8ba0e2dd5187"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/AddressableManager.cs.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f63684e76da8c72325eb9233b8d8e7e670bd1f9a",
+            "size": 243,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/f63684e76da8c72325eb9233b8d8e7e670bd1f9a"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/AddressableObject.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "def8085cb688bafdb76a4394e37979014b067368",
+            "size": 1030,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/def8085cb688bafdb76a4394e37979014b067368"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/AddressableObject.cs.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f365064d960bfe4ae8461b3e4dc37e78b5775654",
+            "size": 243,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/f365064d960bfe4ae8461b3e4dc37e78b5775654"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/ResPathBase.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "28fb6aded6ed5825f31d352dea91a6db8f042dcf",
+            "size": 894,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/28fb6aded6ed5825f31d352dea91a6db8f042dcf"
+          },
+          {
+            "path": "Assembly-CSharp/Resource/ResPathBase.cs.meta",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "175c2faa783ec34c73f49e1a1aa4f6fa23c39f34",
+            "size": 243,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/175c2faa783ec34c73f49e1a1aa4f6fa23c39f34"
+          }
+        ]
+      },
+      {
+        "path": "ProjectSettings",
+        "sha": "82b9e9999288c25632aed8e68c6926faebb4c24f",
+        "truncated": false,
+        "count": 24,
+        "candidatePaths": [
+          {
+            "path": "AutoStreamingSettings.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d3e071e2af260db5ab7e2e7316b8fd9dbd13bec8",
+            "size": 379,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/d3e071e2af260db5ab7e2e7316b8fd9dbd13bec8"
+          },
+          {
+            "path": "McpUnitySettings.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f518e9db446c1c322207be77739f5f1b59ee3c3e",
+            "size": 212,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/f518e9db446c1c322207be77739f5f1b59ee3c3e"
+          },
+          {
+            "path": "SceneTemplateSettings.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e97f8393ecf2f43993e48c5099ca1d47aca011b",
+            "size": 3534,
+            "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/5e97f8393ecf2f43993e48c5099ca1d47aca011b"
+          }
+        ]
+      },
+      {
+        "path": "Packages",
+        "sha": "205efa086c765068059305b4be8851a5b2ea3b7a",
+        "truncated": false,
+        "count": 2,
+        "candidatePaths": []
+      },
+      {
+        "path": "Assets/Plugins",
+        "sha": "59f9d2af34267686aef011af847091d4cc9f93db",
+        "truncated": false,
+        "count": 519,
+        "candidatePaths": []
+      }
+    ],
+    "code": [
+      {
+        "path": "/",
+        "sha": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+        "truncated": false,
+        "count": 1895,
+        "candidatePaths": [
+          {
+            "path": "AddressableManager.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a36ff6c328c54cf91a69ab98631f082e4244b13b",
+            "size": 8774,
+            "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/a36ff6c328c54cf91a69ab98631f082e4244b13b"
+          },
+          {
+            "path": "AddressableObject.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6a3eb69b4f810940741fcf89e5f6c54aee77d81",
+            "size": 2439,
+            "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/f6a3eb69b4f810940741fcf89e5f6c54aee77d81"
+          },
+          {
+            "path": "AddressablesInfo.cs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "449a35b434b71085cc29ed4d6704d38ed696e4bd",
+            "size": 448,
+            "url": "https://api.github.com/repos/balbalbal-tech/jian2Code/git/blobs/449a35b434b71085cc29ed4d6704d38ed696e4bd"
+          }
+        ]
+      },
+      {
+        "path": "CodeMain",
+        "sha": "89012180dab52fdc8a5282843c9cac7803dbcdd9",
+        "truncated": false,
+        "count": 6,
+        "candidatePaths": []
+      },
+      {
+        "path": "CodeHotfix",
+        "sha": "d8faa00a88b66d878724242afb7c51f091f6efdf",
+        "truncated": false,
+        "count": 1,
+        "candidatePaths": []
+      },
+      {
+        "path": "CodeShare",
+        "sha": "36fd2777576c200d2f828c239f47cbd01a896163",
+        "truncated": false,
+        "count": 42,
+        "candidatePaths": []
+      },
+      {
+        "path": "GameFramework",
+        "sha": "bb76eb91f32e1455047c0eef44b13296e0f967f5",
+        "truncated": false,
+        "count": 15,
+        "candidatePaths": []
+      },
+      {
+        "path": "AnimationOrTween",
+        "sha": "ed8900fdee2b1e637dcab3a0b1545e296dab2310",
+        "truncated": false,
+        "count": 4,
+        "candidatePaths": []
+      },
+      {
+        "path": "HSGameEngine.GameEngine.U3D",
+        "sha": "eb9944fa625fe49fef0b81134d8612a80028d81a",
+        "truncated": false,
+        "count": 2,
+        "candidatePaths": []
+      },
+      {
+        "path": "Properties",
+        "sha": "f60dccb3e6fb0d6d423eada46cd112bc006984fe",
+        "truncated": false,
+        "count": 1,
+        "candidatePaths": []
+      },
+      {
+        "path": "SimpleJSON",
+        "sha": "15e6582786f047baa860b906fe9ea5a5cec2d8ab",
+        "truncated": false,
+        "count": 7,
+        "candidatePaths": []
+      },
+      {
+        "path": "UnityChan",
+        "sha": "fab1341b3d18b60848cf33393f860b2da2a6eefe",
+        "truncated": false,
+        "count": 3,
+        "candidatePaths": []
+      },
+      {
+        "path": "UnityEngine.PostProcessing",
+        "sha": "516b47231b3fcc42f0f9d4c75e7c595714fa5360",
+        "truncated": false,
+        "count": 47,
+        "candidatePaths": []
+      },
+      {
+        "path": "UnityStandardAssets.ImageEffects",
+        "sha": "3e9268a5828e62cd5686e3280d3aa029dc70f26a",
+        "truncated": false,
+        "count": 1,
+        "candidatePaths": []
+      },
+      {
+        "path": "UnityStandardAssets.Water",
+        "sha": "04ed4b1079bb4e12c1b44a8489651c063f3957a1",
+        "truncated": false,
+        "count": 9,
+        "candidatePaths": []
+      },
+      {
+        "path": "XftWeapon",
+        "sha": "c39b36e9471022e80949ce14c846291902c5a756",
+        "truncated": false,
+        "count": 4,
+        "candidatePaths": []
+      }
+    ]
+  },
+  "reconstructionBuildSettings": {
+    "entries": 44,
+    "verifiedScenePathGuidMatches": 29,
+    "originalAddressableRegistry": false
+  },
+  "sourceProducer": {
+    "versionIndexSuffix": "/Res/res_version.html",
+    "settingsSuffix": "/Res/settings.json",
+    "hotfixBaseFormat": "{UpdateURL}/jx_hotfix/ver_{hotfixVersion}/Android/",
+    "versionRowFormat": "assetName#md5#size",
+    "registryConsumer": "ResHotfixMgr.CheckAndAddInfo2NeedDownload: CheckForCatalogUpdates -> UpdateCatalogs -> IResourceLocator.Keys",
+    "unknownValues": [
+      "original UpdateURL",
+      "original hotfixVersion",
+      "original settings.json and referenced catalog bytes"
+    ]
+  },
+  "originalDbArchiveEntries": [
+    "db/",
+    "db/hotfix.txt",
+    "db/script.bin",
+    "db/text.bin",
+    "db/worlddb.bin"
+  ],
+  "pending": "Original matching-platform/version Addressables build groups or shipped settings/catalog (plus bundle identity closure if catalog lacks source GUID/path).",
+  "denied": false,
+  "runtimeActivation": false,
+  "renderReady": false,
+  "gsUnknownAssociations": 691
+}

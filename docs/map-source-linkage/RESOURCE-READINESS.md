@@ -22,7 +22,7 @@ NavMeshData Git-tree leaf inventory is recorded separately with blob IDs and byt
 | Original scene/nav paths present in pinned Unity Git trees | 29 pairs | Exact paths from navigation metadata; metadata presence, not scene byte verification |
 | Godot map / rendering / ground byte witnesses | 1 each | Map25, exact existing manifest hashes |
 | Existing reviewed NEW profile source witnesses cross-matched | 2 | Maps25/9, exact scene path/hash, native nav path/hash/GUID and exported nav hash |
-| Original scene bytes verified | 2 | Maps25/8; exact source SHA-256 and Git blob independently checked |
+| Original scene bytes verified | 29 | All materialized navigation source scenes; exact source SHA-256 and Git blob independently checked |
 | Renderer-ready maps / new GS associations / activated maps | 0 | Dependency closure and admission are not established |
 
 The remaining 150 client maps have no declared loading-key entry in these particular
@@ -56,11 +56,12 @@ verified converted bytes do not set `renderReady`, `physicalSceneBindingProven`,
 The previous transfer limit is resolved. `Assets/NavMeshData/NavMesh_11.asset`
 (1,173,152 bytes, Git blob `f04ed217a569b886af0adbae938748c82b99012a`) now verifies
 against SHA-256 `5914b8223d7cda070090143571a8f9b4bf5419b52e1033662f21d8eb736b01a1`.
-All 29 native payloads are verified. The original scenes for maps25/8 were also recovered
-and hash-verified; the companion GUID checker proves their exact scene→navigation edges.
+All 29 native payloads are verified. All 29 materialized navigation source scenes were recovered
+and hash-verified; the companion GUID checker proves all 29 exact scene→navigation edges.
 Recovery used official GitHub Contents directory metadata and its supplied download URLs
 in the cloud; no user upload, sign-in action or credential persistence was needed.
-See `recovered-witness-provenance.json` and `GUID-LINKAGE.md` for exact identities.
+See `recovered-witness-provenance.json`, `materialized-scene-provenance.json` and
+`GUID-LINKAGE.md` for exact identities.
 
 ## Reusable checker and existing queries
 

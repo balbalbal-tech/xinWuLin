@@ -22,11 +22,11 @@ readiness/catalog fields remain unchanged.
 
 ## What this does NOT prove
 
-The original scenes for maps **25 and 8** are now actual byte witnesses. Both pass
+All **29 materialized source scenes** are now actual byte witnesses. All pass
 Git blob/size and source SHA-256 checks and the strict single class-196
 `NavMeshSettings.m_NavMeshData` parser: their GUID, fileID 23800000 and type 2 match
-the exact original navigation meta files listed above. `sceneToNavReferenceVerified`
-is true for these two rows only; the other 27 materialized source scene edges remain pending.
+their exact original navigation meta files (priority examples listed above). `sceneToNavReferenceVerified`
+is true for all 29 rows with materialized navigation sources. The other 160 client rows remain without this witness.
 
 - `Assets/AssetUse/Scene/10025_quanzhou.unity`: 44,497,835 bytes, Git blob
   `d1f9e012948b2d97f108d457d419d7d6bccb15ee`, SHA-256
@@ -69,4 +69,14 @@ pin; it still cannot grant renderer closure, native projection or gameplay admis
 58 source-meta byte verifications, all 1,723 prior query identities and all 189 current
 GUID evidence rows passed. Five malformed synthetic parser fixtures were rejected; those
 fixtures are explicitly not original scene evidence. No Host, client, GUI, listener,
-gameplay or deployment was run. The original readiness snapshot is refreshed in this batch to 29 native nav witnesses and two scene witnesses.
+gameplay or deployment was run. The original readiness snapshot is refreshed in this batch to 29 native nav witnesses and 29 scene witnesses.
+
+## Full materialized-scene closure
+
+The additional 27 files total 598,090,709 bytes. The largest is 60,315,858 bytes;
+all fit the unchanged 64 MiB per-scene checker budget. Disk capacity was checked before
+recovery (24 GiB available). Each file passed Git blob/size, pinned source SHA-256 and
+strict scene-reference validation. Exact per-file provenance is in
+`materialized-scene-provenance.json`. Signed download URLs were transient and are not
+published. Three initial HTTP errors were resolved by one refreshed official directory
+metadata retrieval; no file remains blocked. No scene payload copies are published.

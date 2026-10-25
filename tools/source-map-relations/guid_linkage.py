@@ -2,7 +2,7 @@
 """Source meta identity and strict scene NavMeshSettings witness checking; no admission."""
 import argparse,gzip,hashlib,io,json,pathlib,re
 UNITY='10997606fbcb870f23762487239e6a5fa9f7db72'
-READINESS='6dae61ed1a8ae434b3b512823a84426378c7004e39da9c09aa699f7528e239b9'
+READINESS='75f0325569db3a87a815679f0224fd8ae20bbe99d5be680fe241b75e8d96b2b3'
 INDEX='efddd498ccfca7a8f798b2620a76dc8fd7f4cee34a1182b0d54b4e81d78db289'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
