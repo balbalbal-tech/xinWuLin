@@ -30,14 +30,15 @@ internal sealed class GsTaskSourceCatalog
     internal IReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>> Tables { get; }
     internal IReadOnlyList<GsTaskAdmission> Admissions { get; }
     internal GsTaskReferenceIndex SourceReferences { get; }
+    internal GsTaskProgressSourceIndex ProgressSources { get; }
     internal IReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>> EffectiveTables { get; }
     internal IReadOnlyList<TaskNpcRole> NpcRoles { get; }
     internal string Identity { get; }
     internal bool EquipmentLocationEnabled {get;}
     internal bool CashRewardsEnabled {get;}
     private GsTaskSourceCatalog(Dictionary<string, IReadOnlyList<GsTaskSourceRow>> tables, List<GsTaskAdmission> admissions,
-        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective, bool equipment, bool cash)
-    { SourceReferences=new GsTaskReferenceIndex(tables);EquipmentLocationEnabled=equipment;CashRewardsEnabled=cash;Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
+        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective, bool equipment, bool cash, GsTaskProgressSourceIndex progressSources)
+    { ProgressSources=progressSources;SourceReferences=new GsTaskReferenceIndex(tables);EquipmentLocationEnabled=equipment;CashRewardsEnabled=cash;Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
 
     internal static GsTaskSourceCatalog Compile(IReadOnlyDictionary<string, string[]> sources, string resourceRoot, string sourceManifestIdentity, SourceItemCatalog? itemCatalog=null)
     {
@@ -138,7 +139,10 @@ internal sealed class GsTaskSourceCatalog
             catch(InvalidDataException ex) { denied.Add("compiler:combined_rules:"+ex.Message); }
             admissions.Add(new(main.Id, c[0], main.Line, origin, main.Cells, Array.AsReadOnly(denied.Distinct().ToArray()), definition));
         }
-        return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled);
+        // Authoring/reference validation is separate from whole-task execution admission.
+        var progressSources=new GsTaskProgressSourceIndex(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value),
+            GsKillTriggerCatalog.LoadFile(Path.Combine(resourceRoot,"source-kill-trigger.v1.json")));
+        return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled,progressSources);
     }
     private static List<GsTaskSourceRow> Resolve(string expression, Dictionary<string,List<GsTaskSourceRow>> table, string phase, List<string> denied)
     {

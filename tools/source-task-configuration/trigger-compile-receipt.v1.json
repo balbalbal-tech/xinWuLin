@@ -1,0 +1,157 @@
+{
+  "baseCommit": "bf774c149c8a0ed9df60bcb2f4885257383489fa",
+  "validation": "compile-and-source-schema-only",
+  "schemaCompile": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualCatalogDependencyCompile": {
+    "sourceFiles": 21,
+    "warnings": 0,
+    "errors": 0,
+    "typeStubs": false,
+    "fullHostBuild": false,
+    "inputs": [
+      {
+        "path": "server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs",
+        "gitBlob": "1f5968f59433ab433bed9a077a4514d933a9d78d",
+        "sha256": "632cf99af7a3c4f027ee8d67e74f04a58ef7377b3a5d75340e55cbe2b8c91c96",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/ConfiguredEquipmentDirectory.cs",
+        "gitBlob": "53e6bbb9af50380452682cdf53b764e202637b56",
+        "sha256": "ca8fdc2762025ae71b9cb8487d79f034c4554e7cdfabd06aa097d918f92de8f6",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/GsFullItemCatalog.cs",
+        "gitBlob": "96e0bb18d1f92e4725a3892f519bff611cd44802",
+        "sha256": "277fc7b7270bd67e88fcd9c04e0f644dc839340e7eadfb851f88fe00a52df910",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/GsPinnedItemSourceVerifier.cs",
+        "gitBlob": "b8370654138e07e5921b8786722eee3d512a4fc8",
+        "sha256": "2c2eebba7493bb518825beb005aa864040ed9d008be73cb25487018e255ad0ec",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/CombatTestItemCatalog.cs",
+        "gitBlob": "2d5cbd1c1b53336867650c1c7213ad93a9500916",
+        "sha256": "6363eeac38f9f13776c01b4f22c58963f3acb4722e4c2604996f7c03232c88d4",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/CombatTestItemPins.cs",
+        "gitBlob": "0f77a631cf366bb98a68ee5425ccb0506a4b5ab2",
+        "sha256": "f097a68ab2a591905c609e2654d94def72e91fcef4d5726129db26d845f78251",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/CombatTestAppearanceWeaponCatalog.cs",
+        "gitBlob": "6949dd53e644d0beb64886192b8e4dee6665407f",
+        "sha256": "ca195edc2e1e21c11e92a2d07ec71ed6b31a60dd479443ff9c34efee8f8aa512",
+        "baselineMatched": true
+      },
+      {
+        "path": "shared/ConfiguredEquipmentManifest.Generated.cs",
+        "gitBlob": "2eca5785ae60a9effed018468e41238345ccdac5",
+        "sha256": "78e96859dad5863ca2f8b35f4e3ae9a736dc32f2bd87bad13e18098c8c774c88",
+        "baselineMatched": true
+      },
+      {
+        "path": "shared/CombatTestEquipmentVisualAliases.cs",
+        "gitBlob": "9cfefa0d61d056668a8b1f19d7dc8ab4ea66bc74",
+        "sha256": "4926f3c79c3849ec2c5049f4edfb578a83687ef41faee83bb53b8de38b167d3f",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+        "gitBlob": "3bf4bbd7778431ed72216985d87b688809c62085",
+        "sha256": "04a55733c9ed76587ca67e209b2ed31f7a76fcc089a39c2234099b7ad38bb3cf",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceItemCatalog.cs",
+        "gitBlob": "4bd41236bbcde53d4742a2f9b6b9ae6982a55542",
+        "sha256": "31c9d7770cb5a11404c083c2aa2bd21063b0c1fcb488b3f2d0b33de74f2bef7e",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceEquipmentCatalog.cs",
+        "gitBlob": "64d8b3512a5fa7094d2193058f0f0b638694b04a",
+        "sha256": "e76a67d6b3a35e0e6b43c48cad8b9b395899da2d8ee9fd1654cef1e9d8fb3da9",
+        "baselineMatched": true
+      },
+      {
+        "path": "shared/SourceItemGrantContract.cs",
+        "gitBlob": "58b9e1949de65270295c519f3a64164ba4cd8c3b",
+        "sha256": "562c77833cfbc383a8c7c9f73f7e25b69334bcb43b350b1eab9cd75d03754b33",
+        "baselineMatched": true
+      },
+      {
+        "path": "shared/SourceItemLocationContract.cs",
+        "gitBlob": "7bec5f18c37eef23d0baf90db8e84da939e4597d",
+        "sha256": "04ecf9e62be85ed5cbafe7f3529f7b4beb53d5a495d594809331ec15e79de99e",
+        "baselineMatched": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+        "gitBlob": "446bdda0e66e6f11c68d9bd15962d2a81b0a6cb7",
+        "sha256": "f97778edd4555bccc01b9534fc876fad25924798264294a34b46358afede6716",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+        "gitBlob": "e0b234d5f4f0597076a1599d0fd7c7377d73c4e5",
+        "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/GsTaskExpressionSyntax.cs",
+        "gitBlob": "aa3022f3ad9b5b7231ddc7822cfe568e1abb534d",
+        "sha256": "f5d9157d59270f5bee6620bf615dedac03f5ff403aea568e309be998ddcad9a4",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryDefinition.cs",
+        "gitBlob": "d25fbc5384fef6d9576fb124317d7d50770440af",
+        "sha256": "c35d54d2c6323d643f1f6ce4734eb649691d3b7bc50ebec18ebdd1f0b51f2daf",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryConditionRules.cs",
+        "gitBlob": "58381e694e1cee04b680da4e22b63e4ad8fd90d6",
+        "sha256": "e411e9b7216bf16aafaffe896058ec6280d0380e247ffe17365284409848694a",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+        "gitBlob": "d0e97a7d376e3e5ab9cdbaf5bb5fe687f288a0c2",
+        "sha256": "3930782bc31a4d40b6af6a53b2db9e6e31b319091f32a99662241ed9344529e0",
+        "baselineMatched": null
+      },
+      {
+        "path": "server-business/Online/StarterStory/SourceTaskConfiguration.cs",
+        "gitBlob": "8f785eabc073975a6ee0c3cb70f9e4ed2d9f0620",
+        "sha256": "0b2d2dbd58d1cfd3f02fb4c633b436aa0357638f3d1ff8c1f4ec6cb1fc8b80ae",
+        "baselineMatched": null
+      }
+    ]
+  },
+  "hostProject": {
+    "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "gitBlob": "61175eff93097dc63156492c5d618ad32972f03b",
+    "modified": false,
+    "evaluatedCompileItems": [
+      "StarterStory/GsTaskReferenceIndex.cs",
+      "StarterStory/GsTaskSourceCatalog.cs"
+    ],
+    "evaluatedResource": "StarterStory/Resources/source-kill-trigger.v1.json",
+    "copyToOutputDirectory": "PreserveNewest"
+  },
+  "originalGSExecuted": false,
+  "functionalTestsExecuted": false,
+  "runtimeAdmissionChanged": false
+}
