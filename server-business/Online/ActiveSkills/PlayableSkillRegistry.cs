@@ -52,6 +52,6 @@ internal static class JiayeSource
             0,0,x,pb,100,z,px,2,
             $"damage_life,0,0,0,0,0,0,0,{x},0,0,0,{pb},0,100,100",
             $"state_fetter,0,0,0,0,0,0,0,0,0,{z},0,0,0,100,{px}");
-        return skill==36&&level==1?ConfiguredRootStageScalars.Bind(row):row;
+        return ConfiguredSkillTableParameters.Bind(skill==36&&level==1?ConfiguredRootStageScalars.Bind(row):row);
     }
 }

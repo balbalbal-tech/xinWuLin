@@ -292,7 +292,7 @@ internal sealed partial class StarterStoryService
         if (ActiveSlot(player, taskId) != 0) return "starter_task_already_accepted";
         if (!Enumerable.Range(2968, 10).Any(slot => player.Tasks[slot] == 0)) return "starter_task_slots_full";
         if (!HasRoom(player, task.AcceptReserve)) return "starter_inventory_reserve";
-        if (task.Conditions is { } conditions && !ConditionsMet(conditions.Accept, player, actor, taskId)) return "starter_prerequisite";
+        if (task.Conditions is { } conditions && !ConditionsMet(conditions, player, actor, taskId, false)) return "starter_prerequisite";
         if (CityTourPolicy.IsCityTask(taskId))
         {
             if (catalog.CityTour is null || !Complete(player, CityTourPolicy.PreviousTask(taskId, player.Gender))) return "starter_prerequisite";
@@ -310,7 +310,7 @@ internal sealed partial class StarterStoryService
         string contact = ContactCode(player, npcKey, task.ToKey); if (contact.Length != 0) return contact;
         if (Complete(player, taskId)) return "starter_task_completed";
         if (ActiveSlot(player, taskId) == 0) return "starter_task_not_accepted";
-        if (task.Conditions is { } conditions && !ConditionsMet(conditions.Finish, player, actor, taskId)) return "starter_equipment_required";
+        if (task.Conditions is { } conditions && !ConditionsMet(conditions, player, actor, taskId, true)) return "starter_equipment_required";
         if (taskId == 273 && !ObjectiveMet(player, taskId)) return "starter_training_objective_required";
         if (taskId == 274 && !ObjectiveMet(player, taskId)) return "starter_teacher_visit_required";
         if (taskId == 277 && !ObjectiveMet(player, taskId)) return "starter_team_required";
@@ -380,8 +380,11 @@ internal sealed partial class StarterStoryService
         player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
         effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
     }
-    private static bool ConditionsMet(IReadOnlyList<StarterStoryCondition> conditions, StoredAdventurePlayer player, LearningActor actor, int taskId) =>
-        StarterStoryConditionEvaluator.All(conditions, new StarterStoryConditionContext(actor.Level,
+    private static bool ConditionsMet(StarterStoryConditionRules conditions, StoredAdventurePlayer player, LearningActor actor, int taskId, bool finish) =>
+        // Unsupported ordinary leaf kinds must not become bypassable OR branches.
+        ((finish?conditions.FinishExpression:conditions.AcceptExpression) is null ||
+            !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind is StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)) &&
+        conditions.Evaluate(finish, new StarterStoryConditionContext(actor.Level,
             (key, expected) => player.Tasks.TryGetValue(key, out long value) && value == expected,
             () => !StarterStoryPolicy.ValidRoute(player.Route),
             () => taskId > 261 && Complete(player, taskId - 1),

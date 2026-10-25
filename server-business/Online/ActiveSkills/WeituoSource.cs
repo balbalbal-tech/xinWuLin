@@ -20,7 +20,7 @@ internal static class WeituoSource
             0, 0, 80, 20, 100, 1, 10, 1,
             "damage_life,0,0,0,0,0,0,0,80,0,0,0,20,0,100,100",
             "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,10");
-        return skill==38&&level==1?ConfiguredRootStageScalars.Bind(row):row;
+        return ConfiguredSkillTableParameters.Bind(skill==38&&level==1?ConfiguredRootStageScalars.Bind(row):row);
     }
 
     internal static int GasCost(int current) => ActiveSkillArithmetic.GasCost(2, 0, 0, current);

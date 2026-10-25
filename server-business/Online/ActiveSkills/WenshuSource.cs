@@ -7,7 +7,7 @@ internal static class WenshuSource
   int x=skill==185?120:70,b=skill==185?0:20,z=skill==185?0:1,p=skill==185?100:20;
   var row = new LuohanSourceRow(skill,1,skill==39?8:0,skill==39?6:0,skill==39?2:0,skill==39?2:1,skill==185?0:1,96,
    0,0,x,b,100,z,p,2,$"damage_life,0,0,0,0,0,0,0,{x},0,0,0,{b},0,100,100",$"state_fetter,0,0,0,0,0,0,0,0,0,{z},0,0,0,100,{p}");
-        return skill==39&&level==1?ConfiguredRootStageScalars.Bind(row):row;
+        return ConfiguredSkillTableParameters.Bind(skill==39&&level==1?ConfiguredRootStageScalars.Bind(row):row);
  }
  internal static LuohanSubTrace Select(uint seed)
  {

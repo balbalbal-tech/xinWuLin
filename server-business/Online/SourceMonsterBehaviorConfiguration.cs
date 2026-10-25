@@ -30,6 +30,7 @@ public sealed record SourceMonsterBehaviorConfiguration(string SourceRevisionSha
     public string RespawnUnsupportedReason => "native_respawn_scheduler_not_bound";
     public string BehaviorUnsupportedReason => "native_ai_and_script_execution_not_bound";
     public string DropUnsupportedReason => "native_drop_evaluation_not_bound";
+    public SourceMonsterDropCountConfiguration ParsedDropCount => SourceMonsterDropCountReader.ReadField(DropCount);
 }
 
 public sealed record SourceMonsterPlacementScriptConfiguration(int SourceGsMapId, string OriginKey, bool IsFixed,

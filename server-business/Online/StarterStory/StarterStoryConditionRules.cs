@@ -13,9 +13,17 @@ internal sealed class StarterStoryConditionRules
 {
     internal IReadOnlyList<StarterStoryCondition> Accept { get; }
     internal IReadOnlyList<StarterStoryCondition> Finish { get; }
-    private StarterStoryConditionRules(StarterStoryCondition[] accept, StarterStoryCondition[] finish)
-    { Accept = Array.AsReadOnly(accept); Finish = Array.AsReadOnly(finish); }
-    internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows)
+    internal GsTaskBooleanExpression? AcceptExpression { get; }
+    internal GsTaskBooleanExpression? FinishExpression { get; }
+    private StarterStoryConditionRules(StarterStoryCondition[] accept, StarterStoryCondition[] finish,
+        GsTaskBooleanExpression? acceptExpression, GsTaskBooleanExpression? finishExpression)
+    { Accept = Array.AsReadOnly(accept); Finish = Array.AsReadOnly(finish); AcceptExpression=acceptExpression; FinishExpression=finishExpression; }
+    internal bool Evaluate(bool finish, Func<StarterStoryCondition,bool> evaluateLeaf) =>
+        (finish?FinishExpression:AcceptExpression) is {} expression ? expression.Evaluate(evaluateLeaf) :
+        (finish?Finish:Accept).All(evaluateLeaf);
+    internal bool Evaluate(bool finish, StarterStoryConditionContext context) =>
+        Evaluate(finish, condition=>StarterStoryConditionEvaluator.One(condition,context));
+    internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows, bool allowBooleanExpressions=false)
     {
         if(rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() >4096) throw Invalid();
         var definitions = new Dictionary<int,StarterStoryCondition>();
@@ -53,10 +61,17 @@ internal sealed class StarterStoryConditionRules
             }
             if(!definitions.TryAdd(id,condition)) throw Invalid();
         }
+        GsTaskBooleanExpression? acceptExpression=null, finishExpression=null;
         StarterStoryCondition[] References(string text, bool accepting)
         {
             if(text.Length>512) throw Invalid();
             if(text.Length==0) return [];
+            if(allowBooleanExpressions && text.IndexOfAny(['|','(',')'])>=0)
+            {
+                var expression=GsTaskBooleanExpression.Compile(text,definitions);
+                if(accepting)acceptExpression=expression;else finishExpression=expression;
+                return expression.ReferencedConditions.ToArray();
+            }
             string[] tokens=text.Split('&');
             if(tokens.Length>32) throw Invalid();
             var result=new List<StarterStoryCondition>(); var seen=new HashSet<int>();
@@ -68,7 +83,8 @@ internal sealed class StarterStoryConditionRules
             }
             return result.ToArray();
         }
-        return new(References(accept,true),References(finish,false));
+        var accepted=References(accept,true);var finished=References(finish,false);
+        return new(accepted,finished,acceptExpression,finishExpression);
     }
     // Original GetSex source values: 1 male, 2 female. Do not accept aliases,
     // missing identity, or a mutable client supplied sex field.
@@ -113,13 +129,16 @@ internal static class StarterStoryConditionEvaluator
                 [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule)
             });
 
+    internal static bool One(StarterStoryCondition? rule, StarterStoryConditionContext context) =>
+        rule is not null && Handlers.TryGetValue(rule.Kind,out var handler) && handler(rule,context);
+
     internal static bool All(IReadOnlyList<StarterStoryCondition> rules, StarterStoryConditionContext context)
     {
         // Same upper bound as the source-reference compiler. Empty means an
         // explicitly compiled empty conjunction, never an absent raw source cell.
         if (rules.Count > 32) return false;
         foreach (var rule in rules)
-            if (rule is null || !Handlers.TryGetValue(rule.Kind, out var handler) || !handler(rule, context)) return false;
+            if (!One(rule,context)) return false;
         return true;
     }
 }

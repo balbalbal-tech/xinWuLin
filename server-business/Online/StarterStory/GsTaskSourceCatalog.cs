@@ -18,6 +18,8 @@ internal sealed class TaskRuntimeBindings
     public int SchemaVersion { get; init; }
     public bool EquipmentLocationEnabled {get;init;}
     public bool CashRewardsEnabled {get;init;}
+    // Trusted opt-in; existing binding bytes omit it and keep conjunction-only admission.
+    public bool ConditionExpressionsEnabled {get;init;}
     public string Classification { get; init; } = "";
     public TaskNpcRole[] NpcRoles { get; init; } = [];
 }
@@ -107,8 +109,8 @@ internal sealed class GsTaskSourceCatalog
             var to = bindings.NpcRoles.SingleOrDefault(x => x.Name == c[4]);
             if (from is null) denied.Add("npc:giver:binding_missing");
             if (to is null) denied.Add("npc:recipient:binding_missing");
-            var ac = Resolve(c[5], conditions, "acceptConditions", denied);
-            var fc = Resolve(c[6], conditions, "finishConditions", denied);
+            var ac = Resolve(c[5], conditions, "acceptConditions", denied, bindings.ConditionExpressionsEnabled);
+            var fc = Resolve(c[6], conditions, "finishConditions", denied, bindings.ConditionExpressionsEnabled);
             var aa = Resolve(c[7], prizes, "acceptActions", denied);
             var fa = Resolve(c[8], prizes, "finishActions", denied);
             foreach (var r in ac.Concat(fc).DistinctBy(x => x.Id))
@@ -135,7 +137,7 @@ internal sealed class GsTaskSourceCatalog
                     acceptTalk.Tip, finishTalk.Tip, main.Line) { SourceRuleIdentity = identity, SourceOrigin=origin,
                     RawAcceptDialogueRow=acceptTalk.Raw,RawFinishDialogueRow=finishTalk.Raw,AcceptReserve=acceptReserve,FinishReserve=finishReserve,
                     Actions = StarterStoryActionRules.Compile(c[7], c[8], JsonRows(aa.Concat(fa).DistinctBy(x=>x.Id)),itemCatalog),
-                    Conditions = StarterStoryConditionRules.Compile(c[5], c[6], JsonRows(ac.Concat(fc).DistinctBy(x=>x.Id))) }; }
+                    Conditions = StarterStoryConditionRules.Compile(c[5], c[6], JsonRows(ac.Concat(fc).DistinctBy(x=>x.Id)),bindings.ConditionExpressionsEnabled) }; }
             catch(InvalidDataException ex) { denied.Add("compiler:combined_rules:"+ex.Message); }
             admissions.Add(new(main.Id, c[0], main.Line, origin, main.Cells, Array.AsReadOnly(denied.Distinct().ToArray()), definition));
         }
@@ -144,10 +146,12 @@ internal sealed class GsTaskSourceCatalog
             GsKillTriggerCatalog.LoadFile(Path.Combine(resourceRoot,"source-kill-trigger.v1.json")));
         return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled,progressSources);
     }
-    private static List<GsTaskSourceRow> Resolve(string expression, Dictionary<string,List<GsTaskSourceRow>> table, string phase, List<string> denied)
+    private static List<GsTaskSourceRow> Resolve(string expression, Dictionary<string,List<GsTaskSourceRow>> table, string phase, List<string> denied, bool conditionExpressions=false)
     {
         if (expression.Length == 0) return [];
-        if (expression.Length > 512 || !Regex.IsMatch(expression, @"\A[0-9]+(?:&[0-9]+)*\z", RegexOptions.CultureInvariant))
+        if (expression.Length > 512 || (conditionExpressions
+            ? GsTaskExpressionSyntax.Parse(expression).Status != "structured-syntax-only-not-admission"
+            : !Regex.IsMatch(expression, @"\A[0-9]+(?:&[0-9]+)*\z", RegexOptions.CultureInvariant)))
         { denied.Add(phase + ":expression_unsupported"); }
         var output = new List<GsTaskSourceRow>(); var seen = new HashSet<int>();
         foreach (Match token in Regex.Matches(expression, "[0-9]+", RegexOptions.CultureInvariant))

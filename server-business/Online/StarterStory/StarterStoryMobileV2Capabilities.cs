@@ -78,6 +78,13 @@ internal sealed class StarterStoryMobileV2Catalog
         // Current catalog identity binds the chosen experience policy and all compiled content.
         // Configuration changes require restart and a fresh test world; no live migration.
         byte[] identityBytes=ExperienceRulesVersion==StarterStoryMobileExperiencePolicy.Legacy?JsonSerializer.SerializeToUtf8Bytes(canonical):JsonSerializer.SerializeToUtf8Bytes(new{ExperienceRulesVersion,Catalog=canonical});
+        var expressions=story.Definitions.Values.OrderBy(d=>d.Id)
+            .Where(d=>d.Conditions?.AcceptExpression is not null||d.Conditions?.FinishExpression is not null)
+            .Select(d=>new{d.Id,Accept=d.Conditions!.AcceptExpression?.SourceExpression,Finish=d.Conditions.FinishExpression?.SourceExpression}).ToArray();
+        // Preserve every legacy conjunction byte. New trees bind exact phase text
+        // and the verified Lua4 semantic version, not merely their flattened leaves.
+        if(expressions.Length!=0)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{
+            ConditionExpressionPolicy="gs-lua4-boolean-v1",Expressions=expressions,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         Identity=Convert.ToHexString(SHA256.HashData(identityBytes)).ToLowerInvariant();
     }
     internal static StarterStoryMobileV2Catalog Load(string root,int experienceRulesVersion=StarterStoryMobileExperiencePolicy.Legacy)

@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
-// Pure semantic module only: NOT connected to task admission/evaluation/replay.
+// Pure semantic module; task-flow use requires trusted source-binding opt-in.
 // Verified embedded Lua4 logical precedence is equal and left associative.
 // Inputs must be existing trusted compiled, read-only boolean condition leaves;
 // this is not a Lua interpreter, mutation plan, or source capability discovery.

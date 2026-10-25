@@ -7,8 +7,9 @@ internal sealed partial class StarterStoryService
     private readonly StarterStoryMobileV2Catalog? mobileTaskFlow;
     private bool IsMobileV2(StarterStoryCaller caller)=>state.AdventurePlayers.TryGetValue(caller.CharacterId,out var p)&&p.MobileTaskFlow is not null;
     internal string MobileV2Capability(int id)=>mobileTaskFlow?.Capability(id)??"mobile_task_v2_disabled";
-    private bool MobileV2Conditions(IReadOnlyList<StarterStoryCondition> rules,StoredAdventurePlayer p,LearningActor a,int id) =>
-        StarterStoryConditionEvaluator.All(rules, new StarterStoryConditionContext(a.Level,
+    private bool MobileV2Conditions(StarterStoryConditionRules rules,StoredAdventurePlayer p,LearningActor a,int id,bool finish,
+        List<StoredMobileTaskEquipmentProof>? visitedProofs=null) =>
+        rules.Evaluate(finish, new StarterStoryConditionContext(a.Level,
             // Preserve this profile's existing absent-variable zero behavior;
             // this callback does not normalize absent source configuration cells.
             (key, expected) => p.Tasks.GetValueOrDefault(key) == expected,
@@ -16,7 +17,11 @@ internal sealed partial class StarterStoryService
             () => Complete(p, id - 1),
             taskId => Complete(p, taskId),
             sourceSex => StarterStoryConditionRules.MatchesPlayerSex(sourceSex, p.Gender),
-            condition => mobileTaskFlow is not null && MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow, p, condition) is not null,
+            condition => {
+                var proof=mobileTaskFlow is null?null:MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow,p,condition);
+                if(proof is null)return false;
+                visitedProofs?.Add(proof);return true;
+            },
             (key, expected) => p.Tasks.GetValueOrDefault(key) > expected));
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
     {
@@ -26,7 +31,7 @@ internal sealed partial class StarterStoryService
         if(Complete(p,id))return "starter_task_completed";
         if(finish ? ActiveSlot(p,id)==0 : ActiveSlot(p,id)!=0)return finish?"starter_task_not_accepted":"starter_task_already_accepted";
         if(!finish&&mobileTaskFlow.ActiveSlots.Any(slot=>p.Tasks[slot]!=0))return "mobile_task_v2_active_task_exists";
-        if(!MobileV2Conditions(finish?d.Conditions!.Finish:d.Conditions!.Accept,p,a,id))return "starter_prerequisite";
+        if(!MobileV2Conditions(d.Conditions!,p,a,id,finish))return "starter_prerequisite";
         if(time.GetUtcNow().ToUnixTimeMilliseconds()<MobileTaskSourceItemPolicy.CommittedTime(p))return "mobile_task_clock_rollback";
         var reserve=finish?d.FinishReserve:d.AcceptReserve;
         if(p.Inventory.FreeCells<reserve.FreeCells||p.Inventory.MaximumWeight-p.Inventory.CurrentWeight<reserve.FreeWeight)return "starter_inventory_reserve";
@@ -55,11 +60,21 @@ internal sealed partial class StarterStoryService
         Execute(caller,revision,(p,a)=>MobileV2Code(p,a,npc,id,finish,contact),(next,p,a,effects)=>
         {
             var rules=mobileTaskFlow!;var d=catalog.Definitions[id];var cell=rules.Storage[id];
+            // Replay the same read-only path before slot/bitmap/reward mutation; only
+            // visited successful equipment leaves contribute historical proofs.
+            List<StoredMobileTaskEquipmentProof>? visitedProofs=null;
+            if((finish?d.Conditions!.FinishExpression:d.Conditions!.AcceptExpression) is not null)
+            {
+                visitedProofs=[];
+                if(!MobileV2Conditions(d.Conditions!,p,a,id,finish,visitedProofs))throw new InvalidDataException("task_condition_proof_changed");
+            }
             int slot=finish?ActiveSlot(p,id):rules.ActiveSlots.First(s=>p.Tasks[s]==0);
             if(finish){foreach(int offset in new[]{0,10,20,30})p.Tasks[slot+offset]=0;p.Tasks[cell.Variable]|=cell.Mask;}
             else{p.Tasks[slot]=id;p.Tasks[cell.Variable]&=~cell.Mask;}
             long before=p.Experience,cashBefore=a.Economy!.Cash!.Value;
-            var proofs=(finish?d.Conditions!.Finish:d.Conditions!.Accept).Where(c=>c.Kind==StarterStoryConditionKind.SourceEquipment).Select(c=>MobileTaskEquipmentPolicy.CurrentProof(rules,p,c)??throw new InvalidDataException("task_equipment_finish_proof")).ToArray();
+            // Conjunction-only profiles retain the exact legacy proof collection path.
+            var proofs=visitedProofs?.ToArray()??(finish?d.Conditions!.Finish:d.Conditions!.Accept).Where(c=>c.Kind==StarterStoryConditionKind.SourceEquipment).Select(c=>MobileTaskEquipmentPolicy.CurrentProof(rules,p,c)??throw new InvalidDataException("task_equipment_finish_proof")).ToArray();
+            
             var actions=finish?d.Actions!.Finish:d.Actions!.Accept;
             var h=p.MobileTaskFlow!;long acceptedMs=time.GetUtcNow().ToUnixTimeMilliseconds();var grants=new List<SourceItemGrantReceipt>();
             foreach(var action in actions)

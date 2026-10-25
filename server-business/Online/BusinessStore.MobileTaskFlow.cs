@@ -114,14 +114,14 @@ internal static class MobileTaskFlowPolicy
                 if(r.Level!=level)throw new InvalidDataException("mobile_task_v2_receipt_level");
                 var d=catalog.Story.Definitions[r.TaskId];var cell=catalog.Storage[r.TaskId];
                 if(!tasks.ContainsKey(cell.Variable)||catalog.ActiveSlots.Any(x=>!tasks.ContainsKey(x)))throw new InvalidDataException("mobile_task_v2_storage_uninitialized");
-                var sourceConditions=r.Finish?d.Conditions!.Finish:d.Conditions!.Accept;
+                var sourceConditions=d.Conditions!;
                 var proved=new List<StoredMobileTaskEquipmentProof>();
                 bool Equipment(StarterStoryCondition condition)
                 {
                     var proof=MobileTaskEquipmentPolicy.Proof(catalog,verifiedGrants,equipment.Take(equipIndex).ToArray(),condition,p.CharacterId,p.CharacterGeneration,r.PlayerRevision-1);
                     if(proof is null)return false;proved.Add(proof);return true;
                 }
-                bool conditions=sourceConditions.All(x=>x.Kind switch {
+                bool conditions=sourceConditions.Evaluate(r.Finish,x=>x.Kind switch {
                     StarterStoryConditionKind.MinimumLevel=>level>=x.Value,
                     StarterStoryConditionKind.TaskVariableEquals=>tasks.GetValueOrDefault(x.Key)==x.Value,
                     StarterStoryConditionKind.TaskVariableGreaterThan=>tasks.GetValueOrDefault(x.Key)>x.Value,

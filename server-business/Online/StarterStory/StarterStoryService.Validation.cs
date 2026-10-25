@@ -91,7 +91,7 @@ internal sealed partial class StarterStoryService
         {
             string accept = contact is null?AcceptCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,false,contact), finish = contact is null?FinishCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,true,contact);
             return new StarterStoryTaskView(task.Id, task.Name, task.FromKey, task.ToKey, ActiveSlot(player, task.Id) != 0,
-                Complete(player, task.Id), task.Conditions is { } conditions ? player.MobileTaskFlow is not null?MobileV2Conditions(conditions.Finish,player,actor,task.Id):ConditionsMet(conditions.Finish, player, actor, task.Id) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
+                Complete(player, task.Id), task.Conditions is { } conditions ? player.MobileTaskFlow is not null?MobileV2Conditions(conditions,player,actor,task.Id,true):ConditionsMet(conditions, player, actor, task.Id,true) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
                 RenderDialogue(task.AcceptDialogue, task.FromNpc, state.Characters[player.CharacterId].Name, player.Gender),
                 RenderDialogue(task.FinishDialogue, task.ToNpc, state.Characters[player.CharacterId].Name, player.Gender));
         }).ToArray();

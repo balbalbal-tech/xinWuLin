@@ -21,6 +21,8 @@ internal sealed record StarterStoryMobileCapability(int TaskId, string NpcKey, i
         if (!StarterStoryMobileLegacyProfile.CanRepresent(definition.Id)) return "mobile_starter_legacy_task_domain";
         if (definition.FromKey != "yesou" || definition.ToKey != "yesou") return "mobile_starter_npc_capability";
         if (definition.Conditions is not { } conditions) return "mobile_starter_condition_missing";
+        // The legacy wire/save profile has no expression-tree contract.
+        if (conditions.AcceptExpression is not null || conditions.FinishExpression is not null) return "mobile_starter_condition_capability";
         if (conditions.Accept.Any(c => c.Kind is not (StarterStoryConditionKind.MinimumLevel or
                 StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.NoPlayerRoute)) || conditions.Finish.Count != 0)
             return "mobile_starter_condition_capability";

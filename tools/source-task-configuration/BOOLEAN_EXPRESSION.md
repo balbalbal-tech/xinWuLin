@@ -2,7 +2,7 @@
 
 `GsTaskBooleanExpression` compiles canonical positive source condition IDs, `&`, `|` and parentheses to private immutable nodes. AND/OR are equal precedence and left associative, matching verified GS embedded Lua4 parser evidence in `expression-contract/`. Parentheses override grouping. Evaluation is ordered and short-circuit; source `1|2&3` is `(1|2)&3`.
 
-This module is intentionally NOT called by task source admission, service conditions, capability checks or receipt replay. No source row/task becomes runnable; existing conjunction rules remain authoritative. It creates no generic script/action execution surface.
+The initial pure module is now connected through the default-false trusted source-binding option `ConditionExpressionsEnabled`. Existing shipping bindings omit it, so current admission and conjunctive identities remain unchanged. When explicitly enabled by server configuration, source admission, service conditions and cold replay use the same phase AST; expression text and semantic version enter the mobile catalog identity. This creates no generic script/action execution surface. See `BOOLEAN_EXPRESSION_INTEGRATION.md`.
 
 ## Safety contract
 
@@ -13,7 +13,7 @@ This module is intentionally NOT called by task source admission, service condit
 - Bounds:512 source characters,32 distinct references,16 parenthesis levels,4096 supplied definitions. Noncanonical IDs, duplicates, overflow, missing/extra operands/groups, whitespace, scripts and other punctuation are rejected. These are deliberate NEW bounded host limits, not claims about original Lua language limits.
 - A callback exception propagates, never turns into successful truth. Authoritative callback context must be immutable/read-only. The pure module does not swallow side effects or manufacture state.
 
-## Required before any flow integration
+## Integration boundary
 
 Keep source admission, ordinary/mobile profile capability restrictions, stored catalog identity, historical receipt replay and equipment proof visitation consistent with the same compiled tree. A successful OR branch does not authorize any unsupported leaf. Preserve absent source cells, existing storage/NPC/faction gates and distinct missing-variable policies. Do not route destructive Item/Exp completion actions through this read-only expression evaluator. No current whole-task activation is claimed.
 
