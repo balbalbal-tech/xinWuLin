@@ -1,0 +1,596 @@
+{
+  "helperSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+  "scripts": [
+    {
+      "script": {
+        "upstreamPath": "script/skill/明教阵兵/偃旗令(招子).lua",
+        "gitBlob": "f519a8527eb4868b47c1a37067af0696c44d472c",
+        "sha256": "465b60827f86b88a5a3c013c552ccea5310a855dcb27e885f151c51619bb2d4b",
+        "bytes": 1022
+      },
+      "sourceSkillIds": [
+        1100
+      ],
+      "maximum": 1,
+      "previousReason": "literal_skill_unsupported:curve_point_count",
+      "nowReadableLevels": [
+        1
+      ],
+      "remaining": [],
+      "mechanism": "Link count<2 returns -1 before reading the single point; damage Z is -1, not authored18."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/明教阵兵/布阵.lua",
+        "gitBlob": "d2bdcaf22a0ec1d4490a0e73440a9209b2a0ac02",
+        "sha256": "a06f1d8d7b48b248660362f453030e172ab38f3356aa0bf5679558d81677d93a",
+        "bytes": 1141
+      },
+      "sourceSkillIds": [
+        2444
+      ],
+      "maximum": 1,
+      "previousReason": "literal_skill_unsupported:curve_point_or_function",
+      "nowReadableLevels": [],
+      "remaining": [
+        {
+          "level": 1,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        }
+      ],
+      "mechanism": "Selected equal-X unequal-Y segment gives 0/0; non-finite result remains outside safe integer contract."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/X侠客令/伏虎.lua",
+        "gitBlob": "039a4e0b3e028dcb84b09998ef9e4fd14e72cdfc",
+        "sha256": "81d4176cb07c1f0b633dd9e1cbfb3b34c11144c8584c8a47fe7ad93265bcd14b",
+        "bytes": 1003
+      },
+      "sourceSkillIds": [
+        2573
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:record_shape_or_budget",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "remaining": [],
+      "mechanism": "Category has named fields but no ordinal record; GetSkillLevelData(category,1,level) returns -1. Do not repair nesting."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/X侠客令/如来千叶.lua",
+        "gitBlob": "0a8cf8225c8653aeb80681c8280bf8c7fc5f1f87",
+        "sha256": "b438a1e2eb6e11a0d44e10fd26221a7692ffc3e47f33c47ca8b12b77b9c01f5a",
+        "bytes": 1098
+      },
+      "sourceSkillIds": [
+        2576
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:record_shape_or_budget",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "remaining": [],
+      "mechanism": "Category has named fields but no ordinal record; no damage record emitted. Existing missile records remain."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/西山宝库/光球大炸弹.lua",
+        "gitBlob": "ac86a84c8cf0830eca79ab041e6de86cf96bae69",
+        "sha256": "482e1ac03ac5df00a245b0959634e313b1bf148251078868099e0d3724d868f7",
+        "bytes": 1107
+      },
+      "sourceSkillIds": [
+        2539
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:magic_record_shape",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "remaining": [],
+      "mechanism": "probability_factor_z absent from pinned MAGIC_FACTORS; ignored, not treated as probability_factor_x."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/外传新增/剑荡燕云/烟雨迷离标记.lua",
+        "gitBlob": "4dc7f27a48b63db8c6fe51080e15bf323904695a",
+        "sha256": "19c7cdc7d5db41afe9e56c367be032815e242886c471b0aee0f3f93ab386ee15",
+        "bytes": 1218
+      },
+      "sourceSkillIds": [
+        1793
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:duplicate_key",
+      "nowReadableLevels": [],
+      "remaining": [
+        {
+          "level": 1,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 2,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 3,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 4,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 5,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 6,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 7,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 8,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 9,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 10,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 11,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 12,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 13,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 14,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 15,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 16,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 17,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 18,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 19,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 20,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        }
+      ],
+      "mechanism": "Duplicate category key remains rejected; assignment precedence intentionally not emulated."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/峨嵋出家/莲华心经(招).lua",
+        "gitBlob": "37b202b2f89d6f685bf666fa8a157b4522df1684",
+        "sha256": "e1240f782b5b1decdb863c4cd89e59584fc88ac7a2d158d977864f4099cd3382",
+        "bytes": 1482
+      },
+      "sourceSkillIds": [
+        222
+      ],
+      "maximum": 8,
+      "previousReason": "literal_skill_unsupported:magic_record_shape",
+      "nowReadableLevels": [],
+      "remaining": [
+        {
+          "level": 1,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 2,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 3,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 4,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 5,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 6,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 7,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        },
+        {
+          "level": 8,
+          "reason": "literal_skill_unsupported:magic_record_shape"
+        }
+      ],
+      "mechanism": "Ordinal immediate records have no magic field; ResultString nil causes Param2String concatenation failure. Do not move records to missile category."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/npc技能/孙悟空冲撞.lua",
+        "gitBlob": "75c774107c05d7be52b209ec4ec20525c38d0267",
+        "sha256": "31c8a2634f7da82854c81dc67d8f103e6a2c101a847be4bda414cf123050a8aa",
+        "bytes": 1117
+      },
+      "sourceSkillIds": [
+        30023
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:duplicate_key",
+      "nowReadableLevels": [],
+      "remaining": [
+        {
+          "level": 1,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 2,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 3,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 4,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 5,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 6,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 7,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 8,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 9,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 10,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 11,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 12,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 13,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 14,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 15,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 16,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 17,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 18,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 19,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        },
+        {
+          "level": 20,
+          "reason": "literal_skill_unsupported:duplicate_key"
+        }
+      ],
+      "mechanism": "Duplicate magic key remains rejected; assignment precedence intentionally not emulated."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/丐帮污衣/泥鳅功.lua",
+        "gitBlob": "8c4d7bcee952fdb5d9faab234749f96a2fb0078b",
+        "sha256": "d94b9ef90d0eabc42598a71465ec9f8dc3d33a590ae5fd91a224a6677b1f8f44",
+        "bytes": 1549
+      },
+      "sourceSkillIds": [
+        118
+      ],
+      "maximum": 8,
+      "previousReason": "literal_skill_unsupported:curve_point_or_function",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "remaining": [],
+      "mechanism": "First enclosing segment wins at X8, producing50; later duplicate-X endpoint75 is never selected at supported levels."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/宠物技能/龙腾四海.lua",
+        "gitBlob": "701e668f11a0a9e4be8666136bf36a598efedce9",
+        "sha256": "d5b7f87b1d9af61ed7dfea450873e7e865a7a545b85580e7b8575e91de096503",
+        "bytes": 1049
+      },
+      "sourceSkillIds": [
+        30067,
+        30079,
+        30085
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:curve_point_or_function",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "remaining": [
+        {
+          "level": 11,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 12,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 13,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 14,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 15,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 16,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 17,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 18,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 19,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        },
+        {
+          "level": 20,
+          "reason": "literal_skill_unsupported:curve_result_domain"
+        }
+      ],
+      "mechanism": "Levels1..10 use first segment; X10 produces50, not100. Levels11..20 extrapolate final zero-width segment and remain non-finite."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/装备技能/五行战印护盾.lua",
+        "gitBlob": "29031524b74c936e3132c9f3984f78cf905c186c",
+        "sha256": "7b207e480575bc5b19b401d267ebf2b574d1fe3f05915058d629ee792d3d86f3",
+        "bytes": 1221
+      },
+      "sourceSkillIds": [
+        2937
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:magic_record_shape",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "remaining": [],
+      "mechanism": "damage_factor_h absent from pinned MAGIC_FACTORS; ignored. State vector does not gain an invented H slot."
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/装备技能/五行战印队友护盾.lua",
+        "gitBlob": "bfc1eecf043b13dffa7f4ede6a0468768153a27f",
+        "sha256": "829001b7729e591d8a34dbaed635ac5a8323fa0a2904f583a6a7530e53eedab2",
+        "bytes": 1147
+      },
+      "sourceSkillIds": [
+        2938
+      ],
+      "maximum": 20,
+      "previousReason": "literal_skill_unsupported:magic_record_shape",
+      "nowReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "remaining": [],
+      "mechanism": "damage_factor_h ignored. Missile-named records in COST category stay there; no category repair."
+    }
+  ],
+  "verification": {
+    "status": "PINNED_HELPER_V3_INTEGRITY_PASS",
+    "scripts": 2420,
+    "unchangedLevels": 24032,
+    "expandedLevels": 119,
+    "unchangedRejections": 59,
+    "expandedScripts": 8,
+    "stillUnsupported": {
+      "literal_skill_unsupported:curve_result_domain": 11,
+      "literal_skill_unsupported:duplicate_key": 40,
+      "literal_skill_unsupported:magic_record_shape": 8
+    },
+    "fixtures": 19,
+    "admissionChanged": false,
+    "originalExecuted": false
+  },
+  "independentOracle": {
+    "status": "INDEPENDENT_PINNED_HELPER_V3_ORACLE_PASS",
+    "levels": 119,
+    "records": 397,
+    "luaExecuted": false
+  },
+  "cohort": {
+    "rows": 10,
+    "readableRowLevels": 139,
+    "remainingRowLevels": 30,
+    "canonicalSha256": "99044685646f0b9c02fe13f74bb6f3b2c0a55828a8ef21d7e94faf93e72abb47",
+    "gzipSha256": "41544beccec90d52692d6e689c1cfb9465b01d852c9bd4a5fa1ca0f9ad391da5"
+  }
+}

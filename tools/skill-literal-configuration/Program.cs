@@ -35,7 +35,7 @@ foreach (var row in c.GetProperty("rows").EnumerateArray())
     if (fields[0] != id.ToString(CultureInfo.InvariantCulture) || fields[Column("LvlSetScript")] != "\\" + row.GetProperty("source").GetProperty("upstreamPath").GetString()!.Replace('/', '\\')) throw new InvalidDataException("source_row_mapping");
     int maximum = int.Parse(fields[Column("MaxLevel")], CultureInfo.InvariantCulture);
     byte[] script = ReadPin(row.GetProperty("source"));
-    var records = SourceSkillLiteralReader.ReadLevel(helper, script, level, maximum); outputs.Add(id, records); scripts++; numericRecords += records.Count;
+    var records = SourceSkillLiteralReader.ReadLevelInt32V2(helper, script, level, maximum); outputs.Add(id, records); scripts++; numericRecords += records.Count;
     var cost = row.GetProperty("cost");
     if (cost.GetProperty("sourceKind").GetString() == "lua-level-cost")
     {
@@ -58,7 +58,7 @@ string Fixture(string points) => "Include(\"\\\\script\\\\skill\\\\skillfunction
 int checks = 0, rejections = 0;
 void Value(string points, int level, int expected)
 {
-    var values = SourceSkillLiteralReader.ReadLevel(helper, Encoding.ASCII.GetBytes(Fixture(points)), level, 10);
+    var values = SourceSkillLiteralReader.ReadLevelInt32V2(helper, Encoding.ASCII.GetBytes(Fixture(points)), level, 10);
     if (values[0].Value != "skill_param1," + expected || values[1].Value != "damage_life,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100") throw new InvalidDataException("source_curve_or_default_equivalence"); checks++;
 }
 Value("{{2,2},{4,5}}", 2, 2); Value("{{2,2},{4,5}}", 3, 3); Value("{{2,2},{4,5}}", 4, 5);
@@ -67,7 +67,7 @@ Value("{{1,-1},{3,-2}}", 2, -2); Value("{{1,7},{1,7}}", 1, 7);
 Value("{{1,7},{1,7}}", 5, 7); Value("{{1,0},{3,4,Line},{5,0}}", 4, 2);
 void Reject(string text, string reason, byte[]? helperOverride = null, int level = 1)
 {
-    try { SourceSkillLiteralReader.ReadLevel(helperOverride ?? helper, Encoding.ASCII.GetBytes(text), level, 10); }
+    try { SourceSkillLiteralReader.ReadLevelInt32V2(helperOverride ?? helper, Encoding.ASCII.GetBytes(text), level, 10); }
     catch (Exception e) when ((e is NotSupportedException or InvalidDataException or ArgumentOutOfRangeException) && e.Message.Contains(reason, StringComparison.Ordinal)) { rejections++; return; }
     throw new InvalidDataException("expected_literal_rejection:" + reason);
 }

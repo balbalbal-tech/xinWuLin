@@ -4,7 +4,8 @@ using System.Text;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Parses data, never runs Lua. Only the pinned helper's integer-point Line subset is admitted.
+// Parses data, never runs Lua. Bounded literal tables follow the pinned helper's
+// Line/default-factor/sentinel behavior; versioned methods preserve older fences.
 // Reading a record cannot admit a skill, target, effect, or additional runtime level.
 internal static class SourceSkillLiteralReader
 {
@@ -25,13 +26,17 @@ internal static class SourceSkillLiteralReader
     }
 
     internal static IReadOnlyList<(string Category, int Index, string Value)> ReadLevel(byte[] helper, byte[] script, int level, int sourceMaximumLevel)
-        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false);
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,true);
 
     // Reproduce historical v1 canonical artifacts without rewriting their statuses.
     internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelMillionV1(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
-        => ReadLevelCore(helper,script,level,sourceMaximumLevel,true);
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,true,false);
 
-    private static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelCore(byte[] helper,byte[] script,int level,int sourceMaximumLevel,bool millionV1)
+    // Reproduce the signed-Int32 v2 cohorts with their original shape gates.
+    internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelInt32V2(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,false);
+
+    private static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelCore(byte[] helper,byte[] script,int level,int sourceMaximumLevel,bool millionV1,bool helperV3)
     {
         ArgumentNullException.ThrowIfNull(helper); ArgumentNullException.ThrowIfNull(script);
         if (sourceMaximumLevel is < 1 or > 1000 || level < 1 || level > sourceMaximumLevel)
@@ -48,22 +53,26 @@ internal static class SourceSkillLiteralReader
         for (int category = 0; category < Categories.Length; category++)
         {
             var records = AsTable(root.Named[Categories[category]]);
-            if (records.Named.Count != 0 || records.Values.Count > 63) throw Unsupported("record_shape_or_budget");
+            // Native helper queries ordinal records only; named category fields
+            // do not become a repaired positional record in v3.
+            if ((!helperV3 && records.Named.Count != 0) || records.Values.Count > 63) throw Unsupported("record_shape_or_budget");
             for (int i = 0; i < records.Values.Count; i++)
             {
                 var record = AsTable(records.Values[i]); string value;
                 if (category < 3)
                 {
                     if (record.Named.Count != 0 || record.Values.Count != 2) throw Unsupported("numeric_record_shape");
-                    value = Name(record.Values[0]) + "," + Curve(record.Values[1], level).ToString(CultureInfo.InvariantCulture);
+                    value = Name(record.Values[0]) + "," + Curve(record.Values[1], level,helperV3).ToString(CultureInfo.InvariantCulture);
                 }
                 else
                 {
-                    if (record.Values.Count != 0 || !record.Named.ContainsKey("magic") || record.Named.Keys.Any(k => k != "magic" && !Factors.Contains(k, StringComparer.Ordinal)))
+                    if (record.Values.Count != 0 || !record.Named.ContainsKey("magic") || (!helperV3 && record.Named.Keys.Any(k => k != "magic" && !Factors.Contains(k, StringComparer.Ordinal))))
                         throw Unsupported("magic_record_shape");
+                    // Pinned MAGIC_FACTORS queries only these names. V3 ignores
+                    // other parsed literal fields, never promotes them to factors.
                     var values = new List<string> { Name(record.Named["magic"]) };
                     for (int factor = 0; factor < Factors.Length; factor++)
-                        values.Add((record.Named.TryGetValue(Factors[factor], out var points) ? Curve(points, level) : factor >= 13 ? 100 : 0).ToString(CultureInfo.InvariantCulture));
+                        values.Add((record.Named.TryGetValue(Factors[factor], out var points) ? Curve(points, level,helperV3) : factor >= 13 ? 100 : 0).ToString(CultureInfo.InvariantCulture));
                     value = string.Join(',', values);
                 }
                 if (value.Length > 319) throw Unsupported("record_byte_budget");
@@ -73,10 +82,13 @@ internal static class SourceSkillLiteralReader
         return result.AsReadOnly();
     }
 
-    private static int Curve(object value, int level)
+    private static int Curve(object value, int level,bool helperV3)
     {
         var table = AsTable(value);
-        if (table.Named.Count != 0 || table.Values.Count is < 2 or > 64) throw Unsupported("curve_point_count");
+        if (table.Named.Count != 0 || table.Values.Count > 64 || (!helperV3 && table.Values.Count < 2)) throw Unsupported("curve_point_count");
+        // Pinned Link returns -1 immediately when getn(points)<2; do not
+        // invent a singleton constant or inspect a point the helper never reads.
+        if(helperV3 && table.Values.Count<2)return -1;
         var points = new List<(int X, int Y)>();
         foreach (var item in table.Values)
         {
@@ -84,11 +96,13 @@ internal static class SourceSkillLiteralReader
             if (point.Named.Count != 0 || point.Values.Count is < 2 or > 3 ||
                 point.Values[0] is not int x || x is < 1 or > 1000 || point.Values[1] is not int y ||
                 (point.Values.Count == 3 && point.Values[2] is not LineMarker) ||
-                (points.Count > 0 && (x < points[^1].X || (x == points[^1].X && y != points[^1].Y)))) throw Unsupported("curve_point_or_function");
+                (points.Count > 0 && (x < points[^1].X || (!helperV3 && x == points[^1].X && y != points[^1].Y)))) throw Unsupported("curve_point_or_function");
             points.Add((x, y));
         }
         // Link selects the first enclosing segment, first segment below the domain,
         // and last above it. Every accepted segment is exactly helper Line.
+        // V3 allows unselected repeated X values; selected division by zero
+        // still fails the unchanged finite/result-domain check below.
         int end = points.Count - 1;
         for (int i = 1; i < points.Count; i++) if (level <= points[i].X) { end = i; break; }
         var a = points[end - 1]; var b = points[end];

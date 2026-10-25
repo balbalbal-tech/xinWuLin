@@ -23,7 +23,7 @@ foreach(var source in input.RootElement.EnumerateArray())
  {
   IReadOnlyList<(string Category,int Index,string Value)>? old=null,current=null;string? oldError=null,error=null;
   try{old=SourceSkillLiteralReader.ReadLevelMillionV1(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){oldError=e.Message;}
-  try{current=SourceSkillLiteralReader.ReadLevel(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){error=e.Message;}
+  try{current=SourceSkillLiteralReader.ReadLevelInt32V2(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){error=e.Message;}
   if(old is not null){if(current is null||!old.SequenceEqual(current))throw new Exception("old Line regression");unchanged++;}
   else if(current is not null)
   {if(oldError!="literal_skill_unsupported:integer_domain")throw new Exception("unrelated domain widened");expanded++;levels.Add(new{level,records=current.Select(x=>new{category=x.Category,index=x.Index,value=x.Value})});}
@@ -32,8 +32,8 @@ foreach(var source in input.RootElement.EnumerateArray())
  if(levels.Count>0)newlyRead.Add(new{source=source.GetProperty("upstreamPath").GetString(),sha256=source.GetProperty("sha256").GetString(),sourceSkillIds=source.GetProperty("sourceSkillIds"),levels});
 }
 string Source(string curve)=>"Include(\"\\\\script\\\\skill\\\\skillfunctions.lua\") SKILL={SKILL_LEVEL_BASE_ATTRIB={{\"skill_param1\","+curve+"}},SKILL_LEVEL_COST_ATTRIB={},SKILL_LEVEL_MISSLE_ATTRIB={},SKILL_MAGIC_DAMAGE_ATTRIB={},SKILL_MAGIC_STATE_ATTRIB={},SKILL_MAGIC_IMME_ATTRIB={}}";
-void Value(string curve,int level,int expected){var v=SourceSkillLiteralReader.ReadLevel(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);if(v[0].Value!="skill_param1,"+expected)throw new Exception("fixture");fixtures++;}
-void Reject(string curve,int level,string reason){try{SourceSkillLiteralReader.ReadLevel(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);}catch(NotSupportedException e) when(e.Message.EndsWith(reason)){fixtures++;return;}throw new Exception("fixture reject");}
+void Value(string curve,int level,int expected){var v=SourceSkillLiteralReader.ReadLevelInt32V2(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);if(v[0].Value!="skill_param1,"+expected)throw new Exception("fixture");fixtures++;}
+void Reject(string curve,int level,string reason){try{SourceSkillLiteralReader.ReadLevelInt32V2(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);}catch(NotSupportedException e) when(e.Message.EndsWith(reason)){fixtures++;return;}throw new Exception("fixture reject");}
 Value("{{1,-2147483648},{3,2147483647}}",2,-1);
 Value("{{1,2147483647},{3,-2147483648}}",2,-1);
 Value("{{1,2147483647},{3,2147483647}}",1000,2147483647);
