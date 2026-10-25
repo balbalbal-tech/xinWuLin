@@ -9,7 +9,7 @@ internal enum OrdinaryWeaponRestrictionMismatch
 
 // Evidence view of a recovered SUBSET, never permission to equip or migrate saves.
 // Native 763f18 contains many additional gates and a CanEquip script callback.
-internal sealed record OrdinaryWeaponRestrictionEvidence(
+internal record SourceEquipmentRestrictionEvidence(
     int PhysicalLine,string RawRowSha256,int Detail,
     int RawSex,int RawBody,int RawRoute,short NativeSex,short NativeBody,short NativeRoute)
 {
@@ -28,6 +28,13 @@ internal sealed record OrdinaryWeaponRestrictionEvidence(
     }
 }
 
+// Compatibility view for the independently traced ordinary-weapon branch.
+internal sealed record OrdinaryWeaponRestrictionEvidence(
+    int PhysicalLine,string RawRowSha256,int Detail,
+    int RawSex,int RawBody,int RawRoute,short NativeSex,short NativeBody,short NativeRoute)
+    : SourceEquipmentRestrictionEvidence(PhysicalLine,RawRowSha256,Detail,
+        RawSex,RawBody,RawRoute,NativeSex,NativeBody,NativeRoute);
+
 internal static class OrdinaryWeaponRestrictionEvidenceView
 {
     // Read from the already authenticated source row, with an intentionally strict
@@ -37,9 +44,21 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
         ArgumentNullException.ThrowIfNull(row);
         if(row.Cells.Count!=30||row.Number(1,0,0)!=0)throw new InvalidDataException("weapon_restriction_source_domain");
         int detail=row.Number(2,0,14);
+        var value=ReadAuthenticated(row.PhysicalLine,row.RawRowSha256,detail,row.Cells);
+        return new(value.PhysicalLine,value.RawRowSha256,value.Detail,value.RawSex,value.RawBody,value.RawRoute,
+            value.NativeSex,value.NativeBody,value.NativeRoute);
+    }
+
+    // Caller must bind exact pinned table, physical row and tuple first. Only
+    // ordinary weapons and traced cloth 100/109 reach the recovered common path.
+    internal static SourceEquipmentRestrictionEvidence ReadAuthenticated(
+        int physicalLine,string rawRowSha256,int detail,IReadOnlyList<string> cells)
+    {
+        if(cells.Count!=30||!(detail is >=0 and <=14 or 100 or 109))
+            throw new InvalidDataException("equipment_restriction_source_domain");
         int Read(int column)
         {
-            string value=row.Cells[column];
+            string value=cells[column];
             if(value.Length==0)return 0; // Native integer getter's supplied default.
             if(!int.TryParse(value,NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out int parsed)||
                 parsed.ToString(CultureInfo.InvariantCulture)!=value)
@@ -49,7 +68,7 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
         int sex=Read(15),body=Read(16),route=Read(27);
         // Native template stores int32, subtracts one from body, then construction
         // narrows to the low16 bits. Preserve signed comparisons after narrowing.
-        return new(row.PhysicalLine,row.RawRowSha256,detail,sex,body,route,
+        return new(physicalLine,rawRowSha256,detail,sex,body,route,
             unchecked((short)sex),unchecked((short)(body-1)),unchecked((short)route));
     }
 }

@@ -1,0 +1,101 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "functions": [
+    {
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914",
+      "bytes": 584
+    },
+    {
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a",
+      "bytes": 7829
+    },
+    {
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d",
+      "bytes": 4646
+    }
+  ],
+  "pathStringVa": "0x13eee7a",
+  "loaderCall": "0x78a06d",
+  "sourceIdentity": {
+    "sourcePath": "settings/item/cloth.txt",
+    "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+    "gitBlob": "6ca6249ec88f42b7d788f3397bbf98d95263d31c",
+    "bytes": 824147
+  },
+  "descriptorCounts": {
+    "100": 2389,
+    "109": 1250
+  },
+  "selectedRawRows": [
+    {
+      "physicalLine": 14,
+      "rawRowSha256": "d2f426ff7f14ded2bc84c15d50c41aa7c3555c372b13a7706a013c35291e04f8",
+      "cells": [
+        "蓝鲸皮甲",
+        "0",
+        "100",
+        "13",
+        "120",
+        "",
+        "0",
+        "220",
+        "35;10",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "52",
+        "1",
+        "1",
+        "",
+        "\\image\\item\\cloth\\man1_arm_013a1.spr",
+        "\\image\\item\\cloth\\man1_arm_013a0.spr",
+        "猎杀海中蓝鲸，用其皮制成的皮衣，异常腻滑，可卸解外力伤害",
+        "标准男躯干017",
+        "上装",
+        "",
+        "5",
+        "0",
+        "0",
+        "",
+        "0",
+        "999"
+      ],
+      "sourceKey": {
+        "genre": 0,
+        "detail": 100,
+        "particular": 13
+      },
+      "presentation": {
+        "smallIcon": {
+          "raw": "\\image\\item\\cloth\\man1_arm_013a1.spr",
+          "resolvedClientAsset": null
+        },
+        "largeIcon": {
+          "raw": "\\image\\item\\cloth\\man1_arm_013a0.spr",
+          "resolvedClientAsset": null
+        },
+        "equipmentDisplay": {
+          "raw": "标准男躯干017",
+          "resolvedClientAsset": null
+        },
+        "dropDisplay": {
+          "raw": "上装",
+          "resolvedClientAsset": null
+        },
+        "script": {
+          "raw": null,
+          "resolvedClientAsset": null
+        }
+      }
+    }
+  ]
+}

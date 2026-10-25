@@ -1,0 +1,39 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "selected-tuple",
+      "start": "0x77a2ec",
+      "endExclusive": "0x77a33c",
+      "sha256": "895a5238908f965bd10958fe40923a333b7073f6a6e1f3a7c34fec255813badb"
+    },
+    {
+      "name": "selected-call",
+      "start": "0x77a374",
+      "endExclusive": "0x77a3a0",
+      "sha256": "bb51b07e1df4d0b837300d590f6c43c28e20933af791b82c321bebeac75b6923"
+    },
+    {
+      "name": "constructor-forward",
+      "start": "0x779ca8",
+      "endExclusive": "0x779cdb",
+      "sha256": "19e8a0a2c12ce741f1a9ff084927d0ee43fbc2cfab9ac271b81d4626a79a643e"
+    },
+    {
+      "name": "dispatcher-forward",
+      "start": "0x77aed9",
+      "endExclusive": "0x77aefc",
+      "sha256": "695c8bc4275c4344e17e6c9e96f11136e91ed16a3f12bd6d5b4724fd75e3f85b"
+    },
+    {
+      "name": "native-lookup",
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    }
+  ],
+  "execution": "static disassembly only"
+}

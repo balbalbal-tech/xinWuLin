@@ -1,0 +1,180 @@
+[
+  {
+    "path": "script/task/global_task/gtask_head.lua",
+    "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+    "encoding": "GBK strict for task files; ASCII escaped bytes for globalfunctions excerpt",
+    "excerpts": [
+      {
+        "firstLine": 23,
+        "lastLine": 28,
+        "lines": [
+          "\ttGtTaskID = {",
+          "\t\t3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,",
+          "\t\t3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,",
+          "\t\t3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,",
+          "\t\t3038,3039,3040,3041,3042,3043,3044,3045,3046,3047,",
+          "\t},"
+        ]
+      },
+      {
+        "firstLine": 65,
+        "lastLine": 80,
+        "lines": [
+          "\tnBit = mod(nTaskId,31);",
+          "\tif nBit == 0 then",
+          "\t\tnBit = 31;",
+          "\tend",
+          "\treturn gf_GetTaskBit(tGtTask.tGtTaskID[nTabIdx],nBit);",
+          "end",
+          "",
+          "--检测是否接满了任务",
+          "--这个应该丢给",
+          "function tGtTask:check_task()",
+          "\tfor i = tGtTask.GT_TASK_ID_START,tGtTask.GT_TASK_ID_START+tGtTask.GLV_GT_TASK_NUM do",
+          "\t\tif GetTask(i) == 0 then",
+          "\t\t\treturn 1;",
+          "\t\tend",
+          "\tend",
+          "\treturn 0;"
+        ]
+      },
+      {
+        "firstLine": 1163,
+        "lastLine": 1195,
+        "lines": [
+          "function tGtCondition:check_taskid(nTaskID,nValue)",
+          "\tnTaskID = tonumber(nTaskID);",
+          "\tnValue = tonumber(nValue);",
+          "\tif nTaskID == nil or nValue == nil then",
+          "\t\treturn nil;",
+          "\tend",
+          "\tlocal nTabIdx,nBit = 0,0;",
+          "\tnTabIdx = ceil(nTaskID/31);",
+          "\tnBit = mod(nTaskID,31);",
+          "\tif nBit == 0 then",
+          "\t\tnBit = 31;",
+          "\tend",
+          "\tlocal nResult = gf_GetTaskBit(tGtTask.tGtTaskID[nTabIdx],nBit);",
+          "\tif nValue == 1 and nResult == nValue then",
+          "\t\treturn 1;",
+          "\telseif nValue == 0 then",
+          "\t\tlocal nCheckCurTask = tGtTask:check_cur_task(nTaskID);",
+          "\t\tif nCheckCurTask == 1 or nResult == 1 then --接了该任务或者该任务已经完成",
+          "\t\t\treturn nil;",
+          "\t\telse",
+          "\t\t\treturn 1;",
+          "\t\tend",
+          "\telseif nValue == 2 then",
+          "\t\tlocal nCheckCurTask = tGtTask:check_cur_task(nTaskID);",
+          "\t\tif nCheckCurTask == 1 and nResult == 0 then",
+          "\t\t\treturn 1;",
+          "\t\telse",
+          "\t\t\treturn nil;",
+          "\t\tend",
+          "\tend",
+          "\treturn nil;",
+          "end",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "path": "script/task/global_task/gtask_data.lua",
+    "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+    "encoding": "GBK strict for task files; ASCII escaped bytes for globalfunctions excerpt",
+    "excerpts": [
+      {
+        "firstLine": 153,
+        "lastLine": 179,
+        "lines": [
+          "function tGtTaskManage:SetTaskStateBit(nTaskID, nValue)",
+          "\tlocal nTabIdx,nBit = 0,0;",
+          "\tnTabIdx = ceil(nTaskID/31);",
+          "\tnBit = mod(nTaskID,31);\t",
+          "\tif nBit == 0 then",
+          "\t\tnBit = 31;",
+          "\tend",
+          "\tgf_SetTaskBit(tGtTask.tGtTaskID[nTabIdx],nBit,nValue);  ",
+          "end",
+          "",
+          "--gtask中添加一个任务",
+          "--1、添加",
+          "--2、将任务状态设为未完成",
+          "--返回值",
+          "\t--1、添加成功",
+          "\t--2、添加失败，原因是已满",
+          "function tGtTaskManage:AddTask(nGTaskID)",
+          "\tlocal nTaskID = self:FirstEmptyTask();",
+          "\tif nTaskID ~= 0 then",
+          "\t\tself:SetTaskStateBit(nGTaskID, 0);",
+          "\t\tSetTask(nTaskID, nGTaskID);",
+          "\t\ttGtTask:DoSFX(nGTaskID)",
+          "\t\treturn 1",
+          "\telse",
+          "\t\treturn 0",
+          "\tend",
+          "end"
+        ]
+      },
+      {
+        "firstLine": 187,
+        "lastLine": 214,
+        "lines": [
+          "function tGtTaskManage:DeleteTask(nTaskID, nIsOver)",
+          "\tlocal nTaskReturn = 0",
+          "\tfor i = tGtTask.GT_TASK_ID_START,tGtTask.GT_TASK_ID_START+tGtTask.GLV_GT_TASK_NUM do",
+          "\t\tif GetTask(i) == nTaskID then",
+          "\t\t\tSetTask(i,0);",
+          "\t\t\tfor j = 1,tGtTask.GLV_GT_TASK_ADD - 1 do ",
+          "\t\t\t\tSetTask(i+(tGtTask.GLV_GT_TASK_NUM+1)*j,0);",
+          "\t\t\tend",
+          "\t\t\tnTaskReturn = i;",
+          "\t\t\tbreak;",
+          "\t\tend",
+          "\tend",
+          "\t",
+          "\tif nTaskReturn ~= 0 then\t--有，并且已经删除",
+          "\t\tif  nIsOver == 1 then",
+          "\t\t\ttGtTaskManage:SetTaskStateBit(nTaskID, 1);",
+          "\t\telse",
+          "\t\t\ttGtTaskManage:SetTaskStateBit(nTaskID, 0);",
+          "\t\tend",
+          "\t\ttGtTask:remove_trigger(nTaskID)",
+          "\tend",
+          "end",
+          "",
+          "--是否接到gtask中nGTaskID对应的任务",
+          "function tGtTaskManage:IsGetGTaskID(nGTaskID)",
+          "\tif tGtTask:get_task(nGTaskID) == 0 then",
+          "\t\treturn 0",
+          "\telse"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "script/lib/globalfunctions.lua",
+    "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+    "encoding": "GBK strict for task files; ASCII escaped bytes for globalfunctions excerpt",
+    "excerpts": [
+      {
+        "firstLine": 1184,
+        "lastLine": 1194,
+        "lines": [
+          "function gf_SetTaskBit(nTaskID,nBit,nValue,nAccess)",
+          "\tif not nValue or nValue > 1 then",
+          "\t\tprint(\"ERROR:gf_SetTaskBit nValue > 1 or nil\");",
+          "\tend",
+          "\tnAccess = nAccess or 0;",
+          "\tSetTask(nTaskID,SetBit(GetTask(nTaskID),nBit,nValue),nAccess);",
+          "end;",
+          "--\\xbb\\xf1\\xb5\\xc3\\xc4\\xb3\\xb8\\xf6\\xc8\\xce\\xce\\xf1\\xb1\\xe4\\xc1\\xbf\\xb5\\xc4\\xc4\\xb3\\xb8\\xf6\\xd7\\xd6\\xbd\\xda\\xb5\\xc4\\xd6\\xb5",
+          "function gf_GetTaskBit(nTaskID,nBit)",
+          "\treturn GetBit(GetTask(nTaskID),nBit);",
+          "end;"
+        ]
+      }
+    ]
+  }
+]

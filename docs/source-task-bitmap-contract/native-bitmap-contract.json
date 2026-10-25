@@ -1,0 +1,167 @@
+{
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "registrationPairs": [
+    {
+      "name": "GetBit",
+      "registrationPairVA": "0x1e98d10",
+      "nameVA": "0x154bca6",
+      "functionVA": "0xe331db"
+    },
+    {
+      "name": "SetBit",
+      "registrationPairVA": "0x1e98d30",
+      "nameVA": "0x154bcb5",
+      "functionVA": "0xe3334d"
+    },
+    {
+      "name": "GetTask",
+      "registrationPairVA": "0x1e9ad70",
+      "nameVA": "0x154da8c",
+      "functionVA": "0xe3b51d"
+    },
+    {
+      "name": "SetTask",
+      "registrationPairVA": "0x1e9ad80",
+      "nameVA": "0x154da94",
+      "functionVA": "0xe3b60b"
+    }
+  ],
+  "functions": [
+    {
+      "name": "player_task_load_route_analytical",
+      "start": "0x522654",
+      "endExclusive": "0x522a02",
+      "bytes": 942,
+      "sha256": "a4c2da4280631c0b0a8fcc499d8288df03f31e602a1f82472d67bf275662a203"
+    },
+    {
+      "name": "player_parent_constructor_analytical",
+      "start": "0x4d9010",
+      "endExclusive": "0x4da29c",
+      "bytes": 4748,
+      "sha256": "45674c2ef751810efd6b120f822b7c082377d4d183e447fd5741fb8102f9fc5c"
+    },
+    {
+      "name": "task_constructor_analytical",
+      "start": "0x7e6104",
+      "endExclusive": "0x7e6129",
+      "bytes": 37,
+      "sha256": "e311e21b6a69106e515d1a4c469baec188a2f316b6328bd747ff8ff9af3cfb84"
+    },
+    {
+      "name": "task_init_analytical",
+      "start": "0x7e612a",
+      "endExclusive": "0x7e6153",
+      "bytes": 41,
+      "sha256": "268bb6b87f30e4dcce20028e71ff5e6da29a18ab2deec34b5036dfb894863069"
+    },
+    {
+      "name": "task_reset_analytical",
+      "start": "0x7e6154",
+      "endExclusive": "0x7e61b8",
+      "bytes": 100,
+      "sha256": "8b6bf5ed8061a490ed53754663804eadac06fc70401375ba21bce830cbfe682d"
+    },
+    {
+      "name": "task_get_signed32_analytical",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "bytes": 48,
+      "sha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+    },
+    {
+      "name": "GetBit",
+      "start": "0xe331db",
+      "endExclusive": "0xe33290",
+      "bytes": 181,
+      "sha256": "f7dc75b63948b0b20fe2e1efec18e4145c9c1941bde4a097c16eac2af7a5cc03"
+    },
+    {
+      "name": "SetBit",
+      "start": "0xe3334d",
+      "endExclusive": "0xe3345d",
+      "bytes": 272,
+      "sha256": "be8ea7c33b3118d0d7045cfc7dd3013cfd43ed4a696d8a012a3ffb43a0005c9d"
+    },
+    {
+      "name": "GetTask",
+      "start": "0xe3b51d",
+      "endExclusive": "0xe3b60b",
+      "bytes": 238,
+      "sha256": "6a29e8cc8fb5774f0dac66e030ed7fd14058c37e90518f203df347830c520047"
+    },
+    {
+      "name": "SetTask",
+      "start": "0xe3b60b",
+      "endExclusive": "0xe3b83b",
+      "bytes": 560,
+      "sha256": "7dda83bd401f1f9855925bb083ff678494003d5bfe8e7b2f203e976c6b966b7c"
+    }
+  ],
+  "directCallCandidates": [
+    {
+      "callVA": "0x4d9224",
+      "target": "0x7e6104",
+      "fdeOwner": [
+        "0x4d9010",
+        "0x4da29c"
+      ]
+    },
+    {
+      "callVA": "0x52268f",
+      "target": "0x7e6154",
+      "fdeOwner": [
+        "0x522654",
+        "0x522a02"
+      ]
+    },
+    {
+      "callVA": "0x7e613d",
+      "target": "0x7e6154",
+      "fdeOwner": [
+        "0x7e612a",
+        "0x7e6153"
+      ]
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090,
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "bytes": 14637,
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837,
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596,
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c"
+    },
+    {
+      "path": "server/GS/PlayerTaskStateBinding/Resources/taskid_status.txt",
+      "sha256": "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd",
+      "bytes": 139423,
+      "gitBlob": "c9d93bd498498e5870c5fec3647bc56a99939987"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "bytes": 5784,
+      "gitBlob": "2aa86847881739be4a787d9d80ecbc7085557d43"
+    }
+  ]
+}
