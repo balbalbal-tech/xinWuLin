@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "authority": "offline-source-skill-record-query-not-runtime-admission",
+  "date": "2026-10-25",
+  "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+  "originalSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+  "toolSourcePins": [
+    {
+      "path": "tools/skill-configuration-query/query.py",
+      "sha256": "34f071d4396b547d5bdf590b90ee53315b35f747d91331cccb28b33961139ece",
+      "gitBlob": "ce721dc32936d61e35476559b1859e6bda6651c5",
+      "bytes": 26882
+    },
+    {
+      "path": "tools/skill-configuration-query/test_query.py",
+      "sha256": "7cab722889c29660c73ca6cbf722ac842afb79c1e20bf40daaa0f2680613b586",
+      "gitBlob": "be6e422f860e57e03dcf7a2649170df235fa0647",
+      "bytes": 18444
+    },
+    {
+      "path": "tools/skill-configuration-query/input-catalog.v1.json",
+      "sha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "gitBlob": "f099619b7e8e58da94cafc1de6a71bc824a0a522",
+      "bytes": 24564
+    }
+  ],
+  "all51PublishedGitBlobMatches": true,
+  "all51InputStoredBytesUnchangedAfterTests": true,
+  "compile": {
+    "status": "PASS",
+    "command": "PYTHONPYCACHEPREFIX=<isolated-evidence>/pycache python3 -m py_compile query.py test_query.py",
+    "runtime": "3.12.14"
+  },
+  "tests": {
+    "inputFiles": 51,
+    "storedBytes": 6276400,
+    "canonicalBytes": 28252576,
+    "profiles": {
+      "1": {
+        "aliasExtraMasterRows": 415,
+        "authority": "offline-source-skill-record-query-not-runtime-admission",
+        "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+        "declaredVersions": [
+          1
+        ],
+        "grantsRuntimeAdmission": false,
+        "indexedMasterRowLevels": 29985,
+        "indexedMasterRows": 2835,
+        "inputFiles": 25,
+        "knownMaximumMasterRowLevels": 30602,
+        "masterRows": 2895,
+        "masterRowsMissingExactPath": 19,
+        "masterRowsWithUnknownMaximum": 5,
+        "masterRowsWithoutLevelScript": 41,
+        "nonIndexedKnownMaximumMasterRowLevels": 617,
+        "profile": "v1",
+        "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+        "readableMasterRowLevels": 27326,
+        "readableUniqueScriptLevels": 21776,
+        "selectedSourceVersionsByMasterRowLevel": {
+          "1": 29985
+        },
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "uniqueIndexedScripts": 2420,
+        "uniqueScriptLevels": 24210,
+        "unsupportedMasterRowLevels": 2659,
+        "unsupportedReasonsByMasterRowLevel": {
+          "literal_skill_unsupported:curve_point_count": 1,
+          "literal_skill_unsupported:curve_point_or_function": 68,
+          "literal_skill_unsupported:duplicate_key": 40,
+          "literal_skill_unsupported:integer_domain": 2462,
+          "literal_skill_unsupported:magic_record_shape": 48,
+          "literal_skill_unsupported:record_shape_or_budget": 40
+        },
+        "unsupportedUniqueScriptLevels": 2434
+      },
+      "2": {
+        "aliasExtraMasterRows": 415,
+        "authority": "offline-source-skill-record-query-not-runtime-admission",
+        "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+        "declaredVersions": [
+          1,
+          2
+        ],
+        "grantsRuntimeAdmission": false,
+        "indexedMasterRowLevels": 29985,
+        "indexedMasterRows": 2835,
+        "inputFiles": 48,
+        "knownMaximumMasterRowLevels": 30602,
+        "masterRows": 2895,
+        "masterRowsMissingExactPath": 19,
+        "masterRowsWithUnknownMaximum": 5,
+        "masterRowsWithoutLevelScript": 41,
+        "nonIndexedKnownMaximumMasterRowLevels": 617,
+        "profile": "v2",
+        "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+        "readableMasterRowLevels": 29767,
+        "readableUniqueScriptLevels": 24032,
+        "selectedSourceVersionsByMasterRowLevel": {
+          "1": 27544,
+          "2": 2441
+        },
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "uniqueIndexedScripts": 2420,
+        "uniqueScriptLevels": 24210,
+        "unsupportedMasterRowLevels": 218,
+        "unsupportedReasonsByMasterRowLevel": {
+          "literal_skill_unsupported:curve_point_count": 1,
+          "literal_skill_unsupported:curve_point_or_function": 68,
+          "literal_skill_unsupported:duplicate_key": 40,
+          "literal_skill_unsupported:integer_domain": 21,
+          "literal_skill_unsupported:magic_record_shape": 48,
+          "literal_skill_unsupported:record_shape_or_budget": 40
+        },
+        "unsupportedUniqueScriptLevels": 178
+      },
+      "3": {
+        "aliasExtraMasterRows": 415,
+        "authority": "offline-source-skill-record-query-not-runtime-admission",
+        "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+        "declaredVersions": [
+          1,
+          2,
+          3
+        ],
+        "grantsRuntimeAdmission": false,
+        "indexedMasterRowLevels": 29985,
+        "indexedMasterRows": 2835,
+        "inputFiles": 50,
+        "knownMaximumMasterRowLevels": 30602,
+        "masterRows": 2895,
+        "masterRowsMissingExactPath": 19,
+        "masterRowsWithUnknownMaximum": 5,
+        "masterRowsWithoutLevelScript": 41,
+        "nonIndexedKnownMaximumMasterRowLevels": 617,
+        "profile": "v3",
+        "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+        "readableMasterRowLevels": 29906,
+        "readableUniqueScriptLevels": 24151,
+        "selectedSourceVersionsByMasterRowLevel": {
+          "1": 27326,
+          "2": 2441,
+          "3": 218
+        },
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "uniqueIndexedScripts": 2420,
+        "uniqueScriptLevels": 24210,
+        "unsupportedMasterRowLevels": 79,
+        "unsupportedReasonsByMasterRowLevel": {
+          "literal_skill_unsupported:curve_result_domain": 31,
+          "literal_skill_unsupported:duplicate_key": 40,
+          "literal_skill_unsupported:magic_record_shape": 8
+        },
+        "unsupportedUniqueScriptLevels": 59
+      },
+      "4": {
+        "aliasExtraMasterRows": 415,
+        "authority": "offline-source-skill-record-query-not-runtime-admission",
+        "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+        "declaredVersions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "grantsRuntimeAdmission": false,
+        "indexedMasterRowLevels": 29985,
+        "indexedMasterRows": 2835,
+        "inputFiles": 51,
+        "knownMaximumMasterRowLevels": 30602,
+        "masterRows": 2895,
+        "masterRowsMissingExactPath": 19,
+        "masterRowsWithUnknownMaximum": 5,
+        "masterRowsWithoutLevelScript": 41,
+        "nonIndexedKnownMaximumMasterRowLevels": 617,
+        "profile": "v4",
+        "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+        "readableMasterRowLevels": 29946,
+        "readableUniqueScriptLevels": 24191,
+        "selectedSourceVersionsByMasterRowLevel": {
+          "1": 27326,
+          "2": 2441,
+          "3": 178,
+          "4": 40
+        },
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "uniqueIndexedScripts": 2420,
+        "uniqueScriptLevels": 24210,
+        "unsupportedMasterRowLevels": 39,
+        "unsupportedReasonsByMasterRowLevel": {
+          "literal_skill_unsupported:curve_result_domain": 31,
+          "literal_skill_unsupported:magic_record_shape": 8
+        },
+        "unsupportedUniqueScriptLevels": 19
+      }
+    },
+    "rawCohortRowLevelObservations": 32635,
+    "exhaustiveHistoricalQueries": 239880,
+    "latestMasterRowLevelQueries": 29985,
+    "allMasterRowsQueried": 2895,
+    "noLevelScriptIds": [
+      18,
+      19,
+      20,
+      171,
+      263,
+      309,
+      349,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      478,
+      479,
+      480,
+      481,
+      482,
+      669,
+      773,
+      831,
+      837,
+      839,
+      842,
+      852,
+      853,
+      870,
+      871,
+      890,
+      1390,
+      1652,
+      1662,
+      2006,
+      2160,
+      2161,
+      30177
+    ],
+    "missingExactPathIds": [
+      713,
+      906,
+      907,
+      908,
+      1550,
+      1640,
+      1664,
+      1665,
+      1666,
+      1667,
+      1703,
+      1751,
+      2441,
+      2442,
+      2443,
+      2856,
+      30134,
+      30184,
+      30189
+    ],
+    "unknownMaximumIds": [
+      18,
+      19,
+      20,
+      669,
+      2006
+    ],
+    "aliasRowLevelsCompared": 5775,
+    "unsupportedUniqueReasons": {
+      "literal_skill_unsupported:curve_result_domain": 11,
+      "literal_skill_unsupported:magic_record_shape": 8
+    },
+    "physicalStoredCanonicalGitPinAndMissingCases": 204,
+    "structuralMutationCases": 17,
+    "testsRun": 10,
+    "failures": 0,
+    "errors": 0,
+    "originalScriptsRead": false,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "runtimeAdmissionChanged": false
+  },
+  "additionalAliasAndReadableOverlapMutationCases": 2,
+  "samples": [
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 23,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [
+        {
+          "category": "SKILL_MAGIC_STATE_ATTRIB",
+          "index": 1,
+          "value": "state_be_attacked_2_magic,0,0,0,0,0,0,0,0,0,6553651,0,0,0,100,100"
+        }
+      ],
+      "sourceLine": 24,
+      "rawRowSha256": "92c95a87bab868dcd25817bf77504a1e92c883f7002e562656e69b37876d262d",
+      "maxLevel": 10,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\少林俗家\\斗佛战法.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 2,
+      "parser": "integer-points-signed-int32-default-or-explicit-Line-v2",
+      "artifact": "config/skill-configuration/literal-levels.int32-pilot.v1.json",
+      "artifactSha256": "7800317ddd3deaffefd858156d885146ca0b56e892defcfbf4dd372bd02195d9",
+      "status": "literal-int32-v2-data-only",
+      "reason": "",
+      "readable": true
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 118,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 1,
+          "value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 2,
+          "value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 3,
+          "value": "skill_effect_persist_time,300"
+        },
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 4,
+          "value": "skill_display_persist_time,300"
+        },
+        {
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "index": 1,
+          "value": "cost_mana_point,15"
+        },
+        {
+          "category": "SKILL_MAGIC_STATE_ATTRIB",
+          "index": 1,
+          "value": "state_no_affect_per_move_speed,0,0,0,0,0,0,75,0,0,8,0,0,0,100,100"
+        },
+        {
+          "category": "SKILL_MAGIC_STATE_ATTRIB",
+          "index": 2,
+          "value": "state_no_affect_per_att_speed,0,0,0,0,0,0,75,0,0,8,0,0,0,100,100"
+        },
+        {
+          "category": "SKILL_MAGIC_STATE_ATTRIB",
+          "index": 3,
+          "value": "state_accuracy_point_increase,0,0,40,0,20,0,0,0,0,25,0,0,0,100,100"
+        }
+      ],
+      "sourceLine": 112,
+      "rawRowSha256": "322de32d7a4ee71e732b6c33aaadb78b4d6499569e1cecc30d16cc7ddbd87040",
+      "maxLevel": 8,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\丐帮污衣\\泥鳅功.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 3,
+      "parser": "integer-points-signed-int32-helper-observable-shapes-v3",
+      "artifact": "config/skill-configuration/literal-levels.helper-v3.v1.json.gz",
+      "artifactSha256": "41544beccec90d52692d6e689c1cfb9465b01d852c9bd4a5fa1ca0f9ad391da5",
+      "status": "literal-pinned-helper-v3-data-only",
+      "reason": "",
+      "readable": true
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 1793,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 1,
+          "value": "missle_collide_range_h,1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 2,
+          "value": "missle_collide_range_w,1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 3,
+          "value": "missle_vanish_after_collide,1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 4,
+          "value": "missle_damage_interval,18"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 5,
+          "value": "missle_life_time,36"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 6,
+          "value": "missle_vanish_skill_id,1791"
+        }
+      ],
+      "sourceLine": 1673,
+      "rawRowSha256": "d9e8d97468f070743310930483d44d34064fd590dd746b175e71a0a9a7517894",
+      "maxLevel": 20,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\外传新增\\剑荡燕云\\烟雨迷离标记.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 4,
+      "parser": "integer-points-signed-int32-helper-lua4-map-order-v4",
+      "artifact": "config/skill-configuration/literal-levels.duplicate-v4.v1.json.gz",
+      "artifactSha256": "b8225f318a57ee6b7bf2040a40ef2952fa711ccbf30a23c9a9ce45867174e084",
+      "status": "literal-pinned-lua4-setmap-v4-data-only",
+      "reason": "",
+      "readable": true
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 30023,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 1,
+          "value": "skill_cast_interval,3"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 1,
+          "value": "skill_param1,100"
+        },
+        {
+          "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "index": 1,
+          "value": "damage_knockdown,0,0,0,0,0,0,0,100,0,2,0,0,0,100,100"
+        }
+      ],
+      "sourceLine": 2700,
+      "rawRowSha256": "c50390b9f5c1277ead1fc5ea9c30dc323075aab7f9153dbe915eaff7f2cfcb3f",
+      "maxLevel": 20,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\npc技能\\孙悟空冲撞.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 4,
+      "parser": "integer-points-signed-int32-helper-lua4-map-order-v4",
+      "artifact": "config/skill-configuration/literal-levels.duplicate-v4.v1.json.gz",
+      "artifactSha256": "b8225f318a57ee6b7bf2040a40ef2952fa711ccbf30a23c9a9ce45867174e084",
+      "status": "literal-pinned-lua4-setmap-v4-data-only",
+      "reason": "",
+      "readable": true
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 2444,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [],
+      "sourceLine": 2139,
+      "rawRowSha256": "2891e74e6567f4c0624a1d363a3452c82ff35457c9c627f3702608eda89af446",
+      "maxLevel": 1,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\明教阵兵\\布阵.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 3,
+      "parser": "integer-points-signed-int32-helper-observable-shapes-v3",
+      "artifact": "docs/skill-configuration/helper-v3/source-audit.json",
+      "artifactSha256": "41a9f4bc85c8bbaa63512def61442de6c6ec93986dfaed6478928ef4df193bf6",
+      "status": "unsupported-pinned-helper-v3-audit",
+      "reason": "literal_skill_unsupported:curve_result_domain",
+      "readable": false
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 222,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [],
+      "sourceLine": 211,
+      "rawRowSha256": "a3b2e8b23292ee65789506414093c7d09baad56636e56a74226d5cced1922fc9",
+      "maxLevel": 8,
+      "sourceReferenceStatus": "indexed-not-downloaded-not-executed",
+      "rawLevelScript": "\\script\\skill\\峨嵋出家\\莲华心经(招).lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "sourceVersion": 3,
+      "parser": "integer-points-signed-int32-helper-observable-shapes-v3",
+      "artifact": "docs/skill-configuration/helper-v3/source-audit.json",
+      "artifactSha256": "41a9f4bc85c8bbaa63512def61442de6c6ec93986dfaed6478928ef4df193bf6",
+      "status": "unsupported-pinned-helper-v3-audit",
+      "reason": "literal_skill_unsupported:magic_record_shape",
+      "readable": false
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 18,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [],
+      "sourceLine": 19,
+      "rawRowSha256": "b0b0b46caba2f987818f135c6424073ddc6cd284d3b33bcdfcafcbab7027cb32",
+      "maxLevel": null,
+      "sourceReferenceStatus": "no-level-script",
+      "rawLevelScript": "",
+      "levelDomainStatus": "unknown-source-maximum",
+      "status": "no-level-script",
+      "reason": "source-level-script-field-empty-default-merge-not-performed",
+      "sourceVersion": null,
+      "parser": null,
+      "artifact": "config/skills/source-script-index-v1.json",
+      "artifactSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+      "readable": false
+    },
+    {
+      "authority": "offline-source-skill-record-query-not-runtime-admission",
+      "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+      "profile": "v4",
+      "requestedVersion": 4,
+      "sourceSkillId": 713,
+      "level": 1,
+      "grantsRuntimeAdmission": false,
+      "tableDefaultMerge": "not-performed-native-precedence-not-established",
+      "records": [],
+      "sourceLine": 675,
+      "rawRowSha256": "85fdb576ded174047614f95aa78a59e75ee9220f0aad13b659936d1c98a03b82",
+      "maxLevel": 20,
+      "sourceReferenceStatus": "missing-exact-path",
+      "rawLevelScript": "\\script\\skill\\普通攻击\\npc毒攻击.lua",
+      "levelDomainStatus": "inside-source-level-domain",
+      "status": "missing-exact-path",
+      "reason": "source-script-path-not-present-in-pinned-index",
+      "sourceVersion": null,
+      "parser": null,
+      "artifact": "config/skills/source-script-index-v1.json",
+      "artifactSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+      "readable": false
+    }
+  ],
+  "scope": {
+    "originalScriptsRead": false,
+    "originalGsOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "listenersStarted": false,
+    "userComputerAccessed": false,
+    "parentSourceTreeEdited": false,
+    "gitWrites": false,
+    "existingRuntimeCostRowsEdited": false,
+    "runtimeAdmissionChanged": false,
+    "hostOrGameplayTestsRun": false
+  },
+  "checkoutProtection": {
+    "parentCommit": "48344adb42479bb291b08a6ed7bab07789339be8",
+    "catalogBytesUnchanged": true,
+    "note": "Parent and checkout worker independently verified preservation; no checkout or Git write was performed by this tool task."
+  }
+}

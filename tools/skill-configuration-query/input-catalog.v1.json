@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "authority": "offline-source-skill-record-query-not-runtime-admission",
+  "repository": "balbalbal-tech/xinWuLin",
+  "publishedInputCommit": "d1e1b43dceaef920399412d5f3c6933dc2812647",
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "defaultProfile": "v4",
+  "profiles": {
+    "v1": {
+      "declaredVersions": [
+        1
+      ],
+      "laterLayers": "not-declared-not-auto-detected"
+    },
+    "v2": {
+      "declaredVersions": [
+        1,
+        2
+      ],
+      "laterLayers": "not-declared-not-auto-detected"
+    },
+    "v3": {
+      "declaredVersions": [
+        1,
+        2,
+        3
+      ],
+      "laterLayers": "not-declared-not-auto-detected"
+    },
+    "v4": {
+      "declaredVersions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "laterLayers": "not-declared-not-auto-detected"
+    }
+  },
+  "budgets": {
+    "files": 64,
+    "compressedPerFile": 2097152,
+    "canonicalPerFile": 12582912,
+    "compressedTotal": 12582912,
+    "canonicalTotal": 41943040
+  },
+  "inputs": [
+    {
+      "path": "config/skill-configuration/all-source-skills.v1.json.gz",
+      "role": "master",
+      "version": 0,
+      "gitBlob": "319e64d51a37780b0d4178b4ca11f495ea4c40ee",
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484",
+      "bytes": 350162,
+      "canonicalSha256": "112ae1da85dcfb422087ec03a82bc98cada612e167945f5c2db268f56a34c132",
+      "canonicalBytes": 10482609,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skills/source-script-index-v1.json",
+      "role": "source-index",
+      "version": 0,
+      "gitBlob": "e3f406acbd3afc0f93ea8ea0b23bd4a217d05a8a",
+      "sha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+      "bytes": 964794,
+      "canonicalSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+      "canonicalBytes": 964794,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.batch-03.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "c36382f3f80dea702409b7e21ab9febb38044467",
+      "sha256": "cff288c3174f617f0cd489c3cae87097075a47767603606e795f234d09c7e172",
+      "bytes": 387009,
+      "canonicalSha256": "cff288c3174f617f0cd489c3cae87097075a47767603606e795f234d09c7e172",
+      "canonicalBytes": 387009,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-04.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "975719deee637773104531a40db43f18a4c26fa6",
+      "sha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+      "bytes": 198332,
+      "canonicalSha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+      "canonicalBytes": 198332,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-05.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "ee57a1085d1ac9b58990c3db5da1613693dea048",
+      "sha256": "ae5983b0333ca7978d19f0422dfdd9b52b6e6a0a47e681a0ea6502705b18e8ae",
+      "bytes": 236858,
+      "canonicalSha256": "ae5983b0333ca7978d19f0422dfdd9b52b6e6a0a47e681a0ea6502705b18e8ae",
+      "canonicalBytes": 236858,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-06.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "b240d2fe66606ca1b890d82935108f1624578f54",
+      "sha256": "f22a528f1ab47894453f65fda4552daaf41a4dde7ec620104a53e22c77633a89",
+      "bytes": 499374,
+      "canonicalSha256": "f22a528f1ab47894453f65fda4552daaf41a4dde7ec620104a53e22c77633a89",
+      "canonicalBytes": 499374,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-07.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "8e8de570255b173bee1eed18a7f64ffd692d3c5c",
+      "sha256": "63a3925fb082d7fffece8f371260ccd6165414980135a0248cc8a0bfd6b5b848",
+      "bytes": 404320,
+      "canonicalSha256": "63a3925fb082d7fffece8f371260ccd6165414980135a0248cc8a0bfd6b5b848",
+      "canonicalBytes": 404320,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-08.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "7a06ec3c3bef6d8eca34a910bd57883233aea889",
+      "sha256": "9bfe579881cd185d884ef5dfe25c7325c5c7c82d72d704c70bda92fbd2059d62",
+      "bytes": 462867,
+      "canonicalSha256": "9bfe579881cd185d884ef5dfe25c7325c5c7c82d72d704c70bda92fbd2059d62",
+      "canonicalBytes": 462867,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-09.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "de8df0a88b26d7d1e6659d69b39556e1cf485ca9",
+      "sha256": "dc1815bb75a42f2eda01731f110411f11ad0e52118a23aee175db5b08c91b290",
+      "bytes": 420876,
+      "canonicalSha256": "dc1815bb75a42f2eda01731f110411f11ad0e52118a23aee175db5b08c91b290",
+      "canonicalBytes": 420876,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-10.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "99ac0d0aa6e703effb5d29a3c0d5f7c4a14d406a",
+      "sha256": "6fc6e73c8cc091fbac33d41833425dd0508facd7fcba37fc34244bae0a657f41",
+      "bytes": 216632,
+      "canonicalSha256": "6fc6e73c8cc091fbac33d41833425dd0508facd7fcba37fc34244bae0a657f41",
+      "canonicalBytes": 216632,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-11.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "54896d4a47f52840b1aa4c71ddebb16006c33421",
+      "sha256": "d1cb6b29d0e547bd450b03809fcb150f253f2bfabbcc022437bf121833b196b4",
+      "bytes": 366237,
+      "canonicalSha256": "d1cb6b29d0e547bd450b03809fcb150f253f2bfabbcc022437bf121833b196b4",
+      "canonicalBytes": 366237,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-12.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "af2171c88f54def5b2e0022d777596a4f7b76692",
+      "sha256": "e248101c13c6a24419305ac630f205091e83bf73469ad176646a2ea562a250d3",
+      "bytes": 492306,
+      "canonicalSha256": "e248101c13c6a24419305ac630f205091e83bf73469ad176646a2ea562a250d3",
+      "canonicalBytes": 492306,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-13.v1.json",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "2c16faab76a0657310285735f9572c3905b07e8e",
+      "sha256": "7b342277bbdc5d58aecb0ca92dc34dd9e881aa77943f0c94b7ee43eb8f56d684",
+      "bytes": 560437,
+      "canonicalSha256": "7b342277bbdc5d58aecb0ca92dc34dd9e881aa77943f0c94b7ee43eb8f56d684",
+      "canonicalBytes": 560437,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-14.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "de2583f04e0e7bf5cb2ad663a148b05285cd88c0",
+      "sha256": "b1b64333b93ce832df9f843aa03e099c91ea39aee9ffec02c7eba3713878239d",
+      "bytes": 64183,
+      "canonicalSha256": "8ceb93c3ba19520051b979f12f26ad4291378263fe8c4655e5a5b05c4602ac20",
+      "canonicalBytes": 1146599,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-15.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "5459d5e6016387691382282866212ee7bc89d31b",
+      "sha256": "941c17b2653d0fa2df68d97b119619d429b37099f9ae355cf8a3080019d04906",
+      "bytes": 61280,
+      "canonicalSha256": "03ac4b720b0313cd946643c49c050b376a9a645917f15e1b2ab3027b1d5e588c",
+      "canonicalBytes": 1661810,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-16.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "ef4423cc8653e8d2bb7ed837019c1b23977083cd",
+      "sha256": "32e3e402f7d2d319bddc9fde0bc8ba8a304bde93ea2f84dea7d44af5c4b2ef8a",
+      "bytes": 47436,
+      "canonicalSha256": "4a952166c30ddc5e49d90f44cb83616c1671adcf3808647dff72c171d6a694cd",
+      "canonicalBytes": 1154457,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-17.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "e8355e7e1a843da30c971cc2680b7f834228951c",
+      "sha256": "0d2acf7495e6602054eee130c137755d3604b09e6d575b96a60571deefa77dfd",
+      "bytes": 41030,
+      "canonicalSha256": "d4ace0e4d68cb92b56629a945e5b4816095404cf4a85ed2f1128fba6c4698f81",
+      "canonicalBytes": 1126326,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-18.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "5ed4b4a9810adcc7973c1b6d43080189aa9a9f6c",
+      "sha256": "0702626bd03f736b3e63387a5cdcf5326ab5269d37596386395e1d5c4fceadd3",
+      "bytes": 34865,
+      "canonicalSha256": "1d78ae7580a55deeea6a44516ca2a2475c34e071dd7d34c5c1f584dce4274b4a",
+      "canonicalBytes": 823179,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-19.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "41db4e3df16f43135e7a6bae14dff82b7780b80b",
+      "sha256": "8302ed8d5dde3a248966d900debb6f8e5a2f265b0990fc0f2c177ea86d611ff1",
+      "bytes": 40762,
+      "canonicalSha256": "3e3db1934f20ef83ab4b2be5b5cb63cbcfc70b7e9ae037bd5b6062ea020f9c07",
+      "canonicalBytes": 573651,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-20.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "46979e3fe500c7975ca4d31bdba4e5fb78848ef2",
+      "sha256": "cf494620e8f2ccc77bf881b0fe22ccb65e50815b9e9828e2901030918429388a",
+      "bytes": 43487,
+      "canonicalSha256": "4185bf52b620dd1e90245f9ac6e0d60722d61f952a6c3e3799d7173dec9090fc",
+      "canonicalBytes": 690914,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-21.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "2cf905eecd41f954d0c39e65a6948f2ada5e1576",
+      "sha256": "fa989bd8cf1765152786700cbe011f86d595a895683681c8a755a3bae661a99f",
+      "bytes": 50244,
+      "canonicalSha256": "0eb24cc1ad3af45ae7c106239c2e70f1226a6424c843b433e116ad80e3a3eecf",
+      "canonicalBytes": 926738,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-22.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "4aebb28cf3124720c4ff3883bcfff8b5c46767fb",
+      "sha256": "3df4616ae39f8596860d4b04cbf76300fc6285e1d188a7ff7e716a2af91bd646",
+      "bytes": 44492,
+      "canonicalSha256": "5dab4a197f1dca81db292f16ef57f170622ea0b421f48d88e28b33353f0382ec",
+      "canonicalBytes": 988215,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-23.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "bf82637e9f18b3f7f0db26188861d23ad18dc7c5",
+      "sha256": "5d504622b2f18c6f8c7c3591d703119f9c9d814e8047bd9317df235f5602b231",
+      "bytes": 63539,
+      "canonicalSha256": "87915a10aa560b551c3b94622b15082242c7391dcb87848182eb123e841e8df0",
+      "canonicalBytes": 1692063,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-24.v1.json.gz",
+      "role": "baseline",
+      "version": 1,
+      "gitBlob": "015df2fbdbb1d9183ccde83247abc4cbf3e5fa4a",
+      "sha256": "81fdf0e938191537d61b4edeab731144231ebfc2ef6ae0e181494aad285c034a",
+      "bytes": 8004,
+      "canonicalSha256": "d5824be8e6fef6e4b9091231fe8d1bbbae5f1af169633bf035753d4defa016dd",
+      "canonicalBytes": 17213,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-pilot.v1.json",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "1524753ef647ea5a2051a725c3751773b9ae47e7",
+      "sha256": "7800317ddd3deaffefd858156d885146ca0b56e892defcfbf4dd372bd02195d9",
+      "bytes": 3924,
+      "canonicalSha256": "7800317ddd3deaffefd858156d885146ca0b56e892defcfbf4dd372bd02195d9",
+      "canonicalBytes": 3924,
+      "format": "json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-batch-02.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "7ca6445ce98e09756f5979d885a656243abd6c0b",
+      "sha256": "e94d66933a890d34ca21666eb48a7ae4034629644d1b7e0143da691afea667e3",
+      "bytes": 2550,
+      "canonicalSha256": "7e53a8e40ec4058626c88ecfed768cf7f1b64f4cf8ea31086c3729bf2b077a23",
+      "canonicalBytes": 37708,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-batch-03.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "b3f66067b65a0bae91bdb02a2eb317f7ebc58efa",
+      "sha256": "955afe0acee264a90f8bd64ea7c90237fd60136b6a4c2b60ca8ec1f2be2c332f",
+      "bytes": 1476,
+      "canonicalSha256": "a4063e27d81cb7172fa13485b8deedf31dbbedec40c62ade089b3ce8c1b43e11",
+      "canonicalBytes": 3456,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-05.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "47ffb93d361dc92f8efef7805d17a9da2d8aab48",
+      "sha256": "1ec89d6cf40410fba914524814dbecd3fcece18a7e333ef6374e3ee3b9590e08",
+      "bytes": 1316,
+      "canonicalSha256": "bd0eedeb3cf57f75fab8d43ad6b27499a4f6003aa2f3259279aab21132c541bc",
+      "canonicalBytes": 4952,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-06.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "b1fc2d161b3590d1a846eb6352aba57302fe8aad",
+      "sha256": "0829bdeed50b2ffecdaa5ec2b203b2528107bb88387fadf229d85c23acca604a",
+      "bytes": 1024,
+      "canonicalSha256": "1ead017143903172b765cb4dda429586b402c3617ba5cbdfa551677fbc6f4032",
+      "canonicalBytes": 2026,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-07.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "0c20d0083a2cf68dabe4ad6c3be8e37eec0fa0cf",
+      "sha256": "b786348aeff987641b6707a51dc814d29fb58af91a91a1dab43014f97766ed69",
+      "bytes": 1363,
+      "canonicalSha256": "94a808bc338bc0dc6e318818b85aa72310fb7d39fd6d4891576f7c0d6943c290",
+      "canonicalBytes": 3859,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-08.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "d71e1c7c206dd0bd887c25554d84d087655ddf10",
+      "sha256": "a880cd960f6ccf396666c3cae7760845fe6cb611b67255d480cecd29ad622fb1",
+      "bytes": 2201,
+      "canonicalSha256": "67300d6228a0ca014094ed5ae0842a5efede84a1e72180d452d0d0c9d629edf8",
+      "canonicalBytes": 18259,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-09.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "fe2b2d7ef2ec7344da1b66016aa727c34791ff79",
+      "sha256": "7e0846011739da6a2278956b658aa55be0a2afae6b2c3942441ded10e08bfaac",
+      "bytes": 2782,
+      "canonicalSha256": "6f92bb50afe856eadffc4593a13cad56a84ee90eec46d3dfeaf023542e94de8b",
+      "canonicalBytes": 35199,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-10.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "f6c5b624cce4657fea38e282b33b8bc54ff5f635",
+      "sha256": "7f272a71ec6c0675a0477b0f5676d35de443964e9636a453e407e7d3e7fc2aff",
+      "bytes": 10612,
+      "canonicalSha256": "4fad1943397290eedfa605edd727c1efe7dc81d64962088c4c4ca5fb01b234cf",
+      "canonicalBytes": 196830,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-11.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "86470f5e1e0503383eed83a64d55f509de565de8",
+      "sha256": "7bbccaa871b1a63ebb17f47692a37451956195e2942edca82af88f9464f6d001",
+      "bytes": 3479,
+      "canonicalSha256": "45543db9d7ae78c3f63eb38189786cabf8e439b082b181afe7d9a86352afcc34",
+      "canonicalBytes": 39712,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-12.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "13578dcc18a6bef0a5162314aaa2f7426cb452cf",
+      "sha256": "4456e120bc459b69bda926e0983aac0527fd059cad302d529cddb66d759228e1",
+      "bytes": 1587,
+      "canonicalSha256": "961fdc75f9a50396a494cc0eb314d98c4358478551203f7d48cbaec7599a5dea",
+      "canonicalBytes": 7001,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-13.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "4cfe5f8eb1cc02eb9d1ecc4a40fcfe6618b7ce18",
+      "sha256": "452f53ebd799c32452fcbc546e3db7ab462e72f7c100c7e36a81e64bb78dd298",
+      "bytes": 7377,
+      "canonicalSha256": "c1e11cb253c4e72c20d664a4b993d2ddd2e9eba621555ef42d89531c549b82ff",
+      "canonicalBytes": 116419,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-14.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "2ab39646a4ccb58e7c22fa0ee1bd74a9f010c6d9",
+      "sha256": "a7f9535504a236fdc968fe7478a0ed94e40330ad5f35791f76789169ef7e8414",
+      "bytes": 20664,
+      "canonicalSha256": "7233fc3b7620ccaf7bfa7ac5f149f38cb6d85ebbd632c4bd6e950da95a067347",
+      "canonicalBytes": 434496,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-15.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "bbb2969b0c91f67956bf025e06831a321c704d40",
+      "sha256": "2f0c1c4b8cf66b368a2e04e797fee88004e578da8321baa51e4c9c405ead2006",
+      "bytes": 3448,
+      "canonicalSha256": "1dae31443db6bc14364ecee3b63a7d8bfe753dd8ab04d850cfb54ac87ef74c61",
+      "canonicalBytes": 56028,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-16.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "31d814f50cfde5ba92b53ffa2b869caa4a375dc5",
+      "sha256": "c3f8c1910594b4a197f53a0ade5ce706a665c0816b5dd90c717a0f52df24c128",
+      "bytes": 3646,
+      "canonicalSha256": "ea0e0964c272bfa02ab2819bf785e1b4ffc08066de0645178e58cef310cb2390",
+      "canonicalBytes": 50808,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-17.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "0bd58fb23615634bd390362b3f1c7c96c4189e72",
+      "sha256": "4d09e7d4681bf6f5fbd3f3706c5e34c8f5efd97764e02f6fb1995ebb7c46397a",
+      "bytes": 2537,
+      "canonicalSha256": "8f2ba2d52715969c0cf6e8a3ed6d139ed28d563c87d6df50df3d05597a04fdc8",
+      "canonicalBytes": 48996,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-18.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "9df1671eb49c26c61c5ca471c47c40c4c15e74dd",
+      "sha256": "e49aea5af9c30130b1415ca0f5f3acae06b980f6185b52f621bdb43cc044cb7b",
+      "bytes": 4609,
+      "canonicalSha256": "085b9129e83bfdfd4792afa07e6cdd9a5f8a0ccda53b01f8be62d7c315a4457c",
+      "canonicalBytes": 123571,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-19.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "8afc4a3d5ad8c6d21231b427978c7afdbc002f48",
+      "sha256": "025afc73753f6f5c93fda117c15bab6003e486c0af2a5bc69fae5586063d26f2",
+      "bytes": 4968,
+      "canonicalSha256": "681be5e0c44e6da89fd101d0377a2993bfaf3b30f73260eb99d418d3d51e828b",
+      "canonicalBytes": 40386,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-20.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "55e666da190b047f4aab902687d21c52466a0a05",
+      "sha256": "ab2afbaca0188b01d456ba14d626b062f3b3d80c2078bd8545e9239fe8a04286",
+      "bytes": 8106,
+      "canonicalSha256": "b2ef58845de57a632435aa836e727ea5fdaee16e0ea6bb77de81a11ab037c0da",
+      "canonicalBytes": 221725,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-21.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "74bb35a4de18219e1ddc615b48f8a158e8ada655",
+      "sha256": "d912b0daa0e3791c417c16fed02ae578e30afee73f90fbd3cd56d8726900ddbf",
+      "bytes": 3245,
+      "canonicalSha256": "4cad2c62ea55cd6964494478ecc4d6a4f70b701f98217ff2573ba2820662d68d",
+      "canonicalBytes": 43923,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-22.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "7d92396f7c4f737bc57bcd84e92bea6a0654cbfd",
+      "sha256": "2b8bdedfba7bd345dbb3d702d729e1e70e360520902a2ba868d8ab2e400d0a5f",
+      "bytes": 1752,
+      "canonicalSha256": "815691cc68e4190b9668b8c0bcab567833804262c412f5b3366d3b58633122c2",
+      "canonicalBytes": 17533,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.int32-inventory-23.v1.json.gz",
+      "role": "cohort",
+      "version": 2,
+      "gitBlob": "6c7cff92620731ccd814917fe1bb120ba01199de",
+      "sha256": "6f31d0157c581e9ec85cfcb8588d3c03e6acf5347f05d07298fe33f3dad68012",
+      "bytes": 4782,
+      "canonicalSha256": "c6180cc20f78bf95aabfe0257c72ad9dfb5dd19de2aab2d916fa4366f2e10665",
+      "canonicalBytes": 51879,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.helper-v3.v1.json.gz",
+      "role": "cohort",
+      "version": 3,
+      "gitBlob": "cb94f91a680a135720987269c29351f0e5224abd",
+      "sha256": "41544beccec90d52692d6e689c1cfb9465b01d852c9bd4a5fa1ca0f9ad391da5",
+      "bytes": 3367,
+      "canonicalSha256": "99044685646f0b9c02fe13f74bb6f3b2c0a55828a8ef21d7e94faf93e72abb47",
+      "canonicalBytes": 64616,
+      "format": "gzip-json"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.duplicate-v4.v1.json.gz",
+      "role": "cohort",
+      "version": 4,
+      "gitBlob": "a25fc4e921b62e955747801c5c1f040baad11cfd",
+      "sha256": "b8225f318a57ee6b7bf2040a40ef2952fa711ccbf30a23c9a9ce45867174e084",
+      "bytes": 1519,
+      "canonicalSha256": "399d2029c59594530f0f12e624946085f65d6e796766f87a84950a13c6fd905b",
+      "canonicalBytes": 20914,
+      "format": "gzip-json"
+    },
+    {
+      "path": "docs/skill-configuration/LITERAL-INVENTORY-CLOSURE.v1.json",
+      "role": "baseline-closure",
+      "version": 0,
+      "gitBlob": "a6535181c01ee45821ab145b10f1fb519db99e53",
+      "sha256": "a102b1ad133f1f3ec5df64fdef9c66798dc8f131fb94fb43b7b28eff5a8822f0",
+      "bytes": 86095,
+      "canonicalSha256": "a102b1ad133f1f3ec5df64fdef9c66798dc8f131fb94fb43b7b28eff5a8822f0",
+      "canonicalBytes": 86095,
+      "format": "json"
+    },
+    {
+      "path": "docs/skill-configuration/int32-line/shard-catalog.v1.json",
+      "role": "v2-shards",
+      "version": 2,
+      "gitBlob": "5c2953336b93bc77648be46757078aaf2a984e67",
+      "sha256": "2d905a45fc27b493481a663ddc2365dfbee8c4d6a160b43b20bb54949bf887f7",
+      "bytes": 12319,
+      "canonicalSha256": "2d905a45fc27b493481a663ddc2365dfbee8c4d6a160b43b20bb54949bf887f7",
+      "canonicalBytes": 12319,
+      "format": "json"
+    },
+    {
+      "path": "docs/skill-configuration/helper-v3/source-audit.json",
+      "role": "rejection-audit",
+      "version": 3,
+      "gitBlob": "19de9528f435246447942ccd3e8a270de930ea1f",
+      "sha256": "41a9f4bc85c8bbaa63512def61442de6c6ec93986dfaed6478928ef4df193bf6",
+      "bytes": 16126,
+      "canonicalSha256": "41a9f4bc85c8bbaa63512def61442de6c6ec93986dfaed6478928ef4df193bf6",
+      "canonicalBytes": 16126,
+      "format": "json"
+    }
+  ],
+  "runtimeAdmissionChanged": false
+}
