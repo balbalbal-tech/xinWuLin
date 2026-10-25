@@ -1,0 +1,242 @@
+{
+  "baseCommit": "2b01c7891b8ddfe89ca8066c746787f267db49e8",
+  "attributesPreimage": "70b357bf09989598290a92df1832553e75bcc576",
+  "fixtureSeeding": "hash-object --no-filters plus update-index --cacheinfo; every blob cat-file byte-compared before checkout",
+  "inputCount": 25,
+  "beforeChanged": 25,
+  "afterChanged": 0,
+  "appendedPaths": [
+    "docs/skill-configuration/LITERAL-INVENTORY-CLOSURE.v1.json",
+    "docs/skill-configuration/helper-v3/source-audit.json",
+    "docs/skill-configuration/int32-line/shard-catalog.v1.json",
+    "server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs",
+    "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+    "server-business/Online/ActiveSkills/RuntimeSkillGasTable.cs",
+    "server-business/Online/ActiveSkills/SourceLearningExperienceParameters.cs",
+    "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+    "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+    "server-business/Online/GsWeaponSourceCatalog.cs",
+    "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+    "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+    "shared/Jianxia2.Shared.csproj",
+    "shared/MobileMapDefinitionConfiguration.cs",
+    "shared/MobilePortalPolicyConfiguration.cs",
+    "shared/MobileSkillRuntimeConfiguration.cs",
+    "shared/New_MobileMapDefinition.cs",
+    "shared/SourceSkills/SkillConfigurationCoverage.cs",
+    "shared/SourceSkills/SkillConfigurationParameters.cs",
+    "shared/SourceSkills/SkillConfigurationRelations.cs",
+    "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+    "tools/configuration-startup-preflight/expected.v1.json",
+    "tools/configuration-startup-preflight/expected.v2.json",
+    "tools/skill-configuration-query/input-catalog.v1.json"
+  ],
+  "files": [
+    {
+      "path": "docs/skill-configuration/LITERAL-INVENTORY-CLOSURE.v1.json",
+      "gitBlob": "a6535181c01ee45821ab145b10f1fb519db99e53",
+      "sha256": "a102b1ad133f1f3ec5df64fdef9c66798dc8f131fb94fb43b7b28eff5a8822f0",
+      "bytes": 86095,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "docs/skill-configuration/helper-v3/source-audit.json",
+      "gitBlob": "19de9528f435246447942ccd3e8a270de930ea1f",
+      "sha256": "41a9f4bc85c8bbaa63512def61442de6c6ec93986dfaed6478928ef4df193bf6",
+      "bytes": 16126,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "docs/skill-configuration/int32-line/shard-catalog.v1.json",
+      "gitBlob": "5c2953336b93bc77648be46757078aaf2a984e67",
+      "sha256": "2d905a45fc27b493481a663ddc2365dfbee8c4d6a160b43b20bb54949bf887f7",
+      "bytes": 12319,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs",
+      "gitBlob": "ca41b867149e1450e0ef3348d6e872f7926415a5",
+      "sha256": "f92e96304983633a6a9b157923c31e4499b8ed2d2ea2b9767f958e1779af5d56",
+      "bytes": 1910,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+      "gitBlob": "6fc37a3bfca8319ba1a788826bddbbadab3c5b0a",
+      "sha256": "d5f00b32e710fc7af244a0323eb82701d1532888f6d8e7ffa1f254507d0f53b4",
+      "bytes": 7987,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillGasTable.cs",
+      "gitBlob": "0d9333f86db5b0f53e964e57c2607a5150b1bfcf",
+      "sha256": "32f37ed8c5aa85d0f291b8c7c168f3746701b7d779ad28504a27214e5842a5a8",
+      "bytes": 5257,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceLearningExperienceParameters.cs",
+      "gitBlob": "9ade410f1c4230f32c6a43448f4e11aecc776304",
+      "sha256": "5feb8c8db33b4358cad0c12956a1feb4788005b0cfffb21a218b8d838596a0af",
+      "bytes": 5638,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "gitBlob": "1f688f755758caa13554847422c13b9cddc5e609",
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+      "bytes": 7445,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "gitBlob": "4833476b9bcd8bc2dd5bf31ea6e06ea643bc05a3",
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33",
+      "bytes": 15718,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/GsWeaponSourceCatalog.cs",
+      "gitBlob": "26494143005171d64db829725e0183b566dcf560",
+      "sha256": "33a329b0d63a2f1ba57a0a485d700267ef32c5126ed9ee98e45eaf92c0d74016",
+      "bytes": 5751,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "gitBlob": "4bc99e449ee33cc62a0e02eb5775cbb80f8c06c5",
+      "sha256": "afae0fdeb2f210981803792e70dc681d9a61e14374a6b4802682a24f2f4474f7",
+      "bytes": 9340,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "gitBlob": "70c755935116c458a77c2acb56ea46b5d46a032e",
+      "sha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "bytes": 3364,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "gitBlob": "b39d54846aa6c1d7acb45e876ece3904b6ed3892",
+      "sha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "bytes": 16771,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "gitBlob": "07fc70f95cfc24d0bead13528209adab978e4e8d",
+      "sha256": "b325d2704dd8ddcaca0a12e415aca4244666421a306ce7ee9ff514141f54548a",
+      "bytes": 1900,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/MobileMapDefinitionConfiguration.cs",
+      "gitBlob": "e4f6773727ddc0dab80a046ff8f0b138775dce0d",
+      "sha256": "7d8d29993ac9260f74a360342b191c75007480bcc7b504ff465db6014157bfd1",
+      "bytes": 3893,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/MobilePortalPolicyConfiguration.cs",
+      "gitBlob": "166ddc23334c22cdd6cc1ca47f0fde4170963b5f",
+      "sha256": "ed20a8b3b87b1d6c9560b6767db4afcd5131d1d21b11619d1f3d1e9d5a5ddc67",
+      "bytes": 4634,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/MobileSkillRuntimeConfiguration.cs",
+      "gitBlob": "751716ee9f4e209ecf5951398e68f8b67a8452e6",
+      "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be",
+      "bytes": 9311,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/New_MobileMapDefinition.cs",
+      "gitBlob": "130b436e5256ba1b70becbe119e21a8db9218900",
+      "sha256": "d80952446c2a23d6d06a89d9d540aa17cddd4e57f090310bd9ff144b4cbe44a1",
+      "bytes": 4661,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "gitBlob": "42cb13b82d8f27e0c15cc42b0389346cefbba8fa",
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb",
+      "bytes": 4426,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+      "gitBlob": "8391d5b55590b3490da8618f3c187fe86fdaf282",
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224",
+      "bytes": 11353,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+      "gitBlob": "85d62b75cc60cda04609fddb87a635e82869f44d",
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be",
+      "bytes": 4985,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "gitBlob": "93a1d30b40375f97d7bb8a27dd977252a971ea10",
+      "sha256": "19a3c2af34e58e8a0c3daf8f318bdcab3462bd705d72f93989304b22f3f5f4ca",
+      "bytes": 8539,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v1.json",
+      "gitBlob": "a5e2ea924e0325fae81f63040cbbdd89380d48ed",
+      "sha256": "44bad5e96ae0aa43f5def28dc51d96354a4a16f8c959d2c20f2d322a17bfaefd",
+      "bytes": 16361,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v2.json",
+      "gitBlob": "65b26b402644dd319df8aa4e431add546c8be806",
+      "sha256": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+      "bytes": 16447,
+      "beforeChanged": true,
+      "afterChanged": false
+    },
+    {
+      "path": "tools/skill-configuration-query/input-catalog.v1.json",
+      "gitBlob": "f099619b7e8e58da94cafc1de6a71bc824a0a522",
+      "sha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+      "bytes": 24564,
+      "beforeChanged": true,
+      "afterChanged": false
+    }
+  ],
+  "reviewedSourcePinsMatch": 19,
+  "newQueryCatalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+  "sourceBytesChanged": false,
+  "userGitConfigChanged": false,
+  "gameplayRun": false
+}

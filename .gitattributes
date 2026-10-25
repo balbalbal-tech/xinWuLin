@@ -858,3 +858,30 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 /server-business/Online/**/Resources/** -text
 /shared/Resources/** -text
 /config/** -text
+
+# Raw-byte pins used by offline startup preflight and skill configuration query.
+/docs/skill-configuration/LITERAL-INVENTORY-CLOSURE.v1.json -text
+/docs/skill-configuration/helper-v3/source-audit.json -text
+/docs/skill-configuration/int32-line/shard-catalog.v1.json -text
+/server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs -text
+/server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs -text
+/server-business/Online/ActiveSkills/RuntimeSkillGasTable.cs -text
+/server-business/Online/ActiveSkills/SourceLearningExperienceParameters.cs -text
+/server-business/Online/ActiveSkills/SourceSkillConfiguration.cs -text
+/server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs -text
+/server-business/Online/GsWeaponSourceCatalog.cs -text
+/server-business/Online/Jianxia2.BusinessHost.csproj -text
+/server-business/Online/SourceItems/CanonicalItemSourceBytes.cs -text
+/server-business/Online/SourceItems/SourceItemConfiguration.cs -text
+/shared/Jianxia2.Shared.csproj -text
+/shared/MobileMapDefinitionConfiguration.cs -text
+/shared/MobilePortalPolicyConfiguration.cs -text
+/shared/MobileSkillRuntimeConfiguration.cs -text
+/shared/New_MobileMapDefinition.cs -text
+/shared/SourceSkills/SkillConfigurationCoverage.cs -text
+/shared/SourceSkills/SkillConfigurationParameters.cs -text
+/shared/SourceSkills/SkillConfigurationRelations.cs -text
+/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs -text
+/tools/configuration-startup-preflight/expected.v1.json -text
+/tools/configuration-startup-preflight/expected.v2.json -text
+/tools/skill-configuration-query/input-catalog.v1.json -text
