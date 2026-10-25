@@ -40,7 +40,14 @@ internal sealed class ConfiguredCombatTestItemCatalog
     }
     internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(ConfiguredItemRegistry registry,byte[] manifest,IReadOnlyDictionary<string,byte[]> sources)
     {
-        var catalog=GsFullItemCatalog.Load(manifest,CanonicalSourceManifestSha256,sources);var actual=new List<CombatTestItemDefinition>();
+        return VerifySources(registry,GsFullItemCatalog.Load(manifest,CanonicalSourceManifestSha256,sources));
+    }
+    // Reuse one authenticated immutable six-table snapshot across directory chunks.
+    // An arbitrary caller-supplied manifest cannot become equipment authority.
+    internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(ConfiguredItemRegistry registry,GsFullItemCatalog catalog)
+    {
+        if(catalog.ManifestSha256!=CanonicalSourceManifestSha256)throw new InvalidDataException("gs_item_manifest_hash");
+        var actual=new List<CombatTestItemDefinition>();
         foreach(var entry in registry.Entries)
         {
             var row=GsPinnedItemSourceVerifier.Verify(catalog,new(new(entry.Genre,entry.Detail,entry.Particular),entry.SourcePath,entry.SourceSha256,entry.PhysicalLine,entry.SourceCells));
