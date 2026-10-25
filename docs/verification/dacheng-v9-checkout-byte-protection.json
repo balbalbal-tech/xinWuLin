@@ -1,0 +1,16 @@
+{
+  "before": {
+    "pins": 6,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+      "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+      "tools/configuration-startup-preflight/expected.v9.json"
+    ]
+  },
+  "after": {
+    "pins": 6,
+    "mismatches": []
+  },
+  "scope": "Six exact newly consumed Dacheng/preflight bytes; no runtime execution"
+}

@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v8.json"));
-if(Hash(expectedBytes)!="cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v9.json"));
+if(Hash(expectedBytes)!="860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -33,6 +33,10 @@ foreach(var pin in expected.GetProperty("runtimeSources").EnumerateArray()) {
 foreach(var pin in expected.GetProperty("jingangOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_jingang_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("dachengOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_dacheng_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -101,6 +105,19 @@ var jingangChild=FiniteNpcSubSkillArithmetic.JingangChild;string descriptorSha25
 if(descriptorSha256!=expected.GetProperty("jingangChildDescriptorSha256").GetString())throw new InvalidDataException("preflight_jingang_child_descriptor_pin");
 Record("jingangChildDescriptor",new{descriptorSha256,descriptor=jingangChild});
 Record("jingangOriginalSources",expected.GetProperty("jingangOriginalFiles"));
+var dachengPin=expected.GetProperty("dachengSourceValues");
+if(dachengPin.GetProperty("sourceSkillId").GetInt32()!=30||dachengPin.GetProperty("level").GetInt32()!=1)throw new InvalidDataException("preflight_dacheng_l1_domain");
+var dachengValues=DachengPassiveSource.Original.Values;string dachengValuesSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(dachengValues));
+if(dachengValuesSha256!=dachengPin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_dacheng_values_pin");
+Record("dachengL1Values",new{sourceSkillId=30,level=1,valuesSha256=dachengValuesSha256,values=dachengValues});
+// Read-only pure projection of the already-fixed source30 grant shape. No
+// Select/Rebase/Retire, live owner, store mutation, character, clock or RNG.
+var dachengState=new DachengPassiveState(NewDachengPassiveContributions.Policy,1,new(1,1),2,true,false,new(100,100,100));
+var dachengProjection=NewDachengPassiveContributions.Project(dachengState,new(DachengKnownInt.FromKnown(100),DachengKnownInt.FromKnown(100)));
+string dachengProjectionSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(dachengProjection));
+if(dachengProjectionSha256!=expected.GetProperty("dachengProjectionSha256").GetString())throw new InvalidDataException("preflight_dacheng_projection_pin");
+Record("dachengExistingProjection",new{projectionSha256=dachengProjectionSha256,projection=dachengProjection});
+Record("dachengOriginalSources",expected.GetProperty("dachengOriginalFiles"));
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

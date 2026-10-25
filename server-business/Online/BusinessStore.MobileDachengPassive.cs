@@ -16,13 +16,7 @@ internal sealed record StoredMobileDachengPassiveOwner
 }
 internal static class MobileDachengPassivePolicy
 {
-    private static readonly Lazy<DachengPassiveSource> Source=new(()=>
-    {
-        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
-            File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"dacheng","30.lua"))));
-    });
+    private static readonly Lazy<DachengPassiveSource> Source=new(()=>DachengPassiveSource.Original);
     private static DachengKnownInt K(int n)=>DachengKnownInt.FromKnown(n);
     internal static void InitializeFresh(OnlineState next,uint id)
     {

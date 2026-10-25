@@ -1,0 +1,557 @@
+{
+  "status": "COMPONENT_CONFIGURATION_PASS_ROOT_INTEGRATION_PENDING",
+  "baseCommit": "9813d10462405b66724ea01497f58a6ca794faa5",
+  "build": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  All projects are up-to-date for restore.\n  DachengPassiveConfigurationIntegrity -> /workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.54\n",
+    "kind": "Three actual production files compiled and linked against frozen actual Host output dependencies; not a full graph or updated Host build.",
+    "compiledProductionFiles": [
+      "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+      "server-business/Online/ActiveSkills/TumoSourceConfig.cs"
+    ],
+    "notCompiledUntilRoot": [
+      "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+      "tools/configuration-startup-preflight/Program.cs"
+    ],
+    "testOnlyWarningSuppression": "CS0436: actual linked component types intentionally shadow old Host dependency types. No production suppression or substitute source/signature stubs.",
+    "dependencyPins": [
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "bytes": 15062528,
+        "sha256": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c"
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "bytes": 1221984,
+        "sha256": "bfcd92a7bfdd174fb984240a61c311cd665a32437b6f4e68fa236da6eea876f3"
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 2384896,
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261"
+      }
+    ]
+  },
+  "component": {
+    "status": "DACHENG_PASSIVE_COMPONENT_CONFIGURATION_INTEGRITY_PASS",
+    "componentOnly": true,
+    "realHostDependencies": true,
+    "actualUpdatedHostBuildPending": true,
+    "sourceSkillId": 30,
+    "level": 1,
+    "originalMaxLevel": 10,
+    "sourceValues": {
+      "MaximumLifePercent": 5,
+      "MaximumManaPoints": 10,
+      "AccuracyPoints": 20
+    },
+    "sourceValuesSha256": "c81b8b3076796936eefcb5ec2a8e7121cb87883c7beb51960972ee11cb3a6c8d",
+    "freshProjection": {
+      "Hp": 100,
+      "MaxHp": 105,
+      "Mp": 100,
+      "MaxMp": 110,
+      "Accuracy": 120,
+      "Contribution": {
+        "MaximumLifePercent": 5,
+        "MaximumManaPoints": 10,
+        "AccuracyPoints": 20
+      }
+    },
+    "freshProjectionSha256": "7ff653a17338a12ec64fb550bce7dbaf6c4adbedae41ccdefceb88c107c60c3b",
+    "boundProjections": [
+      {
+        "baseline": {
+          "MaxHp": 1,
+          "MaxMp": 1,
+          "Accuracy": 0
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 1,
+          "Mp": 0,
+          "MaxMp": 11,
+          "Accuracy": 20,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 19,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 19,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 20,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 21,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 99,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 103,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 100,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 105,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 952381,
+          "MaxMp": 999990,
+          "Accuracy": 999980
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 1000000,
+          "Mp": 0,
+          "MaxMp": 1000000,
+          "Accuracy": 1000000,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      }
+    ],
+    "unchangedPureNoStackNoFreeHeal": true,
+    "rejectedOldErrorsAndSourceCases": 46,
+    "costVariant": null,
+    "hostStoreAndGameplayExecuted": false,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false
+  },
+  "costProfileVariant": {
+    "status": "DACHENG_PASSIVE_COMPONENT_CONFIGURATION_INTEGRITY_PASS",
+    "componentOnly": true,
+    "realHostDependencies": true,
+    "actualUpdatedHostBuildPending": true,
+    "sourceSkillId": 30,
+    "level": 1,
+    "originalMaxLevel": 10,
+    "sourceValues": {
+      "MaximumLifePercent": 5,
+      "MaximumManaPoints": 10,
+      "AccuracyPoints": 20
+    },
+    "sourceValuesSha256": "c81b8b3076796936eefcb5ec2a8e7121cb87883c7beb51960972ee11cb3a6c8d",
+    "freshProjection": {
+      "Hp": 100,
+      "MaxHp": 105,
+      "Mp": 100,
+      "MaxMp": 110,
+      "Accuracy": 120,
+      "Contribution": {
+        "MaximumLifePercent": 5,
+        "MaximumManaPoints": 10,
+        "AccuracyPoints": 20
+      }
+    },
+    "freshProjectionSha256": "7ff653a17338a12ec64fb550bce7dbaf6c4adbedae41ccdefceb88c107c60c3b",
+    "boundProjections": [
+      {
+        "baseline": {
+          "MaxHp": 1,
+          "MaxMp": 1,
+          "Accuracy": 0
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 1,
+          "Mp": 0,
+          "MaxMp": 11,
+          "Accuracy": 20,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 19,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 19,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 20,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 21,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 99,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 103,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 100,
+          "MaxMp": 100,
+          "Accuracy": 100
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 105,
+          "Mp": 0,
+          "MaxMp": 110,
+          "Accuracy": 120,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      },
+      {
+        "baseline": {
+          "MaxHp": 952381,
+          "MaxMp": 999990,
+          "Accuracy": 999980
+        },
+        "projection": {
+          "Hp": 0,
+          "MaxHp": 1000000,
+          "Mp": 0,
+          "MaxMp": 1000000,
+          "Accuracy": 1000000,
+          "Contribution": {
+            "MaximumLifePercent": 5,
+            "MaximumManaPoints": 10,
+            "AccuracyPoints": 20
+          }
+        }
+      }
+    ],
+    "unchangedPureNoStackNoFreeHeal": true,
+    "rejectedOldErrorsAndSourceCases": 46,
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "source30HasCostRow": false,
+      "parametersUnchanged": true
+    },
+    "hostStoreAndGameplayExecuted": false,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false
+  },
+  "staticManifestRejections": {
+    "status": "PASS",
+    "cases": [
+      {
+        "case": "empty",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_manifest_budget",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "null",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_manifest_null",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "schema",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_manifest_schema",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "duplicate",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_manifest_entry",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "unrelated_entry",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_manifest_entry",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "missing_group",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "dacheng_configuration_skill_domain",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "level",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "dacheng_configuration_level_domain",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "path",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_catalog_domain",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "identity",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "tumo_configuration_source_identity",
+          "originalOrLuaExecuted": false
+        }
+      },
+      {
+        "case": "terminator_budget",
+        "exitCode": 0,
+        "result": {
+          "status": "DACHENG_STATIC_MANIFEST_REJECTION_PASS",
+          "expected": "mana_source_unterminated",
+          "originalOrLuaExecuted": false
+        }
+      }
+    ],
+    "restoredManifestSha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430",
+    "isolatedComponentOutputOnly": true,
+    "legacyLuaApisInvoked": false
+  },
+  "transitivePathAudit": "Read every added call path before corrected invocation. No ReadGroup/OriginalManaBatch.ReadLevel/Query/Reader/LuaVm/native call is reachable from the new reader; ReadManaPointCost is pure. Existing static type initializer only creates a category string array.",
+  "preExecutionCorrection": {
+    "initialAttempt": "component called existing TumoSourceConfig.ReadDacheng, whose OriginalManaBatch.ReadLevel uses LuaVm",
+    "outcome": "stopped at DllNotFoundException business_lua during Native.Create; no native VM/script load or script execution",
+    "queuedVariantAttempt": "same pre-execution stop before correction",
+    "noNativeLibraryCopiedOrLoaded": true,
+    "correctedPath": [
+      "DachengPassiveSource.Original -> fixed file reads -> ReadOriginal",
+      "TumoSourceConfig.PrepareDachengOriginal -> PrepareGroup -> Sources/LoadManifest, SourceSkillConfiguration.Current/Require, RequireOriginal; no ReadGroup/Reader",
+      "independent exact helper/script SHA seals -> SourceSkillLiteralReader.ReadLevel (bounded static parser)",
+      "per-category record counts preserve manifest terminator budget",
+      "OriginalManaBatch.ReadManaPointCost only (pure strings/int parser, not ReadLevel/Query/Reader)",
+      "DachengPassiveSource.Parse unchanged identity/cost/exact record guard -> SourceMagicVectorParameters.Parse -> Z values",
+      "NewDachengPassiveContributions.Maximums uses those three values; fixed arithmetic and gates unchanged"
+    ],
+    "legacyTumoApisModified": "Static pre-VM preparation factored; public legacy paths and loader/check bodies retained; not invoked.",
+    "finalComponentPass": true,
+    "actualUpdatedHostBuild": "PENDING_ROOT",
+    "retainedWholeManifestValidation": true,
+    "attemptedLegacyCalls": 2,
+    "retainedRawStopStackCount": 1,
+    "allOldNativeFailureCasesPreserved": false,
+    "operationalChange": "Native VM load/query dependency removed only from the Dacheng production consumer; static provenance failure gates retained."
+  },
+  "retainedRawPreExecutionStop": "Unhandled exception. System.DllNotFoundException: Unable to load shared library 'business_lua' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: \n/workspace/scratch/82170c2f696a/recovery-20261024/sdk/shared/Microsoft.NETCore.App/8.0.21/business_lua.so: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/bin/Release/net8.0/business_lua.so: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/recovery-20261024/sdk/shared/Microsoft.NETCore.App/8.0.21/libbusiness_lua.so: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/bin/Release/net8.0/libbusiness_lua.so: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/recovery-20261024/sdk/shared/Microsoft.NETCore.App/8.0.21/business_lua: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/bin/Release/net8.0/business_lua: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/recovery-20261024/sdk/shared/Microsoft.NETCore.App/8.0.21/libbusiness_lua: cannot open shared object file: No such file or directory\n/workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/bin/Release/net8.0/libbusiness_lua: cannot open shared object file: No such file or directory\n\n   at Jianxia2.BusinessScripts.LuaVm.Native.Create(Callback callback, IntPtr context, UIntPtr limit, Int32 budget)\n   at Jianxia2.BusinessScripts.LuaVm..ctor(Func`2 host, UIntPtr memoryLimit, Int32 instructionBudget) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/ModernLua/LuaVm.cs:line 60\n   at OriginalManaBatch.Reader..ctor(Byte[] helper, Byte[] script, Int32 category, Int32 level) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs:line 103\n   at OriginalManaBatch.ReadLevel(Byte[] helper, Byte[] script, Int32 level, Int32 sourceMaximumLevel, IReadOnlyList`1 maximumRecordsByCategory) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs:line 64\n   at Jianxia2.BusinessHost.ActiveSkills.TumoSourceConfig.ReadGroup(String group, Int32 skillId, Int32 level, ReadOnlySpan`1 functions, ReadOnlySpan`1 script) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/TumoSourceConfig.cs:line 44\n   at Jianxia2.BusinessHost.ActiveSkills.TumoSourceConfig.ReadDacheng(Int32 skillId, Int32 level, ReadOnlySpan`1 originalFunctions, ReadOnlySpan`1 originalScript) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/TumoSourceConfig.cs:line 33\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/skill-dacheng-passive-configuration-20261025/overlay/tools/dacheng-passive-configuration-integrity/Program.cs:line 10\n",
+  "passiveDependencyAudit": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "pdbSha": "32035F7D84494B3B96B8C4F0B771525329CCE6B7C6FF8C72BE4DB64162F2D83A",
+      "fileSha": "32035F7D84494B3B96B8C4F0B771525329CCE6B7C6FF8C72BE4DB64162F2D83A"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "pdbSha": "378515F6FFF6A9A46D5A6D824C7098ADA0016069C2A79F5705E486E0E4D938ED",
+      "fileSha": "378515F6FFF6A9A46D5A6D824C7098ADA0016069C2A79F5705E486E0E4D938ED"
+    },
+    {
+      "resource": "SourceSkills.MasterTable",
+      "sha": "500BF4019DC2DC8783D72B8EA2CBE0D3CF8C72684E020284EDA6EBDD942353BE",
+      "path": "\\script\\skill\\少林俗家\\大乘如来心法.lua",
+      "codepoints": [
+        92,
+        115,
+        99,
+        114,
+        105,
+        112,
+        116,
+        92,
+        115,
+        107,
+        105,
+        108,
+        108,
+        92,
+        23569,
+        26519,
+        20439,
+        23478,
+        92,
+        22823,
+        20056,
+        22914,
+        26469,
+        24515,
+        27861,
+        46,
+        108,
+        117,
+        97
+      ]
+    }
+  ],
+  "artifactReceipts": [
+    {
+      "path": "evidence/component-build.log",
+      "bytes": 380,
+      "sha256": "c7f50e6c6d7ce4a03209dab948b34a0ab7530fe567d0e850cf78685b115954dd",
+      "gitBlob": "dfb8cdca3470305b32a8fd281612809fd2a378c6"
+    },
+    {
+      "path": "evidence/component-result.json",
+      "bytes": 2065,
+      "sha256": "15fdac59eac02022e004d2aaa9704d1e0c0fb0226594d6097c3f5e548bc16715",
+      "gitBlob": "77f15ba2d586b1f8f1110fd86759f24de95c13e6"
+    },
+    {
+      "path": "evidence/cost-profile-result.json",
+      "bytes": 2151,
+      "sha256": "32f27e878ea9d980cbb9b87a5042a5c6559b9d19174e724492c67bb8fbb826b1",
+      "gitBlob": "8c3a861efb5fba98e01536b5c11816804e59f1a4"
+    },
+    {
+      "path": "evidence/static-manifest-rejections.json",
+      "bytes": 2629,
+      "sha256": "77978bda246eccc2c59bc346728ba437ee0ba35bf11206f294cefc748a82ed78",
+      "gitBlob": "b343a5222ceb96823883c83a14707029d174de41"
+    },
+    {
+      "path": "evidence/legacy-reader-pre-execution-stop.stderr",
+      "bytes": 3450,
+      "sha256": "47a2018c51d6f25acfa2a33ed5440789a9b9e670bfd9de4c962385255c1eaaa0",
+      "gitBlob": "d6b7ef8cc090efae2dc9a69cc51081daad224195"
+    }
+  ],
+  "sourceTreeCopied": false,
+  "sharedMirrorWrites": false,
+  "gitWrites": false,
+  "originalScriptsLoadedOrExecuted": false,
+  "gameplayOrStoreExecuted": false,
+  "rootPending": [
+    "Updated actual Host build and source/PDB correspondence",
+    "V9 preflight build + deployed run + all 76 expected lines",
+    "Byte-protection fixture for new six raw-byte pins",
+    "Exact comparison of 72 old V8 noncheckpoint observations",
+    "Versioned root-generated current deployed preflight result; none fabricated here"
+  ]
+}

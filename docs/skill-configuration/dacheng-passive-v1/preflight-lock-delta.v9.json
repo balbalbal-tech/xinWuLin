@@ -1,0 +1,61 @@
+{
+  "existingReviewedSourcePinsChanged": [
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "oldSha256": "378515f6fff6a9a46d5a6d824c7098ada0016069c2a79f5705e486e0e4d938ed",
+      "newSha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7"
+    }
+  ],
+  "newSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+      "sha256": "27b7a8f9ae1245118d03db1a1ef06b922b25bc74b1ee2a34d221caa85810fb98"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+      "sha256": "6ef932229b1a60884c2f52a7a4abe2aaddf2f0c40cc549d782119555220c706c"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+    }
+  ],
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"
+    },
+    {
+      "path": "CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+    }
+  ],
+  "newExpectedManifestSha256": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+  "sourceValuePin": {
+    "sourceSkillId": 30,
+    "level": 1,
+    "sha256": "c81b8b3076796936eefcb5ec2a8e7121cb87883c7beb51960972ee11cb3a6c8d"
+  },
+  "existingProjectionSha256": "7ff653a17338a12ec64fb550bce7dbaf6c4adbedae41ccdefceb88c107c60c3b",
+  "sourceCount": 61,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "independentOriginalFilePinsTotal": 6,
+  "runtimeCostRows": 26,
+  "expectedOutputLines": 76,
+  "expectedPriorV8NoncheckpointObservations": 72,
+  "hostProjectChanged": false,
+  "embeddedResourceCountChanged": false,
+  "actualUpdatedHostBuild": "PENDING_ROOT",
+  "deployedV9PreflightResult": "PENDING_ROOT_NOT_GENERATED"
+}

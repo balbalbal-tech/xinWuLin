@@ -1,0 +1,185 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalScript": {
+    "path": "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+    "bytes": 1127,
+    "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+    "gitBlob": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc",
+    "upstreamPath": "script/skill/少林俗家/大乘如来心法.lua"
+  },
+  "master": {
+    "id": 30,
+    "line": 31,
+    "rawRowSha256": "a7bd524bd979565fabd5fb9f6937281be5ffa20f20b7bc755447e6ccd0f3a888",
+    "originalMaxLevel": 10,
+    "existingAdmittedLevel": 1,
+    "Type": "3",
+    "DamageType": "",
+    "UseAR": "0",
+    "path": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "rawLevelScript": "\\script\\skill\\少林俗家\\大乘如来心法.lua",
+    "firstPathCodepoints": [
+      92,
+      115,
+      99,
+      114,
+      105,
+      112,
+      116,
+      92,
+      115,
+      107,
+      105,
+      108
+    ]
+  },
+  "authoredProducerCurves": [
+    {
+      "magic": "state_life_max_percent_add",
+      "field": "damage_factor_z",
+      "points": [
+        [
+          1,
+          5
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "consumedLevel": 1,
+      "consumedValue": 5
+    },
+    {
+      "magic": "state_neili_max_point_add",
+      "field": "damage_factor_z",
+      "points": [
+        [
+          1,
+          10
+        ],
+        [
+          8,
+          24
+        ],
+        [
+          10,
+          30
+        ]
+      ],
+      "consumedLevel": 1,
+      "consumedValue": 10
+    },
+    {
+      "magic": "state_accuracy_point_increase",
+      "field": "damage_factor_z",
+      "points": [
+        [
+          1,
+          20
+        ],
+        [
+          10,
+          200
+        ]
+      ],
+      "consumedLevel": 1,
+      "consumedValue": 20
+    }
+  ],
+  "exactStaticRecords": [
+    {
+      "category": "SKILL_MAGIC_STATE_ATTRIB",
+      "index": 1,
+      "value": "state_life_max_percent_add,0,0,0,0,0,0,0,0,0,5,0,0,0,100,100"
+    },
+    {
+      "category": "SKILL_MAGIC_STATE_ATTRIB",
+      "index": 2,
+      "value": "state_neili_max_point_add,0,0,0,0,0,0,0,0,0,10,0,0,0,100,100"
+    },
+    {
+      "category": "SKILL_MAGIC_STATE_ATTRIB",
+      "index": 3,
+      "value": "state_accuracy_point_increase,0,0,0,0,0,0,0,0,0,20,0,0,0,100,100"
+    }
+  ],
+  "costRecords": [],
+  "manaPointCost": null,
+  "sourceLevelExpansion": false,
+  "runtimeAdmissionExpansion": false,
+  "currentAdmission": "BusinessStore.MobileDachengPassive.cs MobileDachengPassivePolicy.InitializeFresh -> NewDachengPassiveContributions.Create/Select; retained exact owner on restore; downstream reads frozen Grant values",
+  "fixedWitnessesNotConfiguration": [
+    "MobileDachengPassiveContract.Grant result105/110/120 and CanonicalRules",
+    "MobileDachengPassivePolicy exact projection assertions",
+    "NEW baseline100/100/100 and fresh L1/route0 grant",
+    "divisor100, max-bound1000000, checked truncation, clamping, unknown-input admission",
+    "revision1->2, no-stack/no-free-heal, retire/rebase rules",
+    "source ID30 / display11045 and old accepted frozen-grant equality"
+  ],
+  "deployedManifestEntry": {
+    "group": "dacheng",
+    "sourceSkillId": 30,
+    "sourcePath": "\\script\\skill\\少林俗家\\大乘如来心法.lua",
+    "level": 1,
+    "bytes": 1127,
+    "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+    "categoryQueryBudgets": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      3
+    ]
+  },
+  "manifestRemainsRequiredAndUnmodified": true,
+  "originalSourceOwnership": "Fixed AppContext CombatSkills/Resources/native/skillfunctions.lua and dacheng/30.lua. No MobileSkillRuntimeConfiguration profile path or runtime cost source is read by this producer. Source30 has no runtime-cost row.",
+  "transitiveStaticCallPath": [
+    "DachengPassiveSource.Original -> fixed file reads -> ReadOriginal",
+    "TumoSourceConfig.PrepareDachengOriginal -> PrepareGroup -> Sources/LoadManifest, SourceSkillConfiguration.Current/Require, RequireOriginal; no ReadGroup/Reader",
+    "independent exact helper/script SHA seals -> SourceSkillLiteralReader.ReadLevel (bounded static parser)",
+    "per-category record counts preserve manifest terminator budget",
+    "OriginalManaBatch.ReadManaPointCost only (pure strings/int parser, not ReadLevel/Query/Reader)",
+    "DachengPassiveSource.Parse unchanged identity/cost/exact record guard -> SourceMagicVectorParameters.Parse -> Z values",
+    "NewDachengPassiveContributions.Maximums uses those three values; fixed arithmetic and gates unchanged"
+  ],
+  "alreadyV8SealedTransitiveSourcePaths": [
+    "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+    "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+    "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+    "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs"
+  ],
+  "rawIdentityEvidence": [
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+      "gitBlob": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430",
+      "gitBlob": "1ef69841444425861690c59da36d43386255a93e"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json",
+      "bytes": 1374251,
+      "sha256": "500bf4019dc2dc8783d72b8ea2cbe0d3cf8c72684e020284eda6ebdd942353be",
+      "gitBlob": "625905bc1c5d537643c7749d3fc1c95428ec0f75"
+    }
+  ]
+}

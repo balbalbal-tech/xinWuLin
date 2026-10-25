@@ -1,0 +1,47 @@
+{
+  "baseCommit": "9813d10462405b66724ea01497f58a6ca794faa5",
+  "productionFiles": [
+    "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+    "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+    "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+    "server-business/Online/BusinessStore.MobileDachengPassive.cs"
+  ],
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "expectedV9Sha256": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+  "reviewedSourceFiles": 61,
+  "existingPinsChanged": [
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "oldSha256": "378515f6fff6a9a46d5a6d824c7098ada0016069c2a79f5705e486e0e4d938ed",
+      "newSha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7"
+    }
+  ],
+  "newRawBytePinsNeedingProtection": [
+    "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+    "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+    "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+    "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+    "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+    "tools/configuration-startup-preflight/expected.v9.json"
+  ],
+  "alreadyProtectedChangedPin": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+  "rootMustProduceDatedResult": true,
+  "expectedOutputLines": 76,
+  "priorV8NoncheckpointObservationsMustRemainExact": 72,
+  "newObservations": [
+    "dachengL1Values",
+    "dachengExistingProjection",
+    "dachengOriginalSources"
+  ],
+  "recommendedRootOrder": [
+    "Verify all base blob/hash preimages; apply only manifest-listed overlay files, preserving other lanes.",
+    "Add/check exact -text attributes for newly raw-byte-pinned paths; prove autocrlf fixture.",
+    "Build current actual Host and run passive DLL/PDB source integrity checks.",
+    "Build existing tools/configuration-startup-preflight against current Host graph; do not invoke legacy Lua APIs.",
+    "Run preflight on repository root with new default expected.v9.json; compare old 72 noncheckpoint lines byte-for-byte and capture new dated 76-line result.",
+    "Verify deployment tamper rejection for newly sealed Dacheng script and retained source-manifest only in isolated output; restore exact bytes.",
+    "Root alone commits/publishes coherent batch and verifies remote hashes."
+  ],
+  "noUpdatedHostOrDeployedPreflightClaimInThisPacket": true
+}

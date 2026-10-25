@@ -22,7 +22,8 @@ internal static class NewDachengPassiveContributions
 {
     internal const string Policy="NEW-source30-L1-known-baseline-no-stack-no-free-heal-v1";
     private const int Maximum=1000000;
-    private static readonly DachengPassiveValues SourceValues=new(5,10,20),None=new(0,0,0);
+    private static DachengPassiveValues SourceValues=>DachengPassiveSource.Original.Values;
+    private static readonly DachengPassiveValues None=new(0,0,0);
     internal static DachengPassiveState Create(DachengOwner owner,DachengPassiveSource source,DachengBaselineInput baseline)
     {
         ArgumentNullException.ThrowIfNull(source);
@@ -51,7 +52,8 @@ internal static class NewDachengPassiveContributions
         // Explicit NEW aggregation, not a recovered native HP/MP/accuracy formula.
         // Always recompute from the supplied passive-free baseline; never feed
         // the previous augmented output back as the base.
-        var b=s.Baseline;var after=new DachengBaseValues(checked(b.MaxHp+(int)((long)b.MaxHp*5/100)),checked(b.MaxMp+10),checked(b.Accuracy+20));
+        var values=SourceValues;
+        var b=s.Baseline;var after=new DachengBaseValues(checked(b.MaxHp+(int)((long)b.MaxHp*values.MaximumLifePercent/100)),checked(b.MaxMp+values.MaximumManaPoints),checked(b.Accuracy+values.AccuracyPoints));
         RequireBase(after);return after;
     }
     private static (int Hp,int Mp) ReadCurrent(DachengPassiveState before,DachengCurrentInput current)

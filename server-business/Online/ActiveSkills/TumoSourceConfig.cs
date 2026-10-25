@@ -34,6 +34,22 @@ internal static class TumoSourceConfig
 
     private static TumoSourceConfiguration ReadGroup(string group,int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
+        var source=PrepareGroup(group,skillId,level,functions,script);
+        var records=OriginalManaBatch.ReadLevel(source.Helper,source.Script,level,source.MaximumLevel,source.CategoryQueryBudgets)
+            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category=="SKILL_LEVEL_COST_ATTRIB").Select(r=>r.Value),0,int.MaxValue,"tumo_configuration_cost_shape");
+        // Preserve the original null/zero/int32 cost domain. This is not a price
+        // token and does not relax the existing execution owner's resource gates.
+        return new(skillId,level,records.AsReadOnly(),cost);
+    }
+    // Static provenance preparation only; never enters OriginalManaBatch.Reader.
+    // Keep all legacy manifest/group/level/catalog/identity checks shared verbatim.
+    internal static (byte[] Helper,byte[] Script,int MaximumLevel,int[] CategoryQueryBudgets) PrepareDachengOriginal(
+        int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+        =>PrepareGroup("dacheng",skillId,level,functions,script);
+    private static (byte[] Helper,byte[] Script,int MaximumLevel,int[] CategoryQueryBudgets) PrepareGroup(
+        string group,int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
         var manifest=Sources.Value;
         var source=manifest.Scripts.SingleOrDefault(s=>s.Group==group&&s.SourceSkillId==skillId)
             ??throw new NotSupportedException(group+"_configuration_skill_domain");
@@ -42,12 +58,7 @@ internal static class TumoSourceConfig
         if(source.SourcePath!=definition.LevelScript||!definition.MaxLevel.HasValue||level>definition.MaxLevel.Value)
             throw new InvalidDataException("tumo_configuration_catalog_domain");
         byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
-        var records=OriginalManaBatch.ReadLevel(helper,bytes,level,definition.MaxLevel.Value,source.CategoryQueryBudgets)
-            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
-        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category=="SKILL_LEVEL_COST_ATTRIB").Select(r=>r.Value),0,int.MaxValue,"tumo_configuration_cost_shape");
-        // Preserve the original null/zero/int32 cost domain. This is not a price
-        // token and does not relax the existing execution owner's resource gates.
-        return new(skillId,level,records.AsReadOnly(),cost);
+        return (helper,bytes,definition.MaxLevel.Value,source.CategoryQueryBudgets.ToArray());
     }
     private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,SourceIdentity identity)
     {
