@@ -1,0 +1,150 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "scope": "four template slots -> conditional signed initial actor assignments -> actual KActiveAttack2AI member call -> explicit-EAX selector leaf only",
+  "slices": [
+    {
+      "name": "template-slot-producer",
+      "start": "0x5f76a8",
+      "endExclusive": "0x5f77cf",
+      "bytes": 295,
+      "sha256": "b3a06741444183632daa8ff510a6e60d312542a9bb6a552581142b970c1590b5",
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "name": "actor-arguments",
+      "start": "0x5ad3f6",
+      "endExclusive": "0x5ad410",
+      "bytes": 26,
+      "sha256": "19e889ae9cfaac36ef4449fa10900c5dea897c27fe56165bff42647d46b002cc",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "name": "actor-template-lookup",
+      "start": "0x5ad470",
+      "endExclusive": "0x5ad488",
+      "bytes": 24,
+      "sha256": "41889e1e1c45a54b2c3c630fd7319b3d2f230ad71903bc0f2310468fe7f25d40",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "name": "actor-slot-copy",
+      "start": "0x5adbec",
+      "endExclusive": "0x5add51",
+      "bytes": 357,
+      "sha256": "ed628d8eef64acb0d37e000149ee273082996b7768e7ab60466d2caeebf27954",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "name": "actual-consumer-entry",
+      "start": "0xe09e1c",
+      "endExclusive": "0xe09e77",
+      "bytes": 91,
+      "sha256": "739c039dc14451ed10ae7cda5fc359ff814ede555794d34853ad82517dca5fdb",
+      "containingFde": {
+        "start": "0xe09e1c",
+        "endExclusive": "0xe0a2dd",
+        "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34"
+      }
+    },
+    {
+      "name": "selector-leaf",
+      "start": "0x58b442",
+      "endExclusive": "0x58b5d1",
+      "bytes": 399,
+      "sha256": "e21cc63126f30e5c6b4a71b3c24e0b562a4d91bd7aa9353d44690607366067fa",
+      "containingFde": {
+        "start": "0x58b442",
+        "endExclusive": "0x58b5d1",
+        "sha256": "e21cc63126f30e5c6b4a71b3c24e0b562a4d91bd7aa9353d44690607366067fa"
+      }
+    },
+    {
+      "name": "rand-import",
+      "start": "0x44bee8",
+      "endExclusive": "0x44bef8",
+      "bytes": 16,
+      "sha256": "8ba11cd73afc2c69bcb660e14e03d5e4bf7abefb42d0d5b3013abf01d084e995",
+      "containingFde": null
+    },
+    {
+      "name": "caller-class-constructor",
+      "start": "0xdfcec0",
+      "endExclusive": "0xdfcf1a",
+      "bytes": 90,
+      "sha256": "2a9aadd9bae61b363adccf863c9a3efe6afe2468096ffcf0a0eba06bd5cf09f6",
+      "containingFde": {
+        "start": "0xdfcec0",
+        "endExclusive": "0xdfcfac",
+        "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633"
+      }
+    }
+  ],
+  "directCalls": [
+    {
+      "address": "0x5ad47f",
+      "target": "0x5f816a",
+      "hex": "e8e6ac0400"
+    },
+    {
+      "address": "0xe09e6f",
+      "target": "0x58b442",
+      "hex": "e8ce1578ff"
+    },
+    {
+      "address": "0x58b51b",
+      "target": "0x44bee8",
+      "hex": "e8c809ecff"
+    }
+  ],
+  "randImport": {
+    "plt": "0x44bee8",
+    "got": "0x1e8ee18",
+    "relocation": "0000000001e8ee18  0000011d00000007 R_X86_64_JUMP_SLOT     0000000000000000 rand@GLIBC_2.2.5 + 0",
+    "stateOwnerSeedDistribution": "unavailable; not recovered or assumed"
+  },
+  "templateGlobal": {
+    "got": "0x1e8cfb0",
+    "relocation": "0000000001e8cfb0  000007c100000006 R_X86_64_GLOB_DAT      0000000002152880 g_NpcTemplate + 0"
+  },
+  "callerModule": {
+    "dynamicSymbol": "0000000001c25ac0 V _ZTV16KActiveAttack2AI",
+    "constructorVptrRelocation": "0000000001e8c8c0  0000044e00000006 R_X86_64_GLOB_DAT      0000000001c25ac0 _ZTV16KActiveAttack2AI + 0",
+    "vtableAddressPoint": "0x1c25ad0",
+    "objectMemberStorageOffset": "0x30",
+    "encodedVirtualMemberPointer": "0x59",
+    "vtableSlotOffset": "0x58",
+    "memberAddress": "0x1c25b28",
+    "target": "0xe09e1c",
+    "hex": "1c9ee00000000000",
+    "sha256": "5df55e165f5499c6d100284ad5f88b4d61a52376a14cafc2b16f1d6bc8e67ae1",
+    "scope": "one actual caller context, not universal natural-AI selection"
+  },
+  "outOfScope": [
+    "template load success and constructor admission",
+    "registration callee 0x6b2e4c side effects",
+    "later actor-array writes",
+    "sibling filtered selector 0x58b5d2",
+    "e09e77 onward caller flags/boss overrides/cast gates/command3",
+    "RNG state/seed/global ownership/distribution",
+    "live actor or AI ownership/admission/execution"
+  ]
+}

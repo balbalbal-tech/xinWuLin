@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "sourceSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "counts": {
+    "rows": 4952,
+    "slots": 19808,
+    "cleared": 13708,
+    "nonPositiveTotals": 1826,
+    "positiveRawIdReferences": 6104,
+    "copied": 6100,
+    "positiveTotals": 3126,
+    "zeroIdOrLevelWithChance": 12,
+    "negativeCopiedWeights": 3
+  },
+  "projectionSha256": "7aa8b19882aa98046214e6112b16f18a77144e98573505fcba20c33c4080bcb3",
+  "negativeExamples": [
+    {
+      "line": 3942,
+      "name": "战场女真巡逻",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    },
+    {
+      "line": 3943,
+      "name": "战场辽军巡逻",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    },
+    {
+      "line": 3950,
+      "name": "战车",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    }
+  ],
+  "positiveReferenceClearedExamples": [
+    {
+      "line": 3603,
+      "name": "巴图鲁",
+      "slot": 1,
+      "rawId": "701",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 701,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3633,
+      "name": "落霞仙子凌婉秋",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3634,
+      "name": "司马鸣风",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3635,
+      "name": "拓拔弘",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    }
+  ],
+  "scope": "independent pinned raw-row to unsigned stored tuple to signed actor assignment; not row-load eligibility or live state",
+  "csharpProjectionCrossCheck": "PASS"
+}
