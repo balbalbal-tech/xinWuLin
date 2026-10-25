@@ -78,3 +78,45 @@ internal sealed class StarterStoryConditionRules
         s.Length>0 && s.All(char.IsAsciiDigit) && int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out int n) && n>=min && n<=max && n.ToString(CultureInfo.InvariantCulture)==s ? n : throw Invalid();
     private static InvalidDataException Invalid()=>new("starter_condition_domain");
 }
+
+
+// Server-owned read adapters, not client callbacks or new source capabilities.
+// Profile differences are deliberate: ordinary rejects absent variables and uses
+// stricter pinned weapon identity; mobile retains its existing proof/catalog gate.
+internal sealed record StarterStoryConditionContext(int Level,
+    Func<int, int, bool> TaskVariableEquals,
+    Func<bool> NoPlayerRoute,
+    Func<bool> PreviousTaskComplete,
+    Func<int, bool> SpecifiedTaskComplete,
+    Func<int, bool> PlayerSex,
+    Func<StarterStoryCondition, bool> SourceEquipment);
+
+// Shared bounded runtime dispatcher for the already compiled conjunction vocabulary.
+// No source expression text, script, OR/group AST or task admission is accepted here.
+internal static class StarterStoryConditionEvaluator
+{
+    private static readonly IReadOnlyDictionary<StarterStoryConditionKind,
+        Func<StarterStoryCondition, StarterStoryConditionContext, bool>> Handlers =
+        new System.Collections.ObjectModel.ReadOnlyDictionary<StarterStoryConditionKind,
+            Func<StarterStoryCondition, StarterStoryConditionContext, bool>>(
+            new Dictionary<StarterStoryConditionKind, Func<StarterStoryCondition, StarterStoryConditionContext, bool>>
+            {
+                [StarterStoryConditionKind.MinimumLevel] = static (rule, context) => context.Level >= rule.Value,
+                [StarterStoryConditionKind.TaskVariableEquals] = static (rule, context) => context.TaskVariableEquals(rule.Key, rule.Value),
+                [StarterStoryConditionKind.NoPlayerRoute] = static (_, context) => context.NoPlayerRoute(),
+                [StarterStoryConditionKind.PreviousTaskComplete] = static (_, context) => context.PreviousTaskComplete(),
+                [StarterStoryConditionKind.SpecifiedTaskComplete] = static (rule, context) => context.SpecifiedTaskComplete(rule.Key),
+                [StarterStoryConditionKind.PlayerSex] = static (rule, context) => context.PlayerSex(rule.Value),
+                [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule)
+            });
+
+    internal static bool All(IReadOnlyList<StarterStoryCondition> rules, StarterStoryConditionContext context)
+    {
+        // Same upper bound as the source-reference compiler. Empty means an
+        // explicitly compiled empty conjunction, never an absent raw source cell.
+        if (rules.Count > 32) return false;
+        foreach (var rule in rules)
+            if (rule is null || !Handlers.TryGetValue(rule.Kind, out var handler) || !handler(rule, context)) return false;
+        return true;
+    }
+}

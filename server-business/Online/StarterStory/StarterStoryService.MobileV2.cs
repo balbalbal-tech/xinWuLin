@@ -7,14 +7,16 @@ internal sealed partial class StarterStoryService
     private readonly StarterStoryMobileV2Catalog? mobileTaskFlow;
     private bool IsMobileV2(StarterStoryCaller caller)=>state.AdventurePlayers.TryGetValue(caller.CharacterId,out var p)&&p.MobileTaskFlow is not null;
     internal string MobileV2Capability(int id)=>mobileTaskFlow?.Capability(id)??"mobile_task_v2_disabled";
-    private bool MobileV2Conditions(IReadOnlyList<StarterStoryCondition> rules,StoredAdventurePlayer p,LearningActor a,int id)=>rules.All(c=>c.Kind switch{
-        StarterStoryConditionKind.MinimumLevel=>a.Level>=c.Value,
-        StarterStoryConditionKind.TaskVariableEquals=>p.Tasks.GetValueOrDefault(c.Key)==c.Value,
-        StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
-        StarterStoryConditionKind.PreviousTaskComplete=>Complete(p,id-1),
-        StarterStoryConditionKind.SpecifiedTaskComplete=>Complete(p,c.Key),
-        StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(c.Value,p.Gender),
-        StarterStoryConditionKind.SourceEquipment=>mobileTaskFlow is not null&&MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow,p,c) is not null,_=>false});
+    private bool MobileV2Conditions(IReadOnlyList<StarterStoryCondition> rules,StoredAdventurePlayer p,LearningActor a,int id) =>
+        StarterStoryConditionEvaluator.All(rules, new StarterStoryConditionContext(a.Level,
+            // Preserve this profile's existing absent-variable zero behavior;
+            // this callback does not normalize absent source configuration cells.
+            (key, expected) => p.Tasks.GetValueOrDefault(key) == expected,
+            () => p.Route == 0,
+            () => Complete(p, id - 1),
+            taskId => Complete(p, taskId),
+            sourceSex => StarterStoryConditionRules.MatchesPlayerSex(sourceSex, p.Gender),
+            condition => mobileTaskFlow is not null && MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow, p, condition) is not null));
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";
@@ -73,3 +75,4 @@ internal sealed partial class StarterStoryService
                 actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly(),cashBefore,a.Economy!.Cash!.Value-cashBefore,a.Economy.Cash.Value,Array.AsReadOnly(proofs)));
         });
 }
+

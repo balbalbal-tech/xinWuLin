@@ -381,18 +381,16 @@ internal sealed partial class StarterStoryService
         effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
     }
     private static bool ConditionsMet(IReadOnlyList<StarterStoryCondition> conditions, StoredAdventurePlayer player, LearningActor actor, int taskId) =>
-        conditions.All(c => c.Kind switch
-        {
-            StarterStoryConditionKind.MinimumLevel => actor.Level >= c.Value,
-            StarterStoryConditionKind.TaskVariableEquals => player.Tasks.TryGetValue(c.Key, out long value) && value == c.Value,
-            StarterStoryConditionKind.NoPlayerRoute => !StarterStoryPolicy.ValidRoute(player.Route),
-            StarterStoryConditionKind.PreviousTaskComplete => taskId > 261 && Complete(player, taskId - 1),
-            // Original Equip observes the descriptor. Existing provenance and item
-            // identity checks remain stricter NEW admission, never weakened by config.
-            StarterStoryConditionKind.SourceEquipment => player.Inventory.Equipment.TryGetValue(c.Key, out long id) &&
-                player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item),
-            _ => false
-        });
+        StarterStoryConditionEvaluator.All(conditions, new StarterStoryConditionContext(actor.Level,
+            (key, expected) => player.Tasks.TryGetValue(key, out long value) && value == expected,
+            () => !StarterStoryPolicy.ValidRoute(player.Route),
+            () => taskId > 261 && Complete(player, taskId - 1),
+            // These kinds were not enabled in the ordinary evaluator. Sharing the
+            // registry must not import the mobile profile's extra capabilities.
+            _ => false,
+            _ => false,
+            condition => player.Inventory.Equipment.TryGetValue(condition.Key, out long id) &&
+                player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item)));
     private static bool HasRoom(StoredAdventurePlayer p, TaskSpaceReserve reserve) => p.Inventory.FreeCells >= reserve.FreeCells &&
         (long)p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= reserve.FreeWeight;
 
@@ -429,3 +427,4 @@ internal sealed partial class StarterStoryService
         item.SourceCatalogSha256 == StarterStoryCatalog.SourceSha256;
     private StarterStoryReply Rejected(string code, bool? saved = null) => new(false, saved ?? isSaved(), code, null, Array.Empty<StarterStoryEffect>());
 }
+
