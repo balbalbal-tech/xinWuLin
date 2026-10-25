@@ -43,6 +43,46 @@ public sealed class SourceMonsterReferencedContent
         return Parse(SourceSingleMapPopulationPreparation.ReadPortableRegularFile(absolutePath, MaximumBundleBytes), expectedSha256);
     }
 
+    /// <summary>Explicit pinned bundle set. No discovery, name fallback or duplicate winner selection.</summary>
+    public static SourceMonsterReferencedContent LoadIndex(string absoluteIndexPath,string expectedSha256)
+    {
+        Hex(expectedSha256,64);
+        if(!Path.IsPathFullyQualified(absoluteIndexPath))throw Bad("absolute_index_path");
+        byte[] bytes=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(absoluteIndexPath,64*1024);
+        if(Hash(bytes)!=expectedSha256)throw Bad("index_pin");
+        using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=8});
+        var root=document.RootElement;Keys(root,"schemaVersion","sourceRevisionSha1","sourceFileCount","bundles");
+        if(root.GetProperty("schemaVersion").GetInt32()!=1||Text(root,"sourceRevisionSha1")!=EvidenceRevision)throw Bad("index_identity");
+        int expectedCount=root.GetProperty("sourceFileCount").GetInt32();
+        var bundles=root.GetProperty("bundles");
+        if(expectedCount is <1 or >4096||bundles.ValueKind!=JsonValueKind.Array||bundles.GetArrayLength() is <1 or >64)throw Bad("index_count");
+        string directory=Path.GetDirectoryName(Path.GetFullPath(absoluteIndexPath))!;
+        var names=new HashSet<string>(StringComparer.Ordinal);
+        var combined=new Dictionary<string,SourceMonsterReferencedFile>(StringComparer.Ordinal);
+        long encoded=0,decoded=0;
+        foreach(var entry in bundles.EnumerateArray())
+        {
+            Keys(entry,"path","bytes","sha256");
+            string name=Text(entry,"path"),sha=Text(entry,"sha256");Hex(sha,64);
+            int length=entry.GetProperty("bytes").GetInt32();
+            if(name.Length is <1 or >128||name.Contains("..",StringComparison.Ordinal)||
+                name.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not ('-' or '_' or '.'))||
+                !name.EndsWith(".json",StringComparison.Ordinal)||!names.Add(name)||length is <1 or >MaximumBundleBytes)throw Bad("index_bundle_entry");
+            encoded=checked(encoded+length);if(encoded>16*1024*1024)throw Bad("index_encoded_budget");
+            byte[] input=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(Path.Combine(directory,name),length);
+            if(input.Length!=length)throw Bad("index_bundle_length");
+            var bundle=Parse(input,sha);
+            foreach(var file in bundle.Files.Values)
+            {
+                decoded=checked(decoded+file.Bytes);
+                if(decoded>16*1024*1024||combined.Count>=4096)throw Bad("index_decoded_budget");
+                if(!combined.TryAdd(file.RawReference,file))throw Bad("duplicate_reference_across_bundles");
+            }
+        }
+        if(combined.Count!=expectedCount)throw Bad("index_file_count");
+        return new(expectedSha256,combined);
+    }
+
     public static SourceMonsterReferencedContent Parse(byte[] bytes, string expectedSha256)
     {
         ArgumentNullException.ThrowIfNull(bytes);
