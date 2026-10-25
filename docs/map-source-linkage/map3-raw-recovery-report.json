@@ -1,0 +1,81 @@
+{
+  "schema": "map3-original-source-recovery-final-v1",
+  "clientMapId": 3,
+  "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "conversionRevision": "c68294fadf3699c5e9892bf28839a628f893071d",
+  "counts": {
+    "sourcePayloads": 1699,
+    "sourceMetaFiles": 1697,
+    "sourceWitnessFiles": 3396,
+    "sourceWitnessBytes": 42920476,
+    "cacheReuseTotal": 327,
+    "cacheSamePath": 4,
+    "cacheContentShaAliases": 323,
+    "newSourceReads": 3069,
+    "independentConvertedPngWitnesses": 761,
+    "convertedPngBytes": 19762434,
+    "verifiedSpriteTextureEdges": 909,
+    "verifiedTileArrays": 5,
+    "verifiedDefaultAnimations": 10
+  },
+  "validation": {
+    "sourceIdentitiesRehashed": true,
+    "declaredSetByteClosed": true,
+    "exactNullSpritePointerCount": 0,
+    "missing": 0,
+    "invalid": 0,
+    "unknownEdges": 0,
+    "mismatches": 0
+  },
+  "transport": {
+    "maximumConcurrentReads": 2,
+    "sourceRetries": 0,
+    "convertedRetries": 0,
+    "sharedPayloadWitnesses": 0,
+    "signedUrlsPersisted": false,
+    "sourceRepoWrites": false,
+    "gitWrites": false,
+    "sharedQueryWrites": false
+  },
+  "scope": {
+    "declaredSourceIdentityClosureOnly": true,
+    "sourceSemanticCompletenessClaimed": false,
+    "renderReady": false,
+    "runtimeActivation": false,
+    "gameplayTestsRun": false
+  },
+  "frozenFiles": {
+    "audit/source-witnesses.v1.json.gz": {
+      "bytes": 241639,
+      "sha256": "80524ff2bd44feaf0be33c2661fa2b2dc80031ef1fed16f0ab6158b7af45af92"
+    },
+    "audit/converted-texture-receipts.json": {
+      "bytes": 533686,
+      "sha256": "fabb95d2e9130be332a8ef6fb84b44f21d733e0d74b6fdb3ec72447e3886049b"
+    },
+    "audit/final.json": {
+      "bytes": 1795445,
+      "sha256": "00a6c1a6f123bffe504275cfdb10aeb0c932b5836e677aa48ac796eee3ded6f3"
+    },
+    "audit/input-layout.final.json": {
+      "bytes": 1029,
+      "sha256": "caacc2acbb1f2b60977efe818716390fa71d9b2a4fd0cdd30fa9f5a86bf492b4"
+    },
+    "audit/source-boundaries.json": {
+      "bytes": 1048,
+      "sha256": "aaa000881a610344101d878619a5a8749a9c28f274d8e0067705af89a981c78c"
+    },
+    "audit/cache-reuse-evidence.json": {
+      "bytes": 130718,
+      "sha256": "31d788b99e3e6846ace9a48da88fd0a26c9360ad6988f9b1e91b7f6a38a6a783"
+    },
+    "inputs/verified-payloads.json": {
+      "bytes": 643,
+      "sha256": "52253ec83e9cb7a315640a20932817187feb20f998ec9bdd2d5de095e6a6e3e4"
+    },
+    "inputs/reused-source-witnesses.json": {
+      "bytes": 98949,
+      "sha256": "b85fb560fa1788c6b3954138f311042d51d9ad0b38dc845a7702f610cac2b840"
+    }
+  }
+}

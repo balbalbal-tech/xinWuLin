@@ -67,6 +67,10 @@ STATIC_MAP29_PATH = 'source-map-render-closure-map29/closure.v1.json.gz'
 STATIC_MAP29_PIN = '4d2f1faac2c911cd4ee47250de8900c9cad43d8954a6e8e75f2fa7a00ceb9432'
 STATIC_MAP29_SOURCE_PIN = '599de3da6841802c473de866987c56b5c3c2fdadb8cc447567cc775c273fa023'
 STATIC_MAP29_CONVERTED_PIN = '468b8c91f617f6aed69ea9cb68139d1c97ed24309f8dff71c8266be373aa8761'
+STATIC_MAP3_PATH = 'source-map-render-closure-map3/closure.v1.json.gz'
+STATIC_MAP3_PIN = '15d4dcbfba9a45384751056cbd652c19b5dd351ca5b0e9f60f94c7485429efec'
+STATIC_MAP3_SOURCE_PIN = '80524ff2bd44feaf0be33c2661fa2b2dc80031ef1fed16f0ab6158b7af45af92'
+STATIC_MAP3_CONVERTED_PIN = 'fabb95d2e9130be332a8ef6fb84b44f21d733e0d74b6fdb3ec72447e3886049b'
 STATIC_MAP29_BOUNDARY_PATH = 'source-map-render-closure-map29/inactive-tile-boundary.json'
 STATIC_MAP29_BOUNDARY_PIN = '59044a7d89dd9e559aa36ab486be099fcc97da082ac8206ba62a0cc5aece04eb'
 STATIC_MAP33_NULL_PATH = 'source-map-render-closure-map33/source-null-sprite-renderers.v1.json'
@@ -279,7 +283,8 @@ class MapConfiguration:
             (STATIC_MAP93_PATH, STATIC_MAP93_PIN, (93,), STATIC_MAP93_SOURCE_PIN, STATIC_MAP93_CONVERTED_PIN),
             (STATIC_MAP107_PATH, STATIC_MAP107_PIN, (107,), STATIC_MAP107_SOURCE_PIN, STATIC_MAP107_CONVERTED_PIN),
             (STATIC_MAP33_PATH, STATIC_MAP33_PIN, (33,), STATIC_MAP33_SOURCE_PIN, STATIC_MAP33_CONVERTED_PIN),
-            (STATIC_MAP29_PATH, STATIC_MAP29_PIN, (29,), STATIC_MAP29_SOURCE_PIN, STATIC_MAP29_CONVERTED_PIN))
+            (STATIC_MAP29_PATH, STATIC_MAP29_PIN, (29,), STATIC_MAP29_SOURCE_PIN, STATIC_MAP29_CONVERTED_PIN),
+            (STATIC_MAP3_PATH, STATIC_MAP3_PIN, (3,), STATIC_MAP3_SOURCE_PIN, STATIC_MAP3_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
