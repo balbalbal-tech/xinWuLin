@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "checks": 262516,
+  "corpusRows": 4952,
+  "corpusSlots": 19808,
+  "cleared": 13708,
+  "copied": 6100,
+  "negative": 3,
+  "positiveTotals": 3126,
+  "nonPositiveTotals": 1826,
+  "zeroIdOrLevelWithChance": 12,
+  "matchCounts": {
+    "NoPositiveMasterKey": 13704,
+    "UniqueMasterId": 6085,
+    "MissingMasterId": 19
+  },
+  "positiveReferenceClearedExamples": [
+    {
+      "line": 3603,
+      "name": "巴图鲁",
+      "slot": 1,
+      "rawId": "701",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 701,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3633,
+      "name": "落霞仙子凌婉秋",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3634,
+      "name": "司马鸣风",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    },
+    {
+      "line": 3635,
+      "name": "拓拔弘",
+      "slot": 3,
+      "rawId": "2",
+      "rawLevel": "",
+      "rawChance": "",
+      "storedId": 2,
+      "storedLevel": 0,
+      "storedChance": 0
+    }
+  ],
+  "negativeExamples": [
+    {
+      "line": 3942,
+      "name": "战场女真巡逻",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    },
+    {
+      "line": 3943,
+      "name": "战场辽军巡逻",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    },
+    {
+      "line": 3950,
+      "name": "战车",
+      "slot": 3,
+      "rawChance": "500",
+      "storedByte": 244,
+      "actorWeight": -12
+    }
+  ],
+  "projectionSha256": "7aa8b19882aa98046214e6112b16f18a77144e98573505fcba20c33c4080bcb3",
+  "generatedVectors": 15552,
+  "scope": "source cells, immutable signed-slot projection and explicit-EAX pure selector; no original, bundle Load, RNG, AI or gameplay execution"
+}
