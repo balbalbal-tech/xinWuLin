@@ -1,0 +1,14 @@
+{
+  "before": {
+    "pins": 3,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+      "tools/configuration-startup-preflight/expected.v11.json"
+    ]
+  },
+  "after": {
+    "pins": 3,
+    "mismatches": []
+  },
+  "scope": "3 exact newly consumed V11 source/preflight bytes; no runtime execution"
+}

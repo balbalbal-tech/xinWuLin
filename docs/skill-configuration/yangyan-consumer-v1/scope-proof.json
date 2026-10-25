@@ -1,0 +1,52 @@
+{
+  "status": "PASS_EXACT_REVERSION_PROOF",
+  "oneProductionFile": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+  "revertingOnlyAddedReaderAndTwoOperandBindingsRestoresExactBaseBytes": true,
+  "existingValidateSourceAndRequireBytesBodiesUnchanged": true,
+  "allExistingResolveGuardsAndTailUnchanged": true,
+  "constantContractsAndSavedNetworkReceiptShapesUnchanged": true,
+  "newDataOnly": "A..E and complete source probability/coefficient vector; no fixed mechanics parameters moved into configuration.",
+  "unchanged": [
+    "player/staff/HP/owner/source identity gates",
+    "L1 and source2458 identity",
+    "hit/critical/settlement draws and seed ownership",
+    "no external sampling",
+    "clock/timing/network/save/receipt fields",
+    "MP/template/admission/resource owner policies",
+    "child/next/missile admission",
+    "literal contract/coverage strings"
+  ],
+  "operationalBoundary": "Existing original size/SHA checks remain mandatory. First successful-domain Resolve now triggers additional pinned helper/script rereads and literal/snapshot compilation before arithmetic/RNG, so IO/parser errors may be new. ValidateSource alone remains byte-closure-only. Neither old ValidateSource nor the new reader invokes a Lua VM; no native-VM dependency is removed or added. No literal fallback.",
+  "unchangedSources": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65731,
+      "sha256": "8f3fdee1e94dde1a16eb7261bf955b32408f235044d9c8bb464a297a600c93f7",
+      "gitBlob": "91becca27f0a20f14682161141082b81ee597ea2"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayerRootExtensionDefinitions.cs",
+      "bytes": 3534,
+      "sha256": "8458b13174c5e3bf4ca35dcbdf2ccac536cfc905460127098fc6ede8261ecaf6",
+      "gitBlob": "a47ad0074e4a6e63fc26a2045dbaf125d5ca3bf4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "bytes": 3634,
+      "sha256": "a400dba5ef1327fddda14d0b0d13dc796c000601ab1d1bc7575bfcbc068dd464",
+      "gitBlob": "450510618f8f3334b6f05b3c8f937954dd68dbcd"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "bytes": 15718,
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33",
+      "gitBlob": "4833476b9bcd8bc2dd5bf31ea6e06ea643bc05a3"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+    }
+  ]
+}

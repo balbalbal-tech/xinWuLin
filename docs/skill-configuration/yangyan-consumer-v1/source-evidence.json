@@ -1,0 +1,160 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalScript": {
+    "path": "script/skill/明教圣战/阳炎刀.lua",
+    "deployedPath": "CombatSkills/Resources/yangyan/2458.lua",
+    "bytes": 1486,
+    "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+    "gitBlob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054"
+  },
+  "master": {
+    "table": {
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/skill/skills.txt",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "encoding": "gb18030"
+    },
+    "sourceSkillId": 2458,
+    "sourceLine": 2153,
+    "rawRowSha256": "27cafe87c259a053d621c116eed938bac9555796026c36fd530275544da231c9",
+    "maxLevel": 1,
+    "rawLevelScript": "\\script\\skill\\明教圣战\\阳炎刀.lua"
+  },
+  "authoredParameterLines": [
+    {
+      "line": 39,
+      "text": "\tdamage_factor_a={{1,360},{1,360}},"
+    },
+    {
+      "line": 40,
+      "text": "\tdamage_factor_b={{1,360},{1,360}},"
+    },
+    {
+      "line": 41,
+      "text": "\tdamage_factor_c={{1,360},{1,360}},"
+    },
+    {
+      "line": 42,
+      "text": "\tdamage_factor_d={{1,360},{1,360}},"
+    },
+    {
+      "line": 43,
+      "text": "\tdamage_factor_e={{1,360},{1,360}},"
+    },
+    {
+      "line": 44,
+      "text": "\tprobability_factor_b={{1,20},{1,20}},"
+    },
+    {
+      "line": 45,
+      "text": "\tprobability_factor_x={{1,100},{1,100}},"
+    }
+  ],
+  "exactStaticRecords": [
+    {
+      "Category": "SKILL_LEVEL_BASE_ATTRIB",
+      "Index": 1,
+      "Value": "skill_sub_skill1_probability,30"
+    },
+    {
+      "Category": "SKILL_LEVEL_BASE_ATTRIB",
+      "Index": 2,
+      "Value": "skill_sub_skill1_factor,20"
+    },
+    {
+      "Category": "SKILL_LEVEL_BASE_ATTRIB",
+      "Index": 3,
+      "Value": "skill_gaslimit,-10"
+    },
+    {
+      "Category": "SKILL_LEVEL_COST_ATTRIB",
+      "Index": 1,
+      "Value": "cost_mana_point,1"
+    },
+    {
+      "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "Index": 1,
+      "Value": "missle_vanish_after_collide,1"
+    },
+    {
+      "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "Index": 2,
+      "Value": "missle_damage_interval,-1"
+    },
+    {
+      "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "Index": 3,
+      "Value": "missle_collide_npc_missle,0"
+    },
+    {
+      "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "Index": 1,
+      "Value": "damage_life_monster,360,360,360,360,360,0,0,0,0,0,0,20,0,100,100"
+    }
+  ],
+  "parameters": {
+    "Coefficients": {
+      "A": 360,
+      "B": 360,
+      "C": 360,
+      "D": 360,
+      "E": 360,
+      "F": 0,
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "PA": 0,
+    "PB": 20,
+    "PC": 0,
+    "PD": 100,
+    "PX": 100
+  },
+  "rawKnownFive10": 180,
+  "probabilityKnownInputs": 100,
+  "authoredVsDefault": "A..E360,PB20,PX100 are authored; remaining zero factors and PD100 are independently pinned helper defaults, retained in the exact full-vector guard. Actor/weapon0, level1, hit/defense/critical/series mechanics remain fixed code.",
+  "metadataNotNewAdmission": [
+    "subskill probability30/factor20",
+    "skill_gaslimit -10",
+    "MP1",
+    "three missile fields including interval-1",
+    "child2465/next2481 policy, dispatch and resource owners"
+  ],
+  "sourceOwnership": "Private Lazy reads original CombatSkills paths after existing ValidateSource script/helper/table SHA gates. No runtime-cost path or caller/saved snapshot can provide coefficients. Compiler snapshots and validates all8 records before parsing typed parameters.",
+  "runtimeCostSourceNotUsedForParameters": {
+    "sourceSkillId": 2458,
+    "displaySkillId": 11926,
+    "level": 1,
+    "mechanism": "bounded-mp-l1-v1",
+    "tableLine": 2153,
+    "tableLineSha256": "27cafe87c259a053d621c116eed938bac9555796026c36fd530275544da231c9",
+    "source": {
+      "localPath": "yangyan/2458.lua",
+      "upstreamPath": "script/skill/明教圣战/阳炎刀.lua",
+      "gitBlob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+      "bytes": 1486
+    },
+    "cost": {
+      "sourceKind": "lua-level-cost",
+      "sourceField": "cost_mana_point",
+      "consumerKind": "mp",
+      "amount": 1
+    }
+  },
+  "transitiveCalls": [
+    "OriginalParameters -> ConfiguredParameters -> existing ValidateSource (pure byte size/SHA checks)",
+    "ReadOriginalParameters -> existing ValidateSourceBytes/RequireBytes -> SourceSkillLiteralReader.ReadLevel (bounded static parser)",
+    "CompileOriginalParameters -> count8 -> defensive snapshot -> exact8-record equality -> SourceDamageMonsterParameters.CompileSingle",
+    "Resolve retains existing guard/projected-attribute inputs, then feeds parsed coefficients/probability to the same pure arithmetic"
+  ],
+  "noLegacyLuaReaderOnOldOrNewPath": true,
+  "liveCallsite": {
+    "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+    "line": 686,
+    "call": "YangyanRootCombatArithmetic.Resolve(cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive)"
+  }
+}

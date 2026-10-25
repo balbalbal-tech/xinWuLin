@@ -1,0 +1,223 @@
+{
+  "status": "COMPONENT_PASS_ROOT_ACTUAL_GRAPH_AND_DEPLOYED_V11_PENDING",
+  "baseCommit": "08fb0a202202a58c77e77ea3ce50f057506bd02a",
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  All projects are up-to-date for restore.\n  YangyanConsumerIntegrity -> /workspace/scratch/82170c2f696a/skill-yangyan-consumer-configuration-20261025/overlay/tools/yangyan-consumer-integrity/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.30\n",
+    "linkedActualProductionFiles": [
+      "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs"
+    ],
+    "dependencyPins": [
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "bytes": 15101952,
+        "sha256": "454e5e7e92e8c429a5ad455cb06c3dd85646031263e955dc251e784d076e209c",
+        "gitBlob": "4f36ca3516f1b67f857310c8e0463bcfce64a064"
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "bytes": 1230236,
+        "sha256": "3ced13ec52fcd09daa03a52260e3e4371e67d5b2d93a7a81cf6c99c3359fe696",
+        "gitBlob": "ff5c3579867ade1222757f589e1e190c24d5444a"
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 2384896,
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261",
+        "gitBlob": "7a0d38fea12f7143f41f5bbdf77bac798decec22"
+      }
+    ],
+    "dependencySource": "Reuse frozen thin compiled V10 output454e5e from consumer-v10-integration; no new full-source or Host-output snapshot copy.",
+    "testOnlyWarningSuppression": "CS0436 for one deliberately shadowed actual production type; no stubs or production suppression."
+  },
+  "runnerComponentCompile": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-yangyan-consumer-configuration-20261025/runner-compile/RunnerCompile.csproj (in 74 ms).\n  RunnerCompile -> /workspace/scratch/82170c2f696a/skill-yangyan-consumer-configuration-20261025/runner-compile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.85\n",
+    "scope": "New V11 Program + actual changed Yangyan file against frozen actual Host dependencies; runner not executed."
+  },
+  "component": {
+    "status": "YANGYAN_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "sourceSkillId": 2458,
+    "level": 1,
+    "parameters": {
+      "Coefficients": {
+        "A": 360,
+        "B": 360,
+        "C": 360,
+        "D": 360,
+        "E": 360,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "PA": 0,
+      "PB": 20,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100
+    },
+    "parametersSha256": "554eb2303c1ae4de1f2681b914dfab9adeeb33f32abbe2f657f1088d9067e77b",
+    "raw": 180,
+    "chance": 100,
+    "exactOriginalRecords": [
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_sub_skill1_probability,30"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_sub_skill1_factor,20"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 3,
+        "Value": "skill_gaslimit,-10"
+      },
+      {
+        "Category": "SKILL_LEVEL_COST_ATTRIB",
+        "Index": 1,
+        "Value": "cost_mana_point,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 1,
+        "Value": "missle_vanish_after_collide,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 2,
+        "Value": "missle_damage_interval,-1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 3,
+        "Value": "missle_collide_npc_missle,0"
+      },
+      {
+        "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "Index": 1,
+        "Value": "damage_life_monster,360,360,360,360,360,0,0,0,0,0,0,20,0,100,100"
+      }
+    ],
+    "rejections": 36,
+    "costVariant": null,
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "costVariant": {
+    "status": "YANGYAN_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "sourceSkillId": 2458,
+    "level": 1,
+    "parameters": {
+      "Coefficients": {
+        "A": 360,
+        "B": 360,
+        "C": 360,
+        "D": 360,
+        "E": 360,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "PA": 0,
+      "PB": 20,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100
+    },
+    "parametersSha256": "554eb2303c1ae4de1f2681b914dfab9adeeb33f32abbe2f657f1088d9067e77b",
+    "raw": 180,
+    "chance": 100,
+    "exactOriginalRecords": [
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_sub_skill1_probability,30"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_sub_skill1_factor,20"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 3,
+        "Value": "skill_gaslimit,-10"
+      },
+      {
+        "Category": "SKILL_LEVEL_COST_ATTRIB",
+        "Index": 1,
+        "Value": "cost_mana_point,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 1,
+        "Value": "missle_vanish_after_collide,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 2,
+        "Value": "missle_damage_interval,-1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 3,
+        "Value": "missle_collide_npc_missle,0"
+      },
+      {
+        "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "Index": 1,
+        "Value": "damage_life_monster,360,360,360,360,360,0,0,0,0,0,0,20,0,100,100"
+      }
+    ],
+    "rejections": 36,
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "cost": 2,
+      "staticCostVerified": true,
+      "originalParametersUnchanged": true
+    },
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "variantValidation": "Existing NEW schema acceptance plus changed runtime-cost source hash/size and static cost2 query. Original parameters stay unchanged. No complete startup/cast claim.",
+  "exactOldOutputChecks": "Pure existing five10 factor180/probability100 and all constant contract strings equal old literals/current Host constants. All other Resolve bytes remain exact; no live/RNG trace execution claimed.",
+  "noFullSourceTreeCopy": true,
+  "resolveSelectDrawCalled": false,
+  "originalLuaOrGsExecuted": false,
+  "hostOrStoreStarted": false,
+  "sharedSourceWrites": false,
+  "gitWrites": false,
+  "rootPending": [
+    "Actual current Host/PDB build validation",
+    "Byte-protection fixture",
+    "Deployed V11 82 lines and exact79 prior observations",
+    "Root-generated dated result; none fabricated here"
+  ],
+  "independentReadOnlyReview": {
+    "reviewer": "audit_remaining_configuration_consumers",
+    "dateUtc": "2026-10-25",
+    "result": "NO_BLOCKER",
+    "scope": "One production source diff plus static transitive dependencies; no reviewer builds/tests/execution",
+    "confirmed": [
+      "exact original seals before static literal parse",
+      "exact8 defensive record snapshot before compiler",
+      "owned private Lazy, no cost-profile/caller authority",
+      "same coefficients/probability and unchanged guards/draws/receipts",
+      "no legacy Lua path introduced or removed"
+    ],
+    "operationalCaveat": "First successful-domain Resolve adds pinned helper/script rereads and literal/snapshot compilation before RNG; IO/parser failures may be new. ValidateSource alone remains byte-closure-only."
+  }
+}

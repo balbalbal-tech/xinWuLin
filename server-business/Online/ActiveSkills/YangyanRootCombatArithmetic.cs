@@ -49,6 +49,45 @@ internal static class YangyanRootCombatArithmetic
             throw new InvalidDataException(reason);
     }
 
+    // Parameters are owned by the independently pinned originals above, not a
+    // runtime MP-cost profile or caller/saved attack snapshot.
+    private static readonly Lazy<SourceDamageMonsterParameters> ConfiguredParameters=new(()=>
+    {
+        ValidateSource(); // Preserve the existing script/helper/table gate.
+        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        return ReadOriginalParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"yangyan","2458.lua")));
+    });
+    internal static SourceDamageMonsterParameters OriginalParameters=>ConfiguredParameters.Value;
+    internal static SourceDamageMonsterParameters ReadOriginalParameters(byte[] helper,byte[] script)
+    {
+        ValidateSourceBytes(script);
+        RequireBytes(helper,7016,"1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818","yangyan_source_functions");
+        var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,1)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
+        return CompileOriginalParameters(records);
+    }
+    internal static SourceDamageMonsterParameters CompileOriginalParameters(IReadOnlyList<TumoSourceRecord> records)
+    {
+        ArgumentNullException.ThrowIfNull(records);
+        TumoSourceRecord[] exact=
+        [
+            new("SKILL_LEVEL_BASE_ATTRIB",1,"skill_sub_skill1_probability,30"),
+            new("SKILL_LEVEL_BASE_ATTRIB",2,"skill_sub_skill1_factor,20"),
+            new("SKILL_LEVEL_BASE_ATTRIB",3,"skill_gaslimit,-10"),
+            new("SKILL_LEVEL_COST_ATTRIB",1,"cost_mana_point,1"),
+            new("SKILL_LEVEL_MISSLE_ATTRIB",1,"missle_vanish_after_collide,1"),
+            new("SKILL_LEVEL_MISSLE_ATTRIB",2,"missle_damage_interval,-1"),
+            new("SKILL_LEVEL_MISSLE_ATTRIB",3,"missle_collide_npc_missle,0"),
+            new("SKILL_MAGIC_DAMAGE_ATTRIB",1,DamageVector)
+        ];
+        if(records.Count!=exact.Length)throw new InvalidDataException("yangyan_exact_source_configuration");
+        var snapshot=records.ToArray();
+        if(!snapshot.SequenceEqual(exact))throw new InvalidDataException("yangyan_exact_source_configuration");
+        // Full records stay witnesses, not new child/missile/resource admission.
+        return SourceDamageMonsterParameters.CompileSingle(snapshot);
+    }
+
     // This helper captures the actual existing 1001 item and projected attributes,
     // not GS24's coefficients, damage, sampling or receipt identity.
     internal static BladePhysicalAttackSnapshot Capture(OnlineState state, uint id) =>
@@ -83,9 +122,10 @@ internal static class YangyanRootCombatArithmetic
         var a = s.Attributes;
         // Source functions default absent F/M/X/Y/Z and PA/PC to0, PD to100.
         // A..E are the independently pinned2458 values, not Tumo400 or Wubu320.
+        var parameters=OriginalParameters;
         int raw = TrainingArithmetic.Factor(new(new(a.Strength18, a.Vitalty21, a.Dexterity19, a.Energy20, a.Observe22),
-            new(360, 360, 360, 360, 360, 0, 0, 0, 0), 0, 0, 1));
-        int factorProbability = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+            parameters.Coefficients, 0, 0, 1));
+        int factorProbability = TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);
         int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);

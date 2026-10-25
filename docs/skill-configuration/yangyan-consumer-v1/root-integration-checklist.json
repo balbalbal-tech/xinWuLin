@@ -1,0 +1,40 @@
+{
+  "productionFiles": [
+    "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs"
+  ],
+  "baseCommit": "08fb0a202202a58c77e77ea3ce50f057506bd02a",
+  "expectedV11Sha256": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+    "server-business/Online/CombatSkills/Resources/yangyan/2458.lua",
+    "tools/configuration-startup-preflight/expected.v11.json"
+  ],
+  "existingSourcePinsChanged": [],
+  "reviewedSourceCount": 68,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    }
+  ],
+  "expectedLines": 82,
+  "priorV10NoncheckpointLines": 79,
+  "newObservations": [
+    "yangyanConsumerParameters",
+    "yangyanOriginalSources"
+  ],
+  "rootActions": [
+    "Apply only listed overlay after base preimage verification; preserve disjoint task/item edits.",
+    "Add/check3 new raw-byte -text paths; prove checkout fixture.",
+    "Build current actual Host and check source/PDB correspondence.",
+    "Build/run configuration-startup-preflight; require82 lines and exact79 old noncheckpoint lines.",
+    "Capture versioned deployed V11 result and isolated new-original pin tamper evidence.",
+    "Root alone publishes coherent batch and verifies remote hashes."
+  ],
+  "historicalV1ThroughV10Untouched": true,
+  "actualUpdatedHostAndDeployedResultPending": true
+}

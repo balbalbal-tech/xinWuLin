@@ -1,0 +1,39 @@
+{
+  "baseCommit": "08fb0a202202a58c77e77ea3ce50f057506bd02a",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+      "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/yangyan/2458.lua",
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+    "server-business/Online/CombatSkills/Resources/yangyan/2458.lua",
+    "tools/configuration-startup-preflight/expected.v11.json"
+  ],
+  "expectedV11Sha256": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+  "reviewedSourceCount": 68,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 8,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    }
+  ],
+  "expectedLines": 82,
+  "previousV10NoncheckpointLines": 79,
+  "oldObservationsExpectedUnchanged": true,
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "actualUpdatedHostBuild": "PENDING_ROOT",
+  "deployedV11Result": "PENDING_ROOT_NOT_GENERATED"
+}

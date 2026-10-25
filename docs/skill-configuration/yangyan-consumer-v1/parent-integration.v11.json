@@ -1,0 +1,138 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V11",
+  "dateUtc": "2026-10-25",
+  "sourcePacketManifest": "/workspace/scratch/82170c2f696a/skill-yangyan-consumer-configuration-20261025/manifest.json",
+  "sourcePacketManifestSha256": "c2a2f967fa4293365bb898f64667d719b2cce527514061b52f829da278670b0e",
+  "frozen11PacketModified": false,
+  "actualSnapshotNote": "Root reports actual Host also includes six disjoint task/medicine consumer changes; those are independently reviewed and published by root. This report identifies the combined compiled bytes, not a skill-only binary.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "d11daf2ef018010f5c92d2fe38be01cad22b0952b4288607ae433b35ff06a76b",
+    "pdbSha256": "65ff0d287355c9d2c1de4ee44716955041ed47a0e674e595efd304909f165297",
+    "passiveDocumentCount": 681,
+    "mismatches": 0,
+    "all681SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/yangyan-v11-proof.json",
+      "bytes": 251781,
+      "sha256": "5dc19a5ca3fa95ca70410feba079c804d9850e47b47f939d99b4a540083e58ac",
+      "gitBlob": "9b9fa00eaef4f8ff063cffbfc661e94be5817c2d"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/yangyan-v11-host-build.log",
+        "bytes": 13664,
+        "sha256": "f625518b93789cf3ad7999a71176973369c530a237c1236f6768356b77a826f4",
+        "gitBlob": "072762070bc775e50842387c378e513b403dd946"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/yangyan-v11-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "727d966e7fe927a393f1ca71e6dc777b1edfc5b286d46bc071bfea09ff513e78",
+        "gitBlob": "072214b57a9f85fabaa3af509b417f866b8817ee"
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 82,
+    "result": {
+      "path": "docs/skill-configuration/yangyan-consumer-v1/preflight.v11.20261025.jsonl",
+      "bytes": 24005,
+      "sha256": "770d929a9546376e4f43a668b3792b1578dcaea9ff6318673fdb866663a62af2",
+      "gitBlob": "9d3c4fb2c6cc8814a54e4fd469b15b6ad8407c81"
+    },
+    "checkpointPins": {
+      "sources": 68,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV11Sha256": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+    "checkerDll": {
+      "bytes": 50176,
+      "sha256": "60574a75efe8843cd0b4b27e7d68c0af1751e914db437492c39e9790d922d260",
+      "gitBlob": "f4b6926d9d561c1e75755542a10b57e4b60ab221"
+    },
+    "checkerPdb": {
+      "bytes": 18896,
+      "sha256": "fb554d927e7dcfadbe98b36820b7f31c1f5ddb817766af8f1ee539ac6c5c26a7",
+      "gitBlob": "b450112c1ceae34a97b1284870e7665c5de8e43b"
+    },
+    "finalStatus": "pass",
+    "priorV10ResultSha256": "b06021916fe7d60b22b046081c6429b5e5d6737511eaf24c9cc5a71f3d3f51a3",
+    "priorV10NoncheckpointLines": 79,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "oldNoncheckpointConcatenationSha256": "2e6b8734fbd51420690d1bfbb67080c3a0ac66b5ad1a950aad7019fcfec60867",
+    "twoNewObservations": [
+      "yangyanConsumerParameters",
+      "yangyanOriginalSources"
+    ]
+  },
+  "isolatedDeploymentCheck": {
+    "noSourceTreeCopy": true,
+    "copiedActualCompiledOutputOnly": true,
+    "copiedFileCount": 282,
+    "copiedTotalBytes": 31793949,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-20261024/sdk/dotnet",
+      "/workspace/scratch/82170c2f696a/yangyan-v11-integration-20261025/isolated-output/Jianxia2.BusinessHost.Tests.dll",
+      "--source-root",
+      "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src"
+    ],
+    "isolatedBaselineExitCode": 0,
+    "isolatedBaselineOutputExactlyEqualsParentResult": true,
+    "isolatedBaselineStderrBytes": 0,
+    "tamperTarget": "CombatSkills/Resources/yangyan/2458.lua",
+    "mutation": "single byte XOR at offset20, unchanged length1486",
+    "originalSha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+    "mutatedSha256": "0c5005d9239fa1b20e0cba3af2c0c0b175a457b3291ab0a6e7886737aaa3d029",
+    "tamperExitCode": -6,
+    "tamperOutputBytes": 0,
+    "expectedError": "preflight_yangyan_original_pin:CombatSkills/Resources/yangyan/2458.lua",
+    "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_yangyan_original_pin:CombatSkills/Resources/yangyan/2458.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 47\n",
+    "restoredExactOriginal": true,
+    "sharedOutputModified": false,
+    "allSharedCompiledOutputFilesHashUnchanged": true,
+    "coreDumpsDisabled": true,
+    "nativeLibrariesCopied": false,
+    "evidence": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/yangyan-v11-integration-20261025/evidence/isolated-baseline.stdout",
+        "bytes": 24005,
+        "sha256": "770d929a9546376e4f43a668b3792b1578dcaea9ff6318673fdb866663a62af2",
+        "gitBlob": "9d3c4fb2c6cc8814a54e4fd469b15b6ad8407c81"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/yangyan-v11-integration-20261025/evidence/isolated-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/yangyan-v11-integration-20261025/evidence/yangyan-tamper.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/yangyan-v11-integration-20261025/evidence/yangyan-tamper.stderr",
+        "bytes": 287,
+        "sha256": "d7a2c14b7a189bb3ae4ccf9eaebcaac9254132c7712cfdae8636eac314c62cef",
+        "gitBlob": "ca019249b3cca2f1eece07cbcb67f312f11f16af"
+      }
+    ]
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}
