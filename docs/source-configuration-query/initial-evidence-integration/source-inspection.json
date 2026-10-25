@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "exactStaticOutputs": [
+    {
+      "path": "docs/source-monster-combat-seeds/defense-signed-call-arguments.asm",
+      "bytes": 2435,
+      "sha256": "8c803cdd9eadbf264c91668db4b2fe75c25bc9afe11f33090a799e29aa64caa0",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/health-branch-and-call-arguments.asm",
+      "bytes": 2439,
+      "sha256": "4da3725bb781e6ce69a57f4a5ba49004de64bf5a39b463e9d93c6be8d84a08a0",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/level-kind-gate-and-word-store.asm",
+      "bytes": 1264,
+      "sha256": "e00318cc8d017f5233088fb2af6f8fe1d340191083ba17a862456ffc2152c338",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/native-pins.json",
+      "bytes": 4597,
+      "sha256": "0889073e6a1336068a1c88584992c1a1d7cea79398b70d92719c343d2c8def0c",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/scalar-producers.asm",
+      "bytes": 4917,
+      "sha256": "cfe98af87fb13c0746ff56fb9a79e872d36472ed09f450b80d0420e0bef258f4",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "bytes": 61008,
+      "sha256": "021be8a505123e04f43acf86169a49f830445ceda43c27e6107ea87378a406b5",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/constructor-disassembly.txt",
+      "bytes": 51799,
+      "sha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/initial-write-helpers-disassembly.txt",
+      "bytes": 25909,
+      "sha256": "31cceb894296ad639db48211d076d917f090de15608d3bb846467769ae3f7908",
+      "exactlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/producer-disassembly.txt",
+      "bytes": 102143,
+      "sha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "exactlyReproduced": true
+    }
+  ],
+  "npcSourceAudit": {
+    "status": "PASS",
+    "sourceTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "sourceRows": 4952,
+    "seedFields": 29712,
+    "unsupported": 1,
+    "emptyDefaults": 9273,
+    "healthFallbackSeeds": 1283,
+    "levelWordTruncations": 0,
+    "defenseWordTruncations": 6,
+    "negativeDefenseArguments": 6,
+    "projectionSha256": "8288e531ecfe9abc3a8cf2a55fc87a1774bd9e3ded59fa6185ca0ef5a35f5697",
+    "fallbackExamples": [
+      {
+        "line": 2,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 3,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 4,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 5,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 6,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 7,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 8,
+        "name": "",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      },
+      {
+        "line": 9,
+        "name": "STR_G_MAN_STD",
+        "rawHealth": "",
+        "conditionalHealthArgument": 1,
+        "rawLevel": "",
+        "conditionalLevelWord": 0
+      }
+    ],
+    "originalExecuted": false,
+    "scope": "six exact source fields and conditional scalar constructor-argument oracle"
+  },
+  "itemSummary": {
+    "status": "PASS",
+    "counts": {
+      "unsupportedKeyRows": 127,
+      "initialWriteRows": 30216,
+      "canonicalRows": 30132,
+      "column5Parsed": 29379,
+      "column6Parsed": 16452,
+      "column6Blank": 13764,
+      "column5Blank": 837,
+      "nativeOnlyRows": 84
+    },
+    "projectionSha256": "48246c950232692f6bac731bef7e4e299bbf065ca95cfe0d04a7e0b4bb5eea60",
+    "fieldRanges": {
+      "5": {
+        "min": 0,
+        "max": 500
+      },
+      "6": {
+        "min": 0,
+        "max": 45000000
+      }
+    },
+    "column6AboveSignedInt16": 58
+  },
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false
+}

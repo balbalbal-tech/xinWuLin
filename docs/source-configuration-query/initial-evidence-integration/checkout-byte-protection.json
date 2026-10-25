@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "fixture": "disposable no-remote Git repository; add/index checkout only; deleted on exit",
+  "coreAutocrlf": true,
+  "baseCommit": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011",
+  "baseAttributesGitBlob": "45de32573742b5600e04ef39fb64db963ffc7913",
+  "protectedExactPaths": [
+    {
+      "path": "docs/source-monster-combat-seeds/defense-signed-call-arguments.asm",
+      "consumer": "tools/source-monster-combat-seed-check/pin_native.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "8c803cdd9eadbf264c91668db4b2fe75c25bc9afe11f33090a799e29aa64caa0",
+      "withoutNarrowProtectionSha256": "14de68b2e772a96a34b0cdf9296721cf860968ea2703765960c585857db96944",
+      "protectedSha256": "8c803cdd9eadbf264c91668db4b2fe75c25bc9afe11f33090a799e29aa64caa0",
+      "requiredProtection": true,
+      "unprotectedBytes": 2486,
+      "originalBytes": 2435,
+      "protectedBytes": 2435,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/health-branch-and-call-arguments.asm",
+      "consumer": "tools/source-monster-combat-seed-check/pin_native.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "4da3725bb781e6ce69a57f4a5ba49004de64bf5a39b463e9d93c6be8d84a08a0",
+      "withoutNarrowProtectionSha256": "0cac964cf95d8bc5fcc39a6e01631ed2c55ade2081be021a8a5a2ad68792b6a9",
+      "protectedSha256": "4da3725bb781e6ce69a57f4a5ba49004de64bf5a39b463e9d93c6be8d84a08a0",
+      "requiredProtection": true,
+      "unprotectedBytes": 2490,
+      "originalBytes": 2439,
+      "protectedBytes": 2439,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/level-kind-gate-and-word-store.asm",
+      "consumer": "tools/source-monster-combat-seed-check/pin_native.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "e00318cc8d017f5233088fb2af6f8fe1d340191083ba17a862456ffc2152c338",
+      "withoutNarrowProtectionSha256": "2d7abaf3425b94fc1c4fbb02e3a8299271c28f08e170cb160cc6a172626ec01f",
+      "protectedSha256": "e00318cc8d017f5233088fb2af6f8fe1d340191083ba17a862456ffc2152c338",
+      "requiredProtection": true,
+      "unprotectedBytes": 1291,
+      "originalBytes": 1264,
+      "protectedBytes": 1264,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/native-pins.json",
+      "consumer": "tools/source-monster-combat-seed-check/pin_native.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "0889073e6a1336068a1c88584992c1a1d7cea79398b70d92719c343d2c8def0c",
+      "withoutNarrowProtectionSha256": "62ce4122ec5ad76cd4909d2ab3f27e683904b252ccef4b77d92d355441d3cae6",
+      "protectedSha256": "0889073e6a1336068a1c88584992c1a1d7cea79398b70d92719c343d2c8def0c",
+      "requiredProtection": true,
+      "unprotectedBytes": 4735,
+      "originalBytes": 4597,
+      "protectedBytes": 4597,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/source-monster-combat-seeds/scalar-producers.asm",
+      "consumer": "tools/source-monster-combat-seed-check/pin_native.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "cfe98af87fb13c0746ff56fb9a79e872d36472ed09f450b80d0420e0bef258f4",
+      "withoutNarrowProtectionSha256": "ecb8684c3c08c0397647417af1088b3c50bbb8b5bc0e9c34c375379bcddeb6a2",
+      "protectedSha256": "cfe98af87fb13c0746ff56fb9a79e872d36472ed09f450b80d0420e0bef258f4",
+      "requiredProtection": true,
+      "unprotectedBytes": 5028,
+      "originalBytes": 4917,
+      "protectedBytes": 4917,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "consumer": "tools/source-item-base-scalar-initial-write-check/pin_source.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "021be8a505123e04f43acf86169a49f830445ceda43c27e6107ea87378a406b5",
+      "withoutNarrowProtectionSha256": "4fbc3f3486aa9a9511a8a19a8b3beffa49caac7e2dcc5e33f96331ebcb0f88ba",
+      "protectedSha256": "021be8a505123e04f43acf86169a49f830445ceda43c27e6107ea87378a406b5",
+      "requiredProtection": true,
+      "unprotectedBytes": 62928,
+      "originalBytes": 61008,
+      "protectedBytes": 61008,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/constructor-disassembly.txt",
+      "consumer": "tools/source-item-base-scalar-initial-write-check/pin_source.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "withoutNarrowProtectionSha256": "1ca936200e83c2c94deb89fd98cca00818aa41ac58397cdcb52ff07c7e3cf6b2",
+      "protectedSha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "requiredProtection": true,
+      "unprotectedBytes": 52721,
+      "originalBytes": 51799,
+      "protectedBytes": 51799,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/initial-write-helpers-disassembly.txt",
+      "consumer": "tools/source-item-base-scalar-initial-write-check/pin_source.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "31cceb894296ad639db48211d076d917f090de15608d3bb846467769ae3f7908",
+      "withoutNarrowProtectionSha256": "cd67f0c5660252567f0ba78a84fe86f361d09cf65df378f306f9690b3e8de8fd",
+      "protectedSha256": "31cceb894296ad639db48211d076d917f090de15608d3bb846467769ae3f7908",
+      "requiredProtection": true,
+      "unprotectedBytes": 26465,
+      "originalBytes": 25909,
+      "protectedBytes": 25909,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-base-scalar-initial-write/producer-disassembly.txt",
+      "consumer": "tools/source-item-base-scalar-initial-write-check/pin_source.py static reproduction followed by exact generated-vs-published native-evidence comparison",
+      "originalSha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "withoutNarrowProtectionSha256": "e09770b200c22c32bc8470da5f234a94ebe65a666ae254e2b19333beeef4982e",
+      "protectedSha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "requiredProtection": true,
+      "unprotectedBytes": 104091,
+      "originalBytes": 102143,
+      "protectedBytes": 102143,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    }
+  ],
+  "unchangedCompressedControls": [
+    {
+      "path": "docs/source-task-prize-targets/configuration-inventory.v1.json.gz",
+      "sha256": "e6dbeeada5f2897107c61d6808b2a2e8256b01589cc62e3a8ae3755e17f6b077",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    },
+    {
+      "path": "tools/source-configuration-query/native-seeds-check/direct-api.v1.json.gz",
+      "sha256": "a6f73c239c56631c919e3b6dc6e4412dbd0a63c08c338b8602f33b6d718628ba",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    },
+    {
+      "path": "tools/source-configuration-query/initial-evidence-check/direct-api.v1.json.gz",
+      "sha256": "e8eab293152f68d8d30d45c58187eee4e45cb5c1ba54f5e07c381aca04cba114",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    }
+  ],
+  "extraSourceOrQueryProtectionAdded": false,
+  "reasonSourceNotProtected": "New source/query files are compiled/interpreted normally, not newly fixed raw-byte input pins; existing original source resources already have -text protection.",
+  "broadPatternAdded": false,
+  "parentRepositoryWritten": false,
+  "publicationGitWritten": false
+}

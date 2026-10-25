@@ -37,9 +37,9 @@ source data. Each query loads **only its selected domain**.
 | `skill` | positive source ID, no level/version | `table-default-diagnostic`: separate existing diagnostic; opt-in only, no merge or fabricated levels |
 | `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
-| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
+| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
 | `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
-| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`; existing owned-template readers |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
 The API's historical `SourceMonster*` class names do **not** classify every source
@@ -58,10 +58,29 @@ native lookup hashes do not select a row; only the full template key is accepted
 Placement origins remain in `npc-placement`, whose views are unchanged. See
 `docs/source-monster-template-seeds/` for producer evidence and source scope.
 
+`npc --view combat-seeds` independently forwards the owned exact-row
+`SourceMonsterCombatSeeds.ReadTemplate` result: HP, level and four defense source
+fields, template bit patterns and conditional initial-store/call arguments.
+Unknown HP remains unknown, not fallback 1; signed defense arguments are not
+effective defense. No actor-kind gate, repeated template read or initialization
+reachability is inferred. This remains a template view, not placement or combat
+state. See `docs/source-monster-combat-seeds/`.
+
 Item tuples may have several canonical or native declaration candidates. All
 candidates and original order survive; no winner is selected. The stored-key
 view compares only an exactly representable raw tuple: it does not narrow the
 query, prove native insertion/lookup success, or supply inventory availability.
+
+`item --view native-initial-writes` maps the existing owner’s exact parsed-key
+and representable stored-key declaration lists through `ForDeclaration`, keeping
+all order/duplicates and nullable canonical identities. It exposes common-loader
+columns 5/6 and conditional initial writes, **not final price, weight or item
+state**. Later family-helper preservation stays `Unknown`; no winner is selected.
+Coverage separates 30,132 canonical and 84 native-only projections; 127 unsupported
+key rows remain owned/null-field evidence, not fabricated valid-key candidates.
+Canonical candidates remain a separate unchanged list. Out-of-range query tuples
+are not narrowed or aliased to a stored key. See
+`docs/item-configuration/native-base-scalar-initial-write/`.
 
 Task scope is the specific **StarterStory source catalog's original tables**, not
 all game tasks. The existing loader compiles metadata transitively, but this tool

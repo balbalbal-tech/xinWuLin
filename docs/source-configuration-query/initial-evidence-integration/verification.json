@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "baseCommit": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011",
+  "scope": "two additive immutable unified-query views plus two frozen producer packets",
+  "views": [
+    "npc/combat-seeds",
+    "item/native-initial-writes"
+  ],
+  "frozenPackets": [
+    {
+      "manifest": "npc-combat-seeds-20261025/PUBLICATION_FILES.json",
+      "sha256": "3e1d87c0ee8dd545e8409643919ad21a197b3ad894cc22c371668ee01042f40b",
+      "frozenFileCount": 13,
+      "allBytesPreserved": true
+    },
+    {
+      "manifest": "item-base-scalar-initial-write-20261025/FINAL_MANIFEST.json",
+      "sha256": "3311478b5b5270d0e92bcc89e6f6e1ea660f49c56de60a5efaac495d7fb8b935",
+      "frozenFileCount": 12,
+      "allBytesPreserved": true
+    }
+  ],
+  "preimages": [
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "bytes": 20577,
+      "sha256": "d27488ef132494aff5a621b0ad6dbdfd271d63f0f00024a04c174759106f2619",
+      "gitBlob": "b7363c8b9aa088ca9d351b5b48074d186645d538",
+      "ref": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "bytes": 16753,
+      "sha256": "e7b18e69c0956aa62e95abaa9b9410bdfc26bcfc938cdf4f2a04ce9bf9201c66",
+      "gitBlob": "62d079b4640bbe86cdcc1c29e65f49a147614717",
+      "ref": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "bytes": 11142,
+      "sha256": "e7277c7ca1df0428f42f9c1eb4e56c4174da33c83957a6f2559816b8def79dc2",
+      "gitBlob": "5c15881a3ffeea9263941bc97b5ee3ffc7031aed",
+      "ref": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 63222,
+      "sha256": "0ecd9a16eb71ad4ff9d4eaac8c4460a3d2e0eb67558f4b432bf7b7cc987fcae6",
+      "gitBlob": "45de32573742b5600e04ef39fb64db963ffc7913",
+      "ref": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011"
+    }
+  ],
+  "builds": [
+    {
+      "log": "verification/host-build.log",
+      "sha256": "6345b9f143ae0c1a580f7646289960ed3cd61ab5937d11ecb30526737bf13c3b",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/reader-build.log",
+      "sha256": "c9469b24ae90ccf1fdbcdedb1e6ad6bf480cb272a4c92f71682a3120df00bca3",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/checker-build.log",
+      "sha256": "75a2efdf6fd8fd0c53462625fff3416e1b22426e77a12e1b1b47208071e06bf3",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/baseline-build.log",
+      "sha256": "5d8fe8dc58bc862a4280110f32975b9d682eab675706f691ddeb5e4f0ab42a4f",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "buildSourceProof": {
+    "status": "PASS",
+    "reports": [
+      {
+        "dll": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+        "dllSha256": "6d56dc83017dc5644325e847654bea77f78197eaf32416859441f4518831dd00",
+        "pdb": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+        "pdbSha256": "3a60d9ba8b350c1d9c13f6e74f6e4b43eec876d422facdb077d0d27a21ab9559",
+        "pdbGuid": "aee2a359-6a7f-4898-9517-791c74e8162d",
+        "codeViewGuid": "aee2a359-6a7f-4898-9517-791c74e8162d",
+        "stamp": 3693531021,
+        "codeViewStamp": 3693531021,
+        "documents": [
+          {
+            "path": "server-business/Online/SourceMonsterCombatSeeds.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/npc-item-initial-query-20261025/src/server-business/Online/SourceMonsterCombatSeeds.cs",
+            "sha256": "1490812bb58c1db60aba51a732d043070e1619ce7d8bcfac9931f6e0318129be",
+            "pdbDocumentSha256": "1490812bb58c1db60aba51a732d043070e1619ce7d8bcfac9931f6e0318129be",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          },
+          {
+            "path": "server-business/Online/SourceItems/SourceNativeItemBaseScalarInitialWriteConfiguration.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/npc-item-initial-query-20261025/src/server-business/Online/SourceItems/SourceNativeItemBaseScalarInitialWriteConfiguration.cs",
+            "sha256": "94b9d9fda25bb62203186acb79b52c6319d009e7e34d138482b9f34d4c877054",
+            "pdbDocumentSha256": "94b9d9fda25bb62203186acb79b52c6319d009e7e34d138482b9f34d4c877054",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/npc-item-initial-query-20261025/src/server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+            "sha256": "8fa12dd698a656ab6d885b733ce1c4602575c5ee3e2042da703290773be22c4d",
+            "pdbDocumentSha256": "8fa12dd698a656ab6d885b733ce1c4602575c5ee3e2042da703290773be22c4d",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "dll": "tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "dllSha256": "a495bcdcc99913cca2d537a629e8d8eae5f3ac09f08683bdf8b789c7bd537b25",
+        "pdb": "tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+        "pdbSha256": "9326fb7f598651ee0486463c5ba2034be3f26c861fd2f6aa16a162d6a661f434",
+        "pdbGuid": "86efb5c4-adea-4df4-8b21-6694f0fc7c78",
+        "codeViewGuid": "86efb5c4-adea-4df4-8b21-6694f0fc7c78",
+        "stamp": 2907515592,
+        "codeViewStamp": 2907515592,
+        "documents": [
+          {
+            "path": "tools/source-configuration-query/HostReader.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/npc-item-initial-query-20261025/src/tools/source-configuration-query/HostReader.cs",
+            "sha256": "56c22737a85177eaffcef54d571458e3a5f43e7f66274ccf51907c4280a2b5a9",
+            "pdbDocumentSha256": "56c22737a85177eaffcef54d571458e3a5f43e7f66274ccf51907c4280a2b5a9",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      }
+    ],
+    "originalExecuted": false,
+    "hostStarted": false
+  },
+  "directApiChecks": 45,
+  "selectedQueryChecks": 155,
+  "npcSelectedRows": 6,
+  "itemSelectedTuples": 8,
+  "sourcePinInvariants": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "unchangedFromPublishedMirror": true,
+      "bytes": 9642,
+      "sha256": "bcecdf4fa8561a149c77f61c7e9119a8647ed6fb9a76bbd13e9a09f1110e61c7",
+      "gitBlob": "a0df9e1a34cf061072387b0badad651e3c644e81"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/Program.cs",
+      "unchangedFromPublishedMirror": true,
+      "bytes": 7144,
+      "sha256": "4d9a5e681f65bcab2333e8ce5b88835191b1e518998e15cf557ee591e7b94bc9",
+      "gitBlob": "375d31ebcb03d4c54fd798854a2956e5786e3719"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v5.json",
+      "unchangedFromPublishedMirror": true,
+      "bytes": 21050,
+      "sha256": "15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743",
+      "gitBlob": "b9a35cc351fdc9df7e0d96d319bfa844f9d4507e"
+    }
+  ],
+  "mapReaderPin": "544e30825c82faf04ed001db76c4c67ad21ceefde234486f225dcdc9c41cca3e",
+  "originalGsRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "npcManifestSha256": "148cbf3fdc0df715fa1353407b3542b135065af55ea112dc336c4447a6b8ce1d",
+  "npcReceiptSha256": "7246f7f2a5a516aa672bdcaf5bc7aecf88b5fde70f7b466ba35134e7004b0468",
+  "canonicalItemExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "itemCoverage": {
+    "initialWriteRows": 30216,
+    "canonicalRows": 30132,
+    "nativeOnlyRows": 84,
+    "unsupportedKeyRows": 127
+  },
+  "exactStaticReproductions": 9,
+  "narrowNewTextProtections": 9,
+  "unchangedCompressedControls": 3,
+  "priorExactJsonParity": [
+    "item/raw",
+    "item/restrictions",
+    "item/native-keys",
+    "npc/raw",
+    "npc/native-seeds",
+    "task/finish-plan/924",
+    "task/prize-targets/102",
+    "map/client-map/22"
+  ],
+  "boundedFinding": "No native parsed-key duplicates or stored-key collisions in these 29 pinned tables; canonical tuple 2,0,1154 has two separately retained canonical candidates. No global native uniqueness or winner claim.",
+  "existingViewJsonChanged": false,
+  "projectOrPreflightChanged": false,
+  "sourceParserAdded": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "hostStarted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "currentActorObserved": false,
+  "nativeWinnerSelected": false,
+  "finalPriceWeightClaimed": false,
+  "sharedMirrorWritten": false
+}

@@ -27,9 +27,9 @@ VIEWS = {
     'skill': ['records', 'table-default-diagnostic'],
     'map': ['gs-map', 'client-map', 'scene', 'teleport'],
     'material': ['source-facts'],
-    'item': ['raw', 'restrictions', 'native-keys'],
+    'item': ['raw', 'restrictions', 'native-keys', 'native-initial-writes'],
     'task': ['raw', 'references', 'finish-plan', 'finish-item-links', 'prize-targets'],
-    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds'],
+    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds', 'combat-seeds'],
     'npc-placement': ['raw', 'script'],
 }
 NAMESPACES = {'skill':'source-skill', 'item':'source-item-raw-tuple',

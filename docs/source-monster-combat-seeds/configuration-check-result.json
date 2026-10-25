@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "checks": 222992,
+  "sourceRows": 4952,
+  "seedFields": 29712,
+  "unsupported": 1,
+  "emptyDefaults": 9273,
+  "healthFallbackSeeds": 1283,
+  "levelWordTruncations": 0,
+  "defenseWordTruncations": 6,
+  "negativeDefenseArguments": 6,
+  "unsupportedExamples": [
+    {
+      "line": 4948,
+      "name": "\u4E1C\u65B9\u4E0D\u8D25",
+      "column": 4,
+      "raw": "50000000000"
+    }
+  ],
+  "negativeDefenseExamples": [
+    {
+      "line": 1272,
+      "name": "\u6768\u5EF6\u5FB7",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    },
+    {
+      "line": 1274,
+      "name": "\u5510\u559C",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    },
+    {
+      "line": 1275,
+      "name": "\u9EC4\u6B63\u4E00",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    },
+    {
+      "line": 1276,
+      "name": "\u53E4\u58A8",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    },
+    {
+      "line": 4803,
+      "name": "\u5170\u82B1BOSS",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    },
+    {
+      "line": 4804,
+      "name": "\u82F1\u5B50BOSS",
+      "column": 20,
+      "raw": "99000",
+      "storedWord": 33464,
+      "signedArgument": -32072,
+      "attribute": 26
+    }
+  ],
+  "projectionSha256": "8288e531ecfe9abc3a8cf2a55fc87a1774bd9e3ded59fa6185ca0ef5a35f5697",
+  "syntheticCases": 21,
+  "runtimeEnabled": false,
+  "originalExecuted": false,
+  "scope": "authenticated configuration integrity and conditional constructor scalar operands only; no source executable, actors, attributes, scaling or gameplay"
+}

@@ -107,13 +107,44 @@ internal static class SourceConfigurationHostReader
         };
     private static object Item(string view, int genre, int detail, int particular)
     {
-        View(view, "raw", "restrictions", "native-keys");
+        View(view, "raw", "restrictions", "native-keys", "native-initial-writes");
         var key = new SourceItemKey(genre, detail, particular);
         var source = SourceItemConfiguration.Current;
         var canonical = source.FindAll(key);
         object result;
         bool available;
-        if (view == "native-keys")
+        if (view == "native-initial-writes")
+        {
+            var evidence = SourceNativeItemBaseScalarInitialWriteConfiguration.Current;
+            var native = evidence.Declarations;
+            var parsed = native.FindParsedDeclarations(new(genre, detail, particular));
+            SourceNativeItemStoredKey? stored = genre is >= 0 and <= 255 && detail is >= 0 and <= 255
+                && particular is >= 0 and <= 65535 ? new((byte)genre, (byte)detail, (ushort)particular) : null;
+            var storedRows = stored.HasValue ? native.FindStoredDeclarations(stored.Value)
+                : Array.Empty<SourceNativeItemTemplateKeyRow>();
+            result = new
+            {
+                evidenceScope = SourceNativeItemBaseScalarInitialWriteConfiguration.EvidenceScope,
+                integerDomain = SourceNativeItemBaseScalarInitialWriteConfiguration.SupportedIntegerDomain,
+                precondition = SourceNativeItemBaseScalarInitialWriteConfiguration.PinnedBytesAndSelectionPrecondition,
+                exactParsedDeclarationWrites = parsed.Select(evidence.ForDeclaration).ToArray(),
+                exactRepresentableStoredKey = stored,
+                exactStoredDeclarationWrites = storedRows.Select(evidence.ForDeclaration).ToArray(),
+                canonicalCandidates = canonical,
+                coverage = new { tableCount = evidence.Tables.Count, declarationRows = evidence.Rows.Count,
+                    evidence.InitialWriteRows, evidence.CanonicalInitialWriteRows, evidence.NativeOnlyInitialWriteRows,
+                    evidence.UnsupportedKeyRows,
+                    unsupportedKeyMeaning = "retained-by-owner-with-null-fields-not-queryable-by-a-valid-tuple" },
+                storedComparisonStatus = stored.HasValue ? "exact-raw-tuple-equality-only" : "raw-tuple-not-representable-no-narrowing-performed",
+                laterFamilyHelperPreservation = SourceNativeItemUnprovenOutcome.Unknown,
+                nativeDuplicateOutcome = SourceNativeItemUnprovenOutcome.Unknown,
+                itemAvailability = SourceNativeItemUnprovenOutcome.Unknown,
+                selectedWinner = (object?)null, evidence.RuntimeEnabled,
+                scalarMeaning = "conditional-initial-source-derived-writes-not-final-price-weight-or-item-state"
+            };
+            available = parsed.Count > 0 || storedRows.Count > 0 || canonical.Count > 0;
+        }
+        else if (view == "native-keys")
         {
             var native = SourceNativeItemTemplateKeyConfiguration.Current;
             var parsed = native.FindParsedDeclarations(new(genre, detail, particular));
@@ -253,7 +284,7 @@ internal static class SourceConfigurationHostReader
     };
     private static object Npc(string view, string key, string root)
     {
-        View(view, "raw", "behavior", "skill-references", "signed-slots", "native-seeds");
+        View(view, "raw", "behavior", "skill-references", "signed-slots", "native-seeds", "combat-seeds");
         if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"\Anpcs:[0-9a-f]{64}:[1-9][0-9]{0,9}:[0-9a-f]{64}\z", System.Text.RegularExpressions.RegexOptions.CultureInvariant)
             || !int.TryParse(key.Split(':')[2], NumberStyles.None, CultureInfo.InvariantCulture, out int line) || line < 2)
             throw new ArgumentException("expected_exact_npcs_source_row_key");
@@ -279,6 +310,7 @@ internal static class SourceConfigurationHostReader
             "skill-references" => catalog.ReadTemplateSkills(key),
             "signed-slots" => SourceMonsterSkillSelectionProjection.ReadTemplate(catalog, key),
             "native-seeds" => SourceMonsterTemplateSeeds.ReadTemplate(catalog, key),
+            "combat-seeds" => SourceMonsterCombatSeeds.ReadTemplate(catalog, key),
             _ => throw new ArgumentException("unsupported_read_only_view")
         };
         return Envelope("SourceDataAvailable", true, keys, view, provenance,

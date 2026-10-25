@@ -1,0 +1,138 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "windows": [
+    {
+      "group": "scalar-producers",
+      "start": "0x5f71a4",
+      "endExclusive": "0x5f71dd",
+      "sha256": "706a508634be966c0eee1328ca747ff14dae3ea5eb092e94f1d81d1cd1daaf5d",
+      "bytes": 57,
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "scalar-producers",
+      "start": "0x5f786f",
+      "endExclusive": "0x5f78a8",
+      "sha256": "226183b04e6bc0fa5a12db31b3e2d0572fd8cb7ea8f599fe1304645283835199",
+      "bytes": 57,
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "scalar-producers",
+      "start": "0x5f74da",
+      "endExclusive": "0x5f75e2",
+      "sha256": "b424f1398e0016780389c9f896bf7be946b2b1e039ea95ef90b9f57a682c8622",
+      "bytes": 264,
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "level-kind-gate-and-word-store",
+      "start": "0x5ad5a2",
+      "endExclusive": "0x5ad5f7",
+      "sha256": "a1fde73319d5a64795a4144a6918770033b393c5fd20ab148294d7c165285616",
+      "bytes": 85,
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "health-branch-and-call-arguments",
+      "start": "0x5ad711",
+      "endExclusive": "0x5ad7cb",
+      "sha256": "7cc7502ce7329a6af094000c2aad9bc8e82169ccda45488aadce2508f7245577",
+      "bytes": 186,
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "defense-signed-call-arguments",
+      "start": "0x5ad7cb",
+      "endExclusive": "0x5ad87e",
+      "sha256": "188d31a6d7d095d38c0be749575298a46167645d81173e7af40c516ca79117a8",
+      "bytes": 179,
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    }
+  ],
+  "attributeCalls": [
+    {
+      "pc": "0x5ad74e",
+      "target": "0x60abe0",
+      "hex": "e88dd40500",
+      "sha256": "1d0cd45909eca6381ac2184d7efaa459c1efff1cdde46af60c1c15c8c138d0f6"
+    },
+    {
+      "pc": "0x5ad774",
+      "target": "0x60abe0",
+      "hex": "e867d40500",
+      "sha256": "5ab961fb2a5335e416f0428e0db36485130e282d3aa9f326524c2e300cced5bf"
+    },
+    {
+      "pc": "0x5ad7a5",
+      "target": "0x60abe0",
+      "hex": "e836d40500",
+      "sha256": "80583144bc0cdc9bd7acec7639ed5032cfce529691bfc30b7e093642c32773db"
+    },
+    {
+      "pc": "0x5ad7c6",
+      "target": "0x60abe0",
+      "hex": "e815d40500",
+      "sha256": "2771ea0bdad2ad09d73d64d7566c4471bd1eb33b2c2dcc122f55f0c917e8378d"
+    },
+    {
+      "pc": "0x5ad7ee",
+      "target": "0x60abe0",
+      "hex": "e8edd30500",
+      "sha256": "bfa8566cf9d156e621481862f5fded81a3c391aaa14e2255abc0391bac092553"
+    },
+    {
+      "pc": "0x5ad816",
+      "target": "0x60abe0",
+      "hex": "e8c5d30500",
+      "sha256": "bc67bf3e2c6eb4c7da4016a294cd19dbfc8258efdb98212e5a9b249579b8b1d1"
+    },
+    {
+      "pc": "0x5ad851",
+      "target": "0x60abe0",
+      "hex": "e88ad30500",
+      "sha256": "2b4288c457205f57058f8c8aebf8b50599fd5397b5d2e61e566c3a995cb83743"
+    },
+    {
+      "pc": "0x5ad879",
+      "target": "0x60abe0",
+      "hex": "e862d30500",
+      "sha256": "7b4459fe3b57aa1eb99656ce3d2c4affbb9255e5c87aeb5374d9a3639187f9e8"
+    }
+  ],
+  "scope": "HP/level/four-defense exact producers and conditional constructor operands only",
+  "unavailable": [
+    "native template selection and actual template rereads",
+    "actor kind15c gating and initialization reachability",
+    "60abe0 attribute side effects/results",
+    "current health/level/defense, modifiers, scaling and damage"
+  ],
+  "parserEvidence": "existing source-monster-skill-references/native-evidence.json pins numeric getter f5afd8/copy f5b6f0; implementation reused unchanged"
+}

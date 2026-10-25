@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "checks": 155,
+  "cases": [
+    {
+      "kind": "npc",
+      "physicalLine": 2,
+      "view": "combat-seeds",
+      "resultSha256": "fbbc7565794d93c6c370d8fb6e22604dbb507815f4ba13b6f96ab78b3269c053"
+    },
+    {
+      "kind": "npc",
+      "physicalLine": 13,
+      "view": "combat-seeds",
+      "resultSha256": "43a3e5be31bf73594ce71c1ab84310915fdda9c2d533d22356d124c42012761c"
+    },
+    {
+      "kind": "npc",
+      "physicalLine": 1272,
+      "view": "combat-seeds",
+      "resultSha256": "9f5a86dbc8a0d66a8f1b6116cdb6d6d854324cd34ceef903fa6af02f06022f77"
+    },
+    {
+      "kind": "npc",
+      "physicalLine": 4948,
+      "view": "combat-seeds",
+      "resultSha256": "1fa13cd638767b739a6bf1c54f8ca67c4fc1e6c1d695cebaa610ff8b31284265"
+    },
+    {
+      "kind": "npc",
+      "physicalLine": 129,
+      "view": "combat-seeds",
+      "resultSha256": "d1c0fa32759b8ea50975509dc9397b2cae5c3752f8c2763a5b22dcf264283b48"
+    },
+    {
+      "kind": "npc",
+      "physicalLine": 808,
+      "view": "combat-seeds",
+      "resultSha256": "2437f99fdebff2169473a0a700278c14aeb1c4854fd18ef8a1682785cb1c89e8"
+    },
+    {
+      "kind": "item",
+      "label": "native-only:settings/item/cape.txt",
+      "key": {
+        "genre": 0,
+        "detail": 152,
+        "particular": 1
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "1f48d44fc069c251f0f33fe5631df442cea1b009f352728e291c318990b1ca20"
+    },
+    {
+      "kind": "item",
+      "label": "native-only:settings/item/foot.txt",
+      "key": {
+        "genre": 0,
+        "detail": 154,
+        "particular": 3
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "af40ec80dd6be9b43e92b4f33a9aba5a80b9dc0743458b560c74f32d0423cf29"
+    },
+    {
+      "kind": "item",
+      "label": "native-only:settings/item/badge.txt",
+      "key": {
+        "genre": 0,
+        "detail": 153,
+        "particular": 1
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "e8417a9a26eee4956c906c0c982f2a247569d784516234144b1ea887136dcb4f"
+    },
+    {
+      "kind": "item",
+      "label": "native-only:settings/item/activity_item.txt",
+      "key": {
+        "genre": 2,
+        "detail": 198,
+        "particular": 1
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "fbd391cb98ef82b37232be967b54e935fd1495d5a201eb9b9715a4830120f2b7"
+    },
+    {
+      "kind": "item",
+      "label": "canonical-ambiguity",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 1154
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "cf69cd70a0355ec208abb5fb19a09044b5ae17be37bd83f5de3df9a480029407"
+    },
+    {
+      "kind": "item",
+      "label": "column5-blank",
+      "key": {
+        "genre": 0,
+        "detail": 100,
+        "particular": 8101
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "653e782add8168b33f25e923196e4d7e8a2df0f4253c7df3d7505fba95aa45d8"
+    },
+    {
+      "kind": "item",
+      "label": "column6-blank",
+      "key": {
+        "genre": 0,
+        "detail": 100,
+        "particular": 1
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "9b7f6017c095239abbfd4690d101d2598ab9d3fc30f127e28d922ac2ede8bbbd"
+    },
+    {
+      "kind": "item",
+      "label": "column6-above-int16",
+      "key": {
+        "genre": 2,
+        "detail": 1,
+        "particular": 1000
+      },
+      "parsedRows": 1,
+      "storedRows": 1,
+      "resultSha256": "ed97c5e82ee9e96a2e5e15863cffa56aead867aae7e5110da55acae302a73b62"
+    }
+  ],
+  "baseCommit": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011",
+  "mapReaderPin": "544e30825c82faf04ed001db76c4c67ad21ceefde234486f225dcdc9c41cca3e",
+  "originalGsOrLuaExecuted": false,
+  "hostStarted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "currentActorObserved": false,
+  "finalPriceWeightClaimed": false
+}
