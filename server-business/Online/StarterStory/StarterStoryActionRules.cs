@@ -30,39 +30,59 @@ internal sealed class StarterStoryActionRules
             if (!row.TryGetProperty("cells", out var values) || values.ValueKind != JsonValueKind.Array || values.GetArrayLength() != 10)
                 throw new InvalidDataException("starter_action_cells");
             var cells = values.EnumerateArray().Select(x => x.ValueKind == JsonValueKind.String ? x.GetString()! : throw new InvalidDataException("starter_action_cell_type")).ToArray();
-            int id = Positive(cells[0]); StarterStoryAction action;
-            switch (cells[1])
-            {
-                case "Exp": case "Money":
-                    EmptyAfter(cells, 3);
-                    action = new(id, cells[1] == "Exp" ? StarterStoryActionKind.Experience : StarterStoryActionKind.Cash, 0, Positive(cells[2]), "");
-                    break;
-                case "Tv":
-                    EmptyAfter(cells, 5); int key = Positive(cells[2]);
-                    // Persistence owns the canonical acceptance counter and the
-                    // recovered reset; arbitrary writable variables stay closed.
-                    if(key is not(3359 or 3378)||!int.TryParse(cells[3],NumberStyles.None,CultureInfo.InvariantCulture,out int amount)||amount<0)
-                        throw new InvalidDataException("starter_action_variable_capability");
-                    if(cells[4].Length!=0&&!int.TryParse(cells[4],NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out _))
-                        throw new InvalidDataException("starter_action_variable_assignment_flag");
-                    action=new(id,cells[4].Length==0?StarterStoryActionKind.AddTaskVariable:StarterStoryActionKind.SetTaskVariable,key,amount,"");
-                    break;
-                case "Stat":
-                    EmptyAfter(cells, 4);
-                    if (cells[2] != "MainTask_New1B" || cells[3] != "1") throw new InvalidDataException("starter_action_statistic_capability");
-                    action = new(id, StarterStoryActionKind.Statistic, 0, 1, cells[2]); break;
-                case "Item":
-                    EmptyAfter(cells, 4);
-                    try { _=(itemCatalog??SourceItemCatalog.Shipping).ResolveGrantArguments(cells[2],cells[3]); }
-                    catch(InvalidOperationException e) { throw new InvalidDataException("starter_action_item_capability:"+e.Message,e); }
-                    action = new(id, StarterStoryActionKind.SourceItem, 0, 1, cells[2],cells[3]); break;
-                default: throw new InvalidDataException("starter_action_kind_unsupported");
-            }
+            int id = Positive(cells[0]);
+            if (!SourceHandlers.TryGetValue(cells[1], out var handler))
+                throw new InvalidDataException("starter_action_kind_unsupported");
+            StarterStoryAction action = handler(id, cells, itemCatalog);
             if (!definitions.TryAdd(id, action)) throw new InvalidDataException("starter_action_duplicate_definition");
         }
         var accept = Resolve(acceptIds, definitions); var finish = Resolve(finishIds, definitions);
         return new(accept, finish);
     }
+    // Source type names are configuration keys, not executable method names.
+    // Registration is closed and ordinal; a new GS row type remains unsupported
+    // until its bounded host adapter and durable transaction contract are proven.
+    private static readonly IReadOnlyDictionary<string, Func<int, string[], SourceItemCatalog?, StarterStoryAction>> SourceHandlers =
+        new System.Collections.ObjectModel.ReadOnlyDictionary<string, Func<int, string[], SourceItemCatalog?, StarterStoryAction>>(
+            new Dictionary<string, Func<int, string[], SourceItemCatalog?, StarterStoryAction>>(StringComparer.Ordinal)
+            {
+                ["Exp"] = static (id, cells, _) => CompileAmount(id, cells, StarterStoryActionKind.Experience),
+                ["Money"] = static (id, cells, _) => CompileAmount(id, cells, StarterStoryActionKind.Cash),
+                ["Tv"] = static (id, cells, _) => CompileVariable(id, cells),
+                ["Stat"] = static (id, cells, _) => CompileStatistic(id, cells),
+                ["Item"] = CompileItem
+            });
+
+    private static StarterStoryAction CompileAmount(int id, string[] cells, StarterStoryActionKind kind)
+    {
+        EmptyAfter(cells, 3);
+        return new(id, kind, 0, Positive(cells[2]), "");
+    }
+    private static StarterStoryAction CompileVariable(int id, string[] cells)
+    {
+        EmptyAfter(cells, 5); int key = Positive(cells[2]);
+        // Preserve the existing persistence-owned capability and assignment flag
+        // interpretation. No arbitrary variable or additional source mode admitted.
+        if(key is not(3359 or 3378)||!int.TryParse(cells[3],NumberStyles.None,CultureInfo.InvariantCulture,out int amount)||amount<0)
+            throw new InvalidDataException("starter_action_variable_capability");
+        if(cells[4].Length!=0&&!int.TryParse(cells[4],NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out _))
+            throw new InvalidDataException("starter_action_variable_assignment_flag");
+        return new(id,cells[4].Length==0?StarterStoryActionKind.AddTaskVariable:StarterStoryActionKind.SetTaskVariable,key,amount,"");
+    }
+    private static StarterStoryAction CompileStatistic(int id, string[] cells)
+    {
+        EmptyAfter(cells, 4);
+        if (cells[2] != "MainTask_New1B" || cells[3] != "1") throw new InvalidDataException("starter_action_statistic_capability");
+        return new(id, StarterStoryActionKind.Statistic, 0, 1, cells[2]);
+    }
+    private static StarterStoryAction CompileItem(int id, string[] cells, SourceItemCatalog? itemCatalog)
+    {
+        EmptyAfter(cells, 4);
+        try { _=(itemCatalog??SourceItemCatalog.Shipping).ResolveGrantArguments(cells[2],cells[3]); }
+        catch(InvalidOperationException e) { throw new InvalidDataException("starter_action_item_capability:"+e.Message,e); }
+        return new(id, StarterStoryActionKind.SourceItem, 0, 1, cells[2],cells[3]);
+    }
+
     private static StarterStoryAction[] Resolve(string references, Dictionary<int, StarterStoryAction> definitions)
     {
         if (references.Length == 0) return [];
@@ -78,3 +98,4 @@ internal sealed class StarterStoryActionRules
         if (cells.Skip(start).Take(8-start).Any(x => x.Length != 0)) throw new InvalidDataException("starter_action_extra_parameters");
     }
 }
+
