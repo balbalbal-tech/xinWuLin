@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "componentOnly": true,
+  "newFullHostBuild": false,
+  "sourceDocumentsVerified": 4,
+  "referencedHostCopyExact": true,
+  "reports": [
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-initial-hash-20261025/component-host/Jianxia2.BusinessHost.dll",
+      "dllSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+      "pdbSha256": "4b2470afd8178f9d53d7fa8b7235280cdd87c6d8dc5d89b543ae12ca4b22b051",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterConfiguration.cs",
+          "sha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325",
+          "pdbDocumentSha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+          "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe",
+          "pdbDocumentSha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe"
+        }
+      ]
+    },
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-initial-hash-20261025/overlay/tools/source-monster-script-initial-hash-check/bin/Release/net8.0/SourceMonsterScriptInitialHashCheck.dll",
+      "dllSha256": "266d972cb5e6cde1694a5c43451d8b60fd00294a08c2a67e67a96e65243c7337",
+      "pdbSha256": "90fba17455f8cc57763d29449ed4a9dce6565f7e089fde7c502d32125a965213",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-script-initial-hash-20261025/overlay/server-business/Online/SourceMonsterScriptInitialHash.cs",
+          "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
+          "pdbDocumentSha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-script-initial-hash-20261025/overlay/tools/source-monster-script-initial-hash-check/Program.cs",
+          "sha256": "089fad631992df1c54d16e36c901f72cab285c043c5317befd0e93473aaa87cd",
+          "pdbDocumentSha256": "089fad631992df1c54d16e36c901f72cab285c043c5317befd0e93473aaa87cd"
+        }
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "hostStarted": false
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "fixture": "disposable no-remote Git index checkout, deleted on exit; no commit or publication repository mutation",
+  "coreAutocrlf": true,
+  "protectedExactPaths": [
+    {
+      "path": "docs/source-monster-script-initial-hash/bodyradius-boundary.asm",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "6f3566d82abc1c8b72ce735900337932950c907b7245c83f20ec4b08f438d49a",
+      "unprotectedCheckoutSha256": "6f35ac2cbe1b5f84fb6947d714ac8bf5321f2efd262bacbd0ce8592b7fddc84f",
+      "protectedCheckoutSha256": "6f3566d82abc1c8b72ce735900337932950c907b7245c83f20ec4b08f438d49a",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-script-initial-hash/byte-hash.asm",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "b5e26b10a4e2e71ff42720ae835927542c5866c3a47400e9961f95a17e15a5a3",
+      "unprotectedCheckoutSha256": "bcef677e82d70a9c191a160b3534896bff01000098ee8e08a261451695dc8e96",
+      "protectedCheckoutSha256": "b5e26b10a4e2e71ff42720ae835927542c5866c3a47400e9961f95a17e15a5a3",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-script-initial-hash/conditional-script-call.asm",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "4ef69823678a1f3becc8d6f23de2d8cc4dcbb6affbd5cba4bc086f964b90af4b",
+      "unprotectedCheckoutSha256": "4baf197db07b81d6984b414033b6dccfbfa6edf1a783010b5569995e9404a136",
+      "protectedCheckoutSha256": "4ef69823678a1f3becc8d6f23de2d8cc4dcbb6affbd5cba4bc086f964b90af4b",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-script-initial-hash/name-and-script-producers.asm",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "990f1c7df3351b99936717644c9ca086c736341796a9cdb3d971f6f3a7cbab94",
+      "unprotectedCheckoutSha256": "4d7fa94d9cf8c57a841771e68254b00d845030eaa520e1f3f3669c03285d2a81",
+      "protectedCheckoutSha256": "990f1c7df3351b99936717644c9ca086c736341796a9cdb3d971f6f3a7cbab94",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-script-initial-hash/native-pins.json",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "c8d3e50bae4b77bb9475de541608f0f4cf3264a7870b389f0b382bd81c4010c5",
+      "unprotectedCheckoutSha256": "e5a49c6a1a429f1f96931239bef04379337c8f2f0ac71c76bb6fdfa86f2912df",
+      "protectedCheckoutSha256": "c8d3e50bae4b77bb9475de541608f0f4cf3264a7870b389f0b382bd81c4010c5",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-script-initial-hash/string-getter-and-copy.asm",
+      "consumer": "tools/source-monster-script-initial-hash-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "ef803031ae691e9c78f0c6134618f43e73548c7cd9520b05e7b9c1d6313aab90",
+      "unprotectedCheckoutSha256": "7c4d95fb81448cb570653a8e47aed30bff1373eca68847b9cd181b719cf94c4b",
+      "protectedCheckoutSha256": "ef803031ae691e9c78f0c6134618f43e73548c7cd9520b05e7b9c1d6313aab90",
+      "requiresNarrowTextProtection": true
+    }
+  ],
+  "compressedControl": {
+    "path": "tools/source-configuration-query/script-initial-hash-check/direct-api.v1.json.gz",
+    "sha256": "19d6e01cac2f75a990b0e96f28949d12451900360f07d21e1a0c6371e4974713",
+    "binaryAutodetectionPreservesBytes": true
+  },
+  "broaderPatternAdded": false,
+  "sourceOrQueryProtectionsAdded": false,
+  "parentGitWritten": false
+}

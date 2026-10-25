@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "sourceDocumentsVerified": 6,
+  "integratedHostProducer": true,
+  "newHostBuildByThisLane": false,
+  "reports": [
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/host-reference/Jianxia2.BusinessHost.dll",
+      "dllSha256": "d7d1c47b485b4c42568811364e88ea8819b357e470239a4131927a7b7b89dc72",
+      "pdbSha256": "4dd0caae0012ac760ac8f6becafbbe73b4a327b510d1d633d9fc9b161341f52a",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterConfiguration.cs",
+          "sha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325",
+          "pdbDocumentSha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+          "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe",
+          "pdbDocumentSha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterScriptInitialHash.cs",
+          "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
+          "pdbDocumentSha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7"
+        }
+      ]
+    },
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/src/tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "dllSha256": "6efffdadd9ee81fbcab686b3f31495795d6d1c004fe8fa0157022ff60936c828",
+      "pdbSha256": "13572f8bd0712662c5562af78d9e75b725bc9c20d527b2a5ce987b6f9dc6fe90",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/src/tools/source-configuration-query/HostReader.cs",
+          "sha256": "772da55b8dced795baea06369f0cb38b824469fc981820ecad7e208b7c78b6aa",
+          "pdbDocumentSha256": "772da55b8dced795baea06369f0cb38b824469fc981820ecad7e208b7c78b6aa"
+        }
+      ]
+    },
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/baseline-reader/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "dllSha256": "275e066afad4660c9fbbae47df2545395ac0f1ea8c459f69d566ec4f966e4c60",
+      "pdbSha256": "65c00a4dffe16513fdf861c602858e36509e69da07b6c4d84f2124875e67ec38",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/baseline-reader/HostReader.cs",
+          "sha256": "b4d8a2a93f880a926c375a9a945d64f348f791608372d9af95aaaba23c89d2f5",
+          "pdbDocumentSha256": "b4d8a2a93f880a926c375a9a945d64f348f791608372d9af95aaaba23c89d2f5"
+        }
+      ]
+    },
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/src/tools/source-configuration-query/script-initial-hash-check/bin/Release/net8.0/ScriptInitialHash.Check.dll",
+      "dllSha256": "c545fe9eb1b3b542f710700fce35a91bbf18fdf2a389a50d007b3ed19626b6fd",
+      "pdbSha256": "5188414e0b89009870e3545ebe8cb6817f83af75ef1ae0ac84cb403956b57042",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-script-query-integration-20261025/src/tools/source-configuration-query/script-initial-hash-check/Program.cs",
+          "sha256": "4ac408d41557099ab5b93c2c081815da983d1e6434c54aa8ca77fb1e9962231c",
+          "pdbDocumentSha256": "4ac408d41557099ab5b93c2c081815da983d1e6434c54aa8ca77fb1e9962231c"
+        }
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "hostStarted": false
+}

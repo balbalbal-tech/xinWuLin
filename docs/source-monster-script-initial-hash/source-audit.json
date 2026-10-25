@@ -1,0 +1,973 @@
+{
+  "status": "PASS",
+  "sourceRows": 4952,
+  "rawNonempty": 103,
+  "namedNonempty": 102,
+  "ai32": 101,
+  "excludedNonempty": 1,
+  "distinctNamedReferences": 76,
+  "namedMaximumRawBytes": 54,
+  "namedProjectedZeroHashes": 0,
+  "distinctTextHashCollisions": 0,
+  "allOriginalBytesGbkRoundTrip": true,
+  "projectionSha256": "65bd3d13f69b241a7d8991f20d5fcf9b5a6f1f25ba98f68b7af3645ddbb9303c",
+  "nonemptyRows": [
+    {
+      "line": 2,
+      "name": "",
+      "rawBytesHex": "4149c0e0d0cdceaa3332b5c4cab1baf2b2c5bbe1c9fad0a7",
+      "rawAi": "0=普通对话类型",
+      "namePreludeStatus": "EmptyNameSkipped",
+      "initialHashBitsIfProducerReached": 3578131147
+    },
+    {
+      "line": 4277,
+      "name": "骷髅王(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1766594486
+    },
+    {
+      "line": 4278,
+      "name": "血魔人(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1766594486
+    },
+    {
+      "line": 4281,
+      "name": "冷香菱(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 504977502
+    },
+    {
+      "line": 4282,
+      "name": "孽魂(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 504977502
+    },
+    {
+      "line": 4284,
+      "name": "天然呆(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 948398057
+    },
+    {
+      "line": 4285,
+      "name": "憎恶(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 948398057
+    },
+    {
+      "line": 4287,
+      "name": "鬼将军(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 295567479
+    },
+    {
+      "line": 4288,
+      "name": "风魂(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 295567479
+    },
+    {
+      "line": 4290,
+      "name": "冰原幻象(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3716502853
+    },
+    {
+      "line": 4291,
+      "name": "冰女(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3716502853
+    },
+    {
+      "line": 4294,
+      "name": "血爪(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1120126441
+    },
+    {
+      "line": 4295,
+      "name": "怨鬼(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e7869616f626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4065913157
+    },
+    {
+      "line": 4297,
+      "name": "牛头(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e677975626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4043964584
+    },
+    {
+      "line": 4298,
+      "name": "马面(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e6779757869616f626f7373315f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3097491348
+    },
+    {
+      "line": 4301,
+      "name": "镇墓将军(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 213737865
+    },
+    {
+      "line": 4302,
+      "name": "镇墓统领(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 213737865
+    },
+    {
+      "line": 4305,
+      "name": "幻武弓者金(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2718829815
+    },
+    {
+      "line": 4306,
+      "name": "幻武弓者蓝(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2718829815
+    },
+    {
+      "line": 4308,
+      "name": "天赤蝎(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1223515971
+    },
+    {
+      "line": 4309,
+      "name": "海蓝蝎(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1223515971
+    },
+    {
+      "line": 4311,
+      "name": "兵马俑将军(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2302755716
+    },
+    {
+      "line": 4312,
+      "name": "兵马俑统领(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2302755716
+    },
+    {
+      "line": 4314,
+      "name": "持弓兵马俑金(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1957634050
+    },
+    {
+      "line": 4315,
+      "name": "持弓兵马俑蓝(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1957634050
+    },
+    {
+      "line": 4318,
+      "name": "古阳兽金(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1120126441
+    },
+    {
+      "line": 4319,
+      "name": "古阳兽蓝(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e7869616f626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4065913157
+    },
+    {
+      "line": 4321,
+      "name": "镇墓兽金(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e677975626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1765636587
+    },
+    {
+      "line": 4322,
+      "name": "镇墓兽蓝(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e6779757869616f626f7373325f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2189535202
+    },
+    {
+      "line": 4325,
+      "name": "智侠百晓生(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3502038402
+    },
+    {
+      "line": 4326,
+      "name": "九霞散人(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3502038402
+    },
+    {
+      "line": 4329,
+      "name": "义侠耿云飞(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1091121920
+    },
+    {
+      "line": 4330,
+      "name": "刀客(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1091121920
+    },
+    {
+      "line": 4332,
+      "name": "信侠梁尚玉(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 422486792
+    },
+    {
+      "line": 4333,
+      "name": "七色童子(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 422486792
+    },
+    {
+      "line": 4335,
+      "name": "礼侠辛清冉(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2786356428
+    },
+    {
+      "line": 4336,
+      "name": "大灰兔风(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2786356428
+    },
+    {
+      "line": 4338,
+      "name": "仁侠韩世猛(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3965926879
+    },
+    {
+      "line": 4339,
+      "name": "剑侠(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3965926879
+    },
+    {
+      "line": 4342,
+      "name": "白兔王(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1120126441
+    },
+    {
+      "line": 4343,
+      "name": "大白兔蓝(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e7869616f626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4065913157
+    },
+    {
+      "line": 4345,
+      "name": "黑兔王(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e677975626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 13989704
+    },
+    {
+      "line": 4346,
+      "name": "大黑兔(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e6779757869616f626f7373335f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1704667126
+    },
+    {
+      "line": 4349,
+      "name": "雷神(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1165977506
+    },
+    {
+      "line": 4350,
+      "name": "天兵(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c6c65697869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1165977506
+    },
+    {
+      "line": 4353,
+      "name": "蚩火使者(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2580595956
+    },
+    {
+      "line": 4354,
+      "name": "蚩火护法(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c68756f7869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2580595956
+    },
+    {
+      "line": 4356,
+      "name": "蛇妖(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3986711590
+    },
+    {
+      "line": 4357,
+      "name": "血鳞毒蟒(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c64757869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3986711590
+    },
+    {
+      "line": 4359,
+      "name": "李逵(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1504007369
+    },
+    {
+      "line": 4360,
+      "name": "大黑熊(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66656e677869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1504007369
+    },
+    {
+      "line": 4362,
+      "name": "琵琶仙(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1808337631
+    },
+    {
+      "line": 4363,
+      "name": "女琴仙(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c62696e677869626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1808337631
+    },
+    {
+      "line": 4366,
+      "name": "狼王(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1120126441
+    },
+    {
+      "line": 4367,
+      "name": "苍狼(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c74756a696e7869616f626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4065913157
+    },
+    {
+      "line": 4369,
+      "name": "黄虎王(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e677975626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3913511629
+    },
+    {
+      "line": 4370,
+      "name": "橙虎(召唤)",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a696e676a6974616978755c66616e6779757869616f626f73735f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2745172090
+    },
+    {
+      "line": 4396,
+      "name": "蝶衣",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c64696579695f627261696e2e6c7561",
+      "rawAi": "2",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2883790970
+    },
+    {
+      "line": 4397,
+      "name": "琉羽",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6c697579755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3746692279
+    },
+    {
+      "line": 4398,
+      "name": "苏璃",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c73756c695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 830606292
+    },
+    {
+      "line": 4399,
+      "name": "谢霜云",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c786965736875616e6779756e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2503103470
+    },
+    {
+      "line": 4400,
+      "name": "萧清",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c7869616f71696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4228302847
+    },
+    {
+      "line": 4401,
+      "name": "冷焱",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6c656e6779616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 926908907
+    },
+    {
+      "line": 4402,
+      "name": "顾清泠",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c677571696e676c696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1278150540
+    },
+    {
+      "line": 4403,
+      "name": "白诡",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6261696775695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2312232003
+    },
+    {
+      "line": 4404,
+      "name": "白逸",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c62616979695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2713725473
+    },
+    {
+      "line": 4405,
+      "name": "渡厄",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6475655f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 867206329
+    },
+    {
+      "line": 4406,
+      "name": "渡苦",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c64756b755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2010957648
+    },
+    {
+      "line": 4407,
+      "name": "沈朔风",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c7368656e7368756f66656e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1051132930
+    },
+    {
+      "line": 4408,
+      "name": "顾雁回",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c677579616e6875695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3914673657
+    },
+    {
+      "line": 4409,
+      "name": "杨铠",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c79616e676b61695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2823704133
+    },
+    {
+      "line": 4410,
+      "name": "杨乐心",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c79616e676c6578696e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3086400323
+    },
+    {
+      "line": 4411,
+      "name": "穆子衿",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6d757a696a696e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1297978991
+    },
+    {
+      "line": 4412,
+      "name": "宜修",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c79697869755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4226514582
+    },
+    {
+      "line": 4413,
+      "name": "宜平",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c796970696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3934655356
+    },
+    {
+      "line": 4414,
+      "name": "龙半云",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6c6f6e6762616e79756e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4160249120
+    },
+    {
+      "line": 4415,
+      "name": "龙修远",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6c6f6e677869757975616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1436026585
+    },
+    {
+      "line": 4416,
+      "name": "江源",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c6a69616e677975616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 4006399906
+    },
+    {
+      "line": 4417,
+      "name": "叶聿尘",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c796579756368656e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3610639274
+    },
+    {
+      "line": 4431,
+      "name": "鬼王",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c67756977616e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1767648779
+    },
+    {
+      "line": 4456,
+      "name": "同心阵-秋若水",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c746f6e6778696e5c71697572756f736875695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 41740437
+    },
+    {
+      "line": 4463,
+      "name": "嗜血罗刹",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c6a7571696e675c7368697875656c756f7368615f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1009787806
+    },
+    {
+      "line": 4478,
+      "name": "单人琉羽",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6c697579755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2457434011
+    },
+    {
+      "line": 4479,
+      "name": "单人苏璃",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c73756c695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2582983229
+    },
+    {
+      "line": 4480,
+      "name": "单人谢霜云",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c786965736875616e6779756e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 703300442
+    },
+    {
+      "line": 4481,
+      "name": "单人萧清",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c7869616f71696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1953366812
+    },
+    {
+      "line": 4482,
+      "name": "单人冷焱",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6c656e6779616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 834449913
+    },
+    {
+      "line": 4483,
+      "name": "单人顾清泠",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c677571696e676c696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2145570459
+    },
+    {
+      "line": 4484,
+      "name": "单人白诡",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6261696775695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1308193092
+    },
+    {
+      "line": 4485,
+      "name": "单人白逸",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c62616979695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2993775068
+    },
+    {
+      "line": 4486,
+      "name": "单人渡厄",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6475655f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 954188168
+    },
+    {
+      "line": 4487,
+      "name": "单人渡苦",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c64756b755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3257230486
+    },
+    {
+      "line": 4488,
+      "name": "单人沈朔风",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c7368656e7368756f66656e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2212883946
+    },
+    {
+      "line": 4489,
+      "name": "单人顾雁回",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c677579616e6875695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2794921875
+    },
+    {
+      "line": 4490,
+      "name": "单人杨铠",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c79616e676b61695f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2537961808
+    },
+    {
+      "line": 4491,
+      "name": "单人杨乐心",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c79616e676c6578696e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 270836
+    },
+    {
+      "line": 4492,
+      "name": "单人穆子衿",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6d757a696a696e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 506182459
+    },
+    {
+      "line": 4493,
+      "name": "单人宜修",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c79697869755f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 7279595
+    },
+    {
+      "line": 4494,
+      "name": "单人宜平",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c796970696e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 1921673801
+    },
+    {
+      "line": 4495,
+      "name": "单人龙半云",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6c6f6e6762616e79756e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2709004916
+    },
+    {
+      "line": 4496,
+      "name": "单人龙修远",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6c6f6e677869757975616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 3409614449
+    },
+    {
+      "line": 4497,
+      "name": "单人江源",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c6a69616e677975616e5f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2214717971
+    },
+    {
+      "line": 4499,
+      "name": "单人鬼王",
+      "rawBytesHex": "5c7363726970745c61695c627261696e5c64616e72656e746f6e6778696e5c67756977616e675f627261696e2e6c7561",
+      "rawAi": "32",
+      "namePreludeStatus": "PassesNamePreludeOnly",
+      "initialHashBitsIfProducerReached": 2102651049
+    }
+  ],
+  "exactNeighborHeaders": [
+    {
+      "nativeColumn": 44,
+      "managedIndex": 43,
+      "header": "是否boss"
+    },
+    {
+      "nativeColumn": 45,
+      "managedIndex": 44,
+      "header": "是否对话时转动(0:否;1:是;默认:是)"
+    },
+    {
+      "nativeColumn": 46,
+      "managedIndex": 45,
+      "header": "是否回血(0:否;1:是;默认:是)"
+    },
+    {
+      "nativeColumn": 47,
+      "managedIndex": 46,
+      "header": "BossAISetting"
+    },
+    {
+      "nativeColumn": 48,
+      "managedIndex": 47,
+      "header": "BodyRadius"
+    },
+    {
+      "nativeColumn": 49,
+      "managedIndex": 48,
+      "header": "天命值"
+    },
+    {
+      "nativeColumn": 50,
+      "managedIndex": 49,
+      "header": "五行攻击"
+    },
+    {
+      "nativeColumn": 51,
+      "managedIndex": 50,
+      "header": "五行防御"
+    },
+    {
+      "nativeColumn": 52,
+      "managedIndex": 51,
+      "header": "经脉免疫值"
+    },
+    {
+      "nativeColumn": 53,
+      "managedIndex": 52,
+      "header": "行为树脚本"
+    },
+    {
+      "nativeColumn": 54,
+      "managedIndex": 53,
+      "header": ""
+    }
+  ],
+  "bodyRadiusBoundaryRows": [
+    {
+      "line": 3619,
+      "name": "天阴教黑油护送员",
+      "rawColumn44": "1",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3621,
+      "name": "瞬神夜莺",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3623,
+      "name": "寂灭尊者苏依依",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3624,
+      "name": "苏慧娴",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3625,
+      "name": "方旌",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3628,
+      "name": "无量明王沙罗",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 3630,
+      "name": "红印教主",
+      "rawColumn44": "2",
+      "rawColumn46": "",
+      "rawColumn47": "",
+      "rawColumn48": "3"
+    },
+    {
+      "line": 4870,
+      "name": "剑魂_同伴",
+      "rawColumn44": "\\settings\\droprate\\npcdroprate208.ini",
+      "rawColumn46": "58",
+      "rawColumn47": "463",
+      "rawColumn48": "463"
+    },
+    {
+      "line": 4871,
+      "name": "邪仙人_同伴",
+      "rawColumn44": "\\settings\\droprate\\npcdroprate200.ini",
+      "rawColumn46": "90",
+      "rawColumn47": "25600",
+      "rawColumn48": "25600"
+    }
+  ],
+  "bodyRadiusMappingEstablished": false,
+  "originalExecuted": false
+}

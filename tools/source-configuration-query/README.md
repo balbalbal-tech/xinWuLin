@@ -39,7 +39,7 @@ source data. Each query loads **only its selected domain**.
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
 | `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`, `genre2-script-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
 | `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`, `progress-declarations`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
-| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`, `lifecycle-seeds`; existing owned-template readers |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`, `lifecycle-seeds`, `script-initial-hash`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
 The API's historical `SourceMonster*` class names do **not** classify every source
@@ -85,6 +85,17 @@ integer58/90, not Boolean1. Raw text, nonempty parsed integer, getter default/va
 template bits and conditional initial-store bits remain separate. No current HP,
 regeneration behavior, respawn scheduler or time conversion is supplied; placement
 identity is unchanged. See `docs/source-monster-lifecycle-seeds/`.
+
+`npc --view script-initial-hash` forwards the exact owned-template
+`SourceMonsterScriptInitialHash.ReadTemplate` result. Authored CP936 bytes, the
+79-byte payload, empty direct zero versus nonempty initial hash, name-prelude
+eligibility, and separate conditional hash-gate/argument rereads remain intact.
+The static `OnCreate`/`d` call descriptor leaves actual actor DWORD `+0x0c` null;
+it never substitutes a template or row ID. No AI32 gate is invented: the source
+AI2 row also retains its declaration. Lookup, registration, Lua execution and
+outcome remain unknown. BodyRadius indexing/schema warnings do not authorize
+radius or model mapping. Template and placement identities stay separate. See
+`docs/source-monster-script-initial-hash/`.
 
 Item tuples may have several canonical or native declaration candidates. All
 candidates and original order survive; no winner is selected. The stored-key

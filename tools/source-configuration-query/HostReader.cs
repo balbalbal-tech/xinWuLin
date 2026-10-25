@@ -434,7 +434,7 @@ internal static class SourceConfigurationHostReader
     };
     private static object Npc(string view, string key, string root)
     {
-        View(view, "raw", "behavior", "skill-references", "signed-slots", "native-seeds", "combat-seeds", "motion-seeds", "lifecycle-seeds");
+        View(view, "raw", "behavior", "skill-references", "signed-slots", "native-seeds", "combat-seeds", "motion-seeds", "lifecycle-seeds", "script-initial-hash");
         if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"\Anpcs:[0-9a-f]{64}:[1-9][0-9]{0,9}:[0-9a-f]{64}\z", System.Text.RegularExpressions.RegexOptions.CultureInvariant)
             || !int.TryParse(key.Split(':')[2], NumberStyles.None, CultureInfo.InvariantCulture, out int line) || line < 2)
             throw new ArgumentException("expected_exact_npcs_source_row_key");
@@ -463,6 +463,7 @@ internal static class SourceConfigurationHostReader
             "combat-seeds" => SourceMonsterCombatSeeds.ReadTemplate(catalog, key),
             "motion-seeds" => SourceMonsterMotionSeeds.ReadTemplate(catalog, key),
             "lifecycle-seeds" => SourceMonsterLifecycleSeeds.ReadTemplate(catalog, key),
+            "script-initial-hash" => SourceMonsterScriptInitialHash.ReadTemplate(catalog, key),
             _ => throw new ArgumentException("unsupported_read_only_view")
         };
         return Envelope("SourceDataAvailable", true, keys, view, provenance,

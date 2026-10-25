@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": 69586,
+  "sourceRows": 4952,
+  "rawNonempty": 103,
+  "namedNonempty": 102,
+  "ai32": 101,
+  "excludedNonempty": 1,
+  "distinctNamedReferences": 76,
+  "nonAi32Rows": [
+    {
+      "line": 4396,
+      "name": "\u8776\u8863",
+      "rawAi": "2",
+      "reference": "\\script\\ai\\brain\\tongxin\\dieyi_brain.lua"
+    }
+  ],
+  "truncated": 0,
+  "syntheticByteCases": 13,
+  "syntheticNameCases": 6,
+  "negativeCases": 10,
+  "completeSourceEncodingRoundTrip": true,
+  "projectionSha256": "65bd3d13f69b241a7d8991f20d5fcf9b5a6f1f25ba98f68b7af3645ddbb9303c",
+  "componentOnly": true,
+  "runtimeEnabled": false,
+  "originalExecuted": false,
+  "scope": "one authenticated authored script field plus conditional initial hash/call metadata only"
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "checks": 130,
+  "cases": [
+    {
+      "physicalLine": 2,
+      "view": "script-initial-hash",
+      "readerResultSha256": "d9bb88360ece4eecd1bc299c293824b1acd687d97b10b2c6b2a817a0e375c81e"
+    },
+    {
+      "physicalLine": 48,
+      "view": "script-initial-hash",
+      "readerResultSha256": "d04240ddd50b416d3ae78cf1e1fcf9e4ec4fc5764b1956d7f8f4a66b71929643"
+    },
+    {
+      "physicalLine": 4277,
+      "view": "script-initial-hash",
+      "readerResultSha256": "858fd4de26f241666e92bec30bbbc10fcaf64fe20b27bf971eeb0a8822ab8962"
+    },
+    {
+      "physicalLine": 4396,
+      "view": "script-initial-hash",
+      "readerResultSha256": "8c264739bd06fe2fc2360ed9d66954a747782db84d429a5f286f81c7f9f37598"
+    },
+    {
+      "physicalLine": 4870,
+      "view": "script-initial-hash",
+      "readerResultSha256": "c1e96397a1dc470f376012d20fa795b23f8d7fe6f6e1eea1d7e9d021b501fa90"
+    },
+    {
+      "physicalLine": 4871,
+      "view": "script-initial-hash",
+      "readerResultSha256": "62a38c215e608bd484220e6290cfa0079c40e4dad3a98a0bf8e6fbcd5955c18f"
+    }
+  ],
+  "oldExactJsonParity": [
+    "npc/raw",
+    "npc/behavior",
+    "npc/skill-references",
+    "npc/signed-slots",
+    "npc/native-seeds",
+    "npc/combat-seeds",
+    "npc/motion-seeds",
+    "npc/lifecycle-seeds",
+    "npc-placement/raw",
+    "npc-placement/script",
+    "task/progress-declarations/920",
+    "item/genre2-script-initial-writes/2:1:1",
+    "map/client-map/36",
+    "map/client-map/37"
+  ],
+  "mapReaderPin": "5ea479bf80e4573033e53c961b43ee8b575af5c916b6ea8ebc59dd7a82442724",
+  "allOtherReaderPinsUnchanged": true,
+  "publishedHostAssemblySearchPathsPreserved": true,
+  "integratedHostProducer": true,
+  "newFullHostBuiltByThisLane": false,
+  "largeSourceTreeCopied": false,
+  "originalExecuted": false,
+  "hostStarted": false,
+  "gameplayExecuted": false,
+  "currentActorObserved": false,
+  "scriptLookupOrExecutionInvoked": false
+}

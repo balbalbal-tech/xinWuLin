@@ -29,7 +29,7 @@ VIEWS = {
     'material': ['source-facts'],
     'item': ['raw', 'restrictions', 'native-keys', 'native-initial-writes', 'usable-initial-writes', 'genre2-script-initial-writes'],
     'task': ['raw', 'references', 'finish-plan', 'finish-item-links', 'prize-targets', 'scalar-prizes', 'progress-declarations'],
-    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds', 'combat-seeds', 'motion-seeds', 'lifecycle-seeds'],
+    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds', 'combat-seeds', 'motion-seeds', 'lifecycle-seeds', 'script-initial-hash'],
     'npc-placement': ['raw', 'script'],
 }
 NAMESPACES = {'skill':'source-skill', 'item':'source-item-raw-tuple',
