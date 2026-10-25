@@ -1,0 +1,161 @@
+{
+  "status": "PASS-configuration-only-disabled",
+  "checks": 1338,
+  "sourceMainRows": 1272,
+  "sourceConditionRows": 1870,
+  "sourceItemRows": 893,
+  "finishItemMainRows": 634,
+  "finishItemOccurrences": 746,
+  "finishItemUniqueIds": 654,
+  "supportedPlans": 1268,
+  "unsupportedPlans": [
+    {
+      "taskId": 924,
+      "Diagnostics": [
+        "occurrence:0:missing-source-row"
+      ]
+    },
+    {
+      "taskId": 949,
+      "Diagnostics": [
+        "occurrence:1:missing-source-row"
+      ]
+    },
+    {
+      "taskId": 1007,
+      "Diagnostics": [
+        "occurrence:0:unknown-condition-type"
+      ]
+    },
+    {
+      "taskId": 1009,
+      "Diagnostics": [
+        "occurrence:0:unknown-condition-type"
+      ]
+    }
+  ],
+  "currentFinishItemOrExpressions": 0,
+  "acceptItemReferences": 0,
+  "currentExpConditions": 0,
+  "orFixturesAreSynthetic": true,
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "gameplayExecuted": false,
+  "originalExecuted": false,
+  "shippingBindingsChanged": false,
+  "sourceHashes": {
+    "main": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+    "condition": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+    "prize": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+    "dialog": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+  },
+  "scriptPins": {
+    "gtask_head.lua": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+    "gtask_data.lua": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+  },
+  "sourceHead": "93d641c9f81d854f1a9444066f0262f5f9366000",
+  "actualHostBuild": true,
+  "hostWarnings": 0,
+  "hostErrors": 0,
+  "focusedCheckBuild": true,
+  "focusedWarnings": 0,
+  "focusedErrors": 0,
+  "fullSourceTraceAssertions": 1268,
+  "nativeOrPrecedenceEvidence": "existing-expression-contract-native-pins",
+  "independentReview": "No remaining concrete blocker; authenticated expression snapshot fixed and mutable-input regression added",
+  "sourceInventoryIntegrity": {
+    "status": "PASS",
+    "sha256": "c02a6119f82f7d3a9e350d540e6cdbd5ef0c78035cd34a975a0de67e0a3b9176",
+    "mainRows": 1272,
+    "allOccurrences": 1189,
+    "exactPhysicalRawRows": true,
+    "allOccurrenceIdentitiesIndependentlyRecomputed": true
+  },
+  "runtimeValidationPerformed": false,
+  "originalLuaExecuted": false,
+  "published": false,
+  "inventorySha256": "c02a6119f82f7d3a9e350d540e6cdbd5ef0c78035cd34a975a0de67e0a3b9176",
+  "inventoryGzipSha256": "f546b64199d2df72b2d0b8253a1ff2d56338181d03f32cc6cbcbb98d5c64f273",
+  "hostAssemblySha256": "5949774771c3b4114d8f2f7b6da74c68a7a3a46446c1bb8b397058074460ae25",
+  "testAssemblySha256": "45a49d565584ea6d65efb154584794d21ab3d133f33ebe8d50541d19fcc1f46e",
+  "buildLogSha256": {
+    "host-build.log": "66b8e18539f00dad04b752b8b5b335568c13277a85e5ec6d24341b20c3a60179",
+    "proof-build.log": "3bcb31f577855049162d5fb357e4f28b110ec938e22f066d18416502602ab38b"
+  },
+  "inputPreimages": [
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "sha256": "5b8fa646c84f1e876ccd4a9a6b1ac51ee7ba2fcc63c86b507fa111073f49cc1f",
+      "gitBlob": "221f005717ee466f3bc27fa102e25cb822c1f238",
+      "bytes": 17476
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+      "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+      "gitBlob": "e0b234d5f4f0597076a1599d0fd7c7377d73c4e5",
+      "bytes": 12956
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskBooleanExpression.cs",
+      "sha256": "11c2cf9c48878c64e6501de1795cc021ba2fc3e0c9f86e056617298bb72585bf",
+      "gitBlob": "9afb022f7907d960c95d3b19717d42c9aeba811d",
+      "bytes": 5614
+    },
+    {
+      "path": "server-business/Online/StarterStory/SourceTaskConfiguration.cs",
+      "sha256": "0b2d2dbd58d1cfd3f02fb4c633b436aa0357638f3d1ff8c1f4ec6cb1fc8b80ae",
+      "gitBlob": "8f785eabc073975a6ee0c3cb70f9e4ed2d9f0620",
+      "bytes": 4235
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/task-runtime-bindings.json",
+      "sha256": "4f0c5b9dae6fd75fd35fd239f8ef52e0284fe77bb5368965b9a78542b5f54aab",
+      "gitBlob": "55891c28f566842a7e870a828e4cee364b4a769b",
+      "bytes": 914
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "sha256": "afae0fdeb2f210981803792e70dc681d9a61e14374a6b4802682a24f2f4474f7",
+      "gitBlob": "4bc99e449ee33cc62a0e02eb5775cbb80f8c06c5",
+      "bytes": 9340
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/source-task-configuration.v1.json.gz",
+      "sha256": "b9d9c2ab39b91a76e947001790c6f7751250c73ad4e46e76f653c501138580ec",
+      "gitBlob": "c3e554e0c6dd73bf94bd65aea7cbdbbf93b8925c",
+      "bytes": 403751
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "bytes": 98596
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "bytes": 83139
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "bytes": 56090
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "bytes": 14637
+    }
+  ],
+  "observedAggregateInputDrift": [
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "buildInputSha256": "5b8fa646c84f1e876ccd4a9a6b1ac51ee7ba2fcc63c86b507fa111073f49cc1f",
+      "observedAggregateSha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8"
+    }
+  ],
+  "buildBaseline": "Independent aggregate snapshot; concurrent aggregate integration not claimed"
+}

@@ -1,0 +1,508 @@
+{
+  "classification": "independent-static-source-audit-no-runtime-admission",
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": {
+    "settings/gtask/gtask_main.txt": {
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596,
+      "physicalLines": 1275
+    },
+    "settings/gtask/gtask_condition.txt": {
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "bytes": 83139,
+      "physicalLines": 1872
+    },
+    "script/task/global_task/gtask_head.lua": {
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090,
+      "physicalLines": 1954
+    },
+    "script/task/global_task/gtask_data.lua": {
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "bytes": 14637,
+      "physicalLines": 619
+    }
+  },
+  "summary": {
+    "numericMainRows": 1272,
+    "numericConditionRows": 1870,
+    "itemConditionRows": 893,
+    "finishItemMainRows": 634,
+    "finishItemOccurrences": 746,
+    "finishItemUniqueIds": 654,
+    "finishItemOrExpressions": 0,
+    "acceptItemReferences": 0,
+    "currentExpConditionRows": 0,
+    "conditionTypes": {
+      "ExTask": 1,
+      "Lv": 40,
+      "Item": 893,
+      "TaskID": 199,
+      "Killer": 470,
+      "Tv": 194,
+      "Sex": 4,
+      "CheckPlayerRoute": 3,
+      "IsInTeam": 1,
+      "Plate": 2,
+      "": 2,
+      "Weapon": 15,
+      "TvBit": 33,
+      "LimitRoute": 1,
+      "EMPoint": 10,
+      "CheckTong": 1,
+      "Equip": 1
+    },
+    "missingFinishReferences": [
+      {
+        "taskId": 924,
+        "physicalLine": 861,
+        "rawExpression": "7001&6007&6047",
+        "missingId": 7001
+      },
+      {
+        "taskId": 949,
+        "physicalLine": 886,
+        "rawExpression": "6029&7002&6031",
+        "missingId": 7002
+      }
+    ]
+  },
+  "snippets": [
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "first": 693,
+      "last": 699,
+      "lines": [
+        {
+          "line": 693,
+          "text": "\t\t\t\tsExpression = tGtCondition:get_sub(TABLE_GT_MAIN:getCell(i,7));"
+        },
+        {
+          "line": 694,
+          "text": "\t\t\t\tif sExpression == nil or sExpression == \"\" then"
+        },
+        {
+          "line": 695,
+          "text": "\t\t\t\t\tsExpression = \"1\";"
+        },
+        {
+          "line": 696,
+          "text": "\t\t\t\tend"
+        },
+        {
+          "line": 697,
+          "text": "\t\t\t\tstrCondition = \"function GtFinishCondition() return \"..sExpression..\" end\";"
+        },
+        {
+          "line": 698,
+          "text": "\t\t\t\tdostring(strCondition);"
+        },
+        {
+          "line": 699,
+          "text": "\t\t\t\ttGtNpcInfo[nTaskID].data[3] = GtFinishCondition;"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "first": 715,
+      "last": 715,
+      "lines": [
+        {
+          "line": 715,
+          "text": "\t\t\t\ttGtNpcInfo[nTaskID].data[10] = TABLE_GT_MAIN:getCell(i,7); --第10项为完成条件，为了删除物品"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "first": 1491,
+      "last": 1507,
+      "lines": [
+        {
+          "line": 1491,
+          "text": "tGtCondition.tConditionType = {"
+        },
+        {
+          "line": 1492,
+          "text": "\tTaskID = tGtCondition.check_taskid,  --检测任务ID"
+        },
+        {
+          "line": 1493,
+          "text": "\tLv = tGtCondition.check_lv,\t\t\t--检测等级"
+        },
+        {
+          "line": 1494,
+          "text": "\tItem = tGtCondition.check_item,\t\t--检测物品"
+        },
+        {
+          "line": 1495,
+          "text": "\tTv = tGtCondition.check_tv,\t\t\t--检测任务变量值"
+        },
+        {
+          "line": 1496,
+          "text": "\tTvBit = tGtCondition.check_tv_bit,\t--检测任务变量值(Bit)"
+        },
+        {
+          "line": 1497,
+          "text": "\tExTask = tGtCondition.check_ex_task,"
+        },
+        {
+          "line": 1498,
+          "text": "\tKiller = tGtCondition.check_kill,"
+        },
+        {
+          "line": 1499,
+          "text": "\tSex = tGtCondition.sex,"
+        },
+        {
+          "line": 1500,
+          "text": "\tCheckPlayerRoute = tGtCondition.check_player_route,"
+        },
+        {
+          "line": 1501,
+          "text": "\tCheckTong = tGtCondition.check_player_tong,"
+        },
+        {
+          "line": 1502,
+          "text": "\tIsInTeam = tGtCondition.is_in_team,"
+        },
+        {
+          "line": 1503,
+          "text": "\tScript = tGtCondition.do_script,"
+        },
+        {
+          "line": 1504,
+          "text": "\tMeridian = tGtCondition.check_meridian,--检测经脉等级"
+        },
+        {
+          "line": 1505,
+          "text": "\tReborn = tGtCondition.check_reborn, --检测转生等级"
+        },
+        {
+          "line": 1506,
+          "text": "\tExp = tGtCondition.check_exp, --检测经验"
+        },
+        {
+          "line": 1507,
+          "text": "\tEquip = tGtCondition.check_equip, \t--检测身上装备"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "first": 1543,
+      "last": 1563,
+      "lines": [
+        {
+          "line": 1543,
+          "text": "--传入Action ID，检测需要删除的物品"
+        },
+        {
+          "line": 1544,
+          "text": "function tGtCondition:check_del_item(nConditionID)"
+        },
+        {
+          "line": 1545,
+          "text": "\tif g_GtCondition[nConditionID] ~= nil then"
+        },
+        {
+          "line": 1546,
+          "text": "\t\tif g_GtCondition[nConditionID][1] == \"Item\" then"
+        },
+        {
+          "line": 1547,
+          "text": "\t\t\tif DelItem(g_GtCondition[nConditionID][2],g_GtCondition[nConditionID][3],g_GtCondition[nConditionID][4],g_GtCondition[nConditionID][5]) == 1 then"
+        },
+        {
+          "line": 1548,
+          "text": "\t\t\t\treturn 1;"
+        },
+        {
+          "line": 1549,
+          "text": "\t\t\telse"
+        },
+        {
+          "line": 1550,
+          "text": "\t\t\t\treturn nil;"
+        },
+        {
+          "line": 1551,
+          "text": "\t\t\tend"
+        },
+        {
+          "line": 1552,
+          "text": "\t\tend"
+        },
+        {
+          "line": 1553,
+          "text": "\t\tif g_GtCondition[nConditionID][1] == \"Exp\" then"
+        },
+        {
+          "line": 1554,
+          "text": "\t\t\tlocal nExp = tonumber(g_GtCondition[nConditionID][2]);"
+        },
+        {
+          "line": 1555,
+          "text": "\t\t\tif GetExp() < nExp then"
+        },
+        {
+          "line": 1556,
+          "text": "\t\t\t\treturn nil;"
+        },
+        {
+          "line": 1557,
+          "text": "\t\t\tend"
+        },
+        {
+          "line": 1558,
+          "text": "\t\t\tModifyExp(-nExp);"
+        },
+        {
+          "line": 1559,
+          "text": "\t\t\treturn 1;"
+        },
+        {
+          "line": 1560,
+          "text": "\t\tend"
+        },
+        {
+          "line": 1561,
+          "text": "\tend"
+        },
+        {
+          "line": 1562,
+          "text": "\treturn 1;"
+        },
+        {
+          "line": 1563,
+          "text": "end"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "first": 1593,
+      "last": 1603,
+      "lines": [
+        {
+          "line": 1593,
+          "text": "--任务完成条件，检测要删除的物品并执行删除操作"
+        },
+        {
+          "line": 1594,
+          "text": "function tGtCondition:del_item_confirm(sExpression)"
+        },
+        {
+          "line": 1595,
+          "text": "\tif sExpression == \"\" or sExpression == nil then"
+        },
+        {
+          "line": 1596,
+          "text": "\t\treturn 1;"
+        },
+        {
+          "line": 1597,
+          "text": "\tend"
+        },
+        {
+          "line": 1598,
+          "text": "\tsExpression = gsub(sExpression,\"&\",\" and \");"
+        },
+        {
+          "line": 1599,
+          "text": "\tsExpression = gsub(sExpression,\"|\",\" or \");"
+        },
+        {
+          "line": 1600,
+          "text": "\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtCondition:check_del_item(%1)\");"
+        },
+        {
+          "line": 1601,
+          "text": "\tdostring(\"g_ret = \"..sExpression);"
+        },
+        {
+          "line": 1602,
+          "text": "\treturn g_ret;"
+        },
+        {
+          "line": 1603,
+          "text": "end"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "first": 345,
+      "last": 381,
+      "lines": [
+        {
+          "line": 345,
+          "text": "function FinishGTask(nTaskID)"
+        },
+        {
+          "line": 346,
+          "text": "\t--print(\"in finish\")"
+        },
+        {
+          "line": 347,
+          "text": "\tif nTaskID == 0 or nTaskID == nil then"
+        },
+        {
+          "line": 348,
+          "text": "\t\tnTaskID = GetTask(2956);"
+        },
+        {
+          "line": 349,
+          "text": "\t\tif nTaskID == 0 then"
+        },
+        {
+          "line": 350,
+          "text": "\t\t\treturn 5"
+        },
+        {
+          "line": 351,
+          "text": "\t\tend"
+        },
+        {
+          "line": 352,
+          "text": "\tend"
+        },
+        {
+          "line": 353,
+          "text": "\ttGtTask:DoSFX(nTaskID)"
+        },
+        {
+          "line": 354,
+          "text": "\t"
+        },
+        {
+          "line": 355,
+          "text": "\t--manage中是否接了"
+        },
+        {
+          "line": 356,
+          "text": "\tif tGtTaskManage:IsGetGTaskID(nTaskID) == 0 then"
+        },
+        {
+          "line": 357,
+          "text": "\t\treturn 3"
+        },
+        {
+          "line": 358,
+          "text": "\tend"
+        },
+        {
+          "line": 359,
+          "text": "\tif tGtTaskManage:AddTaskInfo(nTaskID) == 0 then"
+        },
+        {
+          "line": 360,
+          "text": "\t\treturn 6"
+        },
+        {
+          "line": 361,
+          "text": "\tend"
+        },
+        {
+          "line": 362,
+          "text": "\t"
+        },
+        {
+          "line": 363,
+          "text": "\t--条件检测"
+        },
+        {
+          "line": 364,
+          "text": "\tlocal nCanOver = tGtTask:IsTaskCanOver(nTaskID)"
+        },
+        {
+          "line": 365,
+          "text": "\tif nCanOver ~= 1 then"
+        },
+        {
+          "line": 366,
+          "text": "\t\treturn 2"
+        },
+        {
+          "line": 367,
+          "text": "\tend"
+        },
+        {
+          "line": 368,
+          "text": "\t"
+        },
+        {
+          "line": 369,
+          "text": "\t--结束前动作：策划设定，删除，对话"
+        },
+        {
+          "line": 370,
+          "text": "\tif tGtCondition:del_item_confirm(tGtNpcInfo[nTaskID][\"data\"][10]) == nil then"
+        },
+        {
+          "line": 371,
+          "text": "\t\treturn 4;"
+        },
+        {
+          "line": 372,
+          "text": "\tend"
+        },
+        {
+          "line": 373,
+          "text": "\t"
+        },
+        {
+          "line": 374,
+          "text": "\t--结束动作"
+        },
+        {
+          "line": 375,
+          "text": "\t--特效"
+        },
+        {
+          "line": 376,
+          "text": "\tSetCurrentNpcSFX(PIdx2NpcIdx(PlayerIndex), 907, 2, 0);"
+        },
+        {
+          "line": 377,
+          "text": "\t--manage处理"
+        },
+        {
+          "line": 378,
+          "text": "\ttGtTaskManage:DeleteTask(nTaskID, 1)"
+        },
+        {
+          "line": 379,
+          "text": "\t"
+        },
+        {
+          "line": 380,
+          "text": "\t--给与奖励"
+        },
+        {
+          "line": 381,
+          "text": "\ttGtTask:DoPrize(nTaskID)"
+        }
+      ]
+    }
+  ],
+  "orFixturesAreSynthetic": true,
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "originalExecuted": false,
+  "inventoryIntegrity": {
+    "status": "PASS",
+    "sha256": "c02a6119f82f7d3a9e350d540e6cdbd5ef0c78035cd34a975a0de67e0a3b9176",
+    "mainRows": 1272,
+    "allOccurrences": 1189,
+    "exactPhysicalRawRows": true,
+    "allOccurrenceIdentitiesIndependentlyRecomputed": true
+  }
+}
