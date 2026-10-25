@@ -1,0 +1,1075 @@
+{
+  "schemaVersion": 1,
+  "authority": "native-static-scalar-default-precedence-evidence-not-runtime-admission",
+  "source": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "SO2GameSvrD",
+    "gitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+    "sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "bytes": 4940324
+  },
+  "derived": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "codeRanges": [
+    {
+      "name": "row-level-loader",
+      "start": "0x6a6200",
+      "endExclusive": "0x6a7145",
+      "bytes": 3909,
+      "sha256": "4fee61e3bbf0c879ad973a6105d5a10bc2f8412486f2697768c5121d9b0a9582"
+    },
+    {
+      "name": "scalar-script-record-writer",
+      "start": "0x6a7146",
+      "endExclusive": "0x6a7396",
+      "bytes": 592,
+      "sha256": "4d7e4cebbf08177dfccf05afdcf0e7d0859030026d20ac2be587bbb9ea60180e"
+    },
+    {
+      "name": "lazy-level-loader",
+      "start": "0x6aa77e",
+      "endExclusive": "0x6aa83b",
+      "bytes": 189,
+      "sha256": "c0a49cd6804ae96fa0fb5cd59199264cf075abaac26885bd97274444af59a13f"
+    },
+    {
+      "name": "normal-skill-manager-lookup",
+      "start": "0x6c0140",
+      "endExclusive": "0x6c0684",
+      "bytes": 1348,
+      "sha256": "c7232fd5ff19c46362155494497390dae17ecce891b662b2efa893adb054e6f1"
+    },
+    {
+      "name": "manager-source-table-selection",
+      "start": "0x6bed0e",
+      "endExclusive": "0x6bed5a",
+      "bytes": 76,
+      "sha256": "c6cf1437ed15f41f1f9058811fde763816e5d14ed318e75f43650b8a72de3004"
+    },
+    {
+      "name": "manager-maximum-reads",
+      "start": "0x6bf210",
+      "endExclusive": "0x6bf2f9",
+      "bytes": 233,
+      "sha256": "126ebc69855323786e2f978b1d591d79c63e66b463fe25411449289c44398693"
+    },
+    {
+      "name": "skill-constructor",
+      "start": "0x69c01c",
+      "endExclusive": "0x69c17e",
+      "bytes": 354,
+      "sha256": "1ae40a2483ced7cd99fe904fced1d967c0b2eea467ecde56242202e98622bcef"
+    },
+    {
+      "name": "tab-file-factory",
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "bytes": 347,
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "name": "tab-file-constructor",
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "bytes": 101,
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "name": "tab-file-recycle-create",
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "bytes": 21,
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "name": "tab-file-recycle-allocation",
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "bytes": 215,
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "name": "tab-string-reader",
+      "start": "0xf5ac40",
+      "endExclusive": "0xf5ad07",
+      "bytes": 199,
+      "sha256": "e00f6d08a4a04b1a4bbcebd3b82987a6e48a989e1c26f95e8592717d5f6a19de"
+    },
+    {
+      "name": "tab-int-reader",
+      "start": "0xf5ae5c",
+      "endExclusive": "0xf5af1a",
+      "bytes": 190,
+      "sha256": "8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0"
+    },
+    {
+      "name": "tab-cell-reader",
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "bytes": 259,
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "name": "tab-column-finder",
+      "start": "0xf5b918",
+      "endExclusive": "0xf5b9ac",
+      "bytes": 148,
+      "sha256": "b1a55545e7622a1d972d9ebd5c7df61c7a0eb5f01603008809b77a0c31f16d3b"
+    }
+  ],
+  "strings": [
+    {
+      "address": "0x13c1ce0",
+      "value": "\\settings\\skill\\skills.txt",
+      "bytes": 27,
+      "sha256": "aa411354fd2e8727ce08d32492817066182eab037ad207fce8ca47a7092cfbc6"
+    },
+    {
+      "address": "0x13c1df9",
+      "value": "MaxLevel",
+      "bytes": 9,
+      "sha256": "a20bb50c343a515e779d718c2ff8692ea7aa3efcc93100c278dbda6fbe9fc049"
+    },
+    {
+      "address": "0x13c1e02",
+      "value": "MaxExpandLevel",
+      "bytes": 15,
+      "sha256": "36967768db37b30f9e6eb92f29f1f953c38f61c2dd5f730487464f19905c841d"
+    },
+    {
+      "address": "0x13b43ce",
+      "value": "DefaultAttrib%d",
+      "bytes": 16,
+      "sha256": "f7f8e7e2c36f7144dadf07bd45f3c8fedac80cbb1f5f6ade5dd1124d56dc2d96"
+    },
+    {
+      "address": "0x13b43de",
+      "value": "DefaultValue%d",
+      "bytes": 15,
+      "sha256": "5654ff13f3b7925c88c367640d13939872bd1fed4941929ca9b728e0ca4055d2"
+    },
+    {
+      "address": "0x13b43ed",
+      "value": "LvlSetScript",
+      "bytes": 13,
+      "sha256": "ec04447d37a3c2a4d35373d4c44e9e544955dd1b7acb6c2a6547bf8b1516f3d6"
+    },
+    {
+      "address": "0x13b43fe",
+      "value": "GetSkillLevelData",
+      "bytes": 18,
+      "sha256": "3248624400062163ab208736eadd721ae7bffc3e594cb741daac21f07706bad0"
+    }
+  ],
+  "virtualPointers": [
+    {
+      "name": "KTabFile.GetString",
+      "vtableAddress": "0x1c269a0",
+      "objectVptrOffset": 16,
+      "virtualOffset": "0x30",
+      "pointerAddress": "0x1c269e0",
+      "functionAddress": "0xf5ac40"
+    },
+    {
+      "name": "KTabFile.GetInteger",
+      "vtableAddress": "0x1c269a0",
+      "objectVptrOffset": 16,
+      "virtualOffset": "0x48",
+      "pointerAddress": "0x1c269f8",
+      "functionAddress": "0xf5ae5c"
+    },
+    {
+      "name": "KTabFile.FindColumn",
+      "vtableAddress": "0x1c269a0",
+      "objectVptrOffset": 16,
+      "virtualOffset": "0x18",
+      "pointerAddress": "0x1c269c8",
+      "functionAddress": "0xf5b918"
+    },
+    {
+      "name": "KSkill.load",
+      "vtableAddress": "0x1c228a0",
+      "objectVptrOffset": 16,
+      "virtualOffset": "0x28",
+      "pointerAddress": "0x1c228d8",
+      "functionAddress": "0x6aa77e"
+    }
+  ],
+  "scalarAttributeSchema": [
+    {
+      "attribute": "skill_valid_object",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 0,
+      "nativeFieldIndex": 1,
+      "stringAddress": "0x13b4a40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "2f34426586e8a38dd48f6a4528f4b13284268327992aa951b01f19e45c7320b4"
+    },
+    {
+      "attribute": "skill_interrupt_rate",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 1,
+      "nativeFieldIndex": 2,
+      "stringAddress": "0x13b4a60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "05c5284e0a00466f4eb1f757ba358a8e3eda4fd5d625775af778e6d9ee258d5c"
+    },
+    {
+      "attribute": "skill_use_range",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 2,
+      "nativeFieldIndex": 3,
+      "stringAddress": "0x13b4a80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "a402363fd05464331cd4b5d6f48ca72b91d812e0c33d49a489d754208a0334c4"
+    },
+    {
+      "attribute": "skill_effect_radius",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 3,
+      "nativeFieldIndex": 4,
+      "stringAddress": "0x13b4aa0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "1a0c512c802ac850882d3a56bbe4ea11c9d6a83ef88285533797b2e79cb41999"
+    },
+    {
+      "attribute": "skill_effect_void_radius",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 4,
+      "nativeFieldIndex": 5,
+      "stringAddress": "0x13b4ac0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "01cb968d6131b21163881286dee064afef09559300fc493a1605dfaa833e1883"
+    },
+    {
+      "attribute": "skill_move_param",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 5,
+      "nativeFieldIndex": 6,
+      "stringAddress": "0x13b4ae0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "d105f5b9c6972adaca801bb2e6398c2bde59a3d1d671078d980247109079eff1"
+    },
+    {
+      "attribute": "skill_gaslimit",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 6,
+      "nativeFieldIndex": 7,
+      "stringAddress": "0x13b4b00",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "c1bf8eb1b77ef6f0e11b48a03874ae1b880005609678cc58bbd038355e5f074d"
+    },
+    {
+      "attribute": "skill_cast_in_city",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 7,
+      "nativeFieldIndex": 8,
+      "stringAddress": "0x13b4b20",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "0f24e0a4b73d8917b697cb9da1459dfe993670d79999a7f4fb71c12e325d3792"
+    },
+    {
+      "attribute": "skill_sub_skill1_probability",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 8,
+      "nativeFieldIndex": 9,
+      "stringAddress": "0x13b4b40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "b98b312a9703ed820eb306f45de389af15dc89c35e909aed8923927efdbb1fc7"
+    },
+    {
+      "attribute": "skill_sub_skill1_factor",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 9,
+      "nativeFieldIndex": 10,
+      "stringAddress": "0x13b4b60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "de525159e4b94a99c57f7b7481f7067837d0976ca9aa7a720085b4b53dda4fe7"
+    },
+    {
+      "attribute": "skill_sub_skill2_probability",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 10,
+      "nativeFieldIndex": 11,
+      "stringAddress": "0x13b4b80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "b4402929c8874c293cdc0beccb922bae750b3d736029d2651d954c74a18af1ef"
+    },
+    {
+      "attribute": "skill_sub_skill2_factor",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 11,
+      "nativeFieldIndex": 12,
+      "stringAddress": "0x13b4ba0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "6632bfd1b55b9f93b000e018ff4802fad16b5171fefcf4956f3bb042ccd0f0e2"
+    },
+    {
+      "attribute": "skill_skill_rate_add_per_gas",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 12,
+      "nativeFieldIndex": 13,
+      "stringAddress": "0x13b4bc0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "46c56566e090a19a9322b692a945da7b263540288421fd63930e24e9273f3447"
+    },
+    {
+      "attribute": "skill_burst_speed_percent",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 13,
+      "nativeFieldIndex": 14,
+      "stringAddress": "0x13b4be0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "f612bd35b9491f61b050c9a1712843cb04718fe461ca4cf5f543602ca6f2cb1a"
+    },
+    {
+      "attribute": "skill_ankylose_speed_percent",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 14,
+      "nativeFieldIndex": 15,
+      "stringAddress": "0x13b4c00",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "fe435b6fc28afc2b0c409f8cfdccd9f213287677a682218601338ac97fca1c2a"
+    },
+    {
+      "attribute": "skill_burst_time",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 15,
+      "nativeFieldIndex": 16,
+      "stringAddress": "0x13b4c20",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "1d5aea4634888937005fb795e0b9e8d51234a5644d340df65d299bbba32cf0c7"
+    },
+    {
+      "attribute": "skill_ankylose_time",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 16,
+      "nativeFieldIndex": 17,
+      "stringAddress": "0x13b4c40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "217054b3319f70a81527864a069c5c85410d8e5bdb97e82f249b10c30ac9d21d"
+    },
+    {
+      "attribute": "skill_cast_interval",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 17,
+      "nativeFieldIndex": 18,
+      "stringAddress": "0x13b4c60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "3de2ba7f2fc390c51872b49d9f3a85a9b9cf8887438d84210245466576840c04"
+    },
+    {
+      "attribute": "skill_cast_effect_time",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 18,
+      "nativeFieldIndex": 19,
+      "stringAddress": "0x13b4c80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "06e6f416f23ec86f44e9314fee32efe621d2340f96d06879b7b3a70ef4e329ae"
+    },
+    {
+      "attribute": "skill_effect_persist_time",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 19,
+      "nativeFieldIndex": 20,
+      "stringAddress": "0x13b4ca0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "ebadf6f15ae277c5b3526dd329f3dee580eab280b668cf62d68363f7f8f21139"
+    },
+    {
+      "attribute": "skill_nextskill_wait_time",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 20,
+      "nativeFieldIndex": 21,
+      "stringAddress": "0x13b4cc0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "fc949e8cf42c8e4d84536815e8e07462a0af4e7f6db8ba7d53368b08d56c4d4a"
+    },
+    {
+      "attribute": "skill_diffuse_interval",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 21,
+      "nativeFieldIndex": 22,
+      "stringAddress": "0x13b4ce0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "f42088e260dbd4ea864b8aa38d626ee38a3dc7e18943c81ae2e728e1d1861d5a"
+    },
+    {
+      "attribute": "skill_need_practice",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 22,
+      "nativeFieldIndex": 23,
+      "stringAddress": "0x13b4d00",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "e3b990fd7d85da6eefc3d0a8181fd845fd22d3032fbe03b6f7241f9c85d46d93"
+    },
+    {
+      "attribute": "skill_level_practice",
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "categoryTableIndex": 23,
+      "nativeFieldIndex": 24,
+      "stringAddress": "0x13b4d20",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "9a2dd0eca46cead0cf05e05bd6d9866371aa3e551b74621b7e6411eada41001f"
+    },
+    {
+      "attribute": "cost_mana_point",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 0,
+      "nativeFieldIndex": 25,
+      "stringAddress": "0x13b4d40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "148ae2937d848e82b9f83813d87f8492e74d9ea713708b89201321935bed4b34"
+    },
+    {
+      "attribute": "cost_mana_percent",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 1,
+      "nativeFieldIndex": 26,
+      "stringAddress": "0x13b4d60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "723da604bf5ac24cee0c25068d03e7274cd23b2fc5d9f4ee5044b5fd8095bfaa"
+    },
+    {
+      "attribute": "cost_mana_per_second",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 2,
+      "nativeFieldIndex": 27,
+      "stringAddress": "0x13b4d80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "4a170a38039f104f08f79f267cb7f38edbbcf0ca50c29b8f38870a06530d6dc0"
+    },
+    {
+      "attribute": "cost_mana_point_pk",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 3,
+      "nativeFieldIndex": 28,
+      "stringAddress": "0x13b4da0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "d6ed557e0f9f471e006f2eb4a4bc3edc499c2da3ea08c9977aa31377fba0ec49"
+    },
+    {
+      "attribute": "cost_mana_percent_pk",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 4,
+      "nativeFieldIndex": 29,
+      "stringAddress": "0x13b4dc0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "486ec1ff665c7612dc87d26c55a4b6b4dea5d69ddbed0acb232088754a25d929"
+    },
+    {
+      "attribute": "cost_mana_per_second_pk",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 5,
+      "nativeFieldIndex": 30,
+      "stringAddress": "0x13b4de0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "caedd12e9ae1b4e03344257dfbe7a6aaa88986d56ec8f8c206ac38b8ee38b3c8"
+    },
+    {
+      "attribute": "cost_stamina_point",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 6,
+      "nativeFieldIndex": 31,
+      "stringAddress": "0x13b4e00",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "b00bc7d94a167c2da2f690227e0aaf7a52b54e3d7eb7c1abd23785850aa5a04e"
+    },
+    {
+      "attribute": "cost_stamina_point_pk",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 7,
+      "nativeFieldIndex": 32,
+      "stringAddress": "0x13b4e20",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "22e2ccb3171d120f5b16bceb0eb83ed10a799247072588939eb35b7c328a7e3a"
+    },
+    {
+      "attribute": "cost_life_point",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 8,
+      "nativeFieldIndex": 33,
+      "stringAddress": "0x13b4e40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "249d8864259c6e9e479db66438815e1651a2d5d5c7c16f7d8d708331173eb2a6"
+    },
+    {
+      "attribute": "cost_life_percent",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 9,
+      "nativeFieldIndex": 34,
+      "stringAddress": "0x13b4e60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "0dc9c5a6be22a6e6787d9aa7e8036a8880a803dbcee295e0c56044211edda137"
+    },
+    {
+      "attribute": "cost_life_per_second",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 10,
+      "nativeFieldIndex": 35,
+      "stringAddress": "0x13b4e80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "1a6dcd266282f0676f2755dbfdc636070ba10c30a667de407abd8a963b9d5c4b"
+    },
+    {
+      "attribute": "cost_gas_point",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 11,
+      "nativeFieldIndex": 36,
+      "stringAddress": "0x13b4ea0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "e767284a2d51710fcc91c7d30cdc23ebabb4443d963b372262c645b2be8c6ccd"
+    },
+    {
+      "attribute": "cost_gas_percent",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 12,
+      "nativeFieldIndex": 37,
+      "stringAddress": "0x13b4ec0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "42e32a29c85964494d9b57edd5170d64b1190919f071ab175e441ee4074395ea"
+    },
+    {
+      "attribute": "cost_spirit",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 13,
+      "nativeFieldIndex": 38,
+      "stringAddress": "0x13b4ee0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "e908c5abb406cd351b4229938c9ec711b963d1c6f8c260f2df95cdc4fb0e1fc9"
+    },
+    {
+      "attribute": "cost_momentum",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 14,
+      "nativeFieldIndex": 39,
+      "stringAddress": "0x13b4f00",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "58065b220dbd2cbe20622b12258621df7519cb46bf5024407972472695758d98"
+    },
+    {
+      "attribute": "cost_love_degree",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 15,
+      "nativeFieldIndex": 40,
+      "stringAddress": "0x13b4f20",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "2278ea83ca6e20748c9c4873bc6921fc1315034de6793fe3424e7b4e1b2073b4"
+    },
+    {
+      "attribute": "cost_tianzi",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 16,
+      "nativeFieldIndex": 41,
+      "stringAddress": "0x13b4f40",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "5d4571bdcee06c9ca2d94ed174a17fa3cca0b9a9c991630a56ad52fedb5961a3"
+    },
+    {
+      "attribute": "cost_lingli_point",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 17,
+      "nativeFieldIndex": 42,
+      "stringAddress": "0x13b4f60",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "8e608c594fa6f8ef1fe972d75ff73db1041da50cc215c66c405580535557414c"
+    },
+    {
+      "attribute": "cost_usable_id_1",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 18,
+      "nativeFieldIndex": 43,
+      "stringAddress": "0x13b4f80",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "bcbfb8de1d9377914cdbc1d8e868604b1b24671c33d00e824c7f7ae250db8871"
+    },
+    {
+      "attribute": "cost_usable_id_2",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 19,
+      "nativeFieldIndex": 44,
+      "stringAddress": "0x13b4fa0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "a616b51c3dec567b3ca3d6dd7bf01ae445d3b9dbef8489867c52f4505f596a8a"
+    },
+    {
+      "attribute": "cost_usable_id_3",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 20,
+      "nativeFieldIndex": 45,
+      "stringAddress": "0x13b4fc0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "f6c75f95bc411940da4f59c3da60ba0ea9276f71a09895c800c5c3bd657e81b2"
+    },
+    {
+      "attribute": "cost_usable_id_4",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 21,
+      "nativeFieldIndex": 46,
+      "stringAddress": "0x13b4fe0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "c1d6ef3417c9bba55c071fb27ed4230fc355cd512206cb869549714d5b3e8681"
+    },
+    {
+      "attribute": "cost_usable_id_5",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 22,
+      "nativeFieldIndex": 47,
+      "stringAddress": "0x13b5000",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "57130f3b57fdc87fc70f93d88087915c485cf4ee176e4c3911e0cc06ea88b8d8"
+    },
+    {
+      "attribute": "cost_usable_num_1",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 23,
+      "nativeFieldIndex": 48,
+      "stringAddress": "0x13b5020",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "84ac2c0a51d1d71238b0a6020705f7a78779d21f48b6b48884776fbbfe5d430a"
+    },
+    {
+      "attribute": "cost_usable_num_2",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 24,
+      "nativeFieldIndex": 49,
+      "stringAddress": "0x13b5040",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "09cd58b9411b3a864a9eae930939df947d389e95bccedafabf5c701206d62748"
+    },
+    {
+      "attribute": "cost_usable_num_3",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 25,
+      "nativeFieldIndex": 50,
+      "stringAddress": "0x13b5060",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "5e9b8a7298477bfef747b7b84cde3957f14f31bfd40bea868bf6a1ccfc2347be"
+    },
+    {
+      "attribute": "cost_usable_num_4",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 26,
+      "nativeFieldIndex": 51,
+      "stringAddress": "0x13b5080",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "08924eb5100c17d1f7276556868b0ae436e51ea508f4dfc00f455d278e854dbe"
+    },
+    {
+      "attribute": "cost_usable_num_5",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 27,
+      "nativeFieldIndex": 52,
+      "stringAddress": "0x13b50a0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "049da8816d166b5a177e7c7b1ed0cb1910ebc266e92cfc4a83ec6117b0042444"
+    },
+    {
+      "attribute": "cost_goods_id",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 28,
+      "nativeFieldIndex": 53,
+      "stringAddress": "0x13b50c0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "af413f44280417b58caaebe23422ad486da96592b1b188dea453872e1e0243d3"
+    },
+    {
+      "attribute": "cost_other_id_1",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 29,
+      "nativeFieldIndex": 54,
+      "stringAddress": "0x13b50e0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "d3abe7241f09a39b645890c51506c041022a8d2046cd13cb06aad83d253d622e"
+    },
+    {
+      "attribute": "cost_other_id_2",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 30,
+      "nativeFieldIndex": 55,
+      "stringAddress": "0x13b5100",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "5fec66b529ebe4c2d9cdd1e28d60f459b561744bc2fa6fae67b0e3949af3735e"
+    },
+    {
+      "attribute": "cost_other_id_3",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 31,
+      "nativeFieldIndex": 56,
+      "stringAddress": "0x13b5120",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "c0c26742f97374c7f4d6a26681c8d826b72a0ee4cea8b20e8081ceeab86374c8"
+    },
+    {
+      "attribute": "cost_other_id_4",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 32,
+      "nativeFieldIndex": 57,
+      "stringAddress": "0x13b5140",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "9d99612e2884c86237f5bc2b2bb3885bcc3329acab8696b4ebf67b24d524a267"
+    },
+    {
+      "attribute": "cost_goods_num",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 33,
+      "nativeFieldIndex": 58,
+      "stringAddress": "0x13b5160",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "842494120848e540a73b397af34b059a96de9a5c8d5bc8d3fb88993df8281e09"
+    },
+    {
+      "attribute": "cost_other_num_1",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 34,
+      "nativeFieldIndex": 59,
+      "stringAddress": "0x13b5180",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "c4c77a160a9c3cd97559b2e9d75b2cabfb9c10b0940dd429b2bde4f8d03ba8eb"
+    },
+    {
+      "attribute": "cost_other_num_2",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 35,
+      "nativeFieldIndex": 60,
+      "stringAddress": "0x13b51a0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "e690f11c0f52c70363ac2c14a4ee3b38fbbdaafca00b0a9723acc9028ec954de"
+    },
+    {
+      "attribute": "cost_other_num_3",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 36,
+      "nativeFieldIndex": 61,
+      "stringAddress": "0x13b51c0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "88e145fcfd40095aa85306e834496849465e8fbddf11e013091153c9cce7fe34"
+    },
+    {
+      "attribute": "cost_other_num_4",
+      "category": "SKILL_LEVEL_COST_ATTRIB",
+      "categoryTableIndex": 37,
+      "nativeFieldIndex": 62,
+      "stringAddress": "0x13b51e0",
+      "stringSlotBytes": 32,
+      "stringSlotSha256": "5d25e7e8b4af7c72d52fe90329b70d6b3fde14c552ff090a5ce681fac16af3e5"
+    },
+    {
+      "attribute": "skill_missle_num",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 0,
+      "nativeFieldIndex": 63,
+      "stringAddress": "0x13b5200",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "0d21d0be7e271eae5045a9a27e576b09afe1a91723bbe464cb631e79b918efa9"
+    },
+    {
+      "attribute": "missle_generate_data",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 1,
+      "nativeFieldIndex": 64,
+      "stringAddress": "0x13b5240",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "4f4d4384f7a975e070f7fdeba7759f3e2981ed1d40c87579901edb5008b5202b"
+    },
+    {
+      "attribute": "skill_missle_waittime",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 2,
+      "nativeFieldIndex": 65,
+      "stringAddress": "0x13b5280",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "bf5b34be2f27bf214a7f53e627b6f3f64a1ea7f1e44a6fc3d7869a99aac9141e"
+    },
+    {
+      "attribute": "skill_param1",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 3,
+      "nativeFieldIndex": 66,
+      "stringAddress": "0x13b52c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "9dc47df45a69dacf8c65248dd508bab470ac49e50d3b007c056952a52cdbcbd2"
+    },
+    {
+      "attribute": "skill_param2",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 4,
+      "nativeFieldIndex": 67,
+      "stringAddress": "0x13b5300",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "096690cfb46ae9586639e9935518793d80b2befc2a90835363207d8a7d2fec69"
+    },
+    {
+      "attribute": "missle_vanish_after_collide",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 5,
+      "nativeFieldIndex": 68,
+      "stringAddress": "0x13b5340",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "0c439fd3a473157a783ad0e198ecedaef85eec53f1c63c384e98e376010360f4"
+    },
+    {
+      "attribute": "skill_damage_attenuation_fac",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 6,
+      "nativeFieldIndex": 69,
+      "stringAddress": "0x13b5380",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "135c1a299da5b75282e13b22f0e6a3ab593142d558911685bb693825af2993a1"
+    },
+    {
+      "attribute": "missle_damage_interval",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 7,
+      "nativeFieldIndex": 70,
+      "stringAddress": "0x13b53c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "a53b111dddad24795a73139015da96373d850f7179c4945fdb39fe4cc86df2df"
+    },
+    {
+      "attribute": "missle_collide_skill_id",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 8,
+      "nativeFieldIndex": 71,
+      "stringAddress": "0x13b5400",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "abbb56f570ff07827cab0100cf79123fc389d062a95a10d8d04cf78fefc9a9a4"
+    },
+    {
+      "attribute": "missle_vanish_skill_id",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 9,
+      "nativeFieldIndex": 72,
+      "stringAddress": "0x13b5440",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "370279ba314809c430cfded6d1c6eaafc24e269ba25608c3e92441deb924a7e4"
+    },
+    {
+      "attribute": "missle_fly_timing_skill_id",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 10,
+      "nativeFieldIndex": 73,
+      "stringAddress": "0x13b5480",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "4914a885bb6caf7abff2bf4a8ce4f26c1f8ac1c5985027a3d9c83a6df4302519"
+    },
+    {
+      "attribute": "missle_fly_timing_cycle",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 11,
+      "nativeFieldIndex": 74,
+      "stringAddress": "0x13b54c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "4c1dddccdf0e245756826d8692d095174e05e8575e5e7ca6dddbaef4957e802a"
+    },
+    {
+      "attribute": "missle_weapon_abrade_rate_on_collision_once",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 12,
+      "nativeFieldIndex": 75,
+      "stringAddress": "0x13b5500",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "c5ce1215f25ce927fb31b8b53f39806e870ad38b6d8416b157aa2612e37184f1"
+    },
+    {
+      "attribute": "missle_life_time",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 13,
+      "nativeFieldIndex": 76,
+      "stringAddress": "0x13b5540",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "0052affcd8809ee5a8ff8baa828f1115793cbe112d143fed076658b66484ceda"
+    },
+    {
+      "attribute": "missle_height",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 14,
+      "nativeFieldIndex": 77,
+      "stringAddress": "0x13b5580",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "5ef18c1773ddefab21539531b2139071f015b15f1e5f50402e3826128b847caa"
+    },
+    {
+      "attribute": "missle_speed",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 15,
+      "nativeFieldIndex": 78,
+      "stringAddress": "0x13b55c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "13b6ad87c081fb48bd38f5f7a18965756c2e9b89f24cc7974fe5c2887ce95976"
+    },
+    {
+      "attribute": "missle_z_speed",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 16,
+      "nativeFieldIndex": 79,
+      "stringAddress": "0x13b5600",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "ea64be63c616457fdf4bb973ebdffae12df13549002f2476348b045aa54ea656"
+    },
+    {
+      "attribute": "missle_z_acceleration",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 17,
+      "nativeFieldIndex": 80,
+      "stringAddress": "0x13b5640",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "7f0fef27ae7077fe6d64fff422a1c6591e8531e682e4f27db8511762e116c782"
+    },
+    {
+      "attribute": "missle_collide_range_w",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 18,
+      "nativeFieldIndex": 81,
+      "stringAddress": "0x13b5680",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "19712a14d42099731d66ffb32d68285df709c717076e705811b5ebc223d3ae7c"
+    },
+    {
+      "attribute": "missle_collide_range_h",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 19,
+      "nativeFieldIndex": 82,
+      "stringAddress": "0x13b56c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "10bd61f97dc18a86d3d22591e05f4bd166d56f0564a22741213ce058ab61fe6f"
+    },
+    {
+      "attribute": "missle_damage_range_w",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 20,
+      "nativeFieldIndex": 83,
+      "stringAddress": "0x13b5700",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "f50f79478d7a256ad97597ab9f8d71acf24291eba92cb2d38b6c059a5d2ef1a8"
+    },
+    {
+      "attribute": "missle_damage_range_h",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 21,
+      "nativeFieldIndex": 84,
+      "stringAddress": "0x13b5740",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "25f5a1c902a837184e270ddfdb9d09f0acdd652870840223ed5570d396ee92a8"
+    },
+    {
+      "attribute": "missle_param1",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 22,
+      "nativeFieldIndex": 85,
+      "stringAddress": "0x13b5780",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "96ebbb11f1c24e5481fca40329766246d6b2375625b5a12b21cc98218463f1fb"
+    },
+    {
+      "attribute": "missle_param2",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 23,
+      "nativeFieldIndex": 86,
+      "stringAddress": "0x13b57c0",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "f50b27379a22107359d9f6caebc72723fab4d916d4d23f859d3745dcbd92197c"
+    },
+    {
+      "attribute": "missle_move_kind",
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "categoryTableIndex": 24,
+      "nativeFieldIndex": 87,
+      "stringAddress": "0x13b5800",
+      "stringSlotBytes": 64,
+      "stringSlotSha256": "fd51cc23acacc445b6950dec25538e9e3f26ac4621a5cd7780e16adfd4ca603b"
+    }
+  ],
+  "semantics": {
+    "defaultSlotIteration": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "sourceTablePresentSlots": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sourceTableAbsentSlots": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "defaultNameBufferBytes": 32,
+    "defaultIntegerReadFallback": 0,
+    "comparison": "strcmp-exact-case-sensitive",
+    "cellWrite": "assignment-last-recognized-slot-wins",
+    "scalarScriptPrecedence": "matching-later-script-record-overwrites-same-native-cell",
+    "emptyScriptBranch": {
+      "address": "0x6a6c6c",
+      "target": "0x6a7138",
+      "luaLookupSkipped": true,
+      "scriptTailAdjustmentsSkipped": true
+    },
+    "nativePerLevelVector": {
+      "strideBytes": 352,
+      "baseOffset": "0x98",
+      "fieldIndexUnitBytes": 4,
+      "formula": "this + 0x98 + requestedLevel * 352 + nativeFieldIndex * 4"
+    },
+    "blankMaximumRead": {
+      "managerAddress": "0x6bf24a",
+      "defaultValue": 20,
+      "rawSourceMaximumRemainsUnknown": true,
+      "levelEnumerationAuthorized": false
+    },
+    "maxExpandLevelRead": {
+      "address": "0x6bf29e",
+      "column": "MaxExpandLevel",
+      "absentFromPinnedHeader": true,
+      "default": "preceding-native-MaxLevel-read-value"
+    }
+  },
+  "disassembly": {
+    "path": "docs/skill-configuration/empty-script-defaults-v1/bounded-native-disassembly.txt",
+    "sha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527",
+    "bytes": 122910
+  },
+  "scope": {
+    "originalExecuted": false,
+    "luaExecuted": false,
+    "gameplayExecuted": false,
+    "completeNativeExecutionModel": false,
+    "runtimeAdmissionChanged": false
+  }
+}

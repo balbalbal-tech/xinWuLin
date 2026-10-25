@@ -1,0 +1,2230 @@
+Static disassembly only; nearest-symbol labels are not function identities. Addresses and byte pins are authoritative.
+
+# row-level-loader [0x6a6200, 0x6a7145)
+
+
+
+Disassembly of section .text:
+
+00000000006a6200 <_ZN10KMissleSetD1Ev@@Base+0x10f0e>:
+  6a6200:	55                   	push   %rbp
+  6a6201:	48 89 e5             	mov    %rsp,%rbp
+  6a6204:	41 54                	push   %r12
+  6a6206:	53                   	push   %rbx
+  6a6207:	48 81 ec e0 03 00 00 	sub    $0x3e0,%rsp
+  6a620e:	48 89 bd 38 fc ff ff 	mov    %rdi,-0x3c8(%rbp)
+  6a6215:	48 89 b5 30 fc ff ff 	mov    %rsi,-0x3d0(%rbp)
+  6a621c:	89 95 2c fc ff ff    	mov    %edx,-0x3d4(%rbp)
+  6a6222:	89 8d 28 fc ff ff    	mov    %ecx,-0x3d8(%rbp)
+  6a6228:	83 bd 28 fc ff ff 01 	cmpl   $0x1,-0x3d8(%rbp)
+  6a622f:	0f 8e 00 0f 00 00    	jle    6a7135 <_ZN10KMissleSetD1Ev@@Base+0x11e43>
+  6a6235:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a623c:	48 8b 00             	mov    (%rax),%rax
+  6a623f:	48 83 c0 48          	add    $0x48,%rax
+  6a6243:	48 8b 18             	mov    (%rax),%rbx
+  6a6246:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a624c:	48 63 d0             	movslq %eax,%rdx
+  6a624f:	48 89 d0             	mov    %rdx,%rax
+  6a6252:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6256:	48 01 d0             	add    %rdx,%rax
+  6a6259:	48 01 c0             	add    %rax,%rax
+  6a625c:	48 01 d0             	add    %rdx,%rax
+  6a625f:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6263:	48 05 94 00 00 00    	add    $0x94,%rax
+  6a6269:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a6270:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a6274:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a627a:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6281:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6287:	49 89 d0             	mov    %rdx,%r8
+  6a628a:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a628f:	48 8d 15 9a e0 d0 00 	lea    0xd0e09a(%rip),%rdx        # 13b4330 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e30>
+  6a6296:	48 89 c7             	mov    %rax,%rdi
+  6a6299:	ff d3                	call   *%rbx
+  6a629b:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a62a2:	48 8b 00             	mov    (%rax),%rax
+  6a62a5:	48 83 c0 48          	add    $0x48,%rax
+  6a62a9:	48 8b 18             	mov    (%rax),%rbx
+  6a62ac:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a62b2:	48 63 d0             	movslq %eax,%rdx
+  6a62b5:	48 89 d0             	mov    %rdx,%rax
+  6a62b8:	48 c1 e0 02          	shl    $0x2,%rax
+  6a62bc:	48 01 d0             	add    %rdx,%rax
+  6a62bf:	48 01 c0             	add    %rax,%rax
+  6a62c2:	48 01 d0             	add    %rdx,%rax
+  6a62c5:	48 c1 e0 05          	shl    $0x5,%rax
+  6a62c9:	48 05 9c 00 00 00    	add    $0x9c,%rax
+  6a62cf:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a62d6:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a62da:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a62e0:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a62e7:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a62ed:	49 89 d0             	mov    %rdx,%r8
+  6a62f0:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a62f5:	48 8d 15 40 e0 d0 00 	lea    0xd0e040(%rip),%rdx        # 13b433c <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e3c>
+  6a62fc:	48 89 c7             	mov    %rax,%rdi
+  6a62ff:	ff d3                	call   *%rbx
+  6a6301:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6308:	48 8b 00             	mov    (%rax),%rax
+  6a630b:	48 83 c0 48          	add    $0x48,%rax
+  6a630f:	48 8b 18             	mov    (%rax),%rbx
+  6a6312:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6318:	48 63 d0             	movslq %eax,%rdx
+  6a631b:	48 89 d0             	mov    %rdx,%rax
+  6a631e:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6322:	48 01 d0             	add    %rdx,%rax
+  6a6325:	48 01 c0             	add    %rax,%rax
+  6a6328:	48 01 d0             	add    %rdx,%rax
+  6a632b:	48 c1 e0 05          	shl    $0x5,%rax
+  6a632f:	48 05 d0 00 00 00    	add    $0xd0,%rax
+  6a6335:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a633c:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a6340:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6346:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a634d:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6353:	49 89 d0             	mov    %rdx,%r8
+  6a6356:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a635b:	48 8d 15 e3 df d0 00 	lea    0xd0dfe3(%rip),%rdx        # 13b4345 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e45>
+  6a6362:	48 89 c7             	mov    %rax,%rdi
+  6a6365:	ff d3                	call   *%rbx
+  6a6367:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a636e:	48 8b 00             	mov    (%rax),%rax
+  6a6371:	48 83 c0 48          	add    $0x48,%rax
+  6a6375:	48 8b 18             	mov    (%rax),%rbx
+  6a6378:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a637e:	48 63 d0             	movslq %eax,%rdx
+  6a6381:	48 89 d0             	mov    %rdx,%rax
+  6a6384:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6388:	48 01 d0             	add    %rdx,%rax
+  6a638b:	48 01 c0             	add    %rax,%rax
+  6a638e:	48 01 d0             	add    %rdx,%rax
+  6a6391:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6395:	48 05 c8 00 00 00    	add    $0xc8,%rax
+  6a639b:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a63a2:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a63a6:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a63ac:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a63b3:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a63b9:	49 89 d0             	mov    %rdx,%r8
+  6a63bc:	b9 64 00 00 00       	mov    $0x64,%ecx
+  6a63c1:	48 8d 15 87 df d0 00 	lea    0xd0df87(%rip),%rdx        # 13b434f <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e4f>
+  6a63c8:	48 89 c7             	mov    %rax,%rdi
+  6a63cb:	ff d3                	call   *%rbx
+  6a63cd:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a63d4:	48 8b 00             	mov    (%rax),%rax
+  6a63d7:	48 83 c0 48          	add    $0x48,%rax
+  6a63db:	48 8b 18             	mov    (%rax),%rbx
+  6a63de:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a63e4:	48 63 d0             	movslq %eax,%rdx
+  6a63e7:	48 89 d0             	mov    %rdx,%rax
+  6a63ea:	48 c1 e0 02          	shl    $0x2,%rax
+  6a63ee:	48 01 d0             	add    %rdx,%rax
+  6a63f1:	48 01 c0             	add    %rax,%rax
+  6a63f4:	48 01 d0             	add    %rdx,%rax
+  6a63f7:	48 c1 e0 05          	shl    $0x5,%rax
+  6a63fb:	48 05 d4 00 00 00    	add    $0xd4,%rax
+  6a6401:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a6408:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a640c:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6412:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6419:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a641f:	49 89 d0             	mov    %rdx,%r8
+  6a6422:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a6427:	48 8d 15 2c df d0 00 	lea    0xd0df2c(%rip),%rdx        # 13b435a <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e5a>
+  6a642e:	48 89 c7             	mov    %rax,%rdi
+  6a6431:	ff d3                	call   *%rbx
+  6a6433:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a643a:	48 8b 00             	mov    (%rax),%rax
+  6a643d:	48 83 c0 48          	add    $0x48,%rax
+  6a6441:	48 8b 18             	mov    (%rax),%rbx
+  6a6444:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a644a:	48 63 d0             	movslq %eax,%rdx
+  6a644d:	48 89 d0             	mov    %rdx,%rax
+  6a6450:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6454:	48 01 d0             	add    %rdx,%rax
+  6a6457:	48 01 c0             	add    %rax,%rax
+  6a645a:	48 01 d0             	add    %rdx,%rax
+  6a645d:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6461:	48 05 cc 00 00 00    	add    $0xcc,%rax
+  6a6467:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a646e:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a6472:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6478:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a647f:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6485:	49 89 d0             	mov    %rdx,%r8
+  6a6488:	b9 64 00 00 00       	mov    $0x64,%ecx
+  6a648d:	48 8d 15 d3 de d0 00 	lea    0xd0ded3(%rip),%rdx        # 13b4367 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e67>
+  6a6494:	48 89 c7             	mov    %rax,%rdi
+  6a6497:	ff d3                	call   *%rbx
+  6a6499:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a64a0:	48 8b 00             	mov    (%rax),%rax
+  6a64a3:	48 83 c0 48          	add    $0x48,%rax
+  6a64a7:	48 8b 18             	mov    (%rax),%rbx
+  6a64aa:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a64b0:	48 63 d0             	movslq %eax,%rdx
+  6a64b3:	48 89 d0             	mov    %rdx,%rax
+  6a64b6:	48 c1 e0 02          	shl    $0x2,%rax
+  6a64ba:	48 01 d0             	add    %rdx,%rax
+  6a64bd:	48 01 c0             	add    %rax,%rax
+  6a64c0:	48 01 d0             	add    %rdx,%rax
+  6a64c3:	48 c1 e0 05          	shl    $0x5,%rax
+  6a64c7:	48 05 e4 00 00 00    	add    $0xe4,%rax
+  6a64cd:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a64d4:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a64d8:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a64de:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a64e5:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a64eb:	49 89 d0             	mov    %rdx,%r8
+  6a64ee:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a64f3:	48 8d 15 7b de d0 00 	lea    0xd0de7b(%rip),%rdx        # 13b4375 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e75>
+  6a64fa:	48 89 c7             	mov    %rax,%rdi
+  6a64fd:	ff d3                	call   *%rbx
+  6a64ff:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6506:	48 8b 00             	mov    (%rax),%rax
+  6a6509:	48 83 c0 48          	add    $0x48,%rax
+  6a650d:	48 8b 18             	mov    (%rax),%rbx
+  6a6510:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6516:	48 63 d0             	movslq %eax,%rdx
+  6a6519:	48 89 d0             	mov    %rdx,%rax
+  6a651c:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6520:	48 01 d0             	add    %rdx,%rax
+  6a6523:	48 01 c0             	add    %rax,%rax
+  6a6526:	48 01 d0             	add    %rdx,%rax
+  6a6529:	48 c1 e0 05          	shl    $0x5,%rax
+  6a652d:	48 05 8c 01 00 00    	add    $0x18c,%rax
+  6a6533:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a653a:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a653e:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6544:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a654b:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6551:	49 89 d0             	mov    %rdx,%r8
+  6a6554:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a6559:	48 8d 15 27 de d0 00 	lea    0xd0de27(%rip),%rdx        # 13b4387 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e87>
+  6a6560:	48 89 c7             	mov    %rax,%rdi
+  6a6563:	ff d3                	call   *%rbx
+  6a6565:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a656c:	48 8b 00             	mov    (%rax),%rax
+  6a656f:	48 83 c0 48          	add    $0x48,%rax
+  6a6573:	48 8b 18             	mov    (%rax),%rbx
+  6a6576:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a657c:	48 63 d0             	movslq %eax,%rdx
+  6a657f:	48 89 d0             	mov    %rdx,%rax
+  6a6582:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6586:	48 01 d0             	add    %rdx,%rax
+  6a6589:	48 01 c0             	add    %rax,%rax
+  6a658c:	48 01 d0             	add    %rdx,%rax
+  6a658f:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6593:	48 05 90 01 00 00    	add    $0x190,%rax
+  6a6599:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a65a0:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a65a4:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a65aa:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a65b1:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a65b7:	49 89 d0             	mov    %rdx,%r8
+  6a65ba:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a65bf:	48 8d 15 cb dd d0 00 	lea    0xd0ddcb(%rip),%rdx        # 13b4391 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50e91>
+  6a65c6:	48 89 c7             	mov    %rax,%rdi
+  6a65c9:	ff d3                	call   *%rbx
+  6a65cb:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a65d2:	48 8b 00             	mov    (%rax),%rax
+  6a65d5:	48 83 c0 48          	add    $0x48,%rax
+  6a65d9:	48 8b 18             	mov    (%rax),%rbx
+  6a65dc:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a65e2:	48 63 d0             	movslq %eax,%rdx
+  6a65e5:	48 89 d0             	mov    %rdx,%rax
+  6a65e8:	48 c1 e0 02          	shl    $0x2,%rax
+  6a65ec:	48 01 d0             	add    %rdx,%rax
+  6a65ef:	48 01 c0             	add    %rax,%rax
+  6a65f2:	48 01 d0             	add    %rdx,%rax
+  6a65f5:	48 c1 e0 05          	shl    $0x5,%rax
+  6a65f9:	48 05 94 01 00 00    	add    $0x194,%rax
+  6a65ff:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a6606:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a660a:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6610:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6617:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a661d:	49 89 d0             	mov    %rdx,%r8
+  6a6620:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a6625:	48 8d 15 78 dd d0 00 	lea    0xd0dd78(%rip),%rdx        # 13b43a4 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ea4>
+  6a662c:	48 89 c7             	mov    %rax,%rdi
+  6a662f:	ff d3                	call   *%rbx
+  6a6631:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6638:	48 8b 00             	mov    (%rax),%rax
+  6a663b:	48 83 c0 48          	add    $0x48,%rax
+  6a663f:	48 8b 18             	mov    (%rax),%rbx
+  6a6642:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6648:	48 63 d0             	movslq %eax,%rdx
+  6a664b:	48 89 d0             	mov    %rdx,%rax
+  6a664e:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6652:	48 01 d0             	add    %rdx,%rax
+  6a6655:	48 01 c0             	add    %rax,%rax
+  6a6658:	48 01 d0             	add    %rdx,%rax
+  6a665b:	48 83 c0 01          	add    $0x1,%rax
+  6a665f:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6663:	48 05 90 00 00 00    	add    $0x90,%rax
+  6a6669:	48 03 85 38 fc ff ff 	add    -0x3c8(%rbp),%rax
+  6a6670:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  6a6674:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a667a:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6681:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6687:	49 89 d0             	mov    %rdx,%r8
+  6a668a:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a668f:	48 8d 15 1d dd d0 00 	lea    0xd0dd1d(%rip),%rdx        # 13b43b3 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50eb3>
+  6a6696:	48 89 c7             	mov    %rax,%rdi
+  6a6699:	ff d3                	call   *%rbx
+  6a669b:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a66a1:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a66a8:	48 63 d0             	movslq %eax,%rdx
+  6a66ab:	48 89 d0             	mov    %rdx,%rax
+  6a66ae:	48 c1 e0 02          	shl    $0x2,%rax
+  6a66b2:	48 01 d0             	add    %rdx,%rax
+  6a66b5:	48 01 c0             	add    %rax,%rax
+  6a66b8:	48 01 d0             	add    %rdx,%rax
+  6a66bb:	48 c1 e0 05          	shl    $0x5,%rax
+  6a66bf:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a66c3:	48 05 a0 00 00 00    	add    $0xa0,%rax
+  6a66c9:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+  6a66d0:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a66d6:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a66dd:	48 63 d0             	movslq %eax,%rdx
+  6a66e0:	48 89 d0             	mov    %rdx,%rax
+  6a66e3:	48 c1 e0 02          	shl    $0x2,%rax
+  6a66e7:	48 01 d0             	add    %rdx,%rax
+  6a66ea:	48 01 c0             	add    %rax,%rax
+  6a66ed:	48 01 d0             	add    %rdx,%rax
+  6a66f0:	48 c1 e0 05          	shl    $0x5,%rax
+  6a66f4:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a66f8:	48 05 a4 00 00 00    	add    $0xa4,%rax
+  6a66fe:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+  6a6705:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a670c:	48 8b 00             	mov    (%rax),%rax
+  6a670f:	48 83 c0 30          	add    $0x30,%rax
+  6a6713:	48 8b 00             	mov    (%rax),%rax
+  6a6716:	48 8d 55 c0          	lea    -0x40(%rbp),%rdx
+  6a671a:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6720:	48 8b 9d 30 fc ff ff 	mov    -0x3d0(%rbp),%rbx
+  6a6727:	c7 04 24 01 00 00 00 	movl   $0x1,(%rsp)
+  6a672e:	41 b9 08 00 00 00    	mov    $0x8,%r9d
+  6a6734:	49 89 d0             	mov    %rdx,%r8
+  6a6737:	48 8d 0d 80 dc d0 00 	lea    0xd0dc80(%rip),%rcx        # 13b43be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ebe>
+  6a673e:	48 8d 15 7a dc d0 00 	lea    0xd0dc7a(%rip),%rdx        # 13b43bf <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ebf>
+  6a6745:	48 89 df             	mov    %rbx,%rdi
+  6a6748:	ff d0                	call   *%rax
+  6a674a:	48 8d 45 c0          	lea    -0x40(%rbp),%rax
+  6a674e:	48 8d 35 77 dc d0 00 	lea    0xd0dc77(%rip),%rsi        # 13b43cc <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ecc>
+  6a6755:	48 89 c7             	mov    %rax,%rdi
+  6a6758:	e8 ab 4a da ff       	call   44b208 <strtok@plt>
+  6a675d:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  6a6761:	48 83 7d c8 00       	cmpq   $0x0,-0x38(%rbp)
+  6a6766:	0f 95 c0             	setne  %al
+  6a6769:	84 c0                	test   %al,%al
+  6a676b:	0f 84 07 01 00 00    	je     6a6878 <_ZN10KMissleSetD1Ev@@Base+0x11586>
+  6a6771:	44 8b a5 2c fc ff ff 	mov    -0x3d4(%rbp),%r12d
+  6a6778:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6a677c:	48 89 c7             	mov    %rax,%rdi
+  6a677f:	e8 14 4b da ff       	call   44b298 <atoi@plt>
+  6a6784:	89 c1                	mov    %eax,%ecx
+  6a6786:	48 8b 9d 38 fc ff ff 	mov    -0x3c8(%rbp),%rbx
+  6a678d:	49 63 d4             	movslq %r12d,%rdx
+  6a6790:	48 89 d0             	mov    %rdx,%rax
+  6a6793:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6797:	48 01 d0             	add    %rdx,%rax
+  6a679a:	48 01 c0             	add    %rax,%rax
+  6a679d:	48 01 d0             	add    %rdx,%rax
+  6a67a0:	48 c1 e0 05          	shl    $0x5,%rax
+  6a67a4:	48 8d 04 03          	lea    (%rbx,%rax,1),%rax
+  6a67a8:	48 05 a0 00 00 00    	add    $0xa0,%rax
+  6a67ae:	89 48 08             	mov    %ecx,0x8(%rax)
+  6a67b1:	48 8d 35 14 dc d0 00 	lea    0xd0dc14(%rip),%rsi        # 13b43cc <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ecc>
+  6a67b8:	bf 00 00 00 00       	mov    $0x0,%edi
+  6a67bd:	e8 46 4a da ff       	call   44b208 <strtok@plt>
+  6a67c2:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  6a67c6:	48 83 7d c8 00       	cmpq   $0x0,-0x38(%rbp)
+  6a67cb:	0f 95 c0             	setne  %al
+  6a67ce:	84 c0                	test   %al,%al
+  6a67d0:	0f 84 a2 00 00 00    	je     6a6878 <_ZN10KMissleSetD1Ev@@Base+0x11586>
+  6a67d6:	8b b5 2c fc ff ff    	mov    -0x3d4(%rbp),%esi
+  6a67dc:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a67e2:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a67e9:	48 63 d0             	movslq %eax,%rdx
+  6a67ec:	48 89 d0             	mov    %rdx,%rax
+  6a67ef:	48 c1 e0 02          	shl    $0x2,%rax
+  6a67f3:	48 01 d0             	add    %rdx,%rax
+  6a67f6:	48 01 c0             	add    %rax,%rax
+  6a67f9:	48 01 d0             	add    %rdx,%rax
+  6a67fc:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6800:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a6804:	48 05 a0 00 00 00    	add    $0xa0,%rax
+  6a680a:	8b 48 08             	mov    0x8(%rax),%ecx
+  6a680d:	48 8b 9d 38 fc ff ff 	mov    -0x3c8(%rbp),%rbx
+  6a6814:	48 63 d6             	movslq %esi,%rdx
+  6a6817:	48 89 d0             	mov    %rdx,%rax
+  6a681a:	48 c1 e0 02          	shl    $0x2,%rax
+  6a681e:	48 01 d0             	add    %rdx,%rax
+  6a6821:	48 01 c0             	add    %rax,%rax
+  6a6824:	48 01 d0             	add    %rdx,%rax
+  6a6827:	48 c1 e0 05          	shl    $0x5,%rax
+  6a682b:	48 8d 04 03          	lea    (%rbx,%rax,1),%rax
+  6a682f:	48 05 a4 00 00 00    	add    $0xa4,%rax
+  6a6835:	89 48 08             	mov    %ecx,0x8(%rax)
+  6a6838:	44 8b a5 2c fc ff ff 	mov    -0x3d4(%rbp),%r12d
+  6a683f:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6a6843:	48 89 c7             	mov    %rax,%rdi
+  6a6846:	e8 4d 4a da ff       	call   44b298 <atoi@plt>
+  6a684b:	89 c1                	mov    %eax,%ecx
+  6a684d:	48 8b 9d 38 fc ff ff 	mov    -0x3c8(%rbp),%rbx
+  6a6854:	49 63 d4             	movslq %r12d,%rdx
+  6a6857:	48 89 d0             	mov    %rdx,%rax
+  6a685a:	48 c1 e0 02          	shl    $0x2,%rax
+  6a685e:	48 01 d0             	add    %rdx,%rax
+  6a6861:	48 01 c0             	add    %rax,%rax
+  6a6864:	48 01 d0             	add    %rdx,%rax
+  6a6867:	48 c1 e0 05          	shl    $0x5,%rax
+  6a686b:	48 8d 04 03          	lea    (%rbx,%rax,1),%rax
+  6a686f:	48 05 a0 00 00 00    	add    $0xa0,%rax
+  6a6875:	89 48 08             	mov    %ecx,0x8(%rax)
+  6a6878:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a687e:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6885:	48 63 d0             	movslq %eax,%rdx
+  6a6888:	48 89 d0             	mov    %rdx,%rax
+  6a688b:	48 c1 e0 02          	shl    $0x2,%rax
+  6a688f:	48 01 d0             	add    %rdx,%rax
+  6a6892:	48 01 c0             	add    %rax,%rax
+  6a6895:	48 01 d0             	add    %rdx,%rax
+  6a6898:	48 c1 e0 05          	shl    $0x5,%rax
+  6a689c:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a68a0:	48 05 00 01 00 00    	add    $0x100,%rax
+  6a68a6:	c7 40 08 ff ff ff ff 	movl   $0xffffffff,0x8(%rax)
+  6a68ad:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a68b3:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a68ba:	48 63 d0             	movslq %eax,%rdx
+  6a68bd:	48 89 d0             	mov    %rdx,%rax
+  6a68c0:	48 c1 e0 02          	shl    $0x2,%rax
+  6a68c4:	48 01 d0             	add    %rdx,%rax
+  6a68c7:	48 01 c0             	add    %rax,%rax
+  6a68ca:	48 01 d0             	add    %rdx,%rax
+  6a68cd:	48 c1 e0 05          	shl    $0x5,%rax
+  6a68d1:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a68d5:	48 05 04 01 00 00    	add    $0x104,%rax
+  6a68db:	c7 40 08 ff ff ff ff 	movl   $0xffffffff,0x8(%rax)
+  6a68e2:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a68e8:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a68ef:	48 63 d0             	movslq %eax,%rdx
+  6a68f2:	48 89 d0             	mov    %rdx,%rax
+  6a68f5:	48 c1 e0 02          	shl    $0x2,%rax
+  6a68f9:	48 01 d0             	add    %rdx,%rax
+  6a68fc:	48 01 c0             	add    %rax,%rax
+  6a68ff:	48 01 d0             	add    %rdx,%rax
+  6a6902:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6906:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a690a:	48 05 08 01 00 00    	add    $0x108,%rax
+  6a6910:	c7 40 08 ff ff ff ff 	movl   $0xffffffff,0x8(%rax)
+  6a6917:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a691d:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6924:	48 63 d0             	movslq %eax,%rdx
+  6a6927:	48 89 d0             	mov    %rdx,%rax
+  6a692a:	48 c1 e0 02          	shl    $0x2,%rax
+  6a692e:	48 01 d0             	add    %rdx,%rax
+  6a6931:	48 01 c0             	add    %rax,%rax
+  6a6934:	48 01 d0             	add    %rdx,%rax
+  6a6937:	48 c1 e0 05          	shl    $0x5,%rax
+  6a693b:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a693f:	48 05 10 01 00 00    	add    $0x110,%rax
+  6a6945:	c7 40 08 ff ff ff ff 	movl   $0xffffffff,0x8(%rax)
+  6a694c:	c7 45 dc 01 00 00 00 	movl   $0x1,-0x24(%rbp)
+  6a6953:	e9 89 02 00 00       	jmp    6a6be1 <_ZN10KMissleSetD1Ev@@Base+0x118ef>
+  6a6958:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6a695b:	48 8d 45 b0          	lea    -0x50(%rbp),%rax
+  6a695f:	48 8d 35 68 da d0 00 	lea    0xd0da68(%rip),%rsi        # 13b43ce <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ece>
+  6a6966:	48 89 c7             	mov    %rax,%rdi
+  6a6969:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a696e:	e8 45 56 da ff       	call   44bfb8 <sprintf@plt>
+  6a6973:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a697a:	48 8b 00             	mov    (%rax),%rax
+  6a697d:	48 83 c0 30          	add    $0x30,%rax
+  6a6981:	48 8b 00             	mov    (%rax),%rax
+  6a6984:	48 8d 8d 40 fc ff ff 	lea    -0x3c0(%rbp),%rcx
+  6a698b:	48 8d 55 b0          	lea    -0x50(%rbp),%rdx
+  6a698f:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6995:	48 8b 9d 30 fc ff ff 	mov    -0x3d0(%rbp),%rbx
+  6a699c:	c7 04 24 01 00 00 00 	movl   $0x1,(%rsp)
+  6a69a3:	41 b9 20 00 00 00    	mov    $0x20,%r9d
+  6a69a9:	49 89 c8             	mov    %rcx,%r8
+  6a69ac:	48 8d 0d 0b da d0 00 	lea    0xd0da0b(%rip),%rcx        # 13b43be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ebe>
+  6a69b3:	48 89 df             	mov    %rbx,%rdi
+  6a69b6:	ff d0                	call   *%rax
+  6a69b8:	0f b6 85 40 fc ff ff 	movzbl -0x3c0(%rbp),%eax
+  6a69bf:	84 c0                	test   %al,%al
+  6a69c1:	0f 84 15 02 00 00    	je     6a6bdc <_ZN10KMissleSetD1Ev@@Base+0x118ea>
+  6a69c7:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6a69ca:	48 8d 45 b0          	lea    -0x50(%rbp),%rax
+  6a69ce:	48 8d 35 09 da d0 00 	lea    0xd0da09(%rip),%rsi        # 13b43de <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ede>
+  6a69d5:	48 89 c7             	mov    %rax,%rdi
+  6a69d8:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a69dd:	e8 d6 55 da ff       	call   44bfb8 <sprintf@plt>
+  6a69e2:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a69e9:	48 8b 00             	mov    (%rax),%rax
+  6a69ec:	48 83 c0 48          	add    $0x48,%rax
+  6a69f0:	48 8b 00             	mov    (%rax),%rax
+  6a69f3:	48 8d 4d ac          	lea    -0x54(%rbp),%rcx
+  6a69f7:	48 8d 55 b0          	lea    -0x50(%rbp),%rdx
+  6a69fb:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6a01:	48 8b 9d 30 fc ff ff 	mov    -0x3d0(%rbp),%rbx
+  6a6a08:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6a6a0e:	49 89 c8             	mov    %rcx,%r8
+  6a6a11:	b9 00 00 00 00       	mov    $0x0,%ecx
+  6a6a16:	48 89 df             	mov    %rbx,%rdi
+  6a6a19:	ff d0                	call   *%rax
+  6a6a1b:	c7 45 e0 00 00 00 00 	movl   $0x0,-0x20(%rbp)
+  6a6a22:	eb 74                	jmp    6a6a98 <_ZN10KMissleSetD1Ev@@Base+0x117a6>
+  6a6a24:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a6a27:	48 98                	cltq
+  6a6a29:	48 89 c2             	mov    %rax,%rdx
+  6a6a2c:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a6a30:	48 8d 05 09 e0 d0 00 	lea    0xd0e009(%rip),%rax        # 13b4a40 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51540>
+  6a6a37:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6a3b:	48 89 c2             	mov    %rax,%rdx
+  6a6a3e:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6a45:	48 89 d6             	mov    %rdx,%rsi
+  6a6a48:	48 89 c7             	mov    %rax,%rdi
+  6a6a4b:	e8 c8 51 da ff       	call   44bc18 <strcmp@plt>
+  6a6a50:	85 c0                	test   %eax,%eax
+  6a6a52:	75 40                	jne    6a6a94 <_ZN10KMissleSetD1Ev@@Base+0x117a2>
+  6a6a54:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6a5a:	8b 55 e0             	mov    -0x20(%rbp),%edx
+  6a6a5d:	83 c2 01             	add    $0x1,%edx
+  6a6a60:	8b 5d ac             	mov    -0x54(%rbp),%ebx
+  6a6a63:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6a6a:	48 63 f2             	movslq %edx,%rsi
+  6a6a6d:	48 63 d0             	movslq %eax,%rdx
+  6a6a70:	48 89 d0             	mov    %rdx,%rax
+  6a6a73:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6a77:	48 01 d0             	add    %rdx,%rax
+  6a6a7a:	48 01 c0             	add    %rax,%rax
+  6a6a7d:	48 01 d0             	add    %rdx,%rax
+  6a6a80:	48 c1 e0 03          	shl    $0x3,%rax
+  6a6a84:	48 01 f0             	add    %rsi,%rax
+  6a6a87:	48 83 c0 24          	add    $0x24,%rax
+  6a6a8b:	89 5c 81 08          	mov    %ebx,0x8(%rcx,%rax,4)
+  6a6a8f:	e9 49 01 00 00       	jmp    6a6bdd <_ZN10KMissleSetD1Ev@@Base+0x118eb>
+  6a6a94:	83 45 e0 01          	addl   $0x1,-0x20(%rbp)
+  6a6a98:	83 7d e0 17          	cmpl   $0x17,-0x20(%rbp)
+  6a6a9c:	0f 9e c0             	setle  %al
+  6a6a9f:	84 c0                	test   %al,%al
+  6a6aa1:	75 81                	jne    6a6a24 <_ZN10KMissleSetD1Ev@@Base+0x11732>
+  6a6aa3:	c7 45 e0 00 00 00 00 	movl   $0x0,-0x20(%rbp)
+  6a6aaa:	eb 74                	jmp    6a6b20 <_ZN10KMissleSetD1Ev@@Base+0x1182e>
+  6a6aac:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a6aaf:	48 98                	cltq
+  6a6ab1:	48 89 c2             	mov    %rax,%rdx
+  6a6ab4:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a6ab8:	48 8d 05 81 e2 d0 00 	lea    0xd0e281(%rip),%rax        # 13b4d40 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51840>
+  6a6abf:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6ac3:	48 89 c2             	mov    %rax,%rdx
+  6a6ac6:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6acd:	48 89 d6             	mov    %rdx,%rsi
+  6a6ad0:	48 89 c7             	mov    %rax,%rdi
+  6a6ad3:	e8 40 51 da ff       	call   44bc18 <strcmp@plt>
+  6a6ad8:	85 c0                	test   %eax,%eax
+  6a6ada:	75 40                	jne    6a6b1c <_ZN10KMissleSetD1Ev@@Base+0x1182a>
+  6a6adc:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6ae2:	8b 55 e0             	mov    -0x20(%rbp),%edx
+  6a6ae5:	83 c2 19             	add    $0x19,%edx
+  6a6ae8:	8b 5d ac             	mov    -0x54(%rbp),%ebx
+  6a6aeb:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6af2:	48 63 f2             	movslq %edx,%rsi
+  6a6af5:	48 63 d0             	movslq %eax,%rdx
+  6a6af8:	48 89 d0             	mov    %rdx,%rax
+  6a6afb:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6aff:	48 01 d0             	add    %rdx,%rax
+  6a6b02:	48 01 c0             	add    %rax,%rax
+  6a6b05:	48 01 d0             	add    %rdx,%rax
+  6a6b08:	48 c1 e0 03          	shl    $0x3,%rax
+  6a6b0c:	48 01 f0             	add    %rsi,%rax
+  6a6b0f:	48 83 c0 24          	add    $0x24,%rax
+  6a6b13:	89 5c 81 08          	mov    %ebx,0x8(%rcx,%rax,4)
+  6a6b17:	e9 c1 00 00 00       	jmp    6a6bdd <_ZN10KMissleSetD1Ev@@Base+0x118eb>
+  6a6b1c:	83 45 e0 01          	addl   $0x1,-0x20(%rbp)
+  6a6b20:	83 7d e0 25          	cmpl   $0x25,-0x20(%rbp)
+  6a6b24:	0f 9e c0             	setle  %al
+  6a6b27:	84 c0                	test   %al,%al
+  6a6b29:	75 81                	jne    6a6aac <_ZN10KMissleSetD1Ev@@Base+0x117ba>
+  6a6b2b:	c7 45 e0 00 00 00 00 	movl   $0x0,-0x20(%rbp)
+  6a6b32:	e9 94 00 00 00       	jmp    6a6bcb <_ZN10KMissleSetD1Ev@@Base+0x118d9>
+  6a6b37:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a6b3a:	48 98                	cltq
+  6a6b3c:	48 89 c2             	mov    %rax,%rdx
+  6a6b3f:	48 c1 e2 06          	shl    $0x6,%rdx
+  6a6b43:	48 8d 05 b6 e6 d0 00 	lea    0xd0e6b6(%rip),%rax        # 13b5200 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51d00>
+  6a6b4a:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6b4e:	48 89 c2             	mov    %rax,%rdx
+  6a6b51:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6b58:	48 89 d6             	mov    %rdx,%rsi
+  6a6b5b:	48 89 c7             	mov    %rax,%rdi
+  6a6b5e:	e8 b5 50 da ff       	call   44bc18 <strcmp@plt>
+  6a6b63:	85 c0                	test   %eax,%eax
+  6a6b65:	75 60                	jne    6a6bc7 <_ZN10KMissleSetD1Ev@@Base+0x118d5>
+  6a6b67:	83 7d e0 0c          	cmpl   $0xc,-0x20(%rbp)
+  6a6b6b:	7e 1d                	jle    6a6b8a <_ZN10KMissleSetD1Ev@@Base+0x11898>
+  6a6b6d:	83 7d e0 18          	cmpl   $0x18,-0x20(%rbp)
+  6a6b71:	7f 17                	jg     6a6b8a <_ZN10KMissleSetD1Ev@@Base+0x11898>
+  6a6b73:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a6b76:	83 e8 0d             	sub    $0xd,%eax
+  6a6b79:	48 8b 95 38 fc ff ff 	mov    -0x3c8(%rbp),%rdx
+  6a6b80:	48 98                	cltq
+  6a6b82:	c6 84 02 78 1d 00 00 	movb   $0x1,0x1d78(%rdx,%rax,1)
+  6a6b89:	01 
+  6a6b8a:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6b90:	8b 55 e0             	mov    -0x20(%rbp),%edx
+  6a6b93:	83 c2 3f             	add    $0x3f,%edx
+  6a6b96:	8b 5d ac             	mov    -0x54(%rbp),%ebx
+  6a6b99:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6ba0:	48 63 f2             	movslq %edx,%rsi
+  6a6ba3:	48 63 d0             	movslq %eax,%rdx
+  6a6ba6:	48 89 d0             	mov    %rdx,%rax
+  6a6ba9:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6bad:	48 01 d0             	add    %rdx,%rax
+  6a6bb0:	48 01 c0             	add    %rax,%rax
+  6a6bb3:	48 01 d0             	add    %rdx,%rax
+  6a6bb6:	48 c1 e0 03          	shl    $0x3,%rax
+  6a6bba:	48 01 f0             	add    %rsi,%rax
+  6a6bbd:	48 83 c0 24          	add    $0x24,%rax
+  6a6bc1:	89 5c 81 08          	mov    %ebx,0x8(%rcx,%rax,4)
+  6a6bc5:	eb 16                	jmp    6a6bdd <_ZN10KMissleSetD1Ev@@Base+0x118eb>
+  6a6bc7:	83 45 e0 01          	addl   $0x1,-0x20(%rbp)
+  6a6bcb:	83 7d e0 18          	cmpl   $0x18,-0x20(%rbp)
+  6a6bcf:	0f 9e c0             	setle  %al
+  6a6bd2:	84 c0                	test   %al,%al
+  6a6bd4:	0f 85 5d ff ff ff    	jne    6a6b37 <_ZN10KMissleSetD1Ev@@Base+0x11845>
+  6a6bda:	eb 01                	jmp    6a6bdd <_ZN10KMissleSetD1Ev@@Base+0x118eb>
+  6a6bdc:	90                   	nop
+  6a6bdd:	83 45 dc 01          	addl   $0x1,-0x24(%rbp)
+  6a6be1:	83 7d dc 14          	cmpl   $0x14,-0x24(%rbp)
+  6a6be5:	0f 9e c0             	setle  %al
+  6a6be8:	84 c0                	test   %al,%al
+  6a6bea:	0f 85 68 fd ff ff    	jne    6a6958 <_ZN10KMissleSetD1Ev@@Base+0x11666>
+  6a6bf0:	48 c7 85 a0 fe ff ff 	movq   $0x0,-0x160(%rbp)
+  6a6bf7:	00 00 00 00 
+  6a6bfb:	48 8d 95 a8 fe ff ff 	lea    -0x158(%rbp),%rdx
+  6a6c02:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6c07:	b9 1f 00 00 00       	mov    $0x1f,%ecx
+  6a6c0c:	48 89 d7             	mov    %rdx,%rdi
+  6a6c0f:	f3 48 ab             	rep stos %rax,%es:(%rdi)
+  6a6c12:	48 89 fa             	mov    %rdi,%rdx
+  6a6c15:	89 02                	mov    %eax,(%rdx)
+  6a6c17:	48 83 c2 04          	add    $0x4,%rdx
+  6a6c1b:	48 8b 85 30 fc ff ff 	mov    -0x3d0(%rbp),%rax
+  6a6c22:	48 8b 00             	mov    (%rax),%rax
+  6a6c25:	48 83 c0 30          	add    $0x30,%rax
+  6a6c29:	48 8b 00             	mov    (%rax),%rax
+  6a6c2c:	48 8d 95 a0 fe ff ff 	lea    -0x160(%rbp),%rdx
+  6a6c33:	8b b5 28 fc ff ff    	mov    -0x3d8(%rbp),%esi
+  6a6c39:	48 8b 9d 30 fc ff ff 	mov    -0x3d0(%rbp),%rbx
+  6a6c40:	c7 04 24 01 00 00 00 	movl   $0x1,(%rsp)
+  6a6c47:	41 b9 04 01 00 00    	mov    $0x104,%r9d
+  6a6c4d:	49 89 d0             	mov    %rdx,%r8
+  6a6c50:	48 8d 0d 67 d7 d0 00 	lea    0xd0d767(%rip),%rcx        # 13b43be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ebe>
+  6a6c57:	48 8d 15 8f d7 d0 00 	lea    0xd0d78f(%rip),%rdx        # 13b43ed <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50eed>
+  6a6c5e:	48 89 df             	mov    %rbx,%rdi
+  6a6c61:	ff d0                	call   *%rax
+  6a6c63:	0f b6 85 a0 fe ff ff 	movzbl -0x160(%rbp),%eax
+  6a6c6a:	84 c0                	test   %al,%al
+  6a6c6c:	0f 84 c6 04 00 00    	je     6a7138 <_ZN10KMissleSetD1Ev@@Base+0x11e46>
+  6a6c72:	48 c7 45 d0 00 00 00 	movq   $0x0,-0x30(%rbp)
+  6a6c79:	00 
+  6a6c7a:	48 8d 85 a0 fe ff ff 	lea    -0x160(%rbp),%rax
+  6a6c81:	48 89 c6             	mov    %rax,%rsi
+  6a6c84:	48 8b 05 15 66 7e 01 	mov    0x17e6615(%rip),%rax        # 1e8d2a0 <g_LuaScript@@Base-0x283de0>
+  6a6c8b:	48 89 c7             	mov    %rax,%rdi
+  6a6c8e:	e8 f9 f7 04 00       	call   6f648c <_ZN11KSortScriptD1Ev@@Base+0xba0>
+  6a6c93:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6a6c97:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  6a6c9c:	75 41                	jne    6a6cdf <_ZN10KMissleSetD1Ev@@Base+0x119ed>
+  6a6c9e:	48 8b 85 38 fc ff ff 	mov    -0x3c8(%rbp),%rax
+  6a6ca5:	8b 40 08             	mov    0x8(%rax),%eax
+  6a6ca8:	89 c6                	mov    %eax,%esi
+  6a6caa:	48 8b 05 6f 6c 7e 01 	mov    0x17e6c6f(%rip),%rax        # 1e8d920 <g_SkillManager@@Base-0x8bfac0>
+  6a6cb1:	48 89 c7             	mov    %rax,%rdi
+  6a6cb4:	e8 83 06 f3 ff       	call   5d733c <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa5a6e>
+  6a6cb9:	48 89 c2             	mov    %rax,%rdx
+  6a6cbc:	48 8b 05 fd 64 7e 01 	mov    0x17e64fd(%rip),%rax        # 1e8d1c0 <g_strTable@@Base-0x2a77220>
+  6a6cc3:	48 8d 80 00 52 03 00 	lea    0x35200(%rax),%rax
+  6a6cca:	48 89 d6             	mov    %rdx,%rsi
+  6a6ccd:	48 89 c7             	mov    %rax,%rdi
+  6a6cd0:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6cd5:	e8 8e 41 da ff       	call   44ae68 <printf@plt>
+  6a6cda:	e9 5a 04 00 00       	jmp    6a7139 <_ZN10KMissleSetD1Ev@@Base+0x11e47>
+  6a6cdf:	c7 45 e4 00 00 00 00 	movl   $0x0,-0x1c(%rbp)
+  6a6ce6:	e9 84 02 00 00       	jmp    6a6f6f <_ZN10KMissleSetD1Ev@@Base+0x11c7d>
+  6a6ceb:	c7 45 e8 01 00 00 00 	movl   $0x1,-0x18(%rbp)
+  6a6cf2:	c7 45 a8 00 00 00 00 	movl   $0x0,-0x58(%rbp)
+  6a6cf9:	48 8d 55 a8          	lea    -0x58(%rbp),%rdx
+  6a6cfd:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6d01:	48 89 d6             	mov    %rdx,%rsi
+  6a6d04:	48 89 c7             	mov    %rax,%rdi
+  6a6d07:	e8 42 0c 8c 00       	call   f6794e <_ZN8KMemListD1Ev@@Base+0x6d0c>
+  6a6d0c:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6d10:	48 8b 00             	mov    (%rax),%rax
+  6a6d13:	48 83 c0 38          	add    $0x38,%rax
+  6a6d17:	48 8b 18             	mov    (%rax),%rbx
+  6a6d1a:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  6a6d1d:	48 98                	cltq
+  6a6d1f:	48 89 c2             	mov    %rax,%rdx
+  6a6d22:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a6d26:	48 8d 05 53 dc d0 00 	lea    0xd0dc53(%rip),%rax        # 13b4980 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51480>
+  6a6d2d:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6d31:	48 89 c1             	mov    %rax,%rcx
+  6a6d34:	8b 75 e8             	mov    -0x18(%rbp),%esi
+  6a6d37:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6d3b:	8b 95 2c fc ff ff    	mov    -0x3d4(%rbp),%edx
+  6a6d41:	89 14 24             	mov    %edx,(%rsp)
+  6a6d44:	41 89 f1             	mov    %esi,%r9d
+  6a6d47:	49 89 c8             	mov    %rcx,%r8
+  6a6d4a:	48 8d 0d a9 d6 d0 00 	lea    0xd0d6a9(%rip),%rcx        # 13b43fa <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50efa>
+  6a6d51:	ba 01 00 00 00       	mov    $0x1,%edx
+  6a6d56:	48 8d 35 a1 d6 d0 00 	lea    0xd0d6a1(%rip),%rsi        # 13b43fe <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50efe>
+  6a6d5d:	48 89 c7             	mov    %rax,%rdi
+  6a6d60:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6d65:	ff d3                	call   *%rbx
+  6a6d67:	85 c0                	test   %eax,%eax
+  6a6d69:	0f 95 c0             	setne  %al
+  6a6d6c:	88 45 ef             	mov    %al,-0x11(%rbp)
+  6a6d6f:	0f b6 45 ef          	movzbl -0x11(%rbp),%eax
+  6a6d73:	83 f0 01             	xor    $0x1,%eax
+  6a6d76:	84 c0                	test   %al,%al
+  6a6d78:	74 43                	je     6a6dbd <_ZN10KMissleSetD1Ev@@Base+0x11acb>
+  6a6d7a:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  6a6d7d:	48 98                	cltq
+  6a6d7f:	48 89 c2             	mov    %rax,%rdx
+  6a6d82:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a6d86:	48 8d 05 f3 db d0 00 	lea    0xd0dbf3(%rip),%rax        # 13b4980 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51480>
+  6a6d8d:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6d91:	48 8d 9d a0 fe ff ff 	lea    -0x160(%rbp),%rbx
+  6a6d98:	8b 8d 2c fc ff ff    	mov    -0x3d4(%rbp),%ecx
+  6a6d9e:	8b 55 e8             	mov    -0x18(%rbp),%edx
+  6a6da1:	49 89 d8             	mov    %rbx,%r8
+  6a6da4:	48 89 c6             	mov    %rax,%rsi
+  6a6da7:	48 8d 3d 62 d6 d0 00 	lea    0xd0d662(%rip),%rdi        # 13b4410 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50f10>
+  6a6dae:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6db3:	e8 b0 40 da ff       	call   44ae68 <printf@plt>
+  6a6db8:	e9 ae 01 00 00       	jmp    6a6f6b <_ZN10KMissleSetD1Ev@@Base+0x11c79>
+  6a6dbd:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6dc1:	be ff ff ff ff       	mov    $0xffffffff,%esi
+  6a6dc6:	48 89 c7             	mov    %rax,%rdi
+  6a6dc9:	e8 72 2f e1 ff       	call   4b9d40 <Decrypt@@Base+0xc571>
+  6a6dce:	83 f8 01             	cmp    $0x1,%eax
+  6a6dd1:	0f 94 c0             	sete   %al
+  6a6dd4:	84 c0                	test   %al,%al
+  6a6dd6:	74 4a                	je     6a6e22 <_ZN10KMissleSetD1Ev@@Base+0x11b30>
+  6a6dd8:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6ddc:	48 89 c7             	mov    %rax,%rdi
+  6a6ddf:	e8 82 a5 00 00       	call   6b1366 <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x7584>
+  6a6de4:	89 c2                	mov    %eax,%edx
+  6a6de6:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6dea:	89 d6                	mov    %edx,%esi
+  6a6dec:	48 89 c7             	mov    %rax,%rdi
+  6a6def:	e8 30 30 e1 ff       	call   4b9e24 <Decrypt@@Base+0xc655>
+  6a6df4:	f2 0f 10 0d 04 94 d1 	movsd  0xd19404(%rip),%xmm1        # 13c0200 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x5cd00>
+  6a6dfb:	00 
+  6a6dfc:	66 0f 2e c1          	ucomisd %xmm1,%xmm0
+  6a6e00:	0f 94 c0             	sete   %al
+  6a6e03:	0f 9b c2             	setnp  %dl
+  6a6e06:	21 d0                	and    %edx,%eax
+  6a6e08:	84 c0                	test   %al,%al
+  6a6e0a:	74 16                	je     6a6e22 <_ZN10KMissleSetD1Ev@@Base+0x11b30>
+  6a6e0c:	8b 55 a8             	mov    -0x58(%rbp),%edx
+  6a6e0f:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6e13:	89 d6                	mov    %edx,%esi
+  6a6e15:	48 89 c7             	mov    %rax,%rdi
+  6a6e18:	e8 71 0b 8c 00       	call   f6798e <_ZN8KMemListD1Ev@@Base+0x6d4c>
+  6a6e1d:	e9 49 01 00 00       	jmp    6a6f6b <_ZN10KMissleSetD1Ev@@Base+0x11c79>
+  6a6e22:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6e26:	be ff ff ff ff       	mov    $0xffffffff,%esi
+  6a6e2b:	48 89 c7             	mov    %rax,%rdi
+  6a6e2e:	e8 0d 2f e1 ff       	call   4b9d40 <Decrypt@@Base+0xc571>
+  6a6e33:	83 f8 02             	cmp    $0x2,%eax
+  6a6e36:	0f 95 c0             	setne  %al
+  6a6e39:	84 c0                	test   %al,%al
+  6a6e3b:	0f 84 95 00 00 00    	je     6a6ed6 <_ZN10KMissleSetD1Ev@@Base+0x11be4>
+  6a6e41:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  6a6e44:	48 98                	cltq
+  6a6e46:	48 89 c2             	mov    %rax,%rdx
+  6a6e49:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a6e4d:	48 8d 05 2c db d0 00 	lea    0xd0db2c(%rip),%rax        # 13b4980 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51480>
+  6a6e54:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a6e58:	48 89 c2             	mov    %rax,%rdx
+  6a6e5b:	48 8d b5 a0 fe ff ff 	lea    -0x160(%rbp),%rsi
+  6a6e62:	8b 9d 2c fc ff ff    	mov    -0x3d4(%rbp),%ebx
+  6a6e68:	8b 4d e8             	mov    -0x18(%rbp),%ecx
+  6a6e6b:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6e72:	49 89 f1             	mov    %rsi,%r9
+  6a6e75:	41 89 d8             	mov    %ebx,%r8d
+  6a6e78:	48 8d 35 c9 d5 d0 00 	lea    0xd0d5c9(%rip),%rsi        # 13b4448 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50f48>
+  6a6e7f:	48 89 c7             	mov    %rax,%rdi
+  6a6e82:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6e87:	e8 2c 51 da ff       	call   44bfb8 <sprintf@plt>
+  6a6e8c:	8b 55 a8             	mov    -0x58(%rbp),%edx
+  6a6e8f:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6e93:	89 d6                	mov    %edx,%esi
+  6a6e95:	48 89 c7             	mov    %rax,%rdi
+  6a6e98:	e8 f1 0a 8c 00       	call   f6798e <_ZN8KMemListD1Ev@@Base+0x6d4c>
+  6a6e9d:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6ea4:	48 89 c7             	mov    %rax,%rdi
+  6a6ea7:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a6eac:	e8 b3 80 8b 00       	call   f5ef64 <_ZN9KPackListD1Ev@@Base+0x80c>
+  6a6eb1:	48 8d 85 40 fc ff ff 	lea    -0x3c0(%rbp),%rax
+  6a6eb8:	48 89 c7             	mov    %rax,%rdi
+  6a6ebb:	e8 a8 50 da ff       	call   44bf68 <puts@plt>
+  6a6ec0:	8b 55 a8             	mov    -0x58(%rbp),%edx
+  6a6ec3:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6ec7:	89 d6                	mov    %edx,%esi
+  6a6ec9:	48 89 c7             	mov    %rax,%rdi
+  6a6ecc:	e8 bd 0a 8c 00       	call   f6798e <_ZN8KMemListD1Ev@@Base+0x6d4c>
+  6a6ed1:	e9 63 02 00 00       	jmp    6a7139 <_ZN10KMissleSetD1Ev@@Base+0x11e47>
+  6a6ed6:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6eda:	48 89 c7             	mov    %rax,%rdi
+  6a6edd:	e8 84 a4 00 00       	call   6b1366 <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x7584>
+  6a6ee2:	89 c2                	mov    %eax,%edx
+  6a6ee4:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6ee8:	89 d6                	mov    %edx,%esi
+  6a6eea:	48 89 c7             	mov    %rax,%rdi
+  6a6eed:	e8 6e 2f e1 ff       	call   4b9e60 <Decrypt@@Base+0xc691>
+  6a6ef2:	48 89 c2             	mov    %rax,%rdx
+  6a6ef5:	48 8d 85 70 fd ff ff 	lea    -0x290(%rbp),%rax
+  6a6efc:	48 89 d6             	mov    %rdx,%rsi
+  6a6eff:	48 89 c7             	mov    %rax,%rdi
+  6a6f02:	e8 e1 44 da ff       	call   44b3e8 <strcpy@plt>
+  6a6f07:	8b 55 a8             	mov    -0x58(%rbp),%edx
+  6a6f0a:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a6f0e:	89 d6                	mov    %edx,%esi
+  6a6f10:	48 89 c7             	mov    %rax,%rdi
+  6a6f13:	e8 76 0a 8c 00       	call   f6798e <_ZN8KMemListD1Ev@@Base+0x6d4c>
+  6a6f18:	83 7d e4 02          	cmpl   $0x2,-0x1c(%rbp)
+  6a6f1c:	7f 23                	jg     6a6f41 <_ZN10KMissleSetD1Ev@@Base+0x11c4f>
+  6a6f1e:	8b 5d e4             	mov    -0x1c(%rbp),%ebx
+  6a6f21:	8b 8d 2c fc ff ff    	mov    -0x3d4(%rbp),%ecx
+  6a6f27:	48 8d 95 70 fd ff ff 	lea    -0x290(%rbp),%rdx
+  6a6f2e:	48 8b 85 38 fc ff ff 	mov    -0x3c8(%rbp),%rax
+  6a6f35:	89 de                	mov    %ebx,%esi
+  6a6f37:	48 89 c7             	mov    %rax,%rdi
+  6a6f3a:	e8 07 02 00 00       	call   6a7146 <_ZN10KMissleSetD1Ev@@Base+0x11e54>
+  6a6f3f:	eb 21                	jmp    6a6f62 <_ZN10KMissleSetD1Ev@@Base+0x11c70>
+  6a6f41:	8b 5d e4             	mov    -0x1c(%rbp),%ebx
+  6a6f44:	8b 8d 2c fc ff ff    	mov    -0x3d4(%rbp),%ecx
+  6a6f4a:	48 8d 95 70 fd ff ff 	lea    -0x290(%rbp),%rdx
+  6a6f51:	48 8b 85 38 fc ff ff 	mov    -0x3c8(%rbp),%rax
+  6a6f58:	89 de                	mov    %ebx,%esi
+  6a6f5a:	48 89 c7             	mov    %rax,%rdi
+  6a6f5d:	e8 34 04 00 00       	call   6a7396 <_ZN10KMissleSetD1Ev@@Base+0x120a4>
+  6a6f62:	83 45 e8 01          	addl   $0x1,-0x18(%rbp)
+  6a6f66:	e9 87 fd ff ff       	jmp    6a6cf2 <_ZN10KMissleSetD1Ev@@Base+0x11a00>
+  6a6f6b:	83 45 e4 01          	addl   $0x1,-0x1c(%rbp)
+  6a6f6f:	83 7d e4 05          	cmpl   $0x5,-0x1c(%rbp)
+  6a6f73:	0f 9e c0             	setle  %al
+  6a6f76:	84 c0                	test   %al,%al
+  6a6f78:	0f 85 6d fd ff ff    	jne    6a6ceb <_ZN10KMissleSetD1Ev@@Base+0x119f9>
+  6a6f7e:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6f84:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6f8b:	48 63 d0             	movslq %eax,%rdx
+  6a6f8e:	48 89 d0             	mov    %rdx,%rax
+  6a6f91:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6f95:	48 01 d0             	add    %rdx,%rax
+  6a6f98:	48 01 c0             	add    %rax,%rax
+  6a6f9b:	48 01 d0             	add    %rdx,%rax
+  6a6f9e:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6fa2:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a6fa6:	48 05 9c 00 00 00    	add    $0x9c,%rax
+  6a6fac:	8b 40 08             	mov    0x8(%rax),%eax
+  6a6faf:	85 c0                	test   %eax,%eax
+  6a6fb1:	7e 65                	jle    6a7018 <_ZN10KMissleSetD1Ev@@Base+0x11d26>
+  6a6fb3:	8b b5 2c fc ff ff    	mov    -0x3d4(%rbp),%esi
+  6a6fb9:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a6fbf:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a6fc6:	48 63 d0             	movslq %eax,%rdx
+  6a6fc9:	48 89 d0             	mov    %rdx,%rax
+  6a6fcc:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6fd0:	48 01 d0             	add    %rdx,%rax
+  6a6fd3:	48 01 c0             	add    %rax,%rax
+  6a6fd6:	48 01 d0             	add    %rdx,%rax
+  6a6fd9:	48 c1 e0 05          	shl    $0x5,%rax
+  6a6fdd:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a6fe1:	48 05 9c 00 00 00    	add    $0x9c,%rax
+  6a6fe7:	8b 40 08             	mov    0x8(%rax),%eax
+  6a6fea:	8d 48 20             	lea    0x20(%rax),%ecx
+  6a6fed:	48 8b 9d 38 fc ff ff 	mov    -0x3c8(%rbp),%rbx
+  6a6ff4:	48 63 d6             	movslq %esi,%rdx
+  6a6ff7:	48 89 d0             	mov    %rdx,%rax
+  6a6ffa:	48 c1 e0 02          	shl    $0x2,%rax
+  6a6ffe:	48 01 d0             	add    %rdx,%rax
+  6a7001:	48 01 c0             	add    %rax,%rax
+  6a7004:	48 01 d0             	add    %rdx,%rax
+  6a7007:	48 c1 e0 05          	shl    $0x5,%rax
+  6a700b:	48 8d 04 03          	lea    (%rbx,%rax,1),%rax
+  6a700f:	48 05 9c 00 00 00    	add    $0x9c,%rax
+  6a7015:	89 48 08             	mov    %ecx,0x8(%rax)
+  6a7018:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a701e:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a7025:	48 63 d0             	movslq %eax,%rdx
+  6a7028:	48 89 d0             	mov    %rdx,%rax
+  6a702b:	48 c1 e0 02          	shl    $0x2,%rax
+  6a702f:	48 01 d0             	add    %rdx,%rax
+  6a7032:	48 01 c0             	add    %rax,%rax
+  6a7035:	48 01 d0             	add    %rdx,%rax
+  6a7038:	48 c1 e0 05          	shl    $0x5,%rax
+  6a703c:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a7040:	48 05 d8 00 00 00    	add    $0xd8,%rax
+  6a7046:	8b 40 08             	mov    0x8(%rax),%eax
+  6a7049:	85 c0                	test   %eax,%eax
+  6a704b:	7e 65                	jle    6a70b2 <_ZN10KMissleSetD1Ev@@Base+0x11dc0>
+  6a704d:	8b b5 2c fc ff ff    	mov    -0x3d4(%rbp),%esi
+  6a7053:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a7059:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a7060:	48 63 d0             	movslq %eax,%rdx
+  6a7063:	48 89 d0             	mov    %rdx,%rax
+  6a7066:	48 c1 e0 02          	shl    $0x2,%rax
+  6a706a:	48 01 d0             	add    %rdx,%rax
+  6a706d:	48 01 c0             	add    %rax,%rax
+  6a7070:	48 01 d0             	add    %rdx,%rax
+  6a7073:	48 c1 e0 05          	shl    $0x5,%rax
+  6a7077:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a707b:	48 05 d8 00 00 00    	add    $0xd8,%rax
+  6a7081:	8b 40 08             	mov    0x8(%rax),%eax
+  6a7084:	8d 48 fa             	lea    -0x6(%rax),%ecx
+  6a7087:	48 8b 9d 38 fc ff ff 	mov    -0x3c8(%rbp),%rbx
+  6a708e:	48 63 d6             	movslq %esi,%rdx
+  6a7091:	48 89 d0             	mov    %rdx,%rax
+  6a7094:	48 c1 e0 02          	shl    $0x2,%rax
+  6a7098:	48 01 d0             	add    %rdx,%rax
+  6a709b:	48 01 c0             	add    %rax,%rax
+  6a709e:	48 01 d0             	add    %rdx,%rax
+  6a70a1:	48 c1 e0 05          	shl    $0x5,%rax
+  6a70a5:	48 8d 04 03          	lea    (%rbx,%rax,1),%rax
+  6a70a9:	48 05 d8 00 00 00    	add    $0xd8,%rax
+  6a70af:	89 48 08             	mov    %ecx,0x8(%rax)
+  6a70b2:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a70b8:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a70bf:	48 63 d0             	movslq %eax,%rdx
+  6a70c2:	48 89 d0             	mov    %rdx,%rax
+  6a70c5:	48 c1 e0 02          	shl    $0x2,%rax
+  6a70c9:	48 01 d0             	add    %rdx,%rax
+  6a70cc:	48 01 c0             	add    %rax,%rax
+  6a70cf:	48 01 d0             	add    %rdx,%rax
+  6a70d2:	48 c1 e0 05          	shl    $0x5,%rax
+  6a70d6:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a70da:	48 05 d8 00 00 00    	add    $0xd8,%rax
+  6a70e0:	8b 40 08             	mov    0x8(%rax),%eax
+  6a70e3:	85 c0                	test   %eax,%eax
+  6a70e5:	79 35                	jns    6a711c <_ZN10KMissleSetD1Ev@@Base+0x11e2a>
+  6a70e7:	8b 85 2c fc ff ff    	mov    -0x3d4(%rbp),%eax
+  6a70ed:	48 8b 8d 38 fc ff ff 	mov    -0x3c8(%rbp),%rcx
+  6a70f4:	48 63 d0             	movslq %eax,%rdx
+  6a70f7:	48 89 d0             	mov    %rdx,%rax
+  6a70fa:	48 c1 e0 02          	shl    $0x2,%rax
+  6a70fe:	48 01 d0             	add    %rdx,%rax
+  6a7101:	48 01 c0             	add    %rax,%rax
+  6a7104:	48 01 d0             	add    %rdx,%rax
+  6a7107:	48 c1 e0 05          	shl    $0x5,%rax
+  6a710b:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6a710f:	48 05 d8 00 00 00    	add    $0xd8,%rax
+  6a7115:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+  6a711c:	8b 95 2c fc ff ff    	mov    -0x3d4(%rbp),%edx
+  6a7122:	48 8b 85 38 fc ff ff 	mov    -0x3c8(%rbp),%rax
+  6a7129:	89 d6                	mov    %edx,%esi
+  6a712b:	48 89 c7             	mov    %rax,%rdi
+  6a712e:	e8 b9 6a ff ff       	call   69dbec <_ZN10KMissleSetD1Ev@@Base+0x88fa>
+  6a7133:	eb 04                	jmp    6a7139 <_ZN10KMissleSetD1Ev@@Base+0x11e47>
+  6a7135:	90                   	nop
+  6a7136:	eb 01                	jmp    6a7139 <_ZN10KMissleSetD1Ev@@Base+0x11e47>
+  6a7138:	90                   	nop
+  6a7139:	48 81 c4 e0 03 00 00 	add    $0x3e0,%rsp
+  6a7140:	5b                   	pop    %rbx
+  6a7141:	41 5c                	pop    %r12
+  6a7143:	c9                   	leave
+  6a7144:	c3                   	ret
+
+# scalar-script-record-writer [0x6a7146, 0x6a7396)
+
+
+
+Disassembly of section .text:
+
+00000000006a7146 <_ZN10KMissleSetD1Ev@@Base+0x11e54>:
+  6a7146:	55                   	push   %rbp
+  6a7147:	48 89 e5             	mov    %rsp,%rbp
+  6a714a:	53                   	push   %rbx
+  6a714b:	48 83 ec 48          	sub    $0x48,%rsp
+  6a714f:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  6a7153:	89 75 c4             	mov    %esi,-0x3c(%rbp)
+  6a7156:	48 89 55 b8          	mov    %rdx,-0x48(%rbp)
+  6a715a:	89 4d b4             	mov    %ecx,-0x4c(%rbp)
+  6a715d:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  6a7161:	48 8d 35 64 d2 d0 00 	lea    0xd0d264(%rip),%rsi        # 13b43cc <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ecc>
+  6a7168:	48 89 c7             	mov    %rax,%rdi
+  6a716b:	e8 98 40 da ff       	call   44b208 <strtok@plt>
+  6a7170:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6a7174:	48 8d 35 51 d2 d0 00 	lea    0xd0d251(%rip),%rsi        # 13b43cc <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50ecc>
+  6a717b:	bf 00 00 00 00       	mov    $0x0,%edi
+  6a7180:	e8 83 40 da ff       	call   44b208 <strtok@plt>
+  6a7185:	48 89 45 d8          	mov    %rax,-0x28(%rbp)
+  6a7189:	48 83 7d d8 00       	cmpq   $0x0,-0x28(%rbp)
+  6a718e:	74 11                	je     6a71a1 <_ZN10KMissleSetD1Ev@@Base+0x11eaf>
+  6a7190:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  6a7194:	48 89 c7             	mov    %rax,%rdi
+  6a7197:	e8 fc 40 da ff       	call   44b298 <atoi@plt>
+  6a719c:	89 45 e0             	mov    %eax,-0x20(%rbp)
+  6a719f:	eb 24                	jmp    6a71c5 <_ZN10KMissleSetD1Ev@@Base+0x11ed3>
+  6a71a1:	c7 45 e0 00 00 00 00 	movl   $0x0,-0x20(%rbp)
+  6a71a8:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  6a71ac:	48 89 c2             	mov    %rax,%rdx
+  6a71af:	48 8d 35 d2 d2 d0 00 	lea    0xd0d2d2(%rip),%rsi        # 13b4488 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x50f88>
+  6a71b6:	bf 03 00 00 00       	mov    $0x3,%edi
+  6a71bb:	b8 00 00 00 00       	mov    $0x0,%eax
+  6a71c0:	e8 d7 90 8b 00       	call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>
+  6a71c5:	8b 45 c4             	mov    -0x3c(%rbp),%eax
+  6a71c8:	83 f8 01             	cmp    $0x1,%eax
+  6a71cb:	0f 84 96 00 00 00    	je     6a7267 <_ZN10KMissleSetD1Ev@@Base+0x11f75>
+  6a71d1:	83 f8 02             	cmp    $0x2,%eax
+  6a71d4:	0f 84 12 01 00 00    	je     6a72ec <_ZN10KMissleSetD1Ev@@Base+0x11ffa>
+  6a71da:	85 c0                	test   %eax,%eax
+  6a71dc:	0f 85 ad 01 00 00    	jne    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a71e2:	c7 45 e4 00 00 00 00 	movl   $0x0,-0x1c(%rbp)
+  6a71e9:	eb 6c                	jmp    6a7257 <_ZN10KMissleSetD1Ev@@Base+0x11f65>
+  6a71eb:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  6a71ee:	48 98                	cltq
+  6a71f0:	48 89 c2             	mov    %rax,%rdx
+  6a71f3:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a71f7:	48 8d 05 42 d8 d0 00 	lea    0xd0d842(%rip),%rax        # 13b4a40 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51540>
+  6a71fe:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a7202:	48 89 c2             	mov    %rax,%rdx
+  6a7205:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a7209:	48 89 d6             	mov    %rdx,%rsi
+  6a720c:	48 89 c7             	mov    %rax,%rdi
+  6a720f:	e8 04 4a da ff       	call   44bc18 <strcmp@plt>
+  6a7214:	85 c0                	test   %eax,%eax
+  6a7216:	75 3b                	jne    6a7253 <_ZN10KMissleSetD1Ev@@Base+0x11f61>
+  6a7218:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  6a721b:	8b 55 e4             	mov    -0x1c(%rbp),%edx
+  6a721e:	83 c2 01             	add    $0x1,%edx
+  6a7221:	48 8b 4d c8          	mov    -0x38(%rbp),%rcx
+  6a7225:	48 63 da             	movslq %edx,%rbx
+  6a7228:	48 63 d0             	movslq %eax,%rdx
+  6a722b:	48 89 d0             	mov    %rdx,%rax
+  6a722e:	48 c1 e0 02          	shl    $0x2,%rax
+  6a7232:	48 01 d0             	add    %rdx,%rax
+  6a7235:	48 01 c0             	add    %rax,%rax
+  6a7238:	48 01 d0             	add    %rdx,%rax
+  6a723b:	48 c1 e0 03          	shl    $0x3,%rax
+  6a723f:	48 01 d8             	add    %rbx,%rax
+  6a7242:	48 8d 50 24          	lea    0x24(%rax),%rdx
+  6a7246:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a7249:	89 44 91 08          	mov    %eax,0x8(%rcx,%rdx,4)
+  6a724d:	90                   	nop
+  6a724e:	e9 3c 01 00 00       	jmp    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a7253:	83 45 e4 01          	addl   $0x1,-0x1c(%rbp)
+  6a7257:	83 7d e4 17          	cmpl   $0x17,-0x1c(%rbp)
+  6a725b:	0f 9e c0             	setle  %al
+  6a725e:	84 c0                	test   %al,%al
+  6a7260:	75 89                	jne    6a71eb <_ZN10KMissleSetD1Ev@@Base+0x11ef9>
+  6a7262:	e9 28 01 00 00       	jmp    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a7267:	c7 45 e8 00 00 00 00 	movl   $0x0,-0x18(%rbp)
+  6a726e:	eb 6c                	jmp    6a72dc <_ZN10KMissleSetD1Ev@@Base+0x11fea>
+  6a7270:	8b 45 e8             	mov    -0x18(%rbp),%eax
+  6a7273:	48 98                	cltq
+  6a7275:	48 89 c2             	mov    %rax,%rdx
+  6a7278:	48 c1 e2 05          	shl    $0x5,%rdx
+  6a727c:	48 8d 05 bd da d0 00 	lea    0xd0dabd(%rip),%rax        # 13b4d40 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51840>
+  6a7283:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a7287:	48 89 c2             	mov    %rax,%rdx
+  6a728a:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a728e:	48 89 d6             	mov    %rdx,%rsi
+  6a7291:	48 89 c7             	mov    %rax,%rdi
+  6a7294:	e8 7f 49 da ff       	call   44bc18 <strcmp@plt>
+  6a7299:	85 c0                	test   %eax,%eax
+  6a729b:	75 3b                	jne    6a72d8 <_ZN10KMissleSetD1Ev@@Base+0x11fe6>
+  6a729d:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  6a72a0:	8b 55 e8             	mov    -0x18(%rbp),%edx
+  6a72a3:	83 c2 19             	add    $0x19,%edx
+  6a72a6:	48 8b 4d c8          	mov    -0x38(%rbp),%rcx
+  6a72aa:	48 63 da             	movslq %edx,%rbx
+  6a72ad:	48 63 d0             	movslq %eax,%rdx
+  6a72b0:	48 89 d0             	mov    %rdx,%rax
+  6a72b3:	48 c1 e0 02          	shl    $0x2,%rax
+  6a72b7:	48 01 d0             	add    %rdx,%rax
+  6a72ba:	48 01 c0             	add    %rax,%rax
+  6a72bd:	48 01 d0             	add    %rdx,%rax
+  6a72c0:	48 c1 e0 03          	shl    $0x3,%rax
+  6a72c4:	48 01 d8             	add    %rbx,%rax
+  6a72c7:	48 8d 50 24          	lea    0x24(%rax),%rdx
+  6a72cb:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a72ce:	89 44 91 08          	mov    %eax,0x8(%rcx,%rdx,4)
+  6a72d2:	90                   	nop
+  6a72d3:	e9 b7 00 00 00       	jmp    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a72d8:	83 45 e8 01          	addl   $0x1,-0x18(%rbp)
+  6a72dc:	83 7d e8 25          	cmpl   $0x25,-0x18(%rbp)
+  6a72e0:	0f 9e c0             	setle  %al
+  6a72e3:	84 c0                	test   %al,%al
+  6a72e5:	75 89                	jne    6a7270 <_ZN10KMissleSetD1Ev@@Base+0x11f7e>
+  6a72e7:	e9 a3 00 00 00       	jmp    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a72ec:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  6a72f3:	e9 88 00 00 00       	jmp    6a7380 <_ZN10KMissleSetD1Ev@@Base+0x1208e>
+  6a72f8:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  6a72fb:	48 98                	cltq
+  6a72fd:	48 89 c2             	mov    %rax,%rdx
+  6a7300:	48 c1 e2 06          	shl    $0x6,%rdx
+  6a7304:	48 8d 05 f5 de d0 00 	lea    0xd0def5(%rip),%rax        # 13b5200 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x51d00>
+  6a730b:	48 8d 04 02          	lea    (%rdx,%rax,1),%rax
+  6a730f:	48 89 c2             	mov    %rax,%rdx
+  6a7312:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6a7316:	48 89 d6             	mov    %rdx,%rsi
+  6a7319:	48 89 c7             	mov    %rax,%rdi
+  6a731c:	e8 f7 48 da ff       	call   44bc18 <strcmp@plt>
+  6a7321:	85 c0                	test   %eax,%eax
+  6a7323:	75 57                	jne    6a737c <_ZN10KMissleSetD1Ev@@Base+0x1208a>
+  6a7325:	83 7d ec 0c          	cmpl   $0xc,-0x14(%rbp)
+  6a7329:	7e 1a                	jle    6a7345 <_ZN10KMissleSetD1Ev@@Base+0x12053>
+  6a732b:	83 7d ec 18          	cmpl   $0x18,-0x14(%rbp)
+  6a732f:	7f 14                	jg     6a7345 <_ZN10KMissleSetD1Ev@@Base+0x12053>
+  6a7331:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  6a7334:	83 e8 0d             	sub    $0xd,%eax
+  6a7337:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  6a733b:	48 98                	cltq
+  6a733d:	c6 84 02 78 1d 00 00 	movb   $0x1,0x1d78(%rdx,%rax,1)
+  6a7344:	01 
+  6a7345:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  6a7348:	8b 55 ec             	mov    -0x14(%rbp),%edx
+  6a734b:	83 c2 3f             	add    $0x3f,%edx
+  6a734e:	48 8b 4d c8          	mov    -0x38(%rbp),%rcx
+  6a7352:	48 63 da             	movslq %edx,%rbx
+  6a7355:	48 63 d0             	movslq %eax,%rdx
+  6a7358:	48 89 d0             	mov    %rdx,%rax
+  6a735b:	48 c1 e0 02          	shl    $0x2,%rax
+  6a735f:	48 01 d0             	add    %rdx,%rax
+  6a7362:	48 01 c0             	add    %rax,%rax
+  6a7365:	48 01 d0             	add    %rdx,%rax
+  6a7368:	48 c1 e0 03          	shl    $0x3,%rax
+  6a736c:	48 01 d8             	add    %rbx,%rax
+  6a736f:	48 8d 50 24          	lea    0x24(%rax),%rdx
+  6a7373:	8b 45 e0             	mov    -0x20(%rbp),%eax
+  6a7376:	89 44 91 08          	mov    %eax,0x8(%rcx,%rdx,4)
+  6a737a:	eb 13                	jmp    6a738f <_ZN10KMissleSetD1Ev@@Base+0x1209d>
+  6a737c:	83 45 ec 01          	addl   $0x1,-0x14(%rbp)
+  6a7380:	83 7d ec 18          	cmpl   $0x18,-0x14(%rbp)
+  6a7384:	0f 9e c0             	setle  %al
+  6a7387:	84 c0                	test   %al,%al
+  6a7389:	0f 85 69 ff ff ff    	jne    6a72f8 <_ZN10KMissleSetD1Ev@@Base+0x12006>
+  6a738f:	48 83 c4 48          	add    $0x48,%rsp
+  6a7393:	5b                   	pop    %rbx
+  6a7394:	c9                   	leave
+  6a7395:	c3                   	ret
+
+# lazy-level-loader [0x6aa77e, 0x6aa83b)
+
+
+
+Disassembly of section .text:
+
+00000000006aa77e <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x99c>:
+  6aa77e:	55                   	push   %rbp
+  6aa77f:	48 89 e5             	mov    %rsp,%rbp
+  6aa782:	53                   	push   %rbx
+  6aa783:	48 83 ec 28          	sub    $0x28,%rsp
+  6aa787:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  6aa78b:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  6aa78f:	89 55 dc             	mov    %edx,-0x24(%rbp)
+  6aa792:	89 4d d8             	mov    %ecx,-0x28(%rbp)
+  6aa795:	44 89 45 d4          	mov    %r8d,-0x2c(%rbp)
+  6aa799:	83 7d d4 00          	cmpl   $0x0,-0x2c(%rbp)
+  6aa79d:	75 19                	jne    6aa7b8 <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x9d6>
+  6aa79f:	8b 4d d8             	mov    -0x28(%rbp),%ecx
+  6aa7a2:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6aa7a5:	48 8b 5d e0          	mov    -0x20(%rbp),%rbx
+  6aa7a9:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  6aa7ad:	48 89 de             	mov    %rbx,%rsi
+  6aa7b0:	48 89 c7             	mov    %rax,%rdi
+  6aa7b3:	e8 fe b1 ff ff       	call   6a59b6 <_ZN10KMissleSetD1Ev@@Base+0x106c4>
+  6aa7b8:	8b 45 d8             	mov    -0x28(%rbp),%eax
+  6aa7bb:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  6aa7bf:	48 63 d0             	movslq %eax,%rdx
+  6aa7c2:	48 89 d0             	mov    %rdx,%rax
+  6aa7c5:	48 c1 e0 02          	shl    $0x2,%rax
+  6aa7c9:	48 01 d0             	add    %rdx,%rax
+  6aa7cc:	48 01 c0             	add    %rax,%rax
+  6aa7cf:	48 01 d0             	add    %rdx,%rax
+  6aa7d2:	48 c1 e0 05          	shl    $0x5,%rax
+  6aa7d6:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6aa7da:	48 05 90 00 00 00    	add    $0x90,%rax
+  6aa7e0:	8b 40 08             	mov    0x8(%rax),%eax
+  6aa7e3:	85 c0                	test   %eax,%eax
+  6aa7e5:	75 48                	jne    6aa82f <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0xa4d>
+  6aa7e7:	8b 4d dc             	mov    -0x24(%rbp),%ecx
+  6aa7ea:	8b 55 d8             	mov    -0x28(%rbp),%edx
+  6aa7ed:	48 8b 5d e0          	mov    -0x20(%rbp),%rbx
+  6aa7f1:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  6aa7f5:	48 89 de             	mov    %rbx,%rsi
+  6aa7f8:	48 89 c7             	mov    %rax,%rdi
+  6aa7fb:	e8 00 ba ff ff       	call   6a6200 <_ZN10KMissleSetD1Ev@@Base+0x10f0e>
+  6aa800:	8b 45 d8             	mov    -0x28(%rbp),%eax
+  6aa803:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  6aa807:	48 63 d0             	movslq %eax,%rdx
+  6aa80a:	48 89 d0             	mov    %rdx,%rax
+  6aa80d:	48 c1 e0 02          	shl    $0x2,%rax
+  6aa811:	48 01 d0             	add    %rdx,%rax
+  6aa814:	48 01 c0             	add    %rax,%rax
+  6aa817:	48 01 d0             	add    %rdx,%rax
+  6aa81a:	48 c1 e0 05          	shl    $0x5,%rax
+  6aa81e:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6aa822:	48 05 90 00 00 00    	add    $0x90,%rax
+  6aa828:	c7 40 08 01 00 00 00 	movl   $0x1,0x8(%rax)
+  6aa82f:	b8 01 00 00 00       	mov    $0x1,%eax
+  6aa834:	48 83 c4 28          	add    $0x28,%rsp
+  6aa838:	5b                   	pop    %rbx
+  6aa839:	c9                   	leave
+  6aa83a:	c3                   	ret
+
+# normal-skill-manager-lookup [0x6c0140, 0x6c0684)
+
+
+
+Disassembly of section .text:
+
+00000000006c0140 <_ZN13KSkillManagerD1Ev@@Base+0x1e44>:
+  6c0140:	55                   	push   %rbp
+  6c0141:	48 89 e5             	mov    %rsp,%rbp
+  6c0144:	41 55                	push   %r13
+  6c0146:	41 54                	push   %r12
+  6c0148:	53                   	push   %rbx
+  6c0149:	48 83 ec 38          	sub    $0x38,%rsp
+  6c014d:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  6c0151:	89 75 c4             	mov    %esi,-0x3c(%rbp)
+  6c0154:	89 55 c0             	mov    %edx,-0x40(%rbp)
+  6c0157:	89 4d bc             	mov    %ecx,-0x44(%rbp)
+  6c015a:	44 89 45 b8          	mov    %r8d,-0x48(%rbp)
+  6c015e:	48 c7 45 d0 00 00 00 	movq   $0x0,-0x30(%rbp)
+  6c0165:	00 
+  6c0166:	83 7d bc 00          	cmpl   $0x0,-0x44(%rbp)
+  6c016a:	0f 84 0f 03 00 00    	je     6c047f <_ZN13KSkillManagerD1Ev@@Base+0x2183>
+  6c0170:	83 7d c4 00          	cmpl   $0x0,-0x3c(%rbp)
+  6c0174:	7e 0c                	jle    6c0182 <_ZN13KSkillManagerD1Ev@@Base+0x1e86>
+  6c0176:	83 7d c0 00          	cmpl   $0x0,-0x40(%rbp)
+  6c017a:	7e 06                	jle    6c0182 <_ZN13KSkillManagerD1Ev@@Base+0x1e86>
+  6c017c:	83 7d c0 63          	cmpl   $0x63,-0x40(%rbp)
+  6c0180:	7e 0a                	jle    6c018c <_ZN13KSkillManagerD1Ev@@Base+0x1e90>
+  6c0182:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c0187:	e9 ef 04 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c018c:	c7 45 d8 01 00 00 00 	movl   $0x1,-0x28(%rbp)
+  6c0193:	83 7d b8 01          	cmpl   $0x1,-0x48(%rbp)
+  6c0197:	0f 85 67 01 00 00    	jne    6c0304 <_ZN13KSkillManagerD1Ev@@Base+0x2008>
+  6c019d:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c01a1:	8b 80 bc 03 00 00    	mov    0x3bc(%rax),%eax
+  6c01a7:	3b 45 c4             	cmp    -0x3c(%rbp),%eax
+  6c01aa:	7f 0a                	jg     6c01b6 <_ZN13KSkillManagerD1Ev@@Base+0x1eba>
+  6c01ac:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c01b1:	e9 c5 04 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c01b6:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c01ba:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c01c1:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c01c4:	48 63 d2             	movslq %edx,%rdx
+  6c01c7:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c01cb:	48 01 d0             	add    %rdx,%rax
+  6c01ce:	48 8b 00             	mov    (%rax),%rax
+  6c01d1:	48 85 c0             	test   %rax,%rax
+  6c01d4:	75 3f                	jne    6c0215 <_ZN13KSkillManagerD1Ev@@Base+0x1f19>
+  6c01d6:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c01da:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c01e1:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c01e4:	48 63 d2             	movslq %edx,%rdx
+  6c01e7:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c01eb:	4c 8d 24 10          	lea    (%rax,%rdx,1),%r12
+  6c01ef:	bf 38 00 00 00       	mov    $0x38,%edi
+  6c01f4:	e8 07 4e c9 00       	call   1355000 <_Znam@@Base>
+  6c01f9:	48 89 c3             	mov    %rax,%rbx
+  6c01fc:	48 89 d8             	mov    %rbx,%rax
+  6c01ff:	48 89 c7             	mov    %rax,%rdi
+  6c0202:	e8 b9 a3 00 00       	call   6ca5c0 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x2b6>
+  6c0207:	48 89 d8             	mov    %rbx,%rax
+  6c020a:	49 89 04 24          	mov    %rax,(%r12)
+  6c020e:	c7 45 d8 00 00 00 00 	movl   $0x0,-0x28(%rbp)
+  6c0215:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0219:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c0220:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0223:	48 63 d2             	movslq %edx,%rdx
+  6c0226:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c022a:	48 01 d0             	add    %rdx,%rax
+  6c022d:	48 8b 00             	mov    (%rax),%rax
+  6c0230:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6c0234:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c0238:	48 8b 00             	mov    (%rax),%rax
+  6c023b:	48 83 c0 28          	add    $0x28,%rax
+  6c023f:	48 8b 00             	mov    (%rax),%rax
+  6c0242:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0245:	8d 7a 01             	lea    0x1(%rdx),%edi
+  6c0248:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  6c024c:	48 8b b2 f8 00 00 00 	mov    0xf8(%rdx),%rsi
+  6c0253:	8b 4d d8             	mov    -0x28(%rbp),%ecx
+  6c0256:	8b 55 c0             	mov    -0x40(%rbp),%edx
+  6c0259:	48 8b 5d d0          	mov    -0x30(%rbp),%rbx
+  6c025d:	41 89 c8             	mov    %ecx,%r8d
+  6c0260:	89 d1                	mov    %edx,%ecx
+  6c0262:	89 fa                	mov    %edi,%edx
+  6c0264:	48 89 df             	mov    %rbx,%rdi
+  6c0267:	ff d0                	call   *%rax
+  6c0269:	85 c0                	test   %eax,%eax
+  6c026b:	0f 94 c0             	sete   %al
+  6c026e:	84 c0                	test   %al,%al
+  6c0270:	0f 84 01 04 00 00    	je     6c0677 <_ZN13KSkillManagerD1Ev@@Base+0x237b>
+  6c0276:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c027a:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c0281:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0284:	48 63 d2             	movslq %edx,%rdx
+  6c0287:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c028b:	48 01 d0             	add    %rdx,%rax
+  6c028e:	48 8b 00             	mov    (%rax),%rax
+  6c0291:	48 85 c0             	test   %rax,%rax
+  6c0294:	74 45                	je     6c02db <_ZN13KSkillManagerD1Ev@@Base+0x1fdf>
+  6c0296:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c029a:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c02a1:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c02a4:	48 63 d2             	movslq %edx,%rdx
+  6c02a7:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c02ab:	48 01 d0             	add    %rdx,%rax
+  6c02ae:	48 8b 00             	mov    (%rax),%rax
+  6c02b1:	48 8b 00             	mov    (%rax),%rax
+  6c02b4:	48 83 c0 08          	add    $0x8,%rax
+  6c02b8:	48 8b 00             	mov    (%rax),%rax
+  6c02bb:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  6c02bf:	48 8b 92 d8 00 00 00 	mov    0xd8(%rdx),%rdx
+  6c02c6:	8b 4d c4             	mov    -0x3c(%rbp),%ecx
+  6c02c9:	48 63 c9             	movslq %ecx,%rcx
+  6c02cc:	48 c1 e1 03          	shl    $0x3,%rcx
+  6c02d0:	48 01 ca             	add    %rcx,%rdx
+  6c02d3:	48 8b 12             	mov    (%rdx),%rdx
+  6c02d6:	48 89 d7             	mov    %rdx,%rdi
+  6c02d9:	ff d0                	call   *%rax
+  6c02db:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c02df:	48 8b 80 d8 00 00 00 	mov    0xd8(%rax),%rax
+  6c02e6:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c02e9:	48 63 d2             	movslq %edx,%rdx
+  6c02ec:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c02f0:	48 01 d0             	add    %rdx,%rax
+  6c02f3:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+  6c02fa:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c02ff:	e9 77 03 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c0304:	83 7d b8 00          	cmpl   $0x0,-0x48(%rbp)
+  6c0308:	0f 85 67 01 00 00    	jne    6c0475 <_ZN13KSkillManagerD1Ev@@Base+0x2179>
+  6c030e:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0312:	8b 80 c0 03 00 00    	mov    0x3c0(%rax),%eax
+  6c0318:	3b 45 c4             	cmp    -0x3c(%rbp),%eax
+  6c031b:	7f 0a                	jg     6c0327 <_ZN13KSkillManagerD1Ev@@Base+0x202b>
+  6c031d:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c0322:	e9 54 03 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c0327:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c032b:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c0332:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0335:	48 63 d2             	movslq %edx,%rdx
+  6c0338:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c033c:	48 01 d0             	add    %rdx,%rax
+  6c033f:	48 8b 00             	mov    (%rax),%rax
+  6c0342:	48 85 c0             	test   %rax,%rax
+  6c0345:	75 3f                	jne    6c0386 <_ZN13KSkillManagerD1Ev@@Base+0x208a>
+  6c0347:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c034b:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c0352:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0355:	48 63 d2             	movslq %edx,%rdx
+  6c0358:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c035c:	4c 8d 24 10          	lea    (%rax,%rdx,1),%r12
+  6c0360:	bf 98 7b 00 00       	mov    $0x7b98,%edi
+  6c0365:	e8 96 4c c9 00       	call   1355000 <_Znam@@Base>
+  6c036a:	48 89 c3             	mov    %rax,%rbx
+  6c036d:	48 89 d8             	mov    %rbx,%rax
+  6c0370:	48 89 c7             	mov    %rax,%rdi
+  6c0373:	e8 a8 a2 00 00       	call   6ca620 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x316>
+  6c0378:	48 89 d8             	mov    %rbx,%rax
+  6c037b:	49 89 04 24          	mov    %rax,(%r12)
+  6c037f:	c7 45 d8 00 00 00 00 	movl   $0x0,-0x28(%rbp)
+  6c0386:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c038a:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c0391:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0394:	48 63 d2             	movslq %edx,%rdx
+  6c0397:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c039b:	48 01 d0             	add    %rdx,%rax
+  6c039e:	48 8b 00             	mov    (%rax),%rax
+  6c03a1:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6c03a5:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c03a9:	48 8b 00             	mov    (%rax),%rax
+  6c03ac:	48 83 c0 28          	add    $0x28,%rax
+  6c03b0:	48 8b 00             	mov    (%rax),%rax
+  6c03b3:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c03b6:	8d 7a 01             	lea    0x1(%rdx),%edi
+  6c03b9:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  6c03bd:	48 8b b2 00 01 00 00 	mov    0x100(%rdx),%rsi
+  6c03c4:	8b 4d d8             	mov    -0x28(%rbp),%ecx
+  6c03c7:	8b 55 c0             	mov    -0x40(%rbp),%edx
+  6c03ca:	48 8b 5d d0          	mov    -0x30(%rbp),%rbx
+  6c03ce:	41 89 c8             	mov    %ecx,%r8d
+  6c03d1:	89 d1                	mov    %edx,%ecx
+  6c03d3:	89 fa                	mov    %edi,%edx
+  6c03d5:	48 89 df             	mov    %rbx,%rdi
+  6c03d8:	ff d0                	call   *%rax
+  6c03da:	85 c0                	test   %eax,%eax
+  6c03dc:	0f 94 c0             	sete   %al
+  6c03df:	84 c0                	test   %al,%al
+  6c03e1:	0f 84 90 02 00 00    	je     6c0677 <_ZN13KSkillManagerD1Ev@@Base+0x237b>
+  6c03e7:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c03eb:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c03f2:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c03f5:	48 63 d2             	movslq %edx,%rdx
+  6c03f8:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c03fc:	48 01 d0             	add    %rdx,%rax
+  6c03ff:	48 8b 00             	mov    (%rax),%rax
+  6c0402:	48 85 c0             	test   %rax,%rax
+  6c0405:	74 45                	je     6c044c <_ZN13KSkillManagerD1Ev@@Base+0x2150>
+  6c0407:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c040b:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c0412:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0415:	48 63 d2             	movslq %edx,%rdx
+  6c0418:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c041c:	48 01 d0             	add    %rdx,%rax
+  6c041f:	48 8b 00             	mov    (%rax),%rax
+  6c0422:	48 8b 00             	mov    (%rax),%rax
+  6c0425:	48 83 c0 08          	add    $0x8,%rax
+  6c0429:	48 8b 00             	mov    (%rax),%rax
+  6c042c:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  6c0430:	48 8b 92 e0 00 00 00 	mov    0xe0(%rdx),%rdx
+  6c0437:	8b 4d c4             	mov    -0x3c(%rbp),%ecx
+  6c043a:	48 63 c9             	movslq %ecx,%rcx
+  6c043d:	48 c1 e1 03          	shl    $0x3,%rcx
+  6c0441:	48 01 ca             	add    %rcx,%rdx
+  6c0444:	48 8b 12             	mov    (%rdx),%rdx
+  6c0447:	48 89 d7             	mov    %rdx,%rdi
+  6c044a:	ff d0                	call   *%rax
+  6c044c:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0450:	48 8b 80 e0 00 00 00 	mov    0xe0(%rax),%rax
+  6c0457:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c045a:	48 63 d2             	movslq %edx,%rdx
+  6c045d:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c0461:	48 01 d0             	add    %rdx,%rax
+  6c0464:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+  6c046b:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c0470:	e9 06 02 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c0475:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c047a:	e9 fc 01 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c047f:	8b 55 c4             	mov    -0x3c(%rbp),%edx
+  6c0482:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0486:	89 d6                	mov    %edx,%esi
+  6c0488:	48 89 c7             	mov    %rax,%rdi
+  6c048b:	e8 e6 6f f1 ff       	call   5d7476 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa5ba8>
+  6c0490:	89 45 dc             	mov    %eax,-0x24(%rbp)
+  6c0493:	83 7d dc 00          	cmpl   $0x0,-0x24(%rbp)
+  6c0497:	7f 0a                	jg     6c04a3 <_ZN13KSkillManagerD1Ev@@Base+0x21a7>
+  6c0499:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c049e:	e9 d8 01 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c04a3:	83 7d c0 00          	cmpl   $0x0,-0x40(%rbp)
+  6c04a7:	7e 31                	jle    6c04da <_ZN13KSkillManagerD1Ev@@Base+0x21de>
+  6c04a9:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c04ad:	48 8b 88 c8 00 00 00 	mov    0xc8(%rax),%rcx
+  6c04b4:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  6c04b7:	48 63 d0             	movslq %eax,%rdx
+  6c04ba:	48 89 d0             	mov    %rdx,%rax
+  6c04bd:	48 c1 e0 03          	shl    $0x3,%rax
+  6c04c1:	48 01 d0             	add    %rdx,%rax
+  6c04c4:	48 01 c0             	add    %rax,%rax
+  6c04c7:	48 01 d0             	add    %rdx,%rax
+  6c04ca:	48 c1 e0 02          	shl    $0x2,%rax
+  6c04ce:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6c04d2:	8b 40 30             	mov    0x30(%rax),%eax
+  6c04d5:	3b 45 c0             	cmp    -0x40(%rbp),%eax
+  6c04d8:	7d 0a                	jge    6c04e4 <_ZN13KSkillManagerD1Ev@@Base+0x21e8>
+  6c04da:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c04df:	e9 97 01 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c04e4:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c04e8:	48 8b 80 d0 00 00 00 	mov    0xd0(%rax),%rax
+  6c04ef:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6c04f2:	48 63 d2             	movslq %edx,%rdx
+  6c04f5:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c04f9:	48 01 d0             	add    %rdx,%rax
+  6c04fc:	48 8b 00             	mov    (%rax),%rax
+  6c04ff:	48 85 c0             	test   %rax,%rax
+  6c0502:	0f 84 8c 00 00 00    	je     6c0594 <_ZN13KSkillManagerD1Ev@@Base+0x2298>
+  6c0508:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c050c:	48 8b 80 d0 00 00 00 	mov    0xd0(%rax),%rax
+  6c0513:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6c0516:	48 63 d2             	movslq %edx,%rdx
+  6c0519:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c051d:	48 01 d0             	add    %rdx,%rax
+  6c0520:	48 8b 00             	mov    (%rax),%rax
+  6c0523:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6c0527:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c052b:	48 8b 00             	mov    (%rax),%rax
+  6c052e:	48 83 c0 28          	add    $0x28,%rax
+  6c0532:	48 8b 18             	mov    (%rax),%rbx
+  6c0535:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0539:	48 8b 88 c8 00 00 00 	mov    0xc8(%rax),%rcx
+  6c0540:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  6c0543:	48 63 d0             	movslq %eax,%rdx
+  6c0546:	48 89 d0             	mov    %rdx,%rax
+  6c0549:	48 c1 e0 03          	shl    $0x3,%rax
+  6c054d:	48 01 d0             	add    %rdx,%rax
+  6c0550:	48 01 c0             	add    %rax,%rax
+  6c0553:	48 01 d0             	add    %rdx,%rax
+  6c0556:	48 c1 e0 02          	shl    $0x2,%rax
+  6c055a:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6c055e:	8b 10                	mov    (%rax),%edx
+  6c0560:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0564:	48 8b b0 f0 00 00 00 	mov    0xf0(%rax),%rsi
+  6c056b:	8b 4d c0             	mov    -0x40(%rbp),%ecx
+  6c056e:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c0572:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+  6c0578:	48 89 c7             	mov    %rax,%rdi
+  6c057b:	ff d3                	call   *%rbx
+  6c057d:	85 c0                	test   %eax,%eax
+  6c057f:	0f 94 c0             	sete   %al
+  6c0582:	84 c0                	test   %al,%al
+  6c0584:	0f 84 ed 00 00 00    	je     6c0677 <_ZN13KSkillManagerD1Ev@@Base+0x237b>
+  6c058a:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c058f:	e9 e7 00 00 00       	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c0594:	bf 10 81 01 00       	mov    $0x18110,%edi
+  6c0599:	e8 62 4a c9 00       	call   1355000 <_Znam@@Base>
+  6c059e:	48 89 c3             	mov    %rax,%rbx
+  6c05a1:	48 89 d8             	mov    %rbx,%rax
+  6c05a4:	48 89 c7             	mov    %rax,%rdi
+  6c05a7:	e8 70 ba fd ff       	call   69c01c <_ZN10KMissleSetD1Ev@@Base+0x6d2a>
+  6c05ac:	eb 1c                	jmp    6c05ca <_ZN13KSkillManagerD1Ev@@Base+0x22ce>
+  6c05ae:	41 89 d4             	mov    %edx,%r12d
+  6c05b1:	49 89 c5             	mov    %rax,%r13
+  6c05b4:	48 89 df             	mov    %rbx,%rdi
+  6c05b7:	e8 04 3e c9 00       	call   13543c0 <_ZdaPv@@Base>
+  6c05bc:	4c 89 e8             	mov    %r13,%rax
+  6c05bf:	49 63 d4             	movslq %r12d,%rdx
+  6c05c2:	48 89 c7             	mov    %rax,%rdi
+  6c05c5:	e8 5e b2 d8 ff       	call   44b828 <_Unwind_Resume@plt>
+  6c05ca:	48 89 d8             	mov    %rbx,%rax
+  6c05cd:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  6c05d1:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c05d5:	48 8b 00             	mov    (%rax),%rax
+  6c05d8:	48 83 c0 28          	add    $0x28,%rax
+  6c05dc:	48 8b 18             	mov    (%rax),%rbx
+  6c05df:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c05e3:	48 8b 88 c8 00 00 00 	mov    0xc8(%rax),%rcx
+  6c05ea:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  6c05ed:	48 63 d0             	movslq %eax,%rdx
+  6c05f0:	48 89 d0             	mov    %rdx,%rax
+  6c05f3:	48 c1 e0 03          	shl    $0x3,%rax
+  6c05f7:	48 01 d0             	add    %rdx,%rax
+  6c05fa:	48 01 c0             	add    %rax,%rax
+  6c05fd:	48 01 d0             	add    %rdx,%rax
+  6c0600:	48 c1 e0 02          	shl    $0x2,%rax
+  6c0604:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  6c0608:	8b 10                	mov    (%rax),%edx
+  6c060a:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c060e:	48 8b b0 f0 00 00 00 	mov    0xf0(%rax),%rsi
+  6c0615:	8b 4d c0             	mov    -0x40(%rbp),%ecx
+  6c0618:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c061c:	41 b8 00 00 00 00    	mov    $0x0,%r8d
+  6c0622:	48 89 c7             	mov    %rax,%rdi
+  6c0625:	ff d3                	call   *%rbx
+  6c0627:	85 c0                	test   %eax,%eax
+  6c0629:	0f 95 c0             	setne  %al
+  6c062c:	84 c0                	test   %al,%al
+  6c062e:	74 22                	je     6c0652 <_ZN13KSkillManagerD1Ev@@Base+0x2356>
+  6c0630:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  6c0634:	48 8b 80 d0 00 00 00 	mov    0xd0(%rax),%rax
+  6c063b:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  6c063e:	48 63 d2             	movslq %edx,%rdx
+  6c0641:	48 c1 e2 03          	shl    $0x3,%rdx
+  6c0645:	48 8d 14 10          	lea    (%rax,%rdx,1),%rdx
+  6c0649:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c064d:	48 89 02             	mov    %rax,(%rdx)
+  6c0650:	eb 25                	jmp    6c0677 <_ZN13KSkillManagerD1Ev@@Base+0x237b>
+  6c0652:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  6c0657:	74 17                	je     6c0670 <_ZN13KSkillManagerD1Ev@@Base+0x2374>
+  6c0659:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c065d:	48 8b 00             	mov    (%rax),%rax
+  6c0660:	48 83 c0 08          	add    $0x8,%rax
+  6c0664:	48 8b 00             	mov    (%rax),%rax
+  6c0667:	48 8b 55 d0          	mov    -0x30(%rbp),%rdx
+  6c066b:	48 89 d7             	mov    %rdx,%rdi
+  6c066e:	ff d0                	call   *%rax
+  6c0670:	b8 00 00 00 00       	mov    $0x0,%eax
+  6c0675:	eb 04                	jmp    6c067b <_ZN13KSkillManagerD1Ev@@Base+0x237f>
+  6c0677:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  6c067b:	48 83 c4 38          	add    $0x38,%rsp
+  6c067f:	5b                   	pop    %rbx
+  6c0680:	41 5c                	pop    %r12
+  6c0682:	41 5d                	pop    %r13
+
+# manager-source-table-selection [0x6bed0e, 0x6bed5a)
+
+
+
+Disassembly of section .text:
+
+00000000006bed0e <_ZN13KSkillManagerD1Ev@@Base+0xa12>:
+  6bed0e:	55                   	push   %rbp
+  6bed0f:	48 89 e5             	mov    %rsp,%rbp
+  6bed12:	41 56                	push   %r14
+  6bed14:	41 55                	push   %r13
+  6bed16:	41 54                	push   %r12
+  6bed18:	53                   	push   %rbx
+  6bed19:	48 81 ec 70 01 00 00 	sub    $0x170,%rsp
+  6bed20:	48 89 bd 88 fe ff ff 	mov    %rdi,-0x178(%rbp)
+  6bed27:	48 8b 85 88 fe ff ff 	mov    -0x178(%rbp),%rax
+  6bed2e:	48 89 c7             	mov    %rax,%rdi
+  6bed31:	e8 de f8 ff ff       	call   6be614 <_ZN13KSkillManagerD1Ev@@Base+0x318>
+  6bed36:	ba 00 00 00 00       	mov    $0x0,%edx
+  6bed3b:	be 00 00 00 00       	mov    $0x0,%esi
+  6bed40:	48 8d 3d 99 2f d0 00 	lea    0xd02f99(%rip),%rdi        # 13c1ce0 <_ZN13KSkillManager45ms_szSkillProcessScriptCallbackEventFunctionsE@@Base+0x80>
+  6bed47:	e8 88 b3 89 00       	call   f5a0d4 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x120>
+  6bed4c:	48 8b 95 88 fe ff ff 	mov    -0x178(%rbp),%rdx
+  6bed53:	48 89 82 f0 00 00 00 	mov    %rax,0xf0(%rdx)
+
+# manager-maximum-reads [0x6bf210, 0x6bf2f9)
+
+
+
+Disassembly of section .text:
+
+00000000006bf210 <_ZN13KSkillManagerD1Ev@@Base+0xf14>:
+  6bf210:	48 8b 85 88 fe ff ff 	mov    -0x178(%rbp),%rax
+  6bf217:	48 8b 80 f0 00 00 00 	mov    0xf0(%rax),%rax
+  6bf21e:	48 8b 00             	mov    (%rax),%rax
+  6bf221:	48 83 c0 48          	add    $0x48,%rax
+  6bf225:	48 8b 00             	mov    (%rax),%rax
+  6bf228:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  6bf22c:	48 8d 4a 2c          	lea    0x2c(%rdx),%rcx
+  6bf230:	48 8b 95 88 fe ff ff 	mov    -0x178(%rbp),%rdx
+  6bf237:	48 8b 9a f0 00 00 00 	mov    0xf0(%rdx),%rbx
+  6bf23e:	8b 75 bc             	mov    -0x44(%rbp),%esi
+  6bf241:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6bf247:	49 89 c8             	mov    %rcx,%r8
+  6bf24a:	b9 14 00 00 00       	mov    $0x14,%ecx
+  6bf24f:	48 8d 15 a3 2b d0 00 	lea    0xd02ba3(%rip),%rdx        # 13c1df9 <_ZN13KSkillManager45ms_szSkillProcessScriptCallbackEventFunctionsE@@Base+0x199>
+  6bf256:	48 89 df             	mov    %rbx,%rdi
+  6bf259:	ff d0                	call   *%rax
+  6bf25b:	48 8b 85 88 fe ff ff 	mov    -0x178(%rbp),%rax
+  6bf262:	48 8b 80 f0 00 00 00 	mov    0xf0(%rax),%rax
+  6bf269:	48 8b 00             	mov    (%rax),%rax
+  6bf26c:	48 83 c0 48          	add    $0x48,%rax
+  6bf270:	48 8b 00             	mov    (%rax),%rax
+  6bf273:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  6bf277:	48 8d 7a 30          	lea    0x30(%rdx),%rdi
+  6bf27b:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  6bf27f:	8b 52 2c             	mov    0x2c(%rdx),%edx
+  6bf282:	48 8b 8d 88 fe ff ff 	mov    -0x178(%rbp),%rcx
+  6bf289:	48 8b 99 f0 00 00 00 	mov    0xf0(%rcx),%rbx
+  6bf290:	8b 75 bc             	mov    -0x44(%rbp),%esi
+  6bf293:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6bf299:	49 89 f8             	mov    %rdi,%r8
+  6bf29c:	89 d1                	mov    %edx,%ecx
+  6bf29e:	48 8d 15 5d 2b d0 00 	lea    0xd02b5d(%rip),%rdx        # 13c1e02 <_ZN13KSkillManager45ms_szSkillProcessScriptCallbackEventFunctionsE@@Base+0x1a2>
+  6bf2a5:	48 89 df             	mov    %rbx,%rdi
+  6bf2a8:	ff d0                	call   *%rax
+  6bf2aa:	48 8b 85 88 fe ff ff 	mov    -0x178(%rbp),%rax
+  6bf2b1:	48 8b 80 f0 00 00 00 	mov    0xf0(%rax),%rax
+  6bf2b8:	48 8b 00             	mov    (%rax),%rax
+  6bf2bb:	48 83 c0 48          	add    $0x48,%rax
+  6bf2bf:	48 8b 00             	mov    (%rax),%rax
+  6bf2c2:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  6bf2c6:	48 8d 7a 34          	lea    0x34(%rdx),%rdi
+  6bf2ca:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  6bf2ce:	8b 52 2c             	mov    0x2c(%rdx),%edx
+  6bf2d1:	48 8b 8d 88 fe ff ff 	mov    -0x178(%rbp),%rcx
+  6bf2d8:	48 8b 99 f0 00 00 00 	mov    0xf0(%rcx),%rbx
+  6bf2df:	8b 75 bc             	mov    -0x44(%rbp),%esi
+  6bf2e2:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+  6bf2e8:	49 89 f8             	mov    %rdi,%r8
+  6bf2eb:	89 d1                	mov    %edx,%ecx
+  6bf2ed:	48 8d 15 1d 2b d0 00 	lea    0xd02b1d(%rip),%rdx        # 13c1e11 <_ZN13KSkillManager45ms_szSkillProcessScriptCallbackEventFunctionsE@@Base+0x1b1>
+  6bf2f4:	48 89 df             	mov    %rbx,%rdi
+  6bf2f7:	ff d0                	call   *%rax
+
+# skill-constructor [0x69c01c, 0x69c17e)
+
+
+
+Disassembly of section .text:
+
+000000000069c01c <_ZN10KMissleSetD1Ev@@Base+0x6d2a>:
+  69c01c:	55                   	push   %rbp
+  69c01d:	48 89 e5             	mov    %rsp,%rbp
+  69c020:	41 54                	push   %r12
+  69c022:	53                   	push   %rbx
+  69c023:	48 83 ec 10          	sub    $0x10,%rsp
+  69c027:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  69c02b:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c02f:	48 89 c7             	mov    %rax,%rdi
+  69c032:	e8 63 56 01 00       	call   6b169a <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x78b8>
+  69c037:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c03b:	48 8b 15 86 1f 7f 01 	mov    0x17f1f86(%rip),%rdx        # 1e8dfc8 <_ZTV6KSkill@@Base+0x26b728>
+  69c042:	48 8d 52 10          	lea    0x10(%rdx),%rdx
+  69c046:	48 89 10             	mov    %rdx,(%rax)
+  69c049:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c04d:	48 05 e0 80 01 00    	add    $0x180e0,%rax
+  69c053:	48 89 c7             	mov    %rax,%rdi
+  69c056:	e8 bf 56 01 00       	call   6b171a <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x7938>
+  69c05b:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c05f:	48 83 c0 08          	add    $0x8,%rax
+  69c063:	ba 90 00 00 00       	mov    $0x90,%edx
+  69c068:	be 00 00 00 00       	mov    $0x0,%esi
+  69c06d:	48 89 c7             	mov    %rax,%rdi
+  69c070:	e8 f3 f1 da ff       	call   44b268 <memset@plt>
+  69c075:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c079:	48 05 98 00 00 00    	add    $0x98,%rax
+  69c07f:	ba e0 1c 00 00       	mov    $0x1ce0,%edx
+  69c084:	be 00 00 00 00       	mov    $0x0,%esi
+  69c089:	48 89 c7             	mov    %rax,%rdi
+  69c08c:	e8 d7 f1 da ff       	call   44b268 <memset@plt>
+  69c091:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c095:	48 05 78 1d 00 00    	add    $0x1d78,%rax
+  69c09b:	ba 0c 00 00 00       	mov    $0xc,%edx
+  69c0a0:	be 00 00 00 00       	mov    $0x0,%esi
+  69c0a5:	48 89 c7             	mov    %rax,%rdi
+  69c0a8:	e8 bb f1 da ff       	call   44b268 <memset@plt>
+  69c0ad:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c0b1:	48 05 84 1d 00 00    	add    $0x1d84,%rax
+  69c0b7:	ba 54 00 00 00       	mov    $0x54,%edx
+  69c0bc:	be 00 00 00 00       	mov    $0x0,%esi
+  69c0c1:	48 89 c7             	mov    %rax,%rdi
+  69c0c4:	e8 9f f1 da ff       	call   44b268 <memset@plt>
+  69c0c9:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c0cd:	48 05 d8 1d 00 00    	add    $0x1dd8,%rax
+  69c0d3:	ba 20 76 00 00       	mov    $0x7620,%edx
+  69c0d8:	be 00 00 00 00       	mov    $0x0,%esi
+  69c0dd:	48 89 c7             	mov    %rax,%rdi
+  69c0e0:	e8 83 f1 da ff       	call   44b268 <memset@plt>
+  69c0e5:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c0e9:	48 05 f8 93 00 00    	add    $0x93f8,%rax
+  69c0ef:	ba 54 00 00 00       	mov    $0x54,%edx
+  69c0f4:	be 00 00 00 00       	mov    $0x0,%esi
+  69c0f9:	48 89 c7             	mov    %rax,%rdi
+  69c0fc:	e8 67 f1 da ff       	call   44b268 <memset@plt>
+  69c101:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c105:	48 05 4c 94 00 00    	add    $0x944c,%rax
+  69c10b:	ba 20 76 00 00       	mov    $0x7620,%edx
+  69c110:	be 00 00 00 00       	mov    $0x0,%esi
+  69c115:	48 89 c7             	mov    %rax,%rdi
+  69c118:	e8 4b f1 da ff       	call   44b268 <memset@plt>
+  69c11d:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c121:	48 05 6c 0a 01 00    	add    $0x10a6c,%rax
+  69c127:	ba 54 00 00 00       	mov    $0x54,%edx
+  69c12c:	be 00 00 00 00       	mov    $0x0,%esi
+  69c131:	48 89 c7             	mov    %rax,%rdi
+  69c134:	e8 2f f1 da ff       	call   44b268 <memset@plt>
+  69c139:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c13d:	48 05 c0 0a 01 00    	add    $0x10ac0,%rax
+  69c143:	ba 20 76 00 00       	mov    $0x7620,%edx
+  69c148:	be 00 00 00 00       	mov    $0x0,%esi
+  69c14d:	48 89 c7             	mov    %rax,%rdi
+  69c150:	e8 13 f1 da ff       	call   44b268 <memset@plt>
+  69c155:	48 83 c4 10          	add    $0x10,%rsp
+  69c159:	5b                   	pop    %rbx
+  69c15a:	41 5c                	pop    %r12
+  69c15c:	c9                   	leave
+  69c15d:	c3                   	ret
+  69c15e:	89 d3                	mov    %edx,%ebx
+  69c160:	49 89 c4             	mov    %rax,%r12
+  69c163:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  69c167:	48 89 c7             	mov    %rax,%rdi
+  69c16a:	e8 19 52 01 00       	call   6b1388 <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x75a6>
+  69c16f:	4c 89 e0             	mov    %r12,%rax
+  69c172:	48 63 d3             	movslq %ebx,%rdx
+  69c175:	48 89 c7             	mov    %rax,%rdi
+  69c178:	e8 ab f6 da ff       	call   44b828 <_Unwind_Resume@plt>
+  69c17d:	90                   	nop
+
+# tab-file-factory [0xf5a0d4, 0xf5a22f)
+
+
+
+Disassembly of section .text:
+
+0000000000f5a0d4 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x120>:
+  f5a0d4:	55                   	push   %rbp
+  f5a0d5:	48 89 e5             	mov    %rsp,%rbp
+  f5a0d8:	48 83 ec 30          	sub    $0x30,%rsp
+  f5a0dc:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  f5a0e0:	89 75 d4             	mov    %esi,-0x2c(%rbp)
+  f5a0e3:	89 55 d0             	mov    %edx,-0x30(%rbp)
+  f5a0e6:	48 c7 45 e0 00 00 00 	movq   $0x0,-0x20(%rbp)
+  f5a0ed:	00 
+  f5a0ee:	8b 55 d0             	mov    -0x30(%rbp),%edx
+  f5a0f1:	8b 4d d4             	mov    -0x2c(%rbp),%ecx
+  f5a0f4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5a0f8:	89 ce                	mov    %ecx,%esi
+  f5a0fa:	48 89 c7             	mov    %rax,%rdi
+  f5a0fd:	e8 85 b9 ff ff       	call   f55a87 <_ZN17KStateChessConfigD1Ev@@Base+0x1bc1>
+  f5a102:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  f5a106:	c7 45 f4 00 00 00 00 	movl   $0x0,-0xc(%rbp)
+  f5a10d:	48 83 7d e8 00       	cmpq   $0x0,-0x18(%rbp)
+  f5a112:	0f 84 bf 00 00 00    	je     f5a1d7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x223>
+  f5a118:	83 7d d0 00          	cmpl   $0x0,-0x30(%rbp)
+  f5a11c:	0f 85 8a 00 00 00    	jne    f5a1ac <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1f8>
+  f5a122:	e8 57 02 00 00       	call   f5a37e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3ca>
+  f5a127:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  f5a12b:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a130:	0f 95 c0             	setne  %al
+  f5a133:	84 c0                	test   %al,%al
+  f5a135:	0f 84 9c 00 00 00    	je     f5a1d7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x223>
+  f5a13b:	e8 a6 bf 01 00       	call   f760e6 <_ZN8KMemListD1Ev@@Base+0x154a4>
+  f5a140:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f5a144:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  f5a149:	74 1e                	je     f5a169 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1b5>
+  f5a14b:	48 8b 55 d8          	mov    -0x28(%rbp),%rdx
+  f5a14f:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a153:	48 89 d6             	mov    %rdx,%rsi
+  f5a156:	48 89 c7             	mov    %rax,%rdi
+  f5a159:	e8 c6 bf 01 00       	call   f76124 <_ZN8KMemListD1Ev@@Base+0x154e2>
+  f5a15e:	85 c0                	test   %eax,%eax
+  f5a160:	74 07                	je     f5a169 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1b5>
+  f5a162:	b8 01 00 00 00       	mov    $0x1,%eax
+  f5a167:	eb 05                	jmp    f5a16e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1ba>
+  f5a169:	b8 00 00 00 00       	mov    $0x0,%eax
+  f5a16e:	84 c0                	test   %al,%al
+  f5a170:	74 1d                	je     f5a18f <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1db>
+  f5a172:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a176:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  f5a17a:	ba 01 00 00 00       	mov    $0x1,%edx
+  f5a17f:	48 89 ce             	mov    %rcx,%rsi
+  f5a182:	48 89 c7             	mov    %rax,%rdi
+  f5a185:	e8 0a 02 00 00       	call   f5a394 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3e0>
+  f5a18a:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a18d:	eb 48                	jmp    f5a1d7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x223>
+  f5a18f:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a193:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  f5a197:	ba 00 00 00 00       	mov    $0x0,%edx
+  f5a19c:	48 89 ce             	mov    %rcx,%rsi
+  f5a19f:	48 89 c7             	mov    %rax,%rdi
+  f5a1a2:	e8 ed 01 00 00       	call   f5a394 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3e0>
+  f5a1a7:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a1aa:	eb 2b                	jmp    f5a1d7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x223>
+  f5a1ac:	e8 01 20 00 00       	call   f5c1b2 <_ZN11KRecycleBinI8KTabFileLi2EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x226>
+  f5a1b1:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  f5a1b5:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a1ba:	0f 95 c0             	setne  %al
+  f5a1bd:	84 c0                	test   %al,%al
+  f5a1bf:	74 16                	je     f5a1d7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x223>
+  f5a1c1:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a1c5:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  f5a1c9:	48 89 d6             	mov    %rdx,%rsi
+  f5a1cc:	48 89 c7             	mov    %rax,%rdi
+  f5a1cf:	e8 f4 1f 00 00       	call   f5c1c8 <_ZN11KRecycleBinI8KTabFileLi2EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x23c>
+  f5a1d4:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a1d7:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  f5a1db:	75 26                	jne    f5a203 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x24f>
+  f5a1dd:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a1e2:	74 1f                	je     f5a203 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x24f>
+  f5a1e4:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a1e8:	48 8b 00             	mov    (%rax),%rax
+  f5a1eb:	48 83 c0 08          	add    $0x8,%rax
+  f5a1ef:	48 8b 00             	mov    (%rax),%rax
+  f5a1f2:	48 8b 55 e0          	mov    -0x20(%rbp),%rdx
+  f5a1f6:	48 89 d7             	mov    %rdx,%rdi
+  f5a1f9:	ff d0                	call   *%rax
+  f5a1fb:	48 c7 45 e0 00 00 00 	movq   $0x0,-0x20(%rbp)
+  f5a202:	00 
+  f5a203:	48 83 7d e8 00       	cmpq   $0x0,-0x18(%rbp)
+  f5a208:	74 1f                	je     f5a229 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x275>
+  f5a20a:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5a20e:	48 8b 00             	mov    (%rax),%rax
+  f5a211:	48 83 c0 60          	add    $0x60,%rax
+  f5a215:	48 8b 00             	mov    (%rax),%rax
+  f5a218:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  f5a21c:	48 89 d7             	mov    %rdx,%rdi
+  f5a21f:	ff d0                	call   *%rax
+  f5a221:	48 c7 45 e8 00 00 00 	movq   $0x0,-0x18(%rbp)
+  f5a228:	00 
+  f5a229:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a22d:	c9                   	leave
+  f5a22e:	c3                   	ret
+
+# tab-file-constructor [0xf5a27a, 0xf5a2df)
+
+
+
+Disassembly of section .text:
+
+0000000000f5a27a <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x2c6>:
+  f5a27a:	55                   	push   %rbp
+  f5a27b:	48 89 e5             	mov    %rsp,%rbp
+  f5a27e:	48 83 ec 10          	sub    $0x10,%rsp
+  f5a282:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f5a286:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a28a:	48 89 c7             	mov    %rax,%rdi
+  f5a28d:	e8 ea 1a 00 00       	call   f5bd7c <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1dc8>
+  f5a292:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a296:	48 8b 15 4b 26 f3 00 	mov    0xf3264b(%rip),%rdx        # 1e8c8e8 <_ZTV8KTabFile@@Base+0x265f48>
+  f5a29d:	48 8d 52 10          	lea    0x10(%rdx),%rdx
+  f5a2a1:	48 89 10             	mov    %rdx,(%rax)
+  f5a2a4:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2a8:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+  f5a2af:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2b3:	c7 40 0c 00 00 00 00 	movl   $0x0,0xc(%rax)
+  f5a2ba:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2be:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+  f5a2c5:	00 
+  f5a2c6:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2ca:	c7 40 18 00 00 00 00 	movl   $0x0,0x18(%rax)
+  f5a2d1:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2d5:	48 c7 40 20 00 00 00 	movq   $0x0,0x20(%rax)
+  f5a2dc:	00 
+  f5a2dd:	c9                   	leave
+  f5a2de:	c3                   	ret
+
+# tab-file-recycle-create [0xf5a37e, 0xf5a393)
+
+
+
+Disassembly of section .text:
+
+0000000000f5a37e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3ca>:
+  f5a37e:	55                   	push   %rbp
+  f5a37f:	48 89 e5             	mov    %rsp,%rbp
+  f5a382:	48 8b 05 3f 0a f3 00 	mov    0xf30a3f(%rip),%rax        # 1e8adc8 <_ZN8KTabFile10ms_RecycleE@@Base-0x2a73408>
+  f5a389:	48 89 c7             	mov    %rax,%rdi
+  f5a38c:	e8 47 1a 00 00       	call   f5bdd8 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e24>
+  f5a391:	c9                   	leave
+  f5a392:	c3                   	ret
+
+# tab-file-recycle-allocation [0xf5bdd8, 0xf5beaf)
+
+
+
+Disassembly of section .text:
+
+0000000000f5bdd8 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e24>:
+  f5bdd8:	55                   	push   %rbp
+  f5bdd9:	48 89 e5             	mov    %rsp,%rbp
+  f5bddc:	41 55                	push   %r13
+  f5bdde:	41 54                	push   %r12
+  f5bde0:	53                   	push   %rbx
+  f5bde1:	48 83 ec 28          	sub    $0x28,%rsp
+  f5bde5:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  f5bde9:	48 c7 45 d0 00 00 00 	movq   $0x0,-0x30(%rbp)
+  f5bdf0:	00 
+  f5bdf1:	c7 45 dc 00 00 00 00 	movl   $0x0,-0x24(%rbp)
+  f5bdf8:	eb 3c                	jmp    f5be36 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e82>
+  f5bdfa:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  f5bdfd:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f5be01:	48 63 d2             	movslq %edx,%rdx
+  f5be04:	48 8b 04 d0          	mov    (%rax,%rdx,8),%rax
+  f5be08:	48 85 c0             	test   %rax,%rax
+  f5be0b:	74 25                	je     f5be32 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e7e>
+  f5be0d:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  f5be10:	48 98                	cltq
+  f5be12:	48 c1 e0 03          	shl    $0x3,%rax
+  f5be16:	48 03 45 c8          	add    -0x38(%rbp),%rax
+  f5be1a:	be 00 00 00 00       	mov    $0x0,%esi
+  f5be1f:	48 89 c7             	mov    %rax,%rdi
+  f5be22:	e8 14 7b c7 ff       	call   bd393b <_ZN19KPlayerRegularClearD1Ev@@Base+0x1b1c3>
+  f5be27:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  f5be2b:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  f5be30:	75 11                	jne    f5be43 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e8f>
+  f5be32:	83 45 dc 01          	addl   $0x1,-0x24(%rbp)
+  f5be36:	83 7d dc 01          	cmpl   $0x1,-0x24(%rbp)
+  f5be3a:	0f 9e c0             	setle  %al
+  f5be3d:	84 c0                	test   %al,%al
+  f5be3f:	75 b9                	jne    f5bdfa <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e46>
+  f5be41:	eb 01                	jmp    f5be44 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1e90>
+  f5be43:	90                   	nop
+  f5be44:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  f5be49:	75 55                	jne    f5bea0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1eec>
+  f5be4b:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f5be4f:	8b 40 10             	mov    0x10(%rax),%eax
+  f5be52:	85 c0                	test   %eax,%eax
+  f5be54:	75 10                	jne    f5be66 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1eb2>
+  f5be56:	bf 28 00 00 00       	mov    $0x28,%edi
+  f5be5b:	e8 a0 8c 3f 00       	call   1354b00 <__libc_malloc@@Base>
+  f5be60:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  f5be64:	eb 3a                	jmp    f5bea0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1eec>
+  f5be66:	bf 28 00 00 00       	mov    $0x28,%edi
+  f5be6b:	e8 90 91 3f 00       	call   1355000 <_Znam@@Base>
+  f5be70:	48 89 c3             	mov    %rax,%rbx
+  f5be73:	48 89 d8             	mov    %rbx,%rax
+  f5be76:	48 89 c7             	mov    %rax,%rdi
+  f5be79:	e8 fc e3 ff ff       	call   f5a27a <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x2c6>
+  f5be7e:	eb 1c                	jmp    f5be9c <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1ee8>
+  f5be80:	41 89 d4             	mov    %edx,%r12d
+  f5be83:	49 89 c5             	mov    %rax,%r13
+  f5be86:	48 89 df             	mov    %rbx,%rdi
+  f5be89:	e8 32 85 3f 00       	call   13543c0 <_ZdaPv@@Base>
+  f5be8e:	4c 89 e8             	mov    %r13,%rax
+  f5be91:	49 63 d4             	movslq %r12d,%rdx
+  f5be94:	48 89 c7             	mov    %rax,%rdi
+  f5be97:	e8 8c f9 4e ff       	call   44b828 <_Unwind_Resume@plt>
+  f5be9c:	48 89 5d d0          	mov    %rbx,-0x30(%rbp)
+  f5bea0:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f5bea4:	48 83 c4 28          	add    $0x28,%rsp
+  f5bea8:	5b                   	pop    %rbx
+  f5bea9:	41 5c                	pop    %r12
+  f5beab:	41 5d                	pop    %r13
+  f5bead:	c9                   	leave
+  f5beae:	c3                   	ret
+
+# tab-string-reader [0xf5ac40, 0xf5ad07)
+
+
+
+Disassembly of section .text:
+
+0000000000f5ac40 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xc8c>:
+  f5ac40:	55                   	push   %rbp
+  f5ac41:	48 89 e5             	mov    %rsp,%rbp
+  f5ac44:	53                   	push   %rbx
+  f5ac45:	48 83 ec 48          	sub    $0x48,%rsp
+  f5ac49:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  f5ac4d:	89 75 d4             	mov    %esi,-0x2c(%rbp)
+  f5ac50:	48 89 55 c8          	mov    %rdx,-0x38(%rbp)
+  f5ac54:	48 89 4d c0          	mov    %rcx,-0x40(%rbp)
+  f5ac58:	4c 89 45 b8          	mov    %r8,-0x48(%rbp)
+  f5ac5c:	44 89 4d b4          	mov    %r9d,-0x4c(%rbp)
+  f5ac60:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  f5ac67:	83 7d 10 00          	cmpl   $0x0,0x10(%rbp)
+  f5ac6b:	74 23                	je     f5ac90 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xcdc>
+  f5ac6d:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5ac71:	48 8b 00             	mov    (%rax),%rax
+  f5ac74:	48 83 c0 18          	add    $0x18,%rax
+  f5ac78:	48 8b 00             	mov    (%rax),%rax
+  f5ac7b:	48 8b 4d c8          	mov    -0x38(%rbp),%rcx
+  f5ac7f:	48 8b 55 d8          	mov    -0x28(%rbp),%rdx
+  f5ac83:	48 89 ce             	mov    %rcx,%rsi
+  f5ac86:	48 89 d7             	mov    %rdx,%rdi
+  f5ac89:	ff d0                	call   *%rax
+  f5ac8b:	89 45 e8             	mov    %eax,-0x18(%rbp)
+  f5ac8e:	eb 16                	jmp    f5aca6 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xcf2>
+  f5ac90:	48 8b 55 c8          	mov    -0x38(%rbp),%rdx
+  f5ac94:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5ac98:	48 89 d6             	mov    %rdx,%rsi
+  f5ac9b:	48 89 c7             	mov    %rax,%rdi
+  f5ac9e:	e8 e3 fe ff ff       	call   f5ab86 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xbd2>
+  f5aca3:	89 45 e8             	mov    %eax,-0x18(%rbp)
+  f5aca6:	8b 45 e8             	mov    -0x18(%rbp),%eax
+  f5aca9:	8d 70 ff             	lea    -0x1(%rax),%esi
+  f5acac:	8b 45 d4             	mov    -0x2c(%rbp),%eax
+  f5acaf:	8d 58 ff             	lea    -0x1(%rax),%ebx
+  f5acb2:	8b 4d b4             	mov    -0x4c(%rbp),%ecx
+  f5acb5:	48 8b 55 b8          	mov    -0x48(%rbp),%rdx
+  f5acb9:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5acbd:	41 89 c8             	mov    %ecx,%r8d
+  f5acc0:	48 89 d1             	mov    %rdx,%rcx
+  f5acc3:	89 f2                	mov    %esi,%edx
+  f5acc5:	89 de                	mov    %ebx,%esi
+  f5acc7:	48 89 c7             	mov    %rax,%rdi
+  f5acca:	e8 21 0a 00 00       	call   f5b6f0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x173c>
+  f5accf:	89 45 ec             	mov    %eax,-0x14(%rbp)
+  f5acd2:	83 7d ec 01          	cmpl   $0x1,-0x14(%rbp)
+  f5acd6:	74 25                	je     f5acfd <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xd49>
+  f5acd8:	8b 55 b4             	mov    -0x4c(%rbp),%edx
+  f5acdb:	48 8b 4d c0          	mov    -0x40(%rbp),%rcx
+  f5acdf:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  f5ace3:	48 89 ce             	mov    %rcx,%rsi
+  f5ace6:	48 89 c7             	mov    %rax,%rdi
+  f5ace9:	e8 1a 03 4f ff       	call   44b008 <strncpy@plt>
+  f5acee:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  f5acf1:	83 e8 01             	sub    $0x1,%eax
+  f5acf4:	89 c0                	mov    %eax,%eax
+  f5acf6:	48 03 45 b8          	add    -0x48(%rbp),%rax
+  f5acfa:	c6 00 00             	movb   $0x0,(%rax)
+  f5acfd:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  f5ad00:	48 83 c4 48          	add    $0x48,%rsp
+  f5ad04:	5b                   	pop    %rbx
+  f5ad05:	c9                   	leave
+  f5ad06:	c3                   	ret
+
+# tab-int-reader [0xf5ae5c, 0xf5af1a)
+
+
+
+Disassembly of section .text:
+
+0000000000f5ae5c <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xea8>:
+  f5ae5c:	55                   	push   %rbp
+  f5ae5d:	48 89 e5             	mov    %rsp,%rbp
+  f5ae60:	53                   	push   %rbx
+  f5ae61:	48 83 ec 68          	sub    $0x68,%rsp
+  f5ae65:	48 89 7d b8          	mov    %rdi,-0x48(%rbp)
+  f5ae69:	89 75 b4             	mov    %esi,-0x4c(%rbp)
+  f5ae6c:	48 89 55 a8          	mov    %rdx,-0x58(%rbp)
+  f5ae70:	89 4d a4             	mov    %ecx,-0x5c(%rbp)
+  f5ae73:	4c 89 45 98          	mov    %r8,-0x68(%rbp)
+  f5ae77:	44 89 4d 94          	mov    %r9d,-0x6c(%rbp)
+  f5ae7b:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  f5ae82:	83 7d 94 00          	cmpl   $0x0,-0x6c(%rbp)
+  f5ae86:	74 23                	je     f5aeab <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xef7>
+  f5ae88:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  f5ae8c:	48 8b 00             	mov    (%rax),%rax
+  f5ae8f:	48 83 c0 18          	add    $0x18,%rax
+  f5ae93:	48 8b 00             	mov    (%rax),%rax
+  f5ae96:	48 8b 4d a8          	mov    -0x58(%rbp),%rcx
+  f5ae9a:	48 8b 55 b8          	mov    -0x48(%rbp),%rdx
+  f5ae9e:	48 89 ce             	mov    %rcx,%rsi
+  f5aea1:	48 89 d7             	mov    %rdx,%rdi
+  f5aea4:	ff d0                	call   *%rax
+  f5aea6:	89 45 e8             	mov    %eax,-0x18(%rbp)
+  f5aea9:	eb 16                	jmp    f5aec1 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xf0d>
+  f5aeab:	48 8b 55 a8          	mov    -0x58(%rbp),%rdx
+  f5aeaf:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  f5aeb3:	48 89 d6             	mov    %rdx,%rsi
+  f5aeb6:	48 89 c7             	mov    %rax,%rdi
+  f5aeb9:	e8 c8 fc ff ff       	call   f5ab86 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xbd2>
+  f5aebe:	89 45 e8             	mov    %eax,-0x18(%rbp)
+  f5aec1:	8b 45 e8             	mov    -0x18(%rbp),%eax
+  f5aec4:	8d 70 ff             	lea    -0x1(%rax),%esi
+  f5aec7:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  f5aeca:	8d 58 ff             	lea    -0x1(%rax),%ebx
+  f5aecd:	48 8d 55 c0          	lea    -0x40(%rbp),%rdx
+  f5aed1:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  f5aed5:	41 b8 20 00 00 00    	mov    $0x20,%r8d
+  f5aedb:	48 89 d1             	mov    %rdx,%rcx
+  f5aede:	89 f2                	mov    %esi,%edx
+  f5aee0:	89 de                	mov    %ebx,%esi
+  f5aee2:	48 89 c7             	mov    %rax,%rdi
+  f5aee5:	e8 06 08 00 00       	call   f5b6f0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x173c>
+  f5aeea:	89 45 ec             	mov    %eax,-0x14(%rbp)
+  f5aeed:	83 7d ec 01          	cmpl   $0x1,-0x14(%rbp)
+  f5aef1:	75 14                	jne    f5af07 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xf53>
+  f5aef3:	48 8d 45 c0          	lea    -0x40(%rbp),%rax
+  f5aef7:	48 89 c7             	mov    %rax,%rdi
+  f5aefa:	e8 99 03 4f ff       	call   44b298 <atoi@plt>
+  f5aeff:	48 8b 55 98          	mov    -0x68(%rbp),%rdx
+  f5af03:	89 02                	mov    %eax,(%rdx)
+  f5af05:	eb 09                	jmp    f5af10 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0xf5c>
+  f5af07:	48 8b 45 98          	mov    -0x68(%rbp),%rax
+  f5af0b:	8b 55 a4             	mov    -0x5c(%rbp),%edx
+  f5af0e:	89 10                	mov    %edx,(%rax)
+  f5af10:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  f5af13:	48 83 c4 68          	add    $0x68,%rsp
+  f5af17:	5b                   	pop    %rbx
+  f5af18:	c9                   	leave
+  f5af19:	c3                   	ret
+
+# tab-cell-reader [0xf5b6f0, 0xf5b7f3)
+
+
+
+Disassembly of section .text:
+
+0000000000f5b6f0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x173c>:
+  f5b6f0:	55                   	push   %rbp
+  f5b6f1:	48 89 e5             	mov    %rsp,%rbp
+  f5b6f4:	48 83 ec 30          	sub    $0x30,%rsp
+  f5b6f8:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f5b6fc:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f5b6ff:	89 55 e0             	mov    %edx,-0x20(%rbp)
+  f5b702:	48 89 4d d8          	mov    %rcx,-0x28(%rbp)
+  f5b706:	44 89 45 d4          	mov    %r8d,-0x2c(%rbp)
+  f5b70a:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b70e:	8b 40 0c             	mov    0xc(%rax),%eax
+  f5b711:	3b 45 e4             	cmp    -0x1c(%rbp),%eax
+  f5b714:	7e 18                	jle    f5b72e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x177a>
+  f5b716:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b71a:	8b 40 08             	mov    0x8(%rax),%eax
+  f5b71d:	3b 45 e0             	cmp    -0x20(%rbp),%eax
+  f5b720:	7e 0c                	jle    f5b72e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x177a>
+  f5b722:	83 7d e4 00          	cmpl   $0x0,-0x1c(%rbp)
+  f5b726:	78 06                	js     f5b72e <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x177a>
+  f5b728:	83 7d e0 00          	cmpl   $0x0,-0x20(%rbp)
+  f5b72c:	79 0a                	jns    f5b738 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1784>
+  f5b72e:	b8 00 00 00 00       	mov    $0x0,%eax
+  f5b733:	e9 b9 00 00 00       	jmp    f5b7f1 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x183d>
+  f5b738:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b73c:	48 8b 40 10          	mov    0x10(%rax),%rax
+  f5b740:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  f5b744:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b748:	48 8b 40 20          	mov    0x20(%rax),%rax
+  f5b74c:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f5b750:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b754:	8b 40 08             	mov    0x8(%rax),%eax
+  f5b757:	0f af 45 e4          	imul   -0x1c(%rbp),%eax
+  f5b75b:	03 45 e0             	add    -0x20(%rbp),%eax
+  f5b75e:	48 98                	cltq
+  f5b760:	48 c1 e0 03          	shl    $0x3,%rax
+  f5b764:	48 01 45 f8          	add    %rax,-0x8(%rbp)
+  f5b768:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b76c:	8b 00                	mov    (%rax),%eax
+  f5b76e:	89 c0                	mov    %eax,%eax
+  f5b770:	48 01 45 f0          	add    %rax,-0x10(%rbp)
+  f5b774:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b778:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b77b:	85 c0                	test   %eax,%eax
+  f5b77d:	75 0e                	jne    f5b78d <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x17d9>
+  f5b77f:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b783:	c6 00 00             	movb   $0x0,(%rax)
+  f5b786:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  f5b78b:	eb 64                	jmp    f5b7f1 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x183d>
+  f5b78d:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b791:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b794:	3b 45 d4             	cmp    -0x2c(%rbp),%eax
+  f5b797:	73 2e                	jae    f5b7c7 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1813>
+  f5b799:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b79d:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b7a0:	89 c2                	mov    %eax,%edx
+  f5b7a2:	48 8b 4d f0          	mov    -0x10(%rbp),%rcx
+  f5b7a6:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b7aa:	48 89 ce             	mov    %rcx,%rsi
+  f5b7ad:	48 89 c7             	mov    %rax,%rdi
+  f5b7b0:	e8 13 08 4f ff       	call   44bfc8 <memcpy@plt>
+  f5b7b5:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b7b9:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b7bc:	89 c0                	mov    %eax,%eax
+  f5b7be:	48 03 45 d8          	add    -0x28(%rbp),%rax
+  f5b7c2:	c6 00 00             	movb   $0x0,(%rax)
+  f5b7c5:	eb 25                	jmp    f5b7ec <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1838>
+  f5b7c7:	8b 55 d4             	mov    -0x2c(%rbp),%edx
+  f5b7ca:	48 8b 4d f0          	mov    -0x10(%rbp),%rcx
+  f5b7ce:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b7d2:	48 89 ce             	mov    %rcx,%rsi
+  f5b7d5:	48 89 c7             	mov    %rax,%rdi
+  f5b7d8:	e8 eb 07 4f ff       	call   44bfc8 <memcpy@plt>
+  f5b7dd:	8b 45 d4             	mov    -0x2c(%rbp),%eax
+  f5b7e0:	83 e8 01             	sub    $0x1,%eax
+  f5b7e3:	89 c0                	mov    %eax,%eax
+  f5b7e5:	48 03 45 d8          	add    -0x28(%rbp),%rax
+  f5b7e9:	c6 00 00             	movb   $0x0,(%rax)
+  f5b7ec:	b8 01 00 00 00       	mov    $0x1,%eax
+  f5b7f1:	c9                   	leave
+  f5b7f2:	c3                   	ret
+
+# tab-column-finder [0xf5b918, 0xf5b9ac)
+
+
+
+Disassembly of section .text:
+
+0000000000f5b918 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1964>:
+  f5b918:	55                   	push   %rbp
+  f5b919:	48 89 e5             	mov    %rsp,%rbp
+  f5b91c:	48 81 ec a0 00 00 00 	sub    $0xa0,%rsp
+  f5b923:	48 89 bd 68 ff ff ff 	mov    %rdi,-0x98(%rbp)
+  f5b92a:	48 89 b5 60 ff ff ff 	mov    %rsi,-0xa0(%rbp)
+  f5b931:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  f5b938:	eb 57                	jmp    f5b991 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x19dd>
+  f5b93a:	48 8d 8d 70 ff ff ff 	lea    -0x90(%rbp),%rcx
+  f5b941:	8b 55 fc             	mov    -0x4(%rbp),%edx
+  f5b944:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+  f5b94b:	41 b8 80 00 00 00    	mov    $0x80,%r8d
+  f5b951:	be 00 00 00 00       	mov    $0x0,%esi
+  f5b956:	48 89 c7             	mov    %rax,%rdi
+  f5b959:	e8 92 fd ff ff       	call   f5b6f0 <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x173c>
+  f5b95e:	83 f8 01             	cmp    $0x1,%eax
+  f5b961:	0f 94 c0             	sete   %al
+  f5b964:	84 c0                	test   %al,%al
+  f5b966:	74 25                	je     f5b98d <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x19d9>
+  f5b968:	48 8b 95 60 ff ff ff 	mov    -0xa0(%rbp),%rdx
+  f5b96f:	48 8d 85 70 ff ff ff 	lea    -0x90(%rbp),%rax
+  f5b976:	48 89 d6             	mov    %rdx,%rsi
+  f5b979:	48 89 c7             	mov    %rax,%rdi
+  f5b97c:	e8 97 02 4f ff       	call   44bc18 <strcmp@plt>
+  f5b981:	85 c0                	test   %eax,%eax
+  f5b983:	75 08                	jne    f5b98d <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x19d9>
+  f5b985:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  f5b988:	83 c0 01             	add    $0x1,%eax
+  f5b98b:	eb 1d                	jmp    f5b9aa <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x19f6>
+  f5b98d:	83 45 fc 01          	addl   $0x1,-0x4(%rbp)
+  f5b991:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+  f5b998:	8b 40 08             	mov    0x8(%rax),%eax
+  f5b99b:	3b 45 fc             	cmp    -0x4(%rbp),%eax
+  f5b99e:	0f 9f c0             	setg   %al
+  f5b9a1:	84 c0                	test   %al,%al
+  f5b9a3:	75 95                	jne    f5b93a <_ZN11KRecycleBinI9KPackFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x1986>
+  f5b9a5:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  f5b9aa:	c9                   	leave
+  f5b9ab:	c3                   	ret

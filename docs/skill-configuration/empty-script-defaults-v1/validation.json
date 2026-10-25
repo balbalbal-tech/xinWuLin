@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "authority": "static-native-evidence-and-pure-configuration-checks-only",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "nativeSource": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "SO2GameSvrD",
+    "gitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+    "sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "bytes": 4940324
+  },
+  "derivedNativeInput": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "pinnedConfigurationInputs": [
+    {
+      "path": "config/skill-configuration/all-source-skills.v1.json.gz",
+      "bytes": 350162,
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484",
+      "gitBlob": "319e64d51a37780b0d4178b4ca11f495ea4c40ee"
+    },
+    {
+      "path": "config/skills/source-script-index-v1.json",
+      "bytes": 964794,
+      "sha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+      "gitBlob": "e3f406acbd3afc0f93ea8ea0b23bd4a217d05a8a"
+    }
+  ],
+  "deliverablePins": [
+    {
+      "path": "config/skill-configuration/empty-script-table-defaults.v1.json",
+      "bytes": 70427,
+      "sha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca",
+      "gitBlob": "277b7f785d9d040ea7f8a1f048e94c4dd75e03f7"
+    },
+    {
+      "path": "docs/skill-configuration/empty-script-defaults-v1/README.md",
+      "bytes": 7685,
+      "sha256": "4937d1f0aa7c05b5c003a410d76ac32addb1c3da9813bbd82ed1563dbfcb05e6",
+      "gitBlob": "b1b9407c3577c235579046163f4b5cd3afa54ba3"
+    },
+    {
+      "path": "docs/skill-configuration/empty-script-defaults-v1/bounded-native-disassembly.txt",
+      "bytes": 122910,
+      "sha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527",
+      "gitBlob": "0b2c95a78113bdde7032aab8a5f09382ce027207"
+    },
+    {
+      "path": "docs/skill-configuration/empty-script-defaults-v1/native-evidence.json",
+      "bytes": 35761,
+      "sha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5",
+      "gitBlob": "e6f000e12709e02c0693fefd071d05ab23be6184"
+    },
+    {
+      "path": "tools/skill-empty-script-defaults-integrity/test_verify.py",
+      "bytes": 8450,
+      "sha256": "24791749358199b7b783c29330c19766c5355a1b26afbbda59557ad7d8b7b5ba",
+      "gitBlob": "6cb6ecd7c26101f1a3d7b78bdc18fe8710c64917"
+    },
+    {
+      "path": "tools/skill-empty-script-defaults-integrity/verify.py",
+      "bytes": 10277,
+      "sha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7",
+      "gitBlob": "036099187397eebcc8449892038e94b441713c2a"
+    }
+  ],
+  "focusedVerification": {
+    "status": "EMPTY_SCRIPT_DEFAULT_TABLE_DIAGNOSTIC_PASS",
+    "coverage": {
+      "masterRows": 41,
+      "knownSourceMaximumRows": 36,
+      "unknownSourceMaximumRows": 5,
+      "knownSourceMaximumRowLevels": 356,
+      "rowsWithDefaultAssignments": 6,
+      "rowsWithoutDefaultAssignments": 35,
+      "defaultAssignments": 11,
+      "enumeratedLevels": 0
+    },
+    "projectionSha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca",
+    "nativeCodeBytesReverified": true,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "runtimeAdmissionChanged": false
+  },
+  "tests": {
+    "status": "PASS",
+    "testsRun": 8,
+    "failures": 0,
+    "errors": 0,
+    "selectedRows": 41,
+    "independentExpectedAssignments": 11,
+    "originalUnknownMaximaPreserved": 5,
+    "knownSourceRowLevels": 356,
+    "newLevelsEnumerated": 0,
+    "nativeCodeRangesVerified": 15,
+    "nativeCodeBytesVerified": 8181,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "runtimeAdmissionChanged": false
+  },
+  "pythonCompile": {
+    "status": "PASS",
+    "python": "3.12.14",
+    "files": [
+      "tools/skill-empty-script-defaults-integrity/verify.py",
+      "tools/skill-empty-script-defaults-integrity/test_verify.py"
+    ]
+  },
+  "combinedQueryCompatibility": {
+    "status": "PASS",
+    "queryCodeSha256": "34f071d4396b547d5bdf590b90ee53315b35f747d91331cccb28b33961139ece",
+    "catalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+    "summaryPlusQueries": 42,
+    "jsonlBytes": 41960,
+    "beforeSha256": "e6d5d9762912cd867030c3ee8bd307e121fe84b4c3ca3a6d7cb246b63e4045d7",
+    "afterSha256": "e6d5d9762912cd867030c3ee8bd307e121fe84b4c3ca3a6d7cb246b63e4045d7",
+    "byteIdentical": true,
+    "all41NoLevelScriptStatusesUnchanged": true,
+    "readableMasterRowLevels": 29946,
+    "readableUniqueScriptLevels": 24191,
+    "unsupportedUniqueScriptLevels": 19,
+    "runtimeAdmissionChanged": false
+  },
+  "commandsExecuted": [
+    "python3 -B skill-empty-script-defaults-20261025/overlay/tools/skill-empty-script-defaults-integrity/verify.py skill-empty-script-defaults-20261025/check --derived-elf cloudlane-task-native-inventory/derived.data",
+    "python3 -B skill-empty-script-defaults-20261025/overlay/tools/skill-empty-script-defaults-integrity/test_verify.py skill-empty-script-defaults-20261025/check --derived-elf cloudlane-task-native-inventory/derived.data --report skill-empty-script-defaults-20261025/evidence/test-report.json",
+    "PYTHONPYCACHEPREFIX=<own-evidence>/pycache python3 -m py_compile <overlay>/tools/skill-empty-script-defaults-integrity/verify.py <overlay>/tools/skill-empty-script-defaults-integrity/test_verify.py"
+  ],
+  "scope": {
+    "selectedEmptyScriptMasterRows": 41,
+    "knownSourceMaximumRows": 36,
+    "knownSourceMaximumRowLevels": 356,
+    "unknownSourceMaximumRows": 5,
+    "nativeBlankMaximumDefaultDiagnostic": 20,
+    "newLevelsEnumerated": 0,
+    "defaultAssignments": 11,
+    "rowsWithDefaultAssignments": 6,
+    "rowsWithoutDefaultAssignments": 35,
+    "unchangedUnsupportedUniqueScriptLevels": 19,
+    "unchangedMissingExactPathMasterRows": 19,
+    "originalLiteralArtifactsChanged": false,
+    "combinedQueryCodeChanged": false,
+    "combinedQueryCatalogChanged": false,
+    "combinedQueryDefaultsChanged": false,
+    "existingRuntimeCostRows": 26,
+    "runtimeAdmissionChanged": false,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "listenersStarted": false,
+    "parentSourceTreeEdited": false,
+    "gitWrites": false
+  },
+  "limits": [
+    "DefaultAttrib/DefaultValue scalar assignments only; ordinary table scalar seeds and complete native state are not projected.",
+    "Unknown original MaxLevel remains null; the separately proven native integer-read fallback does not authorize level enumeration.",
+    "Scalar script overwrites are proven; magic-category merge and full skill behavior are not inferred.",
+    "The native lazy loaded flag is not playability, learnability, or runtime admission."
+  ]
+}

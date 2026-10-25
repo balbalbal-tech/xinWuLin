@@ -1,0 +1,2373 @@
+{
+  "schemaVersion": 1,
+  "authority": "empty-level-script-default-table-assignment-diagnostic-not-runtime-admission",
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "masterSourceSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "masterCoverageSha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484",
+  "sourceIndexSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+  "nativeEvidenceSha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5",
+  "projectionScope": "only DefaultAttrib/DefaultValue scalar assignments; excludes table scalar seeds, magic records, cast/learn readiness and complete native state",
+  "coverage": {
+    "masterRows": 41,
+    "knownSourceMaximumRows": 36,
+    "unknownSourceMaximumRows": 5,
+    "knownSourceMaximumRowLevels": 356,
+    "rowsWithDefaultAssignments": 6,
+    "rowsWithoutDefaultAssignments": 35,
+    "defaultAssignments": 11,
+    "enumeratedLevels": 0
+  },
+  "nativeDefaultSlotCount": 20,
+  "sourcePresentDefaultSlots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "sourceAbsentDefaultSlots": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "rows": [
+    {
+      "sourceSkillId": 18,
+      "sourceLine": 19,
+      "rawRowSha256": "b0b0b46caba2f987818f135c6424073ddc6cd284d3b33bcdfcafcbab7027cb32",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "",
+      "originalMaxLevel": null,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "native-blank-cell-default",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 19,
+      "sourceLine": 20,
+      "rawRowSha256": "aeadbc96916d0a3e7d6bef55cbc8ab82b6c2a6bb600d2a55d28860a85bdc74f1",
+      "sourceTypeRaw": "6",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "",
+      "originalMaxLevel": null,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "native-blank-cell-default",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 20,
+      "sourceLine": 21,
+      "rawRowSha256": "7fbc2dd4ab641a914106dc46998232017592a9740719f0f5bb35ae69c058f7ad",
+      "sourceTypeRaw": "7",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "",
+      "originalMaxLevel": null,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "native-blank-cell-default",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "cost_stamina_point_pk",
+          "rawValue": "5",
+          "status": "native-scalar-cell-assignment",
+          "value": 5,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 7,
+          "nativeFieldIndex": 32
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "skill_cast_interval",
+          "rawValue": "9",
+          "status": "native-scalar-cell-assignment",
+          "value": 9,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "categoryTableIndex": 17,
+          "nativeFieldIndex": 18
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "skill_cast_interval",
+          "value": 9,
+          "winningSourceSlot": 2,
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "categoryTableIndex": 17,
+          "nativeFieldIndex": 18
+        },
+        {
+          "attribute": "cost_stamina_point_pk",
+          "value": 5,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 7,
+          "nativeFieldIndex": 32
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 171,
+      "sourceLine": 160,
+      "rawRowSha256": "d703e7824ffa7c41d611827d83055f6c38e90856d01d97e31315192ad699038b",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "7",
+      "originalMaxLevel": 7,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 7,
+        "maxExpandLevel": 7,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 263,
+      "sourceLine": 252,
+      "rawRowSha256": "40d039db64f9f8d08b8a06bf0149e8e59c7ef758191a259e68976be4cbf341a2",
+      "sourceTypeRaw": "21",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "5",
+      "originalMaxLevel": 5,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 5,
+        "maxExpandLevel": 5,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 309,
+      "sourceLine": 298,
+      "rawRowSha256": "68296aeb3215492e6f3d378a72ddb709929d3dce64bffea67885a267031bb470",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "7",
+      "originalMaxLevel": 7,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 7,
+        "maxExpandLevel": 7,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 349,
+      "sourceLine": 338,
+      "rawRowSha256": "f21c67bea70d8965330ff4ab75ce14ca42bde182a67c35ed757dca50bafd741c",
+      "sourceTypeRaw": "24",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 466,
+      "sourceLine": 459,
+      "rawRowSha256": "a47b58e38391861a8b36b45d5a8b49392217d2d3c3927986156c2439407bf531",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 467,
+      "sourceLine": 460,
+      "rawRowSha256": "e8d4e71096f242c32f749eca90e810966bceabe6873b9d57a9c9be7a56cddeab",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 468,
+      "sourceLine": 461,
+      "rawRowSha256": "6de0ea3c69956381496962758e41679bdc966947803bf088b2a249a3d39c5cb7",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 469,
+      "sourceLine": 462,
+      "rawRowSha256": "bb137b5c0db23caaade833d52c7b2732a3c57dd9717adad7183b3b65d374316a",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 470,
+      "sourceLine": 463,
+      "rawRowSha256": "64efaa9c0304fe00d0a556b19a5157fd29b2fed2792bf651e08918f672fc68bd",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 471,
+      "sourceLine": 464,
+      "rawRowSha256": "acd528f61247a9813179065b1fb5a63eec515ef1ef15e462517fdfae598eda25",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 472,
+      "sourceLine": 465,
+      "rawRowSha256": "401da140db4160839da2f69f62cf54182af97547c069d9fd6e77574725f52b4a",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 473,
+      "sourceLine": 466,
+      "rawRowSha256": "3d06fc63bcf1e9d838c439dc7f7d7cbb574dae89c928f44d894e223267b0a5a6",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 474,
+      "sourceLine": 467,
+      "rawRowSha256": "350640a0ce2eab616ee7cd63ac0c55aceab26df52ba82c004fa337e1f700b106",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 475,
+      "sourceLine": 468,
+      "rawRowSha256": "69f7dd92190bc85edb44e087d18ba9740d0634ef3c47def73158037c3f6c978c",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 476,
+      "sourceLine": 469,
+      "rawRowSha256": "5fa720d802b32cf6ef4a314387931c065adb2adbf0491971a486197549f5b7cd",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 478,
+      "sourceLine": 471,
+      "rawRowSha256": "25591f98495cb4476836384dbf6c2b594a4ed1fb741824b12bac067ab3c631e1",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 479,
+      "sourceLine": 472,
+      "rawRowSha256": "2960964439c0e9cfd9c68d5e1bf067f8ae4b97041a3ccd7472e79b3760d8fd9b",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 480,
+      "sourceLine": 473,
+      "rawRowSha256": "265f9fbad429869ae17d1ea343e101e3c125bfbf00d54b66c50fd698f161c6b6",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 481,
+      "sourceLine": 474,
+      "rawRowSha256": "37a965007b2b867e0fbb1b037710fb989197d4f4b89c290313fa72ad5b3b0974",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 482,
+      "sourceLine": 475,
+      "rawRowSha256": "a4ea465d11580017e4a0b65682dbe467075ac6fdf0cd6db38d4d44046c5e31da",
+      "sourceTypeRaw": "4",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "10",
+      "originalMaxLevel": 10,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 10,
+        "maxExpandLevel": 10,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 669,
+      "sourceLine": 631,
+      "rawRowSha256": "d5cf675887b74a8bec41ca37fd27e6d2b82a7b5cf933afb0a37699a71b4ae55e",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "",
+      "originalMaxLevel": null,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "native-blank-cell-default",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 773,
+      "sourceLine": 733,
+      "rawRowSha256": "ecc1f3937d0f49608ff481dfbfac59a565a9c3303fe7788e224150590ab081ac",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "9",
+      "originalMaxLevel": 9,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 9,
+        "maxExpandLevel": 9,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 831,
+      "sourceLine": 770,
+      "rawRowSha256": "2d917b829b31b1240333594e8466d5b2f1fb3b1554ebd9bf26ff4e622e8bf869",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 837,
+      "sourceLine": 774,
+      "rawRowSha256": "e1ed9ee82a741728ded66417f18899c6f9c36635f7000abdd5c18668ec2b2f40",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 839,
+      "sourceLine": 775,
+      "rawRowSha256": "12dedbac5ca60ff5cab57d24bd04234ee16096b931c558d0516e0ff7982b6404",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 842,
+      "sourceLine": 777,
+      "rawRowSha256": "65494a0856c19d581a5bd4e0b466388ffbe6eb160e8198a66bdf7309aa777047",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 852,
+      "sourceLine": 787,
+      "rawRowSha256": "107cd33dea8c0f5c3bdd47cfc1ef4cde9f8152dc1dfaed1d81b09620717b7539",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "cost_goods_id",
+          "rawValue": "214",
+          "status": "native-scalar-cell-assignment",
+          "value": 214,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 28,
+          "nativeFieldIndex": 53
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "cost_goods_num",
+          "rawValue": "1",
+          "status": "native-scalar-cell-assignment",
+          "value": 1,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 33,
+          "nativeFieldIndex": 58
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "cost_goods_id",
+          "value": 214,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 28,
+          "nativeFieldIndex": 53
+        },
+        {
+          "attribute": "cost_goods_num",
+          "value": 1,
+          "winningSourceSlot": 2,
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 33,
+          "nativeFieldIndex": 58
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 853,
+      "sourceLine": 788,
+      "rawRowSha256": "c36b2fec5c104fb97abb7f71a6a5aa9207f779b8b0e0b541f863ee4487e1a817",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "cost_goods_id",
+          "rawValue": "215",
+          "status": "native-scalar-cell-assignment",
+          "value": 215,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 28,
+          "nativeFieldIndex": 53
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "cost_goods_num",
+          "rawValue": "1",
+          "status": "native-scalar-cell-assignment",
+          "value": 1,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 33,
+          "nativeFieldIndex": 58
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "cost_goods_id",
+          "value": 215,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 28,
+          "nativeFieldIndex": 53
+        },
+        {
+          "attribute": "cost_goods_num",
+          "value": 1,
+          "winningSourceSlot": 2,
+          "category": "SKILL_LEVEL_COST_ATTRIB",
+          "categoryTableIndex": 33,
+          "nativeFieldIndex": 58
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 870,
+      "sourceLine": 805,
+      "rawRowSha256": "1be07f3bda4b5a128aa8d1ce97a3e4ed5b787dd553eef8073c2a3f509d5066a1",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 871,
+      "sourceLine": 806,
+      "rawRowSha256": "89eef221bd3fa9786762899c8091d0085a4577d5f5bc2ec2e4176ec178a9d0ca",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "skill_param1",
+          "rawValue": "24",
+          "status": "native-scalar-cell-assignment",
+          "value": 24,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 3,
+          "nativeFieldIndex": 66
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "skill_param2",
+          "rawValue": "24",
+          "status": "native-scalar-cell-assignment",
+          "value": 24,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 4,
+          "nativeFieldIndex": 67
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "skill_param1",
+          "value": 24,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 3,
+          "nativeFieldIndex": 66
+        },
+        {
+          "attribute": "skill_param2",
+          "value": 24,
+          "winningSourceSlot": 2,
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 4,
+          "nativeFieldIndex": 67
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 890,
+      "sourceLine": 807,
+      "rawRowSha256": "0373ee038ea8dc2e49b2775b27987bbffbb85dfe7e7c38de791438640e2a088a",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 1390,
+      "sourceLine": 1280,
+      "rawRowSha256": "94306f8277f98f693ca0106ce5f23220533f46883b2f63534aae6e7698277c7e",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "skill_param1",
+          "rawValue": "3",
+          "status": "native-scalar-cell-assignment",
+          "value": 3,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 3,
+          "nativeFieldIndex": 66
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "skill_param2",
+          "rawValue": "3",
+          "status": "native-scalar-cell-assignment",
+          "value": 3,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 4,
+          "nativeFieldIndex": 67
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "skill_param1",
+          "value": 3,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 3,
+          "nativeFieldIndex": 66
+        },
+        {
+          "attribute": "skill_param2",
+          "value": 3,
+          "winningSourceSlot": 2,
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "categoryTableIndex": 4,
+          "nativeFieldIndex": 67
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 1652,
+      "sourceLine": 1532,
+      "rawRowSha256": "669d4fa5f18300dc715874e1e30bb5b86eb690b2ce2c24f8bda3449eab819e0a",
+      "sourceTypeRaw": "1",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 1662,
+      "sourceLine": 1542,
+      "rawRowSha256": "a6946a318635f588a4857d3e49e827616ada0c463869fa51f74eef3af851e02a",
+      "sourceTypeRaw": "2",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "20",
+      "originalMaxLevel": 20,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "skill_interrupt_rate",
+          "rawValue": "-550",
+          "status": "native-scalar-cell-assignment",
+          "value": -550,
+          "valueOrigin": "source-cell-value",
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "categoryTableIndex": 1,
+          "nativeFieldIndex": 2
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [
+        {
+          "attribute": "skill_interrupt_rate",
+          "value": -550,
+          "winningSourceSlot": 1,
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "categoryTableIndex": 1,
+          "nativeFieldIndex": 2
+        }
+      ],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 2006,
+      "sourceLine": 1862,
+      "rawRowSha256": "34c47ca37186eb4b2bb81f8e48c804907e9f7318370b4dcab9242e5fa3c6c40d",
+      "sourceTypeRaw": "7",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "",
+      "originalMaxLevel": null,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 20,
+        "maxExpandLevel": 20,
+        "maxLevelOrigin": "native-blank-cell-default",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 2160,
+      "sourceLine": 1993,
+      "rawRowSha256": "a5d122bcb85a625400cf829ed55f43506b783ceaf6f2235d078d8ffe55fd10a8",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 2161,
+      "sourceLine": 1994,
+      "rawRowSha256": "7bbeb3d65e0b5ad1335b989b57a1c80ea67bcb28ae701104c23f5e1f98d439f9",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    },
+    {
+      "sourceSkillId": 30177,
+      "sourceLine": 2853,
+      "rawRowSha256": "092e1b15ebe0f24d04f89604d1c81b3ab9994e6b8255cf7b1ecfced8978b9e44",
+      "sourceTypeRaw": "50",
+      "originalRawLevelScript": "",
+      "originalRawMaxLevel": "1",
+      "originalMaxLevel": 1,
+      "nativeManagerMaximumReadDiagnostic": {
+        "maxLevel": 1,
+        "maxExpandLevel": 1,
+        "maxLevelOrigin": "source-cell-value",
+        "maxExpandLevelOrigin": "absent-column-defaults-to-native-MaxLevel-read",
+        "changesSourceMaximum": false,
+        "authorizesLevelEnumeration": false
+      },
+      "sourceDefaultSlots": [
+        {
+          "slot": 1,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 2,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 3,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        },
+        {
+          "slot": 4,
+          "rawAttribute": "",
+          "rawValue": "",
+          "status": "empty-name-skipped"
+        }
+      ],
+      "finalDefaultTableCells": [],
+      "emptyScriptControlFlow": {
+        "defaultAssignmentsPrecedeScriptCheck": true,
+        "luaLookupSkipped": true,
+        "scriptTailAdjustmentsSkipped": true
+      },
+      "levels": [],
+      "levelMaterialization": "not-performed",
+      "completeSkillConfiguration": false,
+      "grantsRuntimeAdmission": false
+    }
+  ],
+  "runtimeAdmissionChanged": false,
+  "literalArtifactsChanged": false,
+  "combinedQueryDefaultsChanged": false
+}
