@@ -1,0 +1,147 @@
+{
+  "schema": "map33-original-source-recovery-final-v1",
+  "mapId": 33,
+  "mapName": "10033_mingjiao",
+  "repositories": {
+    "original": {
+      "repository": "balbalbal-tech/jianxia2",
+      "revision": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    "converted": {
+      "repository": "balbalbal-tech/xinWuLin",
+      "revision": "c68294fadf3699c5e9892bf28839a628f893071d"
+    }
+  },
+  "counts": {
+    "declaredSourcePayloads": 1267,
+    "applicableSourceMetas": 1265,
+    "declaredSourceAndMetaFiles": 2532,
+    "sourceWitnessBytes": 63692207,
+    "sourceNewDirectFetchVerified": 2395,
+    "sourceSharedGitBlobTransportVerified": 1,
+    "cacheReuseTotal": 136,
+    "cacheReuseExactPath": 3,
+    "cacheReuseExplicitContentSha": 133,
+    "sourceTexturePaths": 505,
+    "exportedTextureDeclarations": 504,
+    "sourceSpritePaths": 730,
+    "supplementalMaterialAndShaderFiles": 0,
+    "convertedPngWitnesses": 504,
+    "independentConvertedPngWitnesses": 503,
+    "sharedTransportPngWitnesses": 1,
+    "convertedWitnessBytes": 33919799,
+    "sourceNullSpriteRenderersExactlyVerified": 1,
+    "sourceLocallyInactiveUnexportedSpriteRenderersSupplementallyVerified": 1
+  },
+  "validation": {
+    "everyFrozenSourceSizeSha256GitBlobRevalidated": true,
+    "allConvertedPngWitnessesMatchActualOriginalContent": true,
+    "allConvertedPngPayloadsIndependentlyRetrieved": false,
+    "frozenIndexSourcesRetainDistinctOriginalPaths": true,
+    "staticDeclaredDependencyIntegrity": "PASS",
+    "verifiedAnimations": 9,
+    "verifiedTileArrays": 13,
+    "verifiedSpriteTextureEdges": 729,
+    "missingDeclaredSources": 0,
+    "invalidDeclaredSources": 0,
+    "unknownDeclaredEdges": 0,
+    "mismatches": 0
+  },
+  "sanitizedTransportHistory": {
+    "externalReadConcurrencyMaximum": 2,
+    "sourceAndConvertedTransientProtocolRetries": 0,
+    "localArgumentLengthFailureBeforeWrite": 1,
+    "localTransferRecovery": "Switched local batch serialization to apply_patch; first64 read-only source requests repeated after known local no-write failure.",
+    "largePngOriginalAndExportBase64ContentsEmpty": true,
+    "originalTextureDirectoryReturned1000WithoutTarget": true,
+    "binaryConnectorUtf8TypeFailures": 3,
+    "authoritativeNewTextureTreeTransportClosedAttempts": 2,
+    "sharedTransportPayloadDownloads": 1,
+    "urlsOrTokensPersisted": false,
+    "sourceRepositoryWrites": false,
+    "gitWritesByRecoveryOwner": false,
+    "sharedQueryWrites": false,
+    "parentExistingBlobStaging": "Unreferenced diagnostic commit213389fc9b497588e91c1c428535f03816de668d; no branch update; see pinned provenance"
+  },
+  "boundaries": {
+    "exactNullSpritePointerPreserved": true,
+    "enabledLocalAndHierarchyStatesNotConflated": true,
+    "unexportedLocallyInactive2506_1SourcePreserved": true,
+    "onlyBuiltinExportMaterialDeclared": true,
+    "nonBuiltinMaterialsOrShadersInvented": false,
+    "builtinShaderOrUnityCGExecutionProven": false,
+    "sourceSemanticCompletenessClaimed": false,
+    "sourceDependencyClosureClaimedByRecoveryHandoff": false,
+    "replacementSpritesOrTexturesInvented": false,
+    "renderReady": false,
+    "runtimeActivation": false,
+    "runtimeOrGameplayTested": false,
+    "offlineAuditBooleanScope": "audit/final.json is unchanged existing-parser output for the pinned exported dependency set only; its byte-closure boolean is not source-scene semantic completeness, null repair, shader execution, rendering equivalence, or runtime activation."
+  },
+  "auditRunner": {
+    "path": "map107-render-closure-20261025/check/tools/source-map-relations/closure_audit.py",
+    "sha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de"
+  },
+  "frozenFiles": {
+    "audit/source-witnesses.v1.json.gz": {
+      "sha256": "ba8f22a5bb3ee43e8d2f16f1004905a3e816e079733e498c97e9659600508f32",
+      "bytes": 182145
+    },
+    "audit/material-source-witnesses.v1.json.gz": {
+      "sha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+      "bytes": 23
+    },
+    "audit/converted-texture-receipts.json": {
+      "sha256": "c59b19f836767e5f06e1aa08c6a342a85ec85b58a985541849702809bffea321",
+      "bytes": 412084
+    },
+    "audit/source-null-sprite-renderers.v1.json": {
+      "sha256": "e93ed75b480b4a2d65cc457df0a9cca26faa0a7f1b4049e111ef95f2502e8b17",
+      "bytes": 1063
+    },
+    "audit/material-evidence.json": {
+      "sha256": "7a156b816fcc9f18553036c8fe703f0836b299506243de29863c7c72f49a4145",
+      "bytes": 1218
+    },
+    "audit/unexported-source-evidence.json": {
+      "sha256": "55419f910509aaf5707707ef10f225f8ea837e29e52e4980759f156a2d99d0ea",
+      "bytes": 1151
+    },
+    "audit/final.json": {
+      "sha256": "bfd777d59676002662511ba7b70f9cdc44350322d45b958cf3e836b1f406cae3",
+      "bytes": 1251682
+    },
+    "audit/input-layout.final.json": {
+      "sha256": "33f911cc74f3e9127bfffb50426d39e620823118f50051816333d2c7ff1b2d5b",
+      "bytes": 983
+    },
+    "inputs/verified-payloads.json": {
+      "sha256": "97533987547edde7961f022c0d401d96a4eb5760bcf083fcf4e8a715bf1f7120",
+      "bytes": 635
+    },
+    "inputs/reused-source-witnesses.json": {
+      "sha256": "ba7943ab57b082c84f331353a20903c4c64a73506308179863bd99eea78a16ca",
+      "bytes": 97978
+    },
+    "inputs/cache-index-pins.json": {
+      "sha256": "371fbdc511629dc969325cf3af43edee8449d72649fb9add9c3495c3014815e6",
+      "bytes": 3097
+    },
+    "inputs/large-texture-blocker.json": {
+      "sha256": "cf0a0f5ea8c1743b60c47452234b01dd94c1e8bf5dba3449d9aa27aab95eb434",
+      "bytes": 1502
+    },
+    "inputs/large-texture-transport-provenance.json": {
+      "sha256": "75305715ab83f15516de6062fb44c738c41887da207b75e1a5ca93b1102a7079",
+      "bytes": 947
+    },
+    "source-pins.json": {
+      "sha256": "60c836584563ba7e43cba49203f45b173c8300b9c66647ff68a22e75e29b1825",
+      "bytes": 429
+    },
+    "results/expected-cost.json": {
+      "sha256": "a05bc6f7814aa40d7aa1a4aa4d2bd2664f9d9a192374674eb2e626194ef67679",
+      "bytes": 906
+    }
+  }
+}

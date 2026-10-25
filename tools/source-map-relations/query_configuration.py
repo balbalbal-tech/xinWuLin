@@ -59,6 +59,14 @@ STATIC_MAP107_PATH = 'source-map-render-closure-map107/closure.v1.json.gz'
 STATIC_MAP107_PIN = '2c8942cd330c72f61fd4f2bbc2b78a80d2fe7777acc359f68571fcf6292d2488'
 STATIC_MAP107_SOURCE_PIN = '3f64d911b42eea2bad17557d7ea0cbd3c1c5b4b533d18ecbc040e612c9bbc816'
 STATIC_MAP107_CONVERTED_PIN = '2b2df26c180cb25b07bf19f998028b92d5747f10b858112a0058d1887002c304'
+STATIC_MAP33_PATH = 'source-map-render-closure-map33/closure.v1.json.gz'
+STATIC_MAP33_PIN = '9d79237f8294694bfbfdf8f4ac3ca34f94edf3aeba0625a6a2ece7facf5dd42d'
+STATIC_MAP33_SOURCE_PIN = 'ba8f22a5bb3ee43e8d2f16f1004905a3e816e079733e498c97e9659600508f32'
+STATIC_MAP33_CONVERTED_PIN = 'c59b19f836767e5f06e1aa08c6a342a85ec85b58a985541849702809bffea321'
+STATIC_MAP33_NULL_PATH = 'source-map-render-closure-map33/source-null-sprite-renderers.v1.json'
+STATIC_MAP33_NULL_PIN = 'e93ed75b480b4a2d65cc457df0a9cca26faa0a7f1b4049e111ef95f2502e8b17'
+STATIC_MAP33_UNEXPORTED_PATH = 'source-map-render-closure-map33/unexported-source-evidence.json'
+STATIC_MAP33_UNEXPORTED_PIN = '55419f910509aaf5707707ef10f225f8ea837e29e52e4980759f156a2d99d0ea'
 STATIC_MAP107_NULL_PATH = 'source-map-render-closure-map107/source-null-sprite-renderers.v1.json'
 STATIC_MAP107_NULL_PIN = '09ccd5ebdb91c15e110b45c3c9b6da94e10685c4c9e8e8bb79f90ceb4c06be60'
 STATIC_MAP107_MATERIAL_PATH = 'source-map-render-closure-map107/material-evidence.json'
@@ -263,7 +271,8 @@ class MapConfiguration:
             (STATIC_MAP86_PATH, STATIC_MAP86_PIN, (86,), STATIC_MAP86_SOURCE_PIN, STATIC_MAP86_CONVERTED_PIN),
             (STATIC_MAP134_PATH, STATIC_MAP134_PIN, (134,), STATIC_MAP134_SOURCE_PIN, STATIC_MAP134_CONVERTED_PIN),
             (STATIC_MAP93_PATH, STATIC_MAP93_PIN, (93,), STATIC_MAP93_SOURCE_PIN, STATIC_MAP93_CONVERTED_PIN),
-            (STATIC_MAP107_PATH, STATIC_MAP107_PIN, (107,), STATIC_MAP107_SOURCE_PIN, STATIC_MAP107_CONVERTED_PIN))
+            (STATIC_MAP107_PATH, STATIC_MAP107_PIN, (107,), STATIC_MAP107_SOURCE_PIN, STATIC_MAP107_CONVERTED_PIN),
+            (STATIC_MAP33_PATH, STATIC_MAP33_PIN, (33,), STATIC_MAP33_SOURCE_PIN, STATIC_MAP33_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -312,6 +321,30 @@ class MapConfiguration:
                 current[107]['sourceNullRendererEvidence']['detailCatalog'] = {
                     'path': STATIC_MAP107_NULL_PATH, 'sha256': STATIC_MAP107_NULL_PIN}
                 current[107]['sourceMaterialBoundaryEvidence'] = material
+            if 33 in current:
+                null = read_pinned_plain(configuration_root, STATIC_MAP33_NULL_PATH, STATIC_MAP33_NULL_PIN)
+                extra = read_pinned_plain(configuration_root, STATIC_MAP33_UNEXPORTED_PATH, STATIC_MAP33_UNEXPORTED_PIN)
+                if (null.get('schema') != 'map33-source-null-sprite-renderer-evidence-v1'
+                        or null.get('unityRevision') != UNITY
+                        or null.get('sourceSceneSha256') != current[33]['sourceSceneSha256']
+                        or null.get('sourceScenePath') != self._guid_linkage[33]['sourceScenePath']
+                        or null.get('exactNullSpritePointerCount') != 1
+                        or len(null.get('nullSpriteRenderers', [])) != 1
+                        or null.get('sourceSemanticCompletenessClaimed') is not False
+                        or null.get('replacementSpritesInvented') is not False):
+                    raise ValueError('map33_null_renderer_scope_mismatch')
+                if (extra.get('schema') != 'map33-declared-unexported-source-boundary-v1'
+                        or extra.get('sourceSceneSha256') != current[33]['sourceSceneSha256']
+                        or extra.get('originalSourceTexturePaths') != 505
+                        or extra.get('exportedTextureDeclarations') != 504
+                        or extra.get('replacementInvented') is not False
+                        or extra.get('runtimeSemanticsClaimed') is not False):
+                    raise ValueError('map33_unexported_source_scope_mismatch')
+                current[33]['sourceNullRendererEvidence'] = {
+                    k: v for k, v in null.items() if k != 'nullSpriteRenderers'}
+                current[33]['sourceNullRendererEvidence']['detailCatalog'] = {
+                    'path': STATIC_MAP33_NULL_PATH, 'sha256': STATIC_MAP33_NULL_PIN}
+                current[33]['sourceUnexportedDependencyEvidence'] = extra
             # Keep ordinary authoring queries bounded; full indexed edges stay in the pinned catalog.
             heavy = {'sourceGuidIndex', 'verifiedSourceIdentities', 'verifiedTextureIdentities',
                      'edges', 'independentConvertedPngWitnessGuids'}
