@@ -4,11 +4,11 @@ using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessHost.ActiveSkills;
 
-if (args.Length != 3 || args[0] is not ("--write" or "--verify" or "--write-batch02" or "--verify-batch02"))
-    throw new ArgumentException("Usage: SkillLiteralLevels --write|--verify|--write-batch02|--verify-batch02 <repository-root> <batch.json>");
+if (args.Length != 3 || args[0] is not ("--write" or "--verify" or "--write-batch02" or "--verify-batch02" or "--write-batch03" or "--verify-batch03"))
+    throw new ArgumentException("Usage: SkillLiteralLevels --write|--verify|--write-batch02|--verify-batch02|--write-batch03|--verify-batch03 <repository-root> <batch.json>");
 string root = Path.GetFullPath(args[1]), destination = Path.GetFullPath(args[2]);
-byte[] expected = LiteralLevelBatch.Generate(root, args[0].EndsWith("-batch02", StringComparison.Ordinal));
-if (args[0] is "--write" or "--write-batch02")
+byte[] expected = LiteralLevelBatch.Generate(root, args[0].EndsWith("-batch03", StringComparison.Ordinal) ? 3 : args[0].EndsWith("-batch02", StringComparison.Ordinal) ? 2 : 1);
+if (args[0] is "--write" or "--write-batch02" or "--write-batch03")
 {
     Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
     using var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None);
@@ -36,8 +36,9 @@ internal static class LiteralLevelBatch
         byte[] actual = new byte[checked((int)file.Length)]; file.ReadExactly(actual);
         if (!actual.AsSpan().SequenceEqual(expected)) throw new InvalidDataException("literal_level_batch_source_or_record_identity");
     }
-    internal static byte[] Generate(string root, bool includeBatch02 = false)
+    internal static byte[] Generate(string root, int batch = 1)
     {
+        if (batch is < 1 or > 3) throw new ArgumentOutOfRangeException(nameof(batch));
         NoLinks(root);
         byte[] manifestBytes = Bounded(Path.Combine(root, ManifestPath), 65536);
         if (Hash(manifestBytes) != ManifestSha256) throw new InvalidDataException("literal_level_inventory_pin");
@@ -59,7 +60,7 @@ internal static class LiteralLevelBatch
         var pins = cfg.GetProperty("rows").EnumerateArray().Select(r => r.GetProperty("source").Clone())
             .ToDictionary(p => p.GetProperty("upstreamPath").GetString()!, StringComparer.Ordinal);
         var scripts = pins.ToDictionary(p => "\\" + p.Key.Replace('/', '\\'), p => Pinned(p.Value), StringComparer.Ordinal);
-        if (includeBatch02) AdditionalSourceInventory.Add(root, pins, scripts);
+        for (int additional = 2; additional <= batch; additional++) AdditionalSourceInventory.Add(root, pins, scripts, additional);
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var encoding = Encoding.GetEncoding("gb18030", EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
         var lines = new List<byte[]>(); int start = 0;
@@ -99,7 +100,7 @@ internal static class LiteralLevelBatch
                 script = pins[upstream], status = maximum.HasValue ? "materialized-source-script" : "unsupported-source-level-domain", levels,
                 execution = "not-admitted-by-this-data", tableDefaultMerge = "not-performed-native-precedence-not-established" });
         }
-        if (ids.Count != 2895 || scripts.Count != (includeBatch02 ? 57 : 26)) throw new InvalidDataException("literal_level_source_coverage");
+        if (ids.Count != 2895 || scripts.Count != (batch == 3 ? 92 : batch == 2 ? 57 : 26)) throw new InvalidDataException("literal_level_source_coverage");
         var result = new { schemaVersion = 1, authority = "source-literal-level-configuration-not-runtime-admission", sourceRepository = "balbalbal-tech/gs", sourceCommit = Commit,
             sourceInventory = new { path = ManifestPath, sha256 = ManifestSha256, purpose = "available-pinned-script-inventory-not-runtime-allowlist-for-export" },
             table = cfg.GetProperty("table").Clone(), helper = cfg.GetProperty("helper").Clone(),
@@ -107,12 +108,13 @@ internal static class LiteralLevelBatch
             coverage = new { masterRows = ids.Count, availableScripts = scripts.Count, materializedRows = rows.Count, parsedLevels, unsupportedLevels, remainingRows = unavailable.Count },
             remainingStatus = "source-script-not-materialized-in-this-batch-not-a-semantic-or-playability-verdict", remainingSourceSkillIds = unavailable.OrderBy(x => x).ToArray(), rows };
         byte[] output = JsonSerializer.SerializeToUtf8Bytes(result);
-        if (includeBatch02)
+        if (batch >= 2)
         {
             var node = System.Text.Json.Nodes.JsonNode.Parse(output)!;
             node["coverage"]!["fullyParsedRows"] = fullyParsedRows;
             node["coverage"]!["rowsWithUnsupportedLevels"] = unsupportedRows;
             node["additionalSourceInventory"] = JsonSerializer.SerializeToNode(new { path = AdditionalSourceInventory.PathInRepository, sha256 = AdditionalSourceInventory.Sha256, additionalScripts = 31, encoding = "base64-of-original-gb18030-bytes" });
+            if (batch == 3) node["thirdSourceInventory"] = JsonSerializer.SerializeToNode(new { path = AdditionalSourceInventory.Batch03Path, sha256 = AdditionalSourceInventory.Batch03Sha256, additionalScripts = 35, encoding = "base64-of-original-gb18030-bytes" });
             output = JsonSerializer.SerializeToUtf8Bytes(node);
         }
         if (output.Length > 8 * 1024 * 1024) throw new InvalidDataException("literal_level_output_budget");
