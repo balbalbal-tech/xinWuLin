@@ -1,0 +1,40 @@
+{
+  "rows": 16509,
+  "sha256": "e19671e118d383dc3df8f280df723a73725699434e838e748251505a25ab44af",
+  "priorHostDllSha256": "94552470e06606f9c915776b8af7aef4e64666b78ca526e2fec0efa9e929fbe9",
+  "snapshotSourceSha256": "6fb919189bdc93eb9a187c81b400ee2faed2e3051d851bab63d511d25148e3a1",
+  "sourceBindings": [
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "sourceSha256": "40ddbd2d29357923654557ca11a22905476c220d1b9c34186cc2c9968921bd31",
+      "compiledBaselineSha256": "40ddbd2d29357923654557ca11a22905476c220d1b9c34186cc2c9968921bd31",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "sourceSha256": "a4d5757d0415136599ed6fa01a7a676f81be8e1402eda4d72771e2c0fc84d93e",
+      "compiledBaselineSha256": "a4d5757d0415136599ed6fa01a7a676f81be8e1402eda4d72771e2c0fc84d93e",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceRestrictionInteger.cs",
+      "sourceSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "compiledBaselineSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "sourceSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "compiledBaselineSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "sourceSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "compiledBaselineSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "match": true
+    }
+  ],
+  "scope": "complete prior seven-family raw/numeric/typed source evidence; no equipment predicate or gameplay",
+  "runtimeAdmissionChanged": false
+}

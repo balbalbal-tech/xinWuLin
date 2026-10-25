@@ -1,0 +1,292 @@
+{
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "functions": [
+    {
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "bytes": 584,
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914"
+    },
+    {
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "bytes": 7829,
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a"
+    },
+    {
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "bytes": 4646,
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d"
+    },
+    {
+      "start": "0x762704",
+      "endExclusive": "0x76278d",
+      "bytes": 137,
+      "sha256": "9a15dff5eff0be707bdcc991bc5618df396c7cbbe1826792a5d0efe3e0eded00"
+    },
+    {
+      "start": "0x74cf50",
+      "endExclusive": "0x74cf68",
+      "bytes": 24,
+      "sha256": "99068d2342757bd0d9886477a7702d5635d2be2e1224d1738708095cc32842af"
+    },
+    {
+      "start": "0x74cf86",
+      "endExclusive": "0x74cf9e",
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    }
+  ],
+  "reverifiedExistingClosure": [
+    {
+      "start": "0x792988",
+      "endExclusive": "0x792a30",
+      "sha256": "1405d3238159a0630edcac13f8462d6fe81b495c531578addc905a9a355e3a75"
+    },
+    {
+      "start": "0x792a30",
+      "endExclusive": "0x792ad5",
+      "sha256": "7762310907be93d78f8182cf31f2360df871bea2cde82a75ebd2281143c9488d"
+    },
+    {
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    },
+    {
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "start": "0x74cf86",
+      "endExclusive": "0x74cf9e",
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    },
+    {
+      "start": "0x78b87f",
+      "endExclusive": "0x78b92c",
+      "sha256": "d2c850736227618f32138acc5dff88e0b7eb348acc109aa1c719091d9e06c62c"
+    },
+    {
+      "start": "0x78bdb6",
+      "endExclusive": "0x78bdf5",
+      "sha256": "0ace9d88fb7a486b4bd273fa2fe33dc89014b58d4259438326ca299285d0146c"
+    },
+    {
+      "start": "0x77b66d",
+      "endExclusive": "0x77b6cc",
+      "sha256": "e3e53fb53294956d988c277f70bef4dc13171e47b4fdb0b3d745e8ab594b4691"
+    },
+    {
+      "start": "0x76491a",
+      "endExclusive": "0x76499a",
+      "sha256": "d4d346bb099742102ccef344a3ee97986255d491c58cfd55589853fcbdc0b4f1"
+    }
+  ],
+  "windows": [
+    {
+      "name": "armory-path-call",
+      "start": "0x78a23a",
+      "endExclusive": "0x78a24d",
+      "sha256": "aacf2c18eaa2f2b63a3bb8f753680c1a4f7d3ece9bb628bd962ae0a2f7bc0981",
+      "hex": "488b45f8488d35b64ec6004889c7e83b000000"
+    },
+    {
+      "name": "armory-loader-domain-113-through-116",
+      "start": "0x78af31",
+      "endExclusive": "0x78af5e",
+      "sha256": "2c3095e7796a5b10a9e2919c9cdf9c0d37957276de28c1b4f0f20b31625193df",
+      "hex": "0fb68540fdffff84c00f85ac0100000fb68541fdffff3c700f869d0100000fb68541fdffff3c740f878e010000"
+    },
+    {
+      "name": "armory-113-through-116-sex-body-default-zero-and-decrement",
+      "start": "0x78b05a",
+      "endExclusive": "0x78b0ec",
+      "sha256": "a3da8977b0571d0b3b12ab20c6cb4cb4021aa284f96d5b9c7508e58b9836c660",
+      "hex": "488d8550fdffff4889c7e8ddfad2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d40000004989d0b900000000ba100000004889c7ffd3488d8550fdffff4889c7e89efad2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d80000004989d0b900000000ba110000004889c7ffd38b85c8fcffff83e8018985c8fcffffe94d090000"
+    },
+    {
+      "name": "detail117-excludes-ornament-loader",
+      "start": "0x78b0ec",
+      "endExclusive": "0x78b119",
+      "sha256": "281fa68b10f70a0d267fbebba49f8c5ba5c27a249f81844599e4aeb27bd817cc",
+      "hex": "0fb68540fdffff84c00f850f0100000fb68541fdffff3c760f86000100000fb68541fdffff3c790f87f1000000"
+    },
+    {
+      "name": "detail117-excludes-genre2-and-left-pearl-loader",
+      "start": "0x78b20a",
+      "endExclusive": "0x78b23e",
+      "sha256": "22992d381065f6c3da79c1b2f4a6d6437e477dae0d44e9dd4034fafc803f6521",
+      "hex": "0fb68540fdffff3c0174290fb68540fdffff3c020f859b0200000fb68541fdffff3c0b740f0fb68541fdffff3c0f0f8581020000"
+    },
+    {
+      "name": "detail117-excludes-left-pearl-loader",
+      "start": "0x78b4bf",
+      "endExclusive": "0x78b4dd",
+      "sha256": "21505e035e458edf4c4a45bff0be7ece8d6c8298aad8fefeb659a1a86c39e804",
+      "hex": "0fb68540fdffff84c00f85590100000fb68541fdffff3c7a0f854a010000"
+    },
+    {
+      "name": "generic-sex-body-default-zero-and-decrement",
+      "start": "0x78b87f",
+      "endExclusive": "0x78b92c",
+      "sha256": "d2c850736227618f32138acc5dff88e0b7eb348acc109aa1c719091d9e06c62c",
+      "hex": "488d8550fdffff4889c7e8b8f2d2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d40000004989d0b900000000ba100000004889c7ffd30fb68540fdffff3c0175158b95c4fcffff89d0c1e00301d001c08985c4fcffff488d8550fdffff4889c7e859f2d2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d80000004989d0b900000000ba110000004889c7ffd38b85c8fcffff83e8018985c8fcffff"
+    },
+    {
+      "name": "detail117-faction-text-flag-outside-subset",
+      "start": "0x78b9e1",
+      "endExclusive": "0x78ba39",
+      "sha256": "6a8b9f184afb9feb4159727887cd91f10de518917c69f7e4906148e5f614e7d3",
+      "hex": "488d8550fdffff4889c7e856f1d2ff488b104883c238488b1a8b55d08d7201488d9510fdffff41b9200000004989d0488d0d6037c600ba120000004889c7ffd30fb68510fdffff84c00f95c00fb6c0898544fcffffeb0190"
+    },
+    {
+      "name": "common-route-column28-default-zero",
+      "start": "0x78bdb6",
+      "endExclusive": "0x78bdf5",
+      "sha256": "0ace9d88fb7a486b4bd273fa2fe33dc89014b58d4259438326ca299285d0146c",
+      "hex": "488d8550fdffff4889c7e881edd2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2f00000004989d0b900000000ba1c0000004889c7ffd3"
+    },
+    {
+      "name": "armory-constructor-domain-113-through-117",
+      "start": "0x77b3d5",
+      "endExclusive": "0x77b3ef",
+      "sha256": "2141e6fc47ed89091446d0ee24bb14923abcb23ed7b7241c84b5e75fd1388be9",
+      "hex": "83bdb0feffff700f8e2c01000083bdb0feffff750f8f1f010000"
+    },
+    {
+      "name": "armory-constructor-restriction-stores",
+      "start": "0x77b435",
+      "endExclusive": "0x77b46e",
+      "sha256": "527f37c73aeccf8ebd0295feb37033eaee09ae2878e3aba883657109e7d5b2d0",
+      "hex": "8b459489c2488b85a0feffff6689908e0000008b459889c2488b85a0feffff668990900000008b45b089c2488b85a0feffff6689909c000000"
+    },
+    {
+      "name": "CanEquip-default-slot-resolver-caller",
+      "start": "0x763f5d",
+      "endExclusive": "0x763fa3",
+      "sha256": "4837282fe56949c87d4229d6213d0f004695f4c9a80a4ba77ed2adf45b658226",
+      "hex": "83bd4cffffffff753d488b8550ffffff4889c7e81190feff89c3488b8550ffffff4889c7e8ca8ffeff89c1488b8558ffffff89da89ce4889c7e869e7ffff898574ffffffeb0c"
+    }
+  ],
+  "equipmentClassification": {
+    "resolver": "0x762704",
+    "got": "0x1e896c0",
+    "relocation": "0000000001e896c0  0000060800000006 R_X86_64_GLOB_DAT      0000000001e96400 g_nItemEquipMap + 0",
+    "mapVa": "0x1e96400",
+    "mapSha256": "5baebd7f923a35ebc7affedd0878b98e91a0ca0df12b5bbbddb1826b529f2848",
+    "signedShortValues": [
+      103,
+      100,
+      -1,
+      101,
+      102,
+      102,
+      108,
+      109,
+      110,
+      112,
+      105,
+      107,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      152,
+      153,
+      154,
+      155,
+      119,
+      120,
+      121,
+      116,
+      113,
+      114,
+      115,
+      117,
+      122,
+      122,
+      122,
+      122,
+      122,
+      122,
+      122
+    ],
+    "armorySlots": {
+      "113": 25,
+      "114": 26,
+      "115": 27,
+      "116": 24,
+      "117": 28
+    },
+    "notEquipApproval": true
+  },
+  "pathLiteral": {
+    "va": "0x13ef0fb",
+    "callVa": "0x78a248",
+    "loaderVa": "0x78a288",
+    "sha256": "e5fd18bc8c7ca6c2e116f0e77bfbcb4cc1b7397d21290ce0f3f75a94660f94bb"
+  },
+  "sourceIdentity": {
+    "sourcePath": "settings/item/armory.txt",
+    "sha256": "5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc",
+    "gitBlob": "f141d65e3d94744287d87fa379bc9f34fffce81c",
+    "bytes": 58937
+  },
+  "physicalRowsIncludingHeader": 345,
+  "descriptors": 340,
+  "restrictionCells": 1020,
+  "fieldCounts": {
+    "EmptyCellDefaultZero": 800,
+    "CanonicalSignedInt32": 220
+  },
+  "detailCounts": {
+    "116": 69,
+    "113": 69,
+    "114": 69,
+    "115": 69,
+    "117": 64
+  },
+  "producerBranchCounts": {
+    "armory-special-113-through-116": 276,
+    "generic-117": 64
+  },
+  "rowProjectionArtifact": {
+    "file": "armory-row-projections.v1.json.gz",
+    "rows": 340,
+    "compressedBytes": 16709,
+    "expandedBytes": 94889,
+    "compressedSha256": "9fe3e75afc540abc5972b446e3610a78b33f71a393015dd7021f4c36424bd153",
+    "expandedSha256": "8104998ecbc014520ab38e04640e0661511cbe5c47c2160c7a23147d7ba4a2dc"
+  }
+}
