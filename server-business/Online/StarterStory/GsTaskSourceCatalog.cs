@@ -117,7 +117,7 @@ internal sealed class GsTaskSourceCatalog
             var aa = Resolve(c[7], prizes, "acceptActions", denied);
             var fa = Resolve(c[8], prizes, "finishActions", denied);
             foreach (var r in ac.Concat(fc).DistinctBy(x => x.Id))
-                try { StarterStoryConditionRules.Compile(r.Id.ToString(CultureInfo.InvariantCulture), "", JsonRows([r])); }
+                try { StarterStoryConditionRules.Compile(r.Id.ToString(CultureInfo.InvariantCulture), "", JsonRows([r]), bindings.ConditionExpressionsEnabled, bindings.AcceptItemAvailabilityEnabled, itemCatalog); }
                 catch (InvalidDataException ex) { denied.Add("condition:" + Cell(r,1) + ":" + ex.Message + ":row=" + r.Id); }
             foreach (var r in aa.Concat(fa).DistinctBy(x => x.Id))
                 try { StarterStoryActionRules.Compile(r.Id.ToString(CultureInfo.InvariantCulture), "", JsonRows([r]),itemCatalog); }

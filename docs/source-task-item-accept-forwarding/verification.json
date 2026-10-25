@@ -1,0 +1,193 @@
+{
+  "sourceHead": "93d641c9f81d854f1a9444066f0262f5f9366000",
+  "scope": "One per-leaf condition-compiler call forwards trusted flags and supplied item catalog",
+  "baseline": {
+    "mode": "baseline",
+    "checks": 29,
+    "passed": [
+      "shipping-default-false",
+      "enabled-catalog-identities-distinct",
+      "shipping-three-definitions",
+      "raw-optin-admission-unchanged",
+      "original-accept-has-zero-item-references",
+      "synthetic-default-denied",
+      "baseline-defect-reproduced",
+      "synthetic-requires-distinct-catalog-identity",
+      "finish-denied",
+      "both-phases-denied",
+      "hidden-finish-or-denied",
+      "finish-group-denied",
+      "accept-and-baseline-denied",
+      "accept-or-baseline-denied",
+      "accept-group-baseline-denied",
+      "unknown-tuple-denied",
+      "zero-quantity-denied",
+      "large-quantity-denied",
+      "extra-executable-field-denied",
+      "ordinary-profile-no-item-optin",
+      "ordinary-profile-byte-equivalent",
+      "ordinary-overlay-denied",
+      "empty-task-only-count-zero",
+      "ordinary-item-not-treated-as-zero",
+      "pure-task-item-count-one",
+      "mixed-item-inventory-denied",
+      "old-json-proof-property-omitted",
+      "old-json-null-byte-equivalent",
+      "old-json-remains-no-authority"
+    ],
+    "rawAcceptItemReferences": 0,
+    "originalItemRows": 893,
+    "baselineDefectDiagnostics": [
+      "condition:Item:starter_condition_domain:row=9001"
+    ],
+    "syntheticAdmitted": false,
+    "shippingIdentity": "d2693314b48594127f6c4e4a46800c41da34ef650aaef2303927f5867ad59cf4",
+    "optInIdentity": "734391cdcf2113fe1ec7d5f40a7e5c8324514a1994a607ef0d6d8ce97b2b8c53",
+    "freshSyntheticIdentity": "45c79a0ddd07622756b03f066126cff81ce42d57ea520b844efa6bfc5a1f19ef",
+    "paritySha256": "5d8592c906b9286ce4c15786a789ca07fb2fba30bb86038df40a2504c086161e",
+    "gameplayExecuted": false,
+    "storeExecuted": false,
+    "originalGsOrLuaExecuted": false,
+    "fullTaskReplayExecuted": false
+  },
+  "candidate": {
+    "mode": "candidate",
+    "checks": 37,
+    "passed": [
+      "shipping-default-false",
+      "enabled-catalog-identities-distinct",
+      "shipping-three-definitions",
+      "raw-optin-admission-unchanged",
+      "original-accept-has-zero-item-references",
+      "synthetic-default-denied",
+      "synthetic-optin-admitted",
+      "synthetic-mobile-capability-admitted",
+      "synthetic-item-leaf-preserved",
+      "synthetic-fresh-definition-identity",
+      "stale-source-identity-denied",
+      "stale-whole-catalog-rejected",
+      "synthetic-requires-distinct-catalog-identity",
+      "finish-denied",
+      "both-phases-denied",
+      "hidden-finish-or-denied",
+      "finish-group-denied",
+      "accept-and-admitted",
+      "accept-and-item-retained",
+      "accept-or-admitted",
+      "accept-or-item-retained",
+      "accept-group-admitted",
+      "accept-group-item-retained",
+      "unknown-tuple-denied",
+      "zero-quantity-denied",
+      "large-quantity-denied",
+      "extra-executable-field-denied",
+      "ordinary-profile-no-item-optin",
+      "ordinary-profile-byte-equivalent",
+      "ordinary-overlay-denied",
+      "empty-task-only-count-zero",
+      "ordinary-item-not-treated-as-zero",
+      "pure-task-item-count-one",
+      "mixed-item-inventory-denied",
+      "old-json-proof-property-omitted",
+      "old-json-null-byte-equivalent",
+      "old-json-remains-no-authority"
+    ],
+    "rawAcceptItemReferences": 0,
+    "originalItemRows": 893,
+    "baselineDefectDiagnostics": [],
+    "syntheticAdmitted": true,
+    "shippingIdentity": "d2693314b48594127f6c4e4a46800c41da34ef650aaef2303927f5867ad59cf4",
+    "optInIdentity": "734391cdcf2113fe1ec7d5f40a7e5c8324514a1994a607ef0d6d8ce97b2b8c53",
+    "freshSyntheticIdentity": "4420c743a548730847460607a1f13d925b346b202ef06620f1baa58063e1f286",
+    "paritySha256": "5d8592c906b9286ce4c15786a789ca07fb2fba30bb86038df40a2504c086161e",
+    "gameplayExecuted": false,
+    "storeExecuted": false,
+    "originalGsOrLuaExecuted": false,
+    "fullTaskReplayExecuted": false
+  },
+  "rawCatalogAdmissionIdentityAndLegacyJsonByteParity": true,
+  "parityBytes": 1014891,
+  "parityFileSha256": "320589850990f5d173d997c990d55bfee3575b9167cb65b10cd43d78d2e24631",
+  "shippingBindingsChanged": false,
+  "parentSourceChanged": false,
+  "productionFilesChanged": 1,
+  "productionLinesChanged": 1,
+  "hostReleaseBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "baselineCompiledFromSource": true,
+    "candidateCompiledFromSource": true
+  },
+  "unchangedGuards": [
+    {
+      "path": "server-business/Online/StarterStory/Resources/task-runtime-bindings.json",
+      "sha256": "4f0c5b9dae6fd75fd35fd239f8ef52e0284fe77bb5368965b9a78542b5f54aab",
+      "gitBlob": "55891c28f566842a7e870a828e4cee364b4a769b",
+      "bytes": 914,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryConditionRules.cs",
+      "sha256": "d2e7268f3cef6952ab4faeec1dc67e8c5b975a3660734d93d75e22273304bc20",
+      "gitBlob": "035c8a4840b84aca8201f69e4e52793198b90bc0",
+      "bytes": 15803,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryMobileV2Capabilities.cs",
+      "sha256": "aa64edc0c41da4b86f7abbc3dd44a2d6dfc74e218710859339eb94cddcb81cd1",
+      "gitBlob": "5a2c7b530341439e62d03d14a566094a0bf3775c",
+      "bytes": 13248,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "sha256": "a79956c82f9ec080372c8c8942e447fc7faea284aaa789fb56a4bf2ae504acbd",
+      "gitBlob": "a2dd7d036c6c6ac24a120e6f7a63dc6ab84bfe59",
+      "bytes": 35510,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "49ad3d7648730234bd4c4ee7fd3d4082850cad4f320e8afefeefb098698ac5ba",
+      "gitBlob": "3e7f398ad3314c29643a2dd68926d5c87e62b2f1",
+      "bytes": 8845,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "63fff8254bd7b4844bc24fe3309a47c9a1bf0bcc9f8a9c77b544e6bb88955b8b",
+      "gitBlob": "bd4ca323e9711d0e0d7e4b0dc33249f1bb1e1a84",
+      "bytes": 12091,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/MobileTaskItemAvailabilityPolicy.cs",
+      "sha256": "91c907ded39f3375f3b7ec80e59b2b786a2ba13b63c4593706e061b5f2c5554b",
+      "gitBlob": "59147c156477c1819b4631220b693fcb3e6dfc0c",
+      "bytes": 4210,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTaskFlow.cs",
+      "sha256": "157df6edef7d01a565fe1aad120f7a9e669012abec8f3829c5b3855471870dc9",
+      "gitBlob": "522722c9502123ed487e672f0e00811f85737a06",
+      "bytes": 16753,
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskItemRoomAdapter.cs",
+      "sha256": "98aab5949a16bd738cbf7f54b53ba3d5a17b71117493e53c9a56e988f6107c49",
+      "gitBlob": "0a6aae4bf920eeeebe6d8021066f7c0ca41d9d8b",
+      "bytes": 2856,
+      "unchanged": true
+    }
+  ],
+  "published": false,
+  "packagedProjectBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "checks": 37,
+    "exactResultParity": true
+  }
+}
