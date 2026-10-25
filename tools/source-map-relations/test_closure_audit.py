@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Pure parser/path/receipt negative tests; never Unity or game tests."""
+import gzip,json,pathlib,tempfile,unittest
+from unittest import mock
+import closure_audit as a
+class Parser(unittest.TestCase):
+ def test_good(self):
+  self.assertEqual(a.docs(b'%YAML 1.1\n--- !u!213 &1\nSprite:\n  m_Name: test\n')[1],(213,{'m_Name':'test'}))
+ def test_duplicate_document(self):
+  with self.assertRaises(ValueError):a.docs(b'--- !u!213 &1\nSprite: {}\n--- !u!213 &1\nSprite: {}\n')
+ def test_duplicate_key(self):
+  with self.assertRaises(ValueError):a.docs(b'--- !u!213 &1\nSprite:\n  texture: 1\n  texture: 2\n')
+ def test_alias(self):
+  with self.assertRaises(ValueError):a.docs(b'--- !u!213 &1\nSprite:\n  x: &a 1\n  y: *a\n')
+ def test_tag(self):
+  with self.assertRaises(ValueError):a.docs(b'--- !u!213 &1\nSprite:\n  x: !custom value\n')
+ def test_path(self):
+  for x in ['/absolute','../parent','a/../parent','a\\b']:
+   with self.assertRaises(ValueError):a.relative('/tmp',x)
+ def test_budget(self):
+  with tempfile.TemporaryDirectory() as td:
+   p=pathlib.Path(td)/'data';p.write_bytes(b'12345')
+   with self.assertRaises(ValueError):a.read(p,4)
+ def test_receipt_body_tamper(self):
+  raw=b'actual source bytes';r={'bytes':len(raw),'sha256':a.sha(raw),'gitBlob':a.blob(raw)}
+  self.assertTrue(a.verify_receipt(raw,r));self.assertFalse(a.verify_receipt(raw+b' ',r))
+ def test_receipt_hash_tamper(self):
+  raw=b'actual source bytes';r={'bytes':len(raw),'sha256':'0'*64,'gitBlob':a.blob(raw)}
+  self.assertFalse(a.verify_receipt(raw,r))
+ def test_graph_clip_mismatch(self):
+  with self.assertRaises(AssertionError):a.graph_equal('actual-source-clip','different-export-clip','clip edge')
+ def test_graph_frame_mismatch(self):
+  with self.assertRaises(AssertionError):a.graph_equal([{'time':0,'sprite':'a'}],[{'time':0,'sprite':'b'}],'frame edge')
+ def test_graph_tile_array_reordering(self):
+  with self.assertRaises(AssertionError):a.graph_equal(['a','b'],['b','a'],'ordered tile array')
+ def test_pinned_index_tamper(self):
+  with self.assertRaises(AssertionError):a.require(a.sha(b'changed source index')==a.sha(b'pinned source index'),'source index pin')
+ def test_real_map_source_index_tamper(self):
+  workspace=pathlib.Path(__file__).resolve().parents[2]
+  target=workspace/'map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/map.json'
+  if not target.is_file():self.skipTest('optional original map integration fixture not materialized')
+  original=a.read(target,64*1024**2);data=json.loads(original);pin=next(iter(data['sources'].values())).encode();changed=original.replace(pin,b'0'*64,1)
+  self.assertNotEqual(original,changed)
+  reader=a.read
+  def altered(path,limit=8*1024**2):return changed if pathlib.Path(path)==target else reader(path,limit)
+  with mock.patch.object(a,'receipts',return_value={}),mock.patch.object(a,'read',side_effect=altered):
+   with self.assertRaisesRegex(AssertionError,'map payload SHA256'):a.audit(workspace,(25,))
+ def test_conflicting_receipts(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=pathlib.Path(td);p=root/'map-render-dependencies-20261025/inputs/witness-index.json';p.parent.mkdir(parents=True);p.write_text(json.dumps({'files':[]}));q=root/'map-full-render-closure-20261025/batches';q.mkdir(parents=True)
+   for i in (1,2):(q/f'{i}.receipt.json').write_text(json.dumps([{'path':'Assets/a','verified':True,'sha256':str(i),'gitBlob':'a','bytes':1}]))
+   with self.assertRaises(ValueError):a.receipts(root)
+ def frozen(self,data,mutate=None,compressed=False):
+  with tempfile.TemporaryDirectory() as td:
+   p=pathlib.Path(td)/'index';raw=json.dumps(data).encode();raw=gzip.compress(raw) if compressed else raw;p.write_bytes(raw)
+   layout={'sourceReceiptIndex':str(p),'sourceReceiptSha256':a.sha(raw)}
+   if mutate:mutate(layout)
+   return a.receipts(pathlib.Path(td),layout)
+ def source_row(self):return {'path':'Assets/a','bytes':1,'gitBlob':'a'*40,'sha256':'b'*64,'verified':True}
+ def test_frozen_plain_and_gzip(self):
+  for z in [False,True]:self.assertEqual(len(self.frozen([self.source_row()],compressed=z)),1)
+ def test_frozen_wrong_pin(self):
+  with self.assertRaisesRegex(AssertionError,'source receipt index'):self.frozen([],lambda d:d.update(sourceReceiptSha256='0'*64))
+ def test_frozen_duplicate_path(self):
+  with self.assertRaisesRegex(ValueError,'duplicate'):self.frozen([self.source_row(),self.source_row()])
+ def test_frozen_wrong_shape(self):
+  row=self.source_row();row['bytes']=True
+  with self.assertRaisesRegex(ValueError,'shape'):self.frozen([row])
+ def test_frozen_gzip_budget(self):
+  with self.assertRaisesRegex(ValueError,'expanded budget'):self.frozen(['x'*(8*1024**2)],compressed=True)
+ def test_converted_wrong_pin(self):
+  with tempfile.TemporaryDirectory() as td:
+   p=pathlib.Path(td)/'index';p.write_text('[]')
+   with self.assertRaisesRegex(AssertionError,'converted receipt index'):a.converted_receipt_index({'convertedReceiptIndex':str(p),'convertedReceiptSha256':'0'*64})
+ def test_converted_identity_mismatch(self):
+  raw=b'png';guid='c'*32;declared={'path':'res://assets/a.png','sha256':a.sha(raw)}
+  row={'guid':guid,'decodedBytesVerified':True,'repository':'balbalbal-tech/xinWuLin','revision':'c68294fadf3699c5e9892bf28839a628f893071d','path':'client/assets/a.png','sourcePath':'Assets/a.png','sha256':a.sha(raw),'expectedSha256':a.sha(raw),'gitBlob':a.blob(raw),'bytes':3,'expectedBytes':3}
+  a.verify_converted_receipt(row,guid,'Assets/a.png',declared,raw)
+  for key,value in [('revision','0'*40),('path','client/assets/b.png'),('sourcePath','Assets/b.png'),('gitBlob','0'*40),('bytes',4),('decodedBytesVerified',False)]:
+   changed=dict(row);changed[key]=value
+   with self.subTest(key=key),self.assertRaises(AssertionError):a.verify_converted_receipt(changed,guid,'Assets/a.png',declared,raw)
+if __name__=='__main__':unittest.main()

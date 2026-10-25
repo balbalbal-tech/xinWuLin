@@ -1,0 +1,50 @@
+{
+  "repository": "balbalbal-tech/jianxia2",
+  "revision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "scene": "Assets/AssetUse/Scene/10008_quanzhoufuxi.unity",
+  "sceneBytes": 13080411,
+  "sceneGitBlob": "990fc5595e747ed6aba3beb672ed564b46bd475f",
+  "sceneSha256": "9f27e55d64ad4518a02efe9c2391b46fa9d89df91c35377c407d455645f813b6",
+  "targetMaterialGuid": "65ba9a77ddc274048beb5e6c763039d2",
+  "references": [
+    {
+      "unityClassId": 23,
+      "fileId": 3184,
+      "enabled": 0,
+      "gameObjectFileId": 19,
+      "referenceLines": [
+        "- {fileID: 2100000, guid: 65ba9a77ddc274048beb5e6c763039d2, type: 2}"
+      ]
+    }
+  ],
+  "metaToMaterialPathResolved": false,
+  "sourceMaterialBytesVerified": false,
+  "searches": [
+    {
+      "method": "connected GitHub code search",
+      "query": "65ba9a77ddc274048beb5e6c763039d2",
+      "repository": "balbalbal-tech/jianxia2",
+      "results": 0,
+      "scope": "default branch, not pinned commit"
+    },
+    {
+      "method": "GitHub REST /search/code exact GUID",
+      "query": "65ba9a77ddc274048beb5e6c763039d2 repo:balbalbal-tech/jianxia2",
+      "total_count": 0,
+      "incomplete_results": true,
+      "scope": "default branch, not pinned commit"
+    },
+    {
+      "method": "local rg exact GUID in json/meta/mat/md excluding bin/obj",
+      "results": [
+        "map-full-render-closure-20261025/inputs/map8.json",
+        "map-render-dependencies-20261025/inputs/scene-refs.json"
+      ],
+      "pathResolverFound": false
+    }
+  ],
+  "limitation": "Search returned incomplete results; no exact source .meta path established. This is not proof missing source or permission denial. No broad material meta crawl or basename inference performed.",
+  "permissionDenied": false,
+  "renderReady": false,
+  "runtimeActivation": false
+}

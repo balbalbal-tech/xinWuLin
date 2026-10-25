@@ -2,6 +2,7 @@
 """Read-only, pinned GS/client map configuration queries. Never runtime admission."""
 import argparse
 import copy
+from chunked_evidence import read_logical
 import gzip
 import hashlib
 import io
@@ -20,6 +21,8 @@ RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
 RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
 READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
 READINESS_PIN = '75f0325569db3a87a815679f0224fd8ae20bbe99d5be680fe241b75e8d96b2b3'
+STATIC_CLOSURE_PATH = 'source-map-render-closure/closure.v1.json.gz'
+STATIC_CLOSURE_PIN = 'cd0947e1e0edc6142f79794dbbac24ddf7a082e362dcab57a8b3a90988b3bc0f'
 RENDER_DEP_PATH = 'source-map-render-dependencies/dependencies.v1.json.gz'
 RENDER_DEP_PIN = '9bcb0e0e5483f3832caca4553bf1c4c414fd4e822468f877bbcf8f58749d04ad'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
@@ -39,8 +42,7 @@ def unique(pairs):
 
 def read_pinned(root, relative, expected=None):
     # Caller-owned offline configuration path, not a secure runtime filesystem boundary.
-    with (Path(root) / relative).open('rb') as stream:
-        data = stream.read(MAX_GZIP + 1)
+    data = read_logical(Path(root) / relative, MAX_GZIP)
     if not data or len(data) > MAX_GZIP:
         raise ValueError('compressed_configuration_budget')
     if hashlib.sha256(data).hexdigest() != (PINS[relative] if expected is None else expected):
@@ -199,6 +201,38 @@ class MapConfiguration:
                     raise ValueError('render_dependency_identity_or_admission_mismatch')
             self._render_dependency_summary = dependencies['summary']
 
+        self._static_closure = {}
+        self._static_closure_summary = None
+        if (Path(configuration_root) / STATIC_CLOSURE_PATH).parent.exists():
+            # A partially installed bundle is corruption, not optional absence.
+            for logical, pin in (
+                ('source-witnesses.v1.json.gz', 'fe6c7c7609b86735244661ff7aa65374876ee7ced717d3424ce1224284a353c0'),
+                ('converted-texture-witnesses.v1.json', '2060fbf92ca1fd4ed11d4f98736c38cc7f0324ee038e6c02f875d5500895c995')):
+                evidence_raw = read_logical(Path(configuration_root) / 'source-map-render-closure' / logical)
+                if hashlib.sha256(evidence_raw).hexdigest() != pin:
+                    raise ValueError('static_closure_bundle_pin_mismatch')
+            closure = read_pinned(configuration_root, STATIC_CLOSURE_PATH, STATIC_CLOSURE_PIN)
+            if (closure['unityRevision'] != UNITY or self._resource_chains is None
+                    or closure['kind'] != 'NEW-full-static-render-source-dependency-audit-v1'
+                    or closure['integrityStatus'] != 'PASS' or closure['gameplayTestsRun'] is not False):
+                raise ValueError('static_closure_scope_mismatch')
+            self._static_closure = index(closure['rows'], 'clientMapId')
+            for mid, evidence in self._static_closure.items():
+                source = self._guid_linkage.get(mid)
+                if (source is None or source.get('sourceSceneSha256') != evidence['sourceSceneSha256']
+                        or evidence['integrityStatus'] != 'PASS'
+                        or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady', 'physicalSceneBindingProven'))):
+                    raise ValueError('static_closure_identity_or_admission_mismatch')
+            # Keep ordinary authoring queries bounded; full indexed edges stay in the pinned catalog.
+            heavy = {'sourceGuidIndex', 'verifiedSourceIdentities', 'verifiedTextureIdentities',
+                     'edges', 'independentConvertedPngWitnessGuids'}
+            self._static_closure = {mid: {k: v for k, v in evidence.items() if k not in heavy}
+                                    for mid, evidence in self._static_closure.items()}
+            for mid, evidence in self._static_closure.items():
+                evidence['detailCatalog'] = {'path': STATIC_CLOSURE_PATH, 'sha256': STATIC_CLOSURE_PIN,
+                                             'clientMapId': mid}
+            self._static_closure_summary = closure['summary']
+
     def _resource_detail(self, mid):
         if self._resource_chains is None:
             return {'status': 'ResourceCatalogUnavailable', 'clientMapKey': UNITY + ':' + str(mid),
@@ -216,6 +250,7 @@ class MapConfiguration:
                 'resourceReadinessEvidence': self._resource_readiness.get(mid),
                 'sourceGuidEvidence': self._guid_linkage.get(mid),
                 'sourceRenderDependencyEvidence': self._render_dependencies.get(mid),
+                'sourceStaticClosureEvidence': self._static_closure.get(mid),
                 'readinessEvidenceScope': 'PinnedOfflineWitnessSnapshot_NotCurrentDeployment'}
 
     def summary(self):
@@ -230,7 +265,8 @@ class MapConfiguration:
                 'originalResourceModelRows': len(self._resource_models),
                 'resourceReadinessSummary': copy.deepcopy(self._readiness_summary),
                 'sourceGuidLinkageSummary': copy.deepcopy(self._guid_summary),
-                'sourceRenderDependencySummary': copy.deepcopy(self._render_dependency_summary)}
+                'sourceRenderDependencySummary': copy.deepcopy(self._render_dependency_summary),
+                'sourceStaticClosureSummary': copy.deepcopy(self._static_closure_summary)}
 
     def query(self, namespace, key):
         if namespace not in ('gs-map', 'client-map', 'scene', 'teleport'):
