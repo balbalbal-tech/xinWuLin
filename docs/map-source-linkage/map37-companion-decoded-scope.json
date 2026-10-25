@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "path": "config/source-map-render-closure-map37/source-null-sprite-renderers.v1.json.gz",
+      "bytes": 2361,
+      "sha256": "c530f2e8ff92311387ccc7349706bf009363e198886e2945cdf6d3b2dabefdbb",
+      "decodedBytes": 66178,
+      "decodedSha256": "1cc568023635296ca912eff5dd7a997722d43486d3785e1c36ff40bd9eabe65d",
+      "schema": "map37-source-null-sprite-renderer-evidence-v1",
+      "nullRecords": 179,
+      "knownUrlCredentialMarkersFound": 0,
+      "frozenCompanionBytesExact": true
+    },
+    {
+      "path": "config/source-map-render-closure-map37/source-hierarchy-evidence.json.gz",
+      "bytes": 5003,
+      "sha256": "738aec87daefabe56a2a76e9382080b3703d99c5a9ea18d5a731bb1be2bfa3e4",
+      "decodedBytes": 210673,
+      "decodedSha256": "ca69a881011a11fe42e44e311b6b60e9e1f360881ad260cc65dfb7f1727fe840",
+      "schema": "map37-exact-serialized-hierarchy-evidence-v1",
+      "nullRecords": 179,
+      "knownUrlCredentialMarkersFound": 0,
+      "frozenCompanionBytesExact": true
+    },
+    {
+      "path": "config/source-map-render-closure-map37/source-export-coverage.json.gz",
+      "bytes": 1078,
+      "sha256": "cf6af40f614420178ca7e8b48093a29c38bb44f84161bf80e45996fef2f04aa6",
+      "decodedBytes": 3290,
+      "decodedSha256": "8157c35ce86903d0ddc8698b6d123d84d82f4a023708f94d280dd05b0e9ceac2",
+      "schema": "map37-pinned-source-export-set-coverage-v1",
+      "nullRecords": 179,
+      "knownUrlCredentialMarkersFound": 0,
+      "frozenCompanionBytesExact": true
+    }
+  ],
+  "scope": "Pinned exact null/hierarchy/coverage JSON only, no original payloads or execution",
+  "runtimeActivation": false
+}

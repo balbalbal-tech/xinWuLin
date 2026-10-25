@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "frozenRawReportSha256": "d5060b5f538714fdcd108505130991d4eca3a63d737e553e8981f30198df6928",
+  "indexReviews": [
+    {
+      "index": "source-witnesses.v1.json.gz",
+      "indexSha256": "5881827d36b42c055330f0fde2e9d6d182027909c119af5c06ae2da5d879127f",
+      "decodedSha256": "9977e1a12f862c4f7b99e8234e28a9c124d7bc09791bbdbfdf74e9d63e587d60",
+      "decodedBytes": 1090222,
+      "recordCount": 4504,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 71626550,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {
+        "Assets/AnimatorController": 24,
+        "Assets/AssetUse": 2,
+        "Assets/Mesh": 2,
+        "Assets/MonoBehaviour": 24,
+        "Assets/Resources": 24,
+        "Assets/Sprite": 2480,
+        "Assets/Texture2D": 1946,
+        "ProjectSettings/GraphicsSettings.asset": 1,
+        "ProjectSettings/TagManager.asset": 1
+      },
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "index": "material-source-witnesses.v1.json.gz",
+      "indexSha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+      "decodedSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "decodedBytes": 3,
+      "recordCount": 0,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 0,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {},
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "sourceSceneSha256": "c310059efd878b3ef52bbf1bc967ae69edb5eaad16fa342e7896ba84bfb8086c",
+  "sourceSceneBytes": 38099784,
+  "meshRendererCount": 2,
+  "disabledMeshRendererCount": 2,
+  "enabledMeshRenderers": [],
+  "meshRendererStates": [
+    {
+      "rendererFileId": 7683,
+      "gameObjectFileId": 7,
+      "rendererEnabled": 0,
+      "gameObjectLocallyActive": 1
+    },
+    {
+      "rendererFileId": 7684,
+      "gameObjectFileId": 29,
+      "rendererEnabled": 0,
+      "gameObjectLocallyActive": 0
+    }
+  ],
+  "spriteRendererCount": 3802,
+  "exactNullSpritePointerCount": 179,
+  "supplementalMaterialShaderFiles": 0,
+  "retainedNullMapSpriteRecords": 179,
+  "nonnullExportedSpriteIds": 3623,
+  "enabledHierarchyActiveNullPointers": 179,
+  "independentConvertedPngWitnesses": 972,
+  "sharedPayloadWitnesses": 1,
+  "sourceSemanticCompletenessClaimed": false,
+  "externalIncludesVerified": false,
+  "runtimeTextureBindingProven": false,
+  "hierarchyActivationInferred": false,
+  "renderReady": false,
+  "runtimeActivation": false,
+  "scanScope": "Entire decoded witness indexes with canonical schema/path and explicit known URL/credential marker checks; not a universal secret detector. Original bytes inspected as inert data only."
+}

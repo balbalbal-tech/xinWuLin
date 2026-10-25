@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "37": {
+      "name": "10037_cuiyan",
+      "mapPayload": "../../client/assets/maps/10037_cuiyan/map.json",
+      "renderPayload": "../../client/assets/maps/10037_cuiyan/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map37/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "5881827d36b42c055330f0fde2e9d6d182027909c119af5c06ae2da5d879127f",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map37/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "b15f2ed8af6eebca263c07f622ce8cfd0d17e92ddafc69a2cfafe20934e5388e"
+}

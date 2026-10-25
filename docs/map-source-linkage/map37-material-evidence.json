@@ -1,0 +1,42 @@
+{
+  "schema": "map37-material-source-boundaries-v1",
+  "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "exportedMaterials": {
+    "0000000000000000e000000000000000": {
+      "alphaCut": 0.0,
+      "blend": "alpha",
+      "queue": 3000,
+      "shader": "Sprites/Default",
+      "source": "Unity built-in sprite material",
+      "tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "uvTransform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "vertexColor": true,
+      "zwrite": false
+    }
+  },
+  "exportedMaterialCount": 1,
+  "exportedDrawsUsingBuiltinMaterial": 5968,
+  "nonBuiltinExportMaterialGuids": [],
+  "disabledMeshRendererNonBuiltinMaterialGuids": [],
+  "supplementalOriginalMaterialOrShaderFiles": 0,
+  "reasonNoSupplement": "Exact exported set declares only Unity builtin Sprites/Default; no Assets material or shader source path declared. Disabled renderer materials remain outside exported dependency scope.",
+  "builtinShaderSourceRecovered": false,
+  "UnityCGOrExternalShaderIncludesRecovered": false,
+  "runtimeTextureBindingsEstablished": false,
+  "shaderExecutionProven": false,
+  "pixelEquivalenceProven": false,
+  "sourceSemanticCompletenessClaimed": false,
+  "renderReady": false,
+  "runtimeActivation": false,
+  "replacementMaterialOrShaderInvented": false
+}
