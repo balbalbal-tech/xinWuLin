@@ -15,10 +15,12 @@ internal sealed class SourceItemConfiguration
  private readonly IReadOnlyDictionary<string,JsonElement> origins;
  private readonly IReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>> keys;
  internal int NumericDescriptorRows{get;}
+ private readonly Lazy<SourceItemRestrictionConfiguration> restrictions;
+ internal SourceItemRestrictionConfiguration Restrictions => restrictions.Value;
  private readonly Lazy<SourcePetSummonConfiguration> petSummon;
  internal SourcePetSummonConfiguration PetSummon => petSummon.Value;
  private SourceItemConfiguration(JsonElement document,Dictionary<string,JsonElement> origins,Dictionary<SourceItemKey,List<ConfiguredSourceItemDescriptor>> keys)
- {Document=document;petSummon=new(() => SourcePetSummonConfiguration.Load(this));this.origins=new ReadOnlyDictionary<string,JsonElement>(origins);this.keys=new ReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>>(keys.ToDictionary(p=>p.Key,p=>(IReadOnlyList<ConfiguredSourceItemDescriptor>)Array.AsReadOnly(p.Value.ToArray())));NumericDescriptorRows=keys.Values.Sum(x=>x.Count);}
+ {Document=document;restrictions=new(() => new SourceItemRestrictionConfiguration(this));petSummon=new(() => SourcePetSummonConfiguration.Load(this));this.origins=new ReadOnlyDictionary<string,JsonElement>(origins);this.keys=new ReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>>(keys.ToDictionary(p=>p.Key,p=>(IReadOnlyList<ConfiguredSourceItemDescriptor>)Array.AsReadOnly(p.Value.ToArray())));NumericDescriptorRows=keys.Values.Sum(x=>x.Count);}
  internal IReadOnlyList<ConfiguredSourceItemDescriptor> FindAll(SourceItemKey key)=>keys.TryGetValue(key,out var rows)?rows:Array.Empty<ConfiguredSourceItemDescriptor>();
  internal ConfiguredSourceItemDescriptor RequireUnique(SourceItemKey key){var rows=FindAll(key);return rows.Count==1?rows[0]:throw new InvalidDataException(rows.Count==0?"item_configuration_key_missing":"item_configuration_key_ambiguous");}
  internal JsonElement RequireOrigin(string path,int physicalLine)=>origins.TryGetValue(path+"\n"+physicalLine.ToString(CultureInfo.InvariantCulture),out var row)?row:throw new InvalidDataException("item_configuration_origin_missing_or_unsupported");
