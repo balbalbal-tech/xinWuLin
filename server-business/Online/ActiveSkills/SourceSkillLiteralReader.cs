@@ -1,0 +1,199 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace Jianxia2.BusinessHost.ActiveSkills;
+
+// Parses data, never runs Lua. Only the pinned helper's integer-point Line subset is admitted.
+// Reading a record cannot admit a skill, target, effect, or additional runtime level.
+internal static class SourceSkillLiteralReader
+{
+    private const string HelperSha256 = "1B5BE8B9F99494DBE1FBBA469F5EEE8F0773AB1202B855E78A767FDDA82DC818";
+    private static readonly string[] Categories = ["SKILL_LEVEL_BASE_ATTRIB", "SKILL_LEVEL_COST_ATTRIB", "SKILL_LEVEL_MISSLE_ATTRIB", "SKILL_MAGIC_DAMAGE_ATTRIB", "SKILL_MAGIC_STATE_ATTRIB", "SKILL_MAGIC_IMME_ATTRIB"];
+    // Exact order/defaults from pinned GetSkillLevelData MAGIC_FACTORS, including M before X.
+    private static readonly string[] Factors = ["damage_factor_a", "damage_factor_b", "damage_factor_c", "damage_factor_d", "damage_factor_e", "damage_factor_f", "damage_factor_m", "damage_factor_x", "damage_factor_y", "damage_factor_z", "probability_factor_a", "probability_factor_b", "probability_factor_c", "probability_factor_d", "probability_factor_x"];
+
+    internal static int QueryMana(byte[] helper, byte[] script, int level, int sourceMaximumLevel)
+    {
+        var records = ReadLevel(helper, script, level, sourceMaximumLevel).Where(r => r.Category == Categories[1]).ToArray();
+        if (records.Length != 1) throw new InvalidDataException("literal_skill_mana_record_count");
+        var fields = records[0].Value.Split(',');
+        if (fields.Length != 2 || fields[0] != "cost_mana_point" ||
+            !int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out int value) || value is < 1 or > 1000000)
+            throw new InvalidDataException("literal_skill_mana_shape");
+        return value;
+    }
+
+    internal static IReadOnlyList<(string Category, int Index, string Value)> ReadLevel(byte[] helper, byte[] script, int level, int sourceMaximumLevel)
+    {
+        ArgumentNullException.ThrowIfNull(helper); ArgumentNullException.ThrowIfNull(script);
+        if (sourceMaximumLevel is < 1 or > 1000 || level < 1 || level > sourceMaximumLevel)
+            throw new ArgumentOutOfRangeException(nameof(level), "literal_skill_level_domain");
+        if (helper.Length is < 1 or > 65536 || script.Length is < 1 or > 262144)
+            throw new InvalidDataException("literal_skill_byte_budget");
+        if (Convert.ToHexString(SHA256.HashData(helper)) != HelperSha256)
+            throw new InvalidDataException("literal_skill_helper_identity");
+        // Latin1 is a byte-preserving view. Original GB18030 is allowed in skipped comments only.
+        var root = new Parser(Encoding.Latin1.GetString(script)).Read();
+        if (root.Values.Count != 0 || root.Named.Count != Categories.Length || root.Named.Keys.Except(Categories, StringComparer.Ordinal).Any())
+            throw Unsupported("category_set");
+        var result = new List<(string Category, int Index, string Value)>();
+        for (int category = 0; category < Categories.Length; category++)
+        {
+            var records = AsTable(root.Named[Categories[category]]);
+            if (records.Named.Count != 0 || records.Values.Count > 63) throw Unsupported("record_shape_or_budget");
+            for (int i = 0; i < records.Values.Count; i++)
+            {
+                var record = AsTable(records.Values[i]); string value;
+                if (category < 3)
+                {
+                    if (record.Named.Count != 0 || record.Values.Count != 2) throw Unsupported("numeric_record_shape");
+                    value = Name(record.Values[0]) + "," + Curve(record.Values[1], level).ToString(CultureInfo.InvariantCulture);
+                }
+                else
+                {
+                    if (record.Values.Count != 0 || !record.Named.ContainsKey("magic") || record.Named.Keys.Any(k => k != "magic" && !Factors.Contains(k, StringComparer.Ordinal)))
+                        throw Unsupported("magic_record_shape");
+                    var values = new List<string> { Name(record.Named["magic"]) };
+                    for (int factor = 0; factor < Factors.Length; factor++)
+                        values.Add((record.Named.TryGetValue(Factors[factor], out var points) ? Curve(points, level) : factor >= 13 ? 100 : 0).ToString(CultureInfo.InvariantCulture));
+                    value = string.Join(',', values);
+                }
+                if (value.Length > 319) throw Unsupported("record_byte_budget");
+                result.Add((Categories[category], i + 1, value));
+            }
+        }
+        return result.AsReadOnly();
+    }
+
+    private static int Curve(object value, int level)
+    {
+        var table = AsTable(value);
+        if (table.Named.Count != 0 || table.Values.Count is < 2 or > 64) throw Unsupported("curve_point_count");
+        var points = new List<(int X, int Y)>();
+        foreach (var item in table.Values)
+        {
+            var point = AsTable(item);
+            if (point.Named.Count != 0 || point.Values.Count is < 2 or > 3 ||
+                point.Values[0] is not int x || x is < 1 or > 1000 || point.Values[1] is not int y ||
+                (point.Values.Count == 3 && point.Values[2] is not LineMarker) ||
+                (points.Count > 0 && (x < points[^1].X || (x == points[^1].X && y != points[^1].Y)))) throw Unsupported("curve_point_or_function");
+            points.Add((x, y));
+        }
+        // Link selects the first enclosing segment, first segment below the domain,
+        // and last above it. Every accepted segment is exactly helper Line.
+        int end = points.Count - 1;
+        for (int i = 1; i < points.Count; i++) if (level <= points[i].X) { end = i; break; }
+        var a = points[end - 1]; var b = points[end];
+        double actual = a.Y == b.Y ? b.Y : (double)(b.Y - a.Y) * (level - a.X) / (b.X - a.X) + a.Y;
+        actual = Math.Floor(actual);
+        if (!double.IsFinite(actual) || actual < int.MinValue || actual > int.MaxValue) throw Unsupported("curve_result_domain");
+        return checked((int)actual);
+    }
+    private static Table AsTable(object value) => value as Table ?? throw Unsupported("expected_table");
+    private static string Name(object value) => value is string s && s.Length is > 0 and <= 128 &&
+        s.All(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '_')
+        ? s : throw Unsupported("attribute_name");
+    private static NotSupportedException Unsupported(string reason) => new("literal_skill_unsupported:" + reason);
+    private sealed class Table
+    {
+        internal readonly List<object> Values = [];
+        internal readonly Dictionary<string, object> Named = new(StringComparer.Ordinal);
+    }
+    private sealed class LineMarker { internal static readonly LineMarker Value = new(); }
+    private sealed class Parser(string text)
+    {
+        private int position, nodes;
+        internal Table Read()
+        {
+            Identifier("Include"); Punctuation('(');
+            if (String() != "\\script\\skill\\skillfunctions.lua") throw Unsupported("include");
+            Punctuation(')'); Optional(';'); Identifier("SKILL"); Punctuation('=');
+            var root = TableValue(0); Optional(';'); Skip();
+            if (position != text.Length) throw Unsupported("trailing_code");
+            return root;
+        }
+        private Table TableValue(int depth)
+        {
+            if (depth > 12 || ++nodes > 8192) throw Unsupported("parse_budget");
+            Punctuation('{'); var result = new Table();
+            while (true)
+            {
+                Skip(); if (Optional('}')) return result;
+                if (result.Values.Count + result.Named.Count >= 64) throw Unsupported("table_budget");
+                if (position < text.Length && IsStart(text[position]))
+                {
+                    int saved = position; string key = Identifier(); Skip();
+                    if (Optional('='))
+                    {
+                        if (!result.Named.TryAdd(key, Value(depth + 1))) throw Unsupported("duplicate_key");
+                    }
+                    else { position = saved; result.Values.Add(Value(depth + 1)); }
+                }
+                else result.Values.Add(Value(depth + 1));
+                Skip(); if (Optional('}')) return result;
+                if (!Optional(',') && !Optional(';')) throw Unsupported("table_separator");
+            }
+        }
+        private object Value(int depth)
+        {
+            if (++nodes > 8192) throw Unsupported("parse_budget");
+            Skip(); if (position >= text.Length) throw Unsupported("unexpected_end");
+            char c = text[position];
+            if (c == '{') return TableValue(depth);
+            if (c is '"' or '\'') return String();
+            if (c == '-' || char.IsAsciiDigit(c))
+            {
+                int start = position++; while (position < text.Length && char.IsAsciiDigit(text[position])) position++;
+                if (!int.TryParse(text.AsSpan(start, position - start), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int number) || number is < -1000000 or > 1000000)
+                    throw Unsupported("integer_domain");
+                return number;
+            }
+            if (IsStart(c) && Identifier() == "Line") return LineMarker.Value;
+            throw Unsupported("nonliteral_value");
+        }
+        private string String()
+        {
+            Skip(); if (position >= text.Length || text[position] is not ('"' or '\'')) throw Unsupported("expected_string");
+            char quote = text[position++]; var output = new StringBuilder();
+            while (position < text.Length)
+            {
+                char c = text[position++]; if (c == quote) return output.ToString();
+                if (c == '\\')
+                {
+                    if (position >= text.Length) throw Unsupported("string_escape");
+                    c = text[position++]; if (c is not ('\\' or '"' or '\'')) throw Unsupported("string_escape");
+                }
+                if (c < 32 || c > 126 || output.Length >= 256) throw Unsupported("string_domain");
+                output.Append(c);
+            }
+            throw Unsupported("unterminated_string");
+        }
+        private void Identifier(string expected) { if (Identifier() != expected) throw Unsupported("statement"); }
+        private string Identifier()
+        {
+            Skip(); int start = position;
+            if (position >= text.Length || !IsStart(text[position])) throw Unsupported("identifier");
+            position++; while (position < text.Length && (IsStart(text[position]) || char.IsAsciiDigit(text[position]))) position++;
+            return text[start..position];
+        }
+        private static bool IsStart(char c) => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or '_';
+        private void Punctuation(char c) { if (!Optional(c)) throw Unsupported("expected_" + c); }
+        private bool Optional(char c) { Skip(); if (position < text.Length && text[position] == c) { position++; return true; } return false; }
+        private void Skip()
+        {
+            while (position < text.Length)
+            {
+                if (text[position] is ' ' or '\t' or '\r' or '\n') { position++; continue; }
+                if (position + 1 < text.Length && text[position] == '-' && text[position + 1] == '-')
+                {
+                    position += 2;
+                    if (position < text.Length && text[position] == '[') throw Unsupported("long_comment");
+                    while (position < text.Length && text[position] != '\n') position++;
+                    continue;
+                }
+                break;
+            }
+        }
+    }
+}

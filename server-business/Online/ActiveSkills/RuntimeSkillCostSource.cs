@@ -21,11 +21,11 @@ internal static class RuntimeSkillCostSource
         {
             if(row.TableLine<=1||row.TableLine>lines.Count||Convert.ToHexString(SHA256.HashData(lines[row.TableLine-1])).ToLowerInvariant()!=row.TableLineSha256)throw new InvalidDataException("skill_cost_source_table_line");
             var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);
-            if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256||!sourceRow.MaxLevel.HasValue||row.Level<1||row.Level>sourceRow.MaxLevel.Value)throw new InvalidDataException("skill_cost_source_level_domain");
+            if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256||!sourceRow.MaxLevel.HasValue||row.Level<1||row.Level>sourceRow.MaxLevel.Value||sourceRow.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))throw new InvalidDataException("skill_cost_source_level_domain");
             var script=Pinned(row.Source);
             int actual=row.Cost.SourceKind switch
             {
-                "lua-level-cost"=>OriginalManaBatch.Query(helper,script,row.Level,sourceRow.MaxLevel.Value),
+                "lua-level-cost"=>ActiveSkills.SourceSkillLiteralReader.QueryMana(helper,script,row.Level,sourceRow.MaxLevel.Value),
                 "server-table-default"=>tableCosts[row.SourceSkillId],
                 _=>throw new InvalidDataException("skill_cost_source_mechanism")
             };
@@ -45,7 +45,7 @@ internal static class RuntimeSkillCostSource
         string root=Path.Combine(AppContext.BaseDirectory,"config/runtime-skill-sources");
         _=ReadPinned(root,configuration.Table);
         byte[] helper=ReadPinned(root,configuration.Helper),script=ReadPinned(root,row.Source);
-        return OriginalManaBatch.ReadLevel(helper,script,level,source.MaxLevel.Value);
+        return ActiveSkills.SourceSkillLiteralReader.ReadLevel(helper,script,level,source.MaxLevel.Value);
     }
     private static byte[] ReadPinned(string sourceRoot,MobileSkillSourcePin pin)
     {
@@ -59,3 +59,4 @@ internal static class RuntimeSkillCostSource
             return OriginalManaBatch.Pinned(sourceRoot,JsonSerializer.SerializeToElement(pin,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
     }
 }
+
