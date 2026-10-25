@@ -1,0 +1,24 @@
+{
+  "status": "Pass",
+  "hostBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "checkerBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "configOnlyAssertions": 64,
+  "nativeFdeWindows": 14,
+  "independentNativeReview": "Pass; source counts, exact registration, converted slot range and fallback ambiguity independently verified.",
+  "productionChanges": false,
+  "originalExecuted": false,
+  "liveBindingsChanged": false,
+  "sourceOutputs": {
+    "source-and-compiled.json": "4ae745e534ac2a729540a44b1cd7d223ab38131727a52967a1bed7aaadc40698",
+    "native-evidence.json": "fcbc708dc92488633b087f578d88f4556b84ae651a01205cbf000f7fd30ccacc",
+    "bounded-native-disassembly.txt": "9ba2134c944ba3e9ff7cb9064d2e6824cef7467288cbce9c8ec4c2c4c26684b7"
+  },
+  "independentToolReview": "Pass; no blocking scope/correctness issue, tool-local observations only.",
+  "repeatReportByteIdentical": true
+}

@@ -1,0 +1,588 @@
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e3ec5b:
+  e3ec5b:	55                   	push   %rbp
+  e3ec5c:	48 89 e5             	mov    %rsp,%rbp
+  e3ec5f:	48 83 ec 30          	sub    $0x30,%rsp
+  e3ec63:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  e3ec67:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ec6b:	48 89 c7             	mov    %rax,%rdi
+  e3ec6e:	e8 84 60 14 00       	call   f84cf7
+  e3ec73:	89 45 e0             	mov    %eax,-0x20(%rbp)
+  e3ec76:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ec7a:	48 89 c7             	mov    %rax,%rdi
+  e3ec7d:	e8 e8 65 ff ff       	call   e3526a
+  e3ec82:	89 45 e4             	mov    %eax,-0x1c(%rbp)
+  e3ec85:	83 7d e4 00          	cmpl   $0x0,-0x1c(%rbp)
+  e3ec89:	7e 09                	jle    e3ec94
+  e3ec8b:	81 7d e4 07 07 00 00 	cmpl   $0x707,-0x1c(%rbp)
+  e3ec92:	7e 3a                	jle    e3ecce
+  e3ec94:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ec98:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3ec9c:	48 89 c7             	mov    %rax,%rdi
+  e3ec9f:	e8 60 6d 14 00       	call   f85a04
+  e3eca4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3eca8:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3ecac:	48 89 c7             	mov    %rax,%rdi
+  e3ecaf:	e8 50 6d 14 00       	call   f85a04
+  e3ecb4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ecb8:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3ecbc:	48 89 c7             	mov    %rax,%rdi
+  e3ecbf:	e8 40 6d 14 00       	call   f85a04
+  e3ecc4:	b8 03 00 00 00       	mov    $0x3,%eax
+  e3ecc9:	e9 3b 01 00 00       	jmp    e3ee09
+  e3ecce:	48 8b 05 f3 f7 04 01 	mov    0x104f7f3(%rip),%rax        # 1e8e4c8
+  e3ecd5:	48 8b 80 e0 a9 12 00 	mov    0x12a9e0(%rax),%rax
+  e3ecdc:	8b 55 e4             	mov    -0x1c(%rbp),%edx
+  e3ecdf:	89 d6                	mov    %edx,%esi
+  e3ece1:	48 89 c7             	mov    %rax,%rdi
+  e3ece4:	e8 53 62 69 ff       	call   4d4f3c
+  e3ece9:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  e3eced:	48 83 7d e8 00       	cmpq   $0x0,-0x18(%rbp)
+  e3ecf2:	0f 84 dc 00 00 00    	je     e3edd4
+  e3ecf8:	83 7d e0 00          	cmpl   $0x0,-0x20(%rbp)
+  e3ecfc:	0f 84 d2 00 00 00    	je     e3edd4
+  e3ed02:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ed06:	be 01 00 00 00       	mov    $0x1,%esi
+  e3ed0b:	48 89 c7             	mov    %rax,%rdi
+  e3ed0e:	e8 87 69 14 00       	call   f8569a
+  e3ed13:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+  e3ed17:	89 45 f0             	mov    %eax,-0x10(%rbp)
+  e3ed1a:	83 7d f0 00          	cmpl   $0x0,-0x10(%rbp)
+  e3ed1e:	0f 88 b0 00 00 00    	js     e3edd4
+  e3ed24:	83 7d f0 23          	cmpl   $0x23,-0x10(%rbp)
+  e3ed28:	0f 8f a6 00 00 00    	jg     e3edd4
+  e3ed2e:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e3ed32:	48 8d 90 a8 03 00 00 	lea    0x3a8(%rax),%rdx
+  e3ed39:	8b 45 f0             	mov    -0x10(%rbp),%eax
+  e3ed3c:	89 c6                	mov    %eax,%esi
+  e3ed3e:	48 89 d7             	mov    %rdx,%rdi
+  e3ed41:	e8 36 ac 92 ff       	call   76997c
+  e3ed46:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  e3ed49:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  e3ed4d:	0f 8e 81 00 00 00    	jle    e3edd4
+  e3ed53:	48 8b 05 6e f7 04 01 	mov    0x104f76e(%rip),%rax        # 1e8e4c8
+  e3ed5a:	48 8b 80 f8 a9 12 00 	mov    0x12a9f8(%rax),%rax
+  e3ed61:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  e3ed64:	89 d6                	mov    %edx,%esi
+  e3ed66:	48 89 c7             	mov    %rax,%rdi
+  e3ed69:	e8 12 51 6b ff       	call   4f3e80
+  e3ed6e:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  e3ed72:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  e3ed77:	74 5b                	je     e3edd4
+  e3ed79:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  e3ed7d:	48 89 c7             	mov    %rax,%rdi
+  e3ed80:	e8 cb e1 90 ff       	call   74cf50
+  e3ed85:	f2 0f 2a c0          	cvtsi2sd %eax,%xmm0
+  e3ed89:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ed8d:	48 89 c7             	mov    %rax,%rdi
+  e3ed90:	e8 6f 6c 14 00       	call   f85a04
+  e3ed95:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  e3ed99:	48 89 c7             	mov    %rax,%rdi
+  e3ed9c:	e8 e5 e1 90 ff       	call   74cf86
+  e3eda1:	f2 0f 2a c0          	cvtsi2sd %eax,%xmm0
+  e3eda5:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3eda9:	48 89 c7             	mov    %rax,%rdi
+  e3edac:	e8 53 6c 14 00       	call   f85a04
+  e3edb1:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  e3edb5:	48 89 c7             	mov    %rax,%rdi
+  e3edb8:	e8 01 e2 90 ff       	call   74cfbe
+  e3edbd:	f2 0f 2a c0          	cvtsi2sd %eax,%xmm0
+  e3edc1:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3edc5:	48 89 c7             	mov    %rax,%rdi
+  e3edc8:	e8 37 6c 14 00       	call   f85a04
+  e3edcd:	b8 03 00 00 00       	mov    $0x3,%eax
+  e3edd2:	eb 35                	jmp    e3ee09
+  e3edd4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3edd8:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3eddc:	48 89 c7             	mov    %rax,%rdi
+  e3eddf:	e8 20 6c 14 00       	call   f85a04
+  e3ede4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3ede8:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3edec:	48 89 c7             	mov    %rax,%rdi
+  e3edef:	e8 10 6c 14 00       	call   f85a04
+  e3edf4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  e3edf8:	66 0f 57 c0          	xorpd  %xmm0,%xmm0
+  e3edfc:	48 89 c7             	mov    %rax,%rdi
+  e3edff:	e8 00 6c 14 00       	call   f85a04
+  e3ee04:	b8 03 00 00 00       	mov    $0x3,%eax
+  e3ee09:	c9                   	leave
+  e3ee0a:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e3526a:
+  e3526a:	55                   	push   %rbp
+  e3526b:	48 89 e5             	mov    %rsp,%rbp
+  e3526e:	48 83 ec 20          	sub    $0x20,%rsp
+  e35272:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  e35276:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e3527a:	48 8d 35 1d 55 71 00 	lea    0x71551d(%rip),%rsi        # 154a79e
+  e35281:	48 89 c7             	mov    %rax,%rdi
+  e35284:	e8 17 0b 15 00       	call   f85da0
+  e35289:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e3528d:	48 89 c7             	mov    %rax,%rdi
+  e35290:	e8 62 fa 14 00       	call   f84cf7
+  e35295:	89 c2                	mov    %eax,%edx
+  e35297:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e3529b:	89 d6                	mov    %edx,%esi
+  e3529d:	48 89 c7             	mov    %rax,%rdi
+  e352a0:	e8 34 01 15 00       	call   f853d9
+  e352a5:	83 f8 01             	cmp    $0x1,%eax
+  e352a8:	0f 94 c0             	sete   %al
+  e352ab:	84 c0                	test   %al,%al
+  e352ad:	74 0a                	je     e352b9
+  e352af:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  e352b4:	e9 8f 00 00 00       	jmp    e35348
+  e352b9:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e352bd:	48 89 c7             	mov    %rax,%rdi
+  e352c0:	e8 32 fa 14 00       	call   f84cf7
+  e352c5:	89 c2                	mov    %eax,%edx
+  e352c7:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  e352cb:	89 d6                	mov    %edx,%esi
+  e352cd:	48 89 c7             	mov    %rax,%rdi
+  e352d0:	e8 c5 03 15 00       	call   f8569a
+  e352d5:	f2 0f 2c c0          	cvttsd2si %xmm0,%eax
+  e352d9:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  e352dc:	81 7d f4 07 07 00 00 	cmpl   $0x707,-0xc(%rbp)
+  e352e3:	7f 06                	jg     e352eb
+  e352e5:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  e352e9:	7f 07                	jg     e352f2
+  e352eb:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  e352f0:	eb 56                	jmp    e35348
+  e352f2:	48 8b 05 cf 91 05 01 	mov    0x10591cf(%rip),%rax        # 1e8e4c8
+  e352f9:	48 8b 80 e0 a9 12 00 	mov    0x12a9e0(%rax),%rax
+  e35300:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  e35303:	89 d6                	mov    %edx,%esi
+  e35305:	48 89 c7             	mov    %rax,%rdi
+  e35308:	e8 2f fc 69 ff       	call   4d4f3c
+  e3530d:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  e35311:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  e35316:	74 2b                	je     e35343
+  e35318:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  e3531c:	8b 90 78 01 00 00    	mov    0x178(%rax),%edx
+  e35322:	48 8b 05 27 5f 05 01 	mov    0x1055f27(%rip),%rax        # 1e8b250
+  e35329:	8b 40 08             	mov    0x8(%rax),%eax
+  e3532c:	39 c2                	cmp    %eax,%edx
+  e3532e:	7d 13                	jge    e35343
+  e35330:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  e35334:	8b 80 78 01 00 00    	mov    0x178(%rax),%eax
+  e3533a:	85 c0                	test   %eax,%eax
+  e3533c:	78 05                	js     e35343
+  e3533e:	8b 45 f4             	mov    -0xc(%rbp),%eax
+  e35341:	eb 05                	jmp    e35348
+  e35343:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  e35348:	c9                   	leave
+  e35349:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004d4f3c:
+  4d4f3c:	55                   	push   %rbp
+  4d4f3d:	48 89 e5             	mov    %rsp,%rbp
+  4d4f40:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4d4f44:	89 75 f4             	mov    %esi,-0xc(%rbp)
+  4d4f47:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  4d4f4b:	78 25                	js     4d4f72
+  4d4f4d:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4d4f51:	8b 40 08             	mov    0x8(%rax),%eax
+  4d4f54:	3b 45 f4             	cmp    -0xc(%rbp),%eax
+  4d4f57:	7e 19                	jle    4d4f72
+  4d4f59:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4d4f5d:	48 8b 00             	mov    (%rax),%rax
+  4d4f60:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  4d4f63:	48 63 d2             	movslq %edx,%rdx
+  4d4f66:	48 c1 e2 03          	shl    $0x3,%rdx
+  4d4f6a:	48 01 d0             	add    %rdx,%rax
+  4d4f6d:	48 8b 00             	mov    (%rax),%rax
+  4d4f70:	eb 05                	jmp    4d4f77
+  4d4f72:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d4f77:	c9                   	leave
+  4d4f78:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000076997c:
+  76997c:	55                   	push   %rbp
+  76997d:	48 89 e5             	mov    %rsp,%rbp
+  769980:	48 83 ec 20          	sub    $0x20,%rsp
+  769984:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  769988:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  76998b:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  76998f:	48 8d 48 68          	lea    0x68(%rax),%rcx
+  769993:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  769996:	89 c2                	mov    %eax,%edx
+  769998:	be 00 00 00 00       	mov    $0x0,%esi
+  76999d:	48 89 cf             	mov    %rcx,%rdi
+  7699a0:	e8 75 a6 fd ff       	call   74401a
+  7699a5:	89 45 fc             	mov    %eax,-0x4(%rbp)
+  7699a8:	83 7d fc 00          	cmpl   $0x0,-0x4(%rbp)
+  7699ac:	7e 50                	jle    7699fe
+  7699ae:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  7699b1:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  7699b5:	48 63 d0             	movslq %eax,%rdx
+  7699b8:	48 89 d0             	mov    %rdx,%rax
+  7699bb:	48 c1 e0 02          	shl    $0x2,%rax
+  7699bf:	48 01 d0             	add    %rdx,%rax
+  7699c2:	48 c1 e0 02          	shl    $0x2,%rax
+  7699c6:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  7699ca:	48 05 a0 02 00 00    	add    $0x2a0,%rax
+  7699d0:	8b 40 08             	mov    0x8(%rax),%eax
+  7699d3:	85 c0                	test   %eax,%eax
+  7699d5:	7e 27                	jle    7699fe
+  7699d7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  7699da:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  7699de:	48 63 d0             	movslq %eax,%rdx
+  7699e1:	48 89 d0             	mov    %rdx,%rax
+  7699e4:	48 c1 e0 02          	shl    $0x2,%rax
+  7699e8:	48 01 d0             	add    %rdx,%rax
+  7699eb:	48 c1 e0 02          	shl    $0x2,%rax
+  7699ef:	48 8d 04 01          	lea    (%rcx,%rax,1),%rax
+  7699f3:	48 05 a0 02 00 00    	add    $0x2a0,%rax
+  7699f9:	8b 40 08             	mov    0x8(%rax),%eax
+  7699fc:	eb 05                	jmp    769a03
+  7699fe:	b8 00 00 00 00       	mov    $0x0,%eax
+  769a03:	c9                   	leave
+  769a04:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074401a:
+  74401a:	55                   	push   %rbp
+  74401b:	48 89 e5             	mov    %rsp,%rbp
+  74401e:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  744022:	89 75 d4             	mov    %esi,-0x2c(%rbp)
+  744025:	89 55 d0             	mov    %edx,-0x30(%rbp)
+  744028:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  74402c:	48 8b 00             	mov    (%rax),%rax
+  74402f:	48 85 c0             	test   %rax,%rax
+  744032:	75 0a                	jne    74403e
+  744034:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  744039:	e9 b7 00 00 00       	jmp    7440f5
+  74403e:	83 7d d4 00          	cmpl   $0x0,-0x2c(%rbp)
+  744042:	78 1e                	js     744062
+  744044:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  744048:	8b 40 0c             	mov    0xc(%rax),%eax
+  74404b:	3b 45 d4             	cmp    -0x2c(%rbp),%eax
+  74404e:	7e 12                	jle    744062
+  744050:	83 7d d0 00          	cmpl   $0x0,-0x30(%rbp)
+  744054:	78 0c                	js     744062
+  744056:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  74405a:	8b 40 10             	mov    0x10(%rax),%eax
+  74405d:	3b 45 d0             	cmp    -0x30(%rbp),%eax
+  744060:	7f 0a                	jg     74406c
+  744062:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  744067:	e9 89 00 00 00       	jmp    7440f5
+  74406c:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  744070:	8b 40 0c             	mov    0xc(%rax),%eax
+  744073:	0f af 45 d0          	imul   -0x30(%rbp),%eax
+  744077:	03 45 d4             	add    -0x2c(%rbp),%eax
+  74407a:	89 45 ec             	mov    %eax,-0x14(%rbp)
+  74407d:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  744081:	48 8b 00             	mov    (%rax),%rax
+  744084:	8b 55 ec             	mov    -0x14(%rbp),%edx
+  744087:	48 63 d2             	movslq %edx,%rdx
+  74408a:	48 c1 e2 02          	shl    $0x2,%rdx
+  74408e:	48 01 d0             	add    %rdx,%rax
+  744091:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  744095:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  744099:	8b 00                	mov    (%rax),%eax
+  74409b:	85 c0                	test   %eax,%eax
+  74409d:	7f 07                	jg     7440a6
+  74409f:	b8 00 00 00 00       	mov    $0x0,%eax
+  7440a4:	eb 4f                	jmp    7440f5
+  7440a6:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  7440aa:	8b 00                	mov    (%rax),%eax
+  7440ac:	89 45 fc             	mov    %eax,-0x4(%rbp)
+  7440af:	83 7d ec 00          	cmpl   $0x0,-0x14(%rbp)
+  7440b3:	7e 0f                	jle    7440c4
+  7440b5:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  7440b9:	48 83 e8 04          	sub    $0x4,%rax
+  7440bd:	8b 00                	mov    (%rax),%eax
+  7440bf:	3b 45 fc             	cmp    -0x4(%rbp),%eax
+  7440c2:	74 27                	je     7440eb
+  7440c4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  7440c8:	8b 40 0c             	mov    0xc(%rax),%eax
+  7440cb:	3b 45 ec             	cmp    -0x14(%rbp),%eax
+  7440ce:	7f 22                	jg     7440f2
+  7440d0:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  7440d4:	8b 40 0c             	mov    0xc(%rax),%eax
+  7440d7:	48 98                	cltq
+  7440d9:	48 c1 e0 02          	shl    $0x2,%rax
+  7440dd:	48 f7 d8             	neg    %rax
+  7440e0:	48 03 45 f0          	add    -0x10(%rbp),%rax
+  7440e4:	8b 00                	mov    (%rax),%eax
+  7440e6:	3b 45 fc             	cmp    -0x4(%rbp),%eax
+  7440e9:	75 07                	jne    7440f2
+  7440eb:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  7440f0:	eb 03                	jmp    7440f5
+  7440f2:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  7440f5:	c9                   	leave
+  7440f6:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004f3e80:
+  4f3e80:	55                   	push   %rbp
+  4f3e81:	48 89 e5             	mov    %rsp,%rbp
+  4f3e84:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4f3e88:	89 75 f4             	mov    %esi,-0xc(%rbp)
+  4f3e8b:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  4f3e8f:	78 25                	js     4f3eb6
+  4f3e91:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4f3e95:	8b 40 08             	mov    0x8(%rax),%eax
+  4f3e98:	3b 45 f4             	cmp    -0xc(%rbp),%eax
+  4f3e9b:	7e 19                	jle    4f3eb6
+  4f3e9d:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4f3ea1:	48 8b 00             	mov    (%rax),%rax
+  4f3ea4:	8b 55 f4             	mov    -0xc(%rbp),%edx
+  4f3ea7:	48 63 d2             	movslq %edx,%rdx
+  4f3eaa:	48 c1 e2 03          	shl    $0x3,%rdx
+  4f3eae:	48 01 d0             	add    %rdx,%rax
+  4f3eb1:	48 8b 00             	mov    (%rax),%rax
+  4f3eb4:	eb 05                	jmp    4f3ebb
+  4f3eb6:	b8 00 00 00 00       	mov    $0x0,%eax
+  4f3ebb:	c9                   	leave
+  4f3ebc:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074cf50:
+  74cf50:	55                   	push   %rbp
+  74cf51:	48 89 e5             	mov    %rsp,%rbp
+  74cf54:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  74cf58:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  74cf5c:	0f b6 80 2c 06 00 00 	movzbl 0x62c(%rax),%eax
+  74cf63:	0f b6 c0             	movzbl %al,%eax
+  74cf66:	c9                   	leave
+  74cf67:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074cf86:
+  74cf86:	55                   	push   %rbp
+  74cf87:	48 89 e5             	mov    %rsp,%rbp
+  74cf8a:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  74cf8e:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  74cf92:	0f b6 80 2d 06 00 00 	movzbl 0x62d(%rax),%eax
+  74cf99:	0f b6 c0             	movzbl %al,%eax
+  74cf9c:	c9                   	leave
+  74cf9d:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074cfbe:
+  74cfbe:	55                   	push   %rbp
+  74cfbf:	48 89 e5             	mov    %rsp,%rbp
+  74cfc2:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  74cfc6:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  74cfca:	0f b7 80 2e 06 00 00 	movzwl 0x62e(%rax),%eax
+  74cfd1:	0f b7 c0             	movzwl %ax,%eax
+  74cfd4:	c9                   	leave
+  74cfd5:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f84cf7:
+  f84cf7:	55                   	push   %rbp
+  f84cf8:	48 89 e5             	mov    %rsp,%rbp
+  f84cfb:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f84cff:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f84d03:	48 8b 00             	mov    (%rax),%rax
+  f84d06:	48 89 c2             	mov    %rax,%rdx
+  f84d09:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f84d0d:	48 8b 40 20          	mov    0x20(%rax),%rax
+  f84d11:	48 89 d1             	mov    %rdx,%rcx
+  f84d14:	48 29 c1             	sub    %rax,%rcx
+  f84d17:	48 89 c8             	mov    %rcx,%rax
+  f84d1a:	48 c1 f8 04          	sar    $0x4,%rax
+  f84d1e:	c9                   	leave
+  f84d1f:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8569a:
+  f8569a:	55                   	push   %rbp
+  f8569b:	48 89 e5             	mov    %rsp,%rbp
+  f8569e:	48 83 ec 30          	sub    $0x30,%rsp
+  f856a2:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f856a6:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f856a9:	8b 55 e4             	mov    -0x1c(%rbp),%edx
+  f856ac:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f856b0:	89 d6                	mov    %edx,%esi
+  f856b2:	48 89 c7             	mov    %rax,%rdi
+  f856b5:	e8 54 f5 ff ff       	call   f84c0e
+  f856ba:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f856be:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  f856c3:	74 25                	je     f856ea
+  f856c5:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f856c9:	8b 00                	mov    (%rax),%eax
+  f856cb:	83 f8 02             	cmp    $0x2,%eax
+  f856ce:	74 10                	je     f856e0
+  f856d0:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f856d4:	48 89 c7             	mov    %rax,%rdi
+  f856d7:	e8 f0 ca 00 00       	call   f921cc
+  f856dc:	85 c0                	test   %eax,%eax
+  f856de:	75 0a                	jne    f856ea
+  f856e0:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f856e4:	48 8b 40 08          	mov    0x8(%rax),%rax
+  f856e8:	eb 05                	jmp    f856ef
+  f856ea:	b8 00 00 00 00       	mov    $0x0,%eax
+  f856ef:	48 89 45 d8          	mov    %rax,-0x28(%rbp)
+  f856f3:	f2 0f 10 45 d8       	movsd  -0x28(%rbp),%xmm0
+  f856f8:	c9                   	leave
+  f856f9:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f84c0e:
+  f84c0e:	55                   	push   %rbp
+  f84c0f:	48 89 e5             	mov    %rsp,%rbp
+  f84c12:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f84c16:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f84c19:	83 7d e4 00          	cmpl   $0x0,-0x1c(%rbp)
+  f84c1d:	78 37                	js     f84c56
+  f84c1f:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f84c23:	48 8b 40 20          	mov    0x20(%rax),%rax
+  f84c27:	8b 55 e4             	mov    -0x1c(%rbp),%edx
+  f84c2a:	48 63 d2             	movslq %edx,%rdx
+  f84c2d:	48 83 ea 01          	sub    $0x1,%rdx
+  f84c31:	48 c1 e2 04          	shl    $0x4,%rdx
+  f84c35:	48 01 d0             	add    %rdx,%rax
+  f84c38:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f84c3c:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f84c40:	48 8b 00             	mov    (%rax),%rax
+  f84c43:	48 3b 45 f8          	cmp    -0x8(%rbp),%rax
+  f84c47:	77 07                	ja     f84c50
+  f84c49:	b8 00 00 00 00       	mov    $0x0,%eax
+  f84c4e:	eb 1a                	jmp    f84c6a
+  f84c50:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f84c54:	eb 14                	jmp    f84c6a
+  f84c56:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f84c5a:	48 8b 00             	mov    (%rax),%rax
+  f84c5d:	8b 55 e4             	mov    -0x1c(%rbp),%edx
+  f84c60:	48 63 d2             	movslq %edx,%rdx
+  f84c63:	48 c1 e2 04          	shl    $0x4,%rdx
+  f84c67:	48 01 d0             	add    %rdx,%rax
+  f84c6a:	c9                   	leave
+  f84c6b:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f921cc:
+  f921cc:	55                   	push   %rbp
+  f921cd:	48 89 e5             	mov    %rsp,%rbp
+  f921d0:	48 83 ec 10          	sub    $0x10,%rsp
+  f921d4:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f921d8:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f921dc:	8b 00                	mov    (%rax),%eax
+  f921de:	83 f8 03             	cmp    $0x3,%eax
+  f921e1:	74 07                	je     f921ea
+  f921e3:	b8 01 00 00 00       	mov    $0x1,%eax
+  f921e8:	eb 39                	jmp    f92223
+  f921ea:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f921ee:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  f921f2:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f921f6:	48 8b 40 08          	mov    0x8(%rax),%rax
+  f921fa:	48 83 c0 24          	add    $0x24,%rax
+  f921fe:	48 89 d6             	mov    %rdx,%rsi
+  f92201:	48 89 c7             	mov    %rax,%rdi
+  f92204:	e8 3a 90 ff ff       	call   f8b243
+  f92209:	85 c0                	test   %eax,%eax
+  f9220b:	75 07                	jne    f92214
+  f9220d:	b8 02 00 00 00       	mov    $0x2,%eax
+  f92212:	eb 0f                	jmp    f92223
+  f92214:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f92218:	c7 00 02 00 00 00    	movl   $0x2,(%rax)
+  f9221e:	b8 00 00 00 00       	mov    $0x0,%eax
+  f92223:	c9                   	leave
+  f92224:	c3                   	ret
+
+
+verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f85a04:
+  f85a04:	55                   	push   %rbp
+  f85a05:	48 89 e5             	mov    %rsp,%rbp
+  f85a08:	48 83 ec 10          	sub    $0x10,%rsp
+  f85a0c:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f85a10:	f2 0f 11 45 f0       	movsd  %xmm0,-0x10(%rbp)
+  f85a15:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a19:	48 8b 00             	mov    (%rax),%rax
+  f85a1c:	48 8b 55 f0          	mov    -0x10(%rbp),%rdx
+  f85a20:	48 89 50 08          	mov    %rdx,0x8(%rax)
+  f85a24:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a28:	48 8b 00             	mov    (%rax),%rax
+  f85a2b:	c7 00 02 00 00 00    	movl   $0x2,(%rax)
+  f85a31:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a35:	48 8b 10             	mov    (%rax),%rdx
+  f85a38:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a3c:	48 8b 40 10          	mov    0x10(%rax),%rax
+  f85a40:	48 39 c2             	cmp    %rax,%rdx
+  f85a43:	75 11                	jne    f85a56
+  f85a45:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a49:	be 01 00 00 00       	mov    $0x1,%esi
+  f85a4e:	48 89 c7             	mov    %rax,%rdi
+  f85a51:	e8 74 32 00 00       	call   f88cca
+  f85a56:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a5a:	48 8b 00             	mov    (%rax),%rax
+  f85a5d:	48 8d 50 10          	lea    0x10(%rax),%rdx
+  f85a61:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f85a65:	48 89 10             	mov    %rdx,(%rax)
+  f85a68:	c9                   	leave
+  f85a69:	c3                   	ret

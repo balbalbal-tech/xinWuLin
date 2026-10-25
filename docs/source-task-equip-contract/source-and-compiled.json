@@ -1,0 +1,333 @@
+{
+  "schema": "source-task-equip-contract/v1",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "checks": 64,
+  "numericMainRows": 1272,
+  "numericConditionRows": 1870,
+  "equipRows": 1,
+  "acceptReferences": 0,
+  "finishReferences": 1,
+  "mainRow": {
+    "SourcePath": "settings/gtask/gtask_main.txt",
+    "SourceSha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+    "PhysicalLine": 218,
+    "SourceId": 263,
+    "RawRowSha256": "50462b34db967c043c197667da8238bcbfd345328b7d45cf000bb27c60328480",
+    "RawCells": [
+      "\u7B2C\u4E00\u6B21\u88C5\u5907",
+      "263",
+      "0",
+      "\u6B66\u5668\u5E97\u8001\u677F",
+      "\u6B66\u5668\u5E97\u8001\u677F",
+      "1",
+      "7000",
+      "241\u0026657",
+      "243\u0026245\u0026657",
+      "3;50",
+      "3;50",
+      "-1",
+      "-1",
+      ""
+    ],
+    "Origin": "original-gs-pinned"
+  },
+  "conditionRow": {
+    "SourcePath": "settings/gtask/gtask_condition.txt",
+    "SourceSha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+    "PhysicalLine": 1860,
+    "SourceId": 7000,
+    "RawRowSha256": "04deadf920feda99fd9f1f016ec137f36805b4859a3fb948f30fa6254b30baa7",
+    "RawCells": [
+      "7000",
+      "Equip",
+      "2",
+      "0",
+      "0",
+      "10015",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Origin": "original-gs-pinned"
+  },
+  "compiledCondition": {
+    "SourceId": 7000,
+    "Kind": 4,
+    "Key": 2,
+    "Value": 0,
+    "Item": {
+      "Genre": 0,
+      "Detail": 0,
+      "Particular": 10015
+    }
+  },
+  "admittedTask263MappingMatches": true,
+  "observations": [
+    {
+      "name": "exact-returned-triple",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "result": true,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "genre-mismatch",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 1,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "detail-mismatch",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 1,
+        "Particular": 10015
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "particular-mismatch",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10014
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "explicit-zero-triple-cause-not-distinguished",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 0
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "unavailable-is-not-zero",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": null,
+      "result": null,
+      "status": "unknown-no-matching-explicit-observation",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "other-slot-observation-is-unknown",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 3,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "result": null,
+      "status": "unknown-no-matching-explicit-observation",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "maximum-native-return-fields",
+      "syntheticFixture": false,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 255,
+        "Detail": 255,
+        "Particular": 65535
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "synthetic-zero-expected-can-match-zero-fallback",
+      "syntheticFixture": true,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 0
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 0
+      },
+      "result": true,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "synthetic-query-genre-not-truncated",
+      "syntheticFixture": true,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 256,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "synthetic-query-detail-not-truncated",
+      "syntheticFixture": true,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 256,
+        "Particular": 10015
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "synthetic-query-particular-not-truncated",
+      "syntheticFixture": true,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 65536
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 0
+      },
+      "result": false,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    },
+    {
+      "name": "synthetic-no-DROP-particular-normalization",
+      "syntheticFixture": true,
+      "expectedSlot": 2,
+      "expectedRawTuple": {
+        "Genre": 2,
+        "Detail": 1,
+        "Particular": 17
+      },
+      "explicitObservation": {
+        "RequestedSlot": 2,
+        "Genre": 2,
+        "Detail": 1,
+        "Particular": 17
+      },
+      "result": true,
+      "status": "hypothetical-returned-triple-only",
+      "runtimeEnabled": false,
+      "transactionAuthority": false
+    }
+  ],
+  "productionChanges": false,
+  "liveBindingsChanged": false,
+  "originalExecuted": false,
+  "limits": [
+    "Comparison exists only inside this diagnostic executable; no new production predicate or source wrapper.",
+    "Missing observations stay unknown; numeric (0,0,0) does not identify empty equipment versus invalid context or lookup failure.",
+    "Compiler retains canonical integer slots0..11. Native wrapper range is0..35 AFTER Lua numeric conversion and Int32 truncation; this is not a strict native integer-input gate.",
+    "Original tonumber(slot) then slot==empty-string quirk is preserved as evidence, not fixed or emulated.",
+    "Ordinary and mobile live adapters retain their separate pinned-identity/catalog/history gates; this check does not execute them."
+  ]
+}

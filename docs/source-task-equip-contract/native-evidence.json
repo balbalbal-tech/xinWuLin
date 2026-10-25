@@ -1,0 +1,229 @@
+{
+  "schema": "source-task-equip-native/v1",
+  "repository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "original": {
+    "path": "SO2GameSvrD",
+    "bytes": 4940324,
+    "gitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+    "sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884"
+  },
+  "derivedElf": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "derivation": "Existing verified data-only LZMA extraction; never loaded or executed."
+  },
+  "registration": {
+    "table": "GameScriptFuns",
+    "tableVA": "0x1e98900",
+    "entryIndex": 382,
+    "entryVA": "0x1e9a0e0",
+    "fileOffset": "0x189a0e0",
+    "rawHex": "b4ce5401000000005bece30000000000",
+    "sha256": "6efbb43da8b583c22c9be48fe4e9e589290b6bf7945391e4eec6d31224852f57",
+    "nameVA": "0x154ceb4",
+    "name": "GetPlayerEquipInfo",
+    "functionVA": "0xe3ec5b"
+  },
+  "windows": [
+    {
+      "analyticalLabel": "registered wrapper",
+      "start": "0xe3ec5b",
+      "endExclusive": "0xe3ee0b",
+      "fileOffset": "0xa3ec5b",
+      "bytes": 432,
+      "sha256": "eedb1be1e7f27c3f307d6ea00e75cfd5e2a83dd408efc110ebdca0df66ada0b2"
+    },
+    {
+      "analyticalLabel": "player-context helper",
+      "start": "0xe3526a",
+      "endExclusive": "0xe3534a",
+      "fileOffset": "0xa3526a",
+      "bytes": 224,
+      "sha256": "6c2374e0e3163e88574fc6cfcb38d29ee62fa7d01283762129be29d4b2cf72e0"
+    },
+    {
+      "analyticalLabel": "player pointer-array lookup",
+      "start": "0x4d4f3c",
+      "endExclusive": "0x4d4f79",
+      "fileOffset": "0xd4f3c",
+      "bytes": 61,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "analyticalLabel": "slot-to-item-record resolver",
+      "start": "0x76997c",
+      "endExclusive": "0x769a05",
+      "fileOffset": "0x36997c",
+      "bytes": 137,
+      "sha256": "94ad0bd306ec869752c29206eaa3743a0899c10a7ad3709b38b20ab3761a8dd0"
+    },
+    {
+      "analyticalLabel": "grid anchor lookup",
+      "start": "0x74401a",
+      "endExclusive": "0x7440f7",
+      "fileOffset": "0x34401a",
+      "bytes": 221,
+      "sha256": "dc840fbf612f1be20e7ab955f482343c4b7c3898cf3228e27b0ec5c93716d8aa"
+    },
+    {
+      "analyticalLabel": "item pointer-array lookup",
+      "start": "0x4f3e80",
+      "endExclusive": "0x4f3ebd",
+      "fileOffset": "0xf3e80",
+      "bytes": 61,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "analyticalLabel": "genre unsigned8 getter",
+      "start": "0x74cf50",
+      "endExclusive": "0x74cf68",
+      "fileOffset": "0x34cf50",
+      "bytes": 24,
+      "sha256": "99068d2342757bd0d9886477a7702d5635d2be2e1224d1738708095cc32842af"
+    },
+    {
+      "analyticalLabel": "detail unsigned8 getter",
+      "start": "0x74cf86",
+      "endExclusive": "0x74cf9e",
+      "fileOffset": "0x34cf86",
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    },
+    {
+      "analyticalLabel": "particular unsigned16 getter",
+      "start": "0x74cfbe",
+      "endExclusive": "0x74cfd6",
+      "fileOffset": "0x34cfbe",
+      "bytes": 24,
+      "sha256": "2281dfbe5acbd5f94adb90661a514f46649c3a95e2e870693855d55e1b0c16af"
+    },
+    {
+      "analyticalLabel": "Lua stack argument count",
+      "start": "0xf84cf7",
+      "endExclusive": "0xf84d20",
+      "fileOffset": "0xb84cf7",
+      "bytes": 41,
+      "sha256": "7b357dc00bd9beb125887e8ed52cfca507de45932b7c8b9edb76810b1a3e5ec1"
+    },
+    {
+      "analyticalLabel": "Lua numeric conversion API",
+      "start": "0xf8569a",
+      "endExclusive": "0xf856fa",
+      "fileOffset": "0xb8569a",
+      "bytes": 96,
+      "sha256": "8be39a70136081f7038b217750f98a950dbc75f8ff9bb68c66186cfecadcdc6b"
+    },
+    {
+      "analyticalLabel": "Lua stack-index resolver",
+      "start": "0xf84c0e",
+      "endExclusive": "0xf84c6c",
+      "fileOffset": "0xb84c0e",
+      "bytes": 94,
+      "sha256": "4e84397eb657b382f155afaf7ce8e58c424f4c41ca13c2877b41fbdeb9d551fd"
+    },
+    {
+      "analyticalLabel": "Lua nonnumber conversion helper",
+      "start": "0xf921cc",
+      "endExclusive": "0xf92225",
+      "fileOffset": "0xb921cc",
+      "bytes": 89,
+      "sha256": "db9cf80696674e7f9d0af4a8bda830f8888e43e476ceb9ab7a2dba5772e7befd"
+    },
+    {
+      "analyticalLabel": "Lua numeric push",
+      "start": "0xf85a04",
+      "endExclusive": "0xf85a6a",
+      "fileOffset": "0xb85a04",
+      "bytes": 102,
+      "sha256": "4ad76b5897d5c7f13cc09ae59f969f237292c36719c82bce4f14d752850a7912"
+    }
+  ],
+  "originalSources": [
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e"
+    },
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c"
+    }
+  ],
+  "hostSourcePins": [
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryConditionRules.cs",
+      "bytes": 15803,
+      "sha256": "d2e7268f3cef6952ab4faeec1dc67e8c5b975a3660734d93d75e22273304bc20",
+      "gitBlob": "035c8a4840b84aca8201f69e4e52793198b90bc0"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "bytes": 13206,
+      "sha256": "bd7c60586c04c9033b571cbeb2063a943db6f1a25538f41c656ae6df9082f370",
+      "gitBlob": "8b1733c610ca560a9424b40dbcc90b5791fee2ce"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "bytes": 35510,
+      "sha256": "a79956c82f9ec080372c8c8942e447fc7faea284aaa789fb56a4bf2ae504acbd",
+      "gitBlob": "a2dd7d036c6c6ac24a120e6f7a63dc6ab84bfe59"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "bytes": 8845,
+      "sha256": "49ad3d7648730234bd4c4ee7fd3d4082850cad4f320e8afefeefb098698ac5ba",
+      "gitBlob": "3e7f398ad3314c29643a2dd68926d5c87e62b2f1"
+    },
+    {
+      "path": "server-business/Online/MobileTaskEquipmentPolicy.cs",
+      "bytes": 5317,
+      "sha256": "51064fb084ab9644fadb066dcd3392a0a19b8fbf3a9f5fa36f0e7e3d31f72f84",
+      "gitBlob": "561105ce5ce702d224ed35f819558c522104657a"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceEquipmentCatalog.cs",
+      "bytes": 1149,
+      "sha256": "e76a67d6b3a35e0e6b43c48cad8b9b395899da2d8ee9fd1654cef1e9d8fb3da9",
+      "gitBlob": "64d8b3512a5fa7094d2193058f0f0b638694b04a"
+    }
+  ],
+  "sourceCounts": {
+    "numericMain": 1272,
+    "numericCondition": 1870,
+    "Equip": 1,
+    "acceptReferences": 0,
+    "finishReferences": 1
+  },
+  "caller": {
+    "path": "script/task/global_task/gtask_head.lua",
+    "functionLines": [
+      1477,
+      1489
+    ],
+    "registrationLine": 1507
+  },
+  "findings": [
+    "The wrapper converts Lua argument1 to a double, then CVTTSD2SI truncates to signed Int32, then checks0..35; it is not a strict integer-input validator.",
+    "The player container at+0x3a8 routes slot through its grid at+0x68, coordinate(0,convertedSlot), then a positive record and positive item index, then item pointer resolution.",
+    "Grid lookup rejects null/out-of-range coordinates and duplicate neighboring nonanchor cells;0..35 does not prove every slot is available or establish all slot names.",
+    "Resolved item getters return zero-extended unsigned8 at+0x62c, unsigned8 at+0x62d, unsigned16 at+0x62e, pushed in that order as three numeric Lua values.",
+    "Every explicit normal fallback guard in the wrapper pushes numeric(0,0,0) and returns3. This does not distinguish missing equipment, invalid context, absent argument, rejected slot or failed item lookup.",
+    "Faults, exceptions, VM/global lifetime and arbitrary corrupted-memory behavior are not covered by the normal-guard result.",
+    "Source check_equip uses exact three-number equality; no DROP genre alias, forced particular, truncation of expected query or wildcard is applied.",
+    "The source converts slot with tonumber then compares that converted value to an empty string, not nil. Broader coercion behavior is not silently fixed or imported into the existing canonical-integer compiler.",
+    "Existing compiler slot domain0..11 is narrower than native post-conversion0..35, but the sole pinned source slot2 and tuple(0,0,10015) map exactly."
+  ],
+  "originalExecuted": false,
+  "productionChanges": false,
+  "livePredicateAdded": false
+}
