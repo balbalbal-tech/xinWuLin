@@ -1,0 +1,21 @@
+{
+  "schema": "map5-single-protocol-failure-retry-proof-v1",
+  "path": "Assets/Sprite/1607-1.asset.meta",
+  "rawFailurePath": "inputs/source-read-failure-raw.json",
+  "rawFailureSha256": "1a58ac5edc2a37e31949906d98e14eeaf3cbf60083fe912dcc57a04954beb563",
+  "toolError": "RemoteProtocolError: Server disconnected without sending a response.",
+  "actualPreRetryTargetExists": false,
+  "precheck": "inputs/source-read-retry-precheck.json",
+  "sameExactActionRetryCount": 1,
+  "finalVerifiedReceipt": "batches/retry-source-0128.receipt.json",
+  "finalIdentity": {
+    "path": "Assets/Sprite/1607-1.asset.meta",
+    "bytes": 228,
+    "sha256": "1c811206e101e3fa969fad5f388a20689ac33c6dd30e42d9d5f8894e60b8f16a",
+    "gitBlob": "3db4e3d345d93d1033ac88e54893d6dbac33385c",
+    "verified": true
+  },
+  "permissionDenialObserved": false,
+  "firstRawOutcomeRetainedBeforeParsing": true,
+  "otherKnownFilesContinuedOnlyAfterFailedBatchStopped": true
+}

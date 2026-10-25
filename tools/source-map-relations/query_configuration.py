@@ -83,6 +83,16 @@ STATIC_MAP34_PATH = 'source-map-render-closure-map34/closure.v1.json.gz'
 STATIC_MAP34_PIN = '3634c8105fb4d04012492d03d316979874d1a61c40820bb04bdaf694121c19ca'
 STATIC_MAP34_SOURCE_PIN = '9b4e39e73617d6fbb8960ea93e300d387e05e6e27ec26b2a70169497b5f7fb54'
 STATIC_MAP34_CONVERTED_PIN = 'ec58d13c245e76f8a6ff62c19a91bc2abfa00931d2dc3b2e52a6a8dad3da2689'
+STATIC_MAP5_PATH = 'source-map-render-closure-map5/closure.v1.json.gz'
+STATIC_MAP5_PIN = '6ab56319b17b01aeefc24d77588b1062a6ddf7c5f987c2552fafa4dc6f46a13f'
+STATIC_MAP5_SOURCE_PIN = '560cbe226dfafb650ad1ade7dd0936d98ab9ab52f7b2de485dd6e2589f057a90'
+STATIC_MAP5_CONVERTED_PIN = '2a55f408b6d2c194d2e0ae864b9a3fab778724e817d202b0913c9113f2e790f6'
+STATIC_MAP5_MATERIAL_PATH = 'source-map-render-closure-map5/material-evidence.json'
+STATIC_MAP5_MATERIAL_PIN = 'a734f924208015d8aa340a287bb59acc88ae6cd39d00f748e79d6fdb541096a9'
+STATIC_MAP5_DISCOVERY_PATH = 'source-map-render-closure-map5/material-texture-discovery-boundary.json'
+STATIC_MAP5_DISCOVERY_PIN = '86050073ad15e091c82f45d74facbf550c56ff35783be59dba20fd3d3eee17ab'
+STATIC_MAP5_SUPPLEMENT_PATH = 'source-map-render-closure-map5/material-source-witnesses.v1.json.gz'
+STATIC_MAP5_SUPPLEMENT_PIN = '0b654420a5646fa3ad3a59ab1c720c36cd0d38671342cf179fee7eaaa3a43377'
 STATIC_MAP1_MATERIAL_PATH = 'source-map-render-closure-map1/material-evidence.json'
 STATIC_MAP1_MATERIAL_PIN = '3eb1e04474d10c10db2cbf9ded44183d7e50c03a3295bc56076d8c9bce9664d4'
 STATIC_MAP1_STATES_PATH = 'source-map-render-closure-map1/source-renderer-states.json'
@@ -307,7 +317,8 @@ class MapConfiguration:
             (STATIC_MAP3_PATH, STATIC_MAP3_PIN, (3,), STATIC_MAP3_SOURCE_PIN, STATIC_MAP3_CONVERTED_PIN),
             (STATIC_MAP27_PATH, STATIC_MAP27_PIN, (27,), STATIC_MAP27_SOURCE_PIN, STATIC_MAP27_CONVERTED_PIN),
             (STATIC_MAP1_PATH, STATIC_MAP1_PIN, (1,), STATIC_MAP1_SOURCE_PIN, STATIC_MAP1_CONVERTED_PIN),
-            (STATIC_MAP34_PATH, STATIC_MAP34_PIN, (34,), STATIC_MAP34_SOURCE_PIN, STATIC_MAP34_CONVERTED_PIN))
+            (STATIC_MAP34_PATH, STATIC_MAP34_PIN, (34,), STATIC_MAP34_SOURCE_PIN, STATIC_MAP34_CONVERTED_PIN),
+            (STATIC_MAP5_PATH, STATIC_MAP5_PIN, (5,), STATIC_MAP5_SOURCE_PIN, STATIC_MAP5_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -332,6 +343,23 @@ class MapConfiguration:
                         or evidence['integrityStatus'] != 'PASS'
                         or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady', 'physicalSceneBindingProven'))):
                     raise ValueError('static_closure_identity_or_admission_mismatch')
+            if 5 in current:
+                material = read_pinned_plain(configuration_root, STATIC_MAP5_MATERIAL_PATH, STATIC_MAP5_MATERIAL_PIN)
+                discovery = read_pinned_plain(configuration_root, STATIC_MAP5_DISCOVERY_PATH, STATIC_MAP5_DISCOVERY_PIN)
+                supplement = read_pinned(configuration_root, STATIC_MAP5_SUPPLEMENT_PATH, STATIC_MAP5_SUPPLEMENT_PIN)
+                if (material.get('schema') != 'map5-material-source-boundaries-v1'
+                        or material.get('unityRevision') != UNITY
+                        or [material.get('materialGuid')] != current[5]['unsupportedExportMaterials']
+                        or material.get('unresolvedSerializedTextureGuid') != '11ac7136f35c7454db0d726ddd4a38c8'
+                        or discovery.get('targetGuid') != material['unresolvedSerializedTextureGuid']
+                        or discovery.get('exactOriginalPathKnown') is not False
+                        or len(supplement) != 4
+                        or current[5]['declaredRenderingSourceDependenciesByteClosed'] is not False
+                        or any(material.get(k) is not False for k in ('renderReady','runtimeActivation','runtimeTextureBindingProven','allSourceDependenciesResolved','originalTexturePathKnown'))):
+                    raise ValueError('map5_material_boundary_scope_mismatch')
+                current[5]['sourceMaterialBoundaryEvidence'] = material
+                current[5]['sourceMaterialTextureDiscoveryBoundaryEvidence'] = discovery
+                current[5]['supplementalMaterialWitnessCatalog'] = {'path': STATIC_MAP5_SUPPLEMENT_PATH, 'sha256': STATIC_MAP5_SUPPLEMENT_PIN, 'files': 4, 'separateFromDeclaredSourceIndex': True}
             if 1 in current:
                 material = read_pinned_plain(configuration_root, STATIC_MAP1_MATERIAL_PATH, STATIC_MAP1_MATERIAL_PIN)
                 states = read_pinned_plain(configuration_root, STATIC_MAP1_STATES_PATH, STATIC_MAP1_STATES_PIN)

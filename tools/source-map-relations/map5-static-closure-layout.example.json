@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "5": {
+      "name": "10005_tangmen",
+      "mapPayload": "../../client/assets/maps/10005_tangmen/map.json",
+      "renderPayload": "../../client/assets/maps/10005_tangmen/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map5/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "560cbe226dfafb650ad1ade7dd0936d98ab9ab52f7b2de485dd6e2589f057a90",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map5/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "2a55f408b6d2c194d2e0ae864b9a3fab778724e817d202b0913c9113f2e790f6"
+}
