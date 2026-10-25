@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "checks": 3769,
+  "summary": {
+    "mainRows": 1272,
+    "prizeRows": 1648,
+    "declarationRows": 25,
+    "targetTokens": 223,
+    "parsedTargetTokens": 222,
+    "missingTargetOccurrences": 24,
+    "distinctMissingTargets": 24,
+    "missingTargetIds": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      1074,
+      1076,
+      1081,
+      1086,
+      1892,
+      1893,
+      1894,
+      1895,
+      1920,
+      1921,
+      1922,
+      1927,
+      1928,
+      1929,
+      1930,
+      1931,
+      1932,
+      1933
+    ],
+    "lexicalTaskReferences": 9
+  },
+  "sourcePins": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "bytes": 61985
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090
+    }
+  ],
+  "sourceExcerpts": [
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstLine": 701,
+      "lastLine": 709,
+      "purpose": "main columns 8/9 bind action/reward functions",
+      "lines": [
+        {
+          "line": 701,
+          "text": "\t\t\t\tsExpression = tGtPrize:get_sub(TABLE_GT_MAIN:getCell(i,8));"
+        },
+        {
+          "line": 702,
+          "text": "\t\t\t\tstrCondition = \"function GtAction() return \"..sExpression..\" end\";"
+        },
+        {
+          "line": 703,
+          "text": "\t\t\t\tdostring(strCondition);"
+        },
+        {
+          "line": 704,
+          "text": "\t\t\t\ttGtNpcInfo[nTaskID].data[4] = GtAction;"
+        },
+        {
+          "line": 705,
+          "text": "\t\t\t\t-----------------------"
+        },
+        {
+          "line": 706,
+          "text": "\t\t\t\tsExpression = tGtPrize:get_sub(TABLE_GT_MAIN:getCell(i,9));"
+        },
+        {
+          "line": 707,
+          "text": "\t\t\t\tstrCondition = \"function GtPrize() return \"..sExpression..\" end\";"
+        },
+        {
+          "line": 708,
+          "text": "\t\t\t\tdostring(strCondition);"
+        },
+        {
+          "line": 709,
+          "text": "\t\t\t\ttGtNpcInfo[nTaskID].data[5] = GtPrize;"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstLine": 1631,
+      "lastLine": 1665,
+      "purpose": "TaskNext and Rand source handlers",
+      "lines": [
+        {
+          "line": 1631,
+          "text": "--给予任务ID为nValue1的任务，不再检测任务条件"
+        },
+        {
+          "line": 1632,
+          "text": "function tGtPrize:task_next(nValue1)"
+        },
+        {
+          "line": 1633,
+          "text": "\tnValue1 = tonumber(nValue1);"
+        },
+        {
+          "line": 1634,
+          "text": "\tif nValue1 == nil then"
+        },
+        {
+          "line": 1635,
+          "text": "\t\treturn nil;"
+        },
+        {
+          "line": 1636,
+          "text": "\tend"
+        },
+        {
+          "line": 1637,
+          "text": "\ttGtNpcMain:start_task_talk(nValue1,1);"
+        },
+        {
+          "line": 1638,
+          "text": "end"
+        },
+        {
+          "line": 1639,
+          "text": ""
+        },
+        {
+          "line": 1640,
+          "text": "--传入任务ID和概率获取任务ID"
+        },
+        {
+          "line": 1641,
+          "text": "function tGtPrize:rand_task(nValue1,nValue2)"
+        },
+        {
+          "line": 1642,
+          "text": "\tif nValue1 == \"\" or nValue2 == \"\" then"
+        },
+        {
+          "line": 1643,
+          "text": "\t\treturn nil;"
+        },
+        {
+          "line": 1644,
+          "text": "\tend"
+        },
+        {
+          "line": 1645,
+          "text": "\tlocal tTaskID = split(nValue1,\";\");"
+        },
+        {
+          "line": 1646,
+          "text": "\tlocal tIDrand = split(nValue2,\";\");"
+        },
+        {
+          "line": 1647,
+          "text": "\tlocal nTotal = 0;"
+        },
+        {
+          "line": 1648,
+          "text": "\tfor i = 1,getn(tIDrand) do"
+        },
+        {
+          "line": 1649,
+          "text": "\t\tnTotal = nTotal + tonumber(tIDrand[i]);"
+        },
+        {
+          "line": 1650,
+          "text": "\tend"
+        },
+        {
+          "line": 1651,
+          "text": "\tlocal nRand = random(1,nTotal);"
+        },
+        {
+          "line": 1652,
+          "text": "\tlocal nCurRand = 0;"
+        },
+        {
+          "line": 1653,
+          "text": "\tlocal nTaskID = 0;"
+        },
+        {
+          "line": 1654,
+          "text": "\tfor i = 1,getn(tIDrand) do"
+        },
+        {
+          "line": 1655,
+          "text": "\t\tnCurRand = nCurRand + tonumber(tIDrand[i]);"
+        },
+        {
+          "line": 1656,
+          "text": "\t\tif nRand <= nCurRand then"
+        },
+        {
+          "line": 1657,
+          "text": "\t\t\tnTaskID = tonumber(tTaskID[i]);"
+        },
+        {
+          "line": 1658,
+          "text": "\t\t\tbreak;"
+        },
+        {
+          "line": 1659,
+          "text": "\t\tend"
+        },
+        {
+          "line": 1660,
+          "text": "\tend"
+        },
+        {
+          "line": 1661,
+          "text": "\tif nTaskID ~= 0 and nTaskID ~= nil then"
+        },
+        {
+          "line": 1662,
+          "text": "\t\tSetTaskTemp(tGtTask.GT_TEMP_RAND_ID,GetTaskTemp(tGtTask.GT_TEMP_TASK_ID));"
+        },
+        {
+          "line": 1663,
+          "text": "\t\ttGtNpcMain:start_task_talk(nTaskID,1);"
+        },
+        {
+          "line": 1664,
+          "text": "\tend"
+        },
+        {
+          "line": 1665,
+          "text": "end"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstLine": 1897,
+      "lastLine": 1907,
+      "purpose": "handler registrations",
+      "lines": [
+        {
+          "line": 1897,
+          "text": "tGtPrize.tPrizeType = {"
+        },
+        {
+          "line": 1898,
+          "text": "\tTrigger = tGtPrize.create_trigger,  --创建触发器"
+        },
+        {
+          "line": 1899,
+          "text": "\tExp = tGtPrize.give_exp,\t\t\t--给予经验"
+        },
+        {
+          "line": 1900,
+          "text": "\tItem = tGtPrize.give_item,\t\t--给予物品"
+        },
+        {
+          "line": 1901,
+          "text": "\tTv = tGtPrize.set_task_value,\t\t\t--设置任务变量值"
+        },
+        {
+          "line": 1902,
+          "text": "\tTvBit = tGtPrize.set_task_bit_value,\t\t\t--设置任务变量值(Bit)"
+        },
+        {
+          "line": 1903,
+          "text": "\tMoney = tGtPrize.give_money,\t\t\t--给予钱"
+        },
+        {
+          "line": 1904,
+          "text": "\tTaskNext = tGtPrize.task_next,    --接取任务"
+        },
+        {
+          "line": 1905,
+          "text": "\tRand = tGtPrize.rand_task,       --随机任务"
+        },
+        {
+          "line": 1906,
+          "text": "\tScript = tGtPrize.send_script,   --执行某个脚本里的某个函数"
+        },
+        {
+          "line": 1907,
+          "text": "\tScore = tGtPrize.tong_score,     --给予赏善罚恶值（帮会）"
+        }
+      ]
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstLine": 1922,
+      "lastLine": 1947,
+      "purpose": "lazy prize loading, six arguments, unconditional normal return, expression substitution",
+      "lines": [
+        {
+          "line": 1922,
+          "text": "--传入Action ID，得到Action Type，执行对应函数"
+        },
+        {
+          "line": 1923,
+          "text": "function tGtPrize:action_prize(nConditionID)"
+        },
+        {
+          "line": 1924,
+          "text": "\tg_GtPrize = g_GtPrize or {}"
+        },
+        {
+          "line": 1925,
+          "text": "\tif not g_GtPrize[nConditionID] then"
+        },
+        {
+          "line": 1926,
+          "text": "\t\tg_GtPrize[nConditionID] = {};"
+        },
+        {
+          "line": 1927,
+          "text": "\t\tlocal nIDRow = TABLE_GT_PRIZE:selectRowNum(1,nConditionID);"
+        },
+        {
+          "line": 1928,
+          "text": "\t\tg_GtPrize[nConditionID][1] = TABLE_GT_PRIZE:getCell(nIDRow,2);"
+        },
+        {
+          "line": 1929,
+          "text": "\t\tfor i = 3,8 do"
+        },
+        {
+          "line": 1930,
+          "text": "\t\t\tg_GtPrize[nConditionID][i-1] = TABLE_GT_PRIZE:getCell(nIDRow,i);"
+        },
+        {
+          "line": 1931,
+          "text": "\t\tend"
+        },
+        {
+          "line": 1932,
+          "text": "\t\tif tGtPrize.tPrizeType[g_GtPrize[nConditionID][1]] == nil then"
+        },
+        {
+          "line": 1933,
+          "text": "\t\t\treturn nil;"
+        },
+        {
+          "line": 1934,
+          "text": "\t\tend"
+        },
+        {
+          "line": 1935,
+          "text": "\tend"
+        },
+        {
+          "line": 1936,
+          "text": "\tlocal nConditionType = g_GtPrize[nConditionID][1];"
+        },
+        {
+          "line": 1937,
+          "text": "\ttGtPrize.tPrizeType[nConditionType](self,g_GtPrize[nConditionID][2],g_GtPrize[nConditionID][3],g_GtPrize[nConditionID][4],g_GtPrize[nConditionID][5],g_GtPrize[nConditionID][6],g_GtPrize[nConditionID][7]);"
+        },
+        {
+          "line": 1938,
+          "text": "\treturn 1;"
+        },
+        {
+          "line": 1939,
+          "text": "end"
+        },
+        {
+          "line": 1940,
+          "text": ""
+        },
+        {
+          "line": 1941,
+          "text": "--任务条件处理"
+        },
+        {
+          "line": 1942,
+          "text": "function tGtPrize:get_sub(sExpression)"
+        },
+        {
+          "line": 1943,
+          "text": "\tsExpression = gsub(sExpression,\"&\",\" and \");"
+        },
+        {
+          "line": 1944,
+          "text": "\tsExpression = gsub(sExpression,\"|\",\" or \");"
+        },
+        {
+          "line": 1945,
+          "text": "\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtPrize:action_prize(%1)\");"
+        },
+        {
+          "line": 1946,
+          "text": "\treturn sExpression"
+        },
+        {
+          "line": 1947,
+          "text": "end"
+        }
+      ]
+    }
+  ],
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "originalGsOrLuaExecuted": false
+}

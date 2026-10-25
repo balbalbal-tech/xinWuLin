@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "sourceHead": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "scope": "thin source-only npc/native-seeds adapter; exact-key producer API forwarded unchanged",
+  "directApiChecks": 20,
+  "queryChecks": 92,
+  "selectedExactRows": [
+    2,
+    13,
+    48,
+    129,
+    808
+  ],
+  "builds": [
+    {
+      "name": "actual71ProjectHost",
+      "warnings": 0,
+      "errors": 0,
+      "log": "npc-native-seeds-query-20261025/verification/host-build.log",
+      "sha256": "1263d3c158122d221c1a487eefdd3a2af9fc1bb8f420e85fb4ce3b884aa5b7e1",
+      "gitBlob": "20bc27f673bf9c51745d8199be602613b5a8fd69",
+      "bytes": 24863
+    },
+    {
+      "name": "unifiedStandaloneReader",
+      "warnings": 0,
+      "errors": 0,
+      "log": "npc-native-seeds-query-20261025/verification/query-build.log",
+      "sha256": "a68fdf9d9362cb52e897202a77fc088849452128540fcdc892fa64d49041ea0a",
+      "gitBlob": "878e36db43902930a54b40897e253b9ec4853d9f",
+      "bytes": 423
+    },
+    {
+      "name": "directApiCheck",
+      "warnings": 0,
+      "errors": 0,
+      "log": "npc-native-seeds-query-20261025/verification/direct-build.log",
+      "sha256": "09164f274bff9d7e21f8a3aa03de86bce0d89a6dec6f0b4a272026db62e7eecb",
+      "gitBlob": "520c4a678e1f31a01f054c5f4f5ed7788935afc7",
+      "bytes": 477
+    },
+    {
+      "name": "priorTaskReaderBaseline",
+      "warnings": 0,
+      "errors": 0,
+      "log": "npc-native-seeds-query-20261025/verification/baseline-build.log",
+      "sha256": "5cd7b1a8726aa73017690d34cc9cee6412cee01fdda8348b3af025b15358fd1d",
+      "gitBlob": "02bb4afcdfc73927415b45f031a5e5b43310d171",
+      "bytes": 381
+    }
+  ],
+  "compiledArtifacts": [
+    {
+      "path": "npc-native-seeds-query-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "6dce623ecd48e36bdd6a89320470e1ca5d23706c638938ece5ff367a39c2838c",
+      "gitBlob": "1e8c93033de289d13e1572bedf8ceaee88708763",
+      "bytes": 14914560
+    },
+    {
+      "path": "npc-native-seeds-query-20261025/src/tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "cee79721eef6051124553d2356a463d878082dee6398b69e1e3d8f4db4b042f4",
+      "gitBlob": "214e3d509f32135d1d5e7650bed80a7bf1d1e9da",
+      "bytes": 68096
+    },
+    {
+      "path": "npc-native-seeds-query-20261025/src/tools/source-configuration-query/native-seeds-check/bin/Release/net8.0/NativeSeedsQueryCheck.dll",
+      "sha256": "808ba40b48e5e42f180a6c0c1535a7b3ca036e0ac2cadb90eab3ff8e6dec81a1",
+      "gitBlob": "fbd0d75ab372375dd82224c33470f40ada411120",
+      "bytes": 20992
+    }
+  ],
+  "producer": {
+    "path": "server-business/Online/SourceMonsterTemplateSeeds.cs",
+    "sha256": "96346009500559d52ce1c82aa07bee6dfc062ef095f1d8c7d211d987f004edf6",
+    "gitBlob": "6b5bcb463a1997556cf1d8cfcdbac94fe21493bf",
+    "bytes": 8375
+  },
+  "materializedInputs": {
+    "files": 67,
+    "receipt": "npc-native-seeds-query-20261025/verification/materialized-inputs.json",
+    "sha256": "b9f8699a013b6af50281f83808d7cc8cedb5e74f4397e2928e55241c294037a4",
+    "gitBlob": "e84a0a5df05681820bff9b784e73e6f7638c1bac",
+    "bytes": 12448
+  },
+  "prerequisites": [
+    "Frozen TASK prize-targets packet",
+    "Frozen NPC template-seeds production file; no csproj edits required"
+  ],
+  "backwardCompatibility": "All four earlier NPC views and both real ambiguous-placement views exactly equal as parsed JSON against the prior task reader; task prize-targets remains registered",
+  "runtimeEnabled": false,
+  "currentActorEvaluated": false,
+  "aiPolicyEvaluated": false,
+  "originalGsOrLuaExecuted": false,
+  "gameplayExecuted": false,
+  "noChangedSourcePins": true,
+  "noChangedPlacementSemantics": true,
+  "priorTask14FilePacketUnchanged": true,
+  "publication": "not attempted; root sole Git writer"
+}

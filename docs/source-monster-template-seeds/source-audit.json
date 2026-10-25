@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "sourceTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "sourceRows": 4952,
+  "seedFields": 24760,
+  "unsupported": 7,
+  "emptyDefaults": 6147,
+  "narrowedValues": 0,
+  "signedChanges": 0,
+  "aiAndAttackIntervalsDiffer": 2716,
+  "projectionSha256": "33150cd9d0b293881832726654bd94c3a7b54683e289ba0fc4cd5bfbd1102756",
+  "tableAiHistogram": {
+    "0": 1546,
+    "2": 183,
+    "5": 3030,
+    "3": 18,
+    "4": 17,
+    "6": 22,
+    "1": 24,
+    "32": 107
+  },
+  "originalExecuted": false,
+  "scope": "independent exact-byte five-field numeric/storage/signed projection"
+}

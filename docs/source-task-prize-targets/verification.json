@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "sourceHead": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "scope": "source-only task prize TaskNext/Rand declaration projection and additive unified query",
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "gameplayExecuted": false,
+  "originalGsOrLuaExecuted": false,
+  "summary": {
+    "mainRows": 1272,
+    "declarationRows": 25,
+    "configurationSupportedDeclarations": 14,
+    "targetTokens": 223,
+    "parsedTargetTokens": 222,
+    "missingTargetOccurrences": 24,
+    "distinctMissingTargets": 24,
+    "lexicalTaskReferences": 9,
+    "shippingAdmissions": [
+      261,
+      262,
+      263
+    ],
+    "checks": 11424
+  },
+  "independentAssertions": 3769,
+  "queryAssertions": 67,
+  "originalFourFinishBlockersUnchanged": [
+    924,
+    949,
+    1007,
+    1009
+  ],
+  "builds": [
+    {
+      "name": "actual-71-project-Host-closure",
+      "warnings": 0,
+      "errors": 0,
+      "log": "task-next-configuration-20261025/verification/host-build.log",
+      "sha256": "1db92d23fc3a97de882a33ff4477bc6da5ac656564e860cb2e5d27f177f617bd",
+      "gitBlob": "e63ee9c32404b5da0b1f9cbbf8812d3e1ffa82ca",
+      "bytes": 25001
+    },
+    {
+      "name": "final-checker-plus-Host-closure",
+      "warnings": 0,
+      "errors": 0,
+      "log": "task-next-configuration-20261025/verification/check-build.log",
+      "sha256": "84711f70c332470a86123b092348aeada7050ff99e1e2b2141342b6d1470b96e",
+      "gitBlob": "76f8920e2ab28c46296cc9b98875e8b4e890ba7d",
+      "bytes": 14152
+    },
+    {
+      "name": "standalone-query-adapter",
+      "warnings": 0,
+      "errors": 0,
+      "log": "task-next-configuration-20261025/verification/query-build.log",
+      "sha256": "eab7be7a651fb0afa4cdaefab9c386af8b48d9d06461c0e93968802a6f671156",
+      "gitBlob": "2897a809f11f915c07aab80715fe7dd66a5cb8a2",
+      "bytes": 325
+    },
+    {
+      "name": "old-query-baseline-same-final-Host",
+      "warnings": 0,
+      "errors": 0,
+      "log": "task-next-configuration-20261025/verification/baseline-query-build.log",
+      "sha256": "e6b2d327218ba0160fe33c459649472f0b4375c13da390987bbebc3d03054b01",
+      "gitBlob": "0ebd92b41358fda5302b63aa86d06b0d271fe9d5",
+      "bytes": 383
+    }
+  ],
+  "compiledArtifacts": [
+    {
+      "path": "task-next-configuration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "22ea4a2163bcc59fc073097d6ed77f2b7be4178d1b33fbdbc65ff810dc9c8366",
+      "gitBlob": "5b130396e6b89573a3b0cfd10c64e2c52da34f17",
+      "bytes": 14890496
+    },
+    {
+      "path": "task-next-configuration-20261025/src/tools/source-task-configuration/prize-targets-check/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "c4c26ebb5e7c6ccca3e6bb0d963b8689b6bc71e0ad8ecf01c2d9e49ae940be1a",
+      "gitBlob": "cd68718880991f1c5647cdcd71e10cb032bf5644",
+      "bytes": 34816
+    },
+    {
+      "path": "task-next-configuration-20261025/src/tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "26d59d84ae3beec4ae4895ac7fdcde70e457b25e8633cecb7bb736868d8a70b8",
+      "gitBlob": "675326c5ae255eead51e21d36bf5849317bdb37b",
+      "bytes": 68096
+    }
+  ],
+  "documentationArtifacts": [
+    {
+      "path": "docs/source-task-prize-targets/README.md",
+      "sha256": "6a675ce68229363ce28949433957acb3c0b3ceaa81187a3c707a13917a2287b3",
+      "gitBlob": "68b37b510b4f3e565e957087c5594b6778db1d80",
+      "bytes": 7731
+    },
+    {
+      "path": "docs/source-task-prize-targets/configuration-inventory.v1.json.gz",
+      "sha256": "e6dbeeada5f2897107c61d6808b2a2e8256b01589cc62e3a8ae3755e17f6b077",
+      "gitBlob": "95fd66ea45c4eaf0ae3f8628d162f583cd68e35d",
+      "bytes": 57862
+    },
+    {
+      "path": "docs/source-task-prize-targets/independent-audit.json",
+      "sha256": "ef716b655cc0cbffcf4681f9c01a68d6039df17ac21176f019c62f9ba8f1496a",
+      "gitBlob": "793089bcec4443636272b867cc0521377bc38621",
+      "bytes": 10811
+    },
+    {
+      "path": "docs/source-task-prize-targets/query-checks.json",
+      "sha256": "67f84ecd71baba95e46d2ddbd1edd62b728e7301bb85740a854aad6932763ed8",
+      "gitBlob": "ba8bdbd1887255a8bd1bfe38cee6fdb6421a9695",
+      "bytes": 1433
+    }
+  ],
+  "queryCompatibility": "Existing direct JSON exactly equal for raw261, references924, finish-item-links924 and finish-plan924/949/1007/1009; only supportedReadOnlyViews gains the additive interface name",
+  "publication": "not attempted; root is sole Git writer"
+}

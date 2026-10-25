@@ -22,6 +22,7 @@ python tools/source-configuration-query/query.py ROOT material \
 python tools/source-configuration-query/query.py ROOT item --view restrictions \
   --genre 0 --detail 107 --particular 1
 python tools/source-configuration-query/query.py ROOT task --id 924 --view finish-item-links
+python tools/source-configuration-query/query.py ROOT task --id 102 --view prize-targets
 python tools/source-configuration-query/query.py ROOT npc --view signed-slots \
   --key npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:48:755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252
 ```
@@ -37,13 +38,25 @@ source data. Each query loads **only its selected domain**.
 | `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
 | `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
-| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
-| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`; existing owned-template readers |
+| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
 The API's historical `SourceMonster*` class names do **not** classify every source
 NPC as a combat enemy. Template slots describe conditional initial assignments,
 not a current actor. The adapter never calls the selection policy, RNG or cast.
+
+`npc --view native-seeds` forwards the exact-key, ownership-checked
+`SourceMonsterTemplateSeeds.ReadTemplate` result without rewriting fields. Its
+five initial seeds are NPC kind, vision, table AI, AI-processing interval and
+attack speed. The last two remain distinct (`+0xf14` versus `+0xf18`). Raw cells,
+parsed/stored integers, conditional consumer operands and unsupported values
+remain separate. It does not call AI initialization policies or supply invented
+actor observations. `CurrentActorValuesAvailable=false` and
+`OriginalTemplateLoadingEstablished=false` survive unchanged. Duplicate names or
+native lookup hashes do not select a row; only the full template key is accepted.
+Placement origins remain in `npc-placement`, whose views are unchanged. See
+`docs/source-monster-template-seeds/` for producer evidence and source scope.
 
 Item tuples may have several canonical or native declaration candidates. All
 candidates and original order survive; no winner is selected. The stored-key
@@ -57,6 +70,15 @@ live task/actor state. Unsupported finish plans retain their diagnostics even
 when individual item links exist. No finish trace, removal, prize or transaction
 is executed. `--resource-root` optionally identifies that trusted resource folder;
 otherwise it is `ROOT/server-business/Online/StarterStory/Resources`.
+
+`prize-targets` adds a source-only TaskNext/Rand declaration bridge for the two
+source-proven accept-action/finish-reward columns. It retains every lexical prize
+reference, duplicate declaration/target candidate, raw target/weight token, and
+unsupported/missing diagnostic. A linked target is not accepted or selected;
+missing means absent only from this pinned main catalog. No random draw,
+probability, branch reachability, execution or recursive task-chain claim exists.
+The complete 25-row declaration inventory, including unreferenced rows, is in
+`docs/source-task-prize-targets/`; this per-main query does not hide the distinction.
 
 ## Output and failure contract
 

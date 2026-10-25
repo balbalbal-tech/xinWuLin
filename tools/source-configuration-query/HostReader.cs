@@ -147,7 +147,7 @@ internal static class SourceConfigurationHostReader
     }
     private static object Task(string view, int id, string root)
     {
-        View(view, "raw", "references", "finish-plan", "finish-item-links");
+        View(view, "raw", "references", "finish-plan", "finish-item-links", "prize-targets");
         var keys = new { table = "main", sourceTaskId = id };
         var provenance = new { sourceRepository = "balbalbal-tech/gs", sourceRevision = Revision,
             scope = "StarterStorySourceCatalogOriginalTablesOnlyNotAllGameTasks",
@@ -172,6 +172,24 @@ internal static class SourceConfigurationHostReader
                 expressions = x.Expressions.Select(e => new { e.Phase, e.TargetTable, e.RawExpression,
                     e.SyntaxStatus, e.Tokens, e.SourceColumn, e.SyntaxTree }).ToArray()
             }).ToArray();
+        else if (view == "prize-targets")
+        {
+            var targets = GsTaskPrizeTargetSourceIndex.Pinned(SourceBytes(root, "main"), SourceBytes(root, "prize"),
+                BoundedTaskBytes(Path.Combine(root, "original", "script", "task", "global_task", "gtask_head.lua")));
+            var tasks = targets.FindTask(id);
+            result = new
+            {
+                targets.MainDocumentSha256, targets.PrizeDocumentSha256, targets.HandlerDocumentSha256,
+                targets.RuntimeEnabled, targets.TransactionAuthority, targets.SyntheticFixture,
+                targets.MissingTargetMeaning, tasks,
+                catalogDeclarationCount = targets.Declarations.Count,
+                catalogDeclarationScope = "all-TaskNext-and-Rand-prize-rows-in-pinned-catalog-not-all-task-chains"
+            };
+            diagnostics = diagnostics.Concat(new[] { "lexical-target-declarations-not-branch-reachability-or-task-acceptance",
+                "no-random-draw-target-selection-or-probability-claim" })
+                .Concat(tasks.SelectMany(t => t.Expressions).SelectMany(e => e.References)
+                    .SelectMany(r => r.TargetDeclarations).SelectMany(d => d.Diagnostics));
+        }
         else
         {
             var evidence = GsTaskFinishSourceEvidence.Pinned(SourceBytes(root, "main"), SourceBytes(root, "condition"));
@@ -192,6 +210,10 @@ internal static class SourceConfigurationHostReader
         // The parent loader has authenticated these files. The finish readers also
         // authenticate their own complete bytes; never use fixture mode.
         string path = Path.Combine(root, "original", "settings", "gtask", "gtask_" + table + ".txt");
+        return BoundedTaskBytes(path);
+    }
+    private static byte[] BoundedTaskBytes(string path)
+    {
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         if (stream.Length is < 1 or > GsTaskFinishSourceEvidence.MaximumSourceBytes)
             throw new InvalidDataException("task_finish_source_byte_budget");
@@ -231,7 +253,7 @@ internal static class SourceConfigurationHostReader
     };
     private static object Npc(string view, string key, string root)
     {
-        View(view, "raw", "behavior", "skill-references", "signed-slots");
+        View(view, "raw", "behavior", "skill-references", "signed-slots", "native-seeds");
         if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"\Anpcs:[0-9a-f]{64}:[1-9][0-9]{0,9}:[0-9a-f]{64}\z", System.Text.RegularExpressions.RegexOptions.CultureInvariant)
             || !int.TryParse(key.Split(':')[2], NumberStyles.None, CultureInfo.InvariantCulture, out int line) || line < 2)
             throw new ArgumentException("expected_exact_npcs_source_row_key");
@@ -256,6 +278,7 @@ internal static class SourceConfigurationHostReader
             "behavior" => catalog.ReadBehavior(key),
             "skill-references" => catalog.ReadTemplateSkills(key),
             "signed-slots" => SourceMonsterSkillSelectionProjection.ReadTemplate(catalog, key),
+            "native-seeds" => SourceMonsterTemplateSeeds.ReadTemplate(catalog, key),
             _ => throw new ArgumentException("unsupported_read_only_view")
         };
         return Envelope("SourceDataAvailable", true, keys, view, provenance,

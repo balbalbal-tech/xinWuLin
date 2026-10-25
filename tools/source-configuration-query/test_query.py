@@ -127,7 +127,7 @@ class Queries(unittest.TestCase):
         self.assertFalse(value['sourceData']['available'])
 
     def test_12_task_unsupported_plan_stays_unsupported(self):
-        for view in ('raw','references','finish-plan','finish-item-links'):
+        for view in ('raw','references','finish-plan','finish-item-links','prize-targets'):
             direct=json.loads(subprocess.run(['dotnet',str(HOST),'task',view,'924',str(TASK)],check=True,capture_output=True).stdout)
             wrapped=self.query('task',id='924',view=view,resource_root=TASK)
             self.assertEqual(wrapped['readerResult'],direct['readerResult'])

@@ -28,8 +28,8 @@ VIEWS = {
     'map': ['gs-map', 'client-map', 'scene', 'teleport'],
     'material': ['source-facts'],
     'item': ['raw', 'restrictions', 'native-keys'],
-    'task': ['raw', 'references', 'finish-plan', 'finish-item-links'],
-    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots'],
+    'task': ['raw', 'references', 'finish-plan', 'finish-item-links', 'prize-targets'],
+    'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds'],
     'npc-placement': ['raw', 'script'],
 }
 NAMESPACES = {'skill':'source-skill', 'item':'source-item-raw-tuple',

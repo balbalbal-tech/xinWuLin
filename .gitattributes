@@ -928,3 +928,11 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 
 # Gang-token configuration v4 byte seal
 /tools/configuration-startup-preflight/expected.v4.json -text
+
+# Exact static native-proof reproduction bytes for five NPC template seeds.
+/docs/source-monster-template-seeds/five-seed-producers.asm -text
+/docs/source-monster-template-seeds/initial-field-copies.asm -text
+/docs/source-monster-template-seeds/initial-ai-dispatch.asm -text
+/docs/source-monster-template-seeds/registry-pointer-read.asm -text
+/docs/source-monster-template-seeds/numeric-cell-getter.asm -text
+/docs/source-monster-template-seeds/native-pins.json -text

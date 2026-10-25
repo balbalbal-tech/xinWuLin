@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <HostAssembly Condition="'$(HostAssembly)' == ''">$(MSBuildThisFileDirectory)../../../server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll</HostAssembly>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="Jianxia2.BusinessHost"><HintPath>$(HostAssembly)</HintPath></Reference></ItemGroup>
+</Project>

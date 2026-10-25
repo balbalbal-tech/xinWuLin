@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "checks": 344424,
+  "sourceRows": 4952,
+  "seedFields": 24760,
+  "unsupported": 7,
+  "unsupportedFields": [
+    {
+      "line": 2,
+      "name": "",
+      "column": 1,
+      "raw": "0=\u6218\u6597NPC"
+    },
+    {
+      "line": 2,
+      "name": "",
+      "column": 23,
+      "raw": "0=\u666E\u901A\u5BF9\u8BDD\u7C7B\u578B"
+    },
+    {
+      "line": 3,
+      "name": "",
+      "column": 1,
+      "raw": "2=\u5BF9\u8BDDNpc"
+    },
+    {
+      "line": 3,
+      "name": "",
+      "column": 23,
+      "raw": "1=\u7A77\u8FFD\u4E0D\u820D\u578B"
+    },
+    {
+      "line": 4,
+      "name": "",
+      "column": 23,
+      "raw": "2=\u88AB\u52A8\u53CD\u51FB\u578B"
+    },
+    {
+      "line": 5,
+      "name": "",
+      "column": 23,
+      "raw": "3=\u96C6\u4F53\u653B\u51FB\u6027"
+    },
+    {
+      "line": 6,
+      "name": "",
+      "column": 23,
+      "raw": "4=\u6361\u7269\u4EF6\u9003\u8D70\u578B"
+    }
+  ],
+  "emptyDefaults": 6147,
+  "narrowedValues": 0,
+  "signedChanges": 0,
+  "aiAndAttackIntervalsDiffer": 2716,
+  "tableAiHistogram": {
+    "0": 1546,
+    "1": 24,
+    "2": 183,
+    "3": 18,
+    "4": 17,
+    "5": 3030,
+    "6": 22,
+    "32": 107
+  },
+  "intervalExamples": [
+    {
+      "line": 13,
+      "name": "\u6728\u4EBA\u6869",
+      "aiInterval": 9,
+      "attackSpeed": 36
+    },
+    {
+      "line": 14,
+      "name": "\u6728\u4EBA\u68692",
+      "aiInterval": 9,
+      "attackSpeed": 36
+    },
+    {
+      "line": 15,
+      "name": "\u5927\u9EC4\u8702",
+      "aiInterval": 27,
+      "attackSpeed": 23
+    },
+    {
+      "line": 16,
+      "name": "\u6BD2\u8702",
+      "aiInterval": 9,
+      "attackSpeed": 18
+    },
+    {
+      "line": 17,
+      "name": "\u72D0\u72F8",
+      "aiInterval": 9,
+      "attackSpeed": 28
+    },
+    {
+      "line": 18,
+      "name": "\u94F6\u72D0",
+      "aiInterval": 9,
+      "attackSpeed": 18
+    },
+    {
+      "line": 19,
+      "name": "\u997F\u72FC",
+      "aiInterval": 18,
+      "attackSpeed": 27
+    },
+    {
+      "line": 20,
+      "name": "\u6076\u72FC",
+      "aiInterval": 9,
+      "attackSpeed": 36
+    }
+  ],
+  "projectionSha256": "33150cd9d0b293881832726654bd94c3a7b54683e289ba0fc4cd5bfbd1102756",
+  "switchVectors": 65536,
+  "localVectors": 4096,
+  "runtimeEnabled": false,
+  "originalExecuted": false,
+  "scope": "configuration integrity and independent scalar branches only; no original GS, Lua, actor, registry object, AI or gameplay execution"
+}

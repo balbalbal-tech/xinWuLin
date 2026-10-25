@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "checks": 67,
+  "cases": [
+    {
+      "view": "prize-targets",
+      "taskId": 102,
+      "status": "SourceDataAvailable"
+    },
+    {
+      "view": "prize-targets",
+      "taskId": 924,
+      "status": "SourceDataAvailable"
+    },
+    {
+      "view": "prize-targets",
+      "taskId": 261,
+      "status": "SourceDataAvailable"
+    },
+    {
+      "view": "prize-targets",
+      "taskId": 2147483647,
+      "status": "NotFoundInPinnedScope"
+    },
+    {
+      "view": "raw",
+      "taskId": 261,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "references",
+      "taskId": 924,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "finish-item-links",
+      "taskId": 924,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "finish-plan",
+      "taskId": 924,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "finish-plan",
+      "taskId": 949,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "finish-plan",
+      "taskId": 1007,
+      "status": "exact-old-new-JSON-equal"
+    },
+    {
+      "view": "finish-plan",
+      "taskId": 1009,
+      "status": "exact-old-new-JSON-equal"
+    }
+  ],
+  "baselineReaderSupplied": true,
+  "gameplayExecuted": false,
+  "originalGsOrLuaExecuted": false,
+  "mutationExecuted": false,
+  "scope": "task-only configuration query and exact existing view JSON compatibility"
+}
