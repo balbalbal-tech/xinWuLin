@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
-internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan, TaskVariableComparison }
+internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan, TaskVariableComparison, SourceItemAvailability }
 internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Comparison = 0);
 
@@ -24,7 +24,7 @@ internal sealed class StarterStoryConditionRules
         (finish?Finish:Accept).All(evaluateLeaf);
     internal bool Evaluate(bool finish, StarterStoryConditionContext context) =>
         Evaluate(finish, condition=>StarterStoryConditionEvaluator.One(condition,context));
-    internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows, bool allowBooleanExpressions=false)
+    internal static StarterStoryConditionRules Compile(string accept, string finish, JsonElement rows, bool allowBooleanExpressions=false,bool allowAcceptItems=false,SourceItemCatalog? itemCatalog=null)
     {
         if(rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() >4096) throw Invalid();
         var definitions = new Dictionary<int,StarterStoryCondition>();
@@ -47,6 +47,11 @@ internal sealed class StarterStoryConditionRules
                     int comparison=Number(c[4],1,6);
                     var variableKind=comparison switch {1=>StarterStoryConditionKind.TaskVariableEquals,2=>StarterStoryConditionKind.TaskVariableGreaterThan,_=>StarterStoryConditionKind.TaskVariableComparison};
                     condition=new(id,variableKind,Number(c[2],1,int.MaxValue),Number(c[3],0,int.MaxValue),Comparison:comparison>=3?comparison:0); break;
+                case "Item":
+                    if(!allowAcceptItems||itemCatalog is null)throw Invalid();
+                    Tail(7);var itemKey=new SourceItemKey(Number(c[2],0,255),Number(c[3],0,255),Number(c[4],0,65535));
+                    if(!itemCatalog.Grants.ContainsKey(itemKey))throw Invalid();
+                    condition=new(id,StarterStoryConditionKind.SourceItemAvailability,Value:Number(c[5],1,32767),Item:itemKey);break;
                 case "CheckPlayerRoute":
                     Tail(3); if(c[2]!="1") throw Invalid();
                     condition=new(id,StarterStoryConditionKind.NoPlayerRoute); break;
@@ -87,6 +92,7 @@ internal sealed class StarterStoryConditionRules
             return result.ToArray();
         }
         var accepted=References(accept,true);var finished=References(finish,false);
+        if(finished.Any(x=>x.Kind==StarterStoryConditionKind.SourceItemAvailability))throw Invalid();
         return new(accepted,finished,acceptExpression,finishExpression);
     }
     // Original GetSex source values: 1 male, 2 female. Do not accept aliases,
@@ -110,7 +116,8 @@ internal sealed record StarterStoryConditionContext(int Level,
     Func<int, bool> PlayerSex,
     Func<StarterStoryCondition, bool> SourceEquipment,
     Func<int, int, bool>? TaskVariableGreaterThan = null,
-    Func<int, int, int, bool>? TaskVariableComparison = null)
+    Func<int, int, int, bool>? TaskVariableComparison = null,
+    Func<StarterStoryCondition,bool>? SourceItemAvailability = null)
 {
     internal bool CompareVariable(StarterStoryCondition rule)
     {
@@ -142,7 +149,8 @@ internal static class StarterStoryConditionEvaluator
                 [StarterStoryConditionKind.PreviousTaskComplete] = static (_, context) => context.PreviousTaskComplete(),
                 [StarterStoryConditionKind.SpecifiedTaskComplete] = static (rule, context) => context.SpecifiedTaskComplete(rule.Key),
                 [StarterStoryConditionKind.PlayerSex] = static (rule, context) => context.PlayerSex(rule.Value),
-                [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule)
+                [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule),
+                [StarterStoryConditionKind.SourceItemAvailability] = static (rule,context)=>context.SourceItemAvailability?.Invoke(rule)==true
             });
 
     private static bool Variable(StarterStoryCondition rule,StarterStoryConditionContext context)=>context.CompareVariable(rule);

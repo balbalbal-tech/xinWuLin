@@ -1,0 +1,98 @@
+{
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "npc-column47-call",
+      "start": "0x5f79bc",
+      "endExclusive": "0x5f7a2d",
+      "sha256": "c44e377f12c85fe4138119d0fad9c474958510bd74f9661c8122b08babe4ec58"
+    },
+    {
+      "name": "ini-open",
+      "start": "0x9343a6",
+      "endExclusive": "0x9343fd",
+      "sha256": "313554e21fa301fa11d125765f1473510fce5921f1cfcd9089dc02c17982059b"
+    },
+    {
+      "name": "count-and-section",
+      "start": "0x9346a5",
+      "endExclusive": "0x934733",
+      "sha256": "5b5ba24536090cf05b2f9a67e2278b91b4b6d29ace805dd5714727cdd9d3f547"
+    },
+    {
+      "name": "skill-pair-fields",
+      "start": "0x9348b3",
+      "endExclusive": "0x934991",
+      "sha256": "f6d17e8e7351b0fdbe594441f575a884b3a6b64d0d61d80ec9c82009b3fb8a14"
+    },
+    {
+      "name": "count-loop-and-map",
+      "start": "0x934e8c",
+      "endExclusive": "0x934eff",
+      "sha256": "c81ad5f46510931099a03d412d33f2be2c6188791f6166b857e7b601af241004"
+    },
+    {
+      "name": "pair-copies",
+      "start": "0x93b9fe",
+      "endExclusive": "0x93ba83",
+      "sha256": "ca784fa79652594a11809f4c4a980416c0b0bee5aa2c4c496b2da0a41ef8d43b"
+    },
+    {
+      "name": "consumer-pair-outputs",
+      "start": "0x93571c",
+      "endExclusive": "0x93579f",
+      "sha256": "0ef5e31aec376e769a7b29da39fcd14b4af2a176d1b215f0186eb852d4669b40"
+    },
+    {
+      "name": "caller-output-args",
+      "start": "0x567501",
+      "endExclusive": "0x567551",
+      "sha256": "bd72deb29fd6915dff1ba7a1b8ea7cb4137ad85835f0c4d3799dc0d9a7d10f49"
+    },
+    {
+      "name": "caller-skill-manager",
+      "start": "0x5676f4",
+      "endExclusive": "0x567725",
+      "sha256": "390c6d7c01056f45f18b4d0824dab85aa87afdf2401f9ae7d18c63cdb931c0aa"
+    },
+    {
+      "name": "ini-getter",
+      "start": "0xf57e12",
+      "endExclusive": "0xf57e86",
+      "sha256": "1ca9e0883fe042e315dadae4aa563b6d53a9789c2fec4df0506dc8e43c88e283"
+    }
+  ],
+  "strings": [
+    {
+      "address": "0x1447aaa",
+      "text": "Main",
+      "sha256IncludingNul": "f99cfeb7f192406e65849908badbcb14beaaa5be9bf24b6de1e2f9219a0d6926"
+    },
+    {
+      "address": "0x1447b1b",
+      "text": "SpringTypeNum",
+      "sha256IncludingNul": "924aa829d3fd80808d47c06c5659f99f971893da098441993cd2984ee3de446c"
+    },
+    {
+      "address": "0x1447b5a",
+      "text": "Spring%d",
+      "sha256IncludingNul": "b5b0b73623bf59a07128d4365f0501d8d706ac43f04ec9ac15ffd8e6a90ed049"
+    },
+    {
+      "address": "0x1447b9f",
+      "text": "SkillId",
+      "sha256IncludingNul": "1a6d721a4df75921db7faca7fb57048cbaaa7a32f907786caef9b7dd3d2198c1"
+    },
+    {
+      "address": "0x1447ba7",
+      "text": "SkillLevel",
+      "sha256IncludingNul": "4ebdbc67e32f1bb3a2524554f9174f32de4dca10c346088e6c32838cc9c54b5a"
+    }
+  ],
+  "relocations": [
+    "0x1e89dd0 R_X86_64_GLOB_DAT g_SuperBoss 0x2503800",
+    "0x1e8d920 R_X86_64_GLOB_DAT g_SkillManager 0x274d3e0"
+  ],
+  "originalExecuted": false
+}

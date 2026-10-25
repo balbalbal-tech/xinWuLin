@@ -1,0 +1,38 @@
+
+hash-verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f92225:
+  f92225:	55                   	push   rbp
+  f92226:	48 89 e5             	mov    rbp,rsp
+  f92229:	48 83 ec 30          	sub    rsp,0x30
+  f9222d:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  f92231:	48 89 75 d0          	mov    QWORD PTR [rbp-0x30],rsi
+  f92235:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  f92239:	8b 00                	mov    eax,DWORD PTR [rax]
+  f9223b:	83 f8 02             	cmp    eax,0x2
+  f9223e:	74 07                	je     f92247
+  f92240:	b8 01 00 00 00       	mov    eax,0x1
+  f92245:	eb 4e                	jmp    f92295
+  f92247:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  f9224b:	f2 0f 10 40 08       	movsd  xmm0,QWORD PTR [rax+0x8]
+  f92250:	48 8d 15 f9 dd 5e 00 	lea    rdx,[rip+0x5eddf9]        # 1580050
+  f92257:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  f9225b:	48 89 d6             	mov    rsi,rdx
+  f9225e:	48 89 c7             	mov    rdi,rax
+  f92261:	b8 01 00 00 00       	mov    eax,0x1
+  f92266:	e8 4d 9d 4b ff       	call   44bfb8
+  f9226b:	48 8d 55 e0          	lea    rdx,[rbp-0x20]
+  f9226f:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f92273:	48 89 d6             	mov    rsi,rdx
+  f92276:	48 89 c7             	mov    rdi,rax
+  f92279:	e8 e7 cd ff ff       	call   f8f065
+  f9227e:	48 8b 55 d0          	mov    rdx,QWORD PTR [rbp-0x30]
+  f92282:	48 89 42 08          	mov    QWORD PTR [rdx+0x8],rax
+  f92286:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  f9228a:	c7 00 03 00 00 00    	mov    DWORD PTR [rax],0x3
+  f92290:	b8 00 00 00 00       	mov    eax,0x0
+  f92295:	c9                   	leave
+  f92296:	c3                   	ret

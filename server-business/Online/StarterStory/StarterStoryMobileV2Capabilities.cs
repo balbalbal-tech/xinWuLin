@@ -18,6 +18,7 @@ internal sealed class StarterStoryMobileV2Catalog
     internal IReadOnlyList<SourceItemTaskGrantBinding> ItemBindings {get;}
     internal string SourceIdentity { get; }
     internal bool EquipmentEnabled=>Story.SourceAdmission?.EquipmentLocationEnabled==true;
+    internal bool AcceptItemAvailabilityEnabled=>Story.SourceAdmission?.AcceptItemAvailabilityEnabled==true;
     internal bool CashEnabled=>Story.SourceAdmission?.CashRewardsEnabled==true;
     internal IReadOnlyList<MobileTaskCashCapability> CashCapabilities {get;}
     internal long CashMaximum=>MobileTaskCashContract.Maximum(CashCapabilities);
@@ -85,6 +86,7 @@ internal sealed class StarterStoryMobileV2Catalog
         // and the verified Lua4 semantic version, not merely their flattened leaves.
         if(expressions.Length!=0)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{
             ConditionExpressionPolicy="gs-lua4-boolean-v1",Expressions=expressions,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
+        if(AcceptItemAvailabilityEnabled)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{AcceptItemAvailabilityPolicy="task-item-accept-proof-v1",Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         Identity=Convert.ToHexString(SHA256.HashData(identityBytes)).ToLowerInvariant();
     }
     internal static StarterStoryMobileV2Catalog Load(string root,int experienceRulesVersion=StarterStoryMobileExperiencePolicy.Legacy)
@@ -108,9 +110,12 @@ internal sealed class StarterStoryMobileV2Catalog
         if(d.SourceRuleIdentity!=source)return "mobile_task_v2_source_identity";
         if(Role(d.FromKey) is null||Role(d.ToKey) is null)return "mobile_task_v2_npc_unsupported";
         if(d.Actions is null||d.Conditions is null)return "mobile_task_v2_rules_missing";
+        if(d.Conditions.Finish.Any(x=>x.Kind==StarterStoryConditionKind.SourceItemAvailability))return "mobile_task_finish_item_consume_unsupported";
+        foreach(var item in d.Conditions.Accept.Where(x=>x.Kind==StarterStoryConditionKind.SourceItemAvailability))
+            if(!AcceptItemAvailabilityEnabled||item.Item is not{} itemKey||!SourceItems.Grants.ContainsKey(itemKey)||item.Value is <1 or >32767)return "mobile_task_accept_item_capability";
         foreach(var condition in d.Conditions.Accept.Concat(d.Conditions.Finish).Where(x=>x.Kind==StarterStoryConditionKind.SourceEquipment))
             if(!EquipmentEnabled||condition.Item is not{} key||!SourceEquipmentCatalog.Admitted(SourceItems,condition.Key,key))return "mobile_task_equipment_capability_unavailable";
-        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.TaskVariableComparison or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SourceEquipment or StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)))
+        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.TaskVariableComparison or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SourceEquipment or StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex or StarterStoryConditionKind.SourceItemAvailability)))
             return "mobile_task_v2_condition_unsupported";
         foreach(var a in d.Actions.Accept.Concat(d.Actions.Finish))
         {

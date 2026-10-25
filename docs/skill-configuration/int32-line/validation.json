@@ -1,0 +1,57 @@
+{
+  "census": {
+    "scripts": 2420,
+    "counts": {
+      "withinMillion": 68410,
+      "fitsInt32": 828
+    },
+    "largeTokenScripts": 263,
+    "unsupportedSyntaxScripts": 2,
+    "scope": "ASCII decimal token scan excluding quoted strings and line comments; two duplicate-key scripts remain semantically unsupported"
+  },
+  "reader": {
+    "status": "SIGNED_INT32_LITERAL_INTEGRITY_PASS",
+    "scripts": 2420,
+    "unchangedLevels": 21776,
+    "expandedLevels": 2256,
+    "unchangedRejections": 178,
+    "expandedScripts": 261,
+    "stillUnsupported": {
+      "literal_skill_unsupported:curve_point_count": 1,
+      "literal_skill_unsupported:curve_point_or_function": 29,
+      "literal_skill_unsupported:record_shape_or_budget": 40,
+      "literal_skill_unsupported:magic_record_shape": 68,
+      "literal_skill_unsupported:duplicate_key": 40
+    },
+    "fixtures": 11,
+    "admissionChanged": false,
+    "originalExecuted": false
+  },
+  "independentOracle": {
+    "status": "INDEPENDENT_PINNED_AST_LINE_ORACLE_PASS",
+    "levels": 2256,
+    "records": 11473,
+    "luaExecuted": false
+  },
+  "historicalV1": {
+    "status": "PINNED_INVENTORY_SOURCE_INTEGRITY_PASS",
+    "operation": "--verify-inventory",
+    "coverage": {
+      "masterRows": 2895,
+      "availableScripts": 52,
+      "materializedRows": 54,
+      "fullyParsedRows": 52,
+      "rowsWithUnsupportedLevels": 2,
+      "parsedLevels": 267,
+      "unsupportedLevels": 11,
+      "outsideThisInventoryRows": 2841
+    },
+    "format": "canonical-json-v1",
+    "bytes": 198332,
+    "sha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+    "uncompressedBytes": 198332,
+    "uncompressedSha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+    "luaExecuted": false,
+    "runtimeAdmissionChanged": false
+  }
+}

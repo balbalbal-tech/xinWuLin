@@ -20,6 +20,7 @@ internal sealed class TaskRuntimeBindings
     public bool CashRewardsEnabled {get;init;}
     // Trusted opt-in; existing binding bytes omit it and keep conjunction-only admission.
     public bool ConditionExpressionsEnabled {get;init;}
+    public bool AcceptItemAvailabilityEnabled {get;init;}
     public string Classification { get; init; } = "";
     public TaskNpcRole[] NpcRoles { get; init; } = [];
 }
@@ -39,9 +40,10 @@ internal sealed class GsTaskSourceCatalog
     internal string Identity { get; }
     internal bool EquipmentLocationEnabled {get;}
     internal bool CashRewardsEnabled {get;}
+    internal bool AcceptItemAvailabilityEnabled {get;}
     private GsTaskSourceCatalog(Dictionary<string, IReadOnlyList<GsTaskSourceRow>> tables, List<GsTaskAdmission> admissions,
-        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective, bool equipment, bool cash, GsTaskProgressSourceIndex progressSources)
-    { CompletionBitmapBindings=GsTaskCompletionBitmap.Project(effective["main"],Adventure.AdventureInitialPolicy.TaskIds);ProgressSources=progressSources;SourceReferences=new GsTaskReferenceIndex(tables);EquipmentLocationEnabled=equipment;CashRewardsEnabled=cash;Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
+        TaskNpcRole[] roles, string identity, Dictionary<string,List<GsTaskSourceRow>> effective, bool equipment, bool cash, GsTaskProgressSourceIndex progressSources, bool acceptItems)
+    { AcceptItemAvailabilityEnabled=acceptItems;CompletionBitmapBindings=GsTaskCompletionBitmap.Project(effective["main"],Adventure.AdventureInitialPolicy.TaskIds);ProgressSources=progressSources;SourceReferences=new GsTaskReferenceIndex(tables);EquipmentLocationEnabled=equipment;CashRewardsEnabled=cash;Tables = new ReadOnlyDictionary<string, IReadOnlyList<GsTaskSourceRow>>(tables); Admissions = admissions.AsReadOnly(); NpcRoles = Array.AsReadOnly(roles); Identity = identity; EffectiveTables = new ReadOnlyDictionary<string,IReadOnlyList<GsTaskSourceRow>>(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value.AsReadOnly())); }
 
     internal static GsTaskSourceCatalog Compile(IReadOnlyDictionary<string, string[]> sources, string resourceRoot, string sourceManifestIdentity, SourceItemCatalog? itemCatalog=null)
     {
@@ -138,14 +140,14 @@ internal sealed class GsTaskSourceCatalog
                     acceptTalk.Tip, finishTalk.Tip, main.Line) { SourceRuleIdentity = identity, SourceOrigin=origin,
                     RawAcceptDialogueRow=acceptTalk.Raw,RawFinishDialogueRow=finishTalk.Raw,AcceptReserve=acceptReserve,FinishReserve=finishReserve,
                     Actions = StarterStoryActionRules.Compile(c[7], c[8], JsonRows(aa.Concat(fa).DistinctBy(x=>x.Id)),itemCatalog),
-                    Conditions = StarterStoryConditionRules.Compile(c[5], c[6], JsonRows(ac.Concat(fc).DistinctBy(x=>x.Id)),bindings.ConditionExpressionsEnabled) }; }
+                    Conditions = StarterStoryConditionRules.Compile(c[5], c[6], JsonRows(ac.Concat(fc).DistinctBy(x=>x.Id)),bindings.ConditionExpressionsEnabled,bindings.AcceptItemAvailabilityEnabled,itemCatalog) }; }
             catch(InvalidDataException ex) { denied.Add("compiler:combined_rules:"+ex.Message); }
             admissions.Add(new(main.Id, c[0], main.Line, origin, main.Cells, Array.AsReadOnly(denied.Distinct().ToArray()), definition));
         }
         // Authoring/reference validation is separate from whole-task execution admission.
         var progressSources=new GsTaskProgressSourceIndex(effective.ToDictionary(x=>x.Key,x=>(IReadOnlyList<GsTaskSourceRow>)x.Value),
             GsKillTriggerCatalog.LoadFile(Path.Combine(resourceRoot,"source-kill-trigger.v1.json")));
-        return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled,progressSources);
+        return new(tables, admissions, bindings.NpcRoles, identity,effective,bindings.EquipmentLocationEnabled,bindings.CashRewardsEnabled,progressSources,bindings.AcceptItemAvailabilityEnabled);
     }
     private static List<GsTaskSourceRow> Resolve(string expression, Dictionary<string,List<GsTaskSourceRow>> table, string phase, List<string> denied, bool conditionExpressions=false)
     {

@@ -90,7 +90,7 @@ internal sealed class GsTaskBooleanExpression
             if (condition.Kind is not (StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or
                 StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.TaskVariableComparison or StarterStoryConditionKind.NoPlayerRoute or
                 StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SpecifiedTaskComplete or
-                StarterStoryConditionKind.PlayerSex or StarterStoryConditionKind.SourceEquipment)) throw Invalid("leaf_unsupported");
+                StarterStoryConditionKind.PlayerSex or StarterStoryConditionKind.SourceEquipment or StarterStoryConditionKind.SourceItemAvailability)) throw Invalid("leaf_unsupported");
             References.Add(condition);
             return new Leaf(condition);
         }

@@ -95,7 +95,7 @@ internal static class LiteralLevelBatch
                     string status = "literal-helper-line-data-only", reason = ""; object[] records = [];
                     try
                     {
-                        records = SourceSkillLiteralReader.ReadLevel(helper, script, level, maximum.Value)
+                        records = SourceSkillLiteralReader.ReadLevelMillionV1(helper, script, level, maximum.Value)
                             .Select(r => (object)new { category = r.Category, index = r.Index, value = r.Value }).ToArray(); parsedLevels++;
                     }
                     catch (NotSupportedException e) { status = "unsupported-literal-subset"; reason = e.Message; unsupportedLevels++; rowUnsupported = true; }

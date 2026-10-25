@@ -224,7 +224,7 @@ internal sealed partial class StarterStoryService
                 return Rejected("starter_snapshot_capacity");
             // Complete allocations/projection before the write. Retain live
             // OnlineState, Gameplay, actor, player and economy object identities.
-            var success = new StarterStoryReply(true, true, "", Project(player, actor, ""), effects.AsReadOnly());
+            var success = new StarterStoryReply(true, true, "", Project(player, actor, "",itemAuthorityState:next), effects.AsReadOnly());
             Action publish = () =>
             {
                 if(++published != 1) { commitContractFailed = true; return; }
@@ -382,6 +382,7 @@ internal sealed partial class StarterStoryService
     }
     private static bool ConditionsMet(StarterStoryConditionRules conditions, StoredAdventurePlayer player, LearningActor actor, int taskId, bool finish) =>
         // Unsupported ordinary leaf kinds must not become bypassable OR branches.
+        !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind==StarterStoryConditionKind.SourceItemAvailability) &&
         ((finish?conditions.FinishExpression:conditions.AcceptExpression) is null ||
             !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind is StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)) &&
         conditions.Evaluate(finish, new StarterStoryConditionContext(actor.Level,

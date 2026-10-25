@@ -25,6 +25,13 @@ internal static class SourceSkillLiteralReader
     }
 
     internal static IReadOnlyList<(string Category, int Index, string Value)> ReadLevel(byte[] helper, byte[] script, int level, int sourceMaximumLevel)
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false);
+
+    // Reproduce historical v1 canonical artifacts without rewriting their statuses.
+    internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelMillionV1(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,true);
+
+    private static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelCore(byte[] helper,byte[] script,int level,int sourceMaximumLevel,bool millionV1)
     {
         ArgumentNullException.ThrowIfNull(helper); ArgumentNullException.ThrowIfNull(script);
         if (sourceMaximumLevel is < 1 or > 1000 || level < 1 || level > sourceMaximumLevel)
@@ -34,7 +41,7 @@ internal static class SourceSkillLiteralReader
         if (Convert.ToHexString(SHA256.HashData(helper)) != HelperSha256)
             throw new InvalidDataException("literal_skill_helper_identity");
         // Latin1 is a byte-preserving view. Original GB18030 is allowed in skipped comments only.
-        var root = new Parser(Encoding.Latin1.GetString(script)).Read();
+        var root = new Parser(Encoding.Latin1.GetString(script),millionV1).Read();
         if (root.Values.Count != 0 || root.Named.Count != Categories.Length || root.Named.Keys.Except(Categories, StringComparer.Ordinal).Any())
             throw Unsupported("category_set");
         var result = new List<(string Category, int Index, string Value)>();
@@ -85,7 +92,7 @@ internal static class SourceSkillLiteralReader
         int end = points.Count - 1;
         for (int i = 1; i < points.Count; i++) if (level <= points[i].X) { end = i; break; }
         var a = points[end - 1]; var b = points[end];
-        double actual = a.Y == b.Y ? b.Y : (double)(b.Y - a.Y) * (level - a.X) / (b.X - a.X) + a.Y;
+        double actual = a.Y == b.Y ? b.Y : ((double)b.Y - a.Y) * (level - a.X) / (b.X - a.X) + a.Y;
         actual = Math.Floor(actual);
         if (!double.IsFinite(actual) || actual < int.MinValue || actual > int.MaxValue) throw Unsupported("curve_result_domain");
         return checked((int)actual);
@@ -101,7 +108,7 @@ internal static class SourceSkillLiteralReader
         internal readonly Dictionary<string, object> Named = new(StringComparer.Ordinal);
     }
     private sealed class LineMarker { internal static readonly LineMarker Value = new(); }
-    private sealed class Parser(string text)
+    private sealed class Parser(string text,bool millionV1)
     {
         private int position, nodes;
         internal Table Read()
@@ -145,7 +152,7 @@ internal static class SourceSkillLiteralReader
             if (c == '-' || char.IsAsciiDigit(c))
             {
                 int start = position++; while (position < text.Length && char.IsAsciiDigit(text[position])) position++;
-                if (!int.TryParse(text.AsSpan(start, position - start), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int number) || number is < -1000000 or > 1000000)
+                if (!int.TryParse(text.AsSpan(start, position - start), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int number) || (millionV1 && (number is < -1000000 or > 1000000)))
                     throw Unsupported("integer_domain");
                 return number;
             }

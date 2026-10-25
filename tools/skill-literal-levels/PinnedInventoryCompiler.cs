@@ -116,7 +116,7 @@ internal static class PinnedInventoryCompiler
                     string status = "literal-helper-line-data-only", reason = ""; object[] records = [];
                     try
                     {
-                        var values = SourceSkillLiteralReader.ReadLevel(helper, source.Bytes, level, maximum.Value);
+                        var values = SourceSkillLiteralReader.ReadLevelMillionV1(helper, source.Bytes, level, maximum.Value);
                         estimatedRecordBytes += values.Sum(r => Encoding.UTF8.GetByteCount(r.Category) + Encoding.UTF8.GetByteCount(r.Value) + 128) + 256;
                         if (estimatedRecordBytes > 6 * 1024 * 1024) throw new InvalidDataException("inventory_record_budget_split_batch");
                         records = values.Select(r => (object)new { category = r.Category, index = r.Index, value = r.Value }).ToArray(); parsedLevels++;

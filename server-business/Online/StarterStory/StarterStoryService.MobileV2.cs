@@ -8,7 +8,8 @@ internal sealed partial class StarterStoryService
     private bool IsMobileV2(StarterStoryCaller caller)=>state.AdventurePlayers.TryGetValue(caller.CharacterId,out var p)&&p.MobileTaskFlow is not null;
     internal string MobileV2Capability(int id)=>mobileTaskFlow?.Capability(id)??"mobile_task_v2_disabled";
     private bool MobileV2Conditions(StarterStoryConditionRules rules,StoredAdventurePlayer p,LearningActor a,int id,bool finish,
-        List<StoredMobileTaskEquipmentProof>? visitedProofs=null) =>
+        List<StoredMobileTaskEquipmentProof>? visitedProofs=null,List<StoredMobileTaskItemAvailabilityProof>? visitedItems=null,
+        OnlineState? itemAuthorityState=null) =>
         rules.Evaluate(finish, new StarterStoryConditionContext(a.Level,
             // Preserve this profile's existing absent-variable zero behavior;
             // this callback does not normalize absent source configuration cells.
@@ -23,8 +24,13 @@ internal sealed partial class StarterStoryService
                 visitedProofs?.Add(proof);return true;
             },
             (key, expected) => p.Tasks.GetValueOrDefault(key) > expected,
-            (key, expected, mode) => GsTaskVariableComparison.Matches(p.Tasks.GetValueOrDefault(key),expected,mode)));
-    private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
+            (key, expected, mode) => GsTaskVariableComparison.Matches(p.Tasks.GetValueOrDefault(key),expected,mode),
+            condition=>{
+                if(finish||mobileTaskFlow?.AcceptItemAvailabilityEnabled!=true)return false;
+                var proof=MobileTaskItemAvailabilityPolicy.Current(itemAuthorityState??state,mobileTaskFlow,p,id,condition);
+                if(proof is null)return false;visitedItems?.Add(proof);return true;
+            }));
+    private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null,OnlineState? itemAuthorityState=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";
         string code=mobileTaskFlow.Capability(id);if(code.Length!=0)return code;
@@ -32,7 +38,7 @@ internal sealed partial class StarterStoryService
         if(Complete(p,id))return "starter_task_completed";
         if(finish ? ActiveSlot(p,id)==0 : ActiveSlot(p,id)!=0)return finish?"starter_task_not_accepted":"starter_task_already_accepted";
         if(!finish&&mobileTaskFlow.ActiveSlots.Any(slot=>p.Tasks[slot]!=0))return "mobile_task_v2_active_task_exists";
-        if(!MobileV2Conditions(d.Conditions!,p,a,id,finish))return "starter_prerequisite";
+        if(!MobileV2Conditions(d.Conditions!,p,a,id,finish,itemAuthorityState:itemAuthorityState))return "starter_prerequisite";
         if(time.GetUtcNow().ToUnixTimeMilliseconds()<MobileTaskSourceItemPolicy.CommittedTime(p))return "mobile_task_clock_rollback";
         var reserve=finish?d.FinishReserve:d.AcceptReserve;
         if(p.Inventory.FreeCells<reserve.FreeCells||p.Inventory.MaximumWeight-p.Inventory.CurrentWeight<reserve.FreeWeight)return "starter_inventory_reserve";
@@ -64,10 +70,11 @@ internal sealed partial class StarterStoryService
             // Replay the same read-only path before slot/bitmap/reward mutation; only
             // visited successful equipment leaves contribute historical proofs.
             List<StoredMobileTaskEquipmentProof>? visitedProofs=null;
-            if((finish?d.Conditions!.FinishExpression:d.Conditions!.AcceptExpression) is not null)
+            List<StoredMobileTaskItemAvailabilityProof>? visitedItems=rules.AcceptItemAvailabilityEnabled?[]:null;
+            if((finish?d.Conditions!.FinishExpression:d.Conditions!.AcceptExpression) is not null||rules.AcceptItemAvailabilityEnabled)
             {
                 visitedProofs=[];
-                if(!MobileV2Conditions(d.Conditions!,p,a,id,finish,visitedProofs))throw new InvalidDataException("task_condition_proof_changed");
+                if(!MobileV2Conditions(d.Conditions!,p,a,id,finish,visitedProofs,visitedItems,next))throw new InvalidDataException("task_condition_proof_changed");
             }
             int slot=finish?ActiveSlot(p,id):rules.ActiveSlots.First(s=>p.Tasks[s]==0);
             if(finish){foreach(int offset in new[]{0,10,20,30})p.Tasks[slot+offset]=0;p.Tasks[cell.Variable]|=cell.Mask;}
@@ -89,7 +96,7 @@ internal sealed partial class StarterStoryService
                 effects.Add(new("source-item-grant-only",action.SourceId,0,grant.Receipt.InstanceId,action.SourceName));
             }
             h.Receipts.Add(new(h.Receipts.Count+1,id,finish,checked(p.Revision+1),a.Level,slot,p.Experience-before,
-                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly(),cashBefore,a.Economy!.Cash!.Value-cashBefore,a.Economy.Cash.Value,Array.AsReadOnly(proofs)));
+                actions.Where(x=>x.Kind==StarterStoryActionKind.Statistic).Sum(x=>x.Amount),acceptedMs,grants.AsReadOnly(),cashBefore,a.Economy!.Cash!.Value-cashBefore,a.Economy.Cash.Value,Array.AsReadOnly(proofs)){ItemAvailabilityProofs=visitedItems?.AsReadOnly()});
         });
 }
 

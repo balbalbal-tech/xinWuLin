@@ -24,7 +24,11 @@ internal sealed record StoredMobileTaskReceipt([property:JsonRequired]int Sequen
     [property:JsonRequired]int Level,[property:JsonRequired]int ActiveSlot,[property:JsonRequired]long ExperienceAward,[property:JsonRequired]int Statistics,
     [property:JsonRequired]long AcceptedMs,[property:JsonRequired]IReadOnlyList<SourceItemGrantReceipt> ItemGrants,
     [property:JsonRequired]long CashBefore,[property:JsonRequired]long CashAward,[property:JsonRequired]long CashAfter,
-    [property:JsonRequired]IReadOnlyList<StoredMobileTaskEquipmentProof> EquipmentProofs);
+    [property:JsonRequired]IReadOnlyList<StoredMobileTaskEquipmentProof> EquipmentProofs)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<StoredMobileTaskItemAvailabilityProof>? ItemAvailabilityProofs {get;init;}
+}
 
 internal static class MobileTaskFlowPolicy
 {
@@ -116,6 +120,16 @@ internal static class MobileTaskFlowPolicy
                 if(!tasks.ContainsKey(cell.Variable)||catalog.ActiveSlots.Any(x=>!tasks.ContainsKey(x)))throw new InvalidDataException("mobile_task_v2_storage_uninitialized");
                 var sourceConditions=d.Conditions!;
                 var proved=new List<StoredMobileTaskEquipmentProof>();
+                var itemProofs=new List<StoredMobileTaskItemAvailabilityProof>();
+                if(catalog.AcceptItemAvailabilityEnabled ? r.ItemAvailabilityProofs is null||r.ItemAvailabilityProofs.Count>32||r.ItemAvailabilityProofs.Any(x=>x is null) : r.ItemAvailabilityProofs is not null)
+                    throw new InvalidDataException("task_item_receipt_version_or_catalog");
+                bool ItemAvailability(StarterStoryCondition condition)
+                {
+                    if(r.Finish)throw new InvalidDataException("task_item_finish_consume_unsupported");
+                    var proof=MobileTaskItemAvailabilityPolicy.FromValidatedPrefix(catalog,verifiedGrants,equipment.Take(equipIndex).ToArray(),
+                        p.CharacterId,p.CharacterGeneration,r.PlayerRevision-1,r.TaskId,condition);
+                    if(proof is null)return false;itemProofs.Add(proof);return true;
+                }
                 bool Equipment(StarterStoryCondition condition)
                 {
                     var proof=MobileTaskEquipmentPolicy.Proof(catalog,verifiedGrants,equipment.Take(equipIndex).ToArray(),condition,p.CharacterId,p.CharacterGeneration,r.PlayerRevision-1);
@@ -129,7 +143,8 @@ internal static class MobileTaskFlowPolicy
                     StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),
                     StarterStoryConditionKind.SpecifiedTaskComplete=>completed.Contains(x.Key),
                     StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(x.Value,p.Gender),
-                    StarterStoryConditionKind.SourceEquipment=>Equipment(x),_=>false});
+                    StarterStoryConditionKind.SourceEquipment=>Equipment(x),StarterStoryConditionKind.SourceItemAvailability=>ItemAvailability(x),_=>false});
+                if(catalog.AcceptItemAvailabilityEnabled&&!itemProofs.SequenceEqual(r.ItemAvailabilityProofs!))throw new InvalidDataException("task_item_receipt_prefix_proof");
                 if(!conditions||!proved.SequenceEqual(r.EquipmentProofs))throw new InvalidDataException("mobile_task_v2_receipt_prerequisite");
                 if(!r.Finish)
                 {

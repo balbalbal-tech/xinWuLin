@@ -85,11 +85,17 @@ internal sealed partial class StarterStoryService
         }
     }
 
-    private StarterStoryView Project(StoredAdventurePlayer player, LearningActor actor, string npcKey, StarterStoryFixedContactProof? contact=null)
+    private StarterStoryView Project(StoredAdventurePlayer player, LearningActor actor, string npcKey, StarterStoryFixedContactProof? contact=null,OnlineState? itemAuthorityState=null)
     {
         var tasks = catalog.Definitions.Values.Where(task => TaskVisible(player, task.Id)).OrderBy(task => task.Id).Select(task =>
         {
-            string accept = contact is null?AcceptCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,false,contact), finish = contact is null?FinishCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,true,contact);
+            string accept,finish;
+            if(mobileTaskFlow?.AcceptItemAvailabilityEnabled==true&&player.MobileTaskFlow is not null)
+            {accept=MobileV2Code(player,actor,npcKey,task.Id,false,contact,itemAuthorityState);finish=MobileV2Code(player,actor,npcKey,task.Id,true,contact,itemAuthorityState);}
+            else
+            {
+                accept = contact is null?AcceptCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,false,contact); finish = contact is null?FinishCode(player, actor, npcKey, task.Id):MobileV2Code(player,actor,npcKey,task.Id,true,contact);
+            }
             return new StarterStoryTaskView(task.Id, task.Name, task.FromKey, task.ToKey, ActiveSlot(player, task.Id) != 0,
                 Complete(player, task.Id), task.Conditions is { } conditions ? player.MobileTaskFlow is not null?MobileV2Conditions(conditions,player,actor,task.Id,true):ConditionsMet(conditions, player, actor, task.Id,true) : ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
                 RenderDialogue(task.AcceptDialogue, task.FromNpc, state.Characters[player.CharacterId].Name, player.Gender),
