@@ -33,7 +33,7 @@ internal static partial class MobileRootMedicinePolicy
         MobileRootMedicineContract.CanonicalRules+"|"+DomainRules+"|source="+MobileMedicineSource.Sha256))).ToLowerInvariant();
     private static readonly Lazy<(ImmediateMedicineDefinition Hp,ImmediateMedicineDefinition Mp)> Source=new(()=>
     {
-        var catalog=MobileImmediateMedicineCatalog.Load(Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt"));
+        var catalog=MobileImmediateMedicineCatalog.LoadOriginal();
         var hp=catalog.Require(1,0,42,ImmediateMedicineEffect.LifePercent);var mp=catalog.Require(1,0,45,ImmediateMedicineEffect.ManaPercent);
         if(hp.MaximumStack!=MobileRootMedicineContract.MaximumStack||mp.MaximumStack!=MobileRootMedicineContract.MaximumStack)
             throw new InvalidDataException("root_medicine_original_source");

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "status": "PARENT_INTEGRATION_PASS_CONFIGURATION_ONLY",
+  "dateUtc": "2026-10-25",
+  "published": false,
+  "scope": "Six existing TASK/ITEM production consumer bindings; no new gameplay admission or source semantics",
+  "authority": "Current parent completion for these exact bytes; worker component-stage pending statements remain frozen historical evidence",
+  "baseline": {
+    "publishedV10Commit": "08fb0a202202a58c77e77ea3ce50f057506bd02a",
+    "v10HostSha256": "454e5e7e92e8c429a5ad455cb06c3dd85646031263e955dc251e784d076e209c",
+    "rootHeadAtAssignment": "0a6a811",
+    "rootHeadAtAssignmentSource": "parent instruction; remote preimage/publication verification remains root-owned"
+  },
+  "inputManifests": [
+    {
+      "path": "fixed-medicine-canonical-20261025/manifest.json",
+      "bytes": 1080,
+      "sha256": "c893e83b4a3d05c40ebc65abe8a0615df23c2f154beb027239a23bf62428933d",
+      "gitBlob": "40d6525c0de205871570a4fe85e3f4dde5f587a7"
+    },
+    {
+      "path": "task-starter-reward-binding-20261025/manifest.json",
+      "bytes": 3722,
+      "sha256": "727b4fcd795c31ce70a075af0cfb7f02792385ebefeec14adbe875e93f90360e",
+      "gitBlob": "cec66f33e237e0168d315147210ebaebfaf14d87"
+    },
+    {
+      "path": "task-medicine-integration-20261025/manifest.json",
+      "bytes": 854,
+      "sha256": "8f555910e590523d6d9af00c2a4239457de28663ae09164f7584d65818c857f2",
+      "gitBlob": "2cf909d1f2c6373254325fa2fad64e82b78248cf"
+    },
+    {
+      "path": "task-medicine-integration-20261025/task-actual-host-manifest.json",
+      "bytes": 1768,
+      "sha256": "9bf02c3efdac03ada372e206b95a1a97b186f411c43e82fc2d63f160d304dd48",
+      "gitBlob": "58621b2a5c2f315c6d19b8cda09ee72844a3fe54"
+    }
+  ],
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "1170b9848a4c5ad7c6b0897e80db56e0b7bf0b36e604c8c5f17060c3a38659f9",
+    "pdbSha256": "b0850199ef3f70039c0ce25ec76ef98406d710fae3e5b2ffff8e83dc68e268a1",
+    "pdbDocumentCount": 681,
+    "pdbMismatchCount": 0,
+    "changedPdbDocumentsExactlySix": true,
+    "allOtherPdbDocumentsUnchangedFromV10": true,
+    "embeddedResourceCount": 58,
+    "embeddedResourcesUnchangedFromV10": true,
+    "assemblyReferencesUnchangedFromV10": true,
+    "proofReceipt": {
+      "localArtifact": "semantic-integration-20261025/task-medicine-proof.json",
+      "bytes": 251781,
+      "sha256": "5f2dab2e21ce99f7a7381430aa979db8a41c65192aa1c59bfb851fb0a32d106c",
+      "gitBlob": "26d22ed06a68f17d0234142fe224d57454049065"
+    },
+    "reviewMethod": "Existing parent PDB proof inspected; six publication overlays and current source hashes independently matched expected/actual entries; no rebuild or PDB extraction in packet assembly",
+    "productionSources": [
+      {
+        "path": "server-business/Online/MobileImmediateMedicineCatalog.cs",
+        "preimageSha256": "e43bbf5bcca38cf3332cbe3e14213c9f6e1fd4065090773f2e667ce16e5e71cf",
+        "integratedSha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
+        "pdbExpectedSha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
+        "pdbActualSha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileMedicineSource.cs",
+        "preimageSha256": "50c8ce8a9f0ab9b4cda270d63f19233d2f87d4636368d8d73e11b44354907c5b",
+        "integratedSha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
+        "pdbExpectedSha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
+        "pdbActualSha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
+        "preimageSha256": "7a3b78757a0ef17d038b0f5a039f09c541a25de66edf817b282384e32ea1238c",
+        "integratedSha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
+        "pdbExpectedSha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
+        "pdbActualSha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileRootMedicine.cs",
+        "preimageSha256": "85ce361576db314eb030a299ea930dd5f9ecaad7d17bc593199b9fda8ccf894c",
+        "integratedSha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
+        "pdbExpectedSha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
+        "pdbActualSha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+        "preimageSha256": "bd7c60586c04c9033b571cbeb2063a943db6f1a25538f41c656ae6df9082f370",
+        "integratedSha256": "c49f2bc1fe940ad492fb1d1bdc4f5f5d12e20a9df60f9e44fa7349c02c4e7e45",
+        "pdbExpectedSha256": "c49f2bc1fe940ad492fb1d1bdc4f5f5d12e20a9df60f9e44fa7349c02c4e7e45",
+        "pdbActualSha256": "c49f2bc1fe940ad492fb1d1bdc4f5f5d12e20a9df60f9e44fa7349c02c4e7e45",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+        "preimageSha256": "a79956c82f9ec080372c8c8942e447fc7faea284aaa789fb56a4bf2ae504acbd",
+        "integratedSha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+        "pdbExpectedSha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+        "pdbActualSha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+        "overlayAndCurrentSourceMatch": true
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "checkpoint": "V10 unchanged",
+    "publishedCopy": "docs/verification/task-medicine-consumer-bindings-20261025/preflight.v10.20261025.jsonl",
+    "bytes": 23502,
+    "sha256": "b06021916fe7d60b22b046081c6429b5e5d6737511eaf24c9cc5a71f3d3f51a3",
+    "gitBlob": "b3367f753afa2f582d376274d72e70f7ef85ed9b",
+    "lines": 80,
+    "allBytesEqualPriorV10": true,
+    "priorArtifact": "semantic-integration-20261025/consumer-v10-preflight.jsonl",
+    "reviewedSourceFiles": 66,
+    "resources": 43,
+    "runtimeSources": 29,
+    "changedProductionFilesAlreadyPinnedByV10": [],
+    "existingLockRefreshRequired": false,
+    "gitattributesChanged": false,
+    "meaning": "Configuration startup observations only; not a medicine or task gameplay test"
+  },
+  "actualHostChecks": {
+    "medicine": {
+      "evidence": "docs/item-configuration/fixed-original-medicine/evidence.json",
+      "noProductionSourceShadowing": true,
+      "exactOriginalBytes": 115583,
+      "exactRecordsEqual": 2,
+      "hpRecordSha256": "594961888cc3034d1f41f73b55d17a20693b41efd07052e5995dda216f85a6ca",
+      "mpRecordSha256": "941e4ae39f50647a666d305e724658f2ed3fcbd9694d3498893f4e7179356959",
+      "rootPolicyInvoked": false
+    },
+    "task": {
+      "evidence": "docs/task-configuration/starter-original-reward/actual-host-result.json",
+      "noShadowCatalogCompiled": true,
+      "fourClonesSameImmutableDescriptor": true,
+      "baselineStaticDefinitionParity": true,
+      "staticAdmission": [
+        261,
+        262,
+        263
+      ]
+    }
+  },
+  "medicineBoundary": {
+    "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "sourcePath": "settings/item/usable.txt",
+    "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+    "sourceGitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+    "rows": [
+      {
+        "physicalLine": 120,
+        "tuple": [
+          1,
+          0,
+          42
+        ],
+        "rawRowSha256": "e9636b2dce828d3b4e484b3f013e53a4a0971549c74a483e8051fac4eaba457d"
+      },
+      {
+        "physicalLine": 123,
+        "tuple": [
+          1,
+          0,
+          45
+        ],
+        "rawRowSha256": "2be51748adc0e57c0431a81b4879bfe515505c81c031849afcbcfb79b1370190"
+      }
+    ],
+    "routing": "Only fixed HP/MP/Root Lazies use LoadOriginal -> canonical original bytes -> unchanged ParseVerified/Require",
+    "unchanged": [
+      "direct Load(path)",
+      "NEW/archived medicine registries and configured supply profiles",
+      "item admission, grants, quantities, IDs and inventory ownership",
+      "policy/profile hashes, replay and wire logic",
+      "fixed Max100 and Root HP105/MP110 resource domains"
+    ],
+    "dependencyErrorRelocation": "These three paths no longer depend on loose usable.txt IO/missing/permission/read/length/hash failures. Canonical manifest/part/aggregate/table/row/byte/blob/pin failures replace them, without fallback. This does not preserve all source-loading errors."
+  },
+  "taskBoundary": {
+    "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "mainTask": {
+      "id": 262,
+      "physicalLine": 217,
+      "finishReferences": "243&244"
+    },
+    "prize": {
+      "id": 244,
+      "physicalLine": 175,
+      "arguments": "0,0,10015,1,1,-1,-1,-1,-1,-1,-1"
+    },
+    "weapon": {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 988,
+      "sourceBytes": 671894,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceGitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "rawRowSha256": "010c2e059d3a66c09d7895da4bfa1c089ddd9e77d4beaebe73e36b5c4f1f5b0a",
+      "fields": {
+        "Name": "侠少护腕",
+        "Genre": 0,
+        "Detail": 0,
+        "Particular": 10015,
+        "Weight": 35,
+        "RequiredLevel": 1
+      }
+    },
+    "ownership": "Catalog-owned immutable descriptor is created after existing pinned manifest/contract/original-file/exact-row checks, before optional inputs; all four With* copies retain it. Optional SourceItems/sidecars/NEW overrides are not descriptor sources. Internal row factory is not an independent authentication API.",
+    "consumers": [
+      "ordinary GrantWeapon construction",
+      "ordinary SourceItem capacity weight"
+    ],
+    "unchanged": [
+      "frozen Reward* parity/ownership/equip/combat predicates",
+      "quantity1, generation1, equipment slot2 and old SourceCatalogSha256",
+      "ID allocator, effects/order, durable transaction behavior and schemas",
+      "shipping task admission261/262/263"
+    ],
+    "notEstablished": [
+      "generic Item execution",
+      "native AddItem semantics",
+      "unknown item/template winner",
+      "new task awards or completion semantics"
+    ]
+  },
+  "historicalEvidencePreserved": [
+    "worker component-stage pending prose",
+    "published V10 proof/checkpoint/receipt",
+    "tools/source-configuration-query/entrypoint-audit.v1.json",
+    "docs/source-task-equip-contract/native-evidence.json",
+    "docs/source-task-item-accept-forwarding/verification.json"
+  ],
+  "queryCallGraphDelta": "StarterStory catalog query adds only pure original descriptor parsing and frozen-field checks; no service, grant, state mutation or Lua route.",
+  "notExecuted": [
+    "Host service/startup or listeners",
+    "grants or inventory mutation",
+    "restore arithmetic or replay",
+    "gameplay or broad runtime acceptance tests",
+    "Lua or original GS executable"
+  ],
+  "assemblyActions": "Copied only explicit frozen manifest files plus three parent evidence documents; no shared source, worker-file, Git or build changes. Remote preimages and publication remain root-owned."
+}

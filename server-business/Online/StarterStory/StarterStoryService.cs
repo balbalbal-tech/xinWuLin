@@ -365,7 +365,7 @@ internal sealed partial class StarterStoryService
     {
         long before = player.Tasks[3378]; player.Tasks[3378] = 0; effects.Add(new("task-variable-set", 657, before, 0, "3378"));
     }
-    private static void GrantWeapon(StoredAdventurePlayer player, StarterStoryAction action, List<StarterStoryEffect> effects)
+    private void GrantWeapon(StoredAdventurePlayer player, StarterStoryAction action, List<StarterStoryEffect> effects)
     {
         // Defense in depth after whole-phase admission, before any item mutation.
         string capacity = OrdinarySourceGrantCapacityCode(player, [action]);
@@ -373,9 +373,10 @@ internal sealed partial class StarterStoryService
         int cell = player.Inventory.BagSlots.IndexOf(0);
         if (cell < 0) throw new InvalidDataException("starter_inventory_capacity");
         long id = player.Inventory.NextInstanceId;
-        var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = StarterStoryCatalog.RewardGenre,
-            Detail = StarterStoryCatalog.RewardDetail, Particular = StarterStoryCatalog.RewardParticular, Name = StarterStoryCatalog.RewardName,
-            Quantity = 1, Weight = StarterStoryCatalog.RewardWeight, RequiredLevel = StarterStoryCatalog.RewardRequiredLevel,
+        var reward = catalog.OriginalReward;
+        var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = reward.Genre,
+            Detail = reward.Detail, Particular = reward.Particular, Name = reward.Name,
+            Quantity = 1, Weight = reward.Weight, RequiredLevel = reward.RequiredLevel,
             EquipmentSlot = StarterStoryCatalog.RewardEquipmentSlot, SourceCatalogSha256 = StarterStoryCatalog.SourceSha256 };
         player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
         effects.Add(new("item-grant", action.SourceId, 0, id, action.Text));
@@ -402,11 +403,11 @@ internal sealed partial class StarterStoryService
 
     // NEW ordinary adapter safety, separate from the original per-phase reserve.
     // ApplySourceActions executes these lists in order. Its ordinary SourceItem
-    // branch grants one fixed RewardWeight weapon; no other supported action
+    // branch grants one pinned original reward weapon; no other supported action
     // changes item cells, carried weight or NextInstanceId. This is not a generic
     // configured-item adapter and must change together with GrantWeapon if that
     // adapter changes. Mobile schema4 and bounded legacy handlers do not use it.
-    private static string OrdinarySourceGrantCapacityCode(StoredAdventurePlayer player, IReadOnlyList<StarterStoryAction>? actions)
+    private string OrdinarySourceGrantCapacityCode(StoredAdventurePlayer player, IReadOnlyList<StarterStoryAction>? actions)
     {
         if (actions is null) return "";
         int freeCells = player.Inventory.FreeCells;
@@ -416,8 +417,8 @@ internal sealed partial class StarterStoryService
         {
             if (action.Kind != StarterStoryActionKind.SourceItem) continue;
             if (nextId > int.MaxValue) return "starter_item_identity_exhausted";
-            if (freeCells < 1 || freeWeight < StarterStoryCatalog.RewardWeight) return "starter_inventory_capacity";
-            freeCells--; freeWeight -= StarterStoryCatalog.RewardWeight; nextId++;
+            if (freeCells < 1 || freeWeight < catalog.OriginalReward.Weight) return "starter_inventory_capacity";
+            freeCells--; freeWeight -= catalog.OriginalReward.Weight; nextId++;
         }
         return "";
     }

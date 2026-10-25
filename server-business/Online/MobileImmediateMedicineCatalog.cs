@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Security.Cryptography;
 using System.Text;
 namespace Jianxia2.BusinessHost;
@@ -47,7 +48,11 @@ internal sealed class MobileImmediateMedicineCatalog
         byte[] bytes=new byte[checked((int)file.Length)];file.ReadExactly(bytes);
         return ParseVerified(bytes,MobileMedicineSource.Sha256);
     }
-    // Production Load fixes the trust anchor; synthetic fixtures supply their own digest only in tests.
+    // Shipping consumers use authenticated original ITEM configuration, never loose-file fallback.
+    internal static MobileImmediateMedicineCatalog LoadOriginal()=>ParseVerified(
+        CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,"settings/item/usable.txt",MobileMedicineSource.Sha256,1048576),
+        MobileMedicineSource.Sha256);
+    // Fixed-original and direct Load keep the trust anchor; synthetic fixtures supply their own digest only in tests.
     internal static MobileImmediateMedicineCatalog ParseVerified(byte[] bytes,string expectedSha256)
     {
         if(bytes.Length is <1 or >1048576||expectedSha256.Length!=64||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedSha256)

@@ -19,6 +19,37 @@ internal sealed class StarterStoryCatalog
     internal const int RewardGenre = 0, RewardDetail = 0, RewardParticular = 10015,
         RewardWeight = 35, RewardRequiredLevel = 1, RewardEquipmentSlot = 2;
     internal const string RewardName = "侠少护腕";
+    // Immutable values from the pinned original row, not configurable grants or task overlays.
+    internal sealed class OriginalRewardDescriptor
+    {
+        internal string Name { get; }
+        internal int Genre { get; }
+        internal int Detail { get; }
+        internal int Particular { get; }
+        internal int Weight { get; }
+        internal int RequiredLevel { get; }
+        private OriginalRewardDescriptor(string[] cells)
+        {
+            Name = cells[0];
+            Genre = int.Parse(cells[1], CultureInfo.InvariantCulture);
+            Detail = int.Parse(cells[2], CultureInfo.InvariantCulture);
+            Particular = int.Parse(cells[3], CultureInfo.InvariantCulture);
+            Weight = int.Parse(cells[4], CultureInfo.InvariantCulture);
+            RequiredLevel = int.Parse(cells[14], CultureInfo.InvariantCulture);
+            // Frozen capability boundary: reading source values must not widen admission.
+            if (Name != RewardName || Genre != RewardGenre || Detail != RewardDetail ||
+                Particular != RewardParticular || Weight != RewardWeight || RequiredLevel != RewardRequiredLevel)
+                throw new InvalidDataException("starter_original_reward_domain");
+        }
+        internal static OriginalRewardDescriptor FromVerifiedWeapon(JsonElement weapon)
+        {
+            var row = weapon.GetProperty("rows").EnumerateArray().Single();
+            if (weapon.GetProperty("path").GetString() != "settings/item/weapon.txt" || row.GetProperty("line").GetInt32() != 988)
+                throw new InvalidDataException("starter_original_reward_row");
+            return new(Cells(row));
+        }
+    }
+    internal OriginalRewardDescriptor OriginalReward { get; }
     private readonly ReadOnlyDictionary<int, StarterStoryDefinition> definitions;
     internal IReadOnlyDictionary<int, StarterStoryDefinition> Definitions => definitions;
     internal SourceItemCatalog SourceItems {get;private init;}=SourceItemCatalog.Shipping;
@@ -33,17 +64,17 @@ internal sealed class StarterStoryCatalog
         var novice=Jianxia2.BusinessHost.NoviceHunting.NoviceCatalog.Load(root);
         var combined=definitions.ToDictionary(x=>x.Key,x=>x.Value);
         foreach(var task in novice.Definitions.Values)combined.Add(task.Id,task);
-        return new(combined,CityTour,Training,Town){Novice=novice};
+        return new(combined,OriginalReward,CityTour,Training,Town){Novice=novice};
     }
-    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null, Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? training = null, Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? town = null)
-    { definitions = new(values); CityTour = cityTour; Training = training; Town = town; }
+    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, OriginalRewardDescriptor originalReward, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null, Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? training = null, Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? town = null)
+    { OriginalReward = originalReward; definitions = new(values); CityTour = cityTour; Training = training; Town = town; }
     internal StarterStoryCatalog WithCityTour(string root)
     {
         if (CityTour is not null) throw new InvalidOperationException("city_catalog_already_enabled");
         var city = Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root, includeFemale: true);
         var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
         foreach (var task in city.Definitions.Values) combined.Add(task.Story.Id, task.Story);
-        return new(combined, city);
+        return new(combined, OriginalReward, city);
     }
 
     internal StarterStoryCatalog WithStarterTraining(string root)
@@ -52,7 +83,7 @@ internal sealed class StarterStoryCatalog
         var training = Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog.Load(root);
         var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
         combined.Add(training.Definition.Id, training.Definition);
-        return new(combined, CityTour, training);
+        return new(combined, OriginalReward, CityTour, training);
     }
 
     internal StarterStoryCatalog WithStarterTown(string root)
@@ -61,7 +92,7 @@ internal sealed class StarterStoryCatalog
         var town = Jianxia2.BusinessHost.StarterTown.StarterTownCatalog.Load(root);
         var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
         foreach (var task in town.Definitions.Values) combined.Add(task.Id, task);
-        return new(combined, CityTour, Training, town);
+        return new(combined, OriginalReward, CityTour, Training, town);
     }
 
     internal static StarterStoryCatalog Load(string resourceRoot, SourceItemCatalog? sourceItems=null)
@@ -106,6 +137,7 @@ internal sealed class StarterStoryCatalog
             foreach (var row in root.GetProperty(property).EnumerateArray()) VerifyRow(row, sources[path]);
         foreach (var row in root.GetProperty("weapon").GetProperty("rows").EnumerateArray())
             VerifyRow(row, sources["settings/item/weapon.txt"]);
+        var originalReward = OriginalRewardDescriptor.FromVerifiedWeapon(root.GetProperty("weapon"));
         // Server-owned current deployment content; never a save/client-selected path.
         string itemRoot=Path.Combine(resourceRoot,"source-item-grants");
         if(sourceItems is null&&Directory.Exists(itemRoot))
@@ -122,15 +154,15 @@ internal sealed class StarterStoryCatalog
             string overlay = Path.Combine(resourceRoot, "task-content-overrides.json");
             if (File.Exists(overlay) || Directory.Exists(overlay))
                 throw new InvalidDataException("mobile_starter_original_profile_overlay_unsupported");
-            return CompileOrdinaryMobileProfile(root, sourceItems);
+            return CompileOrdinaryMobileProfile(root, sourceItems, originalReward);
         }
         var compiled = GsTaskSourceCatalog.Compile(sources, resourceRoot, ManifestSha256,sourceItems);
         var definitions = compiled.Admissions.Where(x => x.Definition is not null).ToDictionary(x => x.Id, x => x.Definition!);
         if (definitions.Count == 0) throw new InvalidDataException("task_catalog_no_supported_definitions");
-        return new(definitions) { SourceAdmission = compiled,SourceItems=sourceItems };
+        return new(definitions, originalReward) { SourceAdmission = compiled,SourceItems=sourceItems };
     }
 
-    private static StarterStoryCatalog CompileOrdinaryMobileProfile(JsonElement root, SourceItemCatalog sourceItems)
+    private static StarterStoryCatalog CompileOrdinaryMobileProfile(JsonElement root, SourceItemCatalog sourceItems, OriginalRewardDescriptor originalReward)
     {
         // All rows below have already passed the shared manifest, contract SHA,
         // original-file SHA/Git-blob and exact-row checks above. Keep that identity
@@ -157,7 +189,7 @@ internal sealed class StarterStoryCatalog
                 });
         }
         if (definitions.Count != 3) throw new InvalidDataException("starter_task_count");
-        return new(definitions) { SourceItems = sourceItems };
+        return new(definitions, originalReward) { SourceItems = sourceItems };
     }
 
     private static string OrdinaryNpcKey(string name) => name switch { "野叟" => "yesou", "武器店老板" => "weapons", _ => throw new InvalidDataException("starter_npc_domain") };

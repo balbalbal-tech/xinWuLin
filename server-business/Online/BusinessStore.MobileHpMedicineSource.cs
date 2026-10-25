@@ -12,9 +12,8 @@ internal static class MobileHpMedicineSource
     // 713D2C checks attr9B==6 and reverses into damage. The runtime capability
     // explicitly refuses that branch; medicine must never revive a dead Player.
     // The legacy Max100 entry now consumes the same pinned source definition;
-    // its original finite resource domain and rejection behavior are unchanged.
-    private static readonly Lazy<ImmediateMedicineDefinition> Current=new(()=>MobileImmediateMedicineCatalog.Load(
-        Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")).Require(1,0,42,ImmediateMedicineEffect.LifePercent));
+    // its finite resource-domain rejections are unchanged (source-loading errors differ).
+    private static readonly Lazy<ImmediateMedicineDefinition> Current=new(()=>MobileImmediateMedicineCatalog.LoadOriginal().Require(1,0,42,ImmediateMedicineEffect.LifePercent));
     internal static int RestoreLife(int before,int maximum)
     {
         if(maximum!=100||before<1||before>=maximum)throw new InvalidOperationException("mobile_hp_medicine_health_domain_or_full");

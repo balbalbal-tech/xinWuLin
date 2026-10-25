@@ -16,9 +16,8 @@ internal static class MobileMedicineSource
     // Original 714216 AddNeiLiPercent: signed32 multiplication/division, then
     // clamp the increment to the missing MP. The current profile is exactly100.
     // The legacy Max100 entry now consumes the same pinned source definition;
-    // its original finite resource domain and rejection behavior are unchanged.
-    private static readonly Lazy<ImmediateMedicineDefinition> Current=new(()=>MobileImmediateMedicineCatalog.Load(
-        Path.Combine(AppContext.BaseDirectory,"MobileMedicine","Resources","usable.txt")).Require(1,0,45,ImmediateMedicineEffect.ManaPercent));
+    // its finite resource-domain rejections are unchanged (source-loading errors differ).
+    private static readonly Lazy<ImmediateMedicineDefinition> Current=new(()=>MobileImmediateMedicineCatalog.LoadOriginal().Require(1,0,45,ImmediateMedicineEffect.ManaPercent));
     internal static int RestoreMana(int before,int maximum)
     {
         if(maximum!=100||before<0||before>=maximum)
