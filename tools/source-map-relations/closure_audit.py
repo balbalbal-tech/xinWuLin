@@ -95,6 +95,15 @@ def verify_converted_receipt(receipt,guid,path,declared,raw):
  require(receipt.get('guid')==guid and receipt.get('decodedBytesVerified') is True and receipt['repository']=='balbalbal-tech/xinWuLin' and receipt['revision']=='c68294fadf3699c5e9892bf28839a628f893071d' and receipt['path']==expected_path and receipt['sourcePath']==path,'converted receipt exact path/revision')
  require(receipt['sha256']==sha(raw) and receipt['expectedSha256']==declared['sha256'] and receipt['gitBlob']==blob(raw) and receipt['bytes']==len(raw) and receipt['expectedBytes']==len(raw),'converted receipt original byte identity')
 
+def shared_payload_receipt(receipt):
+ if 'sharedPayloadWitness' not in receipt:return False
+ require(receipt['sharedPayloadWitness'] is True and receipt.get('independentRetrieval') is False and receipt.get('payloadWitnessMode')=='SharedVerifiedGitBlobTransport','shared payload provenance mode')
+ proof=receipt.get('transportProvenance',{})
+ require(proof.get('gitBlob')==receipt['gitBlob'] and proof.get('sha256')==receipt['sha256'] and proof.get('bytes')==receipt['bytes'],'shared payload transport identity')
+ require(proof.get('originalExportCommit')==receipt['revision'] and proof.get('originalExportPath')==receipt['path'] and proof.get('independentDownloads')==1,'shared payload original export association')
+ require(proof.get('sourceRepositoryModified') is False and bool(re.fullmatch('[0-9a-f]{40}',proof.get('transportCommit',''))),'shared payload transport provenance')
+ return True
+
 def verify_null_cell_reference(body,tile,cell):
  xyz=cell['cell'];require(len(xyz)==3 and all(type(v) is int for v in xyz),'null cell coordinate shape')
  pattern=r'^  - first: \{x: '+str(xyz[0])+r', y: '+str(xyz[1])+r', z: '+str(xyz[2])+r'\}\n(.*?)(?=^  - first:|^  [A-Za-z_]|\Z)'
@@ -207,7 +216,7 @@ def audit(workspace,map_ids=(25,8),layout=None):
    except (KeyError,AssertionError,IndexError):mismatches.append({'guid':clip,'reason':'RootSpriteAnimationFramesMismatch'});continue
    anim_verified+=1
    for f in frames:edges.append({'kind':'animationFrameSprite','fromGuid':clip,'toGuid':f['sprite'],'time':f['time'],'sourcePath':clip_path})
-  texture_verified=[];texture_pending=[];texture_mismatch=[];converted_verified=[]
+  texture_verified=[];texture_pending=[];texture_mismatch=[];converted_verified=[];shared_converted=[]
   for guid,declared in sorted(m['textures'].items()):
    path=declared['source'];rdecl=conv['textures'].get(guid)
    if rdecl is None or any(rdecl[k]!=declared[k] for k in ['path','sha256','source','width','height']):texture_mismatch.append({'guid':guid,'reason':'TextureDeclarationDisagreement'});continue
@@ -222,7 +231,10 @@ def audit(workspace,map_ids=(25,8),layout=None):
    receipt=converted_receipts.get(guid)
    if receipt is not None:
     verify_converted_receipt(receipt,guid,path,declared,raw)
-    if guid not in converted_verified:converted_verified.append(guid)
+    if shared_payload_receipt(receipt):
+     shared_converted.append(guid)
+     if guid in converted_verified:converted_verified.remove(guid)
+    elif guid not in converted_verified:converted_verified.append(guid)
    texture_verified.append({'guid':guid,'path':path,'sha256':declared['sha256'],'gitBlob':blob(raw),'bytes':len(raw)})
   # Scene dependency arrays are read lexically, never executed. Require exact map sidecar array order.
   scene_path=scene_associations[mid];scene=read(relative(root,scene_path),64*1024**2);require(sha(scene)==r['sourceSceneSha256'],'scene source SHA256');scene_blocks={int(mm[2]):(int(mm[1]),mm[3]) for mm in re.finditer(r'^--- !u!(\d+) &(-?\d+)(?: stripped)?\r?\n(.*?)(?=^--- !u!|\Z)',scene.decode('utf8'),re.M|re.S)}
@@ -292,6 +304,12 @@ def audit(workspace,map_ids=(25,8),layout=None):
     if g not in index:externals[g].add(path)
   raw_closed=not(pending or invalid or duplicate or mismatches or texture_pending or texture_mismatch or unknown or unsupported_materials or externals) and len(r['animations'])==anim_verified
   allrows.append({'clientMapId':mid,'name':name,'mapPayloadSha256':sha(mapraw),'renderingSha256':sha(rraw),'sourceSceneSha256':sha(scene),'declaredSourceIndexSha256':sha(json.dumps(expected,sort_keys=True,separators=(',',':')).encode()),'sourceIndexAuthority':'Contained in exact SHA-pinned converted map payload','declaredSourceCountsByDirectory':dict(collections.Counter(str(pathlib.PurePosixPath(p).parent) for p in expected)),'parsedUnityObjectClassCounts':dict(collections.Counter(str(typ) for ds in parsed.values() for typ,d in ds.values())),'verifiedSceneMeshObjectReferences':mesh_object_checks,'declaredSourcePayloads':len(expected),'verifiedSourcePayloads':len(verified),'verifiedSourceMetaFiles':len(metas),'missing':pending,'invalid':invalid,'duplicateSourceGuids':duplicate,'renderSpriteGuidCount':len(sprite_guids),'verifiedSpriteTextureEdges':len(sprite_textures),'sourceNullTextureSprites':nullsprites,'declaredAnimations':len(r['animations']),'verifiedDefaultStateAnimations':anim_verified,'verifiedSceneSpriteDrawReferences':direct_checked,'verifiedSceneSpriteMaterialReferences':material_checked,'sourceMeshRendererComponents':mesh_components,'enabledSourceMeshRenderers':enabled_mesh_components,'disabledMeshRendererNonBuiltinMaterialGuids':sorted(disabled_mesh_materials),'nonBuiltinMeshFilterGuidResolution':[{'guid':g,'verifiedSourcePath':index.get(g)} for g in sorted(mesh_filter_guids)],'declaredTilemaps':len(m.get('tilemaps',[])),'verifiedSceneTileArrays':tile_verified,'serializedTileAssetGuidCount':len(tileassets),'declaredTextures':len(m['textures']),'verifiedOriginalTextureBytes':len(texture_verified),'texturePending':texture_pending,'textureMismatches':texture_mismatch,'unknownEdges':unknown,'mismatches':mismatches,'unsupportedExportMaterials':unsupported_materials,'externalGuidsOutsideDeclaredIndex':[{'guid':g,'referrers':sorted(v)} for g,v in sorted(externals.items())],'integrityStatus':'FAIL' if (invalid or duplicate or mismatches or texture_mismatch) else 'PASS','sourceGuidUniquenessScope':'Declared source paths of this map only','sourceGuidIndex':dict(sorted(index.items())),'verifiedSourceIdentities':[dict(verified[p],meta=metas.get(p)) for p in sorted(verified)],'verifiedTextureIdentities':texture_verified,'edges':edges,'declaredRenderingSourceDependenciesByteClosed':raw_closed,'closureScope':'Pinned exported render dependency set, not complete Unity scene/runtime behavior','independentConvertedPngWitnessCount':len(converted_verified),'independentConvertedPngWitnessGuids':converted_verified,'allConvertedPngPayloadsIndependentlyVerified':len(converted_verified)==len(m['textures']),'convertedReceiptIndexSha256':converted_receipt_pin,'convertedProofMode':'PinnedConnectorDecodedByteReceiptsPlusActualOriginalHashComparison' if converted_receipt_pin else 'MaterializedConvertedPayloadSamplesOnly','physicalSceneBindingProven':False,'renderReady':False,'runtimeActivation':False,'excluded':['Original Addressables load-key registry','Unity scripts and shader execution','Geometry/pixel/rendering equivalence','Non-default animation states and non-sprite curves','Unexported lighting/audio/gameplay dependencies','Disabled mesh renderer external material dependencies',*(['Independent reread of every converted Godot PNG'] if len(converted_verified)!=len(m['textures']) else [])]})
+  if shared_converted:
+   allrows[-1]['verifiedConvertedPngWitnessCount']=len(converted_verified)+len(shared_converted)
+   allrows[-1]['sharedPayloadWitnessCount']=len(shared_converted)
+   allrows[-1]['sharedPayloadWitnessGuids']=shared_converted
+   allrows[-1]['allConvertedPngPayloadsVerified']=len(converted_verified)+len(shared_converted)==len(m['textures'])
+   allrows[-1]['convertedProofMode']='IndependentDecodedByteReceiptsPlusExplicitSharedGitBlobPayload'
   if null_cell_evidence:
    allrows[-1]['sourceNullTextureCellEvidence']=null_cell_evidence
    allrows[-1]['sourceSemanticLimitations']={'activeSourceNullTextureCells':len(null_cell_evidence),'allNullSourceCellsActuallyVerified':all(x['sourceSpriteNullTextureVerified'] and x.get('sceneCellReferenceVerified') for x in null_cell_evidence),'tilemapSourceSemanticallyComplete':False,'byteClosureDoesNotRepairOriginalNullTextures':True}

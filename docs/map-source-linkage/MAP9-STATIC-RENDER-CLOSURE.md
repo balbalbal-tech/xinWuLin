@@ -52,3 +52,25 @@ map IDs require exact entries in the SHA-pinned prior scene linkage index; no
 numeric or basename identity inference is accepted. All parsing bounds remain
 unchanged: original scene64MiB, current map9 payload64MiB. The separately discussed
 map35 offline128MiB budget was not needed or applied here.
+
+### Full fixture reproduction versus ordinary repository tests
+
+The parser suite includes optional original-source fixture integration checks.
+A normal repository checkout without those external witness inputs intentionally
+skips them; this does not mean they passed. The recorded no-skip run used the
+materialized cloud witness workspace. To reproduce it with the updated test suite,
+set an explicit local fixture root:
+
+```sh
+MAP_CLOSURE_FIXTURE_ROOT=/path/to/materialized-witness-workspace \
+  python -m unittest discover -s tools/source-map-relations -p 'test_closure_audit.py'
+```
+
+Required relative fixture paths beneath that root are
+`map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/map.json`
+and `map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz`.
+They must be the prior exact verified bytes. The published transport test module
+`tools/source-map-relations/test_chunked_evidence.py` comes from the baseline
+25/8 sharded bundle; assemble baseline files plus this overlay before running its
+21 tests. An isolated delta directory lacking that module can report zero tests,
+which is not a valid transport-test pass.

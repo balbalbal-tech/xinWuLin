@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as td:
  root=pathlib.Path(td)/'config';shutil.copytree(a.config_root,root);bundle=(root/STATIC_MAP9_PATH).parent;saved=pathlib.Path(td)/'saved';shutil.move(bundle,saved)
  old=MapConfiguration(root);assert old.query('client-map',UNITY+':9')['resourceEvidence']['sourceStaticClosureEvidence'] is None
  for mid in (25,8):assert old.query('client-map',UNITY+':'+str(mid))==c.query('client-map',UNITY+':'+str(mid))
- assert old.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==2
+ assert old.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==c.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']-1
  shutil.copytree(saved,bundle)
  for name in ('source-witnesses.v1.json.gz','converted-texture-witnesses.v1.json','closure.v1.json.gz'):
   part=bundle/(name+'.part000');raw=part.read_bytes();part.unlink()

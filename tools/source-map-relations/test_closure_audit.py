@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Pure parser/path/receipt negative tests; never Unity or game tests."""
-import gzip,json,pathlib,tempfile,unittest
+import gzip,json,os,pathlib,tempfile,unittest
 from unittest import mock
 import closure_audit as a
+def fixture_root():
+ return pathlib.Path(os.environ.get('MAP_CLOSURE_FIXTURE_ROOT',pathlib.Path(__file__).resolve().parents[2])).resolve()
 class Parser(unittest.TestCase):
+ def fixture_available(self,path):
+  if path.is_file():return
+  if os.environ.get('MAP_CLOSURE_FIXTURE_ROOT'):self.fail('explicit fixture root missing required file: '+str(path))
+  self.skipTest('optional original fixture unavailable; set MAP_CLOSURE_FIXTURE_ROOT to the verified workspace')
  def test_good(self):
   self.assertEqual(a.docs(b'%YAML 1.1\n--- !u!213 &1\nSprite:\n  m_Name: test\n')[1],(213,{'m_Name':'test'}))
  def test_duplicate_document(self):
@@ -36,9 +42,9 @@ class Parser(unittest.TestCase):
  def test_pinned_index_tamper(self):
   with self.assertRaises(AssertionError):a.require(a.sha(b'changed source index')==a.sha(b'pinned source index'),'source index pin')
  def test_real_map_source_index_tamper(self):
-  workspace=pathlib.Path(__file__).resolve().parents[2]
+  workspace=fixture_root()
   target=workspace/'map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/map.json'
-  if not target.is_file():self.skipTest('optional original map integration fixture not materialized')
+  self.fixture_available(target)
   original=a.read(target,64*1024**2);data=json.loads(original);pin=next(iter(data['sources'].values())).encode();changed=original.replace(pin,b'0'*64,1)
   self.assertNotEqual(original,changed)
   reader=a.read
@@ -84,9 +90,9 @@ class Parser(unittest.TestCase):
  def test_legacy_associations(self):
   self.assertEqual(a.explicit_map_associations(None,(25,8))[25],'Assets/AssetUse/Scene/10025_quanzhou.unity')
  def test_association_pin_and_name_and_id(self):
-  workspace=pathlib.Path(__file__).resolve().parents[2]
+  workspace=fixture_root()
   path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz'
-  if not path.is_file():self.skipTest('optional exact original linkage fixture not materialized')
+  self.fixture_available(path)
   layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'9':{'name':'10009_quanzhoufubei'}}}
   self.assertEqual(a.explicit_map_associations(layout,(9,))[9],'Assets/AssetUse/Scene/10009_quanzhoufubei.unity')
   bad=dict(layout,sceneAssociationSha256='0'*64)
@@ -105,4 +111,19 @@ class Parser(unittest.TestCase):
   self.assertTrue(a.verify_null_cell_reference(body,tile,cell)['sceneCellReferenceVerified'])
   with self.assertRaisesRegex(AssertionError,'sprite GUID'):a.verify_null_cell_reference(body,tile,dict(cell,sprite='other'))
   with self.assertRaisesRegex(AssertionError,'unique source position'):a.verify_null_cell_reference(body,tile,dict(cell,cell=[47,55,0]))
+ def test_map105_explicit_association(self):
+  workspace=fixture_root();path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz'
+  self.fixture_available(path)
+  layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'105':{'name':'10105_huashan'}}}
+  self.assertEqual(a.explicit_map_associations(layout,(105,))[105],'Assets/AssetUse/Scene/10105_huashan.unity')
+ def test_shared_payload_receipt_mode(self):
+  self.assertFalse(a.shared_payload_receipt({}))
+  proof={'gitBlob':'a'*40,'sha256':'b'*64,'bytes':123,'originalExportCommit':'c'*40,'originalExportPath':'client/a.png','independentDownloads':1,'sourceRepositoryModified':False,'transportCommit':'d'*40}
+  row={'gitBlob':'a'*40,'sha256':'b'*64,'bytes':123,'revision':'c'*40,'path':'client/a.png','sharedPayloadWitness':True,'independentRetrieval':False,'payloadWitnessMode':'SharedVerifiedGitBlobTransport','transportProvenance':proof}
+  self.assertTrue(a.shared_payload_receipt(row))
+  for key,value in [('independentRetrieval',True),('sharedPayloadWitness',False),('payloadWitnessMode','Unproved')]:
+   changed=dict(row);changed[key]=value
+   with self.subTest(key=key),self.assertRaises(AssertionError):a.shared_payload_receipt(changed)
+  changed=dict(row,transportProvenance=dict(proof,gitBlob='e'*40))
+  with self.assertRaisesRegex(AssertionError,'identity'):a.shared_payload_receipt(changed)
 if __name__=='__main__':unittest.main()

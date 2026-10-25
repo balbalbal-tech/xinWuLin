@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "105": {
+      "name": "10105_huashan",
+      "mapPayload": "../../client/assets/maps/10105_huashan/map.json",
+      "renderPayload": "../../client/assets/maps/10105_huashan/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map105/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "0d690ca5611efd772c5dd78ce5c62ade878dd04a1c9b1a21c634aff6c8609eb7",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map105/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "4386ee8e34d767c8ce30a5a668455dd32dcbfdca378abac8045c9920fca0db3c"
+}
