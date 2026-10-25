@@ -214,7 +214,7 @@ internal static class SourceConfigurationHostReader
     }
     private static object Task(string view, int id, string root)
     {
-        View(view, "raw", "references", "finish-plan", "finish-item-links", "prize-targets", "scalar-prizes");
+        View(view, "raw", "references", "finish-plan", "finish-item-links", "prize-targets", "scalar-prizes", "progress-declarations");
         var keys = new { table = "main", sourceTaskId = id };
         var provenance = new { sourceRepository = "balbalbal-tech/gs", sourceRevision = Revision,
             scope = "StarterStorySourceCatalogOriginalTablesOnlyNotAllGameTasks",
@@ -239,6 +239,52 @@ internal static class SourceConfigurationHostReader
                 expressions = x.Expressions.Select(e => new { e.Phase, e.TargetTable, e.RawExpression,
                     e.SyntaxStatus, e.Tokens, e.SourceColumn, e.SyntaxTree }).ToArray()
             }).ToArray();
+        else if (view == "progress-declarations")
+        {
+            // The cached catalog.ProgressSources uses EffectiveTables. Rebuild
+            // only the immutable index from ORIGINAL Tables, never NEW overrides.
+            var kill = GsKillTriggerCatalog.LoadFile(Path.Combine(root, "source-kill-trigger.v1.json"));
+            var progress = new GsTaskProgressSourceIndex(catalog.Tables, kill);
+            var tasks = catalog.SourceReferences.Tasks.Where(t => t.MainRow.Id == id).Select(t => new
+            {
+                t.MainRow,
+                expressions = t.Expressions.Where(e => e.SourceColumn is 5 or 6 or 7 or 8).Select(e => new
+                {
+                    e.Phase, e.SourceColumn, e.TargetTable, e.RawExpression, syntax = e.SyntaxTree,
+                    references = e.Tokens.Select((token, ordinal) => new
+                    {
+                        ordinal, sourceReference = token,
+                        triggerDeclarations = e.TargetTable == "prize" ? token.CandidateRows.SelectMany(row =>
+                            progress.TriggerReferences.Where(d => ReferenceEquals(d.PrizeRow, row))).ToArray()
+                            : Array.Empty<GsTaskTriggerReference>(),
+                        killerDeclarations = e.TargetTable == "condition" ? token.CandidateRows.SelectMany(row =>
+                            progress.KillerConditions.Where(d => ReferenceEquals(d.ConditionRow, row))).ToArray()
+                            : Array.Empty<GsTaskKillerSource>(),
+                        selectedKillDefinition = (object?)null
+                    }).ToArray()
+                }).ToArray()
+            }).ToArray();
+            result = new
+            {
+                sourceTables = "original-pinned-Tables-not-EffectiveTables-or-runtime-progress",
+                mainDocumentSha256 = GsTaskFinishSourceEvidence.MainSha256,
+                conditionDocumentSha256 = GsTaskFinishSourceEvidence.ConditionSha256,
+                prizeDocumentSha256 = GsTaskItemPrizeDeclarationIndex.SourceSha256,
+                handlerDocumentSha256 = GsTaskPrizeTargetSourceIndex.HeadSha256,
+                killSourceSha256 = GsKillTriggerCatalog.SourceSha256, killSourceGitBlob = GsKillTriggerCatalog.SourceGitBlob,
+                tasks, catalogCounts = new { triggerDeclarations = progress.TriggerReferences.Count,
+                    killerDeclarations = progress.KillerConditions.Count, killDefinitions = kill.Definitions.Count,
+                    typeZeroTriggers = progress.TriggerReferences.Count(t => t.Type.Value == 0),
+                    uniqueDefinitionLinks = progress.TriggerReferences.Count(t => t.Candidates.Count == 1),
+                    ambiguousDefinitionLinks = progress.TriggerReferences.Count(t => t.Candidates.Count > 1),
+                    unsupportedTypeTokens = progress.TriggerReferences.Count(t => t.Type.Value is null) },
+                runtimeEnabled = false, transactionAuthority = false, currentProgressAvailable = false,
+                referenceMeaning = "lexical-declarations-not-trigger-registration-kill-receipts-or-completion"
+            };
+            diagnostics = diagnostics.Concat(new[] { "no-NPC-scene-name-join-or-native-definition-winner",
+                "no-task-temp-counter-state-read-or-runtime-trigger-ID",
+                "check_kill-constant-return-is-not-kill-or-completion-proof" });
+        }
         else if (view == "scalar-prizes")
         {
             var scalar = GsTaskScalarPrizeSourceIndex.Pinned(SourceBytes(root, "main"), SourceBytes(root, "prize"),

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checks": 100,
+  "cases": [
+    {
+      "id": 920,
+      "resultSha256": "f3f36d0291296bcc5c3b1dd8fed0ddd2bd8f800f2d4e0ab6ef6618a8a93b1aed"
+    },
+    {
+      "id": 35,
+      "resultSha256": "7d7d8874393f121e8d1c30b7039c45e56dc589f02de01b7236ff951412cb57b6"
+    },
+    {
+      "id": 935,
+      "resultSha256": "6f3bd3d1eba7c16db5a3d19bec10cf0dd17312ca2ce2547f0c6645dc9d3a031a"
+    },
+    {
+      "id": 244,
+      "resultSha256": "451d54fb49e5914821427ab94633af6cd6a68a6cee839b8f1f7409b80a942a84"
+    },
+    {
+      "id": 261,
+      "resultSha256": "7a3780e60cf5fc70ae3d8094ac43ea8d3e0574d364becd61ba3e06d8cf17baf7"
+    }
+  ],
+  "hostReference": {
+    "hostAssembly": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+    "sha256": "8b6088471aea9294768e7e5627608e10305d151d9723c30c4cf942ef3fd2bc24",
+    "sourceRoot": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src",
+    "scope": "current real Host binary after scalar/usable integration; no full source copy or Host build by this lane"
+  },
+  "originalTablesOverrideIsolation": true,
+  "sourcePinsUnchanged": true,
+  "newProductionCode": false,
+  "fullHostBuilt": false,
+  "originalExecuted": false,
+  "gameplayExecuted": false,
+  "liveProgressEvaluated": false
+}

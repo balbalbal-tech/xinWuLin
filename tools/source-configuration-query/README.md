@@ -38,7 +38,7 @@ source data. Each query loads **only its selected domain**.
 | `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
 | `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
-| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
+| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`, `progress-declarations`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
 | `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
@@ -226,3 +226,22 @@ units or the 58 effect symbols' admission. Skipped conditional stores are not
 zero writes; later final state and native selection stay unknown. The five
 existing consumable selections/profiles remain unchanged. See
 `docs/item-configuration/native-usable-initial-write/`.
+
+## Original progress declarations, not live progress
+
+`task --view progress-declarations` reconstructs the existing immutable
+`GsTaskProgressSourceIndex` from **original `catalog.Tables`** and the authenticated
+kill-definition catalog. It deliberately does not reuse `catalog.ProgressSources`,
+which was constructed from EffectiveTables. Four original condition/action/reward
+columns retain all lexical references, duplicates, syntax and source candidate
+order. The full source cohort is 512 Trigger prizes, 470 Killer conditions and
+800 kill definitions; 482 type0 Trigger rows have 464 unique and 18 two-candidate
+links, while 30 nonnumeric type tokens remain unsupported. Full unreferenced
+rows remain in the separate inventory artifact, not silently discarded.
+
+A definition link is not a selected native definition, NPC/name/scene join,
+registered trigger, kill receipt or current counter. Original create_trigger
+requires task-temp/task-byte state and constructs a runtime ID; none is read or
+calculated here. Original check_kill's constant return1 is not proof of kills or
+completion. Runtime/transaction/current-progress flags are false. See
+`docs/source-task-progress-declarations/`.

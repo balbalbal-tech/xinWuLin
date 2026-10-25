@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "baseCommit": "9813d10462405b66724ea01497f58a6ca794faa5",
+  "view": "task/progress-declarations",
+  "sourceTables": "original Tables; not cached EffectiveTables ProgressSources",
+  "existingPreimages": [
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "ref": "9813d10462405b66724ea01497f58a6ca794faa5",
+      "bytes": 27503,
+      "sha256": "c9ba7475c29fed0cfd388fa3343220c5134762089a082cfef96b45bb9116c417",
+      "gitBlob": "c6178a269ef1dc34d7ac7541faf324ec56fad3b6"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "ref": "9813d10462405b66724ea01497f58a6ca794faa5",
+      "bytes": 16852,
+      "sha256": "a75184108a26473ad9d9f134a960012b574ff2de98089c053f8854e08edc928c",
+      "gitBlob": "f213324db954370c0f4ce52c153c4f1bc019d6b9"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "ref": "9813d10462405b66724ea01497f58a6ca794faa5",
+      "bytes": 14856,
+      "sha256": "c44b73f7574371689aa12ace89483f5f89f23f59b5a249439955b0581f21ce75",
+      "gitBlob": "7d8ac57c4f328242fc8f64ba1c296a049b9d31d7"
+    }
+  ],
+  "hostReference": {
+    "hostAssembly": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+    "sha256": "8b6088471aea9294768e7e5627608e10305d151d9723c30c4cf942ef3fd2bc24",
+    "sourceRoot": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src",
+    "scope": "current real Host binary after scalar/usable integration; no full source copy or Host build by this lane"
+  },
+  "hostBinaryIntegrationScope": "Captured root-built scalar/usable integration Host, copied into reader/baseline/check; not a claim about later shared Host binary. No Host build performed by this lane.",
+  "hostReferenceCopiesVerified": 3,
+  "sharedHostSha256AtPacketFreeze": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c",
+  "parentFinalHostIntegrationBuildRequired": true,
+  "builds": [
+    {
+      "path": "verification/reader-build.log",
+      "bytes": 357,
+      "sha256": "c5bb6c75c3caea2d751c04037e89eaeb1d6c066420108beb019af4083f72f651",
+      "gitBlob": "e50ed14b9e7331aef836cd3648dba9079c436a8a",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "standalone-reference-build-not-Host"
+    },
+    {
+      "path": "verification/checker-build.log",
+      "bytes": 387,
+      "sha256": "84b9625f2dd835e0f01be6f95067e559d0ebcb5858c7d03fedd747f62a4208b7",
+      "gitBlob": "2fe2b60db07d0d3ba5aa58dd4946773c16ed5a75",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "standalone-reference-build-not-Host"
+    },
+    {
+      "path": "verification/baseline-build.log",
+      "bytes": 375,
+      "sha256": "ac5734822fe44c1aad660a06d33dd055702ce94491140daca21b1b40e2227a25",
+      "gitBlob": "7a0ee800a38e7940513ba7f23a081217e81ec62b",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "standalone-reference-build-not-Host"
+    }
+  ],
+  "adapterPdbProof": {
+    "status": "PASS",
+    "reports": [
+      {
+        "dll": "reader/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "dllSha256": "a243bfb8fcc9737efe328662843fc794e72791904bc53d26c1e5ec7e5c91510f",
+        "pdb": "reader/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+        "pdbSha256": "048ced7620b7038f35ce157fd54d01bdbaf5f468b9f7fcd843ab7bad9e6081b4",
+        "pdbGuid": "c569a203-024e-452d-b35f-8cceac589a19",
+        "codeViewGuid": "c569a203-024e-452d-b35f-8cceac589a19",
+        "stamp": 3847570641,
+        "codeViewStamp": 3847570641,
+        "documents": [
+          {
+            "path": "reader/HostReader.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-progress-query-20261025/reader/HostReader.cs",
+            "sha256": "1098b62be9cb0186c88254396f506e40d0fc46af74abd860b38243ca1e6a6760",
+            "pdbDocumentSha256": "1098b62be9cb0186c88254396f506e40d0fc46af74abd860b38243ca1e6a6760",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "dll": "check/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "dllSha256": "63b3aeb41e06c44346b1af4a6400aa17b1ab6f796710c7fed9968261671645d7",
+        "pdb": "check/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+        "pdbSha256": "2c2093dd1d6c1fbb26191256b2d96018bb3b0e42d6e217152cd4cdfa966c8014",
+        "pdbGuid": "a2991bb4-6f69-483f-b017-482267238661",
+        "codeViewGuid": "a2991bb4-6f69-483f-b017-482267238661",
+        "stamp": 3840066673,
+        "codeViewStamp": 3840066673,
+        "documents": [
+          {
+            "path": "check/Program.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-progress-query-20261025/check/Program.cs",
+            "sha256": "7fee19449231dafd75882ad85d63cc977447eeba7acc0aa319932b15279622a6",
+            "pdbDocumentSha256": "7fee19449231dafd75882ad85d63cc977447eeba7acc0aa319932b15279622a6",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      }
+    ],
+    "originalExecuted": false,
+    "hostStarted": false
+  },
+  "directChecks": {
+    "checks": 11,
+    "selectedCases": 5,
+    "lexicalOccurrences": 806,
+    "log": {
+      "bytes": 64,
+      "sha256": "d06b61270a1ce4109145d9dfdacb0be7d176d7e558b19e9413c9e077effc586c",
+      "gitBlob": "abdb3013a8ee12b864f156ca25d0f21764632e33"
+    }
+  },
+  "independentSourceChecks": {
+    "checks": 2605,
+    "report": {
+      "bytes": 11040,
+      "sha256": "d27900acb9ceee1d37db53387d6a90668f824d195b9676153feaf6b1cc4d0ef6",
+      "gitBlob": "2185c0669525a960b4163eb771439ca0360930f9"
+    }
+  },
+  "selectedQueryChecks": {
+    "checks": 100,
+    "report": {
+      "bytes": 1345,
+      "sha256": "55ff9eac96d91f40705edf45d7dd0ecc205aaa6c4e000872ef82bf6cb788ff71",
+      "gitBlob": "ea5ead666d5ebff02fa81a00638bc7c8b1d451a5"
+    },
+    "scope": "all100 at85f3/map7; unchanged compiled adapter and original-source dependencies"
+  },
+  "latestBaseRebaseChecks": {
+    "status": "PASS",
+    "baseCommit": "9813d10462405b66724ea01497f58a6ca794faa5",
+    "checks": 5,
+    "maps": [
+      {
+        "map": 4,
+        "exactParity": true,
+        "sha256": "abae4e01ebadb2074d00bfe3209e19468432a23485614a261ee6ddb4165dc696"
+      },
+      {
+        "map": 7,
+        "exactParity": true,
+        "sha256": "050ea0187b19ffd5d08eedab335a757dff99ebb782659b5cd27825b7d16a330e"
+      }
+    ],
+    "selectedProgressTask": 920,
+    "mapReaderPin": "b1d9aba3350c2574dfd7a0f2c63d1a8215b7ce1de7295ac8039645236ef5876c",
+    "fullHostBuilt": false,
+    "originalExecuted": false
+  },
+  "counts": {
+    "triggerDeclarations": 512,
+    "killerDeclarations": 470,
+    "killDefinitions": 800,
+    "typeZeroTriggers": 482,
+    "uniqueDefinitionLinks": 464,
+    "twoCandidateLinks": 18,
+    "unsupportedTypeTokens": 30,
+    "lexicalOccurrences": 806
+  },
+  "consumedDependenciesNotChangedByPacket": [
+    {
+      "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+      "bytes": 12956,
+      "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+      "gitBlob": "e0b234d5f4f0597076a1599d0fd7c7377d73c4e5"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "bytes": 17567,
+      "sha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8",
+      "gitBlob": "202fa05991d5a72bd50c2b99cde411094d455d88"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/source-kill-trigger.v1.json",
+      "bytes": 85259,
+      "sha256": "763b6a3aa170f43f87da0bbfcc46474209a0c295f373a1ad2ee6aea890def764",
+      "gitBlob": "ed75fcc803e2544750809ad609fdeb6b9a894a91"
+    }
+  ],
+  "originalSourcePins": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    }
+  ],
+  "killSource": {
+    "bytes": 63659,
+    "sha256": "76b956bed14bb5b14b5423299d73b355f2c1c991264ba53f81995797f8e1084d",
+    "gitBlob": "aabc2615c8aa400ac35fd0336a11505834ff2afb"
+  },
+  "attributes": {
+    "changed": false,
+    "reason": "No new raw-byte hash consumers. Existing raw originals already protected; existing kill catalog validates decoded source bytes rather than JSON whitespace; new gzip inventory is binary."
+  },
+  "sourcePinsChanged": false,
+  "newProductionCode": false,
+  "hostProjectChanged": false,
+  "preflightChanged": false,
+  "fullHostBuilt": false,
+  "fullSourceCopyCreated": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "gameplayExecuted": false,
+  "liveProgressEvaluated": false,
+  "npcNameOrSceneJoined": false,
+  "taskAdmissionExpanded": false,
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "currentProgressAvailable": false
+}
