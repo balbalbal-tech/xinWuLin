@@ -1,0 +1,2342 @@
+{
+  "status": "PASS_PROJECT_WIRING_AND_ACTUAL_CLIENT_BUILD",
+  "baseCommit": "54e9d6bdcb3a63c94831be1ca7f6f0931b8a1331",
+  "projects": [
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "bytes": 2021,
+      "sha256": "fd7081701b2213975c0c3e9f5ec04f755f92991ec9659c0a82fd639c387ad229",
+      "gitBlob": "9efbe6ed1b59835a38343ef9e6deff556c30a6b2",
+      "completeProjectText": "<Project Sdk=\"Godot.NET.Sdk/4.6.3\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <EnableDynamicLoading>true</EnableDynamicLoading>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Jianxia2.Client</RootNamespace>\n  </PropertyGroup>\n  <ItemGroup><ProjectReference Include=\"../shared/Jianxia2.Shared.csproj\" /><ProjectReference Include=\"../shared/MobileWorldProtocol/MobileWorldProtocol.csproj\" /></ItemGroup>\n  <ItemGroup><ProjectReference Include=\"../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj\" /></ItemGroup>\n  <Target Name=\"CopySkillCostConfigurationForGodot\" BeforeTargets=\"BeforeBuild\">\n    <Copy SourceFiles=\"../config/runtime-skill-costs.json\" DestinationFiles=\"config/runtime-skill-costs.json\" SkipUnchangedFiles=\"true\" />\n  </Target>\n  <ItemGroup>\n    <EmbeddedResource Include=\"assets/config/source-skill-presentation-v1.json\" LogicalName=\"Jianxia2.Client.SourceSkillPresentation.v1.json\" />\n  </ItemGroup>\n  <ItemGroup>\n    <EmbeddedResource Include=\"assets/config/source-single-presentation-v1.json\" LogicalName=\"Jianxia2.Client.SourceSinglePresentation.v1.json\" />\n  </ItemGroup>\n  <ItemGroup>\n    <EmbeddedResource Include=\"assets/config/source-skill-visual-routes-v1.json\" LogicalName=\"Jianxia2.Client.SourceSkillVisualRoutes.v1.json\" />\n  </ItemGroup>\n  <ItemGroup>\n    <EmbeddedResource Include=\"assets/config/legacy-presentation-registration-v1.json\" LogicalName=\"Jianxia2.Client.LegacyPresentationRegistration.v1.json\" />\n  </ItemGroup>\n  <ItemGroup>\n    <EmbeddedResource Include=\"Business/Data/EquipmentAppearance.v1.json\" LogicalName=\"Jianxia2.Client.EquipmentAppearance.v1.json\" />\n  </ItemGroup>\n  <ItemGroup><EmbeddedResource Include=\"Business/Data/EquipmentLocomotion.v1.json\" LogicalName=\"Jianxia2.Client.EquipmentLocomotion.v1.json\" /></ItemGroup>\n  <ItemGroup><EmbeddedResource Include=\"Business/Data/ConsumableIcons.v1.json\" LogicalName=\"Jianxia2.Client.ConsumableIcons.v1.json\" /></ItemGroup>\n</Project>\n"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "bytes": 1900,
+      "sha256": "b325d2704dd8ddcaca0a12e415aca4244666421a306ce7ee9ff514141f54548a",
+      "gitBlob": "07fc70f95cfc24d0bead13528209adab978e4e8d",
+      "completeProjectText": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>\n  <ItemGroup><Compile Remove=\"MobileWorldProtocol/**/*.cs\" /><Compile Remove=\"MobileMovementProtocol/**/*.cs\" /><Compile Remove=\"MobileAttributeProtocol/**/*.cs\" /></ItemGroup>\n  <ItemGroup><EmbeddedResource Include=\"Resources/configured-ordinary-spawns-v1.json\" LogicalName=\"Jianxia2.ConfiguredOrdinarySpawns\" /></ItemGroup>\n  <ItemGroup>\n    <EmbeddedResource Include=\"Resources/runtime-skill-execution-templates.json\" LogicalName=\"MobileSkillRuntime.ExecutionTemplates\" />\n    <Content Include=\"../config/runtime-skill-costs.json\" Link=\"config/runtime-skill-costs.json\" CopyToOutputDirectory=\"PreserveNewest\" CopyToPublishDirectory=\"PreserveNewest\" />\n  </ItemGroup>\n<ItemGroup><EmbeddedResource Include=\"../config/combat-test/equipment-visual-aliases.v1.json\" LogicalName=\"CombatTestEquipment.VisualAliases\" /></ItemGroup>\n<ItemGroup><EmbeddedResource Include=\"Resources/endurance-camp-layout-v2.json\" LogicalName=\"Jianxia2.EnduranceCampLayout.v2\" /></ItemGroup>\n<ItemGroup><EmbeddedResource Include=\"Resources/source-target-health.v2.json\" LogicalName=\"Jianxia2.SourceTargetHealth.v2\" /></ItemGroup>\n<ItemGroup><EmbeddedResource Include=\"Resources/source-target-defense.v2.json\" LogicalName=\"Jianxia2.SourceTargetDefense.v2\" /></ItemGroup>\n<ItemGroup><EmbeddedResource Include=\"../config/combat-test/equipment-display-fallbacks.v1.json\" LogicalName=\"CombatTestEquipment.DisplayFallbacks\" /></ItemGroup>\n  <ItemGroup><EmbeddedResource Include=\"../config/mobile-portal-policy/legacy25-8.v1.json\" LogicalName=\"MobilePortalPolicy.Legacy25To8\" /></ItemGroup>\n  <ItemGroup><EmbeddedResource Include=\"../config/mobile-map-policy/existing-bundles.v1.json\" LogicalName=\"MobileMapPolicy.ExistingBundles\" /></ItemGroup>\n</Project>\n"
+    }
+  ],
+  "directoryMetadata": {
+    "root": [
+      {
+        "name": ".gitattributes",
+        "path": ".gitattributes",
+        "type": "file",
+        "sha": "42bafab5c19482f7e987069cb8d391787bd15594"
+      },
+      {
+        "name": ".gitignore",
+        "path": ".gitignore",
+        "type": "file",
+        "sha": "ed400766888a237b8c69da2454581bf54e0f1483"
+      },
+      {
+        "name": "EFFECT_TRANSFORM_VALIDATION.md",
+        "path": "EFFECT_TRANSFORM_VALIDATION.md",
+        "type": "file",
+        "sha": "1cf341bb42292bdc60ed3628dff33f4d5034e070"
+      },
+      {
+        "name": "ORIGINAL_EFFECT_BYTE_PROTECTED_PATHS.txt",
+        "path": "ORIGINAL_EFFECT_BYTE_PROTECTED_PATHS.txt",
+        "type": "file",
+        "sha": "96bf050b660bca23f16a456440c253b0bc1f7792"
+      },
+      {
+        "name": "ORIGINAL_EFFECT_VALIDATION.md",
+        "path": "ORIGINAL_EFFECT_VALIDATION.md",
+        "type": "file",
+        "sha": "ca64929cb770af7a60bafaa052f8f2a2b1cef411"
+      },
+      {
+        "name": "RABBIT_POLICY_README.md",
+        "path": "RABBIT_POLICY_README.md",
+        "type": "file",
+        "sha": "2a0cbb1e9704c67acb1e5e33184b59ca30630305"
+      },
+      {
+        "name": "README.md",
+        "path": "README.md",
+        "type": "file",
+        "sha": "70f4f5b672ad6d551f2fa2e5ccbf318bc1e38726"
+      },
+      {
+        "name": "Start-Client.bat",
+        "path": "Start-Client.bat",
+        "type": "file",
+        "sha": "9ac67fe0563b75119963d79ee8993c12350c60bd"
+      },
+      {
+        "name": "Start-MobileCrossMap-Client.bat",
+        "path": "Start-MobileCrossMap-Client.bat",
+        "type": "file",
+        "sha": "503cd548bce574da4c47ba7dae42d5c7a4010141"
+      },
+      {
+        "name": "Start-MobileCrossMap-Server.bat",
+        "path": "Start-MobileCrossMap-Server.bat",
+        "type": "file",
+        "sha": "5ffb897367d00494285184924bcf062dfe4a533f"
+      },
+      {
+        "name": "Start-MobileDaxumiCombat-Client.bat",
+        "path": "Start-MobileDaxumiCombat-Client.bat",
+        "type": "file",
+        "sha": "8906e6154c3c8340e13973889f8dab801bfbc121"
+      },
+      {
+        "name": "Start-MobileDaxumiCombat-Server.bat",
+        "path": "Start-MobileDaxumiCombat-Server.bat",
+        "type": "file",
+        "sha": "9cd384117fa2e1376d34adf13d89a85d96cb279f"
+      },
+      {
+        "name": "Start-MobileEquipmentCrossMap-BoundedExperimental-Server.bat",
+        "path": "Start-MobileEquipmentCrossMap-BoundedExperimental-Server.bat",
+        "type": "file",
+        "sha": "0ff1c643f74f497e643b2c7f928b7a3f25b20c2e"
+      },
+      {
+        "name": "Start-MobileEquipmentCrossMap-Client.bat",
+        "path": "Start-MobileEquipmentCrossMap-Client.bat",
+        "type": "file",
+        "sha": "1fa5f44f2ee38d35dcdbea3ba10f9e8c5accbbcb"
+      },
+      {
+        "name": "Start-MobileEquipmentCrossMap-Server.bat",
+        "path": "Start-MobileEquipmentCrossMap-Server.bat",
+        "type": "file",
+        "sha": "41bf0a0eae92427c806acbe44abfd6afd3842804"
+      },
+      {
+        "name": "Start-MobileEquipmentPreview-Client.bat",
+        "path": "Start-MobileEquipmentPreview-Client.bat",
+        "type": "file",
+        "sha": "6380fc1b637187bd1b2d8fb4c851780d3ac42568"
+      },
+      {
+        "name": "Start-MobileEquipmentPreview-Server.bat",
+        "path": "Start-MobileEquipmentPreview-Server.bat",
+        "type": "file",
+        "sha": "6da59351292b029d164b3d8a9f28de36c5e3426d"
+      },
+      {
+        "name": "Start-MobileFieldCombat-Client.bat",
+        "path": "Start-MobileFieldCombat-Client.bat",
+        "type": "file",
+        "sha": "8905506f4ce4f68e2a8f08701d3c05d47c44e967"
+      },
+      {
+        "name": "Start-MobileFieldCombat-Server.bat",
+        "path": "Start-MobileFieldCombat-Server.bat",
+        "type": "file",
+        "sha": "11063a177121dc6fc0dc169e7a58e36cd4dfe0fb"
+      },
+      {
+        "name": "Start-MobileIronSpearCombat-Client.bat",
+        "path": "Start-MobileIronSpearCombat-Client.bat",
+        "type": "file",
+        "sha": "95650e91a8b15e2c59eef5eed1cf09c9076fec5a"
+      },
+      {
+        "name": "Start-MobileIronSpearCombat-Server.bat",
+        "path": "Start-MobileIronSpearCombat-Server.bat",
+        "type": "file",
+        "sha": "df42540fbd6cbc3abce4392ae43b353605b613b6"
+      },
+      {
+        "name": "Start-MobileOrdinaryRepeated-Client.bat",
+        "path": "Start-MobileOrdinaryRepeated-Client.bat",
+        "type": "file",
+        "sha": "c4dc10c808aeb3ba6bf36d0c9133b06aabd70b64"
+      },
+      {
+        "name": "Start-MobileOrdinaryRepeated-Map8-Server.bat",
+        "path": "Start-MobileOrdinaryRepeated-Map8-Server.bat",
+        "type": "file",
+        "sha": "04abeca79066652453562addccae1201340404eb"
+      },
+      {
+        "name": "Start-MobileOrdinaryRepeated-Server.bat",
+        "path": "Start-MobileOrdinaryRepeated-Server.bat",
+        "type": "file",
+        "sha": "df1b0690ff6746f46255870a243cf16e83925c23"
+      },
+      {
+        "name": "Start-MobileRepeated-Client.bat",
+        "path": "Start-MobileRepeated-Client.bat",
+        "type": "file",
+        "sha": "e575be8fc5c707d78870675309f3ca58a6438d5d"
+      },
+      {
+        "name": "Start-MobileRepeated-Server.bat",
+        "path": "Start-MobileRepeated-Server.bat",
+        "type": "file",
+        "sha": "1f4cccee8c6e4de9fdb5ea7f40635871006dc359"
+      },
+      {
+        "name": "Start-MobileTest-Client.bat",
+        "path": "Start-MobileTest-Client.bat",
+        "type": "file",
+        "sha": "6e74b9ecdd31ba0276a980319a377bfcbcd4f22b"
+      },
+      {
+        "name": "Start-MobileTest-Server.bat",
+        "path": "Start-MobileTest-Server.bat",
+        "type": "file",
+        "sha": "65d0439ab79a82ba7d4e43ccc07dffc726830f78"
+      },
+      {
+        "name": "Start-MobileTwoPlayer-Client.bat",
+        "path": "Start-MobileTwoPlayer-Client.bat",
+        "type": "file",
+        "sha": "aa0cdad7ffeb87081eedc406b0110dbabe77e977"
+      },
+      {
+        "name": "Start-MobileTwoPlayer-Server.bat",
+        "path": "Start-MobileTwoPlayer-Server.bat",
+        "type": "file",
+        "sha": "373e931c98594fd9689726b07a4ca522d29145e2"
+      },
+      {
+        "name": "Start-MobileTwoPlayerCrossMap-Client.bat",
+        "path": "Start-MobileTwoPlayerCrossMap-Client.bat",
+        "type": "file",
+        "sha": "3afefafff141a9d0a8db7cc35a1a6d209ff300a3"
+      },
+      {
+        "name": "Start-MobileTwoPlayerCrossMap-Server.bat",
+        "path": "Start-MobileTwoPlayerCrossMap-Server.bat",
+        "type": "file",
+        "sha": "db6a5f83c74a4e6698e6bcd31cc3e50a196e7272"
+      },
+      {
+        "name": "Start-MobileWeaponSupplyCombat-Client.bat",
+        "path": "Start-MobileWeaponSupplyCombat-Client.bat",
+        "type": "file",
+        "sha": "a18ac561534a861a9e4ed2564ac0a3f67c630bbe"
+      },
+      {
+        "name": "Start-MobileWeaponSupplyCombat-Server.bat",
+        "path": "Start-MobileWeaponSupplyCombat-Server.bat",
+        "type": "file",
+        "sha": "35e1723cb7204c859772a0e17828bfed6767173b"
+      },
+      {
+        "name": "Start-MobileWeituoCombat-Client.bat",
+        "path": "Start-MobileWeituoCombat-Client.bat",
+        "type": "file",
+        "sha": "091b115e43508b323171f0bf06a8b2500ac8a692"
+      },
+      {
+        "name": "Start-MobileWeituoCombat-Server.bat",
+        "path": "Start-MobileWeituoCombat-Server.bat",
+        "type": "file",
+        "sha": "6b1a3f4e5d4cca04db9cfc55d29f73bff6af740b"
+      },
+      {
+        "name": "Start-Server.bat",
+        "path": "Start-Server.bat",
+        "type": "file",
+        "sha": "4770bfdbf5c1282072cabf601f070871b3ae7fdf"
+      },
+      {
+        "name": "TRAINING_SKILLS_SOURCE_MANIFEST.json",
+        "path": "TRAINING_SKILLS_SOURCE_MANIFEST.json",
+        "type": "file",
+        "sha": "e5b47a94faa179ca56f8f6ed3c39765f647e94f4"
+      },
+      {
+        "name": "TRAINING_SKILLS_VALIDATION.json",
+        "path": "TRAINING_SKILLS_VALIDATION.json",
+        "type": "file",
+        "sha": "a168b04b8a750a453aa4ebdce61b88e4fc5189b3"
+      },
+      {
+        "name": "client",
+        "path": "client",
+        "type": "dir",
+        "sha": "724225bbab3533ee0129017241774ff56997fe2b"
+      },
+      {
+        "name": "config",
+        "path": "config",
+        "type": "dir",
+        "sha": "c1165626c31dec79362c6623e317062e6d90c821"
+      },
+      {
+        "name": "deliverables",
+        "path": "deliverables",
+        "type": "dir",
+        "sha": "3f0ac16b9fc80e7b724c18b1534fea7cb03d8c65"
+      },
+      {
+        "name": "docs",
+        "path": "docs",
+        "type": "dir",
+        "sha": "18c4f96df070bfa80296ff64836591e832276495"
+      },
+      {
+        "name": "research",
+        "path": "research",
+        "type": "dir",
+        "sha": "a496e09dd00baacfb1c1f5d0c702b04a1dcff9c0"
+      },
+      {
+        "name": "runtime",
+        "path": "runtime",
+        "type": "dir",
+        "sha": "d8003d2f65f8433f5e9aceb96f35524b9fdc9676"
+      },
+      {
+        "name": "scripts",
+        "path": "scripts",
+        "type": "dir",
+        "sha": "052226911a0730c056dbe923f0e13f7656b475b6"
+      },
+      {
+        "name": "server-business",
+        "path": "server-business",
+        "type": "dir",
+        "sha": "e1e41133ab5daa109e11a1c56cbfa9ec8edfea31"
+      },
+      {
+        "name": "server",
+        "path": "server",
+        "type": "dir",
+        "sha": "4457ef2c77e7a9ab1181b91b1be292df9106694a"
+      },
+      {
+        "name": "shared",
+        "path": "shared",
+        "type": "dir",
+        "sha": "b7815f59ba66894e00d7ad80df7e12f11dca11ff"
+      },
+      {
+        "name": "tests",
+        "path": "tests",
+        "type": "dir",
+        "sha": "e932cdd8710ab62ca30c7f86007d3a0881e9f1c0"
+      },
+      {
+        "name": "tools",
+        "path": "tools",
+        "type": "dir",
+        "sha": "639d408603a6c52ace5c3fdbab5af0ee5237eafb"
+      },
+      {
+        "name": "validation",
+        "path": "validation",
+        "type": "dir",
+        "sha": "26728ce5e3971933dc44cff391aa6b2e820d22ca"
+      },
+      {
+        "name": "verification",
+        "path": "verification",
+        "type": "dir",
+        "sha": "7fe7d35b39c7749bddf396a2410e0eb4f27560d0"
+      }
+    ],
+    "client": [
+      {
+        "name": "ActiveSkillMonsterSource",
+        "path": "client/ActiveSkillMonsterSource",
+        "type": "dir",
+        "sha": "dbf98c3a07fae999ab51862726c23421a9d36775"
+      },
+      {
+        "name": "Business",
+        "path": "client/Business",
+        "type": "dir",
+        "sha": "c443a6f366700a71caba06e537d48d00909ccda5"
+      },
+      {
+        "name": "CombatTestTrainingPresentation.cs",
+        "path": "client/CombatTestTrainingPresentation.cs",
+        "type": "file",
+        "sha": "4f80c1b192370f1a2c0729272760d4b31dc82625"
+      },
+      {
+        "name": "FemaleSource",
+        "path": "client/FemaleSource",
+        "type": "dir",
+        "sha": "e5e8dbf936e0cd650c9d922bbfaddb463320c7ad"
+      },
+      {
+        "name": "Jianxia2.Client.csproj",
+        "path": "client/Jianxia2.Client.csproj",
+        "type": "file",
+        "sha": "9efbe6ed1b59835a38343ef9e6deff556c30a6b2"
+      },
+      {
+        "name": "LocomotionSource",
+        "path": "client/LocomotionSource",
+        "type": "dir",
+        "sha": "70318eda564398bb3384c4fbb7e0339d22f1ca82"
+      },
+      {
+        "name": "Main.cs",
+        "path": "client/Main.cs",
+        "type": "file",
+        "sha": "b55716a1576cbc741027443d41bcbcd52540aece"
+      },
+      {
+        "name": "Main.cs.uid",
+        "path": "client/Main.cs.uid",
+        "type": "file",
+        "sha": "01a81aba75b8ad6222d711999a60642cb28a9e1b"
+      },
+      {
+        "name": "Main.tscn",
+        "path": "client/Main.tscn",
+        "type": "file",
+        "sha": "1700f2608b5c2b2567fb32ff068887eb803c71d8"
+      },
+      {
+        "name": "Networking",
+        "path": "client/Networking",
+        "type": "dir",
+        "sha": "c856de843107879c49a350d67368dcf029d45d1b"
+      },
+      {
+        "name": "QA",
+        "path": "client/QA",
+        "type": "dir",
+        "sha": "918c4ba5918490a02b99990a76eddca0489c33fc"
+      },
+      {
+        "name": "SkillVisual",
+        "path": "client/SkillVisual",
+        "type": "dir",
+        "sha": "9f4c40aabe180cfe60b52094cf8ae4cc24cee17b"
+      },
+      {
+        "name": "StarterTrainingSource",
+        "path": "client/StarterTrainingSource",
+        "type": "dir",
+        "sha": "7e8fffc9f1754f9805f8919f4fb07ae921b742b1"
+      },
+      {
+        "name": "UI",
+        "path": "client/UI",
+        "type": "dir",
+        "sha": "a8546aefe22f13bdd43bc0afe5fac3296ad16c60"
+      },
+      {
+        "name": "World",
+        "path": "client/World",
+        "type": "dir",
+        "sha": "f72b0bbaf971a233509483582740751f7692eb6f"
+      },
+      {
+        "name": "assets",
+        "path": "client/assets",
+        "type": "dir",
+        "sha": "2b0f209286e9e2fc5698170c99825d0f6a7fd3b3"
+      },
+      {
+        "name": "config",
+        "path": "client/config",
+        "type": "dir",
+        "sha": "c50a70d230bb217295a37de8ae0ccfde85354157"
+      },
+      {
+        "name": "configuration",
+        "path": "client/configuration",
+        "type": "dir",
+        "sha": "0f1e8c64152af8530ce74483f4fdbd1f7cf49540"
+      },
+      {
+        "name": "project.godot",
+        "path": "client/project.godot",
+        "type": "file",
+        "sha": "4e2fe4e1f963ac28a636c94961b1c5e10f4e0695"
+      }
+    ],
+    "shared": [
+      {
+        "name": "ActiveSkillProtocol.cs",
+        "path": "shared/ActiveSkillProtocol.cs",
+        "type": "file",
+        "sha": "3322244c28fea2bb59f741434aca2589caafe37b"
+      },
+      {
+        "name": "AdventureMovementProtocol.cs",
+        "path": "shared/AdventureMovementProtocol.cs",
+        "type": "file",
+        "sha": "57af5fd87deb246ebf2c4666cce5e8edf4b6a7a2"
+      },
+      {
+        "name": "AdventureProtocol.cs",
+        "path": "shared/AdventureProtocol.cs",
+        "type": "file",
+        "sha": "d976dcca2c6d850074463517f87d08806382e2c9"
+      },
+      {
+        "name": "BusinessProtocol.cs",
+        "path": "shared/BusinessProtocol.cs",
+        "type": "file",
+        "sha": "be1c2c0b3320c12e3258b3b443406ebf2ed58b88"
+      },
+      {
+        "name": "CombatSkillProtocol.cs",
+        "path": "shared/CombatSkillProtocol.cs",
+        "type": "file",
+        "sha": "6fe8620c4155f8d74fb2e8e4296da257a1479ed3"
+      },
+      {
+        "name": "CombatTestAreaPolicy.cs",
+        "path": "shared/CombatTestAreaPolicy.cs",
+        "type": "file",
+        "sha": "b0d406f7fa806ccc2075a22b8eee81b9f80289ba"
+      },
+      {
+        "name": "CombatTestCombatProtocol.cs",
+        "path": "shared/CombatTestCombatProtocol.cs",
+        "type": "file",
+        "sha": "5b9c35596ec2626fb81620126462fd991f9c24d9"
+      },
+      {
+        "name": "CombatTestEquipmentDirectory.cs",
+        "path": "shared/CombatTestEquipmentDirectory.cs",
+        "type": "file",
+        "sha": "ee667d767d4284d3a84f066dfab8bbca1ddc19b1"
+      },
+      {
+        "name": "CombatTestEquipmentDisplayFallbacks.cs",
+        "path": "shared/CombatTestEquipmentDisplayFallbacks.cs",
+        "type": "file",
+        "sha": "0f833dea1caa6349f2d4e29b07de86228fc14cf9"
+      },
+      {
+        "name": "CombatTestEquipmentVisualAliases.cs",
+        "path": "shared/CombatTestEquipmentVisualAliases.cs",
+        "type": "file",
+        "sha": "9cfefa0d61d056668a8b1f19d7dc8ab4ea66bc74"
+      },
+      {
+        "name": "CombatTestItemProtocol.cs",
+        "path": "shared/CombatTestItemProtocol.cs",
+        "type": "file",
+        "sha": "281199676e084e00439eee653c6f7e236c6fee51"
+      },
+      {
+        "name": "CombatTestProtocol.cs",
+        "path": "shared/CombatTestProtocol.cs",
+        "type": "file",
+        "sha": "cb217115d02f5f795fce8e0883152b66f72ad8c3"
+      },
+      {
+        "name": "CombatTestSkillSyncCodec.cs",
+        "path": "shared/CombatTestSkillSyncCodec.cs",
+        "type": "file",
+        "sha": "e1f09f9a771e75caaf9dc56c505ddcfc2abe81a8"
+      },
+      {
+        "name": "CombatTestSkillSyncProtocol.cs",
+        "path": "shared/CombatTestSkillSyncProtocol.cs",
+        "type": "file",
+        "sha": "bd770b423d90d44552c408247c518bce11e85efb"
+      },
+      {
+        "name": "CombatTestWorldSyncProtocol.cs",
+        "path": "shared/CombatTestWorldSyncProtocol.cs",
+        "type": "file",
+        "sha": "605d458074f97e3df2c1aadd75296befa9ea3807"
+      },
+      {
+        "name": "ConfiguredConsumableGrantAction.cs",
+        "path": "shared/ConfiguredConsumableGrantAction.cs",
+        "type": "file",
+        "sha": "11da4d6d7afc8d60bdc0522d44da13aeeabd7a84"
+      },
+      {
+        "name": "ConfiguredEquipmentGrantAction.cs",
+        "path": "shared/ConfiguredEquipmentGrantAction.cs",
+        "type": "file",
+        "sha": "f58facd45cec6d4eb36a6b34b13b3981e6a03085"
+      },
+      {
+        "name": "ConfiguredEquipmentManifest.Generated.cs",
+        "path": "shared/ConfiguredEquipmentManifest.Generated.cs",
+        "type": "file",
+        "sha": "2eca5785ae60a9effed018468e41238345ccdac5"
+      },
+      {
+        "name": "ConfiguredWeaponAuthentication.cs",
+        "path": "shared/ConfiguredWeaponAuthentication.cs",
+        "type": "file",
+        "sha": "2708bd6ed8ec3a5726c997e14be9c75f125f1973"
+      },
+      {
+        "name": "ConfiguredWeaponCombatContract.cs",
+        "path": "shared/ConfiguredWeaponCombatContract.cs",
+        "type": "file",
+        "sha": "b3c6caf23b57b69c954b6e919c6003dcbd67c2dc"
+      },
+      {
+        "name": "ConfiguredWeaponCombatLaunch.cs",
+        "path": "shared/ConfiguredWeaponCombatLaunch.cs",
+        "type": "file",
+        "sha": "807509c94b656e45195571ca2dd9ad62a27ef26f"
+      },
+      {
+        "name": "ConfiguredWeaponProtocol.cs",
+        "path": "shared/ConfiguredWeaponProtocol.cs",
+        "type": "file",
+        "sha": "1df0fe0d4a2e46e96cf7d34b9ada77e2433329cd"
+      },
+      {
+        "name": "ConfiguredWeaponSelectionResult.cs",
+        "path": "shared/ConfiguredWeaponSelectionResult.cs",
+        "type": "file",
+        "sha": "78c616451dadabbafdacdaf563c9c86f2d56453d"
+      },
+      {
+        "name": "ConfiguredWeaponSourceOffer.cs",
+        "path": "shared/ConfiguredWeaponSourceOffer.cs",
+        "type": "file",
+        "sha": "d9c666f0f64c7204f6c682a6635c958f47e61bf6"
+      },
+      {
+        "name": "ConfiguredWeaponViewValidation.cs",
+        "path": "shared/ConfiguredWeaponViewValidation.cs",
+        "type": "file",
+        "sha": "3d56c1d63eec0254f24d2418389e282ef8197b5e"
+      },
+      {
+        "name": "FactionTravelProtocol.cs",
+        "path": "shared/FactionTravelProtocol.cs",
+        "type": "file",
+        "sha": "044f451e05452624a82b22d1382746ae4affe16b"
+      },
+      {
+        "name": "FrameCodec.cs",
+        "path": "shared/FrameCodec.cs",
+        "type": "file",
+        "sha": "567283b7a2cc3633406d818c50edefcf22442b77"
+      },
+      {
+        "name": "Jianxia2.Shared.csproj",
+        "path": "shared/Jianxia2.Shared.csproj",
+        "type": "file",
+        "sha": "07fc70f95cfc24d0bead13528209adab978e4e8d"
+      },
+      {
+        "name": "LegacyCodec.cs",
+        "path": "shared/LegacyCodec.cs",
+        "type": "file",
+        "sha": "9bbc3e3ad183f0614ecb20f99e4629940fefdd30"
+      },
+      {
+        "name": "MobileAggregatedQiExtensionContract.cs",
+        "path": "shared/MobileAggregatedQiExtensionContract.cs",
+        "type": "file",
+        "sha": "d52d36eec2c91f244bedd19814f244691873933f"
+      },
+      {
+        "name": "MobileAggregatedQiRecoveryContract.cs",
+        "path": "shared/MobileAggregatedQiRecoveryContract.cs",
+        "type": "file",
+        "sha": "8dc4605e92640a247b470958d22630bcc4495da8"
+      },
+      {
+        "name": "MobileAggregatedQiRecoveryWireContract.cs",
+        "path": "shared/MobileAggregatedQiRecoveryWireContract.cs",
+        "type": "file",
+        "sha": "07f233c082f4a6bff2444535aa1ae381d37190ee"
+      },
+      {
+        "name": "MobileAggregatedQiRootContract.cs",
+        "path": "shared/MobileAggregatedQiRootContract.cs",
+        "type": "file",
+        "sha": "0fd9b9df51c58f2c0055a1c05f6a95870ba3fa2e"
+      },
+      {
+        "name": "MobileAttributeProtocol",
+        "path": "shared/MobileAttributeProtocol",
+        "type": "dir",
+        "sha": "f4dfd09f17b34331332c6df17228ec0f7b74d940"
+      },
+      {
+        "name": "MobileBawangRootContract.cs",
+        "path": "shared/MobileBawangRootContract.cs",
+        "type": "file",
+        "sha": "baf35095cc985a56cc93a049adaa2ad506c99fcf"
+      },
+      {
+        "name": "MobileBladeActionProtocol.cs",
+        "path": "shared/MobileBladeActionProtocol.cs",
+        "type": "file",
+        "sha": "a4fc9774ccdcf5ba1e5c9bc094f69495ccb756a7"
+      },
+      {
+        "name": "MobileBladeBasicAttackProtocol.cs",
+        "path": "shared/MobileBladeBasicAttackProtocol.cs",
+        "type": "file",
+        "sha": "870e19271ef952c745137c6fc9abbcdf557bbc25"
+      },
+      {
+        "name": "MobileBladeBladeBasicAttackProtocol.cs",
+        "path": "shared/MobileBladeBladeBasicAttackProtocol.cs",
+        "type": "file",
+        "sha": "e2924a9e08331c43020d3e1cb23c9612e2ab6ef7"
+      },
+      {
+        "name": "MobileBladeCooldownProtocol.cs",
+        "path": "shared/MobileBladeCooldownProtocol.cs",
+        "type": "file",
+        "sha": "b8c3efdc82c375cdee88c8f8c35011bec7776fcb"
+      },
+      {
+        "name": "MobileBladeEnduranceCampContract.cs",
+        "path": "shared/MobileBladeEnduranceCampContract.cs",
+        "type": "file",
+        "sha": "23ab35bc65c2594cafc22a74647c39cbab95f9bc"
+      },
+      {
+        "name": "MobileBladeEnemyChaseContract.cs",
+        "path": "shared/MobileBladeEnemyChaseContract.cs",
+        "type": "file",
+        "sha": "cc0e5870aa5fa6e9c9043478f3412768e34ae558"
+      },
+      {
+        "name": "MobileBladeEnemyCombatProtocol.cs",
+        "path": "shared/MobileBladeEnemyCombatProtocol.cs",
+        "type": "file",
+        "sha": "3c8c4e195518d4341f13aa2482beefcd22fe7483"
+      },
+      {
+        "name": "MobileBladeEnemyReturnHomeContract.cs",
+        "path": "shared/MobileBladeEnemyReturnHomeContract.cs",
+        "type": "file",
+        "sha": "985a5142c708b154509c988ae1eb9b90f7342247"
+      },
+      {
+        "name": "MobileBladeGasSupplyProtocol.cs",
+        "path": "shared/MobileBladeGasSupplyProtocol.cs",
+        "type": "file",
+        "sha": "eaf2a7a6359013d876061edda114c09ecab9574c"
+      },
+      {
+        "name": "MobileBladeGloveBasicAttackProtocol.cs",
+        "path": "shared/MobileBladeGloveBasicAttackProtocol.cs",
+        "type": "file",
+        "sha": "09a853d6f0daf3452cb7717eec6f7a74e43b3b37"
+      },
+      {
+        "name": "MobileBladeManaV2.Generated.cs",
+        "path": "shared/MobileBladeManaV2.Generated.cs",
+        "type": "file",
+        "sha": "5eaa72f5426cf9686d49fecf91beca6f1db24799"
+      },
+      {
+        "name": "MobileBladeManaV2Contract.cs",
+        "path": "shared/MobileBladeManaV2Contract.cs",
+        "type": "file",
+        "sha": "59b8faf632c13d5400cafbb1221b351048e769d7"
+      },
+      {
+        "name": "MobileBladeObserverProtocol.cs",
+        "path": "shared/MobileBladeObserverProtocol.cs",
+        "type": "file",
+        "sha": "d7527e39375df5f678a1d4bfe2810cbc9ebd6fd7"
+      },
+      {
+        "name": "MobileBladeRootAdmissionShapes.cs",
+        "path": "shared/MobileBladeRootAdmissionShapes.cs",
+        "type": "file",
+        "sha": "75fb077e1fa001409c5df2c497df10bd0b750e55"
+      },
+      {
+        "name": "MobileBladeRootCombatProtocol.cs",
+        "path": "shared/MobileBladeRootCombatProtocol.cs",
+        "type": "file",
+        "sha": "81beb41db694ca01f6b06574f3275ea923cc0554"
+      },
+      {
+        "name": "MobileBladeRootEnduranceProtocol.cs",
+        "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+        "type": "file",
+        "sha": "4367cd18bf49871de2f5725d2c93665093a52fb7"
+      },
+      {
+        "name": "MobileBladeRootFieldProtocol.cs",
+        "path": "shared/MobileBladeRootFieldProtocol.cs",
+        "type": "file",
+        "sha": "1fcdeaa2dcdda0bc928ab4bb9db13d75fbafd99c"
+      },
+      {
+        "name": "MobileBladeStaffBasicAttackProtocol.cs",
+        "path": "shared/MobileBladeStaffBasicAttackProtocol.cs",
+        "type": "file",
+        "sha": "08725a6208071970f4ef4478d194206e7b8ef74a"
+      },
+      {
+        "name": "MobileChanyuanContract.cs",
+        "path": "shared/MobileChanyuanContract.cs",
+        "type": "file",
+        "sha": "8df1943fc345b9417c41254872997dc739fff016"
+      },
+      {
+        "name": "MobileChanyuanLearningProtocol.cs",
+        "path": "shared/MobileChanyuanLearningProtocol.cs",
+        "type": "file",
+        "sha": "f1d34bb171332e90130360ec7b37ec62f307a041"
+      },
+      {
+        "name": "MobileConfiguredSpawn.cs",
+        "path": "shared/MobileConfiguredSpawn.cs",
+        "type": "file",
+        "sha": "17b90ce72a8ccc202c5cea95a62268f171dc179f"
+      },
+      {
+        "name": "MobileDachengPassiveProtocol.cs",
+        "path": "shared/MobileDachengPassiveProtocol.cs",
+        "type": "file",
+        "sha": "c5bd3161f0239337b97eb4ff318b8e0dd68734f2"
+      },
+      {
+        "name": "MobileDamoControlContract.cs",
+        "path": "shared/MobileDamoControlContract.cs",
+        "type": "file",
+        "sha": "1652608c3f46bf128491f2e2885204d515e1ec5a"
+      },
+      {
+        "name": "MobileDaxumiRootProtocol.cs",
+        "path": "shared/MobileDaxumiRootProtocol.cs",
+        "type": "file",
+        "sha": "9d2496f3395713dab5374a383d8dc3fa8b56afa9"
+      },
+      {
+        "name": "MobileEquipmentInspection.cs",
+        "path": "shared/MobileEquipmentInspection.cs",
+        "type": "file",
+        "sha": "d6c9ba623f0891b1e7e5635e244b3e0db1fd82b7"
+      },
+      {
+        "name": "MobileFemaleEquipmentProtocol.cs",
+        "path": "shared/MobileFemaleEquipmentProtocol.cs",
+        "type": "file",
+        "sha": "e3a96a7c492adcee87a49e5db827d6706353d21f"
+      },
+      {
+        "name": "MobileFuhuRootProtocol.cs",
+        "path": "shared/MobileFuhuRootProtocol.cs",
+        "type": "file",
+        "sha": "ead5242591cc6c89f44d5c516f7d8b25659f1f44"
+      },
+      {
+        "name": "MobileGunsaoRootContract.cs",
+        "path": "shared/MobileGunsaoRootContract.cs",
+        "type": "file",
+        "sha": "5c526d34a9294753237b4c543fd29e042810d3e0"
+      },
+      {
+        "name": "MobileIronSpearProtocol.cs",
+        "path": "shared/MobileIronSpearProtocol.cs",
+        "type": "file",
+        "sha": "6b5cfb1c8b76467a5e084bfe74ca653cfef8ca6d"
+      },
+      {
+        "name": "MobileJiayeRootProtocol.cs",
+        "path": "shared/MobileJiayeRootProtocol.cs",
+        "type": "file",
+        "sha": "f5529acee2618800599c3c265c82372103509ff5"
+      },
+      {
+        "name": "MobileLieyangSlowAuditContract.cs",
+        "path": "shared/MobileLieyangSlowAuditContract.cs",
+        "type": "file",
+        "sha": "deec381d6f91b61a7c1ced228d6967e5b84ce9f4"
+      },
+      {
+        "name": "MobileLieyangSlowContract.cs",
+        "path": "shared/MobileLieyangSlowContract.cs",
+        "type": "file",
+        "sha": "b8e8bb9f7bfa3668763586c81cf205ab865749a4"
+      },
+      {
+        "name": "MobileLieyangSlowOwner.cs",
+        "path": "shared/MobileLieyangSlowOwner.cs",
+        "type": "file",
+        "sha": "a1ffed907cf9f0ae4878bf656560a137564951ea"
+      },
+      {
+        "name": "MobileLiuheRootContract.cs",
+        "path": "shared/MobileLiuheRootContract.cs",
+        "type": "file",
+        "sha": "7e8ffb6bfd3df2a061aebd3595d4ecdcd9988525"
+      },
+      {
+        "name": "MobileLuohanRootProtocol.cs",
+        "path": "shared/MobileLuohanRootProtocol.cs",
+        "type": "file",
+        "sha": "19bee6b1bcb733ab702db30f0c03c8d27f801659"
+      },
+      {
+        "name": "MobileMapDefinitionConfiguration.cs",
+        "path": "shared/MobileMapDefinitionConfiguration.cs",
+        "type": "file",
+        "sha": "e4f6773727ddc0dab80a046ff8f0b138775dce0d"
+      },
+      {
+        "name": "MobileMedicineProtocol.cs",
+        "path": "shared/MobileMedicineProtocol.cs",
+        "type": "file",
+        "sha": "caefa9b5d25b998d01edbd0baf2bf46643a0da98"
+      },
+      {
+        "name": "MobileMeihuaRootContract.cs",
+        "path": "shared/MobileMeihuaRootContract.cs",
+        "type": "file",
+        "sha": "46338f478d981d7dcf09a4126b96d6aed0734c54"
+      },
+      {
+        "name": "MobileMingjingRootContract.cs",
+        "path": "shared/MobileMingjingRootContract.cs",
+        "type": "file",
+        "sha": "5d1d72f6a49a991696ce1cf10f02b852783545f5"
+      },
+      {
+        "name": "MobileMovementProtocol",
+        "path": "shared/MobileMovementProtocol",
+        "type": "dir",
+        "sha": "c4ab41ba48496336eaa6db612ae581dce7265216"
+      },
+      {
+        "name": "MobileNpcHealthDomainProtocol.cs",
+        "path": "shared/MobileNpcHealthDomainProtocol.cs",
+        "type": "file",
+        "sha": "4fd941ae827be45f45ad58f911a000c8b06e19a5"
+      },
+      {
+        "name": "MobileNpcLifecycleDomain.cs",
+        "path": "shared/MobileNpcLifecycleDomain.cs",
+        "type": "file",
+        "sha": "0ff6eab462ff0bb49390b341c7ade5c540c63795"
+      },
+      {
+        "name": "MobilePathTimingDiagnostics.cs",
+        "path": "shared/MobilePathTimingDiagnostics.cs",
+        "type": "file",
+        "sha": "f4f77e3ffac15b0ea8a40aa395f4e0379675dccd"
+      },
+      {
+        "name": "MobilePlayerRootBatch2Contract.cs",
+        "path": "shared/MobilePlayerRootBatch2Contract.cs",
+        "type": "file",
+        "sha": "aa53a63091b835c57999610bd45009170b672246"
+      },
+      {
+        "name": "MobilePlayerRootExtensionContract.cs",
+        "path": "shared/MobilePlayerRootExtensionContract.cs",
+        "type": "file",
+        "sha": "e825ccd9d77b49015d9ad7abcde24f9e70aba7eb"
+      },
+      {
+        "name": "MobilePlayerRootWeaponContract.Generated.cs",
+        "path": "shared/MobilePlayerRootWeaponContract.Generated.cs",
+        "type": "file",
+        "sha": "1063129d3e1ac79ff3fa9c6578b266523f09204d"
+      },
+      {
+        "name": "MobilePlayerRootWeaponContract.cs",
+        "path": "shared/MobilePlayerRootWeaponContract.cs",
+        "type": "file",
+        "sha": "98281b0f406b5d2e2fe37852f18408ea564c30a3"
+      },
+      {
+        "name": "MobilePortalPolicyConfiguration.cs",
+        "path": "shared/MobilePortalPolicyConfiguration.cs",
+        "type": "file",
+        "sha": "166ddc23334c22cdd6cc1ca47f0fde4170963b5f"
+      },
+      {
+        "name": "MobileQiongtuRootContract.cs",
+        "path": "shared/MobileQiongtuRootContract.cs",
+        "type": "file",
+        "sha": "5e78159329a604f024b332587b340d64ff22c5a0"
+      },
+      {
+        "name": "MobileRootMedicineProtocol.cs",
+        "path": "shared/MobileRootMedicineProtocol.cs",
+        "type": "file",
+        "sha": "f001317efa9386e514305353aaa4b9ac790ee6d8"
+      },
+      {
+        "name": "MobileRootMedicineV2Protocol.cs",
+        "path": "shared/MobileRootMedicineV2Protocol.cs",
+        "type": "file",
+        "sha": "6bbbec839f65b16191531efe153872f7c316485a"
+      },
+      {
+        "name": "MobileRootMedicineV3Protocol.cs",
+        "path": "shared/MobileRootMedicineV3Protocol.cs",
+        "type": "file",
+        "sha": "6cd83345db1452adc10cebd4bd60c0d30818ff67"
+      },
+      {
+        "name": "MobileRootWeaponInventoryCatalog.cs",
+        "path": "shared/MobileRootWeaponInventoryCatalog.cs",
+        "type": "file",
+        "sha": "b23970c9e4fe017ed8dd6cd8198705616597a5d8"
+      },
+      {
+        "name": "MobileRootWeaponSupplyProtocol.cs",
+        "path": "shared/MobileRootWeaponSupplyProtocol.cs",
+        "type": "file",
+        "sha": "e719fb795880a913250eca4440a6ff82e3dc4e57"
+      },
+      {
+        "name": "MobileSelfSupportProtocol.cs",
+        "path": "shared/MobileSelfSupportProtocol.cs",
+        "type": "file",
+        "sha": "e2d7d7c099b4ae8eefb074eead76f7d42f3a7df3"
+      },
+      {
+        "name": "MobileSkillCostDomains.Generated.cs",
+        "path": "shared/MobileSkillCostDomains.Generated.cs",
+        "type": "file",
+        "sha": "ec9d46301005ebd4634931ac9ffa1926988541bc"
+      },
+      {
+        "name": "MobileSkillCostDomains.cs",
+        "path": "shared/MobileSkillCostDomains.cs",
+        "type": "file",
+        "sha": "df97cea2e62dd18e08a944d0a8e6b197b655c8ce"
+      },
+      {
+        "name": "MobileSkillRuntimeConfiguration.cs",
+        "path": "shared/MobileSkillRuntimeConfiguration.cs",
+        "type": "file",
+        "sha": "751716ee9f4e209ecf5951398e68f8b67a8452e6"
+      },
+      {
+        "name": "MobileTaskCashContract.cs",
+        "path": "shared/MobileTaskCashContract.cs",
+        "type": "file",
+        "sha": "b7f3c38481efce03576880160408d843b3b2ee81"
+      },
+      {
+        "name": "MobileTaskEquipmentContract.cs",
+        "path": "shared/MobileTaskEquipmentContract.cs",
+        "type": "file",
+        "sha": "2a163c4f4c0a736677ddf7a3ad169e888b7ea622"
+      },
+      {
+        "name": "MobileTaskFlowContract.cs",
+        "path": "shared/MobileTaskFlowContract.cs",
+        "type": "file",
+        "sha": "59a987d7fb8bf002a5115e6a93e7bd008fcc3ae6"
+      },
+      {
+        "name": "MobileTumoDemoProtocol.cs",
+        "path": "shared/MobileTumoDemoProtocol.cs",
+        "type": "file",
+        "sha": "e4552e00339fa387bf146924081847c14c18a936"
+      },
+      {
+        "name": "MobileTumoWeaponProtocol.cs",
+        "path": "shared/MobileTumoWeaponProtocol.cs",
+        "type": "file",
+        "sha": "9b057c8e39e1e6bbd5dcadd85f142939751a071a"
+      },
+      {
+        "name": "MobileWeaponSupplyCatalog.cs",
+        "path": "shared/MobileWeaponSupplyCatalog.cs",
+        "type": "file",
+        "sha": "7565156f2cb4e600a9ac181f07e9ab288421c2b7"
+      },
+      {
+        "name": "MobileWeaponSupplyStatus.cs",
+        "path": "shared/MobileWeaponSupplyStatus.cs",
+        "type": "file",
+        "sha": "ea870b1e39eb28c582bf60934585783110dc1e0e"
+      },
+      {
+        "name": "MobileWeituoRootProtocol.cs",
+        "path": "shared/MobileWeituoRootProtocol.cs",
+        "type": "file",
+        "sha": "dbb73c22736f4b0e62f059096fba2987a3ee978d"
+      },
+      {
+        "name": "MobileWenshuRootProtocol.cs",
+        "path": "shared/MobileWenshuRootProtocol.cs",
+        "type": "file",
+        "sha": "ee9a507aa086d0d6b17f931b276530a03a145cbd"
+      },
+      {
+        "name": "MobileWorldProtocol",
+        "path": "shared/MobileWorldProtocol",
+        "type": "dir",
+        "sha": "9921da3abb63b9ee9d182bc10170307cda7dba65"
+      },
+      {
+        "name": "MobileWuxiangContract.cs",
+        "path": "shared/MobileWuxiangContract.cs",
+        "type": "file",
+        "sha": "aa3e48062b8b17168514f8cf82a4831b7e9c19d0"
+      },
+      {
+        "name": "MobileWuxiangObserverProtocol.cs",
+        "path": "shared/MobileWuxiangObserverProtocol.cs",
+        "type": "file",
+        "sha": "426c884c8d9cc3104a2e751cff0fd41caf70c0f0"
+      },
+      {
+        "name": "MobileWuxiangState.cs",
+        "path": "shared/MobileWuxiangState.cs",
+        "type": "file",
+        "sha": "59225984f1918997525d583ca9abf7256a04251d"
+      },
+      {
+        "name": "NativeCombatProtocol.cs",
+        "path": "shared/NativeCombatProtocol.cs",
+        "type": "file",
+        "sha": "45b02dce2864e28910cd3cc88e0fc0c90b81e044"
+      },
+      {
+        "name": "NavigationMesh.cs",
+        "path": "shared/NavigationMesh.cs",
+        "type": "file",
+        "sha": "bf2bebbfcdc1c2b5bf16735f32943c094721c298"
+      },
+      {
+        "name": "NavigationSemantics.cs",
+        "path": "shared/NavigationSemantics.cs",
+        "type": "file",
+        "sha": "e1a2afa94cc225b00d0ba87cd34c31e524450e9b"
+      },
+      {
+        "name": "NewSourceSpawnDisplayProjection.cs",
+        "path": "shared/NewSourceSpawnDisplayProjection.cs",
+        "type": "file",
+        "sha": "e0d82150909441e34724c2df06279150c92ba0a9"
+      },
+      {
+        "name": "New_MobileMapDefinition.cs",
+        "path": "shared/New_MobileMapDefinition.cs",
+        "type": "file",
+        "sha": "130b436e5256ba1b70becbe119e21a8db9218900"
+      },
+      {
+        "name": "New_MobileOrdinaryDefinitions.cs",
+        "path": "shared/New_MobileOrdinaryDefinitions.cs",
+        "type": "file",
+        "sha": "94ffc0d664f592750ba18d12311e9ee40bc4cbaa"
+      },
+      {
+        "name": "NoviceHuntingProtocol.cs",
+        "path": "shared/NoviceHuntingProtocol.cs",
+        "type": "file",
+        "sha": "1134a1a6c962680180ad4b1226d9d9fe07a51257"
+      },
+      {
+        "name": "OrdinaryCombatProtocol.cs",
+        "path": "shared/OrdinaryCombatProtocol.cs",
+        "type": "file",
+        "sha": "7f798d002e9e8b6f2e69781813dc2f6fa1255b9b"
+      },
+      {
+        "name": "OrdinaryCraftingProtocol.cs",
+        "path": "shared/OrdinaryCraftingProtocol.cs",
+        "type": "file",
+        "sha": "87df9dbcaa6aad99a120392b930bc4ad42edfd82"
+      },
+      {
+        "name": "OrdinaryGrowthProtocol.cs",
+        "path": "shared/OrdinaryGrowthProtocol.cs",
+        "type": "file",
+        "sha": "76c6bdf683b647f54f6df8e9466adfad32136f45"
+      },
+      {
+        "name": "OrdinaryStorageNpcIdentity.cs",
+        "path": "shared/OrdinaryStorageNpcIdentity.cs",
+        "type": "file",
+        "sha": "93a46b95a333518c1c934cec28cf4dd5bb16387f"
+      },
+      {
+        "name": "OrdinaryStorageProtocol.cs",
+        "path": "shared/OrdinaryStorageProtocol.cs",
+        "type": "file",
+        "sha": "3022097d9d8959abe81274232fc9ea1745d7e772"
+      },
+      {
+        "name": "OriginalFragmentReceiver.cs",
+        "path": "shared/OriginalFragmentReceiver.cs",
+        "type": "file",
+        "sha": "050728f5ac1db65f48e15fa5f51fbb440f0b35fc"
+      },
+      {
+        "name": "PROTOCOL.md",
+        "path": "shared/PROTOCOL.md",
+        "type": "file",
+        "sha": "5cca57636fae944c0a8e3d794855c951a2eeb609"
+      },
+      {
+        "name": "PasswordCredentials.cs",
+        "path": "shared/PasswordCredentials.cs",
+        "type": "file",
+        "sha": "ca489758d09eead969e77ec8c592d5e8c1dc3d04"
+      },
+      {
+        "name": "PathMovementCodec.cs",
+        "path": "shared/PathMovementCodec.cs",
+        "type": "file",
+        "sha": "1386af5f624b7846e691910c72b7a6c254afa87b"
+      },
+      {
+        "name": "PathMovementProtocol.cs",
+        "path": "shared/PathMovementProtocol.cs",
+        "type": "file",
+        "sha": "003691c8ffcfdac5548b7950d2dc3f65e86cd1d1"
+      },
+      {
+        "name": "PathMovementSessionFence.cs",
+        "path": "shared/PathMovementSessionFence.cs",
+        "type": "file",
+        "sha": "b60f63cff32762d4c91357e0795e311d7fff44e3"
+      },
+      {
+        "name": "PlayerGrowthProtocol.cs",
+        "path": "shared/PlayerGrowthProtocol.cs",
+        "type": "file",
+        "sha": "7545e05689f701de4fd01bdf51d435197c441edc"
+      },
+      {
+        "name": "PlayerSkillCatalog.Generated.cs",
+        "path": "shared/PlayerSkillCatalog.Generated.cs",
+        "type": "file",
+        "sha": "1a6aefa65b505049b3b1843d20d7eaad7af08502"
+      },
+      {
+        "name": "PlayerSkillCatalog.cs",
+        "path": "shared/PlayerSkillCatalog.cs",
+        "type": "file",
+        "sha": "42f0c70e9aa45b2f30eb2c32c1b020e8731f4f23"
+      },
+      {
+        "name": "ProgressionProtocol.cs",
+        "path": "shared/ProgressionProtocol.cs",
+        "type": "file",
+        "sha": "69980437a6323e51f4d0e13697f1ecab59393d2f"
+      },
+      {
+        "name": "Protocol.cs",
+        "path": "shared/Protocol.cs",
+        "type": "file",
+        "sha": "30fab8a1a84d9d2197db78771ad640e0d042f5c1"
+      },
+      {
+        "name": "Quest283Protocol.cs",
+        "path": "shared/Quest283Protocol.cs",
+        "type": "file",
+        "sha": "c61060c882c1f0d5f724f5a6c610d505dc62fb74"
+      },
+      {
+        "name": "Quest283StoryBridge.cs",
+        "path": "shared/Quest283StoryBridge.cs",
+        "type": "file",
+        "sha": "9b0d842e7b501a54a179334b0f8bb2b8c3ca1a90"
+      },
+      {
+        "name": "RegisteredSkillTargets.cs",
+        "path": "shared/RegisteredSkillTargets.cs",
+        "type": "file",
+        "sha": "a6f80857ca6ee2bee24403ae40b3594f03d5f7e9"
+      },
+      {
+        "name": "Resources",
+        "path": "shared/Resources",
+        "type": "dir",
+        "sha": "9ce26b353ba6c19e37c60d54c689188f62cfe494"
+      },
+      {
+        "name": "RuntimeConfigurationProtocol.cs",
+        "path": "shared/RuntimeConfigurationProtocol.cs",
+        "type": "file",
+        "sha": "66ac226cd36fc62657c50d8e16e3275b070b5d0b"
+      },
+      {
+        "name": "SocialProtocol.cs",
+        "path": "shared/SocialProtocol.cs",
+        "type": "file",
+        "sha": "c96428e8949e54edf8925349e76e21118b034716"
+      },
+      {
+        "name": "SourceFixedTaskAdapterContract.cs",
+        "path": "shared/SourceFixedTaskAdapterContract.cs",
+        "type": "file",
+        "sha": "50c669ac948c50ebebc50147e092a9dcf1ac6524"
+      },
+      {
+        "name": "SourceItemGrantContract.cs",
+        "path": "shared/SourceItemGrantContract.cs",
+        "type": "file",
+        "sha": "58b9e1949de65270295c519f3a64164ba4cd8c3b"
+      },
+      {
+        "name": "SourceItemLocationContract.cs",
+        "path": "shared/SourceItemLocationContract.cs",
+        "type": "file",
+        "sha": "7bec5f18c37eef23d0baf90db8e84da939e4597d"
+      },
+      {
+        "name": "SourceNativeSpawnDescriptor.cs",
+        "path": "shared/SourceNativeSpawnDescriptor.cs",
+        "type": "file",
+        "sha": "1eb4dda44a2cb65cb7bc7e0aa6e56e8e3288183f"
+      },
+      {
+        "name": "SourceNativeSpawnValidation.cs",
+        "path": "shared/SourceNativeSpawnValidation.cs",
+        "type": "file",
+        "sha": "daaae0c5f0a9db6be851a969854732f02224e8ab"
+      },
+      {
+        "name": "SourceNpcDefenseInitialWrites.cs",
+        "path": "shared/SourceNpcDefenseInitialWrites.cs",
+        "type": "file",
+        "sha": "4b4e0c43264996df02c5e3d33ec322c45f02c3f6"
+      },
+      {
+        "name": "SourceRecoveryRawDelta.cs",
+        "path": "shared/SourceRecoveryRawDelta.cs",
+        "type": "file",
+        "sha": "dfc405174153ffa21b11bb18aaf54495eaa6f789"
+      },
+      {
+        "name": "SourceSkills",
+        "path": "shared/SourceSkills",
+        "type": "dir",
+        "sha": "6fdfc990cfc6550b0b48531afa8d25a3accd2528"
+      },
+      {
+        "name": "SourceStateDeadline.cs",
+        "path": "shared/SourceStateDeadline.cs",
+        "type": "file",
+        "sha": "836a08e880369c6c69e9c5f02ace016cf271c623"
+      },
+      {
+        "name": "SourceTargetDefense.cs",
+        "path": "shared/SourceTargetDefense.cs",
+        "type": "file",
+        "sha": "83b2f24d1c703b52e285d29acf5a32eba22e8ff2"
+      },
+      {
+        "name": "SourceVisuals",
+        "path": "shared/SourceVisuals",
+        "type": "dir",
+        "sha": "bf9fd72a15afc25b2ac8273b14a3282c3d042f1e"
+      },
+      {
+        "name": "SourceWorld",
+        "path": "shared/SourceWorld",
+        "type": "dir",
+        "sha": "f9e52f8152beb2a163c8cf8d0148aca37fa50415"
+      },
+      {
+        "name": "StarterStoryProtocol.cs",
+        "path": "shared/StarterStoryProtocol.cs",
+        "type": "file",
+        "sha": "ec4b7947f6c713d4140f52e2ac27247e7c2c4f74"
+      },
+      {
+        "name": "StarterTrainingProtocol.cs",
+        "path": "shared/StarterTrainingProtocol.cs",
+        "type": "file",
+        "sha": "20ed1855f78a032a340c9382cfcd8da1a4507180"
+      },
+      {
+        "name": "TaskJournalProtocol.cs",
+        "path": "shared/TaskJournalProtocol.cs",
+        "type": "file",
+        "sha": "3319a295a58df7f0b8ee222a6f2c471a93761766"
+      },
+      {
+        "name": "TaskValueNotificationProtocol.cs",
+        "path": "shared/TaskValueNotificationProtocol.cs",
+        "type": "file",
+        "sha": "eae2c93971ea777ab1fc6fe507f08a15f8045c27"
+      },
+      {
+        "name": "TrainingProtocol.cs",
+        "path": "shared/TrainingProtocol.cs",
+        "type": "file",
+        "sha": "c6a6fb1c071db23beadc49560b2e2e939d3422f9"
+      },
+      {
+        "name": "WantedCombatProtocol.cs",
+        "path": "shared/WantedCombatProtocol.cs",
+        "type": "file",
+        "sha": "58f6151db010124b05b7b7003055fca736c505d3"
+      },
+      {
+        "name": "WantedLifecycleProtocol.cs",
+        "path": "shared/WantedLifecycleProtocol.cs",
+        "type": "file",
+        "sha": "d9fb69853bcd75db6e7284202f3ef29e445e1ff4"
+      },
+      {
+        "name": "WantedProtocol.cs",
+        "path": "shared/WantedProtocol.cs",
+        "type": "file",
+        "sha": "46b70d8c69eaef02199ec229ec5e9c3f1ac11d0d"
+      },
+      {
+        "name": "WantedRecoveryProtocol.cs",
+        "path": "shared/WantedRecoveryProtocol.cs",
+        "type": "file",
+        "sha": "b1a36d3362b9dc35e6376527ed7cc3faee368d2a"
+      },
+      {
+        "name": "WantedTurnInProtocol.cs",
+        "path": "shared/WantedTurnInProtocol.cs",
+        "type": "file",
+        "sha": "2ff9a1adcdbe53e0053e741bdd396068c800563c"
+      },
+      {
+        "name": "WantedWarrantProtocol.cs",
+        "path": "shared/WantedWarrantProtocol.cs",
+        "type": "file",
+        "sha": "53b6192450eb202d6be807868448a8217f521719"
+      }
+    ]
+  },
+  "defaultCompileEnabled": true,
+  "sharedCompileItem": "New_MapBundleIdentityContract.cs",
+  "clientReference": "../shared/Jianxia2.Shared.csproj",
+  "projectIncludeRepairNeeded": false,
+  "actualSharedProjectBuild": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "04cb104b8da44f23865e9272d49d90b9765c7d296212f1724a8dec12b248d025",
+    "assemblySha256": "570582c2bf98fe935b1fcf5d941dc9686e731e88030fe2fdd244f54d28039bb1",
+    "sourceAndResourceInputs": [
+      {
+        "path": "shared/ActiveSkillProtocol.cs",
+        "sha256": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38",
+        "bytes": 4776
+      },
+      {
+        "path": "shared/AdventureMovementProtocol.cs",
+        "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88",
+        "bytes": 1961
+      },
+      {
+        "path": "shared/AdventureProtocol.cs",
+        "sha256": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460",
+        "bytes": 3523
+      },
+      {
+        "path": "shared/BusinessProtocol.cs",
+        "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f",
+        "bytes": 3360
+      },
+      {
+        "path": "shared/CombatSkillProtocol.cs",
+        "sha256": "1ee7c2c1afca1c83f03f9af337213e923619f1c0b381c8ee0d4a64e85972a32b",
+        "bytes": 2753
+      },
+      {
+        "path": "shared/CombatTestAreaPolicy.cs",
+        "sha256": "3604fc3e501320b53c99af6146fc75c3a4025d91bd45262fba379202c061f2b0",
+        "bytes": 3325
+      },
+      {
+        "path": "shared/CombatTestCombatProtocol.cs",
+        "sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+        "bytes": 4216
+      },
+      {
+        "path": "shared/CombatTestEquipmentDirectory.cs",
+        "sha256": "7e271353b7ea47a6e3b80d694c2daf8231bfa441b9108a424a9633be51e1f95e",
+        "bytes": 2699
+      },
+      {
+        "path": "shared/CombatTestEquipmentDisplayFallbacks.cs",
+        "sha256": "c4b2e1a3183d95ec0c8fff7895cf7801c9cb2008b33a0ced64bad8f1ec289c05",
+        "bytes": 5628
+      },
+      {
+        "path": "shared/CombatTestEquipmentVisualAliases.cs",
+        "sha256": "4926f3c79c3849ec2c5049f4edfb578a83687ef41faee83bb53b8de38b167d3f",
+        "bytes": 6445
+      },
+      {
+        "path": "shared/CombatTestItemProtocol.cs",
+        "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4",
+        "bytes": 1046
+      },
+      {
+        "path": "shared/CombatTestProtocol.cs",
+        "sha256": "1f7119a44b6a335103a5a21aed2a27562d9ba4ee46e7dba87f44ae822d83fc38",
+        "bytes": 5986
+      },
+      {
+        "path": "shared/CombatTestSkillSyncCodec.cs",
+        "sha256": "2905cda78c597b8c16a7a5255f7140c63487a5f0a76a6c9c9f78a470882a1250",
+        "bytes": 6548
+      },
+      {
+        "path": "shared/CombatTestSkillSyncProtocol.cs",
+        "sha256": "02013689ae7bc1ea947ea026e21a2bd30c9e0e64a663a33ad0a8365a685ef2e7",
+        "bytes": 1230
+      },
+      {
+        "path": "shared/CombatTestWorldSyncProtocol.cs",
+        "sha256": "ccfb935b4f28def217c63fbf745dec27e52c0850d722d91d6e772d5f6cb8899e",
+        "bytes": 3064
+      },
+      {
+        "path": "shared/ConfiguredConsumableGrantAction.cs",
+        "sha256": "fbe0a17b6efb246a0ac76a4baa48f2b6798eea857845111418ae3b796efcfde2",
+        "bytes": 952
+      },
+      {
+        "path": "shared/ConfiguredEquipmentGrantAction.cs",
+        "sha256": "b34ebd7f03149b6b36cb1528a90ad00a9e8c5827befc86f85432a5a47d4dce83",
+        "bytes": 1353
+      },
+      {
+        "path": "shared/ConfiguredEquipmentManifest.Generated.cs",
+        "sha256": "78e96859dad5863ca2f8b35f4e3ae9a736dc32f2bd87bad13e18098c8c774c88",
+        "bytes": 1617
+      },
+      {
+        "path": "shared/ConfiguredWeaponAuthentication.cs",
+        "sha256": "f172bbc435fc97ebf30f9296e9f08ffbbc2c8d29476edcf9d023e28a23dc0e6a",
+        "bytes": 455
+      },
+      {
+        "path": "shared/ConfiguredWeaponCombatContract.cs",
+        "sha256": "654d321a6a464d008bbc482ee3f9830e9187cc324c43c5d8001f92e77452ebac",
+        "bytes": 2274
+      },
+      {
+        "path": "shared/ConfiguredWeaponCombatLaunch.cs",
+        "sha256": "d52cffaa63e449af01ff3e7dc11329f9d3e5cf5e51fe1b6d5e8a2f17c286dfd0",
+        "bytes": 1734
+      },
+      {
+        "path": "shared/ConfiguredWeaponProtocol.cs",
+        "sha256": "fbf635fc32b7e1840ef54d0eaf3cb2baa9b38e788a0c32d387135eefb7b2d4bd",
+        "bytes": 954
+      },
+      {
+        "path": "shared/ConfiguredWeaponSelectionResult.cs",
+        "sha256": "a8fa093045e97853799bcb4f1ed6c2ce81e64f9c80d075a78e347dd67f156bf3",
+        "bytes": 2808
+      },
+      {
+        "path": "shared/ConfiguredWeaponSourceOffer.cs",
+        "sha256": "0f1d83ab330a16ba4c0d8019652a3f52be2f6a2a1658522b58e1fe76e7e7f799",
+        "bytes": 5501
+      },
+      {
+        "path": "shared/ConfiguredWeaponViewValidation.cs",
+        "sha256": "cd4c6c544093873f9ce1aeb90046b6096a588e8e69c5ed458ee769117a78ab11",
+        "bytes": 3110
+      },
+      {
+        "path": "shared/FactionTravelProtocol.cs",
+        "sha256": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94",
+        "bytes": 5071
+      },
+      {
+        "path": "shared/FrameCodec.cs",
+        "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+        "bytes": 1804
+      },
+      {
+        "path": "shared/Jianxia2.Shared.csproj",
+        "sha256": "b325d2704dd8ddcaca0a12e415aca4244666421a306ce7ee9ff514141f54548a",
+        "bytes": 1900
+      },
+      {
+        "path": "shared/LegacyCodec.cs",
+        "sha256": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17",
+        "bytes": 3394
+      },
+      {
+        "path": "shared/MobileAggregatedQiExtensionContract.cs",
+        "sha256": "17f7784f0aa487a977f3b49998ec181250d9d7b34e34f9c5f7dd8efa74b8c837",
+        "bytes": 7133
+      },
+      {
+        "path": "shared/MobileAggregatedQiRecoveryContract.cs",
+        "sha256": "98e28bc6899e4cd1a5713a833b81510fa5961c5a1711b561593a61f1f72eb45c",
+        "bytes": 6944
+      },
+      {
+        "path": "shared/MobileAggregatedQiRecoveryWireContract.cs",
+        "sha256": "110d33e63b6316a356e84cfc0ceb1bec6b920ed5134c6ccbad5224dd4f642c31",
+        "bytes": 4115
+      },
+      {
+        "path": "shared/MobileAggregatedQiRootContract.cs",
+        "sha256": "a5f53eb74a610b343e3cc7cbce29d6b2233b9e0f7113acb01f281e20a50d9c7c",
+        "bytes": 5096
+      },
+      {
+        "path": "shared/MobileBawangRootContract.cs",
+        "sha256": "1be8e6ae8a0d4247a2f29045a1b1eae0573cbb860921ad75f97dd22f39296dda",
+        "bytes": 5872
+      },
+      {
+        "path": "shared/MobileBladeActionProtocol.cs",
+        "sha256": "87b07a1f949569f2dfcb4dba04822604a92103666e48bb3aa3d0ce1cf86fe404",
+        "bytes": 3371
+      },
+      {
+        "path": "shared/MobileBladeBasicAttackProtocol.cs",
+        "sha256": "45fb39933fc023d9ce07a2a16386e4ea19409b7d6f610b8331685e0a479bb595",
+        "bytes": 3588
+      },
+      {
+        "path": "shared/MobileBladeBladeBasicAttackProtocol.cs",
+        "sha256": "b259d57619618011629fed0ddbc191e8a7eb96e71c38e1373c6e2f82af876d41",
+        "bytes": 2801
+      },
+      {
+        "path": "shared/MobileBladeCooldownProtocol.cs",
+        "sha256": "9021630c304fc2bbb435f107d9b3c2301ad705f1fbb666ffc43a03ad171aa9ef",
+        "bytes": 2700
+      },
+      {
+        "path": "shared/MobileBladeEnduranceCampContract.cs",
+        "sha256": "c6de9103f6e540b4014f1e883b8f74823cf7511709ed5df1b1765b44da4b1ff2",
+        "bytes": 6402
+      },
+      {
+        "path": "shared/MobileBladeEnemyChaseContract.cs",
+        "sha256": "05607026f6c6fa6c2035ad4eb01a3098ac73f2343e09dc3bdbe7379d9f405142",
+        "bytes": 1362
+      },
+      {
+        "path": "shared/MobileBladeEnemyCombatProtocol.cs",
+        "sha256": "7777f92950fa6e0bfadfe1e01961b2b13fffdef16a45940cdb419bb309fa92bb",
+        "bytes": 3060
+      },
+      {
+        "path": "shared/MobileBladeEnemyReturnHomeContract.cs",
+        "sha256": "b3b8cbf9aed72a78fdcd115d42422b8ac7e7bcf38e6aeb49feae4d56d2e218c2",
+        "bytes": 1272
+      },
+      {
+        "path": "shared/MobileBladeGasSupplyProtocol.cs",
+        "sha256": "d264f8e05ef3487dd13987d755dfdd831831fa72042c5f8dd87d488662e32410",
+        "bytes": 4414
+      },
+      {
+        "path": "shared/MobileBladeGloveBasicAttackProtocol.cs",
+        "sha256": "c964d8436e7492a8d5a8dd745923b80c19d617ff3a347952d9dd86f9c2c496fa",
+        "bytes": 2895
+      },
+      {
+        "path": "shared/MobileBladeManaV2.Generated.cs",
+        "sha256": "ba9e6f661b98f739ef097dbdcc4b246544ac97c4b810545c521a863b5d7870f2",
+        "bytes": 753
+      },
+      {
+        "path": "shared/MobileBladeManaV2Contract.cs",
+        "sha256": "ee2cc829695b1c1ebe80b72d5df7503becbccb45cbb46ebce104e3e9043bfbe5",
+        "bytes": 3588
+      },
+      {
+        "path": "shared/MobileBladeObserverProtocol.cs",
+        "sha256": "ff4f2c840489ecbc153953a6fdb19d4d966b057eb63d41f3c8f4c5047ca98b50",
+        "bytes": 10553
+      },
+      {
+        "path": "shared/MobileBladeRootAdmissionShapes.cs",
+        "sha256": "fa4b811309e08f7975fbd523f49b0d17039270566a80ddcb9a7ff97baeec41fd",
+        "bytes": 10157
+      },
+      {
+        "path": "shared/MobileBladeRootCombatProtocol.cs",
+        "sha256": "20f92e9f359b8ca99f9cd9ba48745667a35ebafaf308cc4b858532e26beb8c4c",
+        "bytes": 7176
+      },
+      {
+        "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+        "sha256": "bc9bd6308a61f93370697e8e73574a1a62c7d512bffa2468211f460f54d1f077",
+        "bytes": 5380
+      },
+      {
+        "path": "shared/MobileBladeRootFieldProtocol.cs",
+        "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b",
+        "bytes": 2157
+      },
+      {
+        "path": "shared/MobileBladeStaffBasicAttackProtocol.cs",
+        "sha256": "6b1e29717a641d1fe5a997fedb8afb46a8960bfee551f32ad4b68e96904aed0a",
+        "bytes": 3030
+      },
+      {
+        "path": "shared/MobileChanyuanContract.cs",
+        "sha256": "4abc9a9a9a57624bf76a3585b9897f4cb1afc8449a4076bad6ceee5b857d8c6d",
+        "bytes": 1414
+      },
+      {
+        "path": "shared/MobileChanyuanLearningProtocol.cs",
+        "sha256": "f0b3deeb2f7d0e6e12c5d6dc878d049043e26090a5e8fabc1885a5609aa3dae4",
+        "bytes": 6886
+      },
+      {
+        "path": "shared/MobileConfiguredSpawn.cs",
+        "sha256": "deccc6fe48da33501544181832dbb2e383b8868e61a5ba3b6a851653d02e039c",
+        "bytes": 7222
+      },
+      {
+        "path": "shared/MobileDachengPassiveProtocol.cs",
+        "sha256": "85c2d0c589804ee3cc11ca6347e5f96224bd352732984d5dcefe9677dc73dd66",
+        "bytes": 1282
+      },
+      {
+        "path": "shared/MobileDamoControlContract.cs",
+        "sha256": "ec2864ed119acce63745ce351018d3e8b446ef7e5d981c995e3e9d114fc87104",
+        "bytes": 1277
+      },
+      {
+        "path": "shared/MobileDaxumiRootProtocol.cs",
+        "sha256": "f0c8386e95514a8f21dc4b75aa3d0b717fe8528bb89aee21622b6aa20b180b33",
+        "bytes": 1206
+      },
+      {
+        "path": "shared/MobileEquipmentInspection.cs",
+        "sha256": "088fe23e383b80ec0c3e5ac3b8c3c74986552ea58fba7413159255318131cf98",
+        "bytes": 647
+      },
+      {
+        "path": "shared/MobileFemaleEquipmentProtocol.cs",
+        "sha256": "4ae80542f50f0238b3aff9f516bbfdd5168c1a09ea129a03297d7ec49085beb2",
+        "bytes": 3893
+      },
+      {
+        "path": "shared/MobileFuhuRootProtocol.cs",
+        "sha256": "6bc1a6cfadf97bb7cf19153d3b07bc8742ea8ec02e05ba7240fc510b289fe9da",
+        "bytes": 992
+      },
+      {
+        "path": "shared/MobileGunsaoRootContract.cs",
+        "sha256": "db2cee549abf4f96f771cdb586007db1d1157c52b38783ff0e28324a9ba275e6",
+        "bytes": 4497
+      },
+      {
+        "path": "shared/MobileIronSpearProtocol.cs",
+        "sha256": "b87c92ec9610c2eb1788758a9c434865e663c858ad31dda47c45eacc3e0e455a",
+        "bytes": 2232
+      },
+      {
+        "path": "shared/MobileJiayeRootProtocol.cs",
+        "sha256": "881aa2a6172c84b528de40cb01409171b802dcdd13c6ef341ddbfe2a57055634",
+        "bytes": 734
+      },
+      {
+        "path": "shared/MobileLieyangSlowAuditContract.cs",
+        "sha256": "3d8ce11cdf5fb309904cbbbc5fe5969eb156969e366b123ae8662723dea91720",
+        "bytes": 1234
+      },
+      {
+        "path": "shared/MobileLieyangSlowContract.cs",
+        "sha256": "4f91431403f8b3c435102d3399579c01b87731558b85b1891fecd185d082295e",
+        "bytes": 2751
+      },
+      {
+        "path": "shared/MobileLieyangSlowOwner.cs",
+        "sha256": "b8becf2aac0829397b6e0b8462f088ec826f0dec0fd3add28020d3e6e1d76b80",
+        "bytes": 9614
+      },
+      {
+        "path": "shared/MobileLiuheRootContract.cs",
+        "sha256": "0730b3ffd3f27b4edfe9e8182d04f5f1248b09b4ac42247f3d9291964980666f",
+        "bytes": 5962
+      },
+      {
+        "path": "shared/MobileLuohanRootProtocol.cs",
+        "sha256": "1abb8a2662790b430bbbf1aac715c7f6bd9806dff97affe1931cd6e55ea8479a",
+        "bytes": 3709
+      },
+      {
+        "path": "shared/MobileMapDefinitionConfiguration.cs",
+        "sha256": "7d8d29993ac9260f74a360342b191c75007480bcc7b504ff465db6014157bfd1",
+        "bytes": 3893
+      },
+      {
+        "path": "shared/MobileMedicineProtocol.cs",
+        "sha256": "7fe980502b92616f29d941bcf040e9722ac9de40f29469e09db725e5aa3e911e",
+        "bytes": 2760
+      },
+      {
+        "path": "shared/MobileMeihuaRootContract.cs",
+        "sha256": "dbf2b787c5f84fa3e46ad4beceaca1cd1f18119f49c181ddd19a37fa34cb1550",
+        "bytes": 3758
+      },
+      {
+        "path": "shared/MobileMingjingRootContract.cs",
+        "sha256": "f6088f4a572f51b07f49b4cd0aa286a65fa9b4710808b6b4a42287c4b538320c",
+        "bytes": 4822
+      },
+      {
+        "path": "shared/MobileNpcHealthDomainProtocol.cs",
+        "sha256": "53c786b3623fa7bfe2d6c6ea4e3dbf857c7307c0953af25a239b2f1a1416e8c9",
+        "bytes": 1948
+      },
+      {
+        "path": "shared/MobileNpcLifecycleDomain.cs",
+        "sha256": "fbb3a45599b64829c355890b3cc0731e14074d4e3651ee1e3a92cc29e461fd20",
+        "bytes": 2265
+      },
+      {
+        "path": "shared/MobilePathTimingDiagnostics.cs",
+        "sha256": "f04b5e911814b83c4bcc7637127f5fde315ab988b249e37c76bd38f18e998b9f",
+        "bytes": 9456
+      },
+      {
+        "path": "shared/MobilePlayerRootBatch2Contract.cs",
+        "sha256": "ae5586071fa64bd1acdfbee3c3930eb097db2bb063dffd577cf58d40255d2783",
+        "bytes": 5404
+      },
+      {
+        "path": "shared/MobilePlayerRootExtensionContract.cs",
+        "sha256": "5752705e03cb16b76f9d990b1c20b4e8997e338810041b4925f09bd96810388e",
+        "bytes": 4931
+      },
+      {
+        "path": "shared/MobilePlayerRootWeaponContract.Generated.cs",
+        "sha256": "751a8f4972c355483b23c8df0de4edda5e61a368c8075dd03d60fa49db6a824c",
+        "bytes": 1012
+      },
+      {
+        "path": "shared/MobilePlayerRootWeaponContract.cs",
+        "sha256": "827dbbecf4a54fc22f725b14b01d89d4b6ff7e1049c9a1175a80d2034da550f7",
+        "bytes": 3897
+      },
+      {
+        "path": "shared/MobilePortalPolicyConfiguration.cs",
+        "sha256": "ed20a8b3b87b1d6c9560b6767db4afcd5131d1d21b11619d1f3d1e9d5a5ddc67",
+        "bytes": 4634
+      },
+      {
+        "path": "shared/MobileQiongtuRootContract.cs",
+        "sha256": "0302bc263fc06b43661ee906b37e36f1288af834f17ca8e1016f138ffd11b5e7",
+        "bytes": 4001
+      },
+      {
+        "path": "shared/MobileRootMedicineProtocol.cs",
+        "sha256": "583ed9f24f02bb7036efe780bc3b908ce7b011cda10f621b23d8d53dc6bf08a4",
+        "bytes": 11198
+      },
+      {
+        "path": "shared/MobileRootMedicineV2Protocol.cs",
+        "sha256": "1117504f6bdb093b8ea5e17af28998f015cb1f36e8337d11a6b71414412f097a",
+        "bytes": 4395
+      },
+      {
+        "path": "shared/MobileRootMedicineV3Protocol.cs",
+        "sha256": "adee9c472ab8df7a95bdbea3d08e8fd1bc3bed6243c9771e2a38132d3cff8966",
+        "bytes": 7646
+      },
+      {
+        "path": "shared/MobileRootWeaponInventoryCatalog.cs",
+        "sha256": "d49edd4c87ef608e585146edb0c5d6b03aea150b299441fdc0e739811f942674",
+        "bytes": 1826
+      },
+      {
+        "path": "shared/MobileRootWeaponSupplyProtocol.cs",
+        "sha256": "6d38d49b3411df68bd3ee0aacc8e8565ed49f0e33ba9b2a78a87068d0f8b5d82",
+        "bytes": 9230
+      },
+      {
+        "path": "shared/MobileSelfSupportProtocol.cs",
+        "sha256": "9eca4e8c48b74e18e6233a8b4aaaa6f43628b36fb5d66ef2080afdcd890c5cb0",
+        "bytes": 2710
+      },
+      {
+        "path": "shared/MobileSkillCostDomains.Generated.cs",
+        "sha256": "5a89c2352936892b5128a176ef7f04a7494b92b285a51a5f056b7e6cad0e7b33",
+        "bytes": 79
+      },
+      {
+        "path": "shared/MobileSkillCostDomains.cs",
+        "sha256": "272849045450ad23268b8f44891d492a288c8fd609d290d119c4aa8d29e190f4",
+        "bytes": 7471
+      },
+      {
+        "path": "shared/MobileSkillRuntimeConfiguration.cs",
+        "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be",
+        "bytes": 9311
+      },
+      {
+        "path": "shared/MobileTaskCashContract.cs",
+        "sha256": "ff0e9f28b4e60ef1e23cfce2a36d654d630690a0d95c869aa191bcc7e1915ccc",
+        "bytes": 3519
+      },
+      {
+        "path": "shared/MobileTaskEquipmentContract.cs",
+        "sha256": "833db7ea79bb15fe68787d10f5a1d1f5224e0f58a33289f0a3cb066e358eb340",
+        "bytes": 718
+      },
+      {
+        "path": "shared/MobileTaskFlowContract.cs",
+        "sha256": "301a2453401686c9be033a3c36d360995fa01a465eb3493289dbe754f5e88ae1",
+        "bytes": 2739
+      },
+      {
+        "path": "shared/MobileTumoDemoProtocol.cs",
+        "sha256": "97c6403760b2b3e80ef87e8ca8b0d252684f5cdb2e72d43308cd1dee53d9090b",
+        "bytes": 6179
+      },
+      {
+        "path": "shared/MobileTumoWeaponProtocol.cs",
+        "sha256": "64d3005dd300b4c5cee838bf0d59e711fbaa96763de1fb4e428f0d1426acd815",
+        "bytes": 3431
+      },
+      {
+        "path": "shared/MobileWeaponSupplyCatalog.cs",
+        "sha256": "155913327eb1ec406080d0a1ebbc79b9cb2accf66ac5ff97844427562ad7ebc4",
+        "bytes": 3511
+      },
+      {
+        "path": "shared/MobileWeaponSupplyStatus.cs",
+        "sha256": "b685e23059b23eceec1caee34db5af78b11e9447b634ec143dc3bcd6f0b40a71",
+        "bytes": 445
+      },
+      {
+        "path": "shared/MobileWeituoRootProtocol.cs",
+        "sha256": "c98c140241161685bd3e43587485d2560a43db4cbfc60b95c7bb363a320b0c1a",
+        "bytes": 702
+      },
+      {
+        "path": "shared/MobileWenshuRootProtocol.cs",
+        "sha256": "0687356a50aecdde3754da85ad5693ebc923df5ee8cd211dda395ad6cb406f29",
+        "bytes": 783
+      },
+      {
+        "path": "shared/MobileWuxiangContract.cs",
+        "sha256": "9b4c6b35101c14f089600fea4803edd600db396ea6f3baafa2828de50793f6b1",
+        "bytes": 1354
+      },
+      {
+        "path": "shared/MobileWuxiangObserverProtocol.cs",
+        "sha256": "d80912b4b366ac41f0aeaddc80fece04734f47eadb9aa559e45811cf5c29c26c",
+        "bytes": 3422
+      },
+      {
+        "path": "shared/MobileWuxiangState.cs",
+        "sha256": "05881f8229cda4c27cc9b42a818d5482f2cf4ef7d53a55c5e69b70d59836ef4a",
+        "bytes": 2086
+      },
+      {
+        "path": "shared/NativeCombatProtocol.cs",
+        "sha256": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4",
+        "bytes": 1255
+      },
+      {
+        "path": "shared/NavigationMesh.cs",
+        "sha256": "811b7629ba078db3d61951294c0ebd35c96ab46a642bfdd3492a553d319e943e",
+        "bytes": 15432
+      },
+      {
+        "path": "shared/NavigationSemantics.cs",
+        "sha256": "cdedde3cbd4bdfee3d1a298dd464709fa0c68e3e978ae8fc9507e37fc1cf240a",
+        "bytes": 1991
+      },
+      {
+        "path": "shared/NewSourceSpawnDisplayProjection.cs",
+        "sha256": "cb9e40c57ea72a40d81c878a85876e8af523097cbc547131b6f0693eaae924cc",
+        "bytes": 5674
+      },
+      {
+        "path": "shared/New_MapBundleIdentityContract.cs",
+        "sha256": "fd848bf8c6c224804a381d49ae471a60f76f83257eace34e51f6fdea3ec30d91",
+        "bytes": 3757
+      },
+      {
+        "path": "shared/New_MobileMapDefinition.cs",
+        "sha256": "d80952446c2a23d6d06a89d9d540aa17cddd4e57f090310bd9ff144b4cbe44a1",
+        "bytes": 4661
+      },
+      {
+        "path": "shared/New_MobileOrdinaryDefinitions.cs",
+        "sha256": "ebf8bc53e7f1ae96aecb83ef4cc95f158eb0ce59a3234f83706518561931210f",
+        "bytes": 8516
+      },
+      {
+        "path": "shared/NoviceHuntingProtocol.cs",
+        "sha256": "c085bf73cc4df5fbcbacc1e835052d9f8e22743e254961464882c77f5a6ff82c",
+        "bytes": 2144
+      },
+      {
+        "path": "shared/OrdinaryCombatProtocol.cs",
+        "sha256": "caa875e0fe185c4e81c179db96f395d0b06aa7a36cecd7eaf2078d3be23eef20",
+        "bytes": 5555
+      },
+      {
+        "path": "shared/OrdinaryCraftingProtocol.cs",
+        "sha256": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a",
+        "bytes": 2113
+      },
+      {
+        "path": "shared/OrdinaryGrowthProtocol.cs",
+        "sha256": "fc0299ab4b9f60af0a66fa1fe0999ceeb75c3bf9f4d47e649b29e326416a5071",
+        "bytes": 1183
+      },
+      {
+        "path": "shared/OrdinaryStorageNpcIdentity.cs",
+        "sha256": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b",
+        "bytes": 1583
+      },
+      {
+        "path": "shared/OrdinaryStorageProtocol.cs",
+        "sha256": "96cec8cb047ab11e4098ba595113911c1e51632982832c14c1dc94879fa66ba0",
+        "bytes": 1767
+      },
+      {
+        "path": "shared/OriginalFragmentReceiver.cs",
+        "sha256": "5a16ccabd4656b1b6d70c9227b4f759e48a4f8425a3db08bfb1d28d2164940c9",
+        "bytes": 10258
+      },
+      {
+        "path": "shared/PasswordCredentials.cs",
+        "sha256": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f",
+        "bytes": 801
+      },
+      {
+        "path": "shared/PathMovementCodec.cs",
+        "sha256": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb",
+        "bytes": 9855
+      },
+      {
+        "path": "shared/PathMovementProtocol.cs",
+        "sha256": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636",
+        "bytes": 4839
+      },
+      {
+        "path": "shared/PathMovementSessionFence.cs",
+        "sha256": "7893fd4b23d31e9443a2a7a13280599512401fa7593d18e0f5d21a60afac59dc",
+        "bytes": 6082
+      },
+      {
+        "path": "shared/PlayerGrowthProtocol.cs",
+        "sha256": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d",
+        "bytes": 3926
+      },
+      {
+        "path": "shared/PlayerSkillCatalog.Generated.cs",
+        "sha256": "815e37f44ab114a68d62568ee9011506978d021a30154673d4d89f676e4e7f16",
+        "bytes": 37920
+      },
+      {
+        "path": "shared/PlayerSkillCatalog.cs",
+        "sha256": "8075ebf39b4e7ec610d2dc41a1596f2c4e937309f71ac139fd959e71d6c40534",
+        "bytes": 1281
+      },
+      {
+        "path": "shared/ProgressionProtocol.cs",
+        "sha256": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61",
+        "bytes": 2192
+      },
+      {
+        "path": "shared/Protocol.cs",
+        "sha256": "78318d4ba8cdbd403bb2c18a2f75fb0a85bc54a16b0f542aa18cdd51511340c7",
+        "bytes": 61528
+      },
+      {
+        "path": "shared/Quest283Protocol.cs",
+        "sha256": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078",
+        "bytes": 4744
+      },
+      {
+        "path": "shared/Quest283StoryBridge.cs",
+        "sha256": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a",
+        "bytes": 3402
+      },
+      {
+        "path": "shared/RegisteredSkillTargets.cs",
+        "sha256": "8474a24d4cb463d70a79f896e4d67e416ec38b56cdf8175d09b07ae2607e6cba",
+        "bytes": 5567
+      },
+      {
+        "path": "shared/Resources/configured-ordinary-spawns-v1.json",
+        "sha256": "98a328d9bf625b3e45d1f8cbbb3b13edd4ea9cca4d72c8bd8c0b3915094637b4",
+        "bytes": 17652
+      },
+      {
+        "path": "shared/Resources/endurance-camp-layout-v2.json",
+        "sha256": "25d2c5b96cbc012d5e1dcd0ee274d1ea74a8e6951f91665c24047a36e8311a97",
+        "bytes": 7140
+      },
+      {
+        "path": "shared/Resources/runtime-skill-execution-templates.json",
+        "sha256": "8c4f6fbbcefbdbfc9f029fb4de738da006c754bf72da1a48fc44c8d5d5346aad",
+        "bytes": 62169
+      },
+      {
+        "path": "shared/Resources/source-target-defense.v2.json",
+        "sha256": "9705a3a9f963e4093f74e9b547c51a1761d144496e8fc5f9745ff2a22eb06da1",
+        "bytes": 690
+      },
+      {
+        "path": "shared/Resources/source-target-health.v2.json",
+        "sha256": "6f98aa6898d853e056fad15915ea60c3f955ca142852b2b77e0af9c7c96a4f40",
+        "bytes": 500
+      },
+      {
+        "path": "shared/RuntimeConfigurationProtocol.cs",
+        "sha256": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e",
+        "bytes": 689
+      },
+      {
+        "path": "shared/SocialProtocol.cs",
+        "sha256": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595",
+        "bytes": 3596
+      },
+      {
+        "path": "shared/SourceFixedTaskAdapterContract.cs",
+        "sha256": "9558a4e7d8c9e43b5284244db1e7d9815f9109a7e90b3fc6770b15eeb5214d8a",
+        "bytes": 14882
+      },
+      {
+        "path": "shared/SourceItemGrantContract.cs",
+        "sha256": "562c77833cfbc383a8c7c9f73f7e25b69334bcb43b350b1eab9cd75d03754b33",
+        "bytes": 11015
+      },
+      {
+        "path": "shared/SourceItemLocationContract.cs",
+        "sha256": "04ecf9e62be85ed5cbafe7f3529f7b4beb53d5a495d594809331ec15e79de99e",
+        "bytes": 6062
+      },
+      {
+        "path": "shared/SourceNativeSpawnDescriptor.cs",
+        "sha256": "bf6ff781a4536ba777ef84cfc608dcd87b50b2f80d1fc673ea9b98d52e913183",
+        "bytes": 9938
+      },
+      {
+        "path": "shared/SourceNativeSpawnValidation.cs",
+        "sha256": "9c2573ae745ab417d6583ef9d3b4696d1a774188d5d516113b20ed4cf966b10c",
+        "bytes": 3619
+      },
+      {
+        "path": "shared/SourceNpcDefenseInitialWrites.cs",
+        "sha256": "d980433d1a64231bbe5e56c7f328aa7f02f7a75b020854bb3f3bd414c38f5bfa",
+        "bytes": 1003
+      },
+      {
+        "path": "shared/SourceRecoveryRawDelta.cs",
+        "sha256": "c0f2ba01ff80b2e6992ca09b240e0c3f368e35ccccadde79f287cedf44ebe7ad",
+        "bytes": 1680
+      },
+      {
+        "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+        "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb",
+        "bytes": 4426
+      },
+      {
+        "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+        "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224",
+        "bytes": 11353
+      },
+      {
+        "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+        "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be",
+        "bytes": 4985
+      },
+      {
+        "path": "shared/SourceStateDeadline.cs",
+        "sha256": "a053762a264f9b4c880007702a6c5bc6470013af1b9d4ffd4f80351a1da8285c",
+        "bytes": 1041
+      },
+      {
+        "path": "shared/SourceTargetDefense.cs",
+        "sha256": "6ac4c1993f5db1d7b93c9b6271772ee18ce33082473bf73c8266bfd22dfae88f",
+        "bytes": 4873
+      },
+      {
+        "path": "shared/SourceVisuals/SourceDynamicPresentationCatalog.cs",
+        "sha256": "dd3527fdf5d4c836515563c73d68f0bf10c20c1f9e57cf5733c9ab8bc1161b58",
+        "bytes": 6679
+      },
+      {
+        "path": "shared/SourceVisuals/SourceFixedOriginVisualCatalog.cs",
+        "sha256": "7ec7d9b32b9c9e6f006a5b222d0734e70208cdeeb64d8948ee841d46161ccfd6",
+        "bytes": 16396
+      },
+      {
+        "path": "shared/SourceVisuals/SourceNpcPresentationConfiguration.cs",
+        "sha256": "4a51ac58689594ea87b2e0aab6b4d2cb8c0a8571cd84e57cf6f31e4a29d228ec",
+        "bytes": 18878
+      },
+      {
+        "path": "shared/SourceVisuals/SourceVisualCatalog.cs",
+        "sha256": "36482d529816fc170cbc42967e9e585fa4d9414249bcbf3abd93cb74ff5ee491",
+        "bytes": 20749
+      },
+      {
+        "path": "shared/SourceWorld/SourceBoundTemplate.cs",
+        "sha256": "f63c5488a18581a64b220f23e3578b11059b113bbeece4d0d21498ff34416921",
+        "bytes": 10555
+      },
+      {
+        "path": "shared/SourceWorld/SourceFixedRosterV1.cs",
+        "sha256": "e9ff98c6cfc76e22a67207a1ec21305f25e8ea8f365b6532a3e0c84e5dd88f30",
+        "bytes": 21667
+      },
+      {
+        "path": "shared/SourceWorld/SourceFixedShopPreviewWire.cs",
+        "sha256": "3501aa199420720ffdb0c0a81c41e6880f8376195fd197989a5af138a85aab14",
+        "bytes": 11025
+      },
+      {
+        "path": "shared/SourceWorld/SourceFixedTemplate.cs",
+        "sha256": "558054319dcee426ce5015891eb74db0ba97454a02cfbc12d870af06f6fa5465",
+        "bytes": 12493
+      },
+      {
+        "path": "shared/SourceWorld/SourceFixedTextPreviewWire.cs",
+        "sha256": "78ca8c02388fe6a1c02f7ef31723ae930fabc6df793fee046b693cf2f3fc272d",
+        "bytes": 9134
+      },
+      {
+        "path": "shared/SourceWorld/SourceMovementDiagnostics.cs",
+        "sha256": "365f0598fac1bf4451a481b229cd7f746ef3699f16baf1bb55b0b4d46bbaabe0",
+        "bytes": 6206
+      },
+      {
+        "path": "shared/SourceWorld/SourceOwnerMotionClient.cs",
+        "sha256": "07fd7e26b70d00e2455eb1d24397b0956524e9d627bd5ab40b382738d977bfa6",
+        "bytes": 5409
+      },
+      {
+        "path": "shared/SourceWorld/SourceOwnerMotionContract.cs",
+        "sha256": "c64ce12001dcaea7cf34bbd93a07f683bee30bf7e0d6cb07e216327382ca5850",
+        "bytes": 9804
+      },
+      {
+        "path": "shared/SourceWorld/SourceOwnerMotionLedger.cs",
+        "sha256": "3a9d99ab732e0dbf257dbac711fbe63bc48df4b6ecf434acfb20b8847007bbcb",
+        "bytes": 4700
+      },
+      {
+        "path": "shared/SourceWorld/SourceSingleMapDisplayProfile.cs",
+        "sha256": "5ce93e15987fc02ea735208289afea7d3066b7d93b365373716a164158286575",
+        "bytes": 11613
+      },
+      {
+        "path": "shared/SourceWorld/SourceSingleMapPlayerContract.cs",
+        "sha256": "9cd8362fa7d7adcc5d4bcd26b63bc002ed12041f7ba1bd474cff2a85d356e862",
+        "bytes": 5131
+      },
+      {
+        "path": "shared/SourceWorld/SourceTypedFixedPlan.cs",
+        "sha256": "cd392888a2ab314a69763b5983e1bb2908b459fb4e0867db51e39c11fc5588fe",
+        "bytes": 8288
+      },
+      {
+        "path": "shared/SourceWorld/SourceWorldPlan.cs",
+        "sha256": "bf2d41a2fdbb687ab1ce6745c9b1ac566d437c6fb7f9fed8ef1185e2a3176357",
+        "bytes": 17876
+      },
+      {
+        "path": "shared/SourceWorld/SourceWorldWire.cs",
+        "sha256": "b97e18fa71ef20050f5641861128ee1b4287479d1492611c08974b183f7ff06b",
+        "bytes": 10633
+      },
+      {
+        "path": "shared/StarterStoryProtocol.cs",
+        "sha256": "76d6d9b1edf6994c5de45be03c027c0aa38062a051be4b61f0b2a7472308e601",
+        "bytes": 6633
+      },
+      {
+        "path": "shared/StarterTrainingProtocol.cs",
+        "sha256": "f25ebdff5116f81de8552b370deef2dfc9dc0b1355d872546ed447a15167ef66",
+        "bytes": 2157
+      },
+      {
+        "path": "shared/TaskJournalProtocol.cs",
+        "sha256": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4",
+        "bytes": 3355
+      },
+      {
+        "path": "shared/TaskValueNotificationProtocol.cs",
+        "sha256": "34e2621088fe7d057defa179983e530d720fb38b3a586b4b140aa06259e8451e",
+        "bytes": 1232
+      },
+      {
+        "path": "shared/TrainingProtocol.cs",
+        "sha256": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253",
+        "bytes": 1484
+      },
+      {
+        "path": "shared/WantedCombatProtocol.cs",
+        "sha256": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5",
+        "bytes": 5155
+      },
+      {
+        "path": "shared/WantedLifecycleProtocol.cs",
+        "sha256": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90",
+        "bytes": 3959
+      },
+      {
+        "path": "shared/WantedProtocol.cs",
+        "sha256": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496",
+        "bytes": 1852
+      },
+      {
+        "path": "shared/WantedRecoveryProtocol.cs",
+        "sha256": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664",
+        "bytes": 2635
+      },
+      {
+        "path": "shared/WantedTurnInProtocol.cs",
+        "sha256": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f",
+        "bytes": 2486
+      },
+      {
+        "path": "shared/WantedWarrantProtocol.cs",
+        "sha256": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df",
+        "bytes": 3101
+      }
+    ]
+  },
+  "fullLatestClientBuild": {
+    "completed": true,
+    "evidence": "carrier-full-client-build.json",
+    "errors": 0,
+    "warnings": 1,
+    "warningCodes": [
+      "NU1900"
+    ],
+    "oldDiagnosticAssemblyReference": false
+  },
+  "newApiStubsAdded": false,
+  "gpuRuntimeExecuted": false,
+  "sixteenChecksRepeated": false,
+  "historicalCompleteClassSubset": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 18,
+    "warningCodes": [
+      "CS0436"
+    ],
+    "warningMeaning": "Actual current source types chosen over older diagnostic assembly public types; not suppressed.",
+    "completeClasses": [
+      "client/Business/MobileBootstrapAssets.cs",
+      "client/World/MapLoader.cs"
+    ],
+    "usesActualSharedProjectOutputNotManualHelperInclude": true,
+    "currentDependencyFiles": [
+      "client/World/AssetFile.cs",
+      "client/Business/TrainingAssets.cs",
+      "client/Business/NewTaskNpcVisualCatalog.cs",
+      "client/World/SourceModelLoader.cs"
+    ],
+    "sourceExtractedDependency": "Exact generated OrdinaryNpc presentation block from pinned New_OrdinaryRenderProjection.cs; not fabricated APIs",
+    "logSha256": "b3c6f5393099606a8191e3db1fd709ed4d0a5752cb4742066bee18a97c73d873",
+    "projectSha256": "5607a16590b4d4a92bbc57bec3bf7a397b4cc0071b2898d824ac871a7a717675"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SCOPED",
+  "pureContractBuild": {
+    "errors": 0,
+    "warnings": 0,
+    "logSha256": "0ad7c33b722ef290d9994d90a7ca0c95df74900fef8c54893f2076480a86d082"
+  },
+  "thinClientBuild": {
+    "errors": 0,
+    "warnings": 0,
+    "logSha256": "bf89e1deeda00e00f7496f96555ebf51665b8e3c66d41684dd0559c2943251ce",
+    "wholeChangedMapLoaderCompiled": true,
+    "exactChangedGeometryMethodBodiesCompiled": true,
+    "fontDependency": "Exact source-extracted constant only",
+    "otherClientApiReference": "Existing diagnostic assembly, not latest full client build"
+  },
+  "priorWholeTrainingAssetsReferenceAttempt": {
+    "status": "FAILED",
+    "cause": "Older referenced client assembly lacks unrelated SourceModelLoader.HasExactLoadedSource",
+    "logSha256": "afecb41db2c4a502f7ab08b4cc96715e7817ffca84fac107b9d2dc3773517b97",
+    "productionApiStubAdded": false
+  },
+  "fullLatestClientCompilation": true,
+  "OriginalGsPairingRecovered": false,
+  "runtimeActivation": false,
+  "gpuOrGameProcessRun": false,
+  "inputs": {
+    "map-carrier-consumption-20261025/base/client/Business/MobileBootstrapAssets.cs": "976743c8bd5bf7747a0b8e3dabac32f521c2245af03f615208667f55128d1a4a",
+    "map-carrier-consumption-20261025/base/client/World/MapLoader.cs": "5902fc34bde871b1f5866a5a915981790167733e66311f9eb6371e649bc1c676",
+    "map-carrier-consumption-20261025/base/client/World/AssetFile.cs": "63f7ba43be206dbd700728e993880e105a303e9b704936375f06e8136270b857",
+    "map-carrier-consumption-20261025/base/client/Business/TrainingAssets.cs": "df19a48dd565240c25b0d8811de75dcbd78083a5d62dca05307e04f1c8fcb9b9",
+    "semantic-integration-20261025/src/shared/bin/Debug/net8.0/Jianxia2.Shared.dll": "367698cb2bf26d249462d0a3a1ae7aa86f6a98dd45bede9b6c047f876f0a3fa7",
+    "diagnostic-recovery/checkout/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "3fafb96d49b3ce741d4121d692e6c9de8671bff4224eecfcd8e0ad446d9db5b6",
+    "endurance-camp-host/nuget-packages/godotsharp/4.6.3/lib/net8.0/GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba"
+  },
+  "projectIntegrationEvidence": "carrier-project-integration.json",
+  "actualSharedProjectBuildPassed": true,
+  "actualFullClientBuildEvidence": "carrier-full-client-build.json",
+  "historicalCompleteChangedClientClassesBuild": {
+    "errors": 0,
+    "warnings": 18,
+    "codes": [
+      "CS0436"
+    ],
+    "actualSharedOutputUsed": true,
+    "fullLatestClientCompilation": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS_ACTUAL_CLIENT_PROJECT_BUILD",
+  "sourceCommit": "54e9d6bdcb3a63c94831be1ca7f6f0931b8a1331",
+  "publicationBase": "d691463087b51dc7c6570d24c1e686123504ce97",
+  "sourceTreeContinuity": [
+    {
+      "path": "client",
+      "sha": "724225bbab3533ee0129017241774ff56997fe2b"
+    },
+    {
+      "path": "shared",
+      "sha": "b7815f59ba66894e00d7ad80df7e12f11dca11ff"
+    }
+  ],
+  "clientTreeSha": "724225bbab3533ee0129017241774ff56997fe2b",
+  "sharedTreeSha": "b7815f59ba66894e00d7ad80df7e12f11dca11ff",
+  "productionFilesUnchangedSinceReviewedPacket": true,
+  "actualProject": "client/Jianxia2.Client.csproj",
+  "projectModified": false,
+  "configuration": "Debug/net8.0",
+  "sdk": "Godot.NET.Sdk/4.6.3; .NET SDK8.0.415",
+  "buildCommand": "dotnet build client/Jianxia2.Client.csproj --no-restore -m:1 -nr:false -p:BuildInParallel=false --nologo",
+  "restoreCommand": "dotnet restore client/Jianxia2.Client.csproj --disable-parallel -p:BuildInParallel=false -m:1 -nr:false --ignore-failed-sources",
+  "errors": 0,
+  "warnings": 1,
+  "warningCodes": [
+    "NU1900"
+  ],
+  "warningScope": "NuGet package vulnerability metadata cache /home/agent/.local/share/NuGet read-only; warning retained, not disabled; not a source compilation error or dependency version substitution.",
+  "oldDiagnosticAssemblyReference": false,
+  "manualExtractedClassReplacement": false,
+  "apiStubsAdded": false,
+  "materializedClientCSharpFiles": 1109,
+  "clientCodeAndExplicitInputBytes": 9880439,
+  "verifiedLocalReusedInputs": 843,
+  "exactNetworkInputs": 275,
+  "networkFirstFailures": 1,
+  "singleRetryAfterTargetAndTransferAbsent": true,
+  "retryTarget": "client/Business/MobileRootSkillHotbarPreferences.cs",
+  "protocolInputFiles": 34,
+  "pdb": {
+    "verifiedPhysicalDocuments": 1112,
+    "pinnedClientSourceDocuments": 1109,
+    "sdkGeneratedPhysicalDocuments": 3,
+    "godotGeneratedVirtualDocuments": 2099,
+    "all1109PhysicalSourceHashesMatchPdb": true,
+    "changedFullClassesPresent": true,
+    "noOldClientAssemblyReference": true,
+    "fullReceiptSha256": "8f72005cee4579355503f660b5d2720f80a9ef8a554ac889c6b80c5ade7e4004"
+  },
+  "artifacts": {
+    "clientAssembly": {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 14350848,
+      "sha256": "f4332f67cbec03f2cb465dff7d1fed9816733ec110adef7f8176080823c6ab32"
+    },
+    "clientPdb": {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "bytes": 4439944,
+      "sha256": "d2afa760892f04f7dea8153fa5315a83409e6df2a0b43fa26465c4dde76cb684"
+    },
+    "sharedAssembly": {
+      "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 2463232,
+      "sha256": "570582c2bf98fe935b1fcf5d941dc9686e731e88030fe2fdd244f54d28039bb1"
+    },
+    "worldProtocol": {
+      "path": "shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "bytes": 246784,
+      "sha256": "fb65b8edf31c35cbc84ad479ad38b95e384ee9ef5afdea22ebcfa193a31dc658"
+    },
+    "attributeProtocol": {
+      "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "c02843161c4f853fd5ff657901b5f66e2d8f0ed9f85d7e6069337d723112a4e5"
+    }
+  },
+  "actualBuildLogSha256": "2af6676c0f2d90fd94c7a570fd97a0ea5fe2c7e4ab1644bd4f978d45f1f8ca83",
+  "sourceInventorySha256": "d6cbe34091e9e9d0fa652a2f5724fb37e19c5a834dcfbd7444d4e5f47a60d8ab",
+  "protocolInputReceiptSha256": "efcb0177c64f967298fde507e07953135885262ce01fa9c1833d800c8047b627",
+  "noncodeMetadataScopeSha256": "553bc72ea0f1e353e46861506df7717989b3b8cbba87279048924f39daddabce",
+  "noncodeMetadataBoundary": "Asset code-directory, characters and smaller branch metadata contains no additional C#; large maps/textures flat metadata transfer returned Transport closed. No texture bytes fetched and no global asset-file absence inferred; this does not prevent the actual C# project build.",
+  "initialParallelRestore": "Failed with no source diagnostic; serial restore succeeded.",
+  "minimumDiskReserveBytes": 1073741824,
+  "lastObservedFreeDisk": "2.1GiB",
+  "OriginalGsPairingRecovered": false,
+  "sixteenContractChecksRepeated": false,
+  "gameOrGpuExecuted": false,
+  "userComputerUsed": false
+}

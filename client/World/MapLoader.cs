@@ -54,16 +54,18 @@ public partial class MapLoader : Node3D
         TilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
         string nativePath = mapPath.GetBaseDir() + "/navigation.json.gz";
         if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
-        using var nativeDocument = JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes(nativePath),true));
+        using var nativeDocument = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(nativePath));
         var nav = nativeDocument.RootElement.GetProperty("navigation");
         string groundPath=mapPath.GetBaseDir()+"/ground.json.gz";
         if(!Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException("Source ground colliders are missing",groundPath);
-        using var groundDocument=JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes(groundPath),true));
+        using var groundDocument=Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(groundPath));
+        string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
+        if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
+        using var rendering = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(renderingPath));
+        Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
         _sourceGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
         _navigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
         if (!_navigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
-        string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
-        if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
         var spawn = nav.GetProperty("spawn");
         SourceSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());
         var bounds = nav.GetProperty("bounds");
@@ -94,11 +96,8 @@ public partial class MapLoader : Node3D
                 _textures.Add(texture.Name, imported);
             }
         }
-        if (Godot.FileAccess.FileExists(renderingPath))
+        // Consume the already validated snapshot; do not reread or recheck the file.
         {
-            using var compressed = new MemoryStream(Godot.FileAccess.GetFileAsBytes(renderingPath));
-            using var decoded = new GZipStream(compressed, CompressionMode.Decompress);
-            using var rendering = JsonDocument.Parse(decoded);
             AddSourceRenderers(rendering.RootElement);
             AddNativeNavigationCollision();
             GD.Print($"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} native_polygons={_navigation.PolygonCount} exact_source_geometry=true");

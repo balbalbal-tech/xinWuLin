@@ -35,8 +35,18 @@ internal static partial class MobileBootstrapAssets
         var map = mapDocument.RootElement;
         VerifyGeometryIdentity(map, definition);
         long total = mapBytes.Length;
-        foreach (string sidecar in new[] { "navigation.json.gz", "ground.json.gz", "rendering.json.gz" })
-            total += AssetFile.Read(root, definition.ResourceDirectory[6..] + "/" + sidecar, stop).Length;
+        byte[] ReadSidecar(string name)
+        {
+            byte[] bytes = AssetFile.Read(root, definition.ResourceDirectory[6..] + "/" + name, stop);
+            total += bytes.Length;
+            if (total > MapBudget) throw new InvalidDataException("mobile_map_resource_budget");
+            return bytes;
+        }
+        using var navigation = NewMapBundleIdentityContract.ParseSidecar(ReadSidecar("navigation.json.gz"));
+        using var ground = NewMapBundleIdentityContract.ParseSidecar(ReadSidecar("ground.json.gz"));
+        using var rendering = NewMapBundleIdentityContract.ParseSidecar(ReadSidecar("rendering.json.gz"));
+        NewMapBundleIdentityContract.Validate(map, navigation.RootElement, ground.RootElement, rendering.RootElement,
+            definition.SceneIdentity, definition.ResourceMapId);
         int textures = 0;
         foreach (var texture in map.GetProperty("textures").EnumerateObject())
         {
