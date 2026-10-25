@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_PARENT_ACTUAL_HOST_COMPILE_PDB_AND_V15_PREFLIGHT",
+  "assembledAtUtc": "2026-10-25T23:02:00Z",
+  "baseMain": "0a964ff05df506f11c0f8ecdcd187c79885427a8",
+  "published": false,
+  "scope": "Five bounded repairs of existing NEW medicine, task and CombatTest configuration consumers; no original gameplay or admission expansion.",
+  "frozenInputManifests": [
+    {
+      "path": "configured-medicine-request-binding-20261025/manifest.json",
+      "bytes": 752,
+      "sha256": "883410eefe197ad626d6bb75f68b6135070c43d3a8b34272266acdc7722ec6de",
+      "gitBlob": "53197f5a558a609f51fa22bd3eb13d5e9777b559",
+      "fileCount": 3
+    },
+    {
+      "path": "task-bounded-config-read-20261025/manifest.json",
+      "bytes": 2657,
+      "sha256": "044f5cdd641ba719231ebe1df509b27c6c3bb233d484f7332d556c1d1138649f",
+      "gitBlob": "00ea4b3feabd798ddc6f99c658b10fe5fd98566a",
+      "fileCount": 6
+    },
+    {
+      "path": "npc-new-target-range-policy-20261025/manifest.json",
+      "bytes": 2755,
+      "sha256": "7a205f2913dbe96da9ef1a4be3d31fa1c3c5c01eea63f41c9294f10aa952b507",
+      "gitBlob": "d1203ddbeb02db646f18495d2d0fc2a7234b83a8",
+      "fileCount": 6
+    },
+    {
+      "path": "medicine-json-unique-fields-20261025/manifest.json",
+      "bytes": 736,
+      "sha256": "7b1c251cf5a7920b425b2f3f7d29f3b8ef18eab9cf9f8664aeb2d834d2845818",
+      "gitBlob": "3cc57f7642809e496800a4779e54b4d06ecf1263",
+      "fileCount": 3
+    },
+    {
+      "path": "task-variable-int32-preflight-20261025/manifest.json",
+      "bytes": 2626,
+      "sha256": "8fa73e3734a25ba3ba5118cb222cfe8388aed0593f3b2e7015d2d6d001108225",
+      "gitBlob": "73823fc1b6e6ffc088100cecb1b3d4234c363397",
+      "fileCount": 6
+    },
+    {
+      "path": "new-followup-integration-20261025/configured-medicine-request-binding-supplement-manifest.json",
+      "bytes": 900,
+      "sha256": "df26e536b9611a2581bea4486ebfb5613f953e38b47793c9ec8a7cb5555c3d5f",
+      "gitBlob": "05646b05037e04bd0e9da182173a0c2634635f1d",
+      "fileCount": 4
+    },
+    {
+      "path": "new-followup-integration-20261025/medicine-json-unique-fields-supplement-manifest.json",
+      "bytes": 868,
+      "sha256": "cdf607e31114b700ae3bf259fda70f0871c7d2f2d9853d9f53226cb858eb0b27",
+      "gitBlob": "706a26bb3b0e450f8ae3bd6b37cb6b5678a4074f",
+      "fileCount": 4
+    }
+  ],
+  "actualHost": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "50e418f9897a2f9f4ffeeaf66a29d5f9eef90d653092edb35636c4bafed595b0",
+    "pdbSha256": "4b6caa3d4c39d5ee80555953a46493f6003f1250eb366d69b7142edca601c58f",
+    "sourceDocumentCount": 686,
+    "mismatchCount": 0,
+    "capturedProof": {
+      "path": "semantic-integration-20261025/new-followup-proof.json",
+      "bytes": 253505,
+      "sha256": "bbc1c8dcb634870f318a8d3c5d93d2a40c442c426516a172f7df10b64b59d151",
+      "gitBlob": "5d4e65d6f1224623a32548bde534c92535a2875f"
+    },
+    "baselineProof": {
+      "path": "semantic-integration-20261025/gs35-v15-revised-proof.json",
+      "bytes": 252823,
+      "sha256": "127b9abb3764c30ce5aad024dbe33dbe0e46b671de5a2d6a71a8de9271dd2983",
+      "gitBlob": "5a63f80a8769083c63164cb66c039e0b8f113ffa"
+    },
+    "baselineDllSha256": "086c7375661d0f4d46824e91efcfc28ffbad6c13015f494ad61e967a10785305",
+    "changedExistingHostDocuments": [
+      "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+      "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+      "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "server-business/Online/ConfiguredMedicineCatalog.cs",
+      "server-business/Online/MobileMedicineDefinitionRegistry.cs",
+      "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs"
+    ],
+    "addedHostDocuments": [
+      "server-business/Online/ConfiguredMedicineSupplyProfile.cs",
+      "server-business/Online/MedicineConfigurationJson.cs"
+    ],
+    "removedHostDocuments": [],
+    "allOtherHistoricalHostPdbDocumentHashesUnchanged": true,
+    "hostEmbeddedResourcesUnchanged": true,
+    "recordedAssemblyReferenceIdentityMetadataUnchanged": true,
+    "referencedAssemblyBytesComparedOrClaimedUnchanged": false,
+    "referenceBoundary": "The proof records AssemblyRef names and versions, not referenced DLL byte identities. The current build includes the already published shared/New_MapBundleIdentityContract.cs; unchanged AssemblyRef identity does not mean Jianxia2.Shared.dll or every dependency byte matches the 086c737 baseline.",
+    "alreadyPublishedSharedContractReceipt": {
+      "path": "semantic-integration-20261025/map-carrier-published-receipt.json",
+      "bytes": 3608,
+      "sha256": "8e8dde387e086066b530cad656ff0212890c7eef58918dc90854b552bae15d93",
+      "gitBlob": "92b3aeec85cb3677fa13cf95a0f5f44b58ad7aa9"
+    },
+    "selectedCurrentProductionHashesReconciled": 11,
+    "productionSources": [
+      {
+        "path": "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+        "sha256": "5afb376c72ae791855440474b09b1c0664075ab56afbfe81a07724d9cffc170e",
+        "preimageSha256": "db477e6affbb5e6514039d300ae434108d3ecc4a0e8bd6aa36cfa91571d598d0",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+        "sha256": "416601c3414d7bbb0baaf61294d82fd957f9501791c7153c625e91f78721a269",
+        "preimageSha256": "ad6791b705aafaaeb47d4654d8a3db93ecef32e819abad9208b7ec344aacb028",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "sha256": "41d75fca68eed7b4ab9a4001128ad3b3df2b7fa62ca7185e1ec03127f01c223b",
+        "preimageSha256": "b12f917262f22b362e00194cf9a4129bbdfb242e7e3133d126199790f73cdee3",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+        "sha256": "83a5007d711e8ce6186401058cd34345330789356d6cc39b8f57152756d73a50",
+        "preimageSha256": "e2fd588d1bca22f9210f45af540beb6d84cdce7dd811a8394ddad58003eb3034",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+        "sha256": "27066f5bade7079727be363b2cd9ddc69b00b224a34d5d927227c6eab8499123",
+        "preimageSha256": "2000278b48d086e9ac922f6c5df4548a06426393cdb60bf0c319e8812cde94d3",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/ConfiguredMedicineCatalog.cs",
+        "sha256": "6d77319c73c8a5b6e3dd8ce421deb118ea9d825736478b27d861fc070fa62f4d",
+        "preimageSha256": "b2e071c8ce1d73e4ef1a34213263fe9ecb42d8afbe2766be9ef4d2fb45ef0971",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/ConfiguredMedicineSupplyProfile.cs",
+        "sha256": "8478ebeb9450d1fd24c47969224b7d49e282bb9a06e4e93aff9eb9fc0da95a16",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/MedicineConfigurationJson.cs",
+        "sha256": "4130f1f9a9825b0397f419b1179bcf7662fde0e2ddde57f13933091e653c182e",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/MobileMedicineDefinitionRegistry.cs",
+        "sha256": "0a1f3edc1c06a856ebcd4b0c873c7ea02630b88a9a2fe4007b325e7b4f3f07e4",
+        "preimageSha256": "bec27c0c9986dc1c2191fd68bc1c1adad5cdf1aee3a1d9323d862284019f526c",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+        "sha256": "c7d2a261a64838133e522a620422d7bbc6e14e72572291409aaebc733f1bb8d9",
+        "preimageSha256": "6c5950f5c4a7fb4d51e226c3e3d3ecf3cd65fd0878ecf9dede79e265ff06bafc",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+        "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820",
+        "preimageSha256": "49ad3d7648730234bd4c4ee7fd3d4082850cad4f320e8afefeefb098698ac5ba",
+        "matchesCapturedPdb": true
+      }
+    ],
+    "buildLogs": [
+      {
+        "path": "semantic-integration-20261025/new-followup-host-build.log",
+        "bytes": 13664,
+        "sha256": "e2a85a5e12e15147c6455b26e57910095f49180ba02434a245e0f9dc47bc0948",
+        "gitBlob": "901e062205a6a6d08e6626ee3a82728482be1c4c"
+      },
+      {
+        "path": "semantic-integration-20261025/new-followup-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "29dc9d7df6f53d3c8303bb1b2c181545cd1475aed78b1001616a75127cf4a7e2",
+        "gitBlob": "37500539fb1c30f88600d16bda94e7e387b2f9ed"
+      }
+    ]
+  },
+  "preflight": {
+    "version": 15,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 89,
+    "bytes": 26939,
+    "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "datedRepositoryPath": "docs/verification/new-followup-configuration-20261025/preflight.v15.20261025.jsonl",
+    "entireRevisedV15OutputByteIdentical": true,
+    "baselineResult": {
+      "path": "semantic-integration-20261025/gs35-v15-revised-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "currentCapturedResult": {
+      "path": "semantic-integration-20261025/new-followup-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "reviewedSourcePins": 84,
+    "resourcePins": 43,
+    "runtimeSourcePins": 29,
+    "runtimeCostRows": 26,
+    "expectedManifest": {
+      "path": "semantic-integration-20261025/src/tools/configuration-startup-preflight/expected.v15.json",
+      "bytes": 35453,
+      "sha256": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+      "gitBlob": "84f8fe5b77a49ae9972bd73238761acc98fb4594"
+    },
+    "changedProductionOverlapWithReviewedSourcePins": [],
+    "historicalExpectedFilesModified": false,
+    "newRawSourcePinsOrAttributesRequired": false,
+    "boundary": "V15 parity retains existing coverage. It does not execute these new service paths or become new gameplay evidence."
+  },
+  "focusedEvidence": {
+    "medicine": {
+      "configured-medicine-request-binding": {
+        "repositoryEvidencePath": "docs/item-configuration/configured-medicine-request-binding/component-evidence.json",
+        "evidenceKind": "historical-component-only",
+        "baselineHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+        "compiledHelper": "ConfiguredMedicineSupplyProfile",
+        "recordedResultLines": [
+          "PASS matchingDefinition=true;mismatchesRejected=4;switchedProfileRejected=true;capturedDescriptorUnchanged=true;serializationParity=true;stageOrGrantInvoked=false"
+        ],
+        "staticProof": {
+          "allCSharpSourceCallSitesScanned": true,
+          "stageDefinitions": 1,
+          "shippingCallSites": 1,
+          "expectedDefinitionRequiredParameterNoDefault": true,
+          "durableReplayBeforeProfileCheck": true,
+          "priorGatesAndOrderPreserved": true,
+          "guardAfterSingleActiveCaptureBeforeCapacityRevisionsInstances": true,
+          "constructorAndPersistedSchemasUnchanged": true,
+          "noActiveSkillsTouched": true
+        },
+        "portablePathAndHashArgumentAdaptationExecuted": false,
+        "newIntegratedHostRuntimeTested": false,
+        "stageOrServiceExecuted": false
+      },
+      "medicine-json-unique-fields": {
+        "repositoryEvidencePath": "docs/item-configuration/medicine-json-unique-fields/component-evidence.json",
+        "evidenceKind": "historical-component-only",
+        "baselineHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+        "compiledHelper": "MedicineConfigurationJson",
+        "recordedResultLines": [
+          "default=configured-supply.v3.json;sha256=e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c;bytesAndTypedOutputUnchanged=true",
+          "default=NEW-single-percent-policy.v3.json;sha256=41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4;bytesAndTypedOutputUnchanged=true",
+          "default=execution-profiles.v2.json;sha256=ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e;bytesAndTypedOutputUnchanged=true",
+          "PASS duplicateCases=5;escapedNameRejected=true;distinctObjectsAndOrdinalKeysAllowed=true;caseAliasRejectedByTypedSchema=true;defaultSchemas=3;noFileWritesStageOrSave=true"
+        ],
+        "staticProof": {
+          "configuredIndexGuardBeforeTypedDeserialize": true,
+          "executionIndexGuardBeforeTypedDeserialize": true,
+          "policyHashCheckBeforeGuard": true,
+          "actualBothOptionsCaseInsensitive": false,
+          "duplicateRule": "decoded property names; recursive objects/arrays; StringComparer.Ordinal",
+          "typedSchemasContainDictionaries": false,
+          "originalTablesAndConfigurationBytesChanged": false
+        },
+        "portablePathAndHashArgumentAdaptationExecuted": false,
+        "newIntegratedHostRuntimeTested": false,
+        "stageOrServiceExecuted": false
+      }
+    },
+    "taskBoundedRead": {
+      "repositoryEvidencePath": "docs/task-configuration/bounded-config-read/component-result.json",
+      "result": {
+        "status": "TASK_BOUNDED_CONFIG_READ_COMPONENT_PASS",
+        "baselineHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+        "boundaries": [
+          {
+            "length": 0,
+            "accepted": false
+          },
+          {
+            "length": 1,
+            "accepted": false
+          },
+          {
+            "length": 2,
+            "accepted": true
+          },
+          {
+            "length": 1999999,
+            "accepted": true
+          },
+          {
+            "length": 2000000,
+            "accepted": true
+          },
+          {
+            "length": 2000001,
+            "accepted": false
+          }
+        ],
+        "parity": [
+          {
+            "name": "absent-default",
+            "sha256": "37480ca3c9b8e98a253e4f0ec7bff605946aa2fe84724336a7f355681163c34d"
+          },
+          {
+            "name": "valid-override",
+            "sha256": "c343e66acf92cc15daf7be69c01cf2f2b39931e6fb84056cecf2e40684dfff98"
+          },
+          {
+            "name": "default-restored",
+            "sha256": "37480ca3c9b8e98a253e4f0ec7bff605946aa2fe84724336a7f355681163c34d"
+          }
+        ],
+        "singleLengthCapture": true,
+        "deterministicGrowthAndTruncationRejected": true,
+        "growthTruncationFixture": "private MemoryStream length observations; no race stress",
+        "optionalDirectoryAccessDiagnosticsPreserved": true,
+        "actualIntegratedHostBuildPending": true,
+        "serviceOrGrantOrGameplayExecuted": false,
+        "sameLengthRewriteAtomicityClaimed": false
+      },
+      "oldReaderReproduction": {
+        "hostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+        "attempts": 992,
+        "observed": 4000000,
+        "rejections": 919,
+        "elapsedMs": 67,
+        "overBudgetBytesReturned": true,
+        "serviceExecuted": false
+      },
+      "currentIntegratedCatalogOrServiceReexecuted": false
+    },
+    "npcTargetRange": {
+      "result": {
+        "status": "component-pass-parent-integration-pending",
+        "checks": 28,
+        "dependencyHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+        "copiedHostMatches": true,
+        "manifestSha256": "7a205f2913dbe96da9ef1a4be3d31fa1c3c5c01eea63f41c9294f10aa952b507",
+        "staticProofSha256": "e260f509d35ff7da1db98b8a66e11088f502fa835ab6eaf10a31ad33c8145ed4",
+        "buildLogSha256": "4fd6e39d6c219e1061d42106f8e3ae9968b177c34e2440a77234a2495a57ce94",
+        "checkLogSha256": "d047bb14da6dd2c618b34dbf3c8f76afee7f12ba3ba81dd84ce0e92689059b5d",
+        "runtimeExcluded": [
+          "combat service",
+          "RNG",
+          "navigation",
+          "Lua",
+          "GS",
+          "Host startup",
+          "user save",
+          "deployment"
+        ]
+      },
+      "resultReceipt": {
+        "path": "npc-new-target-range-policy-20261025/RESULT.json",
+        "bytes": 708,
+        "sha256": "367075eb4ee3814fb0118a3db81586cb411b80b9494a229c7f24560136ba4f63",
+        "gitBlob": "c87962af32f6f92f18865fedac362710dbf23988"
+      },
+      "checkLog": {
+        "path": "npc-new-target-range-policy-20261025/check.log",
+        "bytes": 1133,
+        "sha256": "d047bb14da6dd2c618b34dbf3c8f76afee7f12ba3ba81dd84ce0e92689059b5d",
+        "gitBlob": "c957049e42b0d65dc1f6c5752eb771dcf6f0b75e"
+      },
+      "staticCallsiteProof": [
+        {
+          "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+          "before": "Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12)",
+          "after": "rules.TargetRangeLimit(skill.UseRange)",
+          "inverseDiffMatchesBase": true,
+          "baseSha256": "2000278b48d086e9ac922f6c5df4548a06426393cdb60bf0c319e8812cde94d3",
+          "finalSha256": "27066f5bade7079727be363b2cd9ddc69b00b224a34d5d927227c6eab8499123"
+        },
+        {
+          "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+          "before": "Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12)",
+          "after": "rules.TargetRangeLimit(skill.UseRange)",
+          "inverseDiffMatchesBase": true,
+          "baseSha256": "e2fd588d1bca22f9210f45af540beb6d84cdce7dd811a8394ddad58003eb3034",
+          "finalSha256": "83a5007d711e8ce6186401058cd34345330789356d6cc39b8f57152756d73a50"
+        }
+      ],
+      "currentIntegratedRulesOrServiceReexecuted": false
+    },
+    "taskVariableInt32": {
+      "repositoryEvidencePath": "docs/task-configuration/mobile-v2-variable-int32/component-result.json",
+      "result": {
+        "status": "TASK_VARIABLE_INT32_PREFLIGHT_COMPONENT_PASS",
+        "boundaries": [
+          {
+            "value": 0,
+            "oldRejects": false,
+            "newRejects": false
+          },
+          {
+            "value": 2147483647,
+            "oldRejects": false,
+            "newRejects": false
+          },
+          {
+            "value": -1,
+            "oldRejects": true,
+            "newRejects": true
+          },
+          {
+            "value": 2147483648,
+            "oldRejects": false,
+            "newRejects": true
+          }
+        ],
+        "defaultVariables": {
+          "3359": 3,
+          "3378": 0
+        },
+        "terminalStateOnly": true,
+        "defaultActionsSourceUnchanged": true,
+        "compiledProductionServicePartials": true,
+        "serviceCodeNotExecuted": true,
+        "actualIntegratedHostBuildPending": true,
+        "baselineHostSha256": "086c7375661d0f4d46824e91efcfc28ffbad6c13015f494ad61e967a10785305",
+        "taskId": 262,
+        "sourceAdmissionAllowed": true,
+        "sourceOrigin": "NEW-reconstruction-content-not-original-GS",
+        "configuredActions": [
+          {
+            "SourceId": 990001,
+            "Kind": 2,
+            "Key": 3359,
+            "Amount": 2147483647,
+            "Text": "",
+            "SourceName": ""
+          },
+          {
+            "SourceId": 990002,
+            "Kind": 2,
+            "Key": 3359,
+            "Amount": 1,
+            "Text": "",
+            "SourceName": ""
+          }
+        ],
+        "zeroStartSimulatedValue": 2147483648,
+        "oldNegativeOnlyRejects": false,
+        "newPredicateRejects": true,
+        "persistenceInt32DomainRejects": true,
+        "jsonLongRoundtripValue": 2147483648,
+        "actualServiceCalled": false,
+        "actualSaveCalled": false,
+        "actualGrantCalled": false
+      },
+      "scopeProof": {
+        "status": "ONE_LINE_TERMINAL_DOMAIN_SCOPE_PASS",
+        "editedFile": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+        "baseSha256": "49ad3d7648730234bd4c4ee7fd3d4082850cad4f320e8afefeefb098698ac5ba",
+        "resultSha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820",
+        "invertingOnlyUpperBoundRestoresWholeFile": true,
+        "sourceProfile": "NEW MobileV2 only",
+        "generalPersistenceDomain": "signed Int32 unchanged",
+        "existingMobileV2LowerBound": "zero unchanged",
+        "effectiveMobileV2TerminalDomain": "0..int.MaxValue",
+        "unchangedDependencies": [
+          {
+            "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+            "sha256": "9f2d36df53125057618a263da1554c5f6a3d9d094e4677714a2de104f5d687c3"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileTaskFlow.cs",
+            "sha256": "157df6edef7d01a565fe1aad120f7a9e669012abec8f3829c5b3855471870dc9"
+          },
+          {
+            "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+            "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489"
+          },
+          {
+            "path": "server-business/Online/StarterStory/StarterStoryService.Actions.cs",
+            "sha256": "f59b80ec7f160b4d1dc8e32aa1d19d99270a017ef96b8a1e4400b3d819c3f982"
+          },
+          {
+            "path": "server-business/Online/StarterStory/Resources/current-task-admission-policy.v1.json",
+            "sha256": "adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139"
+          }
+        ],
+        "serviceExecution": false
+      },
+      "oneLineInverseEditRestoresExactPreimage": true,
+      "currentIntegratedServiceReexecuted": false
+    },
+    "historical469HostBoundary": "469107 is retained only as a historical component dependency or old task-reader reproduction. It is not the accepted corrected GS35 baseline or the new parent Host. These focused components did not execute its GS35 service."
+  },
+  "unchangedMedicineDefaultConfigurations": [
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/configured-supply.v3.json",
+      "bytes": 298,
+      "sha256": "e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c",
+      "changedByPacket": false
+    },
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/NEW-single-percent-policy.v3.json",
+      "bytes": 409,
+      "sha256": "41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4",
+      "changedByPacket": false
+    },
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/execution-profiles.v2.json",
+      "bytes": 224,
+      "sha256": "ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e",
+      "changedByPacket": false
+    }
+  ],
+  "behaviorBoundaries": {
+    "medicineRequest": [
+      "The sole Stage call supplies the required expected definition digest; no optional argument or fallback.",
+      "Existing durable replay and prior owner, enabled, operation, availability, revision, clock and free-slot gates retain their order.",
+      "After one Active capture, exact digest mismatch fails with configured_medicine_supply_definition before capacity, revision/instance computation or mutation. This is proposal binding, not global hot-reload atomicity."
+    ],
+    "taskBoundedRead": [
+      "One opened stream, one length observation, allocation bounded to 2..2,000,000 bytes, ReadExactly and a one-byte EOF probe.",
+      "Initial size failures retain task_configuration_budget; observed truncation/growth becomes task_configuration_changed. Other existing IO/access classification remains.",
+      "Stable bytes and identity are unchanged. Same-length concurrent rewrites, path identity and complete symlink-race safety are not proved."
+    ],
+    "npcTargetRange": [
+      "Only the existing main-target clamp at two live/replay sites changes. Minimum is finite in 0.1..0.5; Maximum is finite, at least Minimum and at most 12: no widening.",
+      "Null/omitted TargetRange preserves old complete JSON/hash and default double arithmetic. Nonnull values, including an empty object, participate in the existing rules hash; no history migration.",
+      "Units are current projected-map XZ units, not recovered original GS units. No source admission, area radius, navigation, LOS, clocks, RNG or natural AI change."
+    ],
+    "medicineUniqueFields": [
+      "Recursive decoded-property comparison uses Ordinal, matching case-sensitive typed schemas with unknown-member rejection; escaped equal names collide and different objects remain independent.",
+      "Archived policy raw-byte SHA verification remains before duplicate checking. Default bytes, hashes, typed output and disabled configured supply remain.",
+      "Duplicate properties intentionally stop using last-key-wins and fail with the new named error. Existing medicine FileInfo/ReadAllBytes size prechecks are not made atomic by this packet."
+    ],
+    "taskVariableInt32": [
+      "Only MobileV2 terminal preflight adds the upper Int32 bound to its existing nonnegative domain, giving 0..int.MaxValue.",
+      "The general signed-Int32 persistence validator, other modes, source actions, task/variable admission and prior error order remain unchanged.",
+      "Intermediate long values later reset by an admitted assignment are not newly rejected; this is terminal-state safety, not original word or arithmetic semantics."
+    ]
+  },
+  "historicalEvidencePolicy": "All frozen original files and component-pending prose are preserved. This parent report resolves only actual integrated compile/PDB/V15 status. Historical component runs, including portable medicine path adaptations not rebuilt, are not promoted to actual Host service execution.",
+  "notRunByThisAssembly": [
+    "builds",
+    "tests",
+    "Host entry point",
+    "service methods",
+    "StageConfiguredSupply or grants",
+    "task accept/finish or saved transactions",
+    "combat/replay/RNG",
+    "original Lua or GS",
+    "broad gameplay/renderer validation",
+    "Git or shared-source writes"
+  ]
+}

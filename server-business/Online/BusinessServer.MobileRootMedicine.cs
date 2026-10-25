@@ -172,7 +172,7 @@ public sealed partial class BusinessServer
                 {
                     if(!RootMedicineV3(peer)||request.Item is not null||request.DefinitionSha256!=ConfiguredMedicineCatalog.Active().Execution.DefinitionSha256)throw new InvalidOperationException("configured_medicine_supply_definition");
                     long supplyRevision=RequireRootMedicineSupplyView(peer,scope,session,request);
-                    var grant=CommitRootMedicine(peer,next=>MobileRootMedicinePolicy.StageConfiguredSupply(next,id,player.CharacterGeneration,operation,hash,Now,supplyRevision,request.ExpectedMedicineRevision,request.MovementSession,request.MapId),Validate);
+                    var grant=CommitRootMedicine(peer,next=>MobileRootMedicinePolicy.StageConfiguredSupply(next,id,player.CharacterGeneration,operation,hash,Now,supplyRevision,request.ExpectedMedicineRevision,request.MovementSession,request.MapId,request.DefinitionSha256),Validate);
                     try{SendMobile(peer,MobileWorldCodec.EncodeInventoryCreate(new(1,RootMedicineWireItem(grant.Item,id))));}catch{EnterMobileGlobalRecovery();throw;}
                     reply=RootMedicineReply(peer,request,"completed",true,configuredGrant:grant);
                 }

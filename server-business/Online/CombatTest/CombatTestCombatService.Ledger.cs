@@ -87,7 +87,7 @@ internal sealed partial class CombatTestCombatService
             var target=projection.Monsters[q.TargetId];Require(target.Hp>0&&target.Generation==q.TargetGeneration&&target.Revision==q.ExpectedTargetRevision);
             var equipment=HistoricalEquipment(test,row.Equipment,issuedBefore);
             Require(WeaponAllowed(skill.WeaponRequirement,equipment.WeaponType)&&map.Navigation.Contains(row.Position)&&
-                AdventureNavigation.Distance(CombatTestMapProfile.Project(row.Position),CombatTestMapProfile.Project(target.Position))<=Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12)&&
+                AdventureNavigation.Distance(CombatTestMapProfile.Project(row.Position),CombatTestMapProfile.Project(target.Position))<=rules.TargetRangeLimit(skill.UseRange)&&
                 map.Navigation.ContainsSegment(row.Position,target.Position));
             if(row.SourcePrimary is{} accepted)
             {

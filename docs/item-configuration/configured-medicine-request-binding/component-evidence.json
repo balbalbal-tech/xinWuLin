@@ -1,0 +1,22 @@
+{
+  "evidenceKind": "historical-component-only",
+  "baselineHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+  "compiledHelper": "ConfiguredMedicineSupplyProfile",
+  "recordedResultLines": [
+    "PASS matchingDefinition=true;mismatchesRejected=4;switchedProfileRejected=true;capturedDescriptorUnchanged=true;serializationParity=true;stageOrGrantInvoked=false"
+  ],
+  "staticProof": {
+    "allCSharpSourceCallSitesScanned": true,
+    "stageDefinitions": 1,
+    "shippingCallSites": 1,
+    "expectedDefinitionRequiredParameterNoDefault": true,
+    "durableReplayBeforeProfileCheck": true,
+    "priorGatesAndOrderPreserved": true,
+    "guardAfterSingleActiveCaptureBeforeCapacityRevisionsInstances": true,
+    "constructorAndPersistedSchemasUnchanged": true,
+    "noActiveSkillsTouched": true
+  },
+  "portablePathAndHashArgumentAdaptationExecuted": false,
+  "newIntegratedHostRuntimeTested": false,
+  "stageOrServiceExecuted": false
+}

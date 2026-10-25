@@ -1,0 +1,23 @@
+{
+  "evidenceKind": "historical-component-only",
+  "baselineHostSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+  "compiledHelper": "MedicineConfigurationJson",
+  "recordedResultLines": [
+    "default=configured-supply.v3.json;sha256=e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c;bytesAndTypedOutputUnchanged=true",
+    "default=NEW-single-percent-policy.v3.json;sha256=41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4;bytesAndTypedOutputUnchanged=true",
+    "default=execution-profiles.v2.json;sha256=ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e;bytesAndTypedOutputUnchanged=true",
+    "PASS duplicateCases=5;escapedNameRejected=true;distinctObjectsAndOrdinalKeysAllowed=true;caseAliasRejectedByTypedSchema=true;defaultSchemas=3;noFileWritesStageOrSave=true"
+  ],
+  "staticProof": {
+    "configuredIndexGuardBeforeTypedDeserialize": true,
+    "executionIndexGuardBeforeTypedDeserialize": true,
+    "policyHashCheckBeforeGuard": true,
+    "actualBothOptionsCaseInsensitive": false,
+    "duplicateRule": "decoded property names; recursive objects/arrays; StringComparer.Ordinal",
+    "typedSchemasContainDictionaries": false,
+    "originalTablesAndConfigurationBytesChanged": false
+  },
+  "portablePathAndHashArgumentAdaptationExecuted": false,
+  "newIntegratedHostRuntimeTested": false,
+  "stageOrServiceExecuted": false
+}

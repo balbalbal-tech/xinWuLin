@@ -16,7 +16,7 @@ internal static class MobileMedicineDefinitionRegistry
     {
         var path=Path.Combine(DirectoryPath,"execution-profiles.v2.json");
         if(new FileInfo(path).Length is<1 or>65536)throw new InvalidDataException("medicine_execution_index_length");
-        var index=JsonSerializer.Deserialize<Index>(File.ReadAllBytes(path),Json)??throw new InvalidDataException("medicine_execution_index");
+        var index=JsonSerializer.Deserialize<Index>(MedicineConfigurationJson.RequireUniqueProperties(File.ReadAllBytes(path),"medicine_execution_duplicate_field"),Json)??throw new InvalidDataException("medicine_execution_index");
         if(index.Version!=2||index.Sources is not{Length:>=1 and<=64}||index.Sources.Any(x=>x is null||!MobileRootMedicineContract.Hash(x.Sha256)||x.Sha256!=x.Sha256.ToLowerInvariant()||
             x.Kind is not("GS" or "NEW")||string.IsNullOrEmpty(x.File)||Path.GetFileName(x.File)!=x.File||!x.File.EndsWith(".txt",StringComparison.Ordinal)||
             x.Kind=="GS"&&x.Sha256!=MobileMedicineSource.Sha256)||index.Sources.Select(x=>x.Sha256).Distinct().Count()!=index.Sources.Length||

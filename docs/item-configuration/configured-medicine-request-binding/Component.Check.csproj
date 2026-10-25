@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../../..</RepositoryRoot>
+    <AssemblySearchPaths>{HintPathFromItem};{RawFileName};{TargetFrameworkDirectory};$(BaselineHostDirectory)</AssemblySearchPaths>
+  </PropertyGroup>
+  <Target Name="RequireBaseline" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(BaselineHostDirectory)' == ''" Text="Set BaselineHostDirectory to the historical baseline binaries, not the new integrated Host." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ConfiguredMedicineSupplyProfile.cs" Link="ConfiguredMedicineSupplyProfile.cs" />
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(BaselineHostDirectory)/Jianxia2.BusinessHost.dll</HintPath></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(BaselineHostDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,34 @@
+{
+  "status": "ONE_LINE_TERMINAL_DOMAIN_SCOPE_PASS",
+  "editedFile": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+  "baseSha256": "49ad3d7648730234bd4c4ee7fd3d4082850cad4f320e8afefeefb098698ac5ba",
+  "resultSha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820",
+  "invertingOnlyUpperBoundRestoresWholeFile": true,
+  "sourceProfile": "NEW MobileV2 only",
+  "generalPersistenceDomain": "signed Int32 unchanged",
+  "existingMobileV2LowerBound": "zero unchanged",
+  "effectiveMobileV2TerminalDomain": "0..int.MaxValue",
+  "unchangedDependencies": [
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "sha256": "9f2d36df53125057618a263da1554c5f6a3d9d094e4677714a2de104f5d687c3"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileTaskFlow.cs",
+      "sha256": "157df6edef7d01a565fe1aad120f7a9e669012abec8f3829c5b3855471870dc9"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+      "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Actions.cs",
+      "sha256": "f59b80ec7f160b4d1dc8e32aa1d19d99270a017ef96b8a1e4400b3d819c3f982"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/current-task-admission-policy.v1.json",
+      "sha256": "adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139"
+    }
+  ],
+  "serviceExecution": false
+}

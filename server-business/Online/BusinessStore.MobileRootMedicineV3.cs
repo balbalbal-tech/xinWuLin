@@ -57,7 +57,7 @@ internal static partial class MobileRootMedicinePolicy
   else if(inv.Items.ContainsKey(instance)||inv.BagSlots.Contains(instance)||inv.Equipment.Values.Contains(instance))throw new InvalidDataException("configured_medicine_consumed_instance");
  }
  internal static ConfiguredMedicineGrantV3 StageConfiguredSupply(OnlineState next,uint id,int generation,string operation,string requestHash,long now,
-  long expectedPlayerRevision,long expectedMedicineRevision,string session,int map)
+  long expectedPlayerRevision,long expectedMedicineRevision,string session,int map,string? expectedDefinitionSha256)
  {
   var m=Require(next,id,generation,operation,requestHash,now,session,map);var o=m.RootMedicine??throw new InvalidOperationException("configured_medicine_legacy_supply_required");
   if(o.ConfiguredV3 is{} prior)
@@ -69,6 +69,7 @@ internal static partial class MobileRootMedicinePolicy
   if(now<MobileRootWeaponExtensionPolicy.CommittedTimeHighWatermark(next,id))throw new InvalidOperationException("configured_medicine_clock_rollback");
   int slot=p.Inventory.BagSlots.IndexOf(0);if(slot<0)throw new InvalidOperationException("configured_medicine_bag_full");
   var d=ConfiguredMedicineCatalog.Active();
+  ConfiguredMedicineSupplyProfile.RequireRequestedDefinition(d,expectedDefinitionSha256);
   if(!ConfiguredMedicineSupplyCapacity.HasCapacity(p.Inventory.FreeCells,p.Inventory.CurrentWeight,p.Inventory.MaximumWeight,d.Source.Weight))
    throw new InvalidOperationException("configured_medicine_weight_capacity");
   var r=NextRevisions(next,id,m);long instance=RootDynamicInventoryPolicy.Next(next,id);

@@ -58,7 +58,7 @@ internal sealed partial class StarterStoryService
                         _=SourceItemInventoryHostAdapter.StageTaskGrant(mobileTaskFlow.SourceItems,p,AuthorizedTaskItemGrant.FromCompiledFinish(mobileTaskFlow.SourceItems,context,action.Text,action.SourceName),MobileTaskSourceItemPolicy.Receipts(p),reserve.FreeCells,reserve.FreeWeight,p.MobileTaskFlow!.EquipmentReceipts);
                         break;
                     default:return "mobile_task_v2_action_unsupported";}
-            if(variables.Values.Any(x=>x<0))return "mobile_task_v2_variable_domain";
+            if(variables.Values.Any(x=>x is <0 or >int.MaxValue))return "mobile_task_v2_variable_domain";
         }
         catch(Exception e) when(e is OverflowException or InvalidDataException or InvalidOperationException){return "mobile_task_v2_reward_domain";}
         return "";

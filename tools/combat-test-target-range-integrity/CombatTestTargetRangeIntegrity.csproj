@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><NoWarn>$(NoWarn);CS0436</NoWarn><AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <ConsumerHostDirectory Condition="'$(ConsumerHostDirectory)'==''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0</ConsumerHostDirectory>
+    <ConsumerSourceRoot Condition="'$(ConsumerSourceRoot)'==''">$(MSBuildThisFileDirectory)../..</ConsumerSourceRoot>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(ConsumerHostDirectory)/*.dll" />
+    <Compile Include="../../server-business/Online/CombatTest/CombatTestCombatRules.cs" Link="Production/CombatTestCombatRules.cs" />
+    <Compile Include="../../server-business/Online/CombatTest/CombatTestCombatService.cs" Link="Production/CombatTestCombatService.cs" />
+    <Compile Include="../../server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs" Link="Production/CombatTestCombatService.Ledger.cs" />
+    <Compile Include="$(ConsumerSourceRoot)/server-business/Online/CombatTest/CombatTestCombatService.Area.cs" Link="Production/CombatTestCombatService.Area.cs" />
+    <Compile Include="$(ConsumerSourceRoot)/server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs" Link="Production/CombatTestCombatService.SourcePrimary.cs" />
+    <Compile Include="$(ConsumerSourceRoot)/server-business/Online/CombatTest/CombatTestCombatService.Population.cs" Link="Production/CombatTestCombatService.Population.cs" />
+    <Compile Include="$(ConsumerSourceRoot)/server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs" Link="Production/CombatTestCombatService.Respawn.cs" />
+  </ItemGroup>
+</Project>

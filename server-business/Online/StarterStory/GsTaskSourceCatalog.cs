@@ -175,7 +175,22 @@ internal sealed class GsTaskSourceCatalog
     private static Dictionary<string,List<GsTaskSourceRow>> Index(IEnumerable<GsTaskSourceRow> rows,bool dialog) => rows.GroupBy(x=>Key(x,dialog)).ToDictionary(x=>x.Key,x=>x.ToList());
     private static JsonElement JsonRows(IEnumerable<GsTaskSourceRow> rows) => JsonSerializer.SerializeToElement(rows.Select(r=>new{line=r.Line,cells=r.Cells}));
     private static byte[] ReadBounded(string path)
-    { var info=new FileInfo(path); if(info.Length is <2 or >2_000_000)throw new InvalidDataException("task_configuration_budget");return File.ReadAllBytes(path); }
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        return ReadBoundedStream(stream);
+    }
+    private static byte[] ReadBoundedStream(Stream stream)
+    {
+        // Capture once on the opened handle: later growth cannot enlarge allocation.
+        // This bounds consumption, not atomicity of same-length concurrent rewrites.
+        long length = stream.Length;
+        if (length is < 2 or > 2_000_000) throw new InvalidDataException("task_configuration_budget");
+        var bytes = new byte[(int)length];
+        try { stream.ReadExactly(bytes); }
+        catch (EndOfStreamException ex) { throw new InvalidDataException("task_configuration_changed", ex); }
+        if (stream.ReadByte() != -1) throw new InvalidDataException("task_configuration_changed");
+        return bytes;
+    }
     private static void RequireUniqueProperties(JsonElement value)
     {
         if(value.ValueKind==JsonValueKind.Object) {

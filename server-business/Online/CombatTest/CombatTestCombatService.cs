@@ -126,7 +126,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         if(now<combat.CooldownUntilMs)return "combat_test_cooldown";
         var equipped=CombatTestItemPolicy.EquippedStats(p);
         if(!WeaponAllowed(skill.WeaponRequirement,equipped.WeaponType))return "combat_test_weapon_required";
-        double range=Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12);
+        double range=rules.TargetRangeLimit(skill.UseRange);
         if(!map.Navigation.Contains(p.Position)||!map.Navigation.Contains(target.Position)||
             AdventureNavigation.Distance(CombatTestMapProfile.Project(p.Position),CombatTestMapProfile.Project(target.Position))>range||
             !map.Navigation.ContainsSegment(p.Position,target.Position))return "combat_test_out_of_range";
