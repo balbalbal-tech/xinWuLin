@@ -124,6 +124,7 @@ internal static class MobileTaskFlowPolicy
                 bool conditions=sourceConditions.All(x=>x.Kind switch {
                     StarterStoryConditionKind.MinimumLevel=>level>=x.Value,
                     StarterStoryConditionKind.TaskVariableEquals=>tasks.GetValueOrDefault(x.Key)==x.Value,
+                    StarterStoryConditionKind.TaskVariableGreaterThan=>tasks.GetValueOrDefault(x.Key)>x.Value,
                     StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
                     StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),
                     StarterStoryConditionKind.SpecifiedTaskComplete=>completed.Contains(x.Key),

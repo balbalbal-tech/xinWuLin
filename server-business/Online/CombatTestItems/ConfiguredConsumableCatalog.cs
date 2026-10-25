@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
@@ -22,14 +23,21 @@ internal sealed class ConfiguredConsumableCatalog
     {
         byte[] selection=Read(Path.Combine(root,ManifestFile),1048576);
         if(GsFullItemCatalog.Hash(selection)!=Registry.Identity)throw Bad("deployment_identity");
-        var sources=new Dictionary<string,byte[]>(StringComparer.Ordinal);
-        foreach(string name in new[]{"cap","cloth","ring","shoe","usable","weapon"})
-            sources.Add("settings/item/"+name+".txt",Read(Path.Combine(root,"original","settings","item",name+".txt"),4194304));
-        Items=VerifySources(Registry,ConfiguredCombatTestItemCatalog.Embedded("ConfiguredEquipment.SourceTables"),sources);
+        var canonical=GsFullItemCatalog.LoadCanonical(
+            ConfiguredCombatTestItemCatalog.Embedded("ConfiguredEquipment.SourceTables"),
+            ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,
+            SourceItemConfiguration.Current.Document,SourceItemConfiguration.TrustedRawSha256);
+        Items=VerifySources(Registry,canonical);
     }
     internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(Snapshot selection,byte[] manifest,IReadOnlyDictionary<string,byte[]> sources)
     {
-        var catalog=GsFullItemCatalog.Load(manifest,ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,sources);
+        return VerifySources(selection,GsFullItemCatalog.Load(manifest,ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,sources));
+    }
+    // Canonical rows are evidence only. The same pinned selection and derivation
+    // still decide admission; this does not broaden supported effects or tuples.
+    internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(Snapshot selection,GsFullItemCatalog catalog)
+    {
+        if(catalog.ManifestSha256!=ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256)throw new InvalidDataException("gs_item_manifest_hash");
         List<CombatTestItemDefinition> actual=[];
         foreach(var entry in selection.Entries)
         {

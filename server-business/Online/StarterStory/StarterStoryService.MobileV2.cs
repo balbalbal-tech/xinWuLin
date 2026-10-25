@@ -16,7 +16,8 @@ internal sealed partial class StarterStoryService
             () => Complete(p, id - 1),
             taskId => Complete(p, taskId),
             sourceSex => StarterStoryConditionRules.MatchesPlayerSex(sourceSex, p.Gender),
-            condition => mobileTaskFlow is not null && MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow, p, condition) is not null));
+            condition => mobileTaskFlow is not null && MobileTaskEquipmentPolicy.CurrentProof(mobileTaskFlow, p, condition) is not null,
+            (key, expected) => p.Tasks.GetValueOrDefault(key) > expected));
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";

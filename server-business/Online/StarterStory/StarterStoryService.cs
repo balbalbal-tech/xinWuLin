@@ -390,7 +390,8 @@ internal sealed partial class StarterStoryService
             _ => false,
             _ => false,
             condition => player.Inventory.Equipment.TryGetValue(condition.Key, out long id) &&
-                player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item)));
+                player.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item),
+            (key, expected) => player.Tasks.TryGetValue(key, out long value) && value > expected));
     private static bool HasRoom(StoredAdventurePlayer p, TaskSpaceReserve reserve) => p.Inventory.FreeCells >= reserve.FreeCells &&
         (long)p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= reserve.FreeWeight;
 
