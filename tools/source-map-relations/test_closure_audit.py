@@ -79,4 +79,30 @@ class Parser(unittest.TestCase):
   for key,value in [('revision','0'*40),('path','client/assets/b.png'),('sourcePath','Assets/b.png'),('gitBlob','0'*40),('bytes',4),('decodedBytesVerified',False)]:
    changed=dict(row);changed[key]=value
    with self.subTest(key=key),self.assertRaises(AssertionError):a.verify_converted_receipt(changed,guid,'Assets/a.png',declared,raw)
+ def test_new_map_requires_explicit_association(self):
+  with self.assertRaisesRegex(AssertionError,'new map requires'):a.explicit_map_associations(None,(9,))
+ def test_legacy_associations(self):
+  self.assertEqual(a.explicit_map_associations(None,(25,8))[25],'Assets/AssetUse/Scene/10025_quanzhou.unity')
+ def test_association_pin_and_name_and_id(self):
+  workspace=pathlib.Path(__file__).resolve().parents[2]
+  path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz'
+  if not path.is_file():self.skipTest('optional exact original linkage fixture not materialized')
+  layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'9':{'name':'10009_quanzhoufubei'}}}
+  self.assertEqual(a.explicit_map_associations(layout,(9,))[9],'Assets/AssetUse/Scene/10009_quanzhoufubei.unity')
+  bad=dict(layout,sceneAssociationSha256='0'*64)
+  with self.assertRaisesRegex(AssertionError,'SHA256'):a.explicit_map_associations(bad,(9,))
+  bad=dict(layout,maps={'9':{'name':'10025_quanzhou'}})
+  with self.assertRaisesRegex(AssertionError,'differs'):a.explicit_map_associations(bad,(9,))
+  with self.assertRaisesRegex(AssertionError,'absent'):a.explicit_map_associations(layout,(999999,))
+ def test_original_null_pointer_requires_both_exact_zero(self):
+  sprite={'m_RD':{'texture':{'fileID':0}},'m_AtlasRD':{'texture':{'fileID':0}}}
+  self.assertTrue(a.exact_null_texture(sprite))
+  self.assertFalse(a.exact_null_texture({'m_RD':sprite['m_RD']}))
+  sprite['m_AtlasRD']['texture']['fileID']=1;self.assertFalse(a.exact_null_texture(sprite))
+ def test_null_cell_reference_edges(self):
+  body='  m_Tiles:\n  - first: {x: 46, y: 55, z: 0}\n    second:\n      m_TileIndex: 0\n      m_TileSpriteIndex: 0\n  m_Next: 1\n'
+  tile={'spriteGuids':['sprite'],'assetGuids':['builtin']};cell={'cell':[46,55,0],'sprite':'sprite','asset':'builtin'}
+  self.assertTrue(a.verify_null_cell_reference(body,tile,cell)['sceneCellReferenceVerified'])
+  with self.assertRaisesRegex(AssertionError,'sprite GUID'):a.verify_null_cell_reference(body,tile,dict(cell,sprite='other'))
+  with self.assertRaisesRegex(AssertionError,'unique source position'):a.verify_null_cell_reference(body,tile,dict(cell,cell=[47,55,0]))
 if __name__=='__main__':unittest.main()

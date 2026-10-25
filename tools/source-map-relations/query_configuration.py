@@ -23,6 +23,10 @@ READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
 READINESS_PIN = '75f0325569db3a87a815679f0224fd8ae20bbe99d5be680fe241b75e8d96b2b3'
 STATIC_CLOSURE_PATH = 'source-map-render-closure/closure.v1.json.gz'
 STATIC_CLOSURE_PIN = 'cd0947e1e0edc6142f79794dbbac24ddf7a082e362dcab57a8b3a90988b3bc0f'
+STATIC_MAP9_PATH = 'source-map-render-closure-map9/closure.v1.json.gz'
+STATIC_MAP9_PIN = 'd9315d1fd1dc882cc0feda47fd7c021955c600d5b35e968762282882875f9dfe'
+STATIC_MAP9_SOURCE_PIN = 'c332288f4222c0c21e8c5b7dba1eb79fa9a3b99455a9c397fc7a2334fe3fb22f'
+STATIC_MAP9_CONVERTED_PIN = '8e16b187784b982e70e3eeff6a2d3107c10303101db4b3d125f1ad1692cba04d'
 RENDER_DEP_PATH = 'source-map-render-dependencies/dependencies.v1.json.gz'
 RENDER_DEP_PIN = '9bcb0e0e5483f3832caca4553bf1c4c414fd4e822468f877bbcf8f58749d04ad'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
@@ -203,21 +207,30 @@ class MapConfiguration:
 
         self._static_closure = {}
         self._static_closure_summary = None
-        if (Path(configuration_root) / STATIC_CLOSURE_PATH).parent.exists():
+        bundles = (
+            (STATIC_CLOSURE_PATH, STATIC_CLOSURE_PIN, (25, 8),
+             'fe6c7c7609b86735244661ff7aa65374876ee7ced717d3424ce1224284a353c0',
+             '2060fbf92ca1fd4ed11d4f98736c38cc7f0324ee038e6c02f875d5500895c995'),
+            (STATIC_MAP9_PATH, STATIC_MAP9_PIN, (9,), STATIC_MAP9_SOURCE_PIN, STATIC_MAP9_CONVERTED_PIN))
+        for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
+            if not (Path(configuration_root) / closure_path).parent.exists():
+                continue
             # A partially installed bundle is corruption, not optional absence.
             for logical, pin in (
-                ('source-witnesses.v1.json.gz', 'fe6c7c7609b86735244661ff7aa65374876ee7ced717d3424ce1224284a353c0'),
-                ('converted-texture-witnesses.v1.json', '2060fbf92ca1fd4ed11d4f98736c38cc7f0324ee038e6c02f875d5500895c995')):
-                evidence_raw = read_logical(Path(configuration_root) / 'source-map-render-closure' / logical)
+                ('source-witnesses.v1.json.gz', source_pin),
+                ('converted-texture-witnesses.v1.json', converted_pin)):
+                evidence_raw = read_logical((Path(configuration_root) / closure_path).parent / logical)
                 if hashlib.sha256(evidence_raw).hexdigest() != pin:
                     raise ValueError('static_closure_bundle_pin_mismatch')
-            closure = read_pinned(configuration_root, STATIC_CLOSURE_PATH, STATIC_CLOSURE_PIN)
+            closure = read_pinned(configuration_root, closure_path, closure_pin)
             if (closure['unityRevision'] != UNITY or self._resource_chains is None
                     or closure['kind'] != 'NEW-full-static-render-source-dependency-audit-v1'
                     or closure['integrityStatus'] != 'PASS' or closure['gameplayTestsRun'] is not False):
                 raise ValueError('static_closure_scope_mismatch')
-            self._static_closure = index(closure['rows'], 'clientMapId')
-            for mid, evidence in self._static_closure.items():
+            current = index(closure['rows'], 'clientMapId')
+            if set(current) != set(expected_maps):
+                raise ValueError('static_closure_map_scope_mismatch')
+            for mid, evidence in current.items():
                 source = self._guid_linkage.get(mid)
                 if (source is None or source.get('sourceSceneSha256') != evidence['sourceSceneSha256']
                         or evidence['integrityStatus'] != 'PASS'
@@ -226,12 +239,17 @@ class MapConfiguration:
             # Keep ordinary authoring queries bounded; full indexed edges stay in the pinned catalog.
             heavy = {'sourceGuidIndex', 'verifiedSourceIdentities', 'verifiedTextureIdentities',
                      'edges', 'independentConvertedPngWitnessGuids'}
-            self._static_closure = {mid: {k: v for k, v in evidence.items() if k not in heavy}
-                                    for mid, evidence in self._static_closure.items()}
-            for mid, evidence in self._static_closure.items():
-                evidence['detailCatalog'] = {'path': STATIC_CLOSURE_PATH, 'sha256': STATIC_CLOSURE_PIN,
+            current = {mid: {k: v for k, v in evidence.items() if k not in heavy}
+                                    for mid, evidence in current.items()}
+            for mid, evidence in current.items():
+                evidence['detailCatalog'] = {'path': closure_path, 'sha256': closure_pin,
                                              'clientMapId': mid}
-            self._static_closure_summary = closure['summary']
+            self._static_closure.update(current)
+            self._static_closure_summary = {
+                'auditedMaps': len(self._static_closure),
+                'sourceDependencyClosedMaps': sum(e['declaredRenderingSourceDependenciesByteClosed'] for e in self._static_closure.values()),
+                'renderReady': 0, 'runtimeActivation': False}
+
 
     def _resource_detail(self, mid):
         if self._resource_chains is None:

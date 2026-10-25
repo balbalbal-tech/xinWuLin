@@ -95,7 +95,41 @@ def verify_converted_receipt(receipt,guid,path,declared,raw):
  require(receipt.get('guid')==guid and receipt.get('decodedBytesVerified') is True and receipt['repository']=='balbalbal-tech/xinWuLin' and receipt['revision']=='c68294fadf3699c5e9892bf28839a628f893071d' and receipt['path']==expected_path and receipt['sourcePath']==path,'converted receipt exact path/revision')
  require(receipt['sha256']==sha(raw) and receipt['expectedSha256']==declared['sha256'] and receipt['gitBlob']==blob(raw) and receipt['bytes']==len(raw) and receipt['expectedBytes']==len(raw),'converted receipt original byte identity')
 
+def verify_null_cell_reference(body,tile,cell):
+ xyz=cell['cell'];require(len(xyz)==3 and all(type(v) is int for v in xyz),'null cell coordinate shape')
+ pattern=r'^  - first: \{x: '+str(xyz[0])+r', y: '+str(xyz[1])+r', z: '+str(xyz[2])+r'\}\n(.*?)(?=^  - first:|^  [A-Za-z_]|\Z)'
+ matches=re.findall(pattern,body,re.M|re.S);require(len(matches)==1,'null cell unique source position')
+ def index(field):
+  matches2=re.findall(r'^      '+field+r': (\d+)$',matches[0],re.M);require(len(matches2)==1,'null cell source index');return int(matches2[0])
+ si=index('m_TileSpriteIndex');ai=index('m_TileIndex')
+ require(si<len(tile['spriteGuids']) and ai<len(tile['assetGuids']),'null cell index bounds')
+ graph_equal(tile['spriteGuids'][si],cell['sprite'],'null cell sprite GUID');graph_equal(tile['assetGuids'][ai],cell['asset'],'null cell asset GUID')
+ return {'sourceSpriteIndex':si,'sourceTileAssetIndex':ai,'sceneCellReferenceVerified':True}
+def exact_null_texture(sprite):
+ return all(isinstance(sprite.get(k,{}).get('texture'),dict) and sprite[k]['texture'].get('fileID')==0 and not sprite[k]['texture'].get('guid') for k in ('m_RD','m_AtlasRD'))
+
+ASSOCIATION_PIN='969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc'
+def explicit_map_associations(layout,map_ids):
+ if not layout or not layout.get('sceneAssociationIndex'):
+  require(all(mid in (25,8) for mid in map_ids),'new map requires pinned explicit scene association index')
+  return {25:'Assets/AssetUse/Scene/10025_quanzhou.unity',8:'Assets/AssetUse/Scene/10008_quanzhoufuxi.unity'}
+ raw=read(layout['sceneAssociationIndex'],8*1024**2)
+ require(layout.get('sceneAssociationSha256')==ASSOCIATION_PIN and sha(raw)==ASSOCIATION_PIN,'scene association index SHA256')
+ with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:decoded=f.read(8*1024**2+1)
+ require(len(decoded)<=8*1024**2,'scene association expanded budget')
+ data=json.loads(decoded);require(data['unityRevision']==UNITY,'association source revision');result={}
+ for row in data['rows']:
+  if not row.get('sceneToNavReferenceVerified'):continue
+  mid=row['clientMapId'];require(type(mid) is int and mid not in result,'duplicate/invalid scene association ID')
+  path=row['sourceScenePath'];relative('.',path);result[mid]=path
+ for mid in map_ids:
+  require(mid in result,'map absent from exact scene associations')
+  config=layout['maps'].get(str(mid));require(config is not None,'map absent from explicit layout')
+  require(result[mid]=='Assets/AssetUse/Scene/'+config['name']+'.unity','layout name differs from explicit scene association')
+ return result
+
 def audit(workspace,map_ids=(25,8),layout=None):
+ scene_associations=explicit_map_associations(layout,map_ids)
  workspace=pathlib.Path(workspace);base=workspace/'map-full-render-closure-20261025';root=pathlib.Path(layout['unityRoot']) if layout else base/'witnesses/unity';proof=receipts(workspace,layout) if layout else receipts(workspace)
  convraw=read(pathlib.Path(layout['conversionManifest']) if layout else workspace/'map-render-dependencies-20261025/inputs/conversion-manifest.json');require(blob(convraw)==CONVERSION_BLOB,'conversion manifest Git blob');conv=json.loads(convraw);require(conv['sourceCommit']==UNITY,'conversion source revision')
  definitions={25:('10025_quanzhou',workspace/'map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/map.json',workspace/'map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/rendering.json.gz'),8:('10008_quanzhoufuxi',base/'inputs/map8.json',workspace/'map-render-dependencies-20261025/inputs/map8-rendering.json.gz')}
@@ -138,14 +172,14 @@ def audit(workspace,map_ids=(25,8),layout=None):
    return path,parsed[path]
   sprite_guids={k for k in r['meshes'] if re.fullmatch('[0-9a-f]{32}',k)}
   sprite_guids.update(g for t in m.get('tilemaps',[]) for g in t['spriteGuids'] if g)
-  sprite_textures={};nullsprites=[];sprite_object_ids={}
+  sprite_textures={};nullsprites=[];sprite_object_ids={};source_sprite_objects={}
   for g in sorted(sprite_guids):
    a=asset(g,'renderSprite');
    if a is None:continue
    path,ds=a;values=[d for t,d in ds.values() if t==213]
    if len(values)!=1:mismatches.append({'guid':g,'reason':'ExpectedSingleSpriteObject'});continue
    sprite_object_ids[g]=next(fid for fid,(typ,d) in ds.items() if typ==213)
-   s=values[0];rd=s.get('m_RD',{})
+   s=values[0];source_sprite_objects[g]=s;rd=s.get('m_RD',{})
    if not rd.get('texture',{}).get('guid') and s.get('m_AtlasRD',{}).get('texture',{}).get('guid'):rd=s['m_AtlasRD']
    tex=rd.get('texture',{}).get('guid')
    if not tex:nullsprites.append(g);continue
@@ -191,7 +225,7 @@ def audit(workspace,map_ids=(25,8),layout=None):
     if guid not in converted_verified:converted_verified.append(guid)
    texture_verified.append({'guid':guid,'path':path,'sha256':declared['sha256'],'gitBlob':blob(raw),'bytes':len(raw)})
   # Scene dependency arrays are read lexically, never executed. Require exact map sidecar array order.
-  scene_path='Assets/AssetUse/Scene/'+name+'.unity';scene=read(relative(root,scene_path),64*1024**2);require(sha(scene)==r['sourceSceneSha256'],'scene source SHA256');scene_blocks={int(mm[2]):(int(mm[1]),mm[3]) for mm in re.finditer(r'^--- !u!(\d+) &(-?\d+)(?: stripped)?\r?\n(.*?)(?=^--- !u!|\Z)',scene.decode('utf8'),re.M|re.S)}
+  scene_path=scene_associations[mid];scene=read(relative(root,scene_path),64*1024**2);require(sha(scene)==r['sourceSceneSha256'],'scene source SHA256');scene_blocks={int(mm[2]):(int(mm[1]),mm[3]) for mm in re.finditer(r'^--- !u!(\d+) &(-?\d+)(?: stripped)?\r?\n(.*?)(?=^--- !u!|\Z)',scene.decode('utf8'),re.M|re.S)}
   tile_verified=0;tileassets=set()
   for tile in m.get('tilemaps',[]):
    typ,body=scene_blocks[tile['id']]
@@ -204,6 +238,18 @@ def audit(workspace,map_ids=(25,8),layout=None):
      graph_equal(actual,tile[outkey],(field,len(actual),len(tile[outkey])))
     tile_verified+=1;tileassets.update(g for g in tile['assetGuids'] if g)
    except (AssertionError,KeyError):mismatches.append({'fileID':tile['id'],'reason':'SceneTileArrayMismatch'})
+  null_cell_evidence=[]
+  for tile in m.get('tilemaps',[]):
+   for cell in tile.get('unresolvedCells',[]):
+    evidence={'tilemapFileId':tile['id'],'cell':cell['cell'],'spriteGuid':cell['sprite'],'assetGuid':cell['asset'],'declaredReason':cell.get('reason'),'sourceSpritePath':index.get(cell['sprite']),'sourceSpriteNullTextureVerified':False,'replacementInvented':False}
+    try:
+     evidence.update(verify_null_cell_reference(scene_blocks[tile['id']][1],tile,cell))
+     sprite=source_sprite_objects.get(cell['sprite'])
+     if sprite is not None:
+      require(exact_null_texture(sprite),'declared null cell source/atlas texture pointers')
+      evidence['sourceSpriteNullTextureVerified']=True
+    except (AssertionError,KeyError,IndexError):mismatches.append({'fileID':tile['id'],'reason':'OriginalNullCellEvidenceMismatch','cell':cell['cell']})
+    null_cell_evidence.append(evidence)
   for g in sorted(tileassets):asset(g,'serializedTileAsset')
   direct_checked=0;material_checked=0;mesh_components=0;enabled_mesh_components=0;disabled_mesh_materials=set();mesh_filter_guids=set()
   for typ,body in scene_blocks.values():
@@ -246,12 +292,15 @@ def audit(workspace,map_ids=(25,8),layout=None):
     if g not in index:externals[g].add(path)
   raw_closed=not(pending or invalid or duplicate or mismatches or texture_pending or texture_mismatch or unknown or unsupported_materials or externals) and len(r['animations'])==anim_verified
   allrows.append({'clientMapId':mid,'name':name,'mapPayloadSha256':sha(mapraw),'renderingSha256':sha(rraw),'sourceSceneSha256':sha(scene),'declaredSourceIndexSha256':sha(json.dumps(expected,sort_keys=True,separators=(',',':')).encode()),'sourceIndexAuthority':'Contained in exact SHA-pinned converted map payload','declaredSourceCountsByDirectory':dict(collections.Counter(str(pathlib.PurePosixPath(p).parent) for p in expected)),'parsedUnityObjectClassCounts':dict(collections.Counter(str(typ) for ds in parsed.values() for typ,d in ds.values())),'verifiedSceneMeshObjectReferences':mesh_object_checks,'declaredSourcePayloads':len(expected),'verifiedSourcePayloads':len(verified),'verifiedSourceMetaFiles':len(metas),'missing':pending,'invalid':invalid,'duplicateSourceGuids':duplicate,'renderSpriteGuidCount':len(sprite_guids),'verifiedSpriteTextureEdges':len(sprite_textures),'sourceNullTextureSprites':nullsprites,'declaredAnimations':len(r['animations']),'verifiedDefaultStateAnimations':anim_verified,'verifiedSceneSpriteDrawReferences':direct_checked,'verifiedSceneSpriteMaterialReferences':material_checked,'sourceMeshRendererComponents':mesh_components,'enabledSourceMeshRenderers':enabled_mesh_components,'disabledMeshRendererNonBuiltinMaterialGuids':sorted(disabled_mesh_materials),'nonBuiltinMeshFilterGuidResolution':[{'guid':g,'verifiedSourcePath':index.get(g)} for g in sorted(mesh_filter_guids)],'declaredTilemaps':len(m.get('tilemaps',[])),'verifiedSceneTileArrays':tile_verified,'serializedTileAssetGuidCount':len(tileassets),'declaredTextures':len(m['textures']),'verifiedOriginalTextureBytes':len(texture_verified),'texturePending':texture_pending,'textureMismatches':texture_mismatch,'unknownEdges':unknown,'mismatches':mismatches,'unsupportedExportMaterials':unsupported_materials,'externalGuidsOutsideDeclaredIndex':[{'guid':g,'referrers':sorted(v)} for g,v in sorted(externals.items())],'integrityStatus':'FAIL' if (invalid or duplicate or mismatches or texture_mismatch) else 'PASS','sourceGuidUniquenessScope':'Declared source paths of this map only','sourceGuidIndex':dict(sorted(index.items())),'verifiedSourceIdentities':[dict(verified[p],meta=metas.get(p)) for p in sorted(verified)],'verifiedTextureIdentities':texture_verified,'edges':edges,'declaredRenderingSourceDependenciesByteClosed':raw_closed,'closureScope':'Pinned exported render dependency set, not complete Unity scene/runtime behavior','independentConvertedPngWitnessCount':len(converted_verified),'independentConvertedPngWitnessGuids':converted_verified,'allConvertedPngPayloadsIndependentlyVerified':len(converted_verified)==len(m['textures']),'convertedReceiptIndexSha256':converted_receipt_pin,'convertedProofMode':'PinnedConnectorDecodedByteReceiptsPlusActualOriginalHashComparison' if converted_receipt_pin else 'MaterializedConvertedPayloadSamplesOnly','physicalSceneBindingProven':False,'renderReady':False,'runtimeActivation':False,'excluded':['Original Addressables load-key registry','Unity scripts and shader execution','Geometry/pixel/rendering equivalence','Non-default animation states and non-sprite curves','Unexported lighting/audio/gameplay dependencies','Disabled mesh renderer external material dependencies',*(['Independent reread of every converted Godot PNG'] if len(converted_verified)!=len(m['textures']) else [])]})
+  if null_cell_evidence:
+   allrows[-1]['sourceNullTextureCellEvidence']=null_cell_evidence
+   allrows[-1]['sourceSemanticLimitations']={'activeSourceNullTextureCells':len(null_cell_evidence),'allNullSourceCellsActuallyVerified':all(x['sourceSpriteNullTextureVerified'] and x.get('sceneCellReferenceVerified') for x in null_cell_evidence),'tilemapSourceSemanticallyComplete':False,'byteClosureDoesNotRepairOriginalNullTextures':True}
  return {'version':1,'kind':'NEW-full-static-render-source-dependency-audit-v1','unityRevision':UNITY,'conversionManifestGitBlob':CONVERSION_BLOB,'sourceReceiptIndexSha256':layout.get('sourceReceiptSha256') if layout else None,'sourceReceiptMode':'PinnedSourceByteIndex' if layout and layout.get('sourceReceiptIndex') else 'LegacyPerBatchByteReceipts','rows':allrows,'summary':{'auditedMaps':len(allrows),'sourceDependencyClosedMaps':sum(x['declaredRenderingSourceDependenciesByteClosed'] for x in allrows),'renderReady':0,'runtimeActivation':False},'integrityStatus':'FAIL' if any(x['integrityStatus']=='FAIL' for x in allrows) else 'PASS','gameplayTestsRun':False}
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=pathlib.Path,default=pathlib.Path.cwd());p.add_argument('--input-layout',type=pathlib.Path);p.add_argument('--maps',type=int,nargs='+',choices=(25,8),default=[25,8]);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();layout=None
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=pathlib.Path,default=pathlib.Path.cwd());p.add_argument('--input-layout',type=pathlib.Path);p.add_argument('--maps',type=int,nargs='+',default=[25,8]);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();layout=None
  if a.input_layout:
   layout=json.loads(read(a.input_layout,64*1024));base=a.input_layout.resolve().parent
-  for k in ['unityRoot','receiptsDir','priorWitnessIndex','conversionManifest','renderManifest','convertedPngRoot','sourceReceiptIndex']:
+  for k in ['unityRoot','receiptsDir','priorWitnessIndex','conversionManifest','renderManifest','convertedPngRoot','sourceReceiptIndex','sceneAssociationIndex']:
    if layout.get(k):layout[k]=str((base/layout[k]).resolve())
   if layout.get('convertedReceiptIndex'):layout['convertedReceiptIndex']=str((base/layout['convertedReceiptIndex']).resolve())
   for v in layout['maps'].values():
