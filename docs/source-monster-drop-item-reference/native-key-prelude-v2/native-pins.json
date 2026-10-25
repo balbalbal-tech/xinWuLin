@@ -1,0 +1,142 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "scope": "fixed getter/parser/loader-prelude evidence only; no insertion or dispatch tracing",
+  "vtable": {
+    "addressPoint": "0x1c269b0",
+    "relocation": "0000000001e8c8e8  000008cb00000006 R_X86_64_GLOB_DAT      0000000001c269a0 _ZTV8KTabFile + 0",
+    "slots": [
+      {
+        "slotOffset": "0x28",
+        "slotAddress": "0x1c269d8",
+        "target": "0xf5a89a",
+        "hex": "9aa8f50000000000",
+        "sha256": "a30ce71a24517403aa1a95b8146e771cc1b84438e20d0516ecd9f462079e9753"
+      },
+      {
+        "slotOffset": "0x38",
+        "slotAddress": "0x1c269e8",
+        "target": "0xf5add4",
+        "hex": "d4adf50000000000",
+        "sha256": "fa63700a89fb85db6ba122268dc290d8c91facf3057fa761fdde659ef2690449"
+      },
+      {
+        "slotOffset": "0x50",
+        "slotAddress": "0x1c26a00",
+        "target": "0xf5afd8",
+        "hex": "d8aff50000000000",
+        "sha256": "505ce8643d63fbb7a8342d75e3b8aa1d9eab2fddf334915540e53e95eaab2c2f"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "start": "0xf5a394",
+      "endExclusive": "0xf5a887",
+      "bytes": 1267,
+      "sha256": "431234eb3bfb8e3972d68e105a2d3d975bf53f8957564ce6153bde5be8d701bc"
+    },
+    {
+      "start": "0xf5a8ac",
+      "endExclusive": "0xf5a90b",
+      "bytes": 95,
+      "sha256": "feaee835007d71e5e4cdffba6e5140f447d0f7600a681c2a86f7853662a73af6"
+    },
+    {
+      "start": "0xf5a90c",
+      "endExclusive": "0xf5ab86",
+      "bytes": 634,
+      "sha256": "d240ec55dd10ffda9c6863747461ac9209bc0eb60a57e113ea4d5a666ab1ac3a"
+    },
+    {
+      "start": "0xf5a89a",
+      "endExclusive": "0xf5a8ab",
+      "bytes": 17,
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1"
+    },
+    {
+      "start": "0xf5add4",
+      "endExclusive": "0xf5ae5b",
+      "bytes": 135,
+      "sha256": "3ab6c01a18be3248d5856cb3d121dbd34f5bd6c820c9715a53c2b63d31530e60"
+    },
+    {
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "bytes": 122,
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "bytes": 259,
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    }
+  ],
+  "existingFactoryChain": [
+    {
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "start": "0x4bab46",
+      "endExclusive": "0x4bab57",
+      "sha256": "5b2ce8485dd07c9ef4ec52fe9ab9cb6129232901c9a37493ecd132a3c33db2db"
+    }
+  ],
+  "imports": [
+    {
+      "name": "atoi",
+      "pltAddress": "0x44b298",
+      "gotAddress": "0x1e8e7f0",
+      "pltHex": "ff255235a401684f000000e9f0faffff",
+      "sha256": "88d446703d55228c4853d23a536c360b9b67ffb5e2dde4a532e587d2eb982507",
+      "relocation": "0000000001e8e7f0  0000005200000007 R_X86_64_JUMP_SLOT     0000000000000000 atoi@GLIBC_2.2.5 + 0"
+    },
+    {
+      "name": "strncpy",
+      "pltAddress": "0x44b008",
+      "gotAddress": "0x1e8e6a8",
+      "pltHex": "ff259a36a4016826000000e980fdffff",
+      "sha256": "9b42aa223c98af1ed9a5ca004f130a69f3a72774aed15742f313c3ce0f760412",
+      "relocation": "0000000001e8e6a8  0000002600000007 R_X86_64_JUMP_SLOT     0000000000000000 strncpy@GLIBC_2.2.5 + 0"
+    },
+    {
+      "name": "memcpy",
+      "pltAddress": "0x44bfc8",
+      "gotAddress": "0x1e8ee88",
+      "pltHex": "ff25ba2ea4016822010000e9c0edffff",
+      "sha256": "fd35f8da7ea9175e5fea0e4efaedf09ef2cde99ac69e7cefe8c1b116af9e5b14",
+      "relocation": "0000000001e8ee88  0000012c00000007 R_X86_64_JUMP_SLOT     0000000000000000 memcpy@GLIBC_2.2.5 + 0"
+    }
+  ],
+  "emptyNameDefault": {
+    "address": "0x13ef177",
+    "hex": "00",
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+  },
+  "priorLoaderEvidence": [
+    "docs/source-monster-drop-item-reference/native-initializer/evidence.json",
+    "docs/source-monster-drop-item-reference/native-initializer/loader-open-key.asm",
+    "docs/source-monster-drop-item-reference/native-initializer/loader-map.asm"
+  ],
+  "precondition": "exact pinned untransformed table bytes parsed successfully; f5a394 optional transformation and actual load success remain unclaimed"
+}

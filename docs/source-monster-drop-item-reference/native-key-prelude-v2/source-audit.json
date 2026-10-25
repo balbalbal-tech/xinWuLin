@@ -1,0 +1,4851 @@
+{
+  "status": "PASS",
+  "version": 2,
+  "scope": "conditional exact-untransformed-source-bytes prelude only; no load, atoi or native execution",
+  "tableShapes": [
+    {
+      "sourcePath": "settings/item/book.txt",
+      "sha256": "f7208c755495b2018bebd0611b08ca8d26f7aa1adf070ea0bdeb6dc8865166bc",
+      "gitBlob": "e91595b73ad6776a441ef4cc75519721f9fb21bb",
+      "height": 279,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 279
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "gitBlob": "6ca6249ec88f42b7d788f3397bbf98d95263d31c",
+      "height": 3647,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 3647
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "gitBlob": "1921fb4c1e72ff2c5547baa30a69057840f4518c",
+      "height": 3452,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 3452
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "height": 2773,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 2773
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "gitBlob": "f790c63c0e633b1afc78c950ede0f4cb9b03bea7",
+      "height": 3242,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 3242
+    },
+    {
+      "sourcePath": "settings/item/horse.txt",
+      "sha256": "df600ad11a587baf5ea010d653013bf8b4cae36ed4fb05e0c6cebe10ee72bcdb",
+      "gitBlob": "d0d0cdb65d5c1e30dc2da3dec01c778e7b9b3c59",
+      "height": 289,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 289
+    },
+    {
+      "sourcePath": "settings/item/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "gitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+      "height": 481,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 481
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "height": 7850,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 7850
+    },
+    {
+      "sourcePath": "settings/item/stone.txt",
+      "sha256": "78dc819c41594502911ac4becd0ea605730aeb81ae4a4bad4ac682a0e6cd00e3",
+      "gitBlob": "8a39b8a02a3eef5631dc77e183a05cc4930d90c8",
+      "height": 1263,
+      "width": 27,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 1263
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+      "height": 2121,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 2121
+    },
+    {
+      "sourcePath": "settings/item/fu.txt",
+      "sha256": "7831119ea3009ce1dd6bb14749d06f008f1670055d71481dcc335f92da96e81e",
+      "gitBlob": "6ec9ac3c85caafdcd5015099b956fa721a95024e",
+      "height": 9,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 9
+    },
+    {
+      "sourcePath": "settings/item/quest.txt",
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db",
+      "height": 1574,
+      "width": 27,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 1574
+    },
+    {
+      "sourcePath": "settings/item/jue.txt",
+      "sha256": "2439ee75b43021c371709a7d4815b817467157269abbd3d8ebcd61ac26706a6e",
+      "gitBlob": "87f6976d7f2d304e986fda5c808f99b70749d80a",
+      "height": 262,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 262
+    },
+    {
+      "sourcePath": "settings/item/gu_matrix.txt",
+      "sha256": "81b674b852df9460f90feb64b90287e433c25158b92dfcaf01d90f3382d7a18b",
+      "gitBlob": "6c621c4ed98b96a1bff1e3be8ff68423bfdfaeb0",
+      "height": 45,
+      "width": 29,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 45
+    },
+    {
+      "sourcePath": "settings/item/gu_insect.txt",
+      "sha256": "fd1f3da6917532a9ba1a651a23f0b6190c63c0db4271615d96bb9bd3271855e7",
+      "gitBlob": "67f132d657530999a840dad496de67e74e63ab18",
+      "height": 32,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 32
+    },
+    {
+      "sourcePath": "settings/item/pet_book.txt",
+      "sha256": "4d603fecdc9b30d6ad7e596a0fe96ed49061a9bbd1994df0d1058cc0e5f059f8",
+      "gitBlob": "7cbfd23ce905f6278d2f0485862c1001e3fc9bbb",
+      "height": 107,
+      "width": 29,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 107
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "sha256": "213eab1962aad48cf60447a4b8f32eea49f453eef20db7c4c1fd08c748c6020f",
+      "gitBlob": "aff9863aa84b8066c8d6fb9694ce0c5093c02d41",
+      "height": 361,
+      "width": 29,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 361
+    },
+    {
+      "sourcePath": "settings/item/pet.txt",
+      "sha256": "07e6924138c660ad3a92e4a59b6a8f5ea7d1e0ffaacf7d41e7f9b9589b4a7377",
+      "gitBlob": "c35400e1b21bcbe80bcb18572a4e380c48a22770",
+      "height": 30,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 30
+    },
+    {
+      "sourcePath": "settings/item/cape.txt",
+      "sha256": "1b375eefe27e99e60c48bcfce6c8c3a5e7710c61dceb2cb5e15463eca125fcde",
+      "gitBlob": "5c2d324d7370f41901dde99c0dc0cb6010f6b6ff",
+      "height": 19,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 19
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "sha256": "0b63fd8b21d5c4a766425af248ccb80d2c1dcca4810913d74e7411b346ed630c",
+      "gitBlob": "e9c77670b7ce3e066848f3a3753d85ae81522361",
+      "height": 18,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 18
+    },
+    {
+      "sourcePath": "settings/item/badge.txt",
+      "sha256": "24917bbc5f17bf7d4f4e385a66050d6a6eddd551148ef77e23026a9d070122eb",
+      "gitBlob": "84df87f2a2f9cc766f420c1ae92efbe85af9796f",
+      "height": 19,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 19
+    },
+    {
+      "sourcePath": "settings/item/gem.txt",
+      "sha256": "536e7a132b5c9aa55b8d53a28fca63135b904de6432ebde3f361763df52aa40d",
+      "gitBlob": "6b9f47c9f0dd43ba565e254e5189d1171f10634b",
+      "height": 29,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 29
+    },
+    {
+      "sourcePath": "settings/item/skill_app.txt",
+      "sha256": "56c4d5e0b2e5bedcf11f9855d4e47c07ff6f5df15a13698a653053f9adaf9ac6",
+      "gitBlob": "94bc79fce4265a49547905f0a04d8086c08f4dc8",
+      "height": 11,
+      "width": 29,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 11
+    },
+    {
+      "sourcePath": "settings/item/gang_tokens.txt",
+      "sha256": "53ee7d03105c0c579b36b184a330569fa6f67d34889069a8e33d60fdca8d7470",
+      "gitBlob": "5aab431902a5304bb117ad67ff5db0f3e7aa3db5",
+      "height": 22,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 22
+    },
+    {
+      "sourcePath": "settings/item/ornament.txt",
+      "sha256": "7ec3832551d47282cc68db876f8622021fc48bce18435d109f621b819f5a0570",
+      "gitBlob": "8dd3305bee736c4bb8caf464c366d5798e6d12e4",
+      "height": 1060,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 1060
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "sha256": "5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc",
+      "gitBlob": "f141d65e3d94744287d87fa379bc9f34fffce81c",
+      "height": 345,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 345
+    },
+    {
+      "sourcePath": "settings/item/plate_item.txt",
+      "sha256": "7e8f520d0a765e284415dfe9b417be8fbc5096f3e1895f3668ecc9d527f83f71",
+      "gitBlob": "21856d48666d06ad45b52ff7f3520e8775b0921b",
+      "height": 115,
+      "width": 31,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 115
+    },
+    {
+      "sourcePath": "settings/item/activity_item.txt",
+      "sha256": "fd479d6663b72501e7a62fdfb43dc69cec89731cab2e357bfb6d4b0695e589cd",
+      "gitBlob": "7e2759b0c0929c23ff5afc5a244507ae9dfe4fb2",
+      "height": 37,
+      "width": 34,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 37
+    },
+    {
+      "sourcePath": "settings/item/left_pearl.txt",
+      "sha256": "d67cd2dbce78df56327c9c2e2d208af25fcc40e424bd82af08d7c92d96b04c05",
+      "gitBlob": "0b581f96b93e27880a86e9ceed189597febceb51",
+      "height": 880,
+      "width": 30,
+      "dataRowStart": 2,
+      "dataRowEndInclusive": 880
+    }
+  ],
+  "unsupportedRows": [
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalLine": 2,
+      "rawRowSha256": "0e7d43922c666692fd95138bf119c9d50977917f844812ddcb1e55384eaaafe4",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalLine": 3,
+      "rawRowSha256": "e449763167afb347d232ae9cede142c3730b7c2d688a92e77ad84baee5236199",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalLine": 4,
+      "rawRowSha256": "0e7e38c9fe155b7cf6c02dcb5f0b226a08443c70942f01e1ea629f6a2f662f49",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalLine": 5,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/book.txt",
+      "physicalLine": 239,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3613,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3618,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3623,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3628,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3633,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3638,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "physicalLine": 3643,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3418,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3423,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3428,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3433,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3438,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3443,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "physicalLine": 3448,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2,
+      "rawRowSha256": "6fdeae0fbe99ad2fbc9dc40f99376c7e040df10770b27e496ae25661000c1093",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 3,
+      "rawRowSha256": "e613f4806a87a55e9c42ef247f56eaf80ea3c3d9f924ea82aac619ac62f44477",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 4,
+      "rawRowSha256": "ad85b8c6c3a4e252384423c9ac5be4c863b342afb79cec65ea1396394c83ffbf",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 5,
+      "rawRowSha256": "27156a934cafed4fa7dc37ecc72a3805a91310ef29c86b0dcb2632639a5c296c",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 6,
+      "rawRowSha256": "bfb75a498cfd1af4703c38f138badff13c5ce3612d5a31b95e73365cb528da48",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 7,
+      "rawRowSha256": "23ca7aaa77460d86fe953c1f25ce190d36a05d49d65464d6955ff8c6e26f8209",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 8,
+      "rawRowSha256": "78d4bfe32a31508d341e0767a9222c72bc25ed915e68ff666161acf3f285ba5b",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 9,
+      "rawRowSha256": "12514da18922d592b234d693672b17fffe5072e7f21424dd5499dd2bd8f50046",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 10,
+      "rawRowSha256": "edf67ecb730c6781e828a14139c6d6dec9a8a359ef8fed9f9adf088347ce1740",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 11,
+      "rawRowSha256": "0790d0426f6abac4a53363c85adefc929cdc3f5ad1f3c19c317abb7da93f3e9b",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 12,
+      "rawRowSha256": "d5b12a61f8623d153f0f76ab488b37512abf4d3e174f274b167f536034a07bfc",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 13,
+      "rawRowSha256": "a0c1192ee086dd05a111d83ec2a715840b5a79f59923e555722b7332822f2ebc",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 14,
+      "rawRowSha256": "0a360dabe89143932f07947ef747be02a0a09e88d19badc6cc87ed6a0ae810be",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 15,
+      "rawRowSha256": "d0d8ae8f1f9987054956444411bdda92314565eba97415bacb2128467e84d101",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 16,
+      "rawRowSha256": "3b00f1f094767126568b8aceb79f525952a4adbbb224dabec762242587d746aa",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 17,
+      "rawRowSha256": "adb343def3931be71ad883ec726c70559bd546557995e63f03d24e2d2d785b1d",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 18,
+      "rawRowSha256": "3f608c6a274c012e6712d88a6e54c371e66857bdba9fcc682db5f198df4acff0",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 19,
+      "rawRowSha256": "8800a9f0fdd2f383555a4ccb9c7499e4f0e64cfda42f3981c5930efca7f35ada",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 20,
+      "rawRowSha256": "473692eb1cb5d816bb0232017bea110cb0f9dcaaa5be67a99b5c947d74220a1d",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 21,
+      "rawRowSha256": "36c604932f019c28bc6e2fc7a688bc0ab7ae1c9cfb8b9a84398bb56f715b11aa",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 22,
+      "rawRowSha256": "828235a423f580c7ab0b906c55df59982e6aa15ae2f537a2807815af7a296c04",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 23,
+      "rawRowSha256": "73fbf2a177a8c9adfd6ef73694d9a7ff881a567bb8b1a35822f3a95c1681d078",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 24,
+      "rawRowSha256": "81dd6fdc94052ef2ba7785a0b128979ea999f6b2608ce9fab93b835656416124",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 252,
+      "rawRowSha256": "fc171498c59dc2d3796bd01bb9ee06b767061383d5025334b4c335e409766130",
+      "skip": "EmptyGenreColumn2",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": 1,
+          "int32Output": null,
+          "stringOutputHex": "bfd5d0d0cceeb3e4",
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": -1,
+          "int32Output": 0,
+          "stringOutputHex": null,
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 727,
+      "rawRowSha256": "fc171498c59dc2d3796bd01bb9ee06b767061383d5025334b4c335e409766130",
+      "skip": "EmptyGenreColumn2",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": 1,
+          "int32Output": null,
+          "stringOutputHex": "bfd5d0d0cceeb3e4",
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": -1,
+          "int32Output": 0,
+          "stringOutputHex": null,
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 973,
+      "rawRowSha256": "fc171498c59dc2d3796bd01bb9ee06b767061383d5025334b4c335e409766130",
+      "skip": "EmptyGenreColumn2",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": 1,
+          "int32Output": null,
+          "stringOutputHex": "bfd5d0d0cceeb3e4",
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": -1,
+          "int32Output": 0,
+          "stringOutputHex": null,
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2647,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2648,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2666,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2684,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2702,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2720,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2738,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 2756,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3208,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3213,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3218,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3223,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3228,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3233,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "physicalLine": 3238,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7581,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7587,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7594,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7601,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7611,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7628,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7639,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7641,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7643,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7646,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7649,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7651,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7666,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7671,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7677,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7683,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7689,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7695,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7701,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7710,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7715,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7720,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7721,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7722,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7723,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7741,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7759,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7777,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7795,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7804,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7807,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7825,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7843,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7846,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 7849,
+      "rawRowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 60,
+      "rawRowSha256": "2ecc1dc785da5af9472e0fe251d3f88adaa14dd91f8e25bf89e525d4fa4b700c",
+      "skip": "EmptyGenreColumn2",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": 1,
+          "int32Output": null,
+          "stringOutputHex": "28cfc2c3e6d2bbb8f6cac7ccd8cae2d3c3cdbe29",
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": -1,
+          "int32Output": 0,
+          "stringOutputHex": null,
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 887,
+      "rawRowSha256": "c232fa5ed941795338348a4a190498827fa20999ae5a2056fb02e254d36a512d",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 888,
+      "rawRowSha256": "c232fa5ed941795338348a4a190498827fa20999ae5a2056fb02e254d36a512d",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 1967,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2056,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2101,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2104,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2107,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2110,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2113,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2116,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 2119,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/quest.txt",
+      "physicalLine": 212,
+      "rawRowSha256": "5491627ce5921a5680f8df4f56b037119390ddcd0c7d1f384b3ca2772bb9f950",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 54,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 107,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 160,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 209,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 261,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 310,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 327,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "physicalLine": 345,
+      "rawRowSha256": "e99619ad76232e7de89620650eb0232f99f1d78149ad1be15dd8edd278e52231",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/cape.txt",
+      "physicalLine": 14,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "physicalLine": 7,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "physicalLine": 12,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "physicalLine": 13,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/badge.txt",
+      "physicalLine": 14,
+      "rawRowSha256": "3d6f744199853b0b8e30f860ef532a15d9daa17c907ae728db9101009f776801",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/gang_tokens.txt",
+      "physicalLine": 17,
+      "rawRowSha256": "bc1ebac7fb01bc80bee278fe964663344600d9a27014a239e7b04adf99d59548",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/ornament.txt",
+      "physicalLine": 2,
+      "rawRowSha256": "85fcaca41aa93d2b69b3039a857c93cbac27b0fe63e17933b8d1d3dec32ea5fe",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "physicalLine": 2,
+      "rawRowSha256": "be098b954fb00781756b1f56d86a9797e326332edd12fabcb0ac125af80ac9cd",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "physicalLine": 3,
+      "rawRowSha256": "ff976a85ae770e3f6f4df38f09e8a1f29104e38274b7464ac7f60d035f0b43fe",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "physicalLine": 4,
+      "rawRowSha256": "40b695435232422c18c6e1c33cf99c75e6bb119762064c9e6b70ccbb83a55cbc",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "physicalLine": 5,
+      "rawRowSha256": "f92409a42ca1bf86bf94bea77b1474a1aa76f63a45b889155c8585acc7446cbb",
+      "skip": "EmptyNameColumn1",
+      "calls": [
+        {
+          "physicalColumn": 1,
+          "returnStatus": -1,
+          "int32Output": null,
+          "stringOutputHex": "",
+          "callerDefaultWritten": true
+        },
+        {
+          "physicalColumn": 2,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 3,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        },
+        {
+          "physicalColumn": 4,
+          "returnStatus": null,
+          "int32Output": null,
+          "stringOutputHex": null,
+          "callerDefaultWritten": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tables": 29,
+    "physicalRowsIncludingHeaders": 30372,
+    "legacyUnsupportedRows": 127,
+    "skipAtName": 123,
+    "skipAtGenre": 4,
+    "numericConversionReached": 0,
+    "newStoredKeys": 0
+  }
+}
