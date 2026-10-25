@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Jianxia2.SourceEvidence;
+using Jianxia2.BusinessHost.SourceItems;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.CombatTestItems;
 
@@ -28,14 +29,9 @@ internal sealed class ConfiguredCombatTestItemCatalog
         if(selectionFile.ReadByte()!=-1)throw new InvalidDataException("configured_equipment_selection_changed");
         if(GsFullItemCatalog.Hash(selection)!=Registry.Identity)throw new InvalidDataException("configured_equipment_deployment_identity");
         var sourceManifest=Embedded("ConfiguredEquipment.SourceTables");
-        var sources=new Dictionary<string,byte[]>(StringComparer.Ordinal);
-        foreach(string file in new[]{"cap","cloth","ring","shoe","usable","weapon"})
-        {
-            string path="settings/item/"+file+".txt";using var stream=File.OpenRead(Path.Combine(root,"original",path));
-            if(stream.Length is <1 or >4194304)throw new InvalidDataException("configured_equipment_source_budget");
-            var bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw new InvalidDataException("configured_equipment_source_changed");sources.Add(path,bytes);
-        }
-        ConfiguredEquipmentDirectory.Current.Verify(sourceManifest,sources);
+        var canonical=GsFullItemCatalog.LoadCanonical(sourceManifest,CanonicalSourceManifestSha256,
+            SourceItemConfiguration.Current.Document,SourceItemConfiguration.TrustedRawSha256);
+        ConfiguredEquipmentDirectory.Current.Verify(canonical);
         Items=Registry.Definitions;
     }
     internal static IReadOnlyList<CombatTestItemDefinition> VerifySources(ConfiguredItemRegistry registry,byte[] manifest,IReadOnlyDictionary<string,byte[]> sources)

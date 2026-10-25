@@ -39,7 +39,10 @@ internal sealed class ConfiguredEquipmentDirectory
     }
     internal void Verify(byte[] manifest,IReadOnlyDictionary<string,byte[]> sources)
     {
-        var catalog=GsFullItemCatalog.Load(manifest,ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,sources);
+        Verify(GsFullItemCatalog.Load(manifest,ConfiguredCombatTestItemCatalog.CanonicalSourceManifestSha256,sources));
+    }
+    internal void Verify(GsFullItemCatalog catalog)
+    {
         foreach(var registry in chunks)_=ConfiguredCombatTestItemCatalog.VerifySources(registry,catalog);
         _=ConfiguredCombatTestItemCatalog.VerifySources(DefaultPlan,catalog);
     }

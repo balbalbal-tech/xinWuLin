@@ -36,18 +36,13 @@ internal sealed class GsFullItemCatalog
     }
     internal static GsFullItemCatalog Load(byte[] manifestBytes,string trustedSha,IReadOnlyDictionary<string,byte[]> sourceBytes)
     {
-        if(manifestBytes.Length is <1 or >1048576||!Hex(trustedSha,64)||Hash(manifestBytes)!=trustedSha)throw new InvalidDataException("gs_item_manifest_hash");
-        using(var doc=JsonDocument.Parse(manifestBytes))RejectDuplicates(doc.RootElement);
-        var manifest=JsonSerializer.Deserialize<Manifest>(manifestBytes,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow})??throw new InvalidDataException("gs_item_manifest");
-        if(manifest.SchemaVersion!=1||manifest.Authority!="balbalbal-tech/gs"||!Hex(manifest.Commit,40)||manifest.Mode!="source-evidence-only-no-capabilities"||
-            manifest.Tables is not{Length:6}||manifest.Tables.Any(t=>t is null)||!manifest.Tables.Select(t=>t.SourcePath).Order(StringComparer.Ordinal).SequenceEqual(Paths)||
-            sourceBytes.Count!=6||!sourceBytes.Keys.Order(StringComparer.Ordinal).SequenceEqual(Paths))throw new InvalidDataException("gs_item_manifest_domain");
+        var manifest=ReadManifest(manifestBytes,trustedSha);
+        if(sourceBytes.Count!=6||!sourceBytes.Keys.Order(StringComparer.Ordinal).SequenceEqual(Paths))throw new InvalidDataException("gs_item_manifest_domain");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var encoding=Encoding.GetEncoding("gb18030",EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         var rows=new List<GsItemSourceRow>();
         foreach(var t in manifest.Tables)
         {
-            if(t.Bytes is <1 or >4194304||!Hex(t.Sha256,64)||!Hex(t.GitBlob,40)||!Hex(t.HeaderSha256,64)||t.Encoding!="gb18030"||
-                t.Columns is not{Length:30}||t.Columns.Any(c=>c is null||c.Any(char.IsControl))||t.Columns[1]!="大类型"||t.Columns[2]!="副类型"||t.Columns[3]!="详细类别")throw new InvalidDataException("gs_item_table_schema");
+            ValidateTable(t);
             if(!sourceBytes.TryGetValue(t.SourcePath,out var bytes)||bytes is null||bytes.Length!=t.Bytes||Hash(bytes)!=t.Sha256||GitBlob(bytes)!=t.GitBlob)throw new InvalidDataException("gs_item_full_source_identity");
             var lines=Lines(bytes);if(lines.Count is <2 or >20000||Hash(lines[0])!=t.HeaderSha256)throw new InvalidDataException("gs_item_header_identity");
             string[] Decode(byte[] raw)
@@ -64,6 +59,90 @@ internal sealed class GsFullItemCatalog
             }
         }
         return new(rows,trustedSha);
+    }
+    // Caller supplies a deployment-trusted expanded canonical-document digest, never a
+    // digest supplied by a client/save. This adapter cannot trust self-claimed table hashes.
+    internal static GsFullItemCatalog LoadCanonical(byte[] manifestBytes,string trustedSha,
+        JsonElement document,string trustedConfigurationSha256)
+    {
+        var manifest=ReadManifest(manifestBytes,trustedSha);
+        string documentText=document.GetRawText();
+        if(Encoding.UTF8.GetByteCount(documentText)>128*1024*1024||!Hex(trustedConfigurationSha256,64)||
+            Hash(Encoding.UTF8.GetBytes(documentText))!=trustedConfigurationSha256)
+            throw new InvalidDataException("gs_item_canonical_document_hash");
+        if(document.GetProperty("schemaVersion").GetInt32()!=1||
+            document.GetProperty("authority").GetString()!="full-item-source-configuration-not-capability"||
+            document.GetProperty("repository").GetString()!=manifest.Authority||
+            document.GetProperty("commit").GetString()!=manifest.Commit||
+            document.GetProperty("runtimeAdmissionChanged").GetBoolean()||document.GetProperty("issuancePlanChanged").GetBoolean())
+            throw new InvalidDataException("gs_item_canonical_authority");
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var encoding=Encoding.GetEncoding("gb18030",EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        var rows=new List<GsItemSourceRow>();
+        foreach(var t in manifest.Tables)
+        {
+            ValidateTable(t);
+            var matches=document.GetProperty("tables").EnumerateArray()
+                .Where(table=>table.GetProperty("sourcePath").GetString()==t.SourcePath).ToArray();
+            if(matches.Length!=1)throw new InvalidDataException("gs_item_canonical_table_missing_or_ambiguous");
+            var table=matches[0];
+            if(table.GetProperty("status").GetString()!="raw-configuration-imported-no-capabilities"||
+                table.GetProperty("format").GetString()!="tab-separated-physical-lines"||
+                table.GetProperty("encoding").GetString()!=t.Encoding||table.GetProperty("bytes").GetInt64()!=t.Bytes||
+                table.GetProperty("sha256").GetString()!=t.Sha256||table.GetProperty("gitBlob").GetString()!=t.GitBlob||
+                !table.GetProperty("columns").EnumerateArray().Select(c=>c.GetString()).SequenceEqual(t.Columns))
+                throw new InvalidDataException("gs_item_canonical_table_identity");
+            var physicalRows=table.GetProperty("rows");
+            if(physicalRows.GetArrayLength() is <2 or >20000)throw new InvalidDataException("gs_item_header_identity");
+            var headers=Array.AsReadOnly((string[])t.Columns.Clone());
+            using var wholeSource=new MemoryStream();int line=0;
+            foreach(var configured in physicalRows.EnumerateArray())
+            {
+                line++;
+                if(configured.GetProperty("physicalLine").GetInt32()!=line)throw new InvalidDataException("gs_item_canonical_physical_line");
+                var cells=configured.GetProperty("cells").EnumerateArray().Select(cell=>cell.GetString()).ToArray();
+                if(cells.Length!=30)throw new InvalidDataException("gs_item_row_columns");
+                if(cells.Any(cell=>cell is null||cell.IndexOfAny(['\0','\r','\n','\t'])>=0))throw new InvalidDataException("gs_item_row_control");
+                byte[] raw;
+                try{raw=encoding.GetBytes(string.Join("\t",cells));}
+                catch(EncoderFallbackException e){throw new InvalidDataException("gs_item_encoding",e);}
+                string rawHash=Hash(raw);
+                if(rawHash!=configured.GetProperty("rawRowSha256").GetString())throw new InvalidDataException("gs_item_canonical_raw_row_identity");
+                if(line>1){wholeSource.WriteByte(13);wholeSource.WriteByte(10);}
+                if(wholeSource.Length+raw.Length>t.Bytes)throw new InvalidDataException("gs_item_full_source_identity");
+                wholeSource.Write(raw);
+                if(line==1)
+                {
+                    if(rawHash!=t.HeaderSha256||!cells.SequenceEqual(t.Columns))throw new InvalidDataException("gs_item_header_identity");
+                    continue;
+                }
+                GsItemTuple? tuple=Number(cells[1]!,out int g)&&Number(cells[2]!,out int d)&&Number(cells[3]!,out int p)?new(g,d,p):null;
+                rows.Add(new(new(manifest.Authority,manifest.Commit,t.SourcePath,t.Sha256,t.GitBlob,line,rawHash),
+                    headers,Array.AsReadOnly(cells.Select(cell=>cell!).ToArray()),tuple));
+            }
+            // Canonical rows omit line endings. Only the raw parser's admitted CRLF layout,
+            // with/without its final CRLF, is considered, and the ENTIRE original bytes must
+            // match length, SHA-256 and Git blob. No lossy or unproved encoding is accepted.
+            if(wholeSource.Length+2==t.Bytes){wholeSource.WriteByte(13);wholeSource.WriteByte(10);}
+            byte[] source=wholeSource.ToArray();
+            if(source.LongLength!=t.Bytes||Hash(source)!=t.Sha256||GitBlob(source)!=t.GitBlob)
+                throw new InvalidDataException("gs_item_full_source_identity");
+        }
+        return new(rows,trustedSha);
+    }
+    private static Manifest ReadManifest(byte[] manifestBytes,string trustedSha)
+    {
+        if(manifestBytes.Length is <1 or >1048576||!Hex(trustedSha,64)||Hash(manifestBytes)!=trustedSha)throw new InvalidDataException("gs_item_manifest_hash");
+        using(var doc=JsonDocument.Parse(manifestBytes))RejectDuplicates(doc.RootElement);
+        var manifest=JsonSerializer.Deserialize<Manifest>(manifestBytes,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow})??throw new InvalidDataException("gs_item_manifest");
+        if(manifest.SchemaVersion!=1||manifest.Authority!="balbalbal-tech/gs"||!Hex(manifest.Commit,40)||manifest.Mode!="source-evidence-only-no-capabilities"||
+            manifest.Tables is not{Length:6}||manifest.Tables.Any(t=>t is null)||!manifest.Tables.Select(t=>t.SourcePath).Order(StringComparer.Ordinal).SequenceEqual(Paths))throw new InvalidDataException("gs_item_manifest_domain");
+        return manifest;
+    }
+    private static void ValidateTable(Table t)
+    {
+        if(t.Bytes is <1 or >4194304||!Hex(t.Sha256,64)||!Hex(t.GitBlob,40)||!Hex(t.HeaderSha256,64)||t.Encoding!="gb18030"||
+            t.Columns is not{Length:30}||t.Columns.Any(c=>c is null||c.Any(char.IsControl))||t.Columns[1]!="大类型"||t.Columns[2]!="副类型"||t.Columns[3]!="详细类别")throw new InvalidDataException("gs_item_table_schema");
     }
     private static List<byte[]> Lines(byte[] bytes)
     {
