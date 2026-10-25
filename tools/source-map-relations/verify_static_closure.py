@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """Configuration-only source closure evidence queries, never renderer/game acceptance."""
 import argparse,json,pathlib,shutil,tempfile
-from query_configuration import MapConfiguration,UNITY,STATIC_CLOSURE_PATH,STATIC_MAP9_PATH,STATIC_MAP105_PATH,STATIC_MAP67_PATH,STATIC_MAP38_PATH,STATIC_MAP71_PATH,STATIC_MAP86_PATH
+from query_configuration import MapConfiguration,UNITY,STATIC_CLOSURE_PATH,STATIC_MAP9_PATH,STATIC_MAP105_PATH,STATIC_MAP67_PATH,STATIC_MAP38_PATH,STATIC_MAP71_PATH,STATIC_MAP86_PATH,STATIC_MAP134_PATH
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root);expected=(25,8,9) if (a.config_root/STATIC_MAP9_PATH).parent.exists() else (25,8);expected=expected+((105,) if (a.config_root/STATIC_MAP105_PATH).parent.exists() else ());expected=expected+((67,) if (a.config_root/STATIC_MAP67_PATH).parent.exists() else ());expected=expected+((38,) if (a.config_root/STATIC_MAP38_PATH).parent.exists() else ());expected=expected+((71,) if (a.config_root/STATIC_MAP71_PATH).parent.exists() else ());expected=expected+((86,) if (a.config_root/STATIC_MAP86_PATH).parent.exists() else ());assert c.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==len(expected)
+ p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root);expected=(25,8,9) if (a.config_root/STATIC_MAP9_PATH).parent.exists() else (25,8);expected=expected+((105,) if (a.config_root/STATIC_MAP105_PATH).parent.exists() else ());expected=expected+((67,) if (a.config_root/STATIC_MAP67_PATH).parent.exists() else ());expected=expected+((38,) if (a.config_root/STATIC_MAP38_PATH).parent.exists() else ());expected=expected+((71,) if (a.config_root/STATIC_MAP71_PATH).parent.exists() else ());expected=expected+((86,) if (a.config_root/STATIC_MAP86_PATH).parent.exists() else ());partial=(134,) if (a.config_root/STATIC_MAP134_PATH).parent.exists() else ();assert c.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==len(expected)
  count=0
  for mid in c._clients:
   e=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceStaticClosureEvidence']
-  if mid not in expected:assert e is None;continue
-  assert e['declaredRenderingSourceDependenciesByteClosed'] and e.get('allConvertedPngPayloadsVerified',e['allConvertedPngPayloadsIndependentlyVerified'])
+  if mid not in expected+partial:assert e is None;continue
+  assert e['declaredRenderingSourceDependenciesByteClosed']==(mid in expected)
+  if mid in partial:assert len(e['unsupportedExportMaterials'])==17
+  assert e.get('allConvertedPngPayloadsVerified',e['allConvertedPngPayloadsIndependentlyVerified'])
   assert not any(e[k] for k in ('renderReady','runtimeActivation','physicalSceneBindingProven'))
   assert not any(e[k] for k in ('missing','invalid','mismatches','unknownEdges','texturePending','textureMismatches','duplicateSourceGuids'))
   assert e['verifiedSourcePayloads']==e['declaredSourcePayloads'];assert e['verifiedOriginalTextureBytes']==e['declaredTextures'];assert e.get('verifiedConvertedPngWitnessCount',e['independentConvertedPngWitnessCount'])==e['declaredTextures'];count+=e['declaredTextures']
   assert 'sourceGuidIndex' not in e and e['detailCatalog']['clientMapId']==mid
   e['verifiedSceneMeshObjectReferences'].clear();assert c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceStaticClosureEvidence']['verifiedSceneMeshObjectReferences']
- assert count==sum({25:887,8:382,9:187,105:113,67:171,38:482,71:223,86:253}[mid] for mid in expected)
+ assert count==sum({25:887,8:382,9:187,105:113,67:171,38:482,71:223,86:253,134:466}[mid] for mid in expected+partial)
  with tempfile.TemporaryDirectory() as td:
   root=pathlib.Path(td)/'config';shutil.copytree(a.config_root,root);bundle=(root/STATIC_CLOSURE_PATH).parent
   saved=pathlib.Path(td)/'saved';shutil.move(bundle,saved)
@@ -29,5 +31,5 @@ def main():
   try:MapConfiguration(root)
   except ValueError:pass
   else:raise AssertionError('missing source closure chunk accepted')
- print(json.dumps({'status':'PASS','clientQueries':189,'closedDeclaredSourceSets':len(expected),'uninspectedClientMaps':189-len(expected),'originalAndConvertedTextureIdentities':count,'optionalAbsence':True,'tamperRejected':True,'detachedResults':True,'unknownGsAssociations':691,'runtimeActivation':False,'renderReady':False,'gameplayTestsRun':False}))
+ print(json.dumps({'status':'PASS','clientQueries':189,'closedDeclaredSourceSets':len(expected),'partialDeclaredSourceSets':len(partial),'uninspectedClientMaps':189-len(expected)-len(partial),'originalAndConvertedTextureIdentities':count,'optionalAbsence':True,'tamperRejected':True,'detachedResults':True,'unknownGsAssociations':691,'runtimeActivation':False,'renderReady':False,'gameplayTestsRun':False}))
 if __name__=='__main__':main()
