@@ -80,6 +80,8 @@ public sealed partial class BusinessServer
         // View is deliberately side-effect-free: expiry is checked before requests.
         bool busy=(MobileSelfSupportBusy(peer)||MobileWuxiangPending(peer))||session.Permit is not null||!AllBusinessSaved||!TumoIdle(scope)||TumoSessionFor(peer).Cast is not null||
             _store.State.MobileTumoCasts![id].Casts.LastOrDefault() is{Status:"pending"};
+        // One immutable offer descriptor supplies both displayed execution and NEW quantity-one capacity.
+        ConfiguredMedicineDefinition? configuredOffer=null;
         var view=new MobileRootMedicineState{RequestId=requestId,CharacterId=id,Generation=player.CharacterGeneration,MovementSession=session.Token,MapId=checked((int)scope.Map.MobileMapId),
             PolicyId=RootMedicineV3(peer)?MobileRootMedicineV3Contract.PolicyId:RootMedicineV2(peer)?MobileRootMedicineV2Contract.PolicyId:MobileRootMedicineContract.PolicyId,PolicyVersion=peer.RootMedicineVersion,
             ExecutionDefinitions=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version==3?MobileRootMedicinePolicy.Definitions3(_store.State,id):RootMedicineV2(peer)?MobileMedicineDefinitionRegistry.Active():null,
@@ -88,8 +90,8 @@ public sealed partial class BusinessServer
             ExecutionEpoch=RootMedicineV3(peer)?MobileRootMedicinePolicy.ConfiguredGrant(_store.State,id)?.RevisionAfter??0:0,
             ConfiguredGrant=RootMedicineV3(peer)?MobileRootMedicinePolicy.ConfiguredGrant(_store.State,id):null,
             ConfiguredUsed=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id) is{} mo?MobileRootMedicinePolicy.ConfiguredUsed(mo):0,
-            ConfiguredOffer=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3?ConfiguredMedicineCatalog.Active().Execution:null,
-            CanSupplyConfigured=RootMedicineV3(peer)&&granted&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3&&ConfiguredMedicineCatalog.Enabled&&!busy&&AllBusinessSaved&&resources.Hp>0&&player.Inventory.BagSlots.Contains(0)&&MobileRootWeaponExtensionPolicy.HasExtension(MobileTumoEquipmentPolicy.Find(_store.State,id)!),StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,
+            ConfiguredOffer=(configuredOffer=RootMedicineV3(peer)&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3?ConfiguredMedicineCatalog.Active():null)?.Execution,
+            CanSupplyConfigured=RootMedicineV3(peer)&&granted&&MobileRootMedicinePolicy.Find(_store.State,id)?.Version!=3&&ConfiguredMedicineCatalog.Enabled&&!busy&&AllBusinessSaved&&resources.Hp>0&&player.Inventory.BagSlots.Contains(0)&&configuredOffer is not null&&ConfiguredMedicineSupplyCapacity.HasCapacity(player.Inventory.FreeCells,player.Inventory.CurrentWeight,player.Inventory.MaximumWeight,configuredOffer.Source.Weight)&&MobileRootWeaponExtensionPolicy.HasExtension(MobileTumoEquipmentPolicy.Find(_store.State,id)!),StateSequence=checked(++session.StateSequence),Revision=MobileRootMedicinePolicy.Revision(_store.State,id),PlayerRevision=player.Revision,PositionRevision=actor.Revision,
             Granted=granted,Saved=AllBusinessSaved,CanSupply=!granted&&!busy&&resources.Hp>0&&player.Inventory.BagSlots.Count(v=>v==0)>=4,Busy=busy,
             Hp=resources.Hp,MaxHp=resources.MaxHp,Mp=resources.Mp,MaxMp=resources.MaxMp,HpUsed=MobileRootMedicinePolicy.HpUsed(_store.State,id),
             MpUsed=MobileRootMedicinePolicy.MpUsed(_store.State,id),Code=code,Items=MobileRootMedicinePolicy.Items(_store.State,id)};

@@ -68,7 +68,10 @@ internal static partial class MobileRootMedicinePolicy
   if(!MobileRootWeaponExtensionPolicy.HasExtension(weapons)||p.Revision!=expectedPlayerRevision||o.Revision!=expectedMedicineRevision)throw new InvalidOperationException("configured_medicine_supply_precondition");
   if(now<MobileRootWeaponExtensionPolicy.CommittedTimeHighWatermark(next,id))throw new InvalidOperationException("configured_medicine_clock_rollback");
   int slot=p.Inventory.BagSlots.IndexOf(0);if(slot<0)throw new InvalidOperationException("configured_medicine_bag_full");
-  var d=ConfiguredMedicineCatalog.Active();var r=NextRevisions(next,id,m);long instance=RootDynamicInventoryPolicy.Next(next,id);
+  var d=ConfiguredMedicineCatalog.Active();
+  if(!ConfiguredMedicineSupplyCapacity.HasCapacity(p.Inventory.FreeCells,p.Inventory.CurrentWeight,p.Inventory.MaximumWeight,d.Source.Weight))
+   throw new InvalidOperationException("configured_medicine_weight_capacity");
+  var r=NextRevisions(next,id,m);long instance=RootDynamicInventoryPolicy.Next(next,id);
   var wire=new MobileRootMedicineItem(instance,1,MobileRootMedicineV3Contract.Wire(id),MobileRootMedicineV3Contract.Wire(id),1,checked((uint)slot),1,d.ClientType);
   if(MobileRootWeaponExtensionPolicy.CompleteIdentifiers(MobileWeaponSupplyPolicy.AllIdentifiers(next),MobileRootWeaponExtensionPolicy.AllMedicineGrantIdentities(next)).Any(i=>i.Guid==wire.WireGuid||i.Serial==wire.SerialNumber))throw new InvalidOperationException("configured_medicine_wire_collision");
   var grant=new ConfiguredMedicineGrantV3(operation,requestHash,id,generation,session,map,now,o.Revision,o.Revision+1,r.Player,r.Actor,r.Metric,d.Execution.AuthorizationSha256!,wire,d.Execution,

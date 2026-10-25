@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_PARENT_ACTUAL_HOST_COMPILE_PDB_AND_V14_PREFLIGHT",
+  "assembledAtUtc": "2026-10-25T22:22:47Z",
+  "baseMain": "54e9d6bdcb3a63c94831be1ca7f6f0931b8a1331",
+  "published": false,
+  "scope": "NEW configured medicine capacity, optional CombatTest retaliation policy, and NEW task override fail-closed loading. No original gameplay restoration claim.",
+  "frozenInputManifests": [
+    {
+      "path": "configured-medicine-capacity-20261025/manifest.json",
+      "bytes": 753,
+      "sha256": "768f556f69b17d577fdfa99b1b649832de64b9f2b9309016c7b50d33ddfc574a",
+      "gitBlob": "b2bc3b9a89e24134b5223b4623ab2f7d6efca2ac",
+      "fileCount": 3
+    },
+    {
+      "path": "npc-new-retaliation-policy-20261025/manifest.json",
+      "bytes": 3625,
+      "sha256": "fa74ebc57ba7237be5d822352460856432bfa17622d5f3c951ce90a8652ce329",
+      "gitBlob": "d9b15175ba372855b992d54f06e5ce39e01edc4b",
+      "fileCount": 8
+    },
+    {
+      "path": "task-new-override-validation-20261025/manifest.json",
+      "bytes": 2276,
+      "sha256": "f2fc2ccd825893f76625f71894937d35c0c8befdf5ee733b8664310a61418650",
+      "gitBlob": "ca0b4c2296b556757ff6e7b04ade5d646748e1ed",
+      "fileCount": 5
+    },
+    {
+      "path": "new-three-lane-integration-20261025/medicine-capacity-checker-manifest.json",
+      "bytes": 879,
+      "sha256": "4cf542a680c1cd2370b07b0453603574af6b3ef0dced9f09b45cdbc3d4e2f5a1",
+      "gitBlob": "9928c5e5471e306a8757ae886610f32721abd793",
+      "fileCount": 4
+    }
+  ],
+  "actualHost": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "29271da5f3f7d7567f23440339bcb4b3ac6e6976cdadfc1d9651982f6a0d7e31",
+    "pdbSha256": "8a2aa16a2aa260ef2f8ed5cc60de712a587ed7f090b041f22372fef841e01b0b",
+    "sourceDocumentCount": 683,
+    "mismatchCount": 0,
+    "capturedProof": {
+      "path": "semantic-integration-20261025/new-three-lane-proof.json",
+      "bytes": 252469,
+      "sha256": "3a3fb2e6ee730d669b659bdbb1aa004d1d93cccea8033637dbc8abd0022ad96e",
+      "gitBlob": "463d167e018a2ff89cacfdbc61a300ead95fd23f"
+    },
+    "baselineProof": {
+      "path": "semantic-integration-20261025/npc701-v14-proof.json",
+      "bytes": 252124,
+      "sha256": "9b46a0593456962d9f359ffc721d8ad7ecaf80a829a2cf1965419b0e5540b5d3",
+      "gitBlob": "fa98d137e6e64ae5fd4d76726f8165829489aaed"
+    },
+    "baselineDllSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+    "changedExistingDocuments": [
+      "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+      "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+      "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "server-business/Online/StarterStory/GsTaskSourceCatalog.cs"
+    ],
+    "addedDocuments": [
+      "server-business/Online/ConfiguredMedicineSupplyCapacity.cs"
+    ],
+    "removedDocuments": [],
+    "allOtherHistoricalDocumentHashesUnchanged": true,
+    "embeddedResourcesUnchanged": true,
+    "assemblyReferencesUnchanged": true,
+    "selectedCurrentSourceHashesReconciledOnly": 9,
+    "productionSources": [
+      {
+        "path": "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+        "sha256": "db477e6affbb5e6514039d300ae434108d3ecc4a0e8bd6aa36cfa91571d598d0",
+        "preimageSha256": "8a35086a6f802b95e4c262cedb2b35c4cfd871b0db4cf4246b1170c204cabcf9",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+        "sha256": "ad6791b705aafaaeb47d4654d8a3db93ecef32e819abad9208b7ec344aacb028",
+        "preimageSha256": "4b53c30d71eb1613a9eee6649771752dff1077fefc2025440fe353b39ba714d5",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "sha256": "b12f917262f22b362e00194cf9a4129bbdfb242e7e3133d126199790f73cdee3",
+        "preimageSha256": "20e32908639536627bdd4ac7ef6845c092ba18e8c914eba6b5597041278759be",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+        "sha256": "ed0f433d58b3aa22f2dd461915d14c6f97df2af596e300a96e0b581b51773c73",
+        "preimageSha256": "0546ddb0fbe04d2b82d253e6b0d36ea1dfbabce47cb32e724a8dd8cffaae9da3",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+        "sha256": "e2fd588d1bca22f9210f45af540beb6d84cdce7dd811a8394ddad58003eb3034",
+        "preimageSha256": "14b8b21002b9bcaef05570cf9a71e8611481aace42c7b5b7ea15c0629d994a5c",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs",
+        "sha256": "331f95e12cc58bbc39e6f15a249488e72cb77db4be95d2e73c5ccafc3b94e089",
+        "preimageSha256": "c6f26a73ef58a811466434e1506a53947ea6209be3b8c11a094876882822fcb4",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+        "sha256": "2000278b48d086e9ac922f6c5df4548a06426393cdb60bf0c319e8812cde94d3",
+        "preimageSha256": "b0b27baeaa641e260357f7c0ababca202b29375ad9440d8cd6b39ac0ebb79d9e",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/ConfiguredMedicineSupplyCapacity.cs",
+        "sha256": "1734eee3f90e7b5698dd1aafb4e84d648077c34593eeb1949a5ccdcc12b2c3eb",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+        "sha256": "6c5950f5c4a7fb4d51e226c3e3d3ecf3cd65fd0878ecf9dede79e265ff06bafc",
+        "preimageSha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8",
+        "matchesCapturedPdb": true
+      }
+    ],
+    "buildLogs": [
+      {
+        "path": "semantic-integration-20261025/new-three-lane-host-build.log",
+        "bytes": 13664,
+        "sha256": "8ee126b8406456a1b5444f74654ca6bc3376550bbb56dbc825e9d27526f5cc71",
+        "gitBlob": "0e99e30919535577017a509d64fbe669cbf282b4"
+      },
+      {
+        "path": "semantic-integration-20261025/new-three-lane-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "59afb28ff3c2f2f03fa877d213feb861679135505298e2324a630e22c8facb85",
+        "gitBlob": "0d93c0ad7ef4bb23e58c8636e97f8a6f1b3fdbed"
+      }
+    ]
+  },
+  "preflight": {
+    "version": 14,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 87,
+    "bytes": 26315,
+    "sha256": "9184ac60dab32692cfe4db53eec01a445a471c7b132b6969488ce06375dfa25c",
+    "datedRepositoryPath": "docs/verification/new-three-lane-configuration-20261025/preflight.v14.20261025.jsonl",
+    "entirePriorV14OutputByteIdentical": true,
+    "reviewedSourcePins": 79,
+    "resourcePins": 43,
+    "runtimeSourcePins": 29,
+    "runtimeCostRows": 26,
+    "changedProductionOverlapWithReviewedSourcePins": [],
+    "historicalExpectedFilesModified": false,
+    "newRawSourcePinsOrAttributesRequired": false,
+    "boundary": "This unchanged V14 preflight does not execute or newly cover the changed NEW service paths. New source compilation identity is established separately by the captured PDB."
+  },
+  "focusedEvidence": {
+    "medicineComponent": {
+      "scope": "Actual new pure helper linked against the frozen prior Host; component only",
+      "caseCount": 1600,
+      "log": {
+        "path": "configured-medicine-capacity-20261025/check.log",
+        "bytes": 161,
+        "sha256": "72dcd52772a0cfd4738b31eea48ddf6ef476e5da7324958d6694d305a3e948e9",
+        "gitBlob": "367ee7da1d0a4a28f4e71c34b36b5133208898ef"
+      },
+      "stageOrGrantExecuted": false
+    },
+    "medicineActualHost": {
+      "evidenceRepositoryPath": "docs/item-configuration/configured-medicine-capacity/evidence.json",
+      "scope": "Eight actual-helper cases plus synthetic in-memory inventory JSON roundtrip; no source shadow",
+      "caseCount": 8,
+      "productionSourceShadowing": false,
+      "stageOrServiceExecuted": false,
+      "uiAndStageOrderingEvidence": "Static review, not runtime call coverage"
+    },
+    "npcComponent": {
+      "result": {
+        "status": "component-pass-parent-integration-pending",
+        "checks": 29,
+        "dependencyHostSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+        "copiedHostMatches": true,
+        "manifestSha256": "fa74ebc57ba7237be5d822352460856432bfa17622d5f3c951ce90a8652ce329",
+        "callsiteProofSha256": "52b972dba20515ff643d0e3886356d235d9a7236479382b57e85bec48274ab4b",
+        "buildLogSha256": "d157097c59274a1e8aaa453984d14cac7f597449b4a250485a26af1521272229",
+        "checkLogSha256": "8b13fe742a84d8ccf920ab55cbca02660e92411fe836c03f021c2f871b1862f0",
+        "runtimeExcluded": [
+          "combat service",
+          "RNG",
+          "Lua",
+          "GS",
+          "Host startup",
+          "battle"
+        ]
+      },
+      "resultReceipt": {
+        "path": "npc-new-retaliation-policy-20261025/RESULT.json",
+        "bytes": 671,
+        "sha256": "ee92e50b2300129a945f8b86724693d5effed041d67621e4c6c4cba5deadfc76",
+        "gitBlob": "bd785194206b7eef6838f15c353b317c893128ec"
+      },
+      "checkLog": {
+        "path": "npc-new-retaliation-policy-20261025/check.log",
+        "bytes": 1152,
+        "sha256": "8b13fe742a84d8ccf920ab55cbca02660e92411fe836c03f021c2f871b1862f0",
+        "gitBlob": "ed98c22138b877d3111c375061c590de06832dd5"
+      },
+      "defaultCompleteJsonByteParityRecorded": true,
+      "defaultRulesHashParityRecorded": true,
+      "nondefaultUnrelatedLegacyOverridesParityRecorded": true,
+      "nonNullPolicyParticipatesInRulesHash": true,
+      "nullRetaliationOmittedFromSerialization": true,
+      "actualNewHostPolicyOrServiceChecksReexecuted": false,
+      "reproductionBoundary": "Comparative component checks require the frozen pre-change Host fbf27212..., not the integrated Host as its own historical baseline."
+    },
+    "taskComponent": {
+      "evidenceRepositoryPath": "docs/task-configuration/new-override-validation/component-result.json",
+      "baselineHostSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+      "paritySnapshots": [
+        {
+          "name": "absent-default",
+          "sha256": "37480ca3c9b8e98a253e4f0ec7bff605946aa2fe84724336a7f355681163c34d"
+        },
+        {
+          "name": "valid-override",
+          "sha256": "d09136693b87a5c81fa866dc7928dba3ca677ed10d352d025e74c936cc3f4c9c"
+        },
+        {
+          "name": "missing-reference-denied",
+          "sha256": "df816ec8ea4d80f8a5f88e740848ca3adce190428f872cd2ae1f1b803ffd479b"
+        },
+        {
+          "name": "unknown-item-denied",
+          "sha256": "9f6d478bd43ced582256c5f29fc9103498ce88df2adc54578f0496ae50e4b778"
+        },
+        {
+          "name": "default-after-fixtures",
+          "sha256": "37480ca3c9b8e98a253e4f0ec7bff605946aa2fe84724336a7f355681163c34d"
+        }
+      ],
+      "rejectionCount": 16,
+      "actualNewHostCatalogOrServiceChecksReexecuted": false
+    }
+  },
+  "behaviorBoundaries": {
+    "medicine": [
+      "Shipped configured supply remains disabled and default source Weight is 0; configuration and stored/wire schemas are unchanged.",
+      "View and Stage each capture one Active descriptor. Quantity remains 1. Guarded subtraction checks capacity without overflow.",
+      "Prior replay/once/owner/revision/clock/free-slot gates remain. New configured_medicine_weight_capacity occurs before revision/instance computation and mutation; it intentionally replaces later final-capacity rejection for overweight proposals.",
+      "No-free-slot error remains configured_medicine_bag_full. The view is advisory, not a cross-request immutable configuration snapshot."
+    ],
+    "npc": [
+      "NEW test tuning only: MinimumDamage 1..100, LevelMultiplier 0..10. Omitted/null policy preserves old JSON/hash and formula; explicit nonnull even default-valued policy changes identity.",
+      "All four live/replay formula sites use the same pure method with checked Int32 arithmetic. Existing rules-hash, actor, epoch, history, RNG, monster-alive and retaliation-enabled gates remain.",
+      "No natural AI, native stats, scheduling, actor admission or NPC701 change. No policy activation or migration is included."
+    ],
+    "task": [
+      "Only the full NEW-content optional override loader changes. Original readers, tables and ordinary pinned profile remain distinct.",
+      "Only not-found path outcomes mean absence. Directory/reparse/access/IO and malformed JSON shapes fail explicitly; no hostile-filesystem race-proof guarantee.",
+      "Valid override bytes retain identity and outputs; unsupported references/items still deny the whole task. No new task/reward/item capability, save migration or default initializer."
+    ]
+  },
+  "historicalEvidencePolicy": "Frozen worker files and component-pending prose are retained verbatim. This dated parent report supersedes only their integrated Host/PDB/preflight pending status; it does not upgrade component execution into actual service execution.",
+  "notRunByThisAssembly": [
+    "builds",
+    "tests",
+    "Host entry point",
+    "service actions",
+    "StageConfiguredSupply or grants",
+    "combat or replay service execution",
+    "task accept/finish/reward",
+    "original GS or Lua",
+    "broad gameplay or renderer validation",
+    "Git or shared-source writes"
+  ]
+}

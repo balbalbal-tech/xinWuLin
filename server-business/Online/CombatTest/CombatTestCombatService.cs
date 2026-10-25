@@ -164,7 +164,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         {
             // Original values are attack BONUSES. Their use as finite test attack
             // plus template level is expressly NEW and not native stat parity.
-            int retaliation=Math.Min(p.Hp,Math.Max(1,(target.PhysicalMin+target.PhysicalMax)/2+target.Level-equipped.OuterDefense));
+            int retaliation=rules.RetaliationDamage(p.Hp,target.PhysicalMin,target.PhysicalMax,target.Level,equipped.OuterDefense);
             p.Hp-=retaliation;Emit(combat,request,p.Hp==0?"PlayerDeath":"Retaliation",retaliation,target.Hp,target.Hp,playerBefore,p.Hp,manaBefore,test.Resources.Mana,now);
         }
         Emit(combat,request,"Completed",0,target.Hp,target.Hp,p.Hp,p.Hp,manaBefore,test.Resources.Mana,now);

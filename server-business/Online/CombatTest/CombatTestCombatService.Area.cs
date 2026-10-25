@@ -59,7 +59,7 @@ internal sealed partial class CombatTestCombatService
         combat.RandomSeed=seed;
         if(main.Hp>0&&rules.MonsterRetaliates)
         {
-            int retaliation=Math.Min(hp,Math.Max(1,(main.PhysicalMin+main.PhysicalMax)/2+main.Level-equipment.OuterDefense));
+            int retaliation=rules.RetaliationDamage(hp,main.PhysicalMin,main.PhysicalMax,main.Level,equipment.OuterDefense);
             hp-=retaliation;Emit(combat,q,hp==0?"PlayerDeath":"Retaliation",retaliation,main.Hp,main.Hp,playerBefore,hp,manaBefore,mana,now);
         }
         Emit(combat,q,"Completed",0,main.Hp,main.Hp,hp,hp,manaBefore,mana,now);

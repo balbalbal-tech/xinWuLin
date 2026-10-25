@@ -79,7 +79,7 @@ internal sealed class GsTaskSourceCatalog
         // Optional server-owned NEW content is separate from pinned GS bytes. It
         // must label itself; its exact bytes bind the catalog and fresh world.
         string overlayPath = Path.Combine(resourceRoot, "task-content-overrides.json");
-        byte[] overlay = File.Exists(overlayPath) ? ReadBounded(overlayPath) : [];
+        byte[] overlay = ReadOptionalNewContent(overlayPath);
         var effective = tables.ToDictionary(x => x.Key, x => x.Value.ToList(), StringComparer.Ordinal);
         if (overlay.Length != 0) ApplyNewContent(overlay, effective);
         string identity = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sourceManifestIdentity+"\n"+itemCatalog.Identity)
@@ -183,20 +183,41 @@ internal sealed class GsTaskSourceCatalog
             foreach(var property in value.EnumerateObject()) {if(!names.Add(property.Name))throw new InvalidDataException("task_configuration_duplicate_property");RequireUniqueProperties(property.Value);}
         } else if(value.ValueKind==JsonValueKind.Array)foreach(var child in value.EnumerateArray())RequireUniqueProperties(child);
     }
+    // Optional means genuinely absent, never a swallowed path/access failure.
+    // Do not treat a disappearing file after observation as an absent override.
+    private static byte[] ReadOptionalNewContent(string path)
+    {
+        FileAttributes attributes;
+        try { attributes = File.GetAttributes(path); }
+        catch (FileNotFoundException) { return []; }
+        catch (DirectoryNotFoundException) { return []; }
+        catch (UnauthorizedAccessException ex) { throw new InvalidDataException("task_configuration_access", ex); }
+        catch (IOException ex) { throw new InvalidDataException("task_configuration_io", ex); }
+        if ((attributes & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("task_configuration_reparse_point");
+        if ((attributes & FileAttributes.Directory) != 0) throw new InvalidDataException("task_configuration_path_not_file");
+        try { return ReadBounded(path); }
+        catch (UnauthorizedAccessException ex) { throw new InvalidDataException("task_configuration_access", ex); }
+        catch (IOException ex) { throw new InvalidDataException("task_configuration_io", ex); }
+    }
     private static void ApplyNewContent(byte[] bytes,Dictionary<string,List<GsTaskSourceRow>> tables)
     {
         using var doc=JsonDocument.Parse(bytes);var root=doc.RootElement;RequireUniqueProperties(root);
+        if(root.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("task_configuration_shape");
         if(root.EnumerateObject().Any(x=>x.Name is not("schemaVersion" or "classification" or "tables")))throw new InvalidDataException("task_configuration_property");
-        if(root.GetProperty("schemaVersion").GetInt32()!=1||root.GetProperty("classification").GetString()!="NEW-reconstruction-content-not-original-GS")
+        if(!root.TryGetProperty("schemaVersion",out var schema)||schema.ValueKind!=JsonValueKind.Number||!schema.TryGetInt32(out int version)||version!=1||
+            !root.TryGetProperty("classification",out var classification)||classification.ValueKind!=JsonValueKind.String||classification.GetString()!="NEW-reconstruction-content-not-original-GS")
             throw new InvalidDataException("task_configuration_classification");
-        foreach(var property in root.GetProperty("tables").EnumerateObject())
+        if(!root.TryGetProperty("tables",out var contentTables)||contentTables.ValueKind!=JsonValueKind.Object)
+            throw new InvalidDataException("task_configuration_table");
+        foreach(var property in contentTables.EnumerateObject())
         {
             if(!tables.TryGetValue(property.Name,out var rows)||property.Value.ValueKind!=JsonValueKind.Array||property.Value.GetArrayLength()>4096)
                 throw new InvalidDataException("task_configuration_table");
             var replaced=new HashSet<string>();
             foreach(var value in property.Value.EnumerateArray())
             {
-                var cells=value.EnumerateArray().Select(x=>x.GetString()??throw new InvalidDataException("task_configuration_cell")).ToArray();
+                if(value.ValueKind!=JsonValueKind.Array)throw new InvalidDataException("task_configuration_row");
+                var cells=value.EnumerateArray().Select(x=>x.ValueKind==JsonValueKind.String?x.GetString()!:throw new InvalidDataException("task_configuration_cell")).ToArray();
                 int key=property.Name=="main"?1:0;
                 if(cells.Length<=key||!Digits(cells[key])||!int.TryParse(cells[key],out int id)||id<=0||cells.Any(x=>x.Length>8192))throw new InvalidDataException("task_configuration_row");
                 var row=new GsTaskSourceRow(property.Name,0,id,Array.AsReadOnly(cells),"NEW-reconstruction-content-not-original-GS");

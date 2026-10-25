@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Jianxia2.BusinessHost.Adventure;
 namespace Jianxia2.BusinessHost.CombatTest;
 
@@ -18,6 +19,16 @@ internal sealed record CombatTestCombatRules
     public int MaximumTargets { get; init; } = 16;
     public int RetainedEvents { get; init; } = 24;
     public bool MonsterRetaliates { get; init; } = true;
+    // Optional NEW test tuning. Omission preserves historical serialized rules/hash.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestRetaliationRules? Retaliation { get; init; }
+    private static readonly CombatTestRetaliationRules LegacyRetaliation=new();
+    internal int RetaliationDamage(int hp,int physicalMin,int physicalMax,int level,int outerDefense)
+    {
+        var policy=Retaliation??LegacyRetaliation;
+        return Math.Min(hp,Math.Max(policy.MinimumDamage,
+            checked((physicalMin+physicalMax)/2+level*policy.LevelMultiplier-outerDefense)));
+    }
     internal static CombatTestCombatRules Load(string? path)
     {
         var rules=path is null?new():JsonSerializer.Deserialize<CombatTestCombatRules>(File.ReadAllText(path),BusinessStore.Json)
@@ -30,6 +41,20 @@ internal sealed record CombatTestCombatRules
             ManaCost is <0 or >1000||StaminaCost is <0 or >1000||LevelDamage is <1 or >100||SkillLevelPercent is <0 or >100||
             !double.IsFinite(SourceRangeScale)||SourceRangeScale is <.001 or >.1||MaximumTargets is <1 or >16||RetainedEvents is <4 or >32)
             throw new InvalidDataException("combat_test_rules_domain");
+        Retaliation?.Validate();
     }
     internal string Sha256=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(this,BusinessStore.Json));
+}
+
+// Source attack bonuses and template level remain inputs to a NEW proxy formula,
+// not an original monster stat evaluator, AI policy or scheduler.
+internal sealed record CombatTestRetaliationRules
+{
+    public int MinimumDamage { get; init; } = 1;
+    public int LevelMultiplier { get; init; } = 1;
+    internal void Validate()
+    {
+        if(MinimumDamage is <1 or >100||LevelMultiplier is <0 or >10)
+            throw new InvalidDataException("combat_test_retaliation_rules_domain");
+    }
 }

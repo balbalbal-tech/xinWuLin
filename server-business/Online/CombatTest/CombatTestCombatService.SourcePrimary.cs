@@ -29,7 +29,7 @@ internal sealed partial class CombatTestCombatService
         if(target.Hp==0)Emit(combat,q,"Death",0,0,0,playerBefore,playerBefore,manaBefore,mana,now);
         else if(rules.MonsterRetaliates)
         {
-            int retaliation=Math.Min(playerHp,Math.Max(1,(target.PhysicalMin+target.PhysicalMax)/2+target.Level-equipment.OuterDefense));
+            int retaliation=rules.RetaliationDamage(playerHp,target.PhysicalMin,target.PhysicalMax,target.Level,equipment.OuterDefense);
             playerHp-=retaliation;Emit(combat,q,playerHp==0?"PlayerDeath":"Retaliation",retaliation,target.Hp,target.Hp,playerBefore,playerHp,manaBefore,mana,now);
         }
         Emit(combat,q,"Completed",0,target.Hp,target.Hp,playerHp,playerHp,manaBefore,mana,now);

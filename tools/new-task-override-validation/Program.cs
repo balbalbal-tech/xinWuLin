@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Jianxia2.BusinessHost.StarterStory;
+if(args.Length!=2)throw new ArgumentException("Usage: NewTaskOverrideValidation <source-root> <private-fixture-parent>");
+string source=Path.GetFullPath(args[0]),work=Path.Combine(Path.GetFullPath(args[1]),"new-task-override-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(work);
+Check(Hash(File.ReadAllBytes(typeof(StarterStoryDefinition).Assembly.Location))=="fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9","baseline_host_identity");
+string resources=Path.Combine(source,"server-business/Online/StarterStory/Resources");
+foreach(string name in new[]{"task-runtime-bindings.json","source-kill-trigger.v1.json"})File.Copy(Path.Combine(resources,name),Path.Combine(work,name),true);
+Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936);
+var sources=new Dictionary<string,string[]>();foreach(string name in new[]{"main","condition","prize","dialog"})sources.Add("settings/gtask/gtask_"+name+".txt",gbk.GetString(File.ReadAllBytes(Path.Combine(resources,"original/settings/gtask/gtask_"+name+".txt"))).Replace("\r\n","\n").Split('\n'));
+var baseline=typeof(StarterStoryDefinition).Assembly.GetType("Jianxia2.BusinessHost.StarterStory.GsTaskSourceCatalog",true)!;
+object Old()=>baseline.GetMethod("Compile",BindingFlags.NonPublic|BindingFlags.Static)!.Invoke(null,new object?[]{sources,work,StarterStoryCatalog.ManifestSha256,null})!;
+GsTaskSourceCatalog Current()=>GsTaskSourceCatalog.Compile(sources,work,StarterStoryCatalog.ManifestSha256);
+object? Get(object o,string key)=>o.GetType().GetProperty(key,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)!.GetValue(o);
+string Snapshot(object o)=>JsonSerializer.Serialize(new{Identity=Get(o,"Identity"),Tables=Get(o,"Tables"),EffectiveTables=Get(o,"EffectiveTables"),Admissions=((IEnumerable)Get(o,"Admissions")!).Cast<object>().Select(a=>new{Row=a,Definition=Get(a,"Definition") is {} d?new{Properties=Props(d),Actions=Get(d,"Actions") is {} ac?Props(ac):null,Conditions=Get(d,"Conditions") is {} co?Props(co):null}:null})});
+var parity=new List<object>();void Parity(string name){string a=Snapshot(Old()),b=Snapshot(Current());Check(a==b,"parity:"+name);parity.Add(new{name,sha256=Hash(Encoding.UTF8.GetBytes(b))});}
+string overlay=Path.Combine(work,"task-content-overrides.json");if(File.Exists(overlay))File.Delete(overlay);
+Parity("absent-default");var original=Current();var main=original.EffectiveTables["main"].Single(x=>x.Id==262).Cells.ToArray();
+string Overlay(string table,string[] row)=>JsonSerializer.Serialize(new{schemaVersion=1,classification="NEW-reconstruction-content-not-original-GS",tables=new Dictionary<string,string[][]>{{table,[row]}}});
+main[0]+=" NEW-authoring-check";File.WriteAllText(overlay,Overlay("main",main));Parity("valid-override");var valid=Current();Check(valid.Admissions.Single(a=>a.Id==262).Definition is not null,"valid_override_admitted");Check(valid.Tables["main"].Single(x=>x.Id==262).Cells[0]!=main[0]&&valid.EffectiveTables["main"].Single(x=>x.Id==262).Cells[0]==main[0],"source_vs_effective_separate");
+main[8]="999999";File.WriteAllText(overlay,Overlay("main",main));Parity("missing-reference-denied");Check(Current().Admissions.Single(a=>a.Id==262).Definition is null,"missing_ref_not_admitted");
+var prize=original.EffectiveTables["prize"].Single(x=>x.Id==244).Cells.ToArray();prize[2]="0,0,999999,1,1,-1,-1,-1,-1,-1,-1";File.WriteAllText(overlay,Overlay("prize",prize));Parity("unknown-item-denied");Check(Current().Admissions.Single(a=>a.Id==262).Definition is null,"unknown_item_not_admitted");
+var rejected=new List<object>();void Reject(string name,Action action,string expected,Type? type=null){try{action();throw new Exception("not_rejected:"+name);}catch(Exception e){if(e is TargetInvocationException&&e.InnerException is {} inner)e=inner;Check((type??typeof(InvalidDataException)).IsInstanceOfType(e)&&(expected=="*"||e.Message==expected),"reject:"+name+":"+e.GetType()+":"+e.Message);rejected.Add(new{name,error=e.GetType().Name,message=expected});}}
+var read=typeof(GsTaskSourceCatalog).GetMethod("ReadOptionalNewContent",BindingFlags.Static|BindingFlags.NonPublic)!;
+void Read(string path)=>read.Invoke(null,new object[]{path});
+File.Delete(overlay);Directory.CreateDirectory(overlay);Reject("directory-override",()=>Current(),"task_configuration_path_not_file");Directory.Delete(overlay);
+string target=Path.Combine(work,"target.json");File.WriteAllText(target,"{}");File.CreateSymbolicLink(overlay,target);Reject("symlink-override",()=>Current(),"task_configuration_reparse_point");File.Delete(overlay);
+File.WriteAllText(overlay,"{}");if(!OperatingSystem.IsWindows()){var mode=File.GetUnixFileMode(overlay);try{File.SetUnixFileMode(overlay,UnixFileMode.None);Reject("unreadable-override",()=>Current(),"task_configuration_access");}finally{File.SetUnixFileMode(overlay,mode);}}
+if(!OperatingSystem.IsWindows()){string blocked=Path.Combine(work,"inaccessible-parent");Directory.CreateDirectory(blocked);string file=Path.Combine(blocked,"task-content-overrides.json");File.WriteAllText(file,"{}");var mode=File.GetUnixFileMode(blocked);try{File.SetUnixFileMode(blocked,UnixFileMode.None);Reject("inaccessible-parent-attributes",()=>Read(file),"task_configuration_access");}finally{File.SetUnixFileMode(blocked,mode);}}
+Reject("path-too-long-io",()=>Read(Path.Combine(work,new string('x',5000))),"task_configuration_io");
+Check(((byte[])read.Invoke(null,new object[]{Path.Combine(work,"absent-parent","absent.json")})!).Length==0,"genuinely_absent_parent");
+foreach(var c in new[]{("root-array","[]","task_configuration_shape"),("missing-schema","{}","task_configuration_classification"),("wrong-schema-type","{\"schemaVersion\":\"1\",\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":{}}","task_configuration_classification"),("missing-tables","{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\"}","task_configuration_table"),("wrong-tables","{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":[]}","task_configuration_table"),("wrong-row","{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":{\"main\":[{}]}}","task_configuration_row"),("wrong-cell","{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":{\"main\":[[1]]}}","task_configuration_cell"),("null-cell","{\"schemaVersion\":1,\"classification\":\"NEW-reconstruction-content-not-original-GS\",\"tables\":{\"main\":[[null]]}}","task_configuration_cell"),("duplicate-property","{\"schemaVersion\":1,\"schemaVersion\":1}","task_configuration_duplicate_property"),("unknown-property","{\"unexpected\":1}","task_configuration_property")}){File.WriteAllText(overlay,c.Item2);Reject(c.Item1,()=>Current(),c.Item3);}
+File.WriteAllText(overlay,"{broken");Reject("malformed-json",()=>Current(),"*",typeof(JsonException));
+File.Delete(overlay);Parity("default-after-fixtures");
+Console.WriteLine(JsonSerializer.Serialize(new{status="NEW_TASK_OVERRIDE_VALIDATION_COMPONENT_PASS",baselineHostSha256=Hash(File.ReadAllBytes(typeof(StarterStoryDefinition).Assembly.Location)),parity,rejected,actualIntegratedHostBuildPending=true,wholeTaskAdmissionUnchanged=true,sourceOnlyNotAdmission=true,serviceOrGrantOrGameplayExecuted=false,luaOrOriginalGsExecuted=false}));
+static object Props(object d)=>d.GetType().GetProperties(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).Where(p=>p.GetIndexParameters().Length==0).OrderBy(p=>p.Name).ToDictionary(p=>p.Name,p=>p.GetValue(d) is Type t?t.FullName:p.GetValue(d));
+static void Check(bool ok,string name){if(!ok)throw new InvalidDataException(name);}static string Hash(byte[] b)=>Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();

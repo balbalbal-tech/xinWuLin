@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "actualHostSha256": "29271da5f3f7d7567f23440339bcb4b3ac6e6976cdadfc1d9651982f6a0d7e31",
+  "hostPdbSha256": "8a2aa16a2aa260ef2f8ed5cc60de712a587ed7f090b041f22372fef841e01b0b",
+  "runtimeScope": {
+    "cases": 8,
+    "actualHelperOnly": true,
+    "productionSourceShadowing": false,
+    "stageInvoked": false,
+    "syntheticInMemorySerializationParity": true
+  },
+  "staticScope": {
+    "stagePriorGatesAndReplayOrderPreserved": true,
+    "newCapacityCheckBeforeNextRevisionsAndNextInstance": true,
+    "viewActiveReadAtOriginalInitializerPosition": true,
+    "viewAndStageEachCaptureOneActiveDescriptor": true,
+    "schemasAndDefaultConfigUnchanged": true,
+    "methodOrServiceRuntimeCoverage": false
+  },
+  "productionDocuments": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+      "sha256": "ad6791b705aafaaeb47d4654d8a3db93ecef32e819abad9208b7ec344aacb028",
+      "parentPdbDocumentMatch": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+      "sha256": "db477e6affbb5e6514039d300ae434108d3ecc4a0e8bd6aa36cfa91571d598d0",
+      "parentPdbDocumentMatch": true
+    },
+    {
+      "path": "server-business/Online/ConfiguredMedicineSupplyCapacity.cs",
+      "sha256": "1734eee3f90e7b5698dd1aafb4e84d648077c34593eeb1949a5ccdcc12b2c3eb",
+      "parentPdbDocumentMatch": true
+    }
+  ]
+}
