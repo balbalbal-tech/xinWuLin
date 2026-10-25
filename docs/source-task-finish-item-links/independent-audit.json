@@ -1,0 +1,269 @@
+{
+  "status": "PASS-independent-byte-and-source-order-join-audit",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceHashes": {
+    "main": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+    "condition": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+    "prize": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+  },
+  "canonicalCorpusExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "canonicalManifestSha256": "c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed",
+  "nativeKeyReaderSha256": "07c74cec119ab138d0e69ad7c5ccab05085fc4bebb830c29b4b0cadae5acf936",
+  "inventorySha256": "547d53a76f8c71263a1b57890ce9aebd5029139e3028c45252f5a17bb3cc0c2a",
+  "prizeSourceSemantics": {
+    "path": "script/task/global_task/gtask_head.lua",
+    "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+    "first": 1698,
+    "last": 1709,
+    "lines": [
+      {
+        "line": 1698,
+        "text": "function tGtPrize:give_item(nValue1,nValue2,nValue3)"
+      },
+      {
+        "line": 1699,
+        "text": "\tif nValue1 == \"\" or nValue2 == \"\" then"
+      },
+      {
+        "line": 1700,
+        "text": "\t\treturn nil;"
+      },
+      {
+        "line": 1701,
+        "text": "\tend"
+      },
+      {
+        "line": 1702,
+        "text": "\tdostring(\"gAddFlag,gAddIdx = gf_AddItemEx({\"..nValue1..\"},'\"..nValue2..\"')\");"
+      },
+      {
+        "line": 1703,
+        "text": "\tif nValue3 ~= \"\" then"
+      },
+      {
+        "line": 1704,
+        "text": "\t\tnValue3 = tonumber(nValue3);"
+      },
+      {
+        "line": 1705,
+        "text": "\t\tif gAddFlag == 1 then"
+      },
+      {
+        "line": 1706,
+        "text": "\t\t\tSetItemExpireTime(gAddIdx,nValue3);"
+      },
+      {
+        "line": 1707,
+        "text": "\t\tend"
+      },
+      {
+        "line": 1708,
+        "text": "\tend"
+      },
+      {
+        "line": 1709,
+        "text": "\tgAddFlag,gAddIdx = nil,nil"
+      }
+    ]
+  },
+  "preservedOccurrenceIdentities": 746,
+  "orderedCandidateChecks": 2934,
+  "expected": {
+    "conditionDomain": {
+      "rows": 893,
+      "distinctRawTuples": 759,
+      "canonical": {
+        "MultipleSourceCandidates": 614,
+        "OneSourceCandidate": 272,
+        "NoMatch": 7
+      },
+      "nativeParsed": {
+        "OneSourceCandidate": 886,
+        "NoMatch": 7
+      },
+      "nativeRawToStoredDiagnosticEquality": {
+        "OneSourceCandidate": 886,
+        "NoMatch": 7
+      },
+      "prize": {
+        "OneSourceCandidate": 252,
+        "NoMatch": 617,
+        "MultipleSourceCandidates": 24
+      }
+    },
+    "finishOccurrenceDomain": {
+      "rows": 746,
+      "distinctRawTuples": 563,
+      "canonical": {
+        "MultipleSourceCandidates": 479,
+        "OneSourceCandidate": 254,
+        "NoMatch": 13
+      },
+      "nativeParsed": {
+        "OneSourceCandidate": 733,
+        "NoMatch": 13
+      },
+      "nativeRawToStoredDiagnosticEquality": {
+        "OneSourceCandidate": 733,
+        "NoMatch": 13
+      },
+      "prize": {
+        "OneSourceCandidate": 204,
+        "NoMatch": 516,
+        "MultipleSourceCandidates": 26
+      }
+    },
+    "prizeItemRows": 386,
+    "supportedPrizeTuplePrefixes": 377,
+    "unsupportedPrizeRows": [
+      {
+        "id": 4011,
+        "physicalLine": 1120,
+        "rawCells": [
+          "4011",
+          "Item",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5160,
+        "physicalLine": 1464,
+        "rawCells": [
+          "5160",
+          "Item",
+          "",
+          "神秘信函",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5161,
+        "physicalLine": 1465,
+        "rawCells": [
+          "5161",
+          "Item",
+          "",
+          "六扇门信烟",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5162,
+        "physicalLine": 1466,
+        "rawCells": [
+          "5162",
+          "Item",
+          "",
+          "歃血露",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5163,
+        "physicalLine": 1467,
+        "rawCells": [
+          "5163",
+          "Item",
+          "",
+          "沾血的令牌",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5164,
+        "physicalLine": 1468,
+        "rawCells": [
+          "5164",
+          "Item",
+          "",
+          "竹哨",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5165,
+        "physicalLine": 1469,
+        "rawCells": [
+          "5165",
+          "Item",
+          "",
+          "完整的地图",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5346,
+        "physicalLine": 1650,
+        "rawCells": [
+          "5346",
+          "Item",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "id": 5347,
+        "physicalLine": 1651,
+        "rawCells": [
+          "5347",
+          "Item",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "runtimeEnabled": false,
+  "transactionAuthority": false,
+  "originalExecuted": false,
+  "inventoryObserved": false
+}
