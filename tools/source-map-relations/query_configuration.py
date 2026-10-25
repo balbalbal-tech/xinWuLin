@@ -127,6 +127,14 @@ STATIC_MAP14_PATH = 'source-map-render-closure-map14/closure.v1.json.gz'
 STATIC_MAP14_PIN = '1956e030d4d34f84ac109159014c3cab5c26f4cf40aa5e3432a3cfcd89a3e099'
 STATIC_MAP14_SOURCE_PIN = '1d5158e584018a5bf44a5454040a8d2a3bbd269af681660c2c210b816559dadb'
 STATIC_MAP14_CONVERTED_PIN = '34618d3816b05b53a6edf5ddea8bbacb72935cc79d0d8aa82e907a3c362cd958'
+STATIC_MAP12_PATH = 'source-map-render-closure-map12/closure.v1.json.gz'
+STATIC_MAP12_PIN = 'b916629adfa769b44841b9f791b968f9d15006a9f4119b68c9ccef1d0323b64e'
+STATIC_MAP12_SOURCE_PIN = 'c73bc96e0bad7c9bbe71770b20a7d78c12177d439887218cbb8ec6536eff6eaa'
+STATIC_MAP12_CONVERTED_PIN = '2c85ee071f4c801ecf2bc60680b6ca11ce4a04e411b6fb082afad3b01e2c8f88'
+STATIC_MAP12_INACTIVE_PATH = 'source-map-render-closure-map12/inactive-original-only-asset-coverage.json.gz'
+STATIC_MAP12_INACTIVE_PIN = 'ca212d8ed9f113918dfc4cddf790a622e915f338beec39ea041cd8e3ab78a2d9'
+STATIC_MAP12_HIERARCHY_PATH = 'source-map-render-closure-map12/source-hierarchy-evidence.json.gz'
+STATIC_MAP12_HIERARCHY_PIN = '5f69b9a2f5d43468de1f88cf120896209924146c765447752b95bcce17c6b9ed'
 STATIC_MAP14_INACTIVE_PATH = 'source-map-render-closure-map14/inactive-tilemap-evidence.json.gz'
 STATIC_MAP14_INACTIVE_PIN = '65c9a269148db29bc6de5bcc8a4ce924eebdbdf1e5b080b198c481de73290666'
 STATIC_MAP2_INACTIVE_PATH = 'source-map-render-closure-map2/inactive-source-instance-asset-coverage.json.gz'
@@ -390,7 +398,8 @@ class MapConfiguration:
             (STATIC_MAP39_PATH, STATIC_MAP39_PIN, (39,), STATIC_MAP39_SOURCE_PIN, STATIC_MAP39_CONVERTED_PIN),
             (STATIC_MAP41_PATH, STATIC_MAP41_PIN, (41,), STATIC_MAP41_SOURCE_PIN, STATIC_MAP41_CONVERTED_PIN),
             (STATIC_MAP2_PATH, STATIC_MAP2_PIN, (2,), STATIC_MAP2_SOURCE_PIN, STATIC_MAP2_CONVERTED_PIN),
-            (STATIC_MAP14_PATH, STATIC_MAP14_PIN, (14,), STATIC_MAP14_SOURCE_PIN, STATIC_MAP14_CONVERTED_PIN))
+            (STATIC_MAP14_PATH, STATIC_MAP14_PIN, (14,), STATIC_MAP14_SOURCE_PIN, STATIC_MAP14_CONVERTED_PIN),
+            (STATIC_MAP12_PATH, STATIC_MAP12_PIN, (12,), STATIC_MAP12_SOURCE_PIN, STATIC_MAP12_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -527,6 +536,27 @@ class MapConfiguration:
                     raise ValueError('map14_empty_inactive_tilemap_scope_mismatch')
                 current[14]['sourceInactiveEmptyTilemapEvidence'] = {k:v for k,v in tile.items() if k not in ('allTilemapStateRows','exactSourceTilemapDocument','exactSourceTilemapRendererDocument')}
                 current[14]['sourceInactiveEmptyTilemapEvidence']['detailCatalog'] = {'path': STATIC_MAP14_INACTIVE_PATH, 'sha256': STATIC_MAP14_INACTIVE_PIN}
+            if 12 in current:
+                hierarchy = read_pinned(configuration_root, STATIC_MAP12_HIERARCHY_PATH, STATIC_MAP12_HIERARCHY_PIN)
+                coverage = read_pinned(configuration_root, STATIC_MAP12_INACTIVE_PATH, STATIC_MAP12_INACTIVE_PIN)
+                if (hierarchy.get('schema') != 'map12-exact-serialized-hierarchy-evidence-v1'
+                        or hierarchy.get('sourceSceneSha256') != current[12]['sourceSceneSha256']
+                        or hierarchy.get('unexportedNonNullSpriteCount') != 1
+                        or hierarchy.get('sourceHierarchyActiveEnabledSpriteCount') != 7587
+                        or coverage.get('schema') != 'map12-inactive-original-only-asset-coverage-v1'
+                        or coverage.get('sourceIndexSha256') != STATIC_MAP12_SOURCE_PIN
+                        or coverage.get('sourceSceneReceipt', {}).get('sha256') != current[12]['sourceSceneSha256']
+                        or coverage.get('inactiveInstanceCount') != 1 or len(coverage.get('rows', [])) != 1
+                        or coverage.get('allInactiveInstanceAssetsAlsoUsedByOtherActiveExportedInstances') is not False
+                        or coverage.get('sourceObjectActivationAndAssetCoverageNotConflated') is not True
+                        or coverage.get('extraOriginalTexturePathsOutsideConvertedDeclarations') != ['Assets/Texture2D/1229-12_0.png']
+                        or any(coverage.get(k) is not False for k in ('globalAbsenceClaimed','sourceSemanticCompletenessClaimed','futureRuntimeActivityProven','renderReady','runtimeActivation'))):
+                    raise ValueError('map12_inactive_instance_asset_scope_mismatch')
+                current[12]['sourceSerializedHierarchyBoundaryEvidence'] = {k:v for k,v in hierarchy.items() if k not in ('unexportedSpriteRows','enabledMeshRendererRows')}
+                current[12]['sourceSerializedHierarchyBoundaryEvidence']['detailCatalog'] = {'path': STATIC_MAP12_HIERARCHY_PATH, 'sha256': STATIC_MAP12_HIERARCHY_PIN}
+                current[12]['sourceInactiveInstanceAssetCoverageEvidence'] = {k:v for k,v in coverage.items() if k != 'rows'}
+                current[12]['sourceInactiveInstanceAssetCoverageEvidence']['otherActiveInstanceCounts'] = [len(row['otherActiveExportedInstanceIdsUsingSameSpriteGuid']) for row in coverage['rows']]
+                current[12]['sourceInactiveInstanceAssetCoverageEvidence']['detailCatalog'] = {'path': STATIC_MAP12_INACTIVE_PATH, 'sha256': STATIC_MAP12_INACTIVE_PIN}
             if 5 in current:
                 material = read_pinned_plain(configuration_root, STATIC_MAP5_MATERIAL_PATH, STATIC_MAP5_MATERIAL_PIN)
                 discovery = read_pinned_plain(configuration_root, STATIC_MAP5_DISCOVERY_PATH, STATIC_MAP5_DISCOVERY_PIN)
