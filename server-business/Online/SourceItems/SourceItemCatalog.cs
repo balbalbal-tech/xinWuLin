@@ -74,9 +74,7 @@ internal sealed class SourceItemCatalog
         NoLinks(hashFile);
         if (new FileInfo(hashFile).Length is < 64 or > 66) throw new InvalidDataException("source_item_policy_pin_file");
         // Trusted deployment file. Never use a client/save field as this authority.
-        var catalog = LoadDirectory(root, File.ReadAllText(hashFile, Encoding.ASCII).Trim());
-        catalog.BindFullConfiguration(SourceItemConfiguration.Current);
-        return catalog;
+        return LoadDirectory(root, File.ReadAllText(hashFile, Encoding.ASCII).Trim(), SourceItemConfiguration.Current);
     });
     internal static SourceItemCatalog Shipping => ShippingCatalog.Value;
     internal void BindFullConfiguration(SourceItemConfiguration configuration)
@@ -93,7 +91,8 @@ internal sealed class SourceItemCatalog
         FullConfiguration=configuration; // No change to _grants or equipment capability checks.
     }
 
-    internal static SourceItemCatalog LoadDirectory(string directory, string trustedPolicySha256)
+    internal static SourceItemCatalog LoadDirectory(string directory, string trustedPolicySha256,
+        SourceItemConfiguration? configuration = null)
     {
         string root = Path.GetFullPath(directory), policyPath = Path.Combine(root, "source-item-capabilities.json");
         NoLinks(policyPath);
@@ -101,6 +100,9 @@ internal sealed class SourceItemCatalog
             throw new InvalidDataException("source_item_policy_file");
         byte[] bytes = File.ReadAllBytes(policyPath);
         if (Digest(bytes) != trustedPolicySha256) throw new InvalidDataException("source_item_policy_hash");
+        // Shipping uses authenticated canonical rows. The original-file path remains available
+        // for standalone byte/schema verification and never becomes a permissive fallback.
+        if (configuration is not null) return LoadFromConfiguration(bytes, trustedPolicySha256, configuration);
         using var doc = JsonDocument.Parse(bytes); RejectDuplicateProperties(doc.RootElement);
         var tableArray = doc.RootElement.GetProperty("sources");
         if (tableArray.ValueKind != JsonValueKind.Array || tableArray.GetArrayLength() is < 1 or > 64)
@@ -144,6 +146,65 @@ internal sealed class SourceItemCatalog
     // trustedPolicySha256 belongs to trusted server deployment, not a client/save supplied field.
     // All source bytes are entire pinned files, never a name-only or extracted-row substitute.
     internal static SourceItemCatalog Load(byte[] policyBytes, string trustedPolicySha256, IReadOnlyDictionary<string, byte[]> sourceBytes)
+        => LoadCore(policyBytes, trustedPolicySha256, (_, source) =>
+        {
+            if (!sourceBytes.TryGetValue(source.SourcePath, out byte[]? bytes) || bytes is null || bytes.LongLength != source.Bytes ||
+                Digest(bytes) != source.Sha256 || GitBlob(bytes) != source.GitBlob) throw new InvalidDataException("source_item_whole_source_identity");
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            string decoded;
+            try { decoded = Encoding.GetEncoding(source.Encoding, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback).GetString(bytes); }
+            catch (DecoderFallbackException e) { throw new InvalidDataException("source_item_source_encoding", e); }
+            return Lines(decoded);
+        });
+
+    // A canonical source row is data, not permission. The SAME policy admission logic below
+    // constructs grant/bag/location definitions; unrelated tables/tuples are not admitted.
+    internal static SourceItemCatalog LoadFromConfiguration(byte[] policyBytes, string trustedPolicySha256,
+        SourceItemConfiguration configuration)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        var catalog = LoadCore(policyBytes, trustedPolicySha256, (policy, source) =>
+        {
+            var document = configuration.Document; // Only constructed by hash-authenticated Load/LoadEmbedded.
+            if (document.GetProperty("repository").GetString() != policy.Authority ||
+                document.GetProperty("commit").GetString() != policy.Commit)
+                throw new InvalidDataException("source_item_configuration_authority");
+            var tables = document.GetProperty("tables").EnumerateArray()
+                .Where(table => table.GetProperty("sourcePath").GetString() == source.SourcePath).ToArray();
+            if (tables.Length != 1) throw new InvalidDataException("source_item_configuration_table_missing_or_ambiguous");
+            var table = tables[0];
+            if (table.GetProperty("status").GetString() != "raw-configuration-imported-no-capabilities" ||
+                table.GetProperty("format").GetString() != "tab-separated-physical-lines" ||
+                table.GetProperty("encoding").GetString() != source.Encoding ||
+                table.GetProperty("bytes").GetInt64() != source.Bytes ||
+                table.GetProperty("sha256").GetString() != source.Sha256 ||
+                table.GetProperty("gitBlob").GetString() != source.GitBlob)
+                throw new InvalidDataException("source_item_configuration_table_identity");
+            string[] headers = table.GetProperty("columns").EnumerateArray().Select(cell => cell.GetString()!).ToArray();
+            if (headers.Length != source.ColumnCount || Digest(string.Join("\t", headers)) != source.HeaderSha256)
+                throw new InvalidDataException("source_item_header_identity");
+            var lines = new List<string>();
+            foreach (var row in table.GetProperty("rows").EnumerateArray())
+            {
+                if (row.GetProperty("physicalLine").GetInt32() != lines.Count + 1)
+                    throw new InvalidDataException("source_item_configuration_physical_line");
+                string[] cells = row.GetProperty("cells").EnumerateArray().Select(cell => cell.GetString()!).ToArray();
+                if (cells.Any(cell => cell is null || cell.IndexOfAny(['\t', '\r', '\n']) >= 0))
+                    throw new InvalidDataException("source_item_configuration_cell_boundary");
+                // Keep empty physical records and original order; the shared parser skips only
+                // empty records. Preserve legacy decoded-UTF8 row identities, never raw-byte hashes.
+                lines.Add(string.Join("\t", cells));
+            }
+            if (lines.Count == 0 || lines[0] != string.Join("\t", headers))
+                throw new InvalidDataException("source_item_header_identity");
+            return lines.ToArray();
+        });
+        catalog.BindFullConfiguration(configuration);
+        return catalog;
+    }
+
+    private static SourceItemCatalog LoadCore(byte[] policyBytes, string trustedPolicySha256,
+        Func<Policy, Table, string[]> readSourceLines)
     {
         if (!Hash(trustedPolicySha256) || Digest(policyBytes) != trustedPolicySha256) throw new InvalidDataException("source_item_policy_hash");
         using var json = JsonDocument.Parse(policyBytes); RejectDuplicateProperties(json.RootElement);
@@ -151,7 +212,6 @@ internal sealed class SourceItemCatalog
         if (policy.SchemaVersion != 2 || policy.PolicyId != PolicyId || policy.Mechanism != Mechanism ||
             policy.Authority != "balbalbal-tech/gs" || !Hex(policy.Commit, 40) || policy.Sources is not { Length: >= 1 and <= 64 } ||
             policy.Grants is not { Length: >= 1 and <= 4096 }) throw new InvalidDataException("source_item_policy_domain");
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var rows = new List<SourceItemRow>(); var sources = new Dictionary<string, Table>(StringComparer.Ordinal);
         foreach (var source in policy.Sources)
         {
@@ -161,12 +221,7 @@ internal sealed class SourceItemCatalog
                 new[] { source.GenreColumn, source.DetailColumn, source.ParticularColumn, source.NameColumn, source.WeightColumn,
                     source.RequiredLevelColumn, source.SmallArtColumn, source.LargeArtColumn, source.DescriptionColumn }
                     .Any(c => c < 0 || c >= source.ColumnCount)) throw new InvalidDataException("source_item_table_schema");
-            if (!sourceBytes.TryGetValue(source.SourcePath, out byte[]? bytes) || bytes is null || bytes.LongLength != source.Bytes ||
-                Digest(bytes) != source.Sha256 || GitBlob(bytes) != source.GitBlob) throw new InvalidDataException("source_item_whole_source_identity");
-            string decoded;
-            try { decoded = Encoding.GetEncoding(source.Encoding, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback).GetString(bytes); }
-            catch (DecoderFallbackException e) { throw new InvalidDataException("source_item_source_encoding", e); }
-            var lines = Lines(decoded);
+            var lines = readSourceLines(policy, source);
             if (lines.Length < 2 || Digest(lines[0]) != source.HeaderSha256) throw new InvalidDataException("source_item_header_identity");
             var headers = Array.AsReadOnly(lines[0].Split('\t'));
             if (headers.Count != source.ColumnCount) throw new InvalidDataException("source_item_header_columns");

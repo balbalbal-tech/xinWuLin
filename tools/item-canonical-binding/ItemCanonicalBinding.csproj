@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../server-business/Online/SourceItems/SourceItemCatalog.cs" Link="SourceItemCatalog.cs" />
+    <Compile Include="../../server-business/Online/SourceItems/SourceItemConfiguration.cs" Link="SourceItemConfiguration.cs" />
+    <Compile Include="../../server-business/Online/SourceItems/SourceEquipmentCatalog.cs" Link="SourceEquipmentCatalog.cs" />
+    <Compile Include="../../shared/SourceItemLocationContract.cs" Link="SourceItemLocationContract.cs" />
+    <Compile Include="../../shared/SourceItemGrantContract.cs" Link="SourceItemGrantContract.cs" />
+    <EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+    <EmbeddedResource Include="../../config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" />
+  </ItemGroup>
+</Project>
