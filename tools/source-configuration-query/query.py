@@ -18,7 +18,7 @@ UNITY = '10997606fbcb870f23762487239e6a5fa9f7db72'
 RUNTIME = 'not-evaluated-not-implied'
 PINS = {
     'tools/skill-configuration-query/query.py': 'b49062a376634433c85b17992fd449f0fe3313dd854be6c2268b693bf08011de',
-    'tools/source-map-relations/query_configuration.py': '99930f1daf90ea4de8b2f047c6c6d7fd09e3e0ad187d78d4e073d8ece0371550',
+    'tools/source-map-relations/query_configuration.py': 'b5bf4f8ba675c78cbba36ece1c8eb2f7c65d0f4ca87f9853ba3515001b9f2ad5',
     'tools/source-map-relations/chunked_evidence.py': 'aaff9678ea6827a16326ad8acd3c3ffc7685982beb0c6bae72dae279c51de318',
     'tools/source-material-contract/query_configuration.py': '638f5244f43e5d2372fe168ef9938648912ac46cf9109f1953fdb0e6981dfae6',
     'tools/source-material-contract/source_facts.py': '9dce43bc3e4c96905c2edb9ff6d1001022d175fa575d2dcb76d82789b2ae7677',

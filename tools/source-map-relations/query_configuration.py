@@ -111,6 +111,10 @@ STATIC_MAP35_PATH = 'source-map-render-closure-map35/closure.v1.json.gz'
 STATIC_MAP35_PIN = 'bf6686867c552eab742dcfe98987556b0ebe2d6ebda19c5e25959bc677f2680e'
 STATIC_MAP35_SOURCE_PIN = 'ed0e721efb5be08d285902c760f94a78190ffe54248f1b7eef7d5535f69bedf0'
 STATIC_MAP35_CONVERTED_PIN = '8b4d668d40f3188d2aca6184efb7115f4dda404ddd29753f89d4cd47f13af775'
+STATIC_MAP39_PATH = 'source-map-render-closure-map39/closure.v1.json.gz'
+STATIC_MAP39_PIN = '857b555a950fa712bd1cc21282f17ffa60f747c2bdec69b4bea51fe229d45dff'
+STATIC_MAP39_SOURCE_PIN = 'bae0ec72b46e244e39ec539eecfc6a713193aa0cea99fb6bb6ebc4500555674d'
+STATIC_MAP39_CONVERTED_PIN = '53669fb0ec78ad588f3dba681773ba51ee8f17e24b1e55e4dfe2309468aa30cc'
 STATIC_MAP35_BUDGET_PATH = 'source-map-render-closure-map35/exact-input-budget-evidence.json'
 STATIC_MAP35_BUDGET_PIN = '8e05ccd7f81b0acfae5cf64255b7df340a89af2b40f1ba56970162909e143cce'
 STATIC_MAP37_NULL_PATH = 'source-map-render-closure-map37/source-null-sprite-renderers.v1.json.gz'
@@ -364,7 +368,8 @@ class MapConfiguration:
             (STATIC_MAP4_PATH, STATIC_MAP4_PIN, (4,), STATIC_MAP4_SOURCE_PIN, STATIC_MAP4_CONVERTED_PIN),
             (STATIC_MAP36_PATH, STATIC_MAP36_PIN, (36,), STATIC_MAP36_SOURCE_PIN, STATIC_MAP36_CONVERTED_PIN),
             (STATIC_MAP37_PATH, STATIC_MAP37_PIN, (37,), STATIC_MAP37_SOURCE_PIN, STATIC_MAP37_CONVERTED_PIN),
-            (STATIC_MAP35_PATH, STATIC_MAP35_PIN, (35,), STATIC_MAP35_SOURCE_PIN, STATIC_MAP35_CONVERTED_PIN))
+            (STATIC_MAP35_PATH, STATIC_MAP35_PIN, (35,), STATIC_MAP35_SOURCE_PIN, STATIC_MAP35_CONVERTED_PIN),
+            (STATIC_MAP39_PATH, STATIC_MAP39_PIN, (39,), STATIC_MAP39_SOURCE_PIN, STATIC_MAP39_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
