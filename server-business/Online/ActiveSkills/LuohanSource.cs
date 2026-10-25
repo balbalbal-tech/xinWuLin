@@ -10,7 +10,8 @@ internal sealed record LuohanSourceRow(int SkillId,int Level,int BurstRaw,int Ne
 internal static class LuohanSource
 {
     internal static readonly int[] LearningLevels=[12,15,18,21,24,27,30];
-    internal static readonly int[] LearningExperience=[1500,1500,2700,5100,8700,13500,19500];
+    private static readonly Lazy<int[]> LearningExperienceValues=new(()=>Enumerable.Range(0,7).Select(level=>checked((int)ConfiguredLearningExperience.Luohan.Cost(level))).ToArray());
+    internal static int[] LearningExperience=>LearningExperienceValues.Value;
     private static readonly int[] MainX=[95,100,105,110,115,120,125];
     private static readonly int[] ChildX=[95,100,105,110,135,145,155];
     private static readonly int[] SubP=[0,0,8,9,10,12,15],SubF=[0,0,10,12,15,17,20];

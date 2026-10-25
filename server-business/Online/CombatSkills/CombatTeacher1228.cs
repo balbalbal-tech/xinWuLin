@@ -21,7 +21,7 @@ internal sealed class CombatTeacher1228
     internal static long ExperienceCost(int currentLevel)
     {
         if(currentLevel is <0 or >7)throw new ArgumentOutOfRangeException(nameof(currentLevel));
-        return 90000L+(currentLevel-1L)*currentLevel*24000/2;
+        return Jianxia2.BusinessHost.ActiveSkills.ConfiguredLearningExperience.Existing1228.Cost(currentLevel);
     }
     internal static int RequiredLevel(int nextLevel)=>nextLevel switch
     {1=>40,2=>41,3=>43,4=>45,5=>47,6=>49,7=>51,8=>53,_=>throw new ArgumentOutOfRangeException(nameof(nextLevel))};
