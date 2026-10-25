@@ -1,0 +1,51 @@
+{
+  "schema": "map35-exact-payload-read-budget-overlay-evidence-v1",
+  "status": "PASS",
+  "failure": null,
+  "runnerPath": "map107-render-closure-20261025/check/tools/source-map-relations/closure_audit.py",
+  "runnerSha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de",
+  "runnerFileUnmodified": true,
+  "wrapperPath": "map35-source-recovery-20261025/audit_with_exact_payload_budgets.py",
+  "wrapperSha256": "4c494002a0b110f353057d2f988d1c9fa793cbb56b929c551a5c05d06aadf6dd",
+  "authorizationSha256": "f5dba47476bcf512652a5d3ee64f02d8d9cd53bc767a0ce1b53df49f7a5dc7f2",
+  "readOverrides": [
+    {
+      "path": "inputs/map.json",
+      "expectedBytes": 69552168,
+      "sha256": "7615bc3d67859a7412a648c4c4014e901e661f70fe8f0392ff3c139eb9fa074c",
+      "gitBlob": "4a89987fdbfe3d5a2c254f8b3bc51fc4d55993f8",
+      "originalCap": 67108864,
+      "effectiveCap": 83886080,
+      "actualBytes": 69552168,
+      "exactSizeSha256GitBlobVerified": true
+    },
+    {
+      "path": "inputs/rendering.json.gz",
+      "expectedBytes": 4732697,
+      "sha256": "76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99",
+      "gitBlob": "9fcb35d4584081459aae2254c65f374781b404bd",
+      "originalCap": 4194304,
+      "effectiveCap": 8388608,
+      "actualBytes": 4732697,
+      "exactSizeSha256GitBlobVerified": true
+    }
+  ],
+  "bothExactPayloadsVerifiedBeforeAnyAuditInputParsing": [
+    {
+      "path": "inputs/map.json",
+      "sizeSha256GitBlobVerifiedBeforeParser": true
+    },
+    {
+      "path": "inputs/rendering.json.gz",
+      "sizeSha256GitBlobVerifiedBeforeParser": true
+    }
+  ],
+  "allOtherReadBudgetsUnchanged": true,
+  "decodedGzipBudgetUnchanged": true,
+  "sha256GitBlobAndRelationChecksUnchanged": true,
+  "parserAndClosureLogicUnchanged": true,
+  "directUnwrappedAuditBudgetPassed": false,
+  "auditMode": "PinnedLargeInputAdapter_UnmodifiedParserAndClosureLogic_TwoExactReadCaps",
+  "renderReady": false,
+  "runtimeActivation": false
+}

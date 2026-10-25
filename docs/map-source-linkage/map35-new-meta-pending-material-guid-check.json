@@ -1,0 +1,28 @@
+{
+  "schema": "map35-new-metadata-pending-material-guid-check-v1",
+  "scope": "Only newly verified map35 source metadata from its completed source batches; no old frozen packet modifications or repeat global search",
+  "sourceIndex": "audit/source-witnesses.v1.json.gz",
+  "sourceIndexSha256": "ed0e721efb5be08d285902c760f94a78190ffe54248f1b7eef7d5535f69bedf0",
+  "newMetadataRowsChecked": 2420,
+  "targetGuids": {
+    "11ac7136f35c7454db0d726ddd4a38c8": {
+      "pendingMap": 5,
+      "role": "SerializedMaterialTextureGuid"
+    },
+    "779b09663d62cdd4abe18005d5b5085c": {
+      "pendingMap": 107,
+      "role": "SerializedMaterialTextureGuid"
+    }
+  },
+  "exactMatches": [],
+  "noMatchInThisNewMetadataOnly": [
+    "11ac7136f35c7454db0d726ddd4a38c8",
+    "779b09663d62cdd4abe18005d5b5085c"
+  ],
+  "actualMetaBytesRevalidated": true,
+  "noInferredMatches": true,
+  "globalAssetAbsenceClaimed": false,
+  "oldFrozenPacketsModified": false,
+  "renderReady": false,
+  "runtimeActivation": false
+}

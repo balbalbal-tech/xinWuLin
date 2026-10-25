@@ -107,6 +107,12 @@ STATIC_MAP37_PATH = 'source-map-render-closure-map37/closure.v1.json.gz'
 STATIC_MAP37_PIN = '2c88d286c23516bd42e34b96008c43fa97f5e04c23dcc863bb05324582491ca6'
 STATIC_MAP37_SOURCE_PIN = '5881827d36b42c055330f0fde2e9d6d182027909c119af5c06ae2da5d879127f'
 STATIC_MAP37_CONVERTED_PIN = 'b15f2ed8af6eebca263c07f622ce8cfd0d17e92ddafc69a2cfafe20934e5388e'
+STATIC_MAP35_PATH = 'source-map-render-closure-map35/closure.v1.json.gz'
+STATIC_MAP35_PIN = 'bf6686867c552eab742dcfe98987556b0ebe2d6ebda19c5e25959bc677f2680e'
+STATIC_MAP35_SOURCE_PIN = 'ed0e721efb5be08d285902c760f94a78190ffe54248f1b7eef7d5535f69bedf0'
+STATIC_MAP35_CONVERTED_PIN = '8b4d668d40f3188d2aca6184efb7115f4dda404ddd29753f89d4cd47f13af775'
+STATIC_MAP35_BUDGET_PATH = 'source-map-render-closure-map35/exact-input-budget-evidence.json'
+STATIC_MAP35_BUDGET_PIN = '8e05ccd7f81b0acfae5cf64255b7df340a89af2b40f1ba56970162909e143cce'
 STATIC_MAP37_NULL_PATH = 'source-map-render-closure-map37/source-null-sprite-renderers.v1.json.gz'
 STATIC_MAP37_NULL_PIN = 'c530f2e8ff92311387ccc7349706bf009363e198886e2945cdf6d3b2dabefdbb'
 STATIC_MAP37_HIERARCHY_PATH = 'source-map-render-closure-map37/source-hierarchy-evidence.json.gz'
@@ -357,7 +363,8 @@ class MapConfiguration:
             (STATIC_MAP7_PATH, STATIC_MAP7_PIN, (7,), STATIC_MAP7_SOURCE_PIN, STATIC_MAP7_CONVERTED_PIN),
             (STATIC_MAP4_PATH, STATIC_MAP4_PIN, (4,), STATIC_MAP4_SOURCE_PIN, STATIC_MAP4_CONVERTED_PIN),
             (STATIC_MAP36_PATH, STATIC_MAP36_PIN, (36,), STATIC_MAP36_SOURCE_PIN, STATIC_MAP36_CONVERTED_PIN),
-            (STATIC_MAP37_PATH, STATIC_MAP37_PIN, (37,), STATIC_MAP37_SOURCE_PIN, STATIC_MAP37_CONVERTED_PIN))
+            (STATIC_MAP37_PATH, STATIC_MAP37_PIN, (37,), STATIC_MAP37_SOURCE_PIN, STATIC_MAP37_CONVERTED_PIN),
+            (STATIC_MAP35_PATH, STATIC_MAP35_PIN, (35,), STATIC_MAP35_SOURCE_PIN, STATIC_MAP35_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -445,6 +452,17 @@ class MapConfiguration:
                 current[36]['sourceInactiveOriginalAssetCoverageEvidence'] = {k:v for k,v in coverage.items() if k not in ('unexportedSpriteRows','enabledMeshRendererRows','exactCacheMatches','currentDeclaredMetaMatches','directOriginalInactiveSpriteTextureEdgesVerified')}
                 current[36]['sourceInactiveOriginalAssetCoverageEvidence']['verifiedOriginalInactiveSpriteTextureEdgeCount'] = 1
                 current[36]['sourceInactiveOriginalAssetCoverageEvidence']['detailCatalog'] = {'path': STATIC_MAP36_COVERAGE_PATH, 'sha256': STATIC_MAP36_COVERAGE_PIN}
+            if 35 in current:
+                budget = read_pinned_plain(configuration_root, STATIC_MAP35_BUDGET_PATH, STATIC_MAP35_BUDGET_PIN)
+                if (budget.get('schema') != 'map35-exact-payload-read-budget-overlay-evidence-v1'
+                        or budget.get('status') != 'PASS'
+                        or budget.get('directUnwrappedAuditBudgetPassed') is not False
+                        or budget.get('decodedGzipBudgetUnchanged') is not True
+                        or budget.get('allOtherReadBudgetsUnchanged') is not True
+                        or budget.get('runnerFileUnmodified') is not True
+                        or budget.get('renderReady') is not False or budget.get('runtimeActivation') is not False):
+                    raise ValueError('map35_exact_input_budget_scope_mismatch')
+                current[35]['sourceAuditExactInputBudgetEvidence'] = budget
             if 5 in current:
                 material = read_pinned_plain(configuration_root, STATIC_MAP5_MATERIAL_PATH, STATIC_MAP5_MATERIAL_PIN)
                 discovery = read_pinned_plain(configuration_root, STATIC_MAP5_DISCOVERY_PATH, STATIC_MAP5_DISCOVERY_PIN)

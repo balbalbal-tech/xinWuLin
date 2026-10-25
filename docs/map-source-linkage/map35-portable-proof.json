@@ -1,0 +1,50 @@
+{
+  "schema": "map35-portable-exact-input-audit-proof-v1",
+  "status": "PASS",
+  "auditMode": "PinnedLargeInputAdapter_UnmodifiedParserAndClosureLogic_TwoExactReadCaps",
+  "runnerSha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de",
+  "adapterSha256": "4b22b98ded1cc12ee39a8faf28f56989e51f17be2253e8531aa442ed52f95d9b",
+  "inputLayoutSha256": "624806344ce1e62351789ebe118bdbf511c4c05ea4ff50140a65931a0c6929cc",
+  "resultSha256": "567d418ff28ad85e5c4bb35f78deefcfff97bc18c56b9bcdae58c83f1a8baac2",
+  "exactInputPins": {
+    "mapPayload": {
+      "expectedBytes": 69552168,
+      "sha256": "7615bc3d67859a7412a648c4c4014e901e661f70fe8f0392ff3c139eb9fa074c",
+      "gitBlob": "4a89987fdbfe3d5a2c254f8b3bc51fc4d55993f8",
+      "originalCap": 67108864,
+      "effectiveCap": 83886080
+    },
+    "renderPayload": {
+      "expectedBytes": 4732697,
+      "sha256": "76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99",
+      "gitBlob": "9fcb35d4584081459aae2254c65f374781b404bd",
+      "originalCap": 4194304,
+      "effectiveCap": 8388608
+    }
+  },
+  "readOverrides": [
+    {
+      "payload": "mapPayload",
+      "actualBytes": 69552168,
+      "sha256": "7615bc3d67859a7412a648c4c4014e901e661f70fe8f0392ff3c139eb9fa074c",
+      "gitBlob": "4a89987fdbfe3d5a2c254f8b3bc51fc4d55993f8",
+      "originalCap": 67108864,
+      "effectiveCap": 83886080
+    },
+    {
+      "payload": "renderPayload",
+      "actualBytes": 4732697,
+      "sha256": "76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99",
+      "gitBlob": "9fcb35d4584081459aae2254c65f374781b404bd",
+      "originalCap": 4194304,
+      "effectiveCap": 8388608
+    }
+  ],
+  "bothExactPayloadsVerifiedBeforeMapRenderSourceParsing": true,
+  "allOtherReadBudgetsUnchanged": true,
+  "decodedGzipBudgetBytes": 67108864,
+  "parserAndClosureLogicUnchanged": true,
+  "directUnwrappedAuditBudgetPassed": false,
+  "renderReady": false,
+  "runtimeActivation": false
+}

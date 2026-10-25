@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "fullyDecodedPayloads": [
+    {
+      "file": "final.json",
+      "sha256": "567d418ff28ad85e5c4bb35f78deefcfff97bc18c56b9bcdae58c83f1a8baac2",
+      "bytes": 2544123,
+      "jsonType": "dict",
+      "topLevelRecords": 10,
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "file": "converted-texture-receipts.json",
+      "sha256": "8b4d668d40f3188d2aca6184efb7115f4dda404ddd29753f89d4cd47f13af775",
+      "bytes": 989403,
+      "jsonType": "list",
+      "topLevelRecords": 1065,
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "file": "exact-input-budget-evidence.json",
+      "sha256": "8e05ccd7f81b0acfae5cf64255b7df340a89af2b40f1ba56970162909e143cce",
+      "bytes": 1979,
+      "jsonType": "dict",
+      "topLevelRecords": 19,
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "allConvertedRecordsInspected": 1065,
+  "sourceRowsRehashed": 4842,
+  "sourceRehashReport": "map35-original-review.json"
+}

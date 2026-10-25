@@ -1,0 +1,18 @@
+{
+  "schema": "map35-unchanged-audit-read-budget-failure-v1",
+  "action": "python closure_audit.py --workspace . --input-layout map35-source-recovery-20261025/audit/input-layout.final.json --maps 35 --output map35-source-recovery-20261025/audit/final.json",
+  "exitCode": 1,
+  "errorClass": "ValueError",
+  "errorMessage": "byte budget: /workspace/scratch/82170c2f696a/map35-source-recovery-20261025/inputs/map.json",
+  "hardcodedMapReadLimitBytes": 67108864,
+  "actualMapPayloadBytes": 69552168,
+  "actualMapPayloadSha256": "7615bc3d67859a7412a648c4c4014e901e661f70fe8f0392ff3c139eb9fa074c",
+  "runnerPath": "map107-render-closure-20261025/check/tools/source-map-relations/closure_audit.py",
+  "runnerSha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de",
+  "runnerModified": false,
+  "localConfigurationBudgetBlock": true,
+  "permissionDenial": false,
+  "auditReportProduced": false,
+  "rawBytesRemainVerified": true,
+  "requestedNarrowExactPathSizeHashReadBudgetOverridePending": true
+}

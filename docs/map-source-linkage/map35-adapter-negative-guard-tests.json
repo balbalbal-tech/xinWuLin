@@ -1,0 +1,16 @@
+{
+  "schema": "map35-exact-budget-adapter-guard-tests-v1",
+  "status": "PASS",
+  "wrapperSha256": "4c494002a0b110f353057d2f988d1c9fa793cbb56b929c551a5c05d06aadf6dd",
+  "testScriptSha256": "e111af6f0c7fb457e24bcd275dbcdda690e3a4f3c8e676788d9bd93f7c194d53",
+  "checks": {
+    "wrongExpectedSizeRejectedBeforeAnyPayloadRead": true,
+    "wrongRequestedCapRejectedBeforeAnyPayloadRead": true,
+    "wrongSha256RejectedBeforeParser": true,
+    "sameBasenameOtherResolvedPathNotBudgetOverridden": true
+  },
+  "auditOrInputParserInvocations": 0,
+  "sourceFilesModified": false,
+  "testFixtureFilesCreated": false,
+  "allGuardsTestedOnlyInPrivateMemory": true
+}

@@ -1,0 +1,28 @@
+{
+  "authorized": true,
+  "scope": "ExactMap35PayloadReadBudgetsOnly",
+  "authority": "Parent root explicit approval 2026-10-25 18:27:59 UTC; technical exact-input read-budget adapter, not permission bypass.",
+  "constraints": [
+    "Exact resolved paths, byte sizes, SHA256 and Git blob before parser",
+    "No basename/wildcard/global budget override",
+    "Decoded gzip cap64MiB unchanged",
+    "All other limits and source/relationship/parser/hash logic unchanged",
+    "No shared files or Git modifications"
+  ],
+  "targets": {
+    "inputs/map.json": {
+      "expectedBytes": 69552168,
+      "sha256": "7615bc3d67859a7412a648c4c4014e901e661f70fe8f0392ff3c139eb9fa074c",
+      "gitBlob": "4a89987fdbfe3d5a2c254f8b3bc51fc4d55993f8",
+      "originalCap": 67108864,
+      "effectiveCap": 83886080
+    },
+    "inputs/rendering.json.gz": {
+      "expectedBytes": 4732697,
+      "sha256": "76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99",
+      "gitBlob": "9fcb35d4584081459aae2254c65f374781b404bd",
+      "originalCap": 4194304,
+      "effectiveCap": 8388608
+    }
+  }
+}

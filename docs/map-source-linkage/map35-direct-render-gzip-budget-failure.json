@@ -1,0 +1,14 @@
+{
+  "schema": "map35-unchanged-render-gzip-budget-failure-v1",
+  "action": "unchanged closure_audit.zipped_json(exact rendering.json.gz)",
+  "errorClass": "ValueError",
+  "errorMessage": "byte budget: /workspace/scratch/82170c2f696a/map35-source-recovery-20261025/inputs/rendering.json.gz",
+  "fixedCompressedReadLimitBytes": 4194304,
+  "actualCompressedBytes": 4732697,
+  "sha256": "76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99",
+  "decodedDeclaredBytes": 43537571,
+  "decodedReadCapUnchangedBytes": 67108864,
+  "gzipOrJsonParsingReached": false,
+  "runnerSha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de",
+  "permissionDenial": false
+}
