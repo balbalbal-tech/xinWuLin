@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "71": {
+      "name": "10071_dalifu",
+      "mapPayload": "../../client/assets/maps/10071_dalifu/map.json",
+      "renderPayload": "../../client/assets/maps/10071_dalifu/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map71/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "7b61d8a1894d519cfaf9a1d13e7c69b39f81d769fed6968b00bba9b8d301924b",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map71/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "086add1ca9bf6e2b51b057b27cf440b18ef4a417bcbfc30195cd9890ebb05756"
+}
