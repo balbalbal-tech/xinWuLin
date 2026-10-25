@@ -1,0 +1,293 @@
+{
+  "baseCommit": "ed1be8c9fc2331d9451d38f3930d49a6483592a8",
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalFile": "SO2GameSvrD",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "originalBytes": 4940324,
+  "originalSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "expectedDerivedBytes": 26589960,
+  "expectedDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "catalogGitBlob": "8b11be4ffcc6bd0dcb840a3060335209301ba6ff",
+  "entries": [
+    {
+      "table": "GameScriptFuns",
+      "index": 41,
+      "name": "CreateTrigger",
+      "nameVA": "0x154bb59",
+      "functionVA": "0xe33bf1",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98b90"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 42,
+      "name": "GetRunningTrigger",
+      "nameVA": "0x154bb67",
+      "functionVA": "0xe3406b",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98ba0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 43,
+      "name": "GetTrigger",
+      "nameVA": "0x154bb79",
+      "functionVA": "0xe33f8c",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98bb0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 58,
+      "name": "GetTriggerParam",
+      "nameVA": "0x154bc39",
+      "functionVA": "0xe34d45",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98ca0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 61,
+      "name": "RemoveTrigger",
+      "nameVA": "0x154bc6d",
+      "functionVA": "0xe35184",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98cd0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 62,
+      "name": "GetTriggerCustomID",
+      "nameVA": "0x154bc7b",
+      "functionVA": "0xe34e7a",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e98ce0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 375,
+      "name": "GetItemCount",
+      "nameVA": "0x154ce5b",
+      "functionVA": "0xe3e554",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e9a070"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 378,
+      "name": "DelItem",
+      "nameVA": "0x154ce8a",
+      "functionVA": "0xe3e96b",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e9a0a0"
+    },
+    {
+      "table": "GameScriptFuns",
+      "index": 646,
+      "name": "GetTriggeringUnit",
+      "nameVA": "0x154df26",
+      "functionVA": "0xe44285",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e9b160"
+    },
+    {
+      "table": "g_ItemScriptFuncs",
+      "index": 66,
+      "name": "BigDelItem",
+      "nameVA": "0x145c1f6",
+      "functionVA": "0x99deae",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e971c0"
+    },
+    {
+      "table": "g_ItemScriptFuncs",
+      "index": 67,
+      "name": "BigGetItemCount",
+      "nameVA": "0x145c201",
+      "functionVA": "0x99ec71",
+      "is_code_entry": true,
+      "zero_pair": false,
+      "registrationPairVA": "0x1e971d0"
+    }
+  ],
+  "mappingStatus": "All 11 name/function registration pairs verified directly against hash-matched derived ELF; exact FDE ranges recovered.",
+  "binaryExecuted": false,
+  "binaryLoaded": false,
+  "unpackerExecuted": false,
+  "derivedBytesVerified": true,
+  "codeRanges": [
+    {
+      "name": "CreateTrigger",
+      "startInclusive": "0xe33bf1",
+      "endExclusive": "0xe33e54",
+      "fileOffset": 10697713,
+      "bytes": 611,
+      "sha256": "6ae082799d8ef70d43d0cec2183c1f4c08c553a8334573ec136dabd84385c6be",
+      "disassemblySection": "CreateTrigger.asm.txt"
+    },
+    {
+      "name": "GetRunningTrigger",
+      "startInclusive": "0xe3406b",
+      "endExclusive": "0xe34109",
+      "fileOffset": 10698859,
+      "bytes": 158,
+      "sha256": "4bae7369a8a651ffba883c12635728194348a67414f3caeb2797d8ecab9cf05c",
+      "disassemblySection": "GetRunningTrigger.asm.txt"
+    },
+    {
+      "name": "GetTrigger",
+      "startInclusive": "0xe33f8c",
+      "endExclusive": "0xe3406b",
+      "fileOffset": 10698636,
+      "bytes": 223,
+      "sha256": "c45d9e0a816d77eb926a88a9df5f361bb09840717668d9c08ca271a1bcae33c2",
+      "disassemblySection": "GetTrigger.asm.txt"
+    },
+    {
+      "name": "GetTriggerParam",
+      "startInclusive": "0xe34d45",
+      "endExclusive": "0xe34e7a",
+      "fileOffset": 10702149,
+      "bytes": 309,
+      "sha256": "b383cc136521ba892c9b336508052d6090966b08c400e9cad7a2a3b27b47387a",
+      "disassemblySection": "GetTriggerParam.asm.txt"
+    },
+    {
+      "name": "RemoveTrigger",
+      "startInclusive": "0xe35184",
+      "endExclusive": "0xe3526a",
+      "fileOffset": 10703236,
+      "bytes": 230,
+      "sha256": "a25175a92eae4c241f5a71c8a253d1c0bb8a44fa6494e0563b81a87764a6484b",
+      "disassemblySection": "RemoveTrigger.asm.txt"
+    },
+    {
+      "name": "GetTriggerCustomID",
+      "startInclusive": "0xe34e7a",
+      "endExclusive": "0xe34fa4",
+      "fileOffset": 10702458,
+      "bytes": 298,
+      "sha256": "a2c54b433ee954fcc25cab27d78c2b48c7b0cf283ff353399ebda7788aebbf3e",
+      "disassemblySection": "GetTriggerCustomID.asm.txt"
+    },
+    {
+      "name": "GetItemCount",
+      "startInclusive": "0xe3e554",
+      "endExclusive": "0xe3e6a7",
+      "fileOffset": 10741076,
+      "bytes": 339,
+      "sha256": "bee746778c5b56f73926009f05739e8fc0072de1b320e259362e872bd8ea34d6",
+      "disassemblySection": "GetItemCount.asm.txt"
+    },
+    {
+      "name": "DelItem",
+      "startInclusive": "0xe3e96b",
+      "endExclusive": "0xe3eb23",
+      "fileOffset": 10742123,
+      "bytes": 440,
+      "sha256": "f2840fc666f4e5bb7a7e7a2373bd65f38b0d462e2be4486d5bf52624c92b03be",
+      "disassemblySection": "DelItem.asm.txt"
+    },
+    {
+      "name": "GetTriggeringUnit",
+      "startInclusive": "0xe44285",
+      "endExclusive": "0xe4469b",
+      "fileOffset": 10764933,
+      "bytes": 1046,
+      "sha256": "a9bdfd733b7e980c8bfbca062db3a763e7d9a7fb261c5f01ff235560315d6ea7",
+      "disassemblySection": "GetTriggeringUnit.asm.txt"
+    },
+    {
+      "name": "BigDelItem",
+      "startInclusive": "0x99deae",
+      "endExclusive": "0x99e063",
+      "fileOffset": 5889710,
+      "bytes": 437,
+      "sha256": "e331579498a75b7381b91aa01c62dbee50679873ceba6552fc6c49fd39414193",
+      "disassemblySection": "BigDelItem.asm.txt"
+    },
+    {
+      "name": "BigGetItemCount",
+      "startInclusive": "0x99ec71",
+      "endExclusive": "0x99ed69",
+      "fileOffset": 5893233,
+      "bytes": 248,
+      "sha256": "34128a7647cc8fdfd997af8469129283145c1adf0e66af1890237c147070af5c",
+      "disassemblySection": "BigGetItemCount.asm.txt"
+    },
+    {
+      "name": "CountHelper",
+      "startInclusive": "0x766042",
+      "endExclusive": "0x76618f",
+      "fileOffset": 3563586,
+      "bytes": 333,
+      "sha256": "dfc500a43bff22cb5de3eca90a67d41cb554b7a03ae81dab7a275d344acf1c92",
+      "disassemblySection": "CountHelper.asm.txt"
+    },
+    {
+      "name": "DeleteHelper",
+      "startInclusive": "0x76a31e",
+      "endExclusive": "0x76a7e7",
+      "fileOffset": 3580702,
+      "bytes": 1225,
+      "sha256": "91e4e0d13c73994cce27ec138c747b60db4f100046234a3e416719aaf614befd",
+      "disassemblySection": "DeleteHelper.asm.txt"
+    },
+    {
+      "name": "KTrigger_KillTrigger",
+      "startInclusive": "0x7fac7c",
+      "endExclusive": "0x7fb197",
+      "fileOffset": 4172924,
+      "bytes": 1307,
+      "sha256": "ed0167f9fbfbeb9f4ce5f2362c6cd67e3020361f3a63891825dc463922d16656",
+      "disassemblySection": "KTrigger_KillTrigger.asm.txt"
+    },
+    {
+      "name": "ThresholdCallbackHelper",
+      "startInclusive": "0x7fb53c",
+      "endExclusive": "0x7fb5a6",
+      "fileOffset": 4175164,
+      "bytes": 106,
+      "sha256": "272fa003aa8b1d6619c31c7d60340b282903d9946bceca7e0caf5cab0077454a",
+      "disassemblySection": "ThresholdCallbackHelper.asm.txt"
+    },
+    {
+      "name": "CreateHelper",
+      "startInclusive": "0x8077c8",
+      "endExclusive": "0x807936",
+      "fileOffset": 4224968,
+      "bytes": 366,
+      "sha256": "8118034844f826520f8be3c726b788f520f825c16125a15aba691a695a318254",
+      "disassemblySection": "CreateHelper.asm.txt"
+    },
+    {
+      "name": "TemplateLookupHelper",
+      "startInclusive": "0x8155ce",
+      "endExclusive": "0x81578a",
+      "fileOffset": 4281806,
+      "bytes": 444,
+      "sha256": "5f61231818f310d21b26806f959446412658aa05b789370980b0714d80585940",
+      "disassemblySection": "TemplateLookupHelper.asm.txt"
+    },
+    {
+      "name": "SetParameterHelper",
+      "startInclusive": "0x7fa920",
+      "endExclusive": "0x7fa973",
+      "fileOffset": 4172064,
+      "bytes": 83,
+      "sha256": "afd454e4bcda20905673499a967097a292d4fb53c1f86d78b0b8e8729fd3caaf",
+      "disassemblySection": "SetParameterHelper.asm.txt"
+    }
+  ]
+}
