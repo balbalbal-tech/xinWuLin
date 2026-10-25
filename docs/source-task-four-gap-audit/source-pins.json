@@ -1,0 +1,559 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "path": "script/class/ktabfile.lua",
+      "gitBlob": "941d42828e3fa62ae417795832514b948fe288b2",
+      "sha256": "60599d507bfb83e79f875c0422bdf7d25c25ca1139d6235554e8f9a608738160",
+      "bytes": 9666,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/class/mem.lua",
+      "gitBlob": "5a54931269b2a7454028cc81cc73f5c6759f4db8",
+      "sha256": "fdd994648876bfaead8b18bd0bc22dc6916617331472704879668960c2df6c9d",
+      "bytes": 1069,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "gitBlob": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+      "sha256": "39e50c66afd883ed467946785292c1a0a022e7b54445ad5187db41b5a665b736",
+      "bytes": 133634,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/isolate/function_list.lua",
+      "gitBlob": "8063c166c9cc29c7b1d22303fa834d90ea6df49c",
+      "sha256": "148dd79ca7e3f3aaf805b669a9fd6e841834cdcf43702ddf4d4969a606a7791c",
+      "bytes": 1142,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/isolate/functions/gtask/create_npc_list.lua",
+      "gitBlob": "928921853063514ab22d53c505481755663a5ff3",
+      "sha256": "4ac01311ed0d93ad0402dba68c9a630c3a6a777db0488c16b3c4378144a10de4",
+      "bytes": 1134,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/isolate/functions/gtask/handler.lua",
+      "gitBlob": "286eb0668ae13c4fc49fa1e2f087e50e2d3c47bf",
+      "sha256": "516a48b8e26b88c126c987ab294767964e0714f8ba7a4061ff68cd6a7dee6673",
+      "bytes": 4710,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/isolate/functions/gtask/main.lua",
+      "gitBlob": "65491eb59183e99ad8961743a822f2479a375c34",
+      "sha256": "62c9f9809fc1a3c25107af8fc173aa7c0f973f9cddabd0052f73f972a2f0d5c9",
+      "bytes": 7756,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/isolate/functions/gtask/npc_death_main.lua",
+      "gitBlob": "34f27c829bde4a935d51044e1a85918084309a2d",
+      "sha256": "7bd7d3aee4c57ace24268d9f8df4e3b58974f24e6fc6d9aa0e016df6f41fdb89",
+      "bytes": 2948,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/isolate/functions/gtask/talk_event_config.lua",
+      "gitBlob": "0a5922c449aa4596cecabbda15c0843875c2c5c5",
+      "sha256": "1e4bb071c97de70c48d666a9df45783c2ca39c94db1ad39065c31404d2a25bc7",
+      "bytes": 3628,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/ks2vng/lib/globalfunctions.lua",
+      "gitBlob": "cf52798246aafbd6bce5a1ea7e4fe7b146dc2d8f",
+      "sha256": "ea858318ece3ebcce2f06c17b5737494bbe2568565b5c4f8065973d2bd1bc7ac",
+      "bytes": 52,
+      "transport": "exact-transport-bytes"
+    },
+    {
+      "path": "script/lib/define.lua",
+      "gitBlob": "c3e6525a68e3465ee793dadc5e36962d5af7e6f0",
+      "sha256": "214496b666390d051b931bd207c25d229b1e480067075d5f77b7f1a90f6e9e4c",
+      "bytes": 13165,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "script/lib/position.lua",
+      "gitBlob": "b88531cc687f7be6dec324649674868391b0eb0e",
+      "sha256": "b8cc4676b0524046aed39da8e104718b63495952eaf372283fdc02ee834ebe24",
+      "bytes": 45506,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/lib/sdb.lua",
+      "gitBlob": "6eb85fb9c7703392e12358ea750288f40690b912",
+      "sha256": "a16c7776077294069d6aef9ebe61fdf61aa3b533f22f7f8100a4d366ea908716",
+      "bytes": 9483,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/lib/string.lua",
+      "gitBlob": "a01558ab24d16960a299fbd111c7cb002d22adf4",
+      "sha256": "5470f0fb11d0e629caabe12d87478957355e646209ba6e4c7e559ed95a05d19e",
+      "bytes": 7713,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/online/viet_event/vng_task_control.lua",
+      "gitBlob": "68f058ecb784ce401ad4f9f6e6c4ace48c878627",
+      "sha256": "1e5275bc7b8a199c276908818df0a38376e00f094913ec57d8fb4f01f28ecdc2",
+      "bytes": 74518,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/online_activites/task_values.lua",
+      "gitBlob": "a0164a4698f1a61b88bd9a71959d86158634b046",
+      "sha256": "08a3313fcfb4cedf2a94ec74e86b29c0204256fe93469ed4e169d635d15864f4",
+      "bytes": 17158,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/system_switch_config.lua",
+      "gitBlob": "860467f047e1d1417d237bb230b218ddc4008504",
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee",
+      "bytes": 6989,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "bytes": 14637,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "script/task/global_task/gtask_event.lua",
+      "gitBlob": "439fb0ae3f5bed1ac76614511c7c6eb459a8febd",
+      "sha256": "268b14ba687db15df5b16edb88a926185f39486cb4297a647d74d09e993aa84a",
+      "bytes": 5248,
+      "transport": "fresh-exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "script/task/global_task/gtask_npc.lua",
+      "gitBlob": "cdb52e704237729f82710da17814b0580e078216",
+      "sha256": "bc35e8998fd6dbfb3f1a733c0af6f8ed6a894cfc73f36c7f61bba4aeabc943cd",
+      "bytes": 291,
+      "transport": "exact-transport-bytes"
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "gitBlob": "5721ac6eaff96d19e6cec90e02b349330b7aefba",
+      "sha256": "0b0a7cb309c39750fb6070187fd38939da3294aa9007cbcbd6dec8f01d4d3ca3",
+      "bytes": 4689,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/gtask_tsdl.lua",
+      "gitBlob": "03eb5892536fcf68eae123329687ae213ad2f03e",
+      "sha256": "82a06f2300edabb9bf7f4322b9f50fc465d5b2dbb2a2544e092e9b90655a4e02",
+      "bytes": 3342,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "gitBlob": "87ec5b575a6068b78872bba3b17e8440b604b83c",
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb",
+      "bytes": 2238,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "script/task/global_task/runtime_data_stat.lua",
+      "gitBlob": "ecda285e9746722b94f3a24bb5d8e59adebf053c",
+      "sha256": "e86ed8bade11bbe18de42f4995e01b17a03fe1e0878e262415b749047bc2e900",
+      "bytes": 857,
+      "transport": "exact-transport-bytes"
+    },
+    {
+      "path": "script/task/global_task/task_id.lua",
+      "gitBlob": "e5247a1596b1a649ca7d652144ed43fcb2f95399",
+      "sha256": "cdc0b86f4a8cbba5820fb16ab8e0272251cda9d5e303fdf68cec24867f84c13c",
+      "bytes": 1043,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "gitBlob": "22bf7b47146ed5004ca9683cc9d06bceb3a757b6",
+      "sha256": "3dc65b51c93728bca9212c5b93d21e1a9e7f3d7a5b077835125c379e744ce31f",
+      "bytes": 22242,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/trigger_leave.lua",
+      "gitBlob": "6c6242384db92361f9e85c673ee1a2a4d2f610db",
+      "sha256": "67548de16487d4dce58ebaded266ab7a1537d6b6ec7c39ea90b9ceee28c4a4bc",
+      "bytes": 324,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "gitBlob": "c11d01b9ed901fb2e4f5926254cff6c09312b437",
+      "sha256": "1972a5145aec70f1a6c417c63645a3966922361d8bb5220a71d035b556b47dd9",
+      "bytes": 2320,
+      "transport": "exact-transport-bytes"
+    },
+    {
+      "path": "script/task/global_task/trigger_rect.lua",
+      "gitBlob": "22a42864c90576cdb0f17c57b55420718f2aca11",
+      "sha256": "c9121f0efa0399ea6fc5563b41221e316a2360f2b57657b36096bb04b29ebad4",
+      "bytes": 449,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/trigger_time.lua",
+      "gitBlob": "45c1b8dc558f02e821f00279299f5f1036aa6e93",
+      "sha256": "f7d90c57e2dcccc6fe8988ccd97ace2218f3feb6bb55f3d216cf2363cebfeb00",
+      "bytes": 437,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "gitBlob": "f4298ffe304620cc7dbe0b9c717eab8c32ca8be6",
+      "sha256": "4f8646a09f8ff48cbb1ff25e454f72607b2e64159eb797bd16a0493402ac75ec",
+      "bytes": 661,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task/world/task_head.lua",
+      "gitBlob": "c383e15719633039fe945186556ba2f4b4eb0ed1",
+      "sha256": "0e368018ebd60a725bdb536df15389dd1c9b866ffcf850fee22d68c2983b3802",
+      "bytes": 3582,
+      "transport": "fresh-exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "script/task/world/task_trigger_list.lua",
+      "gitBlob": "653ceda460d5027b2057ad83e5fdee900e5e0d6f",
+      "sha256": "f8a319568078c662540b95bb0fda9c7b7892a8bdfa34b74e385f0c593c801cd8",
+      "bytes": 3144,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/task_access_code_def.lua",
+      "gitBlob": "e9f7565bf45a7781a63fcd6c42646d169e21fa9d",
+      "sha256": "6c24f77ec30a431a418fee67ff80b85320e6cae190037c8640d887e32457e709",
+      "bytes": 2077,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/tmp_task_id_def.lua",
+      "gitBlob": "07e1b71e273baa9a964bee81f72fe77dd32073dd",
+      "sha256": "5608ee592e5ec19ec17e0bbf0b993d63dfdab561b353a0a82f170318210b449c",
+      "bytes": 2657,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "script/vng/lib/vnglib_function.lua",
+      "gitBlob": "bfc96dd5c18313f0226b8d3c41869cefc257de0a",
+      "sha256": "cdab58819d93bdd635188f6da9730e1287a08792d85a2e0c0c79ecbeede449b9",
+      "bytes": 3548,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "bytes": 83139,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "settings/gtask/gtask_dialog.txt",
+      "gitBlob": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "bytes": 846291,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "bytes": 61985,
+      "transport": "existing-pinned-manifest-byte-copy"
+    },
+    {
+      "path": "settings/gtask/gtask_tsdl.txt",
+      "gitBlob": "edbb7c1898b289c62c91aac7903e828d965689a4",
+      "sha256": "19c1e4f2f659f5c3f29118e610f172d2cfd577d6244aaaee024b2f71f7d42be3",
+      "bytes": 13322,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_base.lua",
+      "gitBlob": "94b815aedb074e2eed14bb4b120a2ceca264331b",
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "bytes": 15028,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "settings/static_script/lib/globalfunction/gf_task.lua",
+      "gitBlob": "d4f15c6ece73fb43582c1fc8ae9bd62dd594d102",
+      "sha256": "f877bd7ebfd73a282e00885c1032dc83a41e609a7c09e83c27922409814060d4",
+      "bytes": 8619,
+      "transport": "utf8-transport-to-cp936-verified-exact-Git-blob"
+    },
+    {
+      "path": "settings/static_script/server_script.lua",
+      "gitBlob": "be3c9bba4ce0138c7304ca938f1040e39a766b4c",
+      "sha256": "bebb3e723a313452dfda50dae382d927b2a977e4217ab79d927adcd61b4a5c94",
+      "bytes": 45,
+      "transport": "exact-directory-download-url-verified-Git-blob"
+    }
+  ],
+  "directoryListings": [
+    {
+      "path": "script/task/global_task",
+      "entries": [
+        {
+          "path": "script/task/global_task/gtask_data.lua",
+          "sha": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+          "size": 14637,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/gtask_event.lua",
+          "sha": "439fb0ae3f5bed1ac76614511c7c6eb459a8febd",
+          "size": 5248,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/gtask_head.lua",
+          "sha": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+          "size": 56090,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/gtask_npc.lua",
+          "sha": "cdb52e704237729f82710da17814b0580e078216",
+          "size": 291,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/gtask_spcl_task.lua",
+          "sha": "5721ac6eaff96d19e6cec90e02b349330b7aefba",
+          "size": 4689,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/gtask_tsdl.lua",
+          "sha": "03eb5892536fcf68eae123329687ae213ad2f03e",
+          "size": 3342,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/npc_talk.lua",
+          "sha": "87ec5b575a6068b78872bba3b17e8440b604b83c",
+          "size": 2238,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/runtime_data_stat.lua",
+          "sha": "ecda285e9746722b94f3a24bb5d8e59adebf053c",
+          "size": 857,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/task_id.lua",
+          "sha": "e5247a1596b1a649ca7d652144ed43fcb2f95399",
+          "size": 1043,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/trigger.lua",
+          "sha": "22bf7b47146ed5004ca9683cc9d06bceb3a757b6",
+          "size": 22242,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/trigger_leave.lua",
+          "sha": "6c6242384db92361f9e85c673ee1a2a4d2f610db",
+          "size": 324,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/trigger_login.lua",
+          "sha": "c11d01b9ed901fb2e4f5926254cff6c09312b437",
+          "size": 2320,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/trigger_rect.lua",
+          "sha": "22a42864c90576cdb0f17c57b55420718f2aca11",
+          "size": 449,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/trigger_time.lua",
+          "sha": "45c1b8dc558f02e821f00279299f5f1036aa6e93",
+          "size": 437,
+          "type": "file"
+        },
+        {
+          "path": "script/task/global_task/tsdl_trigger.lua",
+          "sha": "f4298ffe304620cc7dbe0b9c717eab8c32ca8be6",
+          "size": 661,
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "settings/gtask",
+      "entries": [
+        {
+          "path": "settings/gtask/gtask_condition.txt",
+          "sha": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+          "size": 83139,
+          "type": "file"
+        },
+        {
+          "path": "settings/gtask/gtask_dialog.txt",
+          "sha": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+          "size": 846291,
+          "type": "file"
+        },
+        {
+          "path": "settings/gtask/gtask_main.txt",
+          "sha": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+          "size": 98596,
+          "type": "file"
+        },
+        {
+          "path": "settings/gtask/gtask_prize.txt",
+          "sha": "23bd21384101d72f3188f962513c6c18adbe61be",
+          "size": 61985,
+          "type": "file"
+        },
+        {
+          "path": "settings/gtask/gtask_tsdl.txt",
+          "sha": "edbb7c1898b289c62c91aac7903e828d965689a4",
+          "size": 13322,
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "script/task/world",
+      "entries": [
+        {
+          "path": "script/task/world/g_random_head.lua",
+          "sha": "f2a07993ebe6c01c006709bef0967da928392f01",
+          "size": 510,
+          "type": "file"
+        },
+        {
+          "path": "script/task/world/task_award.lua",
+          "sha": "717b57fc7c4c71a816790e25208aecefccc20a3f",
+          "size": 39401,
+          "type": "file"
+        },
+        {
+          "path": "script/task/world/task_head.lua",
+          "sha": "c383e15719633039fe945186556ba2f4b4eb0ed1",
+          "size": 3582,
+          "type": "file"
+        },
+        {
+          "path": "script/task/world/task_trigger_list.lua",
+          "sha": "653ceda460d5027b2057ad83e5fdee900e5e0d6f",
+          "size": 3144,
+          "type": "file"
+        },
+        {
+          "path": "script/task/world/task_var_id.lua",
+          "sha": "729ddcfd5f13ebefa1f62be12350af2f614efc30",
+          "size": 1181,
+          "type": "file"
+        },
+        {
+          "path": "script/task/world/xibei",
+          "sha": "582995503135cb83cbf29d620c298ba6f50c77aa",
+          "size": 0,
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "path": "script/isolate/functions/gtask",
+      "entries": [
+        {
+          "path": "script/isolate/functions/gtask/create_npc_list.lua",
+          "sha": "928921853063514ab22d53c505481755663a5ff3",
+          "size": 1134,
+          "type": "file"
+        },
+        {
+          "path": "script/isolate/functions/gtask/handler.lua",
+          "sha": "286eb0668ae13c4fc49fa1e2f087e50e2d3c47bf",
+          "size": 4710,
+          "type": "file"
+        },
+        {
+          "path": "script/isolate/functions/gtask/main.lua",
+          "sha": "65491eb59183e99ad8961743a822f2479a375c34",
+          "size": 7756,
+          "type": "file"
+        },
+        {
+          "path": "script/isolate/functions/gtask/npc_death_main.lua",
+          "sha": "34f27c829bde4a935d51044e1a85918084309a2d",
+          "size": 2948,
+          "type": "file"
+        },
+        {
+          "path": "script/isolate/functions/gtask/talk_event_config.lua",
+          "sha": "0a5922c449aa4596cecabbda15c0843875c2c5c5",
+          "size": 3628,
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "script/vng/lib",
+      "entries": [
+        {
+          "path": "script/vng/lib/vnglib_award.lua",
+          "sha": "cd29c62f3f1dd352e883170371f4b9dceef895ba",
+          "size": 24992,
+          "type": "file"
+        },
+        {
+          "path": "script/vng/lib/vnglib_function.lua",
+          "sha": "bfc96dd5c18313f0226b8d3c41869cefc257de0a",
+          "size": 3548,
+          "type": "file"
+        },
+        {
+          "path": "script/vng/lib/vnglib_textdata.lua",
+          "sha": "efbddd4311ff0fcf47740c0327eafc6385c2bdcb",
+          "size": 3680,
+          "type": "file"
+        }
+      ]
+    }
+  ]
+}

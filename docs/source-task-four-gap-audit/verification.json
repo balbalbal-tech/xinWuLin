@@ -1,0 +1,40 @@
+{
+  "status": "Pass",
+  "sourceFilesAuthenticated": 46,
+  "totalSourceBytes": 1721009,
+  "globalTaskDirectoryFilesAuthenticated": 15,
+  "gtaskDirectoryTablesAuthenticated": 5,
+  "isolateGtaskDirectoryFilesAuthenticated": 5,
+  "numericMainRows": 1272,
+  "numericConditionRows": 1870,
+  "itemConditionRows": 893,
+  "condition7001Candidates": 0,
+  "condition7002Candidates": 0,
+  "plateConditionRows": [
+    911,
+    917
+  ],
+  "registeredConditionTypes": 16,
+  "unresolvedTasks": [
+    924,
+    949,
+    1007,
+    1009
+  ],
+  "rawTransportGapsRemainingInAuditedCorpus": 0,
+  "compile": "Not run: documentation/evidence-only slice, no Host or production source changed.",
+  "sourceExecution": false,
+  "productionChanges": false,
+  "independentReview": {
+    "status": "PassWithinBoundedScope",
+    "sourcePinsIndependentlyVerified": 46,
+    "mainRows": 1272,
+    "conditionRows": 1870,
+    "prizeRows": 1648,
+    "authenticExtensionProven": false,
+    "caveats": [
+      "Cache-before-type-guard prevents a claim of consistently graceful original-runtime failure.",
+      "Native TabFile/Import/VM behavior, transitive imports, isolate controller and active armory/old_sys registry modules remain outside proof."
+    ]
+  }
+}

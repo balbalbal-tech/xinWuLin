@@ -1,0 +1,1752 @@
+{
+  "scope": "All 46 exact files are pinned; scanning is literal read-only evidence, not a Lua parser or execution proof.",
+  "scriptCount": 41,
+  "symbolHits": [
+    {
+      "path": "script/system_switch_config.lua",
+      "physicalLine": 64,
+      "rawLineSha256": "42b42e0cfd02353fde3a6f15a6abe59901e50a38fe73bbefac9c22fed11191c0",
+      "tokens": [
+        "Plate"
+      ],
+      "asciiProjection": "\t{20, 1, \"PlateSystem\", \"\\xce\\xe5\\xd0\\xd0\\xcc\\xec\\xd2\\xc7\"},"
+    },
+    {
+      "path": "script/system_switch_config.lua",
+      "physicalLine": 146,
+      "rawLineSha256": "642a6d82c47e22f27dad95d9d22f2bf0c5ddd2d7f03a40757250cb0970895311",
+      "tokens": [
+        "Plate"
+      ],
+      "asciiProjection": "function IsPlateSystemOpen(nNotifyType)"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 29,
+      "rawLineSha256": "521c7da1e4c36b3a737e808fa8841986e846c5781f4cf704b53fa05bb75a9d07",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\t\tlocal sExpression = tGtCondition:get_sub(TABLE_GT_MAIN:getCell(i,6));"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 37,
+      "rawLineSha256": "4ed01d9b10f93d77a81fd8491e22f0685ab956d7f75ecfbc3b446d7853c04042",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\t\tsExpression = tGtCondition:get_sub(TABLE_GT_MAIN:getCell(i,7));"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 84,
+      "rawLineSha256": "9e1ebb01e924d3e445e4f8c8be4045c192c5183b3768f922f4a3408a97ebc0b5",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "--g_GtCondition condition.txt"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 86,
+      "rawLineSha256": "b77723bd4996a3d8d6eb48c2c6a5903742f405b1d14cde9f1e434d4dc02fbafc",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tg_GtCondition = g_GtCondition or {}"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 88,
+      "rawLineSha256": "7899522c5654f78865e2a2acf5e47904736800e9b0fd0dbd633f31625394f2c7",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tif g_GtCondition[1] ~= nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 92,
+      "rawLineSha256": "cda6763c64c01b724d856e38115d6688b43530e6c4c4cd9fea5bd6fcbe556a1e",
+      "tokens": [
+        "TABLE_GT_CONDITION"
+      ],
+      "asciiProjection": "\tfor i = 3, TABLE_GT_CONDITION:getRow() do"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 93,
+      "rawLineSha256": "7bc2240fa0314be8afca427ac42cda1652ea585ed17d8547853139bed8808251",
+      "tokens": [
+        "TABLE_GT_CONDITION"
+      ],
+      "asciiProjection": "\t\tlocal nConditionID = TABLE_GT_CONDITION:getCell(i, 1);"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 94,
+      "rawLineSha256": "f902c0ce49809d4852f6153ca4e2019ebabdb16e8aa4f6e154e630a3930fe5ea",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tg_GtCondition[nConditionID] = {}"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 95,
+      "rawLineSha256": "281cf2c46f90d0b5a6a8bb41057ad4f0536af92511f76ea7674f08087165a841",
+      "tokens": [
+        "TABLE_GT_CONDITION",
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tg_GtCondition[nConditionID][1] = TABLE_GT_CONDITION:getCell(i, 2);"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 97,
+      "rawLineSha256": "db7913d7ee6ad3121dc6250a719750954eb47e4da4efb8099fa24e610c238814",
+      "tokens": [
+        "TABLE_GT_CONDITION",
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\t\tg_GtCondition[nConditionID][j-1] = TABLE_GT_CONDITION:getCell(i, j);"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 370,
+      "rawLineSha256": "9303db7d63c2f84baff1857b5510516a1b55a44471eceff7b7677a3dd09bd481",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tif tGtCondition:del_item_confirm(tGtNpcInfo[nTaskID][\"data\"][10]) == nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 453,
+      "rawLineSha256": "5d34664e69c1e20628a649c7190433e1aee7d832c824b7485c6ff85fb5d21abf",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\ttGtCondition:del_item_force(tGtNpcInfo[nTaskID][\"data\"][10])"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 581,
+      "rawLineSha256": "5d34664e69c1e20628a649c7190433e1aee7d832c824b7485c6ff85fb5d21abf",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\ttGtCondition:del_item_force(tGtNpcInfo[nTaskID][\"data\"][10])"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 14,
+      "rawLineSha256": "1284fe5b49c8251d64189a348e7b9d9dfbddac073433d3eb2796e6e16de73e17",
+      "tokens": [
+        "TABLE_GT_CONDITION"
+      ],
+      "asciiProjection": "TABLE_GT_CONDITION = new(KTabFile,\"\\\\settings\\\\gtask\\\\gtask_condition.txt\");"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 486,
+      "rawLineSha256": "469a291af77f6552a7ab612d84c73c286a3225e0b3ddb4b9e596e6aa47bc2eb8",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\tif tGtCondition:check_taskid(nGTaskID,1) ~= nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 685,
+      "rawLineSha256": "1406797e31a03a0fcd05be5845e61e8305332ccb6796f277f53baa3506111513",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\t\t\tlocal sExpression = tGtCondition:get_sub(TABLE_GT_MAIN:getCell(i,6));"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 693,
+      "rawLineSha256": "e7477b2831d906160c01f5ea2533085624030a93cb0308c600c13c7607723f4a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\t\t\tsExpression = tGtCondition:get_sub(TABLE_GT_MAIN:getCell(i,7));"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 767,
+      "rawLineSha256": "9ff5297fc75e6d83da39d09018506fc136fdebca2707a0daadcde1d12a09ed4d",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\t\tlocal nTaskIdResult = tGtCondition:check_taskid(i,1);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1043,
+      "rawLineSha256": "c47551d451a245c2ae844627e1159b761e59f7cb4774c6e7475218ae43bd5738",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\ttGtCondition:del_item_force(tGtNpcInfo[nTaskID][\"data\"][10])"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1079,
+      "rawLineSha256": "c47551d451a245c2ae844627e1159b761e59f7cb4774c6e7475218ae43bd5738",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\t\ttGtCondition:del_item_force(tGtNpcInfo[nTaskID][\"data\"][10])"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1159,
+      "rawLineSha256": "5c31d321ff4d113241e622686aa7dc3002f580eba35ef264d8b20fee51ecd015",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "tGtCondition = {};"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1163,
+      "rawLineSha256": "a54370dfa34fbfc2d0acacf0eed5417583fdc98f0f937ef5a8ca2d02e5f141fd",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_taskid(nTaskID,nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1197,
+      "rawLineSha256": "d8565e8de88118bd85fcfd9a58506bfff085fa99b944bcf15b31579d435b3fe1",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_lv(nValue, nReborn)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1210,
+      "rawLineSha256": "ef385427888cf966486b870abfa77e0fcb452efa63e2ccb5e65a0b2e293dbd74",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_tv(nValue1,nValue2,nValue3)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1226,
+      "rawLineSha256": "824575cd9f807f76dc286ee92f10d206c97c2a6bbe651cd7fb4e5730c6dc9e4a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_tv_bit(nValue1,nValue2,nValue3)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1237,
+      "rawLineSha256": "525232855dc3fb2e6e66ada57cc1eecaa1f566b460a912f724c14d9a2327a053",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_ex_task()"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1251,
+      "rawLineSha256": "36644b8cf506157286deb9e67dbeccca45d0edf50ece35b053f97e2badd24e68",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_kill()"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1255,
+      "rawLineSha256": "9215c2e17bb672caa0bc5b44df78f94b16e7fb90ce7425b521705f90d613253b",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:do_script()"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1259,
+      "rawLineSha256": "b69b3545ab7c19393be3a63f8808b30fcfbb8a4f617b6c94ce42dff0c293a113",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:sex(nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1271,
+      "rawLineSha256": "6279ad478f859bab4b4f1f9e6b1ee06fe29c880c247d65ee6b229e0001b61dc8",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:command(nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1279,
+      "rawLineSha256": "00a6e1dd95ba044926435dbd8fa20399b0caaf88c48ecf112ba8e67f2f4fc5bc",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:_nil()"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1283,
+      "rawLineSha256": "bbfb75837961e229169da935944d43e116adcfe00f9d9d8a6c907234700295df",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_player_route(nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1302,
+      "rawLineSha256": "e15c65fedfd9ea4842556c362fdcb77a8d41e653000ad54764d047c56a8fe011",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_player_tong(nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1323,
+      "rawLineSha256": "b1d966bd109654128f8b8769f5858d090252754e6cb29c7f8a630f066896eb80",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:is_in_team(nValue)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1353,
+      "rawLineSha256": "715af94c4f69e1dc9c9a76584d3b7c18917dcbcae2c01695a2a0781611edaf3b",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_meridian(sLevel, sKey)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1406,
+      "rawLineSha256": "c101fcaad911775ecaba8405dc8596bd4c93a205d9cd89ebf18a792e48691872",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_reborn(sLevel, sKey)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1450,
+      "rawLineSha256": "f2ade8fce4c7a904e20ecfa31c61ec7a83ac23deccd92059c1225b1dde7de722",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_exp(nExp)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1459,
+      "rawLineSha256": "fffab8f51d26610022aec32a96e985e8bf5d9d9e9ee6c1f3a22e7bc70f735fcf",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_item(nID1,nID2,nID3,nNums,sName)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1477,
+      "rawLineSha256": "0e74d5c3454cf7542e1707614d750e46b2f4fd2a7a7ea2f8f582b14159a9be4a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_equip(nValue1, nID1,nID2,nID3)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1491,
+      "rawLineSha256": "a34bdcdb26a3057de24d42948c932eff4bdc6a18d5108cf92985fc41bff7e392",
+      "tokens": [
+        "tGtCondition",
+        "tConditionType"
+      ],
+      "asciiProjection": "tGtCondition.tConditionType = {"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1492,
+      "rawLineSha256": "50fa478fdcc00a5677e59809f214e111f594a4e7eb389f8442ab88835677663a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tTaskID = tGtCondition.check_taskid,  --\\xbc\\xec\\xb2\\xe2\\xc8\\xce\\xce\\xf1ID"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1493,
+      "rawLineSha256": "5ea2098ad752a874db6789a1647b6526970e7018bc0302ba4b1cdf699fb22bf3",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tLv = tGtCondition.check_lv,\t\t\t--\\xbc\\xec\\xb2\\xe2\\xb5\\xc8\\xbc\\xb6"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1494,
+      "rawLineSha256": "4c204d3bb23c5a42732a3ed0f1d08e7106639be0cd9d8676f4d4f8b54461d117",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tItem = tGtCondition.check_item,\t\t--\\xbc\\xec\\xb2\\xe2\\xce\\xef\\xc6\\xb7"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1495,
+      "rawLineSha256": "c4bffe5a65527ed9bdd059f7635a32d12975c4a3b080dc21fd3a4952b1a928cc",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tTv = tGtCondition.check_tv,\t\t\t--\\xbc\\xec\\xb2\\xe2\\xc8\\xce\\xce\\xf1\\xb1\\xe4\\xc1\\xbf\\xd6\\xb5"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1496,
+      "rawLineSha256": "77b13160eb3e236ab98e91032d6eb0f679c00545ffa36546961768b0f6e21385",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tTvBit = tGtCondition.check_tv_bit,\t--\\xbc\\xec\\xb2\\xe2\\xc8\\xce\\xce\\xf1\\xb1\\xe4\\xc1\\xbf\\xd6\\xb5(Bit)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1497,
+      "rawLineSha256": "d8d23d649543ff3a09b5ebaa8d1078de9e8f50fff441800f772776be7b9640eb",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tExTask = tGtCondition.check_ex_task,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1498,
+      "rawLineSha256": "c9811f79ad1596885386cfc1e32b3468bc1589d7845a145d59a806ce563decca",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tKiller = tGtCondition.check_kill,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1499,
+      "rawLineSha256": "44375835eda5d4d2101549532e58e4a2bcfba5df8223e120115e6e55fee19f56",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tSex = tGtCondition.sex,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1500,
+      "rawLineSha256": "aef6d9a55086973642b246fa64b6483594cb1cb26d9f1ad918afaf3ad83985b6",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tCheckPlayerRoute = tGtCondition.check_player_route,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1501,
+      "rawLineSha256": "d7e2de5a48bc60f7c1373ccbb3b87c11ebc38616feab675492686dbb1afe0272",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tCheckTong = tGtCondition.check_player_tong,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1502,
+      "rawLineSha256": "1820c7b8ded5d3d607b9aedbe24c9f18a84c3389a927c148ceaa38fda8dc5cd7",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tIsInTeam = tGtCondition.is_in_team,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1503,
+      "rawLineSha256": "52d161d5fb2bd92b956ae908e872915ea6b5d99ac3c854bc2213a4b98c5412cb",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tScript = tGtCondition.do_script,"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1504,
+      "rawLineSha256": "f5a3ef80f6ce7177136220f4e8454024d33d3177c75f3468ec3ab9235c57c537",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tMeridian = tGtCondition.check_meridian,--\\xbc\\xec\\xb2\\xe2\\xbe\\xad\\xc2\\xf6\\xb5\\xc8\\xbc\\xb6"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1505,
+      "rawLineSha256": "16430b8034d3824c38b4732449d01b1e4149af3524a7c061219e53b328fe379c",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tReborn = tGtCondition.check_reborn, --\\xbc\\xec\\xb2\\xe2\\xd7\\xaa\\xc9\\xfa\\xb5\\xc8\\xbc\\xb6"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1506,
+      "rawLineSha256": "58c2324b5106990f05aa44c0612a2095c0ca8b069bd0166d93e386a8d9f53334",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tExp = tGtCondition.check_exp, --\\xbc\\xec\\xb2\\xe2\\xbe\\xad\\xd1\\xe9"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1507,
+      "rawLineSha256": "8a010dcb3cc4536c6ae00635d1c4e984b434cb1a9c3164eb2e2b373e94bd596a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tEquip = tGtCondition.check_equip, \t--\\xbc\\xec\\xb2\\xe2\\xc9\\xed\\xc9\\xcf\\xd7\\xb0\\xb1\\xb8"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1511,
+      "rawLineSha256": "5d80a6bcc3a2fca83d2a3c6ffcd034cfe366b6ed1055f41a07c63da6ccbabdad",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check(nConditionID)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1512,
+      "rawLineSha256": "3172b6c7ea83e116037182f521a8b7c75d7f667e5cad209cf69d48ad16500ee6",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tg_GtCondition = g_GtCondition or {};"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1513,
+      "rawLineSha256": "57876d28cab059538efc053792126e9fdc350b8cd5a7c4da476d136d82c18b23",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tif not g_GtCondition[nConditionID] then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1514,
+      "rawLineSha256": "92765aa7ad2492c891ac07c1a0c748248908c079ddeab07e24c19de52647f889",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tg_GtCondition[nConditionID] = {};"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1515,
+      "rawLineSha256": "ac45f1d0ecb6f59e45c149fd5f05cc3e0ad382904e6df6d0c3433855083312cc",
+      "tokens": [
+        "TABLE_GT_CONDITION"
+      ],
+      "asciiProjection": "\t\tlocal nIDRow = TABLE_GT_CONDITION:selectRowNum(1,nConditionID);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1516,
+      "rawLineSha256": "f5df330a0eae74a8f1ea25648487ce4ee92966f3e878f0db5bfd56f528c76cd8",
+      "tokens": [
+        "TABLE_GT_CONDITION",
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tg_GtCondition[nConditionID][1] = TABLE_GT_CONDITION:getCell(nIDRow,2);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1518,
+      "rawLineSha256": "916151b1eed0e048f7554f33706031d1cb2d98d72a51a3967ac15140cf8fca7b",
+      "tokens": [
+        "TABLE_GT_CONDITION",
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\t\tg_GtCondition[nConditionID][i-1] = TABLE_GT_CONDITION:getCell(nIDRow,i);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1520,
+      "rawLineSha256": "a49ba17739a4e29839748af4a1103954f9b269fddb6d37bd70fca78479044c89",
+      "tokens": [
+        "g_GtCondition",
+        "tGtCondition",
+        "tConditionType"
+      ],
+      "asciiProjection": "\t\tif tGtCondition.tConditionType[g_GtCondition[nConditionID][1]] == nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1524,
+      "rawLineSha256": "6ef9a60c50f0e7fb3e9e7a34fb957f4cba33baee6d4faaf7c8463656b8d4a99b",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tlocal nConditionType = g_GtCondition[nConditionID][1];"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1525,
+      "rawLineSha256": "6f72f8edee4e2d0109776528af6540fa60f92a1bd8b0701973ca99e219e2a98a",
+      "tokens": [
+        "g_GtCondition",
+        "tGtCondition",
+        "tConditionType"
+      ],
+      "asciiProjection": "\treturn tGtCondition.tConditionType[nConditionType](self,g_GtCondition[nConditionID][2],g_GtCondition[nConditionID][3],g_GtCondition[nConditionID][4],g_GtCondition[nConditionID][5],g_GtCondition[nConditionID][6]);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1529,
+      "rawLineSha256": "a14c42ff8af13c0c5b85fc7124cee3dd805c72a5c696d77985aecc9c7c4b5d34",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:get_sub(sExpression)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1532,
+      "rawLineSha256": "3741ddfcb7f8cfbed8b9f5f8c1ffcd919f085ef61bbba2e813358f9ed48260e9",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtCondition:check(%1)\");"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1537,
+      "rawLineSha256": "451be1ebd59c5f2b41cbc268b694e5677f24e2c7045e753bb355aa919d790bd4",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:result(sExpression)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1538,
+      "rawLineSha256": "95b2c375020942e352b9999ce6ceaf8bfc26ebe113b974227fa195410631b28f",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tsExpression = tGtCondition:get_sub(sExpression);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1544,
+      "rawLineSha256": "529ebcdb4645e0de042c03176b18bddf2d8725e9e3d2e98ea87df5f9f2e416d7",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:check_del_item(nConditionID)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1545,
+      "rawLineSha256": "51cf11e61b09c59abf0816c1a438db30cc06e059c76ddf1748313792b2c503ec",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tif g_GtCondition[nConditionID] ~= nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1546,
+      "rawLineSha256": "12e79310c56935b3b3e469485ed5ac9ad68a9b48ea46efadac613df8856bb786",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tif g_GtCondition[nConditionID][1] == \"Item\" then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1547,
+      "rawLineSha256": "cbe4db836b790d1c0c047162bb91d6b7aac393b4292fdf7fc7a75027f82bac0e",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\t\tif DelItem(g_GtCondition[nConditionID][2],g_GtCondition[nConditionID][3],g_GtCondition[nConditionID][4],g_GtCondition[nConditionID][5]) == 1 then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1553,
+      "rawLineSha256": "7dbce31f64f67c3bf9311d30362167525e78972c3282fe4cd220140891211b1b",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tif g_GtCondition[nConditionID][1] == \"Exp\" then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1554,
+      "rawLineSha256": "5af1bab60cc006c03377f64d889c4943c381a2d002829abfd940e422f1f3eefe",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\t\tlocal nExp = tonumber(g_GtCondition[nConditionID][2]);"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1566,
+      "rawLineSha256": "87b4adfd63acab0148dceb48643835768e168df8b57624dc46dac06a478e1b3a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:force_del_item(nConditionID)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1567,
+      "rawLineSha256": "cae1902bcb07322a33cd79267a0980794dea11f4b6a66291d2c9d45dfafd0dc8",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t--g_GtCondition\\xbf\\xc9\\xc4\\xdc\\xce\\xb4\\xb3\\xf5\\xca\\xbc\\xbb\\xaf"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1569,
+      "rawLineSha256": "51cf11e61b09c59abf0816c1a438db30cc06e059c76ddf1748313792b2c503ec",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\tif g_GtCondition[nConditionID] ~= nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1570,
+      "rawLineSha256": "12e79310c56935b3b3e469485ed5ac9ad68a9b48ea46efadac613df8856bb786",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\tif g_GtCondition[nConditionID][1] == \"Item\" then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1571,
+      "rawLineSha256": "5fd63ec80261afe7c89e86d01af248c06b4761a2b1ed5cdec50a06d5d016d78a",
+      "tokens": [
+        "g_GtCondition"
+      ],
+      "asciiProjection": "\t\t\tif BigDelItem(g_GtCondition[nConditionID][2],g_GtCondition[nConditionID][3],g_GtCondition[nConditionID][4],g_GtCondition[nConditionID][5]) == 1 then"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1582,
+      "rawLineSha256": "7b1dad4868acbb6c396d8863e044958fabff92480a89659acf8c559973897cec",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:del_item_force(sExpression)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1588,
+      "rawLineSha256": "8f89355e37bf294d22f6595f16553fcbbe3efdb3149ceae81cff2ab884a09af2",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtCondition:force_del_item(%1)\");"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1594,
+      "rawLineSha256": "20bc16171e7237dcbd3d9e3b0306acb842261766dce964792c63961246926db0",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "function tGtCondition:del_item_confirm(sExpression)"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1600,
+      "rawLineSha256": "c5126febc6caf64eb07c2332be7e01dce49a9be16b7501d78dda92a07a32499a",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtCondition:check_del_item(%1)\");"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 1951,
+      "rawLineSha256": "95b2c375020942e352b9999ce6ceaf8bfc26ebe113b974227fa195410631b28f",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tsExpression = tGtCondition:get_sub(sExpression);"
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 34,
+      "rawLineSha256": "7a553ea0cad096f75c8b732a3df794391f1d6ce7fe2b18ce13ea0a32d8619b0e",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tif tGtCondition:check_taskid(nGtask, 2) == nil then"
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 98,
+      "rawLineSha256": "7a553ea0cad096f75c8b732a3df794391f1d6ce7fe2b18ce13ea0a32d8619b0e",
+      "tokens": [
+        "tGtCondition"
+      ],
+      "asciiProjection": "\tif tGtCondition:check_taskid(nGtask, 2) == nil then"
+    },
+    {
+      "path": "script/task/global_task/runtime_data_stat.lua",
+      "physicalLine": 12,
+      "rawLineSha256": "45451ab1b1792957d0e3266672c7a768db50c841f17fa0aa547493498c3092a2",
+      "tokens": [
+        "7002"
+      ],
+      "asciiProjection": "\t\t{430,466, 209700236, {45,4,0}},"
+    },
+    {
+      "path": "script/task/global_task/runtime_data_stat.lua",
+      "physicalLine": 13,
+      "rawLineSha256": "38cdd3369ffe9318f83f14c97cbc70004ccf9630fed2d5540798e27e8a039b0f",
+      "tokens": [
+        "7002"
+      ],
+      "asciiProjection": "\t\t{430,466, 209700236, {45,5,0,1}},"
+    }
+  ],
+  "literalActiveIncludeImportEdges": [
+    {
+      "path": "script/class/ktabfile.lua",
+      "physicalLine": 27,
+      "operation": "Import",
+      "target": "script/class/mem.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/online/春节活动/newyear_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/online/qingrenyuanxiao/qryx_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/online/zgc_public_fun.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/online/viet_event/longhu/head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/online/viet_event/200907/eventopen.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 7,
+      "operation": "Include",
+      "target": "script/lib/missionfunctions.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 8,
+      "operation": "Include",
+      "target": "script/online/viet_event/vng_task_control.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 9,
+      "operation": "Include",
+      "target": "script/online/viet_event/nationality/head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 10,
+      "operation": "Include",
+      "target": "script/class/ktabfile.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 11,
+      "operation": "Include",
+      "target": "script/system_switch_config.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 12,
+      "operation": "Include",
+      "target": "script/online/liangshanboss/lsb_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 13,
+      "operation": "Include",
+      "target": "script/online/olympic/oly_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 14,
+      "operation": "Include",
+      "target": "script/online/qianhe_tower/qht_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 15,
+      "operation": "Include",
+      "target": "script/vng/config/newserver.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 16,
+      "operation": "Include",
+      "target": "settings/static_script/exchg_server/exchange_server_func.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 17,
+      "operation": "Include",
+      "target": "script/missions/kuafu_battle/kf_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 18,
+      "operation": "Include",
+      "target": "script/equip_feed/equip_feed_npc.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 19,
+      "operation": "Include",
+      "target": "script/online/tong_feast/tf_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 20,
+      "operation": "Include",
+      "target": "script/vng/config/vng_feature.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 21,
+      "operation": "Include",
+      "target": "script/online/spring2014/sp_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 22,
+      "operation": "Include",
+      "target": "settings/static_script/gem/imp_npc_gem.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 23,
+      "operation": "Include",
+      "target": "script/misc/observer/observer_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 24,
+      "operation": "Include",
+      "target": "script/三国势力/shilijieyin.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 25,
+      "operation": "Include",
+      "target": "script/西南区/玉融峰/addnpcandtrap.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "physicalLine": 26,
+      "operation": "Include",
+      "target": "script/missions/tianmenzhen/tmz_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/isolate/functions/gtask/handler.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/handler.lua",
+      "physicalLine": 2,
+      "operation": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/isolate/functions/gtask/handler.lua",
+      "physicalLine": 3,
+      "operation": "Import",
+      "target": "script/task/global_task/gtask_data.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/main.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "settings/static_script/isolate/base/isolate_base.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/main.lua",
+      "physicalLine": 7,
+      "operation": "Include",
+      "target": "script/isolate/functions/gtask/handler.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/main.lua",
+      "physicalLine": 8,
+      "operation": "Include",
+      "target": "script/isolate/functions/gtask/talk_event_config.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/main.lua",
+      "physicalLine": 9,
+      "operation": "Include",
+      "target": "script/isolate/functions/gtask/create_npc_list.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/npc_death_main.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/isolate/functions/gtask/handler.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/npc_death_main.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/task/global_task/runtime_data_stat.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/isolate/functions/gtask/talk_event_config.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/isolate/functions/gtask/handler.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/ks2vng/lib/globalfunctions.lua",
+      "physicalLine": 1,
+      "operation": "Import",
+      "target": "script/vng/lib/vnglib_function.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/define.lua",
+      "physicalLine": 1,
+      "operation": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 3,
+      "operation": "Import",
+      "target": "script/lib/missionfunctions.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 4,
+      "operation": "Import",
+      "target": "settings/static_script/lib/teamfunctions.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 5,
+      "operation": "Import",
+      "target": "script/lib/time.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 6,
+      "operation": "Import",
+      "target": "script/lib/string.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 7,
+      "operation": "Import",
+      "target": "script/lib/lingshi_head.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 8,
+      "operation": "Import",
+      "target": "script/online_activites/task_values.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 9,
+      "operation": "Import",
+      "target": "script/online_activites/reborn/tongban/strings.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 10,
+      "operation": "Import",
+      "target": "script/class/ktabfile.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 11,
+      "operation": "Import",
+      "target": "script/ks2vng/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 12,
+      "operation": "Import",
+      "target": "settings/static_script/online/general_award_group.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 13,
+      "operation": "Import",
+      "target": "script/meridian/meridian_script_api.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 14,
+      "operation": "Import",
+      "target": "script/task_access_code_def.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 15,
+      "operation": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 16,
+      "operation": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 17,
+      "operation": "Import",
+      "target": "script/lib/teamfunctions.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 18,
+      "operation": "Import",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 19,
+      "operation": "Include",
+      "target": "script/lib/title.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 25,
+      "operation": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_task.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 26,
+      "operation": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 27,
+      "operation": "Include",
+      "target": "script/lib/xoyobi.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 28,
+      "operation": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_award.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "physicalLine": 29,
+      "operation": "Include",
+      "target": "script/lib/playerfunlib.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/sdb.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/class/class.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/lib/sdb.lua",
+      "physicalLine": 2,
+      "operation": "Import",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/lib/sdb.lua",
+      "physicalLine": 3,
+      "operation": "Import",
+      "target": "script/class/mem.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/online/viet_event/vng_task_control.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/vng/define_vng.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/system_switch_config.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_event.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "settings/static_script/isolate/base/isolate_base.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_event.lua",
+      "physicalLine": 35,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/class/ktabfile.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 7,
+      "operation": "Include",
+      "target": "script/lib/string.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 8,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 9,
+      "operation": "Include",
+      "target": "script/lib/position.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 10,
+      "operation": "Include",
+      "target": "script/task/global_task/task_id.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "physicalLine": 11,
+      "operation": "Include",
+      "target": "script/system_switch_config.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_npc.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_npc.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_npc.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_npc.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/task/global_task/gtask_spcl_task.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/gtask_tsdl.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/npc_talk.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/system_switch_config.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 7,
+      "operation": "Include",
+      "target": "script/task/world/task_trigger_list.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 8,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_tsdl.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 9,
+      "operation": "Include",
+      "target": "script/task/global_task/task_id.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger.lua",
+      "physicalLine": 10,
+      "operation": "Include",
+      "target": "script/tmp_task_id_def.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_leave.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "physicalLine": 1,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "physicalLine": 2,
+      "operation": "Include",
+      "target": "script/lib/define.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "physicalLine": 3,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/task/global_task/trigger_login.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_rect.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "script/task/global_task/trigger_rect.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/trigger_time.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 5,
+      "operation": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 6,
+      "operation": "Include",
+      "target": "script/lib/sdb.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 8,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 9,
+      "operation": "Include",
+      "target": "script/task/world/task_trigger_list.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 10,
+      "operation": "Include",
+      "target": "script/task/world/task_head.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 11,
+      "operation": "Include",
+      "target": "script/task/global_task/gtask_tsdl.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 12,
+      "operation": "Include",
+      "target": "script/task/global_task/task_id.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/global_task/tsdl_trigger.lua",
+      "physicalLine": 13,
+      "operation": "Include",
+      "target": "script/tmp_task_id_def.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/task/world/task_head.lua",
+      "physicalLine": 22,
+      "operation": "Include",
+      "target": "script/lib/string.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "script/vng/lib/vnglib_function.lua",
+      "physicalLine": 4,
+      "operation": "Include",
+      "target": "script/online/viet_event/vng_task_control.lua",
+      "targetAudited": true
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_base.lua",
+      "physicalLine": 46,
+      "operation": "Include",
+      "target": "settings/static_script/isolate/base/event_center/batch_watch_list.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_base.lua",
+      "physicalLine": 47,
+      "operation": "Include",
+      "target": "settings/static_script/isolate/base/gdata_center/base_export/g_val2string.lua",
+      "targetAudited": false
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_base.lua",
+      "physicalLine": 48,
+      "operation": "Include",
+      "target": "settings/static_script/isolate/base/isolate_task_mgr.lua",
+      "targetAudited": false
+    }
+  ],
+  "uninspectedLiteralTargets": [
+    "script/class/class.lua",
+    "script/equip_feed/equip_feed_npc.lua",
+    "script/lib/dailogsay.lua",
+    "script/lib/lingshi_head.lua",
+    "script/lib/missionfunctions.lua",
+    "script/lib/playerfunlib.lua",
+    "script/lib/teamfunctions.lua",
+    "script/lib/time.lua",
+    "script/lib/title.lua",
+    "script/lib/xoyobi.lua",
+    "script/meridian/meridian_script_api.lua",
+    "script/misc/observer/observer_head.lua",
+    "script/missions/kuafu_battle/kf_head.lua",
+    "script/missions/tianmenzhen/tmz_head.lua",
+    "script/online/liangshanboss/lsb_head.lua",
+    "script/online/olympic/oly_head.lua",
+    "script/online/qianhe_tower/qht_head.lua",
+    "script/online/qingrenyuanxiao/qryx_head.lua",
+    "script/online/spring2014/sp_head.lua",
+    "script/online/tong_feast/tf_head.lua",
+    "script/online/viet_event/200907/eventopen.lua",
+    "script/online/viet_event/longhu/head.lua",
+    "script/online/viet_event/nationality/head.lua",
+    "script/online/zgc_public_fun.lua",
+    "script/online/春节活动/newyear_head.lua",
+    "script/online_activites/reborn/tongban/strings.lua",
+    "script/vng/config/newserver.lua",
+    "script/vng/config/vng_feature.lua",
+    "script/vng/define_vng.lua",
+    "script/三国势力/shilijieyin.lua",
+    "script/西南区/玉融峰/addnpcandtrap.lua",
+    "settings/static_script/exchg_server/exchange_server_func.lua",
+    "settings/static_script/gem/imp_npc_gem.lua",
+    "settings/static_script/isolate/base/event_center/batch_watch_list.lua",
+    "settings/static_script/isolate/base/gdata_center/base_export/g_val2string.lua",
+    "settings/static_script/isolate/base/isolate_task_mgr.lua",
+    "settings/static_script/lib/globalfunction/gf_award.lua",
+    "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+    "settings/static_script/lib/teamfunctions.lua",
+    "settings/static_script/online/general_award_group.lua"
+  ],
+  "conditionRegistryOrCacheSymbolOwners": [
+    "script/task/global_task/gtask_data.lua",
+    "script/task/global_task/gtask_head.lua"
+  ]
+}
