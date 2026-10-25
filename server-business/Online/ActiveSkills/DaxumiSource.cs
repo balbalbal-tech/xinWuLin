@@ -70,20 +70,25 @@ internal static class DaxumiSource
 
         // 5C6118 sorts magic ID4 before ID10, despite the Lua's opposite order.
         // 5C62F7 draws each record independently; Lua defaults are pD=pX=100.
-        var amplifier = TrainingArithmetic.DrawProbability(seed, 100); seed = amplifier.NextSeed;
+        var parameters = ConfiguredDaxumiL1Parameters.Parameters;
+        var af = parameters.Amplifier.Factors;
+        int amplifierProbability = TrainingArithmetic.Probability(new(af[10], af[11], af[12], af[13], af[14],
+            p.Attack, p.EffectiveLevelDifference, level));
+        var amplifier = TrainingArithmetic.DrawProbability(seed, amplifierProbability); seed = amplifier.NextSeed;
         int percent = amplifier.Passed ? AddEnemyDefensePercent(0, row.DefenseAmplifierZ,
             externalPercentSlot9e, p.PercentDefense) : 0;
-        int probability = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100,
+        var df = parameters.Damage.Factors;
+        int probability = TrainingArithmetic.Probability(new(df[10], df[11], df[12], df[13], df[14],
             p.Attack, p.EffectiveLevelDifference, level));
         var factor = TrainingArithmetic.DrawProbability(seed, probability); seed = factor.NextSeed;
-        if (!factor.Passed) return new(before, seed, rate, hit.Draw, 100, amplifier.Draw,
+        if (!factor.Passed) return new(before, seed, rate, hit.Draw, amplifierProbability, amplifier.Draw,
             percent, probability, factor.Draw, null, "factor_miss");
         // 5C8DC6 consumes the accumulated percentage before ordinary Type1 defense.
         // No fetter/state record exists: do not call LuohanSource.Resolve, which
         // would consume an additional state probability draw after the critical draw.
         var damage = ActiveSkillArithmetic.ResolveFactor(p.Attack, hp, seed, row.DamageX,
             p.FixedDefense, p.PercentDefense, p.Penetration, groupPercent: percent);
-        return new(before, damage.NextSeed, rate, hit.Draw, 100, amplifier.Draw,
+        return new(before, damage.NextSeed, rate, hit.Draw, amplifierProbability, amplifier.Draw,
             percent, probability, factor.Draw, damage, "hit");
     }
 

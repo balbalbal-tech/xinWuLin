@@ -1,0 +1,175 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "existingOwnedSnapshot": {
+    "path": "server-business/Online/ActiveSkills/Resources/daxumi-l1-row.v1.json",
+    "bytes": 1677,
+    "sha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b",
+    "gitBlob": "567a35fa89b5167dc5e92fe37a09818726207285",
+    "resourceName": "ConfiguredRootLevels.Daxumi41L1",
+    "unchanged": true
+  },
+  "originalSource": {
+    "localPath": "gas/41.lua",
+    "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+    "gitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+    "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+    "bytes": 1387
+  },
+  "master": {
+    "sourceSkillId": 41,
+    "sourceLine": 41,
+    "rawRowSha256": "ef29edaf57c987294f371069fd587d9fb6727513512a7426de4f1155c009aac2",
+    "maxLevel": 7,
+    "rawLevelScript": "\\script\\skill\\少林武僧\\大须弥掌.lua"
+  },
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "table": {
+    "localPath": "native/skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "exactStaticRecords": [
+    {
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "index": 1,
+      "value": "skill_sub_skill1_probability,0"
+    },
+    {
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "index": 2,
+      "value": "skill_sub_skill1_factor,0"
+    },
+    {
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "index": 3,
+      "value": "skill_sub_skill2_probability,0"
+    },
+    {
+      "category": "SKILL_LEVEL_BASE_ATTRIB",
+      "index": 4,
+      "value": "skill_sub_skill2_factor,0"
+    },
+    {
+      "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "index": 1,
+      "value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+    },
+    {
+      "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "index": 2,
+      "value": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100"
+    }
+  ],
+  "originalParameterLines": [
+    {
+      "line": 35,
+      "text": "\t{magic=\"damage_life\","
+    },
+    {
+      "line": 36,
+      "text": "\tdamage_factor_x={{1,200},{7,350}},"
+    },
+    {
+      "line": 37,
+      "text": "\tprobability_factor_b={{1,20},{7,20}},"
+    },
+    {
+      "line": 38,
+      "text": "\tprobability_factor_x={{1,100},{7,100}},"
+    },
+    {
+      "line": 40,
+      "text": "\t{magic=\"damage_attack_enemy_def_add\","
+    },
+    {
+      "line": 41,
+      "text": "\tdamage_factor_z={{1,2},{4,3},{6,4},{7,5}},"
+    }
+  ],
+  "consumedLevelOnly": 1,
+  "parameters": {
+    "damage": {
+      "vector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+      "factors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        200,
+        0,
+        0,
+        0,
+        20,
+        0,
+        100,
+        100
+      ]
+    },
+    "amplifier": {
+      "vector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100",
+      "factors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        100,
+        100
+      ]
+    }
+  },
+  "authoredVsDefault": "Damage X200/PB20/PX100 and amplifier Z2 are authored. Amplifier PA/PB/PC0 and PD/PX100 are pinned helper defaults, not an authored probability100 field. Damage X200 and amplifier Z2 were already consumed by the original row; this packet closes only both probability-vector consumers.",
+  "sourceOwnership": "The one existing row Lazy now retains both constructed row and immutable Parameters from the same original-sealed snapshot. Existing master identity and CompileTable calls stay before tuple completion. No second loader, parser, source path, runtime profile or caller/saved data authority is introduced.",
+  "transitiveCalls": [
+    "DaxumiSource.Row -> ConfiguredDaxumiL1Parameters.Create -> one private Lazy tuple -> unchanged SourceDaxumiL1Snapshot.LoadEmbedded -> SHA seal -> static snapshot parser -> unchanged master identity and CompileTable",
+    "DaxumiSource.Resolve -> existing Row load before finite profile/external/HP checks -> unchanged hit draw and early miss -> cached Parameters -> pure Probability at amplifier and damage sites",
+    "No LuaVm or OriginalManaBatch entrypoint"
+  ],
+  "liveCallsite": {
+    "path": "server-business/Online/MobilePracticeMissileSource.cs",
+    "line": 86,
+    "call": "DaxumiSource.Resolve(StageSkill(root,stage),1,MobilePracticeSkillPolicy.Profile,...)"
+  },
+  "costConfigurationNotUsedForParameters": {
+    "sourceSkillId": 41,
+    "displaySkillId": 11075,
+    "level": 1,
+    "mechanism": "table-default-gas-l1-v1",
+    "tableLine": 41,
+    "tableLineSha256": "ef29edaf57c987294f371069fd587d9fb6727513512a7426de4f1155c009aac2",
+    "source": {
+      "localPath": "gas/41.lua",
+      "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+      "gitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+      "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+      "bytes": 1387
+    },
+    "cost": {
+      "sourceKind": "server-table-default",
+      "sourceField": "cost_gas_point",
+      "consumerKind": "gas",
+      "amount": 2
+    }
+  },
+  "costVariant": "NEW gas2 to3 accepted by existing shared schema and exact one-cell effective-table static validator; original row/parameters unchanged. A changed source alias retains skill_cost_configuration_gas_original_source."
+}

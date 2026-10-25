@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v12.json"));
-if(Hash(expectedBytes)!="37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v13.json"));
+if(Hash(expectedBytes)!="159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -170,6 +170,16 @@ var lieyangPure=new[]{1056,1069}.Select((id,index)=>{
 if(JsonSerializer.Serialize(lieyangPure)!=JsonSerializer.Serialize(expected.GetProperty("lieyangPureInputs")))throw new InvalidDataException("preflight_lieyang_pure_inputs_pin");
 Record("lieyangConsumerParameters",new{sourceSkillIds=new[]{1056,1069},level=1,sha256=lieyangSha256,parameters=lieyang,pureInputs=lieyangPure});
 Record("lieyangOriginalSources",expected.GetProperty("lieyangOriginalFiles"));
+// Same original-sealed snapshot already loaded by daxumiL1Row; no Resolve/Draw.
+var daxumiParameters=ConfiguredDaxumiL1Parameters.Parameters;
+var daxumiConsumer=new{damage=new{vector=daxumiParameters.Damage.Value,factors=daxumiParameters.Damage.Factors},amplifier=new{vector=daxumiParameters.Amplifier.Value,factors=daxumiParameters.Amplifier.Factors}};
+string daxumiConsumerSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(daxumiConsumer));
+if(daxumiConsumerSha256!=expected.GetProperty("daxumiConsumerParametersSha256").GetString())throw new InvalidDataException("preflight_daxumi_consumer_parameters_pin");
+var ddf=daxumiParameters.Damage.Factors;var daf=daxumiParameters.Amplifier.Factors;
+int daxumiDamageProbability=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(new(ddf[10],ddf[11],ddf[12],ddf[13],ddf[14],100,0,1));
+int daxumiAmplifierProbability=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(new(daf[10],daf[11],daf[12],daf[13],daf[14],100,0,1));
+if(daxumiDamageProbability!=expected.GetProperty("daxumiConsumerPureInputs").GetProperty("damageProbability").GetInt32()||daxumiAmplifierProbability!=expected.GetProperty("daxumiConsumerPureInputs").GetProperty("amplifierProbability").GetInt32())throw new InvalidDataException("preflight_daxumi_consumer_pure_inputs_pin");
+Record("daxumiConsumerParameters",new{sourceSkillId=41,level=1,sha256=daxumiConsumerSha256,parameters=daxumiConsumer,damageProbability=daxumiDamageProbability,amplifierProbability=daxumiAmplifierProbability});
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

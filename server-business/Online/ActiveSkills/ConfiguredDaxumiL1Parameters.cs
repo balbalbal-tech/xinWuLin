@@ -5,7 +5,7 @@ namespace Jianxia2.BusinessHost.ActiveSkills;
 // separately reviewed Type1 execution companion path select this legacy row.
 internal static class ConfiguredDaxumiL1Parameters
 {
-    private static readonly Lazy<DaxumiSourceRow> Row=new(()=>
+    private static readonly Lazy<(DaxumiSourceRow Row,SourceDaxumiL1Parameters Parameters)> Value=new(()=>
     {
         var snapshot=SourceDaxumiL1Snapshot.LoadEmbedded();var identity=snapshot.Identity;
         var source=SourceSkillConfiguration.Current.Require(identity.SkillId);
@@ -13,12 +13,15 @@ internal static class ConfiguredDaxumiL1Parameters
             source.LevelScript!=identity.LevelScript||source.MaxLevel!=identity.MaxLevel)
             throw new InvalidDataException("daxumi_l1_master_identity");
         var table=CompileTable(SourceSkillConfiguration.Current.Columns,source.Cells);var value=snapshot.Parameters;
-        return new(41,1,table.BurstRaw,table.UseRange,value.Damage.X,value.Amplifier.Z,value.Damage.Value,value.Amplifier.Value);
+        return (new(41,1,table.BurstRaw,table.UseRange,value.Damage.X,value.Amplifier.Z,value.Damage.Value,value.Amplifier.Value),value);
     });
+    // Same original-sealed, master-validated snapshot that owns the legacy row.
+    // No caller/saved row or mutable runtime cost profile can replace these vectors.
+    internal static SourceDaxumiL1Parameters Parameters=>Value.Value.Parameters;
     internal static DaxumiSourceRow Create(int source,int level)
     {
         if(source!=41||level!=1)throw new NotSupportedException("configured_daxumi_l1_domain");
-        return Row.Value;
+        return Value.Value.Row;
     }
     // Two explicit nonblank cells only; no general default or unit rule.
     internal static (int BurstRaw,int UseRange) CompileTable(IReadOnlyList<string> columns,IReadOnlyList<string> cells)

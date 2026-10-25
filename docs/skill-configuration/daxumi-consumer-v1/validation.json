@@ -1,0 +1,240 @@
+{
+  "status": "COMPONENT_PASS_ROOT_ACTUAL_GRAPH_AND_DEPLOYED_V13_PENDING",
+  "baseCommit": "62e3c6a7e9a949c3add43e70623c1f063ba5b009",
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-daxumi-consumer-configuration-20261025/overlay/tools/daxumi-consumer-integrity/DaxumiConsumerIntegrity.csproj (in 65 ms).\n  DaxumiConsumerIntegrity -> /workspace/scratch/82170c2f696a/skill-daxumi-consumer-configuration-20261025/overlay/tools/daxumi-consumer-integrity/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.35\n",
+    "linkedActualProductionFiles": [
+      "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs"
+    ],
+    "dependencyPins": [
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "bytes": 15106048,
+        "sha256": "c5c27707385a285fbfad4e7698cd056e7c05ccf57827ab267d008870e65d42fe",
+        "gitBlob": "7114b50797e1a54b11f17d24afc280e0ea1586b2"
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "bytes": 1231376,
+        "sha256": "d317a0e4dc5d9fd691be1c3f0066f1a4af768253102fd1cc696d20d6bed73231",
+        "gitBlob": "94a47899acfd30f5d4802773c82a4aa92f40351e"
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 2384896,
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261",
+        "gitBlob": "7a0d38fea12f7143f41f5bbdf77bac798decec22"
+      }
+    ],
+    "dependencySource": "Frozen actual V12 compiled output c5c277; no full source tree copy.",
+    "testOnlyWarningSuppression": "CS0436 allows two actual linked sources to shadow old Host types; no stubs/production suppression."
+  },
+  "runnerComponentCompile": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-daxumi-consumer-configuration-20261025/runner-compile/DaxumiV13RunnerCompile.csproj (in 58 ms).\n  DaxumiV13RunnerCompile -> /workspace/scratch/82170c2f696a/skill-daxumi-consumer-configuration-20261025/runner-compile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.54\n",
+    "scope": "V13 Program plus both actual changed files against frozen actual Host dependencies; checker not executed."
+  },
+  "component": {
+    "status": "DAXUMI_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "sourceSkillId": 41,
+    "level": 1,
+    "descriptor": {
+      "damage": {
+        "vector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+        "factors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          200,
+          0,
+          0,
+          0,
+          20,
+          0,
+          100,
+          100
+        ]
+      },
+      "amplifier": {
+        "vector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100",
+        "factors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          100,
+          100
+        ]
+      }
+    },
+    "parametersSha256": "1ca465708ebe29f595a1b7a1f0ffd5e552adb0b61db0bf7c8b2faf04c1a1aa78",
+    "rowSha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390",
+    "row": {
+      "SkillId": 41,
+      "Level": 1,
+      "BurstRaw": 11,
+      "UseRange": 96,
+      "DamageX": 200,
+      "DefenseAmplifierZ": 2,
+      "DamageVector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+      "AmplifierVector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100"
+    },
+    "damageProbability": 100,
+    "amplifierProbability": 100,
+    "defenseInputs": [
+      {
+        "external": 0,
+        "percent": 0
+      },
+      {
+        "external": 4,
+        "percent": 8
+      },
+      {
+        "external": 100,
+        "percent": 200
+      }
+    ],
+    "rejections": 12,
+    "immutabilityCheck": true,
+    "costVariant": null,
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "costVariant": {
+    "status": "DAXUMI_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "sourceSkillId": 41,
+    "level": 1,
+    "descriptor": {
+      "damage": {
+        "vector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+        "factors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          200,
+          0,
+          0,
+          0,
+          20,
+          0,
+          100,
+          100
+        ]
+      },
+      "amplifier": {
+        "vector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100",
+        "factors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          100,
+          100
+        ]
+      }
+    },
+    "parametersSha256": "1ca465708ebe29f595a1b7a1f0ffd5e552adb0b61db0bf7c8b2faf04c1a1aa78",
+    "rowSha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390",
+    "row": {
+      "SkillId": 41,
+      "Level": 1,
+      "BurstRaw": 11,
+      "UseRange": 96,
+      "DamageX": 200,
+      "DefenseAmplifierZ": 2,
+      "DamageVector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+      "AmplifierVector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100"
+    },
+    "damageProbability": 100,
+    "amplifierProbability": 100,
+    "defenseInputs": [
+      {
+        "external": 0,
+        "percent": 0
+      },
+      {
+        "external": 4,
+        "percent": 8
+      },
+      {
+        "external": 100,
+        "percent": 200
+      }
+    ],
+    "rejections": 13,
+    "immutabilityCheck": true,
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "cost": 3,
+      "staticEffectiveTableVerified": true,
+      "originalParametersUnchanged": true,
+      "changedSourceAliasRejected": true
+    },
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "variantValidation": "Shared schema, effective-table pin and static RuntimeSkillGasTable validator only; no complete startup/cast claim.",
+  "oldOutputChecks": "Old actual Host Row invoked by reflection (source construction only), serialized bytes equal. Constant contract values unchanged. Both pure probabilities100 and defense outputs0/8/200 unchanged. Live serialized Resolve traces not executed; tail construction/flow exact except equivalent operand references.",
+  "independentReadOnlyReview": {
+    "reviewer": "/root/audit_remaining_configuration_consumers",
+    "status": "NO_BLOCKER_BOUNDED_READ_ONLY_REVIEW",
+    "scope": "Two production files and static dependencies only; no builds/tests/writes.",
+    "findings": [
+      "One private Lazy tuple retains exact old seal/master/table/Create gates and row shape, while preserving immutable original Parameters.",
+      "Resolve Row initializes the same tuple before existing finite profile/domain checks; post-hit accessor creates no new source IO/load point.",
+      "Full factors10..14 supply the same amplifier/damage probability sites and both amplifier trace fields; each result stays100 in the existing closed profile.",
+      "Helper defaults are distinguished from authored PB20; no arbitrary caller/saved/cost-profile authority.",
+      "Hit early return, ID4-before10 ordering, draws, defense slots/formula, caps/stages/gas and companion nonadmission remain unchanged.",
+      "No Lua or runtime mutation added."
+    ]
+  },
+  "noFullSourceTreeCopy": true,
+  "resolveSelectDrawCalled": false,
+  "originalLuaOrGsExecuted": false,
+  "hostOrStoreStarted": false,
+  "sharedSourceWrites": false,
+  "gitWrites": false,
+  "rootPending": [
+    "Actual Host/PDB correspondence",
+    "Versioned V13 lock raw-byte protection",
+    "Deployed85-line V13 result; exact83 old noncheckpoint observations and unchanged checkpoint",
+    "Root alone publishes and verifies remote bytes"
+  ]
+}

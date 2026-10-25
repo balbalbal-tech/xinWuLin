@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <!-- Two actual production sources intentionally shadows their frozen Host types;
+         no reader/signature stubs. Suppression is test-only. -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <DaxumiHostDirectory Condition="'$(DaxumiHostDirectory)'==''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0</DaxumiHostDirectory>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(DaxumiHostDirectory)/*.dll" Exclude="$(DaxumiHostDirectory)/Jianxia2.BusinessHost.Tests.dll" />
+    <Compile Include="../../server-business/Online/ActiveSkills/DaxumiSource.cs" Link="Production/DaxumiSource.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs" Link="Production/ConfiguredDaxumiL1Parameters.cs" />
+    <Content Include="$(DaxumiHostDirectory)/CombatSkills/**/*" Link="CombatSkills/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(DaxumiHostDirectory)/config/**/*" Link="config/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

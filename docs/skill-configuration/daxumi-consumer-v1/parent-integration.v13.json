@@ -1,0 +1,154 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V13",
+  "dateUtc": "2026-10-25",
+  "sourcePacketManifest": "/workspace/scratch/82170c2f696a/skill-daxumi-consumer-configuration-20261025/manifest.json",
+  "sourcePacketManifestSha256": "a8c4caaa09a4bf232f54dee8b099b15b26fd1a286781dad1cd6995d94a437956",
+  "frozen12PacketModified": false,
+  "actualSnapshotNote": "Root reports actual Host includes Root metadata predecessor already published atabda073. This report identifies the combined compiled bytes, not a skill-only binary.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "85329fb13c8a6dc74a8ec55bec845e8efeed09e1eec4bd64ebbb86d973624fd4",
+    "pdbSha256": "147fc8969ec73ab1dc22cd86df14955ae2e34ac73c31e31dc82686666918b877",
+    "passiveDocumentCount": 681,
+    "mismatches": 0,
+    "all681SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/daxumi-v13-proof.json",
+      "bytes": 251781,
+      "sha256": "5ed4a13bdd69bb09aea1e0df15a3961651956bf66c8f738ab52d4636e4f15ecb",
+      "gitBlob": "6995fd4cd598cfd4011dacc379ffa15ef9c08582"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/daxumi-v13-host-build.log",
+        "bytes": 13664,
+        "sha256": "1e24200668741e7cec4c459e2717f4efdc65979dd7cc0cfac76e1fb0d92c3005",
+        "gitBlob": "07a8be2cfb2f889e9592b5564f90c66b01ef009b"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/daxumi-v13-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "cd5469c8fdd92a4523c868e149c1c48a14797ee07fe0182ee6039ec6702a32ae",
+        "gitBlob": "123060f226fe0c653f3a540a7847cdda853c3747"
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 85,
+    "result": {
+      "path": "docs/skill-configuration/daxumi-consumer-v1/preflight.v13.20261025.jsonl",
+      "bytes": 25671,
+      "sha256": "aefc5e6a810c9a853bd137292b20cc72f93eb26279820c82e088b1c14115020d",
+      "gitBlob": "f21eb201892934a36baa21a9ff36d9d382c2fa90"
+    },
+    "checkpointPins": {
+      "sources": 75,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV13Sha256": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+    "checkerDll": {
+      "bytes": 58368,
+      "sha256": "030d26f7da117fbb16de63cf433ca54d450fc16cc491935b2c25118ea72a2205",
+      "gitBlob": "8387c44547b376a323e2e8331f8a1f7a5abb31fd"
+    },
+    "checkerPdb": {
+      "bytes": 19564,
+      "sha256": "b0c612a6728e227394de7c12dd0ac1a2414af48d6746fb23c2056cbd1bc07eca",
+      "gitBlob": "3e751cf4b237a26f20ef667b7601becb474bf75a"
+    },
+    "finalStatus": "pass",
+    "priorV12ResultSha256": "6403a23e89fc5ecf70745914d947e06f74e7181aa1a7c384b4775a4a3b861668",
+    "priorV12NoncheckpointLines": 83,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "checkpointAlsoByteIdentical": true,
+    "all84PriorLinesByteIdentical": true,
+    "oldNoncheckpointConcatenationSha256": "014fbe5dda8a855583e332889f3981c53c05f891df77497d1596ab0213a2349e",
+    "oneNewObservation": "daxumiConsumerParameters"
+  },
+  "sourceOwnershipVerification": {
+    "exactTwoChangedSourcePins": [
+      {
+        "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+        "beforeSha256": "84838c0c06b02a09b648c2a6af4b4df0d5085326e86e07318656fe59fe47a327",
+        "afterSha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+        "beforeSha256": "1aaff203de4f08d7c53bf509f4694f2b79245dc429dad3b71a8723d4a9fc900e",
+        "afterSha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b"
+      }
+    ],
+    "changedSourceBytesMatchFrozenOverlayExpectedV13AndPdb": true,
+    "unchangedDependencySourceHashesRechecked": [
+      {
+        "path": "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+        "bytes": 4102,
+        "sha256": "192fa22cdf7f22486c8db5f7ace36b649f737afd80ada283d30099ea523f3d84",
+        "gitBlob": "a649d90b3a7076cb7bd18a81c0a47c6222c50f87"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+        "bytes": 2732,
+        "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b",
+        "gitBlob": "10d5e5fb0cab41024d8c8f5d4e3f30df41cd0578"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+        "bytes": 7445,
+        "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+        "gitBlob": "1f688f755758caa13554847422c13b9cddc5e609"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/Resources/daxumi-l1-row.v1.json",
+        "bytes": 1677,
+        "sha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b",
+        "gitBlob": "567a35fa89b5167dc5e92fe37a09818726207285"
+      },
+      {
+        "path": "server-business/Online/MobilePracticeMissileSource.cs",
+        "bytes": 8016,
+        "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
+        "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/Type1PrimaryKernel.cs",
+        "bytes": 5498,
+        "sha256": "7cbcaa3aea65a4183dd8f89e3d7320e4e23b76e0c921c4cac26c2f8408080c62",
+        "gitBlob": "d542e01997fb14da7c8b502223163853d2de04f0"
+      },
+      {
+        "path": "server-business/Online/Training/TrainingArithmetic.cs",
+        "bytes": 12920,
+        "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+        "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+      }
+    ],
+    "sameIndependentSnapshotResource": "ConfiguredRootLevels.Daxumi41L1",
+    "snapshotSha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b",
+    "ownershipBoundary": "Source-review evidence plus exact captured-source/PDB identities: same private Lazy owns row and immutable parameters, same original seal/master/table gates, no caller or cost-profile selection and no extra source IO point.",
+    "resourceRuntimeAndDeployedPinsUnchanged": true,
+    "newDeployedPins": 0
+  },
+  "additionalExecution": {
+    "checkerInvokedByThisVerification": false,
+    "tamperChecks": "NOT_RUN_NO_NEW_DEPLOYMENT_PINS_AS_REQUESTED",
+    "sourceOrCompiledOutputCopied": false,
+    "compiledOutputsReadOnly": true,
+    "rootOwnedCheckoutReportPreserved": true
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}

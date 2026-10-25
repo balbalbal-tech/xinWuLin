@@ -1,0 +1,38 @@
+{
+  "baseCommit": "62e3c6a7e9a949c3add43e70623c1f063ba5b009",
+  "existingSourcePinsChanged": [
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "beforeSha256": "84838c0c06b02a09b648c2a6af4b4df0d5085326e86e07318656fe59fe47a327",
+      "afterSha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+      "beforeSha256": "1aaff203de4f08d7c53bf509f4694f2b79245dc429dad3b71a8723d4a9fc900e",
+      "afterSha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b"
+    }
+  ],
+  "newReviewedSourceFiles": [],
+  "newRawByteProtectionPaths": [
+    "tools/configuration-startup-preflight/expected.v13.json"
+  ],
+  "existingRawByteProtectionRequired": [
+    "server-business/Online/ActiveSkills/DaxumiSource.cs",
+    "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs"
+  ],
+  "expectedV13Sha256": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+  "reviewedSourceCount": 75,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 12,
+  "newDeployedOriginalFiles": [],
+  "expectedLines": 85,
+  "previousV12NoncheckpointLines": 83,
+  "oldObservationsExpectedUnchanged": true,
+  "checkpointObservationExpectedUnchanged": true,
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "actualUpdatedHostBuild": "PENDING_ROOT",
+  "deployedV13Result": "PENDING_ROOT_NOT_GENERATED"
+}

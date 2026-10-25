@@ -1,0 +1,91 @@
+{
+  "status": "PASS_EXACT_REVERSION_PROOF",
+  "productionFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "base": {
+        "bytes": 5912,
+        "sha256": "84838c0c06b02a09b648c2a6af4b4df0d5085326e86e07318656fe59fe47a327",
+        "gitBlob": "7eb7481915ec05c0f2c19d0529f0465fa6af14f9"
+      },
+      "new": {
+        "bytes": 6309,
+        "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800",
+        "gitBlob": "43d31d27339326f5543442fb20793c7bc265994c"
+      }
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+      "base": {
+        "bytes": 2184,
+        "sha256": "1aaff203de4f08d7c53bf509f4694f2b79245dc429dad3b71a8723d4a9fc900e",
+        "gitBlob": "61c93dfac52d0389f0124c15b94cec145d9d2e8b"
+      },
+      "new": {
+        "bytes": 2490,
+        "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b",
+        "gitBlob": "2591efc286362c38a6de9508a12816ee4cf53358"
+      }
+    }
+  ],
+  "revertingOnlyTupleRetentionAccessorAndProbabilityOperandSubstitutionsRestoresBothExactBaseFiles": true,
+  "oldCreateDomainAndMasterTableSourceErrorsUnchanged": true,
+  "rowSerializationSha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390",
+  "preserved": [
+    "source41/L1 admission and errors",
+    "RequireFiniteProfile and externalPercent/HP guards",
+    "hit early miss and ID4-before10 magic order",
+    "all DrawProbability calls/seeds and number/order of draws",
+    "same AddEnemyDefensePercent formula and external9e/internal9d slots",
+    "defense/cap/range/stage/Gas/selector/constants",
+    "no child186/187 new admission",
+    "all record/property/network/save shapes and trace branches"
+  ],
+  "probabilityTraceFields": "Both existing AmplifierProbability fields now receive the exact computed100; no new trace property.",
+  "operationalBoundary": "No new file read or native dependency. Existing Row load initializes the same snapshot/master/table validation before old profile checks. The later accessor reads an already populated private Lazy. The added amplifier pure formula uses sealed defaults under the unchanged finite profile and yields100; it introduces no new admitted input/error domain.",
+  "unchangedSources": [
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+      "bytes": 4102,
+      "sha256": "192fa22cdf7f22486c8db5f7ace36b649f737afd80ada283d30099ea523f3d84",
+      "gitBlob": "a649d90b3a7076cb7bd18a81c0a47c6222c50f87"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "bytes": 2732,
+      "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b",
+      "gitBlob": "10d5e5fb0cab41024d8c8f5d4e3f30df41cd0578"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "bytes": 7445,
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+      "gitBlob": "1f688f755758caa13554847422c13b9cddc5e609"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/daxumi-l1-row.v1.json",
+      "bytes": 1677,
+      "sha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b",
+      "gitBlob": "567a35fa89b5167dc5e92fe37a09818726207285"
+    },
+    {
+      "path": "server-business/Online/MobilePracticeMissileSource.cs",
+      "bytes": 8016,
+      "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
+      "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Type1PrimaryKernel.cs",
+      "bytes": 5498,
+      "sha256": "7cbcaa3aea65a4183dd8f89e3d7320e4e23b76e0c921c4cac26c2f8408080c62",
+      "gitBlob": "d542e01997fb14da7c8b502223163853d2de04f0"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+    }
+  ],
+  "separateNotImplemented": "Older isolated GS35 QA literal operands remain deferred because they lack an independent original damage reader and sit across mutation/replay boundaries. No claim that all skills are configured."
+}
