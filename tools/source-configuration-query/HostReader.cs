@@ -107,13 +107,49 @@ internal static class SourceConfigurationHostReader
         };
     private static object Item(string view, int genre, int detail, int particular)
     {
-        View(view, "raw", "restrictions", "native-keys", "native-initial-writes");
+        View(view, "raw", "restrictions", "native-keys", "native-initial-writes", "usable-initial-writes");
         var key = new SourceItemKey(genre, detail, particular);
         var source = SourceItemConfiguration.Current;
         var canonical = source.FindAll(key);
         object result;
         bool available;
-        if (view == "native-initial-writes")
+        if (view == "usable-initial-writes")
+        {
+            var evidence = SourceNativeItemUsableInitialWriteConfiguration.Current;
+            var parsed = evidence.Declarations.FindParsedDeclarations(new(genre, detail, particular));
+            SourceNativeItemStoredKey? stored = genre <= 255 && detail <= 255 && particular <= 65535
+                ? new((byte)genre, (byte)detail, (ushort)particular) : null;
+            var storedRows = stored.HasValue ? evidence.Declarations.FindStoredDeclarations(stored.Value)
+                : Array.Empty<SourceNativeItemTemplateKeyRow>();
+            var parsedWrites = evidence.FindParsedDeclarations(new(genre, detail, particular));
+            var storedWrites = stored.HasValue ? evidence.FindStoredDeclarations(stored.Value)
+                : Array.Empty<SourceNativeItemUsableInitialWriteRow>();
+            var excludedParsed = parsed.Where(r => evidence.ExcludedGenre2Declarations.Any(e => ReferenceEquals(e, r))).ToArray();
+            var excludedStored = storedRows.Where(r => evidence.ExcludedGenre2Declarations.Any(e => ReferenceEquals(e, r))).ToArray();
+            bool projectionAvailable = parsedWrites.Count > 0 || storedWrites.Count > 0;
+            available = parsed.Count > 0 || storedRows.Count > 0 || canonical.Count > 0;
+            result = new
+            {
+                evidenceScope = SourceNativeItemUsableInitialWriteConfiguration.EvidenceScope,
+                precondition = SourceNativeItemUsableInitialWriteConfiguration.PinnedBytesAndSelectionPrecondition,
+                exactParsedInitialWrites = parsedWrites, exactRepresentableStoredKey = stored,
+                exactStoredInitialWrites = storedWrites, exactParsedDeclarations = parsed,
+                exactStoredDeclarations = storedRows, excludedGenre2ParsedDeclarations = excludedParsed,
+                excludedGenre2StoredDeclarations = excludedStored, canonicalCandidates = canonical,
+                projectionAvailable,
+                cohortStatus = projectionAvailable ? "matched-owned-usable-genre1-initial-write-evidence"
+                    : excludedParsed.Length > 0 || excludedStored.Length > 0 ? "matched-excluded-genre2-source-declaration"
+                    : available ? "source-declaration-outside-usable-genre1-projection" : "no-source-candidates-in-pinned-catalog",
+                coverage = new { sourceTableDeclaredRows = evidence.SourceTable.Rows.Count,
+                    inDomainRows = evidence.Rows.Count, excludedGenre2Rows = evidence.ExcludedGenre2Declarations.Count },
+                storedComparisonStatus = stored.HasValue ? "exact-raw-tuple-equality-only" : "raw-tuple-not-representable-no-narrowing-performed",
+                laterFinalState = SourceNativeItemUnprovenOutcome.Unknown,
+                nativeDuplicateOutcome = SourceNativeItemUnprovenOutcome.Unknown,
+                selectedWinner = (object?)null, evidence.RuntimeEnabled,
+                interpretation = "initial-native-offsets-and-bits-not-gameplay-units-or-enabled-effects"
+            };
+        }
+        else if (view == "native-initial-writes")
         {
             var evidence = SourceNativeItemBaseScalarInitialWriteConfiguration.Current;
             var native = evidence.Declarations;
@@ -178,7 +214,7 @@ internal static class SourceConfigurationHostReader
     }
     private static object Task(string view, int id, string root)
     {
-        View(view, "raw", "references", "finish-plan", "finish-item-links", "prize-targets");
+        View(view, "raw", "references", "finish-plan", "finish-item-links", "prize-targets", "scalar-prizes");
         var keys = new { table = "main", sourceTaskId = id };
         var provenance = new { sourceRepository = "balbalbal-tech/gs", sourceRevision = Revision,
             scope = "StarterStorySourceCatalogOriginalTablesOnlyNotAllGameTasks",
@@ -203,6 +239,23 @@ internal static class SourceConfigurationHostReader
                 expressions = x.Expressions.Select(e => new { e.Phase, e.TargetTable, e.RawExpression,
                     e.SyntaxStatus, e.Tokens, e.SourceColumn, e.SyntaxTree }).ToArray()
             }).ToArray();
+        else if (view == "scalar-prizes")
+        {
+            var scalar = GsTaskScalarPrizeSourceIndex.Pinned(SourceBytes(root, "main"), SourceBytes(root, "prize"),
+                BoundedTaskBytes(Path.Combine(root, "original", "script", "task", "global_task", "gtask_head.lua")),
+                BoundedTaskBytes(Path.Combine(root, "original", "script", "lib", "globalfunctions.lua")),
+                catalog.Tables["prize"]);
+            result = new
+            {
+                scalar.MainDocumentSha256, scalar.PrizeDocumentSha256, scalar.HandlerDocumentSha256,
+                scalar.HelperDocumentSha256, scalar.AmountDomain, scalar.DispatchReturnMeaning,
+                scalar.RuntimeEnabled, scalar.TransactionAuthority, scalar.SyntheticFixture,
+                tasks = scalar.FindTask(id), catalogDeclarationCount = scalar.Declarations.Count,
+                catalogDeclarationScope = "five-scalar-prize-kinds-in-pinned-catalog-not-all-rewards"
+            };
+            diagnostics = diagnostics.Concat(new[] { "conditional-source-calls-not-awards-or-transactions",
+                "Activity-no-active-grant-and-level-dependent-expressions-remain-explicit" });
+        }
         else if (view == "prize-targets")
         {
             var targets = GsTaskPrizeTargetSourceIndex.Pinned(SourceBytes(root, "main"), SourceBytes(root, "prize"),

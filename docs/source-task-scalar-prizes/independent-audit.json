@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "checks": 5108,
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourcePins": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "bytes": 98596
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "bytes": 61985
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "bytes": 56090
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "bytes": 123837
+    }
+  ],
+  "declarationCounts": {
+    "Exp": 67,
+    "Score": 6,
+    "Money": 20,
+    "Activity": 1,
+    "YinQuan": 1
+  },
+  "referenceCounts": {
+    "Exp": 1176,
+    "Score": 135,
+    "Money": 71,
+    "Activity": 10,
+    "YinQuan": 9
+  },
+  "literalDeclarations": 94,
+  "levelDependentUnevaluatedDeclarations": 1,
+  "scalarReferenceOccurrences": 1401,
+  "referencingMainRows": 1176,
+  "expressionPrize193ReferenceCount": 13,
+  "activityPrize1115ReferenceCount": 10,
+  "sourceWindows": [
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1668,
+      "lastPhysicalLine": 1675,
+      "byteOffset": 47453,
+      "byteLength": 195,
+      "windowSha256": "2c6f1aec0c77ee49cb49664efbad11fbff4cf870c8cacb3a418ef40f51168576",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6Z2l2ZV9leHAoblZhbHVlMSkNCglpZiBuVmFsdWUxID09ICIiIHRoZW4NCgkJcmV0dXJuIG5pbDsNCgllbmQNCglsb2NhbCBuTHYgPSBHZXRMZXZlbCgpOw0KCW5WYWx1ZTEgPSBnc3ViKG5WYWx1ZTEsIkx2IixuTHYpOw0KCWRvc3RyaW5nKCJnZl9Nb2RpZnkoJ0V4cCcsIi4ublZhbHVlMS4uIikiKTsNCmVuZA0K",
+      "asciiEscaped": "function tGtPrize:give_exp(nValue1)\r\n\tif nValue1 == \"\" then\r\n\t\treturn nil;\r\n\tend\r\n\tlocal nLv = GetLevel();\r\n\tnValue1 = gsub(nValue1,\"Lv\",nLv);\r\n\tdostring(\"gf_Modify('Exp',\"..nValue1..\")\");\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1899,
+      "lastPhysicalLine": 1899,
+      "byteOffset": 53838,
+      "byteLength": 40,
+      "windowSha256": "256cff773ac6301bd9a2f88c75e6c11c13fad04b22327fad1be57bd54a5fce3f",
+      "rawBase64": "CUV4cCA9IHRHdFByaXplLmdpdmVfZXhwLAkJCS0tuPjT6L6t0ekNCg==",
+      "asciiEscaped": "\tExp = tGtPrize.give_exp,\t\t\t--\\xb8\\xf8\\xd3\\xe8\\xbe\\xad\\xd1\\xe9\r\n"
+    },
+    {
+      "sourcePath": "script/lib/globalfunctions.lua",
+      "sourceSha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "firstPhysicalLine": 336,
+      "lastPhysicalLine": 342,
+      "byteOffset": 10748,
+      "byteLength": 264,
+      "windowSha256": "691c9f6058533e887cc7e65128ac97f29b96dfe602b3e1dbaa03980e6eb5ac98",
+      "rawBase64": "CWlmIHN0clR5cGUgPT0gIkV4cCIgdGhlbg0KCQlpZiBub3QgbkNvdW50IG9yIG5Db3VudCA+IDIwMDAwMDAwMDAgb3IgbkNvdW50IDwgLTIwMDAwMDAwMDAgdGhlbg0KCQktLQlXcml0ZUxvZygiWyIuLnN0ckxvZy4uIl1cdGdmX01vZGlmeSBFcnJvcjpcdCIuLkdldE5hbWUoKS4uIiBnb3QgIi4ubkNvdW50Li4iICIuLnN0clR5cGUpOw0KCQkJcmV0dXJuIDA7DQoJCWVuZA0KCQlNb2RpZnlFeHAobkNvdW50KTsNCgkJc3RyU2hvdyA9IG5Db3VudC4uIr6t0ekiOw0K",
+      "asciiEscaped": "\tif strType == \"Exp\" then\r\n\t\tif not nCount or nCount > 2000000000 or nCount < -2000000000 then\r\n\t\t--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify Error:\\t\"..GetName()..\" got \"..nCount..\" \"..strType);\r\n\t\t\treturn 0;\r\n\t\tend\r\n\t\tModifyExp(nCount);\r\n\t\tstrShow = nCount..\"\\xbe\\xad\\xd1\\xe9\";\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1766,
+      "lastPhysicalLine": 1774,
+      "byteOffset": 49727,
+      "byteLength": 244,
+      "windowSha256": "34213763cbfb4908852584712b072710186ec296d9a88bd6366039a60b6726e6",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6dG9uZ19zY29yZShuVmFsdWUxKQ0KCW5WYWx1ZTEgPSB0b251bWJlcihuVmFsdWUxKTsNCglpZiBuVmFsdWUxID09IG5pbCB0aGVuDQoJCXJldHVybiBuaWw7DQoJZW5kDQoJTW9kaWZ5UGxheWVyQ3VyV2Vla1Njb3JlKG5WYWx1ZTEpOw0KCU1vZGlmeVRvbmdDdXJXZWVrU2NvcmUoblZhbHVlMSk7DQoJTXNnMlBsYXllcigixPrK1bW9wcsiLi5uVmFsdWUxLi4iyc3JxrejtvHWtaOhIik7DQplbmQNCg==",
+      "asciiEscaped": "function tGtPrize:tong_score(nValue1)\r\n\tnValue1 = tonumber(nValue1);\r\n\tif nValue1 == nil then\r\n\t\treturn nil;\r\n\tend\r\n\tModifyPlayerCurWeekScore(nValue1);\r\n\tModifyTongCurWeekScore(nValue1);\r\n\tMsg2Player(\"\\xc4\\xfa\\xca\\xd5\\xb5\\xbd\\xc1\\xcb\"..nValue1..\"\\xc9\\xcd\\xc9\\xc6\\xb7\\xa3\\xb6\\xf1\\xd6\\xb5\\xa3\\xa1\");\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1907,
+      "lastPhysicalLine": 1907,
+      "byteOffset": 54230,
+      "byteLength": 60,
+      "windowSha256": "bdedb9f1175e002ce2d6c76df4b6c8435e28e167e61f642f78b40587007e4886",
+      "rawBase64": "CVNjb3JlID0gdEd0UHJpemUudG9uZ19zY29yZSwgICAgIC0tuPjT6MnNyca3o7bx1rWjqLDvu+GjqQ0K",
+      "asciiEscaped": "\tScore = tGtPrize.tong_score,     --\\xb8\\xf8\\xd3\\xe8\\xc9\\xcd\\xc9\\xc6\\xb7\\xa3\\xb6\\xf1\\xd6\\xb5\\xa3\\xa8\\xb0\\xef\\xbb\\xe1\\xa3\\xa9\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1735,
+      "lastPhysicalLine": 1740,
+      "byteOffset": 49141,
+      "byteLength": 137,
+      "windowSha256": "fff3df7b28874485484b039c38ea6dcc21bd3ff851239febc959608783cb3926",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6Z2l2ZV9tb25leShuVmFsdWUxKQ0KCWlmIG5WYWx1ZTEgPT0gIiIgdGhlbg0KCQlyZXR1cm4gbmlsOw0KCWVuZA0KCWRvc3RyaW5nKCJnZl9Nb2RpZnkoJ01vbmV5JywiLi5uVmFsdWUxLi4iKSIpOw0KZW5kDQo=",
+      "asciiEscaped": "function tGtPrize:give_money(nValue1)\r\n\tif nValue1 == \"\" then\r\n\t\treturn nil;\r\n\tend\r\n\tdostring(\"gf_Modify('Money',\"..nValue1..\")\");\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1903,
+      "lastPhysicalLine": 1903,
+      "byteOffset": 54033,
+      "byteLength": 42,
+      "windowSha256": "7bef57b6dbda4e4fd42902f7f37652881702492be1bddc5bdd24fbe0852810e0",
+      "rawBase64": "CU1vbmV5ID0gdEd0UHJpemUuZ2l2ZV9tb25leSwJCQktLbj40+jHrg0K",
+      "asciiEscaped": "\tMoney = tGtPrize.give_money,\t\t\t--\\xb8\\xf8\\xd3\\xe8\\xc7\\xae\r\n"
+    },
+    {
+      "sourcePath": "script/lib/globalfunctions.lua",
+      "sourceSha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "firstPhysicalLine": 347,
+      "lastPhysicalLine": 354,
+      "byteOffset": 11122,
+      "byteLength": 248,
+      "windowSha256": "1200906f681762df182ecef2b51a5b08bd37e05beb60c1b6bfea00e60b1013b8",
+      "rawBase64": "CWVsc2VpZiBzdHJUeXBlID09ICJNb25leSIgdGhlbg0KCQlpZiBuQ291bnQgPCAwIHRoZW4NCgkJLS0JV3JpdGVMb2coIlsiLi5zdHJMb2cuLiJdXHRnZl9Nb2RpZnkgRXJyb3I6XHQiLi5HZXROYW1lKCkuLiIgZ290ICIuLm5Db3VudC4uIiAiLi5zdHJUeXBlKTsNCgkJCXJldHVybiAwDQoJCWVuZA0KCQlFYXJuKG5Db3VudCk7DQoJCXN0clNob3cgPSBnZl9HZXRNb25leVN0cmluZyhuQ291bnQpOw0KCQluTXNnMlBsYXllciA9IDA7DQo=",
+      "asciiEscaped": "\telseif strType == \"Money\" then\r\n\t\tif nCount < 0 then\r\n\t\t--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify Error:\\t\"..GetName()..\" got \"..nCount..\" \"..strType);\r\n\t\t\treturn 0\r\n\t\tend\r\n\t\tEarn(nCount);\r\n\t\tstrShow = gf_GetMoneyString(nCount);\r\n\t\tnMsg2Player = 0;\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1751,
+      "lastPhysicalLine": 1756,
+      "byteOffset": 49445,
+      "byteLength": 144,
+      "windowSha256": "62d64513059a9c4d10afef6fdb9beba36c922b731beb3909a5520a2363685094",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6Z2l2ZV9hY3Rpdml0eShuVmFsdWUxKQ0KCWlmIG5WYWx1ZTEgPT0gIiIgdGhlbg0KCQlyZXR1cm4gbmlsOw0KCWVuZA0KLS0JZG9zdHJpbmcoImdmX01vZGlmeSgnWWluSnVhbicsIi4ublZhbHVlMS4uIikiKTsNCmVuZA0K",
+      "asciiEscaped": "function tGtPrize:give_activity(nValue1)\r\n\tif nValue1 == \"\" then\r\n\t\treturn nil;\r\n\tend\r\n--\tdostring(\"gf_Modify('YinJuan',\"..nValue1..\")\");\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1919,
+      "lastPhysicalLine": 1919,
+      "byteOffset": 54847,
+      "byteLength": 51,
+      "windowSha256": "d4c5382e6b459fa33791c0a724a6eec1098a2c6c6e9a4347279464a2f8b7cbb5",
+      "rawBase64": "CUFjdGl2aXR5ID0gdEd0UHJpemUuZ2l2ZV9hY3Rpdml0eSwgCQkJLS24+Lvu1L62yA0K",
+      "asciiEscaped": "\tActivity = tGtPrize.give_activity, \t\t\t--\\xb8\\xf8\\xbb\\xee\\xd4\\xbe\\xb6\\xc8\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1743,
+      "lastPhysicalLine": 1748,
+      "byteOffset": 49290,
+      "byteLength": 141,
+      "windowSha256": "e9d32321db4c338001464c85353035f73bbd0a6dd47517982fe902baf765a46a",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6Z2l2ZV95aW5xdWFuKG5WYWx1ZTEpDQoJaWYgblZhbHVlMSA9PSAiIiB0aGVuDQoJCXJldHVybiBuaWw7DQoJZW5kDQoJZG9zdHJpbmcoImdmX01vZGlmeSgnWWluSnVhbicsIi4ublZhbHVlMS4uIikiKTsNCmVuZA0K",
+      "asciiEscaped": "function tGtPrize:give_yinquan(nValue1)\r\n\tif nValue1 == \"\" then\r\n\t\treturn nil;\r\n\tend\r\n\tdostring(\"gf_Modify('YinJuan',\"..nValue1..\")\");\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1918,
+      "lastPhysicalLine": 1918,
+      "byteOffset": 54800,
+      "byteLength": 47,
+      "windowSha256": "5ca797d7a12fb9b240540619ea41736cfbea0b6bd1cb7eebb303741dba53ce20",
+      "rawBase64": "CVlpblF1YW4gPSB0R3RQcml6ZS5naXZlX3lpbnF1YW4sIAkJCS0tuPjS+MivDQo=",
+      "asciiEscaped": "\tYinQuan = tGtPrize.give_yinquan, \t\t\t--\\xb8\\xf8\\xd2\\xf8\\xc8\\xaf\r\n"
+    },
+    {
+      "sourcePath": "script/lib/globalfunctions.lua",
+      "sourceSha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "firstPhysicalLine": 367,
+      "lastPhysicalLine": 369,
+      "byteOffset": 11764,
+      "byteLength": 93,
+      "windowSha256": "0f4aff11543195f81a3cc9324ae13489896d95b4dcbf868733d1864b296135ed",
+      "rawBase64": "CWVsc2VpZiBzdHJUeXBlID09ICJZaW5KdWFuIiB0aGVuDQoJCU1vZGlmeVlpbkp1YW4obkNvdW50LCAxKTsNCgkJc3RyU2hvdyA9IG5Db3VudC4uItL4yK8iOw0K",
+      "asciiEscaped": "\telseif strType == \"YinJuan\" then\r\n\t\tModifyYinJuan(nCount, 1);\r\n\t\tstrShow = nCount..\"\\xd2\\xf8\\xc8\\xaf\";\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 701,
+      "lastPhysicalLine": 709,
+      "byteOffset": 18777,
+      "byteLength": 449,
+      "windowSha256": "d8211283e16779dc02a28b9b4ac2229cc007806266b344b9157c31c20c45cb86",
+      "rawBase64": "CQkJCXNFeHByZXNzaW9uID0gdEd0UHJpemU6Z2V0X3N1YihUQUJMRV9HVF9NQUlOOmdldENlbGwoaSw4KSk7DQoJCQkJc3RyQ29uZGl0aW9uID0gImZ1bmN0aW9uIEd0QWN0aW9uKCkgcmV0dXJuICIuLnNFeHByZXNzaW9uLi4iIGVuZCI7DQoJCQkJZG9zdHJpbmcoc3RyQ29uZGl0aW9uKTsNCgkJCQl0R3ROcGNJbmZvW25UYXNrSURdLmRhdGFbNF0gPSBHdEFjdGlvbjsNCgkJCQktLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQ0KCQkJCXNFeHByZXNzaW9uID0gdEd0UHJpemU6Z2V0X3N1YihUQUJMRV9HVF9NQUlOOmdldENlbGwoaSw5KSk7DQoJCQkJc3RyQ29uZGl0aW9uID0gImZ1bmN0aW9uIEd0UHJpemUoKSByZXR1cm4gIi4uc0V4cHJlc3Npb24uLiIgZW5kIjsNCgkJCQlkb3N0cmluZyhzdHJDb25kaXRpb24pOw0KCQkJCXRHdE5wY0luZm9bblRhc2tJRF0uZGF0YVs1XSA9IEd0UHJpemU7DQo=",
+      "asciiEscaped": "\t\t\t\tsExpression = tGtPrize:get_sub(TABLE_GT_MAIN:getCell(i,8));\r\n\t\t\t\tstrCondition = \"function GtAction() return \"..sExpression..\" end\";\r\n\t\t\t\tdostring(strCondition);\r\n\t\t\t\ttGtNpcInfo[nTaskID].data[4] = GtAction;\r\n\t\t\t\t-----------------------\r\n\t\t\t\tsExpression = tGtPrize:get_sub(TABLE_GT_MAIN:getCell(i,9));\r\n\t\t\t\tstrCondition = \"function GtPrize() return \"..sExpression..\" end\";\r\n\t\t\t\tdostring(strCondition);\r\n\t\t\t\ttGtNpcInfo[nTaskID].data[5] = GtPrize;\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1923,
+      "lastPhysicalLine": 1938,
+      "byteOffset": 54952,
+      "byteLength": 737,
+      "windowSha256": "ae66a1a9d65c0e83a2ca5c0f9b79d784e809a72f8cd0ec29c1f37b82bf85014c",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6YWN0aW9uX3ByaXplKG5Db25kaXRpb25JRCkNCglnX0d0UHJpemUgPSBnX0d0UHJpemUgb3Ige30NCglpZiBub3QgZ19HdFByaXplW25Db25kaXRpb25JRF0gdGhlbg0KCQlnX0d0UHJpemVbbkNvbmRpdGlvbklEXSA9IHt9Ow0KCQlsb2NhbCBuSURSb3cgPSBUQUJMRV9HVF9QUklaRTpzZWxlY3RSb3dOdW0oMSxuQ29uZGl0aW9uSUQpOw0KCQlnX0d0UHJpemVbbkNvbmRpdGlvbklEXVsxXSA9IFRBQkxFX0dUX1BSSVpFOmdldENlbGwobklEUm93LDIpOw0KCQlmb3IgaSA9IDMsOCBkbw0KCQkJZ19HdFByaXplW25Db25kaXRpb25JRF1baS0xXSA9IFRBQkxFX0dUX1BSSVpFOmdldENlbGwobklEUm93LGkpOw0KCQllbmQNCgkJaWYgdEd0UHJpemUudFByaXplVHlwZVtnX0d0UHJpemVbbkNvbmRpdGlvbklEXVsxXV0gPT0gbmlsIHRoZW4NCgkJCXJldHVybiBuaWw7DQoJCWVuZA0KCWVuZA0KCWxvY2FsIG5Db25kaXRpb25UeXBlID0gZ19HdFByaXplW25Db25kaXRpb25JRF1bMV07DQoJdEd0UHJpemUudFByaXplVHlwZVtuQ29uZGl0aW9uVHlwZV0oc2VsZixnX0d0UHJpemVbbkNvbmRpdGlvbklEXVsyXSxnX0d0UHJpemVbbkNvbmRpdGlvbklEXVszXSxnX0d0UHJpemVbbkNvbmRpdGlvbklEXVs0XSxnX0d0UHJpemVbbkNvbmRpdGlvbklEXVs1XSxnX0d0UHJpemVbbkNvbmRpdGlvbklEXVs2XSxnX0d0UHJpemVbbkNvbmRpdGlvbklEXVs3XSk7DQoJcmV0dXJuIDE7DQo=",
+      "asciiEscaped": "function tGtPrize:action_prize(nConditionID)\r\n\tg_GtPrize = g_GtPrize or {}\r\n\tif not g_GtPrize[nConditionID] then\r\n\t\tg_GtPrize[nConditionID] = {};\r\n\t\tlocal nIDRow = TABLE_GT_PRIZE:selectRowNum(1,nConditionID);\r\n\t\tg_GtPrize[nConditionID][1] = TABLE_GT_PRIZE:getCell(nIDRow,2);\r\n\t\tfor i = 3,8 do\r\n\t\t\tg_GtPrize[nConditionID][i-1] = TABLE_GT_PRIZE:getCell(nIDRow,i);\r\n\t\tend\r\n\t\tif tGtPrize.tPrizeType[g_GtPrize[nConditionID][1]] == nil then\r\n\t\t\treturn nil;\r\n\t\tend\r\n\tend\r\n\tlocal nConditionType = g_GtPrize[nConditionID][1];\r\n\ttGtPrize.tPrizeType[nConditionType](self,g_GtPrize[nConditionID][2],g_GtPrize[nConditionID][3],g_GtPrize[nConditionID][4],g_GtPrize[nConditionID][5],g_GtPrize[nConditionID][6],g_GtPrize[nConditionID][7]);\r\n\treturn 1;\r\n"
+    },
+    {
+      "sourcePath": "script/task/global_task/gtask_head.lua",
+      "sourceSha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "firstPhysicalLine": 1942,
+      "lastPhysicalLine": 1947,
+      "byteOffset": 55712,
+      "byteLength": 230,
+      "windowSha256": "f091ab42526d8a890b137028f71ca5d091c6f26dfa066b2aa736791646a417f6",
+      "rawBase64": "ZnVuY3Rpb24gdEd0UHJpemU6Z2V0X3N1YihzRXhwcmVzc2lvbikNCglzRXhwcmVzc2lvbiA9IGdzdWIoc0V4cHJlc3Npb24sIiYiLCIgYW5kICIpOw0KCXNFeHByZXNzaW9uID0gZ3N1YihzRXhwcmVzc2lvbiwifCIsIiBvciAiKTsNCglzRXhwcmVzc2lvbiA9IGdzdWIoc0V4cHJlc3Npb24sIiglZCspIiwidEd0UHJpemU6YWN0aW9uX3ByaXplKCUxKSIpOw0KCXJldHVybiBzRXhwcmVzc2lvbg0KZW5kDQo=",
+      "asciiEscaped": "function tGtPrize:get_sub(sExpression)\r\n\tsExpression = gsub(sExpression,\"&\",\" and \");\r\n\tsExpression = gsub(sExpression,\"|\",\" or \");\r\n\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtPrize:action_prize(%1)\");\r\n\treturn sExpression\r\nend\r\n"
+    },
+    {
+      "sourcePath": "script/lib/globalfunctions.lua",
+      "sourceSha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "firstPhysicalLine": 333,
+      "lastPhysicalLine": 400,
+      "byteOffset": 10665,
+      "byteLength": 2176,
+      "windowSha256": "ced9b7d46559797b0b2dfb348e00fcb9096f7678f84b0d9bae7456f32d76c56e",
+      "rawBase64": "ZnVuY3Rpb24gZ2ZfTW9kaWZ5KHN0clR5cGUsbkNvdW50KQ0KCWxvY2FsIHN0clNob3cgPSAiIjsNCglsb2NhbCBuTXNnMlBsYXllciA9IDE7DQoJaWYgc3RyVHlwZSA9PSAiRXhwIiB0aGVuDQoJCWlmIG5vdCBuQ291bnQgb3IgbkNvdW50ID4gMjAwMDAwMDAwMCBvciBuQ291bnQgPCAtMjAwMDAwMDAwMCB0aGVuDQoJCS0tCVdyaXRlTG9nKCJbIi4uc3RyTG9nLi4iXVx0Z2ZfTW9kaWZ5IEVycm9yOlx0Ii4uR2V0TmFtZSgpLi4iIGdvdCAiLi5uQ291bnQuLiIgIi4uc3RyVHlwZSk7DQoJCQlyZXR1cm4gMDsNCgkJZW5kDQoJCU1vZGlmeUV4cChuQ291bnQpOw0KCQlzdHJTaG93ID0gbkNvdW50Li4ivq3R6SI7DQoJZWxzZWlmIHN0clR5cGUgPT0gIlJlcCIgdGhlbg0KCQlNb2RpZnlSZXB1dGF0aW9uKG5Db3VudCwwKTsNCgkJc3RyU2hvdyA9IG5Db3VudC4uIsn5zfsiDQoJCW5Nc2cyUGxheWVyID0gMDsNCgllbHNlaWYgc3RyVHlwZSA9PSAiTW9uZXkiIHRoZW4NCgkJaWYgbkNvdW50IDwgMCB0aGVuDQoJCS0tCVdyaXRlTG9nKCJbIi4uc3RyTG9nLi4iXVx0Z2ZfTW9kaWZ5IEVycm9yOlx0Ii4uR2V0TmFtZSgpLi4iIGdvdCAiLi5uQ291bnQuLiIgIi4uc3RyVHlwZSk7DQoJCQlyZXR1cm4gMA0KCQllbmQNCgkJRWFybihuQ291bnQpOw0KCQlzdHJTaG93ID0gZ2ZfR2V0TW9uZXlTdHJpbmcobkNvdW50KTsNCgkJbk1zZzJQbGF5ZXIgPSAwOw0KCWVsc2VpZiBzdHJUeXBlID09ICJQb3B1ciIgdGhlbg0KCQlsb2NhbCBuUG9wdXJMaW1pdCA9IEdldFBvcHVyTGltaXQoKQ0KCQlsb2NhbCBuUG9wdXIgPSBHZXRQb3B1cigpDQoJCWlmIChuUG9wdXIgKyBuQ291bnQpID4gblBvcHVyTGltaXQgdGhlbg0KCQkJTXNnMlBsYXllcigixOO1xNDezqrS0bTvtb3E47XEtci8tsnPz96jrNDezqrXqru7yqbDxc3+zfuhoyIpOw0KCQkJU2V0VGFzaygzMzYsIEdldFRhc2soMzM2KSArIG5Db3VudCk7DQoJCQlzdHJTaG93ID0gbkNvdW50Li4iyqbDxc3+zfsiOw0KCQkJTXNnMlBsYXllcigixPq78bXDwcsiLi5zdHJTaG93KTsNCgkJCXJldHVybiAwDQoJCWVuZA0KCQlNb2RpZnlQb3B1cihuQ291bnQpDQoJCXN0clNob3cgPSBuQ291bnQuLiLQ3s6qIjsNCgllbHNlaWYgc3RyVHlwZSA9PSAiWWluSnVhbiIgdGhlbg0KCQlNb2RpZnlZaW5KdWFuKG5Db3VudCwgMSk7DQoJCXN0clNob3cgPSBuQ291bnQuLiLS+MivIjsNCgllbHNlaWYgc3RyVHlwZSA9PSAiU2hpTWVuIiB0aGVuDQoJCVNldFRhc2soMzM2LCBHZXRUYXNrKDMzNikgKyBuQ291bnQpOw0KCQlzdHJTaG93ID0gbkNvdW50Li4iyqbDxc3+zfsiOw0KCWVsc2VpZiBzdHJUeXBlID09ICJKdW5Hb25nIiB0aGVuDQoJCWlmIEdldFRhc2soNzAxKSA+PSAwIHRoZW4NCgkJCVNldFRhc2soNzAxLCBHZXRUYXNrKDcwMSkgKyBuQ291bnQpDQoJCWVsc2UNCgkJCVNldFRhc2soNzAxLCBHZXRUYXNrKDcwMSkgLSBuQ291bnQpDQoJCWVuZA0KCQlzdHJTaG93ID0gbkNvdW50Li4ivvy5piINCgllbHNlaWYgc3RyVHlwZSA9PSAiWmhlblFpIiB0aGVuDQoJCUF3YXJkR2VudWluZVFpKG5Db3VudCk7DQoJCXN0clNob3cgPSBuaWw7DQoJZWxzZWlmIHN0clR5cGUgPT0gIlBvcHVyMiIgdGhlbg0KCQlsb2NhbCBUQVNLSURfQk9PS19QT1BVUjJfVE9UQUwJCQk9IDM0MDg7IC0tILbSu7vUxMD619zK/Q0KCQlsb2NhbCBUQVNLSURfQk9PS19QT1BVUjIJCQkJPSAzNDA5OwktLSC1scew1MTA+rXjyv0NCgkJZ2ZfTW9kaWZ5VGFzayhUQVNLSURfQk9PS19QT1BVUjIsIG5Db3VudCk7DQoJCWdmX01vZGlmeVRhc2soVEFTS0lEX0JPT0tfUE9QVVIyX1RPVEFMLCBuQ291bnQpOw0KCQlzdHJTaG93ID0gbkNvdW50Li4i1MTA+iINCgllbHNlIC0tIEVycm9yDQoJLS0JV3JpdGVMb2coIlsiLi5zdHJMb2cuLiJdXHRnZl9Nb2RpZnkgRXJyb3I6XHQiLi5HZXROYW1lKCkuLiIgTW9kaWZ5ICIuLm5Db3VudC4uIiAiLi5zdHJUeXBlICk7DQoJCXJldHVybiAwOw0KCWVuZA0KCWlmIHN0clNob3cgdGhlbg0KCQkgaWYgbk1zZzJQbGF5ZXIgfj0gMCB0aGVuDQoJCQlNc2cyUGxheWVyKCLE+rvxtcPByyIuLnN0clNob3cpOw0KCQllbmQNCgllbmQNCi0tCVdyaXRlTG9nKCJbIi4uc3RyTG9nLi4iXVx0Z2ZfTW9kaWZ5Olx0Ii4uR2V0TmFtZSgpLi4iIGdvdCAiLi5uQ291bnQuLiIgIi4uc3RyVHlwZSk7DQoJcmV0dXJuIDE7DQplbmQNCg==",
+      "asciiEscaped": "function gf_Modify(strType,nCount)\r\n\tlocal strShow = \"\";\r\n\tlocal nMsg2Player = 1;\r\n\tif strType == \"Exp\" then\r\n\t\tif not nCount or nCount > 2000000000 or nCount < -2000000000 then\r\n\t\t--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify Error:\\t\"..GetName()..\" got \"..nCount..\" \"..strType);\r\n\t\t\treturn 0;\r\n\t\tend\r\n\t\tModifyExp(nCount);\r\n\t\tstrShow = nCount..\"\\xbe\\xad\\xd1\\xe9\";\r\n\telseif strType == \"Rep\" then\r\n\t\tModifyReputation(nCount,0);\r\n\t\tstrShow = nCount..\"\\xc9\\xf9\\xcd\\xfb\"\r\n\t\tnMsg2Player = 0;\r\n\telseif strType == \"Money\" then\r\n\t\tif nCount < 0 then\r\n\t\t--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify Error:\\t\"..GetName()..\" got \"..nCount..\" \"..strType);\r\n\t\t\treturn 0\r\n\t\tend\r\n\t\tEarn(nCount);\r\n\t\tstrShow = gf_GetMoneyString(nCount);\r\n\t\tnMsg2Player = 0;\r\n\telseif strType == \"Popur\" then\r\n\t\tlocal nPopurLimit = GetPopurLimit()\r\n\t\tlocal nPopur = GetPopur()\r\n\t\tif (nPopur + nCount) > nPopurLimit then\r\n\t\t\tMsg2Player(\"\\xc4\\xe3\\xb5\\xc4\\xd0\\xde\\xce\\xaa\\xd2\\xd1\\xb4\\xef\\xb5\\xbd\\xc4\\xe3\\xb5\\xc4\\xb5\\xc8\\xbc\\xb6\\xc9\\xcf\\xcf\\xde\\xa3\\xac\\xd0\\xde\\xce\\xaa\\xd7\\xaa\\xbb\\xbb\\xca\\xa6\\xc3\\xc5\\xcd\\xfe\\xcd\\xfb\\xa1\\xa3\");\r\n\t\t\tSetTask(336, GetTask(336) + nCount);\r\n\t\t\tstrShow = nCount..\"\\xca\\xa6\\xc3\\xc5\\xcd\\xfe\\xcd\\xfb\";\r\n\t\t\tMsg2Player(\"\\xc4\\xfa\\xbb\\xf1\\xb5\\xc3\\xc1\\xcb\"..strShow);\r\n\t\t\treturn 0\r\n\t\tend\r\n\t\tModifyPopur(nCount)\r\n\t\tstrShow = nCount..\"\\xd0\\xde\\xce\\xaa\";\r\n\telseif strType == \"YinJuan\" then\r\n\t\tModifyYinJuan(nCount, 1);\r\n\t\tstrShow = nCount..\"\\xd2\\xf8\\xc8\\xaf\";\r\n\telseif strType == \"ShiMen\" then\r\n\t\tSetTask(336, GetTask(336) + nCount);\r\n\t\tstrShow = nCount..\"\\xca\\xa6\\xc3\\xc5\\xcd\\xfe\\xcd\\xfb\";\r\n\telseif strType == \"JunGong\" then\r\n\t\tif GetTask(701) >= 0 then\r\n\t\t\tSetTask(701, GetTask(701) + nCount)\r\n\t\telse\r\n\t\t\tSetTask(701, GetTask(701) - nCount)\r\n\t\tend\r\n\t\tstrShow = nCount..\"\\xbe\\xfc\\xb9\\xa6\"\r\n\telseif strType == \"ZhenQi\" then\r\n\t\tAwardGenuineQi(nCount);\r\n\t\tstrShow = nil;\r\n\telseif strType == \"Popur2\" then\r\n\t\tlocal TASKID_BOOK_POPUR2_TOTAL\t\t\t= 3408; -- \\xb6\\xd2\\xbb\\xbb\\xd4\\xc4\\xc0\\xfa\\xd7\\xdc\\xca\\xfd\r\n\t\tlocal TASKID_BOOK_POPUR2\t\t\t\t= 3409;\t-- \\xb5\\xb1\\xc7\\xb0\\xd4\\xc4\\xc0\\xfa\\xb5\\xe3\\xca\\xfd\r\n\t\tgf_ModifyTask(TASKID_BOOK_POPUR2, nCount);\r\n\t\tgf_ModifyTask(TASKID_BOOK_POPUR2_TOTAL, nCount);\r\n\t\tstrShow = nCount..\"\\xd4\\xc4\\xc0\\xfa\"\r\n\telse -- Error\r\n\t--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify Error:\\t\"..GetName()..\" Modify \"..nCount..\" \"..strType );\r\n\t\treturn 0;\r\n\tend\r\n\tif strShow then\r\n\t\t if nMsg2Player ~= 0 then\r\n\t\t\tMsg2Player(\"\\xc4\\xfa\\xbb\\xf1\\xb5\\xc3\\xc1\\xcb\"..strShow);\r\n\t\tend\r\n\tend\r\n--\tWriteLog(\"[\"..strLog..\"]\\tgf_Modify:\\t\"..GetName()..\" got \"..nCount..\" \"..strType);\r\n\treturn 1;\r\nend\r\n"
+    }
+  ],
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "actorContextFabricated": false,
+  "grantsPerformed": false
+}

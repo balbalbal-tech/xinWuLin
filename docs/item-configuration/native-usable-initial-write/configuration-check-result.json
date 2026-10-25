@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "checks": 10178,
+  "initialWriteRows": 477,
+  "excludedGenre2Rows": 3,
+  "projectionSha256": "69bf038de60c3c201a4c05e0452d1d7e0eac799897addbbc91d8748002ca4dfa",
+  "blankCells": {
+    "18": 114,
+    "28": 214,
+    "16": 194,
+    "17": 177
+  },
+  "nonzeroConditionalStores": 363,
+  "signedPositiveConditionalStores": 15,
+  "stable": {
+    "RestrictionRows": 18021,
+    "RestrictionSha256": "e11a2d24f275b1bf7c993c9896328cf798764e338f251c82d93eca17a187e6de",
+    "DeclarationRows": 30343,
+    "DeclarationSha256": "d00942c7c9bc9469f7cc89547133effc330853d14c25cb2c7762937901e139b2",
+    "PreludeRows": 127,
+    "PreludeSha256": "85295f97b9253a40fb6545e6150c2555a83245a345f0ddc37f94262f9ed7e7bc",
+    "BaseScalarRows": 30343,
+    "BaseScalarSha256": "8f8302ef1202304c8da22ec4c56aef087adb2692fa429d902ba35bcdd77738bc",
+    "ConsumableSelections": 5,
+    "StaticProfiles": 2,
+    "NewNoStateProfiles": 3,
+    "ConsumableSelectionSha256": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837",
+    "ConsumableOutputSha256": "9e8cbefc315e1cbdd49e4f4af8af09c01961be692f2683e6a9645dbd930fc8a7"
+  },
+  "selections": [
+    {
+      "Genre": 1,
+      "Detail": 0,
+      "Particular": 32,
+      "Profile": "static-immediate-percent-consumable-v1",
+      "PhysicalLine": 84,
+      "RawRowSha256": "9c427ce62192c89d3c4402eefbd197b9e8222bf4e85614da65c152333ed3a26a"
+    },
+    {
+      "Genre": 1,
+      "Detail": 0,
+      "Particular": 422,
+      "Profile": "static-immediate-percent-consumable-v1",
+      "PhysicalLine": 474,
+      "RawRowSha256": "562f033004ccedd693067feee403e2800a20706896eb9e04f6d0f2a25fd05fb0"
+    },
+    {
+      "Genre": 1,
+      "Detail": 0,
+      "Particular": 43,
+      "Profile": "new-zero-duration-immediate-percent-no-state-v1",
+      "PhysicalLine": 121,
+      "RawRowSha256": "b2857df4b3c3e890229e23256ce284c02a7f76618e7c4e51056d44177398cd2b"
+    },
+    {
+      "Genre": 1,
+      "Detail": 0,
+      "Particular": 46,
+      "Profile": "new-zero-duration-immediate-percent-no-state-v1",
+      "PhysicalLine": 124,
+      "RawRowSha256": "e660944d4c30fd2ed0b04705c358cfc23b3ec50118e56876a13ed2075940a1c1"
+    },
+    {
+      "Genre": 1,
+      "Detail": 0,
+      "Particular": 49,
+      "Profile": "new-zero-duration-immediate-percent-no-state-v1",
+      "PhysicalLine": 127,
+      "RawRowSha256": "e7de9c15b47d0a5737884aee0cfc698b15356c92364d9ad8b20a41331aaae6b5"
+    }
+  ],
+  "sourceConfigurationOnly": true,
+  "originalExecuted": false,
+  "rngExecuted": false,
+  "hostEntryExecuted": false,
+  "gameplayExecuted": false,
+  "runtimeAdmissionChanged": false,
+  "effectSymbolsResolvedOrEnabled": 0,
+  "laterFinalState": "Unknown"
+}

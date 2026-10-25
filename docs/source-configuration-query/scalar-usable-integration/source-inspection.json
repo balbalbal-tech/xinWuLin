@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "itemStaticOutputs": [
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/USABLE_INITIAL_WRITE_PINS.json",
+      "bytes": 17608,
+      "sha256": "90ce2d543a5ad94a1324d52e4408d72eefbadccb0d777a0c4d3e0dcdb6cc51ed",
+      "independentlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/constructor-disassembly.txt",
+      "bytes": 51799,
+      "sha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "independentlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/helpers-disassembly.txt",
+      "bytes": 6028,
+      "sha256": "eaece857039079f4780b8413265d9154dfaecec7553085fc5b3358de1e3ddf09",
+      "independentlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/producer-disassembly.txt",
+      "bytes": 102143,
+      "sha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "independentlyReproduced": true
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/usable-initial-write-row-projections.v1.json.gz",
+      "bytes": 32655,
+      "sha256": "1f6158a60affb089d09df8f458dbea942db8eb72d6617dbf35e581ac0786eeb2",
+      "independentlyReproduced": true
+    }
+  ],
+  "scalarAuditExactlyReproduced": true,
+  "scalarAssertions": 5108,
+  "originalExecuted": false
+}

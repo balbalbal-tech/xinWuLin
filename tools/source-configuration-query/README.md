@@ -37,8 +37,8 @@ source data. Each query loads **only its selected domain**.
 | `skill` | positive source ID, no level/version | `table-default-diagnostic`: separate existing diagnostic; opt-in only, no merge or fabricated levels |
 | `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
-| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
-| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
+| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
+| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
 | `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
@@ -200,3 +200,29 @@ Dangling links, file ancestors, partial bundles, and other I/O failures are
 integrity rejections, never optional absence. Existing loaders remain unchanged. The focused regression
 uses temporary symlink fixtures only; it does not change permissions. See
 `host-absence-regression.v1.json` for final-build cases and ordinary-output parity.
+
+## Additional source-only scalar and usable views
+
+`task --view scalar-prizes` projects the original complete `Tables["prize"]`
+through `GsTaskScalarPrizeSourceIndex`, never `EffectiveTables`. It authenticates
+both handler and already pinned `globalfunctions.lua` bytes. The 95 declarations
+retain 94 literals and one unevaluated level expression; 1,401 lexical references
+are not branch reachability or award receipts. Activity is explicitly
+`NoActiveGrantCall`, Score keeps two ordered conditional calls, and YinQuan keeps
+the original `YinJuan` helper selector. No experience, currency, balance, current
+level, grant, completion or transaction is evaluated. See
+`docs/source-task-scalar-prizes/`.
+
+`item --view usable-initial-writes` uses the exact native-declaration owner for
+477 `usable.txt` genre1 rows; the three genre2 declarations remain separately
+matched/excluded, never passed into the genre1 projection. Parsed and exactly
+representable stored-key lists, canonical candidates and original row order stay
+separate. `projectionAvailable` and `cohortStatus` distinguish an in-domain
+projection from known excluded/out-of-domain source evidence and scoped absence.
+Thus `SourceDataAvailable` can retain an excluded source declaration without
+claiming its initial-write projection is available. No query tuple is narrowed.
+Columns 16/17/18/28 retain native arithmetic, offsets and bit widths, not gameplay
+units or the 58 effect symbols' admission. Skipped conditional stores are not
+zero writes; later final state and native selection stay unknown. The five
+existing consumable selections/profiles remain unchanged. See
+`docs/item-configuration/native-usable-initial-write/`.

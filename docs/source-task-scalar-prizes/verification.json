@@ -1,0 +1,216 @@
+{
+  "status": "PASS",
+  "parentReportedPublishedBase": "7c1c7f8fbd7fa9571bddc4554c40e99b97bc587f",
+  "baseScope": "isolated source mirror copy; additive files only; no existing production or query file overwritten",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourcePins": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "bytes": 98596
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "bytes": 61985
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "bytes": 56090
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "bytes": 123837
+    }
+  ],
+  "unchangedSourceDependencies": [
+    {
+      "path": "server-business/Online/StarterStory/GsTaskPrizeTargetSourceIndex.cs",
+      "bytes": 13798,
+      "sha256": "762193b48bb041af16e2d9e41addeacb9b8c20535e14985bcff903429ab94f04",
+      "gitBlob": "d8ab29f014d17e836b27c385b3ddeead9105adcf",
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishItemSourceLinks.cs",
+      "bytes": 12405,
+      "sha256": "45e859096c55222aeb2347d7f97cb7a7c90923743bdcf3abc83e09ee514f5dca",
+      "gitBlob": "33b6fb14b852d02772902cfe0a2c49156a814d21",
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishConsumptionPlan.cs",
+      "bytes": 17025,
+      "sha256": "73930b3c24ea1cef1cddfacaa0f573b24adcc7a54b31d9513d5359dcc3d85f9b",
+      "gitBlob": "96afcdc6fc889cc9755e5920a23e5b35c984d7f4",
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+      "bytes": 12956,
+      "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+      "gitBlob": "e0b234d5f4f0597076a1599d0fd7c7377d73c4e5",
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "bytes": 17567,
+      "sha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8",
+      "gitBlob": "202fa05991d5a72bd50c2b99cde411094d455d88",
+      "unchanged": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+      "bytes": 6739,
+      "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489",
+      "gitBlob": "137dcfd32750354ec8d734553a35877bd1a27ca7",
+      "unchanged": true
+    }
+  ],
+  "builds": [
+    {
+      "path": "verification/host-build.log",
+      "sha256": "6cd67e0a2a92037c20520d5a12cb857275458196feecfadd74ea03b6dd3b1c0d",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "path": "verification/check-build.log",
+      "sha256": "2628f3de3717ff536881ba1ebc653aa66e87012be33e45b68ea28969c5fdac1a",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "buildSourceProof": {
+    "status": "PASS",
+    "reports": [
+      {
+        "dll": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+        "dllSha256": "a65a679252a46191243d1d99aa646d9463375d12d52090b9801151b61e73d98a",
+        "pdb": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+        "pdbSha256": "18ce773410ea4f5c40e6dea55b4583eb0c62d327647b645f8400889aa823c72e",
+        "pdbGuid": "567a7f91-f72f-4c5b-8fcb-e9fc6048f8b6",
+        "codeViewGuid": "567a7f91-f72f-4c5b-8fcb-e9fc6048f8b6",
+        "stamp": 2996931565,
+        "codeViewStamp": 2996931565,
+        "documents": [
+          {
+            "path": "server-business/Online/StarterStory/GsTaskScalarPrizeSourceIndex.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-prize-20261025/src/server-business/Online/StarterStory/GsTaskScalarPrizeSourceIndex.cs",
+            "sha256": "89096fac382f6f2b02d6b5c7fc319e32073da5bc8274e55ca1aed38930250e60",
+            "pdbDocumentSha256": "89096fac382f6f2b02d6b5c7fc319e32073da5bc8274e55ca1aed38930250e60",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "dll": "tools/source-task-configuration/scalar-prize-check/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "dllSha256": "e045ac5f37c9193098c6396c79ca60554562b020ff3fd457f6b61dd62885e6d4",
+        "pdb": "tools/source-task-configuration/scalar-prize-check/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+        "pdbSha256": "5f4082a4e49b3fbff30787370ce37b78f8bcdecce8cc52586d1c9d895e368db7",
+        "pdbGuid": "0a97a501-1abf-44d0-9d47-75a36aa47738",
+        "codeViewGuid": "0a97a501-1abf-44d0-9d47-75a36aa47738",
+        "stamp": 2429098707,
+        "codeViewStamp": 2429098707,
+        "documents": [
+          {
+            "path": "tools/source-task-configuration/scalar-prize-check/Program.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-prize-20261025/src/tools/source-task-configuration/scalar-prize-check/Program.cs",
+            "sha256": "d61adc40b57061f3a16c34cf46369e5dad1b6c29c747a8fa12c2c4e226d93cd3",
+            "pdbDocumentSha256": "d61adc40b57061f3a16c34cf46369e5dad1b6c29c747a8fa12c2c4e226d93cd3",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      }
+    ],
+    "originalExecuted": false,
+    "hostStarted": false
+  },
+  "configurationAssertions": 7262,
+  "independentAssertions": 5108,
+  "existingExpMoneyMetadataParityRows": 86,
+  "declarations": 95,
+  "literalDeclarations": 94,
+  "levelExpressionUnevaluatedDeclarations": 1,
+  "lexicalScalarReferences": 1401,
+  "referencingMainRows": 1176,
+  "declarationCounts": {
+    "Exp": 67,
+    "Score": 6,
+    "Money": 20,
+    "Activity": 1,
+    "YinQuan": 1
+  },
+  "referenceCounts": {
+    "Exp": 1176,
+    "Score": 135,
+    "Money": 71,
+    "Activity": 10,
+    "YinQuan": 9
+  },
+  "activityNoActiveGrantDeclarations": 1,
+  "activityLexicalReferences": 10,
+  "compressedInventory": {
+    "bytes": 190852,
+    "sha256": "2119fb9617da11d71260d8bb091227d05b7f552a9d1367806263a02f6588ec99",
+    "expandedBytes": 1365944,
+    "expandedSha256": "d9f19c9ca7ed8f6bdc2d40d60b17f15685e9bdaf2cb63def5398c1de7b1b9496"
+  },
+  "existingByteProtections": [
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "existingExactRule": "\"/server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt\" -text",
+      "newProtectionRequired": false
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt",
+      "existingExactRule": "\"/server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt\" -text",
+      "newProtectionRequired": false
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "existingExactRule": "\"/server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua\" -text",
+      "newProtectionRequired": false
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua",
+      "existingExactRule": "\"/server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua\" -text",
+      "newProtectionRequired": false
+    }
+  ],
+  "attrsChanged": false,
+  "globalfunctionsWholeFileDecoded": false,
+  "globalfunctionsRawWindowsRetained": true,
+  "newApi": "GsTaskScalarPrizeSourceIndex.Pinned(mainBytes,prizeBytes,headBytes,globalFunctionsBytes,catalog.Tables[\"prize\"])",
+  "newConsumedOriginalSource": "script/lib/globalfunctions.lua, already pinned in StarterStory manifest and already -text protected; never executed",
+  "preserved": [
+    "all previous unified views",
+    "existing admission and transaction boundaries",
+    "source table/row/lexical occurrence identities",
+    "Activity source-no-active-grant",
+    "Score two distinct conditional source calls",
+    "YinQuan table spelling vs YinJuan helper selector",
+    "unsupported and actor-dependent amounts remain null"
+  ],
+  "productionParserAdded": false,
+  "unifiedQueryEdited": false,
+  "csprojEdited": false,
+  "preflightEdited": false,
+  "runtimeAdmissionChanged": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "hostStarted": false,
+  "actorContextFabricated": false,
+  "grantsPerformed": false,
+  "broadTestsReplayed": false,
+  "sharedMirrorWritten": false,
+  "publicationGitWritten": false
+}

@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "baseCommit": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+  "scope": "two additive immutable unified-query views plus two frozen producer packets",
+  "views": [
+    "task/scalar-prizes",
+    "item/usable-initial-writes"
+  ],
+  "frozenPackets": [
+    {
+      "manifest": "task-scalar-prize-20261025/PUBLICATION_FILES.json",
+      "sha256": "773c6d353adbe5b63969cd2866cdd7d86ab4c1e6cd66ede3be9f5d5b0739f200",
+      "frozenFileCount": 8,
+      "allBytesPreserved": true
+    },
+    {
+      "manifest": "item-usable-initial-write-20261025/FINAL_MANIFEST.json",
+      "sha256": "aa482ce35c5eb96f5f6ea2490d2380dcd5fa2ad09b19f5b080815a51d85ce4ab",
+      "frozenFileCount": 13,
+      "allBytesPreserved": true
+    }
+  ],
+  "preimages": [
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "ref": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+      "bytes": 23207,
+      "sha256": "0a9477c749793f1adc0efe8130288b587c70bd5b14d5d62d6f7365779fc2a3a5",
+      "gitBlob": "3bfa27aba088d5da5a4b2ae1d23666532b0617b2"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "ref": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+      "bytes": 16810,
+      "sha256": "1e6a14d545f7f4effd89a4c539fbe91e70bb0b7d02d8dd0fc97801c0124e1ab5",
+      "gitBlob": "9e04c6d720ea88aaf62123e4ecaa64e9a2fa3b39"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "ref": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+      "bytes": 13127,
+      "sha256": "b27b5b235d8875a39c0a72744745eaab3af91d39c262f7906e82cb38f0d9b519",
+      "gitBlob": "79ec7c42c9a166039a43b9075e5f29103c6f819b"
+    },
+    {
+      "path": ".gitattributes",
+      "ref": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+      "bytes": 66357,
+      "sha256": "569d811a797f0ac76680320b7974eb6287f033580b8341783354d3cfe9958691",
+      "gitBlob": "8a215ecaddda4ad7c87734393ed3c349b8a53138"
+    }
+  ],
+  "buildScope": "75e3ce985715be918184572bbacfbbe8ea5d94a4 / V7 snapshot plus scalar and usable additions",
+  "historicalBuildPins": [
+    {
+      "path": "tools/configuration-startup-preflight/Program.cs",
+      "ref": "75e3ce985715be918184572bbacfbbe8ea5d94a4",
+      "sha256": "52304393b535d0be52120f405e3bff8a73e23eb6c0b335cd0bd1bb97965dde53",
+      "gitBlob": "bfb034f9e42eca05ff2baeb0bdcd74b08dc80026",
+      "unchangedFromPublishedBase": true
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v7.json",
+      "ref": "75e3ce985715be918184572bbacfbbe8ea5d94a4",
+      "sha256": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd",
+      "gitBlob": "c4cde8d824794b833497a0bd1a6887cc2ffbe50c",
+      "unchangedFromPublishedBase": true
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "ref": "75e3ce985715be918184572bbacfbbe8ea5d94a4",
+      "sha256": "e0cfb563cf976882c71503eacdc971d52d22ce55c13be60e43c0fa73ecb35ffe",
+      "gitBlob": "41b16216a737398b04241353ea4715618bcbf22b",
+      "unchangedFromPublishedBase": true
+    }
+  ],
+  "parentCurrentV8IntegrationBuildRequired": true,
+  "attrsOnlyRebasedToV8": true,
+  "builds": [
+    {
+      "log": "verification/host-build.log",
+      "sha256": "7a26c7fa6b81464ae3578860c9b05da07101899425d4f4347ed10a18f5972f72",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/reader-build.log",
+      "sha256": "64039cfbf9406b5e6d72cb03a6b69b87f45b42f9f3449c3e280be242500e5b70",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/checker-build.log",
+      "sha256": "6268a6b36ccb287abe1629e747929b799bb20c8899db130510f1d6843211229f",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/baseline-build.log",
+      "sha256": "688a0022be148a0c5e43bd726273b24dd4af3b487bed783d3a3f8adefd09d50b",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "buildSourceProof": {
+    "status": "PASS",
+    "reports": [
+      {
+        "dll": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+        "dllSha256": "ae86f8188d4215bba309e331497ebdb2c21ebb4839f47adea9aa9a8ec8ce507e",
+        "pdb": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+        "pdbSha256": "8b4bccd0032e7d6ccccd771ea9ebdcce1d1f3ea7e9529bcb31343623a4d47369",
+        "pdbGuid": "5cceede5-1cfc-4077-b42e-e3b4f3ee2ef2",
+        "codeViewGuid": "5cceede5-1cfc-4077-b42e-e3b4f3ee2ef2",
+        "stamp": 4149855012,
+        "codeViewStamp": 4149855012,
+        "documents": [
+          {
+            "path": "server-business/Online/StarterStory/GsTaskScalarPrizeSourceIndex.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-usable-integration-20261025/src/server-business/Online/StarterStory/GsTaskScalarPrizeSourceIndex.cs",
+            "sha256": "89096fac382f6f2b02d6b5c7fc319e32073da5bc8274e55ca1aed38930250e60",
+            "pdbDocumentSha256": "89096fac382f6f2b02d6b5c7fc319e32073da5bc8274e55ca1aed38930250e60",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          },
+          {
+            "path": "server-business/Online/SourceItems/SourceNativeItemUsableInitialWriteConfiguration.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-usable-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemUsableInitialWriteConfiguration.cs",
+            "sha256": "9971c50f350d2e7f858746a80be1a26663cb2ad991b2c070a99dc1d28b28d606",
+            "pdbDocumentSha256": "9971c50f350d2e7f858746a80be1a26663cb2ad991b2c070a99dc1d28b28d606",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          },
+          {
+            "path": "server-business/Online/SourceMonsterMotionSeeds.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-usable-integration-20261025/src/server-business/Online/SourceMonsterMotionSeeds.cs",
+            "sha256": "1206aed35d7e7807cef51ae51302c0d0872aa64027883625d3a0dbc7b34e13c4",
+            "pdbDocumentSha256": "1206aed35d7e7807cef51ae51302c0d0872aa64027883625d3a0dbc7b34e13c4",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "dll": "tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "dllSha256": "220c46b3a2717ebd55b0d6b2a31aa55d90b768e8455dca4d4bc96f1c15316b1b",
+        "pdb": "tools/source-configuration-query/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+        "pdbSha256": "1eb14d70ca796bee3c8aade7135cdad0ce25399b4ea54c7ca63ed25c421340a6",
+        "pdbGuid": "b47ffb81-6a7f-4863-a121-106b5bc9e5a7",
+        "codeViewGuid": "b47ffb81-6a7f-4863-a121-106b5bc9e5a7",
+        "stamp": 3698371698,
+        "codeViewStamp": 3698371698,
+        "documents": [
+          {
+            "path": "tools/source-configuration-query/HostReader.cs",
+            "compiledSourcePath": "/workspace/scratch/82170c2f696a/task-scalar-usable-integration-20261025/src/tools/source-configuration-query/HostReader.cs",
+            "sha256": "c9ba7475c29fed0cfd388fa3343220c5134762089a082cfef96b45bb9116c417",
+            "pdbDocumentSha256": "c9ba7475c29fed0cfd388fa3343220c5134762089a082cfef96b45bb9116c417",
+            "hashAlgorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+            "exact": true
+          }
+        ]
+      }
+    ],
+    "originalExecuted": false,
+    "hostStarted": false
+  },
+  "directApiChecks": 42,
+  "selectedQueryChecks": 254,
+  "selectedCheckBuildScope": "75e3 / V7 combined candidate; parent must rerun against current V8 Host",
+  "taskSelectedRows": 5,
+  "itemSelectedTuples": 12,
+  "sourcePinInvariants": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 9946,
+      "sha256": "e0cfb563cf976882c71503eacdc971d52d22ce55c13be60e43c0fa73ecb35ffe",
+      "gitBlob": "41b16216a737398b04241353ea4715618bcbf22b"
+    },
+    {
+      "path": "server-business/Online/SourceMonsterMotionSeeds.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 6713,
+      "sha256": "1206aed35d7e7807cef51ae51302c0d0872aa64027883625d3a0dbc7b34e13c4",
+      "gitBlob": "0a8b5282ed6e32e1da1938879c3ddb4e88e5fdb2"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskPrizeTargetSourceIndex.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 13798,
+      "sha256": "762193b48bb041af16e2d9e41addeacb9b8c20535e14985bcff903429ab94f04",
+      "gitBlob": "d8ab29f014d17e836b27c385b3ddeead9105adcf"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishItemSourceLinks.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 12405,
+      "sha256": "45e859096c55222aeb2347d7f97cb7a7c90923743bdcf3abc83e09ee514f5dca",
+      "gitBlob": "33b6fb14b852d02772902cfe0a2c49156a814d21"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishConsumptionPlan.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 17025,
+      "sha256": "73930b3c24ea1cef1cddfacaa0f573b24adcc7a54b31d9513d5359dcc3d85f9b",
+      "gitBlob": "96afcdc6fc889cc9755e5920a23e5b35c984d7f4"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 12956,
+      "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+      "gitBlob": "e0b234d5f4f0597076a1599d0fd7c7377d73c4e5"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 17567,
+      "sha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8",
+      "gitBlob": "202fa05991d5a72bd50c2b99cde411094d455d88"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 18468,
+      "sha256": "07c74cec119ab138d0e69ad7c5ccab05085fc4bebb830c29b4b0cadae5acf936",
+      "gitBlob": "7a5d8ba8fdb1d3ca258eb789d119bda2ad7320d7"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "unchangedConsumedDependencyInCurrentV8Mirror": true,
+      "bytes": 16771,
+      "sha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "gitBlob": "b39d54846aa6c1d7acb45e876ece3904b6ed3892"
+    }
+  ],
+  "mapReaderPin": "d8159ee0b176d14d416fec62da0bc6effa1ebff2987f9d00c9fafdb9d40aa7c0",
+  "originalGsRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalGlobalFunctionsSha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+  "originalGlobalFunctionsAlreadyByteProtected": true,
+  "canonicalItemExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "usableSourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+  "itemCoverage": {
+    "usableGenre1": 477,
+    "excludedGenre2": 3,
+    "effectsAdmitted": 0
+  },
+  "scalarCoverage": {
+    "declarations": 95,
+    "literals": 94,
+    "unevaluatedLevelExpressions": 1,
+    "lexicalOccurrences": 1401,
+    "activityGrantCalls": 0
+  },
+  "unchangedFiveConsumableOutputs": {
+    "count": 5,
+    "selectionIdentity": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837",
+    "outputSha256": "9e8cbefc315e1cbdd49e4f4af8af09c01961be692f2683e6a9645dbd930fc8a7"
+  },
+  "independentUsableStaticOutputs": 5,
+  "scalarAuditExactlyReproduced": true,
+  "scalarIndependentAssertions": 5108,
+  "narrowNewTextProtections": 4,
+  "unchangedCompressedControls": 3,
+  "priorExactJsonParity": [
+    "item/raw",
+    "item/restrictions",
+    "item/native-keys",
+    "item/native-initial-writes",
+    "task/finish-plan/924",
+    "task/prize-targets/102",
+    "npc/raw",
+    "npc/combat-seeds",
+    "npc/motion-seeds",
+    "map/client-map/22"
+  ],
+  "sourceAvailabilityMeaning": "matched excluded or out-of-domain source declarations remain SourceDataAvailable with projectionAvailable=false and explicit cohortStatus; unknown tuples stay NotFoundInPinnedScope",
+  "existingViewJsonChanged": false,
+  "projectOrPreflightChanged": false,
+  "sourceParserAdded": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "hostStarted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "currentActorObserved": false,
+  "nativeWinnerSelected": false,
+  "effectAdmissionChanged": false,
+  "taskAdmissionChanged": false,
+  "sharedMirrorWritten": false
+}

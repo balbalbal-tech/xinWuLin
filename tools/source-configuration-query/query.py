@@ -27,8 +27,8 @@ VIEWS = {
     'skill': ['records', 'table-default-diagnostic'],
     'map': ['gs-map', 'client-map', 'scene', 'teleport'],
     'material': ['source-facts'],
-    'item': ['raw', 'restrictions', 'native-keys', 'native-initial-writes'],
-    'task': ['raw', 'references', 'finish-plan', 'finish-item-links', 'prize-targets'],
+    'item': ['raw', 'restrictions', 'native-keys', 'native-initial-writes', 'usable-initial-writes'],
+    'task': ['raw', 'references', 'finish-plan', 'finish-item-links', 'prize-targets', 'scalar-prizes'],
     'npc': ['raw', 'behavior', 'skill-references', 'signed-slots', 'native-seeds', 'combat-seeds', 'motion-seeds'],
     'npc-placement': ['raw', 'script'],
 }

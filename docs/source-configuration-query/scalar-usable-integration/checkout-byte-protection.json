@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "fixture": "disposable no-remote Git repository; add/index checkout only; deleted on exit",
+  "coreAutocrlf": true,
+  "baseCommit": "cfb0555a9b03e1ceacb2fe3453f5b4feb6123bcd",
+  "baseAttributesGitBlob": "8a215ecaddda4ad7c87734393ed3c349b8a53138",
+  "protectedExactPaths": [
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/USABLE_INITIAL_WRITE_PINS.json",
+      "consumer": "tools/source-item-usable-initial-write-check/pin_source.py static/source reproduction followed by exact generated-vs-published bytes",
+      "originalSha256": "90ce2d543a5ad94a1324d52e4408d72eefbadccb0d777a0c4d3e0dcdb6cc51ed",
+      "withoutNarrowProtectionSha256": "5d2c407f206f75c811efef92b52d0fd77fa83e1f1cfd4ae49555bdd25d5a4f91",
+      "protectedSha256": "90ce2d543a5ad94a1324d52e4408d72eefbadccb0d777a0c4d3e0dcdb6cc51ed",
+      "requiredProtection": true,
+      "unprotectedBytes": 18059,
+      "originalBytes": 17608,
+      "protectedBytes": 17608,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/constructor-disassembly.txt",
+      "consumer": "tools/source-item-usable-initial-write-check/pin_source.py static/source reproduction followed by exact generated-vs-published bytes",
+      "originalSha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "withoutNarrowProtectionSha256": "1ca936200e83c2c94deb89fd98cca00818aa41ac58397cdcb52ff07c7e3cf6b2",
+      "protectedSha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "requiredProtection": true,
+      "unprotectedBytes": 52721,
+      "originalBytes": 51799,
+      "protectedBytes": 51799,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/helpers-disassembly.txt",
+      "consumer": "tools/source-item-usable-initial-write-check/pin_source.py static/source reproduction followed by exact generated-vs-published bytes",
+      "originalSha256": "eaece857039079f4780b8413265d9154dfaecec7553085fc5b3358de1e3ddf09",
+      "withoutNarrowProtectionSha256": "9d04e674a7d96c758917a5535566f8afb30bc210b1b75850b090c467837685a4",
+      "protectedSha256": "eaece857039079f4780b8413265d9154dfaecec7553085fc5b3358de1e3ddf09",
+      "requiredProtection": true,
+      "unprotectedBytes": 6162,
+      "originalBytes": 6028,
+      "protectedBytes": 6028,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/producer-disassembly.txt",
+      "consumer": "tools/source-item-usable-initial-write-check/pin_source.py static/source reproduction followed by exact generated-vs-published bytes",
+      "originalSha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "withoutNarrowProtectionSha256": "e09770b200c22c32bc8470da5f234a94ebe65a666ae254e2b19333beeef4982e",
+      "protectedSha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "requiredProtection": true,
+      "unprotectedBytes": 104091,
+      "originalBytes": 102143,
+      "protectedBytes": 102143,
+      "beforeAttribute": "unspecified",
+      "afterAttribute": "text: unset"
+    }
+  ],
+  "unchangedCompressedControls": [
+    {
+      "path": "docs/source-task-scalar-prizes/configuration-inventory.v1.json.gz",
+      "sha256": "2119fb9617da11d71260d8bb091227d05b7f552a9d1367806263a02f6588ec99",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    },
+    {
+      "path": "docs/item-configuration/native-usable-initial-write/usable-initial-write-row-projections.v1.json.gz",
+      "sha256": "1f6158a60affb089d09df8f458dbea942db8eb72d6617dbf35e581ac0786eeb2",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    },
+    {
+      "path": "tools/source-configuration-query/scalar-usable-check/direct-api.v1.json.gz",
+      "sha256": "fe1ae154f6831a856b13ec8aee36bd3cfa16932ea9b6c04844bc1b039e85e8ea",
+      "binaryAutodetectionAlreadyPreservesBytes": true,
+      "noNewAttributeAdded": true
+    }
+  ],
+  "extraSourceOrQueryProtectionAdded": false,
+  "reasonSourceNotProtected": "New source/query files are compiled/interpreted normally, not newly fixed raw-byte input pins; existing original source resources already have -text protection.",
+  "broadPatternAdded": false,
+  "parentRepositoryWritten": false,
+  "publicationGitWritten": false
+}
