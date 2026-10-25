@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_SEMANTIC_GAPS_ITEM_READER_SCHEMA_PASS",
-  "asOfUtc": "2026-10-24T20:41:00Z",
+  "asOfUtc": "2026-10-25T04:35:00Z",
   "meaning": {
     "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
     "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
@@ -334,5 +334,95 @@
       "executed": false,
       "scope": "Updated actual probe project, pinned production reader sources and item resources in a cloud check tree; not a full Shared/Host/client build."
     }
+  },
+  "productionConsumptionProgress": {
+    "baseCommit": "a594960770f8e20b3ec2750d26ce72e9b6a2f5ee",
+    "snapshotCommit": "96a4338d1f2b9691961ef7c61c2ec22098fe37f9",
+    "mapDomainEvidenceCommit": "051c3ac073cbb82d4205e7c098c152b014c9affb",
+    "checkpointPublishedCommits": 10,
+    "nextWorkNotComplete": [
+      "Opt-in portable map witness loader",
+      "Broader source skill script inventory",
+      "Task trigger/item-consumption contract work"
+    ],
+    "changes": [
+      {
+        "id": "map-selection",
+        "commit": "40b9e62a0adb3ba6d0c7d2f9793461153042df93",
+        "summary": "严格读取693源地图，按完整源键选择2个既有显式关联，691未知仍拒绝；新增PrepareConfiguredMap接口复用原Prepare，不改变默认启动。",
+        "validation": "选择器编译通过；新增方法以真实类型与未执行的原Prepare签名载体编译；两个原导航与共享域结果保持相同身份。完整Host Prepare/package路径未执行。",
+        "evidence": "docs/map-configuration-consumption/README.md"
+      },
+      {
+        "id": "npc-lifecycle",
+        "commit": "0eeb654015f81e779014b59d75730632b04549e7",
+        "summary": "以源表/行/模板/HP/倍率精确关联已准入健康域，代替固定显示ID；6个既有健康与生命周期摘要完全相同。",
+        "validation": "实际消费者隔离编译及源配置/生产摘要算法检查；Host I/O及显示外部签名有替身，非完整Host。",
+        "evidence": "docs/source-monster-behavior/lifecycle-health-join.md"
+      },
+      {
+        "id": "npc-template",
+        "commit": "e77478b34480a41e284d0ba67cdc730b2fc027fc",
+        "summary": "保留canonical描述符校验，以地图/原型/模型/源及显示摘要唯一关联既有模板，代替固定模板键；24个配置投影相同。",
+        "validation": "生产解析器与模板投影配置等值检查，未创建actor或运行玩法。",
+        "evidence": "docs/source-monster-behavior/configured-template-binding.md"
+      },
+      {
+        "id": "task-conditions",
+        "commit": "f0baca7e0da5badb443d05b3f4739d598e98b563",
+        "summary": "共享闭合条件处理表，保留ordinary/mobileV2的变量缺省、路由、前置任务与装备证明差异，未知类型拒绝。",
+        "validation": "实际条件编译器及registry隔离编译；服务调用点静态对照，非完整Host。",
+        "evidence": "tools/source-task-configuration/README.condition-registry.md"
+      },
+      {
+        "id": "task-actions",
+        "commit": "3a2c58b36030e20ef04a00d68143ea1c186112a2",
+        "summary": "源动作名称switch改为闭合5-handler字典，原数值/参数/准入检查不变，未改变动作应用和持久化事务。",
+        "validation": "实际动作编译器隔离编译，目录依赖替身不执行；不表示动作玩法验收。",
+        "evidence": "tools/source-task-configuration/README.action-registry.md"
+      },
+      {
+        "id": "item-canonical",
+        "commit": "99986c61884cc7e1822399fb535dee3e76110cea",
+        "summary": "Shipping从已认证完整配置行构建同一策略允许的目录；10620行、2授权定义、1装备定义及全部身份与旧读取器一致，不再重复解码原始两文件。",
+        "validation": "原未修改读取器与新读取器完整快照摘要相同；13个schema拒绝用例及真实工具编译通过。非完整Host、无发放/装备/使用动作。",
+        "evidence": "docs/item-configuration/CANONICAL-POLICY-BINDING.md"
+      },
+      {
+        "id": "skill-literal",
+        "commit": "5a76646bc4ab15f64e6b2afc223f62b889e6b0b2",
+        "summary": "现有费用校验和已配置等级读取使用严格SKILL字面量解析，替换两处Lua读取；仍保留26条记录、18MP、8表费用和6主技能参数域。",
+        "validation": "真实调用者与实际依赖隔离编译（使用原文提取的生产record声明，非完整Host）；26原脚本/辅助文件pin及146个L1记录检查，18MP/8费用和6参数等值，9曲线与15拒绝用例通过，不执行Lua。",
+        "evidence": "docs/skill-configuration/LITERAL-CONSUMPTION.md"
+      },
+      {
+        "id": "item-equipment",
+        "commit": "ed1be8c9fc2331d9451d38f3930d49a6483592a8",
+        "summary": "同一认证只读六表快照复用于装备目录分片及默认计划，保留87定义和28默认发放定义。",
+        "validation": "未修改基线与新目录完整快照摘要相同；观测字典源读取次数从24降为6，3个schema拒绝及只读集合检查通过，非通用性能基准。",
+        "evidence": "docs/item-configuration/EQUIPMENT-SHARED-SOURCE-SNAPSHOT.md"
+      },
+      {
+        "id": "task-contract",
+        "commit": "96a4338d1f2b9691961ef7c61c2ec22098fe37f9",
+        "summary": "16个输入精确字节pin及原Lua行号揭示通用物品消耗与击杀/触发仍缺失的原生选择、归属、持久化和失败契约；18个重复killID中3组冲突，30个Trigger类型非数字。",
+        "validation": "仅源文件读取/完整性和引用核验，未执行原Lua或新增准入。现有处理器类型名称覆盖442/1870条件行、821/1648奖励行，均在参数及准入限制之前，绝不是运行完成数量。",
+        "evidence": "tools/source-task-configuration/PROGRESS_SOURCE_CONTRACT.md"
+      }
+    ],
+    "taskTypeNameCoverageBeforeParameterGuards": {
+      "conditionRows": 1870,
+      "matchingConditionTypeNames": 442,
+      "prizeRows": 1648,
+      "matchingPrizeTypeNames": 821,
+      "runtimeCoverageClaimed": false
+    },
+    "globalSourceCatalogCountsChanged": false,
+    "existingCrossCatalogLockEntriesChanged": false,
+    "runtimeAdmissionExpanded": false,
+    "fullSharedHostClientBuildRerun": false,
+    "fullCrossCatalogRerun": false,
+    "gameplayGuiOrDeploymentTestsRun": false,
+    "meaning": "Progress in actual production consumption paths and callable preparation interfaces, not completion of all original semantics or whole-game acceptance."
   }
 }
