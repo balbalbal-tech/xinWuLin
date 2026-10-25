@@ -66,3 +66,52 @@ admitted bindings. No default launch, listener, runtime configuration or gamepla
 Validation is Python syntax compilation and bounded pinned configuration/schema/index
 integrity only, including all 693 GS / 189 client / 189 scene / 652 teleport key lookups.
 No gameplay, GUI, network, or broad functional regression is implied.
+
+## Actual resource-model evidence in the existing query entry point
+
+The existing `author_relations.py query` / `MapConfiguration` consumer now also reads
+`config/source-map-resource-chain/catalog.v1.json.gz` when present. Its full compressed
+SHA-256 is pinned to `46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a`.
+All 189 original map/scene records are cross-checked against the old catalog before
+any additional resource evidence is returned. The resource table has 1,679 rows.
+
+This is an additive result extension. Existing `configuration`, `resourceAddress`,
+`bindingStatus`, `blockedNameCandidate`, `clientRelations`, coordinates, capability
+boundaries and source keys remain unchanged. In particular, `resourceAddress` retains
+its legacy scene-info meaning for compatibility; it is not relabeled as an actual
+loading key. The new `resourceEvidence` reports the source `resourceModelId`, original
+`sourceResourceFile`, `clientLoadAddress`, scene-info filename comparison and load-key
+ambiguity among client maps. Scene/teleport queries also expose the applicable evidence.
+
+For GS queries, `explicitNewBindingResource` only annotates the two existing explicit
+NEW associations. `blockedNameCandidateResources` is a separate diagnostic list;
+`candidateAmbiguityStatus` distinguishes zero, one or multiple name-only candidates.
+Even a single name candidate is **not** original identity proof. All 691 unknown
+associations remain unknown, `clientRelations` stays null, and no resource result
+claims physical asset/nav closure, native projection or map admission.
+
+Do not confuse the source resource-table key with the existing NEW numeric resource
+label: for GS100's existing client25 association, `resourceModelId` is **25**, its actual
+load key is `10025_quanzhou`, and the existing `clientResourceMapId` **10025** remains
+untouched. None is derived by adding or removing an ID prefix.
+
+Legacy callers with only the original three config files still work; evidence says
+`ResourceCatalogUnavailable` with null resource key/address. A present resource catalog
+with an invalid pin is rejected, not silently treated as absent. Query results remain
+detached snapshots, including the new nested lists. No extra export arguments or source
+schema changes are required for existing `author_relations.py` usage.
+
+    python tools/source-map-relations/author_relations.py query --config-root config --namespace gs-map --key 5988037fa7f800370581c30c23d3b12a37655a9c:100
+    python tools/source-map-relations/verify_query_configuration.py --config-root config
+    python tools/source-map-relations/verify_resource_configuration.py --config-root config
+
+All 1,723 old query identities passed the existing configuration checks and retained all
+old result fields when optional resource evidence was toggled. New checks cover all
+189 resource chains, 693 GS association boundaries, resource-ID namespace separation,
+optional absence, detached results and tampered-catalog rejection.
+
+A scoped inspection of the restored Shared/BusinessHost C# source closure found no
+`resourceAddress` or `strSceneFile` consumer. The exact original client consumer is
+`AppState.SceneId` (resource-model lookup and basename-without-extension), not a runtime
+callsite in this query tool. Therefore no game loader, Shared/Host code, activation,
+assets, navigation or existing manually reviewed pairings were changed by this batch.

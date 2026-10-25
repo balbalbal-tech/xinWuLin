@@ -1,0 +1,66 @@
+{
+  "originalRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "sourceColumnZeroBased": 38,
+  "nativeColumnOneBased": 39,
+  "nativeDefaultText": "0",
+  "sourceValueCounts": {
+    "": 3669,
+    "0": 125,
+    "1": 911,
+    "10": 88,
+    "30": 18,
+    "3": 27,
+    "5": 12,
+    "4": 3,
+    "2": 74,
+    "20": 5,
+    "6": 8,
+    "16": 1,
+    "25": 7,
+    "7": 3,
+    "50": 1
+  },
+  "nativeResultTemplateOffset": "0xe4",
+  "actorPackedOffset": "0x1220",
+  "ranges": [
+    {
+      "start": "0x5f77cf",
+      "endExclusive": "0x5f786f",
+      "sha256": "0398eec5666df5adffd407751e16134179ba0d984ac94ab4c28110e12321e685",
+      "disassembly": "column39-producer.asm"
+    },
+    {
+      "start": "0x4b3a3a",
+      "endExclusive": "0x4b3b5e",
+      "sha256": "2887fca342448d0ebe5753e14d409f434e0efb07abb008683562302874ca31eb",
+      "disassembly": "native-text-parser.asm"
+    },
+    {
+      "start": "0x5adbb0",
+      "endExclusive": "0x5adbec",
+      "sha256": "647248ac1a0643e4fff43d3d354b9419eb6d19a8f0e53cf0ce6586ff07941e85",
+      "disassembly": "actor-storage-copy.asm"
+    },
+    {
+      "start": "0x53b546",
+      "endExclusive": "0x53b59e",
+      "sha256": "b8641cd4139d2fcf192cc9529530fad41a655a20f99ad31fca902ff8efe0c50a",
+      "disassembly": "identifier-container-lookup.asm"
+    },
+    {
+      "start": "0x53b5bc",
+      "endExclusive": "0x53b680",
+      "sha256": "780c344be2441eda9d76c83ffac719786eb787610752d675c58fd3f5cfd0cde7",
+      "disassembly": "identifier-mutating-selector.asm"
+    },
+    {
+      "start": "0x54e090",
+      "endExclusive": "0x54e17e",
+      "sha256": "7f7da3cce455083dc26d2aa929d045951b72feb4521f087233739b49f8f400fc",
+      "disassembly": "identifier-positive-slot-scan.asm"
+    }
+  ],
+  "runtimeActivation": false
+}

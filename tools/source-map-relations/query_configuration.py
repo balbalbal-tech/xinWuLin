@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import io
 import json
+import posixpath
 from pathlib import Path
 
 GS = '5988037fa7f800370581c30c23d3b12a37655a9c'
@@ -15,6 +16,8 @@ PINS = {
     'source-map-relations/client-relations.v1.json.gz': 'fc05e8f280a6c97af02b2b0568c57af263b61db5bc7be4d49a0bd5376d758405',
     'source-map-relations/blocked-candidates.v1.json.gz': '06144c64d78d6c66c5e9e7eddc6f3263e1414dc59071c4da932c247d97bdbb8e',
 }
+RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
+RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
 MAX_GZIP = 2 * 1024 * 1024
 MAX_JSON = 16 * 1024 * 1024
 
@@ -28,13 +31,13 @@ def unique(pairs):
     return result
 
 
-def read_pinned(root, relative):
+def read_pinned(root, relative, expected=None):
     # Caller-owned offline configuration path, not a secure runtime filesystem boundary.
     with (Path(root) / relative).open('rb') as stream:
         data = stream.read(MAX_GZIP + 1)
     if not data or len(data) > MAX_GZIP:
         raise ValueError('compressed_configuration_budget')
-    if hashlib.sha256(data).hexdigest() != PINS[relative]:
+    if hashlib.sha256(data).hexdigest() != (PINS[relative] if expected is None else expected):
         raise ValueError('configuration_pin_mismatch: ' + relative)
     with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
         raw = stream.read(MAX_JSON + 1)
@@ -98,6 +101,53 @@ class MapConfiguration:
                     or any(cid not in self._clients for cid in candidate['candidateClientMapIds'])):
                 raise ValueError('blocked_candidate_relation_mismatch')
 
+        # Additive optional source evidence: old three-file callers remain supported.
+        # Presence with invalid bytes fails closed; missing evidence never supplies a guessed key.
+        self._resource_chains = None
+        self._resource_models = {}
+        self._load_key_owners = {}
+        if (Path(configuration_root) / RESOURCE_PATH).exists():
+            resources = read_pinned(configuration_root, RESOURCE_PATH, RESOURCE_PIN)
+            if (resources['unityRevision'] != UNITY or resources['worlddbSha256'] != client['worlddbSha256']
+                    or resources['kind'] != 'NEW-original-client-map-resource-chain-v1'
+                    or resources['runtimeActivation'] is not False or resources['newGsClientAssociations'] != 0):
+                raise ValueError('resource_chain_scope_mismatch')
+            self._resource_chains = index(resources['maps'], 'mapId')
+            self._resource_models = index(resources['resources'], 'Id')
+            if set(self._resource_chains) != set(self._clients):
+                raise ValueError('resource_chain_map_membership')
+            for mid, chain in self._resource_chains.items():
+                old = self._clients[mid]
+                resource = self._resource_models[chain['resourceModelId']]
+                expected_address = posixpath.splitext(posixpath.basename(resource['strFile']))[0]
+                if (chain['key'] != UNITY + ':' + str(mid) or chain['originalMap'] != old['originalMap']
+                        or chain['originalScene'] != old['originalScene']
+                        or chain['sceneId'] != old['originalMap']['sceneId']
+                        or chain['resourceModelId'] != chain['sceneId']
+                        or chain['sourceResourceFile'] != resource['strFile']
+                        or chain['clientLoadAddress'] != expected_address
+                        or chain['sceneInfoFile'] != old['resourceAddress']
+                        or chain['sceneInfoBasenameMatches'] != (posixpath.basename(old['resourceAddress']) == expected_address)
+                        or chain['gsMapKey'] is not None or chain['nativeProjection'] is not None
+                        or any(chain[k] is not False for k in ('runtimeActivation', 'physicalAssetVerified', 'navigationVerified'))):
+                    raise ValueError('resource_chain_identity_mismatch')
+                self._load_key_owners.setdefault(expected_address, []).append(mid)
+
+    def _resource_detail(self, mid):
+        if self._resource_chains is None:
+            return {'status': 'ResourceCatalogUnavailable', 'clientMapKey': UNITY + ':' + str(mid),
+                    'resourceModelId': None, 'clientLoadAddress': None,
+                    'ambiguityStatus': 'Unverified', 'runtimeActivation': False}
+        chain = self._resource_chains[mid]
+        owners = self._load_key_owners[chain['clientLoadAddress']]
+        return {'status': 'VerifiedOriginalClientResourceChain', 'clientMapKey': chain['key'],
+                'sceneId': chain['sceneId'], 'resourceModelId': chain['resourceModelId'],
+                'sourceResourceFile': chain['sourceResourceFile'], 'clientLoadAddress': chain['clientLoadAddress'],
+                'sceneInfoFile': chain['sceneInfoFile'], 'sceneInfoBasenameMatches': chain['sceneInfoBasenameMatches'],
+                'loadKeyClientMapIds': owners,
+                'ambiguityStatus': 'UniqueClientMapLoadKey' if len(owners) == 1 else 'SharedClientMapLoadKey',
+                'physicalAssetVerified': False, 'navigationVerified': False, 'runtimeActivation': False}
+
     def summary(self):
         bindings = sum(row['clientBinding'] is not None for row in self._gs.values())
         return {'gsMaps': len(self._gs), 'selectedServer1': sum(row['selectedByServer1'] for row in self._gs.values()),
@@ -105,7 +155,9 @@ class MapConfiguration:
                 'teleportPoints': len(self._teleports), 'zones': len(self._zones),
                 'explicitNewBindings': bindings, 'unknownClientBindings': len(self._gs) - bindings,
                 'nameOnlyCandidates': len(self._candidates), 'newAdmittedMappings': 0,
-                'runtimeActivation': False, 'functionalTestsRun': False}
+                'runtimeActivation': False, 'functionalTestsRun': False,
+                'resourceCatalogStatus': 'Unavailable' if self._resource_chains is None else 'Verified',
+                'originalResourceModelRows': len(self._resource_models)}
 
     def query(self, namespace, key):
         if namespace not in ('gs-map', 'client-map', 'scene', 'teleport'):
@@ -127,16 +179,31 @@ class MapConfiguration:
             result['unresolved'] = [row['readiness']]
             # A name-only candidate or NEW binding does not authorize a cross-version join.
             result['clientRelations'] = None
+            candidate = self._candidates.get(identity)
+            ids = [] if candidate is None else candidate['candidateClientMapIds']
+            binding = row['clientBinding']
+            result['resourceEvidence'] = {
+                'explicitNewBindingResource': None if binding is None else self._resource_detail(binding['clientMapId']),
+                'blockedNameCandidateResources': [self._resource_detail(mid) for mid in ids],
+                'candidateAmbiguityStatus': ('NoNameCandidate' if not ids else
+                                            'SingleNameCandidateNotIdentityProof' if len(ids) == 1 else
+                                            'MultipleNameCandidatesNotIdentityProof'),
+                'gsForeignKeyProven': False, 'newAdmittedMappings': 0, 'runtimeActivation': False}
+
         elif namespace == 'client-map':
+            result['resourceEvidence'] = self._resource_detail(identity)
             result['teleportPoints'] = [row for row in self._teleports.values() if row['map_id'] == identity]
             result['zones'] = [row for row in self._zones.values() if row['map_id'] == identity]
             result['sceneKey'] = UNITY + ':' + str(rows[identity]['originalMap']['sceneId'])
             result['unresolved'] = ['GSForeignKey', 'NativeProjection', 'PhysicalSceneAssetClosure', 'RuntimeAdmission']
         elif namespace == 'scene':
+            result['resourceEvidence'] = [self._resource_detail(mid) for mid, row in self._clients.items()
+                                          if row['originalMap']['sceneId'] == identity]
             result['clientMapKeys'] = [UNITY + ':' + str(mid) for mid, row in self._clients.items()
                                        if row['originalMap']['sceneId'] == identity]
             result['unresolved'] = ['PhysicalSceneAssetClosure', 'NativeProjection', 'RuntimeAdmission']
         else:
+            result['resourceEvidence'] = self._resource_detail(rows[identity]['map_id'])
             result['clientMapKey'] = UNITY + ':' + str(rows[identity]['map_id'])
             result['unresolved'] = ['GSTransferRelation', 'NativeCoordinates', 'FreshEntryPolicy', 'RuntimeAdmission']
             result['coordinateNamespace'] = 'OriginalUnityClientTableNotGSNative'

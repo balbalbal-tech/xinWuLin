@@ -91,8 +91,17 @@ internal sealed class SourceItemCatalog
         FullConfiguration=configuration; // No change to _grants or equipment capability checks.
     }
 
+    // Two-argument deployment/sidecar consumers must use canonical source evidence,
+    // never silently choose loose originals because configuration was omitted.
+    internal static SourceItemCatalog LoadDirectory(string directory, string trustedPolicySha256)
+        => LoadDirectory(directory,trustedPolicySha256,SourceItemConfiguration.Current);
+
+    // Explicit independent raw-file verification remains available to tooling.
+    internal static SourceItemCatalog LoadDirectoryRaw(string directory, string trustedPolicySha256)
+        => LoadDirectory(directory,trustedPolicySha256,null);
+
     internal static SourceItemCatalog LoadDirectory(string directory, string trustedPolicySha256,
-        SourceItemConfiguration? configuration = null)
+        SourceItemConfiguration? configuration)
     {
         string root = Path.GetFullPath(directory), policyPath = Path.Combine(root, "source-item-capabilities.json");
         NoLinks(policyPath);
