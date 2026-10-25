@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -20,14 +21,25 @@ internal static class PinnedInventoryCompiler
         if (args.Length != 5) throw new ArgumentException("Usage: SkillLiteralLevels --write-inventory|--verify-inventory <repository-root> <relative-source-bundle.json> <trusted-bundle-sha256> <output.json>");
         string root = Path.GetFullPath(args[1]), output = Path.GetFullPath(args[4]);
         byte[] data = Generate(root, args[2], args[3]);
+        bool gzip = output.EndsWith(".json.gz", StringComparison.Ordinal);
+        byte[] carrier = data;
+        if (gzip)
+        {
+            using var buffer = new MemoryStream();
+            using (var compressor = new GZipStream(buffer, CompressionLevel.SmallestSize, leaveOpen: true)) compressor.Write(data);
+            carrier = buffer.ToArray();
+            if (carrier.Length < 18 || carrier[4] != 0 || carrier[5] != 0 || carrier[6] != 0 || carrier[7] != 0)
+                throw new InvalidDataException("inventory_gzip_timestamp_header");
+        }
+        if (carrier.Length > 8 * 1024 * 1024) throw new InvalidDataException("inventory_carrier_budget_split_batch");
         if (args[0] == "--write-inventory")
         {
             NoLinks(output); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-            using var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None); stream.Write(data);
+            using var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None); stream.Write(carrier);
         }
-        else LiteralLevelBatch.Verify(output, data);
+        else LiteralLevelBatch.Verify(output, carrier);
         using var d = JsonDocument.Parse(data);
-        Console.WriteLine(JsonSerializer.Serialize(new { status = "PINNED_INVENTORY_SOURCE_INTEGRITY_PASS", operation = args[0], coverage = d.RootElement.GetProperty("coverage"), bytes = data.Length, sha256 = LiteralLevelBatch.Hash(data), luaExecuted = false, runtimeAdmissionChanged = false }));
+        Console.WriteLine(JsonSerializer.Serialize(new { status = "PINNED_INVENTORY_SOURCE_INTEGRITY_PASS", operation = args[0], coverage = d.RootElement.GetProperty("coverage"), format = gzip ? "canonical-gzip-json-v1" : "canonical-json-v1", bytes = carrier.Length, sha256 = LiteralLevelBatch.Hash(carrier), uncompressedBytes = data.Length, uncompressedSha256 = LiteralLevelBatch.Hash(data), luaExecuted = false, runtimeAdmissionChanged = false }));
     }
     internal static byte[] Generate(string root, string bundlePath, string trustedBundleSha256)
     {
