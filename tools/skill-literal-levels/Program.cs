@@ -4,6 +4,9 @@ using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessHost.ActiveSkills;
 
+if (args.Length > 0 && args[0] is "--write-inventory" or "--verify-inventory")
+{ PinnedInventoryCompiler.Run(args); return; }
+
 if (args.Length != 3 || args[0] is not ("--write" or "--verify" or "--write-batch02" or "--verify-batch02" or "--write-batch03" or "--verify-batch03"))
     throw new ArgumentException("Usage: SkillLiteralLevels --write|--verify|--write-batch02|--verify-batch02|--write-batch03|--verify-batch03 <repository-root> <batch.json>");
 string root = Path.GetFullPath(args[1]), destination = Path.GetFullPath(args[2]);
