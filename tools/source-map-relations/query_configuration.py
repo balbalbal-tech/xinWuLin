@@ -87,6 +87,10 @@ STATIC_MAP5_PATH = 'source-map-render-closure-map5/closure.v1.json.gz'
 STATIC_MAP5_PIN = '6ab56319b17b01aeefc24d77588b1062a6ddf7c5f987c2552fafa4dc6f46a13f'
 STATIC_MAP5_SOURCE_PIN = '560cbe226dfafb650ad1ade7dd0936d98ab9ab52f7b2de485dd6e2589f057a90'
 STATIC_MAP5_CONVERTED_PIN = '2a55f408b6d2c194d2e0ae864b9a3fab778724e817d202b0913c9113f2e790f6'
+STATIC_MAP22_PATH = 'source-map-render-closure-map22/closure.v1.json.gz'
+STATIC_MAP22_PIN = 'f07b1dc446e3a966d6fb284297db8a3062fb555c8b1e94a2156f27d8e34cff7b'
+STATIC_MAP22_SOURCE_PIN = 'd2695469359e696e9d13213e5bf932269fe06939d4fac55061173368f94721f1'
+STATIC_MAP22_CONVERTED_PIN = '7361f5c947c1ebcb060ee621886e26eb87b02308fa79309e8f1995d27c538d28'
 STATIC_MAP5_MATERIAL_PATH = 'source-map-render-closure-map5/material-evidence.json'
 STATIC_MAP5_MATERIAL_PIN = 'a734f924208015d8aa340a287bb59acc88ae6cd39d00f748e79d6fdb541096a9'
 STATIC_MAP5_DISCOVERY_PATH = 'source-map-render-closure-map5/material-texture-discovery-boundary.json'
@@ -318,7 +322,8 @@ class MapConfiguration:
             (STATIC_MAP27_PATH, STATIC_MAP27_PIN, (27,), STATIC_MAP27_SOURCE_PIN, STATIC_MAP27_CONVERTED_PIN),
             (STATIC_MAP1_PATH, STATIC_MAP1_PIN, (1,), STATIC_MAP1_SOURCE_PIN, STATIC_MAP1_CONVERTED_PIN),
             (STATIC_MAP34_PATH, STATIC_MAP34_PIN, (34,), STATIC_MAP34_SOURCE_PIN, STATIC_MAP34_CONVERTED_PIN),
-            (STATIC_MAP5_PATH, STATIC_MAP5_PIN, (5,), STATIC_MAP5_SOURCE_PIN, STATIC_MAP5_CONVERTED_PIN))
+            (STATIC_MAP5_PATH, STATIC_MAP5_PIN, (5,), STATIC_MAP5_SOURCE_PIN, STATIC_MAP5_CONVERTED_PIN),
+            (STATIC_MAP22_PATH, STATIC_MAP22_PIN, (22,), STATIC_MAP22_SOURCE_PIN, STATIC_MAP22_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
