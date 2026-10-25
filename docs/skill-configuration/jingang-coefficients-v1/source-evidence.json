@@ -1,0 +1,147 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "cohort": "existing Jingang2376/2380 L1 NPC-only authored coefficients",
+  "sources": [
+    {
+      "sourceSkillId": 2376,
+      "sourceLine": 2071,
+      "rawRowSha256": "8bf0c6ebd1159ea3dfdda3a796872043d77d3f310f42daadcefd844a4183a8cf",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\金刚怒目.lua",
+      "script": {
+        "localPath": "jingang/2376.lua",
+        "upstreamPath": "script/skill/少林武僧/金刚怒目.lua",
+        "gitBlob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+        "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+        "bytes": 1412
+      },
+      "level": 1,
+      "records": [
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 1,
+          "value": "skill_sub_skill1_probability,30"
+        },
+        {
+          "category": "SKILL_LEVEL_BASE_ATTRIB",
+          "index": 2,
+          "value": "skill_sub_skill1_factor,20"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 1,
+          "value": "missle_vanish_after_collide,1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 2,
+          "value": "missle_damage_interval,-1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 3,
+          "value": "missle_collide_npc_missle,0"
+        },
+        {
+          "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "index": 1,
+          "value": "damage_life_monster,280,280,280,280,280,0,0,0,0,0,0,20,0,100,100"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 2380,
+      "sourceLine": 2075,
+      "rawRowSha256": "df244f027a4423966dd2d15171975befcc3b98b0ee341c40d88543ed8a23c7f2",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\金刚怒目(招).lua",
+      "script": {
+        "sourceBundle": "config/skill-configuration/literal-sources.batch-02.v1.json",
+        "upstreamPath": "script/skill/少林武僧/金刚怒目(招).lua",
+        "gitBlob": "52618eb1c4c1c5538760619504e4c5093ab61371",
+        "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a",
+        "bytes": 1235
+      },
+      "level": 1,
+      "records": [
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 1,
+          "value": "missle_vanish_after_collide,1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 2,
+          "value": "missle_damage_interval,-1"
+        },
+        {
+          "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "index": 3,
+          "value": "missle_collide_npc_missle,0"
+        },
+        {
+          "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "index": 1,
+          "value": "damage_life_monster,350,350,350,350,350,0,0,0,0,0,0,0,0,100,100"
+        }
+      ]
+    }
+  ],
+  "independentlyDeployedOriginalPaths": [
+    {
+      "sourcePath": "server-business/Online/CombatSkills/Resources/jingang/2376.lua",
+      "outputPath": "CombatSkills/Resources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+      "gitBlob": "3de63fc728c588d4e76babe040c4e15072494ef4"
+    },
+    {
+      "sourcePath": "server-business/Online/CombatSkills/Resources/jingang/2380.lua",
+      "outputPath": "CombatSkills/Resources/jingang/2380.lua",
+      "bytes": 1235,
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a",
+      "gitBlob": "52618eb1c4c1c5538760619504e4c5093ab61371"
+    },
+    {
+      "sourcePath": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "outputPath": "CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "sourcePath": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "outputPath": "CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    }
+  ],
+  "sourceParametersMoved": [
+    "root A/B/C/D/E280,F/X/Y/Z0; PA0/PB20/PC0/PD100/PX100",
+    "child uniform A/B/C/D/E350 and constant probability PX100 from helper defaults"
+  ],
+  "notConfigurationParametersMoved": [
+    "NEW finite actor inputs Attack0/Weapon0/level1",
+    "hit formula constants/caps",
+    "NEW defense4/3/10 and neutral-series100",
+    "RNG constants/order",
+    "critical/destiny mechanics",
+    "timing866",
+    "subskill selection/owner/cost/profile rules"
+  ],
+  "existingAdmission": {
+    "root": "typed JingangRootSnapshot, explicit NPC target, finite target health, existing attribute/weapon identity gates",
+    "child": "MobileSubSkillProfile NEW-jingang2376-sub2380-zero-modifier-replacement-v1, fresh-only matching registered-cost world, selected child replaces root; no extra cost",
+    "notChanged": true
+  },
+  "pathOwnershipProof": {
+    "parameterReader": "JingangSource fixed AppContext.BaseDirectory/CombatSkills/Resources/{jingang,native}; no path argument in production Parameters API",
+    "costReader": "RuntimeSkillCostSource fixed AppContext.BaseDirectory/config/runtime-skill-sources plus MobileSkillRuntimeConfiguration-selected pins",
+    "sourceProfileDependencyInNewReader": false,
+    "newOriginalSourceSeals": "unchanged root/child/table/helper SHA and byte counts; bounded static reader; not Lua execution",
+    "costOnlyVariant": "deployed NEW-test-variant Qi cost2->3 accepted by actual ValidateStartup, parameters unchanged280/350",
+    "aliasNegative": "existing gas-source-original-pin rule rejects a NEW variant with same localPath but changed280->281 original hash before parameter reads; rule not relaxed"
+  }
+}

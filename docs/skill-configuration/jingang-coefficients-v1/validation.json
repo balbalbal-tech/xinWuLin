@@ -1,0 +1,316 @@
+{
+  "dateUtc": "2026-10-25",
+  "integrity": {
+    "status": "JINGANG_EXISTING_L1_COEFFICIENT_CONFIGURATION_INTEGRITY_PASS",
+    "rows": [
+      {
+        "sourceSkillId": 2376,
+        "level": 1,
+        "parameterSha256": "9ea7ab32c528b0ed2c5447adb8d49b6328c4834eafea2adf96f21f38f63d55cb",
+        "parameters": {
+          "Coefficients": {
+            "A": 280,
+            "B": 280,
+            "C": 280,
+            "D": 280,
+            "E": 280,
+            "F": 0,
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "records": 6
+      },
+      {
+        "sourceSkillId": 2380,
+        "level": 1,
+        "parameterSha256": "a56077ecef718cebad3300e29dd4625827fd0338ab056aa6de79094bbb8d2762",
+        "parameters": {
+          "Coefficients": {
+            "A": 350,
+            "B": 350,
+            "C": 350,
+            "D": 350,
+            "E": 350,
+            "F": 0,
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "PA": 0,
+          "PB": 0,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "records": 4
+      }
+    ],
+    "descriptor": {
+      "Skill": 2380,
+      "Display": 11065,
+      "Coefficient": 350,
+      "Probability": 100,
+      "UseAr": false,
+      "SourceHash": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    "descriptorSha256": "4b79fdb8a60931ff6cd8b278882421bc646c36dbca8b4dc009b59dfe995a207a",
+    "originalRecordComparisons": 10,
+    "originalMasterCellComparisons": 122,
+    "rejectedCases": 101,
+    "costVariant": null,
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "acceptedCostOnlyVariant": {
+    "status": "JINGANG_EXISTING_L1_COEFFICIENT_CONFIGURATION_INTEGRITY_PASS",
+    "rows": [
+      {
+        "sourceSkillId": 2376,
+        "level": 1,
+        "parameterSha256": "9ea7ab32c528b0ed2c5447adb8d49b6328c4834eafea2adf96f21f38f63d55cb",
+        "parameters": {
+          "Coefficients": {
+            "A": 280,
+            "B": 280,
+            "C": 280,
+            "D": 280,
+            "E": 280,
+            "F": 0,
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "records": 6
+      },
+      {
+        "sourceSkillId": 2380,
+        "level": 1,
+        "parameterSha256": "a56077ecef718cebad3300e29dd4625827fd0338ab056aa6de79094bbb8d2762",
+        "parameters": {
+          "Coefficients": {
+            "A": 350,
+            "B": 350,
+            "C": 350,
+            "D": 350,
+            "E": 350,
+            "F": 0,
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "PA": 0,
+          "PB": 0,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "records": 4
+      }
+    ],
+    "descriptor": {
+      "Skill": 2380,
+      "Display": 11065,
+      "Coefficient": 350,
+      "Probability": 100,
+      "UseAr": false,
+      "SourceHash": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    "descriptorSha256": "4b79fdb8a60931ff6cd8b278882421bc646c36dbca8b4dc009b59dfe995a207a",
+    "originalRecordComparisons": 10,
+    "originalMasterCellComparisons": 122,
+    "rejectedCases": 101,
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "configuredCost": 3,
+      "configurationStartupAccepted": true,
+      "selectedCostSourceSha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+      "originalDamageSourceSha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+      "changedCostSourceAlias": false,
+      "rootCoefficient": 280,
+      "childCoefficient": 350,
+      "gameplayAdmitted": false
+    },
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "existingAliasRejection": {
+    "status": "EXPECTED_REJECTION_PASS",
+    "case": "NEW-cost-profile-cannot-alias-original-gas-source",
+    "existingReason": "skill_cost_configuration_gas_original_source",
+    "existingGate": "shared/MobileSkillRuntimeConfiguration.cs:71",
+    "beforeNewParameterReads": true,
+    "costOnlyVariantSeparatelyAccepted": true,
+    "noRuleRelaxed": true,
+    "gameplayExecuted": false
+  },
+  "scopeProof": {
+    "rootOnlyChanges": [
+      "load existing-source Parameters after unchanged input/target guards",
+      "authored FactorCoefficients expression",
+      "authored PA/PB/PC/PD/PX expression"
+    ],
+    "rootAllOtherBytesIdentical": true,
+    "rootAcceptedInputEquivalence": "All nine coefficients and five probability fields equal old literals, so existing factor/probability functions receive identical arguments for every previously accepted typed snapshot; no cast test claimed.",
+    "rootRejectedInputEquivalence": "All pre-parameter-source validation calls, if conditions, typed witness checks, throws and reasons byte-identical; no profile-dependent branch introduced.",
+    "childOnlyChange": "static immutable descriptor initialization; entire Resolve body and comparison d!=JingangChild unchanged",
+    "childSerializedDescriptorIdentical": true,
+    "originalJingangSourceConstantsAndValidationMethodsUnchanged": true,
+    "profileAndOwnerCodeUntouched": [
+      {
+        "path": "server-business/Online/BusinessStore.MobileSubSkillProfile.cs",
+        "sha256": "fd951534ba5c7f18f0481b460ea778cc6d4085018c3015c3dbc105509b8a7f7e"
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileJingang.cs",
+        "sha256": "1796b93667f2b1288f7270a32fc48e49d6bb3b8a7512fb5163e23752c9f92641"
+      },
+      {
+        "path": "server-business/Online/BusinessServer.MobileJingang.cs",
+        "sha256": "34f389e6e4e1c7119b94907fbd0543937c357a12055fe7323af23989b5e9df60"
+      }
+    ],
+    "noMechanicsConstantsMoved": [
+      "hit caps10/10/5/95",
+      "defense4/3/10",
+      "neutral series100",
+      "critical/destiny rules",
+      "RNG constants and order",
+      "cleanup timing866",
+      "source subskill selection30/factor20 remains existing owner",
+      "resource amount/owner/profile policy"
+    ]
+  },
+  "preflightV8": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "sourcePins": 56,
+    "resourcePins": 43,
+    "runtimeSources": 29,
+    "independentDeployedOriginalPins": 4,
+    "runtimeCostRows": 26,
+    "outputLines": 73,
+    "priorV7NoncheckpointObservationsIdentical": 68,
+    "evidenceSha256": "625608c174107c6b6ec54d360b0fa02df03dccb9e7a0c58f89c4b9a228c4e6f7",
+    "negativeCases": [
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/JingangSource.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/JingangRootCombatArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/FiniteNpcSubSkillArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/Training/TrainingArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/CombatSkills/Resources/jingang/2376.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/CombatSkills/Resources/jingang/2380.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-deployed-original",
+        "path": "CombatSkills/Resources/jingang/2376.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-deployed-original",
+        "path": "CombatSkills/Resources/jingang/2380.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-deployed-original",
+        "path": "CombatSkills/Resources/native/skillfunctions.lua",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-deployed-original",
+        "path": "CombatSkills/Resources/native/skills.txt",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-v8-manifest",
+        "rejectedBeforeConsumerOutput": true
+      }
+    ],
+    "expectedV1ThroughV7Untouched": true,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "hostEntryPointExecuted": false,
+    "rngExecuted": false
+  },
+  "builds": {
+    "actualHostAndFocusedChecker": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:02:07.92",
+      "projectOutputs": 72,
+      "logSha256": "986b2c16583ad41c70f164c7b72eab62079f5fdbffcfecf402e00b02a5d21506"
+    },
+    "actualHostAndPreflight": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:12.53",
+      "projectOutputs": 72,
+      "logSha256": "29c205f76a275385847f861e405aafdff85af419f48482813637c9ad9f3ca226"
+    }
+  }
+}

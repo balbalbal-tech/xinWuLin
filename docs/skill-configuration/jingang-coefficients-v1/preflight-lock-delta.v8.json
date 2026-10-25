@@ -1,0 +1,88 @@
+{
+  "existingReviewedSourcePinsChanged": [],
+  "newSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/JingangSource.cs",
+      "sha256": "af0e7e05d741efc25a0a60324c460fe7a6926af1571ee38492743374dbd6bf02"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JingangRootCombatArithmetic.cs",
+      "sha256": "8b848b4bd7124afd4f840ee7b47143e3304dc03a6d73a1d0e37acc6b72115aa8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FiniteNpcSubSkillArithmetic.cs",
+      "sha256": "3186d315bb059c96b749445c6912358d277b39c844d203ccf9fa9f9937bd4499"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "sha256": "a400dba5ef1327fddda14d0b0d13dc796c000601ab1d1bc7575bfcbc068dd464"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "378515f6fff6a9a46d5a6d824c7098ada0016069c2a79f5705e486e0e4d938ed"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/jingang/2376.lua",
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/jingang/2380.lua",
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    }
+  ],
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "CombatSkills/Resources/jingang/2380.lua",
+      "bytes": 1235,
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    {
+      "path": "CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    }
+  ],
+  "newExpectedManifestSha256": "cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8",
+  "parameterPins": [
+    {
+      "sourceSkillId": 2376,
+      "level": 1,
+      "sha256": "9ea7ab32c528b0ed2c5447adb8d49b6328c4834eafea2adf96f21f38f63d55cb"
+    },
+    {
+      "sourceSkillId": 2380,
+      "level": 1,
+      "sha256": "a56077ecef718cebad3300e29dd4625827fd0338ab056aa6de79094bbb8d2762"
+    }
+  ],
+  "childDescriptorSha256": "4b79fdb8a60931ff6cd8b278882421bc646c36dbca8b4dc009b59dfe995a207a",
+  "sourceCount": 56,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "newIndependentOriginalFilePins": 4,
+  "runtimeCostRows": 26,
+  "hostProjectChanged": false,
+  "embeddedResourceCountChanged": false
+}

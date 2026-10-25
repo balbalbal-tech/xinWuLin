@@ -7,7 +7,7 @@ internal sealed record FiniteNpcSubSkillDescriptor(int Skill,int Display,int Coe
 internal static class FiniteNpcSubSkillArithmetic
 {
     internal const string Contract="NEW-finite-NPC-Type1-selected-child-no-AR-v1";
-    internal static readonly FiniteNpcSubSkillDescriptor JingangChild=new(2380,11065,350,100,false,JingangSource.ChildSha256);
+    internal static readonly FiniteNpcSubSkillDescriptor JingangChild=JingangSource.ChildDescriptor();
     internal static BladeRootCombatTrace Resolve(FiniteNpcSubSkillDescriptor d,JingangRootSnapshot snapshot,bool targetIsNpc,int hp,uint seed,
         MobileBladeTargetHealthPolicy health,MobileDachengPassiveGrant? grant)
     {

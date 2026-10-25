@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v7.json"));
-if(Hash(expectedBytes)!="43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v8.json"));
+if(Hash(expectedBytes)!="cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -29,6 +29,10 @@ if(Hash(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,MobileSkillRunti
 foreach(var pin in expected.GetProperty("runtimeSources").EnumerateArray()) {
  byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"config/runtime-skill-sources",pin.GetProperty("LocalPath").GetString()!));
  if(bytes.Length!=pin.GetProperty("Bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("Sha256").GetString())throw new InvalidDataException("preflight_runtime_source_pin");
+}
+foreach(var pin in expected.GetProperty("jingangOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_jingang_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -87,6 +91,16 @@ if(daxumiPin.GetProperty("sourceSkillId").GetInt32()!=41||daxumiPin.GetProperty(
 var daxumiRow=DaxumiSource.Row(41,1);string daxumiRowSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(daxumiRow));
 if(daxumiRowSha256!=daxumiPin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_daxumi_l1_row_pin");
 Record("daxumiL1Row",new{sourceSkillId=41,level=1,rowSha256=daxumiRowSha256,row=daxumiRow});
+foreach(var pin in expected.GetProperty("jingangParameters").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ var parameters=JingangSource.Parameters(id,level);string parameterSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(parameters));
+ if(parameterSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_jingang_parameters_pin:"+id);
+ Record("jingangL1Parameters",new{sourceSkillId=id,level,parameterSha256,parameters});
+}
+var jingangChild=FiniteNpcSubSkillArithmetic.JingangChild;string descriptorSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(jingangChild));
+if(descriptorSha256!=expected.GetProperty("jingangChildDescriptorSha256").GetString())throw new InvalidDataException("preflight_jingang_child_descriptor_pin");
+Record("jingangChildDescriptor",new{descriptorSha256,descriptor=jingangChild});
+Record("jingangOriginalSources",expected.GetProperty("jingangOriginalFiles"));
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

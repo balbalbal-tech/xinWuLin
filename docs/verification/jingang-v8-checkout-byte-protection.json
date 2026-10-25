@@ -1,0 +1,19 @@
+{
+  "before": {
+    "pins": 11,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/JingangSource.cs",
+      "server-business/Online/ActiveSkills/JingangRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/FiniteNpcSubSkillArithmetic.cs",
+      "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "server-business/Online/Training/TrainingArithmetic.cs",
+      "tools/configuration-startup-preflight/expected.v8.json"
+    ]
+  },
+  "after": {
+    "pins": 11,
+    "mismatches": []
+  },
+  "scope": "Eleven exact newly consumed Jingang/preflight bytes; no runtime execution"
+}

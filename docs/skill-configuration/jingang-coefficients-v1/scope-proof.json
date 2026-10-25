@@ -1,0 +1,37 @@
+{
+  "rootOnlyChanges": [
+    "load existing-source Parameters after unchanged input/target guards",
+    "authored FactorCoefficients expression",
+    "authored PA/PB/PC/PD/PX expression"
+  ],
+  "rootAllOtherBytesIdentical": true,
+  "rootAcceptedInputEquivalence": "All nine coefficients and five probability fields equal old literals, so existing factor/probability functions receive identical arguments for every previously accepted typed snapshot; no cast test claimed.",
+  "rootRejectedInputEquivalence": "All pre-parameter-source validation calls, if conditions, typed witness checks, throws and reasons byte-identical; no profile-dependent branch introduced.",
+  "childOnlyChange": "static immutable descriptor initialization; entire Resolve body and comparison d!=JingangChild unchanged",
+  "childSerializedDescriptorIdentical": true,
+  "originalJingangSourceConstantsAndValidationMethodsUnchanged": true,
+  "profileAndOwnerCodeUntouched": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileSubSkillProfile.cs",
+      "sha256": "fd951534ba5c7f18f0481b460ea778cc6d4085018c3015c3dbc105509b8a7f7e"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileJingang.cs",
+      "sha256": "1796b93667f2b1288f7270a32fc48e49d6bb3b8a7512fb5163e23752c9f92641"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileJingang.cs",
+      "sha256": "34f389e6e4e1c7119b94907fbd0543937c357a12055fe7323af23989b5e9df60"
+    }
+  ],
+  "noMechanicsConstantsMoved": [
+    "hit caps10/10/5/95",
+    "defense4/3/10",
+    "neutral series100",
+    "critical/destiny rules",
+    "RNG constants and order",
+    "cleanup timing866",
+    "source subskill selection30/factor20 remains existing owner",
+    "resource amount/owner/profile policy"
+  ]
+}
