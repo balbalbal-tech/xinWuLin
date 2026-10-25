@@ -254,7 +254,7 @@ internal sealed partial class ActiveSkillService
     internal void PrepareWholeQa(uint id,int level,LuohanQaProfile profile,uint probabilitySeed,uint byteSeed,int initialGas=10)
     {
         ValidateWholeProfile(profile);_ = LuohanSource.Row(35,level);
-        PrepareIsolatedQa(id,initialGas,deferCommit:true);var s=state.ActiveSkills[id];var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];
+        PrepareIsolatedQaCore(id,initialGas,deferCommit:true,prepareLegacySource:false);var s=state.ActiveSkills[id];var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];
         s.Policy=LuohanWholePolicy.Id;s.Provenance=LuohanWholePolicy.Provenance;s.Learned[35]=new(35,level,level);a.Level=LuohanSource.LearningLevels[level-1];
         s.Whole=new(){Profile=profile,InitialProbabilitySeed=probabilitySeed,ProbabilitySeed=probabilitySeed,InitialByteSeed=byteSeed,ByteSeed=byteSeed};
         p.CombatResources!.Policy=LuohanWholePolicy.Id;p.CombatResources.GasReductionSlot10e=profile.GasReduction;

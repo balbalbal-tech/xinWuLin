@@ -14,6 +14,10 @@ internal sealed partial class ActiveSkillService
     private readonly OnlineState state;
     private readonly Action save;
     private readonly TimeProvider time;
+    private LegacyGs35L1Parameters? legacySource;
+    // Runtime-only service ownership; this accessor cannot read files or parse.
+    private LegacyGs35L1Parameters PreparedLegacySource=>legacySource??=
+        LegacyGs35OriginalParameters.Prepared??throw new InvalidOperationException("active_legacy_source_not_prepared");
     private readonly HashSet<uint> recoveryNotices=[];
     private HashSet<uint> wholeMutationNotices=[];
     private readonly HashSet<uint> failedCheckpointOwners=[];
@@ -22,10 +26,14 @@ internal sealed partial class ActiveSkillService
     internal ActiveSkillService(OnlineState state,Action save,TimeProvider time,uint? initialSeed)
     {
         this.state=state;this.save=save;this.time=time;
+        if(state.ActiveSkillWorld is null&&initialSeed is null)throw new InvalidDataException("active_explicit_qa_seed_required");
+        // Existing legacy ownership is prepared before even the first world
+        // assignment/save. Empty and whole-only services acquire no dependency.
+        if(state.ActiveSkills is not null&&state.ActiveSkills.Values.Any(s=>s is{Whole:null}))
+            legacySource=LegacyGs35OriginalParameters.Current;
         if(state.ActiveSkillWorld is null)
         {
-            if(initialSeed is null)throw new InvalidDataException("active_explicit_qa_seed_required");
-            state.ActiveSkillWorld=new(){RandomSeed=initialSeed.Value};save();
+            state.ActiveSkillWorld=new(){RandomSeed=initialSeed!.Value};save();
         }
         Validate(state);
     }
@@ -76,6 +84,9 @@ internal sealed partial class ActiveSkillService
         JsonSerializer.SerializeToUtf8Bytes(request with{RequestId=""}))).ToLowerInvariant();
     internal ActiveSkillReply Cast(uint id,ActiveSkillCastRequest request)
     {
+        // Fail an unprepared ownership invariant before Checkpoint, never amid
+        // a live transition. Normal constructor/admission paths prepare first.
+        if(state.ActiveSkills.TryGetValue(id,out var prepared)&&prepared is{Whole:null})_ = PreparedLegacySource;
         bool checkpoint=Checkpoint();
         if(!state.ActiveSkills.TryGetValue(id,out var s))return Reply(id,false,"active_profile_not_admitted");
         if(s.Whole is not null)
@@ -115,7 +126,8 @@ internal sealed partial class ActiveSkillService
         if(cost>gasBefore)return Reply(id,false,"active_gas_insufficient");
         if(!OnlineSnapshotCapacity.CanAdmit(state,2*SnapshotReserveBytes)||!OnlineSnapshotCapacity.CanAdmitActiveSkill(state,2*SnapshotReserveBytes,s.Target.FetterCount==0?SnapshotReserveBytes:0))return Reply(id,false,"active_snapshot_capacity");
         // Finite-domain arithmetic preflight. No random state or authority writes.
-        _ = ActiveSkillArithmetic.ResolvePrimary(100,t.Hp,state.ActiveSkillWorld!.RandomSeed);
+        var parameters=PreparedLegacySource;
+        _ = ActiveSkillArithmetic.ResolveFactor(100,t.Hp,state.ActiveSkillWorld!.RandomSeed,parameters.Damage.Coefficients.X);
         long now=Now;
         var cast=new StoredActiveCast{CastId=$"35-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
             AcceptedMs=now,ImpactAtMs=checked(now+ImpactDelayMs),CasterPosition=p.Position,GasBefore=gasBefore,GasAfter=gasBefore-Math.Max(cost,0)};
@@ -148,10 +160,13 @@ internal sealed partial class ActiveSkillService
     }
     internal IReadOnlySet<uint> Tick()
     {
+        // No source IO is permitted after checkpoint, expiry or owner mutation.
+        if(state.ActiveSkills.Values.Any(s=>s is{Whole:null}))_ = PreparedLegacySource;
         HashSet<uint> changed=[];if(!Checkpoint())return changed;long now=Now;
         foreach(var (id,s) in state.ActiveSkills.OrderBy(x=>x.Key))
         {
             if(s.Whole is not null){if(wholeProposalContexts.ContainsKey(id))continue;if(TickWhole(id,s,now))changed.Add(id);continue;}
+            var parameters=PreparedLegacySource;
             var t=s.Target;
             var expired=t.Fetters.Where(f=>f.DeadlineMs<=now).ToArray();
             if(expired.Length!=0)
@@ -182,19 +197,19 @@ internal sealed partial class ActiveSkillService
                 int attack=TrainingArithmetic.SampleAttack(new(100,100,0,0,AttackOverride.None));
                 // Source damage_life P=(0*attack/100 +20*effectiveLevelDiff +0*level/100)*100/100+100.
                 // QA actor/target are explicitly equal level12, hence levelDiff0.
-                cast.FactorProbability=TrainingArithmetic.Probability(new(0,20,0,100,100,attack,0,1));
+                cast.FactorProbability=TrainingArithmetic.Probability(new(parameters.Damage.PA,parameters.Damage.PB,parameters.Damage.PC,parameters.Damage.PD,parameters.Damage.PX,attack,0,1));
                 var factor=TrainingArithmetic.DrawProbability(world.RandomSeed,cast.FactorProbability.Value);world.RandomSeed=factor.NextSeed;cast.FactorDraw=factor.Draw;
                 if(!factor.Passed){cast.Status="miss";Emit(s,cast,"Miss","alive",0,t.Hp,t.Hp,now);}
                 else
                 {
-                    var damage=ActiveSkillArithmetic.ResolvePrimary(attack,t.Hp,world.RandomSeed);world.RandomSeed=damage.NextSeed;cast.DamageTrace=damage;
+                    var damage=ActiveSkillArithmetic.ResolveFactor(attack,t.Hp,world.RandomSeed,parameters.Damage.Coefficients.X);world.RandomSeed=damage.NextSeed;cast.DamageTrace=damage;
                     t.Hp=damage.HpAfter;cast.Status="resolved";
                     Emit(s,cast,"Damage",t.Hp==0?"hp-zero":"alive",damage.Damage,damage.HpBefore,damage.HpAfter,now);
                     if(damage.Damage>0)Emit(s,cast,"Hurt",t.Hp==0?"hp-zero":"alive",damage.Damage,damage.HpBefore,damage.HpAfter,now);
                     // Source main stage state103 has P25. Native state admission
                     // order/resist remains unknown: this NEW host evaluates after
                     // damage using explicit fixture immunity0, even on lethal hit.
-                    var fetter=TrainingArithmetic.DrawProbability(world.RandomSeed,25);world.RandomSeed=fetter.NextSeed;cast.FetterDraw=fetter.Draw;
+                    var fetter=TrainingArithmetic.DrawProbability(world.RandomSeed,parameters.FetterProbability);world.RandomSeed=fetter.NextSeed;cast.FetterDraw=fetter.Draw;
                     if(fetter.Passed&&t.Hp>0)
                     {
                         long deadline=checked(now+FetterDurationMs);t.Fetters.Add(new(cast.CastId,deadline));

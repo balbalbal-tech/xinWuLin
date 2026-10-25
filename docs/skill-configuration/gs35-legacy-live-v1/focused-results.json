@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "baselineHostSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+  "thinCombinedHostSha256": "ec50d396e5bf486f6f2d7489d3caf2b762f77dd114e65a80278af7b857f1af38",
+  "vectors": {
+    "mode": "vectors",
+    "checks": 27,
+    "parameters": {
+      "Damage": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 95,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "FetterProbability": 25
+    },
+    "sha256": "352e4db009365899174363eaeea67ee5b668c75109fd1364c1d063be71831310",
+    "rngExecuted": false
+  },
+  "failureAtomicity": {
+    "mode": "source-failure",
+    "checks": 20,
+    "sourceFailureAtomic": true,
+    "rngExecuted": false
+  },
+  "crossInstanceCache": {
+    "mode": "cache-boundary",
+    "checks": 8,
+    "crossInstanceBridge": true,
+    "coldNoIo": true,
+    "warmNoIo": true,
+    "rngExecuted": false
+  },
+  "successfulPreparation": {
+    "byteIdenticalToBaseline": true,
+    "sha256": "b43244e57b28fd7808e4e862f1070aebb36c73f4bd27af64b30beec5efb01e1d",
+    "observations": 2
+  },
+  "costIndependence": {
+    "originalReadUnaffectedByUnusableNewCostConfigAndChangedRuntimeAlias": true,
+    "newCostAdmissionInvoked": false
+  },
+  "checks": 57,
+  "noCastTickResolveReplayLuaOrRngExecution": true,
+  "zeroCastStateValidationOnly": true,
+  "tamperedOriginalRestored": true,
+  "sourcePacketSharedWrites": false,
+  "frozenOldCandidateCounterexample": {
+    "oldCandidateDefectReproduced": true,
+    "sequence": "first service constructed; second service constructed on same state; second Prepare succeeds; first getter rejects",
+    "saves": 1,
+    "castTickRngExecuted": false
+  },
+  "frozenOldCandidateHostSha256": "7f3e63d6e31610d9096624f4fca54fcb5e59e39687f6d0194c42c0c03242acb0",
+  "builds": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/evidence/component-host-build.log",
+      "bytes": 395,
+      "sha256": "8ad8011cf504fc0878160b95805885d038b6aacc58ec3482aac5438a867d2740",
+      "gitBlob": "9f3a6176e7f9a9ba30f0737306ce41baafeb4039",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/evidence/checks-modified-build.log",
+      "bytes": 399,
+      "sha256": "bf1044c505d3935cfd5ab87660a0b4e06c618b71af952ab0dba10c0ca95fffae",
+      "gitBlob": "b6c83db1cb5e7c5c95ccc5b896731123e380cf24",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/evidence/checks-baseline-build.log",
+      "bytes": 399,
+      "sha256": "f42b07cfb25440b16181a255702881130b1388ee15897f0d3d7a42e1553db358",
+      "gitBlob": "ecb34e2493b033805bd5dee963e86b89bd707391",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/evidence/old-cache-repro-build.log",
+      "bytes": 397,
+      "sha256": "a5db4b5361165be7e785b4a028db7bf68dc3da0764ab263ecacb56f2ebface2d",
+      "gitBlob": "01ea9d02e376d84ec880a95443529c271575cf20",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/evidence/runner-build.log",
+      "bytes": 397,
+      "sha256": "cadb8e060250040066302e1add3953a334f5c9500768d6b25c254f729a8748c8",
+      "gitBlob": "04300ab36811e0be678a628c6d52558430652c85",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "supersededPacket": {
+    "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-configuration-20261025/manifest.json",
+    "sha256": "a5afcd6cad49b21320797140a4a3649c9f44670276f939067ffa4cb588ad2871",
+    "reason": "Independent review identified per-instance cache rejecting an older service after another instance prepares the same state; reproduced with no Cast/Tick/RNG."
+  },
+  "supersededRootCandidateDllSha256": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03",
+  "supersededRootV15ResultUsableForThisRevision": false,
+  "v15RunnerExecuted": false,
+  "parentActualGraphAndDeployedV15": "PENDING_ROOT_REBUILD",
+  "atomicityScope": "Constructor/Prepare invocation supplied active graph and save callback only; outer BusinessServer pre-Cast Checkpoint and earlier service saves remain unchanged and are not covered by a global no-save claim."
+}

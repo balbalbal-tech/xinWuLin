@@ -1,0 +1,74 @@
+{
+  "scope": "GS35 L1 live-only; replay witness unchanged",
+  "baseCommit": "d691463087b51dc7c6570d24c1e686123504ce97",
+  "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalFiles": [
+    {
+      "path": "config/runtime-skill-sources/gas/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+      "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    }
+  ],
+  "masterRow": {
+    "sourceSkillId": 35,
+    "sourceLine": 35,
+    "maxLevel": 7,
+    "rawRowSha256": "511932b598df73cbe062a26b31a39919cfe1057d0421c6f131e41bb28359cea6"
+  },
+  "replayValidationPrefixBytes": 11373,
+  "replayValidationPrefixSha256": "5a54ab76799f26eb207f3602b15d6ebc3c56c733d861e8ca20eedda4f033a59d",
+  "entireValidateAndValidateCastScheduleByteUnchanged": true,
+  "unchangedArithmeticApi": {
+    "path": "server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+    "bytes": 4140,
+    "sha256": "401525375afca4ee07735a680255553c6564f38555433b711c42d777c137075a",
+    "gitBlob": "40571af423a665319286aba02a8c55bf13a740ca"
+  },
+  "wholeOnlyDiffIsPrivateCoreCallWithExplicitSourceBypass": true,
+  "sourceLoadSites": [
+    "constructor before world assignment/save after old missing-seed check, only existing legacy owners",
+    "fresh legacy preparation after old guards/capacity and before player/owner/world mutation"
+  ],
+  "castTickReadPreparedFieldOnly": true,
+  "missingPreparedInvariantBeforeCheckpoint": true,
+  "noSourceConfigReadInFixedReplayValidator": true,
+  "numericEquivalence": "Closed six-record equality proves X95, zero other damage coefficients and cap, PA/PB/PC/PD/PX=0/20/0/100/100 and fetter PX25. ResolveFactor positional/default arguments equal the unchanged ResolvePrimary delegation; draw sites/order unchanged by inspection.",
+  "ownership": "Private original-only Lazy -> exact whole master/helper/script hashes and row/domain -> static literal reader -> defensive complete record equality -> immutable typed params -> private per-service field. No caller/saved parameters or NEW cost profile.",
+  "allThinSnapshotFilesStillMatchRootCurrentSources": true,
+  "snapshotCSharpFiles": 676,
+  "noFullSourceTreeCopy": true,
+  "unrelatedThreeLaneParentProof": {
+    "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/new-three-lane-proof.json",
+    "bytes": 252469,
+    "sha256": "3a3fb2e6ee730d669b659bdbb1aa004d1d93cccea8033637dbc8abd0022ad96e",
+    "gitBlob": "463d167e018a2ff89cacfdbc61a300ead95fd23f"
+  },
+  "cacheBridge": {
+    "ownerExpression": "current.IsValueCreated?current.Value:null",
+    "serviceExpression": "legacySource??=LegacyGs35OriginalParameters.Prepared??throw",
+    "coldOrFailedLazyNeverReadsValue": true,
+    "bridgeDoesNotStartInitializationOrIO": true,
+    "sameImmutableOriginalObjectAcrossInstances": true,
+    "existingPublicPreparationApiUnchanged": true,
+    "noPrepareStaticApiClaimed": true
+  },
+  "atomicityScope": "Constructor/Prepare invocation supplied active graph and save callback only; outer BusinessServer pre-Cast Checkpoint and earlier service saves remain unchanged and are not covered by a global no-save claim.",
+  "supersedesUnpublishedManifest": {
+    "path": "/workspace/scratch/82170c2f696a/skill-gs35-live-configuration-20261025/manifest.json",
+    "sha256": "a5afcd6cad49b21320797140a4a3649c9f44670276f939067ffa4cb588ad2871",
+    "reason": "Independent review identified per-instance cache rejecting an older service after another instance prepares the same state; reproduced with no Cast/Tick/RNG."
+  }
+}

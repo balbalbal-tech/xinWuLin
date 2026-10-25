@@ -1,0 +1,182 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V15_CORRECTED_CACHE",
+  "dateUtc": "2026-10-25",
+  "sourcePacketManifest": "/workspace/scratch/82170c2f696a/skill-gs35-live-cache-configuration-20261025/manifest.json",
+  "sourcePacketManifestSha256": "a3faf528015099c0c6a5ec493d481cf44ab335d21fdb06675e8a89f68636205b",
+  "frozenCorrected13PacketModified": false,
+  "supersededUnpublishedPacket": {
+    "manifest": "/workspace/scratch/82170c2f696a/skill-gs35-live-configuration-20261025/manifest.json",
+    "sha256": "a5afcd6cad49b21320797140a4a3649c9f44670276f939067ffa4cb588ad2871",
+    "unchanged": true,
+    "oldRootDllNotUsed": "469107a65a77254250866a78ba914a4ec61bee8163b8780238bc9e1b2bf93c03"
+  },
+  "actualSnapshotNote": "Root rebuilt the corrected successful-cache bridge over the published three-lane predecessor; this identifies actual combined compiled bytes, not the superseded candidate or a thin component.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "086c7375661d0f4d46824e91efcfc28ffbad6c13015f494ad61e967a10785305",
+    "pdbSha256": "87d2190c204d141702ac44325a03d269ddc448523d6bdb0d8815b2d9a063fe6d",
+    "passiveDocumentCount": 684,
+    "mismatches": 0,
+    "all684SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/gs35-v15-revised-proof.json",
+      "bytes": 252823,
+      "sha256": "127b9abb3764c30ce5aad024dbe33dbe0e46b671de5a2d6a71a8de9271dd2983",
+      "gitBlob": "5a63f80a8769083c63164cb66c039e0b8f113ffa"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/gs35-v15-revised-host-build.log",
+        "bytes": 13664,
+        "sha256": "7fc69710f00186c8259d722d6855ca5f1eadab249f2808bd980245617336fd8e",
+        "gitBlob": "f69439dfd6db97b93f4c3e840407c6681e59adac"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/gs35-v15-revised-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "7f99288111fe5622006dd34d664b6a590715bbd3f8d14816d68172abe405c864",
+        "gitBlob": "c1ec2ff83835c9a3fc1b8fc3186486c5166349a2"
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 89,
+    "result": {
+      "path": "docs/skill-configuration/gs35-legacy-live-v1/preflight.v15.20261025.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "checkpointPins": {
+      "sources": 84,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV15Sha256": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+    "checkerDll": {
+      "bytes": 64000,
+      "sha256": "75a3d3f1fa5e1415f60a7c7cf9998aa4b7e4edb70b7b3858c50b3f1bfdbe3ffc",
+      "gitBlob": "82e6b06a370f3466aa3320181cd0a1bc23671664"
+    },
+    "checkerPdb": {
+      "bytes": 20008,
+      "sha256": "6e47b39e3c6f6010cad2864c80d9d4466c684e8b34859d381e6413b8b7878ccf",
+      "gitBlob": "44fe2d2eefeaead198e1874cd3ca8c3db7949997"
+    },
+    "finalStatus": "pass",
+    "priorV14ResultSha256": "9184ac60dab32692cfe4db53eec01a445a471c7b132b6969488ce06375dfa25c",
+    "priorV14NoncheckpointLines": 86,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "oldNoncheckpointConcatenationSha256": "d870e4e27ddf3a517758ef2f981861929507cef16cc1cb80cdbc460540226f84",
+    "twoNewObservations": [
+      "legacyGs35LiveParameters",
+      "legacyGs35OriginalSources"
+    ],
+    "replayBound": false
+  },
+  "sourceClosure": {
+    "existing79ReviewedPinsUnchanged": true,
+    "newReviewedPins": [
+      {
+        "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+        "sha256": "2cbd6379d947ff04b4133e6de6e439ab56db839a6addf5c5c05b5e6a5b275e96"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+        "sha256": "6de96cab518388798990f735e39dda6995e2bc23f4bc1a88b8487a201d4640a8"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+        "sha256": "26739653846a098f165258567df0251ce614b80b83018a44ef0731a52330e3fd"
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+        "sha256": "9c9f40f0253424598262aacdb0b4dac361025f9b47d849b876e805746c060176"
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+      }
+    ],
+    "fourProductionCsHashesMatchFrozenCorrectedOverlayLockAndPdb": true,
+    "allPriorDataPinsAndObservationsUnchanged": true,
+    "newDeployedOriginalFiles": [
+      {
+        "path": "CombatSkills/Resources/legacy-gs35/35.lua",
+        "bytes": 1319,
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+      }
+    ],
+    "configurationOnlyParameterSha256": "352e4db009365899174363eaeea67ee5b668c75109fd1364c1d063be71831310",
+    "successfulCacheBridge": "Exact revised source/PDB bytes include IsValueCreated-only bridge; parent preflight loads vector only, not service instances. Focused cross-instance/failed/cold-cache checks remain in the frozen source packet."
+  },
+  "isolatedDeploymentCheck": {
+    "noSourceTreeCopy": true,
+    "copiedActualCompiledOutputOnly": true,
+    "copiedFileCount": 288,
+    "copiedTotalBytes": 31963000,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-20261024/sdk/dotnet",
+      "/workspace/scratch/82170c2f696a/gs35-v15-revised-integration-20261025/isolated-output/Jianxia2.BusinessHost.Tests.dll",
+      "--source-root",
+      "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src"
+    ],
+    "isolatedBaselineExitCode": 0,
+    "isolatedBaselineOutputExactlyEqualsParentResult": true,
+    "tamperTarget": "CombatSkills/Resources/legacy-gs35/35.lua",
+    "mutation": "single byte XOR at offset20, unchanged length1319",
+    "originalSha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+    "mutatedSha256": "d8c64dc9168a15d498d8a10a09d1fda122688275ef2516cfa815afb0640ee164",
+    "tamperExitCode": -6,
+    "tamperOutputBytes": 0,
+    "expectedError": "preflight_legacy_gs35_original_pin:CombatSkills/Resources/legacy-gs35/35.lua",
+    "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_legacy_gs35_original_pin:CombatSkills/Resources/legacy-gs35/35.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 59\n",
+    "restoredExactOriginal": true,
+    "allSharedCompiledOutputFilesHashUnchanged": true,
+    "coreDumpsDisabled": true,
+    "nativeLibrariesCopied": false,
+    "evidence": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/gs35-v15-revised-integration-20261025/evidence/isolated-baseline.stdout",
+        "bytes": 26939,
+        "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+        "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/gs35-v15-revised-integration-20261025/evidence/isolated-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/gs35-v15-revised-integration-20261025/evidence/gs35-tamper.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/gs35-v15-revised-integration-20261025/evidence/gs35-tamper.stderr",
+        "bytes": 293,
+        "sha256": "81d1cb8077a42fbda5992622a721c2b47aa5da58b8c3d3fa7ff74fa68ffaaa03",
+        "gitBlob": "96a4e053491fb7a85b8d4dda15c5b0f7574f6b1d"
+      }
+    ]
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "constructorPrepareInvokedByThisParentVerification": false,
+    "castTickResolveCastReceiptReplayOrRngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "rootOwnedCheckoutReportAndAttributesPreserved": true,
+    "atomicityScope": "Earlier focused evidence covers only supplied state/save within constructor and Prepare; unchanged outer BusinessServer checkpoints and earlier service saves are not covered by a global no-save claim. Existing legacy source failure now precedes subsequent Validate state errors; missing seed remains first.",
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}

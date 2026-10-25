@@ -143,7 +143,11 @@ internal sealed partial class ActiveSkillService
     // No network opcode can create this ownership. A preparation/test executable
     // calls it under the production gate after ordinary authenticated creation.
     // This is explicitly a mature QA precondition, never teacher acquisition.
-    internal void PrepareIsolatedQa(uint id,int initialGas=10,bool deferCommit=false)
+    internal void PrepareIsolatedQa(uint id,int initialGas=10,bool deferCommit=false)=>
+        PrepareIsolatedQaCore(id,initialGas,deferCommit,prepareLegacySource:true);
+    // Mode is explicit, not inferred from deferCommit. Only the private whole
+    // preparation caller bypasses this legacy-primary source dependency.
+    private void PrepareIsolatedQaCore(uint id,int initialGas,bool deferCommit,bool prepareLegacySource)
     {
         RejectLegacyWholeLifecycle(id);
         if(id>uint.MaxValue-3_500_000_000U||initialGas is <0 or >10||!IsSaved||state.ActiveSkills.ContainsKey(id)||state.CombatSkills.ContainsKey(id)||
@@ -153,6 +157,9 @@ internal sealed partial class ActiveSkillService
             throw new InvalidDataException("active_qa_requires_fresh_isolated_character");
         if(state.ActiveSkills.Values.Count(s=>s.OrdinaryTraining is null)>=MaximumQaOwners)throw new InvalidDataException("active_qa_owner_capacity");
         if(!OnlineSnapshotCapacity.CanAdmit(state,2*SnapshotReserveBytes)||!OnlineSnapshotCapacity.CanAdmitActiveSkill(state,2*SnapshotReserveBytes))throw new InvalidDataException("active_snapshot_capacity");
+        // Preserve all old admission errors before first-use source validation.
+        // Load fully before the first player/owner/world write; failure is atomic.
+        if(prepareLegacySource)legacySource=LegacyGs35OriginalParameters.Current;
         var a=state.Gameplay.Actors[id];p.Sect=1;p.Route=4;a.Level=12;
         p.CombatResources=new(){Gas=initialGas,MaxGas=10,GasReductionSlot10e=0};p.Revision++;a.Revision++;
         state.ActiveSkills.Add(id,new(){CharacterId=id,Generation=a.Generation,InitialGas=initialGas,Learned=new(){[34]=new(34,1,1),[35]=new(35,1,1)},

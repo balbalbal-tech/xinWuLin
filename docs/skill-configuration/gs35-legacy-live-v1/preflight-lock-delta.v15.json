@@ -1,0 +1,71 @@
+{
+  "baseCommit": "d691463087b51dc7c6570d24c1e686123504ce97",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+      "sha256": "2cbd6379d947ff04b4133e6de6e439ab56db839a6addf5c5c05b5e6a5b275e96"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "sha256": "6de96cab518388798990f735e39dda6995e2bc23f4bc1a88b8487a201d4640a8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "sha256": "26739653846a098f165258567df0251ce614b80b83018a44ef0731a52330e3fd"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+      "sha256": "9c9f40f0253424598262aacdb0b4dac361025f9b47d849b876e805746c060176"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+    "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+    "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+    "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+    "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
+    "tools/configuration-startup-preflight/expected.v15.json"
+  ],
+  "expectedV15Sha256": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+  "reviewedSourceCount": 84,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 14,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/legacy-gs35/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    }
+  ],
+  "expectedLines": 89,
+  "previousV14NoncheckpointLines": 86,
+  "oldObservationsExpectedUnchanged": true,
+  "newObservations": [
+    "legacyGs35LiveParameters",
+    "legacyGs35OriginalSources"
+  ],
+  "priorRunnerExactInverseVerified": true,
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "deployedV15Result": "PENDING_ROOT",
+  "actualUpdatedHostBuild": "PENDING_ROOT",
+  "supersededUnpublishedCandidatePinChanges": [
+    {
+      "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+      "beforeSha256": "ef51f1ec84bac842e31ed5f6e200ef64fee6c907b3d26f2bd79b6e1d485449b6",
+      "afterSha256": "2cbd6379d947ff04b4133e6de6e439ab56db839a6addf5c5c05b5e6a5b275e96"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "beforeSha256": "96a1b85cd7ee27dd7a05c649e224c2650637037eea71f87031a229308f52255b",
+      "afterSha256": "6de96cab518388798990f735e39dda6995e2bc23f4bc1a88b8487a201d4640a8"
+    }
+  ]
+}
