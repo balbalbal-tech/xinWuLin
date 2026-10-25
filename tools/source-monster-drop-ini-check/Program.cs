@@ -1,0 +1,32 @@
+using Jianxia2.BusinessHost;
+using System.Text;
+using System.Text.Json;
+using System.Security.Cryptography;
+int checks=0;
+void Require(bool ok,string reason){if(!ok)throw new Exception(reason);checks++;}
+string Hash(byte[] b)=>Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
+SourceMonsterReferenceContentResult Ref(SourceMonsterReferencedFile f)=>new("source-row:cell:37",f.RawReference,SourceMonsterReferenceContentStatus.VerifiedContentUnsupportedExecution,f);
+SourceMonsterDropIniConfiguration View(string text){byte[] bytes=Encoding.UTF8.GetBytes(text);string path="settings/droprate/check.ini",reference="\\"+path.Replace('/','\\');byte[] prefix=Encoding.ASCII.GetBytes("blob "+bytes.Length+"\0");string blob=Convert.ToHexString(SHA1.HashData(prefix.Concat(bytes).ToArray())).ToLowerInvariant();var bundle=JsonSerializer.SerializeToUtf8Bytes(new{schemaVersion=1,sourceRevisionSha1=SourceMonsterReferencedContent.EvidenceRevision,files=new[]{new{rawReference=reference,sourceRepositoryPath=path,bytes=bytes.Length,sha256=Hash(bytes),gitBlobSha1=blob,contentBase64=Convert.ToBase64String(bytes)}}});return SourceMonsterDropIniReader.ReadReference(Ref(SourceMonsterReferencedContent.Parse(bundle,Hash(bundle)).Files.Values.Single()));}
+byte[] original=File.ReadAllBytes(args[0]);
+Require(Hash(original)=="7d22c1f6395a76d22ea77c29e5281784730b35495e464cbba7a0baa975204d9e","bundle pin");
+var content=SourceMonsterReferencedContent.Parse(original,Hash(original));var file=content.Files.Values.Single(f=>f.SourceRepositoryPath=="settings/droprate/npcdroprate027.ini");
+var actual=SourceMonsterDropIniReader.ReadReference(Ref(file));
+Require(actual.ArithmeticAvailable&&!actual.RuntimeEnabled,"source availability");Require(actual.Rows.Count==12&&actual.Main["RandRange"].Value==1000000,"source rows");
+Require(actual.Rows.Sum(r=>r.RandRate.Value)==625000&&actual.Rows[6].RandRate.Value==0,"weights retained");
+var expected=SourceMonsterDropSelection.Draw(1,1000000);var selected=actual.CalculateSelection(1);
+Require(selected.State==expected.State&&selected.Draw==expected.Draw&&selected.RowIndex==SourceMonsterDropSelection.SelectRow(actual.Rows.Select(r=>r.RandRate.Value!.Value).ToArray(),expected.Draw),"selector delegation");
+Require(actual.Reference.Content==file&&actual.RawText==file.GbkText,"source preserved");
+var defaults=View("[Main]\nCount=1\n");Require(defaults.Main["RandRange"].Value==0&&defaults.Main["MoneyRate"].Value==20&&defaults.Main["MoneyScale"].Value==50&&defaults.Main["MagicRate"].Value==0,"native defaults");Require(defaults.Rows[0].Genre.Value==0&&defaults.Rows[0].RandRate.Status==SourceDropIniValueStatus.NativeDefault,"row defaults");
+var duplicate=View("[Main]\nCount=1\nCount=2\n");Require(!duplicate.ArithmeticAvailable&&duplicate.Main["Count"].Value is null&&duplicate.Main["Count"].Occurrences.Count==2&&duplicate.Entries.Count==2,"duplicate preserved");
+var sections=View("[Main]\nCount=1\n[Main]\nRandRange=10\n");Require(!sections.ArithmeticAvailable&&sections.RawText!.Contains("[Main]\nRandRange"),"duplicate section preserved");
+Require(View("[Main]\nCount=0\n").UnsupportedReasons.Contains("native_loader_count_nonpositive"),"count native range");
+Require(View("[Main]\nCount=4097\n").UnsupportedReasons.Contains("new_projection_row_budget"),"new budget");
+Require(!View("[Main]\nCount=1x\n").ArithmeticAvailable,"bounded numeric subset");
+var truncated=View("[Main]\nCount=1\nRandRange="+new string('0',31)+"9\n");Require(truncated.Main["RandRange"].Value==0&&truncated.Main["RandRange"].Occurrences[0].RawValue.Length==32,"31 byte truncation preserved");
+var signed=View("[Main]\nCount=1\nRandRange=-1\n[1]\nRandRate=-2\n");Require(signed.ArithmeticAvailable&&signed.Rows[0].RandRate.Value==-2&&signed.Main["RandRange"].Value==-1,"signed values not normalized");
+var unavailable=SourceMonsterDropIniReader.ReadReference(new("key","",SourceMonsterReferenceContentStatus.NotReferenced,null));Require(!unavailable.ArithmeticAvailable&&unavailable.Reference.Status==SourceMonsterReferenceContentStatus.NotReferenced,"unavailable state");
+bool blocked=false;try{duplicate.CalculateSelection(0);}catch(InvalidOperationException){blocked=true;}Require(blocked,"ambiguous preview blocked");
+Require(!View("[Main]\nCount=1\n;中文\n").ArithmeticAvailable,"ascii safety fence");
+blocked=false;try{SourceMonsterDropIniReader.ReadReference(Ref(file with { Bytes=SourceMonsterReferencedContent.MaximumFileBytes+1 }));}catch(InvalidDataException){blocked=true;}Require(blocked,"predecode file budget");
+var syntax=View("[Main]trailing\nCount=1\n");Require(!syntax.ArithmeticAvailable&&syntax.Main.Count==0,"unsupported section blocks typed projection");
+Console.WriteLine(JsonSerializer.Serialize(new{status="PASS",checks,verifiedSourceRows=actual.Rows.Count,weightTotal=actual.Rows.Sum(r=>r.RandRate.Value),runtimeEnabled=false,scope="pinned reference schema, typed view and arithmetic only; no gameplay/native execution"}));

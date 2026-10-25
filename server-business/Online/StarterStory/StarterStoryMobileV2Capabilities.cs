@@ -110,7 +110,7 @@ internal sealed class StarterStoryMobileV2Catalog
         if(d.Actions is null||d.Conditions is null)return "mobile_task_v2_rules_missing";
         foreach(var condition in d.Conditions.Accept.Concat(d.Conditions.Finish).Where(x=>x.Kind==StarterStoryConditionKind.SourceEquipment))
             if(!EquipmentEnabled||condition.Item is not{} key||!SourceEquipmentCatalog.Admitted(SourceItems,condition.Key,key))return "mobile_task_equipment_capability_unavailable";
-        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SourceEquipment or StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)))
+        if(d.Conditions.Accept.Concat(d.Conditions.Finish).Any(x=>x.Kind is not(StarterStoryConditionKind.MinimumLevel or StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.TaskVariableComparison or StarterStoryConditionKind.NoPlayerRoute or StarterStoryConditionKind.PreviousTaskComplete or StarterStoryConditionKind.SourceEquipment or StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)))
             return "mobile_task_v2_condition_unsupported";
         foreach(var a in d.Actions.Accept.Concat(d.Actions.Finish))
         {

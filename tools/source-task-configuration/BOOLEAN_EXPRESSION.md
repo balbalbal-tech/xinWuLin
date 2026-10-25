@@ -6,9 +6,9 @@ The initial pure module is now connected through the default-false trusted sourc
 
 ## Safety contract
 
-- Every referenced ID must resolve before execution to an existing trusted compiled condition, with matching SourceId and one of the eight supported read-only kinds. Unknown or unsupported leaves fail compilation even in a branch that could be short-circuited.
+- Every referenced ID must resolve before execution to an existing trusted compiled condition, with matching SourceId and one of the nine supported read-only kinds. Unknown or unsupported leaves fail compilation even in a branch that could be short-circuited.
 - It snapshots immutable compiled leaf values, so later dictionary replacement cannot alter a compiled tree. The condition compiler still owns leaf parameter/source provenance validation; this internal module must not receive client-created records.
-- Current condition kinds have boolean success semantics. Original TaskID(mode1), Lv, ExTask, Sex, CheckPlayerRoute(mode1), Equip return1/nil; Tv(mode1/2) uses Lua4 comparisons/logical combinations. The callback is a typed reconstruction boolean, never a coercion of Lua number/string values. Lua4 numeric0 is truthy; accepting arbitrary raw values would be wrong.
+- Current condition kinds have boolean success semantics. Original TaskID(mode1), Lv, ExTask, Sex, CheckPlayerRoute(mode1), Equip return1/nil; Tv(modes1–6) uses Lua4 comparisons/logical combinations. The callback is a typed reconstruction boolean, never a coercion of Lua number/string values. Lua4 numeric0 is truthy; accepting arbitrary raw values would be wrong.
 - Null source cell is rejected. Only an explicit empty string compiles to true with no leaf calls. No normalization removes whitespace or repairs unsupported text.
 - Bounds:512 source characters,32 distinct references,16 parenthesis levels,4096 supplied definitions. Noncanonical IDs, duplicates, overflow, missing/extra operands/groups, whitespace, scripts and other punctuation are rejected. These are deliberate NEW bounded host limits, not claims about original Lua language limits.
 - A callback exception propagates, never turns into successful truth. Authoritative callback context must be immutable/read-only. The pure module does not swallow side effects or manufacture state.

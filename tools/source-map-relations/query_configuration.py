@@ -20,6 +20,8 @@ RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
 RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
 READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
 READINESS_PIN = '853f2b919532c101095640bd282f3b5a9942701d509010f56be354ea5671cd8f'
+GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
+GUID_PIN = '5cc17b4e94dc8ade12bd4d1e86ee336810dd9730b892a8ea04a4fc4153c60e5a'
 MAX_GZIP = 2 * 1024 * 1024
 MAX_JSON = 16 * 1024 * 1024
 
@@ -156,6 +158,27 @@ class MapConfiguration:
                     raise ValueError('readiness_identity_or_admission_mismatch')
             self._readiness_summary = readiness['summary']
 
+        self._guid_linkage = {}
+        self._guid_summary = None
+        if (Path(configuration_root) / GUID_PATH).exists():
+            linkage = read_pinned(configuration_root, GUID_PATH, GUID_PIN)
+            if (self._resource_chains is None or self._readiness_summary is None
+                    or linkage['unityRevision'] != UNITY or linkage['readinessSha256'] != READINESS_PIN
+                    or linkage['kind'] != 'NEW-source-map-guid-linkage-v1'
+                    or linkage['runtimeActivation'] is not False):
+                raise ValueError('guid_linkage_scope_mismatch')
+            self._guid_linkage = index(linkage['rows'], 'clientMapId')
+            if set(self._guid_linkage) != set(self._resource_chains):
+                raise ValueError('guid_linkage_membership')
+            for mid, evidence in self._guid_linkage.items():
+                source = self._resource_chains[mid]
+                if (evidence['key'] != source['key'] or evidence['resourceModelId'] != source['resourceModelId']
+                        or evidence['clientLoadAddress'] != source['clientLoadAddress']
+                        or evidence['runtimeActivation'] is not False or evidence['renderReady'] is not False
+                        or evidence['physicalSceneBindingProven'] is not False):
+                    raise ValueError('guid_linkage_identity_or_admission_mismatch')
+            self._guid_summary = linkage['summary']
+
     def _resource_detail(self, mid):
         if self._resource_chains is None:
             return {'status': 'ResourceCatalogUnavailable', 'clientMapKey': UNITY + ':' + str(mid),
@@ -171,6 +194,7 @@ class MapConfiguration:
                 'ambiguityStatus': 'UniqueClientMapLoadKey' if len(owners) == 1 else 'SharedClientMapLoadKey',
                 'physicalAssetVerified': False, 'navigationVerified': False, 'runtimeActivation': False,
                 'resourceReadinessEvidence': self._resource_readiness.get(mid),
+                'sourceGuidEvidence': self._guid_linkage.get(mid),
                 'readinessEvidenceScope': 'PinnedOfflineWitnessSnapshot_NotCurrentDeployment'}
 
     def summary(self):
@@ -183,7 +207,8 @@ class MapConfiguration:
                 'runtimeActivation': False, 'functionalTestsRun': False,
                 'resourceCatalogStatus': 'Unavailable' if self._resource_chains is None else 'Verified',
                 'originalResourceModelRows': len(self._resource_models),
-                'resourceReadinessSummary': copy.deepcopy(self._readiness_summary)}
+                'resourceReadinessSummary': copy.deepcopy(self._readiness_summary),
+                'sourceGuidLinkageSummary': copy.deepcopy(self._guid_summary)}
 
     def query(self, namespace, key):
         if namespace not in ('gs-map', 'client-map', 'scene', 'teleport'):

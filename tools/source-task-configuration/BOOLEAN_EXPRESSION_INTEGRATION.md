@@ -17,7 +17,7 @@ With the flag false, source admission retains its original conjunction-only synt
 
 ## Leaf and source boundaries
 
-Supported source leaves remain Lv, pinned Tv modes1/2, no-route(mode1), previous completion, specified completion(mode1), sex, and admitted equipment, with existing individual restrictions. Item/Exp destructive conditions, Killer, Script, arbitrary Lua, TaskID modes0/2, additional task variables and Tv modes3–6 remain unsupported. Missing source cells are never coerced to empty true expressions. Native Lua4 precedence and boolean truth evidence is in `expression-contract/`.
+Supported source leaves remain Lv, pinned Tv modes1–6, no-route(mode1), previous completion, specified completion(mode1), sex, and admitted equipment, with existing individual restrictions. Item/Exp destructive conditions, Killer, Script, arbitrary Lua, TaskID modes0/2 and additional task variables remain unsupported. Missing source cells are never coerced to empty true expressions. Native Lua4 precedence and boolean truth evidence is in `expression-contract/`.
 
 ## Verification and limits
 

@@ -1,0 +1,711 @@
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000792988:
+  792988:	55                   	push   %rbp
+  792989:	48 89 e5             	mov    %rsp,%rbp
+  79298c:	53                   	push   %rbx
+  79298d:	48 89 7d f0          	mov    %rdi,-0x10(%rbp)
+  792991:	48 89 75 e8          	mov    %rsi,-0x18(%rbp)
+  792995:	48 89 55 e0          	mov    %rdx,-0x20(%rbp)
+  792999:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  79299d:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  7929a1:	8b 12                	mov    (%rdx),%edx
+  7929a3:	89 10                	mov    %edx,(%rax)
+  7929a5:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  7929a9:	48 8b 55 e0          	mov    -0x20(%rbp),%rdx
+  7929ad:	48 83 c0 04          	add    $0x4,%rax
+  7929b1:	48 89 d3             	mov    %rdx,%rbx
+  7929b4:	41 b8 14 01 00 00    	mov    $0x114,%r8d
+  7929ba:	48 89 c2             	mov    %rax,%rdx
+  7929bd:	83 e2 04             	and    $0x4,%edx
+  7929c0:	48 85 d2             	test   %rdx,%rdx
+  7929c3:	74 10                	je     7929d5
+  7929c5:	8b 13                	mov    (%rbx),%edx
+  7929c7:	89 10                	mov    %edx,(%rax)
+  7929c9:	48 83 c0 04          	add    $0x4,%rax
+  7929cd:	48 83 c3 04          	add    $0x4,%rbx
+  7929d1:	41 83 e8 04          	sub    $0x4,%r8d
+  7929d5:	44 89 c2             	mov    %r8d,%edx
+  7929d8:	c1 ea 03             	shr    $0x3,%edx
+  7929db:	89 d2                	mov    %edx,%edx
+  7929dd:	48 89 c7             	mov    %rax,%rdi
+  7929e0:	48 89 de             	mov    %rbx,%rsi
+  7929e3:	48 89 d1             	mov    %rdx,%rcx
+  7929e6:	f3 48 a5             	rep movsq %ds:(%rsi),%es:(%rdi)
+  7929e9:	48 89 f3             	mov    %rsi,%rbx
+  7929ec:	48 89 f8             	mov    %rdi,%rax
+  7929ef:	ba 00 00 00 00       	mov    $0x0,%edx
+  7929f4:	44 89 c1             	mov    %r8d,%ecx
+  7929f7:	83 e1 04             	and    $0x4,%ecx
+  7929fa:	85 c9                	test   %ecx,%ecx
+  7929fc:	74 08                	je     792a06
+  7929fe:	8b 0b                	mov    (%rbx),%ecx
+  792a00:	89 08                	mov    %ecx,(%rax)
+  792a02:	48 83 c2 04          	add    $0x4,%rdx
+  792a06:	44 89 c1             	mov    %r8d,%ecx
+  792a09:	83 e1 02             	and    $0x2,%ecx
+  792a0c:	85 c9                	test   %ecx,%ecx
+  792a0e:	74 0c                	je     792a1c
+  792a10:	0f b7 0c 13          	movzwl (%rbx,%rdx,1),%ecx
+  792a14:	66 89 0c 10          	mov    %cx,(%rax,%rdx,1)
+  792a18:	48 83 c2 02          	add    $0x2,%rdx
+  792a1c:	44 89 c1             	mov    %r8d,%ecx
+  792a1f:	83 e1 01             	and    $0x1,%ecx
+  792a22:	85 c9                	test   %ecx,%ecx
+  792a24:	74 07                	je     792a2d
+  792a26:	0f b6 0c 13          	movzbl (%rbx,%rdx,1),%ecx
+  792a2a:	88 0c 10             	mov    %cl,(%rax,%rdx,1)
+  792a2d:	5b                   	pop    %rbx
+  792a2e:	c9                   	leave
+  792a2f:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000792a30:
+  792a30:	55                   	push   %rbp
+  792a31:	48 89 e5             	mov    %rsp,%rbp
+  792a34:	53                   	push   %rbx
+  792a35:	48 89 7d f0          	mov    %rdi,-0x10(%rbp)
+  792a39:	48 89 75 e8          	mov    %rsi,-0x18(%rbp)
+  792a3d:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  792a41:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  792a45:	8b 12                	mov    (%rdx),%edx
+  792a47:	89 10                	mov    %edx,(%rax)
+  792a49:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  792a4d:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  792a51:	48 83 c0 04          	add    $0x4,%rax
+  792a55:	48 8d 5a 04          	lea    0x4(%rdx),%rbx
+  792a59:	41 b8 14 01 00 00    	mov    $0x114,%r8d
+  792a5f:	48 89 c2             	mov    %rax,%rdx
+  792a62:	83 e2 04             	and    $0x4,%edx
+  792a65:	48 85 d2             	test   %rdx,%rdx
+  792a68:	74 10                	je     792a7a
+  792a6a:	8b 13                	mov    (%rbx),%edx
+  792a6c:	89 10                	mov    %edx,(%rax)
+  792a6e:	48 83 c0 04          	add    $0x4,%rax
+  792a72:	48 83 c3 04          	add    $0x4,%rbx
+  792a76:	41 83 e8 04          	sub    $0x4,%r8d
+  792a7a:	44 89 c2             	mov    %r8d,%edx
+  792a7d:	c1 ea 03             	shr    $0x3,%edx
+  792a80:	89 d2                	mov    %edx,%edx
+  792a82:	48 89 c7             	mov    %rax,%rdi
+  792a85:	48 89 de             	mov    %rbx,%rsi
+  792a88:	48 89 d1             	mov    %rdx,%rcx
+  792a8b:	f3 48 a5             	rep movsq %ds:(%rsi),%es:(%rdi)
+  792a8e:	48 89 f3             	mov    %rsi,%rbx
+  792a91:	48 89 f8             	mov    %rdi,%rax
+  792a94:	ba 00 00 00 00       	mov    $0x0,%edx
+  792a99:	44 89 c1             	mov    %r8d,%ecx
+  792a9c:	83 e1 04             	and    $0x4,%ecx
+  792a9f:	85 c9                	test   %ecx,%ecx
+  792aa1:	74 08                	je     792aab
+  792aa3:	8b 0b                	mov    (%rbx),%ecx
+  792aa5:	89 08                	mov    %ecx,(%rax)
+  792aa7:	48 83 c2 04          	add    $0x4,%rdx
+  792aab:	44 89 c1             	mov    %r8d,%ecx
+  792aae:	83 e1 02             	and    $0x2,%ecx
+  792ab1:	85 c9                	test   %ecx,%ecx
+  792ab3:	74 0c                	je     792ac1
+  792ab5:	0f b7 0c 13          	movzwl (%rbx,%rdx,1),%ecx
+  792ab9:	66 89 0c 10          	mov    %cx,(%rax,%rdx,1)
+  792abd:	48 83 c2 02          	add    $0x2,%rdx
+  792ac1:	44 89 c1             	mov    %r8d,%ecx
+  792ac4:	83 e1 01             	and    $0x1,%ecx
+  792ac7:	85 c9                	test   %ecx,%ecx
+  792ac9:	74 07                	je     792ad2
+  792acb:	0f b6 0c 13          	movzbl (%rbx,%rdx,1),%ecx
+  792acf:	88 0c 10             	mov    %cl,(%rax,%rdx,1)
+  792ad2:	5b                   	pop    %rbx
+  792ad3:	c9                   	leave
+  792ad4:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000078c5c2:
+  78c5c2:	55                   	push   %rbp
+  78c5c3:	48 89 e5             	mov    %rsp,%rbp
+  78c5c6:	48 83 ec 50          	sub    $0x50,%rsp
+  78c5ca:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  78c5ce:	89 75 c4             	mov    %esi,-0x3c(%rbp)
+  78c5d1:	89 55 c0             	mov    %edx,-0x40(%rbp)
+  78c5d4:	89 4d bc             	mov    %ecx,-0x44(%rbp)
+  78c5d7:	48 8d 45 d0          	lea    -0x30(%rbp),%rax
+  78c5db:	48 89 c7             	mov    %rax,%rdi
+  78c5de:	e8 21 66 00 00       	call   792c04
+  78c5e3:	8b 45 c4             	mov    -0x3c(%rbp),%eax
+  78c5e6:	88 45 e0             	mov    %al,-0x20(%rbp)
+  78c5e9:	8b 45 c0             	mov    -0x40(%rbp),%eax
+  78c5ec:	88 45 e1             	mov    %al,-0x1f(%rbp)
+  78c5ef:	0f b6 45 e0          	movzbl -0x20(%rbp),%eax
+  78c5f3:	3c 02                	cmp    $0x2,%al
+  78c5f5:	75 08                	jne    78c5ff
+  78c5f7:	0f b6 45 e1          	movzbl -0x1f(%rbp),%eax
+  78c5fb:	3c 0e                	cmp    $0xe,%al
+  78c5fd:	74 10                	je     78c60f
+  78c5ff:	0f b6 45 e0          	movzbl -0x20(%rbp),%eax
+  78c603:	3c 01                	cmp    $0x1,%al
+  78c605:	75 10                	jne    78c617
+  78c607:	0f b6 45 e1          	movzbl -0x1f(%rbp),%eax
+  78c60b:	3c 06                	cmp    $0x6,%al
+  78c60d:	75 08                	jne    78c617
+  78c60f:	66 c7 45 e2 01 00    	movw   $0x1,-0x1e(%rbp)
+  78c615:	eb 07                	jmp    78c61e
+  78c617:	8b 45 bc             	mov    -0x44(%rbp),%eax
+  78c61a:	66 89 45 e2          	mov    %ax,-0x1e(%rbp)
+  78c61e:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  78c622:	48 8d 55 e0          	lea    -0x20(%rbp),%rdx
+  78c626:	48 89 d6             	mov    %rdx,%rsi
+  78c629:	48 89 c7             	mov    %rax,%rdi
+  78c62c:	e8 f5 62 00 00       	call   792926
+  78c631:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  78c635:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  78c639:	48 89 c7             	mov    %rax,%rdi
+  78c63c:	e8 0b 63 00 00       	call   79294c
+  78c641:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  78c645:	48 8d 55 f0          	lea    -0x10(%rbp),%rdx
+  78c649:	48 8d 45 d0          	lea    -0x30(%rbp),%rax
+  78c64d:	48 89 d6             	mov    %rdx,%rsi
+  78c650:	48 89 c7             	mov    %rax,%rdi
+  78c653:	e8 0e 63 00 00       	call   792966
+  78c658:	84 c0                	test   %al,%al
+  78c65a:	74 12                	je     78c66e
+  78c65c:	48 8d 45 d0          	lea    -0x30(%rbp),%rax
+  78c660:	48 89 c7             	mov    %rax,%rdi
+  78c663:	e8 b2 65 00 00       	call   792c1a
+  78c668:	48 83 c0 04          	add    $0x4,%rax
+  78c66c:	eb 08                	jmp    78c676
+  78c66e:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  78c672:	48 83 c0 60          	add    $0x60,%rax
+  78c676:	c9                   	leave
+  78c677:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5a0d4:
+  f5a0d4:	55                   	push   %rbp
+  f5a0d5:	48 89 e5             	mov    %rsp,%rbp
+  f5a0d8:	48 83 ec 30          	sub    $0x30,%rsp
+  f5a0dc:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  f5a0e0:	89 75 d4             	mov    %esi,-0x2c(%rbp)
+  f5a0e3:	89 55 d0             	mov    %edx,-0x30(%rbp)
+  f5a0e6:	48 c7 45 e0 00 00 00 	movq   $0x0,-0x20(%rbp)
+  f5a0ed:	00 
+  f5a0ee:	8b 55 d0             	mov    -0x30(%rbp),%edx
+  f5a0f1:	8b 4d d4             	mov    -0x2c(%rbp),%ecx
+  f5a0f4:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5a0f8:	89 ce                	mov    %ecx,%esi
+  f5a0fa:	48 89 c7             	mov    %rax,%rdi
+  f5a0fd:	e8 85 b9 ff ff       	call   f55a87
+  f5a102:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  f5a106:	c7 45 f4 00 00 00 00 	movl   $0x0,-0xc(%rbp)
+  f5a10d:	48 83 7d e8 00       	cmpq   $0x0,-0x18(%rbp)
+  f5a112:	0f 84 bf 00 00 00    	je     f5a1d7
+  f5a118:	83 7d d0 00          	cmpl   $0x0,-0x30(%rbp)
+  f5a11c:	0f 85 8a 00 00 00    	jne    f5a1ac
+  f5a122:	e8 57 02 00 00       	call   f5a37e
+  f5a127:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  f5a12b:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a130:	0f 95 c0             	setne  %al
+  f5a133:	84 c0                	test   %al,%al
+  f5a135:	0f 84 9c 00 00 00    	je     f5a1d7
+  f5a13b:	e8 a6 bf 01 00       	call   f760e6
+  f5a140:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f5a144:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  f5a149:	74 1e                	je     f5a169
+  f5a14b:	48 8b 55 d8          	mov    -0x28(%rbp),%rdx
+  f5a14f:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a153:	48 89 d6             	mov    %rdx,%rsi
+  f5a156:	48 89 c7             	mov    %rax,%rdi
+  f5a159:	e8 c6 bf 01 00       	call   f76124
+  f5a15e:	85 c0                	test   %eax,%eax
+  f5a160:	74 07                	je     f5a169
+  f5a162:	b8 01 00 00 00       	mov    $0x1,%eax
+  f5a167:	eb 05                	jmp    f5a16e
+  f5a169:	b8 00 00 00 00       	mov    $0x0,%eax
+  f5a16e:	84 c0                	test   %al,%al
+  f5a170:	74 1d                	je     f5a18f
+  f5a172:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a176:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  f5a17a:	ba 01 00 00 00       	mov    $0x1,%edx
+  f5a17f:	48 89 ce             	mov    %rcx,%rsi
+  f5a182:	48 89 c7             	mov    %rax,%rdi
+  f5a185:	e8 0a 02 00 00       	call   f5a394
+  f5a18a:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a18d:	eb 48                	jmp    f5a1d7
+  f5a18f:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a193:	48 8b 4d e8          	mov    -0x18(%rbp),%rcx
+  f5a197:	ba 00 00 00 00       	mov    $0x0,%edx
+  f5a19c:	48 89 ce             	mov    %rcx,%rsi
+  f5a19f:	48 89 c7             	mov    %rax,%rdi
+  f5a1a2:	e8 ed 01 00 00       	call   f5a394
+  f5a1a7:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a1aa:	eb 2b                	jmp    f5a1d7
+  f5a1ac:	e8 01 20 00 00       	call   f5c1b2
+  f5a1b1:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  f5a1b5:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a1ba:	0f 95 c0             	setne  %al
+  f5a1bd:	84 c0                	test   %al,%al
+  f5a1bf:	74 16                	je     f5a1d7
+  f5a1c1:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a1c5:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  f5a1c9:	48 89 d6             	mov    %rdx,%rsi
+  f5a1cc:	48 89 c7             	mov    %rax,%rdi
+  f5a1cf:	e8 f4 1f 00 00       	call   f5c1c8
+  f5a1d4:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  f5a1d7:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+  f5a1db:	75 26                	jne    f5a203
+  f5a1dd:	48 83 7d e0 00       	cmpq   $0x0,-0x20(%rbp)
+  f5a1e2:	74 1f                	je     f5a203
+  f5a1e4:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a1e8:	48 8b 00             	mov    (%rax),%rax
+  f5a1eb:	48 83 c0 08          	add    $0x8,%rax
+  f5a1ef:	48 8b 00             	mov    (%rax),%rax
+  f5a1f2:	48 8b 55 e0          	mov    -0x20(%rbp),%rdx
+  f5a1f6:	48 89 d7             	mov    %rdx,%rdi
+  f5a1f9:	ff d0                	call   *%rax
+  f5a1fb:	48 c7 45 e0 00 00 00 	movq   $0x0,-0x20(%rbp)
+  f5a202:	00 
+  f5a203:	48 83 7d e8 00       	cmpq   $0x0,-0x18(%rbp)
+  f5a208:	74 1f                	je     f5a229
+  f5a20a:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5a20e:	48 8b 00             	mov    (%rax),%rax
+  f5a211:	48 83 c0 60          	add    $0x60,%rax
+  f5a215:	48 8b 00             	mov    (%rax),%rax
+  f5a218:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  f5a21c:	48 89 d7             	mov    %rdx,%rdi
+  f5a21f:	ff d0                	call   *%rax
+  f5a221:	48 c7 45 e8 00 00 00 	movq   $0x0,-0x18(%rbp)
+  f5a228:	00 
+  f5a229:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f5a22d:	c9                   	leave
+  f5a22e:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5a37e:
+  f5a37e:	55                   	push   %rbp
+  f5a37f:	48 89 e5             	mov    %rsp,%rbp
+  f5a382:	48 8b 05 3f 0a f3 00 	mov    0xf30a3f(%rip),%rax        # 1e8adc8
+  f5a389:	48 89 c7             	mov    %rax,%rdi
+  f5a38c:	e8 47 1a 00 00       	call   f5bdd8
+  f5a391:	c9                   	leave
+  f5a392:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5bdd8:
+  f5bdd8:	55                   	push   %rbp
+  f5bdd9:	48 89 e5             	mov    %rsp,%rbp
+  f5bddc:	41 55                	push   %r13
+  f5bdde:	41 54                	push   %r12
+  f5bde0:	53                   	push   %rbx
+  f5bde1:	48 83 ec 28          	sub    $0x28,%rsp
+  f5bde5:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  f5bde9:	48 c7 45 d0 00 00 00 	movq   $0x0,-0x30(%rbp)
+  f5bdf0:	00 
+  f5bdf1:	c7 45 dc 00 00 00 00 	movl   $0x0,-0x24(%rbp)
+  f5bdf8:	eb 3c                	jmp    f5be36
+  f5bdfa:	8b 55 dc             	mov    -0x24(%rbp),%edx
+  f5bdfd:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f5be01:	48 63 d2             	movslq %edx,%rdx
+  f5be04:	48 8b 04 d0          	mov    (%rax,%rdx,8),%rax
+  f5be08:	48 85 c0             	test   %rax,%rax
+  f5be0b:	74 25                	je     f5be32
+  f5be0d:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  f5be10:	48 98                	cltq
+  f5be12:	48 c1 e0 03          	shl    $0x3,%rax
+  f5be16:	48 03 45 c8          	add    -0x38(%rbp),%rax
+  f5be1a:	be 00 00 00 00       	mov    $0x0,%esi
+  f5be1f:	48 89 c7             	mov    %rax,%rdi
+  f5be22:	e8 14 7b c7 ff       	call   bd393b
+  f5be27:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  f5be2b:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  f5be30:	75 11                	jne    f5be43
+  f5be32:	83 45 dc 01          	addl   $0x1,-0x24(%rbp)
+  f5be36:	83 7d dc 01          	cmpl   $0x1,-0x24(%rbp)
+  f5be3a:	0f 9e c0             	setle  %al
+  f5be3d:	84 c0                	test   %al,%al
+  f5be3f:	75 b9                	jne    f5bdfa
+  f5be41:	eb 01                	jmp    f5be44
+  f5be43:	90                   	nop
+  f5be44:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  f5be49:	75 55                	jne    f5bea0
+  f5be4b:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f5be4f:	8b 40 10             	mov    0x10(%rax),%eax
+  f5be52:	85 c0                	test   %eax,%eax
+  f5be54:	75 10                	jne    f5be66
+  f5be56:	bf 28 00 00 00       	mov    $0x28,%edi
+  f5be5b:	e8 a0 8c 3f 00       	call   1354b00
+  f5be60:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+  f5be64:	eb 3a                	jmp    f5bea0
+  f5be66:	bf 28 00 00 00       	mov    $0x28,%edi
+  f5be6b:	e8 90 91 3f 00       	call   1355000
+  f5be70:	48 89 c3             	mov    %rax,%rbx
+  f5be73:	48 89 d8             	mov    %rbx,%rax
+  f5be76:	48 89 c7             	mov    %rax,%rdi
+  f5be79:	e8 fc e3 ff ff       	call   f5a27a
+  f5be7e:	eb 1c                	jmp    f5be9c
+  f5be80:	41 89 d4             	mov    %edx,%r12d
+  f5be83:	49 89 c5             	mov    %rax,%r13
+  f5be86:	48 89 df             	mov    %rbx,%rdi
+  f5be89:	e8 32 85 3f 00       	call   13543c0
+  f5be8e:	4c 89 e8             	mov    %r13,%rax
+  f5be91:	49 63 d4             	movslq %r12d,%rdx
+  f5be94:	48 89 c7             	mov    %rax,%rdi
+  f5be97:	e8 8c f9 4e ff       	call   44b828
+  f5be9c:	48 89 5d d0          	mov    %rbx,-0x30(%rbp)
+  f5bea0:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f5bea4:	48 83 c4 28          	add    $0x28,%rsp
+  f5bea8:	5b                   	pop    %rbx
+  f5bea9:	41 5c                	pop    %r12
+  f5beab:	41 5d                	pop    %r13
+  f5bead:	c9                   	leave
+  f5beae:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5a27a:
+  f5a27a:	55                   	push   %rbp
+  f5a27b:	48 89 e5             	mov    %rsp,%rbp
+  f5a27e:	48 83 ec 10          	sub    $0x10,%rsp
+  f5a282:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f5a286:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a28a:	48 89 c7             	mov    %rax,%rdi
+  f5a28d:	e8 ea 1a 00 00       	call   f5bd7c
+  f5a292:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a296:	48 8b 15 4b 26 f3 00 	mov    0xf3264b(%rip),%rdx        # 1e8c8e8
+  f5a29d:	48 8d 52 10          	lea    0x10(%rdx),%rdx
+  f5a2a1:	48 89 10             	mov    %rdx,(%rax)
+  f5a2a4:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2a8:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+  f5a2af:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2b3:	c7 40 0c 00 00 00 00 	movl   $0x0,0xc(%rax)
+  f5a2ba:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2be:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+  f5a2c5:	00 
+  f5a2c6:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2ca:	c7 40 18 00 00 00 00 	movl   $0x0,0x18(%rax)
+  f5a2d1:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5a2d5:	48 c7 40 20 00 00 00 	movq   $0x0,0x20(%rax)
+  f5a2dc:	00 
+  f5a2dd:	c9                   	leave
+  f5a2de:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5afd8:
+  f5afd8:	55                   	push   %rbp
+  f5afd9:	48 89 e5             	mov    %rsp,%rbp
+  f5afdc:	53                   	push   %rbx
+  f5afdd:	48 83 ec 58          	sub    $0x58,%rsp
+  f5afe1:	48 89 7d b8          	mov    %rdi,-0x48(%rbp)
+  f5afe5:	89 75 b4             	mov    %esi,-0x4c(%rbp)
+  f5afe8:	89 55 b0             	mov    %edx,-0x50(%rbp)
+  f5afeb:	89 4d ac             	mov    %ecx,-0x54(%rbp)
+  f5afee:	4c 89 45 a0          	mov    %r8,-0x60(%rbp)
+  f5aff2:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  f5aff9:	8b 45 b0             	mov    -0x50(%rbp),%eax
+  f5affc:	8d 70 ff             	lea    -0x1(%rax),%esi
+  f5afff:	8b 45 b4             	mov    -0x4c(%rbp),%eax
+  f5b002:	8d 58 ff             	lea    -0x1(%rax),%ebx
+  f5b005:	48 8d 55 c0          	lea    -0x40(%rbp),%rdx
+  f5b009:	48 8b 45 b8          	mov    -0x48(%rbp),%rax
+  f5b00d:	41 b8 20 00 00 00    	mov    $0x20,%r8d
+  f5b013:	48 89 d1             	mov    %rdx,%rcx
+  f5b016:	89 f2                	mov    %esi,%edx
+  f5b018:	89 de                	mov    %ebx,%esi
+  f5b01a:	48 89 c7             	mov    %rax,%rdi
+  f5b01d:	e8 ce 06 00 00       	call   f5b6f0
+  f5b022:	89 45 ec             	mov    %eax,-0x14(%rbp)
+  f5b025:	83 7d ec 01          	cmpl   $0x1,-0x14(%rbp)
+  f5b029:	75 14                	jne    f5b03f
+  f5b02b:	48 8d 45 c0          	lea    -0x40(%rbp),%rax
+  f5b02f:	48 89 c7             	mov    %rax,%rdi
+  f5b032:	e8 61 02 4f ff       	call   44b298
+  f5b037:	48 8b 55 a0          	mov    -0x60(%rbp),%rdx
+  f5b03b:	89 02                	mov    %eax,(%rdx)
+  f5b03d:	eb 09                	jmp    f5b048
+  f5b03f:	48 8b 45 a0          	mov    -0x60(%rbp),%rax
+  f5b043:	8b 55 ac             	mov    -0x54(%rbp),%edx
+  f5b046:	89 10                	mov    %edx,(%rax)
+  f5b048:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  f5b04b:	48 83 c4 58          	add    $0x58,%rsp
+  f5b04f:	5b                   	pop    %rbx
+  f5b050:	c9                   	leave
+  f5b051:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f5b6f0:
+  f5b6f0:	55                   	push   %rbp
+  f5b6f1:	48 89 e5             	mov    %rsp,%rbp
+  f5b6f4:	48 83 ec 30          	sub    $0x30,%rsp
+  f5b6f8:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f5b6fc:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f5b6ff:	89 55 e0             	mov    %edx,-0x20(%rbp)
+  f5b702:	48 89 4d d8          	mov    %rcx,-0x28(%rbp)
+  f5b706:	44 89 45 d4          	mov    %r8d,-0x2c(%rbp)
+  f5b70a:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b70e:	8b 40 0c             	mov    0xc(%rax),%eax
+  f5b711:	3b 45 e4             	cmp    -0x1c(%rbp),%eax
+  f5b714:	7e 18                	jle    f5b72e
+  f5b716:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b71a:	8b 40 08             	mov    0x8(%rax),%eax
+  f5b71d:	3b 45 e0             	cmp    -0x20(%rbp),%eax
+  f5b720:	7e 0c                	jle    f5b72e
+  f5b722:	83 7d e4 00          	cmpl   $0x0,-0x1c(%rbp)
+  f5b726:	78 06                	js     f5b72e
+  f5b728:	83 7d e0 00          	cmpl   $0x0,-0x20(%rbp)
+  f5b72c:	79 0a                	jns    f5b738
+  f5b72e:	b8 00 00 00 00       	mov    $0x0,%eax
+  f5b733:	e9 b9 00 00 00       	jmp    f5b7f1
+  f5b738:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b73c:	48 8b 40 10          	mov    0x10(%rax),%rax
+  f5b740:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  f5b744:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b748:	48 8b 40 20          	mov    0x20(%rax),%rax
+  f5b74c:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f5b750:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f5b754:	8b 40 08             	mov    0x8(%rax),%eax
+  f5b757:	0f af 45 e4          	imul   -0x1c(%rbp),%eax
+  f5b75b:	03 45 e0             	add    -0x20(%rbp),%eax
+  f5b75e:	48 98                	cltq
+  f5b760:	48 c1 e0 03          	shl    $0x3,%rax
+  f5b764:	48 01 45 f8          	add    %rax,-0x8(%rbp)
+  f5b768:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b76c:	8b 00                	mov    (%rax),%eax
+  f5b76e:	89 c0                	mov    %eax,%eax
+  f5b770:	48 01 45 f0          	add    %rax,-0x10(%rbp)
+  f5b774:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b778:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b77b:	85 c0                	test   %eax,%eax
+  f5b77d:	75 0e                	jne    f5b78d
+  f5b77f:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b783:	c6 00 00             	movb   $0x0,(%rax)
+  f5b786:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  f5b78b:	eb 64                	jmp    f5b7f1
+  f5b78d:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b791:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b794:	3b 45 d4             	cmp    -0x2c(%rbp),%eax
+  f5b797:	73 2e                	jae    f5b7c7
+  f5b799:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b79d:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b7a0:	89 c2                	mov    %eax,%edx
+  f5b7a2:	48 8b 4d f0          	mov    -0x10(%rbp),%rcx
+  f5b7a6:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b7aa:	48 89 ce             	mov    %rcx,%rsi
+  f5b7ad:	48 89 c7             	mov    %rax,%rdi
+  f5b7b0:	e8 13 08 4f ff       	call   44bfc8
+  f5b7b5:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f5b7b9:	8b 40 04             	mov    0x4(%rax),%eax
+  f5b7bc:	89 c0                	mov    %eax,%eax
+  f5b7be:	48 03 45 d8          	add    -0x28(%rbp),%rax
+  f5b7c2:	c6 00 00             	movb   $0x0,(%rax)
+  f5b7c5:	eb 25                	jmp    f5b7ec
+  f5b7c7:	8b 55 d4             	mov    -0x2c(%rbp),%edx
+  f5b7ca:	48 8b 4d f0          	mov    -0x10(%rbp),%rcx
+  f5b7ce:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f5b7d2:	48 89 ce             	mov    %rcx,%rsi
+  f5b7d5:	48 89 c7             	mov    %rax,%rdi
+  f5b7d8:	e8 eb 07 4f ff       	call   44bfc8
+  f5b7dd:	8b 45 d4             	mov    -0x2c(%rbp),%eax
+  f5b7e0:	83 e8 01             	sub    $0x1,%eax
+  f5b7e3:	89 c0                	mov    %eax,%eax
+  f5b7e5:	48 03 45 d8          	add    -0x28(%rbp),%rax
+  f5b7e9:	c6 00 00             	movb   $0x0,(%rax)
+  f5b7ec:	b8 01 00 00 00       	mov    $0x1,%eax
+  f5b7f1:	c9                   	leave
+  f5b7f2:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074cf86:
+  74cf86:	55                   	push   %rbp
+  74cf87:	48 89 e5             	mov    %rsp,%rbp
+  74cf8a:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  74cf8e:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  74cf92:	0f b6 80 2d 06 00 00 	movzbl 0x62d(%rax),%eax
+  74cf99:	0f b6 c0             	movzbl %al,%eax
+  74cf9c:	c9                   	leave
+  74cf9d:	c3                   	ret
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000078b87f:
+  78b87f:	48 8d 85 50 fd ff ff 	lea    -0x2b0(%rbp),%rax
+  78b886:	48 89 c7             	mov    %rax,%rdi
+  78b889:	e8 b8 f2 d2 ff       	call   4bab46
+  78b88e:	48 8b 10             	mov    (%rax),%rdx
+  78b891:	48 83 c2 50          	add    $0x50,%rdx
+  78b895:	48 8b 1a             	mov    (%rdx),%rbx
+  78b898:	8b 55 d0             	mov    -0x30(%rbp),%edx
+  78b89b:	8d 72 01             	lea    0x1(%rdx),%esi
+  78b89e:	48 8d 95 f0 fb ff ff 	lea    -0x410(%rbp),%rdx
+  78b8a5:	48 81 c2 d4 00 00 00 	add    $0xd4,%rdx
+  78b8ac:	49 89 d0             	mov    %rdx,%r8
+  78b8af:	b9 00 00 00 00       	mov    $0x0,%ecx
+  78b8b4:	ba 10 00 00 00       	mov    $0x10,%edx
+  78b8b9:	48 89 c7             	mov    %rax,%rdi
+  78b8bc:	ff d3                	call   *%rbx
+  78b8be:	0f b6 85 40 fd ff ff 	movzbl -0x2c0(%rbp),%eax
+  78b8c5:	3c 01                	cmp    $0x1,%al
+  78b8c7:	75 15                	jne    78b8de
+  78b8c9:	8b 95 c4 fc ff ff    	mov    -0x33c(%rbp),%edx
+  78b8cf:	89 d0                	mov    %edx,%eax
+  78b8d1:	c1 e0 03             	shl    $0x3,%eax
+  78b8d4:	01 d0                	add    %edx,%eax
+  78b8d6:	01 c0                	add    %eax,%eax
+  78b8d8:	89 85 c4 fc ff ff    	mov    %eax,-0x33c(%rbp)
+  78b8de:	48 8d 85 50 fd ff ff 	lea    -0x2b0(%rbp),%rax
+  78b8e5:	48 89 c7             	mov    %rax,%rdi
+  78b8e8:	e8 59 f2 d2 ff       	call   4bab46
+  78b8ed:	48 8b 10             	mov    (%rax),%rdx
+  78b8f0:	48 83 c2 50          	add    $0x50,%rdx
+  78b8f4:	48 8b 1a             	mov    (%rdx),%rbx
+  78b8f7:	8b 55 d0             	mov    -0x30(%rbp),%edx
+  78b8fa:	8d 72 01             	lea    0x1(%rdx),%esi
+  78b8fd:	48 8d 95 f0 fb ff ff 	lea    -0x410(%rbp),%rdx
+  78b904:	48 81 c2 d8 00 00 00 	add    $0xd8,%rdx
+  78b90b:	49 89 d0             	mov    %rdx,%r8
+  78b90e:	b9 00 00 00 00       	mov    $0x0,%ecx
+  78b913:	ba 11 00 00 00       	mov    $0x11,%edx
+  78b918:	48 89 c7             	mov    %rax,%rdi
+  78b91b:	ff d3                	call   *%rbx
+  78b91d:	8b 85 c8 fc ff ff    	mov    -0x338(%rbp),%eax
+  78b923:	83 e8 01             	sub    $0x1,%eax
+  78b926:	89 85 c8 fc ff ff    	mov    %eax,-0x338(%rbp)
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000078bdb6:
+  78bdb6:	48 8d 85 50 fd ff ff 	lea    -0x2b0(%rbp),%rax
+  78bdbd:	48 89 c7             	mov    %rax,%rdi
+  78bdc0:	e8 81 ed d2 ff       	call   4bab46
+  78bdc5:	48 8b 10             	mov    (%rax),%rdx
+  78bdc8:	48 83 c2 50          	add    $0x50,%rdx
+  78bdcc:	48 8b 1a             	mov    (%rdx),%rbx
+  78bdcf:	8b 55 d0             	mov    -0x30(%rbp),%edx
+  78bdd2:	8d 72 01             	lea    0x1(%rdx),%esi
+  78bdd5:	48 8d 95 f0 fb ff ff 	lea    -0x410(%rbp),%rdx
+  78bddc:	48 81 c2 f0 00 00 00 	add    $0xf0,%rdx
+  78bde3:	49 89 d0             	mov    %rdx,%r8
+  78bde6:	b9 00 00 00 00       	mov    $0x0,%ecx
+  78bdeb:	ba 1c 00 00 00       	mov    $0x1c,%edx
+  78bdf0:	48 89 c7             	mov    %rax,%rdi
+  78bdf3:	ff d3                	call   *%rbx
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000077b66d:
+  77b66d:	8b 45 90             	mov    -0x70(%rbp),%eax
+  77b670:	89 c2                	mov    %eax,%edx
+  77b672:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+  77b679:	66 89 90 8c 00 00 00 	mov    %dx,0x8c(%rax)
+  77b680:	8b 45 94             	mov    -0x6c(%rbp),%eax
+  77b683:	89 c2                	mov    %eax,%edx
+  77b685:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+  77b68c:	66 89 90 8e 00 00 00 	mov    %dx,0x8e(%rax)
+  77b693:	8b 45 98             	mov    -0x68(%rbp),%eax
+  77b696:	89 c2                	mov    %eax,%edx
+  77b698:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+  77b69f:	66 89 90 90 00 00 00 	mov    %dx,0x90(%rax)
+  77b6a6:	8b 45 88             	mov    -0x78(%rbp),%eax
+  77b6a9:	89 c2                	mov    %eax,%edx
+  77b6ab:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+  77b6b2:	66 89 90 84 00 00 00 	mov    %dx,0x84(%rax)
+  77b6b9:	8b 45 b0             	mov    -0x50(%rbp),%eax
+  77b6bc:	89 c2                	mov    %eax,%edx
+  77b6be:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+  77b6c5:	66 89 90 9c 00 00 00 	mov    %dx,0x9c(%rax)
+
+
+/workspace/scratch/82170c2f696a/cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000076491a:
+  76491a:	48 8b 85 50 ff ff ff 	mov    -0xb0(%rbp),%rax
+  764921:	48 89 c7             	mov    %rax,%rdi
+  764924:	e8 5d 86 fe ff       	call   74cf86
+  764929:	83 f8 08             	cmp    $0x8,%eax
+  76492c:	75 19                	jne    764947
+  76492e:	48 8b 85 78 ff ff ff 	mov    -0x88(%rbp),%rax
+  764935:	0f b6 80 d1 00 00 00 	movzbl 0xd1(%rax),%eax
+  76493c:	3c 02                	cmp    $0x2,%al
+  76493e:	75 07                	jne    764947
+  764940:	b8 01 00 00 00       	mov    $0x1,%eax
+  764945:	eb 05                	jmp    76494c
+  764947:	b8 00 00 00 00       	mov    $0x0,%eax
+  76494c:	84 c0                	test   %al,%al
+  76494e:	74 0a                	je     76495a
+  764950:	b8 00 00 00 00       	mov    $0x0,%eax
+  764955:	e9 ea 02 00 00       	jmp    764c44
+  76495a:	48 8b 85 50 ff ff ff 	mov    -0xb0(%rbp),%rax
+  764961:	48 89 c7             	mov    %rax,%rdi
+  764964:	e8 1d 86 fe ff       	call   74cf86
+  764969:	83 f8 0a             	cmp    $0xa,%eax
+  76496c:	75 19                	jne    764987
+  76496e:	48 8b 85 78 ff ff ff 	mov    -0x88(%rbp),%rax
+  764975:	0f b6 80 d1 00 00 00 	movzbl 0xd1(%rax),%eax
+  76497c:	3c 01                	cmp    $0x1,%al
+  76497e:	75 07                	jne    764987
+  764980:	b8 01 00 00 00       	mov    $0x1,%eax
+  764985:	eb 05                	jmp    76498c
+  764987:	b8 00 00 00 00       	mov    $0x0,%eax
+  76498c:	84 c0                	test   %al,%al
+  76498e:	74 0a                	je     76499a
+  764990:	b8 00 00 00 00       	mov    $0x0,%eax
+  764995:	e9 aa 02 00 00       	jmp    764c44

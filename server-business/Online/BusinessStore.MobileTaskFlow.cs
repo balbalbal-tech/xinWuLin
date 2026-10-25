@@ -123,8 +123,8 @@ internal static class MobileTaskFlowPolicy
                 }
                 bool conditions=sourceConditions.Evaluate(r.Finish,x=>x.Kind switch {
                     StarterStoryConditionKind.MinimumLevel=>level>=x.Value,
-                    StarterStoryConditionKind.TaskVariableEquals=>tasks.GetValueOrDefault(x.Key)==x.Value,
-                    StarterStoryConditionKind.TaskVariableGreaterThan=>tasks.GetValueOrDefault(x.Key)>x.Value,
+                    StarterStoryConditionKind.TaskVariableEquals or StarterStoryConditionKind.TaskVariableGreaterThan or StarterStoryConditionKind.TaskVariableComparison=>
+                        GsTaskVariableComparison.Matches(tasks.GetValueOrDefault(x.Key),x.Value,GsTaskVariableComparison.Mode(x)),
                     StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
                     StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),
                     StarterStoryConditionKind.SpecifiedTaskComplete=>completed.Contains(x.Key),

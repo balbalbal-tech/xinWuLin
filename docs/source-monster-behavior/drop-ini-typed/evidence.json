@@ -1,0 +1,50 @@
+{
+  "originalRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "KIniFileVtable": "0x1c265c0",
+  "vptrAddressPoint": "0x1c265d0",
+  "getterSlotOffset": "0x50",
+  "getter": "0xf57e12",
+  "vtableReadMapping": "RW LOAD file offset = VA - 0x600000",
+  "vtableBytesSha256": "0b0ee49cfaf434ef53df9458eedd068c6e2ec453212e38b925c8177269d748b1",
+  "constructor": "0xf56c32: GOT relocation at 0x1e89738 is _ZTV8KIniFile; add0x10 and store vptr",
+  "ranges": [
+    {
+      "start": "0xf57e12",
+      "endExclusive": "0xf57e86",
+      "sha256": "1ca9e0883fe042e315dadae4aa563b6d53a9789c2fec4df0506dc8e43c88e283",
+      "disassembly": "0xf57e12.asm"
+    },
+    {
+      "start": "0xf57c12",
+      "endExclusive": "0xf57d6f",
+      "sha256": "3eb2e13a4987c1b585512663c8748dfbaeae990dff062379d15b255750f058f2",
+      "disassembly": "0xf57c12.asm"
+    },
+    {
+      "start": "0xf5744e",
+      "endExclusive": "0xf574d0",
+      "sha256": "110e99277e380c21ec9a39bfc79c2dbe2bcf35503b9d8a685f275813a9f4d5be",
+      "disassembly": "0xf5744e.asm"
+    },
+    {
+      "start": "0xf5713a",
+      "endExclusive": "0xf57191",
+      "sha256": "312f67165a1ad6b2a71dfad8628ddf92cf3ea773003579a190ac884072d672dd",
+      "disassembly": "0xf5713a.asm"
+    },
+    {
+      "start": "0xf57404",
+      "endExclusive": "0xf5744e",
+      "sha256": "adb5cd96def0c273d868d156b6dffaa56e6c44204726e2794e337a4e41b8622a",
+      "disassembly": "0xf57404.asm"
+    },
+    {
+      "start": "0xf578d6",
+      "endExclusive": "0xf57c12",
+      "sha256": "8c2466936e66dd30bb6e05271bfd35cd6ddfe74a277f33aeabe77636347a51eb",
+      "disassembly": "0xf578d6.asm"
+    }
+  ],
+  "executionEnabled": false
+}

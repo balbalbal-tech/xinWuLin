@@ -1,0 +1,105 @@
+{
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "priorEvidence": "docs/item-configuration/native-admission/NATIVE_PINS.json",
+  "vtable": {
+    "symbol": "_ZTV8KTabFile",
+    "address": "0x1c269a0",
+    "addressPoint": "0x1c269b0",
+    "integerGetterSlot": "0x50",
+    "target": "0xf5afd8",
+    "relocation": "0000000001e8c8e8  000008cb00000006 R_X86_64_GLOB_DAT      0000000001c269a0 _ZTV8KTabFile + 0"
+  },
+  "functions": [
+    {
+      "start": "0x792988",
+      "endExclusive": "0x792a30",
+      "bytes": 168,
+      "sha256": "1405d3238159a0630edcac13f8462d6fe81b495c531578addc905a9a355e3a75"
+    },
+    {
+      "start": "0x792a30",
+      "endExclusive": "0x792ad5",
+      "bytes": 165,
+      "sha256": "7762310907be93d78f8182cf31f2360df871bea2cde82a75ebd2281143c9488d"
+    },
+    {
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "bytes": 182,
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    },
+    {
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "bytes": 347,
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "bytes": 21,
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "bytes": 215,
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "bytes": 101,
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "bytes": 122,
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "bytes": 259,
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "start": "0x74cf86",
+      "endExclusive": "0x74cf9e",
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    }
+  ],
+  "windows": [
+    {
+      "name": "ordinary_loader_sex_body",
+      "start": "0x78b87f",
+      "endExclusive": "0x78b92c",
+      "sha256": "d2c850736227618f32138acc5dff88e0b7eb348acc109aa1c719091d9e06c62c",
+      "hex": "488d8550fdffff4889c7e8b8f2d2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d40000004989d0b900000000ba100000004889c7ffd30fb68540fdffff3c0175158b95c4fcffff89d0c1e00301d001c08985c4fcffff488d8550fdffff4889c7e859f2d2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2d80000004989d0b900000000ba110000004889c7ffd38b85c8fcffff83e8018985c8fcffff"
+    },
+    {
+      "name": "route_column28",
+      "start": "0x78bdb6",
+      "endExclusive": "0x78bdf5",
+      "sha256": "0ace9d88fb7a486b4bd273fa2fe33dc89014b58d4259438326ca299285d0146c",
+      "hex": "488d8550fdffff4889c7e881edd2ff488b104883c250488b1a8b55d08d7201488d95f0fbffff4881c2f00000004989d0b900000000ba1c0000004889c7ffd3"
+    },
+    {
+      "name": "ordinary_construction",
+      "start": "0x77b66d",
+      "endExclusive": "0x77b6cc",
+      "sha256": "e3e53fb53294956d988c277f70bef4dc13171e47b4fdb0b3d745e8ab594b4691",
+      "hex": "8b459089c2488b85a0feffff6689908c0000008b459489c2488b85a0feffff6689908e0000008b459889c2488b85a0feffff668990900000008b458889c2488b85a0feffff668990840000008b45b089c2488b85a0feffff6689909c000000"
+    },
+    {
+      "name": "secondary_key_sex_gates",
+      "start": "0x76491a",
+      "endExclusive": "0x76499a",
+      "sha256": "d4d346bb099742102ccef344a3ee97986255d491c58cfd55589853fcbdc0b4f1",
+      "hex": "488b8550ffffff4889c7e85d86feff83f8087519488b8578ffffff0fb680d10000003c027507b801000000eb05b80000000084c0740ab800000000e9ea020000488b8550ffffff4889c7e81d86feff83f80a7519488b8578ffffff0fb680d10000003c017507b801000000eb05b80000000084c0740ab800000000e9aa020000"
+    }
+  ]
+}

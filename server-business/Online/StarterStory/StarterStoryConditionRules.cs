@@ -4,8 +4,9 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
-internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan }
-internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null);
+internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan, TaskVariableComparison }
+internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Comparison = 0);
 
 // Bounded interpretation of verified gtask_condition rows, not general Lua execution.
 // Params are cells 3..8; cells 9..10 are original comments, not executable input.
@@ -42,8 +43,10 @@ internal sealed class StarterStoryConditionRules
                     // Rebirth is not modeled by this admitted first slice.
                     Tail(3); condition=new(id,StarterStoryConditionKind.MinimumLevel,Value:Number(c[2],1,100)); break;
                 case "Tv":
-                    Tail(5); if(!StarterStoryAdmissionPolicy.Shipping.AllowsVariableText(c[2]) || c[4] is not("1" or "2")) throw Invalid();
-                    condition=new(id,c[4]=="1"?StarterStoryConditionKind.TaskVariableEquals:StarterStoryConditionKind.TaskVariableGreaterThan,Number(c[2],1,int.MaxValue),Number(c[3],0,int.MaxValue)); break;
+                    Tail(5); if(!StarterStoryAdmissionPolicy.Shipping.AllowsVariableText(c[2])) throw Invalid();
+                    int comparison=Number(c[4],1,6);
+                    var variableKind=comparison switch {1=>StarterStoryConditionKind.TaskVariableEquals,2=>StarterStoryConditionKind.TaskVariableGreaterThan,_=>StarterStoryConditionKind.TaskVariableComparison};
+                    condition=new(id,variableKind,Number(c[2],1,int.MaxValue),Number(c[3],0,int.MaxValue),Comparison:comparison>=3?comparison:0); break;
                 case "CheckPlayerRoute":
                     Tail(3); if(c[2]!="1") throw Invalid();
                     condition=new(id,StarterStoryConditionKind.NoPlayerRoute); break;
@@ -106,7 +109,19 @@ internal sealed record StarterStoryConditionContext(int Level,
     Func<int, bool> SpecifiedTaskComplete,
     Func<int, bool> PlayerSex,
     Func<StarterStoryCondition, bool> SourceEquipment,
-    Func<int, int, bool>? TaskVariableGreaterThan = null);
+    Func<int, int, bool>? TaskVariableGreaterThan = null,
+    Func<int, int, int, bool>? TaskVariableComparison = null)
+{
+    internal bool CompareVariable(StarterStoryCondition rule)
+    {
+        int mode=GsTaskVariableComparison.Mode(rule);
+        if(mode==0)return false;
+        if(TaskVariableComparison is {} compare)return compare(rule.Key,rule.Value,mode);
+        // Existing pure/legacy adapters retain their original two callbacks.
+        // Missing generic adapters never gain modes3–6 by implication.
+        return mode switch {1=>TaskVariableEquals(rule.Key,rule.Value),2=>TaskVariableGreaterThan?.Invoke(rule.Key,rule.Value)==true,_=>false};
+    }
+}
 
 // Shared bounded runtime dispatcher for the already compiled conjunction vocabulary.
 // No source expression text, script, OR/group AST or task admission is accepted here.
@@ -119,15 +134,18 @@ internal static class StarterStoryConditionEvaluator
             new Dictionary<StarterStoryConditionKind, Func<StarterStoryCondition, StarterStoryConditionContext, bool>>
             {
                 [StarterStoryConditionKind.MinimumLevel] = static (rule, context) => context.Level >= rule.Value,
-                [StarterStoryConditionKind.TaskVariableEquals] = static (rule, context) => context.TaskVariableEquals(rule.Key, rule.Value),
+                [StarterStoryConditionKind.TaskVariableEquals] = Variable,
                 // Source check_tv mode2 is strictly greater, never >=. Absent adapter fails closed.
-                [StarterStoryConditionKind.TaskVariableGreaterThan] = static (rule, context) => context.TaskVariableGreaterThan?.Invoke(rule.Key, rule.Value) == true,
+                [StarterStoryConditionKind.TaskVariableGreaterThan] = Variable,
+                [StarterStoryConditionKind.TaskVariableComparison] = Variable,
                 [StarterStoryConditionKind.NoPlayerRoute] = static (_, context) => context.NoPlayerRoute(),
                 [StarterStoryConditionKind.PreviousTaskComplete] = static (_, context) => context.PreviousTaskComplete(),
                 [StarterStoryConditionKind.SpecifiedTaskComplete] = static (rule, context) => context.SpecifiedTaskComplete(rule.Key),
                 [StarterStoryConditionKind.PlayerSex] = static (rule, context) => context.PlayerSex(rule.Value),
                 [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule)
             });
+
+    private static bool Variable(StarterStoryCondition rule,StarterStoryConditionContext context)=>context.CompareVariable(rule);
 
     internal static bool One(StarterStoryCondition? rule, StarterStoryConditionContext context) =>
         rule is not null && Handlers.TryGetValue(rule.Kind,out var handler) && handler(rule,context);

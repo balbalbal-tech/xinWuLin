@@ -22,7 +22,8 @@ internal sealed partial class StarterStoryService
                 if(proof is null)return false;
                 visitedProofs?.Add(proof);return true;
             },
-            (key, expected) => p.Tasks.GetValueOrDefault(key) > expected));
+            (key, expected) => p.Tasks.GetValueOrDefault(key) > expected,
+            (key, expected, mode) => GsTaskVariableComparison.Matches(p.Tasks.GetValueOrDefault(key),expected,mode)));
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";

@@ -11,7 +11,7 @@ foreach(long current in new[]{long.MinValue,-1L,0L,1L,long.MaxValue})
  Check(StarterStoryConditionEvaluator.All(new[]{gt},Context((key,value)=>current>value))==(current>0));
 Check(!StarterStoryConditionEvaluator.All(new[]{gt},Context((key,value)=>new Dictionary<int,long>().TryGetValue(key,out var actual)&&actual>value)));
 Check(!StarterStoryConditionEvaluator.All(new[]{gt},Context((key,value)=>new Dictionary<int,long>().GetValueOrDefault(key)>value)));
-foreach(string mode in new[]{"0","3","4","5","6","02","+2"," 2","2 "})
+foreach(string mode in new[]{"0","7","02","+2"," 2","2 "})
 {bool denied=false;try{Rule(mode);}catch(InvalidDataException e){denied=e.Message=="starter_condition_domain";}Check(denied);}
 foreach(string key in new[]{"3358","3379","03378","+3378"})
 {bool denied=false;try{Rule("2",key);}catch(InvalidDataException e){denied=e.Message=="starter_condition_domain";}Check(denied);}

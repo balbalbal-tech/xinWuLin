@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "05682180ca2ec64e747c8327f024c674141f1d68",
+  "scope": "runtime configuration consumers checkpoint; not whole-game acceptance",
+  "build": {
+    "actualHost": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "pdbDocuments": 631,
+    "pdbMismatches": 0,
+    "dllSha256": "f5be48a6b363d08709990be8eb9c4ef9afd39f87c504a9940931b02b5ca1abb4",
+    "checkedSourceAndResourceInputs": 1638,
+    "inputMismatches": 0
+  },
+  "task": {
+    "booleanExpressionPlumbing": true,
+    "shippingExpressionOptIn": false,
+    "defaultCatalogIdentityPreserved": true,
+    "newTaskActivation": 0
+  },
+  "npc": {
+    "typedDropCountSource": true,
+    "nativeSelectorAndRepetitionArithmetic": true,
+    "deathDropExecution": false,
+    "ownershipAndItemTransactionRecovered": false
+  },
+  "skill": {
+    "tableParameterProviderIds": 12,
+    "existingProviderLevelRows": 30,
+    "luohanRootSourceLevels": 7,
+    "newPlayableSkillsAdmitted": 0
+  },
+  "map": {
+    "sourceClientMaps": 189,
+    "sourceResourceRows": 1679,
+    "verifiedExportedNavBytes": 29,
+    "verifiedOriginalNavBytes": 28,
+    "unverifiedOriginalNavCount": 1,
+    "unknownGsClientBindings": 691,
+    "renderReadyClaims": 0
+  },
+  "item": {
+    "canonicalSourceConsumers": [
+      "configured equipment",
+      "configured consumables",
+      "ordinary weapons",
+      "legacy test items",
+      "appearance weapons",
+      "wanted item slices",
+      "optional source-item sidecar"
+    ],
+    "nativeRestrictionEvidence": "partial; no change to live restriction enforcement"
+  },
+  "notExecuted": [
+    "gameplay",
+    "GUI",
+    "original GS",
+    "server listener",
+    "end-to-end receipt replay"
+  ],
+  "ci": "No status/check runs returned by available connector; not a CI pass."
+}
