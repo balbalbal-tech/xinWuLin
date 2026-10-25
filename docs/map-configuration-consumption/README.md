@@ -43,3 +43,24 @@ graph in this isolated check. Original navigation/package preparation was not ex
 there is no claim of observed direct-Prepare/selected-Prepare plan equivalence. The code
 requires the original plan digest, but that is not a substitute for a future execution check.
 No listeners, original GS executable, gameplay regression, GUI or deployment ran.
+
+## Additional bounded compiler closure
+
+The new `PrepareConfiguredMap` method body now also compiles with 0 warnings/errors
+against the actual current shared domain/profile/navigation sources, actual
+`SourceMapDefinitionCompiler`/models, actual `MetricNavigation`, and the exact original
+`SourceSingleMapPreparation` declaration. The unchanged `Prepare` call boundary uses an
+explicit signature-only carrier which throws if invoked. This validates the new method's
+references and type compatibility, **not** the complete startup class, package loader or
+full Host. No old assemblies or invented replacement domain types were used. `Vec3` is
+the exact declaration sliced from the current `Protocol.cs`, not a rewritten substitute.
+
+Separately, both exact existing profile/navigation pairs passed the actual shared domain
+compiler after digest-selected snapshot resolution. Direct and selected inputs produced
+the identical original domain identities, map-definition values and projection identities.
+GS100 native entry remains script `(1450, 2805)`; GS108 remains `(1396, 3202)`.
+The original nav witnesses are `client/assets/maps/10025_quanzhou/navigation.json.gz`
+and `client/assets/maps/10009_quanzhoufubei/navigation.json.gz`; their exact digests and
+original plan digests are in `domain-integrity.json`. This supersedes only the earlier lack
+of observed **shared-domain** equivalence. Host `Prepare`/package preparation, the full
+Host build, runtime activation and gameplay checks remain unexecuted.
