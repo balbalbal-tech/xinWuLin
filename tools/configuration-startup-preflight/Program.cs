@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v2.json"));
-if(Hash(expectedBytes)!="86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v3.json"));
+if(Hash(expectedBytes)!="9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -50,8 +50,22 @@ Record("weaponShippingCatalog",new {rows=GsWeaponSourceCatalog.Shipping.Rows.Cou
 Record("skillCatalog",new {rows=SourceSkillConfiguration.Current.Skills.Count,columns=SourceSkillConfiguration.Current.Columns.Count});
 foreach(int id in new[]{35,1228}) {var row=SourceSkillConfiguration.Current.Require(id);Record("selectedSkillRow",new{row.SourceSkillId,row.SourceLine,row.RawRowSha256,row.MaxLevel});}
 Record("learningParameters",new[]{new {id=35,parameters=ConfiguredLearningExperience.Luohan},new {id=1228,parameters=ConfiguredLearningExperience.Existing1228}});
+// Only existing source-row construction: no Resolve/Select, ownership, casts,
+// services, world state or RNG. The exact source guards remain in each provider.
+foreach(var pin in expected.GetProperty("existingChildL1Rows").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ LuohanSourceRow row=id switch {
+  179 or 180=>JiayeSource.Row(id,level),
+  182=>WeituoSource.Row(id,level),
+  184 or 185=>WenshuSource.Row(id,level),
+  _=>throw new InvalidDataException("preflight_child_l1_source_domain")
+ };
+ string rowSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(row));
+ if(rowSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_child_l1_row_pin:"+id);
+ Record("existingChildL1Row",new{sourceSkillId=id,level,rowSha256,row});
+}
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
- foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates")) {
+ foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});
  }
 }

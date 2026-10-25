@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup>
+<Compile Include="../../server-business/Online/ActiveSkills/LuohanSourceRow.cs" Link="LuohanSourceRow.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs" Link="SourceConfiguredSkillRowFactory.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs" Link="SourceChildLevelSnapshot.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs" Link="SourceExistingChildL1Snapshot.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs" Link="ConfiguredExistingChildL1Parameters.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs" Link="SourceLevelScalarParameters.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs" Link="SourceMagicVectorParameters.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceSkillTableParameters.cs" Link="SourceSkillTableParameters.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs" Link="SourceSkillLiteralReader.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/SourceSkillConfiguration.cs" Link="SourceSkillConfiguration.cs" />
+<Compile Include="../../server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs" Link="ConfiguredSkillTableParameters.cs" />
+<Compile Include="../../shared/SourceSkills/SkillConfigurationCoverage.cs" Link="SkillConfigurationCoverage.cs" />
+<Compile Include="../../shared/SourceSkills/SkillConfigurationParameters.cs" Link="SkillConfigurationParameters.cs" />
+<Compile Include="../../shared/SourceSkills/SkillConfigurationRelations.cs" Link="SkillConfigurationRelations.cs" />
+<EmbeddedResource Include="../../server-business/Online/ActiveSkills/Resources/existing-child-l1-levels.v1.json" LogicalName="ConfiguredChildLevels.ExistingL1" />
+<EmbeddedResource Include="../../server-business/Online/ActiveSkills/Resources/luohan-child-levels.v1.json" LogicalName="ConfiguredChildLevels.Luohan177178" />
+<EmbeddedResource Include="../../server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" />
+<EmbeddedResource Include="../../config/skill-configuration/all-source-skills.v1.json.gz" LogicalName="SourceSkills.ConfigurationCoverage" />
+</ItemGroup></Project>

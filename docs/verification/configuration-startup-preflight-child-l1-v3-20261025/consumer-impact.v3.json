@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "scope": "static current-consumer pin impact audit, plus narrow config-only preflight",
+  "consumers": [
+    {
+      "consumer": "configuration-startup-preflight-v2",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/base/tools/configuration-startup-preflight/expected.v2.json",
+      "inspectedPin": {
+        "bytes": 16447,
+        "sha256": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+        "gitBlob": "65b26b402644dd319df8aa4e431add546c8be806"
+      },
+      "intersectionWithBatchPaths": [
+        "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs"
+      ],
+      "disposition": "Replace current selector with additive expected.v3; refresh two changed existing pins and add14 reviewed code+2 resource pins. Keep v1/v2 and old reports unchanged.",
+      "classification": "current-runtime-or-tool-input-lock"
+    },
+    {
+      "consumer": "configuration-completeness",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/inspected/tools/configuration-completeness/inputs.lock.json",
+      "inspectedPin": {
+        "bytes": 33187,
+        "sha256": "279003c6f5fc158b38d0cb8f393a9d9c9f8e6e9df8f5919de6701513215b198d",
+        "gitBlob": "d28ef500507e09f5b5ee5badb5ede4f224a9670d"
+      },
+      "intersectionWithBatchPaths": [],
+      "disposition": "No batch path is declared; original coverage data/readers unchanged. No lock update needed; full cross-catalog run intentionally not repeated.",
+      "classification": "current-runtime-or-tool-input-lock"
+    },
+    {
+      "consumer": "unified-source-configuration-query",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/compile/tools/source-configuration-query/query.py",
+      "inspectedPin": {
+        "bytes": 16720,
+        "sha256": "324d7187a9a539fc18fe255c685d223d7f60964626c5fa3a01c0d6feb170f5b8",
+        "gitBlob": "520eda352d141a33e71adccbf1dc093fd9efb165"
+      },
+      "intersectionWithBatchPaths": [],
+      "disposition": "Five Python reader byte pins unchanged. Host adapter uses actual prebuilt Host identity, not fixed provider-source pins; parent recompiles Host. No query pin refresh required.",
+      "classification": "current-runtime-or-tool-input-lock"
+    },
+    {
+      "consumer": "skill-configuration-query-base",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-combined-query-20261025/overlay/tools/skill-configuration-query/input-catalog.v1.json",
+      "inspectedPin": {
+        "bytes": 24564,
+        "sha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+        "gitBlob": "f099619b7e8e58da94cafc1de6a71bc824a0a522"
+      },
+      "intersectionWithBatchPaths": [],
+      "disposition": "Published data-only inputs and reader bytes unchanged; production child snapshot is not merged into query records or optional table diagnostics.",
+      "classification": "current-runtime-or-tool-input-lock"
+    },
+    {
+      "consumer": "skill-table-default-diagnostic",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-query-default-diagnostic-20261025/overlay/tools/skill-configuration-query/table-default-diagnostic-catalog.v1.json",
+      "inspectedPin": {
+        "bytes": 2771,
+        "sha256": "e56a9b00004168766f694af5103c659be591c5e575793a551b22240360126600",
+        "gitBlob": "b0c38c0e912b6fc66e0ef586bc312e34ad22cce2"
+      },
+      "intersectionWithBatchPaths": [],
+      "disposition": "Published data-only inputs and reader bytes unchanged; production child snapshot is not merged into query records or optional table diagnostics.",
+      "classification": "current-runtime-or-tool-input-lock"
+    },
+    {
+      "consumer": "docs/source-task-finish-item-links/verification.json",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/compile/docs/source-task-finish-item-links/verification.json",
+      "inspectedPin": {
+        "bytes": 15644,
+        "sha256": "2ac82ce6e5d07937a3b6350e13420dad0115257e993958859b5ca2b88783b348",
+        "gitBlob": "1fc3d8eca11387331b4b2e14d64b9e9b15b61c12"
+      },
+      "intersectionWithBatchPaths": [
+        "server-business/Online/Jianxia2.BusinessHost.csproj"
+      ],
+      "disposition": "Historical result identity retained; not a current source-input gate. New result supplied separately.",
+      "classification": "historical-evidence-not-rewritten"
+    },
+    {
+      "consumer": "docs/source-task-finish-consumption/verification.json",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/compile/docs/source-task-finish-consumption/verification.json",
+      "inspectedPin": {
+        "bytes": 6385,
+        "sha256": "2c854bd881f2d4e00fcaf325bf7a5980552c2eaa9e8d01ca83b03ff0cf3d9108",
+        "gitBlob": "bee7e73900f7305117c697d938ff1ec8b0c2e61f"
+      },
+      "intersectionWithBatchPaths": [
+        "server-business/Online/Jianxia2.BusinessHost.csproj"
+      ],
+      "disposition": "Historical result identity retained; not a current source-input gate. New result supplied separately.",
+      "classification": "historical-evidence-not-rewritten"
+    },
+    {
+      "consumer": "docs/verification/CONFIGURATION-STARTUP-PREFLIGHT-V4-20261025.json",
+      "inspectedFile": "/workspace/scratch/82170c2f696a/skill-child-source-lock-20261025/compile/docs/verification/CONFIGURATION-STARTUP-PREFLIGHT-V4-20261025.json",
+      "inspectedPin": {
+        "bytes": 1199,
+        "sha256": "8d624b1020acdb6879ade8538ce4bb00e6dbb6a10e387f0e82b907d151362022",
+        "gitBlob": "521f0bf01a30450de8211f5a422ef91bdaadea3f"
+      },
+      "intersectionWithBatchPaths": [],
+      "disposition": "Historical result identity retained; not a current source-input gate. New result supplied separately.",
+      "classification": "historical-evidence-not-rewritten"
+    }
+  ],
+  "lockDelta": {
+    "status": "REVIEWED",
+    "existingPinChanges": [
+      {
+        "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+        "beforeSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+        "afterSha256": "401dea94e9cb01e4789d2df542306041875a457d49a2507655fb645c51c10731"
+      },
+      {
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "beforeSha256": "afae0fdeb2f210981803792e70dc681d9a61e14374a6b4802682a24f2f4474f7",
+        "afterSha256": "9e3cb2308e92440547b0ef1343664666906cae7d3c5c69677ea60c3a2e92a3de"
+      }
+    ],
+    "newlySealedSourceFiles": [
+      "server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs",
+      "server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs",
+      "server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs",
+      "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs",
+      "server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs",
+      "server-business/Online/ActiveSkills/SourceSkillTableParameters.cs",
+      "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs",
+      "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs"
+    ],
+    "sourceCount": 33,
+    "resourceCount": 40,
+    "runtimeSourceCount": 29,
+    "newRuntimeSources": 0,
+    "runtimeConfigurationChanged": false,
+    "expectedV1V2Preserved": true,
+    "newManifestSha256": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44"
+  },
+  "newRawBytePinsRelativeToV2": [
+    {
+      "path": "server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs",
+      "sha256": "ec2abdb0539676abe6a9984ad8e59c3be12aaae12c0245eb6de2dfe5b3d4c390",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs",
+      "sha256": "c5198c37482f9212174e0c95c3a12fd18fb63a713aff2df983bbc60d83ad3804",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs",
+      "sha256": "c8bdab96ec279a3346020e597adfffc4dd0d7aff01ec3389cb19b82476da7451",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "sha256": "ee5f2995e724bf6d223d2861e357a0bca19f3d0d1130a3b2be9a74b889fab147",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "sha256": "f2058e4e994696e1b7c2cd3b3f0b7d3dbb6bdf44ebd684df6bbf2b778cc84f29",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "sha256": "f05686b61df19e1d913bbc3f17e65e2a7176bac74fe0e02013d0331c7c1f88d0",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs",
+      "sha256": "c34350a38c859b3b59e663706929f730b60391bf03d1082610aca8c4f446a7d3",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs",
+      "sha256": "2d92dc6fa55aa2e69ef1992e938582ea10db234b01a643ed1c0bbf8bdda0f7fb",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillTableParameters.cs",
+      "sha256": "c2215cfa124465e102337b2358652e5834fb9fd7cf0c6ed661b2a2116e089922",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "sha256": "4c41399b1166faf208d806eb2c77c3622106ef41ead621cd1805f78918aed94b",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs",
+      "sha256": "b4124af36681016dbb73e0936dd3d1c4a1cac7470ba5349dd7317e0b728260c4",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "sha256": "d815d033c021df47e41cb211ac614cd2d06aa791520d1274f9854a345e5b1e28",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "sha256": "2be8a9d1839675f4637c80d1c33578514c62a99422af03e05eccbe7a2571b891",
+      "attribute": "-text"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v3.json",
+      "sha256": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/existing-child-l1-levels.v1.json",
+      "sha256": "5742647fdd201ea53174659f6dae92139f8954d03cbaafa231863992088b72e4",
+      "attribute": "-text"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/luohan-child-levels.v1.json",
+      "sha256": "ed95bd51e6ebe1a29f9aa2d4176d52b367dac334624122bd3b9874b984030a33",
+      "attribute": "-text"
+    }
+  ],
+  "historicalFilesRewritten": [],
+  "runtimeAdmissionChanged": false
+}

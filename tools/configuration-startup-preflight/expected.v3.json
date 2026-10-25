@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 3,
+  "baseMain": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "runtimeConfigurationSha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed",
+  "reviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+      "sha256": "d5f00b32e710fc7af244a0323eb82701d1532888f6d8e7ffa1f254507d0f53b4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillGasTable.cs",
+      "sha256": "32f37ed8c5aa85d0f291b8c7c168f3746701b7d779ad28504a27214e5842a5a8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs",
+      "sha256": "f92e96304983633a6a9b157923c31e4499b8ed2d2ea2b9767f958e1779af5d56"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceLearningExperienceParameters.cs",
+      "sha256": "5feb8c8db33b4358cad0c12956a1feb4788005b0cfffb21a218b8d838596a0af"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "sha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d"
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "sha256": "401dea94e9cb01e4789d2df542306041875a457d49a2507655fb645c51c10731"
+    },
+    {
+      "path": "server-business/Online/GsWeaponSourceCatalog.cs",
+      "sha256": "33a329b0d63a2f1ba57a0a485d700267ef32c5126ed9ee98e45eaf92c0d74016"
+    },
+    {
+      "path": "shared/New_MobileMapDefinition.cs",
+      "sha256": "d80952446c2a23d6d06a89d9d540aa17cddd4e57f090310bd9ff144b4cbe44a1"
+    },
+    {
+      "path": "shared/MobileMapDefinitionConfiguration.cs",
+      "sha256": "7d8d29993ac9260f74a360342b191c75007480bcc7b504ff465db6014157bfd1"
+    },
+    {
+      "path": "shared/MobilePortalPolicyConfiguration.cs",
+      "sha256": "ed20a8b3b87b1d6c9560b6767db4afcd5131d1d21b11619d1f3d1e9d5a5ddc67"
+    },
+    {
+      "path": "shared/MobileSkillRuntimeConfiguration.cs",
+      "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "sha256": "19a3c2af34e58e8a0c3daf8f318bdcab3462bd705d72f93989304b22f3f5f4ca"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "sha256": "9e3cb2308e92440547b0ef1343664666906cae7d3c5c69677ea60c3a2e92a3de"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "sha256": "b325d2704dd8ddcaca0a12e415aca4244666421a306ce7ee9ff514141f54548a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs",
+      "sha256": "ec2abdb0539676abe6a9984ad8e59c3be12aaae12c0245eb6de2dfe5b3d4c390"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs",
+      "sha256": "c5198c37482f9212174e0c95c3a12fd18fb63a713aff2df983bbc60d83ad3804"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs",
+      "sha256": "c8bdab96ec279a3346020e597adfffc4dd0d7aff01ec3389cb19b82476da7451"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "sha256": "ee5f2995e724bf6d223d2861e357a0bca19f3d0d1130a3b2be9a74b889fab147"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "sha256": "f2058e4e994696e1b7c2cd3b3f0b7d3dbb6bdf44ebd684df6bbf2b778cc84f29"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "sha256": "f05686b61df19e1d913bbc3f17e65e2a7176bac74fe0e02013d0331c7c1f88d0"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs",
+      "sha256": "c34350a38c859b3b59e663706929f730b60391bf03d1082610aca8c4f446a7d3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs",
+      "sha256": "2d92dc6fa55aa2e69ef1992e938582ea10db234b01a643ed1c0bbf8bdda0f7fb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillTableParameters.cs",
+      "sha256": "c2215cfa124465e102337b2358652e5834fb9fd7cf0c6ed661b2a2116e089922"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "sha256": "4c41399b1166faf208d806eb2c77c3622106ef41ead621cd1805f78918aed94b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs",
+      "sha256": "b4124af36681016dbb73e0936dd3d1c4a1cac7470ba5349dd7317e0b728260c4"
+    },
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "sha256": "d815d033c021df47e41cb211ac614cd2d06aa791520d1274f9854a345e5b1e28"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "sha256": "2be8a9d1839675f4637c80d1c33578514c62a99422af03e05eccbe7a2571b891"
+    }
+  ],
+  "resources": [
+    {
+      "name": "MobileSkillRuntime.ExecutionTemplates",
+      "bytes": 62169,
+      "sha256": "8c4f6fbbcefbdbfc9f029fb4de738da006c754bf72da1a48fc44c8d5d5346aad"
+    },
+    {
+      "name": "MobilePortalPolicy.Legacy25To8",
+      "bytes": 818,
+      "sha256": "5a9a8f448aebaeb4f57f960b4d547efd2cb9c0f686646fd7c460fe66c2f1449c"
+    },
+    {
+      "name": "MobileMapPolicy.ExistingBundles",
+      "bytes": 1001,
+      "sha256": "3b617374b18c967cb4ff99d7dcb0e4a7297e06b56071945abe69d85fe593697d"
+    },
+    {
+      "name": "SourceSkills.MasterTable",
+      "bytes": 1374251,
+      "sha256": "500bf4019dc2dc8783d72b8ea2cbe0d3cf8c72684e020284eda6ebdd942353be"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.Manifest",
+      "bytes": 4144,
+      "sha256": "c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed"
+    },
+    {
+      "name": "SourceSkills.ConfigurationCoverage",
+      "bytes": 350162,
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-000",
+      "bytes": 204800,
+      "sha256": "caf23870599c9d0908fca06b300cd9704479bc8d115c37ae8e5d04466ccbb89a"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-001",
+      "bytes": 204800,
+      "sha256": "e07cdeecc45dfbef1eb7e16f71f3c33dc3c82e59f374da090f3c42567b5f639a"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-002",
+      "bytes": 204800,
+      "sha256": "370de765b7cbfd62469befb8ef4c676399b3599da2b1ee446032c166b939bc9e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-003",
+      "bytes": 204800,
+      "sha256": "150e23f33d06d8e5d72b835eebc8e8a354d6b34961247d0e1df4cfda7ab9026e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-004",
+      "bytes": 204800,
+      "sha256": "e9402e2f45b060b83e43d0cac29d97b8e7f2d0ae0daf3ddeefd910488b68dc58"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-005",
+      "bytes": 204800,
+      "sha256": "fb954dc66606fa72d94a7426cdb4ae1d5d8ce48d9558fe37c15d70f76ea60be5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-006",
+      "bytes": 204800,
+      "sha256": "2a480cefe0f5bbd2da28c2da986c1928054e1f95e8a6eeff4c592534bcf08635"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-007",
+      "bytes": 204800,
+      "sha256": "1d149108c4312db16638287087417bab2505b16846873e6e745764756890cd21"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-008",
+      "bytes": 204800,
+      "sha256": "734939c277c044b11a3568c9e7762d681d82265913c70c12e8b0579eedda92b5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-009",
+      "bytes": 204800,
+      "sha256": "546a15892a1e70ca1278a779e24037cbb6ef34afdc81f4e4889eb58f8a2ca3b3"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-010",
+      "bytes": 204800,
+      "sha256": "b746d0175f3768d18b894c53ca2edc940b686ab6a9ca17496b1375a1e94311a8"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-011",
+      "bytes": 204800,
+      "sha256": "74260bb411cd0065f7eb1dacaa000c0c4244ef447f877811a6bc198cf21d96d5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-012",
+      "bytes": 204800,
+      "sha256": "9abd4048e04b44fc6c156b4d8aae2dc6758e5d6ec943586d2f929d248bd1c149"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-013",
+      "bytes": 204800,
+      "sha256": "145f2cdb3ef3d418f583b54c9e58e3133e0e3532124389359907a6327911c38b"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-014",
+      "bytes": 204800,
+      "sha256": "65d9a664ad4a45a0dcce4cddbfc527e991e16038efcacc265252962344ec067e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-015",
+      "bytes": 204800,
+      "sha256": "4e2eea5676c999d6d1eeb69f04c27aba5d54aad2963472f38d80ae3e29b8c0f1"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-016",
+      "bytes": 204800,
+      "sha256": "66b97df1e6c18c05587d7d9ab172f0357aaf2b6afb45d3f2cdcad2bb9b7c5065"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-017",
+      "bytes": 204800,
+      "sha256": "4b77a51c5a9effdd5aa7034c3e1b8fb7b04103fa168cf9e6e3edd5773261139e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-018",
+      "bytes": 204800,
+      "sha256": "cffe77cd14e4b7567575e2665e6db5cd74aab5c0eb9dedf0242a8f1da68f5c23"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-019",
+      "bytes": 204800,
+      "sha256": "7943e00ee8d2a4b9fe92d7217559168de51ef7c874ad81ee3b8e859567c8bdad"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-020",
+      "bytes": 204800,
+      "sha256": "82ad4b47304ac1bcca1731ff17bba37b042077298b0baadaab4f3cb54f39f04d"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-021",
+      "bytes": 204800,
+      "sha256": "248ef0409d634099e6bc875eb88e6be788a3cc5056ea94dfc645003dc5137bc6"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-022",
+      "bytes": 204800,
+      "sha256": "2afd8ff4877da3ff426c81624c2ca6500150c321aeef85d12650cd9a58cd06a0"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-023",
+      "bytes": 204800,
+      "sha256": "74130ec3392df6fbac24a4b5b176ceb23316da5851f1fbb820668518be268fad"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-024",
+      "bytes": 204800,
+      "sha256": "8ae0c90e77b0a75af0373b5c818b0924259aa67cbe3fb264d997c5011f0c7d3c"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-025",
+      "bytes": 204800,
+      "sha256": "845159ed06a44099f214e0663a002ddeacbe5dc420ae9d90ad26e7c9fba65796"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-026",
+      "bytes": 204800,
+      "sha256": "e407e52b56f664ccac7f88ccc037f3d519a6ce0b8892e5147c0b7a2c7f90bae2"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-027",
+      "bytes": 204800,
+      "sha256": "bd733fbac0b7ceba6c86af1cb5902fd548d5c8c005b6fbdfe18e5097d7de0f07"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-028",
+      "bytes": 204800,
+      "sha256": "e03da4ae12edfa1852320861d91cceed147f36b4cc15f205b01f90185f2cce3c"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-029",
+      "bytes": 204800,
+      "sha256": "8eb3668d83ef37c6a81d2ca91d773ca591990e0ff875f1df96c97fbd4a84b3ce"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-030",
+      "bytes": 204800,
+      "sha256": "59c625fb46864a7c4d2d2d93cdf6be7f9204a7b560d70926ce9e721a63f72f06"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-031",
+      "bytes": 147433,
+      "sha256": "c45b2254d0208c3b64dca155baf99db33f04f4cbe0ca595dc3ce33d5fb975c6f"
+    },
+    {
+      "name": "ConfiguredChildLevels.ExistingL1",
+      "bytes": 5327,
+      "sha256": "5742647fdd201ea53174659f6dae92139f8954d03cbaafa231863992088b72e4"
+    },
+    {
+      "name": "ConfiguredChildLevels.Luohan177178",
+      "bytes": 7290,
+      "sha256": "ed95bd51e6ebe1a29f9aa2d4176d52b367dac334624122bd3b9874b984030a33"
+    }
+  ],
+  "runtimeSources": [
+    {
+      "LocalPath": "zhanmo/24.lua",
+      "Bytes": 1262,
+      "Sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+      "GitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5"
+    },
+    {
+      "LocalPath": "fengmo/25.lua",
+      "Bytes": 1357,
+      "Sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+      "GitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb"
+    },
+    {
+      "LocalPath": "ranmu/27.lua",
+      "Bytes": 1293,
+      "Sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "GitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86"
+    },
+    {
+      "LocalPath": "wuchang/28.lua",
+      "Bytes": 1375,
+      "Sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "GitBlob": "eb97250735abc05ca0b82f857f439321adb97d36"
+    },
+    {
+      "LocalPath": "damo/31.lua",
+      "Bytes": 1052,
+      "Sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "GitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5"
+    },
+    {
+      "LocalPath": "gas/35.lua",
+      "Bytes": 1319,
+      "Sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+      "GitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb"
+    },
+    {
+      "LocalPath": "gas/36.lua",
+      "Bytes": 1317,
+      "Sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+      "GitBlob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985"
+    },
+    {
+      "LocalPath": "gas/38.lua",
+      "Bytes": 1355,
+      "Sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+      "GitBlob": "a706247aa2d584b31d90fbe707f547d3db6c283d"
+    },
+    {
+      "LocalPath": "gas/39.lua",
+      "Bytes": 1355,
+      "Sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+      "GitBlob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd"
+    },
+    {
+      "LocalPath": "gas/41.lua",
+      "Bytes": 1387,
+      "Sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+      "GitBlob": "e704f776a6055a9051dee0aea5fdba6390b9457f"
+    },
+    {
+      "LocalPath": "wuying/42.lua",
+      "Bytes": 1248,
+      "Sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "GitBlob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a"
+    },
+    {
+      "LocalPath": "fuhu/46.lua",
+      "Bytes": 1559,
+      "Sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+      "GitBlob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7"
+    },
+    {
+      "LocalPath": "indra/51.lua",
+      "Bytes": 1246,
+      "Sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+      "GitBlob": "cd679f339ad32cac31148ab046c9fc944e3a2a23"
+    },
+    {
+      "LocalPath": "bawang/107.lua",
+      "Bytes": 1308,
+      "Sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+      "GitBlob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2"
+    },
+    {
+      "LocalPath": "liuhe/110.lua",
+      "Bytes": 1322,
+      "Sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+      "GitBlob": "532b3cdf52796776042bdc203d6e9b4545f2539d"
+    },
+    {
+      "LocalPath": "root-weapons/116.lua",
+      "Bytes": 1502,
+      "Sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+      "GitBlob": "be071d5c85df543c7f64f5b0008cfb050f02298a"
+    },
+    {
+      "LocalPath": "root-weapons/722.lua",
+      "Bytes": 1173,
+      "Sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+      "GitBlob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1"
+    },
+    {
+      "LocalPath": "lieyang/1056.lua",
+      "Bytes": 1013,
+      "Sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+      "GitBlob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1"
+    },
+    {
+      "LocalPath": "qiongtu/2336.lua",
+      "Bytes": 1354,
+      "Sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+      "GitBlob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76"
+    },
+    {
+      "LocalPath": "gunsao/2337.lua",
+      "Bytes": 1354,
+      "Sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+      "GitBlob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c"
+    },
+    {
+      "LocalPath": "tumo/2359.lua",
+      "Bytes": 1353,
+      "Sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "GitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246"
+    },
+    {
+      "LocalPath": "wubu/2360.lua",
+      "Bytes": 1352,
+      "Sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "GitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917"
+    },
+    {
+      "LocalPath": "mingjing/2367.lua",
+      "Bytes": 1523,
+      "Sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
+      "GitBlob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7"
+    },
+    {
+      "LocalPath": "meihua/2374.lua",
+      "Bytes": 1386,
+      "Sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+      "GitBlob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4"
+    },
+    {
+      "LocalPath": "jingang/2376.lua",
+      "Bytes": 1412,
+      "Sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+      "GitBlob": "3de63fc728c588d4e76babe040c4e15072494ef4"
+    },
+    {
+      "LocalPath": "yangyan/2458.lua",
+      "Bytes": 1486,
+      "Sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+      "GitBlob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054"
+    },
+    {
+      "LocalPath": "native/skills.txt",
+      "Bytes": 470245,
+      "Sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "GitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    },
+    {
+      "LocalPath": "native/skillfunctions.lua",
+      "Bytes": 7016,
+      "Sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "GitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "LocalPath": "native/effective-gas-skills.txt",
+      "Bytes": 470245,
+      "Sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "GitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    }
+  ],
+  "productionCodeBaseCommit": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "sourceOverlay": "left-pearl source restriction configuration + five existing child L1 source-consumption snapshot",
+  "previousExpectedManifest": {
+    "path": "tools/configuration-startup-preflight/expected.v2.json",
+    "sha256": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53"
+  },
+  "existingChildL1Rows": [
+    {
+      "sourceSkillId": 179,
+      "level": 1,
+      "sha256": "06861bd2ad4e3378bcd51feac591304897535a9e1f6ee02c30d408eff4ca68f4"
+    },
+    {
+      "sourceSkillId": 180,
+      "level": 1,
+      "sha256": "70e086261ec3bce2c7608ead897969cb3c97e72cb19ea1e114461370072484e2"
+    },
+    {
+      "sourceSkillId": 182,
+      "level": 1,
+      "sha256": "7df0675594f3b5acce4bc1ea298eb2369ce7285ca7ddf87cc6f4d535c9dacb64"
+    },
+    {
+      "sourceSkillId": 184,
+      "level": 1,
+      "sha256": "bdfdd1241ac6c11c5e72553e4fd6267298e7c95d504f4b05564aaf6c8b5f4388"
+    },
+    {
+      "sourceSkillId": 185,
+      "level": 1,
+      "sha256": "92b3eee545e653dcd81f4b608c4c9ae1a2d323456065f4b4df3273aa950b5131"
+    }
+  ]
+}

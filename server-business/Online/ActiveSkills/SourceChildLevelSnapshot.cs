@@ -8,11 +8,12 @@ internal sealed record SourceChildStageParameters(int SubProbability,int SubFact
 {
     internal static SourceChildStageParameters Compile(int source,IReadOnlyList<(string Category,int Index,string Value)> records)
     {
-        if(source is not(177 or 178))throw new NotSupportedException("child_parameters_source_domain");
+        if(source is not(177 or 178 or 179 or 180 or 182 or 184 or 185))throw new NotSupportedException("child_parameters_source_domain");
         ArgumentNullException.ThrowIfNull(records);
         if(records.Count>384||records.Any(r=>r.Category is "SKILL_LEVEL_COST_ATTRIB" or "SKILL_LEVEL_MISSLE_ATTRIB"))
             throw new InvalidDataException("child_parameters_record_shape");
-        string[] names=source==177?["skill_sub_skill1_probability","skill_sub_skill1_factor","skill_effect_persist_time"]:["skill_effect_persist_time"];
+        bool hasSubFields=source is 177 or 179 or 182 or 184;
+        string[] names=hasSubFields?["skill_sub_skill1_probability","skill_sub_skill1_factor","skill_effect_persist_time"]:["skill_effect_persist_time"];
         var scalar=records.Where(r=>r.Category=="SKILL_LEVEL_BASE_ATTRIB").ToArray();
         if(scalar.Length!=names.Length)throw new InvalidDataException("child_parameters_scalar_shape");
         var values=new int[scalar.Length];
@@ -24,7 +25,7 @@ internal sealed record SourceChildStageParameters(int SubProbability,int SubFact
                 values[i].ToString(CultureInfo.InvariantCulture)!=parts[1])
                 throw new InvalidDataException("child_parameters_scalar_value");
         }
-        return new(source==177?values[0]:0,source==177?values[1]:0,values[^1],SourceRootMagicParameters.Compile(records));
+        return new(hasSubFields?values[0]:0,hasSubFields?values[1]:0,values[^1],SourceRootMagicParameters.Compile(records));
     }
 }
 // Exact source-derived snapshot, not runtime skill/cost registration or Lua evaluation.

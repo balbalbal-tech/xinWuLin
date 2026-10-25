@@ -2,14 +2,25 @@ using System.Security.Cryptography;
 using System.Text;
 namespace Jianxia2.BusinessHost.SourceItems;
 
+internal enum CanonicalItemSourceLineEnding { CarriageReturnLineFeed, LineFeed }
+
 // Authenticated canonical configuration -> exact original bytes, not item admission.
 // Consumers retain their own parsers, source pins and capability rules.
 internal static class CanonicalItemSourceBytes
 {
-    internal static byte[] ReadTable(SourceItemConfiguration configuration,string sourcePath,string expectedSha256,int maximumBytes)
+    internal static byte[] ReadTable(SourceItemConfiguration configuration,string sourcePath,string expectedSha256,int maximumBytes,
+        CanonicalItemSourceLineEnding lineEnding=CanonicalItemSourceLineEnding.CarriageReturnLineFeed)
     {
         ArgumentNullException.ThrowIfNull(configuration);
         if(maximumBytes is <1 or >32*1024*1024)throw Bad("budget");
+        // Exact caller-selected format, never automatic newline normalization.
+        // Existing callers retain their original CRLF behavior.
+        byte[] separator=lineEnding switch
+        {
+            CanonicalItemSourceLineEnding.CarriageReturnLineFeed => [13,10],
+            CanonicalItemSourceLineEnding.LineFeed => [10],
+            _ => throw Bad("line_ending")
+        };
         var matches=configuration.Document.GetProperty("tables").EnumerateArray()
             .Where(t=>t.GetProperty("sourcePath").GetString()==sourcePath).ToArray();
         if(matches.Length!=1)throw Bad("table_missing_or_ambiguous");
@@ -32,13 +43,13 @@ internal static class CanonicalItemSourceBytes
             try{raw=encoding.GetBytes(string.Join("\t",cells));}
             catch(EncoderFallbackException e){throw new InvalidDataException("canonical_item_source_encoding",e);}
             if(Hash(raw)!=row.GetProperty("rawRowSha256").GetString())throw Bad("row_identity");
-            if(output.Length+raw.Length+(line>1?2:0)>length)throw Bad("length");
-            if(line>1){output.WriteByte(13);output.WriteByte(10);}
+            if(output.Length+raw.Length+(line>1?separator.Length:0)>length)throw Bad("length");
+            if(line>1)output.Write(separator);
             output.Write(raw);
         }
-        // Existing item readers accept CRLF with an optional final CRLF. Exact
-        // length and whole-file hashes below decide, never normalization guesses.
-        if(output.Length+2==length){output.WriteByte(13);output.WriteByte(10);}
+        // Only the explicitly selected separator is considered at the end. Exact
+        // length, whole-file SHA256 and Git blob must still match.
+        if(output.Length+separator.Length==length)output.Write(separator);
         byte[] bytes=output.ToArray();
         if(bytes.Length!=length||Hash(bytes)!=expectedSha256)throw Bad("source_identity");
         using var sha1=IncrementalHash.CreateHash(HashAlgorithmName.SHA1);

@@ -1,0 +1,26 @@
+{
+  "before": {
+    "pins": 17,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs",
+      "server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs",
+      "server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs",
+      "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs",
+      "server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs",
+      "server-business/Online/ActiveSkills/SourceSkillTableParameters.cs",
+      "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs",
+      "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "tools/configuration-startup-preflight/expected.v3.json"
+    ]
+  },
+  "after": {
+    "pins": 17,
+    "mismatches": []
+  },
+  "scope": "17 exact newly consumed preflight/source bytes; no runtime execution"
+}

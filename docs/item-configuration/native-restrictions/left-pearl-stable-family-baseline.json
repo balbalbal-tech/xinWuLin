@@ -1,0 +1,49 @@
+{
+  "baseCommit": "725cc366bf7a1cf9fd0c3df24a832fd8aabe48e3",
+  "rows": 17122,
+  "sha256": "d06d6fb50b3dc977ea6dce9170402aa1854dc2a8c21ae75e7008f08f67ff55c3",
+  "baselineDllSha256": "2056dca6002ba80fabee52bd5c5ae776508e081def0350c17a804e952d03ca12",
+  "baselinePdbSha256": "13182bc9e8083eb2dec49ca58d3c5efd1d975c717057a46f0af2383d030b7219",
+  "baselinePdbDocuments": 662,
+  "baselinePdbMismatchesAtCapture": 0,
+  "capturedBeforeOverlay": true,
+  "compiledSourcePreimageChecks": [
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "preimageSha256": "db6328119c623889b715b46a5603f1c54b5a871fca82104467928a80057a2962",
+      "baselinePdbSha256": "db6328119c623889b715b46a5603f1c54b5a871fca82104467928a80057a2962",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "preimageSha256": "0ecef7d5a3c01ddde62126a13ae55ddfc2fc8d2b4e9fdaf04d90122529dc06e3",
+      "baselinePdbSha256": "0ecef7d5a3c01ddde62126a13ae55ddfc2fc8d2b4e9fdaf04d90122529dc06e3",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "preimageSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "baselinePdbSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceBookRestrictionEvidence.cs",
+      "preimageSha256": "768ee9249ba4f6434966b302fb7b9300d955a5bedfe1c72af90dc68206011932",
+      "baselinePdbSha256": "768ee9249ba4f6434966b302fb7b9300d955a5bedfe1c72af90dc68206011932",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "preimageSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "baselinePdbSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceRestrictionInteger.cs",
+      "preimageSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "baselinePdbSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "match": true
+    }
+  ],
+  "scope": "all nine prior families: raw configuration, numeric evidence, typed fields via default query serialization, status names and ordinals"
+}

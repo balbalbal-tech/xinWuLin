@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "stderrBytes": 0,
+  "reviewedSources": 33,
+  "embeddedResources": 40,
+  "runtimeSources": 29,
+  "runtimeCostRows": 26,
+  "existingChildL1Rows": 5,
+  "newChildrenRowHashes": [
+    {
+      "sourceSkillId": 179,
+      "sha256": "06861bd2ad4e3378bcd51feac591304897535a9e1f6ee02c30d408eff4ca68f4"
+    },
+    {
+      "sourceSkillId": 180,
+      "sha256": "70e086261ec3bce2c7608ead897969cb3c97e72cb19ea1e114461370072484e2"
+    },
+    {
+      "sourceSkillId": 182,
+      "sha256": "7df0675594f3b5acce4bc1ea298eb2369ce7285ca7ddf87cc6f4d535c9dacb64"
+    },
+    {
+      "sourceSkillId": 184,
+      "sha256": "bdfdd1241ac6c11c5e72553e4fd6267298e7c95d504f4b05564aaf6c8b5f4388"
+    },
+    {
+      "sourceSkillId": 185,
+      "sha256": "92b3eee545e653dcd81f4b608c4c9ae1a2d323456065f4b4df3273aa950b5131"
+    }
+  ],
+  "historicalObservationsUnchanged": 52,
+  "historicalEvidenceSha256": "ca5d94d3f5385108720d7d33f3c2d886e8ca8ab29c86cc0b96238d9132dd5ed1",
+  "preflightEvidenceSha256": "3c19edb71f4e8b76ea673bf58f68675900226ee342bff6ba79799192bd85b413",
+  "allSourcePinsMatchParentMirror": true,
+  "negativeCases": [
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-source",
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-v3-manifest",
+      "rejectedBeforeAnyConsumerOutput": true
+    }
+  ],
+  "original13FilePacketChanged": false,
+  "hostEntryPointExecuted": false,
+  "originalOrLuaExecuted": false,
+  "gameplayExecuted": false,
+  "rngExecuted": false,
+  "build": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:02:15.90",
+    "hostAndProbeProjectOutputs": 72,
+    "logSha256": "6d70cc57dcc15f7c3119af956672e4f4290d5e0a18e70e90379d8a64d66a80b6"
+  }
+}
