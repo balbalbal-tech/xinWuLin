@@ -1,0 +1,13 @@
+{
+  "before": {
+    "pins": 1,
+    "mismatches": [
+      "tools/configuration-startup-preflight/expected.v16.json"
+    ]
+  },
+  "after": {
+    "pins": 1,
+    "mismatches": []
+  },
+  "scope": "1 exact newly consumed V16 source/preflight bytes; no runtime execution"
+}

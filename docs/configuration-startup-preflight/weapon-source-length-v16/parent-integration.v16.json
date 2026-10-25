@@ -1,0 +1,115 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_V16_SOURCE_LOCK_REFRESH",
+  "dateUtc": "2026-10-25",
+  "integrationPredecessor": "fde9a59a1fa84a75802666ba3bbb7b5a774cde90",
+  "frozenDeltaBaseCommit": "f6e4c2cdc07c50906b3694c53a67c3c2d079bad2",
+  "sourcePacket": {
+    "path": "/workspace/scratch/82170c2f696a/weapon-source-length-20261025/manifest.json",
+    "bytes": 273,
+    "sha256": "28eab334d74c460435929c032ff59e55cc418f9c6133d11bd11739923c70f9a9",
+    "gitBlob": "af1cc1c00b6fa1291f61b448320970a126969e43"
+  },
+  "frozenDeltaPacket": {
+    "path": "/workspace/scratch/82170c2f696a/weapon-preflight-v16-20261025/manifest.json",
+    "bytes": 2663,
+    "sha256": "3afe30bd2fbd7d68d63ea5c4aa94f06e816dc47aa7794bc399c6f4a3d66aef5a",
+    "gitBlob": "7635881e36a1ef4db50c4fe5da75707915b490b1"
+  },
+  "frozenPacketsUnchanged": true,
+  "scope": "Exactly one existing reviewed weapon source hash refreshed; no new observation, source/deployed pin, parameter, cost profile or capability.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462",
+    "pdbSha256": "809c6867bd6751db625346d449dbfb330cc9dc177cdd03a6102648b598b79a93",
+    "passiveDocumentCount": 687,
+    "mismatches": 0,
+    "all687SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/weapon-v16-proof.json",
+      "bytes": 253844,
+      "sha256": "77752fbc1825a96b1dcf90a5b84eb0006058f9422c85350757cf08d458c90f35",
+      "gitBlob": "62f1d13593462fd3e6047ef20bfe5550f5a84221"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/weapon-v16-host-build.log",
+        "bytes": 13664,
+        "sha256": "98dc1663ee61a3f4172c402309a8f4662f0a7a0851197e8560a463e0d059d27f",
+        "gitBlob": "a0706309a502b00a700763d577cfff7640c16c3a"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/weapon-v16-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "93f8d9b04924d5cafd1357879554bc32c909edf6bb0a9f5128316b3aa7b275ed",
+        "gitBlob": "585cee89a8431b6737c5ec397fb70f4a95b77e53"
+      }
+    ],
+    "snapshotNote": "Actual combined Host includes four medicine/NPC guard changes published in the predecessor; they are not part of the weapon/V16 delta."
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 89,
+    "previousV15LineCount": 89,
+    "all89LinesByteIdenticalIncludingCheckpoint": true,
+    "wholeResultSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "previousV15ResultSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "checkpointPins": {
+      "sources": 84,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV16Sha256": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+    "checkerDll": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "bytes": 64000,
+      "sha256": "fddcf24d73f8d77e54a0776901b51cf87d7b39cecd2ff32a3cac69370ea6b39d",
+      "gitBlob": "c245173186b29f1c6536fefa06ab873776519b82"
+    },
+    "checkerPdb": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb",
+      "bytes": 20008,
+      "sha256": "9234d61cd054637adf5bd958cc12b62738be6bd21d0544bf95edad0a89c7440d",
+      "gitBlob": "bdf6c8628174e3338c2ab0d1a001db86fe10b49d"
+    },
+    "rootResult": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/weapon-v16-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "newObservations": []
+  },
+  "sourceClosure": {
+    "changedExistingPins": [
+      {
+        "path": "server-business/Online/GsWeaponSourceCatalog.cs",
+        "beforeSha256": "33a329b0d63a2f1ba57a0a485d700267ef32c5126ed9ee98e45eaf92c0d74016",
+        "afterSha256": "1793f242a7441d2a0e4b103d90345a5e9484ce4edfb742058d68af94f094e1ee"
+      }
+    ],
+    "other83ReviewedPinsUnchanged": true,
+    "all84CurrentReviewedPinsVerified": true,
+    "otherJsonValuesAndArrayOrderUnchanged": true,
+    "resourceCount": 43,
+    "runtimeSourceCount": 29,
+    "runtimeCostRows": 26,
+    "newDeployedPins": [],
+    "historyLocksUnchanged": 15,
+    "newRawByteProtectionPaths": [
+      "tools/configuration-startup-preflight/expected.v16.json"
+    ]
+  },
+  "verificationLimits": {
+    "rootRanExistingConfigurationOnlyPreflight": true,
+    "thisPassOnlyReadCompiledOutputsProofAndSources": true,
+    "checkerReexecutedByThisPass": false,
+    "additionalTamperOrPrototypeTestsRun": false,
+    "noNewDeployedPinsRequireTamperCohort": true,
+    "serviceGameplayRngCastTickReplayLuaGsExecutedByThisPass": false,
+    "noRaceOrAtomicFileClaim": true,
+    "sharedOutputsModified": false,
+    "onlyTwoAdditiveDocsWritten": true
+  }
+}

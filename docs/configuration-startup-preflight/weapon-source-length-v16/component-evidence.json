@@ -1,0 +1,43 @@
+{
+  "status": "VERSIONED_SOURCE_LOCK_COMPONENT_PASS",
+  "remoteBase": "f6e4c2cdc07c50906b3694c53a67c3c2d079bad2",
+  "sourceDiffExactSingleLengthCapture": true,
+  "originalTableBytes": 671894,
+  "originalTableSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+  "changedExistingSourcePins": 1,
+  "newSourcePins": 0,
+  "newDeployedPins": 0,
+  "newObservations": 0,
+  "previousRunnerInverseByteExact": true,
+  "previousManifestInverseByteExact": true,
+  "other83SourcePinsExact": true,
+  "historyLocksUnchanged": 15,
+  "runnerComponentBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "5711360857232d793ac6ec7ccb7b94d06555afbf5cd076bc00e13e23ed7c621c",
+    "baselineHostSha256": "086c7375661d0f4d46824e91efcfc28ffbad6c13015f494ad61e967a10785305",
+    "executed": false
+  },
+  "providerEvidenceReviewedNotRerun": {
+    "manifestSha256": "28eab334d74c460435929c032ff59e55cc418f9c6133d11bd11739923c70f9a9",
+    "staticProofSha256": "c3e2c86f52e239a20164fdf9e7ad30becd271132ad1cab45d2131f34cbb32a23",
+    "checkLogSha256": "dfdd757bd713cbdb6e477241aff27df290892c73a2ef3b04375219be1570cb3d",
+    "rows": 2772,
+    "lengthPredicateBoundaryChecks": 5,
+    "methodExtractComparedToExactProductionBytes": true
+  },
+  "rootActualHost": {
+    "dllSha256": "4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462",
+    "proofSha256": "77752fbc1825a96b1dcf90a5b84eb0006058f9422c85350757cf08d458c90f35",
+    "pdbDocuments": 687,
+    "mismatches": 0,
+    "weaponSourceDocumentMatchesNewPin": true,
+    "buildReportedByRoot": "0 warnings / 0 errors"
+  },
+  "rootV16Preflight": "PENDING_ROOT",
+  "expectedOutputLines": 89,
+  "all89PreviousLinesExpectedIdentical": true,
+  "noRuntimeOrGameplayExecuted": true
+}

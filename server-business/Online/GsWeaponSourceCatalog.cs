@@ -56,8 +56,9 @@ internal sealed class GsWeaponSourceCatalog
     {if(!byIdentity.TryGetValue((genre,detail,particular),out var rows)||rows.Length!=1)throw new InvalidDataException("weapon_source_identity_not_unique");return rows[0];}
     internal static GsWeaponSourceCatalog Load(string path,string expectedSha256)
     {
-        using var stream=File.OpenRead(path);if(stream.Length is <1 or >1_000_000)throw new InvalidDataException("weapon_source_budget");
-        byte[] bytes=new byte[(int)stream.Length];stream.ReadExactly(bytes);
+        using var stream=File.OpenRead(path);long length=stream.Length;
+        if(length is <1 or >1_000_000)throw new InvalidDataException("weapon_source_budget");
+        byte[] bytes=new byte[(int)length];stream.ReadExactly(bytes);
         if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedSha256)throw new InvalidDataException("weapon_source_sha");
         return Parse(bytes);
     }
