@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "title": "Five-lane configuration checkpoint",
+  "snapshot": {
+    "capturedAtUtc": "2026-10-25T20:01:59Z",
+    "repository": "balbalbal-tech/xinWuLin",
+    "publishedCommit": "394bd3dfa8779c11b4a20700cc9343503b397b92",
+    "publicationEvidence": "map2",
+    "sourceMirror": "semantic-integration-20261025/src",
+    "scope": "Selected current consumers and frozen publication evidence, not a full-tree or runtime audit",
+    "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "originalUnityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "newMapConversionCommit": "c68294fadf3699c5e9892bf28839a628f893071d",
+    "observedPublishedProductionFiles": [
+      {
+        "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+        "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b",
+        "gitBlob": "2591efc286362c38a6de9508a12816ee4cf53358",
+        "publication": "v13",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+        "sha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160",
+        "gitBlob": "b9c77d0f2101b77936f69f4ae9060daecb7c1681",
+        "publication": "v10",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+        "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b",
+        "gitBlob": "cb93949e035626bd005e95bb5b02d3263dffdf85",
+        "publication": "v9",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+        "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800",
+        "gitBlob": "43d31d27339326f5543442fb20793c7bc265994c",
+        "publication": "v13",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+        "sha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb",
+        "gitBlob": "a95dcda711d1fb2249933391c590c175fd9e431c",
+        "publication": "v10",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+        "sha256": "5f84680919369f5e710e942f01f7f8f48356cd274b2707469bf5040fb7b233a7",
+        "gitBlob": "9618ff209b767091b7597d9d82131ee45e3a8001",
+        "publication": "v12",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+        "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37",
+        "gitBlob": "4c705a2844887c8ad92dc822bc8d2e3bedc988fe",
+        "publication": "v10",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+        "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718",
+        "gitBlob": "8cd002ca15696f4fe6500d0bfa82225bd4d0c2d6",
+        "publication": "v10",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+        "sha256": "27b7a8f9ae1245118d03db1a1ef06b922b25bc74b1ee2a34d221caa85810fb98",
+        "gitBlob": "5cf92e3e8992e5cd618e17f776801facd3c5119d",
+        "publication": "v9",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+        "sha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
+        "gitBlob": "5aaf68ccf09a4054c1ba51afea0342dc5c7bbf70",
+        "publication": "v9",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+        "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b",
+        "gitBlob": "c8e54a65cd22b97c84f9e854b4bc1b65857cefed",
+        "publication": "v11",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+        "sha256": "6ef932229b1a60884c2f52a7a4abe2aaddf2f0c40cc549d782119555220c706c",
+        "gitBlob": "84150863b9dda12f93e73b47d93162cac0b36f56",
+        "publication": "v9",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs",
+        "sha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
+        "gitBlob": "4d168b8c51420b851397c29082cfb3bf83d8dccf",
+        "publication": "reserve_female",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
+        "sha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
+        "gitBlob": "7d06d372fba06e72c257688ac76659076bdcac45",
+        "publication": "task_medicine",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileMedicineSource.cs",
+        "sha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
+        "gitBlob": "d21371b460d382a9f8214e583eac643125ae427c",
+        "publication": "task_medicine",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileRootMedicine.cs",
+        "sha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
+        "gitBlob": "b42d045fd4d3af6615ac3df6667738c2f2eff71d",
+        "publication": "task_medicine",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs",
+        "sha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
+        "gitBlob": "bbc7e8c50441e4816adc47a08a5e31d067fed09e",
+        "publication": "root_metadata",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/MobileImmediateMedicineCatalog.cs",
+        "sha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
+        "gitBlob": "ad2c1cba8a2e48133a57cf143637730f40863677",
+        "publication": "task_medicine",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/MobilePracticeMissileSource.cs",
+        "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
+        "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d",
+        "publication": "v10",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/SourceMonsterScriptInitialHash.cs",
+        "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
+        "gitBlob": "5c642ea8ffebea44de84fd1e06510b9b55e0ea5b",
+        "publication": "npc_script",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+        "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
+        "gitBlob": "ad48cf70220e460cf24496b4839d7762ff950490",
+        "publication": "reserve_female",
+        "matchesPublishedBlob": true
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+        "sha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+        "gitBlob": "22d0aafe22f9bc9f7188727d3c9e9747b4774574",
+        "publication": "task_medicine",
+        "matchesPublishedBlob": true
+      }
+    ],
+    "selectedProductionHashesObservedAtUtc": "2026-10-25T20:01:21Z"
+  },
+  "readinessLevels": [
+    "imported_source_bytes",
+    "authenticated_source_only_projection",
+    "existing_consumer_bound",
+    "separate_runtime_acceptance"
+  ],
+  "lanes": [
+    {
+      "id": "skill",
+      "metrics": {
+        "masterRows": 2895,
+        "indexedMasterRowLevels": 29985,
+        "readableMasterRowLevels": 29946,
+        "unsupportedMasterRowLevels": 39,
+        "indexedUniqueScriptLevels": 24210,
+        "readableUniqueScriptLevels": 24191,
+        "unsupportedUniqueScriptLevels": 19,
+        "emptyScriptRows": 41,
+        "missingExactPaths": 19,
+        "unknownMaximumRows": 5,
+        "runtimeCostRows": 26
+      },
+      "metricAuthority": "Source-only records, not playable counts",
+      "remainingAuthority": [
+        "Authentic exact missing files or original path resolution semantics",
+        "Nonfinite curve and missing magic-shape semantics",
+        "Legacy 35 independent original ownership and source-load-before-mutation/error design"
+      ],
+      "evidencePaths": [
+        "docs/skill-configuration/ordinary-l1-rows-v1/README.md",
+        "docs/skill-configuration/existing-child-l1-v1/README.md"
+      ]
+    },
+    {
+      "id": "npc_monster",
+      "metrics": {
+        "physicalTemplateRows": 4952
+      },
+      "metricAuthority": "Immutable source templates and conditional initialization/call evidence",
+      "existingConsumers": [
+        "server-business/Online/SourceWorldPopulation.cs:Initialize/CommitMembership",
+        "server-business/Online/SourceFixedRuntimeFactory.cs:SourceFixedRootLease.CreateCore"
+      ],
+      "remainingAuthority": [
+        "Current actor/holder ownership, lifetime, current state and common-loop invocation",
+        "Template-manager winner, upstream validity and callback semantics",
+        "Keep AI interval +0xf14 separate from caller operand +0xf18 and NEW millisecond policy"
+      ],
+      "evidencePaths": [
+        "docs/source-monster-skill-caller/README.md",
+        "docs/source-monster-script-initial-hash/README.md"
+      ]
+    },
+    {
+      "id": "task",
+      "metrics": {
+        "mainRows": 1272,
+        "projectableFinishPlans": 1268,
+        "blockedFinishPlans": 4,
+        "shippingOriginalTaskIds": [
+          261,
+          262,
+          263
+        ],
+        "sourceItemConditionRows": 893,
+        "itemConditionsMatchingCurrentAdmittedTuples": 0
+      },
+      "metricAuthority": "Source plan/prize/progress projections, not awards/completion",
+      "remainingAuthority": [
+        "Task 924/949 conditions 7001/7002; task 1007/1009 Plate registration/initialization",
+        "Matching gateway/database role-create/save-record builder, authoritative default template and complete post-load/login setter coverage",
+        "Admitted item keys and inventory/finish transaction/progress ownership"
+      ],
+      "nextSafeOperandBinding": null,
+      "noCandidateReason": "Remaining inspected shipping literals are capability, persisted-layout or ownership fences after reward/reserves.",
+      "evidencePaths": [
+        "docs/source-task-finish-consumption/README.md",
+        "docs/source-task-db-producer-boundary/README.md",
+        "docs/source-task-item-accept-optin/README.md"
+      ]
+    },
+    {
+      "id": "item",
+      "metrics": {
+        "canonicalDescriptors": 38339,
+        "partialRestrictionViews": 18021,
+        "unsupportedRestrictionRows": 20318,
+        "nativeInitialWriteDeclarations": 30216,
+        "canonicalNativeDeclarations": 30132,
+        "nativeOnlyDeclarations": 84,
+        "unsupportedKeyDeclarations": 127
+      },
+      "metricAuthority": "Partial source projections, not equip/use/grant permission",
+      "remainingAuthority": [
+        "Selected duplicate template winner and final family-helper construction",
+        "Actual script availability/callback and complete native equip/grant transaction",
+        "Original actor domains and accepted-save compatibility before restriction enforcement"
+      ],
+      "evidencePaths": [
+        "docs/item-configuration/native-restrictions/GANG_TOKEN_ADAPTER.md",
+        "docs/item-configuration/native-base-scalar-initial-write/README.md",
+        "docs/item-configuration/native-admission/REPORT.md"
+      ]
+    },
+    {
+      "id": "map",
+      "metrics": {
+        "clientRecords": 189,
+        "originalSceneBatchSize": 29,
+        "publishedDeclaredByteClosed": 22,
+        "publishedPartial": 5,
+        "unpublishedBatchMapIds": [
+          14,
+          12
+        ],
+        "unknownGsClientAssociations": 691
+      },
+      "metricAuthority": "Declared exported-byte closure, not physical runtime binding",
+      "publishedPartialMapIds": [
+        1,
+        5,
+        29,
+        107,
+        134
+      ],
+      "existingNewCarrierMapIds": [
+        25,
+        8,
+        9
+      ],
+      "existingPortalDirections": 2,
+      "remainingAuthority": [
+        "Partial original material/texture/Tilemap dependencies remain false gates",
+        "Original protocol-44 InstGUID.MAPID producer/source registry or proven GS-to-mobile table",
+        "Original resource.bytes, loader schema/package and physical asset binding",
+        "Renderer/navigation/safe-entry/whole-scene behavior acceptance"
+      ],
+      "renderReadyGranted": false,
+      "newRuntimeMapsAdmitted": 0,
+      "evidencePaths": [
+        "docs/map-source-linkage/MAP2-STATIC-INACTIVE-INSTANCE-COVERAGE.md",
+        "docs/map-source-linkage/README.md",
+        "docs/map-source-linkage/ADDRESSABLE-REGISTRY.md"
+      ]
+    }
+  ],
+  "completedBindings": [
+    {
+      "lane": "skill",
+      "publication": "v9",
+      "name": "Dacheng 30 / L1",
+      "caller": "server-business/Online/BusinessStore.MobileDachengPassive.cs:19-31",
+      "consumer": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "sourceOwnedOperands": "Original damage_factor_z 5 / 10 / 20",
+      "originalAuthority": "Original script/helper/manifest; static reader",
+      "preservedBoundary": "Existing passive level, no-stack/no-free-heal and receipt guards",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v10",
+      "name": "Fuhu 46 / L1",
+      "caller": "server-business/Online/BusinessStore.MobilePracticeSkill.cs:184,313",
+      "consumer": "server-business/Online/ActiveSkills/FuhuSource.cs",
+      "sourceOwnedOperands": "X 70 / Z 90 and full probability vector",
+      "originalAuthority": "Independent original V5 snapshot/master",
+      "preservedBoundary": "Existing profile, target, RNG order and level gates",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v10",
+      "name": "Mingjing 2367 / L1",
+      "caller": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs:588",
+      "consumer": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+      "sourceOwnedOperands": "Five 256 coefficients and probability",
+      "originalAuthority": "Original table/helper/script, static exact nine records",
+      "preservedBoundary": "Five-10 witness and owner gates; no missile 603 or child 2372 execution",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v10",
+      "name": "Missile 38 / 39",
+      "caller": "server-business/Online/BusinessServer.MobileWenshuCast.cs:10,77",
+      "consumer": "server-business/Online/MobilePracticeMissileSource.cs",
+      "sourceOwnedOperands": "Root count 2 and Wenshu next wait 6",
+      "originalAuthority": "Original-pinned gas 38 / 39 and existing row providers",
+      "preservedBoundary": "Fixed 2 / 1 caps, stage IDs and errors; child 1 is a legacy default",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v11",
+      "name": "Yangyan 2458 / L1",
+      "caller": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs:686",
+      "consumer": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+      "sourceOwnedOperands": "Five 360 coefficients and probability",
+      "originalAuthority": "Independent original byte pins, static reader and exact eight records",
+      "preservedBoundary": "Staff/health/seed/clock gates; child 2465 and next 2481 boundaries",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v12",
+      "name": "Lieyang 1056 / 1069 / L1",
+      "caller": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs:573; server-business/Online/BusinessStore.MobileLieyangTwo.cs:44",
+      "consumer": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+      "sourceOwnedOperands": "X 100 / 120 and probability vectors",
+      "originalAuthority": "Original four-script family/table/helper seal; exact one/five records",
+      "preservedBoundary": "Schedule/caps/ownership and companion slow/proc witnesses",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "skill",
+      "publication": "v13",
+      "name": "Daxumi 41 / L1",
+      "caller": "server-business/Online/MobilePracticeMissileSource.cs:86",
+      "consumer": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "sourceOwnedOperands": "Damage/amplifier probability vectors and both amplifier trace fields",
+      "originalAuthority": "Original V7 snapshot/master; same Lazy owns row and typed parameters",
+      "preservedBoundary": "Hit early return, ID 4 before 10, RNG draws/caps and child 186 / 187 nonadmission",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "task",
+      "publication": "task_medicine",
+      "name": "Starter original reward",
+      "caller": "server-business/Online/StarterStory/StarterStoryService.cs:376,420-421",
+      "consumer": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "sourceOwnedOperands": "Name / Weight / RequiredLevel and authenticated reward descriptor",
+      "originalAuthority": "Verified starter contract; weapon.txt row 988, tuple 0/0/10015; task 262 prize 244",
+      "preservedBoundary": "Shipping original 261 / 262 / 263; clones retain descriptor; no new grant keys",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "task",
+      "publication": "reserve_female",
+      "name": "Starter original reserves",
+      "caller": "server-business/Online/StarterStory/StarterStoryService.cs:294,317",
+      "consumer": "server-business/Online/StarterStory/StarterStoryCatalog.cs:165-191",
+      "sourceOwnedOperands": "AcceptReserve / FinishReserve from cells 9 / 10",
+      "originalAuthority": "Original gtask_main rows 216 / 217 / 218",
+      "preservedBoundary": "Exact 261–263 and 3;50 guards before parse; other defaults/modes unchanged",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "item",
+      "publication": "task_medicine",
+      "name": "Fixed medicine",
+      "caller": "server-business/Online/BusinessStore.MobileMedicineSource.cs:20; server-business/Online/BusinessStore.MobileHpMedicineSource.cs:16; server-business/Online/BusinessStore.MobileRootMedicine.cs:36",
+      "consumer": "server-business/Online/MobileImmediateMedicineCatalog.cs:52",
+      "sourceOwnedOperands": "Three Lazies read canonical original usable.txt",
+      "originalAuthority": "HP 1/0/42 row 120; MP 1/0/45 row 123; original SHA 3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "preservedBoundary": "Direct Load(path), NEW paths and supported definitions unchanged; no fallback",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "item",
+      "publication": "reserve_female",
+      "name": "Female weapon operands",
+      "caller": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs:116,147",
+      "consumer": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs:53-66",
+      "sourceOwnedOperands": "Weight and WeaponTemplate construction",
+      "originalAuthority": "Original weapon rows 112 / 986 / 224; tuples 0/10/64, 0/12/10013, 0/13/1",
+      "preservedBoundary": "Three types 1012 / 1014 / 1004 reject unknown before source access; raw 短笛 trailing space and protocol labels retained",
+      "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "item",
+      "publication": "root_metadata",
+      "name": "Root stick/spear metadata",
+      "caller": "server-business/Online/BusinessServer.MobileRootWeaponSupply.cs:262",
+      "consumer": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs:229,254",
+      "sourceOwnedOperands": "Name / Weight / RequiredLevel",
+      "originalAuthority": "Original weapon rows 68 / 154; tuples 0/5/29 and 0/6/97; exact equality guards",
+      "preservedBoundary": "Types 1009 / 1006, all pre-grant/collision checks before source access, before seed creation; no grant widening",
+      "status": "published_existing_consumer_binding"
+    }
+  ],
+  "publicationEvidence": {
+    "v9": {
+      "status": "published",
+      "commit": "2b18cc6f93c264b7aa4d57eabe79607d7a986139",
+      "repositoryEvidencePath": "docs/skill-configuration/dacheng-passive-v1/parent-integration.v9.json",
+      "auditReceiptPath": "semantic-integration-20261025/dacheng-v9-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "9c620ab6dd0ccd5b613a759d5077dc380efcdfc33b45a9b879595e9129b325c1",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "v10": {
+      "status": "published",
+      "commit": "08fb0a202202a58c77e77ea3ce50f057506bd02a",
+      "repositoryEvidencePath": "docs/skill-configuration/admitted-consumer-bindings-v1/parent-integration.v10.json",
+      "auditReceiptPath": "semantic-integration-20261025/consumer-v10-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "4605e6934aee9b6d317fbd5eab81357448862b172c65599102ae5bc1958b56c4",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "task_medicine": {
+      "status": "published",
+      "commit": "81df9e726618bdbe400af289ce882014b33955d7",
+      "repositoryEvidencePath": "docs/verification/task-medicine-consumer-bindings-20261025/parent-integrity.json",
+      "auditReceiptPath": "semantic-integration-20261025/task-medicine-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "8f84afcc30bdc05a81c0d8ad5386b00d0352993dd43989ef423dba641c39a9a1",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "v11": {
+      "status": "published",
+      "commit": "569f85b15444aee67d5e8d036dbc8df7e58f2a11",
+      "repositoryEvidencePath": "docs/skill-configuration/yangyan-consumer-v1/parent-integration.v11.json",
+      "auditReceiptPath": "semantic-integration-20261025/yangyan-v11-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "9f54064951b267ae15767699ee45017be7180443d947a90e2e4e3eaafa9ac099",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "reserve_female": {
+      "status": "published",
+      "commit": "703858229e1c45aa5d37002d18e52430eb6b21b4",
+      "repositoryEvidencePath": "docs/verification/reserve-female-consumer-bindings-20261025/parent-integrity.json",
+      "auditReceiptPath": "semantic-integration-20261025/reserve-female-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "015fd3e3653900d1f94fd7bda4ebf29ae35d70da8ef4ea41bbe8d9828cb6b4e8",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "v12": {
+      "status": "published",
+      "commit": "62e3c6a7e9a949c3add43e70623c1f063ba5b009",
+      "repositoryEvidencePath": "docs/skill-configuration/lieyang-consumer-v1/parent-integration.v12.json",
+      "auditReceiptPath": "semantic-integration-20261025/lieyang-v12-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "f30dd1276732b4c2d2446ad412f1e27f4a2f112973a2e75e74e004f4b578155b",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "root_metadata": {
+      "status": "published",
+      "commit": "abda073c014d1359e579953a19ab240f228d4cb5",
+      "repositoryEvidencePath": "docs/verification/root-weapon-metadata-binding-20261025/parent-integrity.json",
+      "auditReceiptPath": "semantic-integration-20261025/root-metadata-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "3a2dd554dddd7ed3e2b8fed4bc59761a3e574632db2eea364e2722f0f36e1762",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "v13": {
+      "status": "published",
+      "commit": "f80d6f007f24d958ea3538ea907d1d5a5f076ff0",
+      "repositoryEvidencePath": "docs/skill-configuration/daxumi-consumer-v1/parent-integration.v13.json",
+      "auditReceiptPath": "semantic-integration-20261025/daxumi-v13-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "84e3434bae5a179ad035a18c2292a779213a6cbd2a37e44d5a44f6ae3641baf7",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "npc_script": {
+      "status": "published",
+      "commit": "7956685c7381e963f175c3783d05ece195def85b",
+      "repositoryEvidencePath": "docs/source-configuration-query/script-initial-hash-integration/verification.json",
+      "auditReceiptPath": "semantic-integration-20261025/npc-script-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "37073d5f98c9bd6f45e0132ae08b1b783856069c52cf3a64f830137ba8b4ce09",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "map41": {
+      "status": "published",
+      "commit": "ed072e78b1457678079557db19def0f949d20173",
+      "repositoryEvidencePath": "docs/map-source-linkage/MAP41-STATIC-SOURCE-CLOSURE.md",
+      "auditReceiptPath": "semantic-integration-20261025/map41-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "1f3c94ca50bc10e73517100124fe72b39a216a82488df7709a6ff89075a7891d",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "map2": {
+      "status": "published",
+      "commit": "394bd3dfa8779c11b4a20700cc9343503b397b92",
+      "repositoryEvidencePath": "docs/map-source-linkage/MAP2-STATIC-INACTIVE-INSTANCE-COVERAGE.md",
+      "auditReceiptPath": "semantic-integration-20261025/map2-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "aa6c8662efc811f13e8def98c11a1ecf9f1be3ec81546852167e1e22f1cfdd30",
+      "remoteBlobsVerifiedInReceipt": true
+    }
+  },
+  "latestRecordedIntegrity": {
+    "publication": "v13",
+    "hostDllSha256": "85329fb13c8a6dc74a8ec55bec845e8efeed09e1eec4bd64ebbb86d973624fd4",
+    "sourceDocuments": 681,
+    "mismatches": 0,
+    "hostBuildWarnings": 0,
+    "hostBuildErrors": 0,
+    "preflightLines": 85,
+    "preflightResultSha256": "aefc5e6a810c9a853bd137292b20cc72f93eb26279820c82e088b1c14115020d",
+    "priorV12LinesByteIdentical": 84,
+    "sourcePins": 75,
+    "resourcePins": 43,
+    "runtimeSourcePins": 29,
+    "runtimeCostRows": 26,
+    "meaning": "Recorded configuration integrity, not gameplay acceptance."
+  },
+  "pendingWork": [
+    {
+      "id": "map14_map12",
+      "status": "source_recovery_or_closure_remaining",
+      "mapIds": [
+        14,
+        12
+      ],
+      "excludedFromPublishedCounts": true,
+      "boundary": "Not a claim that upstream original files are absent."
+    },
+    {
+      "id": "npc701_l2_wrappers",
+      "status": "bounded_consumer_binding_in_progress",
+      "sourceNpcId": 701,
+      "level": 2,
+      "wrapperCount": 2,
+      "publishedCommit": null,
+      "excludedFromCompletedBindings": true,
+      "boundary": "Exact source authority has been recovered for the proposed two-wrapper binding; integration/publication are not claimed. Natural AI and broader actor admission remain unproven."
+    }
+  ],
+  "dependencyChanges": [
+    "Static Dacheng/Mingjing consumers remove native Lua load/query dependency; separate legacy APIs retained.",
+    "Fixed medicine relocates loose-file errors to canonical-source errors; direct Load(path) and NEW paths retained.",
+    "Female known types add canonical source dependency after unchanged type rejection.",
+    "Root source metadata failures occur after pre-grant/collision checks but before seed allocation.",
+    "Yangyan/Lieyang first-use original parsing precedes RNG; Daxumi reuses already loaded row/parameter Lazy.",
+    "Successful value parity does not assert identical operational error timing."
+  ],
+  "denominatorEvidence": [
+    {
+      "location": "audit workspace",
+      "path": "semantic-integration-20261025/combined-query-parent-summary.json",
+      "sha256": "c8f7aae530e7d5ad49c36d52b7fe6ffc0f888a0270f8b643d92a52ad02ff7c2e",
+      "publishedCommit": "197b846ff88ede3e3d9fdea0300264ea800d234e"
+    },
+    {
+      "repositoryPath": "docs/item-configuration/native-restrictions/GANG_TOKEN_ADAPTER.md",
+      "publishedCommit": "dcc637d346bd8d7abe0b8b8b92c146a96fef9c3a"
+    }
+  ],
+  "acceptanceRules": [
+    "Do not promote local pending artifacts into published coverage.",
+    "Preserve source ownership, raw identities, admission, error order, replay, caps and NEW/default modes.",
+    "Missing-source work requires new authoritative inputs; do not guess protocols, actor state, file existence or template winners.",
+    "Historical component pending prose stays unchanged; committed integration reports and receipts establish later completion."
+  ],
+  "nonClaims": {
+    "overallCompletionPercentage": null,
+    "allPlayable": false,
+    "newOriginalGameplayAdmission": false,
+    "buildsRunForThisCheckpoint": false,
+    "originalGsOrLuaExecutedForThisCheckpoint": false,
+    "gameplayRendererOrBroadTestsRunForThisCheckpoint": false
+  },
+  "completedSourceClosures": [
+    {
+      "id": "map2",
+      "publication": "map2",
+      "scope": "Declared exported-byte closure only",
+      "publishedAggregate": {
+        "closed": 22,
+        "partial": 5,
+        "batchSize": 29
+      },
+      "boundary": "Four omitted inactive draw instances retain exact source asset chains; no future-inactivity or renderer-acceptance inference."
+    }
+  ]
+}
