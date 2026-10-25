@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "indexReviews": [
+    {
+      "index": "source-witnesses.v1.json.gz",
+      "indexSha256": "fc084053636c0cc0e1e613d8c6b6d0491e612a9f91aa276d1d98f33bf6ca70d4",
+      "decodedSha256": "b6649cfd0282e5903fc8fe6e7f3964b25c2353a6ea58adbc7de5da2acb16fd81",
+      "decodedBytes": 1168569,
+      "recordCount": 4858,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 65087734,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {
+        "Assets/AnimatorController": 30,
+        "Assets/AssetUse": 2,
+        "Assets/Mesh": 2,
+        "Assets/MonoBehaviour": 12,
+        "Assets/Resources": 30,
+        "Assets/Sprite": 2540,
+        "Assets/Texture2D": 2240,
+        "ProjectSettings/GraphicsSettings.asset": 1,
+        "ProjectSettings/TagManager.asset": 1
+      },
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "index": "material-source-witnesses.v1.json.gz",
+      "indexSha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+      "decodedSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "decodedBytes": 3,
+      "recordCount": 0,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 0,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {},
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "scope": "Entire decoded witness indexes with canonical schema/path and explicit known URL/credential marker checks; not a universal secret detector. Original bytes inspected as inert data only."
+}
