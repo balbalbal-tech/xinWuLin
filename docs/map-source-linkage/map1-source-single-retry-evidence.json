@@ -1,0 +1,32 @@
+{
+  "schema": "map1-single-source-read-error-and-retry-v1",
+  "repository": "balbalbal-tech/jianxia2",
+  "revision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "path": "Assets/Texture2D/q轻烟01-007.png",
+  "firstOutcome": {
+    "toolIsError": true,
+    "responseContentAvailable": false,
+    "rawErrorDetailRetained": false,
+    "errorCause": "Unknown; cannot classify network, permission, or other cause",
+    "localAcceptanceError": "empty contents",
+    "receiptPath": "batches/source-2272.receipt.json"
+  },
+  "missingLocalOutputEvidence": {
+    "initialQueueHadNoVerifiedCachedWitness": true,
+    "firstAcceptanceFailedAtEmptyContentGuardBeforeDestinationConstructionOrWrite": true,
+    "evidenceType": "Known-no-write control flow plus queue/cache evidence; not a separately recorded filesystem-stat observation"
+  },
+  "sameExactActionRetryCount": 1,
+  "retryReceiptPath": "batches/retry-source-2272.receipt.json",
+  "retryFinalVerifiedIdentity": {
+    "path": "Assets/Texture2D/q轻烟01-007.png",
+    "bytes": 314075,
+    "sha256": "b4b89a89236567e922eac00166fa267cf33662b216a8cec22ac9214618e115d7",
+    "gitBlob": "5becc97a7cecb0e8424697d88b85ab9165c15d4e",
+    "verified": true
+  },
+  "additionalRereadToReconstructLostError": false,
+  "subsequentConvertedRawToolResultsPersistedBeforeParsing": true,
+  "successfulConvertedRawEnvelopesRemovedOnlyAfterVerifiedReceiptsWritten": true,
+  "furtherFailureOrPermissionDenialObserved": false
+}

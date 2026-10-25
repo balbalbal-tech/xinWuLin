@@ -75,6 +75,18 @@ STATIC_MAP27_PATH = 'source-map-render-closure-map27/closure.v1.json.gz'
 STATIC_MAP27_PIN = '5c18f50f1983ac9862006245625ceccf61f8d2f6bd036775b4d49e116dd05fd0'
 STATIC_MAP27_SOURCE_PIN = '77d8b6a18a9727e2e864e3b6b1ab1d25aed767a2f5e21086f74776f558b89351'
 STATIC_MAP27_CONVERTED_PIN = '60e03a6a868965220e51f43342688242b92a83b2bb952a761ee74a57a389180e'
+STATIC_MAP1_PATH = 'source-map-render-closure-map1/closure.v1.json.gz'
+STATIC_MAP1_PIN = '08a25fc27226a3d244be43efdbb9589dfdb3fb73bfb4c20993759bc47f25791a'
+STATIC_MAP1_SOURCE_PIN = '8f8bc225cabbf0204fe1dbb7acf504a3e4cedc051ab7cdec3df54d4e68e8a779'
+STATIC_MAP1_CONVERTED_PIN = '560f5cbef6d2b87db276c6ad3ecd6df1322e13e2a40bd0b9c1643349e2058b6a'
+STATIC_MAP1_MATERIAL_PATH = 'source-map-render-closure-map1/material-evidence.json'
+STATIC_MAP1_MATERIAL_PIN = '3eb1e04474d10c10db2cbf9ded44183d7e50c03a3295bc56076d8c9bce9664d4'
+STATIC_MAP1_STATES_PATH = 'source-map-render-closure-map1/source-renderer-states.json'
+STATIC_MAP1_STATES_PIN = '788d184dae2a53e7565bb55b811f847f778484ffbbebcf515ea8a4f23a2ac7e7'
+STATIC_MAP1_EXCLUDED_PATH = 'source-map-render-closure-map1/disabled-mesh-material-boundary.json'
+STATIC_MAP1_EXCLUDED_PIN = 'ece4751f990183a07e4218e4ef226773c95b2f5e4aa62223155aa6a8a6bb7ca3'
+STATIC_MAP1_SUPPLEMENT_PATH = 'source-map-render-closure-map1/material-source-witnesses.v1.json.gz'
+STATIC_MAP1_SUPPLEMENT_PIN = 'ac9ce7c22c3f43f02e155386a5cd656bfb9e81e1c32e140872bcfbbf38887b88'
 STATIC_MAP29_BOUNDARY_PATH = 'source-map-render-closure-map29/inactive-tile-boundary.json'
 STATIC_MAP29_BOUNDARY_PIN = '59044a7d89dd9e559aa36ab486be099fcc97da082ac8206ba62a0cc5aece04eb'
 STATIC_MAP33_NULL_PATH = 'source-map-render-closure-map33/source-null-sprite-renderers.v1.json'
@@ -289,7 +301,8 @@ class MapConfiguration:
             (STATIC_MAP33_PATH, STATIC_MAP33_PIN, (33,), STATIC_MAP33_SOURCE_PIN, STATIC_MAP33_CONVERTED_PIN),
             (STATIC_MAP29_PATH, STATIC_MAP29_PIN, (29,), STATIC_MAP29_SOURCE_PIN, STATIC_MAP29_CONVERTED_PIN),
             (STATIC_MAP3_PATH, STATIC_MAP3_PIN, (3,), STATIC_MAP3_SOURCE_PIN, STATIC_MAP3_CONVERTED_PIN),
-            (STATIC_MAP27_PATH, STATIC_MAP27_PIN, (27,), STATIC_MAP27_SOURCE_PIN, STATIC_MAP27_CONVERTED_PIN))
+            (STATIC_MAP27_PATH, STATIC_MAP27_PIN, (27,), STATIC_MAP27_SOURCE_PIN, STATIC_MAP27_CONVERTED_PIN),
+            (STATIC_MAP1_PATH, STATIC_MAP1_PIN, (1,), STATIC_MAP1_SOURCE_PIN, STATIC_MAP1_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -314,6 +327,27 @@ class MapConfiguration:
                         or evidence['integrityStatus'] != 'PASS'
                         or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady', 'physicalSceneBindingProven'))):
                     raise ValueError('static_closure_identity_or_admission_mismatch')
+            if 1 in current:
+                material = read_pinned_plain(configuration_root, STATIC_MAP1_MATERIAL_PATH, STATIC_MAP1_MATERIAL_PIN)
+                states = read_pinned_plain(configuration_root, STATIC_MAP1_STATES_PATH, STATIC_MAP1_STATES_PIN)
+                excluded = read_pinned_plain(configuration_root, STATIC_MAP1_EXCLUDED_PATH, STATIC_MAP1_EXCLUDED_PIN)
+                supplement = read_pinned(configuration_root, STATIC_MAP1_SUPPLEMENT_PATH, STATIC_MAP1_SUPPLEMENT_PIN)
+                if (material.get('schema') != 'map1-material-source-boundaries-v1'
+                        or material.get('unityRevision') != UNITY
+                        or material.get('originalMaterialSourceCount') != 59
+                        or {r['materialGuid'] for r in material['materials']} != set(current[1]['unsupportedExportMaterials'])
+                        or len(supplement) != 120
+                        or states.get('sourceSceneSha256') != current[1]['sourceSceneSha256']
+                        or states.get('meshRendererCount') != 134 or states.get('meshRendererEnabledCount') != 1
+                        or excluded.get('targetGuid') != '61c15a7735bb07044813cc37e6f3ff4b'
+                        or excluded.get('exactSourcePathKnown') is not False
+                        or current[1]['declaredRenderingSourceDependenciesByteClosed'] is not False
+                        or any(material.get(k) is not False for k in ('renderReady','runtimeActivation','runtimeTextureBindingProven','allSourceDependenciesResolved'))):
+                    raise ValueError('map1_material_or_renderer_boundary_scope_mismatch')
+                current[1]['sourceMaterialBoundaryEvidence'] = material
+                current[1]['sourceLocalRendererStateEvidence'] = states
+                current[1]['sourceExcludedMeshMaterialBoundaryEvidence'] = excluded
+                current[1]['supplementalMaterialWitnessCatalog'] = {'path': STATIC_MAP1_SUPPLEMENT_PATH, 'sha256': STATIC_MAP1_SUPPLEMENT_PIN, 'files': 120, 'separateFromDeclaredSourceIndex': True}
             if 107 in current:
                 null = read_pinned_plain(configuration_root, STATIC_MAP107_NULL_PATH, STATIC_MAP107_NULL_PIN)
                 material = read_pinned_plain(configuration_root, STATIC_MAP107_MATERIAL_PATH, STATIC_MAP107_MATERIAL_PIN)

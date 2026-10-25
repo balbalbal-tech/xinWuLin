@@ -1,0 +1,226 @@
+{
+  "schema": "map1-original-source-recovery-final-v1",
+  "mapId": 1,
+  "mapName": "10001_wulingmeng",
+  "repositories": {
+    "original": {
+      "repository": "balbalbal-tech/jianxia2",
+      "revision": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    "converted": {
+      "repository": "balbalbal-tech/xinWuLin",
+      "revision": "c68294fadf3699c5e9892bf28839a628f893071d"
+    }
+  },
+  "counts": {
+    "declaredSourcePayloads": 1602,
+    "applicableSourceMetas": 1600,
+    "declaredSourceAndMetaFiles": 3202,
+    "mainSourceWitnessBytes": 82265347,
+    "supplementalMaterialShaderFiles": 120,
+    "supplementalMaterialShaderWitnessBytes": 76362,
+    "totalOriginalWitnessFiles": 3322,
+    "totalOriginalWitnessBytes": 82341709,
+    "mainSourceNewDirectFetchVerified": 2781,
+    "materialNewDirectFetchVerified": 118,
+    "cacheReuseTotal": 423,
+    "cacheReuseMainExactPath": 3,
+    "cacheReuseMainExplicitContentSha": 418,
+    "cacheReuseSupplementalExactPath": 2,
+    "sourceTexturePaths": 681,
+    "exportedTextureDeclarations": 681,
+    "sourceSpritePaths": 873,
+    "convertedPngWitnesses": 681,
+    "independentConvertedPngWitnesses": 681,
+    "sharedTransportPngWitnesses": 0,
+    "convertedWitnessBytes": 40676911,
+    "sourceNullSpritePointerCount": 0,
+    "sourceSpriteRendererCount": 4738,
+    "sourceMeshRendererCount": 134,
+    "sourceEnabledMeshRendererCount": 1,
+    "sourceEnabledMeshRendererWithLocallyInactiveObjectCount": 1,
+    "originalExportedMaterialCount": 59,
+    "originalExportedMaterialsUsingNonBuiltinShader": 55,
+    "originalExportedMaterialsUsingBuiltinShaderGuid": 4
+  },
+  "validation": {
+    "everyFrozenSourceAndSupplementSizeSha256GitBlobRevalidated": true,
+    "allConvertedPngWitnessesMatchActualOriginalContent": true,
+    "allConvertedPngPayloadsIndependentlyRetrieved": true,
+    "frozenIndexesRetainDistinctOriginalPaths": true,
+    "staticDeclaredDependencyIntegrity": "PASS",
+    "verifiedAnimations": 16,
+    "verifiedTileArrays": 6,
+    "verifiedSpriteTextureEdges": 873,
+    "missingDeclaredSources": 0,
+    "invalidDeclaredSources": 0,
+    "unknownDeclaredEdges": 0,
+    "mismatches": 0,
+    "declaredRenderingSourceDependenciesByteClosed": false,
+    "materialBoundary": "Partial"
+  },
+  "sanitizedTransportHistory": {
+    "schema": "map1-sanitized-transport-provenance-v1",
+    "originalRepository": "balbalbal-tech/jianxia2",
+    "originalRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "convertedRepository": "balbalbal-tech/xinWuLin",
+    "convertedRevision": "c68294fadf3699c5e9892bf28839a628f893071d",
+    "externalReadConcurrencyMaximum": 2,
+    "mainSourceSuccessfulExactPathReceipts": 2781,
+    "supplementalMaterialSuccessfulExactPathReceipts": 118,
+    "shaderExactPathVerifiedCacheReuse": 2,
+    "independentConvertedDecodedBase64ReceiptCount": 681,
+    "sourceReadAttemptFailureCount": 1,
+    "sourceReadRetryCount": 1,
+    "sourceFirstErrorCause": "Unknown; raw error detail unavailable, no network/permission classification",
+    "sourceRetryEvidence": "inputs/source-single-retry-evidence.json",
+    "convertedReadFailures": 0,
+    "convertedRawToolResultsSavedBeforeParsing": true,
+    "convertedReadsSequentialAfterSlotHandoff": true,
+    "payloadDirectoryReads": 1,
+    "payloadFreshExactDownloadUrlTransfers": 2,
+    "downloadUrlAndTokensPersistedInArtifacts": false,
+    "parentExistingBlobStagingNeeded": false,
+    "sourceRepositoryWrites": false,
+    "gitWritesByRecoveryOwner": false,
+    "sharedQueryWrites": false
+  },
+  "boundaries": {
+    "initialNullSpritePointers": 0,
+    "enabledLocalAndHierarchyStatesNotConflated": true,
+    "unexportedNonNullSpriteRenderers": 0,
+    "disabledMeshRenderersPreserved": 133,
+    "enabledButLocallyInactiveMeshRendererPreserved": 1,
+    "originalMaterialFilesDistinctFromShaderBuiltinStatus": true,
+    "materialInitialNullTexturePointersDistinctFromSpriteOrTextureAbsence": true,
+    "nonBuiltinMaterialSourceSupplementRecovered": 59,
+    "shaderIdentityEstablishedByGuidAndHashNotName": true,
+    "externalUnityCGRecovered": false,
+    "builtinShaderSourceRecovered": false,
+    "runtimeTextureBindingEstablished": false,
+    "shaderExecutionProven": false,
+    "disabledMeshRendererExternalMaterialGuid": "61c15a7735bb07044813cc37e6f3ff4b",
+    "disabledMeshMaterialExactPathKnown": false,
+    "disabledMeshMaterialCacheSearchScope": "16,946 distinct verified cached metadata files; no matching GUID. Not global/repository absence.",
+    "sourceSemanticCompletenessClaimed": false,
+    "sourceDependencyClosureClaimedByRecoveryHandoff": false,
+    "replacementSpritesTexturesMaterialsOrShadersInvented": false,
+    "renderReady": false,
+    "runtimeActivation": false,
+    "runtimeOrGameplayTested": false,
+    "originalGsOrLuaExecuted": false,
+    "unityImporterOrGpuExecuted": false,
+    "userComputerAccessed": false,
+    "offlineAuditScope": "Existing parser unchanged: integrity PASS for declared pinned data; material boundary Partial and declaredRenderingSourceDependenciesByteClosed false. No semantic completeness, physical scene binding, pixel equivalence or runtime assertion."
+  },
+  "auditRunner": {
+    "path": "map107-render-closure-20261025/check/tools/source-map-relations/closure_audit.py",
+    "sha256": "f7ea9ed41092c48c707fcdd7d455ffde291b9da6b3f246a21df13b10a65654de"
+  },
+  "frozenFiles": {
+    "audit/source-witnesses.v1.json.gz": {
+      "sha256": "8f8bc225cabbf0204fe1dbb7acf504a3e4cedc051ab7cdec3df54d4e68e8a779",
+      "bytes": 232353
+    },
+    "audit/material-source-witnesses.v1.json.gz": {
+      "sha256": "ac9ce7c22c3f43f02e155386a5cd656bfb9e81e1c32e140872bcfbbf38887b88",
+      "bytes": 8659
+    },
+    "audit/converted-texture-receipts.json": {
+      "sha256": "560f5cbef6d2b87db276c6ad3ecd6df1322e13e2a40bd0b9c1643349e2058b6a",
+      "bytes": 552041
+    },
+    "audit/source-null-sprite-renderers.v1.json": {
+      "sha256": "23b5fd2c6c2fc63285c50c0e3f754a78b33bb5c88f09a7bfbb22617a2af0c26a",
+      "bytes": 700
+    },
+    "audit/source-renderer-states.json": {
+      "sha256": "788d184dae2a53e7565bb55b811f847f778484ffbbebcf515ea8a4f23a2ac7e7",
+      "bytes": 19081
+    },
+    "audit/material-evidence.json": {
+      "sha256": "3eb1e04474d10c10db2cbf9ded44183d7e50c03a3295bc56076d8c9bce9664d4",
+      "bytes": 41862
+    },
+    "audit/disabled-mesh-material-boundary.json": {
+      "sha256": "ece4751f990183a07e4218e4ef226773c95b2f5e4aa62223155aa6a8a6bb7ca3",
+      "bytes": 4378
+    },
+    "audit/unexported-source-evidence.json": {
+      "sha256": "33c05a7ae98000179c5cfbfd9087644a736adcee608218eb1f9623954daf13c6",
+      "bytes": 470
+    },
+    "audit/final.json": {
+      "sha256": "ec35e375f7ecbd30409c124684607fdfba325198dae79aa47e5d795b072e4b9f",
+      "bytes": 1662478
+    },
+    "audit/input-layout.final.json": {
+      "sha256": "4eca5fd6bc6cc74feedcf86b5ac8789c236f1ceb440d7f80bc7691a701327f14",
+      "bytes": 984
+    },
+    "inputs/exact-pins.json": {
+      "sha256": "9429c3fd7e705856401c3642f590d9a3915623c80257dd5955bf0b896db6be6c",
+      "bytes": 2749
+    },
+    "inputs/verified-payloads.json": {
+      "sha256": "7c0f6e92c8cf8a4274fff08432cbbe389d162be7aa579bf513ef56fb0179b053",
+      "bytes": 639
+    },
+    "inputs/reused-source-witnesses.json": {
+      "sha256": "b071b9954860da4c26054b33b1628ead6468413b90c094d573b29e5508c206ca",
+      "bytes": 305614
+    },
+    "inputs/reused-material-witnesses.json": {
+      "sha256": "06c93baa9ebce1aa8af4179ebdf7a7629b1b2608840fc97af5d4c110d7131531",
+      "bytes": 1576
+    },
+    "inputs/cache-index-pins.json": {
+      "sha256": "9f2658cd0df5dbf8fb641dcafc0bacd1b45553676ee29f9f9748ab780a8437c6",
+      "bytes": 4371
+    },
+    "inputs/cache-materialization-provenance.json": {
+      "sha256": "84503a70872ab9d9b55c71d4e47f42317e9ee0ca612e5d6041511ba7504202bb",
+      "bytes": 308569
+    },
+    "inputs/source-single-retry-evidence.json": {
+      "sha256": "ffae344f12a5be970333cacdc78e621e378df30d3d3cf577f39e11615f96c37f",
+      "bytes": 1453
+    },
+    "inputs/transport-provenance.json": {
+      "sha256": "ea8038007cbd68770fa527b04c8e09fcf80894d418ab364ddd42e1cb1530638b",
+      "bytes": 27168
+    },
+    "source-pins.json": {
+      "sha256": "6197244f5d209dcdba3d8029b3edee81467d1a3c8fbbf2a7668bb6e89befd7fd",
+      "bytes": 429
+    },
+    "results/expected-cost.json": {
+      "sha256": "c902e3d26b8bd9ecf7188cce4bed06ea7ced06c755812fa2482cdc703e908f87",
+      "bytes": 26715
+    },
+    "queue.json": {
+      "sha256": "af426a869fd8b5d69aadb13f880f31d7c2f06342b4a000a0b977da7d48c1ca83",
+      "bytes": 328552
+    },
+    "prepare_queue.py": {
+      "sha256": "84635cc282a99a131132933533df5664e43a9c065fd2d209d1df5ddf6a79fd8b",
+      "bytes": 4322
+    },
+    "accept_batch.py": {
+      "sha256": "affde6c764213178bf67ab218d023a6b76e6c8685aca7a2665996708908809ff",
+      "bytes": 1316
+    },
+    "accept_converted.py": {
+      "sha256": "a21f431e5470cef7fddcc187ea335a427477fcb7ba7d462993a96c7212ba0aaa",
+      "bytes": 1441
+    },
+    "inspect_materials.py": {
+      "sha256": "c01765eab09c73be70569e4747bb10922ccbb35ba55fd170fd2a2a48a7f3d45f",
+      "bytes": 4735
+    },
+    "inspect_scene.py": {
+      "sha256": "9d87a8ac3e8af9f12361e51ae113141fbe231daf83305565a5069e03231e5009",
+      "bytes": 4129
+    }
+  }
+}

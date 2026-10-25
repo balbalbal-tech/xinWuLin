@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "frozenRawReportSha256": "76c8cfae1968872a33b49913af759bdcc7876a9f1cb3f01b0f5a4ba8ff07b225",
+  "indexReviews": [
+    {
+      "index": "source-witnesses.v1.json.gz",
+      "indexSha256": "8f8bc225cabbf0204fe1dbb7acf504a3e4cedc051ab7cdec3df54d4e68e8a779",
+      "decodedSha256": "0247dd5d4a068d433c3e91aa318493ca04fb16d5c0841b3eb65ab664b3b9edb8",
+      "decodedBytes": 788080,
+      "recordCount": 3202,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 82265347,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {
+        "Assets/AnimatorController": 32,
+        "Assets/AssetUse": 2,
+        "Assets/Mesh": 6,
+        "Assets/MonoBehaviour": 20,
+        "Assets/Resources": 32,
+        "Assets/Sprite": 1746,
+        "Assets/Texture2D": 1362,
+        "ProjectSettings/GraphicsSettings.asset": 1,
+        "ProjectSettings/TagManager.asset": 1
+      },
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "index": "material-source-witnesses.v1.json.gz",
+      "indexSha256": "ac9ce7c22c3f43f02e155386a5cd656bfb9e81e1c32e140872bcfbbf38887b88",
+      "decodedSha256": "9d1efc9f9f06e21ea4b9b02f74a5e4fff6954a2f808083341e5eef47106ffe31",
+      "decodedBytes": 32422,
+      "recordCount": 120,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 76362,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {
+        "Assets/Material": 118,
+        "Assets/Shader": 2
+      },
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "sourceSceneSha256": "cce9df58b6824c7305b8d8481e316a09abb768b16a4e1a4755cebb6ab84e2f43",
+  "sourceSceneBytes": 30449109,
+  "meshRendererCount": 134,
+  "disabledMeshRendererCount": 133,
+  "enabledMeshRenderers": [
+    {
+      "rendererFileId": 9897,
+      "gameObjectFileId": 115,
+      "rendererEnabled": 1,
+      "gameObjectLocallyActive": 0
+    }
+  ],
+  "spriteRendererCount": 4738,
+  "exactNullSpritePointerCount": 0,
+  "materialOriginalFilesVerified": 59,
+  "shaderGuidCounts": {
+    "90273b91ae034497a243136ba05af062": 55,
+    "0000000000000000f000000000000000": 4
+  },
+  "serializedNullTexturePointersVerified": 118,
+  "originalShaderIncludes": [
+    "UnityCG.cginc"
+  ],
+  "externalIncludesVerified": false,
+  "runtimeTextureBindingProven": false,
+  "hierarchyActivationInferred": false,
+  "renderReady": false,
+  "runtimeActivation": false,
+  "declaredRenderingSourceDependenciesByteClosed": false,
+  "scanScope": "Entire decoded witness indexes with canonical schema/path and explicit known URL/credential marker checks; not a universal secret detector. Original bytes inspected as inert data only."
+}
