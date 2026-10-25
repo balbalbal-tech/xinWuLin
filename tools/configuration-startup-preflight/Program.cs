@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v4.json"));
-if(Hash(expectedBytes)!="cbca2e9c6f1883f697bd4d8883d2945996cb60b534a5e00fffa3e50ab9402924")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v5.json"));
+if(Hash(expectedBytes)!="15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -64,8 +64,13 @@ foreach(var pin in expected.GetProperty("existingChildL1Rows").EnumerateArray())
  if(rowSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_child_l1_row_pin:"+id);
  Record("existingChildL1Row",new{sourceSkillId=id,level,rowSha256,row});
 }
+var fuhuPin=expected.GetProperty("fuhuL1Row");
+if(fuhuPin.GetProperty("sourceSkillId").GetInt32()!=46||fuhuPin.GetProperty("level").GetInt32()!=1)throw new InvalidDataException("preflight_fuhu_l1_domain");
+var fuhuRow=FuhuSource.Row(1);string fuhuRowSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(fuhuRow));
+if(fuhuRowSha256!=fuhuPin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_fuhu_l1_row_pin");
+Record("fuhuL1Row",new{sourceSkillId=46,level=1,rowSha256=fuhuRowSha256,row=fuhuRow});
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
- foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels."))) {
+ foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});
  }
 }

@@ -1,0 +1,152 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceIdentity": {
+    "sourceSkillId": 46,
+    "sourceLine": 45,
+    "rawRowSha256": "70d3f723b881592e5dea94761ce719d5c34045f537133cab51f9d9d596c7aca7",
+    "maxLevel": 7,
+    "script": {
+      "localPath": "fuhu/46.lua",
+      "upstreamPath": "script/skill/少林禅僧/伏虎气功.lua",
+      "gitBlob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+      "bytes": 1559
+    },
+    "levelScript": "\\script\\skill\\少林禅僧\\伏虎气功.lua",
+    "level": 1,
+    "records": [
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 1,
+        "value": "skill_sub_skill1_probability,0"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 2,
+        "value": "skill_sub_skill1_factor,0"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 3,
+        "value": "skill_burst_time,19"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 4,
+        "value": "skill_burst_speed_percent,100"
+      },
+      {
+        "category": "SKILL_LEVEL_COST_ATTRIB",
+        "index": 1,
+        "value": "cost_mana_point,8"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 1,
+        "value": "skill_missle_num,1"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 2,
+        "value": "missle_vanish_after_collide,1"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 3,
+        "value": "missle_damage_interval,-1"
+      },
+      {
+        "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "index": 1,
+        "value": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100"
+      }
+    ]
+  },
+  "table": {
+    "localPath": "native/skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "authoredRelevantLines": [
+    {
+      "line": 10,
+      "text": "\t{\"skill_sub_skill1_probability\",{{1,0},{2,0},{3,8},{4,9},{5,10},{6,12},{7,15}}},"
+    },
+    {
+      "line": 11,
+      "text": "\t{\"skill_sub_skill1_factor\",{{1,0},{2,0},{3,10},{4,12},{5,15},{6,17},{7,20}}},"
+    },
+    {
+      "line": 12,
+      "text": "\t{\"skill_burst_time\",{{1,19},{5,19},{6,28},{7,28}}},"
+    },
+    {
+      "line": 13,
+      "text": "\t{\"skill_burst_speed_percent\",{{1,100},{5,100},{6,67},{7,67}}},"
+    },
+    {
+      "line": 18,
+      "text": "\t{\"cost_mana_point\",{{1,8},{5,24},{6,35},{7,45}}}"
+    },
+    {
+      "line": 23,
+      "text": "\t{\"skill_missle_num\",{{1,1},{5,1},{6,2},{7,2}}},"
+    },
+    {
+      "line": 24,
+      "text": "\t{\"missle_vanish_after_collide\",{{1,1},{7,1}}},"
+    },
+    {
+      "line": 25,
+      "text": "\t{\"missle_damage_interval\",{{1,-1},{7,-1}}},"
+    },
+    {
+      "line": 39,
+      "text": "\t{magic=\"damage_life\","
+    },
+    {
+      "line": 40,
+      "text": "\tdamage_factor_x={{1,70},{5,170},{6,120},{7,160}},"
+    },
+    {
+      "line": 41,
+      "text": "\tdamage_factor_z={{1,90},{5,170},{6,130},{7,170}},"
+    },
+    {
+      "line": 42,
+      "text": "\tprobability_factor_b={{1,20},{7,20}},"
+    },
+    {
+      "line": 43,
+      "text": "\tprobability_factor_x={{1,100},{7,100}},"
+    }
+  ],
+  "unprojectedOriginalRecords": [
+    "skill_burst_speed_percent,100",
+    "cost_mana_point,8",
+    "missle_vanish_after_collide,1",
+    "missle_damage_interval,-1"
+  ],
+  "legacyRowAbsencesPreserved": [
+    "NextWaitRaw=0",
+    "StateZ=0",
+    "StateProbabilityX=0",
+    "PersistRaw=0",
+    "StateVector=empty"
+  ],
+  "originalScriptByteSize": 1559,
+  "originalScriptSha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+  "originalScriptGitBlob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+  "runtimeCostSourceCoupling": "none; separate original seal, no cost profile selected by binder",
+  "originalOrLuaExecuted": false
+}

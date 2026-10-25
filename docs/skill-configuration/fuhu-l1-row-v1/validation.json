@@ -1,0 +1,142 @@
+{
+  "integrity": {
+    "status": "FUHU_EXISTING_L1_ROW_CONFIGURATION_INTEGRITY_PASS",
+    "sourceId": 46,
+    "existingLevel": 1,
+    "originalMaxLevel": 7,
+    "originalRecordComparisons": 9,
+    "completeRowFieldEquality": true,
+    "serializedRowSha256": "1fdde080f3574fdeff5d9bcf186811206c20d16766accc72f38a58683a61aabe",
+    "embeddedResourceSha256": "6f60474d3b57ceaa5625ecd227653d544b6394998de0030ec3f6c524929879cf",
+    "rejectedCases": 73,
+    "variant": null,
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "costVariantIndependence": {
+    "status": "FUHU_EXISTING_L1_ROW_CONFIGURATION_INTEGRITY_PASS",
+    "sourceId": 46,
+    "existingLevel": 1,
+    "originalMaxLevel": 7,
+    "originalRecordComparisons": 9,
+    "completeRowFieldEquality": true,
+    "serializedRowSha256": "1fdde080f3574fdeff5d9bcf186811206c20d16766accc72f38a58683a61aabe",
+    "embeddedResourceSha256": "6f60474d3b57ceaa5625ecd227653d544b6394998de0030ec3f6c524929879cf",
+    "rejectedCases": 73,
+    "variant": {
+      "sourceProfile": "NEW-test-variant",
+      "configuredCost": 12,
+      "variantLiteralMana": 12,
+      "variantLiteralBurst": 20,
+      "variantLiteralDamageX": 71,
+      "originalRowBurst": 19,
+      "originalRowDamageX": 70,
+      "gameplayAdmitted": false
+    },
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "unchangedExecutionBoundary": {
+    "status": "PASS",
+    "source": "server-business/Online/ActiveSkills/FuhuSource.cs",
+    "unchangedTailSha256": "f0d6e6e46573fdc2a881ab347cb8c57f55be21ceb14440614c88c70a1e43d8ce",
+    "unchangedTailBytes": 1196,
+    "providerError": "fuhu_l1_only",
+    "ResolveAndSelectChanged": false,
+    "newCostSourceDependency": false
+  },
+  "preflightV5": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "sourcePins": 36,
+    "resourcePins": 41,
+    "runtimeSources": 29,
+    "runtimeCostRows": 26,
+    "outputLines": 62,
+    "priorV4NoncheckpointObservationsIdentical": 59,
+    "newFuhuRow": {
+      "sourceSkillId": 46,
+      "level": 1,
+      "rowSha256": "1fdde080f3574fdeff5d9bcf186811206c20d16766accc72f38a58683a61aabe",
+      "row": {
+        "SkillId": 46,
+        "Level": 1,
+        "BurstRaw": 19,
+        "NextWaitRaw": 0,
+        "MissileWaitRaw": 18,
+        "MissileCount": 1,
+        "UseAr": 0,
+        "UseRange": 600,
+        "SubProbability": 0,
+        "SubFactor": 0,
+        "DamageX": 70,
+        "DamageProbabilityB": 20,
+        "DamageProbabilityX": 100,
+        "StateZ": 0,
+        "StateProbabilityX": 0,
+        "PersistRaw": 0,
+        "DamageVector": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100",
+        "StateVector": ""
+      }
+    },
+    "evidenceSha256": "0d03981485a6cfd1983337d501715942e5dc0f81cbd4e3c09c0a86256ca69807",
+    "negativeCases": [
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/SourceFuhuL1Snapshot.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-v5-manifest",
+        "rejectedBeforeConsumerOutput": true
+      }
+    ],
+    "expectedV1V2V3V4Untouched": true,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "hostEntryPointExecuted": false,
+    "rngExecuted": false
+  },
+  "builds": {
+    "actualHostAndFocusedChecker": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:02:09.46",
+      "projectOutputs": 72,
+      "logSha256": "020f4f30ba135168da3f40c2edef3eb22a6a82a3d2c212620b49e58905c590df"
+    },
+    "actualHostAndPreflight": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:12.66",
+      "projectOutputs": 72,
+      "logSha256": "a2dc80b17f8d6ca73d75da1d37536a9068f59a767fcdc9da07b480f4756702e3"
+    }
+  }
+}

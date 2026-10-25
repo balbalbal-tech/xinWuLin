@@ -1,0 +1,16 @@
+{
+  "before": {
+    "pins": 5,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/FuhuSource.cs",
+      "server-business/Online/ActiveSkills/SourceFuhuL1Snapshot.cs",
+      "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+      "tools/configuration-startup-preflight/expected.v5.json"
+    ]
+  },
+  "after": {
+    "pins": 5,
+    "mismatches": []
+  },
+  "scope": "Five exact newly consumed Fuhu/preflight bytes; no runtime execution"
+}

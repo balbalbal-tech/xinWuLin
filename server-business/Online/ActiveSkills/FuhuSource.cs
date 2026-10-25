@@ -7,9 +7,7 @@ internal static class FuhuSource
     internal static LuohanSourceRow Row(int level)
     {
         if(level!=1)throw new InvalidDataException("fuhu_l1_only");
-        var table=ConfiguredSkillTableParameters.Require(46,level);
-        return new(46,1,19,0,table.MissileWaitRaw,1,table.UseAr,table.UseRange,0,0,70,20,100,0,0,0,
-            "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100","");
+        return ConfiguredFuhuL1Parameters.Create(level);
     }
     // Original69C818: order then P1/P2, even both zero. Explicit NEW
     // practice modifiers are zero; Type2 195 cannot be selected in this domain.
