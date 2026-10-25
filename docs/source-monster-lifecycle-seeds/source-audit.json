@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "sourceTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "sourceRows": 4952,
+  "seedFields": 9904,
+  "unsupported": 0,
+  "emptyDefaultCounts": [
+    1277,
+    4794
+  ],
+  "nonBooleanRegenSeeds": [
+    {
+      "line": 4870,
+      "name": "剑魂_同伴",
+      "raw": "58",
+      "getterInteger": 58,
+      "templateBits": 58
+    },
+    {
+      "line": 4871,
+      "name": "邪仙人_同伴",
+      "raw": "90",
+      "getterInteger": 90,
+      "templateBits": 90
+    }
+  ],
+  "projectionSha256": "66abd1eb5e5e5ddf5344e11f258f331c26fc46ba60a7a7a02037019cb99fca0e",
+  "nonemptyCoverage": [
+    {
+      "column": 10,
+      "rows": 3675,
+      "minimum": 0,
+      "maximum": 5000000,
+      "distinct": 55
+    },
+    {
+      "column": 46,
+      "rows": 158,
+      "minimum": 0,
+      "maximum": 90,
+      "distinct": 3
+    }
+  ],
+  "originalExecuted": false
+}

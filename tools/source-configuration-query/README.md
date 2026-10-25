@@ -39,7 +39,7 @@ source data. Each query loads **only its selected domain**.
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
 | `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
 | `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`, `progress-declarations`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
-| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`; existing owned-template readers |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`, `lifecycle-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
 The API's historical `SourceMonster*` class names do **not** classify every source
@@ -75,6 +75,16 @@ byte assumption. Kind-5 global values remain null, never template substitutions.
 This view does not supply actor observations, current movement, animation binding
 or timing conversion. Template and placement identities remain separate. See
 `docs/source-monster-motion-seeds/`.
+
+`npc --view lifecycle-seeds` forwards the owned exact-row
+`SourceMonsterLifecycleSeeds.ReadTemplate` result for respawn and HP-regeneration
+source DWORDs. Exact empty respawn/default0 and regeneration/default1 remain
+distinct from nonempty ASCII whitespace/nonnumeric atoi0 in the bounded parser.
+Source regeneration58/90 stays
+integer58/90, not Boolean1. Raw text, nonempty parsed integer, getter default/value,
+template bits and conditional initial-store bits remain separate. No current HP,
+regeneration behavior, respawn scheduler or time conversion is supplied; placement
+identity is unchanged. See `docs/source-monster-lifecycle-seeds/`.
 
 Item tuples may have several canonical or native declaration candidates. All
 candidates and original order survive; no winner is selected. The stored-key

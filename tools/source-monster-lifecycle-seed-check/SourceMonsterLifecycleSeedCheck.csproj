@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <HostAssembly Condition="'$(HostAssembly)' == ''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll</HostAssembly>
+    <LifecycleSource Condition="'$(LifecycleSource)' == ''">$(MSBuildThisFileDirectory)../../server-business/Online/SourceMonsterLifecycleSeeds.cs</LifecycleSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(HostAssembly)</HintPath></Reference>
+    <!-- Before Host integration, compile only the additive component against the actual prebuilt Host. -->
+    <Compile Include="$(LifecycleSource)" Link="SourceMonsterLifecycleSeeds.cs" Condition="'$(CompileLifecycleComponent)' == 'true'" />
+  </ItemGroup>
+</Project>

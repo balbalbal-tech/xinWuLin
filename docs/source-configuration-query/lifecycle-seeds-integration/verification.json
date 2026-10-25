@@ -1,0 +1,881 @@
+{
+  "status": "PASS",
+  "baseCommit": "416a1728d5f8e7cd86a0029d7e9419eee8515572",
+  "scope": "frozen lifecycle13 plus one exact authenticated NPC lifecycle forwarding view",
+  "frozenPacket": {
+    "manifest": "npc-lifecycle-seeds-20261025/PUBLICATION_FILES.json",
+    "manifestSha256": "fc84b2b4059b7fe27ef6b133ee64690f2bc3a291992ddd99f87bd0254181db6f",
+    "files": 13,
+    "allBytesUnchanged": true
+  },
+  "freshRemotePreimages": [
+    {
+      "path": ".gitattributes",
+      "ref": "416a1728d5f8e7cd86a0029d7e9419eee8515572",
+      "bytes": 66757,
+      "sha256": "a22f8813d4a2374b74f4e57c83a6cde5283e2bd5026a2e0a17327093bd4ecf83",
+      "gitBlob": "292ddca7ad8a72d2927f0aa9c306fdd7bfc3e447"
+    },
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "ref": "416a1728d5f8e7cd86a0029d7e9419eee8515572",
+      "bytes": 30921,
+      "sha256": "1098b62be9cb0186c88254396f506e40d0fc46af74abd860b38243ca1e6a6760",
+      "gitBlob": "b94eff2dcc5bde029ca2052e5d2e950f9dbdfae1"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "ref": "416a1728d5f8e7cd86a0029d7e9419eee8515572",
+      "bytes": 16075,
+      "sha256": "75f23c0ed107220b30518b5e4701e0a52ff328cf72819e0badb72128498d2caf",
+      "gitBlob": "21bc76a87b1214dbe34b517853182d281afa4e61"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "ref": "416a1728d5f8e7cd86a0029d7e9419eee8515572",
+      "bytes": 16877,
+      "sha256": "0dffa22443f72c90462d5df3a4022a1afe619d5c04604a044ef957ab042dda1d",
+      "gitBlob": "2af2b2497ad73f9975572a3414fd71a091613c3a"
+    }
+  ],
+  "builds": [
+    {
+      "log": "verification/reader-build.log",
+      "sha256": "f901cd6d36916792409dc7302bebb035610d128523b70bd0ba7174a0b88a3af9",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/baseline-build.log",
+      "sha256": "631387d83b00b44e3b6edcf6479efae5fdcd522b46899f392b83d09d32ebd9b1",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/checker-build.log",
+      "sha256": "23b120bb4f379eb2e10207b6d23032b65cdbb8447cf3183fc53890e759c510b5",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "hostReference": {
+    "hostAssembly": "/workspace/scratch/82170c2f696a/npc-lifecycle-query-integration-20261025/host-reference/Jianxia2.BusinessHost.dll",
+    "sha256": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c",
+    "sourceRoot": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src",
+    "files": [
+      {
+        "path": "Admission1228.dll",
+        "sha256": "cd65455d5229ae83e78e5e0ef078af782c605daaa13985933aa8088b753903bb",
+        "bytes": 39424
+      },
+      {
+        "path": "Admission1228.pdb",
+        "sha256": "2ec1fe82be59742bbd9aa77a05a93e7c4c43d939b9af37223641feeab05dfc15",
+        "bytes": 16384
+      },
+      {
+        "path": "GsFoundation.ActiveAiOwnership.dll",
+        "sha256": "3c441885259d02a7632bf1419a5eb5b9395d0f8c12e04a38d635f39d243200d8",
+        "bytes": 44544
+      },
+      {
+        "path": "GsFoundation.ActiveAiOwnership.pdb",
+        "sha256": "753e579858bb185dd576441c785379928442562ff11ba1b4e66399356f7947dc",
+        "bytes": 18148
+      },
+      {
+        "path": "GsFoundation.ActiveEnemySearch.dll",
+        "sha256": "7922fa05564b9cfa66ae533e040f8171c88963faf43481b940eda4ece8931a2b",
+        "bytes": 38400
+      },
+      {
+        "path": "GsFoundation.ActiveEnemySearch.pdb",
+        "sha256": "6473cdc8500009b7443891227b3dc40413bb383f4ad1bca4674f780d946689f3",
+        "bytes": 16000
+      },
+      {
+        "path": "GsFoundation.ActorCommands.dll",
+        "sha256": "aae4a1efcdca7f0229fdea8b1082a4738ce1fdeb25f0103380390b10b9be7164",
+        "bytes": 12288
+      },
+      {
+        "path": "GsFoundation.ActorCommands.pdb",
+        "sha256": "985d7915ec5a62356db3fcd230f1097d20b2372bf745b86aa6b013e1f6e73e08",
+        "bytes": 12448
+      },
+      {
+        "path": "GsFoundation.ActorInitialization.dll",
+        "sha256": "afc05cb90ea28894189007d06326bd09e488d0e44d393618cc2ed93fe89add01",
+        "bytes": 13824
+      },
+      {
+        "path": "GsFoundation.ActorInitialization.pdb",
+        "sha256": "207518b86775f004c20eb7dbda385803c5d90b454e04f5ed7fef4c90198e5333",
+        "bytes": 12020
+      },
+      {
+        "path": "GsFoundation.ActorSubobjects.dll",
+        "sha256": "b0b2c25dcffa3e153315c5773fa7a88b162568d5a3894dbf416113035ca75d34",
+        "bytes": 12800
+      },
+      {
+        "path": "GsFoundation.ActorSubobjects.pdb",
+        "sha256": "f7a48b5c3edc78e0bfc30baabd124e8fc3dfe1a1d54d44ac5439ba516dd7bd66",
+        "bytes": 12052
+      },
+      {
+        "path": "GsFoundation.AllocationArithmetic.dll",
+        "sha256": "9a01f1b8ae3ea871bff4e3ccbb50a046b3a1c41420b281b336f11d51f673059d",
+        "bytes": 4608
+      },
+      {
+        "path": "GsFoundation.AllocationArithmetic.pdb",
+        "sha256": "90486a14ebaed4aab359791d204fe623843c6ef0f03c6c6dba7cda076eb21104",
+        "bytes": 10796
+      },
+      {
+        "path": "GsFoundation.AttributeConstruction.dll",
+        "sha256": "fb8868a906d7697713bab3ea5e8529fe656fa2124d2dd0016f1269234b57323c",
+        "bytes": 14848
+      },
+      {
+        "path": "GsFoundation.AttributeConstruction.pdb",
+        "sha256": "7478be65645441de4bd7f43c9657b2e69d1ca892e3a4e70eec12bcc0628de4e4",
+        "bytes": 13532
+      },
+      {
+        "path": "GsFoundation.AttributeFreshReset.dll",
+        "sha256": "afe91c20890ba856b66fbac9b5fe861c05915109f6ab6cfe1c7dc651e9acc707",
+        "bytes": 13312
+      },
+      {
+        "path": "GsFoundation.AttributeFreshReset.pdb",
+        "sha256": "5c2e666540081c16a9056e052979f4faccb639e92c6c2312a05dcbf87a111f4b",
+        "bytes": 12736
+      },
+      {
+        "path": "GsFoundation.AttributePackets.dll",
+        "sha256": "3aeeaac9c1c24db17d2147a4801ff6bb67b8489b0da1c6ee9aad63bdfc6dec8c",
+        "bytes": 9728
+      },
+      {
+        "path": "GsFoundation.AttributePackets.pdb",
+        "sha256": "23708a55ba1a9c7bcc73514dc1844e3a7e17daf17ffefe5567609af94a72aaea",
+        "bytes": 11744
+      },
+      {
+        "path": "GsFoundation.CharacterConstruction.dll",
+        "sha256": "646bbbebd4b41e1f530b8d9024bbfc2b851af4d2fbc94395b93effe7ad486c8a",
+        "bytes": 10240
+      },
+      {
+        "path": "GsFoundation.CharacterConstruction.pdb",
+        "sha256": "ca4e78e94297a8cfc7c712cba4897f72d8b7a91eed5169c5c620c2e2113ea027",
+        "bytes": 12524
+      },
+      {
+        "path": "GsFoundation.CheckerComposition.dll",
+        "sha256": "720254efd98a99deb7b68e2b804151919dd2c805d46592b4ade267ce90afb751",
+        "bytes": 8704
+      },
+      {
+        "path": "GsFoundation.CheckerComposition.pdb",
+        "sha256": "e92752805387d73fa7c79d311fe888a3d547d9329b31c7cf3a2eeec5c03902de",
+        "bytes": 12124
+      },
+      {
+        "path": "GsFoundation.CheckerDrain.dll",
+        "sha256": "c6f4418eb69b4c4e941e9d9789d8de5c19bb1577a699893ebb60550e470b37db",
+        "bytes": 7680
+      },
+      {
+        "path": "GsFoundation.CheckerDrain.pdb",
+        "sha256": "007853cab0962dd9c6f7c4152c38f5e5d7b2585307d96944dac6d26ae35be0c4",
+        "bytes": 11244
+      },
+      {
+        "path": "GsFoundation.CheckerRouting.dll",
+        "sha256": "7298022f14e22e0959a2ee8de4c6e39cf92a014ebd06e71d2d7cb36db250da5e",
+        "bytes": 13312
+      },
+      {
+        "path": "GsFoundation.CheckerRouting.pdb",
+        "sha256": "d58e1cc3cadc21b3998dfa30e37106f06504f3b4ea4e715b081f0e1c721a20ff",
+        "bytes": 14736
+      },
+      {
+        "path": "GsFoundation.Ef8ManagedStorage.dll",
+        "sha256": "b73a22f5b90b00238c58e27ebfc50dd4b1a9799c34cdeb013677d3a8e6ef82a9",
+        "bytes": 27136
+      },
+      {
+        "path": "GsFoundation.Ef8ManagedStorage.pdb",
+        "sha256": "49e72d4c191e8f96305bb66c42534ea0308caae692a16ef98e18c9220af1f4cc",
+        "bytes": 15456
+      },
+      {
+        "path": "GsFoundation.EquipmentAttackSource.dll",
+        "sha256": "4a800969c09cbb8091f8149f43f0696aaa64e8feb1159189b51c1fbca3c46422",
+        "bytes": 25088
+      },
+      {
+        "path": "GsFoundation.EquipmentAttackSource.pdb",
+        "sha256": "e25879b89f77331ccd89c0bfdeefe85b62f425803934a1c1ed7a629abcb92c7e",
+        "bytes": 14400
+      },
+      {
+        "path": "GsFoundation.EventCenterStatistics.dll",
+        "sha256": "ce3bed114b01dc9f6872ecd496996c9866a80696f7aada2c9a022347b0bed79e",
+        "bytes": 7680
+      },
+      {
+        "path": "GsFoundation.EventCenterStatistics.pdb",
+        "sha256": "4486cdf8c8ca151d45377509ea42996b186aee243082575f363a052190dc252e",
+        "bytes": 11436
+      },
+      {
+        "path": "GsFoundation.HeartbeatMaintenance.dll",
+        "sha256": "10646c6183e4674d119cf46cb489c41dbe131b8f312c0f81275be014e1cbbfaa",
+        "bytes": 48128
+      },
+      {
+        "path": "GsFoundation.HeartbeatMaintenance.pdb",
+        "sha256": "c138f45b262362ccffc96bfdd9b7d127e21185317b03f0afca9a4664cec30cfc",
+        "bytes": 19056
+      },
+      {
+        "path": "GsFoundation.IndexedAttributeHelpers.dll",
+        "sha256": "2569800a49f8475e48e94a4c5b28d0b23288899b052655dac7b6ea9d1244d283",
+        "bytes": 6656
+      },
+      {
+        "path": "GsFoundation.IndexedAttributeHelpers.pdb",
+        "sha256": "8493e91a888377adf1052878aa084f2218af3eb786fe77ddabb092cb5d44766a",
+        "bytes": 11180
+      },
+      {
+        "path": "GsFoundation.InplaceAttributeCallers.dll",
+        "sha256": "3b7f3f297288bddd38b8881fc561289284021da86a737ca1b05e496feb8dcc26",
+        "bytes": 12288
+      },
+      {
+        "path": "GsFoundation.InplaceAttributeCallers.pdb",
+        "sha256": "dd052651857b4b981f6fb34dc816ad99036e10095ba6dd12540c78f3f41af868",
+        "bytes": 14468
+      },
+      {
+        "path": "GsFoundation.IntrusiveLists.dll",
+        "sha256": "796e56dad0e62adc9d9f646a8c637606911ba5ec6c1c74b0aafe9c843b020ea4",
+        "bytes": 8192
+      },
+      {
+        "path": "GsFoundation.IntrusiveLists.pdb",
+        "sha256": "bc347445fc9368890a7a241f87593cfe66599cb4d8d92e633479deac1a2b3531",
+        "bytes": 12100
+      },
+      {
+        "path": "GsFoundation.Lifecycle.dll",
+        "sha256": "d7161566c980d351b80dc683364825ae9357531d5a5e9696aa43f0b6ecdfd5fd",
+        "bytes": 40960
+      },
+      {
+        "path": "GsFoundation.Lifecycle.pdb",
+        "sha256": "9c8d2e90edec31863211a0072fc1eaf46fc8996b4547aced8323d39394ea94f1",
+        "bytes": 17968
+      },
+      {
+        "path": "GsFoundation.MobileRegionSampling.dll",
+        "sha256": "649abde8c0836b905cd97f5f3a116002e3f1009a5693d0585d142d4297b986dc",
+        "bytes": 28160
+      },
+      {
+        "path": "GsFoundation.MobileRegionSampling.pdb",
+        "sha256": "fdcaf007906c324158be7bab9d0f6248e0dc52ecac32cb146b9a12fc015ea320",
+        "bytes": 15096
+      },
+      {
+        "path": "GsFoundation.MovementOccupancy.dll",
+        "sha256": "d74b080825e3013687118742040bfa9e7de49e0e049c3ee144831abd0ccae9be",
+        "bytes": 11264
+      },
+      {
+        "path": "GsFoundation.MovementOccupancy.pdb",
+        "sha256": "99668e6a0da878927e7028e4f9fa867c19b836eb735b77f2b72c44c4051c324e",
+        "bytes": 12124
+      },
+      {
+        "path": "GsFoundation.MovementProbe.dll",
+        "sha256": "3b92e54c568848680fe9db0c71853c0a2008d396b4534888d229b2ff0752a062",
+        "bytes": 16896
+      },
+      {
+        "path": "GsFoundation.MovementProbe.pdb",
+        "sha256": "657001e15f581bfa060a85d8b7b46b9048dfb21d241c2b443d25255633f7b9d5",
+        "bytes": 13164
+      },
+      {
+        "path": "GsFoundation.NativeSkill701.dll",
+        "sha256": "e5779a1c9cf51e4e3defebfe1068d05dcd1e4bfe7ec84c8b6a2e919c79b7cd56",
+        "bytes": 721920
+      },
+      {
+        "path": "GsFoundation.NativeSkill701.pdb",
+        "sha256": "fc8dc2f05fd9a9896acf6e970d6a468090e5eb1b21d5e2214d4ec58be53fbaf0",
+        "bytes": 26644
+      },
+      {
+        "path": "GsFoundation.NpcChild1240.dll",
+        "sha256": "3bf67fa87f3dd24a9b1876fb77e91048b64a5b427a9faca9cc61b95742439b71",
+        "bytes": 12800
+      },
+      {
+        "path": "GsFoundation.NpcChild1240.pdb",
+        "sha256": "832c0564687ef54186651d5784ba2fe201d3679222dfb84b8a3a15c2524b7623",
+        "bytes": 12424
+      },
+      {
+        "path": "GsFoundation.NpcChild1388.dll",
+        "sha256": "b49e09d640dc11733f8682dc07f40452c3b0c6cb66c559c1409ce566062335ef",
+        "bytes": 9728
+      },
+      {
+        "path": "GsFoundation.NpcChild1388.pdb",
+        "sha256": "18876d1c342a855170daa2ceffb35ae2a86da42f656a18dd09ccf00648a62615",
+        "bytes": 11736
+      },
+      {
+        "path": "GsFoundation.NpcChild14d8.dll",
+        "sha256": "cdaef72b6cf1a3e9d84ffb23e3df8ce3b32dd21451aed7494f9503abddc7a9fb",
+        "bytes": 30208
+      },
+      {
+        "path": "GsFoundation.NpcChild14d8.pdb",
+        "sha256": "3d471a0a3a285e4a54596a5f7418617a189a8ae01256cb852a9f4fcfb7b64e40",
+        "bytes": 15760
+      },
+      {
+        "path": "GsFoundation.NpcConstructionPrerequisites.dll",
+        "sha256": "5fd9a09acecbc8a4799a2e5bc8adbb4f3bc2a62d3e926208f0ae2c7b307a57d5",
+        "bytes": 6656
+      },
+      {
+        "path": "GsFoundation.NpcConstructionPrerequisites.pdb",
+        "sha256": "a58a2d787b1118f81dc8845d0437a10a79fff51111ffbd5b297148823d5cd904",
+        "bytes": 11280
+      },
+      {
+        "path": "GsFoundation.NpcFreshConstruction.dll",
+        "sha256": "886b19c4874f1ccd567e9a1328fb3ecb70443038d1aa7e3cffa4bb828b0283f7",
+        "bytes": 158208
+      },
+      {
+        "path": "GsFoundation.NpcFreshConstruction.pdb",
+        "sha256": "d913150bde0b8bb0334dcfd7ceb51e0febc3f7c8d2fa8ffe1611bbfaa8429b89",
+        "bytes": 39208
+      },
+      {
+        "path": "GsFoundation.NpcLateChildren.dll",
+        "sha256": "7b6e9b5ca26311f79331cbfa276f43550d60a97febe9741afac8d03613feeee9",
+        "bytes": 10752
+      },
+      {
+        "path": "GsFoundation.NpcLateChildren.pdb",
+        "sha256": "59ec53ffd7a99c2708600dc0976d36d987f502ec5a014a2d33016e382e351a75",
+        "bytes": 12032
+      },
+      {
+        "path": "GsFoundation.PassiveRegeneration1228.dll",
+        "sha256": "571e0c1406e9f5a6d61c1e3cf9fb2afbcaf1a49a83ad7914675966b8373d46c5",
+        "bytes": 42496
+      },
+      {
+        "path": "GsFoundation.PassiveRegeneration1228.pdb",
+        "sha256": "ced751f71b14dc8faa448973ecb025790aa4e1b999562f06000b2e9a46f2cd47",
+        "bytes": 17280
+      },
+      {
+        "path": "GsFoundation.PlayerBaseAttributes.dll",
+        "sha256": "02a057e1bcae415d25c56db10c4e6169b32fb8470479135a8a492655278ad97f",
+        "bytes": 16896
+      },
+      {
+        "path": "GsFoundation.PlayerBaseAttributes.pdb",
+        "sha256": "b0d9d524e3bde37afd8123ab124f55a0f05f3db2cfec4d720ca03daaf4693c6b",
+        "bytes": 12796
+      },
+      {
+        "path": "GsFoundation.PlayerBaseRecordSource.dll",
+        "sha256": "86e90449f384eda6c678538a58c533b8034c03093d52602ec3b2c87c6366fa4f",
+        "bytes": 14336
+      },
+      {
+        "path": "GsFoundation.PlayerBaseRecordSource.pdb",
+        "sha256": "da848d3a18157c10bfd1867e73f097528046459a37846793fd7dbb6d3c4b4270",
+        "bytes": 12292
+      },
+      {
+        "path": "GsFoundation.PlayerCallbackBinding.dll",
+        "sha256": "82d21e1496561a21d48798c2b8f6ffd429aeef9bb2779565c17d92457af46e5d",
+        "bytes": 8192
+      },
+      {
+        "path": "GsFoundation.PlayerCallbackBinding.pdb",
+        "sha256": "e4e449b04d33b6f2a0bac4c1bce81609e361b05b6c93245f3a1a5d54e788e976",
+        "bytes": 11688
+      },
+      {
+        "path": "GsFoundation.PlayerLocalQueueConsumer.dll",
+        "sha256": "6acb45019759c660371901795335f17168eacdf98f8a0b38aae9a48758cfdc9b",
+        "bytes": 10752
+      },
+      {
+        "path": "GsFoundation.PlayerLocalQueueConsumer.pdb",
+        "sha256": "61dbbe84839fde4ed6eb2709312d648ee31f67ebae2fdb42359a0567b0dfd4b5",
+        "bytes": 12360
+      },
+      {
+        "path": "GsFoundation.PlayerPreCheckerCallbacks.dll",
+        "sha256": "59ced1c8507f45db0a91e3689c55a010be0a8be7be97cb277bb479457ce1cdfd",
+        "bytes": 8704
+      },
+      {
+        "path": "GsFoundation.PlayerPreCheckerCallbacks.pdb",
+        "sha256": "07632e80a7a8294209bbe3821eef2baed989c5bac6f1c6a588ea5bafdba39385",
+        "bytes": 11788
+      },
+      {
+        "path": "GsFoundation.PlayerPreCheckerLeaves.dll",
+        "sha256": "7742304d4258c7275015ac2538956a5bcf1da7bb4e703d85475fe39568f078b0",
+        "bytes": 6144
+      },
+      {
+        "path": "GsFoundation.PlayerPreCheckerLeaves.pdb",
+        "sha256": "3cd698f7515c1934f06057c19edf3421af3a0153b6835ff36e5cec483f0dc82f",
+        "bytes": 11324
+      },
+      {
+        "path": "GsFoundation.PlayerTaskSetter.dll",
+        "sha256": "c0b74adad208677e1e118b2c60f098a1416a638acd75e9617266084ca1747b8e",
+        "bytes": 8704
+      },
+      {
+        "path": "GsFoundation.PlayerTaskSetter.pdb",
+        "sha256": "1f18684e8fa218581b9ac7c3a36ce931d3968adbdf5b4a03a1b354c36f98d4f0",
+        "bytes": 12084
+      },
+      {
+        "path": "GsFoundation.PlayerTaskStateBinding.dll",
+        "sha256": "0f58bef9a1c353fd6ec87eb226662e6b0c18d0a2cab137890b8ad7ab9e7d9ae7",
+        "bytes": 156160
+      },
+      {
+        "path": "GsFoundation.PlayerTaskStateBinding.pdb",
+        "sha256": "f0edbe50fa874225d42bfb18fff790b9ec199611f7f7d34a852be2476b28028c",
+        "bytes": 14468
+      },
+      {
+        "path": "GsFoundation.PlayerZeroAttackSource.dll",
+        "sha256": "c04b6bbadbee5311a5d64220bc2ab70a18b647df276c8b4b84bea62416fc2219",
+        "bytes": 13824
+      },
+      {
+        "path": "GsFoundation.PlayerZeroAttackSource.pdb",
+        "sha256": "d409f478096e2e151024a2c466bc321eadb6f07ef7a863dd461974d87a0ff0de",
+        "bytes": 12320
+      },
+      {
+        "path": "GsFoundation.RegionReceivers.dll",
+        "sha256": "49bfa3e489ae9769eee6d6437b0e5862452420be4b3cf995f0ac8a260f7157a0",
+        "bytes": 6656
+      },
+      {
+        "path": "GsFoundation.RegionReceivers.pdb",
+        "sha256": "5cf43028a53e3b90f24fdc27a929ee37e96fbdd3417976875dcb831bab4c3266",
+        "bytes": 11448
+      },
+      {
+        "path": "GsFoundation.RegionTopology.dll",
+        "sha256": "2bcc9310f2be9686c2128dc428e38dae365c28710a54fb92e3f4d840db0f4a27",
+        "bytes": 12800
+      },
+      {
+        "path": "GsFoundation.RegionTopology.pdb",
+        "sha256": "762a65b14fc161713898e9b7fe8b867a4bdb3b845d315e2801d93b6e02608d81",
+        "bytes": 12340
+      },
+      {
+        "path": "GsFoundation.RelationVectorBinding.dll",
+        "sha256": "e06ceeaccffae65c8c9268dd5497ca6dfc15d7797c5d10969f7ce2b58b0fa758",
+        "bytes": 24064
+      },
+      {
+        "path": "GsFoundation.RelationVectorBinding.pdb",
+        "sha256": "744b39d4ab8ac1b66492955132047de5cb039bf43f474e0d261ca04c51ac9b55",
+        "bytes": 16272
+      },
+      {
+        "path": "GsFoundation.ScalarPairAttributeHelpers.dll",
+        "sha256": "ce6606af8276b80e072fb51b737d636c54bf94cccfb7759008b38f993a255ded",
+        "bytes": 13824
+      },
+      {
+        "path": "GsFoundation.ScalarPairAttributeHelpers.pdb",
+        "sha256": "f2ba7b339806f4a2d03e15413d88201567d8ef558b06411d959b11cab75500f1",
+        "bytes": 12632
+      },
+      {
+        "path": "GsFoundation.SendBuffer.dll",
+        "sha256": "0e3e15e05cfb3207b16d109d5ecb5e83f9dee9ec4e4062a791fed5729a3692e9",
+        "bytes": 24064
+      },
+      {
+        "path": "GsFoundation.SendBuffer.pdb",
+        "sha256": "4ec86a514701ef883ea64de959371db3e03b5dc841e3218ce75dab7da579ad90",
+        "bytes": 13600
+      },
+      {
+        "path": "GsFoundation.Slot0AttributeCaller.dll",
+        "sha256": "23ee8ede6226618d0cef60da51321d9bf34034f0824249bbffb526991b3ff7cd",
+        "bytes": 8704
+      },
+      {
+        "path": "GsFoundation.Slot0AttributeCaller.pdb",
+        "sha256": "d5ce784a8cdd8c3383527b6202689b56679cad2b71a3a915901ec863a382d4e6",
+        "bytes": 13076
+      },
+      {
+        "path": "GsFoundation.Slot9AttributeCaller.dll",
+        "sha256": "97856c7c5142e36fbee3b9e9ba107a39229620a4f7e73b25a164e0be2ea61432",
+        "bytes": 6144
+      },
+      {
+        "path": "GsFoundation.Slot9AttributeCaller.pdb",
+        "sha256": "74ab5ba88da45b7c501671fcf984e481e446af47582f76a1c371a51976b851ad",
+        "bytes": 11172
+      },
+      {
+        "path": "GsFoundation.SourceFrameClock.dll",
+        "sha256": "97ef146ce208344f0274f57f05dfbf672d26d0216648ccbfd8a05b756820fa7c",
+        "bytes": 12288
+      },
+      {
+        "path": "GsFoundation.SourceFrameClock.pdb",
+        "sha256": "cf30be25ba33e9886cd127fc4b72b52d5b0f5ebd6f076a2f518b844d0f54c106",
+        "bytes": 11732
+      },
+      {
+        "path": "GsFoundation.SourceLoop.dll",
+        "sha256": "fd579aa8691d1a2d70725fd709cc8265c463f1825a925cf4b3fd31fd3027e809",
+        "bytes": 14848
+      },
+      {
+        "path": "GsFoundation.SourceLoop.pdb",
+        "sha256": "2eea1097e99512c0cce45ab3f2325e2e072b4fa9b898b7052f334d8068b17202",
+        "bytes": 12952
+      },
+      {
+        "path": "GsFoundation.WalkDispatch.dll",
+        "sha256": "cd631495a28a69b4c4c790001d82a328b6203a43d03f9860297ea7c757102a43",
+        "bytes": 49664
+      },
+      {
+        "path": "GsFoundation.WalkDispatch.pdb",
+        "sha256": "5ed3488ea9baa040040673fac25363afa1d16b2fa62230754911179e9afd9525",
+        "bytes": 19064
+      },
+      {
+        "path": "GsFoundation.WalkStep.dll",
+        "sha256": "4dacebe32a928577445f38cc73205a3672ac20e3cba973d39be51007d9de161e",
+        "bytes": 1368576
+      },
+      {
+        "path": "GsFoundation.WalkStep.pdb",
+        "sha256": "043f9d92552ae8c534745f7ec7cf37b60bf97f73fe0d69045a2e64aa4b02ab58",
+        "bytes": 175264
+      },
+      {
+        "path": "GsFoundation.WorldSetTime24.dll",
+        "sha256": "6ad964fbe9c2a5e8dfa764654d2eb86bd4b62b7ca94a07293597afc1c50bfe50",
+        "bytes": 6656
+      },
+      {
+        "path": "GsFoundation.WorldSetTime24.pdb",
+        "sha256": "ee96dd0124f8c74152eedd58a3a9dcdc0f59a61e9b41af1e095e746653b0e8df",
+        "bytes": 11536
+      },
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "sha256": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c",
+        "bytes": 15062528
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "sha256": "bfcd92a7bfdd174fb984240a61c311cd665a32437b6f4e68fa236da6eea876f3",
+        "bytes": 1221984
+      },
+      {
+        "path": "Jianxia2.BusinessScripts.dll",
+        "sha256": "e3c8c318ab21d85947d08de0a9ff1b790af38c624732f2b488ff590acfcbc1b1",
+        "bytes": 658432
+      },
+      {
+        "path": "Jianxia2.BusinessScripts.pdb",
+        "sha256": "c3926dfa3144d5feac3e74f67238bb33ca432adfb30b31fee3a75fed882126b0",
+        "bytes": 130456
+      },
+      {
+        "path": "Jianxia2.MobileMetric.dll",
+        "sha256": "8a2faefa3fa8b989498114e9012c928fd8e27d167ea9e631f3cd26452add850e",
+        "bytes": 25088
+      },
+      {
+        "path": "Jianxia2.MobileMetric.pdb",
+        "sha256": "1acf39a6e1fc28d6fd3892aeefd363e9775261d0a900ba2e0006cde60b249ad6",
+        "bytes": 15128
+      },
+      {
+        "path": "Jianxia2.MobileSourceMovementOrder.dll",
+        "sha256": "dee6c2ad5970f6c81850369ccbbb070736f729a50f00bcd8247efae004a16375",
+        "bytes": 17920
+      },
+      {
+        "path": "Jianxia2.MobileSourceMovementOrder.pdb",
+        "sha256": "5dfd5d56299919b9ae892349f8b97931c8a571c0c56a13802b14a69f00cfb989",
+        "bytes": 13776
+      },
+      {
+        "path": "Jianxia2.MobileWorldRegions.dll",
+        "sha256": "bf5e3c5e667dff51239fdf1739b0c880dde5ea9dbe77737bc620bfac5cfb0fe4",
+        "bytes": 27648
+      },
+      {
+        "path": "Jianxia2.MobileWorldRegions.pdb",
+        "sha256": "46717d78c87baa262c7ed8be30209ab0fb0eb6108fe5976c5f878fa86b9421c1",
+        "bytes": 15064
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261",
+        "bytes": 2384896
+      },
+      {
+        "path": "Jianxia2.Shared.pdb",
+        "sha256": "d6347d62dd8a8483dc2359be3181b41cebb03601557c78f915f13c4af5a36354",
+        "bytes": 403252
+      },
+      {
+        "path": "Jianxia2.SourceMapDefinitions.dll",
+        "sha256": "073829181f6fd72c9f51fc8d2b2f23a3cb5cd08d481ea7584df41bffda525db7",
+        "bytes": 36352
+      },
+      {
+        "path": "Jianxia2.SourceMapDefinitions.pdb",
+        "sha256": "72e579f36e3028259a790a79b2bf8c7eaac7a80824d2d45ed19252f0a9abaadd",
+        "bytes": 17632
+      },
+      {
+        "path": "MobileAttributeProtocol.dll",
+        "sha256": "8a1b20321cbc8b96bcbbedb701cd79ce7e1f62a671b332431f851b9c51318005",
+        "bytes": 18944
+      },
+      {
+        "path": "MobileAttributeProtocol.pdb",
+        "sha256": "b376c14a4b30bc56f72a2b63ea79f5cd5e0890770ecbdb8523bf3d10e74487c8",
+        "bytes": 12948
+      },
+      {
+        "path": "MobileWorldProtocol.dll",
+        "sha256": "8072cc1fbcce256d5631555da5b11b76ee4ef7c48222cf321e1583019484f4ac",
+        "bytes": 236544
+      },
+      {
+        "path": "MobileWorldProtocol.pdb",
+        "sha256": "ff24c792526aff2a5f3ae320b4cb57487b3dd7102ca69114cf22dc6f9c0ee6b5",
+        "bytes": 71564
+      },
+      {
+        "path": "New.GsSourceSpawnCatalog.dll",
+        "sha256": "74707c2795fe0793b8dbcaa547b116d844c393e115357f1917ea7a64cc55dcdc",
+        "bytes": 41984
+      },
+      {
+        "path": "New.GsSourceSpawnCatalog.pdb",
+        "sha256": "09aa51a8e992d2b5529ee7c5721def784b7e9a9b282e714785b62cf32c5214f5",
+        "bytes": 19624
+      },
+      {
+        "path": "Recovered.GsConfiguration.dll",
+        "sha256": "58518637079778e84f852e775fdf1e77f69734050fbd2c57496d457647f16d56",
+        "bytes": 61440
+      },
+      {
+        "path": "Recovered.GsConfiguration.pdb",
+        "sha256": "d7f5ed10b43493b0476185848880b2c1831fb3353ca60713926f40a88248f545",
+        "bytes": 25304
+      },
+      {
+        "path": "Recovered.GsFiles.dll",
+        "sha256": "481523697fb348d2404752fc0376dc6947cd59394a9e60596ff088aceb3c4ce8",
+        "bytes": 15872
+      },
+      {
+        "path": "Recovered.GsFiles.pdb",
+        "sha256": "0317dfa10b2df625cbf83c8ea96fa2a9016cd3afc46338edf83efb9bdf9b0f84",
+        "bytes": 12816
+      },
+      {
+        "path": "Recovered.GsMaps.dll",
+        "sha256": "b8aa6194b4fa1ecac0ceb23ac12c7a8ece0efc8cf38d557803c30af26568e69b",
+        "bytes": 24064
+      },
+      {
+        "path": "Recovered.GsMaps.pdb",
+        "sha256": "51cf0534be857847f0ae8ec43142b292ac0264ec068569a3441fb2f0c7f7f1df",
+        "bytes": 14548
+      },
+      {
+        "path": "Recovered.GsPak.dll",
+        "sha256": "e1f0ab8e4843c392783452c224e51b5dc1b36892c08bc069e24146fe4905f13b",
+        "bytes": 16896
+      },
+      {
+        "path": "Recovered.GsPak.pdb",
+        "sha256": "bef1b3cfa2d3a0705c736aa006b55eaed06066b1ee13cc50f280ad69d238329d",
+        "bytes": 13704
+      },
+      {
+        "path": "Recovered.GsRegionGrid.dll",
+        "sha256": "c620e573b831446bd45e320b2f729a4781d9405bf1a36665cf0a3b5338c18fc3",
+        "bytes": 16384
+      },
+      {
+        "path": "Recovered.GsRegionGrid.pdb",
+        "sha256": "a6342fae5647ddb7c20075bf8791570240c7a622d4dd747016a09275ea766303",
+        "bytes": 13276
+      },
+      {
+        "path": "Recovered.GsWorldSlotAllocation.dll",
+        "sha256": "bbf5e589cc01da961dd38a7c32c72ba02b1677a83a56a13328a684f04d8bcf75",
+        "bytes": 15872
+      },
+      {
+        "path": "Recovered.GsWorldSlotAllocation.pdb",
+        "sha256": "19f5ae4e31be663f3c2fdcc0598bcaaebabe3dc55cb9ecef6f20af16d9d3cc01",
+        "bytes": 12736
+      },
+      {
+        "path": "Recovered.SystemTimeTask.dll",
+        "sha256": "6a00cb8c34daaf66709233ab5c1b1d08d2024502a62d3d523005cd53dd65a16f",
+        "bytes": 9216
+      },
+      {
+        "path": "Recovered.SystemTimeTask.pdb",
+        "sha256": "dc15a2e021ddb9fb7c1a5f44dce4642d25b99de79ec00014a82ca494e474c59e",
+        "bytes": 12008
+      },
+      {
+        "path": "SourceItems/Resources/source-item-capabilities.json",
+        "sha256": "10988792c68c43eb055d3798f8cea5549c1382868286b0e27771c23bcd16564b",
+        "bytes": 2649
+      },
+      {
+        "path": "SourceItems/Resources/source-item-capabilities.sha256",
+        "sha256": "1e6751129f92254ab6f5c14fa879687d44f9dde1eda6c763ce2ec39d12f9a7a2",
+        "bytes": 65
+      }
+    ],
+    "scope": "stable ordinary copy of parent-staged actual Host full build; lifecycle producer integrated; no Host build or full source-tree copy by this lane"
+  },
+  "parentOwnedFullHostBuild": {
+    "dllSha256": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c",
+    "sourceDocuments": 679,
+    "mismatches": 0,
+    "proof": "parent-host-build-proof.json.gz"
+  },
+  "independentBuildProof": "build-source-proof.json",
+  "directApiChecks": 36,
+  "selectedSourceRows": [
+    2,
+    13,
+    1412,
+    4870,
+    4871
+  ],
+  "queryChecks": {
+    "status": "PASS",
+    "checks": 110,
+    "cases": [
+      {
+        "physicalLine": 2,
+        "view": "lifecycle-seeds",
+        "readerResultSha256": "f15abd0319f083b0ff5076249828373d7fd5c3c879df1e62029fffe9cb46fc59"
+      },
+      {
+        "physicalLine": 13,
+        "view": "lifecycle-seeds",
+        "readerResultSha256": "6c3d0d09b1e46aab0c46750c7fbb7d301d41f7e61cb97db9cf57d3e7e6e362ee"
+      },
+      {
+        "physicalLine": 1412,
+        "view": "lifecycle-seeds",
+        "readerResultSha256": "1274ca67920f360563988a6f3eeb5290a9f200a86f4ef6e88109e8dcb2395665"
+      },
+      {
+        "physicalLine": 4870,
+        "view": "lifecycle-seeds",
+        "readerResultSha256": "cb89ec45a8d1c4d2b848cd671b0c29a4f010d4e30db807441a9d675a4c12d707"
+      },
+      {
+        "physicalLine": 4871,
+        "view": "lifecycle-seeds",
+        "readerResultSha256": "3a651fc785cd1ccf269241aa035d73c76088935fe66c57998075e97e22bf23dc"
+      }
+    ],
+    "oldExactJsonParity": [
+      "npc/raw",
+      "npc/behavior",
+      "npc/skill-references",
+      "npc/signed-slots",
+      "npc/native-seeds",
+      "npc/combat-seeds",
+      "npc/motion-seeds",
+      "npc-placement/raw",
+      "npc-placement/script",
+      "task/progress-declarations/920",
+      "map/client-map/4",
+      "map/client-map/7"
+    ],
+    "mapReaderPin": "b1d9aba3350c2574dfd7a0f2c63d1a8215b7ce1de7295ac8039645236ef5876c",
+    "allOtherReaderPinsUnchanged": true,
+    "taskProgressViewPreserved": true,
+    "integratedHostProducer": true,
+    "newFullHostBuiltByThisLane": false,
+    "largeSourceTreeCopied": false,
+    "originalExecuted": false,
+    "hostStarted": false,
+    "gameplayExecuted": false,
+    "currentActorObserved": false,
+    "schedulerInvoked": false
+  },
+  "staticNativeFilesReproduced": 4,
+  "narrowTextProtections": [
+    "docs/source-monster-lifecycle-seeds/dword-producers-default0-default1.asm",
+    "docs/source-monster-lifecycle-seeds/conditional-initial-dword-stores.asm",
+    "docs/source-monster-lifecycle-seeds/empty-cell-versus-atoi-default-branch.asm",
+    "docs/source-monster-lifecycle-seeds/native-pins.json"
+  ],
+  "checkoutFixture": "checkout-byte-protection.json",
+  "newHostBuildByThisLane": false,
+  "largeSourceTreeCopied": false,
+  "oldNumericReaderChanged": false,
+  "taskProgressViewPreserved": true,
+  "projectOrPreflightChanged": false,
+  "actorStateObserved": false,
+  "schedulerInvoked": false,
+  "originalExecuted": false,
+  "hostStarted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "sharedMirrorWritten": false,
+  "publicationGitWritten": false
+}

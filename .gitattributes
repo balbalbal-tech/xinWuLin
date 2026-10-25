@@ -998,3 +998,9 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 /docs/item-configuration/native-usable-initial-write/constructor-disassembly.txt -text
 /docs/item-configuration/native-usable-initial-write/helpers-disassembly.txt -text
 /docs/item-configuration/native-usable-initial-write/producer-disassembly.txt -text
+
+# NPC lifecycle native-evidence exact static reproduction bytes.
+/docs/source-monster-lifecycle-seeds/dword-producers-default0-default1.asm -text
+/docs/source-monster-lifecycle-seeds/conditional-initial-dword-stores.asm -text
+/docs/source-monster-lifecycle-seeds/empty-cell-versus-atoi-default-branch.asm -text
+/docs/source-monster-lifecycle-seeds/native-pins.json -text

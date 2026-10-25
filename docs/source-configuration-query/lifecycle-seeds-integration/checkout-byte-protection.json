@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "fixture": "disposable no-remote Git index checkout, deleted on exit; no commit or publication repository mutation",
+  "coreAutocrlf": true,
+  "protectedExactPaths": [
+    {
+      "path": "docs/source-monster-lifecycle-seeds/dword-producers-default0-default1.asm",
+      "consumer": "tools/source-monster-lifecycle-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "d6b8f2fec7013674eb3077cda94d8559316ebd55e441019de504d5860ba0add7",
+      "unprotectedCheckoutSha256": "ca2a231c23ca894d8cb0d8eb8cd1e7012e843088906f001c4106ac55c4ba8cac",
+      "protectedCheckoutSha256": "d6b8f2fec7013674eb3077cda94d8559316ebd55e441019de504d5860ba0add7",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-lifecycle-seeds/conditional-initial-dword-stores.asm",
+      "consumer": "tools/source-monster-lifecycle-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "42556d0e0e08dbbd40d2bc15ca44739bf698e019a8dc01f1053201398e3d9f2e",
+      "unprotectedCheckoutSha256": "ee5f23355ce858f05ccee70926813acc7b1d339eb9267e28a07ef3b5b8937c2a",
+      "protectedCheckoutSha256": "42556d0e0e08dbbd40d2bc15ca44739bf698e019a8dc01f1053201398e3d9f2e",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-lifecycle-seeds/empty-cell-versus-atoi-default-branch.asm",
+      "consumer": "tools/source-monster-lifecycle-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "659cdfa8a0c5bc34bd7af31ae84fa2cbef386a75123a158cdf23d3c2605b9d53",
+      "unprotectedCheckoutSha256": "5f489673f60891696a73a24bed3ee7bdfcb6b35538898cf8813bb77b366dc3d6",
+      "protectedCheckoutSha256": "659cdfa8a0c5bc34bd7af31ae84fa2cbef386a75123a158cdf23d3c2605b9d53",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-lifecycle-seeds/native-pins.json",
+      "consumer": "tools/source-monster-lifecycle-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "e36dd36d9488991810b7852bf40ff88e54bea7b3196c8682b1c9b69377e55207",
+      "unprotectedCheckoutSha256": "24d407e7c718250689f6a9292b6e2cf3275f862e5199bf866d0594900d140922",
+      "protectedCheckoutSha256": "e36dd36d9488991810b7852bf40ff88e54bea7b3196c8682b1c9b69377e55207",
+      "requiresNarrowTextProtection": true
+    }
+  ],
+  "compressedControl": {
+    "path": "tools/source-configuration-query/lifecycle-seeds-check/direct-api.v1.json.gz",
+    "sha256": "5a1464b0e40103361f5cae8011d3b4d6302983129344f7e485e3612d0159116a",
+    "binaryAutodetectionPreservesBytes": true
+  },
+  "broaderPatternAdded": false,
+  "sourceOrQueryProtectionsAdded": false,
+  "parentGitWritten": false
+}

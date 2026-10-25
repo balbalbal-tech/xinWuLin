@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "componentOnly": true,
+  "newFullHostBuild": false,
+  "sourceDocumentsVerified": 6,
+  "referencedHostCopyExact": true,
+  "reports": [
+    {
+      "dll": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "dllSha256": "8b6088471aea9294768e7e5627608e10305d151d9723c30c4cf942ef3fd2bc24",
+      "pdbSha256": "cfe86da0d51cada80ad7a83da59f976f5ab1dba4dec53cbf2e94b351ebf671ff",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterConfiguration.cs",
+          "sha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325",
+          "pdbDocumentSha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+          "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe",
+          "pdbDocumentSha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterSkillReferences.cs",
+          "sha256": "44c708ddec595b551e43e57b8cd66b7c3b3fe0f2c5437fecdf3815a3fa99377d",
+          "pdbDocumentSha256": "44c708ddec595b551e43e57b8cd66b7c3b3fe0f2c5437fecdf3815a3fa99377d"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/JingangSource.cs",
+          "sha256": "af0e7e05d741efc25a0a60324c460fe7a6926af1571ee38492743374dbd6bf02",
+          "pdbDocumentSha256": "af0e7e05d741efc25a0a60324c460fe7a6926af1571ee38492743374dbd6bf02"
+        }
+      ]
+    },
+    {
+      "dll": "/workspace/scratch/82170c2f696a/npc-lifecycle-seeds-20261025/overlay/tools/source-monster-lifecycle-seed-check/bin/Release/net8.0/SourceMonsterLifecycleSeedCheck.dll",
+      "dllSha256": "df6678635a52c5939d59dfa49502dcf0ac1d358adedbc7ed6cbdc2b2a8174a98",
+      "pdbSha256": "4ce2b0d8f76a014f885f5fc57ec6931d3e9dbcd14b42c13b771671b2b21b0a70",
+      "verified": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-lifecycle-seeds-20261025/overlay/server-business/Online/SourceMonsterLifecycleSeeds.cs",
+          "sha256": "06ef707b66892e810a1937384120f975aad82df79d81a7d38a7a468d23140a86",
+          "pdbDocumentSha256": "06ef707b66892e810a1937384120f975aad82df79d81a7d38a7a468d23140a86"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/npc-lifecycle-seeds-20261025/overlay/tools/source-monster-lifecycle-seed-check/Program.cs",
+          "sha256": "c468aa6ed5608f5f14875e56aa39632211b19942411a5f9ae33209b7433d3afd",
+          "pdbDocumentSha256": "c468aa6ed5608f5f14875e56aa39632211b19942411a5f9ae33209b7433d3afd"
+        }
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "hostStarted": false
+}

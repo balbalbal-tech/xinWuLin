@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": 109387,
+  "sourceRows": 4952,
+  "seedFields": 9904,
+  "unsupported": 0,
+  "emptyDefaultCounts": [
+    1277,
+    4794
+  ],
+  "nonBooleanRegenSeeds": [
+    {
+      "line": 4870,
+      "name": "\u5251\u9B42_\u540C\u4F34",
+      "raw": "58",
+      "getterInteger": 58,
+      "templateBits": 58
+    },
+    {
+      "line": 4871,
+      "name": "\u90AA\u4ED9\u4EBA_\u540C\u4F34",
+      "raw": "90",
+      "getterInteger": 90,
+      "templateBits": 90
+    }
+  ],
+  "projectionSha256": "66abd1eb5e5e5ddf5344e11f258f331c26fc46ba60a7a7a02037019cb99fca0e",
+  "syntheticCases": 29,
+  "componentOnly": true,
+  "runtimeEnabled": false,
+  "originalExecuted": false,
+  "scope": "new two-field authenticated configuration only; no actor state, HP calculation, scheduler, clocks, original executable, Lua or gameplay"
+}

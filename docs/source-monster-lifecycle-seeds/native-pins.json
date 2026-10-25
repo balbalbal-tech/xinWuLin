@@ -1,0 +1,123 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "windows": [
+    {
+      "group": "dword-producers-default0-default1",
+      "start": "0x5f72e1",
+      "endExclusive": "0x5f731a",
+      "sha256": "acc12b30c81a37b613df789dc0bdcc8e528d50760bc9e37a62605411fdbb057c",
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "dword-producers-default0-default1",
+      "start": "0x5f7a2d",
+      "endExclusive": "0x5f7a6e",
+      "sha256": "847bea380577af1402237d4b3d5ab22325ed8fcd8be3b267b184dc93508d3e72",
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "conditional-initial-dword-stores",
+      "start": "0x5adb17",
+      "endExclusive": "0x5adb28",
+      "sha256": "5698858c977495cb268c773554be622e97304806aa0657047bb884ea0b41c59c",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "conditional-initial-dword-stores",
+      "start": "0x5ad58e",
+      "endExclusive": "0x5ad5b5",
+      "sha256": "6a8d700ec8498fbcb5fd9b164722c3b39f569fbc5e880b22ea85d30ecf5bb98a",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "empty-cell-versus-atoi-default-branch",
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a",
+      "containingFde": {
+        "start": "0xf5afd8",
+        "endExclusive": "0xf5b052",
+        "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+      }
+    },
+    {
+      "group": "empty-cell-versus-atoi-default-branch",
+      "start": "0xf5b774",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "bbb77f7a5c053a8ffe7aadf595eb75a975163d09dd785e60099244ba01a609ac",
+      "containingFde": {
+        "start": "0xf5b6f0",
+        "endExclusive": "0xf5b7f3",
+        "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+      }
+    }
+  ],
+  "exactInstructions": [
+    {
+      "pc": "0x5f730b",
+      "hex": "b900000000ba0a000000"
+    },
+    {
+      "pc": "0x5f7a53",
+      "hex": "b901000000ba2e000000"
+    },
+    {
+      "pc": "0x5f7a68",
+      "hex": "898530fbffff"
+    },
+    {
+      "pc": "0x5adb22",
+      "hex": "8990c0180000"
+    },
+    {
+      "pc": "0x5ad59c",
+      "hex": "8990d0140000"
+    },
+    {
+      "pc": "0xf5b786",
+      "hex": "b8ffffffff"
+    },
+    {
+      "pc": "0xf5b7ec",
+      "hex": "b801000000"
+    },
+    {
+      "pc": "0xf5b046",
+      "hex": "8910"
+    }
+  ],
+  "getterVtableAddressPoint": "0x1c269b0",
+  "getterSlot": "0x50",
+  "getter": "0xf5afd8",
+  "facts": [
+    "column10 default0 direct getter output template DWORD54; actor DWORD18c0",
+    "column46 default1 temporary DWORD copied into templatef0; actor DWORD14d0 before actor-kind5 branch",
+    "copy stored cell length0 returns -1; successful nonempty copy returns1; integer getter uses atoi only for return1 else supplied default",
+    "present 54-cell authored rows only: exact empty cell default, nonempty whitespace/nonnumeric atoi0 within existing int32 subset"
+  ],
+  "unavailable": [
+    "native loading or constructor reachability",
+    "actual actor values and lifecycle state",
+    "regeneration behavior/amount and Boolean classification",
+    "respawn scheduling, clocks and time conversion"
+  ]
+}
