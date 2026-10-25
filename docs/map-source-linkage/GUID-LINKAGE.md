@@ -22,25 +22,28 @@ readiness/catalog fields remain unchanged.
 
 ## What this does NOT prove
 
-Meta GUID equality proves which navigation asset the export identifies. It does not
-prove that the original scene's `NavMeshSettings.m_NavMeshData` actually references that
-GUID. **Zero original scene→navigation references were verified in this pass.**
-`sceneToNavReferenceVerified`, `physicalSceneBindingProven`, `renderReady` and activation
-remain false. An Addressables load-key→physical scene binding is also still unproven.
-The 691 unknown legacy GS/client relationships remain untouched.
-
-Neither priority scene was present in the current local source witness root:
+The original scenes for maps **25 and 8** are now actual byte witnesses. Both pass
+Git blob/size and source SHA-256 checks and the strict single class-196
+`NavMeshSettings.m_NavMeshData` parser: their GUID, fileID 23800000 and type 2 match
+the exact original navigation meta files listed above. `sceneToNavReferenceVerified`
+is true for these two rows only; the other 27 materialized source scene edges remain pending.
 
 - `Assets/AssetUse/Scene/10025_quanzhou.unity`: 44,497,835 bytes, Git blob
-  `d1f9e012948b2d97f108d457d419d7d6bccb15ee`.
+  `d1f9e012948b2d97f108d457d419d7d6bccb15ee`, SHA-256
+  `45f662b274c95d140e8c868e928c8b36052c751e338c14667ab126c04d8b8441`.
 - `Assets/AssetUse/Scene/10008_quanzhoufuxi.unity`: 13,080,411 bytes, Git blob
-  `990fc5595e747ed6aba3beb672ed564b46bd475f`.
+  `990fc5595e747ed6aba3beb672ed564b46bd475f`, SHA-256
+  `9f27e55d64ad4518a02efe9c2391b46fa9d89df91c35377c407d455645f813b6`.
 
-Connected file reads bounded to lines 1–100 returned successful metadata but empty content
-for both. The exact map25 Git blob request failed with `Transport closed`, without bytes.
-This is an unresolved source-byte retrieval limit, **not a claim that the source files
-are absent or that access was denied**. No repeated large-blob retrieval was attempted.
-The other scene payloads were not broadly downloaded; their reference edges remain pending.
+The earlier empty connector responses and transport failure were overcome by official
+GitHub Contents directory metadata and its supplied download URLs in the cloud.
+No transient URLs or credentials are retained in published evidence.
+
+This proves original **scene→navigation**, not the original Addressables
+**resource loading key→physical scene** registry. `physicalSceneBindingProven`,
+`renderReady` and activation remain false. The 691 unknown legacy GS/client associations
+remain unknown. Neither scene byte availability nor navigation references prove rendering,
+projection, geometry correctness or gameplay readiness.
 
 ## Reusable strict checker
 
@@ -66,4 +69,4 @@ pin; it still cannot grant renderer closure, native projection or gameplay admis
 58 source-meta byte verifications, all 1,723 prior query identities and all 189 current
 GUID evidence rows passed. Five malformed synthetic parser fixtures were rejected; those
 fixtures are explicitly not original scene evidence. No Host, client, GUI, listener,
-gameplay or deployment was run. The preceding seven-file readiness batch is unchanged.
+gameplay or deployment was run. The original readiness snapshot is refreshed in this batch to 29 native nav witnesses and two scene witnesses.

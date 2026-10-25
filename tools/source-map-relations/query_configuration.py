@@ -19,9 +19,9 @@ PINS = {
 RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
 RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
 READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
-READINESS_PIN = '853f2b919532c101095640bd282f3b5a9942701d509010f56be354ea5671cd8f'
+READINESS_PIN = '6dae61ed1a8ae434b3b512823a84426378c7004e39da9c09aa699f7528e239b9'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
-GUID_PIN = '5cc17b4e94dc8ade12bd4d1e86ee336810dd9730b892a8ea04a4fc4153c60e5a'
+GUID_PIN = 'b00c0e07d335fbd584cea6f57780ba710fed93d4cc16fc4d729f919f58b89823'
 MAX_GZIP = 2 * 1024 * 1024
 MAX_JSON = 16 * 1024 * 1024
 

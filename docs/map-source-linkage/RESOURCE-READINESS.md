@@ -18,11 +18,11 @@ NavMeshData Git-tree leaf inventory is recorded separately with blob IDs and byt
 | Source client maps | 189 | Original database identities |
 | Exact declared loading-key matches in conversion catalog | 39 | 29 converted, 10 failed; no physical identity inferred |
 | Converted navigation compressed AND decoded hashes verified | 29 | 2,863,518 compressed bytes; actual payload read |
-| Original Unity NavMesh bytes verified against source SHA-256 | 28 | Actual source payloads, not only file names |
+| Original Unity NavMesh bytes verified against source SHA-256 | 29 | Actual source payloads, not only file names |
 | Original scene/nav paths present in pinned Unity Git trees | 29 pairs | Exact paths from navigation metadata; metadata presence, not scene byte verification |
 | Godot map / rendering / ground byte witnesses | 1 each | Map25, exact existing manifest hashes |
 | Existing reviewed NEW profile source witnesses cross-matched | 2 | Maps25/9, exact scene path/hash, native nav path/hash/GUID and exported nav hash |
-| Original scene bytes verified in this pass | 0 | Scene payloads not materialized; not claimed missing |
+| Original scene bytes verified | 2 | Maps25/8; exact source SHA-256 and Git blob independently checked |
 | Renderer-ready maps / new GS associations / activated maps | 0 | Dependency closure and admission are not established |
 
 The remaining 150 client maps have no declared loading-key entry in these particular
@@ -47,21 +47,20 @@ an unprovided local file is mislabeled as complete physical closure or absence u
 The recovered Unity project's `Assets/Scripts/Assembly-CSharp/Resource/AddressableManager.cs`,
 blob `f1291ac7ba794612089eda8c57cc8ba0e2dd5187`, explicitly replaces original asset handling
 with Resources and removes scene-loading support. It is not an original Addressables
-catalog. Textures/materials/dependencies, original scene bytes, actual load binding,
+catalog. Textures/materials/dependencies, remaining original scene bytes, actual load binding,
 projection, fresh entry and renderer behavior remain separate requirements. Even map25's
 verified converted bytes do not set `renderReady`, `physicalSceneBindingProven`, or activation.
 
-### One byte-transfer limit, not missing source
+### Recovered original witnesses
 
-`Assets/NavMeshData/NavMesh_11.asset` exists in the pinned Unity tree:
-Git blob `f04ed217a569b886af0adbae938748c82b99012a`, 1,173,152 bytes.
-The connected file reader with base64 encoding returned empty content. Reading the exact
-Git data blob endpoint returned `INVALID_ARGUMENT` / `HTTPError: 400: GitHub Fetch only
-accepts UTF-8 text`. Thus its original-byte verification remains pending; no permission
-denial or missing-source conclusion is inferred. The other 28 native payloads were verified. A separate cloud-browser recovery check
-reached the exact committed page but was logged out (404 plus Sign in); no raw bytes
-were obtained and no sign-in action was taken. That alternate recovery route needs a
-logged-in cloud session, not a change to the other verified lanes.
+The previous transfer limit is resolved. `Assets/NavMeshData/NavMesh_11.asset`
+(1,173,152 bytes, Git blob `f04ed217a569b886af0adbae938748c82b99012a`) now verifies
+against SHA-256 `5914b8223d7cda070090143571a8f9b4bf5419b52e1033662f21d8eb736b01a1`.
+All 29 native payloads are verified. The original scenes for maps25/8 were also recovered
+and hash-verified; the companion GUID checker proves their exact scene→navigation edges.
+Recovery used official GitHub Contents directory metadata and its supplied download URLs
+in the cloud; no user upload, sign-in action or credential persistence was needed.
+See `recovered-witness-provenance.json` and `GUID-LINKAGE.md` for exact identities.
 
 ## Reusable checker and existing queries
 
