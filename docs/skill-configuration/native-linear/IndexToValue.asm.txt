@@ -1,0 +1,37 @@
+
+hash-verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f84c0e:
+  f84c0e:	55                   	push   rbp
+  f84c0f:	48 89 e5             	mov    rbp,rsp
+  f84c12:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  f84c16:	89 75 e4             	mov    DWORD PTR [rbp-0x1c],esi
+  f84c19:	83 7d e4 00          	cmp    DWORD PTR [rbp-0x1c],0x0
+  f84c1d:	78 37                	js     f84c56
+  f84c1f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  f84c23:	48 8b 40 20          	mov    rax,QWORD PTR [rax+0x20]
+  f84c27:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  f84c2a:	48 63 d2             	movsxd rdx,edx
+  f84c2d:	48 83 ea 01          	sub    rdx,0x1
+  f84c31:	48 c1 e2 04          	shl    rdx,0x4
+  f84c35:	48 01 d0             	add    rax,rdx
+  f84c38:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  f84c3c:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  f84c40:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  f84c43:	48 3b 45 f8          	cmp    rax,QWORD PTR [rbp-0x8]
+  f84c47:	77 07                	ja     f84c50
+  f84c49:	b8 00 00 00 00       	mov    eax,0x0
+  f84c4e:	eb 1a                	jmp    f84c6a
+  f84c50:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f84c54:	eb 14                	jmp    f84c6a
+  f84c56:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  f84c5a:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  f84c5d:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  f84c60:	48 63 d2             	movsxd rdx,edx
+  f84c63:	48 c1 e2 04          	shl    rdx,0x4
+  f84c67:	48 01 d0             	add    rax,rdx
+  f84c6a:	c9                   	leave
+  f84c6b:	c3                   	ret

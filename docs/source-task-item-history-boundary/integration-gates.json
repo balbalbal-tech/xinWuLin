@@ -1,0 +1,40 @@
+{
+  "status": "disabled-no-opt-in-admission",
+  "closed": [
+    "default-filter native count",
+    "task-only current inventory closure conditional on full ledger validation",
+    "historical prefix count with definition/location replay"
+  ],
+  "pending": [
+    {
+      "gate": "server-binding",
+      "required": "defaultfalse trusted source-binding property; true-branch identity only; no client/save toggle"
+    },
+    {
+      "gate": "compiler-and-catalog",
+      "required": "parse/admit Item only on accept phase; reject any finish Item in referenced vocabulary including unevaluated OR branches; canonical admitted query definition only"
+    },
+    {
+      "gate": "authority",
+      "required": "live fully validated complete task-only ledger; replay incrementally validated complete prefix through receipt revision-1; no recursion"
+    },
+    {
+      "gate": "receipt-proof",
+      "required": "versioned optional source-bound count proof covering owner/generation/revision/query/count and inventory history identity; capture before mutation; defaultfalse old serialization unchanged"
+    },
+    {
+      "gate": "same-evaluator",
+      "required": "same native count and guarded projection in live/replay, source AST order, record only visited available accept leaves; never invoke deletion"
+    },
+    {
+      "gate": "profiles",
+      "required": "ordinary/mobile legacy or mixed-producer inventories explicitly denied until their own complete inventory history is established"
+    },
+    {
+      "gate": "cold-replay",
+      "required": "new proof validated against historical prefix before grants from that receipt; future grants/equipment rejected; final actual-inventory equality retained"
+    }
+  ],
+  "taskActivation": 0,
+  "consumptionImplemented": false
+}

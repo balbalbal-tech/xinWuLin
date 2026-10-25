@@ -5,7 +5,8 @@ namespace Jianxia2.BusinessHost.ActiveSkills;
 // Reconstructed from restored pinned source21 JSON, not a recovered lost report.
 internal static class LuohanSource
 {
-    internal static readonly int[] LearningLevels=[12,15,18,21,24,27,30];
+    private static readonly Lazy<int[]> LearningLevelValues=new(()=>Enumerable.Range(1,7).Select(ConfiguredLearningExperience.Luohan.RequiredPlayerLevel).ToArray());
+    internal static int[] LearningLevels=>LearningLevelValues.Value;
     private static readonly Lazy<int[]> LearningExperienceValues=new(()=>Enumerable.Range(0,7).Select(level=>checked((int)ConfiguredLearningExperience.Luohan.Cost(level))).ToArray());
     internal static int[] LearningExperience=>LearningExperienceValues.Value;
     internal static LuohanSourceRow Row(int skill,int level)

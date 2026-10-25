@@ -1,0 +1,51 @@
+
+hash-verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f85e36:
+  f85e36:	55                   	push   rbp
+  f85e37:	48 89 e5             	mov    rbp,rsp
+  f85e3a:	53                   	push   rbx
+  f85e3b:	48 83 ec 28          	sub    rsp,0x28
+  f85e3f:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  f85e43:	89 75 d4             	mov    DWORD PTR [rbp-0x2c],esi
+  f85e46:	83 7d d4 00          	cmp    DWORD PTR [rbp-0x2c],0x0
+  f85e4a:	78 1b                	js     f85e67
+  f85e4c:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f85e50:	48 8b 40 20          	mov    rax,QWORD PTR [rax+0x20]
+  f85e54:	8b 55 d4             	mov    edx,DWORD PTR [rbp-0x2c]
+  f85e57:	48 63 d2             	movsxd rdx,edx
+  f85e5a:	48 83 ea 01          	sub    rdx,0x1
+  f85e5e:	48 c1 e2 04          	shl    rdx,0x4
+  f85e62:	48 01 d0             	add    rax,rdx
+  f85e65:	eb 14                	jmp    f85e7b
+  f85e67:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f85e6b:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  f85e6e:	8b 55 d4             	mov    edx,DWORD PTR [rbp-0x2c]
+  f85e71:	48 63 d2             	movsxd rdx,edx
+  f85e74:	48 c1 e2 04          	shl    rdx,0x4
+  f85e78:	48 01 d0             	add    rax,rdx
+  f85e7b:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  f85e7f:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f85e83:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  f85e86:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  f85e8a:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  f85e8e:	48 8d 58 f0          	lea    rbx,[rax-0x10]
+  f85e92:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  f85e96:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f85e9a:	48 89 d6             	mov    rsi,rdx
+  f85e9d:	48 89 c7             	mov    rdi,rax
+  f85ea0:	e8 71 c6 00 00       	call   f92516
+  f85ea5:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  f85ea8:	48 89 13             	mov    QWORD PTR [rbx],rdx
+  f85eab:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  f85eaf:	48 89 43 08          	mov    QWORD PTR [rbx+0x8],rax
+  f85eb3:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  f85eb7:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  f85ebb:	48 89 10             	mov    QWORD PTR [rax],rdx
+  f85ebe:	48 83 c4 28          	add    rsp,0x28
+  f85ec2:	5b                   	pop    rbx
+  f85ec3:	c9                   	leave
+  f85ec4:	c3                   	ret

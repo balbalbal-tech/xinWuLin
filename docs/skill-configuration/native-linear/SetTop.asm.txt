@@ -1,0 +1,33 @@
+
+hash-verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f85237:
+  f85237:	55                   	push   rbp
+  f85238:	48 89 e5             	mov    rbp,rsp
+  f8523b:	48 83 ec 10          	sub    rsp,0x10
+  f8523f:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  f85243:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+  f85246:	83 7d f4 00          	cmp    DWORD PTR [rbp-0xc],0x0
+  f8524a:	78 1c                	js     f85268
+  f8524c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f85250:	48 8b 48 20          	mov    rcx,QWORD PTR [rax+0x20]
+  f85254:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  f85257:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f8525b:	48 89 ce             	mov    rsi,rcx
+  f8525e:	48 89 c7             	mov    rdi,rax
+  f85261:	e8 73 3b 00 00       	call   f88dd9
+  f85266:	eb 20                	jmp    f85288
+  f85268:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f8526c:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  f8526f:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  f85272:	48 63 d2             	movsxd rdx,edx
+  f85275:	48 83 c2 01          	add    rdx,0x1
+  f85279:	48 c1 e2 04          	shl    rdx,0x4
+  f8527d:	48 8d 14 10          	lea    rdx,[rax+rdx*1]
+  f85281:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f85285:	48 89 10             	mov    QWORD PTR [rax],rdx
+  f85288:	c9                   	leave
+  f85289:	c3                   	ret

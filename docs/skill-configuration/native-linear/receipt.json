@@ -1,0 +1,103 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalFile": "SO2GameSvrD",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "originalBytes": 4940324,
+  "originalSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "expectedDerivedBytes": 26589960,
+  "expectedDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "registration": {
+    "table": "GameScriptFuns",
+    "index": 98,
+    "pairVA": "0x1e98f20",
+    "pairFileOffset": "0x1898f20",
+    "nameVA": "0x154be33",
+    "functionVA": "0xe5657e",
+    "pairSha256": "d5ce274ed167aa193e46b9f25bfcc904b2e97c27c4980b42706639e384f3cf06"
+  },
+  "typeNames": [
+    "userdata",
+    "nil",
+    "number",
+    "string",
+    "table",
+    "function"
+  ],
+  "keyConstant": 1.0,
+  "codeRanges": [
+    {
+      "name": "LinearValue",
+      "start": "0xe5657e",
+      "end": "0xe5699e",
+      "fileOffset": 10839422,
+      "bytes": 1056,
+      "sha256": "7c4890056b06bed96512df4368e5a2c06fe4d1099128c7aff21afb80f5b734cf"
+    },
+    {
+      "name": "GetTop",
+      "start": "0xf84cf7",
+      "end": "0xf84d20",
+      "fileOffset": 12078327,
+      "bytes": 41,
+      "sha256": "7b357dc00bd9beb125887e8ed52cfca507de45932b7c8b9edb76810b1a3e5ec1"
+    },
+    {
+      "name": "IndexToValue",
+      "start": "0xf84c0e",
+      "end": "0xf84c6c",
+      "fileOffset": 12078094,
+      "bytes": 94,
+      "sha256": "4e84397eb657b382f155afaf7ce8e58c424f4c41ca13c2877b41fbdeb9d551fd"
+    },
+    {
+      "name": "TypeTag",
+      "start": "0xf853d9",
+      "end": "0xf85413",
+      "fileOffset": 12080089,
+      "bytes": 58,
+      "sha256": "743157eb062d317f4a9b89f70d05e7b9858e3858bfccd89dba57c8b0d4f7acc3"
+    },
+    {
+      "name": "ToNumber",
+      "start": "0xf8569a",
+      "end": "0xf856fa",
+      "fileOffset": 12080794,
+      "bytes": 96,
+      "sha256": "8be39a70136081f7038b217750f98a950dbc75f8ff9bb68c66186cfecadcdc6b"
+    },
+    {
+      "name": "PushNil",
+      "start": "0xf859b2",
+      "end": "0xf85a04",
+      "fileOffset": 12081586,
+      "bytes": 82,
+      "sha256": "ec98451aa6e9f0f54d0bf596b5c7f4b854a693753561d9540798a45bf62bea9e"
+    },
+    {
+      "name": "PushNumber",
+      "start": "0xf85a04",
+      "end": "0xf85a6a",
+      "fileOffset": 12081668,
+      "bytes": 102,
+      "sha256": "4ad76b5897d5c7f13cc09ae59f969f237292c36719c82bce4f14d752850a7912"
+    },
+    {
+      "name": "GetTable",
+      "start": "0xf85e36",
+      "end": "0xf85ec5",
+      "fileOffset": 12082742,
+      "bytes": 143,
+      "sha256": "4c95f63251bca0b77557b65deaae5a4e69d5fc9e926a7bfb7eb62616c31ee6ba"
+    },
+    {
+      "name": "SetTop",
+      "start": "0xf85237",
+      "end": "0xf8528a",
+      "fileOffset": 12079671,
+      "bytes": 83,
+      "sha256": "66aa7be769127e1664ee69306b82cc515609f1e8906b770b00a0edaf7a59110b"
+    }
+  ],
+  "originalExecuted": false
+}

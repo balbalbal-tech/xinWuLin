@@ -1,0 +1,26 @@
+
+hash-verified-derived-ELF:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f853d9:
+  f853d9:	55                   	push   rbp
+  f853da:	48 89 e5             	mov    rbp,rsp
+  f853dd:	48 83 ec 20          	sub    rsp,0x20
+  f853e1:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  f853e5:	89 75 e4             	mov    DWORD PTR [rbp-0x1c],esi
+  f853e8:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  f853eb:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  f853ef:	89 d6                	mov    esi,edx
+  f853f1:	48 89 c7             	mov    rdi,rax
+  f853f4:	e8 15 f8 ff ff       	call   f84c0e
+  f853f9:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  f853fd:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  f85402:	74 08                	je     f8540c
+  f85404:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  f85408:	8b 00                	mov    eax,DWORD PTR [rax]
+  f8540a:	eb 05                	jmp    f85411
+  f8540c:	b8 ff ff ff ff       	mov    eax,0xffffffff
+  f85411:	c9                   	leave
+  f85412:	c3                   	ret
