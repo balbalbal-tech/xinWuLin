@@ -4,6 +4,9 @@ using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessHost.ActiveSkills;
 
+if (args.Length > 0 && args[0] is "--write-opaque-inventory" or "--verify-opaque-inventory")
+{ OpaqueInventoryCompiler.Run(args); return; }
+
 if (args.Length > 0 && args[0] is "--write-inventory" or "--verify-inventory")
 { PinnedInventoryCompiler.Run(args); return; }
 
