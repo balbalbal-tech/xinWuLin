@@ -5,6 +5,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
     <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Nested check outputs must never outrank the explicitly selected Host. -->
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
     <HostAssembly Condition="'$(HostAssembly)' == ''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll</HostAssembly>
     <HostDirectory>$([System.IO.Path]::GetDirectoryName('$(HostAssembly)'))</HostDirectory>
   </PropertyGroup>

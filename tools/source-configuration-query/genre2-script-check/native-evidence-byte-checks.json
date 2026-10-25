@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "checks": 20,
+  "sealedTextPaths": [
+    "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+    "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+    "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+    "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt"
+  ],
+  "outputs": [
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+      "bytes": 42319,
+      "sha256": "89d1abae51bd8bdb2081c5dfe304a0dbd146b87f0de0166b48aac2f551398c37",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+      "bytes": 51799,
+      "sha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+      "bytes": 19535,
+      "sha256": "9ac54c223c80caf541d6cad46cefcc575af4cb2e929cacdb580a6c7f6f85bf49",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt",
+      "bytes": 102143,
+      "sha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "independentlyRegeneratedExactBytes": true
+    }
+  ],
+  "negativeFixtures": [
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+      "fixture": "changed-first-byte",
+      "sha256": "909242dfc49e96c597a400343664695b4df6371d0b67a7cadd81a5ae69a44d02",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+      "fixture": "LF-to-CRLF",
+      "sha256": "e8326688d862337630c574bb4d0cee8b7ebdb293a63fa6f49710fc625f94780f",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+      "fixture": "changed-first-byte",
+      "sha256": "06aaef4746c64e7151b98ae0805c728fbd04be30acd21f8aa61c49949f4968e5",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+      "fixture": "LF-to-CRLF",
+      "sha256": "1ca936200e83c2c94deb89fd98cca00818aa41ac58397cdcb52ff07c7e3cf6b2",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+      "fixture": "changed-first-byte",
+      "sha256": "865f8f3fc36f52de94321690b64178ae695468b7d10392de7adb777cb67385f5",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+      "fixture": "LF-to-CRLF",
+      "sha256": "67b57cf26930fa035ea382ad87c3dc0b10776bb8caab479e8c578c0fe2f2dd28",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt",
+      "fixture": "changed-first-byte",
+      "sha256": "28040e4de9a84a83413a14150df2d62f20a47486377b01f556313c8d8641d34f",
+      "rejectedByExactSeal": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt",
+      "fixture": "LF-to-CRLF",
+      "sha256": "e09770b200c22c32bc8470da5f234a94ebe65a666ae254e2b19333beeef4982e",
+      "rejectedByExactSeal": true
+    }
+  ],
+  "narrowCheckoutByteProtectionRequired": true,
+  "protectionReason": "These four newly consumed native evidence documents are exact-byte seals, not whitespace-insensitive JSON or ordinary compiled source.",
+  "attributesEdited": false,
+  "gitExecuted": false,
+  "fixtureScope": "in-memory byte mutation and LF-to-CRLF substitution only; not a Git checkout simulation",
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "readelfAndObjdumpStaticOnly": true
+}

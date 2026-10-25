@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "baseCommit": "c6574db89c5ce98b1b193607616c68d962c787ac",
+  "mapReaderPin": "771d394dff1e632a6c8b3a561183673638a956efebdfc380410ed095c77ef0bc",
+  "preimages": [
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "ref": "c6574db89c5ce98b1b193607616c68d962c787ac",
+      "bytes": 31029,
+      "sha256": "f2f5136e29f57434362cde9f0947989cbaa362e103828da8c341496dada02583",
+      "gitBlob": "b42e1d2dd8d47990f6cee2e20c46d97e02705bbc",
+      "source": "unchanged published task-progress/NPC-lifecycle mirror; map36 publication changes only query.py in this directory"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "ref": "c6574db89c5ce98b1b193607616c68d962c787ac",
+      "bytes": 16896,
+      "sha256": "d84de322bee4b9f6388f7630b871f5bcae69e51f4c5412698d7ea651248e33a7",
+      "gitBlob": "735c9f8f6acc3f4a21f03e42e1d390f557269044",
+      "source": "parent-verified published map36 overlay"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "ref": "c6574db89c5ce98b1b193607616c68d962c787ac",
+      "bytes": 16739,
+      "sha256": "e9eb2310f3074122bfee7e363bbefbefe5a6ed4711e2be92bc09fb9eb4f0534d",
+      "gitBlob": "482d9e0c015adb5ba265125dd0a1eb9bac2c76c2",
+      "source": "unchanged published task-progress/NPC-lifecycle mirror; map36 publication changes only query.py in this directory"
+    }
+  ],
+  "hostSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+  "actualParentIntegratedHost": {
+    "source": "parent built staged frozen producer12",
+    "documents": 680,
+    "mismatches": 0,
+    "proof": {
+      "bytes": 251438,
+      "sha256": "f06ffe3ff477aeb6d890217f8adc391dd7845916ab48f7d85ee7a19cccf95911",
+      "gitBlob": "5b26577ebd391f5e8f6f6bea35f036cfd5b348a0"
+    }
+  },
+  "thinBuilds": [
+    {
+      "file": "reader-build.log",
+      "bytes": 367,
+      "sha256": "0babaf8e988aa2339973c59e8f573256f65d07779aab13a0d2367d0b3b9bb342",
+      "gitBlob": "9c492b3d3e0c04e7e5e54682159da306b8a5f5e5",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "baseline-build.log",
+      "bytes": 385,
+      "sha256": "f7fb17b28eb6e73ae76500d65996ff7a780c8fbff870e43539d7124ac357bb0a",
+      "gitBlob": "064eeca0e0ad79bb45c047dd898e29227ef50c5d",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "direct-build.log",
+      "bytes": 310,
+      "sha256": "85a567bb0eafd8c833037697c148793271fff0bef5405173b9ca3d648771e65a",
+      "gitBlob": "c56a24393540f902bf107070024afa85129d519c",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "integrated-producer-build.log",
+      "bytes": 391,
+      "sha256": "4c50fde81d0de78cd9266c43f67c4ceed7a5022208c6a33c8cbc5ce8305c512e",
+      "gitBlob": "e911dae3c17727a5c1ca876fa86419c5475f6eef",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "adapterPdb": {
+    "documents": 4,
+    "mismatches": 0,
+    "proof": {
+      "bytes": 2203,
+      "sha256": "73178290f1dc1db440341ba984a4aa637dc1ec42ac2243cf05dddbeac0206e92",
+      "gitBlob": "e36e2ec62241c1a382bb437922117d4f894719ea"
+    }
+  },
+  "directCheckerPdb": {
+    "documents": 4,
+    "mismatches": 0,
+    "proof": {
+      "bytes": 2238,
+      "sha256": "49b865e9852d50a054222bb4aac9826b576f3a1bf3295af4570dea6b6f70284f",
+      "gitBlob": "e639adb675faa2e34dc581442704174651ed2bd4"
+    }
+  },
+  "checks": {
+    "integratedProducer": 125503,
+    "directApi": 52,
+    "selectedQueries": 274,
+    "nativeExactBytes": 20,
+    "surgicalDelta": 4
+  },
+  "integratedProducerResult": {
+    "status": "PASS",
+    "checks": 125503,
+    "rows": 11275,
+    "CanonicalRows": 11239,
+    "NativeOnlyRows": 36,
+    "hostDllSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+    "additiveComponentAssembly": false,
+    "nonemptyHashCalls": 8320,
+    "emptyDirectZeroWrites": 2955,
+    "projectionSha256": "353b3d014cd3768267ca2b04308c0d22d1484e31815cdfd7b6855bb26a42e1b3",
+    "rawTextDuplicateGroups": 353,
+    "templateDuplicateGroups": 353,
+    "hashDuplicateGroups": 353,
+    "truncationCollisionGroups": 0,
+    "byteFoldAliasGroups": 0,
+    "hashCollisionGroups": 0,
+    "stable": {
+      "RestrictionRows": 18021,
+      "RestrictionSha256": "e11a2d24f275b1bf7c993c9896328cf798764e338f251c82d93eca17a187e6de",
+      "DeclarationRows": 30343,
+      "DeclarationSha256": "d00942c7c9bc9469f7cc89547133effc330853d14c25cb2c7762937901e139b2",
+      "PreludeRows": 127,
+      "PreludeSha256": "85295f97b9253a40fb6545e6150c2555a83245a345f0ddc37f94262f9ed7e7bc",
+      "BaseScalarRows": 30343,
+      "BaseScalarSha256": "8f8302ef1202304c8da22ec4c56aef087adb2692fa429d902ba35bcdd77738bc",
+      "ConsumableSelections": 5,
+      "StaticProfiles": 2,
+      "NewNoStateProfiles": 3,
+      "ConsumableSelectionSha256": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837",
+      "ConsumableOutputSha256": "9e8cbefc315e1cbdd49e4f4af8af09c01961be692f2683e6a9645dbd930fc8a7",
+      "UsableRows": 477,
+      "UsableSha256": "de810652859284b0d13faa3bae15f931f5e8fea50951bad0f4d1a07984d40680"
+    },
+    "originalExecuted": false,
+    "luaExecuted": false,
+    "hostEntryExecuted": false,
+    "gameplayExecuted": false,
+    "runtimeAdmissionChanged": false,
+    "scriptFileExistence": "Unknown",
+    "scriptRegistrationOrExecution": "Unknown",
+    "laterFinalState": "Unknown"
+  },
+  "directFixture": {
+    "path": "tools/source-configuration-query/genre2-script-check/direct-api.v1.json.gz",
+    "bytes": 7286,
+    "sha256": "cf08e202414e381b40ea02bd4f94f769176e5c637a7acbf74359bbb3e2f339cf",
+    "gitBlob": "46b1f192c0edef7e01f14a19382a7a6df3a90dad",
+    "expandedSha256": "b78a296976eca13aa698e4fb2ece67c461547c8a428b0c635e483f85a59c9acc"
+  },
+  "nativeEvidenceByteSeals": [
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+      "bytes": 42319,
+      "sha256": "89d1abae51bd8bdb2081c5dfe304a0dbd146b87f0de0166b48aac2f551398c37",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+      "bytes": 51799,
+      "sha256": "21d51f8187e0f006a4fdc8e267e02ec83f6c2ca3cd1a0bef98c99bfb6c094a94",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+      "bytes": 19535,
+      "sha256": "9ac54c223c80caf541d6cad46cefcc575af4cb2e929cacdb580a6c7f6f85bf49",
+      "independentlyRegeneratedExactBytes": true
+    },
+    {
+      "path": "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt",
+      "bytes": 102143,
+      "sha256": "f0432c7d8c49e854e5b8b0ecfe0058691561c392661efa4a00a4656c92431c6b",
+      "independentlyRegeneratedExactBytes": true
+    }
+  ],
+  "byteProtectionRequiredExactPaths": [
+    "docs/item-configuration/native-genre2-script-initial-write/GENRE2_SCRIPT_INITIAL_WRITE_PINS.json",
+    "docs/item-configuration/native-genre2-script-initial-write/constructor-disassembly.txt",
+    "docs/item-configuration/native-genre2-script-initial-write/helpers-disassembly.txt",
+    "docs/item-configuration/native-genre2-script-initial-write/producer-disassembly.txt"
+  ],
+  "byteFixtureScope": "in-memory byte mutation and LF-to-CRLF substitution only; not a Git checkout simulation",
+  "attributes": {
+    "edited": false,
+    "baseGitBlob": "8db370a209b9648e1fd4763f6719db45ec374c0c",
+    "rootIntegrationOwnerAppliesRequiredExactPaths": true
+  },
+  "surgicalDelta": {
+    "status": "PASS",
+    "checks": 4,
+    "existingFilesChanged": 3,
+    "hostReaderChange": "one new Item view branch plus whitelist entry; removing it restores exact preimage",
+    "pythonChange": "VIEWS.item append only; latest map36 PIN unchanged",
+    "readmeChange": "one item-view table cell and one section only",
+    "frozenProducerFilesUnchanged": 12,
+    "attributesUnchangedGitBlob": "8db370a209b9648e1fd4763f6719db45ec374c0c"
+  },
+  "frozenProducerFiles": 12,
+  "frozenProducerFilesChanged": 0,
+  "fullSourceCopy": false,
+  "downloads": false,
+  "sharedWrites": false,
+  "gitExecuted": false,
+  "fullHostBuiltByThisLane": false,
+  "parentFinalIntegrationCheckRequired": true,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "gameplayExecuted": false,
+  "runtimeAdmissionChanged": false
+}

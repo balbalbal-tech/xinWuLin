@@ -37,7 +37,7 @@ source data. Each query loads **only its selected domain**.
 | `skill` | positive source ID, no level/version | `table-default-diagnostic`: separate existing diagnostic; opt-in only, no merge or fabricated levels |
 | `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
-| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
+| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`, `usable-initial-writes`, `genre2-script-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
 | `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`, `scalar-prizes`, `progress-declarations`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
 | `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`, `lifecycle-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
@@ -236,6 +236,28 @@ units or the 58 effect symbols' admission. Skipped conditional stores are not
 zero writes; later final state and native selection stay unknown. The five
 existing consumable selections/profiles remain unchanged. See
 `docs/item-configuration/native-usable-initial-write/`.
+
+## Genre2 script initial-write evidence, not script execution
+
+`item --view genre2-script-initial-writes` forwards the exact owner-backed
+column-24 projections for 11,275 genre2 declarations (11,239 canonical and 36
+native-only). Parsed-key and exactly representable stored-key candidates stay
+separate; no query tuple is narrowed. Raw native declarations, explicit
+outside-genre2 exclusions and canonical candidates are retained even when
+`projectionAvailable` is false. Known out-of-domain evidence therefore remains
+`SourceDataAvailable`, not an invented supported projection or scoped absence.
+
+Authored script-field text, exact GB18030 bytes, 79-byte payload truncation,
+terminators and native byte-fold/hash evidence remain unchanged from the producer.
+Empty direct-zero stores and nonempty hash calls are distinct. Hash bits are not
+signed script IDs, file-existence evidence or executable/registered Lua. The
+three repeated-value counts are 353 each and distinct truncation/fold/hash
+collision counts are zero **within this pinned genre2 corpus only**, never a
+global uniqueness or winner claim. Later final state, script existence/execution
+and native winner remain unknown; no existing gameplay rejection, consumable
+profile or admission changes. See
+`docs/item-configuration/native-genre2-script-initial-write/` and the focused
+`genre2-script-check/` fixtures.
 
 ## Original progress declarations, not live progress
 

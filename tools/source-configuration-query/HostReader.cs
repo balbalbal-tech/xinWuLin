@@ -107,13 +107,64 @@ internal static class SourceConfigurationHostReader
         };
     private static object Item(string view, int genre, int detail, int particular)
     {
-        View(view, "raw", "restrictions", "native-keys", "native-initial-writes", "usable-initial-writes");
+        View(view, "raw", "restrictions", "native-keys", "native-initial-writes", "usable-initial-writes", "genre2-script-initial-writes");
         var key = new SourceItemKey(genre, detail, particular);
         var source = SourceItemConfiguration.Current;
         var canonical = source.FindAll(key);
         object result;
         bool available;
-        if (view == "usable-initial-writes")
+        if (view == "genre2-script-initial-writes")
+        {
+            var evidence = SourceNativeItemGenre2ScriptInitialWriteConfiguration.Current;
+            var parsed = evidence.Declarations.FindParsedDeclarations(new(genre, detail, particular));
+            SourceNativeItemStoredKey? stored = genre <= 255 && detail <= 255 && particular <= 65535
+                ? new((byte)genre, (byte)detail, (ushort)particular) : null;
+            var storedRows = stored.HasValue ? evidence.Declarations.FindStoredDeclarations(stored.Value)
+                : Array.Empty<SourceNativeItemTemplateKeyRow>();
+            var parsedWrites = evidence.FindParsedDeclarations(new(genre, detail, particular));
+            var storedWrites = stored.HasValue ? evidence.FindStoredDeclarations(stored.Value)
+                : Array.Empty<SourceNativeItemGenre2ScriptInitialWriteRow>();
+            var excluded = new HashSet<SourceNativeItemTemplateKeyRow>(evidence.ExcludedDeclarations, ReferenceEqualityComparer.Instance);
+            var excludedParsed = parsed.Where(excluded.Contains).ToArray();
+            var excludedStored = storedRows.Where(excluded.Contains).ToArray();
+            bool projectionAvailable = parsedWrites.Count > 0 || storedWrites.Count > 0;
+            available = parsed.Count > 0 || storedRows.Count > 0 || canonical.Count > 0;
+            result = new
+            {
+                evidenceScope = SourceNativeItemGenre2ScriptInitialWriteConfiguration.EvidenceScope,
+                precondition = SourceNativeItemGenre2ScriptInitialWriteConfiguration.PinnedBytesAndSelectionPrecondition,
+                exactParsedInitialWrites = parsedWrites, exactRepresentableStoredKey = stored,
+                exactStoredInitialWrites = storedWrites, exactParsedDeclarations = parsed,
+                exactStoredDeclarations = storedRows, excludedOutsideGenre2ParsedDeclarations = excludedParsed,
+                excludedOutsideGenre2StoredDeclarations = excludedStored, canonicalCandidates = canonical,
+                projectionAvailable,
+                cohortStatus = projectionAvailable ? "matched-owned-genre2-script-initial-write-evidence"
+                    : excludedParsed.Length > 0 || excludedStored.Length > 0 ? "matched-excluded-outside-genre2-source-declaration"
+                    : available ? "source-declaration-outside-pinned-native-genre2-projection" : "no-source-candidates-in-pinned-catalog",
+                coverage = new { nativeTableCount = evidence.Declarations.Tables.Count,
+                    nativeRows = evidence.Declarations.Rows.Count, nativeDeclaredRows = evidence.Declarations.DeclaredRows,
+                    unsupportedKeyRows = evidence.Declarations.UnsupportedRows, inDomainRows = evidence.Rows.Count,
+                    evidence.CanonicalRows, evidence.NativeOnlyRows, excludedRows = evidence.ExcludedDeclarations.Count },
+                corpusIdentityGroups = new
+                {
+                    scope = "pinned-genre2-cohort-only-not-global-uniqueness-or-native-winner-evidence",
+                    rawTextRepeatedGroups = evidence.RawTextDuplicateGroups.Count,
+                    templatePayloadRepeatedGroups = evidence.TemplatePayloadDuplicateGroups.Count,
+                    initialHashRepeatedGroups = evidence.InitialHashDuplicateGroups.Count,
+                    truncationCollisionGroups = evidence.TruncationCollisionGroups.Count,
+                    byteFoldAliasGroups = evidence.ByteFoldAliasGroups.Count,
+                    hashCollisionGroups = evidence.HashCollisionGroups.Count
+                },
+                storedComparisonStatus = stored.HasValue ? "exact-raw-tuple-equality-only" : "raw-tuple-not-representable-no-narrowing-performed",
+                scriptFileExistence = SourceNativeItemUnprovenOutcome.Unknown,
+                scriptRegistrationOrExecution = SourceNativeItemUnprovenOutcome.Unknown,
+                laterFinalState = SourceNativeItemUnprovenOutcome.Unknown,
+                nativeDuplicateOutcome = SourceNativeItemUnprovenOutcome.Unknown,
+                selectedWinner = (object?)null, evidence.RuntimeEnabled,
+                interpretation = "authored-script-field-bytes-and-conditional-initial-32-bit-hash-pattern-not-resolved-file-executable-lua-or-signed-script-id"
+            };
+        }
+        else if (view == "usable-initial-writes")
         {
             var evidence = SourceNativeItemUsableInitialWriteConfiguration.Current;
             var parsed = evidence.Declarations.FindParsedDeclarations(new(genre, detail, particular));

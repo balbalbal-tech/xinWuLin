@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "canonicalExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "functions": [
+    {
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "bytes": 584,
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914"
+    },
+    {
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "bytes": 7829,
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a"
+    },
+    {
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "bytes": 4646,
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d"
+    },
+    {
+      "start": "0xf5680b",
+      "endExclusive": "0xf568b7",
+      "bytes": 172,
+      "sha256": "83133aebd124986af9543a6f5900bd562ccb7e6072056c2ea3bf1f5036b3d8bf"
+    },
+    {
+      "start": "0xf5add4",
+      "endExclusive": "0xf5ae5b",
+      "bytes": 135,
+      "sha256": "3ab6c01a18be3248d5856cb3d121dbd34f5bd6c820c9715a53c2b63d31530e60"
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "bytes": 259,
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "start": "0x74cfd6",
+      "endExclusive": "0x74d0b5",
+      "bytes": 223,
+      "sha256": "6080dea66292158fcc70f8b81d23c0cd67b5dd1754dbd96acc88f22dec5d5b4b"
+    },
+    {
+      "start": "0x4bab46",
+      "endExclusive": "0x4bab57",
+      "bytes": 17,
+      "sha256": "5b2ce8485dd07c9ef4ec52fe9ab9cb6129232901c9a37493ecd132a3c33db2db"
+    },
+    {
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "bytes": 182,
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    },
+    {
+      "start": "0x792988",
+      "endExclusive": "0x792a30",
+      "bytes": 168,
+      "sha256": "1405d3238159a0630edcac13f8462d6fe81b495c531578addc905a9a355e3a75"
+    }
+  ],
+  "windows": [
+    {
+      "name": "column24_getter_capacity80_default_empty",
+      "start": "0x78bc40",
+      "endExclusive": "0x78bc84",
+      "sha256": "1e5f798846f53bed705685c9cc7ff44f3cb8aa9cd80af8be83efadf5f5e92a62",
+      "hex": "488d8550fdffff4889c7e8f7eed2ff488b104883c238488b1a8b55d08d7201488d95f0fbffff4883c25841b9500000004989d0488d0dfd34c600ba180000004889c7ffd3"
+    },
+    {
+      "name": "constructor_selected_template_copy_0x114",
+      "start": "0x77aed9",
+      "endExclusive": "0x77af23",
+      "sha256": "0cd5a520e4b8beed7edcb880926b9a765a2f4b66d987138721b774f17b05935d",
+      "hex": "8b8dacfeffff8b95b0feffff8b85b4feffff89c6488b056c2771014889c7e8c6160100488d95c0feffffb9220000004889d74889c6f348a54889f04889fa8b08890a4883c2044883c004"
+    },
+    {
+      "name": "constructor_conditional_initial_574",
+      "start": "0x77b1f9",
+      "endExclusive": "0x77b237",
+      "sha256": "f507ad06ba50b2fa6e2db59f2d2142cc2fe7afd2625ded719a0b0e2fa055c489",
+      "hex": "0fb68518ffffff84c07422488d85c0feffff4883c0584889c7e8f4b57d00488b95a0feffff898274050000eb11488b85a0feffffc7807405000000000000"
+    },
+    {
+      "name": "constructor_original_genre2_branch",
+      "start": "0x77b237",
+      "endExclusive": "0x77b257",
+      "sha256": "f0b9e40665545eea8f9973341bbadacf793947e191633204a6583872e74d61ff",
+      "hex": "8b85b4feffff83f8010f840206000083f8020f84d507000085c00f856b0e0000"
+    },
+    {
+      "name": "getter_empty_source_and_copy_limits",
+      "start": "0xf5b774",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "bbb77f7a5c053a8ffe7aadf595eb75a975163d09dd785e60099244ba01a609ac",
+      "hex": "488b45f88b400485c0750e488b45d8c60000b8ffffffffeb64488b45f88b40043b45d4732e488b45f88b400489c2488b4df0488b45d84889ce4889c7e813084fff488b45f88b400489c0480345d8c60000eb258b55d4488b4df0488b45d84889ce4889c7e8eb074fff8b45d483e80189c0480345d8c60000b801000000c9c3"
+    },
+    {
+      "name": "getter_default_fallback_and_forced_null",
+      "start": "0xf5ae23",
+      "endExclusive": "0xf5ae5b",
+      "sha256": "0d4e835e0715dbee2c64cafe0b15fa72c71b13246004d05b879939aa91947584",
+      "hex": "8945ec837dec0174258b55bc488b4dc8488b45c04889ce4889c7e8c6014fff8b45bc83e80189c0480345c0c600008b45ec4883c4485bc9c3"
+    },
+    {
+      "name": "memcpy_plt",
+      "start": "0x44bfc8",
+      "endExclusive": "0x44bfd8",
+      "sha256": "fd35f8da7ea9175e5fea0e4efaedf09ef2cde99ac69e7cefe8c1b116af9e5b14",
+      "hex": "ff25ba2ea4016822010000e9c0edffff"
+    },
+    {
+      "name": "strncpy_plt",
+      "start": "0x44b008",
+      "endExclusive": "0x44b018",
+      "sha256": "9b42aa223c98af1ed9a5ca004f130a69f3a72774aed15742f313c3ce0f760412",
+      "hex": "ff259a36a4016826000000e980fdffff"
+    }
+  ],
+  "vtableStringGetter": {
+    "addressPoint": "0x1c269b0",
+    "slot": "0x38",
+    "target": "0xf5add4"
+  },
+  "relocations": [
+    "0000000001e8c8e8  000008cb00000006 R_X86_64_GLOB_DAT      0000000001c269a0 _ZTV8KTabFile + 0",
+    "0000000001e8e6a8  0000002600000007 R_X86_64_JUMP_SLOT     0000000000000000 strncpy@GLIBC_2.2.5 + 0",
+    "0000000001e8ee88  0000012c00000007 R_X86_64_JUMP_SLOT     0000000000000000 memcpy@GLIBC_2.2.5 + 0"
+  ],
+  "reverifiedPriorEvidence": [
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x792988",
+      "endExclusive": "0x792a30",
+      "sha256": "1405d3238159a0630edcac13f8462d6fe81b495c531578addc905a9a355e3a75"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x792a30",
+      "endExclusive": "0x792ad5",
+      "sha256": "7762310907be93d78f8182cf31f2360df871bea2cde82a75ebd2281143c9488d"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x78c5c2",
+      "endExclusive": "0x78c678",
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x74cf86",
+      "endExclusive": "0x74cf9e",
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x78b87f",
+      "endExclusive": "0x78b92c",
+      "sha256": "d2c850736227618f32138acc5dff88e0b7eb348acc109aa1c719091d9e06c62c"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x78bdb6",
+      "endExclusive": "0x78bdf5",
+      "sha256": "0ace9d88fb7a486b4bd273fa2fe33dc89014b58d4259438326ca299285d0146c"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x77b66d",
+      "endExclusive": "0x77b6cc",
+      "sha256": "e3e53fb53294956d988c277f70bef4dc13171e47b4fdb0b3d745e8ab594b4691"
+    },
+    {
+      "source": "docs/item-configuration/native-restrictions/CLOSURE_PINS.json",
+      "start": "0x76491a",
+      "endExclusive": "0x76499a",
+      "sha256": "d4d346bb099742102ccef344a3ee97986255d491c58cfd55589853fcbdc0b4f1"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74cfd6",
+      "endExclusive": "0x74d0b5",
+      "sha256": "6080dea66292158fcc70f8b81d23c0cd67b5dd1754dbd96acc88f22dec5d5b4b"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x4b306a",
+      "endExclusive": "0x4b31bc",
+      "sha256": "28ad14f9264559a612fc1c8ddb8b0fd8f45242531427fe51e3dce92a049bf439"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74ad5a",
+      "endExclusive": "0x74b022",
+      "sha256": "c7e348f5cde9c5f58f683df0457a5da8dfa9fd1c24da037cc009c243ccfd7593"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74d12c",
+      "endExclusive": "0x74d146",
+      "sha256": "8e62797cd911385fa91aa243a27e93a235fe65297754f02b7a688a1bcfccb8ff"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74cf32",
+      "endExclusive": "0x74cf4f",
+      "sha256": "c78d13095eda9f3e0755dea449fe740041f8a5028ca979f9c1fe4796d67831d4"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74cf68",
+      "endExclusive": "0x74cf85",
+      "sha256": "1496aea994a3b4c343e638ba78194576c47c478d12f49db9e74b8c6635f19b24"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74cf9e",
+      "endExclusive": "0x74cfbd",
+      "sha256": "74975e76fa89a838a9a8fdc2a7b043f43a6825264ae123a6f03c3a180adb1e8d"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78c678",
+      "endExclusive": "0x78c733",
+      "sha256": "7c947a38c297bdee2290b3ca640269eb453bbd14b80ca6d07676959f43abec86"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0xf64d1c",
+      "endExclusive": "0xf64d78",
+      "sha256": "9f62b3e848ededcf46445a7d9bcb7df2ae0f30995268adaf78db3fce2d03c205"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0xf5add4",
+      "endExclusive": "0xf5ae5b",
+      "sha256": "3ab6c01a18be3248d5856cb3d121dbd34f5bd6c820c9715a53c2b63d31530e60"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78a47f",
+      "endExclusive": "0x78a4be",
+      "sha256": "9891c113bba5c9a699caac8f056ec17aa9a219fe6c12c4825bd838234e861d34"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78a4be",
+      "endExclusive": "0x78a4fd",
+      "sha256": "b53d99cc1ccb53d31f98201b6100c00d3cfe7e7be18cd768214dfafc3a5dfa38"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78bf30",
+      "endExclusive": "0x78bf56",
+      "sha256": "cbaced682008059a54ea18b3751dd42d4d2ebf4406b8759599a34fdfca43bc42"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x78c03e",
+      "endExclusive": "0x78c090",
+      "sha256": "629dee94c994cbba5e432601a7655c94bbaedd5ea5b8aeec2e9d6128b0750e17"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x77aef7",
+      "endExclusive": "0x77af23",
+      "sha256": "9ee9de2785e253eb2282bd1b320f8c99bb6bf7f2ed89762b9be067218491f063"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x77afdd",
+      "endExclusive": "0x77aff3",
+      "sha256": "110572bc0c321368445e9cf682880fce023e3e083408cd42859fcabcf0f3b44b"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x77b022",
+      "endExclusive": "0x77b035",
+      "sha256": "77b57174a839921a8db6c5edbb834589b7da0c64c909ba761cbbd3761276dd9c"
+    },
+    {
+      "source": "docs/item-configuration/native-base-scalar-initial-write/BASE_SCALAR_INITIAL_WRITE_PINS.json",
+      "start": "0x74ae57",
+      "endExclusive": "0x74ae72",
+      "sha256": "7e2a39c0363ea5e2eac08ddd9b7898c0269fd992c5ef88db79e44bf9390a8054"
+    }
+  ],
+  "producerTailGetterDestinations": [
+    {
+      "callVa": "0x78bc82",
+      "templateRelativeOffset": 88,
+      "capacityBytes": 80,
+      "overlap": true
+    },
+    {
+      "callVa": "0x78bcc2",
+      "templateRelativeOffset": 288,
+      "capacityBytes": 32,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78bd56",
+      "templateRelativeOffset": 288,
+      "capacityBytes": 32,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78bdb4",
+      "templateRelativeOffset": 236,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78bdf3",
+      "templateRelativeOffset": 240,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78be32",
+      "templateRelativeOffset": 244,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78be71",
+      "templateRelativeOffset": 252,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78beb0",
+      "templateRelativeOffset": 256,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78beef",
+      "templateRelativeOffset": 260,
+      "capacityBytes": 4,
+      "overlap": false
+    },
+    {
+      "callVa": "0x78bf2e",
+      "templateRelativeOffset": 264,
+      "capacityBytes": 4,
+      "overlap": false
+    }
+  ],
+  "producerTailOverlappingDirectWrites": [],
+  "constructorBeforeHashOverlappingLocalWrites": [],
+  "tables": [
+    {
+      "sourcePath": "settings/item/book.txt",
+      "bytes": 81040,
+      "sha256": "f7208c755495b2018bebd0611b08ca8d26f7aa1adf070ea0bdeb6dc8865166bc",
+      "gitBlob": "e91595b73ad6776a441ef4cc75519721f9fb21bb",
+      "initializerOrder": 0,
+      "physicalRows": 279,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "f638f0bedeb12f0090237ce069bbae369e1c018c2e4915a7a6724928e22c190e",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/cloth.txt",
+      "bytes": 824147,
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "gitBlob": "6ca6249ec88f42b7d788f3397bbf98d95263d31c",
+      "initializerOrder": 1,
+      "physicalRows": 3647,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "0570b2a2eb7fc9d1563f1bfa8e412c8367c796917dda9fe8fdc3397bf6e20888",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/cap.txt",
+      "bytes": 763350,
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "gitBlob": "1921fb4c1e72ff2c5547baa30a69057840f4518c",
+      "initializerOrder": 2,
+      "physicalRows": 3452,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "31c3014895785f757d0d14ceedf93ae40a12d3488124a706945f6c34311c1a98",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "initializerOrder": 3,
+      "physicalRows": 2773,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "6a1fdb6d446228166eb29ef3bbf034da4bad6ff70cd3b3474b43e304c1444de7",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/shoe.txt",
+      "bytes": 729435,
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "gitBlob": "f790c63c0e633b1afc78c950ede0f4cb9b03bea7",
+      "initializerOrder": 4,
+      "physicalRows": 3242,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "8fdfebaec92e39d148026d977a91421b7c3a6261c3934fe485bc561c69e76d6a",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/horse.txt",
+      "bytes": 60952,
+      "sha256": "df600ad11a587baf5ea010d653013bf8b4cae36ed4fb05e0c6cebe10ee72bcdb",
+      "gitBlob": "d0d0cdb65d5c1e30dc2da3dec01c778e7b9b3c59",
+      "initializerOrder": 5,
+      "physicalRows": 289,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "8e4b73184715aad7f7f6f70fd84a73c9c5a4a084c1e43ba3da36493889240d21",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "gitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+      "initializerOrder": 6,
+      "physicalRows": 481,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "0c083fd469c25c49ae49ec11a8f1daa09450305da4b2c2a2bbe1b42d5bb82e4f",
+      "genre2Rows": 3,
+      "canonicalRows": 3,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "initializerOrder": 7,
+      "physicalRows": 7850,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "42bc2fa56b5cbcb155fc873b120cf86b78db1feb7857ce794359fa73591b02be",
+      "genre2Rows": 7771,
+      "canonicalRows": 7771,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 5623
+    },
+    {
+      "sourcePath": "settings/item/stone.txt",
+      "bytes": 277744,
+      "sha256": "78dc819c41594502911ac4becd0ea605730aeb81ae4a4bad4ac682a0e6cd00e3",
+      "gitBlob": "8a39b8a02a3eef5631dc77e183a05cc4930d90c8",
+      "initializerOrder": 8,
+      "physicalRows": 1263,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "5454ac9127abb5657a332ee1e99790db309795ab73cd087d61f6c6679e7832d1",
+      "genre2Rows": 1262,
+      "canonicalRows": 1262,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 1248
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+      "initializerOrder": 9,
+      "physicalRows": 2121,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "93180237e81afb6304c028b394e64402f559abc8fcea69fc9ed6c3d3d127983d",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/fu.txt",
+      "bytes": 1930,
+      "sha256": "7831119ea3009ce1dd6bb14749d06f008f1670055d71481dcc335f92da96e81e",
+      "gitBlob": "6ec9ac3c85caafdcd5015099b956fa721a95024e",
+      "initializerOrder": 10,
+      "physicalRows": 9,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "7a6df17e28ce25b6c5e073b65ec047a03c0c4776460a0cd2889dfff12e4f510b",
+      "genre2Rows": 8,
+      "canonicalRows": 8,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 8
+    },
+    {
+      "sourcePath": "settings/item/quest.txt",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db",
+      "initializerOrder": 11,
+      "physicalRows": 1574,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "b807f32cc23b59c6a2ea2d31c55f222bfcaa7895a9ef833b63b597194c9bcc6b",
+      "genre2Rows": 1572,
+      "canonicalRows": 1572,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 1034
+    },
+    {
+      "sourcePath": "settings/item/jue.txt",
+      "bytes": 68510,
+      "sha256": "2439ee75b43021c371709a7d4815b817467157269abbd3d8ebcd61ac26706a6e",
+      "gitBlob": "87f6976d7f2d304e986fda5c808f99b70749d80a",
+      "initializerOrder": 12,
+      "physicalRows": 262,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "5cb913815c67e5bd8972bc1a258fce8ce24fc8fbf0b7af8e76a8e4b78fb9da1c",
+      "genre2Rows": 261,
+      "canonicalRows": 261,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 261
+    },
+    {
+      "sourcePath": "settings/item/gu_matrix.txt",
+      "bytes": 7726,
+      "sha256": "81b674b852df9460f90feb64b90287e433c25158b92dfcaf01d90f3382d7a18b",
+      "gitBlob": "6c621c4ed98b96a1bff1e3be8ff68423bfdfaeb0",
+      "initializerOrder": 13,
+      "physicalRows": 45,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "c6203eb18192b2803741b400e9901bcfed18917417ef00544e33ef1cbe0b4f88",
+      "genre2Rows": 44,
+      "canonicalRows": 44,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gu_insect.txt",
+      "bytes": 5595,
+      "sha256": "fd1f3da6917532a9ba1a651a23f0b6190c63c0db4271615d96bb9bd3271855e7",
+      "gitBlob": "67f132d657530999a840dad496de67e74e63ab18",
+      "initializerOrder": 14,
+      "physicalRows": 32,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "9acd379c0a78399fe91c8a8bec36944605768bc6fcf55314a29775c904f71c3b",
+      "genre2Rows": 31,
+      "canonicalRows": 31,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet_book.txt",
+      "bytes": 18074,
+      "sha256": "4d603fecdc9b30d6ad7e596a0fe96ed49061a9bbd1994df0d1058cc0e5f059f8",
+      "gitBlob": "7cbfd23ce905f6278d2f0485862c1001e3fc9bbb",
+      "initializerOrder": 15,
+      "physicalRows": 107,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "7f628365d63eb86621dcb46ce5f66ae6929c2700a9f3facf1fcfd5ff3cfadc96",
+      "genre2Rows": 106,
+      "canonicalRows": 106,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 106
+    },
+    {
+      "sourcePath": "settings/item/cixiu.txt",
+      "bytes": 99577,
+      "sha256": "213eab1962aad48cf60447a4b8f32eea49f453eef20db7c4c1fd08c748c6020f",
+      "gitBlob": "aff9863aa84b8066c8d6fb9694ce0c5093c02d41",
+      "initializerOrder": 16,
+      "physicalRows": 361,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "04dfa35212d560e690aa0fc11968ef4a58ed7f52e57350a9ce28ac26118a2ede",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/pet.txt",
+      "bytes": 4877,
+      "sha256": "07e6924138c660ad3a92e4a59b6a8f5ea7d1e0ffaacf7d41e7f9b9589b4a7377",
+      "gitBlob": "c35400e1b21bcbe80bcb18572a4e380c48a22770",
+      "initializerOrder": 17,
+      "physicalRows": 30,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "813c322204ed016e12f79ae8ddefd68336721c2655502ad8a7fd2b10d5def073",
+      "genre2Rows": 29,
+      "canonicalRows": 29,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/cape.txt",
+      "bytes": 4683,
+      "sha256": "1b375eefe27e99e60c48bcfce6c8c3a5e7710c61dceb2cb5e15463eca125fcde",
+      "gitBlob": "5c2d324d7370f41901dde99c0dc0cb6010f6b6ff",
+      "initializerOrder": 18,
+      "physicalRows": 19,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "98d5d2669d04fa101a40ea66a6a19da18d400ea53cf05258ccab33ed7e98da99",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/foot.txt",
+      "bytes": 3527,
+      "sha256": "0b63fd8b21d5c4a766425af248ccb80d2c1dcca4810913d74e7411b346ed630c",
+      "gitBlob": "e9c77670b7ce3e066848f3a3753d85ae81522361",
+      "initializerOrder": 19,
+      "physicalRows": 18,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "8f1b3fb4ae71bd7e241e949cdb924752a96342b4ecacf4c531294a89ffcf6065",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/badge.txt",
+      "bytes": 4624,
+      "sha256": "24917bbc5f17bf7d4f4e385a66050d6a6eddd551148ef77e23026a9d070122eb",
+      "gitBlob": "84df87f2a2f9cc766f420c1ae92efbe85af9796f",
+      "initializerOrder": 20,
+      "physicalRows": 19,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "fc5865a738a76389f721cfa60226e3c6844ab86b510745e29f8d7fd44bfc128c",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gem.txt",
+      "bytes": 5355,
+      "sha256": "536e7a132b5c9aa55b8d53a28fca63135b904de6432ebde3f361763df52aa40d",
+      "gitBlob": "6b9f47c9f0dd43ba565e254e5189d1171f10634b",
+      "initializerOrder": 21,
+      "physicalRows": 29,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "9b22088b241e90316c6fa57719493414d9906c1d7e01c0c465be18ea68bffd80",
+      "genre2Rows": 28,
+      "canonicalRows": 28,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/skill_app.txt",
+      "bytes": 2370,
+      "sha256": "56c4d5e0b2e5bedcf11f9855d4e47c07ff6f5df15a13698a653053f9adaf9ac6",
+      "gitBlob": "94bc79fce4265a49547905f0a04d8086c08f4dc8",
+      "initializerOrder": 23,
+      "physicalRows": 11,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "61b02f2ddf76519e46d0a0fcd7d85a7d74807dc2241d97e8f13b202705374767",
+      "genre2Rows": 10,
+      "canonicalRows": 10,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/gang_tokens.txt",
+      "bytes": 4232,
+      "sha256": "53ee7d03105c0c579b36b184a330569fa6f67d34889069a8e33d60fdca8d7470",
+      "gitBlob": "5aab431902a5304bb117ad67ff5db0f3e7aa3db5",
+      "initializerOrder": 24,
+      "physicalRows": 22,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "6fa2372b8bc119c3414d03ca0d888b172065a6c8e17f7d5b0e2541acc115d535",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/ornament.txt",
+      "bytes": 202112,
+      "sha256": "7ec3832551d47282cc68db876f8622021fc48bce18435d109f621b819f5a0570",
+      "gitBlob": "8dd3305bee736c4bb8caf464c366d5798e6d12e4",
+      "initializerOrder": 25,
+      "physicalRows": 1060,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "293d39f6b9824dcb524cb132151c364a86fc5b0de1508e54544807bfb6e60f70",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/armory.txt",
+      "bytes": 58937,
+      "sha256": "5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc",
+      "gitBlob": "f141d65e3d94744287d87fa379bc9f34fffce81c",
+      "initializerOrder": 26,
+      "physicalRows": 345,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "3f1241f08c18e0a402e35f9788c102b92a41328ed50769a90ec7e95e1101749c",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    },
+    {
+      "sourcePath": "settings/item/plate_item.txt",
+      "bytes": 22427,
+      "sha256": "7e8f520d0a765e284415dfe9b417be8fbc5096f3e1895f3668ecc9d527f83f71",
+      "gitBlob": "21856d48666d06ad45b52ff7f3520e8775b0921b",
+      "initializerOrder": 27,
+      "physicalRows": 115,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "2dc147436fd40642ffe879512ff8bf555a8349736a936e1bd22a789f1ab10811",
+      "genre2Rows": 114,
+      "canonicalRows": 114,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 4
+    },
+    {
+      "sourcePath": "settings/item/activity_item.txt",
+      "bytes": 7033,
+      "sha256": "fd479d6663b72501e7a62fdfb43dc69cec89731cab2e357bfb6d4b0695e589cd",
+      "gitBlob": "7e2759b0c0929c23ff5afc5a244507ae9dfe4fb2",
+      "initializerOrder": 28,
+      "physicalRows": 37,
+      "lineEnding": "CRLF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "5161ca73eb429c2fec369c5d1e886a544723384b95f4b3c69287a10271311906",
+      "genre2Rows": 36,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 36,
+      "nonemptyRows": 36
+    },
+    {
+      "sourcePath": "settings/item/left_pearl.txt",
+      "bytes": 178095,
+      "sha256": "d67cd2dbce78df56327c9c2e2d208af25fcc40e424bd82af08d7c92d96b04c05",
+      "gitBlob": "0b581f96b93e27880a86e9ceed189597febceb51",
+      "initializerOrder": 29,
+      "physicalRows": 880,
+      "lineEnding": "LF",
+      "finalLineEnding": true,
+      "oppositeLineEndingSha256": "e49b9df508709b0ce82c780d0f557f1699e11c083b924a076382ca29fe37a827",
+      "genre2Rows": 0,
+      "canonicalRows": 0,
+      "nativeOnlyRows": 0,
+      "nonemptyRows": 0
+    }
+  ],
+  "rows": 11275,
+  "canonicalRows": 11239,
+  "nativeOnlyRows": 36,
+  "nonemptyRows": 8320,
+  "emptyRows": 2955,
+  "nonemptyDistinctAuthoredTexts": 1973,
+  "maxSourceBytes": 76,
+  "truncatedRows": 0,
+  "excludedCounts": {
+    "unsupported": 127,
+    "genre0": 18464,
+    "genre1": 477
+  },
+  "groupCounts": {
+    "rawTextDuplicateGroups": 353,
+    "templatePayloadDuplicateGroups": 353,
+    "initialHashDuplicateGroups": 353
+  },
+  "collisionGroups": {
+    "truncation": [],
+    "byteFoldAliases": [],
+    "hash": []
+  },
+  "projectionSha256": "353b3d014cd3768267ca2b04308c0d22d1484e31815cdfd7b6855bb26a42e1b3",
+  "fixtures": [
+    {
+      "authoredText": "",
+      "rawBytesHex": "",
+      "rawByteCount": 0,
+      "getterResult": -1,
+      "emptyDefaultFallback": true,
+      "rawCopyBytesBeforeForcedNull": 0,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "",
+      "templateCStringBytesHex": "00",
+      "hashInputBytesHex": "",
+      "branch": "EmptyTemplateDirectZero",
+      "initialStoredBits": 0
+    },
+    {
+      "authoredText": "A",
+      "rawBytesHex": "41",
+      "rawByteCount": 1,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 1,
+      "forcedNullByteOffset": 1,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "41",
+      "templateCStringBytesHex": "4100",
+      "hashInputBytesHex": "61",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3989549047
+    },
+    {
+      "authoredText": "a",
+      "rawBytesHex": "61",
+      "rawByteCount": 1,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 1,
+      "forcedNullByteOffset": 1,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "61",
+      "templateCStringBytesHex": "6100",
+      "hashInputBytesHex": "61",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3989549047
+    },
+    {
+      "authoredText": "/",
+      "rawBytesHex": "2f",
+      "rawByteCount": 1,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 1,
+      "forcedNullByteOffset": 1,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "2f",
+      "templateCStringBytesHex": "2f00",
+      "hashInputBytesHex": "5c",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3989548956
+    },
+    {
+      "authoredText": "\\",
+      "rawBytesHex": "5c",
+      "rawByteCount": 1,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 1,
+      "forcedNullByteOffset": 1,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "5c",
+      "templateCStringBytesHex": "5c00",
+      "hashInputBytesHex": "5c",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3989548956
+    },
+    {
+      "authoredText": "aa",
+      "rawBytesHex": "6161",
+      "rawByteCount": 2,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 2,
+      "forcedNullByteOffset": 2,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "6161",
+      "templateCStringBytesHex": "616100",
+      "hashInputBytesHex": "6161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 2452895522
+    },
+    {
+      "authoredText": "cr",
+      "rawBytesHex": "6372",
+      "rawByteCount": 2,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 2,
+      "forcedNullByteOffset": 2,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "6372",
+      "templateCStringBytesHex": "637200",
+      "hashInputBytesHex": "6372",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 2452895522
+    },
+    {
+      "authoredText": "中文",
+      "rawBytesHex": "d6d0cec4",
+      "rawByteCount": 4,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 4,
+      "forcedNullByteOffset": 4,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "d6d0cec4",
+      "templateCStringBytesHex": "d6d0cec400",
+      "hashInputBytesHex": "d6d0cec4",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3992421000
+    },
+    {
+      "authoredText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA中",
+      "rawBytesHex": "414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141d6d0",
+      "rawByteCount": 80,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 80,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": true,
+      "templatePayloadBytesHex": "414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141d6",
+      "templateCStringBytesHex": "414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141d600",
+      "hashInputBytesHex": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161d6",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3118667668
+    },
+    {
+      "authoredText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "rawBytesHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "rawByteCount": 79,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 79,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "templateCStringBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414100",
+      "hashInputBytesHex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3118481103
+    },
+    {
+      "authoredText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "rawBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "rawByteCount": 80,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 80,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": true,
+      "templatePayloadBytesHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "templateCStringBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414100",
+      "hashInputBytesHex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3118481103
+    },
+    {
+      "authoredText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAX",
+      "rawBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414158",
+      "rawByteCount": 80,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 80,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": true,
+      "templatePayloadBytesHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "templateCStringBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414100",
+      "hashInputBytesHex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3118481103
+    },
+    {
+      "authoredText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY",
+      "rawBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414159",
+      "rawByteCount": 80,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 80,
+      "forcedNullByteOffset": 79,
+      "wasTruncated": true,
+      "templatePayloadBytesHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "templateCStringBytesHex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414100",
+      "hashInputBytesHex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3118481103
+    },
+    {
+      "authoredText": "丄",
+      "rawBytesHex": "8141",
+      "rawByteCount": 2,
+      "getterResult": 1,
+      "emptyDefaultFallback": false,
+      "rawCopyBytesBeforeForcedNull": 2,
+      "forcedNullByteOffset": 2,
+      "wasTruncated": false,
+      "templatePayloadBytesHex": "8141",
+      "templateCStringBytesHex": "814100",
+      "hashInputBytesHex": "8161",
+      "branch": "NonemptyTemplateHashCall",
+      "initialStoredBits": 3989507703
+    }
+  ],
+  "laterFinalState": "Unknown",
+  "scriptFileExistence": "Unknown",
+  "scriptRegistrationOrExecution": "Unknown",
+  "nativeDuplicateOutcome": "Unknown",
+  "runtimeEnabled": false
+}

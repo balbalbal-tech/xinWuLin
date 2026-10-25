@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "checks": 274,
+  "cases": [
+    {
+      "label": "nonempty-ascii",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 1154
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "ef520fd8d66120949a9f9c31771f5b64ef5adb83d8ba6016456e87339d4de610"
+    },
+    {
+      "label": "nonempty-gb18030",
+      "key": {
+        "genre": 2,
+        "detail": 1,
+        "particular": 209
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "ce6c9548e27069895aacb0cf2cee6d323c6f201598cf78c2700e68bbc0b57c4d"
+    },
+    {
+      "label": "maximum-source-bytes",
+      "key": {
+        "genre": 2,
+        "detail": 1,
+        "particular": 30238
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "5498d672aaac4150b80e5cda6b1e1404cfb7469539106bb82065baaec397bdb6"
+    },
+    {
+      "label": "native-only",
+      "key": {
+        "genre": 2,
+        "detail": 198,
+        "particular": 1
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "ebbffa1d2c1dfb593aa2cce1bd0879acb7541297eab75e6e8a503f8e4d7c034f"
+    },
+    {
+      "label": "repeated-authored-text-first",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 1165
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "7a935086278828acb361b9ae6a9f04a4e412699d7249cbaf2c715f1eedeff92a"
+    },
+    {
+      "label": "repeated-authored-text-second",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 1166
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "daef323260f377ed8f31221b95be988cc9c8c5ef40d79d1d58cb7036296af2fb"
+    },
+    {
+      "label": "usable-genre2-462",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 417
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "357808af7122de8e4987053dce9a76961dd8f7b473278078e9179fe561a1c93c"
+    },
+    {
+      "label": "usable-genre2-463",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 418
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "ea36193fe8163bf275c8bfd2d5ab758d183518a2657558c8af0412fcb915f8be"
+    },
+    {
+      "label": "usable-genre2-464",
+      "key": {
+        "genre": 2,
+        "detail": 0,
+        "particular": 419
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": true,
+      "readerResultSha256": "5199e42776b4b081fde011a124dc87cf3d109678debefdc9a8e4c29338cd2f00"
+    },
+    {
+      "label": "excluded-genre1",
+      "key": {
+        "genre": 1,
+        "detail": 0,
+        "particular": 32
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": false,
+      "readerResultSha256": "4db006a15f18d8d314cd685d8cfc3dbfd708325e5b172a273e0c764dce3480cc"
+    },
+    {
+      "label": "excluded-genre0",
+      "key": {
+        "genre": 0,
+        "detail": 0,
+        "particular": 1
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": false,
+      "readerResultSha256": "b8a906ca91fea4d676b001adaa768fc2d7bd0d9de4eab2538d721c63d75f197a"
+    },
+    {
+      "label": "canonical-only-outside-common-loader",
+      "key": {
+        "genre": 2,
+        "detail": 1,
+        "particular": 30865
+      },
+      "status": "SourceDataAvailable",
+      "projectionAvailable": false,
+      "readerResultSha256": "801d0b68392a45a8656caca9deaef50bb2b277caf074e7b26f0b07679ab0c0ed"
+    },
+    {
+      "label": "not-found-int32-max",
+      "key": {
+        "genre": 2147483647,
+        "detail": 2147483647,
+        "particular": 2147483647
+      },
+      "status": "NotFoundInPinnedScope",
+      "projectionAvailable": false,
+      "readerResultSha256": "294bef236417dfa9d5f342d2c742a1c4d61c37f51e9e262cf7460455a796934a"
+    },
+    {
+      "label": "no-narrowing-genre258",
+      "key": {
+        "genre": 258,
+        "detail": 0,
+        "particular": 417
+      },
+      "status": "NotFoundInPinnedScope",
+      "projectionAvailable": false,
+      "readerResultSha256": "294bef236417dfa9d5f342d2c742a1c4d61c37f51e9e262cf7460455a796934a"
+    }
+  ],
+  "mapCases": [
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:36",
+      "status": "SourceDataAvailable",
+      "sha256": "d558f4ce378fee1faf1dcda6bd9392fab4f7017322d583cafb31cc32d787f548"
+    },
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:22",
+      "status": "SourceDataAvailable",
+      "sha256": "5f3cc61fab1b98658135654925630eb68abade810ead97efc0ee672b9e3e3f15"
+    },
+    {
+      "namespace": "gs-map",
+      "key": "5988037fa7f800370581c30c23d3b12a37655a9c:36",
+      "status": "NotFoundInPinnedScope",
+      "sha256": "363481c731bf305f6669e4bbdbfb6a0c1ba83d8a05296286f2dcef5166b20033"
+    }
+  ],
+  "mapReaderPin": "771d394dff1e632a6c8b3a561183673638a956efebdfc380410ed095c77ef0bc",
+  "hostSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+  "directChecks": 52,
+  "consumers": {
+    "count": 5,
+    "selectionIdentity": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837",
+    "outputSha256": "9e8cbefc315e1cbdd49e4f4af8af09c01961be692f2683e6a9645dbd930fc8a7"
+  },
+  "frozenProducerChanged": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "hostEntryExecuted": false,
+  "gameplayExecuted": false,
+  "broadTestsReplayed": false,
+  "runtimeAdmissionChanged": false
+}

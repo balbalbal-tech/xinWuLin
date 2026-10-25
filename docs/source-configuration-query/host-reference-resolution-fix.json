@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "cause": "SDK CandidateAssemblyFiles from nested check outputs precedes explicit HintPath",
+  "sdk": "8.0.415",
+  "beforeCompilerHost": "semantic-integration-20261025/src/tools/source-configuration-query/lifecycle-seeds-check/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+  "beforeHostSha256": "9d613e975fc8c235be05ff359f9193d6c064d43950f1eda5b4ef590a900d1c9c",
+  "beforeResult": "CS0103/CS0246 because older Host lacked new producer",
+  "afterCompilerHost": "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+  "afterHostSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+  "copiedOutputHostSha256": "eb189d650ccfd07d63ec0723cee58105d13f677699a13d741dc90380d160b136",
+  "afterBuildWarnings": 0,
+  "afterBuildErrors": 0,
+  "projectFix": "Explicit AssemblySearchPaths = {HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}",
+  "staleNestedOutputStillPresent": true,
+  "oldOutputsDeleted": false,
+  "fullDiagnosticLogsPublished": false,
+  "noProducerOrAdmissionChanges": true
+}
