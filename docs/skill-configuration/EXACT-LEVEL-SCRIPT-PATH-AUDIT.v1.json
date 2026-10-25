@@ -1,0 +1,5503 @@
+{
+  "schemaVersion": 1,
+  "authority": "bounded-original-repository-exact-path-observations",
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "observedAtUtc": "2026-10-25T05:35:55Z",
+  "scope": "19 exact LvlSetScript references from pinned master, not whole repository absence claims",
+  "counts": {
+    "references": 19,
+    "parentsListed": 9,
+    "parent404": 1,
+    "exactEntriesAbsentFromReturnedListings": 18,
+    "exactEntriesFound": 0
+  },
+  "parents": [
+    {
+      "directory": "script/skill/npc技能",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 194,
+      "entries": [
+        {
+          "path": "script/skill/npc技能/BOSS雪球.lua",
+          "name": "BOSS雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "cae55f085e2923d5a67325daba9a979f4073e272",
+          "bytes": 1114
+        },
+        {
+          "path": "script/skill/npc技能/NPC守卫传送.lua",
+          "name": "NPC守卫传送.lua",
+          "type": "file",
+          "gitBlobOrTree": "eafb69b8e30c9e411cc47548679d7c38f9b70a50",
+          "bytes": 1043
+        },
+        {
+          "path": "script/skill/npc技能/NPC小范围血蛊.lua",
+          "name": "NPC小范围血蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "d84e2fef5e0e6c421ffd46283e6daa64a1d3e141",
+          "bytes": 1137
+        },
+        {
+          "path": "script/skill/npc技能/NPC毒攻击.lua",
+          "name": "NPC毒攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3f76f4e4b874b02ba83627ad5751feee39a8a4ae",
+          "bytes": 1086
+        },
+        {
+          "path": "script/skill/npc技能/NPC范围流血.lua",
+          "name": "NPC范围流血.lua",
+          "type": "file",
+          "gitBlobOrTree": "ed029fcf459f94771a64b3f2b0ac5a84dc85ba33",
+          "bytes": 1130
+        },
+        {
+          "path": "script/skill/npc技能/boss乱射剑气.lua",
+          "name": "boss乱射剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "3346121890b577c3e04e4c6ffc0cb5204d70f899",
+          "bytes": 1157
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵光环.lua",
+          "name": "boss佳韵光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "6d9c51bff9b53da7c9601681e152aa7918635d74",
+          "bytes": 1114
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法1(子).lua",
+          "name": "boss佳韵掌法1(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "241ad135d49f21286212e7c1c323b53ed8a47b15",
+          "bytes": 991
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法1(子子).lua",
+          "name": "boss佳韵掌法1(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "238214e865a775f9e4d6857f99ce1aef545a666d",
+          "bytes": 993
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法1.lua",
+          "name": "boss佳韵掌法1.lua",
+          "type": "file",
+          "gitBlobOrTree": "4ced565f08862e73b32da6f16747a68427dc9bbe",
+          "bytes": 993
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法2.lua",
+          "name": "boss佳韵掌法2.lua",
+          "type": "file",
+          "gitBlobOrTree": "9de2383151a2f5456ad1823a46b8350da4568eed",
+          "bytes": 1300
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法3(子).lua",
+          "name": "boss佳韵掌法3(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "9dd440e8f1ba4e34c5a9d7f2a3a54c07e4c21a36",
+          "bytes": 991
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵掌法3.lua",
+          "name": "boss佳韵掌法3.lua",
+          "type": "file",
+          "gitBlobOrTree": "0486c09fa59f548c621873f787afe7f02a83ac2a",
+          "bytes": 1181
+        },
+        {
+          "path": "script/skill/npc技能/boss佳韵特效.lua",
+          "name": "boss佳韵特效.lua",
+          "type": "file",
+          "gitBlobOrTree": "3dc49c87966881f263521ecda405e522b14de053",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/npc技能/boss全屏攻击.lua",
+          "name": "boss全屏攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "e92da39f271bd69fc9b7c8c7b830468bc8c6166d",
+          "bytes": 1015
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围中毒.lua",
+          "name": "boss大范围中毒.lua",
+          "type": "file",
+          "gitBlobOrTree": "11f3aec0e819a33493c86abcb143650f77e5b4fd",
+          "bytes": 998
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围击倒.lua",
+          "name": "boss大范围击倒.lua",
+          "type": "file",
+          "gitBlobOrTree": "485e459730c8e2dde33f62b0ac3d2fb14ca37bd0",
+          "bytes": 992
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围击退.lua",
+          "name": "boss大范围击退.lua",
+          "type": "file",
+          "gitBlobOrTree": "655ff2606d53ae69bf35703cbc2b4ccdbf402c7b",
+          "bytes": 1042
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围剑气.lua",
+          "name": "boss大范围剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "94bf1ac17a0f154ba00467dda0ce5ed7a9166677",
+          "bytes": 1039
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围定身.lua",
+          "name": "boss大范围定身.lua",
+          "type": "file",
+          "gitBlobOrTree": "057155a087f7a5e0a9610c322e2ee9a290fb6c56",
+          "bytes": 1132
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围封招.lua",
+          "name": "boss大范围封招.lua",
+          "type": "file",
+          "gitBlobOrTree": "7a7beae03331eb40be8a2dc59f8b05ded59cac88",
+          "bytes": 1170
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围拉人.lua",
+          "name": "boss大范围拉人.lua",
+          "type": "file",
+          "gitBlobOrTree": "7651c76b2ce9cb5d19e08f0b450ada7fd70b3ce9",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围持续伤害.lua",
+          "name": "boss大范围持续伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "86efa9d973ad7c5727132dec8202428ff8a97f56",
+          "bytes": 1005
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围混乱.lua",
+          "name": "boss大范围混乱.lua",
+          "type": "file",
+          "gitBlobOrTree": "e581a43d424616df330b03ab5d7d04928fd55b15",
+          "bytes": 1135
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围眩晕.lua",
+          "name": "boss大范围眩晕.lua",
+          "type": "file",
+          "gitBlobOrTree": "bee5738a121df363ebb8bd89bb841f0f6a6ae33f",
+          "bytes": 1133
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围睡眠.lua",
+          "name": "boss大范围睡眠.lua",
+          "type": "file",
+          "gitBlobOrTree": "5b68e3477d11bc845ae83fec48619732b11bd53a",
+          "bytes": 1230
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围辅助攻击.lua",
+          "name": "boss大范围辅助攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "293e85e467439b19c347bdca213c4c4049d8a217",
+          "bytes": 2417
+        },
+        {
+          "path": "script/skill/npc技能/boss大范围麻痹.lua",
+          "name": "boss大范围麻痹.lua",
+          "type": "file",
+          "gitBlobOrTree": "e711247c8de4a9f5f71d6e1b3506bc0da159c9ef",
+          "bytes": 1135
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击.lua",
+          "name": "boss扇型攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "1b401a14d37d9b0ae8536ca95e51e6dd18f71e90",
+          "bytes": 1251
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击1-1.lua",
+          "name": "boss扇型攻击1-1.lua",
+          "type": "file",
+          "gitBlobOrTree": "93255fe23c366b3bc428785b672a527638049322",
+          "bytes": 1149
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击1-2.lua",
+          "name": "boss扇型攻击1-2.lua",
+          "type": "file",
+          "gitBlobOrTree": "bc011ac703395414fd634fe72cd11529e889ac5b",
+          "bytes": 1149
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击1.lua",
+          "name": "boss扇型攻击1.lua",
+          "type": "file",
+          "gitBlobOrTree": "f1a4bb59b005c10e7217b38edb588f956ac30872",
+          "bytes": 1246
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击2-1.lua",
+          "name": "boss扇型攻击2-1.lua",
+          "type": "file",
+          "gitBlobOrTree": "cceeda021c3e98dca510c3f93ea3836256973fd1",
+          "bytes": 1143
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击2-2.lua",
+          "name": "boss扇型攻击2-2.lua",
+          "type": "file",
+          "gitBlobOrTree": "07858bdd89eac83c0b309aab89366da3a46fa65e",
+          "bytes": 1147
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击2.lua",
+          "name": "boss扇型攻击2.lua",
+          "type": "file",
+          "gitBlobOrTree": "6da2887caf73a36c9c7958be3fc7c1238b2f1d48",
+          "bytes": 1240
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击4-1.lua",
+          "name": "boss扇型攻击4-1.lua",
+          "type": "file",
+          "gitBlobOrTree": "2f61feaa4c42e1577bb9900bf66a5204ec93f314",
+          "bytes": 1525
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击4-2.lua",
+          "name": "boss扇型攻击4-2.lua",
+          "type": "file",
+          "gitBlobOrTree": "43d72c22252677e66a748595a320cfab56099a58",
+          "bytes": 1629
+        },
+        {
+          "path": "script/skill/npc技能/boss扇型攻击4.lua",
+          "name": "boss扇型攻击4.lua",
+          "type": "file",
+          "gitBlobOrTree": "35f7745956c3c5c6fc29255f823697289a7e8399",
+          "bytes": 1622
+        },
+        {
+          "path": "script/skill/npc技能/boss散射剑气.lua",
+          "name": "boss散射剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "236a1192d58f68aa4571d69a2ba538b73ba67ea5",
+          "bytes": 1118
+        },
+        {
+          "path": "script/skill/npc技能/boss无敌.lua",
+          "name": "boss无敌.lua",
+          "type": "file",
+          "gitBlobOrTree": "95db9733270e0d5521742c7d6e6077a30615fa36",
+          "bytes": 996
+        },
+        {
+          "path": "script/skill/npc技能/boss普通攻击.lua",
+          "name": "boss普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "5e99f69e5fb6e86882a614320ce0d7095cd0de2d",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/npc技能/boss普通攻击2.lua",
+          "name": "boss普通攻击2.lua",
+          "type": "file",
+          "gitBlobOrTree": "d5ea282bbb2e42506040cc8533d4312ca92ea3e3",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/npc技能/boss普通攻击3.lua",
+          "name": "boss普通攻击3.lua",
+          "type": "file",
+          "gitBlobOrTree": "9bf3297c2749db47c82195b297d0c35514be2a9c",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/npc技能/boss普通攻击4.lua",
+          "name": "boss普通攻击4.lua",
+          "type": "file",
+          "gitBlobOrTree": "f77e17b46e6ec78db5f5c98baf47045f4dc3eb04",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/npc技能/boss气墙.lua",
+          "name": "boss气墙.lua",
+          "type": "file",
+          "gitBlobOrTree": "2139e87d340ee40516b54d2c097931c7d253d16a",
+          "bytes": 1208
+        },
+        {
+          "path": "script/skill/npc技能/boss流光绝影箭.lua",
+          "name": "boss流光绝影箭.lua",
+          "type": "file",
+          "gitBlobOrTree": "571d94e47de9c7187df6930ced75a23d3e7c60dc",
+          "bytes": 1050
+        },
+        {
+          "path": "script/skill/npc技能/boss狂暴.lua",
+          "name": "boss狂暴.lua",
+          "type": "file",
+          "gitBlobOrTree": "09f09a18af20cd6a31f65ef6b1c211921ccb0b98",
+          "bytes": 2518
+        },
+        {
+          "path": "script/skill/npc技能/boss环状攻击(子).lua",
+          "name": "boss环状攻击(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "25369cca885d52f13d4616b99b57d1ee449559f9",
+          "bytes": 1045
+        },
+        {
+          "path": "script/skill/npc技能/boss环状攻击.lua",
+          "name": "boss环状攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "73cac68d0c2b86bec9aea5c1d35c2f43a8340fb0",
+          "bytes": 1001
+        },
+        {
+          "path": "script/skill/npc技能/boss直线持续伤害.lua",
+          "name": "boss直线持续伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "76d1a1f1151f7e508cb25682c6f5c44c3556a126",
+          "bytes": 1099
+        },
+        {
+          "path": "script/skill/npc技能/boss秒杀.lua",
+          "name": "boss秒杀.lua",
+          "type": "file",
+          "gitBlobOrTree": "edf051c693f1a724fd7be5a50460f174ee57fae1",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟光环.lua",
+          "name": "boss紫娟光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "fd29f8bc1309f69c8b8c9cbb70e930a872bce513",
+          "bytes": 1117
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟剑法1.lua",
+          "name": "boss紫娟剑法1.lua",
+          "type": "file",
+          "gitBlobOrTree": "57fcbe2cd8c372380497eca70bd461d29a134d97",
+          "bytes": 983
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟剑法2(子).lua",
+          "name": "boss紫娟剑法2(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "a4503215edd08e4be0da4855c235b2cf28f08e7e",
+          "bytes": 1133
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟剑法2.lua",
+          "name": "boss紫娟剑法2.lua",
+          "type": "file",
+          "gitBlobOrTree": "47615e3e89227138fa96b41bde8a4aa266e2331b",
+          "bytes": 1307
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟剑法3(子).lua",
+          "name": "boss紫娟剑法3(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "40b3caca2782311cdaded0827073aa16d6a35012",
+          "bytes": 1206
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟剑法3.lua",
+          "name": "boss紫娟剑法3.lua",
+          "type": "file",
+          "gitBlobOrTree": "0b9f952bc731c3944c3c410906c824bba5972482",
+          "bytes": 1165
+        },
+        {
+          "path": "script/skill/npc技能/boss紫娟特效.lua",
+          "name": "boss紫娟特效.lua",
+          "type": "file",
+          "gitBlobOrTree": "89d13d01a993f9386c63bdb3aaa4b17fa4271acf",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/npc技能/boss自我治疗.lua",
+          "name": "boss自我治疗.lua",
+          "type": "file",
+          "gitBlobOrTree": "ffe36e2c03cab5f5fa5216a15b044ddc6deac078",
+          "bytes": 1036
+        },
+        {
+          "path": "script/skill/npc技能/boss范围减速.lua",
+          "name": "boss范围减速.lua",
+          "type": "file",
+          "gitBlobOrTree": "9a55bc1290195d2bb889576d4af6aca8493d7fa8",
+          "bytes": 1107
+        },
+        {
+          "path": "script/skill/npc技能/boss范围定身.lua",
+          "name": "boss范围定身.lua",
+          "type": "file",
+          "gitBlobOrTree": "050cd76a0e1be2fc7b728ae8385b88a406731b8e",
+          "bytes": 1056
+        },
+        {
+          "path": "script/skill/npc技能/boss范围毒伤害.lua",
+          "name": "boss范围毒伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "a7d3a3c6a4656e6bfb790a8c9e7f8a7f200beddd",
+          "bytes": 1034
+        },
+        {
+          "path": "script/skill/npc技能/boss范围混乱.lua",
+          "name": "boss范围混乱.lua",
+          "type": "file",
+          "gitBlobOrTree": "cc6fe67d4d06f928278ed35a0d25abca42de4691",
+          "bytes": 1059
+        },
+        {
+          "path": "script/skill/npc技能/boss范围眩晕.lua",
+          "name": "boss范围眩晕.lua",
+          "type": "file",
+          "gitBlobOrTree": "c980d2d56ab82fdaf2002c5fcf56f95792bc11fa",
+          "bytes": 1057
+        },
+        {
+          "path": "script/skill/npc技能/boss范围睡眠.lua",
+          "name": "boss范围睡眠.lua",
+          "type": "file",
+          "gitBlobOrTree": "3bab06f0b42986ae5b270d228d02a548261ef03e",
+          "bytes": 1056
+        },
+        {
+          "path": "script/skill/npc技能/boss范围迟缓.lua",
+          "name": "boss范围迟缓.lua",
+          "type": "file",
+          "gitBlobOrTree": "1766dbbedbe9eee155988fa03f51ffa1339b0f04",
+          "bytes": 1119
+        },
+        {
+          "path": "script/skill/npc技能/boss血蛊攻击.lua",
+          "name": "boss血蛊攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "241ca7f9eccc580b99501fe2d6fea87a6c90b6f0",
+          "bytes": 1159
+        },
+        {
+          "path": "script/skill/npc技能/boss被动免疫.lua",
+          "name": "boss被动免疫.lua",
+          "type": "file",
+          "gitBlobOrTree": "6a1e74803cdccfe5fdd3eccaf3506ad71ee2da48",
+          "bytes": 1999
+        },
+        {
+          "path": "script/skill/npc技能/boss超强必杀.lua",
+          "name": "boss超强必杀.lua",
+          "type": "file",
+          "gitBlobOrTree": "032277ebeb5d44e909f0e236a13f876351ba1d20",
+          "bytes": 952
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击(子).lua",
+          "name": "boss连续扇型攻击(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3519907a91cdacfb60100a262ece8fc4598a751f",
+          "bytes": 1255
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击(子)1.lua",
+          "name": "boss连续扇型攻击(子)1.lua",
+          "type": "file",
+          "gitBlobOrTree": "7a02b4ca89c11e91c3ddccd91d3f5358301fe9a7",
+          "bytes": 1215
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击(子)2.lua",
+          "name": "boss连续扇型攻击(子)2.lua",
+          "type": "file",
+          "gitBlobOrTree": "7a02b4ca89c11e91c3ddccd91d3f5358301fe9a7",
+          "bytes": 1215
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击.lua",
+          "name": "boss连续扇型攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "703e0eb60c703cbf2de893b5f7fc874cb3b033a6",
+          "bytes": 1209
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击1.lua",
+          "name": "boss连续扇型攻击1.lua",
+          "type": "file",
+          "gitBlobOrTree": "55af7a3884a09f9742e6945f3a3dd4af1b0b831d",
+          "bytes": 1165
+        },
+        {
+          "path": "script/skill/npc技能/boss连续扇型攻击2.lua",
+          "name": "boss连续扇型攻击2.lua",
+          "type": "file",
+          "gitBlobOrTree": "55af7a3884a09f9742e6945f3a3dd4af1b0b831d",
+          "bytes": 1165
+        },
+        {
+          "path": "script/skill/npc技能/boss追踪子弹攻击.lua",
+          "name": "boss追踪子弹攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "91a7a14776abd2c38d1e2ea99dbdb3ecbbb58103",
+          "bytes": 1178
+        },
+        {
+          "path": "script/skill/npc技能/boss陷阱.lua",
+          "name": "boss陷阱.lua",
+          "type": "file",
+          "gitBlobOrTree": "8a9995fe1184dcea97dfe8e8a399bc7719372205",
+          "bytes": 1512
+        },
+        {
+          "path": "script/skill/npc技能/boss随机点攻击.lua",
+          "name": "boss随机点攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "009214f8728f16def644de43202dd40096c56943",
+          "bytes": 1251
+        },
+        {
+          "path": "script/skill/npc技能/npc内伤攻击.lua",
+          "name": "npc内伤攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "ca50fd24597fc6cf4e351ecb963955e67a7f2219",
+          "bytes": 1080
+        },
+        {
+          "path": "script/skill/npc技能/npc减气攻击.lua",
+          "name": "npc减气攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "5e3604abf7b8ee9a594af3b52233fc175fea6356",
+          "bytes": 1037
+        },
+        {
+          "path": "script/skill/npc技能/npc减速攻击.lua",
+          "name": "npc减速攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "f40cf0a379cacb04d86de6fab85c6ea9ed33523f",
+          "bytes": 1080
+        },
+        {
+          "path": "script/skill/npc技能/npc击退攻击.lua",
+          "name": "npc击退攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3b6755a1f964783431360703e9bed05093fd9393",
+          "bytes": 1079
+        },
+        {
+          "path": "script/skill/npc技能/npc加血.lua",
+          "name": "npc加血.lua",
+          "type": "file",
+          "gitBlobOrTree": "1a67b4b0be69dbbd1986673652835a2d2885c7a2",
+          "bytes": 944
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤.lua",
+          "name": "npc召唤.lua",
+          "type": "file",
+          "gitBlobOrTree": "eda643c4405324b09b0a1eb38dffcc7917a4f282",
+          "bytes": 990
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤2.lua",
+          "name": "npc召唤2.lua",
+          "type": "file",
+          "gitBlobOrTree": "2701edcba641c51a0e1a74bb4972adb61cd531ea",
+          "bytes": 991
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤3.lua",
+          "name": "npc召唤3.lua",
+          "type": "file",
+          "gitBlobOrTree": "3bb8bc6e088f10d9931944776fcb89b379ec1f55",
+          "bytes": 1018
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤子弹.lua",
+          "name": "npc召唤子弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "00fae00873308073fac94d10ce2067d06792a763",
+          "bytes": 1040
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤子弹2.lua",
+          "name": "npc召唤子弹2.lua",
+          "type": "file",
+          "gitBlobOrTree": "25f8cba1e5459a0dffd71b27a91626fcc3bbe069",
+          "bytes": 1087
+        },
+        {
+          "path": "script/skill/npc技能/npc召唤子弹3.lua",
+          "name": "npc召唤子弹3.lua",
+          "type": "file",
+          "gitBlobOrTree": "88f77a9c532e7463c585a5b782142778f8d84523",
+          "bytes": 1051
+        },
+        {
+          "path": "script/skill/npc技能/npc后仰减少.lua",
+          "name": "npc后仰减少.lua",
+          "type": "file",
+          "gitBlobOrTree": "1e8b5f3e06a73fc3508a5d7765d06de1b0d9af75",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/npc技能/npc吸血攻击.lua",
+          "name": "npc吸血攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "96e1b64e19cbddc62d223263fe95c8905e7e0d6b",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/npc技能/npc定身.lua",
+          "name": "npc定身.lua",
+          "type": "file",
+          "gitBlobOrTree": "e2935d0643c1885a4ae6ecc82f5366b745587242",
+          "bytes": 944
+        },
+        {
+          "path": "script/skill/npc技能/npc封招.lua",
+          "name": "npc封招.lua",
+          "type": "file",
+          "gitBlobOrTree": "deb45cb3a44296df5a2e4438852a7f07ad6c2601",
+          "bytes": 1011
+        },
+        {
+          "path": "script/skill/npc技能/npc抗性皮肤.lua",
+          "name": "npc抗性皮肤.lua",
+          "type": "file",
+          "gitBlobOrTree": "416a521f1280454a5e4cf4c45f69aefd35928de4",
+          "bytes": 1103
+        },
+        {
+          "path": "script/skill/npc技能/npc攻击削弱.lua",
+          "name": "npc攻击削弱.lua",
+          "type": "file",
+          "gitBlobOrTree": "6ba623b8c564dbb3b25fccd59e5dab2870ecbcab",
+          "bytes": 1172
+        },
+        {
+          "path": "script/skill/npc技能/npc施毒.lua",
+          "name": "npc施毒.lua",
+          "type": "file",
+          "gitBlobOrTree": "2ef044894aa43b0693b0ce30b1ed7136ace386ca",
+          "bytes": 1075
+        },
+        {
+          "path": "script/skill/npc技能/npc无敌.lua",
+          "name": "npc无敌.lua",
+          "type": "file",
+          "gitBlobOrTree": "49fd2d8895e6fef29b4a54014101ce1985aecb7a",
+          "bytes": 1082
+        },
+        {
+          "path": "script/skill/npc技能/npc最大攻击力.lua",
+          "name": "npc最大攻击力.lua",
+          "type": "file",
+          "gitBlobOrTree": "eeff2877b367fcfcb5d9b530812bc58701ffcc1d",
+          "bytes": 957
+        },
+        {
+          "path": "script/skill/npc技能/npc死亡契约.lua",
+          "name": "npc死亡契约.lua",
+          "type": "file",
+          "gitBlobOrTree": "8243f510cfd4d3033b98689ded4a888c39e90001",
+          "bytes": 1011
+        },
+        {
+          "path": "script/skill/npc技能/npc比例加血.lua",
+          "name": "npc比例加血.lua",
+          "type": "file",
+          "gitBlobOrTree": "e9c0929aaa57c81f8d46e594d72ef8a426ebd94e",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/npc混乱.lua",
+          "name": "npc混乱.lua",
+          "type": "file",
+          "gitBlobOrTree": "df87903ee66ad3b68292aa93354cd030be4b6c19",
+          "bytes": 980
+        },
+        {
+          "path": "script/skill/npc技能/npc混乱攻击.lua",
+          "name": "npc混乱攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "ff642aa9637b94e9e3bf253f521e6217ef431e02",
+          "bytes": 1091
+        },
+        {
+          "path": "script/skill/npc技能/npc火攻击.lua",
+          "name": "npc火攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "8ce40c30514615e0be7073d514f85913bf9f598d",
+          "bytes": 1008
+        },
+        {
+          "path": "script/skill/npc技能/npc火攻击距离未指定.lua",
+          "name": "npc火攻击距离未指定.lua",
+          "type": "file",
+          "gitBlobOrTree": "41b4a1f801c20190a8ce1a253bcd06b4c107621b",
+          "bytes": 960
+        },
+        {
+          "path": "script/skill/npc技能/npc眩晕.lua",
+          "name": "npc眩晕.lua",
+          "type": "file",
+          "gitBlobOrTree": "156a69224facccbfa300a17205510cdfd02c3f60",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/npc眩晕攻击.lua",
+          "name": "npc眩晕攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "04e522606c157785f22addc3c7d49ac5b7b72fb8",
+          "bytes": 1089
+        },
+        {
+          "path": "script/skill/npc技能/npc睡眠.lua",
+          "name": "npc睡眠.lua",
+          "type": "file",
+          "gitBlobOrTree": "22ceab77af4f52666221b6dbe4f2a29b393eef98",
+          "bytes": 943
+        },
+        {
+          "path": "script/skill/npc技能/npc破防攻击.lua",
+          "name": "npc破防攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "33c6c5d4c9b60ffcc439f17d14f2026133ac6114",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/npc技能/npc自动回复.lua",
+          "name": "npc自动回复.lua",
+          "type": "file",
+          "gitBlobOrTree": "5c5c2615a27719571c7c5a2a894797211121b227",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/npc被动恢复.lua",
+          "name": "npc被动恢复.lua",
+          "type": "file",
+          "gitBlobOrTree": "8dfaf4e97a810ca3d1ae7b7f9aad9b70742c2989",
+          "bytes": 957
+        },
+        {
+          "path": "script/skill/npc技能/npc近身范围普通攻击.lua",
+          "name": "npc近身范围普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "0bd3be20581e2017e4a12982a69696b238c94d9e",
+          "bytes": 943
+        },
+        {
+          "path": "script/skill/npc技能/npc迟缓攻击.lua",
+          "name": "npc迟缓攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "f26ac25af3d2b611ef3f42920fbb00f36f188504",
+          "bytes": 1092
+        },
+        {
+          "path": "script/skill/npc技能/npc驱散.lua",
+          "name": "npc驱散.lua",
+          "type": "file",
+          "gitBlobOrTree": "36be0b7923958fe9ff880b9faf0e892454fe7d4f",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/npc技能/万剑归宗(子).lua",
+          "name": "万剑归宗(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ab6303d42bfa7cf4c2f17965c909b99062ac7ddb",
+          "bytes": 1194
+        },
+        {
+          "path": "script/skill/npc技能/万剑归宗.lua",
+          "name": "万剑归宗.lua",
+          "type": "file",
+          "gitBlobOrTree": "f2a664cae9eed1a7b076724635b706583edb6b9c",
+          "bytes": 1033
+        },
+        {
+          "path": "script/skill/npc技能/丐帮npc被动醉碟.lua",
+          "name": "丐帮npc被动醉碟.lua",
+          "type": "file",
+          "gitBlobOrTree": "101aecf07f5fc725c4a3cca91babcf84edca9461",
+          "bytes": 956
+        },
+        {
+          "path": "script/skill/npc技能/九龙会聚(子).lua",
+          "name": "九龙会聚(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e8280ce73a5dcfb097493769682f35e1e7ee6fb0",
+          "bytes": 1037
+        },
+        {
+          "path": "script/skill/npc技能/九龙会聚.lua",
+          "name": "九龙会聚.lua",
+          "type": "file",
+          "gitBlobOrTree": "34f691d65649dd0fe6c985c41bc869e9dd36b3fd",
+          "bytes": 1272
+        },
+        {
+          "path": "script/skill/npc技能/五毒npc心蛊.lua",
+          "name": "五毒npc心蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "b95d89e3715a907da87856e81461f8a9407b7110",
+          "bytes": 1079
+        },
+        {
+          "path": "script/skill/npc技能/五毒npc毒蛊.lua",
+          "name": "五毒npc毒蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "4426667eaea00afb46d214f5a6ff08847a4f16b3",
+          "bytes": 1001
+        },
+        {
+          "path": "script/skill/npc技能/五行同辉(子).lua",
+          "name": "五行同辉(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d589d6af448b2ec1e33090a16d9faa3a892bbfc1",
+          "bytes": 1184
+        },
+        {
+          "path": "script/skill/npc技能/五行同辉.lua",
+          "name": "五行同辉.lua",
+          "type": "file",
+          "gitBlobOrTree": "cc1835d7b45fb1f11bc6e67f3166bc564b06ef02",
+          "bytes": 1157
+        },
+        {
+          "path": "script/skill/npc技能/光无极(子).lua",
+          "name": "光无极(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2fecf43309f547d7fd162c1d2e9c1c4a366e0ec3",
+          "bytes": 1035
+        },
+        {
+          "path": "script/skill/npc技能/光无极(子子).lua",
+          "name": "光无极(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "89fe04d644c36f176af0563efc59d79668bddd88",
+          "bytes": 1116
+        },
+        {
+          "path": "script/skill/npc技能/光无极.lua",
+          "name": "光无极.lua",
+          "type": "file",
+          "gitBlobOrTree": "dd93cc04df3dd819ecf543fbf2dfe4c6fcea8c48",
+          "bytes": 1154
+        },
+        {
+          "path": "script/skill/npc技能/全屏恐惧.lua",
+          "name": "全屏恐惧.lua",
+          "type": "file",
+          "gitBlobOrTree": "76eb07577aee079c333d624c999332f005c41f33",
+          "bytes": 1030
+        },
+        {
+          "path": "script/skill/npc技能/全屏拉人.lua",
+          "name": "全屏拉人.lua",
+          "type": "file",
+          "gitBlobOrTree": "04259ae9160ee3a42941837ab823d34aaf023153",
+          "bytes": 1101
+        },
+        {
+          "path": "script/skill/npc技能/关卡竞技",
+          "name": "关卡竞技",
+          "type": "dir",
+          "gitBlobOrTree": "4dc24e1bab96cde2d8c487fc3316da7b40eba885",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/剑断疾川(子).lua",
+          "name": "剑断疾川(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "28262344f6decfe5bd8bee0fe475a16ee1026c39",
+          "bytes": 1038
+        },
+        {
+          "path": "script/skill/npc技能/剑断疾川.lua",
+          "name": "剑断疾川.lua",
+          "type": "file",
+          "gitBlobOrTree": "6d02326d35e124589d41cf065bbc504b35d22f8a",
+          "bytes": 1154
+        },
+        {
+          "path": "script/skill/npc技能/勇猛.lua",
+          "name": "勇猛.lua",
+          "type": "file",
+          "gitBlobOrTree": "9f3bd1a976be45091729f0a94e2a41e654f72892",
+          "bytes": 1205
+        },
+        {
+          "path": "script/skill/npc技能/单人比武凌波微步.lua",
+          "name": "单人比武凌波微步.lua",
+          "type": "file",
+          "gitBlobOrTree": "47dc5f9126dc06ea752172bc26aeb10881d8700e",
+          "bytes": 1170
+        },
+        {
+          "path": "script/skill/npc技能/同心阵",
+          "name": "同心阵",
+          "type": "dir",
+          "gitBlobOrTree": "38d4b4dfdc3bafb75a0ae10125055918821f8b5a",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/吮吸(子).lua",
+          "name": "吮吸(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "b35b05ce116dac12e3aeb83e65c14be9f21bdfb2",
+          "bytes": 994
+        },
+        {
+          "path": "script/skill/npc技能/吮吸.lua",
+          "name": "吮吸.lua",
+          "type": "file",
+          "gitBlobOrTree": "95daed2af32911c1822f6f25ffd4d07fb0e76b4d",
+          "bytes": 1082
+        },
+        {
+          "path": "script/skill/npc技能/吴胖子技能",
+          "name": "吴胖子技能",
+          "type": "dir",
+          "gitBlobOrTree": "f9d2bda5d5eea5a5b782830d63efbfd9b85e3190",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/坚韧.lua",
+          "name": "坚韧.lua",
+          "type": "file",
+          "gitBlobOrTree": "9fd732fa999631cdd228d7388871b41b0380afcd",
+          "bytes": 1099
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空冲撞.lua",
+          "name": "孙悟空冲撞.lua",
+          "type": "file",
+          "gitBlobOrTree": "75c774107c05d7be52b209ec4ec20525c38d0267",
+          "bytes": 1117
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空变身普攻.lua",
+          "name": "孙悟空变身普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "fc12e147428ab2632dc954eb9976e0f801a926c5",
+          "bytes": 1424
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空召唤.lua",
+          "name": "孙悟空召唤.lua",
+          "type": "file",
+          "gitBlobOrTree": "e4f4cfd4abf3342f6016d4ce74599f0b63834051",
+          "bytes": 1001
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空召唤子弹.lua",
+          "name": "孙悟空召唤子弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "69e1819ddb2e145970557d10a638446d52c72ae3",
+          "bytes": 1044
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空扇型攻击.lua",
+          "name": "孙悟空扇型攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "168f74c6bbbb29362c4dad1fdb3b52936dc8004d",
+          "bytes": 1230
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空普通攻击.lua",
+          "name": "孙悟空普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "7ef2318282b170bf3bcd9d12a913c270031a94e9",
+          "bytes": 1429
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空眩晕.lua",
+          "name": "孙悟空眩晕.lua",
+          "type": "file",
+          "gitBlobOrTree": "71e97d9ee8a41c9e97e01a145a1c97bcc1cbe1e9",
+          "bytes": 1142
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空范围定身.lua",
+          "name": "孙悟空范围定身.lua",
+          "type": "file",
+          "gitBlobOrTree": "3f316f333f26d364e1658da1b4940947368ba730",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/npc技能/孙悟空雷击.lua",
+          "name": "孙悟空雷击.lua",
+          "type": "file",
+          "gitBlobOrTree": "1efedd1a17ca127273aa9de3da28d1c2807c2af4",
+          "bytes": 997
+        },
+        {
+          "path": "script/skill/npc技能/少林npc冲刺.lua",
+          "name": "少林npc冲刺.lua",
+          "type": "file",
+          "gitBlobOrTree": "bcee537d94f35bbc8126ec5a513aa4332eb6009b",
+          "bytes": 1356
+        },
+        {
+          "path": "script/skill/npc技能/少林npc增防攻击.lua",
+          "name": "少林npc增防攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "912ccc4964f9e9b224672a08bb654e91cdd2b116",
+          "bytes": 1157
+        },
+        {
+          "path": "script/skill/npc技能/少林npc降防攻击.lua",
+          "name": "少林npc降防攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "80c17f1f1355917bcb73d2d673f84f93582ccb4d",
+          "bytes": 1158
+        },
+        {
+          "path": "script/skill/npc技能/幻影.lua",
+          "name": "幻影.lua",
+          "type": "file",
+          "gitBlobOrTree": "b52276bfdbff37f9ed7e561cb3587ec6ffabba9f",
+          "bytes": 1002
+        },
+        {
+          "path": "script/skill/npc技能/形穿日月(子).lua",
+          "name": "形穿日月(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "15f66fef340ce3a4ef01ea9b2ec798a3c7ceeb51",
+          "bytes": 1095
+        },
+        {
+          "path": "script/skill/npc技能/形穿日月.lua",
+          "name": "形穿日月.lua",
+          "type": "file",
+          "gitBlobOrTree": "45ab7e29b3d7f8aff86bd45b2dfe05983eb0c14d",
+          "bytes": 1081
+        },
+        {
+          "path": "script/skill/npc技能/慢速扇型攻击.lua",
+          "name": "慢速扇型攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "5159b301e4888a392794e05439da0420f8b669bd",
+          "bytes": 1296
+        },
+        {
+          "path": "script/skill/npc技能/战场npc大范围伤害.lua",
+          "name": "战场npc大范围伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "2422eb94ddf7f21b5fe2ffe1214aa10389cccf9b",
+          "bytes": 1391
+        },
+        {
+          "path": "script/skill/npc技能/战场—巡逻NPC被动.lua",
+          "name": "战场—巡逻NPC被动.lua",
+          "type": "file",
+          "gitBlobOrTree": "f61847a509215725590e5a13cc5f550867f78287",
+          "bytes": 1481
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc冰剑.lua",
+          "name": "挂机地图npc冰剑.lua",
+          "type": "file",
+          "gitBlobOrTree": "110c31d138985704c0c4c074c311f6d130be2818",
+          "bytes": 1133
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc四方雷牢(子).lua",
+          "name": "挂机地图npc四方雷牢(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e5bde2fea8eb1fbc1881649566ef7cf40773a84a",
+          "bytes": 1170
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc四方雷牢.lua",
+          "name": "挂机地图npc四方雷牢.lua",
+          "type": "file",
+          "gitBlobOrTree": "e05dd738e27e6f049179de013c133c22edfe6d1d",
+          "bytes": 1037
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc四方雷牢（子子）.lua",
+          "name": "挂机地图npc四方雷牢（子子）.lua",
+          "type": "file",
+          "gitBlobOrTree": "2ab956cfbe36490a563af55e07a4eb85fc388e7f",
+          "bytes": 1098
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc惊鸿过隙(子).lua",
+          "name": "挂机地图npc惊鸿过隙(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "802b54c0ff0138442db263f29bf7910f39a3beb9",
+          "bytes": 1129
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc惊鸿过隙.lua",
+          "name": "挂机地图npc惊鸿过隙.lua",
+          "type": "file",
+          "gitBlobOrTree": "d1a1fa18fa68ca69d57c234080296c1854c77205",
+          "bytes": 1093
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc攻击冰.lua",
+          "name": "挂机地图npc攻击冰.lua",
+          "type": "file",
+          "gitBlobOrTree": "302ea77b23015dcd7f34558bb2d0f15c1e42807e",
+          "bytes": 1086
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc断水流.lua",
+          "name": "挂机地图npc断水流.lua",
+          "type": "file",
+          "gitBlobOrTree": "2b282094a6b7af5d9c74eb88ffe14ce7251fa130",
+          "bytes": 1279
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc断水流（子）.lua",
+          "name": "挂机地图npc断水流（子）.lua",
+          "type": "file",
+          "gitBlobOrTree": "e230d725a4196d5c05735588b0d937efd975be81",
+          "bytes": 1115
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc暴走.lua",
+          "name": "挂机地图npc暴走.lua",
+          "type": "file",
+          "gitBlobOrTree": "6ee4fec30486befcd080b18cff6fbf2cd3f2cf8f",
+          "bytes": 1174
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc毒云.lua",
+          "name": "挂机地图npc毒云.lua",
+          "type": "file",
+          "gitBlobOrTree": "5ac242e38fedebf0bac4570b1fd5f0feac132750",
+          "bytes": 1422
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc毒伤.lua",
+          "name": "挂机地图npc毒伤.lua",
+          "type": "file",
+          "gitBlobOrTree": "f38734ecf2d040bfbe0091266eef2dce8eb4b682",
+          "bytes": 1235
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc范围闪电.lua",
+          "name": "挂机地图npc范围闪电.lua",
+          "type": "file",
+          "gitBlobOrTree": "64957820d26ce9d2ff2da544dd707903490e8483",
+          "bytes": 1173
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc雪球风暴.lua",
+          "name": "挂机地图npc雪球风暴.lua",
+          "type": "file",
+          "gitBlobOrTree": "5fa6c7e15a0528a4b0fb0e201ae78ba200f35f33",
+          "bytes": 1266
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc雷动九霄.lua",
+          "name": "挂机地图npc雷动九霄.lua",
+          "type": "file",
+          "gitBlobOrTree": "d2d06bcd81964a06ea38d4d07e893b137a142c41",
+          "bytes": 1168
+        },
+        {
+          "path": "script/skill/npc技能/挂机地图npc雷动九霄（子）.lua",
+          "name": "挂机地图npc雷动九霄（子）.lua",
+          "type": "file",
+          "gitBlobOrTree": "9cad1673f0bd0164df7e217eaeb431322d4572c1",
+          "bytes": 1124
+        },
+        {
+          "path": "script/skill/npc技能/按时间掉血.lua",
+          "name": "按时间掉血.lua",
+          "type": "file",
+          "gitBlobOrTree": "6d33fd0571a5f58c35e9d0ac3a9102f921e637e2",
+          "bytes": 1071
+        },
+        {
+          "path": "script/skill/npc技能/撞击.lua",
+          "name": "撞击.lua",
+          "type": "file",
+          "gitBlobOrTree": "72f5b679abfcbc469f97442114e8abd174975f2d",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/npc技能/星贯灵宵(子).lua",
+          "name": "星贯灵宵(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "7d5a584d0a48f15e9f6cbb58f2dfe7f3bbe1d0fb",
+          "bytes": 1119
+        },
+        {
+          "path": "script/skill/npc技能/星贯灵宵.lua",
+          "name": "星贯灵宵.lua",
+          "type": "file",
+          "gitBlobOrTree": "099d22b59a536ac68cbdb896ed688fe1c85d031a",
+          "bytes": 1154
+        },
+        {
+          "path": "script/skill/npc技能/杨门npc奔狼枪.lua",
+          "name": "杨门npc奔狼枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "2d71cb2cfb2f27f962fd5d73ea25439f9c8220f8",
+          "bytes": 978
+        },
+        {
+          "path": "script/skill/npc技能/武当npc君子功.lua",
+          "name": "武当npc君子功.lua",
+          "type": "file",
+          "gitBlobOrTree": "673a8655bc9a3ee465a0eda2935898899c59e6ce",
+          "bytes": 984
+        },
+        {
+          "path": "script/skill/npc技能/气通三界(子).lua",
+          "name": "气通三界(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3e32359a9ce3966c6bc7c9bcba8aeadd38506e9c",
+          "bytes": 1010
+        },
+        {
+          "path": "script/skill/npc技能/气通三界.lua",
+          "name": "气通三界.lua",
+          "type": "file",
+          "gitBlobOrTree": "6d578523cfe629d0388fb67a1769559d39491fdd",
+          "bytes": 1158
+        },
+        {
+          "path": "script/skill/npc技能/沙隐.lua",
+          "name": "沙隐.lua",
+          "type": "file",
+          "gitBlobOrTree": "c9b6bb999647910bcfee0bbdf6bb16f0b67fa5f3",
+          "bytes": 1003
+        },
+        {
+          "path": "script/skill/npc技能/流派技能",
+          "name": "流派技能",
+          "type": "dir",
+          "gitBlobOrTree": "386fb190534d1a08973a0d7addeaed48e6c71e01",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/灵游众天(子).lua",
+          "name": "灵游众天(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "56879ad8472788fcbefb07561282947e38a9ada8",
+          "bytes": 1111
+        },
+        {
+          "path": "script/skill/npc技能/灵游众天.lua",
+          "name": "灵游众天.lua",
+          "type": "file",
+          "gitBlobOrTree": "8408d1cceed4e5a7fea4dd46a60756f595913925",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/npc技能/猴孙降防攻击.lua",
+          "name": "猴孙降防攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "7e6fa9588c0781c4c48bf2d45957a755cd44a749",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/npc技能/百分比攻击.lua",
+          "name": "百分比攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ab10a6b6a2faa9fe222da082880d9e5ab61ec72",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/npc技能/百分比攻击10.lua",
+          "name": "百分比攻击10.lua",
+          "type": "file",
+          "gitBlobOrTree": "64a42bd6da388b58cdcdff6f59ac78da2459d265",
+          "bytes": 1026
+        },
+        {
+          "path": "script/skill/npc技能/百分比攻击100.lua",
+          "name": "百分比攻击100.lua",
+          "type": "file",
+          "gitBlobOrTree": "e29b44420c958eee4215f334e64f9ad57ee0b74c",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/npc技能/百分比攻击30.lua",
+          "name": "百分比攻击30.lua",
+          "type": "file",
+          "gitBlobOrTree": "51b7dca86c62a0dc88cc2f1e12bf0d91a7dbe9c8",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/npc技能/百分比攻击50.lua",
+          "name": "百分比攻击50.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ab10a6b6a2faa9fe222da082880d9e5ab61ec72",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/npc技能/野狸岛",
+          "name": "野狸岛",
+          "type": "dir",
+          "gitBlobOrTree": "2a89b1cbb440db6e12c8a5c51b30eda3057bc88e",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/金胖子技能",
+          "name": "金胖子技能",
+          "type": "dir",
+          "gitBlobOrTree": "b4a32640985b5afdd25714db56cd9119cdba18bf",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/npc技能/雪怪混乱攻击.lua",
+          "name": "雪怪混乱攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "4280de6558ef592f32cc931b74f0d7d9cd0a5649",
+          "bytes": 1193
+        },
+        {
+          "path": "script/skill/npc技能/雪怪火攻击.lua",
+          "name": "雪怪火攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "faa6f22c1fd3a6eb1927280472771c0c5f2d0961",
+          "bytes": 1114
+        },
+        {
+          "path": "script/skill/npc技能/雪怪眩晕攻击.lua",
+          "name": "雪怪眩晕攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "d4847e1d17c60080b30d784f70e2c7f08b05aa1d",
+          "bytes": 1185
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/npc技能/同心阵",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 116,
+      "entries": [
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-boss施展被动.lua",
+          "name": "同心阵-boss施展被动.lua",
+          "type": "file",
+          "gitBlobOrTree": "2af2cc66d449d9ae2a0f69568408e4c06c7ff4ca",
+          "bytes": 1049
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-万剑归宗(子).lua",
+          "name": "同心阵-万剑归宗(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "9d8df589495c7cd0d5423bae63773b4a8748be7f",
+          "bytes": 1080
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-万剑归宗.lua",
+          "name": "同心阵-万剑归宗.lua",
+          "type": "file",
+          "gitBlobOrTree": "ce824d90fe41dc15ec440592e0612d4635837a30",
+          "bytes": 1037
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-万毒夺命刀(子).lua",
+          "name": "同心阵-万毒夺命刀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "0f0229ec8984da3450ccc155c82b76915ab97c71",
+          "bytes": 947
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-万毒夺命刀.lua",
+          "name": "同心阵-万毒夺命刀.lua",
+          "type": "file",
+          "gitBlobOrTree": "9739fdb5fa91ef0666e80f3b8ad26e051b71ece5",
+          "bytes": 982
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-万蛊蚀天.lua",
+          "name": "同心阵-万蛊蚀天.lua",
+          "type": "file",
+          "gitBlobOrTree": "ecc075e57df306d05a8ec970ac58b3b7adbad3cc",
+          "bytes": 1151
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-上清无极功.lua",
+          "name": "同心阵-上清无极功.lua",
+          "type": "file",
+          "gitBlobOrTree": "fe0dbf21561899ba476ff3b6321ad526762d36fa",
+          "bytes": 1142
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-五雷正法符.lua",
+          "name": "同心阵-五雷正法符.lua",
+          "type": "file",
+          "gitBlobOrTree": "23f8cb138ca6724c27d353562219ae6a58c3df39",
+          "bytes": 1192
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-五雷正法符子.lua",
+          "name": "同心阵-五雷正法符子.lua",
+          "type": "file",
+          "gitBlobOrTree": "b20ddc357c5e97cf55c701565a7bf096b510d25d",
+          "bytes": 1192
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-五雷正法符子子.lua",
+          "name": "同心阵-五雷正法符子子.lua",
+          "type": "file",
+          "gitBlobOrTree": "182fd82c841be9404c0651491ae0868f22147fbc",
+          "bytes": 1192
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-仙风流散诀.lua",
+          "name": "同心阵-仙风流散诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "03878193245f91566683a30d474817abe0cb5662",
+          "bytes": 1232
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-光明笔法.lua",
+          "name": "同心阵-光明笔法.lua",
+          "type": "file",
+          "gitBlobOrTree": "f45534be5249f124b021fde03d939ea6aaf0c216",
+          "bytes": 1036
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-六合拳法.lua",
+          "name": "同心阵-六合拳法.lua",
+          "type": "file",
+          "gitBlobOrTree": "9626ac7174acca37a82c4d68def73777384caaca",
+          "bytes": 1115
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-凝火璧.lua",
+          "name": "同心阵-凝火璧.lua",
+          "type": "file",
+          "gitBlobOrTree": "050b6faac7983d591998a985209566f62b87dcd5",
+          "bytes": 997
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-剑阵.lua",
+          "name": "同心阵-剑阵.lua",
+          "type": "file",
+          "gitBlobOrTree": "abd69056a455287a5eb3d4f22d4bf41fbf98ae37",
+          "bytes": 1149
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-剑阵子1.lua",
+          "name": "同心阵-剑阵子1.lua",
+          "type": "file",
+          "gitBlobOrTree": "770518693bb8be50ea4017486b4628826157b3c4",
+          "bytes": 1154
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-剑阵子2.lua",
+          "name": "同心阵-剑阵子2.lua",
+          "type": "file",
+          "gitBlobOrTree": "f39c23d6d4011f2c045ecc03ea53393249dad692",
+          "bytes": 1152
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-剑阵子3.lua",
+          "name": "同心阵-剑阵子3.lua",
+          "type": "file",
+          "gitBlobOrTree": "fcd26d1f6396c40f66a7439da97f4dd37feece13",
+          "bytes": 1154
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-加攻击.lua",
+          "name": "同心阵-加攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "592bf39ca6d78d419ad89e754de464da1d84baa8",
+          "bytes": 1104
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-加血量.lua",
+          "name": "同心阵-加血量.lua",
+          "type": "file",
+          "gitBlobOrTree": "a29afd761a166c6415f2917833a9da751e83cba4",
+          "bytes": 947
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-唐门被动.lua",
+          "name": "同心阵-唐门被动.lua",
+          "type": "file",
+          "gitBlobOrTree": "48cb35f5ed71dff993d37ecae1080a1cbf9af6a1",
+          "bytes": 949
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-土牢阵(偃旗).lua",
+          "name": "同心阵-土牢阵(偃旗).lua",
+          "type": "file",
+          "gitBlobOrTree": "1b8868fc9465daa23927e1e27f76299f5ccab3fd",
+          "bytes": 1112
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-土牢阵(阵旗).lua",
+          "name": "同心阵-土牢阵(阵旗).lua",
+          "type": "file",
+          "gitBlobOrTree": "e04cdc262d8376e3fcbb73aee50e021fecd5862a",
+          "bytes": 1223
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-土牢阵.lua",
+          "name": "同心阵-土牢阵.lua",
+          "type": "file",
+          "gitBlobOrTree": "376f9a75c8c680776f2d6b55030791588f949155",
+          "bytes": 1062
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-大力金刚指.lua",
+          "name": "同心阵-大力金刚指.lua",
+          "type": "file",
+          "gitBlobOrTree": "026e8ce15b0fd78bbed55082b30d67ee23be93f9",
+          "bytes": 1101
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天劫焚.lua",
+          "name": "同心阵-天劫焚.lua",
+          "type": "file",
+          "gitBlobOrTree": "b8f06effed2f97c1a78222ffea24dae0e74de260",
+          "bytes": 1193
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天劫焚效果.lua",
+          "name": "同心阵-天劫焚效果.lua",
+          "type": "file",
+          "gitBlobOrTree": "f25a4db12392403fc1ecaff38a247873d0bcb013",
+          "bytes": 1183
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天罗地网.lua",
+          "name": "同心阵-天罗地网.lua",
+          "type": "file",
+          "gitBlobOrTree": "35fe53f7a73ac213ae5cd6f7f4950bf4a3ee1e3e",
+          "bytes": 1047
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天罗地网子.lua",
+          "name": "同心阵-天罗地网子.lua",
+          "type": "file",
+          "gitBlobOrTree": "f7d56777e02625c350a169fa0a0772a6055acb9f",
+          "bytes": 1083
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天罗地网表现.lua",
+          "name": "同心阵-天罗地网表现.lua",
+          "type": "file",
+          "gitBlobOrTree": "d532d1a67721903377e618cf60cb6704723d3f7d",
+          "bytes": 966
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天锋坠.lua",
+          "name": "同心阵-天锋坠.lua",
+          "type": "file",
+          "gitBlobOrTree": "7e7b06e0bae75173b0163c5345fb5cf0be4db4e2",
+          "bytes": 1124
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-天雷符.lua",
+          "name": "同心阵-天雷符.lua",
+          "type": "file",
+          "gitBlobOrTree": "1c82076ebdf70379b2dc9294b682a9be2cb2ec9b",
+          "bytes": 1036
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-太乙三清剑.lua",
+          "name": "同心阵-太乙三清剑.lua",
+          "type": "file",
+          "gitBlobOrTree": "fd3d165e1c049f0ca519a35b711dd482237cf5ca",
+          "bytes": 1148
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-太阿普攻.lua",
+          "name": "同心阵-太阿普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "0e4b8f4e4e7654f01f64af0839b338ad7a72a265",
+          "bytes": 1211
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-如来神掌(子).lua",
+          "name": "同心阵-如来神掌(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "44ddfb6472d00a41e626e6e8053143ee4ccaaf12",
+          "bytes": 1306
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-如来神掌(子子).lua",
+          "name": "同心阵-如来神掌(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "68168f3787e237fe3ac8105662ec124feea1f321",
+          "bytes": 1034
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-如来神掌.lua",
+          "name": "同心阵-如来神掌.lua",
+          "type": "file",
+          "gitBlobOrTree": "61a83a14274a4ad0ac218cc34bec06d9924534eb",
+          "bytes": 954
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-媚花(子).lua",
+          "name": "同心阵-媚花(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "452c04b0a86d4a0dc5a19fd35421b07b27da7479",
+          "bytes": 1143
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-媚花.lua",
+          "name": "同心阵-媚花.lua",
+          "type": "file",
+          "gitBlobOrTree": "452c04b0a86d4a0dc5a19fd35421b07b27da7479",
+          "bytes": 1143
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-少阳诀(子).lua",
+          "name": "同心阵-少阳诀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "797b8e1fae4f231f2ed1263cf7098769fd0dda3f",
+          "bytes": 1191
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-少阳诀.lua",
+          "name": "同心阵-少阳诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "dd8b8811453e5306167b61c632dbbd08e0cc8ac2",
+          "bytes": 1249
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-尸体毒光环.lua",
+          "name": "同心阵-尸体毒光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "79db42b6a216aa39c7a6980b4f01d87dafb3d2fc",
+          "bytes": 1003
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-尸体透明人被动.lua",
+          "name": "同心阵-尸体透明人被动.lua",
+          "type": "file",
+          "gitBlobOrTree": "15e7fea3c6471898acfdbd32744e3d1e0a861e8d",
+          "bytes": 1114
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-尸蛊.lua",
+          "name": "同心阵-尸蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "6d9a9edb795713a922a700f23e827c07c6b91775",
+          "bytes": 1004
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-崩血印.lua",
+          "name": "同心阵-崩血印.lua",
+          "type": "file",
+          "gitBlobOrTree": "87a4b78e081ea2a3a7f1fd1c4dbdf62583ea6b42",
+          "bytes": 997
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-打狗棍法.lua",
+          "name": "同心阵-打狗棍法.lua",
+          "type": "file",
+          "gitBlobOrTree": "326f6e769c48ae4be738ec630cb61eb04e397acc",
+          "bytes": 1059
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-断骨爪(子).lua",
+          "name": "同心阵-断骨爪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "9c4f99f0e833bd51a516bde0e260a7d2ba8c0734",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-断骨爪.lua",
+          "name": "同心阵-断骨爪.lua",
+          "type": "file",
+          "gitBlobOrTree": "3bc19ca4ecc5166172718d7b360da5795c85d071",
+          "bytes": 932
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无双剑诀.lua",
+          "name": "同心阵-无双剑诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "213d9446c69f095a766200839e1e4e95e351100b",
+          "bytes": 954
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无影脚(子).lua",
+          "name": "同心阵-无影脚(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "a6f5696499000eeb0b76ee639b8b048e5900826a",
+          "bytes": 1022
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无影脚(子子).lua",
+          "name": "同心阵-无影脚(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "7f0c8334626938bb0d0eb5b72670f503f2707776",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无影脚.lua",
+          "name": "同心阵-无影脚.lua",
+          "type": "file",
+          "gitBlobOrTree": "236b479678c14f24cebc4276903e5993bc7a0ae6",
+          "bytes": 971
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无我心法.lua",
+          "name": "同心阵-无我心法.lua",
+          "type": "file",
+          "gitBlobOrTree": "b1f981b9ef2818a61be84e9291a6274363c9c7e1",
+          "bytes": 1231
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-无敌隐身.lua",
+          "name": "同心阵-无敌隐身.lua",
+          "type": "file",
+          "gitBlobOrTree": "0351f092cfd5b5918c610bb29bfe8d254e8479f3",
+          "bytes": 1127
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-暗香疏影.lua",
+          "name": "同心阵-暗香疏影.lua",
+          "type": "file",
+          "gitBlobOrTree": "028df5dba6061240d6d03b8961dda4ad3080b967",
+          "bytes": 1086
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-暴雨梨花针(子).lua",
+          "name": "同心阵-暴雨梨花针(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "968b35c93aa18205013e75b4ca2bd2a48308317d",
+          "bytes": 987
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-暴雨梨花针(子子).lua",
+          "name": "同心阵-暴雨梨花针(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "f644a90697d85980bc31d38dc0387345e98032cb",
+          "bytes": 989
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-暴雨梨花针.lua",
+          "name": "同心阵-暴雨梨花针.lua",
+          "type": "file",
+          "gitBlobOrTree": "7accfbaadfe99573bf43918f5b6e706d94e0acd6",
+          "bytes": 1095
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-最后一式(子).lua",
+          "name": "同心阵-最后一式(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "b3f1ba22f5103f3a71a143d176eac9d591e43a0c",
+          "bytes": 1100
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-最后一式(子子).lua",
+          "name": "同心阵-最后一式(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ef8a9c42d65dcd302c17b0e6290701de12e2441a",
+          "bytes": 977
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-最后一式(子子子).lua",
+          "name": "同心阵-最后一式(子子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c38daf16292d76e7e5790490c0d1af164e517174",
+          "bytes": 979
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-最后一式.lua",
+          "name": "同心阵-最后一式.lua",
+          "type": "file",
+          "gitBlobOrTree": "6681510627625e96e4e20db32cf5346c34a58e97",
+          "bytes": 952
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-机关debuff.lua",
+          "name": "同心阵-机关debuff.lua",
+          "type": "file",
+          "gitBlobOrTree": "cfc6475f77ffe255d6827f169b615818273f1ca8",
+          "bytes": 1249
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-杨家奇门盾.lua",
+          "name": "同心阵-杨家奇门盾.lua",
+          "type": "file",
+          "gitBlobOrTree": "edef9f96945513d67a3c497bcd90e57782cc0e7f",
+          "bytes": 1118
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-杨家奔狼枪(子).lua",
+          "name": "同心阵-杨家奔狼枪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "89de3700b7c5edc1baad7dd653b344a943ac516c",
+          "bytes": 1048
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-杨家奔狼枪.lua",
+          "name": "同心阵-杨家奔狼枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "f3cec0248a62530d7524f09a90f8fb0aeebf3e8b",
+          "bytes": 982
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-杨家碎金箭.lua",
+          "name": "同心阵-杨家碎金箭.lua",
+          "type": "file",
+          "gitBlobOrTree": "1e9ac5559e6080d78300045434b709ebaba0c28b",
+          "bytes": 1062
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-杨家阵疗术.lua",
+          "name": "同心阵-杨家阵疗术.lua",
+          "type": "file",
+          "gitBlobOrTree": "20cbdc762d91a63b6689549a37ff11d743c838de",
+          "bytes": 948
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-桃花瘴(子).lua",
+          "name": "同心阵-桃花瘴(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "a99bc6da8be073133755cc6223b19fd75071b419",
+          "bytes": 950
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-桃花瘴(貂).lua",
+          "name": "同心阵-桃花瘴(貂).lua",
+          "type": "file",
+          "gitBlobOrTree": "3e81db2b6dc2dc4edabc929af1dda438ca569f74",
+          "bytes": 1706
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-桃花瘴.lua",
+          "name": "同心阵-桃花瘴.lua",
+          "type": "file",
+          "gitBlobOrTree": "d3fe267618120c016c5c64e9e767602a04b39d65",
+          "bytes": 863
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-梦蛇(子).lua",
+          "name": "同心阵-梦蛇(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ca2e7cd92677bddb9822c445ec447887c5368936",
+          "bytes": 1202
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-梦蛇.lua",
+          "name": "同心阵-梦蛇.lua",
+          "type": "file",
+          "gitBlobOrTree": "ca2e7cd92677bddb9822c445ec447887c5368936",
+          "bytes": 1202
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-比丘剑法.lua",
+          "name": "同心阵-比丘剑法.lua",
+          "type": "file",
+          "gitBlobOrTree": "5efd898c6ce36d21669c5f5f731d9dc67eb71871",
+          "bytes": 1084
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-流光绝影箭.lua",
+          "name": "同心阵-流光绝影箭.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ac8a02dfe9ecf87fcd9ded6fe915543efaed8f6",
+          "bytes": 1100
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-清音梵唱.lua",
+          "name": "同心阵-清音梵唱.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ce38ccb831e25f58e0b92da677943ec60663918",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-湛卢普攻.lua",
+          "name": "同心阵-湛卢普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "1e2e8ad8e5ca339ad28c8845a94011e78dd9eaa3",
+          "bytes": 1212
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-满天花雨.lua",
+          "name": "同心阵-满天花雨.lua",
+          "type": "file",
+          "gitBlobOrTree": "fa9392d33c7a689440819a5ae468636ba7934f4d",
+          "bytes": 1092
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-潜龙神功.lua",
+          "name": "同心阵-潜龙神功.lua",
+          "type": "file",
+          "gitBlobOrTree": "a393138dfc4b5c70898ba3ec0a1efe5ea39f22e8",
+          "bytes": 999
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-炙阳剑气.lua",
+          "name": "同心阵-炙阳剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "a31f4618a7660e59f0e05b3a9b72cd22fbe6b6ef",
+          "bytes": 1079
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-炙风旋(子).lua",
+          "name": "同心阵-炙风旋(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "dfbe1c63c50f128cec9b9cc58b636924020d7303",
+          "bytes": 1013
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-炙风旋.lua",
+          "name": "同心阵-炙风旋.lua",
+          "type": "file",
+          "gitBlobOrTree": "e50222b367d7bc9b5ee22cc7a9fb3dd8903a83cf",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-烈炀斩(子).lua",
+          "name": "同心阵-烈炀斩(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "5ee8e3d53105d844c64117533db29731b562d2cf",
+          "bytes": 1055
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-烈炀斩.lua",
+          "name": "同心阵-烈炀斩.lua",
+          "type": "file",
+          "gitBlobOrTree": "a5e2cc28246777e201e68fe6f45be329097ee156",
+          "bytes": 932
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-烟雨迷离.lua",
+          "name": "同心阵-烟雨迷离.lua",
+          "type": "file",
+          "gitBlobOrTree": "8d60290e575d0eb8e940526763243123fc66713d",
+          "bytes": 1240
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-爆雷符.lua",
+          "name": "同心阵-爆雷符.lua",
+          "type": "file",
+          "gitBlobOrTree": "d35cd0a309182543c940e21e500a1114a1e76272",
+          "bytes": 1040
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-狂风爪(子).lua",
+          "name": "同心阵-狂风爪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "1ad2f92facd875538ed99fd48d20be7fe2846c49",
+          "bytes": 1023
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-狂风爪.lua",
+          "name": "同心阵-狂风爪.lua",
+          "type": "file",
+          "gitBlobOrTree": "8b09b95d0bd69c7e63733d3ca94c958a6e4617fc",
+          "bytes": 978
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-玉龙穿月诀(子).lua",
+          "name": "同心阵-玉龙穿月诀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "a17120259a387c953bc2301d9f9ff5a92ede8115",
+          "bytes": 1092
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-玉龙穿月诀(貂).lua",
+          "name": "同心阵-玉龙穿月诀(貂).lua",
+          "type": "file",
+          "gitBlobOrTree": "7e25e94a483562e2a4b14397abd319736ceb74a1",
+          "bytes": 1076
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-玉龙穿月诀.lua",
+          "name": "同心阵-玉龙穿月诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "0fcb853498a2bb1bc12d1dd688cd2c8673e03e37",
+          "bytes": 867
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-玲珑刺.lua",
+          "name": "同心阵-玲珑刺.lua",
+          "type": "file",
+          "gitBlobOrTree": "ee20a7f43342cd0930ea8f8b78a31223c6256a7b",
+          "bytes": 933
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-碧月飞星枪(子).lua",
+          "name": "同心阵-碧月飞星枪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "5286d7849a7636d3387db9926d78f9fb8f23f8fd",
+          "bytes": 1045
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-碧月飞星枪.lua",
+          "name": "同心阵-碧月飞星枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "198f135519d49d7530205dde49e6919388a3ce01",
+          "bytes": 1198
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-秋月赋(子).lua",
+          "name": "同心阵-秋月赋(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "dd2493c8042656efe80855543710f46e1eec7033",
+          "bytes": 1337
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-秋月赋.lua",
+          "name": "同心阵-秋月赋.lua",
+          "type": "file",
+          "gitBlobOrTree": "dd2493c8042656efe80855543710f46e1eec7033",
+          "bytes": 1337
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-观音诀.lua",
+          "name": "同心阵-观音诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "5353891b5d65c92224229561c8dbb99978ae080b",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-赤霄普攻.lua",
+          "name": "同心阵-赤霄普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "83ed5eaded854b5dc6e10bbc86f31f16a04be79d",
+          "bytes": 1202
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-踏云巧步.lua",
+          "name": "同心阵-踏云巧步.lua",
+          "type": "file",
+          "gitBlobOrTree": "1b5e4a3db98b7743db439118211ab9f9a506e8fa",
+          "bytes": 918
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-连环钻龙枪.lua",
+          "name": "同心阵-连环钻龙枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "327f1166e6037f996706c3ca259f3a72f6fd45b9",
+          "bytes": 1081
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-迷踪瞬步.lua",
+          "name": "同心阵-迷踪瞬步.lua",
+          "type": "file",
+          "gitBlobOrTree": "4eb817390732def01f1c980b5f0abd6c7cbf7391",
+          "bytes": 1071
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-金刚般若功.lua",
+          "name": "同心阵-金刚般若功.lua",
+          "type": "file",
+          "gitBlobOrTree": "4201ee44bc489ba6c5652f1f4274146833b3e374",
+          "bytes": 988
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-锁命针.lua",
+          "name": "同心阵-锁命针.lua",
+          "type": "file",
+          "gitBlobOrTree": "36ad568e867805173f0aa62b3d9ba3fd4e80721e",
+          "bytes": 1242
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-锁喉擒拿手.lua",
+          "name": "同心阵-锁喉擒拿手.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ecf5d3ac5e75a14777fa4096e47ca0a49a59c86",
+          "bytes": 1233
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-阳关三叠(子).lua",
+          "name": "同心阵-阳关三叠(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "701aeaa812eb05fbedb9906e98a71b2af9c8a874",
+          "bytes": 1252
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-阳关三叠.lua",
+          "name": "同心阵-阳关三叠.lua",
+          "type": "file",
+          "gitBlobOrTree": "42428a5a881564d09c4ed3926183b1d1a4dad735",
+          "bytes": 1249
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-降龙十八掌(子).lua",
+          "name": "同心阵-降龙十八掌(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6e9d8f2eab073e8c8b6f9c9d92e65f9a7fa63cc3",
+          "bytes": 970
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-降龙十八掌(子子).lua",
+          "name": "同心阵-降龙十八掌(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c313ddd6cb4fe6b9ecd354d27f8e44b28155eb61",
+          "bytes": 1047
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-降龙十八掌.lua",
+          "name": "同心阵-降龙十八掌.lua",
+          "type": "file",
+          "gitBlobOrTree": "1ae900e4bf05f96c490d3e9b1b6d07fa5eb942fa",
+          "bytes": 1083
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-霸煌断.lua",
+          "name": "同心阵-霸煌断.lua",
+          "type": "file",
+          "gitBlobOrTree": "d146939fe4af1bea1073f55daf34749c82e0038a",
+          "bytes": 1036
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-霸王卸甲.lua",
+          "name": "同心阵-霸王卸甲.lua",
+          "type": "file",
+          "gitBlobOrTree": "7eae319bf7099331a4f6b13def895bc45b1f77c9",
+          "bytes": 1235
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-静夜思(子).lua",
+          "name": "同心阵-静夜思(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d95f2a34ea48b9b9fe6953a5c47be9b0bfbcb4fe",
+          "bytes": 1244
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-静夜思.lua",
+          "name": "同心阵-静夜思.lua",
+          "type": "file",
+          "gitBlobOrTree": "59a4375673e401c9bd79c141fdfdf10b6b8c81fb",
+          "bytes": 1240
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-顾盼依稀.lua",
+          "name": "同心阵-顾盼依稀.lua",
+          "type": "file",
+          "gitBlobOrTree": "997a85755dbcc3013553c21121694f0fe09050f7",
+          "bytes": 1049
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-魅惑众生.lua",
+          "name": "同心阵-魅惑众生.lua",
+          "type": "file",
+          "gitBlobOrTree": "1f25a312c732b0b5494e56da3b86a99a396278fa",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/npc技能/同心阵/同心阵-龙渊普攻.lua",
+          "name": "同心阵-龙渊普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "80162492d249d90293c8f839c05a978d9610bebc",
+          "bytes": 1214
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/n其他",
+      "status": "repository-api-404-not-found",
+      "httpStatus": 404
+    },
+    {
+      "directory": "script/skill/五毒蛊师",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 31,
+      "entries": [
+        {
+          "path": "script/skill/五毒蛊师/_蛊.lua",
+          "name": "_蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/五毒蛊师/cangu.lua",
+          "name": "cangu.lua",
+          "type": "file",
+          "gitBlobOrTree": "53c806bcf7740d554825bcb4ea0dcada6c41c2c1",
+          "bytes": 1204
+        },
+        {
+          "path": "script/skill/五毒蛊师/cangubaozha.lua",
+          "name": "cangubaozha.lua",
+          "type": "file",
+          "gitBlobOrTree": "8ffccdd5be7f4919607481b292676b3dc6c2e108",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/五毒蛊师/万蛊蚀天.lua",
+          "name": "万蛊蚀天.lua",
+          "type": "file",
+          "gitBlobOrTree": "9b552a2b86a58be2df7e8695f6f0d826b2bff96e",
+          "bytes": 1631
+        },
+        {
+          "path": "script/skill/五毒蛊师/下蛊秘方.lua",
+          "name": "下蛊秘方.lua",
+          "type": "file",
+          "gitBlobOrTree": "adf907d2c3060d7b9d6114005b95f70cedbe3e01",
+          "bytes": 1774
+        },
+        {
+          "path": "script/skill/五毒蛊师/产蛊.lua",
+          "name": "产蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "7ff6462fdc61bda917a60b534d29234e98113ace",
+          "bytes": 904
+        },
+        {
+          "path": "script/skill/五毒蛊师/养蛊秘术.lua",
+          "name": "养蛊秘术.lua",
+          "type": "file",
+          "gitBlobOrTree": "98cc28c8e2ea45b2ae82b355e222e6efa70497e8",
+          "bytes": 1733
+        },
+        {
+          "path": "script/skill/五毒蛊师/妖蛊.lua",
+          "name": "妖蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "9d8501de20c1b6bb2d81a1c379b99a89c9dc9bdb",
+          "bytes": 1348
+        },
+        {
+          "path": "script/skill/五毒蛊师/尸蛊(陷阱).lua",
+          "name": "尸蛊(陷阱).lua",
+          "type": "file",
+          "gitBlobOrTree": "e27bda7f38df2a494413f08f8abfeec7cb0e587b",
+          "bytes": 1742
+        },
+        {
+          "path": "script/skill/五毒蛊师/尸蛊.lua",
+          "name": "尸蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "a08563276787fb1b9f32e7107c7ee80021296a1e",
+          "bytes": 1661
+        },
+        {
+          "path": "script/skill/五毒蛊师/幻蛊.lua",
+          "name": "幻蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "45b1dc74d3a4d275d0828c7f04231dce12ecec06",
+          "bytes": 1510
+        },
+        {
+          "path": "script/skill/五毒蛊师/心蛊(陷阱).lua",
+          "name": "心蛊(陷阱).lua",
+          "type": "file",
+          "gitBlobOrTree": "108b523c438ba0031091589db8edf666c64e0ea2",
+          "bytes": 1547
+        },
+        {
+          "path": "script/skill/五毒蛊师/心蛊.lua",
+          "name": "心蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "0328e3cc86191d97c87230cd92635bbe5e914a00",
+          "bytes": 1466
+        },
+        {
+          "path": "script/skill/五毒蛊师/无影魔蛊.lua",
+          "name": "无影魔蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "fb1fc9a1e79bbe6cb51b49b0eb9a3755ab41e364",
+          "bytes": 1739
+        },
+        {
+          "path": "script/skill/五毒蛊师/无影魔蛊bak.lua",
+          "name": "无影魔蛊bak.lua",
+          "type": "file",
+          "gitBlobOrTree": "6b8c6007d92196f08edf173f7e5e9fb99bda4d98",
+          "bytes": 1596
+        },
+        {
+          "path": "script/skill/五毒蛊师/无影魔蛊瘟疫.lua",
+          "name": "无影魔蛊瘟疫.lua",
+          "type": "file",
+          "gitBlobOrTree": "b21d9dce02f974de06f81f84c27810a33f363821",
+          "bytes": 1051
+        },
+        {
+          "path": "script/skill/五毒蛊师/毒蛊(陷阱).lua",
+          "name": "毒蛊(陷阱).lua",
+          "type": "file",
+          "gitBlobOrTree": "203c18027b3d050c39d23561c690fec2ee6aa9d3",
+          "bytes": 1556
+        },
+        {
+          "path": "script/skill/五毒蛊师/毒蛊.lua",
+          "name": "毒蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "5c669f235367ba7317275c97852c56232ae5f8b3",
+          "bytes": 1475
+        },
+        {
+          "path": "script/skill/五毒蛊师/狂风爪(子).lua",
+          "name": "狂风爪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ed879ff4e450b6afb1710805cf34a95a7369506c",
+          "bytes": 1281
+        },
+        {
+          "path": "script/skill/五毒蛊师/狂风爪(招).lua",
+          "name": "狂风爪(招).lua",
+          "type": "file",
+          "gitBlobOrTree": "ddd46bd71af211b91cca37e6ac71a2ae6c324459",
+          "bytes": 1049
+        },
+        {
+          "path": "script/skill/五毒蛊师/狂风爪.lua",
+          "name": "狂风爪.lua",
+          "type": "file",
+          "gitBlobOrTree": "fe3d7920293ce32f79bc1ccdb33548d99b702ece",
+          "bytes": 1128
+        },
+        {
+          "path": "script/skill/五毒蛊师/疯蛊.lua",
+          "name": "疯蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "024b72c0d95f2bc643cd794c4b14fe02df2a0775",
+          "bytes": 1563
+        },
+        {
+          "path": "script/skill/五毒蛊师/百蛊心经.lua",
+          "name": "百蛊心经.lua",
+          "type": "file",
+          "gitBlobOrTree": "a448260f3d1f35160b0792f78ee9c1ab705f37a8",
+          "bytes": 1768
+        },
+        {
+          "path": "script/skill/五毒蛊师/蠶蛊.lua",
+          "name": "蠶蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "9725487b902f59b3627e412867c8ccd64c57447c",
+          "bytes": 1059
+        },
+        {
+          "path": "script/skill/五毒蛊师/血蛊(陷阱).lua",
+          "name": "血蛊(陷阱).lua",
+          "type": "file",
+          "gitBlobOrTree": "83cd310b15db55806ecf1112399e063a2d592718",
+          "bytes": 1555
+        },
+        {
+          "path": "script/skill/五毒蛊师/血蛊.lua",
+          "name": "血蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "174e4857b2c573e7e227391cf78ffd033df3822f",
+          "bytes": 1474
+        },
+        {
+          "path": "script/skill/五毒蛊师/血鼎功.lua",
+          "name": "血鼎功.lua",
+          "type": "file",
+          "gitBlobOrTree": "ccb4b47ea79384793d3bc9128c8e18b99780550b",
+          "bytes": 1011
+        },
+        {
+          "path": "script/skill/五毒蛊师/踏影蛊.lua",
+          "name": "踏影蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "12c6bf9462af69acdee36a326d9a4299482664eb",
+          "bytes": 1537
+        },
+        {
+          "path": "script/skill/五毒蛊师/香蛊.lua",
+          "name": "香蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "30f11b8cfe87600985bf7fb80ca2ace7b78ab5fe",
+          "bytes": 1628
+        },
+        {
+          "path": "script/skill/五毒蛊师/魇蛊.lua",
+          "name": "魇蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "cd9250c23eb712bc4f9f26f01ee6def876c9b1b9",
+          "bytes": 1642
+        },
+        {
+          "path": "script/skill/五毒蛊师/麒麟蛊.lua",
+          "name": "麒麟蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "3b918f558582667d573fc01feaba3c4f0131f842",
+          "bytes": 1538
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/外传新增",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 173,
+      "entries": [
+        {
+          "path": "script/skill/外传新增/NPC光环持续.lua",
+          "name": "NPC光环持续.lua",
+          "type": "file",
+          "gitBlobOrTree": "b3364024c39a8340965935d654da90f6465d9126",
+          "bytes": 1358
+        },
+        {
+          "path": "script/skill/外传新增/NPC光环持续新.lua",
+          "name": "NPC光环持续新.lua",
+          "type": "file",
+          "gitBlobOrTree": "b3364024c39a8340965935d654da90f6465d9126",
+          "bytes": 1358
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋不灭.lua",
+          "name": "NPC峨嵋不灭.lua",
+          "type": "file",
+          "gitBlobOrTree": "4428a4bdfc8cdb83bd56d88ae6f7b2d0eced6586",
+          "bytes": 996
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋不灭新.lua",
+          "name": "NPC峨嵋不灭新.lua",
+          "type": "file",
+          "gitBlobOrTree": "4428a4bdfc8cdb83bd56d88ae6f7b2d0eced6586",
+          "bytes": 996
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋战意.lua",
+          "name": "NPC峨嵋战意.lua",
+          "type": "file",
+          "gitBlobOrTree": "f735403a360102de4240daee4885234db8f2bd96",
+          "bytes": 1097
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋战意新.lua",
+          "name": "NPC峨嵋战意新.lua",
+          "type": "file",
+          "gitBlobOrTree": "f735403a360102de4240daee4885234db8f2bd96",
+          "bytes": 1097
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋战气.lua",
+          "name": "NPC峨嵋战气.lua",
+          "type": "file",
+          "gitBlobOrTree": "a3a8dc64a5e22c5c3f5d0f7c3b8e71c345f7f9f0",
+          "bytes": 1097
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋战气新.lua",
+          "name": "NPC峨嵋战气新.lua",
+          "type": "file",
+          "gitBlobOrTree": "a3a8dc64a5e22c5c3f5d0f7c3b8e71c345f7f9f0",
+          "bytes": 1097
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋流水.lua",
+          "name": "NPC峨嵋流水.lua",
+          "type": "file",
+          "gitBlobOrTree": "cf53af5bdc34deeeda29109247ac267c47a503ae",
+          "bytes": 1048
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋流水新.lua",
+          "name": "NPC峨嵋流水新.lua",
+          "type": "file",
+          "gitBlobOrTree": "cf53af5bdc34deeeda29109247ac267c47a503ae",
+          "bytes": 1048
+        },
+        {
+          "path": "script/skill/外传新增/NPC峨嵋流水长.lua",
+          "name": "NPC峨嵋流水长.lua",
+          "type": "file",
+          "gitBlobOrTree": "2efa656678c20568c78fc88f2b4bc2dec7f8b863",
+          "bytes": 1052
+        },
+        {
+          "path": "script/skill/外传新增/NPC抗负面.lua",
+          "name": "NPC抗负面.lua",
+          "type": "file",
+          "gitBlobOrTree": "f0dd5ad1139cc8a0469af54fb997d5d76fab6075",
+          "bytes": 988
+        },
+        {
+          "path": "script/skill/外传新增/NPC抗负面新.lua",
+          "name": "NPC抗负面新.lua",
+          "type": "file",
+          "gitBlobOrTree": "63a8c9b0feeb8b216ddba2d7220215203363266b",
+          "bytes": 990
+        },
+        {
+          "path": "script/skill/外传新增/NPC死亡状态.lua",
+          "name": "NPC死亡状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "6836298108ead39275aec1c731fdbd98f952b942",
+          "bytes": 1034
+        },
+        {
+          "path": "script/skill/外传新增/NPC用定身冲锋(子).lua",
+          "name": "NPC用定身冲锋(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "20bea097d5adf0bf328765d69f0728d9c2bf732d",
+          "bytes": 1221
+        },
+        {
+          "path": "script/skill/外传新增/NPC用定身冲锋.lua",
+          "name": "NPC用定身冲锋.lua",
+          "type": "file",
+          "gitBlobOrTree": "c50c960cffd54701ac93da76a848a567f6eaa258",
+          "bytes": 1031
+        },
+        {
+          "path": "script/skill/外传新增/NPC用旋风.lua",
+          "name": "NPC用旋风.lua",
+          "type": "file",
+          "gitBlobOrTree": "904e7abfd69d851a8defca51393be53e3ae878b5",
+          "bytes": 1216
+        },
+        {
+          "path": "script/skill/外传新增/NPC用炎风.lua",
+          "name": "NPC用炎风.lua",
+          "type": "file",
+          "gitBlobOrTree": "6a977e52a5b67b80ee1d9c393e6dc27dcccde3f3",
+          "bytes": 1255
+        },
+        {
+          "path": "script/skill/外传新增/NPC远程定点攻击.lua",
+          "name": "NPC远程定点攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "59dd02f6558461b9f13a25bc86883506d84c1407",
+          "bytes": 1162
+        },
+        {
+          "path": "script/skill/外传新增/boss削防.lua",
+          "name": "boss削防.lua",
+          "type": "file",
+          "gitBlobOrTree": "bd237be74fc54e64596edbdf614f63f2d166408b",
+          "bytes": 1241
+        },
+        {
+          "path": "script/skill/外传新增/boss柔云恐惧.lua",
+          "name": "boss柔云恐惧.lua",
+          "type": "file",
+          "gitBlobOrTree": "1d060bd7315eee8365c8cc6675ba72302087441e",
+          "bytes": 1018
+        },
+        {
+          "path": "script/skill/外传新增/npc伤害减免.lua",
+          "name": "npc伤害减免.lua",
+          "type": "file",
+          "gitBlobOrTree": "44a2d007bdc4dccfb38cb5b26da4ce2cb351281b",
+          "bytes": 1012
+        },
+        {
+          "path": "script/skill/外传新增/npc低血量逃跑.lua",
+          "name": "npc低血量逃跑.lua",
+          "type": "file",
+          "gitBlobOrTree": "66ee7fc8322f897c43c9265acb68decebeac8ea4",
+          "bytes": 1183
+        },
+        {
+          "path": "script/skill/外传新增/npc减速迟缓攻击.lua",
+          "name": "npc减速迟缓攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "47daa19cbdecef51725f5c0b610ce85ab79dc112",
+          "bytes": 1178
+        },
+        {
+          "path": "script/skill/外传新增/npc削防攻击.lua",
+          "name": "npc削防攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "fb2fc583f74a12254f4738cae4a8a90d0d4515d7",
+          "bytes": 1128
+        },
+        {
+          "path": "script/skill/外传新增/npc吸怪.lua",
+          "name": "npc吸怪.lua",
+          "type": "file",
+          "gitBlobOrTree": "38fba4c8508d798e3b25a8f44eca5dbf6f0fa22a",
+          "bytes": 1030
+        },
+        {
+          "path": "script/skill/外传新增/npc吸血蓝.lua",
+          "name": "npc吸血蓝.lua",
+          "type": "file",
+          "gitBlobOrTree": "5f3ee54840a00d04b766f50909e5d55abc28e773",
+          "bytes": 1072
+        },
+        {
+          "path": "script/skill/外传新增/npc啃咬回血.lua",
+          "name": "npc啃咬回血.lua",
+          "type": "file",
+          "gitBlobOrTree": "5c83c0c068522aaacb5a9158439b757cceb52526",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/外传新增/npc回血光环.lua",
+          "name": "npc回血光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "6f877de33b671f16e81a8c0782aafcf32bf090ba",
+          "bytes": 1062
+        },
+        {
+          "path": "script/skill/外传新增/npc持续伤害攻击.lua",
+          "name": "npc持续伤害攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "94781ded40ff823bf2a3ea7aa65c6ce9bb21f352",
+          "bytes": 1138
+        },
+        {
+          "path": "script/skill/外传新增/npc毒攻击.lua",
+          "name": "npc毒攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "682fbf4ac4255b32239c1a4c274058e8b478d798",
+          "bytes": 1136
+        },
+        {
+          "path": "script/skill/外传新增/npc防御光环.lua",
+          "name": "npc防御光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "0d7a722642f60fa1a8a5b63e99b6188c5b2cd985",
+          "bytes": 1061
+        },
+        {
+          "path": "script/skill/外传新增/乱攻击.lua",
+          "name": "乱攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "4f262f714531964d308ba56b5021aebfff86abaa",
+          "bytes": 1191
+        },
+        {
+          "path": "script/skill/外传新增/乱雷.lua",
+          "name": "乱雷.lua",
+          "type": "file",
+          "gitBlobOrTree": "ef2340b5a62b27d2e978756186d78ac243249011",
+          "bytes": 990
+        },
+        {
+          "path": "script/skill/外传新增/仙女光环.lua",
+          "name": "仙女光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "a1a1361985a7da40f4a0b42d26f896706a015df7",
+          "bytes": 1047
+        },
+        {
+          "path": "script/skill/外传新增/传送近身.lua",
+          "name": "传送近身.lua",
+          "type": "file",
+          "gitBlobOrTree": "8df221245b9f1de8a436a5f9924d73d16aee7824",
+          "bytes": 1224
+        },
+        {
+          "path": "script/skill/外传新增/光球攻击.lua",
+          "name": "光球攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "12c5d312e4d10161896bdc320dd21cb3df7db49f",
+          "bytes": 1197
+        },
+        {
+          "path": "script/skill/外传新增/光球治疗.lua",
+          "name": "光球治疗.lua",
+          "type": "file",
+          "gitBlobOrTree": "92c8afbe18c9ec69688fa3667b29248c4b376921",
+          "bytes": 1019
+        },
+        {
+          "path": "script/skill/外传新增/公孙胜闪电.lua",
+          "name": "公孙胜闪电.lua",
+          "type": "file",
+          "gitBlobOrTree": "34ff19a5078a86bf5034e281b1d47ca08e2cb56f",
+          "bytes": 1167
+        },
+        {
+          "path": "script/skill/外传新增/公孙胜雷球(子).lua",
+          "name": "公孙胜雷球(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6e1ccfcbe5cf311fb53e704ac2d1632d815a6ef9",
+          "bytes": 1059
+        },
+        {
+          "path": "script/skill/外传新增/公孙胜雷球(子子).lua",
+          "name": "公孙胜雷球(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d80e9538fb79ccebe68f9d8e827b86b384ad11b2",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/外传新增/公孙胜雷球.lua",
+          "name": "公孙胜雷球.lua",
+          "type": "file",
+          "gitBlobOrTree": "2b1c3ecbad1a7e64feaa641e3fa8ccb45d5be5c4",
+          "bytes": 978
+        },
+        {
+          "path": "script/skill/外传新增/公孙胜雷龙.lua",
+          "name": "公孙胜雷龙.lua",
+          "type": "file",
+          "gitBlobOrTree": "214d26f3394426d97918282929891232585ded32",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/外传新增/关胜旋风.lua",
+          "name": "关胜旋风.lua",
+          "type": "file",
+          "gitBlobOrTree": "fe79d9d2e3aee43dcb82cd32249da6d76de20150",
+          "bytes": 1079
+        },
+        {
+          "path": "script/skill/外传新增/关胜普攻.lua",
+          "name": "关胜普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "1e7603eb064149050ccd84ed9dc593e363986a8b",
+          "bytes": 1026
+        },
+        {
+          "path": "script/skill/外传新增/关胜火龙.lua",
+          "name": "关胜火龙.lua",
+          "type": "file",
+          "gitBlobOrTree": "214d26f3394426d97918282929891232585ded32",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/外传新增/冰霜状态.lua",
+          "name": "冰霜状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "23d8836897105950ba2b7f2760946516934100c0",
+          "bytes": 1054
+        },
+        {
+          "path": "script/skill/外传新增/冲锋.lua",
+          "name": "冲锋.lua",
+          "type": "file",
+          "gitBlobOrTree": "2550bf7c77675d31eba673259b3997000fe721ca",
+          "bytes": 1214
+        },
+        {
+          "path": "script/skill/外传新增/冷霜.lua",
+          "name": "冷霜.lua",
+          "type": "file",
+          "gitBlobOrTree": "ffe5ee211b45aae8f8a8a6ae532139765d2e0fc0",
+          "bytes": 1112
+        },
+        {
+          "path": "script/skill/外传新增/减益光环.lua",
+          "name": "减益光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "f794fa28fff2cbadc10dc785e67b73763ad980d2",
+          "bytes": 1182
+        },
+        {
+          "path": "script/skill/外传新增/凝魂.lua",
+          "name": "凝魂.lua",
+          "type": "file",
+          "gitBlobOrTree": "ab8ff01d31264596bbfc2a55d32406da5b6918d1",
+          "bytes": 1035
+        },
+        {
+          "path": "script/skill/外传新增/刑场光环.lua",
+          "name": "刑场光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "46b65edff200a57724592a11c3494397b4b493e7",
+          "bytes": 923
+        },
+        {
+          "path": "script/skill/外传新增/刑场光环扩散.lua",
+          "name": "刑场光环扩散.lua",
+          "type": "file",
+          "gitBlobOrTree": "2beebd268ff162369fc4a716c7ece6b614540d2c",
+          "bytes": 1159
+        },
+        {
+          "path": "script/skill/外传新增/剑戈满地(子).lua",
+          "name": "剑戈满地(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "aec077e1623d32887667d1220f59f21715eeb1d5",
+          "bytes": 1048
+        },
+        {
+          "path": "script/skill/外传新增/剑戈满地.lua",
+          "name": "剑戈满地.lua",
+          "type": "file",
+          "gitBlobOrTree": "ddf965f6955897a9b2d9c1321038c76a95dcfd7f",
+          "bytes": 937
+        },
+        {
+          "path": "script/skill/外传新增/剑荡燕云",
+          "name": "剑荡燕云",
+          "type": "dir",
+          "gitBlobOrTree": "39d2a522b5c6fe7ca94eae1b169956dafb9a128d",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/外传新增/吴用云.lua",
+          "name": "吴用云.lua",
+          "type": "file",
+          "gitBlobOrTree": "62da1036cde61882f423fd3fd4f6716c2ca3367c",
+          "bytes": 1198
+        },
+        {
+          "path": "script/skill/外传新增/吸血术.lua",
+          "name": "吸血术.lua",
+          "type": "file",
+          "gitBlobOrTree": "6ac73417792989b99e63dc57e013dfccb064d691",
+          "bytes": 1025
+        },
+        {
+          "path": "script/skill/外传新增/回魂幡.lua",
+          "name": "回魂幡.lua",
+          "type": "file",
+          "gitBlobOrTree": "082cc9ca922cf47d84edcc395467773dfa413956",
+          "bytes": 1090
+        },
+        {
+          "path": "script/skill/外传新增/困仙柱.lua",
+          "name": "困仙柱.lua",
+          "type": "file",
+          "gitBlobOrTree": "9f0f6971916a6fe676723b9a7fdd4f8223e51d15",
+          "bytes": 851
+        },
+        {
+          "path": "script/skill/外传新增/圣诞中雪球(子).lua",
+          "name": "圣诞中雪球(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d07e9d60cf5025b1541ec0d40f56a61e17bd69e4",
+          "bytes": 1325
+        },
+        {
+          "path": "script/skill/外传新增/圣诞中雪球(子子).lua",
+          "name": "圣诞中雪球(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c67b09f61478df184d9f730572c26030fc3429ba",
+          "bytes": 1271
+        },
+        {
+          "path": "script/skill/外传新增/圣诞大雪球(子).lua",
+          "name": "圣诞大雪球(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3671a9ce514c78fb6dbbfbe88829d2c8d7b840e0",
+          "bytes": 1369
+        },
+        {
+          "path": "script/skill/外传新增/圣诞大雪球(子子).lua",
+          "name": "圣诞大雪球(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e1604086e112e7bc5c1bd405bf881bbdbeb1e01b",
+          "bytes": 1279
+        },
+        {
+          "path": "script/skill/外传新增/圣诞小雪球(子).lua",
+          "name": "圣诞小雪球(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "24b0ec01b8caed1581be20c168dcbe4f3940c308",
+          "bytes": 1325
+        },
+        {
+          "path": "script/skill/外传新增/圣诞雪球.lua",
+          "name": "圣诞雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "32acf4b4e621f1d2cc66569778ed03314ccbc261",
+          "bytes": 962
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤.lua",
+          "name": "外传NPC召唤.lua",
+          "type": "file",
+          "gitBlobOrTree": "7cb247ab93f929c7dddc4c394903bb2d33112979",
+          "bytes": 1025
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤2.lua",
+          "name": "外传NPC召唤2.lua",
+          "type": "file",
+          "gitBlobOrTree": "76a7ed4853076897da6bb550cd44bdf3f7822836",
+          "bytes": 1085
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤3.lua",
+          "name": "外传NPC召唤3.lua",
+          "type": "file",
+          "gitBlobOrTree": "ccec6af002a19e4e437477a34a9d80a7e33f2345",
+          "bytes": 1092
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤子弹.lua",
+          "name": "外传NPC召唤子弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "2e65040aed1c86039c295e81f0771b265ed389a9",
+          "bytes": 1067
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤子弹2.lua",
+          "name": "外传NPC召唤子弹2.lua",
+          "type": "file",
+          "gitBlobOrTree": "c22b145f99db459dece0bc2a7c7a9eaa8bbc4809",
+          "bytes": 1338
+        },
+        {
+          "path": "script/skill/外传新增/外传NPC召唤子弹3.lua",
+          "name": "外传NPC召唤子弹3.lua",
+          "type": "file",
+          "gitBlobOrTree": "03ec0316959924e13dfbc08e2708676a7d792c78",
+          "bytes": 1083
+        },
+        {
+          "path": "script/skill/外传新增/大雪球.lua",
+          "name": "大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "9e490e8ec4bd08154e3566ad321366239ce7fd67",
+          "bytes": 1208
+        },
+        {
+          "path": "script/skill/外传新增/天门群英.lua",
+          "name": "天门群英.lua",
+          "type": "file",
+          "gitBlobOrTree": "34587ca85b2c396048b99772244bbe9aee8468fb",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/外传新增/天门群雄.lua",
+          "name": "天门群雄.lua",
+          "type": "file",
+          "gitBlobOrTree": "f934a29467008106d30fe6e3f0e52939ca5d1748",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/外传新增/天门英杰.lua",
+          "name": "天门英杰.lua",
+          "type": "file",
+          "gitBlobOrTree": "31071a3a7f61d0492d0c317e0a6725cb8ff72a7f",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/外传新增/天门英豪.lua",
+          "name": "天门英豪.lua",
+          "type": "file",
+          "gitBlobOrTree": "ab5b1d57d1084eb5c6dd9a7a7b1eaa5cb465fa97",
+          "bytes": 942
+        },
+        {
+          "path": "script/skill/外传新增/太一塔",
+          "name": "太一塔",
+          "type": "dir",
+          "gitBlobOrTree": "2595f97303d525810785ed471dd7196810c34c2c",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/外传新增/太虚NPC天命.lua",
+          "name": "太虚NPC天命.lua",
+          "type": "file",
+          "gitBlobOrTree": "c2bd9d6d7b46205cd83de045a02d0dd27547162d",
+          "bytes": 928
+        },
+        {
+          "path": "script/skill/外传新增/太虚NPC天命1.lua",
+          "name": "太虚NPC天命1.lua",
+          "type": "file",
+          "gitBlobOrTree": "d59e7ce0d14531389522e1dbb70532c8cbb41a21",
+          "bytes": 930
+        },
+        {
+          "path": "script/skill/外传新增/太虚NPC天命2.lua",
+          "name": "太虚NPC天命2.lua",
+          "type": "file",
+          "gitBlobOrTree": "5ac071b842f6c56fd94f251f930b17cee497b65d",
+          "bytes": 930
+        },
+        {
+          "path": "script/skill/外传新增/太虚NPC天命3.lua",
+          "name": "太虚NPC天命3.lua",
+          "type": "file",
+          "gitBlobOrTree": "7f9cf2ddc5232822ed0d7ff53ffacc16c020cc24",
+          "bytes": 930
+        },
+        {
+          "path": "script/skill/外传新增/太虚NPC天命4.lua",
+          "name": "太虚NPC天命4.lua",
+          "type": "file",
+          "gitBlobOrTree": "c2b392862d37828cc720b2a9d1c9647352bde629",
+          "bytes": 930
+        },
+        {
+          "path": "script/skill/外传新增/奖励光环.lua",
+          "name": "奖励光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "574e3a16ad148cb8893283642e1304ed76c81911",
+          "bytes": 944
+        },
+        {
+          "path": "script/skill/外传新增/妖剑舞.lua",
+          "name": "妖剑舞.lua",
+          "type": "file",
+          "gitBlobOrTree": "805a38722f425e42ba90f7d2203f6c9e475c0250",
+          "bytes": 1212
+        },
+        {
+          "path": "script/skill/外传新增/婉清儿自身状态.lua",
+          "name": "婉清儿自身状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "ef6da3df7d7382887bdc91ec4e90ef6203728cdf",
+          "bytes": 1061
+        },
+        {
+          "path": "script/skill/外传新增/宋江云.lua",
+          "name": "宋江云.lua",
+          "type": "file",
+          "gitBlobOrTree": "63675e461ca12bc05048ed1c3f7ef983b734e5b8",
+          "bytes": 1234
+        },
+        {
+          "path": "script/skill/外传新增/定时爆炸.lua",
+          "name": "定时爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "0a753a421ce6f5e593e969bb4ca2e8d1b8772208",
+          "bytes": 1062
+        },
+        {
+          "path": "script/skill/外传新增/封印的藏书阁(子).lua",
+          "name": "封印的藏书阁(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "64e51f84f37746920714fc92bb0a45d6d08de66d",
+          "bytes": 1035
+        },
+        {
+          "path": "script/skill/外传新增/封印的藏书阁.lua",
+          "name": "封印的藏书阁.lua",
+          "type": "file",
+          "gitBlobOrTree": "e3ee7c3d9757a605dacff5f749be449e741ff135",
+          "bytes": 958
+        },
+        {
+          "path": "script/skill/外传新增/小雪球.lua",
+          "name": "小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "a16ab0da69d2eca3d6cbc68560c8e2ddba4aa94f",
+          "bytes": 1328
+        },
+        {
+          "path": "script/skill/外传新增/尸王光环.lua",
+          "name": "尸王光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "35762779a75c64616a73cf9a29cd68cdc0472928",
+          "bytes": 1054
+        },
+        {
+          "path": "script/skill/外传新增/年兽技能(子).lua",
+          "name": "年兽技能(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ab35459ce00f2e9928c0c34cafe402c69da83b51",
+          "bytes": 1310
+        },
+        {
+          "path": "script/skill/外传新增/年兽技能(子子).lua",
+          "name": "年兽技能(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "38c77fd5ee2bfa36c751e821f630b7ee344fbeab",
+          "bytes": 1255
+        },
+        {
+          "path": "script/skill/外传新增/年兽技能.lua",
+          "name": "年兽技能.lua",
+          "type": "file",
+          "gitBlobOrTree": "f851c72fb01fb08b17764b4c03d6a03b47431632",
+          "bytes": 1083
+        },
+        {
+          "path": "script/skill/外传新增/惑攻击.lua",
+          "name": "惑攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "9f78c304deee74b5d10bba92e07e07b4c7204691",
+          "bytes": 1157
+        },
+        {
+          "path": "script/skill/外传新增/扈三娘舞剑.lua",
+          "name": "扈三娘舞剑.lua",
+          "type": "file",
+          "gitBlobOrTree": "b73da2e465afa0bc08557afc60de325b30be5418",
+          "bytes": 989
+        },
+        {
+          "path": "script/skill/外传新增/扈三娘舞剑2.lua",
+          "name": "扈三娘舞剑2.lua",
+          "type": "file",
+          "gitBlobOrTree": "c70e172f01d6ba8fc5a17e004ac4023b9b612105",
+          "bytes": 1095
+        },
+        {
+          "path": "script/skill/外传新增/扈三娘舞剑3.lua",
+          "name": "扈三娘舞剑3.lua",
+          "type": "file",
+          "gitBlobOrTree": "e110a20b73e7612ad4a16fccf8d3ede70b23b040",
+          "bytes": 991
+        },
+        {
+          "path": "script/skill/外传新增/捕兽夹.lua",
+          "name": "捕兽夹.lua",
+          "type": "file",
+          "gitBlobOrTree": "c113f0599531f328f794da38d86926e42ced84e7",
+          "bytes": 1081
+        },
+        {
+          "path": "script/skill/外传新增/旋锯伤害.lua",
+          "name": "旋锯伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "5908017cf4b660986070b2fa235437e357dbf7cb",
+          "bytes": 1317
+        },
+        {
+          "path": "script/skill/外传新增/星河浩瀚(子).lua",
+          "name": "星河浩瀚(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "f8a32210e2b477ebef8bdbc9145589a13d715f8c",
+          "bytes": 973
+        },
+        {
+          "path": "script/skill/外传新增/星河浩瀚.lua",
+          "name": "星河浩瀚.lua",
+          "type": "file",
+          "gitBlobOrTree": "762839c879335c7f9d6ed7567efb0ba35b18b12f",
+          "bytes": 937
+        },
+        {
+          "path": "script/skill/外传新增/林冲奔狼(子).lua",
+          "name": "林冲奔狼(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6e22a688dfd86cdf8a2ed5f46c53dd7f7ab33863",
+          "bytes": 1240
+        },
+        {
+          "path": "script/skill/外传新增/林冲奔狼.lua",
+          "name": "林冲奔狼.lua",
+          "type": "file",
+          "gitBlobOrTree": "ba1e26d5be337d4bfe111f2ba1adc7232af3a8eb",
+          "bytes": 849
+        },
+        {
+          "path": "script/skill/外传新增/林冲御马.lua",
+          "name": "林冲御马.lua",
+          "type": "file",
+          "gitBlobOrTree": "3642ddba78b635325813367b1f560844c6dbbdef",
+          "bytes": 1258
+        },
+        {
+          "path": "script/skill/外传新增/林冲破风.lua",
+          "name": "林冲破风.lua",
+          "type": "file",
+          "gitBlobOrTree": "cfad7f41cf3816fa2bedc8ee719d38d6d2394d26",
+          "bytes": 984
+        },
+        {
+          "path": "script/skill/外传新增/横扫千军木人桩.lua",
+          "name": "横扫千军木人桩.lua",
+          "type": "file",
+          "gitBlobOrTree": "77aa57989fe892774971f3b9aaf04d5270a34995",
+          "bytes": 1151
+        },
+        {
+          "path": "script/skill/外传新增/武松普攻.lua",
+          "name": "武松普攻.lua",
+          "type": "file",
+          "gitBlobOrTree": "c4445a54d96b035cae07ce81aea4a60120d682fe",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/外传新增/武松锁喉(子).lua",
+          "name": "武松锁喉(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "444bea459030bfa1a20b1412aa9c1b82952f5428",
+          "bytes": 1009
+        },
+        {
+          "path": "script/skill/外传新增/武松锁喉.lua",
+          "name": "武松锁喉.lua",
+          "type": "file",
+          "gitBlobOrTree": "92d0c2ddff28eb4c7831acfd131de191cb589e88",
+          "bytes": 1136
+        },
+        {
+          "path": "script/skill/外传新增/死亡爆炸.lua",
+          "name": "死亡爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "471e109c40eb991568e12f8383a64bac42bc791a",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/外传新增/毒云术.lua",
+          "name": "毒云术.lua",
+          "type": "file",
+          "gitBlobOrTree": "32360b0136a2f66995f3e61526621ee39e8594c1",
+          "bytes": 1380
+        },
+        {
+          "path": "script/skill/外传新增/毒攻击.lua",
+          "name": "毒攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "97f965d3e63393bd8893223a388504ae54a0c49f",
+          "bytes": 1256
+        },
+        {
+          "path": "script/skill/外传新增/泥潭.lua",
+          "name": "泥潭.lua",
+          "type": "file",
+          "gitBlobOrTree": "68666bdaca24402d30a1ea8ca22235f5585bb257",
+          "bytes": 1098
+        },
+        {
+          "path": "script/skill/外传新增/活动旗兵.lua",
+          "name": "活动旗兵.lua",
+          "type": "file",
+          "gitBlobOrTree": "1efc4eb75cdf8176a38997d91fafd1d09d973a32",
+          "bytes": 1492
+        },
+        {
+          "path": "script/skill/外传新增/火堂主垂死效果.lua",
+          "name": "火堂主垂死效果.lua",
+          "type": "file",
+          "gitBlobOrTree": "62f2c6c2a5a65ea180034dc359d20aa80d27cf7d",
+          "bytes": 1234
+        },
+        {
+          "path": "script/skill/外传新增/火焰状态.lua",
+          "name": "火焰状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "844b1eae58894cb257aac7b7c37694d4644381e0",
+          "bytes": 1012
+        },
+        {
+          "path": "script/skill/外传新增/炙阳.lua",
+          "name": "炙阳.lua",
+          "type": "file",
+          "gitBlobOrTree": "03b5394b1b049962fbf5b3048d442fe5b1a1b6a7",
+          "bytes": 1123
+        },
+        {
+          "path": "script/skill/外传新增/燃烧状态.lua",
+          "name": "燃烧状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "7cd1e6bb38b6c23cf721c0d959c1876e8432024c",
+          "bytes": 1230
+        },
+        {
+          "path": "script/skill/外传新增/燃烧瓶.lua",
+          "name": "燃烧瓶.lua",
+          "type": "file",
+          "gitBlobOrTree": "9bb7bdcd291b4bfeda6692f203b48232798def3e",
+          "bytes": 1031
+        },
+        {
+          "path": "script/skill/外传新增/燃烧瓶燃烧.lua",
+          "name": "燃烧瓶燃烧.lua",
+          "type": "file",
+          "gitBlobOrTree": "46b65edff200a57724592a11c3494397b4b493e7",
+          "bytes": 923
+        },
+        {
+          "path": "script/skill/外传新增/爆炸飞弹(子).lua",
+          "name": "爆炸飞弹(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2b5fe4c5e2724ce3e2cab5c7498fb5d09d32ed4d",
+          "bytes": 986
+        },
+        {
+          "path": "script/skill/外传新增/爆炸飞弹.lua",
+          "name": "爆炸飞弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "bec4e6dcf88d74a7f1b54d9638986faf1a508d55",
+          "bytes": 1205
+        },
+        {
+          "path": "script/skill/外传新增/石魔光环.lua",
+          "name": "石魔光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "eb8e15a2f909f2a866cad306a9d42a238f64dd67",
+          "bytes": 959
+        },
+        {
+          "path": "script/skill/外传新增/秦明霹雳火.lua",
+          "name": "秦明霹雳火.lua",
+          "type": "file",
+          "gitBlobOrTree": "bcc5388cfb30436a85d005057b89c395a6086612",
+          "bytes": 1028
+        },
+        {
+          "path": "script/skill/外传新增/移动光球.lua",
+          "name": "移动光球.lua",
+          "type": "file",
+          "gitBlobOrTree": "94788e11d1a8ebec6fbc896d317091444459b6bb",
+          "bytes": 914
+        },
+        {
+          "path": "script/skill/外传新增/穿刺击.lua",
+          "name": "穿刺击.lua",
+          "type": "file",
+          "gitBlobOrTree": "5d523027d2f8841648f46967a0ee8ea5ae848142",
+          "bytes": 1344
+        },
+        {
+          "path": "script/skill/外传新增/纯土神威(子).lua",
+          "name": "纯土神威(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "146a2885a2bde29f72237f581a62676e7a2ab770",
+          "bytes": 1126
+        },
+        {
+          "path": "script/skill/外传新增/纯土神威(改).lua",
+          "name": "纯土神威(改).lua",
+          "type": "file",
+          "gitBlobOrTree": "f0dc3a38ba1a05c2eb3c0bbfd909d3473fb3acab",
+          "bytes": 1122
+        },
+        {
+          "path": "script/skill/外传新增/纯土神威.lua",
+          "name": "纯土神威.lua",
+          "type": "file",
+          "gitBlobOrTree": "4b6fe7249cc2369b7288806cfe62fdfc3502c44b",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/外传新增/纯木斗魂(子).lua",
+          "name": "纯木斗魂(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "8c5835a93c3d9855bfeab127347e3e832adfd613",
+          "bytes": 1050
+        },
+        {
+          "path": "script/skill/外传新增/纯木斗魂(改).lua",
+          "name": "纯木斗魂(改).lua",
+          "type": "file",
+          "gitBlobOrTree": "d49178f31c42faac094b9f2523cd514dab5775e5",
+          "bytes": 1046
+        },
+        {
+          "path": "script/skill/外传新增/纯木斗魂.lua",
+          "name": "纯木斗魂.lua",
+          "type": "file",
+          "gitBlobOrTree": "2ea036231bacd3134ea04c69606bc60bda5ccc00",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/外传新增/纯水灵魄(子).lua",
+          "name": "纯水灵魄(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "47f2a703da7f8b26d7a84d7bbeff49083e9b8bd7",
+          "bytes": 1047
+        },
+        {
+          "path": "script/skill/外传新增/纯水灵魄(改).lua",
+          "name": "纯水灵魄(改).lua",
+          "type": "file",
+          "gitBlobOrTree": "e352662af417b31c90cb36cdbd8fdd86c1acb022",
+          "bytes": 1043
+        },
+        {
+          "path": "script/skill/外传新增/纯水灵魄.lua",
+          "name": "纯水灵魄.lua",
+          "type": "file",
+          "gitBlobOrTree": "04e2a082213b2adf455789a1d276f315cd2d3272",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/外传新增/纯火霸意(子).lua",
+          "name": "纯火霸意(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3a13fc3a9512ef7e954132070ce20b433fea6e3b",
+          "bytes": 1048
+        },
+        {
+          "path": "script/skill/外传新增/纯火霸意(改).lua",
+          "name": "纯火霸意(改).lua",
+          "type": "file",
+          "gitBlobOrTree": "5c8098777d595b3a1c6b6855cb8a3df6ecb7663f",
+          "bytes": 1044
+        },
+        {
+          "path": "script/skill/外传新增/纯火霸意.lua",
+          "name": "纯火霸意.lua",
+          "type": "file",
+          "gitBlobOrTree": "710b828cfbf6aed4225f0686c67a2a52685328c9",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/外传新增/纯金战气(子).lua",
+          "name": "纯金战气(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "74740c9b3c1ddc70adf47c063d169afc77cc4d6e",
+          "bytes": 1049
+        },
+        {
+          "path": "script/skill/外传新增/纯金战气(改).lua",
+          "name": "纯金战气(改).lua",
+          "type": "file",
+          "gitBlobOrTree": "c30834f7b7fa8aecb952d5ecd223ed7cd238af78",
+          "bytes": 1045
+        },
+        {
+          "path": "script/skill/外传新增/纯金战气.lua",
+          "name": "纯金战气.lua",
+          "type": "file",
+          "gitBlobOrTree": "4a19d7ce0920eb0a299830554dbbfce18a25723c",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/外传新增/群体迟缓驱散.lua",
+          "name": "群体迟缓驱散.lua",
+          "type": "file",
+          "gitBlobOrTree": "9f2fff9729d1a49e4ce710538df1c0128a680458",
+          "bytes": 1181
+        },
+        {
+          "path": "script/skill/外传新增/自乱暴走.lua",
+          "name": "自乱暴走.lua",
+          "type": "file",
+          "gitBlobOrTree": "adbd0919aeb144b26ecc48b119d7c3a2ee51a2d3",
+          "bytes": 1045
+        },
+        {
+          "path": "script/skill/外传新增/自损攻击状态.lua",
+          "name": "自损攻击状态.lua",
+          "type": "file",
+          "gitBlobOrTree": "77b85a3b4b1028c38d539d8fba74b05ee3a802d5",
+          "bytes": 1247
+        },
+        {
+          "path": "script/skill/外传新增/范围击倒攻击.lua",
+          "name": "范围击倒攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "43c6fae6c5345c7d616ba0a4762654b8e7626142",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/外传新增/范围持续伤害.lua",
+          "name": "范围持续伤害.lua",
+          "type": "file",
+          "gitBlobOrTree": "071f30e54949ee5f47d380b08ad80ba58068ce7b",
+          "bytes": 1003
+        },
+        {
+          "path": "script/skill/外传新增/虎王光环.lua",
+          "name": "虎王光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "7f0689e841486d28a67e5eebd4726d58f8e847b7",
+          "bytes": 1058
+        },
+        {
+          "path": "script/skill/外传新增/诛仙阵.lua",
+          "name": "诛仙阵.lua",
+          "type": "file",
+          "gitBlobOrTree": "771729e15de1f421ef94e4cb40d1d9ab8f04f06d",
+          "bytes": 1054
+        },
+        {
+          "path": "script/skill/外传新增/轰雷.lua",
+          "name": "轰雷.lua",
+          "type": "file",
+          "gitBlobOrTree": "a6b021b9e5813c9f44c8e2de80556836643f883d",
+          "bytes": 1006
+        },
+        {
+          "path": "script/skill/外传新增/连环烧.lua",
+          "name": "连环烧.lua",
+          "type": "file",
+          "gitBlobOrTree": "9a1772eef55e0b5c8368cc4305b24b88878c5c9f",
+          "bytes": 1010
+        },
+        {
+          "path": "script/skill/外传新增/重锤击.lua",
+          "name": "重锤击.lua",
+          "type": "file",
+          "gitBlobOrTree": "8924e4547f44761e16ef8ad0dd3e56ab32612928",
+          "bytes": 1113
+        },
+        {
+          "path": "script/skill/外传新增/门派暗哨.lua",
+          "name": "门派暗哨.lua",
+          "type": "file",
+          "gitBlobOrTree": "622eee3108c1c60b78ac8cb2e3906483201b57fc",
+          "bytes": 974
+        },
+        {
+          "path": "script/skill/外传新增/门派暗哨召唤.lua",
+          "name": "门派暗哨召唤.lua",
+          "type": "file",
+          "gitBlobOrTree": "da2b88d97c19ece96455a47d09afe33e66635046",
+          "bytes": 1001
+        },
+        {
+          "path": "script/skill/外传新增/雪球散射.lua",
+          "name": "雪球散射.lua",
+          "type": "file",
+          "gitBlobOrTree": "d757e93752edfbc92754c720d37dc4b581b35f1d",
+          "bytes": 926
+        },
+        {
+          "path": "script/skill/外传新增/雪球炸弹(子).lua",
+          "name": "雪球炸弹(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "471218dcad55cf1a7f85f4ac97d6be9e48f28a06",
+          "bytes": 1359
+        },
+        {
+          "path": "script/skill/外传新增/雪球炸弹.lua",
+          "name": "雪球炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "6611d0eeed1c1197f6d00de19093b4b85fb9d61a",
+          "bytes": 1087
+        },
+        {
+          "path": "script/skill/外传新增/雪球连射.lua",
+          "name": "雪球连射.lua",
+          "type": "file",
+          "gitBlobOrTree": "13d26d22f61be30223b415d453c18a65594a1e35",
+          "bytes": 1058
+        },
+        {
+          "path": "script/skill/外传新增/雷堂主狂暴.lua",
+          "name": "雷堂主狂暴.lua",
+          "type": "file",
+          "gitBlobOrTree": "30d400bd0a89dd25dea0708ee8e5403d0456696b",
+          "bytes": 1116
+        },
+        {
+          "path": "script/skill/外传新增/韵灵止战.lua",
+          "name": "韵灵止战.lua",
+          "type": "file",
+          "gitBlobOrTree": "64f71edc6a3e9aca8c24abef1f0e1421c70c0b1b",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/外传新增/韵灵狼啸.lua",
+          "name": "韵灵狼啸.lua",
+          "type": "file",
+          "gitBlobOrTree": "01008b2f979b115cf342c6034755e939f9c4f0f4",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/外传新增/韵灵穿云.lua",
+          "name": "韵灵穿云.lua",
+          "type": "file",
+          "gitBlobOrTree": "3efc7235645ac13dee75f880e6d795dc120baf9b",
+          "bytes": 1116
+        },
+        {
+          "path": "script/skill/外传新增/韵灵落日.lua",
+          "name": "韵灵落日.lua",
+          "type": "file",
+          "gitBlobOrTree": "010b0534ca7535df04b1251bed98fcc7ac96b250",
+          "bytes": 1026
+        },
+        {
+          "path": "script/skill/外传新增/风暴雷霆.lua",
+          "name": "风暴雷霆.lua",
+          "type": "file",
+          "gitBlobOrTree": "248a27dae4c18fb78edd264c6803c9285b64d797",
+          "bytes": 937
+        },
+        {
+          "path": "script/skill/外传新增/风矢.lua",
+          "name": "风矢.lua",
+          "type": "file",
+          "gitBlobOrTree": "1a1136f344114b0f742da52a36d3e09343bb315e",
+          "bytes": 1003
+        },
+        {
+          "path": "script/skill/外传新增/香蕉皮.lua",
+          "name": "香蕉皮.lua",
+          "type": "file",
+          "gitBlobOrTree": "e834c43ca2a7fef1378f7030be947fed656093aa",
+          "bytes": 980
+        },
+        {
+          "path": "script/skill/外传新增/鲁智深冲击波.lua",
+          "name": "鲁智深冲击波.lua",
+          "type": "file",
+          "gitBlobOrTree": "f9ffbfa110bdd91638198f265d735f5750726bbb",
+          "bytes": 1123
+        },
+        {
+          "path": "script/skill/外传新增/鲁智深明王咒.lua",
+          "name": "鲁智深明王咒.lua",
+          "type": "file",
+          "gitBlobOrTree": "95f447c71050c06cefaab33a2d826ea58cf5bcfb",
+          "bytes": 1122
+        },
+        {
+          "path": "script/skill/外传新增/黑暗化.lua",
+          "name": "黑暗化.lua",
+          "type": "file",
+          "gitBlobOrTree": "c9f732d5bb927c5274e8c0a37ee16e27106a15e9",
+          "bytes": 977
+        },
+        {
+          "path": "script/skill/外传新增/黑暗沼泽.lua",
+          "name": "黑暗沼泽.lua",
+          "type": "file",
+          "gitBlobOrTree": "f5a033817667f36ae0c6984c56e775feb5559c31",
+          "bytes": 1261
+        },
+        {
+          "path": "script/skill/外传新增/龙卷风.lua",
+          "name": "龙卷风.lua",
+          "type": "file",
+          "gitBlobOrTree": "1ae98375b108ab14ffe4d279fa717bc5049f179c",
+          "bytes": 1040
+        },
+        {
+          "path": "script/skill/外传新增/龙舟大炮.lua",
+          "name": "龙舟大炮.lua",
+          "type": "file",
+          "gitBlobOrTree": "ca6ead12c6150130b1f8b22ff5a9db498b63787a",
+          "bytes": 919
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/外传新增/太一塔",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 56,
+      "entries": [
+        {
+          "path": "script/skill/外传新增/太一塔/NPC光环持续2.lua",
+          "name": "NPC光环持续2.lua",
+          "type": "file",
+          "gitBlobOrTree": "86414c33ea34289b8150358d08f21c35b47dc665",
+          "bytes": 1158
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/NPC光环持续3.lua",
+          "name": "NPC光环持续3.lua",
+          "type": "file",
+          "gitBlobOrTree": "f239cb1804a481b45997ca970aee8d9a36b6b4c8",
+          "bytes": 971
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc",
+          "name": "npc",
+          "type": "dir",
+          "gitBlobOrTree": "ae3415d67d2f02ea565d8d428dbc4b894982001d",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/丢飞刀.lua",
+          "name": "丢飞刀.lua",
+          "type": "file",
+          "gitBlobOrTree": "f89681c8d474f9f476501f66d6192229598ba25f",
+          "bytes": 936
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/召唤火堆(子).lua",
+          "name": "召唤火堆(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "91bbd736ff4723427c20f9fd71b1ad28ac7afbe3",
+          "bytes": 995
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/召唤火堆.lua",
+          "name": "召唤火堆.lua",
+          "type": "file",
+          "gitBlobOrTree": "1cf53d1d964257c1b42034594ff8ca34671a63ad",
+          "bytes": 1013
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/吞云兽全体拍晕.lua",
+          "name": "吞云兽全体拍晕.lua",
+          "type": "file",
+          "gitBlobOrTree": "91d51463ce5f7dc9651b72030b84c58890a6840a",
+          "bytes": 1147
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/吞云兽全屏闪电(子).lua",
+          "name": "吞云兽全屏闪电(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e2445190bead64c01608f1c646d66d2a49cb01e5",
+          "bytes": 1339
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/吞云兽全屏闪电.lua",
+          "name": "吞云兽全屏闪电.lua",
+          "type": "file",
+          "gitBlobOrTree": "7a54e15a75475b1c210df53e487b02b96a353355",
+          "bytes": 923
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/吞云兽变形.lua",
+          "name": "吞云兽变形.lua",
+          "type": "file",
+          "gitBlobOrTree": "c70a4ce2fe9bd619ba75933cd5e3501a12df9ad7",
+          "bytes": 947
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/回龙枪.lua",
+          "name": "回龙枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "4e7f7126e033f6851f20e4cb6e714d7a7dd86334",
+          "bytes": 1208
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/大金刀(子).lua",
+          "name": "大金刀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "881a8afc8dd94ecb606105e28d940c621d421f4f",
+          "bytes": 1182
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/大金刀.lua",
+          "name": "大金刀.lua",
+          "type": "file",
+          "gitBlobOrTree": "aeab3e3a7e1046c0441ec9cf5f3bfe55c01ebd69",
+          "bytes": 1171
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/大金刀标记.lua",
+          "name": "大金刀标记.lua",
+          "type": "file",
+          "gitBlobOrTree": "3393eac495170abbe7a4df22a1da1930263c6891",
+          "bytes": 1095
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/小机械兽爆炸.lua",
+          "name": "小机械兽爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "358988c7e323a85697e65e2a87234ad2eaa56a34",
+          "bytes": 1252
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/普通横扫千军(子).lua",
+          "name": "普通横扫千军(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e953dbec1f5786532ca2c2e85d6118d5ddcfa437",
+          "bytes": 1144
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/普通横扫千军.lua",
+          "name": "普通横扫千军.lua",
+          "type": "file",
+          "gitBlobOrTree": "1d1f3627dfdd4773316745a55bdcb9a7100e9e07",
+          "bytes": 996
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/普通流光绝影(子).lua",
+          "name": "普通流光绝影(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "81f3b9d92fd5a7561eedb00a48305950d1110162",
+          "bytes": 1035
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/普通流光绝影.lua",
+          "name": "普通流光绝影.lua",
+          "type": "file",
+          "gitBlobOrTree": "4e970c97a64216e2d1235933062bc210e5a8b456",
+          "bytes": 958
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/机关爆炸.lua",
+          "name": "机关爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "0a6255c9b02af2a7aa352ee79797dad1d7db3a84",
+          "bytes": 1247
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/机械兽爆炸(子).lua",
+          "name": "机械兽爆炸(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "fcd22781e252c596dd3ea92c4749985368c0f93b",
+          "bytes": 1019
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/机械兽爆炸.lua",
+          "name": "机械兽爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "b8917b2dc20f2df2da6757026363bf85a55f5c9a",
+          "bytes": 1446
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/机械炮种植炸弹.lua",
+          "name": "机械炮种植炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "268afdc3059a9dc0da683ffeb8111344643527eb",
+          "bytes": 1022
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/杨宗保沉重打击.lua",
+          "name": "杨宗保沉重打击.lua",
+          "type": "file",
+          "gitBlobOrTree": "c834eaddfdd9dcc42daf3375b0c983f3b9b714da",
+          "bytes": 972
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/横扫千军(子).lua",
+          "name": "横扫千军(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "98d1d4f6125eded2149f96500903de0cedbf1b41",
+          "bytes": 1152
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/横扫千军.lua",
+          "name": "横扫千军.lua",
+          "type": "file",
+          "gitBlobOrTree": "1d1f3627dfdd4773316745a55bdcb9a7100e9e07",
+          "bytes": 996
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/流光绝影(子).lua",
+          "name": "流光绝影(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c3f2b4f17ebcda502b1dafcb1dc852ebe42a486e",
+          "bytes": 1028
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/流光绝影.lua",
+          "name": "流光绝影.lua",
+          "type": "file",
+          "gitBlobOrTree": "4e970c97a64216e2d1235933062bc210e5a8b456",
+          "bytes": 958
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/火堆燃烧.lua",
+          "name": "火堆燃烧.lua",
+          "type": "file",
+          "gitBlobOrTree": "638a0c5b4fb14013a16264f434ccbe8b6a97b38a",
+          "bytes": 1067
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/碎影燃烧.lua",
+          "name": "碎影燃烧.lua",
+          "type": "file",
+          "gitBlobOrTree": "afbcbb2dd952216ceb4c5500a5c9bf59023eee85",
+          "bytes": 1068
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/穆桂英击飞.lua",
+          "name": "穆桂英击飞.lua",
+          "type": "file",
+          "gitBlobOrTree": "b0ed5dad8b1ccc978f813419f6555ca0c40e9023",
+          "bytes": 1037
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/穆桂英加血光环.lua",
+          "name": "穆桂英加血光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "54895b9c2081bfb142b4fd9c140a378d6cdaeddb",
+          "bytes": 1066
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/箫奕全屏爆(子).lua",
+          "name": "箫奕全屏爆(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c956c85bf79cd6bb77bbfd09ab7424af4c979cc5",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/箫奕全屏爆(子子).lua",
+          "name": "箫奕全屏爆(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "0e547f7978cff967ff12b39e65f72c2a148ec5b3",
+          "bytes": 1169
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/箫奕全屏爆.lua",
+          "name": "箫奕全屏爆.lua",
+          "type": "file",
+          "gitBlobOrTree": "9af098197b976fc0c2c27f32fbcb8f06262dac59",
+          "bytes": 1251
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/箫奕无敌.lua",
+          "name": "箫奕无敌.lua",
+          "type": "file",
+          "gitBlobOrTree": "8fe3233aa93a14a873a697332b05db719d519c49",
+          "bytes": 871
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/耶律飞鸿圆1.lua",
+          "name": "耶律飞鸿圆1.lua",
+          "type": "file",
+          "gitBlobOrTree": "a7540daf53165414e47ff84fd42cc7d28efb4567",
+          "bytes": 1012
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/耶律飞鸿圆烧.lua",
+          "name": "耶律飞鸿圆烧.lua",
+          "type": "file",
+          "gitBlobOrTree": "314edcb2e38ea889c1464f66bd5aa39ccb3f1569",
+          "bytes": 1255
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/耶律飞鸿圆爆.lua",
+          "name": "耶律飞鸿圆爆.lua",
+          "type": "file",
+          "gitBlobOrTree": "b5ac4b05133fb4fb11815c17d090df2204989899",
+          "bytes": 1218
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/耶律飞鸿直线.lua",
+          "name": "耶律飞鸿直线.lua",
+          "type": "file",
+          "gitBlobOrTree": "173a957c074548ada048bee6b458a038eabba24b",
+          "bytes": 1080
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火之球(子).lua",
+          "name": "荒火之球(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "9e940c6122063ce8e80192d40c147a3c39dfe84f",
+          "bytes": 1261
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火之球(子子).lua",
+          "name": "荒火之球(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "083d74d882c140ac52b4ca3e06b79fe570a0aea4",
+          "bytes": 1357
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火之球.lua",
+          "name": "荒火之球.lua",
+          "type": "file",
+          "gitBlobOrTree": "614398ccb724ab03f26e2b1e50f85db1003ae21e",
+          "bytes": 1212
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火烈焰(子).lua",
+          "name": "荒火烈焰(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "a5b7d062baa5d713e0cf897192c0070eba3acf9a",
+          "bytes": 1265
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火烈焰.lua",
+          "name": "荒火烈焰.lua",
+          "type": "file",
+          "gitBlobOrTree": "80d9211c8ca00acdfaf1d2e9fdb651babd51bc2b",
+          "bytes": 922
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/荒火鎏金.lua",
+          "name": "荒火鎏金.lua",
+          "type": "file",
+          "gitBlobOrTree": "5f80d4107ce592d98f59e60d298779a1199f0ebc",
+          "bytes": 1260
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/裂缝混乱光环.lua",
+          "name": "裂缝混乱光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "5eeb690a9fb17fc2fbd0a0077ef034d5ee5bc3fb",
+          "bytes": 930
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪吃冰冻蘑菇.lua",
+          "name": "辟邪吃冰冻蘑菇.lua",
+          "type": "file",
+          "gitBlobOrTree": "3352f5bb2724b5488e09ebc2baf90115be47bcdd",
+          "bytes": 1205
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪子弹爆(子).lua",
+          "name": "辟邪子弹爆(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6ae79cac9a937c26cab051e95a01fb5fac895b1f",
+          "bytes": 1285
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪子弹爆.lua",
+          "name": "辟邪子弹爆.lua",
+          "type": "file",
+          "gitBlobOrTree": "0f2a7e22e48ee14858091947e1b9ca5d7e4dc531",
+          "bytes": 1016
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪无敌盾.lua",
+          "name": "辟邪无敌盾.lua",
+          "type": "file",
+          "gitBlobOrTree": "c624f2fb0bd4dfbccf082660b7253b42bfa655f8",
+          "bytes": 1010
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪无敌盾被击.lua",
+          "name": "辟邪无敌盾被击.lua",
+          "type": "file",
+          "gitBlobOrTree": "f41316786aa7ff54f6eda89a2d465b62129aae4c",
+          "bytes": 1067
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/辟邪百分比攻击.lua",
+          "name": "辟邪百分比攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "b727b3763336b180e6b77a8f530049a0b4e141e6",
+          "bytes": 923
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/魅魔光环.lua",
+          "name": "魅魔光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "16efacea8ee133f87fb4726fd5247498914e026b",
+          "bytes": 971
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/魅魔爆炸.lua",
+          "name": "魅魔爆炸.lua",
+          "type": "file",
+          "gitBlobOrTree": "601fae871174f7f7cdfaa18406de1a6f0d8b0f87",
+          "bytes": 1288
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/龙卷风定身光环.lua",
+          "name": "龙卷风定身光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "6da5e5f6c37f9e3392493bb5e51fd305a857de7e",
+          "bytes": 927
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/外传新增/太一塔/npc",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 64,
+      "entries": [
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔万毒夺命刀(子).lua",
+          "name": "太一塔万毒夺命刀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d20847f4f0b7e8d36d3e56561beb257f8b771ccf",
+          "bytes": 1055
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔万毒夺命刀.lua",
+          "name": "太一塔万毒夺命刀.lua",
+          "type": "file",
+          "gitBlobOrTree": "b2d272dbed63d5c8756ae508d7d601bb7003de8f",
+          "bytes": 1108
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔万蛊蚀天.lua",
+          "name": "太一塔万蛊蚀天.lua",
+          "type": "file",
+          "gitBlobOrTree": "8e85d7249208b87b71a33a43464a727a97d05d36",
+          "bytes": 1507
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔万雷碎星符(子).lua",
+          "name": "太一塔万雷碎星符(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "8cb2c5ad825a47ba3cf9b2579faeff75dba72eca",
+          "bytes": 1178
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔万雷碎星符.lua",
+          "name": "太一塔万雷碎星符.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ab419df9629183d6cc87b4ed456fc1a18eb0dcd",
+          "bytes": 1067
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔上清无极功(子).lua",
+          "name": "太一塔上清无极功(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "51933dbd6b975cfc483f317fb34ea18da0b29460",
+          "bytes": 1109
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔上清无极功.lua",
+          "name": "太一塔上清无极功.lua",
+          "type": "file",
+          "gitBlobOrTree": "3463e6c01df449dfa811f38d4b7ea84a0af2cac2",
+          "bytes": 1137
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔业火阵.lua",
+          "name": "太一塔业火阵.lua",
+          "type": "file",
+          "gitBlobOrTree": "ae3d888d457bc40c544aaab2fa3f40d2dceacd6e",
+          "bytes": 1007
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔五灵散元(子).lua",
+          "name": "太一塔五灵散元(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "bf1ef87b9ec1e08d25d27c3e29955bc0244cb5eb",
+          "bytes": 1349
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔五灵散元.lua",
+          "name": "太一塔五灵散元.lua",
+          "type": "file",
+          "gitBlobOrTree": "5d218b857fa21fec5ed5cf5cbd6a565e1c56cc95",
+          "bytes": 1264
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔八卦剑气(子子).lua",
+          "name": "太一塔八卦剑气(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "557c92cfcdef22720beb659ceda5db8a183e8fd9",
+          "bytes": 1053
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔八卦剑气.lua",
+          "name": "太一塔八卦剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "38c6b10dd9c4bc2e3cb6030cd58b96a7e3ece6a4",
+          "bytes": 1107
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔六合拳法.lua",
+          "name": "太一塔六合拳法.lua",
+          "type": "file",
+          "gitBlobOrTree": "cc541b051fd349a4e62db5819375c9eafdd0680a",
+          "bytes": 1225
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔大力金刚指.lua",
+          "name": "太一塔大力金刚指.lua",
+          "type": "file",
+          "gitBlobOrTree": "165882ecfa6be4cdf6db35b35ff208556b267936",
+          "bytes": 1232
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔少阳诀.lua",
+          "name": "太一塔少阳诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "135ca8306f5c1b9b89db5971b59385bbeffe02a9",
+          "bytes": 1256
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔尸爆大法(子).lua",
+          "name": "太一塔尸爆大法(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "90f7547458fdede220a617e7bed0652fec9feaad",
+          "bytes": 1150
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔尸爆大法.lua",
+          "name": "太一塔尸爆大法.lua",
+          "type": "file",
+          "gitBlobOrTree": "edc544c6f01580a039b7208b1ff9d5668898397f",
+          "bytes": 943
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔崩血印.lua",
+          "name": "太一塔崩血印.lua",
+          "type": "file",
+          "gitBlobOrTree": "d53eaa434dc4a1edb946ef8f5ae34af488553cba",
+          "bytes": 1064
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔弑颈爪.lua",
+          "name": "太一塔弑颈爪.lua",
+          "type": "file",
+          "gitBlobOrTree": "14b6d51b2d38fd86ee58024d5da92b802497c70c",
+          "bytes": 1136
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔打狗棍法(子).lua",
+          "name": "太一塔打狗棍法(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3e1e52639402be1832f756af219ba01d72888e27",
+          "bytes": 1169
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔打狗棍法.lua",
+          "name": "太一塔打狗棍法.lua",
+          "type": "file",
+          "gitBlobOrTree": "d444c6dbbd9fbfe45371a05a7a87c2ae80af3799",
+          "bytes": 1402
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔斩魔刀法.lua",
+          "name": "太一塔斩魔刀法.lua",
+          "type": "file",
+          "gitBlobOrTree": "8ebcece4bca0afb4d5c4ede9f101acfaebd19585",
+          "bytes": 1089
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔无影脚(子).lua",
+          "name": "太一塔无影脚(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "d1cc11757cdfd3bd766ea57ff2bb07ae18c464b1",
+          "bytes": 1147
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔无影脚(子子).lua",
+          "name": "太一塔无影脚(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ba5fcd3913c44ca371d2397d7006a7281dd93a69",
+          "bytes": 1042
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔无影脚.lua",
+          "name": "太一塔无影脚.lua",
+          "type": "file",
+          "gitBlobOrTree": "06c45a018c63f2021da2a0009bb5553f6ff2a6b5",
+          "bytes": 1235
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔暴雨梨花针(子).lua",
+          "name": "太一塔暴雨梨花针(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "87c227b15f85651db7b48d1ce6694b50a135dd57",
+          "bytes": 1065
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔暴雨梨花针(子子).lua",
+          "name": "太一塔暴雨梨花针(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6597adbfdc598a7986afebc4b80ba313158ddf81",
+          "bytes": 1069
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔暴雨梨花针.lua",
+          "name": "太一塔暴雨梨花针.lua",
+          "type": "file",
+          "gitBlobOrTree": "99f1c39b44cc005c72920edc1febfdb74f7ed92a",
+          "bytes": 1312
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔杨家天衡枪(子).lua",
+          "name": "太一塔杨家天衡枪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "8aec72f8bf17556a8abd04b915df0764323c93d2",
+          "bytes": 1131
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔杨家天衡枪.lua",
+          "name": "太一塔杨家天衡枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "92d7b4c4932c61b18835b98f0e4ccb1236d42a92",
+          "bytes": 1053
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔杨家奔狼枪(子).lua",
+          "name": "太一塔杨家奔狼枪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6a21fc813e2a8e464576f38415f7e5f2784a7680",
+          "bytes": 1116
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔杨家奔狼枪.lua",
+          "name": "太一塔杨家奔狼枪.lua",
+          "type": "file",
+          "gitBlobOrTree": "9728b7cef05d1a0274480a85515ffed709f25cdd",
+          "bytes": 972
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔杨家碎金箭.lua",
+          "name": "太一塔杨家碎金箭.lua",
+          "type": "file",
+          "gitBlobOrTree": "d0068f764a71b21fdb6c4b0882d395446656ce4f",
+          "bytes": 1130
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔梦蛇(子).lua",
+          "name": "太一塔梦蛇(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "9b3fad834e0777e148508fcabc1ac03ff3df7221",
+          "bytes": 1663
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔梦蛇.lua",
+          "name": "太一塔梦蛇.lua",
+          "type": "file",
+          "gitBlobOrTree": "3fe9daa6ebba22cce078d4d6d91a546830cc6fe1",
+          "bytes": 1669
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔流光绝影箭.lua",
+          "name": "太一塔流光绝影箭.lua",
+          "type": "file",
+          "gitBlobOrTree": "72e0854c97f4c85002f6887bba9ce79646a59c6c",
+          "bytes": 1166
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔满天花雨.lua",
+          "name": "太一塔满天花雨.lua",
+          "type": "file",
+          "gitBlobOrTree": "0fa7eca084d7616c9f1b2bbeab6d86e79fd287ea",
+          "bytes": 1221
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔炙阳剑气.lua",
+          "name": "太一塔炙阳剑气.lua",
+          "type": "file",
+          "gitBlobOrTree": "78042925364505272c975011fb6ecc182176ea05",
+          "bytes": 1146
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔焚琴煮鹤诀.lua",
+          "name": "太一塔焚琴煮鹤诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "fecc1166f63b0a607ff14fd785e83f0b660d19db",
+          "bytes": 1031
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔爆雷符.lua",
+          "name": "太一塔爆雷符.lua",
+          "type": "file",
+          "gitBlobOrTree": "4f0877e24c8830163e9d95316837db5ca1b304a2",
+          "bytes": 1200
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔狂风爪(子).lua",
+          "name": "太一塔狂风爪(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "dbf5aeb097fdf063687e3c2295bbe247622fba1d",
+          "bytes": 1131
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔狂风爪.lua",
+          "name": "太一塔狂风爪.lua",
+          "type": "file",
+          "gitBlobOrTree": "3c91c8b0296e8e824adf7bbd45cd951c5e5516aa",
+          "bytes": 1090
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔狮子吼.lua",
+          "name": "太一塔狮子吼.lua",
+          "type": "file",
+          "gitBlobOrTree": "7e88498c49c2e3ea2000928889882e3151bb1d53",
+          "bytes": 1265
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔玉女剑法.lua",
+          "name": "太一塔玉女剑法.lua",
+          "type": "file",
+          "gitBlobOrTree": "911c515e41866c3eb3f42fb60b969df14120b0ab",
+          "bytes": 1246
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔玉龙穿月诀(子).lua",
+          "name": "太一塔玉龙穿月诀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2025936d7532a93b94187078c0a1521bb3bb69f8",
+          "bytes": 1089
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔玉龙穿月诀(貂).lua",
+          "name": "太一塔玉龙穿月诀(貂).lua",
+          "type": "file",
+          "gitBlobOrTree": "a7e0eba06956865c7c907c080633bda9d3c84188",
+          "bytes": 1229
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔玉龙穿月诀.lua",
+          "name": "太一塔玉龙穿月诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "0fcb853498a2bb1bc12d1dd688cd2c8673e03e37",
+          "bytes": 867
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔百蝶迎香诀(子).lua",
+          "name": "太一塔百蝶迎香诀(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "52adc1ac200485c9a755be7850a59fa463b2f53b",
+          "bytes": 1089
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔百蝶迎香诀(貂).lua",
+          "name": "太一塔百蝶迎香诀(貂).lua",
+          "type": "file",
+          "gitBlobOrTree": "98521489e8605717945bacb301f4526ab3b651d2",
+          "bytes": 1093
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔百蝶迎香诀.lua",
+          "name": "太一塔百蝶迎香诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "d4dde6eb21663ed05448449950737aaff9977fe9",
+          "bytes": 933
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔秋月赋(子).lua",
+          "name": "太一塔秋月赋(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "c668b370117e55b8337bafe6c7decabc499350f0",
+          "bytes": 1529
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔秋月赋.lua",
+          "name": "太一塔秋月赋.lua",
+          "type": "file",
+          "gitBlobOrTree": "f5c3525dfc50bd4a916a2d41a79f57bd5b1c941d",
+          "bytes": 1573
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔罗汉拳(子).lua",
+          "name": "太一塔罗汉拳(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "e49f255829d3ee6ddc3197483f11e7b0ae546ba8",
+          "bytes": 1180
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔罗汉拳.lua",
+          "name": "太一塔罗汉拳.lua",
+          "type": "file",
+          "gitBlobOrTree": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+          "bytes": 1319
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔达摩武经(子).lua",
+          "name": "太一塔达摩武经(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "7e0c91a57e00090895b8c4cc5506e6e832ceb982",
+          "bytes": 1135
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔达摩武经.lua",
+          "name": "太一塔达摩武经.lua",
+          "type": "file",
+          "gitBlobOrTree": "95c4dfe9b7da2073d8a2c596d7892703cde9c593",
+          "bytes": 1014
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔阳炎爆(子).lua",
+          "name": "太一塔阳炎爆(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2941ff242fbf58d793550ef4c4bdd02851cc8586",
+          "bytes": 990
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔阳炎爆.lua",
+          "name": "太一塔阳炎爆.lua",
+          "type": "file",
+          "gitBlobOrTree": "b0f4bd6201e88276fa49125c820ffbf6d33a7cea",
+          "bytes": 1050
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔随意曲(子).lua",
+          "name": "太一塔随意曲(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "6a2a14544041b189ae49a5f2d816e5e5902db9d1",
+          "bytes": 1234
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔随意曲.lua",
+          "name": "太一塔随意曲.lua",
+          "type": "file",
+          "gitBlobOrTree": "b3a62decff3c877b0665f91c38d9eecf89851dde",
+          "bytes": 1280
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔霸煌断.lua",
+          "name": "太一塔霸煌断.lua",
+          "type": "file",
+          "gitBlobOrTree": "0dea0a94ba321d06484af653e83c5e66b7586b2a",
+          "bytes": 1108
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔驱蛇棍法(子).lua",
+          "name": "太一塔驱蛇棍法(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2a1bd9078cba6bffa5b527b9872612a44809537a",
+          "bytes": 1134
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/太一塔驱蛇棍法.lua",
+          "name": "太一塔驱蛇棍法.lua",
+          "type": "file",
+          "gitBlobOrTree": "7deb878bc81fad0806045e480e104a4bc1f042b9",
+          "bytes": 1257
+        },
+        {
+          "path": "script/skill/外传新增/太一塔/npc/峨嵋佛家全状态光环.lua",
+          "name": "峨嵋佛家全状态光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "af6821182d7b05b102399b95de76441095fe1fc1",
+          "bytes": 1452
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/宠物技能",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 55,
+      "entries": [
+        {
+          "path": "script/skill/宠物技能/七星海棠.lua",
+          "name": "七星海棠.lua",
+          "type": "file",
+          "gitBlobOrTree": "266322b7ec4ce334594355e80e5ef3aacd4470d5",
+          "bytes": 1114
+        },
+        {
+          "path": "script/skill/宠物技能/五行无相.lua",
+          "name": "五行无相.lua",
+          "type": "file",
+          "gitBlobOrTree": "25119d8f4977b858055d6439c33679801aba31e3",
+          "bytes": 941
+        },
+        {
+          "path": "script/skill/宠物技能/会心攻击.lua",
+          "name": "会心攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "2103ab97679cfba17f38d71a8cef1619d5e64c21",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/伤害加深.lua",
+          "name": "伤害加深.lua",
+          "type": "file",
+          "gitBlobOrTree": "5abb670f12ba7a2de1f0e8695a55e4ad31c11eed",
+          "bytes": 952
+        },
+        {
+          "path": "script/skill/宠物技能/凝神诀.lua",
+          "name": "凝神诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "f29cff2eb02dd2389e270ad34a55ca84b8a7a9d6",
+          "bytes": 952
+        },
+        {
+          "path": "script/skill/宠物技能/单体恢复.lua",
+          "name": "单体恢复.lua",
+          "type": "file",
+          "gitBlobOrTree": "d9cb1c1d9a62daf5b2d7b1047c31990395062535",
+          "bytes": 957
+        },
+        {
+          "path": "script/skill/宠物技能/原始暴怒.lua",
+          "name": "原始暴怒.lua",
+          "type": "file",
+          "gitBlobOrTree": "edd0b08a24d0c0ac75c9f2c89d0421093ca62d6e",
+          "bytes": 956
+        },
+        {
+          "path": "script/skill/宠物技能/吸血攻击.lua",
+          "name": "吸血攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "8dd46421e18bd62c03eec25bc7c20014d7fbe456",
+          "bytes": 1006
+        },
+        {
+          "path": "script/skill/宠物技能/土灵战甲.lua",
+          "name": "土灵战甲.lua",
+          "type": "file",
+          "gitBlobOrTree": "a7ce9c2f8dbbecca6f475607e6411fc0fedd5194",
+          "bytes": 1087
+        },
+        {
+          "path": "script/skill/宠物技能/土灵战甲攻击.lua",
+          "name": "土灵战甲攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3f122e074bbee7c13349ab63c475dc82c12dc71a",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/土灵附体.lua",
+          "name": "土灵附体.lua",
+          "type": "file",
+          "gitBlobOrTree": "598f8e7fb65c4ddb4a3aa5e2cbb68d7e1d280407",
+          "bytes": 940
+        },
+        {
+          "path": "script/skill/宠物技能/大海无量.lua",
+          "name": "大海无量.lua",
+          "type": "file",
+          "gitBlobOrTree": "9a8329d237b9308d11f51c77c4c9795a98e6ab57",
+          "bytes": 1041
+        },
+        {
+          "path": "script/skill/宠物技能/宠物普通攻击.lua",
+          "name": "宠物普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "89a3436c2575af8bb431fea00b5d18391a8955f5",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/宠物普通攻击（内）.lua",
+          "name": "宠物普通攻击（内）.lua",
+          "type": "file",
+          "gitBlobOrTree": "89a3436c2575af8bb431fea00b5d18391a8955f5",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/强身霸体.lua",
+          "name": "强身霸体.lua",
+          "type": "file",
+          "gitBlobOrTree": "02003471a5dbb445b57376b8ef7e1b94ac4ce972",
+          "bytes": 1056
+        },
+        {
+          "path": "script/skill/宠物技能/惊涛诀.lua",
+          "name": "惊涛诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "b461c815fd14dfb18424b58a29dd77b08741ed28",
+          "bytes": 953
+        },
+        {
+          "path": "script/skill/宠物技能/无形之蛊.lua",
+          "name": "无形之蛊.lua",
+          "type": "file",
+          "gitBlobOrTree": "4cb1bce8d43a902a0d6d73246f32b5075c0d5787",
+          "bytes": 975
+        },
+        {
+          "path": "script/skill/宠物技能/春雨绵绵.lua",
+          "name": "春雨绵绵.lua",
+          "type": "file",
+          "gitBlobOrTree": "00fc71faeaac73811ad565f921a760989c112181",
+          "bytes": 1176
+        },
+        {
+          "path": "script/skill/宠物技能/木灵封印.lua",
+          "name": "木灵封印.lua",
+          "type": "file",
+          "gitBlobOrTree": "bf6b6cff2a3ed3b897044de4d4dd06bee41be03c",
+          "bytes": 1044
+        },
+        {
+          "path": "script/skill/宠物技能/木灵附体.lua",
+          "name": "木灵附体.lua",
+          "type": "file",
+          "gitBlobOrTree": "dd9345c43421e034a6d8918438d67d71f2e41adc",
+          "bytes": 941
+        },
+        {
+          "path": "script/skill/宠物技能/毒性攻击.lua",
+          "name": "毒性攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "36aec8f296e5e2e0ba93fe5a343e414254dd3f20",
+          "bytes": 994
+        },
+        {
+          "path": "script/skill/宠物技能/水灵祝福.lua",
+          "name": "水灵祝福.lua",
+          "type": "file",
+          "gitBlobOrTree": "518f5de93bc700d173e2f764c37f1e1f40809324",
+          "bytes": 1052
+        },
+        {
+          "path": "script/skill/宠物技能/水灵祝福攻击.lua",
+          "name": "水灵祝福攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "615865e96cb8dbc786a8567ee97b343a32a3822e",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/水灵附体.lua",
+          "name": "水灵附体.lua",
+          "type": "file",
+          "gitBlobOrTree": "5cf565c17b5d2e25c041ca560a2a2320c805ee7b",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/活血通络.lua",
+          "name": "活血通络.lua",
+          "type": "file",
+          "gitBlobOrTree": "de8373531e984137fce167e6b4bda3977877f261",
+          "bytes": 949
+        },
+        {
+          "path": "script/skill/宠物技能/混乱攻击.lua",
+          "name": "混乱攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "a211d9ca997c656751345e9aee1fd43f27e91a6b",
+          "bytes": 1182
+        },
+        {
+          "path": "script/skill/宠物技能/火灵祝福.lua",
+          "name": "火灵祝福.lua",
+          "type": "file",
+          "gitBlobOrTree": "8f75f84645babb78ade4311cfc0426fba8314d78",
+          "bytes": 1081
+        },
+        {
+          "path": "script/skill/宠物技能/火灵祝福攻击.lua",
+          "name": "火灵祝福攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3f122e074bbee7c13349ab63c475dc82c12dc71a",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/火灵附体.lua",
+          "name": "火灵附体.lua",
+          "type": "file",
+          "gitBlobOrTree": "15e333f7211bb9567cafe04cbb7b86791f6a28d9",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/灵光一闪.lua",
+          "name": "灵光一闪.lua",
+          "type": "file",
+          "gitBlobOrTree": "688a21f3555c4be4927187a3e5214bd04dae5e11",
+          "bytes": 958
+        },
+        {
+          "path": "script/skill/宠物技能/烈火焚天.lua",
+          "name": "烈火焚天.lua",
+          "type": "file",
+          "gitBlobOrTree": "f7cfe46a80dbf5d8cd640bd57ee2a829f04dddab",
+          "bytes": 1053
+        },
+        {
+          "path": "script/skill/宠物技能/烈焰冲击.lua",
+          "name": "烈焰冲击.lua",
+          "type": "file",
+          "gitBlobOrTree": "81ed768a43348bc768df416c4cd2c5fd2eae718c",
+          "bytes": 1141
+        },
+        {
+          "path": "script/skill/宠物技能/烈焰攻击.lua",
+          "name": "烈焰攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "038ae0ca86be98344d7e657e6b6b57d9e176c0ae",
+          "bytes": 1034
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能",
+          "name": "特殊宠物技能",
+          "type": "dir",
+          "gitBlobOrTree": "7610117f7f53895b42c220e525f6d6f726d0d215",
+          "bytes": 0
+        },
+        {
+          "path": "script/skill/宠物技能/猛虎下山.lua",
+          "name": "猛虎下山.lua",
+          "type": "file",
+          "gitBlobOrTree": "a72cd79e0905ab1d0be7009aced1af90cccfd0ad",
+          "bytes": 1119
+        },
+        {
+          "path": "script/skill/宠物技能/玄武无双.lua",
+          "name": "玄武无双.lua",
+          "type": "file",
+          "gitBlobOrTree": "a641a829abd3924e3bb439c0b4bff502ac2fb754",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/宠物技能/益寿延阳.lua",
+          "name": "益寿延阳.lua",
+          "type": "file",
+          "gitBlobOrTree": "355276f0e5031f4cbfda5c800631a8b195385780",
+          "bytes": 946
+        },
+        {
+          "path": "script/skill/宠物技能/真气护体.lua",
+          "name": "真气护体.lua",
+          "type": "file",
+          "gitBlobOrTree": "e7f9d76649deae9ca51fb72ff942bcdca84b4ef1",
+          "bytes": 1039
+        },
+        {
+          "path": "script/skill/宠物技能/眩晕攻击.lua",
+          "name": "眩晕攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "00d63d18979472db45a6c24e74543be9e8144d5a",
+          "bytes": 1025
+        },
+        {
+          "path": "script/skill/宠物技能/破空斩影.lua",
+          "name": "破空斩影.lua",
+          "type": "file",
+          "gitBlobOrTree": "af7663e767d38f973146c6b75fc1efc029314530",
+          "bytes": 1029
+        },
+        {
+          "path": "script/skill/宠物技能/移花接木.lua",
+          "name": "移花接木.lua",
+          "type": "file",
+          "gitBlobOrTree": "7191d828c5c4a7c85395e7a22bd46dcdffaf1043",
+          "bytes": 1017
+        },
+        {
+          "path": "script/skill/宠物技能/范围回血.lua",
+          "name": "范围回血.lua",
+          "type": "file",
+          "gitBlobOrTree": "4839b1c266d93fdb6cbd9da35c524275377f2e01",
+          "bytes": 1060
+        },
+        {
+          "path": "script/skill/宠物技能/蓄力攻击.lua",
+          "name": "蓄力攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3f122e074bbee7c13349ab63c475dc82c12dc71a",
+          "bytes": 939
+        },
+        {
+          "path": "script/skill/宠物技能/虎啸山林.lua",
+          "name": "虎啸山林.lua",
+          "type": "file",
+          "gitBlobOrTree": "1107a5a840652b135e477a56ecae79cb6b74ca57",
+          "bytes": 1138
+        },
+        {
+          "path": "script/skill/宠物技能/调用招式.lua",
+          "name": "调用招式.lua",
+          "type": "file",
+          "gitBlobOrTree": "c343af94d381eaa5b0387ae26c718d08a71f9b72",
+          "bytes": 931
+        },
+        {
+          "path": "script/skill/宠物技能/轻灵迅疾.lua",
+          "name": "轻灵迅疾.lua",
+          "type": "file",
+          "gitBlobOrTree": "538cfc5b7957a99092d57d511e2be72ad8dd9a67",
+          "bytes": 944
+        },
+        {
+          "path": "script/skill/宠物技能/金戈攻击.lua",
+          "name": "金戈攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "8eb4ab572708f0d4be852c4e528985c0d2a86ec3",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/金灵破甲.lua",
+          "name": "金灵破甲.lua",
+          "type": "file",
+          "gitBlobOrTree": "8270e493cf08f8ac255371daa48a12f528ffd653",
+          "bytes": 1163
+        },
+        {
+          "path": "script/skill/宠物技能/金灵附体.lua",
+          "name": "金灵附体.lua",
+          "type": "file",
+          "gitBlobOrTree": "4f47116ec4a6539fd1e766de0e962bb8c88bff2c",
+          "bytes": 940
+        },
+        {
+          "path": "script/skill/宠物技能/铁布衫.lua",
+          "name": "铁布衫.lua",
+          "type": "file",
+          "gitBlobOrTree": "cba6b07e5995a9c7c50f3ad91788bb2f34adb286",
+          "bytes": 951
+        },
+        {
+          "path": "script/skill/宠物技能/阴风蚀骨.lua",
+          "name": "阴风蚀骨.lua",
+          "type": "file",
+          "gitBlobOrTree": "6c9c2ad9d8c95ec0c550e814493781cf29210ba4",
+          "bytes": 1030
+        },
+        {
+          "path": "script/skill/宠物技能/降灵术.lua",
+          "name": "降灵术.lua",
+          "type": "file",
+          "gitBlobOrTree": "b3ce577467ff86c8eb2a59c3eb7adb8bca888888",
+          "bytes": 1089
+        },
+        {
+          "path": "script/skill/宠物技能/降灵术强化.lua",
+          "name": "降灵术强化.lua",
+          "type": "file",
+          "gitBlobOrTree": "ec468a02a9db41a7b9761125d63bd9e5dd8c1da4",
+          "bytes": 1331
+        },
+        {
+          "path": "script/skill/宠物技能/震地攻击.lua",
+          "name": "震地攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "3938b1d717aaacf3d3fd38345d1cbae901e2dd03",
+          "bytes": 1179
+        },
+        {
+          "path": "script/skill/宠物技能/龙腾四海.lua",
+          "name": "龙腾四海.lua",
+          "type": "file",
+          "gitBlobOrTree": "701e668f11a0a9e4be8666136bf36a598efedce9",
+          "bytes": 1049
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/宠物技能/特殊宠物技能",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 22,
+      "entries": [
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/傻鸟冲刺.lua",
+          "name": "傻鸟冲刺.lua",
+          "type": "file",
+          "gitBlobOrTree": "138d853e02012114aaa146473755176a9ae1f76e",
+          "bytes": 977
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/嗜血攻击.lua",
+          "name": "嗜血攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "fcccb78024ed946ba9667835cb74cae72d47046b",
+          "bytes": 1061
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/噬血横扫.lua",
+          "name": "噬血横扫.lua",
+          "type": "file",
+          "gitBlobOrTree": "72f349f13173196978ad369285458bf8a5646a1b",
+          "bytes": 1057
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/断魂击.lua",
+          "name": "断魂击.lua",
+          "type": "file",
+          "gitBlobOrTree": "843a7254e6f586354db4d0333e417c104c35250e",
+          "bytes": 1151
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/浣熊抓击.lua",
+          "name": "浣熊抓击.lua",
+          "type": "file",
+          "gitBlobOrTree": "c51704d6cdaa367c85905b702cf9dd931dcab876",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/浣熊拍击.lua",
+          "name": "浣熊拍击.lua",
+          "type": "file",
+          "gitBlobOrTree": "1afb02d9f6b8c65818716ebeea011e8f8a67873e",
+          "bytes": 1017
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/浣熊斩击.lua",
+          "name": "浣熊斩击.lua",
+          "type": "file",
+          "gitBlobOrTree": "c3340415a00b71ac3ee7f8c91fd2cff232003b2e",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/浣熊斩击无敌.lua",
+          "name": "浣熊斩击无敌.lua",
+          "type": "file",
+          "gitBlobOrTree": "29f6c6c01618d7a6ad491c6741074a71d8d4213f",
+          "bytes": 956
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/炎灵觉醒.lua",
+          "name": "炎灵觉醒.lua",
+          "type": "file",
+          "gitBlobOrTree": "b82a9a956931400af0f817430923585d89c28da8",
+          "bytes": 1128
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/炎爆术.lua",
+          "name": "炎爆术.lua",
+          "type": "file",
+          "gitBlobOrTree": "db87cfb1cf3e2ecae0d55b79086f758e1e2024c8",
+          "bytes": 997
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/炎魔斩.lua",
+          "name": "炎魔斩.lua",
+          "type": "file",
+          "gitBlobOrTree": "f090f229e8999852aa9350415887dfa00ec0cfcc",
+          "bytes": 1002
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/熊掌猛击.lua",
+          "name": "熊掌猛击.lua",
+          "type": "file",
+          "gitBlobOrTree": "2c15fce8e720b3c03eba18f996f7781dc8d13938",
+          "bytes": 1100
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/狂风连击(子).lua",
+          "name": "狂风连击(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "3d65aa78d237f879947ed4c9648a2b85d556f91e",
+          "bytes": 1110
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/狂风连击(子子).lua",
+          "name": "狂风连击(子子).lua",
+          "type": "file",
+          "gitBlobOrTree": "2602d0e792d180177ea35098a56de9edc34d952f",
+          "bytes": 1027
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/狂风连击.lua",
+          "name": "狂风连击.lua",
+          "type": "file",
+          "gitBlobOrTree": "932d0d2ed189ca408cec27d9af6409d8893ecbcb",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/猛烈撕咬.lua",
+          "name": "猛烈撕咬.lua",
+          "type": "file",
+          "gitBlobOrTree": "2f552f3a307f99ae209ae1004549af415320b63d",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/疯狂啄击.lua",
+          "name": "疯狂啄击.lua",
+          "type": "file",
+          "gitBlobOrTree": "da75303b2f805ec278fc0bf03901c766a97b8f4c",
+          "bytes": 938
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/百万冲撞.lua",
+          "name": "百万冲撞.lua",
+          "type": "file",
+          "gitBlobOrTree": "e8b6508711ac4d8cad9d22a21671e359ac8cecb6",
+          "bytes": 972
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/笨鸟先飞.lua",
+          "name": "笨鸟先飞.lua",
+          "type": "file",
+          "gitBlobOrTree": "536b63310be94f0639f16d60d51fcd4228a80be9",
+          "bytes": 1054
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/风无痕.lua",
+          "name": "风无痕.lua",
+          "type": "file",
+          "gitBlobOrTree": "cfd8f785108f54b10a35e0707eaaca3ebd371c24",
+          "bytes": 1059
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/饮血诀.lua",
+          "name": "饮血诀.lua",
+          "type": "file",
+          "gitBlobOrTree": "19887c0c72e713a36966df747ace82942350d274",
+          "bytes": 1002
+        },
+        {
+          "path": "script/skill/宠物技能/特殊宠物技能/鳄氏拳法.lua",
+          "name": "鳄氏拳法.lua",
+          "type": "file",
+          "gitBlobOrTree": "da75303b2f805ec278fc0bf03901c766a97b8f4c",
+          "bytes": 938
+        }
+      ]
+    },
+    {
+      "directory": "script/skill/普通攻击",
+      "status": "returned-fixed-commit-directory-listing",
+      "entryCount": 41,
+      "entries": [
+        {
+          "path": "script/skill/普通攻击/npc普通攻击.lua",
+          "name": "npc普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+          "bytes": 936
+        },
+        {
+          "path": "script/skill/普通攻击/中雪球炸弹.lua",
+          "name": "中雪球炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "2d6cc3a7f976c6230a6dc9ed2474937ab8fe7958",
+          "bytes": 936
+        },
+        {
+          "path": "script/skill/普通攻击/免疫状态光环1.lua",
+          "name": "免疫状态光环1.lua",
+          "type": "file",
+          "gitBlobOrTree": "4536d9eb35380ae3ff3655d02ce6a298646bf1e8",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/普通攻击/免疫状态光环2.lua",
+          "name": "免疫状态光环2.lua",
+          "type": "file",
+          "gitBlobOrTree": "7aeee3aa5ab9c333302e0fd85c6abcbaa2559c5d",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/普通攻击/内外攻光环.lua",
+          "name": "内外攻光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "cff5ad7d539c603ca368db6a11994754e80727bb",
+          "bytes": 1076
+        },
+        {
+          "path": "script/skill/普通攻击/冲天浪.lua",
+          "name": "冲天浪.lua",
+          "type": "file",
+          "gitBlobOrTree": "68fef3e39e22a3d39d5d7c59f6b07f353895aeb1",
+          "bytes": 1026
+        },
+        {
+          "path": "script/skill/普通攻击/发招光环.lua",
+          "name": "发招光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "44ae2b103454818c2f0ad48adc01461d0824e757",
+          "bytes": 995
+        },
+        {
+          "path": "script/skill/普通攻击/召唤后羿.lua",
+          "name": "召唤后羿.lua",
+          "type": "file",
+          "gitBlobOrTree": "f2c97783e95788a904a9d486514cec2b687b64c6",
+          "bytes": 1145
+        },
+        {
+          "path": "script/skill/普通攻击/召唤嫦娥.lua",
+          "name": "召唤嫦娥.lua",
+          "type": "file",
+          "gitBlobOrTree": "f497d1da7fd773b720ffd24716537e7cc936dd55",
+          "bytes": 1110
+        },
+        {
+          "path": "script/skill/普通攻击/回命光环.lua",
+          "name": "回命光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "48e6d0efc3d7af00e683321cd84470bdcb2b960c",
+          "bytes": 994
+        },
+        {
+          "path": "script/skill/普通攻击/增加内力上限光环.lua",
+          "name": "增加内力上限光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "0be167726cbfca34ec616f1a9c94e81882cf4c9d",
+          "bytes": 1007
+        },
+        {
+          "path": "script/skill/普通攻击/增加生命上限光环.lua",
+          "name": "增加生命上限光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "158c6ef50f52335d2afdf4fa84db2b59cb12d472",
+          "bytes": 1006
+        },
+        {
+          "path": "script/skill/普通攻击/增加生命上限光环2.lua",
+          "name": "增加生命上限光环2.lua",
+          "type": "file",
+          "gitBlobOrTree": "ed5644bd83f420dcb6b90eab2637089564f22bc2",
+          "bytes": 1005
+        },
+        {
+          "path": "script/skill/普通攻击/大雪球炸弹.lua",
+          "name": "大雪球炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "fd172257157089f4c55b0cfb1da4664bf35dd5e9",
+          "bytes": 936
+        },
+        {
+          "path": "script/skill/普通攻击/奇门遁(子).lua",
+          "name": "奇门遁(子).lua",
+          "type": "file",
+          "gitBlobOrTree": "ec70d0e048c3b7fa60c1e0fb3a857bc0ff274cb7",
+          "bytes": 1678
+        },
+        {
+          "path": "script/skill/普通攻击/奇门遁.lua",
+          "name": "奇门遁.lua",
+          "type": "file",
+          "gitBlobOrTree": "7ca2b943e59c40be19d3dedf6282ea399dc74592",
+          "bytes": 1070
+        },
+        {
+          "path": "script/skill/普通攻击/小雪球炸弹.lua",
+          "name": "小雪球炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "e8ee208b3a604e6edd46784bcbb4ff3e59419f92",
+          "bytes": 936
+        },
+        {
+          "path": "script/skill/普通攻击/开云炮.lua",
+          "name": "开云炮.lua",
+          "type": "file",
+          "gitBlobOrTree": "dfae8b4c2921c0848ad6a1814c2b87b269f5c12c",
+          "bytes": 1002
+        },
+        {
+          "path": "script/skill/普通攻击/惊天一击.lua",
+          "name": "惊天一击.lua",
+          "type": "file",
+          "gitBlobOrTree": "2d4797a98d9b2ccf37d74233ff903d16626db6ba",
+          "bytes": 1005
+        },
+        {
+          "path": "script/skill/普通攻击/我爱中雪球.lua",
+          "name": "我爱中雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "ffb5de7cb51fe6c6f8b168993b9434e466e2a149",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/普通攻击/我爱大雪球.lua",
+          "name": "我爱大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "5027bd930d9ced4f4b3a1f297f0f3073ce8942f1",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/普通攻击/我爱小雪球.lua",
+          "name": "我爱小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "c5ddc0d8a29e025d5f8848eb827ef65007d8d7e0",
+          "bytes": 1102
+        },
+        {
+          "path": "script/skill/普通攻击/投掷中雪球.lua",
+          "name": "投掷中雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "afc559a89d0e513217272573e61e6ea07aa06db9",
+          "bytes": 1015
+        },
+        {
+          "path": "script/skill/普通攻击/投掷大雪球.lua",
+          "name": "投掷大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "c2e035faae9378ff152ed701c6b42c5a51d04eee",
+          "bytes": 1015
+        },
+        {
+          "path": "script/skill/普通攻击/投掷小雪球.lua",
+          "name": "投掷小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "fbb6ea911d3d817eafb4865015154ce409239ea6",
+          "bytes": 937
+        },
+        {
+          "path": "script/skill/普通攻击/施展提升光环.lua",
+          "name": "施展提升光环.lua",
+          "type": "file",
+          "gitBlobOrTree": "688ceb6169911ab93e243928a435ffafb63bc92f",
+          "bytes": 998
+        },
+        {
+          "path": "script/skill/普通攻击/无双杀.lua",
+          "name": "无双杀.lua",
+          "type": "file",
+          "gitBlobOrTree": "d286f8b40d4a4a0a659745f1a0f77d721af1cc16",
+          "bytes": 1036
+        },
+        {
+          "path": "script/skill/普通攻击/普通攻击.lua",
+          "name": "普通攻击.lua",
+          "type": "file",
+          "gitBlobOrTree": "c053160a0741ef5be58f94fb331e0213ed79fa5e",
+          "bytes": 982
+        },
+        {
+          "path": "script/skill/普通攻击/活动中雪球.lua",
+          "name": "活动中雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "07094f53a77836aa4c2b373dc41c4ba5bcae4e2c",
+          "bytes": 1142
+        },
+        {
+          "path": "script/skill/普通攻击/活动大雪球.lua",
+          "name": "活动大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "a567edaaccca39b7a614add028a607049c81c5d4",
+          "bytes": 1140
+        },
+        {
+          "path": "script/skill/普通攻击/活动小雪球.lua",
+          "name": "活动小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "0165aefcaece24aa7815693eb45118e80175e5e2",
+          "bytes": 1018
+        },
+        {
+          "path": "script/skill/普通攻击/活动爆竹.lua",
+          "name": "活动爆竹.lua",
+          "type": "file",
+          "gitBlobOrTree": "9ce301fe4500f81874e2f6beb39a43a188cf8fb6",
+          "bytes": 1020
+        },
+        {
+          "path": "script/skill/普通攻击/狂岚击.lua",
+          "name": "狂岚击.lua",
+          "type": "file",
+          "gitBlobOrTree": "a3988d8818908599fc0d9873e4cd92a14d130e92",
+          "bytes": 1075
+        },
+        {
+          "path": "script/skill/普通攻击/砸晕中雪球.lua",
+          "name": "砸晕中雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "0537992df926f980ff0c82367db186b6392add4d",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/普通攻击/砸晕大雪球.lua",
+          "name": "砸晕大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "fb2947a6d9dbc8cf674e417c38e2053c84a889d3",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/普通攻击/砸晕小雪球.lua",
+          "name": "砸晕小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "25db8db8a698abbf48794b081cf6d1d35dc3f596",
+          "bytes": 945
+        },
+        {
+          "path": "script/skill/普通攻击/秘隐雷.lua",
+          "name": "秘隐雷.lua",
+          "type": "file",
+          "gitBlobOrTree": "d41f357f03813d44370bed6eda8ddcebdb4a017c",
+          "bytes": 1078
+        },
+        {
+          "path": "script/skill/普通攻击/迷药中雪球.lua",
+          "name": "迷药中雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "b612623380d2596343bddbf59d4a41a2c919ba54",
+          "bytes": 948
+        },
+        {
+          "path": "script/skill/普通攻击/迷药大雪球.lua",
+          "name": "迷药大雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "6bb9ee909f82f3baf34508099f0c377649492ee6",
+          "bytes": 948
+        },
+        {
+          "path": "script/skill/普通攻击/迷药小雪球.lua",
+          "name": "迷药小雪球.lua",
+          "type": "file",
+          "gitBlobOrTree": "7c2887ab0965c1f3ef0da36ef5e4049036633dd0",
+          "bytes": 948
+        },
+        {
+          "path": "script/skill/普通攻击/雪球炸弹.lua",
+          "name": "雪球炸弹.lua",
+          "type": "file",
+          "gitBlobOrTree": "9220604f9cbfadae0e24a52eb7f3ee25375d0d25",
+          "bytes": 942
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "sourceSkillId": 713,
+      "rawSourcePath": "\\script\\skill\\普通攻击\\npc毒攻击.lua",
+      "exactRepositoryPath": "script/skill/普通攻击/npc毒攻击.lua",
+      "parentDirectory": "script/skill/普通攻击",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 906,
+      "rawSourcePath": "\\script\\skill\\npc技能\\NPC范围降防子弹群.lua",
+      "exactRepositoryPath": "script/skill/npc技能/NPC范围降防子弹群.lua",
+      "parentDirectory": "script/skill/npc技能",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 907,
+      "rawSourcePath": "\\script\\skill\\npc技能\\NPC转属性攻击（阴）.lua",
+      "exactRepositoryPath": "script/skill/npc技能/NPC转属性攻击（阴）.lua",
+      "parentDirectory": "script/skill/npc技能",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 908,
+      "rawSourcePath": "\\script\\skill\\npc技能\\NPC百分比掉血攻击.lua",
+      "exactRepositoryPath": "script/skill/npc技能/NPC百分比掉血攻击.lua",
+      "parentDirectory": "script/skill/npc技能",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1550,
+      "rawSourcePath": "\\script\\skill\\外传新增\\npc封招攻击.lua",
+      "exactRepositoryPath": "script/skill/外传新增/npc封招攻击.lua",
+      "parentDirectory": "script/skill/外传新增",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1640,
+      "rawSourcePath": "\\script\\skill\\外传新增\\活动旗兵(爆炸).lua",
+      "exactRepositoryPath": "script/skill/外传新增/活动旗兵(爆炸).lua",
+      "parentDirectory": "script/skill/外传新增",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1664,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃黑蘑菇.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/玩家吃黑蘑菇.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1665,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃红蘑菇.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/玩家吃红蘑菇.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1666,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃蓝蘑菇.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/玩家吃蓝蘑菇.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1667,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃绿蘑菇.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/玩家吃绿蘑菇.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1703,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\npc\\太一塔醉拳.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/npc/太一塔醉拳.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔/npc",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 1751,
+      "rawSourcePath": "\\script\\skill\\外传新增\\太一塔\\NPC超远外功攻击.lua",
+      "exactRepositoryPath": "script/skill/外传新增/太一塔/NPC超远外功攻击.lua",
+      "parentDirectory": "script/skill/外传新增/太一塔",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 2441,
+      "rawSourcePath": "\\script\\skill\\五毒蛊师\\魇蛊(招).lua",
+      "exactRepositoryPath": "script/skill/五毒蛊师/魇蛊(招).lua",
+      "parentDirectory": "script/skill/五毒蛊师",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 2442,
+      "rawSourcePath": "\\script\\skill\\五毒蛊师\\踏影蛊(招).lua",
+      "exactRepositoryPath": "script/skill/五毒蛊师/踏影蛊(招).lua",
+      "parentDirectory": "script/skill/五毒蛊师",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 2443,
+      "rawSourcePath": "\\script\\skill\\五毒蛊师\\麒麟蛊(招).lua",
+      "exactRepositoryPath": "script/skill/五毒蛊师/麒麟蛊(招).lua",
+      "parentDirectory": "script/skill/五毒蛊师",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 2856,
+      "rawSourcePath": "\\script\\skill\\npc技能\\同心阵\\同心阵-断云诀.lua",
+      "exactRepositoryPath": "script/skill/npc技能/同心阵/同心阵-断云诀.lua",
+      "parentDirectory": "script/skill/npc技能/同心阵",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 30134,
+      "rawSourcePath": "\\script\\skill\\n其他\\npc阳关三叠(招).lua",
+      "exactRepositoryPath": "script/skill/n其他/npc阳关三叠(招).lua",
+      "parentDirectory": "script/skill/n其他",
+      "observation": "parent-directory-404",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 30184,
+      "rawSourcePath": "\\script\\skill\\宠物技能\\特殊宠物技能\\炎爆术（招）.lua",
+      "exactRepositoryPath": "script/skill/宠物技能/特殊宠物技能/炎爆术（招）.lua",
+      "parentDirectory": "script/skill/宠物技能/特殊宠物技能",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    },
+    {
+      "sourceSkillId": 30189,
+      "rawSourcePath": "\\script\\skill\\宠物技能\\炎魔斩(招).lua",
+      "exactRepositoryPath": "script/skill/宠物技能/炎魔斩(招).lua",
+      "parentDirectory": "script/skill/宠物技能",
+      "observation": "exact-path-not-in-returned-parent-listing",
+      "aliasOrCaseSubstitutionPerformed": false
+    }
+  ]
+}

@@ -1,0 +1,2985 @@
+{
+  "schemaVersion": 1,
+  "authority": "authoring-coverage-not-runtime-admission",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceIndex": {
+    "path": "config/skills/source-script-index-v1.json",
+    "sha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c"
+  },
+  "scope": "cumulative-batch03-plus-disjoint-inventories04-through24",
+  "artifacts": [
+    {
+      "path": "config/skill-configuration/literal-levels.batch-03.v1.json",
+      "sha256": "cff288c3174f617f0cd489c3cae87097075a47767603606e795f234d09c7e172",
+      "bytes": 387009,
+      "rows": 95
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-04.v1.json",
+      "sha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+      "bytes": 198332,
+      "rows": 54
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-05.v1.json",
+      "sha256": "ae5983b0333ca7978d19f0422dfdd9b52b6e6a0a47e681a0ea6502705b18e8ae",
+      "bytes": 236858,
+      "rows": 61
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-06.v1.json",
+      "sha256": "f22a528f1ab47894453f65fda4552daaf41a4dde7ec620104a53e22c77633a89",
+      "bytes": 499374,
+      "rows": 93
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-07.v1.json",
+      "sha256": "63a3925fb082d7fffece8f371260ccd6165414980135a0248cc8a0bfd6b5b848",
+      "bytes": 404320,
+      "rows": 85
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-08.v1.json",
+      "sha256": "9bfe579881cd185d884ef5dfe25c7325c5c7c82d72d704c70bda92fbd2059d62",
+      "bytes": 462867,
+      "rows": 96
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-09.v1.json",
+      "sha256": "dc1815bb75a42f2eda01731f110411f11ad0e52118a23aee175db5b08c91b290",
+      "bytes": 420876,
+      "rows": 90
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-10.v1.json",
+      "sha256": "6fc6e73c8cc091fbac33d41833425dd0508facd7fcba37fc34244bae0a657f41",
+      "bytes": 216632,
+      "rows": 85
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-11.v1.json",
+      "sha256": "d1cb6b29d0e547bd450b03809fcb150f253f2bfabbcc022437bf121833b196b4",
+      "bytes": 366237,
+      "rows": 108
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-12.v1.json",
+      "sha256": "e248101c13c6a24419305ac630f205091e83bf73469ad176646a2ea562a250d3",
+      "bytes": 492306,
+      "rows": 120
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-13.v1.json",
+      "sha256": "7b342277bbdc5d58aecb0ca92dc34dd9e881aa77943f0c94b7ee43eb8f56d684",
+      "bytes": 560437,
+      "rows": 155
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-14.v1.json.gz",
+      "sha256": "b1b64333b93ce832df9f843aa03e099c91ea39aee9ffec02c7eba3713878239d",
+      "bytes": 64183,
+      "rows": 219,
+      "canonicalSha256": "8ceb93c3ba19520051b979f12f26ad4291378263fe8c4655e5a5b05c4602ac20",
+      "canonicalBytes": 1146599,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-15.v1.json.gz",
+      "sha256": "941c17b2653d0fa2df68d97b119619d429b37099f9ae355cf8a3080019d04906",
+      "bytes": 61280,
+      "rows": 207,
+      "canonicalSha256": "03ac4b720b0313cd946643c49c050b376a9a645917f15e1b2ab3027b1d5e588c",
+      "canonicalBytes": 1661810,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-16.v1.json.gz",
+      "sha256": "32e3e402f7d2d319bddc9fde0bc8ba8a304bde93ea2f84dea7d44af5c4b2ef8a",
+      "bytes": 47436,
+      "rows": 134,
+      "canonicalSha256": "4a952166c30ddc5e49d90f44cb83616c1671adcf3808647dff72c171d6a694cd",
+      "canonicalBytes": 1154457,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-17.v1.json.gz",
+      "sha256": "0d2acf7495e6602054eee130c137755d3604b09e6d575b96a60571deefa77dfd",
+      "bytes": 41030,
+      "rows": 119,
+      "canonicalSha256": "d4ace0e4d68cb92b56629a945e5b4816095404cf4a85ed2f1128fba6c4698f81",
+      "canonicalBytes": 1126326,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-18.v1.json.gz",
+      "sha256": "0702626bd03f736b3e63387a5cdcf5326ab5269d37596386395e1d5c4fceadd3",
+      "bytes": 34865,
+      "rows": 105,
+      "canonicalSha256": "1d78ae7580a55deeea6a44516ca2a2475c34e071dd7d34c5c1f584dce4274b4a",
+      "canonicalBytes": 823179,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-19.v1.json.gz",
+      "sha256": "8302ed8d5dde3a248966d900debb6f8e5a2f265b0990fc0f2c177ea86d611ff1",
+      "bytes": 40762,
+      "rows": 164,
+      "canonicalSha256": "3e3db1934f20ef83ab4b2be5b5cb63cbcfc70b7e9ae037bd5b6062ea020f9c07",
+      "canonicalBytes": 573651,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-20.v1.json.gz",
+      "sha256": "cf494620e8f2ccc77bf881b0fe22ccb65e50815b9e9828e2901030918429388a",
+      "bytes": 43487,
+      "rows": 169,
+      "canonicalSha256": "4185bf52b620dd1e90245f9ac6e0d60722d61f952a6c3e3799d7173dec9090fc",
+      "canonicalBytes": 690914,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-21.v1.json.gz",
+      "sha256": "fa989bd8cf1765152786700cbe011f86d595a895683681c8a755a3bae661a99f",
+      "bytes": 50244,
+      "rows": 279,
+      "canonicalSha256": "0eb24cc1ad3af45ae7c106239c2e70f1226a6424c843b433e116ad80e3a3eecf",
+      "canonicalBytes": 926738,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-22.v1.json.gz",
+      "sha256": "3df4616ae39f8596860d4b04cbf76300fc6285e1d188a7ff7e716a2af91bd646",
+      "bytes": 44492,
+      "rows": 171,
+      "canonicalSha256": "5dab4a197f1dca81db292f16ef57f170622ea0b421f48d88e28b33353f0382ec",
+      "canonicalBytes": 988215,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-23.v1.json.gz",
+      "sha256": "5d504622b2f18c6f8c7c3591d703119f9c9d814e8047bd9317df235f5602b231",
+      "bytes": 63539,
+      "rows": 225,
+      "canonicalSha256": "87915a10aa560b551c3b94622b15082242c7391dcb87848182eb123e841e8df0",
+      "canonicalBytes": 1692063,
+      "format": "canonical-gzip-json-v1"
+    },
+    {
+      "path": "config/skill-configuration/literal-levels.inventory-24.v1.json.gz",
+      "bytes": 8004,
+      "sha256": "81fdf0e938191537d61b4edeab731144231ebfc2ef6ae0e181494aad285c034a",
+      "canonicalBytes": 17213,
+      "canonicalSha256": "d5824be8e6fef6e4b9091231fe8d1bbbae5f1af169633bf035753d4defa016dd",
+      "rows": 1,
+      "format": "canonical-gzip-json-v1"
+    }
+  ],
+  "counts": {
+    "masterRows": 2895,
+    "indexedScripts": 2420,
+    "exactPreservedScripts": 2420,
+    "materializedRows": 2835,
+    "fullyParsedRows": 2532,
+    "parsedLevels": 27326,
+    "rowsWithUnsupportedLevels": 303,
+    "unsupportedLevels": 2659,
+    "noLevelScriptRows": 41,
+    "missingExactPathRows": 19,
+    "sourceTransportUnresolvedRows": 0
+  },
+  "unmaterializedRows": [
+    {
+      "sourceSkillId": 18,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 19,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 20,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 171,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 263,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 309,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 349,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 466,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 467,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 468,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 469,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 470,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 471,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 472,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 473,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 474,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 475,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 476,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 478,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 479,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 480,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 481,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 482,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 669,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 713,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\普通攻击\\npc毒攻击.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 773,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 831,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 837,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 839,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 842,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 852,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 853,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 870,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 871,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 890,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 906,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\npc技能\\NPC范围降防子弹群.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 907,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\npc技能\\NPC转属性攻击（阴）.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 908,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\npc技能\\NPC百分比掉血攻击.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1390,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 1550,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\npc封招攻击.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1640,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\活动旗兵(爆炸).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1652,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 1662,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 1664,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃黑蘑菇.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1665,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃红蘑菇.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1666,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃蓝蘑菇.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1667,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\玩家吃绿蘑菇.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1703,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\npc\\太一塔醉拳.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 1751,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\外传新增\\太一塔\\NPC超远外功攻击.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 2006,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 2160,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 2161,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 2441,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\五毒蛊师\\魇蛊(招).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 2442,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\五毒蛊师\\踏影蛊(招).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 2443,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\五毒蛊师\\麒麟蛊(招).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 2856,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\npc技能\\同心阵\\同心阵-断云诀.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 30134,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\n其他\\npc阳关三叠(招).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 30177,
+      "status": "no-level-script",
+      "sourcePath": "",
+      "closureStatus": "table-only-source-present-no-level-script"
+    },
+    {
+      "sourceSkillId": 30184,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\宠物技能\\特殊宠物技能\\炎爆术（招）.lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    },
+    {
+      "sourceSkillId": 30189,
+      "status": "missing-exact-path",
+      "sourcePath": "\\script\\skill\\宠物技能\\炎魔斩(招).lua",
+      "closureStatus": "exact-path-absent-in-fixed-original-repository-parent-observation"
+    }
+  ],
+  "unsupportedRows": [
+    {
+      "sourceSkillId": 23,
+      "sourcePath": "script/skill/少林俗家/斗佛战法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 34,
+      "sourcePath": "script/skill/少林武僧/七宝神照心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 43,
+      "sourcePath": "script/skill/少林武僧/少林龙爪手.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 74,
+      "sourcePath": "script/skill/唐门/吸星阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 89,
+      "sourcePath": "script/skill/峨嵋出家/万相神功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 105,
+      "sourcePath": "script/skill/丐帮净衣/通臂拳.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 5
+    },
+    {
+      "sourceSkillId": 118,
+      "sourcePath": "script/skill/丐帮污衣/泥鳅功.lua",
+      "reasons": [
+        "literal_skill_unsupported:curve_point_or_function"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 149,
+      "sourcePath": "script/skill/武当俗家/太乙逍遥功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 5
+    },
+    {
+      "sourceSkillId": 176,
+      "sourcePath": "script/skill/少林武僧/七宝神照心法(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 222,
+      "sourcePath": "script/skill/峨嵋出家/莲华心经(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:magic_record_shape"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 348,
+      "sourcePath": "script/skill/五毒蛊师/下蛊秘方.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 4
+    },
+    {
+      "sourceSkillId": 351,
+      "sourcePath": "script/skill/五毒蛊师/疯蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 352,
+      "sourcePath": "script/skill/五毒蛊师/养蛊秘术.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 354,
+      "sourcePath": "script/skill/五毒蛊师/毒蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 356,
+      "sourcePath": "script/skill/五毒蛊师/血蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 357,
+      "sourcePath": "script/skill/五毒蛊师/香蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 358,
+      "sourcePath": "script/skill/五毒蛊师/尸蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 359,
+      "sourcePath": "script/skill/五毒蛊师/妖蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 360,
+      "sourcePath": "script/skill/五毒蛊师/心蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 361,
+      "sourcePath": "script/skill/五毒蛊师/万蛊蚀天.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 362,
+      "sourcePath": "script/skill/五毒蛊师/幻蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 363,
+      "sourcePath": "script/skill/五毒蛊师/cangu.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 376,
+      "sourcePath": "script/skill/五毒邪侠/邪毒功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 377,
+      "sourcePath": "script/skill/五毒邪侠/尸裂魔功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 384,
+      "sourcePath": "script/skill/五毒邪侠/邪毒功(招1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 385,
+      "sourcePath": "script/skill/五毒邪侠/邪毒功(招2).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 386,
+      "sourcePath": "script/skill/五毒邪侠/尸裂魔功(招1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 387,
+      "sourcePath": "script/skill/五毒邪侠/尸裂魔功(招2).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 388,
+      "sourcePath": "script/skill/五毒蛊师/毒蛊(陷阱).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 389,
+      "sourcePath": "script/skill/五毒蛊师/毒蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 390,
+      "sourcePath": "script/skill/五毒蛊师/毒蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 391,
+      "sourcePath": "script/skill/五毒蛊师/血蛊(陷阱).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 392,
+      "sourcePath": "script/skill/五毒蛊师/血蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 393,
+      "sourcePath": "script/skill/五毒蛊师/血蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 394,
+      "sourcePath": "script/skill/五毒蛊师/尸蛊(陷阱).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 395,
+      "sourcePath": "script/skill/五毒蛊师/尸蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 396,
+      "sourcePath": "script/skill/五毒蛊师/尸蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 397,
+      "sourcePath": "script/skill/五毒蛊师/心蛊(陷阱).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 398,
+      "sourcePath": "script/skill/五毒蛊师/心蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 399,
+      "sourcePath": "script/skill/五毒蛊师/心蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 402,
+      "sourcePath": "script/skill/秘籍武功/潜龙神功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 405,
+      "sourcePath": "script/skill/秘籍武功/如意锁元功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 414,
+      "sourcePath": "script/skill/秘籍武功/潜龙神功(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 426,
+      "sourcePath": "script/skill/秘籍武功/镇军三啸诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 429,
+      "sourcePath": "script/skill/秘籍武功/揆天大阖心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 430,
+      "sourcePath": "script/skill/秘籍武功/君子功心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 431,
+      "sourcePath": "script/skill/秘籍武功/穿云坠月心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 432,
+      "sourcePath": "script/skill/秘籍武功/镇军三啸诀(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 436,
+      "sourcePath": "script/skill/秘籍武功/灵蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 443,
+      "sourcePath": "script/skill/npc技能/坚韧.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 530,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 533,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子4).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 536,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子7).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 539,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子10).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 542,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子13).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 667,
+      "sourcePath": "script/skill/npc技能/boss狂暴.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 673,
+      "sourcePath": "script/skill/npc技能/boss无敌.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 742,
+      "sourcePath": "script/skill/杨门弓骑/杨家幻神诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 770,
+      "sourcePath": "script/skill/杨门弓骑/杨家幻神诀(招1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 771,
+      "sourcePath": "script/skill/杨门弓骑/杨家幻神诀(招2).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 774,
+      "sourcePath": "script/skill/五毒蛊师/无影魔蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 843,
+      "sourcePath": "script/skill/普通攻击/雪球炸弹.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 844,
+      "sourcePath": "script/skill/普通攻击/雪球炸弹.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 845,
+      "sourcePath": "script/skill/普通攻击/雪球炸弹.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 859,
+      "sourcePath": "script/skill/普通攻击/奇门遁.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 934,
+      "sourcePath": "script/skill/npc技能/按时间掉血.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 978,
+      "sourcePath": "script/skill/秘籍武功/潜龙寂灭功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 979,
+      "sourcePath": "script/skill/秘籍武功/潜龙寂灭功(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 986,
+      "sourcePath": "script/skill/秘籍武功/如意锁元功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 998,
+      "sourcePath": "script/skill/秘籍武功/揆天游龙心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1006,
+      "sourcePath": "script/skill/秘籍武功/君子截风心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1007,
+      "sourcePath": "script/skill/秘籍武功/镇军飞龙枪.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1008,
+      "sourcePath": "script/skill/秘籍武功/镇军飞龙枪(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1012,
+      "sourcePath": "script/skill/秘籍武功/穿云落虹箭心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1015,
+      "sourcePath": "script/skill/秘籍武功/灵蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1031,
+      "sourcePath": "script/skill/昆仑天师/玄风缠意诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1034,
+      "sourcePath": "script/skill/秘籍武功/惊风瞬雷诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1046,
+      "sourcePath": "script/skill/昆仑天师/玄风缠意诀(招1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1047,
+      "sourcePath": "script/skill/秘籍武功/惊风瞬雷诀(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1052,
+      "sourcePath": "script/skill/昆仑天师/玄风缠意诀(招2).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1054,
+      "sourcePath": "script/skill/明教圣战/圣火刀法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 9
+    },
+    {
+      "sourceSkillId": 1067,
+      "sourcePath": "script/skill/明教圣战/圣火刀法(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 9
+    },
+    {
+      "sourceSkillId": 1084,
+      "sourcePath": "script/skill/明教阵兵/光明笔法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 9
+    },
+    {
+      "sourceSkillId": 1085,
+      "sourcePath": "script/skill/明教阵兵/金锁阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1087,
+      "sourcePath": "script/skill/明教阵兵/玄水阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1089,
+      "sourcePath": "script/skill/明教阵兵/盘木阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1092,
+      "sourcePath": "script/skill/明教阵兵/业火阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1093,
+      "sourcePath": "script/skill/明教阵兵/土牢阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1097,
+      "sourcePath": "script/skill/明教阵兵/光明笔法(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 9
+    },
+    {
+      "sourceSkillId": 1100,
+      "sourcePath": "script/skill/明教阵兵/偃旗令(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:curve_point_count"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1133,
+      "sourcePath": "script/skill/明教血人/腐伤印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1135,
+      "sourcePath": "script/skill/明教血人/崩血印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 1136,
+      "sourcePath": "script/skill/明教血人/吸血印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 1141,
+      "sourcePath": "script/skill/明教血人/寒冰血障.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 1142,
+      "sourcePath": "script/skill/明教血人/化血印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1143,
+      "sourcePath": "script/skill/明教血人/殒殇印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1146,
+      "sourcePath": "script/skill/明教血人/腐伤印(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1148,
+      "sourcePath": "script/skill/明教血人/崩血印(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 1149,
+      "sourcePath": "script/skill/明教血人/吸血印(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 1154,
+      "sourcePath": "script/skill/明教血人/寒冰血障(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 1155,
+      "sourcePath": "script/skill/明教血人/化血印(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1156,
+      "sourcePath": "script/skill/明教血人/殒殇印(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1172,
+      "sourcePath": "script/skill/翠烟舞仙/天籁心经.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 1194,
+      "sourcePath": "script/skill/秘籍武功/醉梦吟.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1195,
+      "sourcePath": "script/skill/秘籍武功/醉梦吟(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1202,
+      "sourcePath": "script/skill/秘籍武功/回锋烈焰.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1205,
+      "sourcePath": "script/skill/秘籍武功/回锋烈焰(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1208,
+      "sourcePath": "script/skill/明教阵兵/金锁阵(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1209,
+      "sourcePath": "script/skill/明教阵兵/玄水阵(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1210,
+      "sourcePath": "script/skill/明教阵兵/盘木阵(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1211,
+      "sourcePath": "script/skill/明教阵兵/业火阵(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1212,
+      "sourcePath": "script/skill/明教阵兵/土牢阵(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1224,
+      "sourcePath": "script/skill/翠烟灵女/灵动诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 6
+    },
+    {
+      "sourceSkillId": 1253,
+      "sourcePath": "script/skill/秘籍武功/繁花茂.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1254,
+      "sourcePath": "script/skill/秘籍武功/繁花茂(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1261,
+      "sourcePath": "script/skill/明教阵兵/金锁阵负旗指令.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1262,
+      "sourcePath": "script/skill/明教阵兵/玄水阵负旗指令.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1263,
+      "sourcePath": "script/skill/明教阵兵/盘木阵负旗指令.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1264,
+      "sourcePath": "script/skill/明教阵兵/业火阵负旗指令.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1265,
+      "sourcePath": "script/skill/明教阵兵/土牢阵负旗指令.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1291,
+      "sourcePath": "script/skill/秘籍武功/锁元功(子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1293,
+      "sourcePath": "script/skill/秘籍武功/九天风雷诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1294,
+      "sourcePath": "script/skill/秘籍武功/九天风雷诀(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1296,
+      "sourcePath": "script/skill/秘籍武功/回锋斩日功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1297,
+      "sourcePath": "script/skill/秘籍武功/回锋斩日功(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1305,
+      "sourcePath": "script/skill/秘籍武功/红尘醉梦吟.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1306,
+      "sourcePath": "script/skill/秘籍武功/红尘醉梦吟(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1308,
+      "sourcePath": "script/skill/秘籍武功/风花千叶.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1309,
+      "sourcePath": "script/skill/秘籍武功/风花千叶(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1311,
+      "sourcePath": "script/skill/外传新增/纯金战气.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1312,
+      "sourcePath": "script/skill/外传新增/纯木斗魂.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1313,
+      "sourcePath": "script/skill/外传新增/纯水灵魄.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1314,
+      "sourcePath": "script/skill/外传新增/纯火霸意.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1315,
+      "sourcePath": "script/skill/外传新增/纯土神威.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1325,
+      "sourcePath": "script/skill/npc技能/boss紫娟特效.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1333,
+      "sourcePath": "script/skill/npc技能/boss佳韵特效.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1336,
+      "sourcePath": "script/skill/外传新增/NPC光环持续.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1364,
+      "sourcePath": "script/skill/外传新增/NPC死亡状态.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1366,
+      "sourcePath": "script/skill/外传新增/冲锋.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1370,
+      "sourcePath": "script/skill/外传新增/燃烧状态.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1379,
+      "sourcePath": "script/skill/外传新增/定时爆炸.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1428,
+      "sourcePath": "script/skill/秘籍武功/潜龙寂灭功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1434,
+      "sourcePath": "script/skill/秘籍武功/如意锁元功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1441,
+      "sourcePath": "script/skill/秘籍武功/无双揆天游龙心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1445,
+      "sourcePath": "script/skill/秘籍武功/无双君子截风心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1446,
+      "sourcePath": "script/skill/秘籍武功/镇军飞龙枪.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1449,
+      "sourcePath": "script/skill/秘籍武功/无双穿云落虹箭心法.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1452,
+      "sourcePath": "script/skill/秘籍武功/灵蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1454,
+      "sourcePath": "script/skill/秘籍武功/九天风雷诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1456,
+      "sourcePath": "script/skill/秘籍武功/回锋斩日功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1462,
+      "sourcePath": "script/skill/秘籍武功/红尘醉梦吟.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1464,
+      "sourcePath": "script/skill/秘籍武功/风花千叶.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 1472,
+      "sourcePath": "script/skill/其他/官方专用特效.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1478,
+      "sourcePath": "script/skill/外传新增/风暴雷霆.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1479,
+      "sourcePath": "script/skill/外传新增/星河浩瀚.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1480,
+      "sourcePath": "script/skill/外传新增/剑戈满地.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1505,
+      "sourcePath": "script/skill/外传新增/天门群雄.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1506,
+      "sourcePath": "script/skill/外传新增/天门英杰.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1507,
+      "sourcePath": "script/skill/外传新增/天门群英.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1508,
+      "sourcePath": "script/skill/外传新增/天门英豪.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1533,
+      "sourcePath": "script/skill/外传新增/婉清儿自身状态.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1604,
+      "sourcePath": "script/skill/决战九州/阿亮逃跑.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1609,
+      "sourcePath": "script/skill/决战九州/npc反伤状态.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1626,
+      "sourcePath": "script/skill/决战九州/剑冢npc状态.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1648,
+      "sourcePath": "script/skill/外传新增/太一塔/机械炮种植炸弹.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1660,
+      "sourcePath": "script/skill/外传新增/太一塔/NPC光环持续2.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1668,
+      "sourcePath": "script/skill/外传新增/太一塔/辟邪无敌盾.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1725,
+      "sourcePath": "script/skill/外传新增/太一塔/npc/太一塔崩血印.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 8
+    },
+    {
+      "sourceSkillId": 1726,
+      "sourcePath": "script/skill/外传新增/太一塔/npc/太一塔业火阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1762,
+      "sourcePath": "script/skill/外传新增/太一塔/箫奕全屏爆.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 2
+    },
+    {
+      "sourceSkillId": 1766,
+      "sourcePath": "script/skill/外传新增/太一塔/机械兽爆炸.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 2
+    },
+    {
+      "sourceSkillId": 1781,
+      "sourcePath": "script/skill/外传新增/刑场光环扩散.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1783,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/阳炎.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1785,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/火拳.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1787,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/大炎戒.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1788,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/不知火爆.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1791,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/烟雨迷离伤害.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1792,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/毒焰.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1793,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/烟雨迷离标记.lua",
+      "reasons": [
+        "literal_skill_unsupported:duplicate_key"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1801,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/六道轮回.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1829,
+      "sourcePath": "script/skill/唐门任侠/惊鸿断(子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1839,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-炽寒(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1841,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-天冥(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1843,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-丰馑(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1875,
+      "sourcePath": "script/skill/唐门任侠/杀意.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 1887,
+      "sourcePath": "script/skill/昆仑剑尊/人剑合一.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1888,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-炽寒.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1889,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-天冥.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1890,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-丰馑.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1913,
+      "sourcePath": "script/skill/秘籍武功/镇军重置1.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1914,
+      "sourcePath": "script/skill/秘籍武功/镇军重置2.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1915,
+      "sourcePath": "script/skill/秘籍武功/镇军重置3.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 1944,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用万相神功.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1952,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用吸星阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1960,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子1).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1963,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子4).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1966,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子7).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1969,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子10).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 1972,
+      "sourcePath": "script/skill/丐帮污衣/打狗棍阵(子13).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2021,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用金锁阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 7
+    },
+    {
+      "sourceSkillId": 2048,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用惊鸿断(子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2052,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用炼剑-天冥.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2055,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用天锋坠.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2057,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用炼剑-炽寒.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2059,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用人剑合一.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2073,
+      "sourcePath": "script/skill/npc技能/流派技能/Npc用炼剑-丰馑.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2102,
+      "sourcePath": "script/skill/npc技能/吴胖子技能/吴胖子风暴.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2105,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/雷吼.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2106,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/雷吼子.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2109,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/冰环伤害.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2110,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/死光.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2111,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/金乌普照.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2116,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/金乌普照.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2120,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/天魔降伏.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2122,
+      "sourcePath": "script/skill/外传新增/剑荡燕云/血池地狱伤害.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2306,
+      "sourcePath": "script/skill/唐门/引毒砂(子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2309,
+      "sourcePath": "script/skill/唐门任侠/幻杀阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2316,
+      "sourcePath": "script/skill/武当道家/两仪内力.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2326,
+      "sourcePath": "script/skill/武当俗家/沉醉吟(子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2330,
+      "sourcePath": "script/skill/丐帮净衣/醉八仙.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2333,
+      "sourcePath": "script/skill/丐帮净衣/醉八仙.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2338,
+      "sourcePath": "script/skill/丐帮污衣/莲花阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2347,
+      "sourcePath": "script/skill/昆仑天师/落雷(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2349,
+      "sourcePath": "script/skill/昆仑天师/旋风(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2352,
+      "sourcePath": "script/skill/昆仑剑尊/炼剑-暮晓.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2361,
+      "sourcePath": "script/skill/少林俗家/诸法空相.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2368,
+      "sourcePath": "script/skill/少林禅僧/大悲咒.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2371,
+      "sourcePath": "script/skill/少林禅僧/明镜非台(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2378,
+      "sourcePath": "script/skill/少林武僧/游龙飞步(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2400,
+      "sourcePath": "script/skill/翠烟舞仙/澄江似练(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2409,
+      "sourcePath": "script/skill/峨嵋俗家/迎香曲(招子).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2417,
+      "sourcePath": "script/skill/杨门弓骑/挽月天狼阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2424,
+      "sourcePath": "script/skill/杨门枪骑/丹心决.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2430,
+      "sourcePath": "script/skill/五毒邪侠/积尸气.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2431,
+      "sourcePath": "script/skill/五毒邪侠/积尸气.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2433,
+      "sourcePath": "script/skill/五毒邪侠/五毒祭蛤蟆.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2434,
+      "sourcePath": "script/skill/五毒邪侠/五毒祭蜈蚣.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2435,
+      "sourcePath": "script/skill/五毒邪侠/五毒祭蝎子.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2436,
+      "sourcePath": "script/skill/五毒邪侠/五毒祭蜘蛛.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2437,
+      "sourcePath": "script/skill/五毒邪侠/五毒祭毒蛇.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2438,
+      "sourcePath": "script/skill/五毒蛊师/魇蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2439,
+      "sourcePath": "script/skill/五毒蛊师/麒麟蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2440,
+      "sourcePath": "script/skill/五毒蛊师/踏影蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2444,
+      "sourcePath": "script/skill/明教阵兵/布阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2537,
+      "sourcePath": "script/skill/西山宝库/定时炸弹定时.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2539,
+      "sourcePath": "script/skill/西山宝库/光球大炸弹.lua",
+      "reasons": [
+        "literal_skill_unsupported:magic_record_shape"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2565,
+      "sourcePath": "script/skill/野外PK/回城.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2571,
+      "sourcePath": "script/skill/X侠客令/扩散性外.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2573,
+      "sourcePath": "script/skill/X侠客令/伏虎.lua",
+      "reasons": [
+        "literal_skill_unsupported:record_shape_or_budget"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2576,
+      "sourcePath": "script/skill/X侠客令/如来千叶.lua",
+      "reasons": [
+        "literal_skill_unsupported:record_shape_or_budget"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2577,
+      "sourcePath": "script/skill/X侠客令/扩散性内.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2582,
+      "sourcePath": "script/skill/X侠客令/扩散性伤.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2587,
+      "sourcePath": "script/skill/X侠客令/扩散性全属.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2590,
+      "sourcePath": "script/skill/野外PK/称号_楚.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2591,
+      "sourcePath": "script/skill/野外PK/称号_韩.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2592,
+      "sourcePath": "script/skill/野外PK/称号_齐.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2593,
+      "sourcePath": "script/skill/野外PK/称号_秦.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2594,
+      "sourcePath": "script/skill/野外PK/称号_魏.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2595,
+      "sourcePath": "script/skill/野外PK/称号_燕.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2596,
+      "sourcePath": "script/skill/野外PK/称号_赵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2650,
+      "sourcePath": "script/skill/外传新增/NPC光环持续新.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 5
+    },
+    {
+      "sourceSkillId": 2655,
+      "sourcePath": "script/skill/外传新增/奖励光环.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2679,
+      "sourcePath": "script/skill/Y杨晶BOSS/各种旗光环持续.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2684,
+      "sourcePath": "script/skill/Y杨晶BOSS/帮会金属性攻击.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2685,
+      "sourcePath": "script/skill/Y杨晶BOSS/帮会木属性攻击.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2686,
+      "sourcePath": "script/skill/Y杨晶BOSS/帮会水属性攻击.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2687,
+      "sourcePath": "script/skill/Y杨晶BOSS/帮会火属性攻击.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2688,
+      "sourcePath": "script/skill/Y杨晶BOSS/帮会土属性攻击.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2715,
+      "sourcePath": "script/skill/秘籍武功/无双潜龙寂灭功(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2726,
+      "sourcePath": "script/skill/秘籍武功/无双镇军飞龙枪(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2728,
+      "sourcePath": "script/skill/秘籍武功/无双九天风雷诀(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2729,
+      "sourcePath": "script/skill/秘籍武功/无双回锋斩日功(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2732,
+      "sourcePath": "script/skill/秘籍武功/无双红尘醉梦吟(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2733,
+      "sourcePath": "script/skill/秘籍武功/无双风花千叶(招).lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 2737,
+      "sourcePath": "script/skill/外传新增/封印的藏书阁.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 1
+    },
+    {
+      "sourceSkillId": 2740,
+      "sourcePath": "script/skill/npc技能/关卡竞技/大型怪被动技能.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2750,
+      "sourcePath": "script/skill/npc技能/关卡竞技/U型墙.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2751,
+      "sourcePath": "script/skill/npc技能/关卡竞技/U型墙子.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2752,
+      "sourcePath": "script/skill/npc技能/关卡竞技/U型墙子子.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2753,
+      "sourcePath": "script/skill/npc技能/关卡竞技/后方直线墙.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2778,
+      "sourcePath": "script/skill/npc技能/关卡竞技/防御增益.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2809,
+      "sourcePath": "script/skill/npc技能/关卡竞技/紫怪召唤（雷）.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2810,
+      "sourcePath": "script/skill/npc技能/关卡竞技/紫怪召唤（火）.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2811,
+      "sourcePath": "script/skill/npc技能/关卡竞技/紫怪召唤（毒）.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2812,
+      "sourcePath": "script/skill/npc技能/关卡竞技/紫怪召唤（风）.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2813,
+      "sourcePath": "script/skill/npc技能/关卡竞技/紫怪召唤（冰）.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2817,
+      "sourcePath": "script/skill/npc技能/同心阵/同心阵-天劫焚.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2823,
+      "sourcePath": "script/skill/npc技能/同心阵/同心阵-土牢阵.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2829,
+      "sourcePath": "script/skill/npc技能/同心阵/同心阵-仙风流散诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2854,
+      "sourcePath": "script/skill/npc技能/同心阵/同心阵-魅惑众生.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2929,
+      "sourcePath": "script/skill/npc技能/同心阵/同心阵-尸体透明人被动.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2937,
+      "sourcePath": "script/skill/装备技能/五行战印护盾.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2938,
+      "sourcePath": "script/skill/装备技能/五行战印队友护盾.lua",
+      "reasons": [
+        "literal_skill_unsupported:magic_record_shape"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2947,
+      "sourcePath": "script/skill/装备技能/五行战印反戈.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2960,
+      "sourcePath": "script/skill/装备技能/大逃杀装备技能/金刚诀.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 2994,
+      "sourcePath": "script/skill/npc技能/金胖子技能/被动破无敌.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 2
+    },
+    {
+      "sourceSkillId": 30023,
+      "sourcePath": "script/skill/npc技能/孙悟空冲撞.lua",
+      "reasons": [
+        "literal_skill_unsupported:duplicate_key"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 30067,
+      "sourcePath": "script/skill/宠物技能/龙腾四海.lua",
+      "reasons": [
+        "literal_skill_unsupported:curve_point_or_function"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 30079,
+      "sourcePath": "script/skill/宠物技能/龙腾四海.lua",
+      "reasons": [
+        "literal_skill_unsupported:curve_point_or_function"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 30085,
+      "sourcePath": "script/skill/宠物技能/龙腾四海.lua",
+      "reasons": [
+        "literal_skill_unsupported:curve_point_or_function"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 30103,
+      "sourcePath": "script/skill/宠物技能/无形之蛊.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 10
+    },
+    {
+      "sourceSkillId": 30119,
+      "sourcePath": "script/skill/其他/光环持续.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    },
+    {
+      "sourceSkillId": 30206,
+      "sourcePath": "script/skill/npc技能/NPC守卫传送.lua",
+      "reasons": [
+        "literal_skill_unsupported:integer_domain"
+      ],
+      "unsupportedLevels": 20
+    }
+  ],
+  "runtimeAdmissionChanged": false,
+  "luaExecuted": false,
+  "exactMissingPathAudit": {
+    "path": "docs/skill-configuration/EXACT-LEVEL-SCRIPT-PATH-AUDIT.v1.json",
+    "sha256": "962f9b8567e9504b59802107187de38849b4ba41e75380345769a5fd9c190fc3",
+    "bytes": 202128
+  }
+}
