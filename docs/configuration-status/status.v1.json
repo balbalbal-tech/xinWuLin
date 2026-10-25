@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_SEMANTIC_GAPS_ITEM_READER_SCHEMA_PASS",
-  "asOfUtc": "2026-10-25T04:35:00Z",
+  "asOfUtc": "2026-10-25T05:35:03Z",
   "meaning": {
     "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
     "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
@@ -424,5 +424,85 @@
     "fullCrossCatalogRerun": false,
     "gameplayGuiOrDeploymentTestsRun": false,
     "meaning": "Progress in actual production consumption paths and callable preparation interfaces, not completion of all original semantics or whole-game acceptance."
+  },
+  "configurationClosureProgress": {
+    "checkpointCommit": "a4521672ca1e83c4ddf9128f58c51ee87b702bd3",
+    "scope": "Configuration consumption, exact-path reference closure and authoring-only syntax; not gameplay acceptance",
+    "maps": {
+      "catalogMaps": 693,
+      "explicitExistingBindings": 2,
+      "unknownBindingsRemainBlocked": 691,
+      "portableWitnessLoader": "opt-in Linux x64 secure regular-file reader, explicit pinned manifest; no default launch change",
+      "hostPrepareExecuted": false
+    },
+    "npcReferences": {
+      "distinctPathReferences": 600,
+      "verifiedFiles": 442,
+      "verifiedOriginalBytes": 474359,
+      "verifiedRowColumnEdges": 787,
+      "unavailableExactPaths": 158,
+      "unavailableRowColumnEdges": 275,
+      "opaqueNonPathCells": 7,
+      "bundles": 20,
+      "indexSha256": "751b45eee5d4a10c1c442fe0d3c3b18f6797ba6ce8b5a00c5a17d1f4ab90936d",
+      "executionEnabled": false
+    },
+    "equipment": {
+      "canonicalSourceRows": 15710,
+      "admittedDefinitions": 87,
+      "defaultPlanDefinitions": 28,
+      "independentFullSnapshotParity": true,
+      "productionSelectionOnlyConstructorChecked": true
+    },
+    "taskProgressSources": {
+      "killDefinitions": 800,
+      "duplicateIdGroups": 18,
+      "triggerPrizeReferences": 512,
+      "singleCandidateReferences": 464,
+      "duplicateCandidateReferences": 18,
+      "unsupportedTypeTextReferences": 30,
+      "killerConditionDescriptors": 470,
+      "runtimeExecutionAdded": false,
+      "validation": "21 real source files including the modified catalog compile0/0; actual Host compile/resource items evaluated, not full Host build"
+    },
+    "skills": {
+      "throughInventory": 14,
+      "masterRows": 2895,
+      "availableSourceRows": 1261,
+      "fullyParsedRows": 1082,
+      "parsedLevels": 7192,
+      "rowsWithUnsupportedLevels": 179,
+      "unsupportedLevels": 1232,
+      "outsideMaterializedUnionRows": 1634,
+      "runtimeAdmissionExpanded": false
+    },
+    "opaqueSkillSyntax": {
+      "scope": "Separate authoring AST preserves decimal lexemes and original-byte spans, never evaluates oversized tokens",
+      "validationOriginalScripts": 322,
+      "verifiedIntegerByteSlices": 12030,
+      "opaqueOversizedTokens": 171,
+      "existingComputedLevelHashesUnchanged": true,
+      "runtimeParserChanged": false
+    },
+    "nativeTaskEvidence": {
+      "originalBinaryExecuted": false,
+      "scope": "Static entry/loader/equal-key evidence only; existing key retained under normal tree invariants, first successful insertion only for an initially empty map in this pass",
+      "remainingBlockers": [
+        "kill event ownership and attribution",
+        "callback and durable progress lifecycle",
+        "item mutation receipts and rollback"
+      ]
+    },
+    "authoringCarriers": {
+      "opaqueAuthoringCommit": "29617d2ace196811d3f00c0d58447701bee4451f",
+      "opaqueGzipCommit": "00d4a7e29e92ff8af0c997352235be011a7d6b44",
+      "computedGzipCommit": "b5f6ac751e66f4d081df59e893a01f64535e6d8a",
+      "scope": "Optional gzip authoring carriers; unchanged canonical payload hashes, exact regenerated verification, matching SDK/runtime only"
+    },
+    "globalSourceCatalogCountsChanged": false,
+    "crossCatalogLockRefresh": "GsTaskReferenceIndex source bytes/SHA only; historical reference report not rerun",
+    "fullSharedHostClientBuildRerun": false,
+    "fullCrossCatalogRerun": false,
+    "gameplayGuiOrDeploymentTestsRun": false
   }
 }
