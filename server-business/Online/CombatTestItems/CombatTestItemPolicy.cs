@@ -9,7 +9,9 @@ namespace Jianxia2.BusinessHost.CombatTestItems;
 internal sealed class CombatTestItemPolicy
 {
     internal const string Id = "new-source-items-isolated-combat-test-v1";
-    internal const int MaximumWeight = 100000, PotionStock = 990, MaximumLedgerEntries = 4096;
+    internal static int MaximumWeight => CombatTestInventoryLimits.Current.MaximumWeight;
+    internal static int PotionStock => CombatTestInventoryLimits.Current.PotionStock;
+    internal static int MaximumLedgerEntries => CombatTestInventoryLimits.Current.MaximumLedgerEntries;
     internal static int PotionCooldownMs => NewConsumableCooldownPolicy.Current.DurationMilliseconds;
     internal const string CatalogSha256 = CombatTestItemPins.CatalogSha256;
     internal CombatTestItemPolicy(string sourceRoot)

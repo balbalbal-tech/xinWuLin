@@ -39,17 +39,15 @@ public sealed class MobileMapDefinition
     internal static MobileMapDefinition CreateSingleMapDomain(uint id,int gs,uint resource,string resourceName,
         string worldPolicy,double entryX,double entryZ,int gsX,int gsY)
         => new(id,gs,resource,resourceName,worldPolicy,false,entryX,entryZ,gsX,gsY,existingSpawnOffsets:false){IsSingleMapDomain=true};
-    public static MobileMapDefinition Default { get; } = new(25,100,10025,"quanzhou",
-        "new-mobile-owned-navmesh10025-no-gameplay-triggers-v1",true,
-        125.55599975585938,52.40060043334961,1607,2970);
-    private static MobileMapDefinition West { get; } = new(8,105,10008,"quanzhoufuxi",
-        "new-mobile-owned-navmesh10008-no-gameplay-triggers-v1",false,
-        43.047934,50.666993,1000,1000);
-    // Diagnostic-only manual cross-version pairing, not a historical foreign key.
-    // Resolve remains unchanged: neither default startup nor portal travel accepts map9.
-    private static MobileMapDefinition NorthCandidate { get; } = new(9,108,10009,"quanzhoufubei",
-        "NEW-gs108-map9-portal119-offline-candidate-v1",false,
-        16.059999465942383,10.289999961853027,1396,3202);
+    private static MobileMapDefinition Configured(uint id)
+    {
+        var row = MobileMapDefinitionConfiguration.Require(id);
+        return new(row.Id,row.Gs,row.Resource,row.Name,row.WorldPolicy,row.Ordinary,row.X,row.Z,row.GsX,row.GsY);
+    }
+    public static MobileMapDefinition Default { get; } = Configured(25);
+    private static MobileMapDefinition West { get; } = Configured(8);
+    // Diagnostic-only manual cross-version pairing; still not admitted by Resolve or portal travel.
+    private static MobileMapDefinition NorthCandidate { get; } = Configured(9);
     public static MobileMapDefinition ResolveOfflineCandidate(uint mobileMapId) => mobileMapId==9
         ? NorthCandidate : throw new System.ArgumentOutOfRangeException(nameof(mobileMapId),"Unsupported offline candidate.");
     private static MobileMapDefinition Portal(MobileMapDefinition map) => new(map.MobileMapId,map.SourceGsMapId,map.ResourceMapId,map.MobileMapId==25?"quanzhou":"quanzhoufuxi",map.WorldPolicy.Replace("no-gameplay-triggers","portal25-8-radius2",System.StringComparison.Ordinal),true,map.BusinessAnchorX,map.BusinessAnchorZ,map.BusinessAnchorGsX,map.BusinessAnchorGsY){AllowsPortalTravel=true};
