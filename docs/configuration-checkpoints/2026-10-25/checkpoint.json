@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "title": "Five-lane configuration checkpoint",
   "snapshot": {
-    "capturedAtUtc": "2026-10-25T20:01:59Z",
+    "capturedAtUtc": "2026-10-25T21:09:12Z",
     "repository": "balbalbal-tech/xinWuLin",
-    "publishedCommit": "394bd3dfa8779c11b4a20700cc9343503b397b92",
-    "publicationEvidence": "map2",
+    "publishedCommit": "f6855e91aba9f665435597e6ff3470aaa2ed2990",
+    "publicationEvidence": "map12",
     "sourceMirror": "semantic-integration-20261025/src",
-    "scope": "Selected current consumers and frozen publication evidence, not a full-tree or runtime audit",
+    "scope": "Reconciliation of frozen publication receipts and selected new source hashes; prior source observations preserved, not a fresh full-tree/runtime audit.",
     "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
     "originalUnityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
     "newMapConversionCommit": "c68294fadf3699c5e9892bf28839a628f893071d",
@@ -17,157 +17,213 @@
         "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b",
         "gitBlob": "2591efc286362c38a6de9508a12816ee4cf53358",
         "publication": "v13",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
         "sha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160",
         "gitBlob": "b9c77d0f2101b77936f69f4ae9060daecb7c1681",
         "publication": "v10",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
         "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b",
         "gitBlob": "cb93949e035626bd005e95bb5b02d3263dffdf85",
         "publication": "v9",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
         "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800",
         "gitBlob": "43d31d27339326f5543442fb20793c7bc265994c",
         "publication": "v13",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
         "sha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb",
         "gitBlob": "a95dcda711d1fb2249933391c590c175fd9e431c",
         "publication": "v10",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
         "sha256": "5f84680919369f5e710e942f01f7f8f48356cd274b2707469bf5040fb7b233a7",
         "gitBlob": "9618ff209b767091b7597d9d82131ee45e3a8001",
         "publication": "v12",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
         "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37",
         "gitBlob": "4c705a2844887c8ad92dc822bc8d2e3bedc988fe",
         "publication": "v10",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
         "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718",
         "gitBlob": "8cd002ca15696f4fe6500d0bfa82225bd4d0c2d6",
         "publication": "v10",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
         "sha256": "27b7a8f9ae1245118d03db1a1ef06b922b25bc74b1ee2a34d221caa85810fb98",
         "gitBlob": "5cf92e3e8992e5cd618e17f776801facd3c5119d",
         "publication": "v9",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
         "sha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
         "gitBlob": "5aaf68ccf09a4054c1ba51afea0342dc5c7bbf70",
         "publication": "v9",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
         "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b",
         "gitBlob": "c8e54a65cd22b97c84f9e854b4bc1b65857cefed",
         "publication": "v11",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileDachengPassive.cs",
         "sha256": "6ef932229b1a60884c2f52a7a4abe2aaddf2f0c40cc549d782119555220c706c",
         "gitBlob": "84150863b9dda12f93e73b47d93162cac0b36f56",
         "publication": "v9",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs",
         "sha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
         "gitBlob": "4d168b8c51420b851397c29082cfb3bf83d8dccf",
         "publication": "reserve_female",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
         "sha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
         "gitBlob": "7d06d372fba06e72c257688ac76659076bdcac45",
         "publication": "task_medicine",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileMedicineSource.cs",
         "sha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
         "gitBlob": "d21371b460d382a9f8214e583eac643125ae427c",
         "publication": "task_medicine",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileRootMedicine.cs",
         "sha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
         "gitBlob": "b42d045fd4d3af6615ac3df6667738c2f2eff71d",
         "publication": "task_medicine",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs",
         "sha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
         "gitBlob": "bbc7e8c50441e4816adc47a08a5e31d067fed09e",
         "publication": "root_metadata",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/MobileImmediateMedicineCatalog.cs",
         "sha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
         "gitBlob": "ad2c1cba8a2e48133a57cf143637730f40863677",
         "publication": "task_medicine",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/MobilePracticeMissileSource.cs",
         "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
         "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d",
         "publication": "v10",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/SourceMonsterScriptInitialHash.cs",
         "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
         "gitBlob": "5c642ea8ffebea44de84fd1e06510b9b55e0ea5b",
         "publication": "npc_script",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
         "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
         "gitBlob": "ad48cf70220e460cf24496b4839d7762ff950490",
         "publication": "reserve_female",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
       },
       {
         "path": "server-business/Online/StarterStory/StarterStoryService.cs",
         "sha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
         "gitBlob": "22d0aafe22f9bc9f7188727d3c9e9747b4774574",
         "publication": "task_medicine",
-        "matchesPublishedBlob": true
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T20:01:21Z"
+      },
+      {
+        "path": "server-business/Online/MobileNpc701OriginalParameters.cs",
+        "sha256": "77f604c0d1c4640a2a8dbe16d11e2fb1f3542f0a47f26694521d1ba6904e7c8d",
+        "gitBlob": "959d8724036623e011cbd0c2b4d3521a4f2add88",
+        "publication": "v14",
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T21:03:33Z"
+      },
+      {
+        "path": "server-business/Online/MobileNpc701PracticeSource.cs",
+        "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c",
+        "gitBlob": "80e0b8a6092970ed8ff3fe06bd029a010b26ff8e",
+        "publication": "v14",
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T21:03:33Z"
+      },
+      {
+        "path": "server-business/Online/MobileNpc701RootSource.cs",
+        "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a",
+        "gitBlob": "9ac5e81c5ed60c7407b6e7f332dfa400ce116933",
+        "publication": "v14",
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T21:03:33Z"
       }
     ],
-    "selectedProductionHashesObservedAtUtc": "2026-10-25T20:01:21Z"
+    "priorProductionHashesObservedAtUtc": "2026-10-25T20:01:21Z",
+    "observedOriginalResources": [
+      {
+        "path": "server-business/Online/CombatSkills/Resources/npc701/701.lua",
+        "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+        "gitBlob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+        "publication": "v14",
+        "matchesPublishedBlob": true,
+        "observedAtUtc": "2026-10-25T21:03:33Z"
+      }
+    ]
   },
   "readinessLevels": [
     "imported_source_bytes",
@@ -210,7 +266,9 @@
       "metricAuthority": "Immutable source templates and conditional initialization/call evidence",
       "existingConsumers": [
         "server-business/Online/SourceWorldPopulation.cs:Initialize/CommitMembership",
-        "server-business/Online/SourceFixedRuntimeFactory.cs:SourceFixedRootLease.CreateCore"
+        "server-business/Online/SourceFixedRuntimeFactory.cs:SourceFixedRootLease.CreateCore",
+        "server-business/Online/MobileNpc701PracticeSource.cs:Resolve",
+        "server-business/Online/MobileNpc701RootSource.cs:Resolve"
       ],
       "remainingAuthority": [
         "Current actor/holder ownership, lifetime, current state and common-loop invocation",
@@ -219,7 +277,9 @@
       ],
       "evidencePaths": [
         "docs/source-monster-skill-caller/README.md",
-        "docs/source-monster-script-initial-hash/README.md"
+        "docs/source-monster-script-initial-hash/README.md",
+        "docs/npc701-configuration/CONSUMER-BINDING.md",
+        "docs/npc701-configuration/parent-integration.v14.json"
       ]
     },
     {
@@ -278,15 +338,13 @@
       "metrics": {
         "clientRecords": 189,
         "originalSceneBatchSize": 29,
-        "publishedDeclaredByteClosed": 22,
+        "publishedDeclaredByteClosed": 24,
         "publishedPartial": 5,
-        "unpublishedBatchMapIds": [
-          14,
-          12
-        ],
-        "unknownGsClientAssociations": 691
+        "unpublishedBatchMapIds": [],
+        "unknownGsClientAssociations": 691,
+        "unattemptedOriginalBatchCandidates": 0
       },
-      "metricAuthority": "Declared exported-byte closure, not physical runtime binding",
+      "metricAuthority": "Declared exported-byte closure for the original 29-scene batch only; not all 189 client maps, physical runtime binding or rendering acceptance.",
       "publishedPartialMapIds": [
         1,
         5,
@@ -309,10 +367,11 @@
       "renderReadyGranted": false,
       "newRuntimeMapsAdmitted": 0,
       "evidencePaths": [
-        "docs/map-source-linkage/MAP2-STATIC-INACTIVE-INSTANCE-COVERAGE.md",
+        "docs/map-source-linkage/MAP12-STATIC-ORIGINAL-ONLY-ASSET.md",
         "docs/map-source-linkage/README.md",
         "docs/map-source-linkage/ADDRESSABLE-REGISTRY.md"
-      ]
+      ],
+      "originalBatchStatus": "All 29 original recovered scenes have published static audit coverage: 24 narrow declared exported-byte-closed and 5 partial. This is not readiness for all 189 client maps."
     }
   ],
   "completedBindings": [
@@ -447,6 +506,17 @@
       "originalAuthority": "Original weapon rows 68 / 154; tuples 0/5/29 and 0/6/97; exact equality guards",
       "preservedBoundary": "Types 1009 / 1006, all pre-grant/collision checks before source access, before seed creation; no grant widening",
       "status": "published_existing_consumer_binding"
+    },
+    {
+      "lane": "npc_monster",
+      "publication": "v14",
+      "name": "NPC skill 701 / L2: existing practice and Root wrappers",
+      "caller": "server-business/Online/BusinessServer.MobileRetaliation.cs:65; server-business/Online/BusinessStore.MobileRetaliation.cs:52; server-business/Online/BusinessServer.MobileRootEnemyCombat.cs:101; server-business/Online/BusinessStore.MobileRootEnemyCombat.cs:130,208; server-business/Online/SelfShield/BusinessStore.MobileWuxiang.cs:54",
+      "consumer": "server-business/Online/MobileNpc701PracticeSource.cs:Resolve; server-business/Online/MobileNpc701RootSource.cs:Resolve",
+      "sourceOwnedOperands": "X 100 and probability factors 0 / 0 / 0 / 100 / 100",
+      "originalAuthority": "GS 5988037fa7f800370581c30c23d3b12a37655a9c; skill master physical row 663, ID 701, MaxLevel 20, row SHA-256 066755f52e03d328c9d2c387f9c74b2381b4715e79350eea465e7867e8a5a733; independently pinned master/helper/script and exact static L2 output. Script authors X curve (1,50) to (20,1000); probability factors are helper defaults, not authored literals.",
+      "preservedBoundary": "Only two existing NEW practice/Root wrappers; HP domains 1..100 / 1..105 reject before source access. Attack 8, hit, RNG order, actor/range/movement/schedules, saves and receipts remain. No natural AI, other level or new admission.",
+      "status": "published_existing_consumer_binding"
     }
   ],
   "publicationEvidence": {
@@ -548,53 +618,60 @@
       "auditReceiptLocation": "audit workspace, not repository-relative",
       "auditReceiptSha256": "aa6c8662efc811f13e8def98c11a1ecf9f1be3ec81546852167e1e22f1cfdd30",
       "remoteBlobsVerifiedInReceipt": true
+    },
+    "v14": {
+      "status": "published",
+      "commit": "13c5481f6e108de7e1822a8cffb09f9d3855a8be",
+      "repositoryEvidencePath": "docs/npc701-configuration/parent-integration.v14.json",
+      "auditReceiptPath": "semantic-integration-20261025/npc701-v14-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "ac95131f509227cd5bdbadfe05148e212c54f997e78b4ca9c995bfea34708f3d",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "map14": {
+      "status": "published",
+      "commit": "6eb46d64b438410b2f928a88fcbad374a1d394a3",
+      "repositoryEvidencePath": "docs/map-source-linkage/MAP14-STATIC-EMPTY-TILEMAP.md",
+      "auditReceiptPath": "semantic-integration-20261025/map14-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "8c64160d87cbc3167469c78a37726d35bb00ce344fd1226c5dfbef8f0fcabdae",
+      "remoteBlobsVerifiedInReceipt": true
+    },
+    "map12": {
+      "status": "published",
+      "commit": "f6855e91aba9f665435597e6ff3470aaa2ed2990",
+      "repositoryEvidencePath": "docs/map-source-linkage/MAP12-STATIC-ORIGINAL-ONLY-ASSET.md",
+      "auditReceiptPath": "semantic-integration-20261025/map12-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "eb0b3ab280ae8ba32cb51ac2d169ee9bd3d7ee6f328b2b52cb930b32575c5c69",
+      "remoteBlobsVerifiedInReceipt": true
     }
   },
   "latestRecordedIntegrity": {
-    "publication": "v13",
-    "hostDllSha256": "85329fb13c8a6dc74a8ec55bec845e8efeed09e1eec4bd64ebbb86d973624fd4",
-    "sourceDocuments": 681,
+    "publication": "v14",
+    "hostDllSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+    "sourceDocuments": 682,
     "mismatches": 0,
     "hostBuildWarnings": 0,
     "hostBuildErrors": 0,
-    "preflightLines": 85,
-    "preflightResultSha256": "aefc5e6a810c9a853bd137292b20cc72f93eb26279820c82e088b1c14115020d",
-    "priorV12LinesByteIdentical": 84,
-    "sourcePins": 75,
+    "preflightLines": 87,
+    "preflightResultSha256": "9184ac60dab32692cfe4db53eec01a445a471c7b132b6969488ce06375dfa25c",
+    "priorV13NoncheckpointLinesByteIdentical": 84,
+    "sourcePins": 79,
     "resourcePins": 43,
     "runtimeSourcePins": 29,
     "runtimeCostRows": 26,
-    "meaning": "Recorded configuration integrity, not gameplay acceptance."
+    "meaning": "Recorded actual Host/PDB and configuration preflight integrity, not gameplay acceptance."
   },
-  "pendingWork": [
-    {
-      "id": "map14_map12",
-      "status": "source_recovery_or_closure_remaining",
-      "mapIds": [
-        14,
-        12
-      ],
-      "excludedFromPublishedCounts": true,
-      "boundary": "Not a claim that upstream original files are absent."
-    },
-    {
-      "id": "npc701_l2_wrappers",
-      "status": "bounded_consumer_binding_in_progress",
-      "sourceNpcId": 701,
-      "level": 2,
-      "wrapperCount": 2,
-      "publishedCommit": null,
-      "excludedFromCompletedBindings": true,
-      "boundary": "Exact source authority has been recovered for the proposed two-wrapper binding; integration/publication are not claimed. Natural AI and broader actor admission remain unproven."
-    }
-  ],
+  "pendingWork": [],
   "dependencyChanges": [
     "Static Dacheng/Mingjing consumers remove native Lua load/query dependency; separate legacy APIs retained.",
     "Fixed medicine relocates loose-file errors to canonical-source errors; direct Load(path) and NEW paths retained.",
     "Female known types add canonical source dependency after unchanged type rejection.",
     "Root source metadata failures occur after pre-grant/collision checks but before seed allocation.",
     "Yangyan/Lieyang first-use original parsing precedes RNG; Daxumi reuses already loaded row/parameter Lazy.",
-    "Successful value parity does not assert identical operational error timing."
+    "Successful value parity does not assert identical operational error timing.",
+    "NPC 701 / L2 retains HP-domain errors before any source access. Valid HP now triggers original-file validation before the hit draw, including a would-miss path; missing/corrupt source fails closed and Lazy caches failure. No literal fallback or identical operational-error claim."
   ],
   "denominatorEvidence": [
     {
@@ -633,6 +710,54 @@
         "batchSize": 29
       },
       "boundary": "Four omitted inactive draw instances retain exact source asset chains; no future-inactivity or renderer-acceptance inference."
+    },
+    {
+      "id": "map14",
+      "publication": "map14",
+      "scope": "Declared exported-byte closure only; exact empty inactive Tilemap retained",
+      "publishedAggregate": {
+        "closed": 23,
+        "partial": 5,
+        "batchSize": 29
+      },
+      "boundary": "Inactive Tilemap 15102 / Renderer 15093 / GameObject 40 has empty original cells and arrays; not absent assets or proof against future activation."
+    },
+    {
+      "id": "map12",
+      "publication": "map12",
+      "scope": "Declared exported-byte closure only; exact original-only inactive asset retained",
+      "frozenSourceReportPath": "map12-source-recovery-20261025/results/final-recovery-report.json",
+      "frozenSourceReportSha256": "6db83da8d3686e16498386ae76d76db32805b67fb5f5acf2162542f09ee41f4a",
+      "publishedAggregate": {
+        "closed": 24,
+        "partial": 5,
+        "batchSize": 29
+      },
+      "boundary": "One original-only inactive instance and its Sprite/PNG/metas are witnessed. No converted payload or future-inactivity, whole-scene, renderer or physical binding claim."
     }
-  ]
+  ],
+  "pendingMaterialLookup": {
+    "queries": 2,
+    "queryScope": "Exact GUID queries against repository default branch",
+    "results": "Empty",
+    "searchedGuids": [
+      "11ac7136f35c7454db0d726ddd4a38c8",
+      "779b09663d62cdd4abe18005d5b5085c"
+    ],
+    "indexCoverageKnown": false,
+    "indexVersionKnown": false,
+    "pinnedCommitProof": false,
+    "globalAbsenceProven": false,
+    "affectedMapIds": [
+      5,
+      107
+    ],
+    "resolutionStatus": "Both material texture dependencies remain unresolved",
+    "evidenceAuthority": "Reported bounded default-branch index observation only; no saved receipt and no independent re-verification as pinned-source evidence. Not included in verified byte coverage."
+  },
+  "pendingWorkScope": "No pending publication packets remain in this selected consumer / original 29-scene checkpoint; lane authority gaps and deferred runtime acceptance remain.",
+  "deferredValidation": {
+    "legacySkill35": "Deferred: mutation, replay and source-load order require an explicit safe original-source binding design.",
+    "broadGameplay": "Deferred under configuration-first scope. Configuration results do not claim gameplay, natural AI, rendering or entry acceptance."
+  }
 }
