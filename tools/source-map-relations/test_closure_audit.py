@@ -126,4 +126,11 @@ class Parser(unittest.TestCase):
    with self.subTest(key=key),self.assertRaises(AssertionError):a.shared_payload_receipt(changed)
   changed=dict(row,transportProvenance=dict(proof,gitBlob='e'*40))
   with self.assertRaisesRegex(AssertionError,'identity'):a.shared_payload_receipt(changed)
+ def test_map67_explicit_association(self):
+  workspace=pathlib.Path(os.environ.get('MAP_CLOSURE_FIXTURE_ROOT',pathlib.Path(__file__).resolve().parents[2]));path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz'
+  if not path.is_file():
+   if os.environ.get('MAP_CLOSURE_FIXTURE_ROOT'):self.fail('explicit association fixture missing')
+   self.skipTest('optional exact association fixture not materialized')
+  layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'67':{'name':'10067_yurongfeng'}}}
+  self.assertEqual(a.explicit_map_associations(layout,(67,))[67],'Assets/AssetUse/Scene/10067_yurongfeng.unity')
 if __name__=='__main__':unittest.main()
