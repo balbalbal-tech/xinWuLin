@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "status": "PARENT_INTEGRATION_PASS_CONFIGURATION_ONLY",
+  "dateUtc": "2026-10-25",
+  "published": false,
+  "scope": "Original metadata operands for the existing Root stick/spear grant; no new grant or item admission",
+  "authority": "Current parent completion for exact published-candidate bytes; earlier component pending prose remains frozen historical evidence",
+  "baseline": {
+    "publishedV12Commit": "62e3c6a7e9a949c3add43e70623c1f063ba5b009",
+    "hostSha256": "c5c27707385a285fbfad4e7698cd056e7c05ccf57827ab267d008870e65d42fe"
+  },
+  "inputManifests": [
+    {
+      "path": "root-weapon-metadata-20261025/manifest.json",
+      "bytes": 291,
+      "sha256": "88d87a242af5e551c5007af3a44ba6c2bcb35ddb91ab0cf8882c3dc0478d85c5",
+      "gitBlob": "4ba4a9a3da06d02ec6f38f20dc9591108ea8096e"
+    },
+    {
+      "path": "root-metadata-integration-20261025/metadata-checker-manifest.json",
+      "bytes": 849,
+      "sha256": "f95958b3139ce02aaf6f2d6cfdbd5b80a5a40234b5eea35fc06d878ffb7df6f7",
+      "gitBlob": "065aface4f1e49d1e7b6e03a071b048550593b63"
+    }
+  ],
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "b524f3c756e328057d644e66427aee7a63272e6e331118b3c53fc81a77f936b6",
+    "pdbSha256": "d7ab220bb7103209b2bc85569999a9d49c4115b169f3fe92fda6abdfedc44fb3",
+    "pdbDocumentCount": 681,
+    "pdbMismatchCount": 0,
+    "changedPdbDocumentsExactlyOne": true,
+    "allOtherPdbDocumentsUnchangedFromV12": true,
+    "embeddedResourceCount": 58,
+    "embeddedResourcesUnchangedFromV12": true,
+    "assemblyReferencesUnchangedFromV12": true,
+    "source": {
+      "path": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs",
+      "preimageSha256": "c906ed5624c3f8a86f427475e0ad97e6244b95194fd8ed31ae2423e70ce070cb",
+      "integratedSha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
+      "pdbExpectedSha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
+      "pdbActualSha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
+      "overlayAndCurrentSourceMatch": true
+    },
+    "proofReceipt": {
+      "localArtifact": "semantic-integration-20261025/root-metadata-proof.json",
+      "bytes": 251781,
+      "sha256": "21dbfe33e26afba1600ce6da2df212ec17a9fd4e96b7ad2ac13d0c71ae07bde3",
+      "gitBlob": "9cf87f74385cc53fa405cde3a052492e82a4dc33"
+    },
+    "reviewMethod": "Existing parent proof inspected; only one current source path checked against captured PDB entry. Later unrelated changes are not compared to this historical build. No assembler rebuild or PDB extraction."
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "checkpoint": "V12 unchanged",
+    "publishedCopy": "docs/verification/root-weapon-metadata-binding-20261025/preflight.v12.20261025.jsonl",
+    "bytes": 25198,
+    "sha256": "6403a23e89fc5ecf70745914d947e06f74e7181aa1a7c384b4775a4a3b861668",
+    "gitBlob": "b1905f9e3e66ab225f31c0a9360ca6a47cd5bcca",
+    "lines": 84,
+    "allBytesEqualPublishedV12Result": true,
+    "baselineArtifact": "semantic-integration-20261025/lieyang-v12-preflight.jsonl",
+    "reviewedSourceFiles": 75,
+    "resources": 43,
+    "runtimeSources": 29,
+    "changedProductionFilesAlreadyPinned": [],
+    "activeSourceLockRefreshRequired": false,
+    "gitattributesChanged": false,
+    "meaning": "Unchanged configuration startup observations, not grant/gameplay acceptance"
+  },
+  "actualHostCheck": {
+    "evidence": "docs/item-configuration/root-original-metadata/evidence.json",
+    "noProductionShadowOrSliceCompiled": true,
+    "reflectionScope": "private OriginalGrantMetadata only",
+    "exactOriginalBytes": 671894,
+    "exactTwoMetadata": true,
+    "twoOutputLinesEqualComponent": true,
+    "descriptorIsolation": true,
+    "mismatchRejections": true,
+    "outputs": [
+      "type=1009;physicalLine=68;rowSha256=ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624;metadata={\"Genre\":0,\"Detail\":5,\"Particular\":29,\"Name\":\"\\u6C34\\u706B\\u68CD\",\"Weight\":50,\"RequiredLevel\":1,\"Template\":{\"Genre\":0,\"Detail\":5,\"Series\":0,\"MaximumDurability\":70,\"PhysicalPacked\":2359314,\"MagicPacked\":0}}",
+      "type=1006;physicalLine=154;rowSha256=f416b2364e31c1526d02dfa65c863772b5841891d7c820b42279e7ddf6bea974;metadata={\"Genre\":0,\"Detail\":6,\"Particular\":97,\"Name\":\"\\u94C1\\u67AA\",\"Weight\":20,\"RequiredLevel\":1,\"Template\":{\"Genre\":0,\"Detail\":6,\"Series\":0,\"MaximumDurability\":70,\"PhysicalPacked\":1966090,\"MagicPacked\":0}}"
+    ]
+  },
+  "sourceAuthority": {
+    "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "sourcePath": "settings/item/weapon.txt",
+    "sourceBytes": 671894,
+    "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "sourceGitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+    "rows": [
+      {
+        "type": 1009,
+        "sourceInstanceId": 8,
+        "tuple": [
+          0,
+          5,
+          29
+        ],
+        "physicalLine": 68,
+        "rawRowSha256": "ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",
+        "name": "水火棍",
+        "weight": 50,
+        "requiredLevel": 1
+      },
+      {
+        "type": 1006,
+        "sourceInstanceId": 9,
+        "tuple": [
+          0,
+          6,
+          97
+        ],
+        "physicalLine": 154,
+        "rawRowSha256": "f416b2364e31c1526d02dfa65c863772b5841891d7c820b42279e7ddf6bea974",
+        "name": "铁枪",
+        "weight": 20,
+        "requiredLevel": 1
+      }
+    ]
+  },
+  "consumerBoundary": {
+    "actualCaller": "server-business/Online/BusinessServer.MobileRootWeaponSupply.cs: StageGrant call",
+    "productionChange": "After final wire-collision check, snapshot two immutable canonical original ordinary descriptors before either NewInputs call. Check exact genre/detail/particular/name/weight/required-level1 parity; use only Name/Weight/RequiredLevel in StoredAdventureItem construction.",
+    "sourceOwner": "Existing MobileWeaponSourceTemplates.Require(type, MobileTumoWeaponCatalog.SourceSha256).Ordinary -> canonical original GsWeaponSourceCatalog; no caller/save descriptor owner",
+    "unchanged": [
+      "all existing owner/medicine/identity/replay/stale/clock/revision/slot/capacity/wire-collision checks and order",
+      "Entries and fixed capacity50+20",
+      "Template/Create and validation methods",
+      "two types/instances, wire prefixes, slots, quantity1, generation1, source/profile identities and NEW capability rules",
+      "no source reads during Entries initialization",
+      "source class/route/modifier fields remain inert"
+    ],
+    "dependencyErrorChange": "Original templates were already source-backed. Metadata/schema/parity validation now occurs before either seed allocation and can fail earlier; root_weapon_extension_source_metadata is new. No literal/loose-file fallback; not all failure timing is unchanged."
+  },
+  "historicalEvidencePreserved": [
+    "frozen original one-production-file packet and its component-stage prose",
+    "published V12 proof/checkpoint/receipt",
+    "earlier task/medicine and reserve/female parent reports",
+    "all previous source-hash evidence snapshots"
+  ],
+  "notExecuted": [
+    "StageGrant",
+    "NewInputs or seed generation",
+    "ValidateExtension",
+    "grants, inventory/world/owner mutations or service actions",
+    "Host service/startup/listeners",
+    "restore/replay or broad gameplay acceptance",
+    "Lua or original GS executable"
+  ],
+  "assemblyActions": "Only one frozen production file, four explicit checker files and three parent documents copied; no builds/runtime tests, worker/shared-source/Git changes. Root owns remote preimages and publication."
+}

@@ -224,6 +224,9 @@ internal static partial class MobileRootWeaponExtensionPolicy
             throw new InvalidOperationException("root_weapon_extension_weight_capacity");
         var newWires=Entries.Select(e=>new MobileWeaponWireIdentity(e.WireGuid(owner.Character),e.WireGuid(owner.Character))).ToArray();
         MobileWeaponSupplyCatalog.RequireUniqueIdentifiers(identities.Concat(newWires));
+        // Snapshot and verify both original descriptors before allocating either seed.
+        // Frozen Entries remain the closed capability/capacity fence, not editable source data.
+        var originalMetadata=Entries.Select(OriginalGrantMetadata).ToArray();
         // Both independent production construction inputs are allocated only
         // after all prior gates. Neither preview metadata nor combat RNG is used.
         var stick=Create(Entries[0],request,MobileWeaponInstancePolicy.NewInputs(request.AcceptedMs));
@@ -239,14 +242,22 @@ internal static partial class MobileRootWeaponExtensionPolicy
             NextInstanceId=NextInstanceId(updated,medicineGranted,configuredMedicine),BagSlots=[..inventory.BagSlots],Equipment=new(inventory.Equipment),Items=new(inventory.Items),StorageSlots=null};
         for(int index=0;index<Entries.Count;index++)
         {
-            var d=Entries[index];candidate.Items.Add(d.SourceInstanceId,new StoredAdventureItem{InstanceId=d.SourceInstanceId,Generation=1,Genre=0,Detail=d.Detail,
-                Particular=d.Particular,Name=d.Name,Quantity=1,Weight=d.Weight,RequiredLevel=1,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
+            var d=Entries[index];var metadata=originalMetadata[index];candidate.Items.Add(d.SourceInstanceId,new StoredAdventureItem{InstanceId=d.SourceInstanceId,Generation=1,Genre=0,Detail=d.Detail,
+                Particular=d.Particular,Name=metadata.Name,Quantity=1,Weight=metadata.Weight,RequiredLevel=metadata.RequiredLevel,EquipmentSlot=2,SourceCatalogSha256=MobileTumoWeaponCatalog.SourceSha256});
             candidate.BagSlots[slots[index]]=d.SourceInstanceId;
         }
         ValidateInventoryMembership(updated,candidate,medicineGranted,medicine,configuredMedicine);
         ValidateExtension(updated,candidate,request.Generation,request.CreatedMs,grant.PlayerRevisionAfter,request.ActorRevision);
         AdventureCreationService.ValidateInventory(candidate,1,allowRootMedicine:medicineGranted);
         return new(updated,candidate,grant.PlayerRevisionAfter,grant,false);
+    }
+    private static GsOrdinaryWeaponFields OriginalGrantMetadata(MobileRootWeaponDefinition d)
+    {
+        var source=MobileWeaponSourceTemplates.Require(d.Type,MobileTumoWeaponCatalog.SourceSha256).Ordinary;
+        if(source.Genre!=0||source.Detail!=d.Detail||source.Particular!=d.Particular||source.Name!=d.Name||
+            source.Weight!=d.Weight||source.RequiredLevel!=1)
+            throw new InvalidDataException("root_weapon_extension_source_metadata");
+        return source;
     }
     private static StoredTumoWeaponInstance Create(MobileRootWeaponDefinition d,MobileRootWeaponGrantRequest r,MobileWeaponInstanceInputs inputs)
     {

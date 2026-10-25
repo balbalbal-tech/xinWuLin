@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../../..</RepositoryRoot>
+    <HostDirectory Condition="'$(HostDirectory)' == ''">$(RepositoryRoot)/server-business/Online/bin/Release/net8.0</HostDirectory>
+    <AssemblySearchPaths>{HintPathFromItem};{RawFileName};{TargetFrameworkDirectory};$(HostDirectory)</AssemblySearchPaths>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(HostDirectory)/Jianxia2.BusinessHost.dll</HintPath></Reference>
+      <Reference Include="GsFoundation.EquipmentAttackSource"><HintPath>$(HostDirectory)/GsFoundation.EquipmentAttackSource.dll</HintPath></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(HostDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
