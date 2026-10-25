@@ -1,0 +1,51 @@
+{
+  "status": "NO_BLOCKER_BOUNDED_READ_ONLY_REVIEW",
+  "baseCommit": "b19222ccdc462dfd5cdd95ae54154d446d6044a2",
+  "productionPacketManifest": "/workspace/scratch/82170c2f696a/npc701-consumer-binding-20261025/manifest.json",
+  "productionPacketManifestSha256": "eb4b5e0dee52d5fc20bc70ae11b0049becfb0765b7a3d4c4c7c39d1b3d50cf2b",
+  "frozen7PacketUnchanged": true,
+  "wrappers": [
+    {
+      "path": "server-business/Online/MobileNpc701PracticeSource.cs",
+      "base": {
+        "bytes": 2990,
+        "sha256": "79eaa291e83e2a1b0fa186a0b4bfa4817546a9af3863d34848c5ce927074e252",
+        "gitBlob": "e5215e0e54b6c730f25cf66f817a7a41f72a4690"
+      },
+      "new": {
+        "bytes": 3131,
+        "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c",
+        "gitBlob": "80e0b8a6092970ed8ff3fe06bd029a010b26ff8e"
+      },
+      "inverseDiffExactlyBase": true,
+      "hpGateThenOwnedLoadThenRng": true
+    },
+    {
+      "path": "server-business/Online/MobileNpc701RootSource.cs",
+      "base": {
+        "bytes": 2302,
+        "sha256": "041e53efbf4096f8024f6f65f6d4fdce9cc0be14a301db9f09db90985996bce8",
+        "gitBlob": "a507b91d2bf9c746db42529ac79cf0aebd16d5c7"
+      },
+      "new": {
+        "bytes": 2443,
+        "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a",
+        "gitBlob": "9ac5e81c5ed60c7407b6e7f332dfa400ce116933"
+      },
+      "inverseDiffExactlyBase": true,
+      "hpGateThenOwnedLoadThenRng": true
+    }
+  ],
+  "ownership": "Private Lazy reads only fixed original CombatSkills paths, strict byte budgets and SHA seals for master/helper/script; exact physical663 row/ID701/Max20, sole full staticL2 vector, then immutable damage parser. No caller/saved or runtime-cost authority.",
+  "calls": "ReadExact/Require -> SourceSkillLiteralReader.ReadLevel -> SourceDamageLifeParameters.Parse. No OriginalManaBatch execution or LuaVm.",
+  "operationalDelta": "Old HP domain errors precede added source access. First valid HP use validates sources before hit/RNG, even on would-miss calls; new fail-closed IO/identity/parser errors and Lazy-cached failures are documented, not identical legacy operational errors.",
+  "unchanged": "Only parameters load and X/probability operands change. All old constants/profile hashes, damage/trace shapes, HP gates, RNG/draw order, fixed attack8/level2/defense/series, caller identity/nonlethal/lethal/ownership remain unchanged. Source Type0 does not cause engine dispatch changes.",
+  "rootActualHost": {
+    "dllSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+    "pdbSha256": "ee716bad8bbf4a32d7a5b28eb5e15732f77d1a1553f2526b8e5d9a5bbcd06884",
+    "documents": 682,
+    "mismatches": 0,
+    "proofPath": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/npc701-v14-proof.json"
+  },
+  "checksRunByThisReview": "Source hashes, inverse-diff and dependency inspection only; no wrapper Resolve/Draw."
+}

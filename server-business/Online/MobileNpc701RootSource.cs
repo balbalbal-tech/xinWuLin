@@ -18,14 +18,15 @@ internal static class MobileNpc701RootSource
     {
         if(actualPlayerHp is <1 or >MobileBladeEnemyCombatContract.MaximumHp)
             throw new InvalidDataException("root_enemy_player_hp_domain");
+        var parameters=MobileNpc701OriginalParameters.Current;
         uint before=seed;
         int rate=TrainingArithmetic.HitRate(new(100,0,0,0,10,10,5,95));
         var hit=TrainingArithmetic.DrawProbability(seed,rate);
         if(!hit.Passed)return new(701,2,actualPlayerHp,before,hit.NextSeed,rate,hit.Draw,null,null,null,0,"miss");
-        int probability=TrainingArithmetic.Probability(new(0,0,0,100,100,MobileNpc701PracticeSource.Attack,0,2));
+        int probability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,MobileNpc701PracticeSource.Attack,0,2));
         var factor=TrainingArithmetic.DrawProbability(hit.NextSeed,probability);
         if(!factor.Passed)return new(701,2,actualPlayerHp,before,factor.NextSeed,rate,hit.Draw,probability,factor.Draw,null,0,"factor_miss");
-        var damage=ActiveSkillArithmetic.ResolveFactor(MobileNpc701PracticeSource.Attack,actualPlayerHp,factor.NextSeed,100,0,0,0);
+        var damage=ActiveSkillArithmetic.ResolveFactor(MobileNpc701PracticeSource.Attack,actualPlayerHp,factor.NextSeed,parameters.Coefficients.X,0,0,0);
         return new(701,2,actualPlayerHp,before,damage.NextSeed,rate,hit.Draw,probability,factor.Draw,damage,damage.Damage,"hit");
     }
 }

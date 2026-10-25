@@ -1,0 +1,92 @@
+{
+  "status": "PASS_STATIC_PARAMETER_PROBE_AND_RUNNER_COMPILE_DEPLOYED_RESULT_PENDING",
+  "baseCommit": "b19222ccdc462dfd5cdd95ae54154d446d6044a2",
+  "productionPacketManifest": "/workspace/scratch/82170c2f696a/npc701-consumer-binding-20261025/manifest.json",
+  "productionPacketManifestSha256": "eb4b5e0dee52d5fc20bc70ae11b0049becfb0765b7a3d4c4c7c39d1b3d50cf2b",
+  "frozen7PacketUnchanged": true,
+  "rootActualHost": {
+    "dllSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+    "pdbSha256": "ee716bad8bbf4a32d7a5b28eb5e15732f77d1a1553f2526b8e5d9a5bbcd06884",
+    "documents": 682,
+    "mismatches": 0,
+    "proofPath": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/npc701-v14-proof.json"
+  },
+  "dependencyCopies": [
+    {
+      "path": "Jianxia2.BusinessHost.dll",
+      "bytes": 15109120,
+      "sha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+      "gitBlob": "aad9f9cd7a96bd388e9383d95d8b09c1ed21789a"
+    },
+    {
+      "path": "Jianxia2.BusinessHost.pdb",
+      "bytes": 1232056,
+      "sha256": "ee716bad8bbf4a32d7a5b28eb5e15732f77d1a1553f2526b8e5d9a5bbcd06884",
+      "gitBlob": "20eb68b5b7b6c27e61cd1941286384df97ccef4a"
+    },
+    {
+      "path": "Jianxia2.Shared.dll",
+      "bytes": 2384896,
+      "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261",
+      "gitBlob": "7a0d38fea12f7143f41f5bbdf77bac798decec22"
+    }
+  ],
+  "probe": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "result": {
+      "sourceSkillId": 701,
+      "level": 2,
+      "sha256": "0831747ef21baa6b390d33802ad90ff68bcc50e62e6c7250ca3de0ddfb73e80e",
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 100,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 0,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterRowSha256": "066755f52e03d328c9d2c387f9c74b2381b4715e79350eea465e7867e8a5a733",
+      "scriptSha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    },
+    "stderrBytes": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/npc701-preflight-v14-20261025/component/Probe.csproj (in 66 ms).\n  Probe -> /workspace/scratch/82170c2f696a/npc701-preflight-v14-20261025/component/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.26\n",
+    "scope": "Only actual compiled MobileNpc701OriginalParameters.Current reads/validates original files, then static vector equality and serialization. No wrapper Resolve/Draw or arithmetic/gameplay execution."
+  },
+  "runnerCompile": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/npc701-preflight-v14-20261025/runner-compile/V14Compile.csproj (in 64 ms).\n  V14Compile -> /workspace/scratch/82170c2f696a/npc701-preflight-v14-20261025/runner-compile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.51\n",
+    "scope": "Only actual V14 runner source against copied actual updated Host; no source shadowing, stubs or warning suppression. Runner not executed."
+  },
+  "runnerDeltaInverseExactlyV13": true,
+  "existing75ReviewedPinsUnchanged": true,
+  "existingRuntimeResourceAndOriginalPinsUnchanged": true,
+  "priorObservationsToVerifyAtRoot": 84,
+  "expectedOutputLines": 87,
+  "newObservations": [
+    "npc701OriginalParameters",
+    "npc701OriginalSources"
+  ],
+  "noFullSourceCopy": true,
+  "noOriginalLuaGsRngGameplayOrHostEntryPoint": true,
+  "sharedWrites": false,
+  "gitWrites": false,
+  "parentPending": [
+    "Root-owned actual deployed V14 runner build/run",
+    "87 lines and exact84 old noncheckpoint observations",
+    "One new independent deployed-file tamper/restore proof",
+    "Five raw-byte protections and coherent publication"
+  ]
+}

@@ -1052,3 +1052,10 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 
 # Daxumi original probability binding V13 byte seals
 /tools/configuration-startup-preflight/expected.v13.json -text
+
+# NPC701 original consumer binding V14 byte seals
+/server-business/Online/MobileNpc701OriginalParameters.cs -text
+/server-business/Online/MobileNpc701PracticeSource.cs -text
+/server-business/Online/MobileNpc701RootSource.cs -text
+/server-business/Online/CombatSkills/Resources/npc701/701.lua -text
+/tools/configuration-startup-preflight/expected.v14.json -text

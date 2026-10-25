@@ -1,0 +1,53 @@
+{
+  "baseCommit": "b19222ccdc462dfd5cdd95ae54154d446d6044a2",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/MobileNpc701OriginalParameters.cs",
+      "sha256": "77f604c0d1c4640a2a8dbe16d11e2fb1f3542f0a47f26694521d1ba6904e7c8d"
+    },
+    {
+      "path": "server-business/Online/MobileNpc701PracticeSource.cs",
+      "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c"
+    },
+    {
+      "path": "server-business/Online/MobileNpc701RootSource.cs",
+      "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/npc701/701.lua",
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/MobileNpc701OriginalParameters.cs",
+    "server-business/Online/MobileNpc701PracticeSource.cs",
+    "server-business/Online/MobileNpc701RootSource.cs",
+    "server-business/Online/CombatSkills/Resources/npc701/701.lua",
+    "tools/configuration-startup-preflight/expected.v14.json"
+  ],
+  "expectedV14Sha256": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+  "reviewedSourceCount": 79,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 13,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/npc701/701.lua",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    }
+  ],
+  "expectedLines": 87,
+  "previousV13NoncheckpointLines": 84,
+  "oldObservationsExpectedUnchanged": true,
+  "newObservations": [
+    "npc701OriginalParameters",
+    "npc701OriginalSources"
+  ],
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "actualUpdatedHostBuild": "ROOT_REPORTED_PASS_HASH_CAPTURED",
+  "deployedV14Result": "PENDING_ROOT_NOT_GENERATED"
+}

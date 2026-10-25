@@ -26,14 +26,15 @@ internal static class MobileNpc701PracticeSource
     internal static MobileNpc701PracticeTrace Resolve(int actualPlayerHp,uint seed)
     {
         if(actualPlayerHp is <1 or >100)throw new InvalidDataException("mobile_npc701_player_hp_domain");
+        var parameters=MobileNpc701OriginalParameters.Current;
         uint before=seed;
         int rate=TrainingArithmetic.HitRate(new(100,0,0,0,10,10,5,95));
         var hit=TrainingArithmetic.DrawProbability(seed,rate);
         if(!hit.Passed)return new(SkillId,SkillLevel,actualPlayerHp,before,hit.NextSeed,rate,hit.Draw,null,null,null,0,"miss");
-        int probability=TrainingArithmetic.Probability(new(0,0,0,100,100,Attack,0,SkillLevel));
+        int probability=TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,Attack,0,SkillLevel));
         var factor=TrainingArithmetic.DrawProbability(hit.NextSeed,probability);
         if(!factor.Passed)return new(SkillId,SkillLevel,actualPlayerHp,before,factor.NextSeed,rate,hit.Draw,probability,factor.Draw,null,0,"factor_miss");
-        var damage=ActiveSkillArithmetic.ResolveFactor(Attack,actualPlayerHp,factor.NextSeed,100,0,0,0);
+        var damage=ActiveSkillArithmetic.ResolveFactor(Attack,actualPlayerHp,factor.NextSeed,parameters.Coefficients.X,0,0,0);
         return new(SkillId,SkillLevel,actualPlayerHp,before,damage.NextSeed,rate,hit.Draw,probability,factor.Draw,damage,damage.Damage,"hit");
     }
 }

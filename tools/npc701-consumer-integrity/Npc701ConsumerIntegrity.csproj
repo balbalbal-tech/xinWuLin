@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><NoWarn>$(NoWarn);CS0436</NoWarn><AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <ConsumerHostDirectory Condition="'$(ConsumerHostDirectory)'==''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0</ConsumerHostDirectory>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(ConsumerHostDirectory)/*.dll" />
+    <Compile Include="../../server-business/Online/MobileNpc701OriginalParameters.cs" Link="Production/MobileNpc701OriginalParameters.cs" />
+    <Compile Include="../../server-business/Online/MobileNpc701PracticeSource.cs" Link="Production/MobileNpc701PracticeSource.cs" />
+    <Compile Include="../../server-business/Online/MobileNpc701RootSource.cs" Link="Production/MobileNpc701RootSource.cs" />
+    <Content Include="$(ConsumerHostDirectory)/CombatSkills/Resources/native/skills.txt" Link="CombatSkills/Resources/native/skills.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ConsumerHostDirectory)/CombatSkills/Resources/native/skillfunctions.lua" Link="CombatSkills/Resources/native/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../server-business/Online/CombatSkills/Resources/npc701/701.lua" Link="CombatSkills/Resources/npc701/701.lua" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

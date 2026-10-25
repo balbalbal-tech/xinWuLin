@@ -1,0 +1,16 @@
+{
+  "before": {
+    "pins": 5,
+    "mismatches": [
+      "server-business/Online/MobileNpc701OriginalParameters.cs",
+      "server-business/Online/MobileNpc701PracticeSource.cs",
+      "server-business/Online/MobileNpc701RootSource.cs",
+      "tools/configuration-startup-preflight/expected.v14.json"
+    ]
+  },
+  "after": {
+    "pins": 5,
+    "mismatches": []
+  },
+  "scope": "5 exact newly consumed V14 source/preflight bytes; no runtime execution"
+}

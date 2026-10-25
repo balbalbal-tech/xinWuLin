@@ -1,0 +1,184 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V14",
+  "dateUtc": "2026-10-25",
+  "frozenPackets": [
+    {
+      "manifest": "/workspace/scratch/82170c2f696a/npc701-consumer-binding-20261025/manifest.json",
+      "sha256": "eb4b5e0dee52d5fc20bc70ae11b0049becfb0765b7a3d4c4c7c39d1b3d50cf2b",
+      "fileCount": 7,
+      "unchanged": true
+    },
+    {
+      "manifest": "/workspace/scratch/82170c2f696a/npc701-preflight-v14-20261025/manifest.json",
+      "sha256": "1c0add828b09eaa967b0f0d5f92087df761b221361a8e400cb8b4c9408052ba8",
+      "fileCount": 6,
+      "unchanged": true
+    }
+  ],
+  "actualSnapshotNote": "Combined root-built Host, including the independently reviewed NPC701/L2 owner and two existing adapters. No source shadow or reconstructed Host was used.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "fbf27212be12f29c05149147c6398da7bfbeed087336f680cb17d427f08f2fc9",
+    "pdbSha256": "ee716bad8bbf4a32d7a5b28eb5e15732f77d1a1553f2526b8e5d9a5bbcd06884",
+    "passiveDocumentCount": 682,
+    "mismatches": 0,
+    "all682SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/npc701-v14-proof.json",
+      "bytes": 252124,
+      "sha256": "9b46a0593456962d9f359ffc721d8ad7ecaf80a829a2cf1965419b0e5540b5d3",
+      "gitBlob": "fa98d137e6e64ae5fd4d76726f8165829489aaed"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/npc701-v14-host-build.log",
+        "bytes": 13664,
+        "sha256": "9a489a819f777d3d4dc5deec8d192bbd4708b3c3d49be539c00743c8f75d8486",
+        "gitBlob": "5cd70441d583b8a2d64cbc344631b94e73c242c2"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/npc701-v14-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "08fd1c9d443116a1ed5401239da62fdc9ca4b51e6627cfb8cde165663b941de1",
+        "gitBlob": "ab08cedaa5fdfd0b8d37d4db513ad11ccf2e4f8b"
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 87,
+    "result": {
+      "path": "docs/npc701-configuration/preflight.v14.20261025.jsonl",
+      "bytes": 26315,
+      "sha256": "9184ac60dab32692cfe4db53eec01a445a471c7b132b6969488ce06375dfa25c",
+      "gitBlob": "d04cd508bdfd7ed73b7dfd58fc2a4232fab1259f"
+    },
+    "checkpointPins": {
+      "sources": 79,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV14Sha256": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+    "checkerDll": {
+      "bytes": 61440,
+      "sha256": "4575076b1383e8f4e70006fb88311b3080361739d0252f28f273b38659368adf",
+      "gitBlob": "0b4d7788b77e4758d647f321f797cf89038265fe"
+    },
+    "checkerPdb": {
+      "bytes": 19780,
+      "sha256": "1c268c7161fc2ce275ebb983773bde81bd9b384c648aa2916b2b3b774bd3a4c1",
+      "gitBlob": "172b154b4a7bfd1ccb299887e8c0218965a02382"
+    },
+    "finalStatus": "pass",
+    "priorV13ResultSha256": "aefc5e6a810c9a853bd137292b20cc72f93eb26279820c82e088b1c14115020d",
+    "priorV13NoncheckpointLines": 84,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "oldNoncheckpointConcatenationSha256": "5c73d892943ce61617fc3c63c506fdaaa3d438dbcfee18952be7bd528e207326",
+    "twoNewObservations": [
+      "npc701OriginalParameters",
+      "npc701OriginalSources"
+    ]
+  },
+  "sourceClosure": {
+    "existing75ReviewedPinsUnchanged": true,
+    "newReviewedPins": [
+      {
+        "path": "server-business/Online/MobileNpc701OriginalParameters.cs",
+        "sha256": "77f604c0d1c4640a2a8dbe16d11e2fb1f3542f0a47f26694521d1ba6904e7c8d"
+      },
+      {
+        "path": "server-business/Online/MobileNpc701PracticeSource.cs",
+        "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c"
+      },
+      {
+        "path": "server-business/Online/MobileNpc701RootSource.cs",
+        "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a"
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/npc701/701.lua",
+        "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+      }
+    ],
+    "threeProductionCsHashesMatchFrozenOverlayLockAndPdb": true,
+    "scriptMatchesFrozenOverlayLockAndDeployedFile": true,
+    "allPriorDataPinsAndObservationsUnchanged": true,
+    "versionAndHistoricalMetadataAdvanced": true,
+    "newDeployedOriginalFiles": [
+      {
+        "path": "CombatSkills/Resources/npc701/701.lua",
+        "bytes": 936,
+        "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+      }
+    ],
+    "configurationOnlyParameterSha256": "0831747ef21baa6b390d33802ad90ff68bcc50e62e6c7250ca3de0ddfb73e80e",
+    "sourceAuthority": "Privately owned Lazy; independently sealed original master/helper/701 script; static SourceSkillLiteralReader only. Neither runtime cost profiles nor callers supply parameters."
+  },
+  "isolatedDeploymentCheck": {
+    "noSourceTreeCopy": true,
+    "copiedActualCompiledOutputOnly": true,
+    "copiedFileCount": 286,
+    "copiedTotalBytes": 31912888,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-20261024/sdk/dotnet",
+      "/workspace/scratch/82170c2f696a/npc701-v14-integration-20261025/isolated-output/Jianxia2.BusinessHost.Tests.dll",
+      "--source-root",
+      "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src"
+    ],
+    "isolatedBaselineExitCode": 0,
+    "isolatedBaselineOutputExactlyEqualsParentResult": true,
+    "isolatedBaselineStderrBytes": 0,
+    "tamperTarget": "CombatSkills/Resources/npc701/701.lua",
+    "mutation": "single byte XOR at offset20, unchanged length936",
+    "originalSha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+    "mutatedSha256": "51b1380b20bbf3957a76f75552a4269aef81e4017096ca191e6a27a9bd6c81d2",
+    "tamperExitCode": -6,
+    "tamperOutputBytes": 0,
+    "expectedError": "preflight_npc701_original_pin:CombatSkills/Resources/npc701/701.lua",
+    "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_npc701_original_pin:CombatSkills/Resources/npc701/701.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 55\n",
+    "restoredExactOriginal": true,
+    "sharedOutputModified": false,
+    "allSharedCompiledOutputFilesHashUnchanged": true,
+    "coreDumpsDisabled": true,
+    "nativeLibrariesCopied": false,
+    "evidence": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/npc701-v14-integration-20261025/evidence/isolated-baseline.stdout",
+        "bytes": 26315,
+        "sha256": "9184ac60dab32692cfe4db53eec01a445a471c7b132b6969488ce06375dfa25c",
+        "gitBlob": "d04cd508bdfd7ed73b7dfd58fc2a4232fab1259f"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/npc701-v14-integration-20261025/evidence/isolated-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/npc701-v14-integration-20261025/evidence/npc701-tamper.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/npc701-v14-integration-20261025/evidence/npc701-tamper.stderr",
+        "bytes": 284,
+        "sha256": "6a11f906db049b78a4b94c5c12e84ebcda699ddb35a1630131154d7945271a92",
+        "gitBlob": "028474f9f224cff60ac62ce33a0dc5a1ffc15141"
+      }
+    ]
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "rootOwnedCheckoutReportAndAttributesPreserved": true,
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}

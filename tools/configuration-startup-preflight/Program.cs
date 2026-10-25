@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v13.json"));
-if(Hash(expectedBytes)!="159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v14.json"));
+if(Hash(expectedBytes)!="f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -49,6 +49,10 @@ foreach(var pin in expected.GetProperty("yangyanOriginalFiles").EnumerateArray()
 foreach(var pin in expected.GetProperty("lieyangOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_lieyang_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("npc701OriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_npc701_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -180,6 +184,11 @@ int daxumiDamageProbability=Jianxia2.BusinessHost.Training.TrainingArithmetic.Pr
 int daxumiAmplifierProbability=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(new(daf[10],daf[11],daf[12],daf[13],daf[14],100,0,1));
 if(daxumiDamageProbability!=expected.GetProperty("daxumiConsumerPureInputs").GetProperty("damageProbability").GetInt32()||daxumiAmplifierProbability!=expected.GetProperty("daxumiConsumerPureInputs").GetProperty("amplifierProbability").GetInt32())throw new InvalidDataException("preflight_daxumi_consumer_pure_inputs_pin");
 Record("daxumiConsumerParameters",new{sourceSkillId=41,level=1,sha256=daxumiConsumerSha256,parameters=daxumiConsumer,damageProbability=daxumiDamageProbability,amplifierProbability=daxumiAmplifierProbability});
+// Owned original701/L2 data only; no wrapper Resolve, Draw, actor or AI admission.
+var npc701Parameters=MobileNpc701OriginalParameters.Current;string npc701ParametersSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(npc701Parameters));
+if(npc701ParametersSha256!=expected.GetProperty("npc701ParametersSha256").GetString()||MobileNpc701OriginalParameters.MasterRowSha256!=expected.GetProperty("npc701MasterRowSha256").GetString())throw new InvalidDataException("preflight_npc701_parameters_pin");
+Record("npc701OriginalParameters",new{sourceSkillId=701,level=2,sha256=npc701ParametersSha256,parameters=npc701Parameters,masterRowSha256=MobileNpc701OriginalParameters.MasterRowSha256,scriptSha256=MobileNpc701OriginalParameters.ScriptSha256});
+Record("npc701OriginalSources",expected.GetProperty("npc701OriginalFiles"));
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});
