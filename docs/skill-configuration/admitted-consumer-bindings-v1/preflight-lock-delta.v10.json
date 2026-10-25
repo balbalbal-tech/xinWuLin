@@ -1,0 +1,64 @@
+{
+  "existingSourcePinsChanged": [
+    {
+      "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+      "oldSha256": "c5d3b1d4988ed2e14808c1a0f4a4f6d7643fb77cf3379d62f1d5bb67bcc6243e",
+      "newSha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+      "oldSha256": "8fa12dd698a656ab6d885b733ce1c4602575c5ee3e2042da703290773be22c4d",
+      "newSha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160"
+    }
+  ],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/MobilePracticeMissileSource.cs",
+      "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs",
+      "sha256": "972884387698796bb8c2c597666f0a7f9a860287d1d056b1a33260f4357e12c3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+      "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+      "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/mingjing/2367.lua",
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/MobilePracticeMissileSource.cs",
+    "server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs",
+    "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+    "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+    "server-business/Online/CombatSkills/Resources/mingjing/2367.lua",
+    "tools/configuration-startup-preflight/expected.v10.json"
+  ],
+  "expectedV10Sha256": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+  "reviewedSourceCount": 66,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 7,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    }
+  ],
+  "expectedLines": 80,
+  "previousV9NoncheckpointLines": 75,
+  "oldObservationsExpectedUnchanged": true,
+  "hostCsprojChanged": false,
+  "newEmbeddedResources": 0,
+  "actualUpdatedHostBuild": "PENDING_ROOT",
+  "deployedV10Result": "PENDING_ROOT_NOT_GENERATED"
+}

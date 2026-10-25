@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v9.json"));
-if(Hash(expectedBytes)!="860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v10.json"));
+if(Hash(expectedBytes)!="405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -37,6 +37,10 @@ foreach(var pin in expected.GetProperty("jingangOriginalFiles").EnumerateArray()
 foreach(var pin in expected.GetProperty("dachengOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_dacheng_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("mingjingOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_mingjing_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -118,6 +122,26 @@ string dachengProjectionSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(dachengP
 if(dachengProjectionSha256!=expected.GetProperty("dachengProjectionSha256").GetString())throw new InvalidDataException("preflight_dacheng_projection_pin");
 Record("dachengExistingProjection",new{projectionSha256=dachengProjectionSha256,projection=dachengProjection});
 Record("dachengOriginalSources",expected.GetProperty("dachengOriginalFiles"));
+// Existing closed consumer inputs only; no Resolve/Select/Draw, cast, clock or owner mutation.
+var missileStages=new List<object>();
+foreach(int root in new[]{38,39,41})for(int stage=0;stage<MobilePracticeMissileSource.StageCount(root);stage++)
+ missileStages.Add(new{root,stage,skill=MobilePracticeMissileSource.StageSkill(root,stage),level=1,count=MobilePracticeMissileSource.MissileCount(root,stage)});
+var missile=new{stages=missileStages,waits=new[]{new{root=38,wait=MobilePracticeMissileSource.NextWait(38)},new{root=39,wait=MobilePracticeMissileSource.NextWait(39)}}};
+string missileSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(missile));
+if(missileSha256!=expected.GetProperty("existingMissileParametersSha256").GetString())throw new InvalidDataException("preflight_existing_missile_parameters_pin");
+Record("existingMissileConsumerParameters",new{sha256=missileSha256,parameters=missile});
+var fuhuDamage=ConfiguredFuhuL1Parameters.Damage;var ff=fuhuDamage.Factors;
+var fuhuConsumer=new{vector=fuhuDamage.Value,x=fuhuDamage.X,z=fuhuDamage.Z,pa=ff[10],pb=ff[11],pc=ff[12],pd=ff[13],px=ff[14]};
+string fuhuConsumerSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(fuhuConsumer));
+if(fuhuConsumerSha256!=expected.GetProperty("fuhuConsumerParametersSha256").GetString())throw new InvalidDataException("preflight_fuhu_consumer_parameters_pin");
+Record("fuhuConsumerParameters",new{sourceSkillId=46,level=1,sha256=fuhuConsumerSha256,parameters=fuhuConsumer});
+var mingjing=MingjingSourceConfig.OriginalParameters;string mingjingSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(mingjing));
+if(mingjingSha256!=expected.GetProperty("mingjingConsumerParametersSha256").GetString())throw new InvalidDataException("preflight_mingjing_consumer_parameters_pin");
+int mingjingRaw=MingjingSourceConfig.RawL1(new(10,10,10,10,10));
+int mingjingChance=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(new(mingjing.PA,mingjing.PB,mingjing.PC,mingjing.PD,mingjing.PX,0,0,1));
+if(mingjingRaw!=expected.GetProperty("mingjingPureInputs").GetProperty("raw").GetInt32()||mingjingChance!=expected.GetProperty("mingjingPureInputs").GetProperty("chance").GetInt32())throw new InvalidDataException("preflight_mingjing_pure_inputs_pin");
+Record("mingjingConsumerParameters",new{sourceSkillId=2367,level=1,sha256=mingjingSha256,parameters=mingjing,raw=mingjingRaw,chance=mingjingChance});
+Record("mingjingOriginalSources",expected.GetProperty("mingjingOriginalFiles"));
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

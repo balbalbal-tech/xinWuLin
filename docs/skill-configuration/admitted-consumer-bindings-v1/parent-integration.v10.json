@@ -1,0 +1,117 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V10",
+  "dateUtc": "2026-10-25",
+  "sourcePacketManifest": "/workspace/scratch/82170c2f696a/skill-admitted-consumer-bindings-20261025/manifest.json",
+  "sourcePacketManifestSha256": "a9c5de366e5bad4b0c88596028f05893b40d86e4e4ea8a01b79c2733993aa3c3",
+  "frozen15PacketModified": false,
+  "rootReportedMainBeforePublication": "7956685",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "454e5e7e92e8c429a5ad455cb06c3dd85646031263e955dc251e784d076e209c",
+    "pdbSha256": "3ced13ec52fcd09daa03a52260e3e4371e67d5b2d93a7a81cf6c99c3359fe696",
+    "passiveDocumentCount": 681,
+    "mismatches": 0,
+    "all681SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/consumer-v10-proof.json",
+      "bytes": 251781,
+      "sha256": "a4e4676f44de65a47978a1934a1ebcbf221245999783667feeac5c8fb11756e6",
+      "gitBlob": "d2b18359c2b6cc6bb2c4084af5cb83f2914fdd43"
+    }
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 80,
+    "result": {
+      "path": "docs/skill-configuration/admitted-consumer-bindings-v1/preflight.v10.20261025.jsonl",
+      "bytes": 23502,
+      "sha256": "b06021916fe7d60b22b046081c6429b5e5d6737511eaf24c9cc5a71f3d3f51a3",
+      "gitBlob": "b3367f753afa2f582d376274d72e70f7ef85ed9b"
+    },
+    "checkpointPins": {
+      "sources": 66,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV10Sha256": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+    "checkerDll": {
+      "bytes": 49152,
+      "sha256": "1c4d9bd172f88d8d738f8ca24f622d219ecaf524b6f7e93506448f527ee971bb",
+      "gitBlob": "a9395e2d542af4d2f9fff2f97635384f7ad191eb"
+    },
+    "checkerPdb": {
+      "bytes": 18676,
+      "sha256": "f18c732914ad8a7faf8216b99253fcc418e43aef733c5aa18e03fc41531b811c",
+      "gitBlob": "a8ec301da34ede6189d4c53e00c1ba436f2c34ad"
+    },
+    "finalStatus": "pass",
+    "priorV9ResultSha256": "109ab59a3e936226abe0d8ecac793fc6ecf74c67cad01b16f489cc752b710d56",
+    "priorV9NoncheckpointLines": 75,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "oldNoncheckpointConcatenationSha256": "1bd07d0c2063982d806f25da7d1afd9a65508d0f2c239e82d4764e3ac96fbcaa",
+    "fourNewObservations": [
+      "existingMissileConsumerParameters",
+      "fuhuConsumerParameters",
+      "mingjingConsumerParameters",
+      "mingjingOriginalSources"
+    ]
+  },
+  "isolatedDeploymentCheck": {
+    "noSourceTreeCopy": true,
+    "copiedActualCompiledOutputOnly": true,
+    "isolatedBaselineExitCode": 0,
+    "isolatedBaselineOutputExactlyEqualsParentResult": true,
+    "isolatedBaselineStderrBytes": 0,
+    "tamperTarget": "CombatSkills/Resources/mingjing/2367.lua",
+    "mutation": "single byte XOR at offset20, unchanged length1523",
+    "originalSha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
+    "mutatedSha256": "184a16866c546819cd93cd26d21dc8850f78300b6334c7da67675b6ffcd5160b",
+    "tamperExitCode": -6,
+    "tamperOutputBytes": 0,
+    "expectedError": "preflight_mingjing_original_pin:CombatSkills/Resources/mingjing/2367.lua",
+    "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_mingjing_original_pin:CombatSkills/Resources/mingjing/2367.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 43\n",
+    "restoredExactOriginal": true,
+    "sharedOutputModified": false,
+    "coreDumpsDisabled": true,
+    "nativeLibrariesCopied": false,
+    "evidence": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/consumer-v10-integration-20261025/evidence/isolated-baseline.stdout",
+        "bytes": 23502,
+        "sha256": "b06021916fe7d60b22b046081c6429b5e5d6737511eaf24c9cc5a71f3d3f51a3",
+        "gitBlob": "b3367f753afa2f582d376274d72e70f7ef85ed9b"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/consumer-v10-integration-20261025/evidence/isolated-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/consumer-v10-integration-20261025/evidence/mingjing-tamper.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/consumer-v10-integration-20261025/evidence/mingjing-tamper.stderr",
+        "bytes": 289,
+        "sha256": "5138c4dd2fef9d309c080a453f7e099342ed56f4c80a0f679e12214a64213326",
+        "gitBlob": "96b055c2732481b1d28ef34cd64dad53a477d406"
+      }
+    ]
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}

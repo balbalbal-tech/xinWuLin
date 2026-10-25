@@ -1,0 +1,428 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "mode": "static-original-reading-no-Lua-GS-execution",
+  "master": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "encoding": "gb18030"
+  },
+  "masterRows": [
+    {
+      "sourceSkillId": 38,
+      "sourceLine": 38,
+      "rawRowSha256": "99570d2057f321b1119f1b13eb1d146a8197c81decc67f9d6afe09ef8a3d21d8",
+      "sourceMaxLevel": 9,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\韦陀拳.lua",
+      "rawMissleNum": "",
+      "rawNextSkillWaitTime": "15"
+    },
+    {
+      "sourceSkillId": 39,
+      "sourceLine": 39,
+      "rawRowSha256": "8c946433933b3767b3170b75d7ceb020f7b660df9347115117f8b1604ac45738",
+      "sourceMaxLevel": 9,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\文殊出云腿.lua",
+      "rawMissleNum": "",
+      "rawNextSkillWaitTime": "6"
+    },
+    {
+      "sourceSkillId": 182,
+      "sourceLine": 171,
+      "rawRowSha256": "9128828b2e393d5102448d440816e67453237166a342c7d493f511eb2840b0be",
+      "sourceMaxLevel": 9,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\韦陀拳(子).lua",
+      "rawMissleNum": "1",
+      "rawNextSkillWaitTime": ""
+    },
+    {
+      "sourceSkillId": 184,
+      "sourceLine": 173,
+      "rawRowSha256": "14e099ebade8ae95cd60d462232d4ba7f96c2cad38072f2fdf2f31db67d804f3",
+      "sourceMaxLevel": 9,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林武僧\\文殊出云腿(子).lua",
+      "rawMissleNum": "1",
+      "rawNextSkillWaitTime": ""
+    },
+    {
+      "sourceSkillId": 46,
+      "sourceLine": 45,
+      "rawRowSha256": "70d3f723b881592e5dea94761ce719d5c34045f537133cab51f9d9d596c7aca7",
+      "sourceMaxLevel": 7,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林禅僧\\伏虎气功.lua",
+      "rawMissleNum": "1",
+      "rawNextSkillWaitTime": ""
+    },
+    {
+      "sourceSkillId": 2367,
+      "sourceLine": 2062,
+      "rawRowSha256": "f9a8072a0997007013b6d5f7219df8ace9221fa10b243b53ba8e1ab8c4764ab2",
+      "sourceMaxLevel": 1,
+      "consumedLevel": 1,
+      "rawLevelScript": "\\script\\skill\\少林禅僧\\明镜非台.lua",
+      "rawMissleNum": "3",
+      "rawNextSkillWaitTime": ""
+    }
+  ],
+  "missileRootProducerEvidence": [
+    {
+      "sourceSkillId": 38,
+      "script": {
+        "localPath": "gas/38.lua",
+        "upstreamPath": "script/skill/少林武僧/韦陀拳.lua",
+        "gitBlob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+        "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+        "bytes": 1355
+      },
+      "authoredRelevantLines": [
+        {
+          "line": 12,
+          "text": "\t{\"skill_nextskill_wait_time\",{{1,10},{3,10},{4,14},{6,14},{7,18},{9,18}}},"
+        },
+        {
+          "line": 21,
+          "text": "\t{\"skill_missle_num\",{{1,2},{4,3},{7,4},{9,4}}},"
+        }
+      ],
+      "ownedCostKind": "server-table-default"
+    },
+    {
+      "sourceSkillId": 39,
+      "script": {
+        "localPath": "gas/39.lua",
+        "upstreamPath": "script/skill/少林武僧/文殊出云腿.lua",
+        "gitBlob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+        "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+        "bytes": 1355
+      },
+      "authoredRelevantLines": [
+        {
+          "line": 12,
+          "text": "\t{\"skill_nextskill_wait_time\",{{1,6},{3,6},{4,11},{6,11},{7,16},{9,16}}},"
+        },
+        {
+          "line": 21,
+          "text": "\t{\"skill_missle_num\",{{1,2},{4,3},{7,4},{9,4}}},"
+        }
+      ],
+      "ownedCostKind": "server-table-default"
+    }
+  ],
+  "childCountBoundary": "182/184 SourceConfiguredSkillRowFactory.Child still explicitly supplies the pre-existing no-Lua-override count1. Raw table MissleNum is1 too, but this batch does not invent a generic table-default evaluator or relabel that factory default as authored Lua. Closed stage caps remain2/1;41 remainsfixed1.",
+  "childOriginalScripts": [
+    {
+      "sourceSkillId": 182,
+      "sourceLine": 171,
+      "rawRowSha256": "9128828b2e393d5102448d440816e67453237166a342c7d493f511eb2840b0be",
+      "originalMaxLevel": 9,
+      "consumedLevels": [
+        1
+      ],
+      "levelScript": "\\script\\skill\\少林武僧\\韦陀拳(子).lua",
+      "script": {
+        "sourceBundle": "config/skill-configuration/literal-sources.batch-02.v1.json",
+        "upstreamPath": "script/skill/少林武僧/韦陀拳(子).lua",
+        "gitBlob": "d4a1f3a6e561399be4d6bc809a8d7ba828d280e0",
+        "sha256": "d66ab55b9ac4dcbf5bdb27c114db886ac649af7b98f54711345969e24c245099",
+        "bytes": 1316
+      },
+      "authoredRelevantLines": [
+        {
+          "line": 10,
+          "text": "\t{\"skill_sub_skill1_probability\",{{1,0},{3,0},{4,8},{8,12},{9,15}}},"
+        },
+        {
+          "line": 11,
+          "text": "\t{\"skill_sub_skill1_factor\",{{1,0},{3,0},{4,10},{8,18},{9,20}}},"
+        },
+        {
+          "line": 12,
+          "text": "\t{\"skill_effect_persist_time\",{{1,1},{9,1}}},"
+        },
+        {
+          "line": 34,
+          "text": "\t{magic=\"damage_life\","
+        },
+        {
+          "line": 35,
+          "text": "\tdamage_factor_x={{1,80},{6,105},{7,125},{9,175}},"
+        },
+        {
+          "line": 36,
+          "text": "\tprobability_factor_b={{1,20},{9,20}},"
+        },
+        {
+          "line": 37,
+          "text": "\tprobability_factor_x={{1,100},{9,100}},"
+        },
+        {
+          "line": 43,
+          "text": "\t{magic=\"state_fetter\","
+        },
+        {
+          "line": 44,
+          "text": "\tdamage_factor_z={{1,1},{9,1}},"
+        },
+        {
+          "line": 45,
+          "text": "\tprobability_factor_x={{1,10},{9,10}},"
+        }
+      ],
+      "sourceRecordCount": 5
+    },
+    {
+      "sourceSkillId": 184,
+      "sourceLine": 173,
+      "rawRowSha256": "14e099ebade8ae95cd60d462232d4ba7f96c2cad38072f2fdf2f31db67d804f3",
+      "originalMaxLevel": 9,
+      "consumedLevels": [
+        1
+      ],
+      "levelScript": "\\script\\skill\\少林武僧\\文殊出云腿(子).lua",
+      "script": {
+        "sourceBundle": "config/skill-configuration/literal-sources.batch-02.v1.json",
+        "upstreamPath": "script/skill/少林武僧/文殊出云腿(子).lua",
+        "gitBlob": "0ad3ed79ca1490a3014257062d54c3512fb9280e",
+        "sha256": "261d8945351dc9e1cac5c62200e584f5f72ada78ed5c760ec266ef364af403fa",
+        "bytes": 1319
+      },
+      "authoredRelevantLines": [
+        {
+          "line": 10,
+          "text": "\t{\"skill_sub_skill1_probability\",{{1,0},{3,0},{4,8},{8,12},{9,15}}},"
+        },
+        {
+          "line": 11,
+          "text": "\t{\"skill_sub_skill1_factor\",{{1,0},{3,0},{4,10},{8,18},{9,20}}},"
+        },
+        {
+          "line": 12,
+          "text": "\t{\"skill_effect_persist_time\",{{1,2},{9,2}}},"
+        },
+        {
+          "line": 34,
+          "text": "\t{magic=\"damage_life\","
+        },
+        {
+          "line": 35,
+          "text": "\tdamage_factor_x={{1,70},{6,95},{7,115},{9,145}},"
+        },
+        {
+          "line": 36,
+          "text": "\tprobability_factor_b={{1,20},{9,20}},"
+        },
+        {
+          "line": 37,
+          "text": "\tprobability_factor_x={{1,100},{9,100}},"
+        },
+        {
+          "line": 43,
+          "text": "\t{magic=\"state_fetter\","
+        },
+        {
+          "line": 44,
+          "text": "\tdamage_factor_z={{1,1},{9,1}},"
+        },
+        {
+          "line": 45,
+          "text": "\tprobability_factor_x={{1,20},{9,20}},"
+        }
+      ],
+      "sourceRecordCount": 5
+    }
+  ],
+  "fuhu": {
+    "snapshot": {
+      "path": "server-business/Online/ActiveSkills/Resources/fuhu-l1-row.v1.json",
+      "bytes": 1876,
+      "sha256": "6f60474d3b57ceaa5625ecd227653d544b6394998de0030ec3f6c524929879cf",
+      "gitBlob": "cce61104ecb32c70b3a20a1abdf2d852e09f4cc4"
+    },
+    "originalScript": {
+      "localPath": "fuhu/46.lua",
+      "upstreamPath": "script/skill/少林禅僧/伏虎气功.lua",
+      "gitBlob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+      "bytes": 1559
+    },
+    "exactOriginalRecords": [
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 1,
+        "value": "skill_sub_skill1_probability,0"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 2,
+        "value": "skill_sub_skill1_factor,0"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 3,
+        "value": "skill_burst_time,19"
+      },
+      {
+        "category": "SKILL_LEVEL_BASE_ATTRIB",
+        "index": 4,
+        "value": "skill_burst_speed_percent,100"
+      },
+      {
+        "category": "SKILL_LEVEL_COST_ATTRIB",
+        "index": 1,
+        "value": "cost_mana_point,8"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 1,
+        "value": "skill_missle_num,1"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 2,
+        "value": "missle_vanish_after_collide,1"
+      },
+      {
+        "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "index": 3,
+        "value": "missle_damage_interval,-1"
+      },
+      {
+        "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "index": 1,
+        "value": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100"
+      }
+    ],
+    "consumedOperands": {
+      "vector": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100",
+      "x": 70,
+      "z": 90,
+      "pa": 0,
+      "pb": 20,
+      "pc": 0,
+      "pd": 100,
+      "px": 100
+    },
+    "sourceOwnership": "ConfiguredFuhuL1Parameters.Damage -> existing SourceFuhuL1Snapshot SHA/master gate; never a passed LuohanSourceRow or runtime cost source."
+  },
+  "mingjing": {
+    "path": "server-business/Online/CombatSkills/Resources/mingjing/2367.lua",
+    "bytes": 1523,
+    "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
+    "gitBlob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+    "authoredRelevantLines": [
+      {
+        "line": 40,
+        "text": "\tdamage_factor_a={{1,256},{1,256}},"
+      },
+      {
+        "line": 41,
+        "text": "\tdamage_factor_b={{1,256},{1,256}},"
+      },
+      {
+        "line": 42,
+        "text": "\tdamage_factor_c={{1,256},{1,256}},"
+      },
+      {
+        "line": 43,
+        "text": "\tdamage_factor_d={{1,256},{1,256}},"
+      },
+      {
+        "line": 44,
+        "text": "\tdamage_factor_e={{1,256},{1,256}},"
+      },
+      {
+        "line": 45,
+        "text": "\tprobability_factor_b={{1,20},{1,20}},"
+      },
+      {
+        "line": 46,
+        "text": "\tprobability_factor_x={{1,100},{1,100}},"
+      }
+    ],
+    "exactStaticRecords": [
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_sub_skill1_probability,30"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_sub_skill1_factor,20"
+      },
+      {
+        "Category": "SKILL_LEVEL_COST_ATTRIB",
+        "Index": 1,
+        "Value": "cost_mana_point,10"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_param1,-66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_param2,66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 3,
+        "Value": "missle_vanish_after_collide,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 4,
+        "Value": "missle_damage_interval,-1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 5,
+        "Value": "missle_collide_npc_missle,0"
+      },
+      {
+        "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "Index": 1,
+        "Value": "damage_life_monster,256,256,256,256,256,0,0,0,0,0,0,20,0,100,100"
+      }
+    ],
+    "parameters": {
+      "Coefficients": {
+        "A": 256,
+        "B": 256,
+        "C": 256,
+        "D": 256,
+        "E": 256,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "PA": 0,
+      "PB": 20,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100
+    },
+    "rawFive10": 125,
+    "chanceAtExistingInputs": 100,
+    "implicitFactors": "A..E256/PB20/PX100 authored; PA0/PC0/PD100 and remaining zeros are the independently pinned helper results, retained by exact full-vector guard.",
+    "masterHelperScriptSeals": "Same exact original table470245/helper7016/script1523 sizes and hashes; table error mingjing_source_table_pin and helper/script error mingjing_original_source_identity retained."
+  },
+  "safeAddedCallPaths": {
+    "missile": "MissileCount/NextWait -> existing Wenshu/Weituo Row -> ConfiguredRootStageScalars -> RuntimeSkillCostSource.ReadConfiguredSourceLevel/ReadPinnedSourceLevel -> OriginalManaBatch.Pinned pure bytes + SourceSkillLiteralReader; child rows use existing immutable embedded snapshot.",
+    "fuhu": "Damage -> lazy SourceFuhuL1Snapshot.LoadEmbedded/Parse -> master identity -> SourceMagicVectorParameters; no Lua or runtime-cost source.",
+    "mingjing": "OriginalParameters -> fixed original files + ReadOriginalParameters -> Require byte seals -> SourceSkillLiteralReader -> pure ReadManaPointCost -> unchanged exact Validate -> SourceDamageMonsterParameters.CompileSingle. No old Read/PrivateReader or LuaVm."
+  },
+  "costProfileBoundary": "Gas38/39 source pins must equal OriginalSource under both profiles (skill_cost_configuration_gas_original_source). Fuhu original snapshot and Mingjing CombatSkills originals are not mutable config/runtime-skill-sources MP variant paths. Accepted MP cost-only8->9/10->11 inputs leave operands unchanged.",
+  "legacyMingjingApiInvoked": false,
+  "callerOrSavedRowCanSupplyOperands": false
+}

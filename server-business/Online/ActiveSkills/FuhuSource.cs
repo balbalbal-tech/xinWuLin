@@ -20,11 +20,15 @@ internal static class FuhuSource
     }
     internal static LuohanImpactTrace Resolve(LuohanQaProfile profile,int hp,uint seed)
     {
-        int probability=TrainingArithmetic.Probability(new(0,20,0,100,100,profile.Attack,profile.EffectiveLevelDifference,1));
+        // Keep the caller's old input domain; only the independently original-
+        // sealed snapshot supplies coefficients. No caller row becomes authority.
+        int attack=profile.Attack;
+        var parameters=ConfiguredFuhuL1Parameters.Damage;var f=parameters.Factors;
+        int probability=TrainingArithmetic.Probability(new(f[10],f[11],f[12],f[13],f[14],attack,profile.EffectiveLevelDifference,1));
         var factor=TrainingArithmetic.DrawProbability(seed,probability);
         if(!factor.Passed)return new(seed,factor.NextSeed,null,null,probability,factor.Draw,null,null,"factor_miss");
-        var damage=ActiveSkillArithmetic.ResolveFactor(profile.Attack,hp,factor.NextSeed,70,
-            profile.FixedDefense,profile.PercentDefense,profile.Penetration,sourceZ:90);
+        var damage=ActiveSkillArithmetic.ResolveFactor(profile.Attack,hp,factor.NextSeed,parameters.X,
+            profile.FixedDefense,profile.PercentDefense,profile.Penetration,sourceZ:parameters.Z);
         return new(seed,damage.NextSeed,null,null,probability,factor.Draw,null,damage,"hit");
     }
 }

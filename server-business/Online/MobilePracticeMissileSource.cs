@@ -17,7 +17,27 @@ internal static class MobilePracticeMissileSource
         ";enemy=live-practice-exactknown-capability;one-ordinary-chain;order=observed-insertion;terrain=loaded-navigation-origin;no-special-cell;no-reflection;no-special-immunity;no-skill-filter;interval=0;vanish44=0;selection=independent-lcg1664525+1013904223-u32;not-native-libc-rand"))).ToLowerInvariant();
     internal static int StageCount(int root) => root switch {38 or 39=>2,41=>1,_=>throw new NotSupportedException("missile_root")};
     internal static int MissileCount(int root,int stage) => (root,stage) switch
-    {(38 or 39,0)=>2,(38 or 39,1)=>1,(41,0)=>1,_=>throw new NotSupportedException("missile_stage")};
+    {
+        (38,0)=>RequireExistingMissileCount(WeituoSource.Row(38,1),38,2),
+        (38,1)=>RequireExistingMissileCount(WeituoSource.Row(182,1),182,1),
+        (39,0)=>RequireExistingMissileCount(WenshuSource.Row(39,1),39,2),
+        (39,1)=>RequireExistingMissileCount(WenshuSource.Row(184,1),184,1),
+        (41,0)=>1,_=>throw new NotSupportedException("missile_stage")
+    };
+    // The existing 2/1 allocation cap is still admission, not configurable
+    // topology. Child count1 is the existing row's explicit no-override default.
+    private static int RequireExistingMissileCount(LuohanSourceRow row,int skill,int expected)
+    {
+        if(row.SkillId!=skill||row.Level!=1||row.MissileCount!=expected)
+            throw new InvalidDataException("missile_count_source_closed_profile");
+        return row.MissileCount;
+    }
+    private static int RequireExistingWenshuNextWait(LuohanSourceRow row)
+    {
+        if(row.SkillId!=39||row.Level!=1||row.NextWaitRaw!=6)
+            throw new InvalidDataException("wenshu_next_wait_source_closed_profile");
+        return row.NextWaitRaw;
+    }
     internal static LuohanSubTrace? DispatchSub(int root,int stage,uint bytes) => (root,stage) switch
     {(38 or 39,0)=>null,(38 or 39,1)=>SelectNext(root,bytes),(41,0)=>DaxumiSource.SelectStage(bytes,MobilePracticeSkillPolicy.Profile),_=>throw new NotSupportedException("missile_stage")};
     internal static string LedgerPolicy(int root) => root switch
@@ -25,7 +45,7 @@ internal static class MobilePracticeMissileSource
     internal static int StageSkill(int root, int stage) => (root, stage) switch
     { (41, 0) => 41, (38, 0) => 38, (38, 1) => 182, (39, 0) => 39, (39, 1) => 184, _ => throw new NotSupportedException("missile_stage") };
     internal static int NextWait(int root) => root switch
-    { 38 => WeituoSource.Row(38, 1).NextWaitRaw, 39 => 6, _ => throw new NotSupportedException("missile_root") };
+    { 38 => WeituoSource.Row(38, 1).NextWaitRaw, 39 => RequireExistingWenshuNextWait(WenshuSource.Row(39,1)), _ => throw new NotSupportedException("missile_root") };
     internal static LuohanSubTrace SelectNext(int root, uint bytes) => root switch
     { 38 => WeituoSource.SelectNext(bytes, MobilePracticeSkillPolicy.Profile), 39 => WenshuSource.Select(bytes), _ => throw new NotSupportedException("missile_root") };
     internal static (int Prototype, int Width, int DelayFrames, int LifeFrames) Allocation(int root, int stage, int ordinal)

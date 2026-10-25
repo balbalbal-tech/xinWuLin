@@ -1,0 +1,17 @@
+{
+  "before": {
+    "pins": 6,
+    "mismatches": [
+      "server-business/Online/MobilePracticeMissileSource.cs",
+      "server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs",
+      "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+      "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+      "tools/configuration-startup-preflight/expected.v10.json"
+    ]
+  },
+  "after": {
+    "pins": 6,
+    "mismatches": []
+  },
+  "scope": "6 exact newly consumed V10 source/preflight bytes; no runtime execution"
+}

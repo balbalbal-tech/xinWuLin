@@ -12,6 +12,33 @@ internal static class MingjingSourceConfig
     internal const string FunctionsSha256="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
     internal const string DamageVector="damage_life_monster,256,256,256,256,256,0,0,0,0,0,0,20,0,100,100";
     private static readonly string[] Categories=["SKILL_LEVEL_BASE_ATTRIB","SKILL_LEVEL_COST_ATTRIB","SKILL_LEVEL_MISSLE_ATTRIB","SKILL_MAGIC_DAMAGE_ATTRIB","SKILL_MAGIC_STATE_ATTRIB","SKILL_MAGIC_IMME_ATTRIB"];
+    // Independent originals, not runtime cost-profile files. The historical Read
+    // API below still owns its legacy VM path; this consumer never invokes it.
+    private static readonly Lazy<SourceDamageMonsterParameters> Original=new(LoadOriginalParameters);
+    internal static SourceDamageMonsterParameters OriginalParameters=>Original.Value;
+    private static SourceDamageMonsterParameters LoadOriginalParameters()
+    {
+        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        byte[] table=File.ReadAllBytes(Path.Combine(root,"native","skills.txt"));
+        if(table.Length!=470245||!Convert.ToHexString(SHA256.HashData(table)).Equals("6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("mingjing_source_table_pin");
+        return ReadOriginalParameters(SourceId,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"mingjing","2367.lua")));
+    }
+    internal static SourceDamageMonsterParameters ReadOriginalParameters(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        if(sourceId!=SourceId||level!=1)throw new NotSupportedException("mingjing_source_L1_only");
+        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1523,SourceSha256);
+        var records=SourceSkillLiteralReader.ReadLevel(f,s,1,1).Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
+        // Same finite category terminator limits, checked without a VM query.
+        for(int category=0;category<Categories.Length;category++)
+            if(records.Count(r=>r.Category==Categories[category])>=(category==2?6:3))
+                throw new InvalidDataException("mingjing_source_unterminated");
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category==Categories[1]).Select(r=>r.Value),
+            0,int.MaxValue,"mingjing_exact_source_configuration");
+        var configuration=new TumoSourceConfiguration(sourceId,level,records,cost);
+        Validate(configuration); // Preserve all nine exact records, not only damage.
+        return SourceDamageMonsterParameters.CompileSingle(records);
+    }
     internal static TumoSourceConfiguration Read(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
         if(sourceId!=SourceId||level!=1)throw new NotSupportedException("mingjing_source_L1_only");
@@ -42,7 +69,7 @@ internal static class MingjingSourceConfig
     internal static int RawL1(Jianxia2.BusinessHost.Training.FactorStats value)
     {
         if(value!=new Jianxia2.BusinessHost.Training.FactorStats(10,10,10,10,10))throw new NotSupportedException("mingjing_explicit_five10_source_fixture_only");
-        return Jianxia2.BusinessHost.Training.TrainingArithmetic.Factor(new(value,new(256,256,256,256,256,0,0,0,0),0,0,1));
+        return Jianxia2.BusinessHost.Training.TrainingArithmetic.Factor(new(value,OriginalParameters.Coefficients,0,0,1));
     }
     private static byte[] Require(ReadOnlySpan<byte> value,int length,string hash)
     {

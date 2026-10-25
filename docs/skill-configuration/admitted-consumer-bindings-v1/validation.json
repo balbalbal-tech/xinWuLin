@@ -1,0 +1,546 @@
+{
+  "status": "COMPONENT_PASS_ROOT_GRAPH_AND_DEPLOYED_V10_PENDING",
+  "baseCommit": "1427e066ce2cd33af3541063e6d61bda7d98d0ee",
+  "componentBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  All projects are up-to-date for restore.\n  AdmittedSkillConsumerIntegrity -> /workspace/scratch/82170c2f696a/skill-admitted-consumer-bindings-20261025/overlay/tools/admitted-skill-consumer-integrity/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.44\n",
+    "actualProductionFilesCompiled": 5,
+    "dependencyKind": "Frozen actual Host output from root staged NPC-script Host d7d1c47b; no full source tree copy.",
+    "testOnlyCS0436Suppression": "Five linked actual production files intentionally shadow old dependency Host types; no production warning suppression or signature/source stubs.",
+    "dependencyPins": [
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "bytes": 15100416,
+        "sha256": "d7d1c47b485b4c42568811364e88ea8819b357e470239a4131927a7b7b89dc72"
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "bytes": 1229736,
+        "sha256": "4dd0caae0012ac760ac8f6becafbbe73b4a327b510d1d633d9fc9b161341f52a"
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 2384896,
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261"
+      }
+    ],
+    "passivePdbProof": {
+      "status": "PASS",
+      "passiveOnly": true,
+      "hostDocumentCount": 681,
+      "checks": [
+        {
+          "path": "server-business/Online/MobilePracticeMissileSource.cs",
+          "sha256": "be80ca8ee139a8f241e4d91e2b80c81d2926fa7f4bcd62df932056ef9f2913fd",
+          "compiledSha256": "be80ca8ee139a8f241e4d91e2b80c81d2926fa7f4bcd62df932056ef9f2913fd"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+          "sha256": "c5d3b1d4988ed2e14808c1a0f4a4f6d7643fb77cf3379d62f1d5bb67bcc6243e",
+          "compiledSha256": "c5d3b1d4988ed2e14808c1a0f4a4f6d7643fb77cf3379d62f1d5bb67bcc6243e"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+          "sha256": "8fa12dd698a656ab6d885b733ce1c4602575c5ee3e2042da703290773be22c4d",
+          "compiledSha256": "8fa12dd698a656ab6d885b733ce1c4602575c5ee3e2042da703290773be22c4d"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+          "sha256": "35b8dae5ac4a09cab4081944121705ec83b82deb7433a640a3f0f998146ac5de",
+          "compiledSha256": "35b8dae5ac4a09cab4081944121705ec83b82deb7433a640a3f0f998146ac5de"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+          "sha256": "379778b4eeaa30f6b2d41ee698410da8f0f897b14fcbebcc7575e917ab16d8f3",
+          "compiledSha256": "379778b4eeaa30f6b2d41ee698410da8f0f897b14fcbebcc7575e917ab16d8f3"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs",
+          "sha256": "972884387698796bb8c2c597666f0a7f9a860287d1d056b1a33260f4357e12c3",
+          "compiledSha256": "972884387698796bb8c2c597666f0a7f9a860287d1d056b1a33260f4357e12c3"
+        }
+      ],
+      "hostOrLuaExecuted": false
+    }
+  },
+  "runnerComponentCompile": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-admitted-consumer-bindings-20261025/runner-compile/RunnerCompile.csproj (in 64 ms).\n  RunnerCompile -> /workspace/scratch/82170c2f696a/skill-admitted-consumer-bindings-20261025/runner-compile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.51\n",
+    "scope": "V10 Program plus same five actual production files compiled against frozen Host dependencies, not a deployed full-graph preflight run.",
+    "runnerExecuted": false
+  },
+  "component": {
+    "status": "ADMITTED_SKILL_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "missile": {
+      "stages": [
+        {
+          "root": 38,
+          "stage": 0,
+          "skill": 38,
+          "level": 1,
+          "count": 2
+        },
+        {
+          "root": 38,
+          "stage": 1,
+          "skill": 182,
+          "level": 1,
+          "count": 1
+        },
+        {
+          "root": 39,
+          "stage": 0,
+          "skill": 39,
+          "level": 1,
+          "count": 2
+        },
+        {
+          "root": 39,
+          "stage": 1,
+          "skill": 184,
+          "level": 1,
+          "count": 1
+        },
+        {
+          "root": 41,
+          "stage": 0,
+          "skill": 41,
+          "level": 1,
+          "count": 1
+        }
+      ],
+      "waits": [
+        {
+          "root": 38,
+          "wait": 10
+        },
+        {
+          "root": 39,
+          "wait": 6
+        }
+      ]
+    },
+    "missileSha256": "29684b009c7b12403ab9b63b4c41bdd786659b8c356132101bf3f9074074297d",
+    "fuhu": {
+      "vector": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100",
+      "x": 70,
+      "z": 90,
+      "pa": 0,
+      "pb": 20,
+      "pc": 0,
+      "pd": 100,
+      "px": 100
+    },
+    "fuhuSha256": "6dcec0f4b72d49cca6a10e5fc07f2022ac9159c99fb7520873ea63f00aaf5401",
+    "fuhuRowSha256": "1fdde080f3574fdeff5d9bcf186811206c20d16766accc72f38a58683a61aabe",
+    "mingjing": {
+      "Coefficients": {
+        "A": 256,
+        "B": 256,
+        "C": 256,
+        "D": 256,
+        "E": 256,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "PA": 0,
+      "PB": 20,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100
+    },
+    "mingjingSha256": "17f206b81ac072fb5f3ebd7800f506c36d0d7d4c31faab069b83eb33582343be",
+    "mingjingRaw": 125,
+    "mingjingChance": 100,
+    "mingjingSourceRecords": [
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_sub_skill1_probability,30"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_sub_skill1_factor,20"
+      },
+      {
+        "Category": "SKILL_LEVEL_COST_ATTRIB",
+        "Index": 1,
+        "Value": "cost_mana_point,10"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_param1,-66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_param2,66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 3,
+        "Value": "missle_vanish_after_collide,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 4,
+        "Value": "missle_damage_interval,-1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 5,
+        "Value": "missle_collide_npc_missle,0"
+      },
+      {
+        "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "Index": 1,
+        "Value": "damage_life_monster,256,256,256,256,256,0,0,0,0,0,0,20,0,100,100"
+      }
+    ],
+    "rejections": 135,
+    "probabilityInputs": [
+      {
+        "attack": 0,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 0,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 0,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 1,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 1,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 1,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 100,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 100,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 100,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 1000000,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 1000000,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 1000000,
+        "difference": 10,
+        "probability": 300
+      }
+    ],
+    "costVariant": null,
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "costVariant": {
+    "status": "ADMITTED_SKILL_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "missile": {
+      "stages": [
+        {
+          "root": 38,
+          "stage": 0,
+          "skill": 38,
+          "level": 1,
+          "count": 2
+        },
+        {
+          "root": 38,
+          "stage": 1,
+          "skill": 182,
+          "level": 1,
+          "count": 1
+        },
+        {
+          "root": 39,
+          "stage": 0,
+          "skill": 39,
+          "level": 1,
+          "count": 2
+        },
+        {
+          "root": 39,
+          "stage": 1,
+          "skill": 184,
+          "level": 1,
+          "count": 1
+        },
+        {
+          "root": 41,
+          "stage": 0,
+          "skill": 41,
+          "level": 1,
+          "count": 1
+        }
+      ],
+      "waits": [
+        {
+          "root": 38,
+          "wait": 10
+        },
+        {
+          "root": 39,
+          "wait": 6
+        }
+      ]
+    },
+    "missileSha256": "29684b009c7b12403ab9b63b4c41bdd786659b8c356132101bf3f9074074297d",
+    "fuhu": {
+      "vector": "damage_life,0,0,0,0,0,0,0,70,0,90,0,20,0,100,100",
+      "x": 70,
+      "z": 90,
+      "pa": 0,
+      "pb": 20,
+      "pc": 0,
+      "pd": 100,
+      "px": 100
+    },
+    "fuhuSha256": "6dcec0f4b72d49cca6a10e5fc07f2022ac9159c99fb7520873ea63f00aaf5401",
+    "fuhuRowSha256": "1fdde080f3574fdeff5d9bcf186811206c20d16766accc72f38a58683a61aabe",
+    "mingjing": {
+      "Coefficients": {
+        "A": 256,
+        "B": 256,
+        "C": 256,
+        "D": 256,
+        "E": 256,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "PA": 0,
+      "PB": 20,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100
+    },
+    "mingjingSha256": "17f206b81ac072fb5f3ebd7800f506c36d0d7d4c31faab069b83eb33582343be",
+    "mingjingRaw": 125,
+    "mingjingChance": 100,
+    "mingjingSourceRecords": [
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_sub_skill1_probability,30"
+      },
+      {
+        "Category": "SKILL_LEVEL_BASE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_sub_skill1_factor,20"
+      },
+      {
+        "Category": "SKILL_LEVEL_COST_ATTRIB",
+        "Index": 1,
+        "Value": "cost_mana_point,10"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 1,
+        "Value": "skill_param1,-66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 2,
+        "Value": "skill_param2,66"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 3,
+        "Value": "missle_vanish_after_collide,1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 4,
+        "Value": "missle_damage_interval,-1"
+      },
+      {
+        "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+        "Index": 5,
+        "Value": "missle_collide_npc_missle,0"
+      },
+      {
+        "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+        "Index": 1,
+        "Value": "damage_life_monster,256,256,256,256,256,0,0,0,0,0,0,20,0,100,100"
+      }
+    ],
+    "rejections": 135,
+    "probabilityInputs": [
+      {
+        "attack": 0,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 0,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 0,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 1,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 1,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 1,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 100,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 100,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 100,
+        "difference": 10,
+        "probability": 300
+      },
+      {
+        "attack": 1000000,
+        "difference": -10,
+        "probability": 0
+      },
+      {
+        "attack": 1000000,
+        "difference": 0,
+        "probability": 100
+      },
+      {
+        "attack": 1000000,
+        "difference": 10,
+        "probability": 300
+      }
+    ],
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "fuhuCost": 9,
+      "mingjingCost": 11,
+      "staticVariantCostsVerified": true,
+      "originalConsumerParametersUnchanged": true
+    },
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "costVariantInputs": [
+    {
+      "sourceSkillId": 46,
+      "originalCost": 8,
+      "variantCost": 9,
+      "path": "skill-admitted-consumer-bindings-20261025/evidence/variants/46.lua",
+      "sha256": "a11ae7d2c7013b3a8e49cf74bb87964de63f3d5b2c283bf4d7f29ed2bb87ef36"
+    },
+    {
+      "sourceSkillId": 2367,
+      "originalCost": 10,
+      "variantCost": 11,
+      "path": "skill-admitted-consumer-bindings-20261025/evidence/variants/2367.lua",
+      "sha256": "232b8348d05b2a931902280a9c95872b2ad4e354d4838910a2482fdeee37d129"
+    }
+  ],
+  "whatOldComparisonsExecuted": [
+    "Only old pure count/wait/stage/allocation/policy/hash methods from frozen actual Host",
+    "Only old MingjingSourceConfig.RawL1 arithmetic; it has no Read/PrivateReader call",
+    "Only old FuhuSource.Row configuration construction; no Resolve"
+  ],
+  "prohibitedCallsNotInvoked": [
+    "MingjingSourceConfig.Read",
+    "PrivateReader",
+    "LuaVm",
+    "OriginalManaBatch.ReadLevel/Query/Reader",
+    "FuhuSource.Resolve",
+    "MingjingRootCombatArithmetic.Resolve",
+    "any Select/Draw method",
+    "Host entrypoint/store/world/gameplay/listeners/Unity/GPU"
+  ],
+  "safeTransitiveAuditCompletedBeforeInvocation": true,
+  "productionSourceIdentityChecksAndLegacyExactGuardsRetained": true,
+  "costVariantStartupClaim": "NEW schema acceptance + exact changed-source SHA/size + static mana read9/11 only. No full startup/cast admission claim; original consumer parameters unchanged.",
+  "serializationEvidence": "Full existing Fuhu row SHA unchanged; count/wait/stage/allocation/profile/policy values equal baseline pure methods; serialized field definitions/contracts and runtime receipt constructors are byte-unchanged. Live traces were not executed.",
+  "sourceAndDependencyOperationalDifferences": "See scope-proof.json: Mingjing VM dependency removed; Fuhu/missile consumers now use authenticated config and can fail before RNG on missing/corrupt inputs; no silent fallback.",
+  "originalOrLuaExecuted": false,
+  "rngExecuted": false,
+  "gameplayExecuted": false,
+  "sharedMirrorWrites": false,
+  "gitWrites": false,
+  "newFullSourceCopies": 0,
+  "rootPending": [
+    "Current actual full Host graph build and passive PDB proof",
+    "Checkout byte-protection fixture",
+    "Deployed V10 preflight80 lines, previous75 noncheckpoint lines byte-identical",
+    "Root-generated dated deployed result; no current result fabricated here"
+  ],
+  "independentReadOnlyReview": {
+    "reviewer": "audit_remaining_configuration_consumers",
+    "dateUtc": "2026-10-25",
+    "result": "No blocking production issue found in five-file diff",
+    "scope": "Source/dependency/ownership review only; reviewer did not run builds or validate the135 checks",
+    "confirmed": [
+      "Mingjing transitive static path and unchanged legacy reader",
+      "Fuhu independent owned original snapshot and old null-profile access order",
+      "Missile ID/L1/2/1/6 caps and child/default41 boundary",
+      "Operational dependency caveats accurately documented"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "status": "PASS_EXACT_REVERSION_PROOF",
+  "fiveProductionFilesOnly": true,
+  "allOtherProductionBytesIdenticalAfterInvertingDocumentedBindings": true,
+  "changes": {
+    "MobilePracticeMissileSource": "Four38/39 stage counts pass through authenticated rows with ID/L1/old-count guard;39 wait passes through original row with39/L1/6 guard. StageCount,41 count,IDs,ordinals,allocation,profiles,selection,seeds,clock and resolve code untouched.",
+    "ConfiguredFuhuL1Parameters": "Read-only Damage getter over existing immutable SHA-sealed original snapshot/master gate; existing serialized Row constructor unchanged.",
+    "FuhuSource": "Only Probability operands and ResolveFactor X/Z now come from owned snapshot. Existing profile input access, draw schedule, branch/return shape and all arithmetic are unchanged.",
+    "MingjingSourceConfig": "Add original-pinned static parameter reader; RawL1 feeds parsed coefficients. Legacy Read/PrivateReader, Validate exact nine-record guard and invalid-five10 witness guard unchanged.",
+    "MingjingRootCombatArithmetic": "ValidateSource shares new original static reader; Probability receives parsed coefficients. Existing table pin/error moved verbatim; all snapshot/weapon/health/admission gates and Resolve tail remain unchanged."
+  },
+  "notChanged": [
+    "costs/cost templates",
+    "network/save/receipt fields and contract strings",
+    "RNG algorithm/order/seed ownership",
+    "clock interpretation",
+    "existing identity/level/stage/ordinal domains",
+    "critical/defense/series/destiny mechanics",
+    "Mingjing missile603/child2372 non-admission",
+    "Fuhu ordinary Type1 path",
+    "Daxumi41 count/topology"
+  ],
+  "unchangedSourceReceipts": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileWenshuCast.cs",
+      "bytes": 12478,
+      "sha256": "e81385d04969dd97f23c82f9ea0d910bfeee5822fe6f50c187dc7a4973f5da7d",
+      "gitBlob": "6cabdc21f49fbeadcaa103b13461ee0fa97af67a"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeWenshuLedger.cs",
+      "bytes": 12938,
+      "sha256": "2a4dec7aeaff96f85bfe2e6bec0e49792b5a3b933671caf962c66c24b9c313e7",
+      "gitBlob": "338d63260a31c3188d8d90884a10f78c52bf3052"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "bytes": 29285,
+      "sha256": "7c1861989f26ca940792e3bbfc3ebae57f8a689ac28cb6af5fba944579fc5047",
+      "gitBlob": "73fe8ad0c92d3a491f083346e5599dc648f731ac"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65731,
+      "sha256": "8f3fdee1e94dde1a16eb7261bf955b32408f235044d9c8bb464a297a600c93f7",
+      "gitBlob": "91becca27f0a20f14682161141082b81ee597ea2"
+    },
+    {
+      "path": "server-business/Online/MobileWenshuCollision.cs",
+      "bytes": 5065,
+      "sha256": "d2daca5b8a7ba1af779893dc28c73347174425c9a261a495d4360b3338fbe78c",
+      "gitBlob": "3ea8e688e33ff67afccb4af2df43760733e41783"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoMissileSource.cs",
+      "bytes": 3217,
+      "sha256": "31302a8b2557fffd37f67b009094e6799ca6a137b626a91b90eb3b4190897154",
+      "gitBlob": "512c92add24ef6cfdc9ec00fe0b76d9640920121"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiMissileSource.cs",
+      "bytes": 2248,
+      "sha256": "45aac50b9db5ffa5fd8a58448c4cfb4182a25efa7af962f1ad7a75f2f32c181d",
+      "gitBlob": "87c3504355cfa3d366d693d83e058c12ab020f5d"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "bytes": 391,
+      "sha256": "4c41399b1166faf208d806eb2c77c3622106ef41ead621cd1805f78918aed94b",
+      "gitBlob": "3a122477aeeef3f2e1dc333062d22ab818d51103"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceFuhuL1Snapshot.cs",
+      "bytes": 4972,
+      "sha256": "1e326a692113bb89f9a5c2acab3a4965054997d8a646a85cf8c9e6b06ed0de79",
+      "gitBlob": "46fd602c45aaba7f9f71c7b39af4413b9853477a"
+    }
+  ],
+  "operationalBoundaries": [
+    "Mingjing production source reads no longer load/query a native Lua VM; native VM availability/load/query failure cases are intentionally removed. Legacy Read remains unchanged and uninvoked.",
+    "Fuhu practice Resolve now requires the original sealed snapshot/master when obtaining its operands before RNG; no literal fallback. Its original row already had that dependency.",
+    "Previously literal missile counts and Wenshu wait now require existing authenticated rows, with fail-closed old-profile equivalence caps. Invalid root/stage errors still occur before provider reads."
+  ],
+  "noAllOperationalFailuresEquivalentClaim": true
+}

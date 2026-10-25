@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <!-- Component only: the five actual production sources shadow the frozen
+         dependency Host types. No substitute reader or signature stubs. -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <ConsumerHostDirectory Condition="'$(ConsumerHostDirectory)'==''">$(MSBuildThisFileDirectory)../../server-business/Online/bin/Release/net8.0</ConsumerHostDirectory>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(ConsumerHostDirectory)/*.dll" />
+    <Compile Include="../../server-business/Online/MobilePracticeMissileSource.cs" Link="Production/MobilePracticeMissileSource.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/FuhuSource.cs" Link="Production/FuhuSource.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs" Link="Production/ConfiguredFuhuL1Parameters.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/MingjingSourceConfig.cs" Link="Production/MingjingSourceConfig.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs" Link="Production/MingjingRootCombatArithmetic.cs" />
+    <Content Include="$(ConsumerHostDirectory)/CombatSkills/**/*" Link="CombatSkills/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ConsumerHostDirectory)/config/**/*" Link="config/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
