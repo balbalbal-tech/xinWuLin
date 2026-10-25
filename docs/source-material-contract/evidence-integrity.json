@@ -1,0 +1,125 @@
+{
+  "baseCommit": "df516b81cd1f1c8151c741ae243ba2fc9a7b2468",
+  "currentRepositoryInspection": {
+    "baseCommit": "df516b81cd1f1c8151c741ae243ba2fc9a7b2468",
+    "currentConverters": [
+      {
+        "path": "tools/convert_maps.py",
+        "sha": "694ed9c4374e7ff0a53b295535f26d8e72d5f2e3",
+        "type": "file"
+      },
+      {
+        "path": "tools/convert_source_rendering.py",
+        "sha": "0693cac935b7f53fc476d2e3b60b3badb5aced61",
+        "type": "file"
+      }
+    ],
+    "currentMapQueryGitBlob": "93a2ca3a65b0413c6c1b74d2ebe237d949d65767",
+    "finding": "No equivalent per-material source-fact API in inspected map query or material-named tools; existing rendering converter retained.",
+    "materialNamedTools": [
+      {
+        "path": "skill-duplicate-v4-integrity/materialize_cohort.py",
+        "sha": "c5cda5f56d4491e74d27f3e1468f69a27f13eb15",
+        "type": "blob"
+      },
+      {
+        "path": "skill-helper-v3-integrity/materialize_cohort.py",
+        "sha": "cd87f8688190e43d6fec27fefe9e6975491b84f0",
+        "type": "blob"
+      },
+      {
+        "path": "skill-int32-integrity/materialize_shards.py",
+        "sha": "236596f4a2c98ec699c315cd0c5f6dd80b36f6c2",
+        "type": "blob"
+      }
+    ],
+    "scope": "Pinned tools tree path inventory, map query content, converter material-method inspection",
+    "toolsEntries": 1153,
+    "toolsTree": "c95dfd2efeb775712d95ab6ba3ada0f2da9493ad",
+    "toolsTreeTruncated": false
+  },
+  "declaredRenderingSourceDependenciesByteClosed": false,
+  "engineIncludeExpansionVerified": false,
+  "excludedExecution": [
+    "Original converters",
+    "Unity",
+    "Original game",
+    "Host",
+    "Lua",
+    "Shaders",
+    "Renderer",
+    "GPU"
+  ],
+  "files": [
+    {
+      "bytes": 4405,
+      "gitBlob": "06da4eeb0ccb4f21ca2636327e1d8e1a63d2125d",
+      "path": "config/source-material-contract/map134-inputs.v1.json.gz",
+      "sha256": "d9b9fe14b5a2d55b6b2a21419f855c7cd0b137a9faad9e8b99a07f441475f20a"
+    },
+    {
+      "bytes": 6595,
+      "gitBlob": "5e80e62fa74a6ee26c6def46ca9b0a85a6d756f1",
+      "path": "config/source-material-contract/map134.v1.json.gz",
+      "sha256": "951dcd979138b0dfbd8118c9f5a2a0390174b33758d41f797bfb74e04f62f9cd"
+    },
+    {
+      "bytes": 8577,
+      "gitBlob": "785c0daabd5a431cef755a15a7c860aabbaf6960",
+      "path": "docs/source-material-contract/MAP134-CONTRACT.md",
+      "sha256": "53208cb2318a6044aa0d2783d3786c0848cdf85702cbac4ea53a5e255ae19e3e"
+    },
+    {
+      "bytes": 829,
+      "gitBlob": "eea9f1abb8c30302a0fa1a3a9eb64dd6d2ac8f0f",
+      "path": "tools/source-material-contract/derive_catalog.py",
+      "sha256": "0da34646bc9ff2073f7b0df779a1cb8924be74c7bee21a486b4f8585ba54b6ba"
+    },
+    {
+      "bytes": 4595,
+      "gitBlob": "f2400ec819f1120e2b26b211051d8daabce97e4c",
+      "path": "tools/source-material-contract/query_configuration.py",
+      "sha256": "638f5244f43e5d2372fe168ef9938648912ac46cf9109f1953fdb0e6981dfae6"
+    },
+    {
+      "bytes": 16441,
+      "gitBlob": "9f95d6066f681e02211c23daada10c0fd0ace383",
+      "path": "tools/source-material-contract/source_facts.py",
+      "sha256": "9dce43bc3e4c96905c2edb9ff6d1001022d175fa575d2dcb76d82789b2ae7677"
+    },
+    {
+      "bytes": 11631,
+      "gitBlob": "6ade7be99519fae3240d62f4763ac9022fde1d51",
+      "path": "tools/source-material-contract/test_material_contract.py",
+      "sha256": "a8a4b3ab9e9909bb5f3ffb85ed1cf869f6ccdad98f58b4ebe56a308cd82459d3"
+    }
+  ],
+  "genericRendererBehaviorProven": false,
+  "kind": "map134-material-source-fact-integrity",
+  "originalCompiledShaderEquivalenceProven": false,
+  "renderReady": false,
+  "runtimeActivation": false,
+  "runtimeMainTextureBindingProven": false,
+  "scope": "ExactOfflineSnapshotDataAndReaderTestsOnly",
+  "sourceCounts": {
+    "exportedRenderingSnapshots": 1,
+    "exportedSpriteTextureGuids": 3,
+    "materialMeta": 17,
+    "materialYaml": 17,
+    "shaderMeta": 8,
+    "shaderText": 1,
+    "sourceScenes": 1,
+    "sourceSpriteRendererDraws": 20,
+    "supplementalWitnesses": 43
+  },
+  "status": "PASS",
+  "testEvidence": {
+    "frozenMap134ManifestPayloadsUnchanged": 22,
+    "independentReadOnlyReview": "NoRemainingBlockingFindings_IdentifiedHardeningFixedAndRegressed",
+    "originalByteRederive": "BYTE_IDENTICAL",
+    "passed": 37,
+    "skipped": 0,
+    "tests": 37
+  },
+  "version": 1
+}

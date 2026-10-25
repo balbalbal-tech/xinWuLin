@@ -1,0 +1,15 @@
+{
+  "scope": "isolated checkout byte preservation; no Windows game/runtime execution",
+  "files": 8,
+  "newExactProtectedPaths": [
+    "docs/source-material-contract/MAP134-CONTRACT.md",
+    "docs/source-material-contract/evidence-integrity.json",
+    "tools/source-material-contract/derive_catalog.py",
+    "tools/source-material-contract/query_configuration.py",
+    "tools/source-material-contract/source_facts.py",
+    "tools/source-material-contract/test_material_contract.py"
+  ],
+  "beforeMismatches": 6,
+  "afterMismatches": 0,
+  "userSettingsChanged": false
+}
