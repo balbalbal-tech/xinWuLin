@@ -72,7 +72,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
     {
         _state = state; _save = save; _clock = clock ?? TimeProvider.System;
         _random = random ?? ((min, max) => RandomNumberGenerator.GetInt32(min, checked(max + 1)));
-        _items = TurnInItemCatalog.LoadVerified(Path.Combine(dataRoot, "ItemSources"));
+        _items = TurnInItemCatalog.LoadCanonical();
         _access = WantedTaskAccess.LoadLifecycleVerified(Path.Combine(dataRoot, "TaskSources"));
         _catalog = WantedLifecycleSource.LoadCatalog(Path.Combine(dataRoot, "LifecycleSources"));
         _switches = new() { [_catalog.SwitchId] = _catalog.SwitchEnabled ? 1 : 0 };
@@ -628,7 +628,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
     {
         if (input is null || input.Version != 1 || input.ProvenanceKind is not ("trusted-existing-state" or "new-test-fixture" or "explicit-new-player-state") ||
             !Metadata(input.ProvenanceDescription, 512) || input.Profiles is not { Count: >= 1 and <= 100 }) throw new InvalidDataException("wanted_lifecycle_import_schema");
-        var catalog = TurnInItemCatalog.LoadVerified(Path.Combine(dataRoot, "ItemSources"));
+        var catalog = TurnInItemCatalog.LoadCanonical();
         _ = WantedTaskAccess.LoadLifecycleVerified(Path.Combine(dataRoot, "TaskSources"));
         _ = WantedLifecycleSource.LoadCatalog(Path.Combine(dataRoot, "LifecycleSources"));
         var proposal = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json), BusinessStore.Json)!;

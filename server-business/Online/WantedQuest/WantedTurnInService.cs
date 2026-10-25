@@ -47,7 +47,7 @@ internal sealed class WantedTurnInService : IDisposable
     {
         _state = state; _save = save; _clock = clock ?? TimeProvider.System;
         _random = random ?? ((minimum, maximum) => RandomNumberGenerator.GetInt32(minimum, checked(maximum + 1)));
-        _catalog = TurnInItemCatalog.LoadVerified(Path.Combine(dataRoot, "ItemSources"));
+        _catalog = TurnInItemCatalog.LoadCanonical();
         _taskAccess = WantedTaskAccess.LoadVerified(Path.Combine(dataRoot, "TaskSources"));
         Validate(state.WantedTurnIns, state);
         foreach (var p in state.WantedTurnIns.Values) new TurnInInventory(p.Inventory, _catalog).Validate();
@@ -297,7 +297,7 @@ internal sealed class WantedTurnInService : IDisposable
         if (input is null || input.Version != 1 || input.ProvenanceKind is not ("trusted-existing-state" or "new-test-fixture") ||
             !Metadata(input.ProvenanceDescription, 512) || input.Profiles is not { Count: >= 1 and <= 100 })
             throw new InvalidDataException("wanted_turnin_import_schema");
-        var catalog = TurnInItemCatalog.LoadVerified(Path.Combine(dataRoot, "ItemSources"));
+        var catalog = TurnInItemCatalog.LoadCanonical();
         var access = WantedTaskAccess.LoadVerified(Path.Combine(dataRoot, "TaskSources"));
         // Build and validate a completely detached proposal. Invalid imports change nothing.
         var proposal = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json), BusinessStore.Json)!;

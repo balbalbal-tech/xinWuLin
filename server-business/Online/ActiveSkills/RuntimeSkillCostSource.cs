@@ -32,8 +32,27 @@ internal static class RuntimeSkillCostSource
             if(actual!=row.Cost.Amount)throw new InvalidDataException("skill_cost_source_amount_mismatch");
         }
     }
+    // One immutable, lazy record snapshot per already-configured source/level.
+    // All parameter consumers share this read; no source clone or reload surface.
+    private sealed record LevelSnapshot(MobileSkillRuntimeConfiguration Configuration,
+        IReadOnlyDictionary<(int Source,int Level),Lazy<IReadOnlyList<(string Category,int Index,string Value)>>> Records);
+    private static readonly Lazy<LevelSnapshot> Snapshot=new(()=>
+    {
+        var configuration=MobileSkillRuntimeConfiguration.Current;
+        return new(configuration,configuration.Rows.ToDictionary(r=>(r.SourceSkillId,r.Level),
+            r=>new Lazy<IReadOnlyList<(string Category,int Index,string Value)>>(()=>ReadConfiguredLevelCore(r.SourceSkillId,r.Level))));
+    });
     // Source records only. This does not register a handler or admit a cast.
     internal static IReadOnlyList<(string Category,int Index,string Value)> ReadConfiguredLevel(int sourceSkillId,int level)
+    {
+        var snapshot=Snapshot.Value;
+        if(!ReferenceEquals(snapshot.Configuration,MobileSkillRuntimeConfiguration.Current))
+            throw new InvalidDataException("skill_level_source_configuration_replaced");
+        if(!snapshot.Records.TryGetValue((sourceSkillId,level),out var records))
+            throw new NotSupportedException("skill_level_source_not_configured");
+        return records.Value;
+    }
+    private static IReadOnlyList<(string Category,int Index,string Value)> ReadConfiguredLevelCore(int sourceSkillId,int level)
     {
         var configuration=MobileSkillRuntimeConfiguration.Current;
         var row=configuration.Rows.SingleOrDefault(r=>r.SourceSkillId==sourceSkillId&&r.Level==level)

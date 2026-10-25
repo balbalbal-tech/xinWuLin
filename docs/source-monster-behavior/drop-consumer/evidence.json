@@ -1,0 +1,79 @@
+{
+  "originalRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "firstLoadBase": "0x400000",
+  "ranges": [
+    {
+      "start": "0x4cc7ab",
+      "endExclusive": "0x4cc948",
+      "bytes": 413,
+      "sha256": "a909fa68f032e01d1b2a2cf052d6485706f4c19da74c64a6d066a962d6c9838f",
+      "disassembly": "repetition-and-gate.asm"
+    },
+    {
+      "start": "0xaaa0e8",
+      "endExclusive": "0xaaa11b",
+      "bytes": 51,
+      "sha256": "b61a3270c51cad1d35680c2ac7029f6e25ad8fcfb870b57ad81a5939424979a0",
+      "disassembly": "gate-helper.asm"
+    },
+    {
+      "start": "0xf628b4",
+      "endExclusive": "0xf628c6",
+      "bytes": 18,
+      "sha256": "27bb58c7439f6e6092f32c41de04e1eb00e5b77c82a915954c7feecc9e08cf65",
+      "disassembly": "rng-state-setter.asm"
+    },
+    {
+      "start": "0xf62943",
+      "endExclusive": "0xf6294f",
+      "bytes": 12,
+      "sha256": "d2c36307b84c1a50569f6f5961ee1e0c033bbce975cc59716c0272d0f6b1c7e0",
+      "disassembly": "rng-state-getter.asm"
+    },
+    {
+      "start": "0x5b7c2f",
+      "endExclusive": "0x5b7ca7",
+      "bytes": 120,
+      "sha256": "638384b38e4298c48a85123703f797dc9d28821868b22bb495de25c0ebb150b9",
+      "disassembly": "first-caller-branch.asm"
+    },
+    {
+      "start": "0x5b8057",
+      "endExclusive": "0x5b80bd",
+      "bytes": 102,
+      "sha256": "3841c35fc23492e5476b2481ee98f8659e4140dd2e3704a7f6465a32bc62e550",
+      "disassembly": "second-caller-branch.asm"
+    },
+    {
+      "start": "0x4b04e7",
+      "endExclusive": "0x4b0505",
+      "bytes": 30,
+      "sha256": "629088f55c8ef4a79d4c59ba55cbe3a142ee8aa1bf14e8da40fa4e166e288b75",
+      "disassembly": "startup-seed.asm"
+    },
+    {
+      "start": "0xc47e87",
+      "endExclusive": "0xc47eed",
+      "bytes": 102,
+      "sha256": "9f70e22afc555fe4fa2637d1021931016136bc2519b64a97f208f7f9a563425e",
+      "disassembly": "save-reseed-restore-example.asm"
+    }
+  ],
+  "enclosingFdes": [
+    {
+      "start": "0x4cbe3a",
+      "endExclusive": "0x4ccbcf",
+      "sha256": "adde3a64a6d9702efe1f063d786e2bb107578efac6d7cfadf63ab01d155861df",
+      "fullDisassembly": "retained locally, not published"
+    },
+    {
+      "start": "0x5b6bfe",
+      "endExclusive": "0x5b880c",
+      "sha256": "3d31a48ce53b19d3b0f963a86707d43b9fa824e560b9e723c7bfb9b77e18db1a",
+      "fullDisassembly": "retained locally, not published"
+    }
+  ],
+  "scope": "static disassembly; no original execution",
+  "runtimeDropEnabled": false
+}

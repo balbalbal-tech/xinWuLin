@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -42,12 +43,9 @@ public sealed class TurnInItemCatalog
     public static TurnInItemCatalog LoadVerified(string sourceDirectory)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceDirectory);
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        Encoding encoding = Encoding.GetEncoding("GB18030", EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
-        var items = new Dictionary<(int, int, int), TurnInItemTemplate>();
-        foreach (Pin pin in Pins)
+        return LoadCore(pin =>
         {
-            // One opened handle; the pinned hash covers the exact bounded bytes subsequently parsed.
+            // Independent raw-source API retained for bounded source verification.
             using var stream = new FileStream(Path.Combine(sourceDirectory, pin.File), FileMode.Open, FileAccess.Read, FileShare.Read);
             byte[] buffer = new byte[pin.Length + 1];
             int count = 0;
@@ -57,6 +55,22 @@ public sealed class TurnInItemCatalog
                 if (read == 0) break;
                 count += read;
             }
+            return buffer.AsSpan(0,count).ToArray();
+        });
+    }
+
+    // Shipping selection stays the same six row pins, not every configured item.
+    internal static TurnInItemCatalog LoadCanonical() => LoadCore(pin =>
+        CanonicalItemSourceRowBytes.ReadCrLfSlice(SourceItemConfiguration.Current,pin.Path,pin.Line,pin.Length,pin.Sha256));
+
+    private static TurnInItemCatalog LoadCore(Func<Pin,byte[]> read)
+    {
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        Encoding encoding = Encoding.GetEncoding("GB18030", EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
+        var items = new Dictionary<(int, int, int), TurnInItemTemplate>();
+        foreach (Pin pin in Pins)
+        {
+            byte[] buffer=read(pin);int count=buffer.Length;
             if (count != pin.Length || !Convert.ToHexString(SHA256.HashData(buffer.AsSpan(0, count))).Equals(pin.Sha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("wanted_item_source_identity:" + pin.File);
             string row = encoding.GetString(buffer, 0, count);
