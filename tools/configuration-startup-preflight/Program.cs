@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v6.json"));
-if(Hash(expectedBytes)!="94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v7.json"));
+if(Hash(expectedBytes)!="43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -82,6 +82,11 @@ foreach(var pin in expected.GetProperty("ordinaryL1Rows").EnumerateArray()) {
  if(rowSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_ordinary_l1_row_pin:"+id);
  Record("ordinaryL1Row",new{sourceSkillId=id,level,rowSha256,row});
 }
+var daxumiPin=expected.GetProperty("daxumiL1Row");
+if(daxumiPin.GetProperty("sourceSkillId").GetInt32()!=41||daxumiPin.GetProperty("level").GetInt32()!=1)throw new InvalidDataException("preflight_daxumi_l1_domain");
+var daxumiRow=DaxumiSource.Row(41,1);string daxumiRowSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(daxumiRow));
+if(daxumiRowSha256!=daxumiPin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_daxumi_l1_row_pin");
+Record("daxumiL1Row",new{sourceSkillId=41,level=1,rowSha256=daxumiRowSha256,row=daxumiRow});
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

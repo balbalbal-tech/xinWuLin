@@ -18,9 +18,7 @@ internal static class DaxumiSource
     {
         if (skill != RootSkill || level != 1)
             throw new NotSupportedException("daxumi_source_outside_41_L1");
-        return new(skill, level, 11, 96, 200, 2,
-            "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
-            "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100");
+        return ConfiguredDaxumiL1Parameters.Create(skill,level);
     }
 
     internal static int GasCost(int current) => ActiveSkillArithmetic.GasCost(2, 0, 0, current);

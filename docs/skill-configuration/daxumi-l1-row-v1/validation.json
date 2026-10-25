@@ -1,0 +1,122 @@
+{
+  "dateUtc": "2026-10-25",
+  "integrity": {
+    "status": "DAXUMI_EXISTING_L1_ROW_CONFIGURATION_INTEGRITY_PASS",
+    "sourceSkillId": 41,
+    "level": 1,
+    "originalMaxLevel": 7,
+    "originalRecordComparisons": 6,
+    "originalMasterCellComparisons": 61,
+    "completeRowFieldEquality": true,
+    "serializedRowSha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390",
+    "embeddedResourceSha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b",
+    "rejectedCases": 99,
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "unchangedProviderBoundary": {
+    "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+    "providerGuardAndErrorIdentical": true,
+    "nonRowPrefixIdentical": true,
+    "completeNonRowTailIdentical": true,
+    "nonRowTailSha256": "063f1019e29b64ab85ac5763207ab9dd34c65b00d90e86d8ad1d3214f089c3a2",
+    "includes": [
+      "GasCost",
+      "AddEnemyDefensePercent",
+      "SelectStage",
+      "Resolve",
+      "RequireFiniteProfile"
+    ]
+  },
+  "preflightV7": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "sourcePins": 46,
+    "resourcePins": 43,
+    "runtimeSources": 29,
+    "runtimeCostRows": 26,
+    "outputLines": 69,
+    "priorV6NoncheckpointObservationsIdentical": 66,
+    "newDaxumiRow": {
+      "sourceSkillId": 41,
+      "level": 1,
+      "rowSha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390",
+      "row": {
+        "SkillId": 41,
+        "Level": 1,
+        "BurstRaw": 11,
+        "UseRange": 96,
+        "DamageX": 200,
+        "DefenseAmplifierZ": 2,
+        "DamageVector": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100",
+        "AmplifierVector": "damage_attack_enemy_def_add,0,0,0,0,0,0,0,0,0,2,0,0,0,100,100"
+      }
+    },
+    "evidenceSha256": "6036e09031ec1321ddcab76abdce53549687474d091d6b3a733c64731441cdc1",
+    "negativeCases": [
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-v7-manifest",
+        "rejectedBeforeConsumerOutput": true
+      }
+    ],
+    "expectedV1ThroughV6Untouched": true,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "hostEntryPointExecuted": false,
+    "rngExecuted": false
+  },
+  "builds": {
+    "actualHostAndFocusedChecker": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:02:05.88",
+      "projectOutputs": 72,
+      "logSha256": "ef98b59d019d3753c9b5304a877f9cbdd4ae4022044cb05a14d98e2da4b2df72"
+    },
+    "actualHostAndPreflight": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:11.52",
+      "projectOutputs": 72,
+      "logSha256": "3310cf510db4991f49b33c4e821ab8764cd52ef33d5af97dff38162529f1b3fa"
+    }
+  },
+  "consumerImpact": {
+    "priorLock": "tools/configuration-startup-preflight/expected.v6.json",
+    "existingChangedPin": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "refresh": "tools/configuration-startup-preflight/expected.v7.json",
+    "newReviewedSourceCount": 3,
+    "newResourceCount": 1,
+    "runtimeCostOrSourcesChanged": false,
+    "historicalExpectedV1ThroughV6Untouched": true,
+    "queryInputsChanged": false,
+    "type1PrimaryExecutionParametersChanged": false
+  }
+}

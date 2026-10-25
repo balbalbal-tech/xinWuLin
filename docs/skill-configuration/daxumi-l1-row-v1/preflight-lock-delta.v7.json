@@ -1,0 +1,43 @@
+{
+  "existingPinChanges": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "beforeSha256": "7d8dc54274b91f08553efb6ac141f709360caf36eeb58d7b2bf40645a19a20c0",
+      "afterSha256": "e0cfb563cf976882c71503eacdc971d52d22ce55c13be60e43c0fa73ecb35ffe"
+    }
+  ],
+  "newSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "sha256": "84838c0c06b02a09b648c2a6af4b4df0d5085326e86e07318656fe59fe47a327"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+      "sha256": "192fa22cdf7f22486c8db5f7ace36b649f737afd80ada283d30099ea523f3d84"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+      "sha256": "1aaff203de4f08d7c53bf509f4694f2b79245dc429dad3b71a8723d4a9fc900e"
+    }
+  ],
+  "newResource": {
+    "name": "ConfiguredRootLevels.Daxumi41L1",
+    "bytes": 1677,
+    "sha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b"
+  },
+  "newExpectedManifestSha256": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd",
+  "daxumiL1Row": {
+    "sourceSkillId": 41,
+    "level": 1,
+    "sha256": "8ea505d185f63530e46359971e68ca9d2e485df77e515007871f557c52fef390"
+  },
+  "sourceCount": 46,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "prerequisite": {
+    "manifest": "skill-ordinary-l1-configuration-20261025/manifest.json",
+    "sha256": "8d1587df016fd6a79979bfbef36b6deced7f8de48833f41b824627dc544dcda2",
+    "ordinarySnapshotSha256": "53608f28c447b44df617e36a50f021edbb69833edc7902c02ceee7d3f777a239"
+  }
+}

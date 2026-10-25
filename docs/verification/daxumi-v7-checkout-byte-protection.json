@@ -1,0 +1,16 @@
+{
+  "before": {
+    "pins": 5,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+      "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+      "tools/configuration-startup-preflight/expected.v7.json"
+    ]
+  },
+  "after": {
+    "pins": 5,
+    "mismatches": []
+  },
+  "scope": "Five exact newly consumed Daxumi/preflight bytes; no runtime execution"
+}
