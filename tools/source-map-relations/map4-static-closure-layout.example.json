@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "4": {
+      "name": "10004_emei",
+      "mapPayload": "../../client/assets/maps/10004_emei/map.json",
+      "renderPayload": "../../client/assets/maps/10004_emei/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map4/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "96c8131810cb0c49a377b9b6b941a41fc862b4eb7d966b024fd27187dd18f93f",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map4/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "aa2af836b52fece175628c95488ea631dd9a9fecc62aaea39a8fe8ca35cbf2f4"
+}

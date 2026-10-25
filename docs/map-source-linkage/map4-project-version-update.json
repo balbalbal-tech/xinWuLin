@@ -1,0 +1,42 @@
+{
+  "schema": "exact-pinned-export-project-version-update-v1",
+  "status": "PresentVerified_ExportProjectDeclarationOnly",
+  "historicalBoundedCacheAudit": {
+    "path": "map-unity-version-evidence-20261025/result.json",
+    "sha256": "1bf221615ec3fcde1f0d0b7485023234a2149d8a2cc6efb7cd127c7ada915210",
+    "unchanged": true,
+    "priorUnknownScopeStillAccurateAtItsRecordedInputs": true
+  },
+  "newEvidencePath": "map4-source-recovery-20261025/audit/project-version-evidence.json",
+  "newEvidenceSha256": "d71161e855198b688194d7b86764355b0d2a2af80d148a8852fdf4961af3cff4",
+  "auxiliaryIndexPath": "map4-source-recovery-20261025/audit/auxiliary-source-witnesses.v1.json.gz",
+  "auxiliaryIndexSha256": "f896554c264b3d48c220953bafa296c017b84f6aebe3b739fd206f0ef64f8305",
+  "sourceReceipt": {
+    "path": "ProjectSettings/ProjectVersion.txt",
+    "bytes": 89,
+    "sha256": "e3263866efd72cadc04a9201805b50df0d7e8d3e946fec78f06b231eb865d45e",
+    "gitBlob": "5fcf4e261f7bf7559fc3df910172048577bd9d9b",
+    "verified": true,
+    "repository": "balbalbal-tech/jianxia2",
+    "revision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "auxiliaryOnly": true,
+    "notAddedToDeclaredMapSourceIndex": true,
+    "proofMethod": "PinnedConnectorFetchFileDecodedBase64PlusGitBlobSHA1"
+  },
+  "actualOriginalBytesReverified": true,
+  "declaredExportProjectEditorVersion": "2021.3.45f2c1",
+  "declaredExportProjectEditorVersionWithRevision": "2021.3.45f2c1 (8058fe21db2f)",
+  "exactPinnedExportProjectDeclarationProven": true,
+  "retailRuntimeVersionProven": false,
+  "originalAuthoringPipelineVersionProven": false,
+  "UnityCgSourceVersionOrBytesProven": false,
+  "shaderIncludeCompatibilityProven": false,
+  "shaderRuntimeEquivalenceClaimed": false,
+  "declaredMapOrMaterialIndexesChanged": false,
+  "materialClosureFlagsChanged": false,
+  "externalReadsPerformedByThisUpdate": 0,
+  "installationsPerformed": false,
+  "runtimeActivation": false,
+  "renderReady": false,
+  "remainingProducerGap": "Original runtime/build provenance and matching original UnityCG/builtin include artifact identity; the exact export-project declaration alone does not establish them."
+}

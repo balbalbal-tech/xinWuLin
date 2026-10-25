@@ -95,6 +95,10 @@ STATIC_MAP7_PATH = 'source-map-render-closure-map7/closure.v1.json.gz'
 STATIC_MAP7_PIN = '664b73c4119cdf0350386a344bd6058154523792fc32afaa7097c2a87fc0f1ab'
 STATIC_MAP7_SOURCE_PIN = 'eb1db7e4c2c99645f174e327a6ff97c60d1aa76f733d52c6716c86ffe64bc565'
 STATIC_MAP7_CONVERTED_PIN = '54adb4be50152b8829cf40472b362832658e2cbbc1d2658ad83800ba7b9210fa'
+STATIC_MAP4_PATH = 'source-map-render-closure-map4/closure.v1.json.gz'
+STATIC_MAP4_PIN = 'be82d24b3bfaa75660783dd36ad21abed20fc2cec8a47c090e069e5886fe70e9'
+STATIC_MAP4_SOURCE_PIN = '96c8131810cb0c49a377b9b6b941a41fc862b4eb7d966b024fd27187dd18f93f'
+STATIC_MAP4_CONVERTED_PIN = 'aa2af836b52fece175628c95488ea631dd9a9fecc62aaea39a8fe8ca35cbf2f4'
 STATIC_MAP7_HIERARCHY_PATH = 'source-map-render-closure-map7/source-hierarchy-evidence.json.gz'
 STATIC_MAP7_HIERARCHY_PIN = 'cae9859e3aa9bab7f215c31226bcd2372c868ea01a98b23caf5258607a79cff4'
 STATIC_MAP7_COVERAGE_PATH = 'source-map-render-closure-map7/omitted-source-asset-coverage.json.gz'
@@ -332,7 +336,8 @@ class MapConfiguration:
             (STATIC_MAP34_PATH, STATIC_MAP34_PIN, (34,), STATIC_MAP34_SOURCE_PIN, STATIC_MAP34_CONVERTED_PIN),
             (STATIC_MAP5_PATH, STATIC_MAP5_PIN, (5,), STATIC_MAP5_SOURCE_PIN, STATIC_MAP5_CONVERTED_PIN),
             (STATIC_MAP22_PATH, STATIC_MAP22_PIN, (22,), STATIC_MAP22_SOURCE_PIN, STATIC_MAP22_CONVERTED_PIN),
-            (STATIC_MAP7_PATH, STATIC_MAP7_PIN, (7,), STATIC_MAP7_SOURCE_PIN, STATIC_MAP7_CONVERTED_PIN))
+            (STATIC_MAP7_PATH, STATIC_MAP7_PIN, (7,), STATIC_MAP7_SOURCE_PIN, STATIC_MAP7_CONVERTED_PIN),
+            (STATIC_MAP4_PATH, STATIC_MAP4_PIN, (4,), STATIC_MAP4_SOURCE_PIN, STATIC_MAP4_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
