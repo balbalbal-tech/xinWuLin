@@ -133,4 +133,9 @@ class Parser(unittest.TestCase):
    self.skipTest('optional exact association fixture not materialized')
   layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'67':{'name':'10067_yurongfeng'}}}
   self.assertEqual(a.explicit_map_associations(layout,(67,))[67],'Assets/AssetUse/Scene/10067_yurongfeng.unity')
+ def test_map38_explicit_association(self):
+  workspace=fixture_root();path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz';self.fixture_available(path)
+  layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'38':{'name':'10038_kunlun'}}}
+  self.assertEqual(a.explicit_map_associations(layout,(38,))[38],'Assets/AssetUse/Scene/10038_kunlun.unity')
 if __name__=='__main__':unittest.main()
+
