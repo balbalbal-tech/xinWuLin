@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "authority": "optional-empty-script-default-table-diagnostic-input-catalog",
+  "publishedInputCommit": "4d281589319c35f14fbff15c333633f6e598af97",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "baseCatalogSha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+  "projectionAuthority": "empty-level-script-default-table-assignment-diagnostic-not-runtime-admission",
+  "budgets": {
+    "files": 4,
+    "storedPerFile": 262144,
+    "canonicalPerFile": 262144,
+    "storedTotal": 524288,
+    "canonicalTotal": 524288
+  },
+  "inputs": [
+    {
+      "role": "verifier",
+      "path": "tools/skill-empty-script-defaults-integrity/verify.py",
+      "format": "raw",
+      "bytes": 10277,
+      "sha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7",
+      "gitBlob": "036099187397eebcc8449892038e94b441713c2a",
+      "canonicalBytes": 10277,
+      "canonicalSha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7"
+    },
+    {
+      "role": "projection",
+      "path": "config/skill-configuration/empty-script-table-defaults.v1.json",
+      "format": "json",
+      "bytes": 70427,
+      "sha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca",
+      "gitBlob": "277b7f785d9d040ea7f8a1f048e94c4dd75e03f7",
+      "canonicalBytes": 70427,
+      "canonicalSha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca"
+    },
+    {
+      "role": "native-evidence",
+      "path": "docs/skill-configuration/empty-script-defaults-v1/native-evidence.json",
+      "format": "json",
+      "bytes": 35761,
+      "sha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5",
+      "gitBlob": "e6f000e12709e02c0693fefd071d05ab23be6184",
+      "canonicalBytes": 35761,
+      "canonicalSha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5"
+    },
+    {
+      "role": "disassembly",
+      "path": "docs/skill-configuration/empty-script-defaults-v1/bounded-native-disassembly.txt",
+      "format": "raw",
+      "bytes": 122910,
+      "sha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527",
+      "gitBlob": "0b2c95a78113bdde7032aab8a5f09382ce027207",
+      "canonicalBytes": 122910,
+      "canonicalSha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527"
+    }
+  ],
+  "reusedBaseInputs": [
+    "config/skill-configuration/all-source-skills.v1.json.gz",
+    "config/skills/source-script-index-v1.json"
+  ],
+  "excludedFiles": [
+    "docs/skill-configuration/empty-script-defaults-v1/README.md",
+    "docs/skill-configuration/empty-script-defaults-v1/validation.json",
+    "tools/skill-empty-script-defaults-integrity/test_verify.py"
+  ],
+  "runtimeAdmissionChanged": false
+}

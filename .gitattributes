@@ -889,3 +889,7 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 # Exact native proof bytes used by the empty-script default diagnostic.
 /docs/skill-configuration/empty-script-defaults-v1/native-evidence.json -text
 /docs/skill-configuration/empty-script-defaults-v1/bounded-native-disassembly.txt -text
+
+# Raw-byte optional table-default diagnostic catalog and pinned verifier.
+/tools/skill-configuration-query/table-default-diagnostic-catalog.v1.json -text
+/tools/skill-empty-script-defaults-integrity/verify.py -text

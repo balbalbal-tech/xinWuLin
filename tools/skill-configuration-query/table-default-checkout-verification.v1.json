@@ -1,0 +1,16 @@
+{
+  "scope": "isolated checkout byte preservation, not Windows runtime or gameplay",
+  "files": [
+    {
+      "path": "tools/skill-configuration-query/table-default-diagnostic-catalog.v1.json",
+      "sha256": "e56a9b00004168766f694af5103c659be591c5e575793a551b22240360126600"
+    },
+    {
+      "path": "tools/skill-empty-script-defaults-integrity/verify.py",
+      "sha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7"
+    }
+  ],
+  "beforeMismatches": 2,
+  "afterMismatches": 0,
+  "userSettingsChanged": false
+}

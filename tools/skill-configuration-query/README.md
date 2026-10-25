@@ -48,7 +48,7 @@ All **2,895 master rows** are directly queryable. **2,835 indexed master rows** 
 
 The other 60 master rows retain original classifications:
 
-- **41 `no-level-script`**: the pinned master's LvlSetScript field is literally empty. Five of these also have unknown maximum (IDs 18, 19, 20, 669, 2006). This does **not** claim default-only behavior is implemented or playable; native table-default precedence remains unestablished.
+- **41 `no-level-script`**: the pinned master's LvlSetScript field is literally empty. Five of these also have unknown maximum (IDs 18, 19, 20, 669, 2006). This does **not** claim default-only behavior is implemented or playable. A separately published static-native diagnostic now establishes narrow scalar-default ordering; the optional accessor below exposes it without changing the original literal-query responses.
 - **19 `missing-exact-path`**: nonempty original paths absent from the pinned source index's exact-path resolution. No alternative path is guessed.
 
 Both classifications include original raw path, raw-row SHA-256, source line, maximum and separate `levelDomainStatus`. They are distinct from the **19 unsupported unique-script levels** still present among indexed scripts: 11 curve-result-domain levels and 8 malformed magic-record levels. Alias expansion makes these 39 unsupported master-row levels (30 Dragon alias levels, one ID 2444 level and eight ID 222 levels). None are repaired or promoted. All results state `grantsRuntimeAdmission: false`; the existing 26 runtime-cost rows and runtime admission are untouched.
@@ -73,3 +73,34 @@ PYTHONPYCACHEPREFIX=/tmp/skill-query-pycache python3 -m py_compile \
 `verification-report.v1.json` records the cloud-only run: exhaustive stored-record comparisons for all four historical versions both through the full index and their explicit profiles, every master ID, alias equality, remaining-invalid reasons, physical pin/missing/canonical corruption, partial/duplicate/overlap failures, optional-profile behavior, gzip/JSON/path/budget bounds and immutable query results. These are configuration integrity checks, **not** original execution, gameplay validation or production/runtime acceptance. No existing source artifact is rewritten.
 
 Existing `tools/skill-configuration` indexes master fields and the 26 admitted costs; `tools/skill-literal-levels` and cohort tools export/validate artifacts. None provided this complete offline V1–V4 consumer. This tool reuses their published artifacts rather than duplicating their evaluators or changing those tools.
+
+## Explicit optional empty-script table-default diagnostic
+
+```sh
+python3 -B tools/skill-configuration-query/query.py . --table-default-diagnostic --id 20
+```
+
+This is a **separate row diagnostic**, not a skill-level result. The flag requires only `--id`; `--level` and `--version` are rejected. `--profile` still selects which existing literal layers the index declares; it does not alter the diagnostic's version or original source maximum. In Python:
+
+```python
+index = query.load(repository_root, table_defaults=True)
+diagnostic = index.table_default_diagnostic(20)
+ordinary = index.query(20, 1)  # unchanged no-level-script / non-readable result
+```
+
+`load(root)` never opens the optional catalog, verifier, projection or proof files. Calling the accessor on such an index rejects with `table_default_diagnostic_not_declared`. Explicit selection adds **four** pinned inputs through immutable `table-default-diagnostic-catalog.v1.json`: the previously published configuration verifier, projection JSON, native-evidence JSON and bounded disassembly. The already validated master coverage and source index are reused in memory. No new source parser/index is introduced.
+
+All four files must pass exact raw SHA-256/Git-blob/size pins before the verifier's exact bytes are compiled in memory. Only this project's published Python configuration verifier runs—never original GS or Lua. Its existing projection function validates the diagnostic; a thin join then checks all 41 IDs, source lines, raw-row hashes, original maxima and literally empty script paths against the ordinary index. Missing or corrupt declared inputs reject the entire selected load, even for unrelated/unknown IDs or earlier profiles. There is no fallback. README documents, prior test reports and native ELF binaries are not runtime dependencies of this accessor.
+
+The optional input publication is `4d281589319c35f14fbff15c333633f6e598af97`; the original 51-input catalog and its publication identity remain unchanged. Optional data budgets are 256 KiB per file and 512 KiB total, both stored and canonical; actual four-file size is 239,375 bytes. The catalog itself is exactly 2,771 pinned bytes. The additive worst-case limits, including this catalog, are the base 12 MiB stored / 40 MiB canonical plus 512 KiB + 2,771 bytes; optional inputs are uncompressed. Selection reads no extra original sources.
+
+The result carries separate diagnostic version/catalog/artifact provenance and `available`, not literal readability. All 41 original empty-script rows are available, including 35 with no named DefaultAttrib assignment. Six rows contain 11 assignments. All other known IDs explicitly return `outside-empty-script-diagnostic-cohort`; unknown IDs remain explicit. Five original unknown maxima stay null; native integer-read defaults appear only inside the diagnostic, with no authority to enumerate levels. Returned data is detached from the immutable index.
+
+No default value is merged into `records`; no new level, alias, playable skill, admission or runtime-cost row is created. Ordinary `query()` and `summary()` responses remain byte-for-byte identical even on an optionally loaded index. Their historical `tableDefaultMerge` text is deliberately retained for output compatibility, not presented as a new statement that the separate static proof is absent.
+
+```sh
+python3 -B tools/skill-configuration-query/test_table_defaults.py . \
+  --report /tmp/skill-table-default-query-tests.json
+```
+
+`table-default-diagnostic-verification.v1.json` records exhaustive pre-change output fingerprints, optional absence/corruption checks, verifier-before-execution pins, source-identity joins, CLI boundaries and immutability. The original `verification-report.v1.json` is preserved as historical evidence.

@@ -27,6 +27,9 @@ MAX_FILE = 2*1024*1024
 MAX_CANONICAL = 12*1024*1024
 MAX_TOTAL_FILE = 12*1024*1024
 MAX_TOTAL_CANONICAL = 40*1024*1024
+TABLE_DEFAULT_CATALOG_SHA256 = 'e56a9b00004168766f694af5103c659be591c5e575793a551b22240360126600'
+TABLE_DEFAULT_INPUT_COMMIT = '4d281589319c35f14fbff15c333633f6e598af97'
+TABLE_DEFAULT_AUTHORITY = 'empty-level-script-default-table-assignment-diagnostic-not-runtime-admission'
 
 class IntegrityError(ValueError):
     pass
@@ -62,7 +65,7 @@ def integer(value, low, high, reason):
 def require_source(doc):
     check(doc.get('repository') == 'balbalbal-tech/gs' and doc.get('commit') == SOURCE_COMMIT, 'original_source_identity')
 
-def read_pinned(root, entry, totals):
+def read_pinned_bytes(root, entry, totals, *, raw=False):
     """No fallback: an absent/corrupt declared file rejects the entire load."""
     name = entry['path']; rel = PurePosixPath(name)
     check(not rel.is_absolute() and '..' not in rel.parts and '\\' not in name and str(rel) == name, 'input_path')
@@ -86,7 +89,7 @@ def read_pinned(root, entry, totals):
         raise IntegrityError('declared_input_missing_or_unreadable:'+name) from e
     check(len(payload) == size and sha(payload) == entry['sha256'] and git_blob(payload) == entry['gitBlob'], 'input_pin:'+name)
     data = payload
-    if entry['format'] == 'gzip-json':
+    if entry['format'] == 'gzip-json' and not raw:
         try:
             d = zlib.decompressobj(16+zlib.MAX_WBITS)
             data = d.decompress(payload, cap+1)
@@ -97,9 +100,12 @@ def read_pinned(root, entry, totals):
         except zlib.error as e:
             raise IntegrityError('invalid_gzip') from e
     else:
-        check(entry['format'] == 'json', 'input_format')
+        check(entry['format'] == ('raw' if raw else 'json'), 'input_format')
     check(len(data) == cap and sha(data) == entry['canonicalSha256'], 'canonical_pin:'+name)
-    return parse(data)
+    return data
+
+def read_pinned(root, entry, totals):
+    return parse(read_pinned_bytes(root, entry, totals))
 
 @dataclass(frozen=True)
 class Record:
@@ -142,8 +148,30 @@ class SkillConfigurationIndex:
         object.__setattr__(self, '_observations', MappingProxyType({k:tuple(v) for k,v in observations.items()}))
         object.__setattr__(self, '_summary_json', json.dumps(summary, sort_keys=True))
         object.__setattr__(self, '_inputs', tuple(inputs))
+        object.__setattr__(self, '_table_defaults_json', None)
     def summary(self):
         return json.loads(self._summary_json)
+    def table_default_diagnostic(self, source_skill_id):
+        """Separate row diagnostic. No level parameter, literal merge or admission."""
+        check(self._table_defaults_json is not None, 'table_default_diagnostic_not_declared')
+        integer(source_skill_id, 1, 2147483647, 'query_source_id')
+        result = dict(authority=TABLE_DEFAULT_AUTHORITY, diagnosticVersion=1,
+                      diagnosticCatalogSha256=TABLE_DEFAULT_CATALOG_SHA256,
+                      diagnosticInputCommit=TABLE_DEFAULT_INPUT_COMMIT,
+                      sourceCommit=SOURCE_COMMIT, sourceSkillId=source_skill_id,
+                      grantsRuntimeAdmission=False, literalRecordsMerged=False,
+                      levelMaterialization='not-performed', diagnostic=None)
+        row = self._rows.get(source_skill_id)
+        if row is None:
+            return dict(result, status='unknown-source-skill-id', available=False)
+        result.update(sourceLine=row.source_line, rawRowSha256=row.raw_row_sha256,
+                      originalMaxLevel=row.maximum, rawLevelScript=row.raw_level_script,
+                      sourceReferenceStatus=row.reference_status)
+        payload = self._table_defaults_json.get(source_skill_id)
+        if payload is None:
+            return dict(result, status='outside-empty-script-diagnostic-cohort', available=False)
+        result.update(json.loads(payload))
+        return dict(result, status='empty-script-default-table-diagnostic', available=True)
     def query(self, source_skill_id, level, version=None):
         version = self.profile_version if version is None else version
         integer(version, 1, 4, 'query_version')
@@ -343,7 +371,75 @@ def build_index(catalog, documents, profile_version):
     summary=dict(authority=AUTHORITY,sourceCommit=SOURCE_COMMIT,publishedInputCommit=PUBLISHED_INPUT_COMMIT,profile='v'+str(profile_version),catalogSha256=CATALOG_SHA256,masterRows=2895,indexedMasterRows=2835,uniqueIndexedScripts=2420,aliasExtraMasterRows=415,masterRowsWithoutLevelScript=41,masterRowsMissingExactPath=19,masterRowsWithUnknownMaximum=sum(r.maximum is None for r in rows.values()),knownMaximumMasterRowLevels=sum(r.maximum or 0 for r in rows.values()),nonIndexedKnownMaximumMasterRowLevels=sum(r.maximum or 0 for r in rows.values() if r.script_identity is None),indexedMasterRowLevels=len(observations),readableMasterRowLevels=row_readable,unsupportedMasterRowLevels=len(observations)-row_readable,uniqueScriptLevels=len(unique_levels),readableUniqueScriptLevels=unique_count,unsupportedUniqueScriptLevels=len(unique_levels)-unique_count,selectedSourceVersionsByMasterRowLevel=selected_counts,unsupportedReasonsByMasterRowLevel=unsupported_reasons,inputFiles=len(expected),declaredVersions=list(range(1,profile_version+1)),grantsRuntimeAdmission=False)
     return SkillConfigurationIndex(profile_version,rows,observations,summary,[e['path'] for e in expected])
 
-def load(root, profile='v4'):
+def join_table_defaults(index, projection, entries):
+    """Identity join only: the existing pinned verifier owns the projection rules."""
+    check(projection['schemaVersion']==1 and projection['authority']==TABLE_DEFAULT_AUTHORITY
+          and projection['sourceCommit']==SOURCE_COMMIT and projection['masterSourceSha256']==MASTER_SHA
+          and projection['sourceIndexSha256']==INDEX_SHA, 'diagnostic_source_identity')
+    check(all(projection[k] is False for k in ('runtimeAdmissionChanged','literalArtifactsChanged','combinedQueryDefaultsChanged')),
+          'diagnostic_scope')
+    expected={sid for sid,row in index._rows.items() if row.reference_status=='no-level-script'}
+    result={}
+    for diagnostic in projection['rows']:
+        sid=integer(diagnostic['sourceSkillId'],1,2147483647,'diagnostic_source_id')
+        check(sid in expected and sid not in result,'diagnostic_duplicate_or_unselected_identity')
+        row=index._rows[sid]
+        check(diagnostic['sourceLine']==row.source_line and diagnostic['rawRowSha256']==row.raw_row_sha256
+              and diagnostic['originalMaxLevel']==row.maximum
+              and diagnostic['originalRawLevelScript']==row.raw_level_script=='', 'diagnostic_master_row_identity')
+        check(diagnostic['levels']==[] and diagnostic['levelMaterialization']=='not-performed'
+              and diagnostic['grantsRuntimeAdmission'] is False and diagnostic['completeSkillConfiguration'] is False,
+              'diagnostic_level_or_admission')
+        payload=dict(artifact=entries['projection']['path'],artifactSha256=entries['projection']['sha256'],
+                     nativeEvidenceArtifact=entries['native-evidence']['path'],
+                     nativeEvidenceSha256=entries['native-evidence']['sha256'],diagnostic=diagnostic)
+        result[sid]=json.dumps(payload,ensure_ascii=False,separators=(',',':'))
+    check(set(result)==expected and len(result)==41,'diagnostic_cohort_closure')
+    return MappingProxyType(result)
+
+def load_table_defaults(root, index, documents):
+    """Optional dependency set; never called or inspected by a normal load."""
+    catalog_entry=dict(path='table-default-diagnostic-catalog.v1.json',format='json',
+                       bytes=2771,canonicalBytes=2771,sha256=TABLE_DEFAULT_CATALOG_SHA256,
+                       canonicalSha256=TABLE_DEFAULT_CATALOG_SHA256,
+                       gitBlob='b0c38c0e912b6fc66e0ef586bc312e34ad22cce2')
+    catalog=read_pinned(Path(__file__).resolve().parent,catalog_entry,[0,0])
+    check(catalog['schemaVersion']==1 and catalog['authority']=='optional-empty-script-default-table-diagnostic-input-catalog'
+          and catalog['publishedInputCommit']==TABLE_DEFAULT_INPUT_COMMIT and catalog['sourceCommit']==SOURCE_COMMIT
+          and catalog['baseCatalogSha256']==CATALOG_SHA256 and catalog['projectionAuthority']==TABLE_DEFAULT_AUTHORITY
+          and catalog['runtimeAdmissionChanged'] is False,'diagnostic_catalog_schema')
+    check(catalog['budgets']==dict(files=4,storedPerFile=256*1024,canonicalPerFile=256*1024,
+                                  storedTotal=512*1024,canonicalTotal=512*1024),'diagnostic_catalog_budgets')
+    inputs=catalog['inputs'];check(len(inputs)==4 and len({e['path'] for e in inputs})==4,'diagnostic_input_closure')
+    entries={e['role']:e for e in inputs}
+    check(set(entries)=={'verifier','projection','native-evidence','disassembly'},'diagnostic_role_closure')
+    totals=[0,0];payloads={}
+    for e in inputs:
+        integer(e['bytes'],1,256*1024,'diagnostic_file_budget')
+        integer(e['canonicalBytes'],1,256*1024,'diagnostic_canonical_budget')
+        check(e['format']==('raw' if e['role'] in ('verifier','disassembly') else 'json'),'diagnostic_input_format')
+        check(totals[0]+e['bytes']<=512*1024 and totals[1]+e['canonicalBytes']<=512*1024,'diagnostic_total_budget')
+        payloads[e['role']]=read_pinned_bytes(root,e,totals,raw=e['format']=='raw')
+    master_path,index_path=catalog['reusedBaseInputs']
+    check(master_path=='config/skill-configuration/all-source-skills.v1.json.gz'
+          and index_path=='config/skills/source-script-index-v1.json','diagnostic_reused_inputs')
+    native=parse(payloads['native-evidence']);projection=parse(payloads['projection'])
+    check(native['disassembly']['path']==entries['disassembly']['path']
+          and native['disassembly']['sha256']==entries['disassembly']['sha256'],'diagnostic_disassembly_identity')
+    # This is the exact published Python configuration verifier, not original
+    # GS/Lua. All four optional files are hashed before compiling these bytes;
+    # do not import a root-selected or second-read unpinned module.
+    namespace={'__name__':'_pinned_empty_script_defaults_v1','__file__':str(root/entries['verifier']['path'])}
+    exec(compile(payloads['verifier'],namespace['__file__'],'exec'),namespace)
+    try:
+        expected=namespace['project'](documents[master_path],documents[index_path],native)
+    except (ValueError,KeyError,TypeError) as e:
+        raise IntegrityError('diagnostic_verifier_rejected:'+str(e)) from e
+    check(projection==expected,'diagnostic_projection_content')
+    return join_table_defaults(index,projection,entries)
+
+def load(root, profile='v4', *, table_defaults=False):
+    check(type(table_defaults) is bool,'table_defaults_flag_type')
     check(type(profile) is str and profile in ('v1','v2','v3','v4'),'profile_not_declared')
     path=Path(__file__).with_name('input-catalog.v1.json')
     with path.open('rb') as f:raw=f.read(128*1024+1)
@@ -355,13 +451,20 @@ def load(root, profile='v4'):
     root=Path(root).resolve();totals=[0,0];docs={}
     for e in cat['inputs']:
         if e['version']<=version:docs[e['path']]=read_pinned(root,e,totals)
-    return build_index(cat,docs,version)
+    index=build_index(cat,docs,version)
+    if table_defaults:
+        object.__setattr__(index,'_table_defaults_json',load_table_defaults(root,index,docs))
+    return index
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root');p.add_argument('--profile',choices=('v1','v2','v3','v4'),default='v4');p.add_argument('--id',type=int);p.add_argument('--level',type=int);p.add_argument('--version',type=int);a=p.parse_args(argv)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root');p.add_argument('--profile',choices=('v1','v2','v3','v4'),default='v4');p.add_argument('--id',type=int);p.add_argument('--level',type=int);p.add_argument('--version',type=int);p.add_argument('--table-default-diagnostic',action='store_true');a=p.parse_args(argv)
     try:
-        idx=load(a.root,a.profile)
-        if a.id is None and a.level is None:
+        if a.table_default_diagnostic:
+            check(a.id is not None and a.level is None and a.version is None,'table_default_diagnostic_requires_only_id')
+        idx=load(a.root,a.profile,table_defaults=a.table_default_diagnostic)
+        if a.table_default_diagnostic:
+            result=idx.table_default_diagnostic(a.id)
+        elif a.id is None and a.level is None:
             check(a.version is None,'version_requires_query');result=idx.summary()
         else:
             check(a.id is not None and a.level is not None,'query_requires_id_and_level');result=idx.query(a.id,a.level,a.version)

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "authority": "optional-offline-row-diagnostic-not-runtime-admission",
+  "baseCommit": "09cfd2fba335f0c7a7f5889cdd1c54a417079e4d",
+  "optionalInputCommit": "4d281589319c35f14fbff15c333633f6e598af97",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "baseCatalog": {
+    "path": "tools/skill-configuration-query/input-catalog.v1.json",
+    "bytes": 24564,
+    "sha256": "893a19b3bf5fc1a478ffdb2142706cfcdc1457652550b132e3b7e51e17cdaf7a",
+    "gitBlob": "f099619b7e8e58da94cafc1de6a71bc824a0a522"
+  },
+  "optionalCatalog": {
+    "path": "tools/skill-configuration-query/table-default-diagnostic-catalog.v1.json",
+    "bytes": 2771,
+    "sha256": "e56a9b00004168766f694af5103c659be591c5e575793a551b22240360126600",
+    "gitBlob": "b0c38c0e912b6fc66e0ef586bc312e34ad22cce2"
+  },
+  "optionalInputPins": [
+    {
+      "role": "verifier",
+      "path": "tools/skill-empty-script-defaults-integrity/verify.py",
+      "format": "raw",
+      "bytes": 10277,
+      "sha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7",
+      "gitBlob": "036099187397eebcc8449892038e94b441713c2a",
+      "canonicalBytes": 10277,
+      "canonicalSha256": "b8f4b62ef5f17e878e95cf1bb786370f6df89e58bbc8b1b11ad512df60042de7"
+    },
+    {
+      "role": "projection",
+      "path": "config/skill-configuration/empty-script-table-defaults.v1.json",
+      "format": "json",
+      "bytes": 70427,
+      "sha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca",
+      "gitBlob": "277b7f785d9d040ea7f8a1f048e94c4dd75e03f7",
+      "canonicalBytes": 70427,
+      "canonicalSha256": "77dd15ec68cf0fe207dc10b9156f1bfa4073552cca4db60f23485c83593145ca"
+    },
+    {
+      "role": "native-evidence",
+      "path": "docs/skill-configuration/empty-script-defaults-v1/native-evidence.json",
+      "format": "json",
+      "bytes": 35761,
+      "sha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5",
+      "gitBlob": "e6f000e12709e02c0693fefd071d05ab23be6184",
+      "canonicalBytes": 35761,
+      "canonicalSha256": "2b03f719a9a48a7edc0fefccacda06458a69b80c4a64fdc9b326acb86806baf5"
+    },
+    {
+      "role": "disassembly",
+      "path": "docs/skill-configuration/empty-script-defaults-v1/bounded-native-disassembly.txt",
+      "format": "raw",
+      "bytes": 122910,
+      "sha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527",
+      "gitBlob": "0b2c95a78113bdde7032aab8a5f09382ce027207",
+      "canonicalBytes": 122910,
+      "canonicalSha256": "b4bb60e9f82b686c44c404261c41efcdfeedc9a36d908242af0d7011780b3527"
+    }
+  ],
+  "implementationPins": [
+    {
+      "path": "tools/skill-configuration-query/README.md",
+      "bytes": 12083,
+      "sha256": "030eb70db39a4b170b7fc14a67f3d4e5b8a5adf51d0fdc35d5acdd2eda131e38",
+      "gitBlob": "5accd16cedfa45651c831720fa367821dae841f8"
+    },
+    {
+      "path": "tools/skill-configuration-query/query.py",
+      "bytes": 34651,
+      "sha256": "b49062a376634433c85b17992fd449f0fe3313dd854be6c2268b693bf08011de",
+      "gitBlob": "02a813736b481d8dba33970f29541fa871a73e0c"
+    },
+    {
+      "path": "tools/skill-configuration-query/table-default-diagnostic-catalog.v1.json",
+      "bytes": 2771,
+      "sha256": "e56a9b00004168766f694af5103c659be591c5e575793a551b22240360126600",
+      "gitBlob": "b0c38c0e912b6fc66e0ef586bc312e34ad22cce2"
+    },
+    {
+      "path": "tools/skill-configuration-query/test_table_defaults.py",
+      "bytes": 14334,
+      "sha256": "fecff7493301eb758ece5236bb070cfbd44fc1bc5dad599b8eab833e006ce3b8",
+      "gitBlob": "aefc8e2d7331a4c0d8810cbb409864b451d902ff"
+    }
+  ],
+  "optionalTests": {
+    "baselineReaderSha256": "34f071d4396b547d5bdf590b90ee53315b35f747d91331cccb28b33961139ece",
+    "ordinaryResponseCompatibility": {
+      "normal": {
+        "v1": {
+          "sha256": "0dd6cdf90deeb5543c55effb7861e26ec243a37e76f562a42d1f7a3de98d6433",
+          "jsonlResponses": 33505,
+          "jsonlBytes": 75740383
+        },
+        "v2": {
+          "sha256": "1bf6d35fdeb50d1273d71675f5baf9dfba291ed8596a66364009f1be0235f757",
+          "jsonlResponses": 67009,
+          "jsonlBytes": 154893038
+        },
+        "v3": {
+          "sha256": "2ad643a7b197624908fd3f26bca5e34e21f8ede3e5123fb808c7afdf3703cf1a",
+          "jsonlResponses": 100513,
+          "jsonlBytes": 234204078
+        },
+        "v4": {
+          "sha256": "9719a38fd52b893e3987e7c5473792a5675d529b863103b12b5a403fbeec3ba5",
+          "jsonlResponses": 134017,
+          "jsonlBytes": 313559427
+        }
+      },
+      "optional-selected": {
+        "v1": {
+          "sha256": "0dd6cdf90deeb5543c55effb7861e26ec243a37e76f562a42d1f7a3de98d6433",
+          "jsonlResponses": 33505,
+          "jsonlBytes": 75740383
+        },
+        "v2": {
+          "sha256": "1bf6d35fdeb50d1273d71675f5baf9dfba291ed8596a66364009f1be0235f757",
+          "jsonlResponses": 67009,
+          "jsonlBytes": 154893038
+        },
+        "v3": {
+          "sha256": "2ad643a7b197624908fd3f26bca5e34e21f8ede3e5123fb808c7afdf3703cf1a",
+          "jsonlResponses": 100513,
+          "jsonlBytes": 234204078
+        },
+        "v4": {
+          "sha256": "9719a38fd52b893e3987e7c5473792a5675d529b863103b12b5a403fbeec3ba5",
+          "jsonlResponses": 134017,
+          "jsonlBytes": 313559427
+        }
+      }
+    },
+    "uniqueBaselineJsonlResponses": 335044,
+    "newReaderResponsesCompared": 670088,
+    "masterIdsDiagnosed": 2895,
+    "availableDiagnosticRows": 41,
+    "notInDiagnosticCohortRows": 2854,
+    "originalUnknownMaximaPreserved": 5,
+    "defaultAssignments": 11,
+    "newLevelsEnumerated": 0,
+    "normalModeOptionalFilesRequired": 0,
+    "optionalPhysicalMissingCorruptProfileCases": 16,
+    "optionalCatalogMissingCorruptCases": 2,
+    "diagnosticStructuralMutationCases": 12,
+    "cliPositiveAndNegativeCases": 6,
+    "status": "PASS",
+    "testsRun": 9,
+    "failures": 0,
+    "errors": 0,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "runtimeAdmissionChanged": false
+  },
+  "existingSuite": {
+    "testsRun": 10,
+    "failures": 0,
+    "errors": 0,
+    "exhaustiveHistoricalQueries": 239880,
+    "physicalStoredCanonicalGitPinAndMissingCases": 204,
+    "originalTestsUnmodified": true
+  },
+  "compile": {
+    "status": "PASS",
+    "python": "3.12.14",
+    "files": [
+      "tools/skill-configuration-query/query.py",
+      "tools/skill-configuration-query/test_table_defaults.py"
+    ]
+  },
+  "unchangedInputs": {
+    "baseCatalogBytes": true,
+    "pinnedBaseFiles": 51,
+    "publishedDiagnosticFiles": 7,
+    "verifierSourceBytes": true,
+    "priorVerificationReportBytes": true
+  },
+  "resourceBounds": {
+    "optionalFiles": 4,
+    "optionalStoredBytes": 239375,
+    "optionalCanonicalBytes": 239375,
+    "optionalStoredPerFileLimit": 262144,
+    "optionalCanonicalPerFileLimit": 262144,
+    "optionalStoredTotalLimit": 524288,
+    "optionalCanonicalTotalLimit": 524288,
+    "optionalCatalogBytes": 2771,
+    "reusedInMemoryBaseFiles": 2
+  },
+  "scope": {
+    "normalModeOptionalDependencies": 0,
+    "availableDiagnosticMasterRows": 41,
+    "defaultAssignments": 11,
+    "unknownOriginalMaximaPreserved": 5,
+    "newLevelsEnumerated": 0,
+    "tableDefaultsMergedIntoLiteralRecords": false,
+    "readableUniqueScriptLevels": 24191,
+    "unsupportedUniqueScriptLevels": 19,
+    "existingRuntimeCostRows": 26,
+    "runtimeAdmissionChanged": false,
+    "originalScriptsRead": false,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "listenersStarted": false,
+    "parentSourceTreeEdited": false,
+    "gitWrites": false
+  },
+  "commands": [
+    "python3 -B tools/skill-configuration-query/test_table_defaults.py <isolated-check-root> --report <own-evidence>/optional-test-report.json",
+    "python3 -B tools/skill-configuration-query/test_query.py <isolated-check-root> --report <own-evidence>/existing-test-report.json",
+    "PYTHONPYCACHEPREFIX=<own-evidence>/pycache python3 -m py_compile <overlay>/tools/skill-configuration-query/query.py <overlay>/tools/skill-configuration-query/test_table_defaults.py"
+  ]
+}
