@@ -1,0 +1,28 @@
+{
+  "sourceRevisionSha1": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "references": [
+    {
+      "sourceRowId": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:48:755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+      "physicalLine": 48,
+      "templateName": "无赖",
+      "sourceColumn": 37,
+      "rawReference": "\\settings\\droprate\\npcdroprate027.ini",
+      "gitBlobSha1": "bc85e2e430bf05057bdccd9f3cfa2ff67241f45a"
+    },
+    {
+      "sourceRowId": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:80:01a94a28d8bc8ceed03c30fb170138e7de5181d92134fefd48d2cc77e36acd34",
+      "physicalLine": 80,
+      "templateName": "武松",
+      "sourceColumn": 46,
+      "rawReference": "\\settings\\npc\\boss_setting\\武松.ini",
+      "gitBlobSha1": "f2aeb78efd861c23f49b72ae0348ec48e4813c21"
+    }
+  ],
+  "sourceContentPinsVerified": true,
+  "brainObservation": {
+    "rawReference": "\\script\\ai\\brain\\jingjitaixu\\leixiboss1_brain.lua",
+    "status": "exact file and parent paths returned 404 through connector; not replaced, not asserted globally nonexistent"
+  },
+  "bossByteRecovery": "Connector returned UTF-8-transcoded text. Re-encoded to GBK and accepted only after exact 577-byte Git blob f2aeb78efd861c23f49b72ae0348ec48e4813c21 match."
+}
