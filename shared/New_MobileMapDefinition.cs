@@ -70,10 +70,8 @@ public sealed record MobileWalkPortal(uint SourceMapId,uint SpawnId,uint Prototy
     public const double ActivationRadius=2;
     public static MobileWalkPortal ForMap(uint mapId)=>mapId switch
     {
-        25=>East,
-        8=>West,
+        25=>MobilePortalPolicyConfiguration.Require(25),
+        8=>MobilePortalPolicyConfiguration.Require(8),
         _=>throw new System.ArgumentOutOfRangeException(nameof(mapId))
     };
-    private static readonly MobileWalkPortal East=new(25,283,1165,"泉州-泉州府西",30.767099380493164,79.61900329589844,8,115,67.41000366210938,7.599999904632568);
-    private static readonly MobileWalkPortal West=new(8,234,1117,"泉州府西-泉州",71.30400085449219,4.706500053405762,25,163,32.959999084472656,75.0199966430664);
 }
