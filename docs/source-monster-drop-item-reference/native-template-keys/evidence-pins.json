@@ -1,0 +1,103 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "commonLoader": "0x78a288",
+  "initializer": "0x78a040",
+  "differentLoaderExcluded": {
+    "path": "settings/item/surface.txt",
+    "loader": "0x78c11e"
+  },
+  "columnReads": [
+    {
+      "physicalColumn": 2,
+      "columnAddress": "0x78a3b9",
+      "outputRead": "0x78a3d0",
+      "store": "0x78a3d6",
+      "storeBits": 8
+    },
+    {
+      "physicalColumn": 3,
+      "columnAddress": "0x78a40a",
+      "outputRead": "0x78a421",
+      "store": "0x78a427",
+      "storeBits": 8
+    },
+    {
+      "physicalColumn": 4,
+      "columnAddress": "0x78a45b",
+      "outputRead": "0x78a472",
+      "store": "0x78a478",
+      "storeBits": 16
+    }
+  ],
+  "readStatus": {
+    "returnStoredAt": [
+      "0x78a3c3",
+      "0x78a414",
+      "0x78a465"
+    ],
+    "skipOnNegativeStatus": [
+      "0x78a3ca",
+      "0x78a41b",
+      "0x78a46c"
+    ],
+    "parsedOutputAddress": "rbp-0x2c4",
+    "returnStatusAddress": "rbp-0x28",
+    "meaning": "negative read return status skips row; NOT negative parsed-value rejection"
+  },
+  "traversal": {
+    "initialCounter": "0x78a319",
+    "readRowCounterPlusOne": [
+      "0x78a3a7",
+      "0x78a3f8",
+      "0x78a449"
+    ],
+    "increment": "0x78c0c9",
+    "loop": "0x78c0cd-0x78c0d8",
+    "meaning": "physical data rows beginning at 2; header retained separately"
+  },
+  "mapProbe": "0x78bfd1",
+  "mapInsertionAttempt": "0x78c08b",
+  "downstreamProjection": "0x78c5c2; branch occurs after BYTE narrowing, force particular=1 for (2,14)/(1,6)",
+  "authority": "fixed source declaration only; load success, row eligibility, duplicate handling Unknown",
+  "originalExecuted": false,
+  "dependencies": [
+    {
+      "path": "docs/source-monster-drop-item-reference/native-initializer/evidence.json",
+      "bytes": 10846,
+      "sha256": "9b096740296775968a23f93ee4ef2f608f27094c6263b42c711d3a164d0f2d5a",
+      "gitBlob": "ccd0b79efb1b0a40506c06ca3663a30b5d412e74"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/native-initializer/loader-open-key.asm",
+      "bytes": 6186,
+      "sha256": "09150a9676a0ac08c3cecce367f4155f369fad7ad9f3dd87073312971f26fecc",
+      "gitBlob": "39b4d54ce549f0101271613f0a34f6cc03227a97"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/native-initializer/loader-map.asm",
+      "bytes": 3766,
+      "sha256": "ed456a9418d709b6e895902085b04b5582cd863d3f6bcec20b532c1cef4290d9",
+      "gitBlob": "1eac25dd8ff435808f405b4ad01c62dfb47c4784"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/native-initializer/initializer.asm",
+      "bytes": 7313,
+      "sha256": "478a593d94937a4a3ae00f69c586fafcf3c05e707b467e5acb91188b3a7692be",
+      "gitBlob": "d2094f55785743ee2f3f7380a9c3603e5ec897ef"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/evidence.json",
+      "bytes": 1284,
+      "sha256": "6264264d151265a5af5e3c4a79e72db08cd3b7524721adc76b2922a4d72b1497",
+      "gitBlob": "60df8b2459d497dae067023edf4fea5429f0e41d"
+    },
+    {
+      "path": "docs/source-monster-drop-item-reference/native-lookup.asm",
+      "bytes": 3064,
+      "sha256": "56cc1e3dda47396c16e013fb241584e3736df919684f0ff82fade04c30880152",
+      "gitBlob": "cbf354da1e9def8279a45ebab62a138f4b4789c5"
+    }
+  ]
+}
