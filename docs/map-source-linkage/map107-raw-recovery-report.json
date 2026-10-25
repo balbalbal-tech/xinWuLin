@@ -1,0 +1,122 @@
+{
+  "schema": "map107-original-source-recovery-final-v1",
+  "mapId": 107,
+  "mapName": "10107_fengxiangfu",
+  "repositories": {
+    "original": {
+      "repository": "balbalbal-tech/jianxia2",
+      "revision": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    "converted": {
+      "repository": "balbalbal-tech/xinWuLin",
+      "revision": "c68294fadf3699c5e9892bf28839a628f893071d"
+    }
+  },
+  "counts": {
+    "declaredSourcePayloads": 1201,
+    "applicableSourceMetas": 1199,
+    "declaredSourceAndMetaFiles": 2400,
+    "sourceWitnessBytes": 38756963,
+    "sourceNewFetchVerified": 2302,
+    "cacheReuseTotal": 98,
+    "cacheReuseExactPath": 3,
+    "cacheReuseExplicitContentSha": 95,
+    "supplementalMaterialAndShaderFiles": 4,
+    "supplementalNewFetchVerified": 2,
+    "supplementalExactPathReuse": 2,
+    "independentConvertedPngWitnesses": 504,
+    "independentConvertedBytes": 19349232,
+    "sourceNullSpriteRenderersExactlyVerified": 32
+  },
+  "validation": {
+    "everyFrozenSourceSizeSha256GitBlobRevalidated": true,
+    "allConvertedPngBytesMatchActualOriginalWitness": true,
+    "frozenIndexSourcesRetainDistinctOriginalPaths": true,
+    "staticDeclaredDependencyIntegrity": "PASS",
+    "verifiedAnimations": 6,
+    "verifiedTileArrays": 6,
+    "verifiedSpriteTextureEdges": 673,
+    "missingDeclaredSources": 0,
+    "invalidDeclaredSources": 0,
+    "unknownDeclaredEdges": 0,
+    "mismatches": 0
+  },
+  "sanitizedTransportHistory": {
+    "externalReadConcurrencyMaximum": 2,
+    "recoveredInitiallyEmptyToolErrorResponsesWithUnavailableOriginalReason": 2,
+    "recoveredExplicitRemoteProtocolDisconnects": 1,
+    "convertedTransientProtocolRetries": 0,
+    "materialTextureTreeTransportClosedAttempts": 2,
+    "urlsOrTokensPersisted": false,
+    "sourceRepositoryWrites": false,
+    "gitWrites": false,
+    "sharedQueryWrites": false
+  },
+  "boundaries": {
+    "unsupportedExportMaterialGuid": "0dac6a059465c4a4a96fbc3065775fad",
+    "materialUsedByExportedDraws": 146,
+    "unresolvedSerializedMaterialTextureGuid": "779b09663d62cdd4abe18005d5b5085c",
+    "materialTextureTreeLookupStatus": "Stopped after exact authoritative tree endpoint Transport closed twice; no actual candidate listing obtained; no path inferred",
+    "shaderExternalInclude": "UnityCG.cginc",
+    "sourceSemanticCompletenessClaimed": false,
+    "replacementSpritesOrTexturesInvented": false,
+    "declaredRenderingSourceDependenciesByteClosed": false,
+    "renderReady": false,
+    "runtimeActivation": false,
+    "runtimeOrGameplayTested": false
+  },
+  "frozenFiles": {
+    "audit/source-witnesses.v1.json.gz": {
+      "sha256": "3f64d911b42eea2bad17557d7ea0cbd3c1c5b4b533d18ecbc040e612c9bbc816",
+      "bytes": 171780
+    },
+    "audit/material-source-witnesses.v1.json.gz": {
+      "sha256": "ceb66fe89d46f31d8249029880b90e3dcf4101e3c387f31bf96ec243a8d87a96",
+      "bytes": 463
+    },
+    "audit/converted-texture-receipts.json": {
+      "sha256": "2b2df26c180cb25b07bf19f998028b92d5747f10b858112a0058d1887002c304",
+      "bytes": 349733
+    },
+    "audit/source-null-sprite-renderers.v1.json": {
+      "sha256": "09ccd5ebdb91c15e110b45c3c9b6da94e10685c4c9e8e8bb79f90ceb4c06be60",
+      "bytes": 12279
+    },
+    "audit/material-evidence.json": {
+      "sha256": "9c3e8c1eca931c83d6028190dd26679f19508f86a00a03ad8dd4b5cfd6958e4a",
+      "bytes": 1296
+    },
+    "audit/final.json": {
+      "sha256": "f1ebdf937bb475155732d867bd250a3c597303b77863bc51414f63cf881eee6c",
+      "bytes": 1177039
+    },
+    "audit/input-layout.final.json": {
+      "sha256": "da0ec7a0c1ae852c566bc0eaed1bfb10a81a35f063289245823a93424f60717e",
+      "bytes": 1030
+    },
+    "inputs/verified-payloads.json": {
+      "sha256": "dfd4eaff3253473802fb536df23d4109c2b2acbb0c1fb351ddb445ac08de8bd6",
+      "bytes": 640
+    },
+    "inputs/reused-source-witnesses.json": {
+      "sha256": "da5ed65a31486666ef3e16bd740edbd0172b950fd2dd35481d572a4a3cb03c91",
+      "bytes": 71591
+    },
+    "inputs/cache-index-pins.json": {
+      "sha256": "a8936b16387655d889e3e0fb95874e8829b51269fcad2a8eba421a47068a8487",
+      "bytes": 2575
+    },
+    "inputs/material-supplement.receipt.json": {
+      "sha256": "5b157d9d5ce14d626ac55610fee3871e7858e90509255267623a1351c563dbe2",
+      "bytes": 763
+    },
+    "inputs/shader-supplement-reuse.json": {
+      "sha256": "dfeeefa78d9cb3c36089db0f942b58cd3b2425e7e608b8f4b5ff699d779f4f34",
+      "bytes": 1113
+    },
+    "inputs/material-texture-tree-blocker.json": {
+      "sha256": "df93dbb59090f27cbf092a3bbe64867822e8483e312b58acef7ccbe2871fa33c",
+      "bytes": 574
+    }
+  }
+}

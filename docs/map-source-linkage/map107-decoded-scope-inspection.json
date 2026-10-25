@@ -1,0 +1,45 @@
+{
+  "schema": "static-closure-decoded-scope-inspection-v1",
+  "clientMapIds": [
+    107
+  ],
+  "records": [
+    {
+      "logicalName": "closure.v1.json.gz",
+      "logicalBytes": 321822,
+      "logicalSha256": "2c8942cd330c72f61fd4f2bbc2b78a80d2fe7777acc359f68571fcf6292d2488",
+      "decodedBytes": 1177039,
+      "decodedSha256": "f1ebdf937bb475155732d867bd250a3c597303b77863bc51414f63cf881eee6c",
+      "topLevelType": "dict",
+      "recordCount": 1,
+      "urlAndCredentialMarkerScan": "PASS"
+    },
+    {
+      "logicalName": "source-witnesses.v1.json.gz",
+      "logicalBytes": 171780,
+      "logicalSha256": "3f64d911b42eea2bad17557d7ea0cbd3c1c5b4b533d18ecbc040e612c9bbc816",
+      "decodedBytes": 566001,
+      "decodedSha256": "ea5830a572251b9f18fe42b4f742ec52a6b86ca8e01bf7cdfcdee6f32baacb3d",
+      "topLevelType": "list",
+      "recordCount": 2400,
+      "urlAndCredentialMarkerScan": "PASS"
+    },
+    {
+      "logicalName": "converted-texture-witnesses.v1.json",
+      "logicalBytes": 349733,
+      "logicalSha256": "2b2df26c180cb25b07bf19f998028b92d5747f10b858112a0058d1887002c304",
+      "decodedBytes": 349733,
+      "decodedSha256": "2b2df26c180cb25b07bf19f998028b92d5747f10b858112a0058d1887002c304",
+      "topLevelType": "list",
+      "recordCount": 504,
+      "urlAndCredentialMarkerScan": "PASS"
+    }
+  ],
+  "sourceReceiptFiles": 2400,
+  "convertedPngReceipts": 504,
+  "scope": "JSON identity receipts and static dependency graph only; no original payload bytes or executable source",
+  "scanScope": "URL syntax, explicit credential keys and known credential/private-key markers; not a universal secret detector",
+  "sourceAuditRederiveExpectedSha256": "f1ebdf937bb475155732d867bd250a3c597303b77863bc51414f63cf881eee6c",
+  "renderReady": false,
+  "runtimeActivation": false
+}

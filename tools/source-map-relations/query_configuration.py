@@ -55,6 +55,14 @@ STATIC_MAP93_PATH = 'source-map-render-closure-map93/closure.v1.json.gz'
 STATIC_MAP93_PIN = 'b87518bb5cd15f3d807fbc987c3b463b98c48d7ae0affb2a969db6288f969725'
 STATIC_MAP93_SOURCE_PIN = '674e0c62eff35afe0a269722562bb13ffae6929c5264bffba6a04dd735e77b9a'
 STATIC_MAP93_CONVERTED_PIN = 'b2950245a78448f674df727eca691c746a98779dc580cc2d586e15f51b533bc7'
+STATIC_MAP107_PATH = 'source-map-render-closure-map107/closure.v1.json.gz'
+STATIC_MAP107_PIN = '2c8942cd330c72f61fd4f2bbc2b78a80d2fe7777acc359f68571fcf6292d2488'
+STATIC_MAP107_SOURCE_PIN = '3f64d911b42eea2bad17557d7ea0cbd3c1c5b4b533d18ecbc040e612c9bbc816'
+STATIC_MAP107_CONVERTED_PIN = '2b2df26c180cb25b07bf19f998028b92d5747f10b858112a0058d1887002c304'
+STATIC_MAP107_NULL_PATH = 'source-map-render-closure-map107/source-null-sprite-renderers.v1.json'
+STATIC_MAP107_NULL_PIN = '09ccd5ebdb91c15e110b45c3c9b6da94e10685c4c9e8e8bb79f90ceb4c06be60'
+STATIC_MAP107_MATERIAL_PATH = 'source-map-render-closure-map107/material-evidence.json'
+STATIC_MAP107_MATERIAL_PIN = '9c3e8c1eca931c83d6028190dd26679f19508f86a00a03ad8dd4b5cfd6958e4a'
 RENDER_DEP_PATH = 'source-map-render-dependencies/dependencies.v1.json.gz'
 RENDER_DEP_PIN = '9bcb0e0e5483f3832caca4553bf1c4c414fd4e822468f877bbcf8f58749d04ad'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
@@ -83,6 +91,14 @@ def read_pinned(root, relative, expected=None):
         raw = stream.read(MAX_JSON + 1)
     if len(raw) > MAX_JSON:
         raise ValueError('decoded_configuration_budget')
+    return json.loads(raw, object_pairs_hook=unique,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError('non_finite_json')))
+
+
+def read_pinned_plain(root, relative, expected):
+    raw = read_logical(Path(root) / relative, 64 * 1024)
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('configuration_pin_mismatch: ' + relative)
     return json.loads(raw, object_pairs_hook=unique,
                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError('non_finite_json')))
 
@@ -246,7 +262,8 @@ class MapConfiguration:
             (STATIC_MAP71_PATH, STATIC_MAP71_PIN, (71,), STATIC_MAP71_SOURCE_PIN, STATIC_MAP71_CONVERTED_PIN),
             (STATIC_MAP86_PATH, STATIC_MAP86_PIN, (86,), STATIC_MAP86_SOURCE_PIN, STATIC_MAP86_CONVERTED_PIN),
             (STATIC_MAP134_PATH, STATIC_MAP134_PIN, (134,), STATIC_MAP134_SOURCE_PIN, STATIC_MAP134_CONVERTED_PIN),
-            (STATIC_MAP93_PATH, STATIC_MAP93_PIN, (93,), STATIC_MAP93_SOURCE_PIN, STATIC_MAP93_CONVERTED_PIN))
+            (STATIC_MAP93_PATH, STATIC_MAP93_PIN, (93,), STATIC_MAP93_SOURCE_PIN, STATIC_MAP93_CONVERTED_PIN),
+            (STATIC_MAP107_PATH, STATIC_MAP107_PIN, (107,), STATIC_MAP107_SOURCE_PIN, STATIC_MAP107_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -271,6 +288,30 @@ class MapConfiguration:
                         or evidence['integrityStatus'] != 'PASS'
                         or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady', 'physicalSceneBindingProven'))):
                     raise ValueError('static_closure_identity_or_admission_mismatch')
+            if 107 in current:
+                null = read_pinned_plain(configuration_root, STATIC_MAP107_NULL_PATH, STATIC_MAP107_NULL_PIN)
+                material = read_pinned_plain(configuration_root, STATIC_MAP107_MATERIAL_PATH, STATIC_MAP107_MATERIAL_PIN)
+                if (null.get('schema') != 'map107-source-null-sprite-renderer-evidence-v1'
+                        or null.get('unityRevision') != UNITY
+                        or null.get('sourceSceneSha256') != current[107]['sourceSceneSha256']
+                        or null.get('sourceScenePath') != self._guid_linkage[107]['sourceScenePath']
+                        or null.get('exactNullSpritePointerCount') != 32
+                        or len(null.get('nullSpriteRenderers', [])) != 32
+                        or null.get('sourceSemanticCompletenessClaimed') is not False
+                        or null.get('replacementSpritesInvented') is not False):
+                    raise ValueError('map107_null_renderer_scope_mismatch')
+                if (material.get('schema') != 'map107-material-source-boundaries-v1'
+                        or material.get('unityRevision') != UNITY
+                        or material.get('materialGuid') not in current[107]['unsupportedExportMaterials']
+                        or any(material.get(k) is not False for k in ('allSourceDependenciesResolved',
+                            'shaderIncludeResolved', 'shaderExecutionProven', 'pixelEquivalenceProven',
+                            'renderReady', 'runtimeActivation', 'replacementTextureInvented'))):
+                    raise ValueError('map107_material_boundary_scope_mismatch')
+                current[107]['sourceNullRendererEvidence'] = {
+                    k: v for k, v in null.items() if k != 'nullSpriteRenderers'}
+                current[107]['sourceNullRendererEvidence']['detailCatalog'] = {
+                    'path': STATIC_MAP107_NULL_PATH, 'sha256': STATIC_MAP107_NULL_PIN}
+                current[107]['sourceMaterialBoundaryEvidence'] = material
             # Keep ordinary authoring queries bounded; full indexed edges stay in the pinned catalog.
             heavy = {'sourceGuidIndex', 'verifiedSourceIdentities', 'verifiedTextureIdentities',
                      'edges', 'independentConvertedPngWitnessGuids'}
