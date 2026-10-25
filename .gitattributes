@@ -954,3 +954,14 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 /docs/item-configuration/native-base-scalar-initial-write/constructor-disassembly.txt -text
 /docs/item-configuration/native-base-scalar-initial-write/initial-write-helpers-disassembly.txt -text
 /docs/item-configuration/native-base-scalar-initial-write/producer-disassembly.txt -text
+
+# Ordinary L1 source configuration v6 byte seals
+/server-business/Online/ActiveSkills/BasicAttackSource.cs -text
+/server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs -text
+/server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs -text
+/server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs -text
+/server-business/Online/ActiveSkills/SourceOrdinaryL1Snapshot.cs -text
+/server-business/Online/ActiveSkills/SourceOrdinaryTableParameters.cs -text
+/server-business/Online/ActiveSkills/ConfiguredOrdinaryL1Parameters.cs -text
+/server-business/Online/ActiveSkills/Resources/ordinary-l1-rows.v1.json -text
+/tools/configuration-startup-preflight/expected.v6.json -text

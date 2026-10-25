@@ -25,7 +25,7 @@ internal static class OrdinaryGloveRootCombatArithmetic
     internal static BasicAttackSourceRow Row(int skill,int level)
     {
         if(skill!=2||level!=1)throw new NotSupportedException("ordinary_glove_source_outside_2_L1");
-        return new(2,1,0,100,96,17,74,6,1,"damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100");
+        return ConfiguredOrdinaryL1Parameters.Create(skill,level);
     }
     internal static void ValidateSource()
     {

@@ -1,0 +1,194 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "exactSharedProducer": {
+    "upstreamPath": "script/skill/普通攻击/普通攻击.lua",
+    "gitBlob": "c053160a0741ef5be58f94fb331e0213ed79fa5e",
+    "bytes": 982,
+    "sha256": "b2d12b8bdea5ef17bc9b9c5c4e4746e1d5c414d47fce24c56e59ebcd7a258df1"
+  },
+  "table": {
+    "localPath": "native/skills.txt",
+    "upstreamPath": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245
+  },
+  "helper": {
+    "localPath": "native/skillfunctions.lua",
+    "upstreamPath": "script/skill/skillfunctions.lua",
+    "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "originalRecords": [
+    {
+      "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+      "index": 1,
+      "value": "missle_damage_interval,-1"
+    },
+    {
+      "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "index": 1,
+      "value": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+    }
+  ],
+  "masterRows": [
+    {
+      "sourceSkillId": 1,
+      "sourceLine": 2,
+      "rawRowSha256": "0fbfcb3c6a03f61128c3850aa265c3f4d4cc5c62ba9269583d421dbd3e836ed0",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\普通攻击\\普通攻击.lua",
+      "selectedCells": {
+        "DamageType": {
+          "columnIndex": 10,
+          "raw": "0"
+        },
+        "UseRange": {
+          "columnIndex": 39,
+          "raw": "96"
+        },
+        "BurstTime": {
+          "columnIndex": 41,
+          "raw": "17"
+        },
+        "MissleID": {
+          "columnIndex": 25,
+          "raw": "74"
+        },
+        "MissleWaitTime": {
+          "columnIndex": 26,
+          "raw": "6"
+        },
+        "MissleNum": {
+          "columnIndex": 45,
+          "raw": "1"
+        }
+      },
+      "allCellCount": 61
+    },
+    {
+      "sourceSkillId": 2,
+      "sourceLine": 3,
+      "rawRowSha256": "4e8210d3637b7b45f7e39428d94898fad329bf4c72200f7bf6257373297fad17",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\普通攻击\\普通攻击.lua",
+      "selectedCells": {
+        "DamageType": {
+          "columnIndex": 10,
+          "raw": "0"
+        },
+        "UseRange": {
+          "columnIndex": 39,
+          "raw": "96"
+        },
+        "BurstTime": {
+          "columnIndex": 41,
+          "raw": "17"
+        },
+        "MissleID": {
+          "columnIndex": 25,
+          "raw": "74"
+        },
+        "MissleWaitTime": {
+          "columnIndex": 26,
+          "raw": "6"
+        },
+        "MissleNum": {
+          "columnIndex": 45,
+          "raw": "1"
+        }
+      },
+      "allCellCount": 61
+    },
+    {
+      "sourceSkillId": 3,
+      "sourceLine": 4,
+      "rawRowSha256": "6267cbc35abdb819428ba376bc06f891bd6c707ad2075b6ecda250d645c6d6b6",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\普通攻击\\普通攻击.lua",
+      "selectedCells": {
+        "DamageType": {
+          "columnIndex": 10,
+          "raw": "0"
+        },
+        "UseRange": {
+          "columnIndex": 39,
+          "raw": "112"
+        },
+        "BurstTime": {
+          "columnIndex": 41,
+          "raw": "17"
+        },
+        "MissleID": {
+          "columnIndex": 25,
+          "raw": "71"
+        },
+        "MissleWaitTime": {
+          "columnIndex": 26,
+          "raw": "6"
+        },
+        "MissleNum": {
+          "columnIndex": 45,
+          "raw": "1"
+        }
+      },
+      "allCellCount": 61
+    },
+    {
+      "sourceSkillId": 6,
+      "sourceLine": 7,
+      "rawRowSha256": "75053e33aad4f5b70d5b633bac1199adf8fcf8fa021f1fa8ef1832d75013721e",
+      "maxLevel": 1,
+      "rawLevelScript": "\\script\\skill\\普通攻击\\普通攻击.lua",
+      "selectedCells": {
+        "DamageType": {
+          "columnIndex": 10,
+          "raw": "0"
+        },
+        "UseRange": {
+          "columnIndex": 39,
+          "raw": "144"
+        },
+        "BurstTime": {
+          "columnIndex": 41,
+          "raw": "17"
+        },
+        "MissleID": {
+          "columnIndex": 25,
+          "raw": "1"
+        },
+        "MissleWaitTime": {
+          "columnIndex": 26,
+          "raw": "6"
+        },
+        "MissleNum": {
+          "columnIndex": 45,
+          "raw": "1"
+        }
+      },
+      "allCellCount": 61
+    }
+  ],
+  "sourceAliasPreservation": "One shared Lua, four distinct IDs/line identities; original script comment says 暗器普通攻击 but master rows identify empty/glove/blade/staff; do not rewrite comment or infer new aliases.",
+  "priorPublishedBundle": {
+    "path": "config/skill-configuration/literal-sources.inventory-21.v1.json",
+    "sha256": "a1a1212ecff9b8368b9878e6b39a863a07484c07df99d23865aef79d96f5ad05"
+  },
+  "recordProjection": {
+    "damage": "X and complete canonical15-factor vector",
+    "master": "six explicit nonblank cells",
+    "evidenceOnly": [
+      "missle_damage_interval,-1"
+    ],
+    "notIntroduced": [
+      "costs",
+      "default precedence",
+      "native clock conversion",
+      "admission",
+      "levels",
+      "missile behavior"
+    ]
+  }
+}

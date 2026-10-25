@@ -1,0 +1,20 @@
+{
+  "before": {
+    "pins": 9,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/BasicAttackSource.cs",
+      "server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/SourceOrdinaryL1Snapshot.cs",
+      "server-business/Online/ActiveSkills/SourceOrdinaryTableParameters.cs",
+      "server-business/Online/ActiveSkills/ConfiguredOrdinaryL1Parameters.cs",
+      "tools/configuration-startup-preflight/expected.v6.json"
+    ]
+  },
+  "after": {
+    "pins": 9,
+    "mismatches": []
+  },
+  "scope": "Nine exact newly consumed ordinary/preflight bytes; no runtime execution"
+}

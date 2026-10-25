@@ -25,7 +25,7 @@ internal static class OrdinaryStaffRootCombatArithmetic
     internal static BasicAttackSourceRow Row(int skill,int level)
     {
         if(skill!=6||level!=1)throw new NotSupportedException("ordinary_staff_source_outside_6_L1");
-        return new(6,1,0,100,144,17,1,6,1,"damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100");
+        return ConfiguredOrdinaryL1Parameters.Create(skill,level);
     }
     internal static void ValidateSource()
     {

@@ -22,7 +22,7 @@ internal static class OrdinaryBladeRootCombatArithmetic
     internal static BasicAttackSourceRow Row(int skill,int level)
     {
         if(skill!=3||level!=1)throw new NotSupportedException("ordinary_blade_source_outside_3_L1");
-        return new(3,1,0,100,112,17,71,6,1,"damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100");
+        return ConfiguredOrdinaryL1Parameters.Create(skill,level);
     }
     internal static void ValidateSource()
     {

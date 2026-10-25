@@ -23,8 +23,7 @@ internal static class BasicAttackSource
     internal static BasicAttackSourceRow Row(int skill,int level)
     {
         if(skill!=RootSkill||level!=1)throw new NotSupportedException("basic_source_outside_1_L1");
-        return new(1,1,0,100,96,17,74,6,1,
-            "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100");
+        return ConfiguredOrdinaryL1Parameters.Create(skill,level);
     }
 
     // 5c372a: actor sample, then b6/db/d8 override branch, then raw weapon.

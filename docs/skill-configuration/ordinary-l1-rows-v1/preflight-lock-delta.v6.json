@@ -1,0 +1,71 @@
+{
+  "existingPinChanges": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "beforeSha256": "bcecdf4fa8561a149c77f61c7e9119a8647ed6fb9a76bbd13e9a09f1110e61c7",
+      "afterSha256": "7d8dc54274b91f08553efb6ac141f709360caf36eeb58d7b2bf40645a19a20c0"
+    }
+  ],
+  "newSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/BasicAttackSource.cs",
+      "sha256": "4629de2287865f2c14b6b4845fb4f96d280eb05c93a0cc00ae3adb90070c438b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs",
+      "sha256": "0f48d02aceb61d97ab5b5a4c6c4de647eb2043640b4142624efa5cf923f92fd8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs",
+      "sha256": "fc2caf4a2ed9c967c06877ce64c65fd339c723fd73e7997ff04407a12b6092b2"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs",
+      "sha256": "cfb3d333e797b2b10c439b0b58ed8ac37b3b2667fbdd4cceb5017d940cdf331e"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceOrdinaryL1Snapshot.cs",
+      "sha256": "298f84e2daf60f01652ac859bf376295da386985e31d53f8a3fa1d320483b61f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceOrdinaryTableParameters.cs",
+      "sha256": "5d079fd1d3656659144317c28c1e49bfc0c4244b62b5aadddcf9d62c4cf20866"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredOrdinaryL1Parameters.cs",
+      "sha256": "33d969dd849bcf226ba8e8227c56547e867f9622f50f79bdd505c9d17d1f968b"
+    }
+  ],
+  "newResource": {
+    "name": "ConfiguredRootLevels.Ordinary1_2_3_6L1",
+    "bytes": 1864,
+    "sha256": "53608f28c447b44df617e36a50f021edbb69833edc7902c02ceee7d3f777a239"
+  },
+  "newExpectedManifestSha256": "94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd",
+  "ordinaryL1Rows": [
+    {
+      "sourceSkillId": 1,
+      "level": 1,
+      "sha256": "8674d73a919810a6b3c018d7a6a515b13eace2bac88942fc7ff7b278d34c264a"
+    },
+    {
+      "sourceSkillId": 2,
+      "level": 1,
+      "sha256": "937678a86f7822904da1a9d890e6e56c6e397d0ea1080be826bf93ed19276526"
+    },
+    {
+      "sourceSkillId": 3,
+      "level": 1,
+      "sha256": "fbf5e8f0642e7e8d367e1faef90f1f55f2af47d090546e8d937f11682b21b5e5"
+    },
+    {
+      "sourceSkillId": 6,
+      "level": 1,
+      "sha256": "affe19ae7ee09c29b65ff7f70fc9147fdbce91ee04df9aa2fb1fd96d39713e2e"
+    }
+  ],
+  "sourceCount": 43,
+  "resourceCount": 42,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26
+}

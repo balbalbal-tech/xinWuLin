@@ -1,0 +1,43 @@
+{
+  "baseCommit": "e4b9ac4f3fa76e173887eaa8a9dd788e360fd011",
+  "scan": "server-business/Online/**/*.cs static source Row(int source,int level) APIs + adjacent source providers",
+  "literalBuiltRowCandidatesBefore": 5,
+  "selectedCohort": [
+    {
+      "sourceSkillId": 1,
+      "level": 1,
+      "provider": "BasicAttackSource"
+    },
+    {
+      "sourceSkillId": 2,
+      "level": 1,
+      "provider": "OrdinaryGloveRootCombatArithmetic"
+    },
+    {
+      "sourceSkillId": 3,
+      "level": 1,
+      "provider": "OrdinaryBladeRootCombatArithmetic"
+    },
+    {
+      "sourceSkillId": 6,
+      "level": 1,
+      "provider": "OrdinaryStaffRootCombatArithmetic"
+    }
+  ],
+  "literalBuiltRowCandidateRemaining": {
+    "sourceSkillId": 41,
+    "level": 1,
+    "provider": "DaxumiSource",
+    "shape": "DaxumiSourceRow: damage_life + enemy-defense-amplifier vector",
+    "alreadyConsumedBy": "DaxumiRootCombatArithmetic.ValidateSource via existing six-entry Type1PrimaryExecutionRegistry",
+    "notIncludedReason": "distinct companion shape; do not broaden ordinary cohort"
+  },
+  "otherProviderFacts": [
+    "Luohan35 L1-7, child177/178 L1-7, Jiaye36/179/180 L1, Weituo38/182 L1, Wenshu39/184/185 L1 and Fuhu46 L1 already source-configured",
+    "Wuying42/188/189 active damage uses WuyingThreeImpactSource.DamageParameters; literal Impacts still carry source identities plus NEW Unity schedule, not changed",
+    "Meihua, Bawang, Liuhe, root-weapons and blade-root families already parse bounded source parameter structures; literal validation witnesses are not row producers",
+    "DachengPassiveSource.Values still literal5/10/20 behind exact source-state validation; possible separate passive consumer gap, not ordinary-row cohort",
+    "Jingang root/child NPC-only coefficient constructors and Lieyang intents are other distinct producer/owner shapes, not included or claimed configuration-complete"
+  ],
+  "notClaimed": "This count is literal-built Row APIs, not every constant or every configuration gap; no runtime-admission claim."
+}

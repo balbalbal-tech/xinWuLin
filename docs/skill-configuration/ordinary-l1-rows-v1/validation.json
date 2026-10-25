@@ -1,0 +1,288 @@
+{
+  "dateUtc": "2026-10-25",
+  "integrity": {
+    "status": "ORDINARY_FOUR_EXISTING_L1_ROWS_CONFIGURATION_INTEGRITY_PASS",
+    "originalUniqueScriptCount": 1,
+    "originalRecordComparisons": 2,
+    "originalMasterCellComparisons": 244,
+    "completeRowFieldEquality": true,
+    "rows": [
+      {
+        "sourceSkillId": 1,
+        "level": 1,
+        "rowSha256": "8674d73a919810a6b3c018d7a6a515b13eace2bac88942fc7ff7b278d34c264a",
+        "row": {
+          "SkillId": 1,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 96,
+          "BurstRaw": 17,
+          "MissilePrototype": 74,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        },
+        "SourceLine": 2,
+        "RawRowSha256": "0fbfcb3c6a03f61128c3850aa265c3f4d4cc5c62ba9269583d421dbd3e836ed0"
+      },
+      {
+        "sourceSkillId": 2,
+        "level": 1,
+        "rowSha256": "937678a86f7822904da1a9d890e6e56c6e397d0ea1080be826bf93ed19276526",
+        "row": {
+          "SkillId": 2,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 96,
+          "BurstRaw": 17,
+          "MissilePrototype": 74,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        },
+        "SourceLine": 3,
+        "RawRowSha256": "4e8210d3637b7b45f7e39428d94898fad329bf4c72200f7bf6257373297fad17"
+      },
+      {
+        "sourceSkillId": 3,
+        "level": 1,
+        "rowSha256": "fbf5e8f0642e7e8d367e1faef90f1f55f2af47d090546e8d937f11682b21b5e5",
+        "row": {
+          "SkillId": 3,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 112,
+          "BurstRaw": 17,
+          "MissilePrototype": 71,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        },
+        "SourceLine": 4,
+        "RawRowSha256": "6267cbc35abdb819428ba376bc06f891bd6c707ad2075b6ecda250d645c6d6b6"
+      },
+      {
+        "sourceSkillId": 6,
+        "level": 1,
+        "rowSha256": "affe19ae7ee09c29b65ff7f70fc9147fdbce91ee04df9aa2fb1fd96d39713e2e",
+        "row": {
+          "SkillId": 6,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 144,
+          "BurstRaw": 17,
+          "MissilePrototype": 1,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        },
+        "SourceLine": 7,
+        "RawRowSha256": "75053e33aad4f5b70d5b633bac1199adf8fcf8fa021f1fa8ef1832d75013721e"
+      }
+    ],
+    "embeddedResourceSha256": "53608f28c447b44df617e36a50f021edbb69833edc7902c02ceee7d3f777a239",
+    "rejectedCases": 179,
+    "newRuntimeCostRows": 0,
+    "newAdmittedLevels": 0,
+    "gameplayExecuted": false,
+    "rngExecuted": false,
+    "originalOrLuaExecuted": false,
+    "hostEntryPointExecuted": false
+  },
+  "unchangedProviderBoundaries": [
+    {
+      "path": "server-business/Online/ActiveSkills/BasicAttackSource.cs",
+      "providerGuardAndErrorIdentical": true,
+      "nonRowPrefixIdentical": true,
+      "completeNonRowTailIdentical": true,
+      "nonRowTailSha256": "7d5007543f219933f0b1192bd8eef3012a8ce16cae3c04d2bd849a9625342c47"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs",
+      "providerGuardAndErrorIdentical": true,
+      "nonRowPrefixIdentical": true,
+      "completeNonRowTailIdentical": true,
+      "nonRowTailSha256": "8a71f0b2b945f0b40890690d9458f265a8411b4aa74f8df1718110773b2891e3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs",
+      "providerGuardAndErrorIdentical": true,
+      "nonRowPrefixIdentical": true,
+      "completeNonRowTailIdentical": true,
+      "nonRowTailSha256": "9032c2a36735e97f0f695a198353d9d2e94ab8ef46e3544dc9c7e3db713cf165"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs",
+      "providerGuardAndErrorIdentical": true,
+      "nonRowPrefixIdentical": true,
+      "completeNonRowTailIdentical": true,
+      "nonRowTailSha256": "13ccde421a81b60cdf91c783b86e00eb99d8905a6771a4188148bd50bb4cc1d0"
+    }
+  ],
+  "preflightV6": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "sourcePins": 43,
+    "resourcePins": 42,
+    "runtimeSources": 29,
+    "runtimeCostRows": 26,
+    "outputLines": 67,
+    "priorV5NoncheckpointObservationsIdentical": 61,
+    "newOrdinaryRows": [
+      {
+        "sourceSkillId": 1,
+        "level": 1,
+        "rowSha256": "8674d73a919810a6b3c018d7a6a515b13eace2bac88942fc7ff7b278d34c264a",
+        "row": {
+          "SkillId": 1,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 96,
+          "BurstRaw": 17,
+          "MissilePrototype": 74,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        }
+      },
+      {
+        "sourceSkillId": 2,
+        "level": 1,
+        "rowSha256": "937678a86f7822904da1a9d890e6e56c6e397d0ea1080be826bf93ed19276526",
+        "row": {
+          "SkillId": 2,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 96,
+          "BurstRaw": 17,
+          "MissilePrototype": 74,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        }
+      },
+      {
+        "sourceSkillId": 3,
+        "level": 1,
+        "rowSha256": "fbf5e8f0642e7e8d367e1faef90f1f55f2af47d090546e8d937f11682b21b5e5",
+        "row": {
+          "SkillId": 3,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 112,
+          "BurstRaw": 17,
+          "MissilePrototype": 71,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        }
+      },
+      {
+        "sourceSkillId": 6,
+        "level": 1,
+        "rowSha256": "affe19ae7ee09c29b65ff7f70fc9147fdbce91ee04df9aa2fb1fd96d39713e2e",
+        "row": {
+          "SkillId": 6,
+          "Level": 1,
+          "DamageType": 0,
+          "DamageX": 100,
+          "UseRange": 144,
+          "BurstRaw": 17,
+          "MissilePrototype": 1,
+          "MissileWaitRaw": 6,
+          "MissileCount": 1,
+          "DamageVector": "damage_life,0,0,0,0,0,0,0,100,0,0,0,0,0,100,100"
+        }
+      }
+    ],
+    "evidenceSha256": "dc194c1c3c5d79019f520aac046148782cbbb2f315fd3a4fa83578afec13e7de",
+    "negativeCases": [
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/BasicAttackSource.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/SourceOrdinaryL1Snapshot.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/SourceOrdinaryTableParameters.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/ActiveSkills/ConfiguredOrdinaryL1Parameters.cs",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-reviewed-source",
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "rejectedBeforeConsumerOutput": true
+      },
+      {
+        "case": "changed-v6-manifest",
+        "rejectedBeforeConsumerOutput": true
+      }
+    ],
+    "expectedV1V2V3V4V5Untouched": true,
+    "originalOrLuaExecuted": false,
+    "gameplayExecuted": false,
+    "hostEntryPointExecuted": false,
+    "rngExecuted": false
+  },
+  "builds": {
+    "actualHostAndFocusedChecker": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:02:07.69",
+      "projectOutputs": 72,
+      "logSha256": "e44bfb0938ad286bde1b75392b78e68a63fe5efbac787ac3256d30d6bfb9716b"
+    },
+    "actualHostAndPreflight": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "elapsed": "00:00:11.88",
+      "projectOutputs": 72,
+      "logSha256": "2e56af4bf492b36d9ab2b00b92b84bdda69b641e0621b4b512b7abc20f00722c"
+    }
+  },
+  "consumerImpact": {
+    "activeExistingLock": "tools/configuration-startup-preflight/expected.v5.json",
+    "existingChangedPin": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "refresh": "tools/configuration-startup-preflight/expected.v6.json",
+    "newReviewedSourceCount": 7,
+    "newResourceCount": 1,
+    "runtimeCostOrSourcesChanged": false,
+    "historicalExpectedV1ThroughV5Untouched": true,
+    "queryInputsChanged": false,
+    "audit": "Current mirror config/tools JSON source locks and published query overlays contain no pin to the four existing ordinary providers; v5 Host project pin changes and is explicitly refreshed. New snapshot resource is added to the already-selected ConfiguredRootLevels preflight resource family."
+  }
+}
