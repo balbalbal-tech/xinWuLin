@@ -19,12 +19,14 @@ internal sealed class SourceType1PrimaryParameters
     private readonly MobileSkillRuntimeConfiguration configuration;
     private readonly IReadOnlyDictionary<(int Source,int Level),Entry> entries;
     private sealed record DamageRecord(int Index,string Value);
+    internal sealed record DefenseCompanionParameters(int Z,int PA,int PB,int PC,int PD,int PX);
+    private sealed record CompiledParameters(SourceDamageLifeParameters Primary,DefenseCompanionParameters? DefenseCompanion);
     private sealed class Entry
     {
         internal readonly int Source,Level;
         internal readonly MobileSkillRuntimeRow Runtime;
         internal readonly IReadOnlyList<DamageRecord> Expected;
-        internal readonly Lazy<SourceDamageLifeParameters> Parameters;
+        internal readonly Lazy<CompiledParameters> Parameters;
         internal Entry(int source,int level,MobileSkillRuntimeRow runtime,DamageRecord[] expected,
             MobileSkillRuntimeConfiguration configuration)
         {
@@ -41,7 +43,24 @@ internal sealed class SourceType1PrimaryParameters
             throw new InvalidDataException("type1_parameters_configuration_replaced");
         if(!entries.TryGetValue((source,level),out var entry))
             throw new NotSupportedException("type1_parameters_not_configured");
-        return entry.Parameters.Value;
+        return entry.Parameters.Value.Primary;
+    }
+    // Only the existing source41 companion. Reuse the same pinned, lazy read as primary.
+    internal DefenseCompanionParameters RequireDefenseCompanion(int source,int level)
+    {
+        _=Require(source,level);
+        return entries[(source,level)].Parameters.Value.DefenseCompanion
+            ??throw new NotSupportedException("type1_parameters_no_defense_companion");
+    }
+    internal static DefenseCompanionParameters CompileDefenseCompanion(TumoSourceRecord record)
+    {
+        ArgumentNullException.ThrowIfNull(record);
+        // Preserve the closed exact-vector witness; this does not admit other effects.
+        if(record.Category!="SKILL_MAGIC_DAMAGE_ATTRIB"||record.Index!=2||record.Value!=Companion)
+            throw new InvalidDataException("type1_parameters_unknown_companion");
+        var fields=record.Value.Split(',');
+        int At(int index)=>int.Parse(fields[index],System.Globalization.CultureInfo.InvariantCulture);
+        return new(At(10),At(11),At(12),At(13),At(14),At(15));
     }
     private static SourceType1PrimaryParameters Load()
     {
@@ -100,7 +119,7 @@ internal sealed class SourceType1PrimaryParameters
         if(!ExistingSources.All(id=>entries.ContainsKey((id,1))))throw new InvalidDataException("type1_parameters_entry_set");
         return new(configuration,entries);
     }
-    private static SourceDamageLifeParameters Read(Entry entry,MobileSkillRuntimeConfiguration configuration)
+    private static CompiledParameters Read(Entry entry,MobileSkillRuntimeConfiguration configuration)
     {
         // Current configuration is immutable. This cannot silently use a replacement source pin.
         if(!ReferenceEquals(configuration,MobileSkillRuntimeConfiguration.Current)||
@@ -112,8 +131,9 @@ internal sealed class SourceType1PrimaryParameters
         for(int i=0;i<damage.Length;i++)
             if(damage[i].Index!=entry.Expected[i].Index||damage[i].Value!=entry.Expected[i].Value)
                 throw new InvalidDataException("type1_parameters_actual_damage_identity");
-        // Index1 is the one and only supported damage_life; index2 is proof, not an effect dispatch.
-        return ParseLife(damage[0].Value);
+        // Index1 remains the primary; index2 feeds only the pre-existing Daxumi branch.
+        var companion=damage.Length==2?CompileDefenseCompanion(new(damage[1].Category,damage[1].Index,damage[1].Value)):null;
+        return new(ParseLife(damage[0].Value),companion);
     }
     private static SourceDamageLifeParameters ParseLife(string value)
     {

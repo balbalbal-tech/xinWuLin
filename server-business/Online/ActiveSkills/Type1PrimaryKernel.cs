@@ -32,8 +32,10 @@ internal static class Type1PrimaryKernel
         if(plan.Defense==Type1PrimaryExecutionPlan.DefenseKind.ExistingDaxumiWitness)
         {
             // Original ID4 precedes ID10; this is a separate probability draw.
-            amplifier=TrainingArithmetic.DrawProbability(probability,100);probability=amplifier.Value.NextSeed;draws++;
-            if(amplifier.Value.Passed)groupPercent=DaxumiSource.AddEnemyDefensePercent(0,2,externalDefensePercent,internalDefensePercent);
+            var companion=SourceType1PrimaryParameters.Current.RequireDefenseCompanion(plan.SourceId,1);
+            int companionProbability=TrainingArithmetic.Probability(new(companion.PA,companion.PB,companion.PC,companion.PD,companion.PX,0,0,1));
+            amplifier=TrainingArithmetic.DrawProbability(probability,companionProbability);probability=amplifier.Value.NextSeed;draws++;
+            if(amplifier.Value.Passed)groupPercent=DaxumiSource.AddEnemyDefensePercent(0,companion.Z,externalDefensePercent,internalDefensePercent);
         }
         factor=TrainingArithmetic.DrawProbability(probability,factorProbability);probability=factor.Value.NextSeed;draws++;
         if(!factor.Value.Passed)return Trace("factor_miss");
