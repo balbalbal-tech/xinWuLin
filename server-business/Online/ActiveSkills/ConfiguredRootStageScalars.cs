@@ -1,24 +1,23 @@
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Reuses the deployed pinned source reader. The four existing L1 roots only;
-// child providers and higher Luohan levels never enter this binding.
+// Reuses deployed pinned sources: existing Luohan35 levels1-7 and three L1 roots.
+// Child providers never enter this binding; no level admission is added.
 internal static class ConfiguredRootStageScalars
 {
     private sealed record Parameters(SourceLevelScalarParameters Scalars,SourceRootMagicParameters Magic);
-    private static readonly IReadOnlyDictionary<int,Lazy<Parameters>> Values=
-        new Dictionary<int,Lazy<Parameters>>
-        {
-            [35]=Create(35),[36]=Create(36),[38]=Create(38),[39]=Create(39)
-        };
-    private static Lazy<Parameters> Create(int source)=>new(()=>
+    private static readonly IReadOnlyDictionary<(int Source,int Level),Lazy<Parameters>> Values=
+        Enumerable.Range(1,7).Select(level=>(Source:35,Level:level))
+            .Concat(new[]{(Source:36,Level:1),(Source:38,Level:1),(Source:39,Level:1)})
+            .ToDictionary(key=>key,key=>Create(key.Source,key.Level));
+    private static Lazy<Parameters> Create(int source,int level)=>new(()=>
     {
-        var records=RuntimeSkillCostSource.ReadConfiguredLevel(source,1);
+        var records=RuntimeSkillCostSource.ReadConfiguredSourceLevel(source,level);
         return new(SourceLevelScalarParameters.Compile(records),SourceRootMagicParameters.Compile(records));
     });
     internal static LuohanSourceRow Bind(LuohanSourceRow row)
     {
         ArgumentNullException.ThrowIfNull(row);
-        if(row.Level!=1||!Values.TryGetValue(row.SkillId,out var configured))
+        if(!Values.TryGetValue((row.SkillId,row.Level),out var configured))
             throw new NotSupportedException("root_scalar_binding_domain");
         var value=configured.Value.Scalars;var magic=configured.Value.Magic;
         // Preserve fixed-equivalent behavior and saved rows; data changes cannot

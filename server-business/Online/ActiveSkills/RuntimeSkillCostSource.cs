@@ -57,6 +57,31 @@ internal static class RuntimeSkillCostSource
         var configuration=MobileSkillRuntimeConfiguration.Current;
         var row=configuration.Rows.SingleOrDefault(r=>r.SourceSkillId==sourceSkillId&&r.Level==level)
             ??throw new NotSupportedException("skill_level_source_not_configured");
+        return ReadPinnedSourceLevel(row,level);
+    }
+    // Data query only: same deployed source pin at a source-declared level.
+    // ReadConfiguredLevel still rejects levels absent from runtime configuration.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(int Source,int Level),Lazy<IReadOnlyList<(string Category,int Index,string Value)>>> SourceLevels=new();
+    internal static IReadOnlyList<(string Category,int Index,string Value)> ReadConfiguredSourceLevel(int sourceSkillId,int level)
+    {
+        var configuration=MobileSkillRuntimeConfiguration.Current;
+        if(configuration.Rows.Any(r=>r.SourceSkillId==sourceSkillId&&r.Level==level))
+            return ReadConfiguredLevel(sourceSkillId,level);
+        var anchors=configuration.Rows.Where(r=>r.SourceSkillId==sourceSkillId).ToArray();
+        if(anchors.Length==0)throw new NotSupportedException("skill_level_source_not_configured");
+        if(anchors.Select(r=>(r.TableLine,r.TableLineSha256,r.Source)).Distinct().Count()!=1)
+            throw new InvalidDataException("skill_level_source_ambiguous_pin");
+        var definition=ActiveSkills.SourceSkillConfiguration.Current.Require(sourceSkillId);
+        if(!definition.MaxLevel.HasValue||definition.MaxLevel.Value is <1 or >1000||level<1||level>definition.MaxLevel.Value)
+            throw new InvalidDataException("skill_level_source_catalog_identity");
+        if(!ReferenceEquals(Snapshot.Value.Configuration,configuration))
+            throw new InvalidDataException("skill_level_source_configuration_replaced");
+        return SourceLevels.GetOrAdd((sourceSkillId,level),_=>new(()=>ReadPinnedSourceLevel(anchors[0],level))).Value;
+    }
+    private static IReadOnlyList<(string Category,int Index,string Value)> ReadPinnedSourceLevel(MobileSkillRuntimeRow row,int level)
+    {
+        var configuration=MobileSkillRuntimeConfiguration.Current;
+        int sourceSkillId=row.SourceSkillId;
         var source=ActiveSkills.SourceSkillConfiguration.Current.Require(sourceSkillId);
         if(!source.MaxLevel.HasValue||level<1||level>source.MaxLevel.Value||source.SourceLine!=row.TableLine||source.RawRowSha256!=row.TableLineSha256||
             source.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))

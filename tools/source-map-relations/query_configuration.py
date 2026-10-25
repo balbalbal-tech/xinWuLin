@@ -18,6 +18,8 @@ PINS = {
 }
 RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
 RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
+READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
+READINESS_PIN = '853f2b919532c101095640bd282f3b5a9942701d509010f56be354ea5671cd8f'
 MAX_GZIP = 2 * 1024 * 1024
 MAX_JSON = 16 * 1024 * 1024
 
@@ -133,6 +135,27 @@ class MapConfiguration:
                     raise ValueError('resource_chain_identity_mismatch')
                 self._load_key_owners.setdefault(expected_address, []).append(mid)
 
+        self._resource_readiness = {}
+        self._readiness_summary = None
+        if (Path(configuration_root) / READINESS_PATH).exists():
+            readiness = read_pinned(configuration_root, READINESS_PATH, READINESS_PIN)
+            if (self._resource_chains is None or readiness['unityRevision'] != UNITY
+                    or readiness['resourceChainSha256'] != RESOURCE_PIN
+                    or readiness['kind'] != 'NEW-source-map-resource-readiness-v1'
+                    or readiness['runtimeActivation'] is not False):
+                raise ValueError('readiness_source_scope_mismatch')
+            self._resource_readiness = index(readiness['rows'], 'clientMapId')
+            if set(self._resource_readiness) != set(self._resource_chains):
+                raise ValueError('readiness_map_membership_mismatch')
+            for mid, evidence in self._resource_readiness.items():
+                chain = self._resource_chains[mid]
+                if (evidence['key'] != chain['key'] or evidence['resourceModelId'] != chain['resourceModelId']
+                        or evidence['clientLoadAddress'] != chain['clientLoadAddress']
+                        or evidence['runtimeActivation'] is not False or evidence['renderReady'] is not False
+                        or evidence['physicalSceneBindingProven'] is not False):
+                    raise ValueError('readiness_identity_or_admission_mismatch')
+            self._readiness_summary = readiness['summary']
+
     def _resource_detail(self, mid):
         if self._resource_chains is None:
             return {'status': 'ResourceCatalogUnavailable', 'clientMapKey': UNITY + ':' + str(mid),
@@ -146,7 +169,9 @@ class MapConfiguration:
                 'sceneInfoFile': chain['sceneInfoFile'], 'sceneInfoBasenameMatches': chain['sceneInfoBasenameMatches'],
                 'loadKeyClientMapIds': owners,
                 'ambiguityStatus': 'UniqueClientMapLoadKey' if len(owners) == 1 else 'SharedClientMapLoadKey',
-                'physicalAssetVerified': False, 'navigationVerified': False, 'runtimeActivation': False}
+                'physicalAssetVerified': False, 'navigationVerified': False, 'runtimeActivation': False,
+                'resourceReadinessEvidence': self._resource_readiness.get(mid),
+                'readinessEvidenceScope': 'PinnedOfflineWitnessSnapshot_NotCurrentDeployment'}
 
     def summary(self):
         bindings = sum(row['clientBinding'] is not None for row in self._gs.values())
@@ -157,7 +182,8 @@ class MapConfiguration:
                 'nameOnlyCandidates': len(self._candidates), 'newAdmittedMappings': 0,
                 'runtimeActivation': False, 'functionalTestsRun': False,
                 'resourceCatalogStatus': 'Unavailable' if self._resource_chains is None else 'Verified',
-                'originalResourceModelRows': len(self._resource_models)}
+                'originalResourceModelRows': len(self._resource_models),
+                'resourceReadinessSummary': copy.deepcopy(self._readiness_summary)}
 
     def query(self, namespace, key):
         if namespace not in ('gs-map', 'client-map', 'scene', 'teleport'):
