@@ -1,0 +1,9 @@
+# Configured actor template selection follows explicit descriptor identity
+
+`New_CanonicalCreatureState.ConfiguredTemplate` no longer hardcodes map 8 / fixture spawn 28732 as the baseline for every configured combat actor. After the existing canonical-descriptor check, it resolves exactly one existing admitted template contract by the descriptor's map ID, display prototype/model IDs and exact source/display hashes. Zero or multiple matches fail closed. Names are not join keys and an unknown model cannot acquire a mapping through this selector.
+
+The selected existing contract is cloned with the same descriptor UID, position, heading and descriptor reference as before. The noncombat merchant path is unchanged. This does not generalize the pinned configured population admission contract, change health/respawn, run AI/scripts/drops, add a spawn, move a native coordinate or change default launch. The 4952 global null model mappings and source-world Imported/Blocked/Unlinked rules remain separate and untouched.
+
+At base `a594960770f8e20b3ec2750d26ce72e9b6a2f5ee`, the actual 25-row configured resource passed its production strict parser and SHA256 pin `98a328d9bf625b3e45d1f8cbbb3b13edd4ea9cca4d72c8bd8c0b3915094637b4`. Configuration-only projection of all 24 combat descriptors produced exact record equality with the previous baseline/clone output, preserving every field and source/native coordinate. The existing five template contracts were extracted unchanged from the pinned production declaration for this isolated check.
+
+Isolated .NET 8 compile passed with zero warnings/errors. The check used the production configured descriptor/catalog, modified projection and exact template declarations; only an unused ordinary-definition signature was substituted. It did not create an actor/world, open a listener, execute gameplay or run a full Host build. Functional regression remains deferred.

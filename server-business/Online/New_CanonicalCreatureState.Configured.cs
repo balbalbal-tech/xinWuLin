@@ -7,7 +7,15 @@ internal sealed partial class New_CanonicalCreatureState
         MobileConfiguredSpawnCatalog.RequireCanonical(d);
         if(d.Role==MobileConfiguredSpawnRole.CombatMonster)
         {
-            var baseline=RequireTemplateContract(8,28732).Template;
+            // A canonical configuration row must identify exactly one already admitted contract.
+            // Match explicit map/display/source identities, never a same-name template fallback.
+            var candidates=TemplateContracts.Where(c=>c.MapId==d.MapId&&
+                c.Template.PrototypeId==d.PrototypeId&&c.Template.ModelId==d.ModelId&&
+                c.Template.SourceSha256==d.SourceSha256&&c.Template.DisplaySha256==d.DisplaySha256)
+                .Take(2).ToArray();
+            if(candidates.Length!=1)throw new InvalidDataException(candidates.Length==0?
+                "configured_template_binding_missing":"configured_template_binding_ambiguous");
+            var baseline=candidates[0].Template;
             return baseline with{SpawnId=d.RuntimeUid,X=d.X,Y=d.Y,Z=d.Z,SourceHeadingDegrees=d.Heading,ConfiguredSpawn=d};
         }
         // NEW display-only merchant. The pinned Unity source has this exact row;
