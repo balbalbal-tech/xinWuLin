@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text.Json;
 
 // Separate authoring syntax preservation. Never supplies runtime skill records.
@@ -9,14 +10,27 @@ internal static class OpaqueInventoryCompiler
             throw new ArgumentException("Usage: SkillLiteralLevels --write-opaque-inventory|--verify-opaque-inventory <repository-root> <relative-source-bundle.json> <trusted-bundle-sha256> <output.json>");
         byte[] data = Generate(Path.GetFullPath(args[1]), args[2], args[3]);
         string output = Path.GetFullPath(args[4]); NoLinks(output);
+        bool gzip = output.EndsWith(".json.gz", StringComparison.Ordinal);
+        byte[] carrier = data;
+        if (gzip)
+        {
+            using var buffer = new MemoryStream();
+            using (var compressor = new GZipStream(buffer, CompressionLevel.SmallestSize, leaveOpen: true)) compressor.Write(data);
+            carrier = buffer.ToArray();
+            // .NET gzip emits MTIME=0: canonical authoring data must never contain a clock value.
+            if (carrier.Length < 18 || carrier[4] != 0 || carrier[5] != 0 || carrier[6] != 0 || carrier[7] != 0)
+                throw new InvalidDataException("opaque_gzip_timestamp_header");
+        }
+        // Match the existing strict verifier's file bound before creating any output.
+        if (carrier.Length > 8 * 1024 * 1024) throw new InvalidDataException("opaque_carrier_budget_split_inventory");
         if (args[0] == "--write-opaque-inventory")
         {
             Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-            using var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None); stream.Write(data);
+            using var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None); stream.Write(carrier);
         }
-        else LiteralLevelBatch.Verify(output, data);
+        else LiteralLevelBatch.Verify(output, carrier);
         using var document = JsonDocument.Parse(data);
-        Console.WriteLine(JsonSerializer.Serialize(new { status = "OPAQUE_SOURCE_SYNTAX_INTEGRITY_PASS", operation = args[0], coverage = document.RootElement.GetProperty("coverage"), bytes = data.Length, sha256 = LiteralLevelBatch.Hash(data), opaqueTokenNumericEvaluationPerformed = false, runtimeAdmissionChanged = false }));
+        Console.WriteLine(JsonSerializer.Serialize(new { status = "OPAQUE_SOURCE_SYNTAX_INTEGRITY_PASS", operation = args[0], coverage = document.RootElement.GetProperty("coverage"), format = gzip ? "canonical-gzip-json-v1" : "canonical-json-v1", bytes = carrier.Length, sha256 = LiteralLevelBatch.Hash(carrier), uncompressedBytes = data.Length, uncompressedSha256 = LiteralLevelBatch.Hash(data), opaqueTokenNumericEvaluationPerformed = false, runtimeAdmissionChanged = false }));
     }
     internal static byte[] Generate(string root, string bundlePath, string trustedBundleSha256)
     {
