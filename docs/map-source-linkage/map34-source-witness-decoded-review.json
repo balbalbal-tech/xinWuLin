@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "frozenRawReportSha256": "5c3d425b4d4e620e26c18eba23468ce9dbda656b9283ac8735084e9f7af546bf",
+  "indexReviews": [
+    {
+      "index": "source-witnesses.v1.json.gz",
+      "indexSha256": "9b4e39e73617d6fbb8960ea93e300d387e05e6e27ec26b2a70169497b5f7fb54",
+      "decodedSha256": "03a80752ab53e403ed3b475c7308a47d2f3df231fbc6d607a617afa8ce2b5d4a",
+      "decodedBytes": 925480,
+      "recordCount": 3824,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 44694867,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {
+        "Assets/AnimatorController": 28,
+        "Assets/AssetUse": 2,
+        "Assets/Mesh": 2,
+        "Assets/MonoBehaviour": 26,
+        "Assets/Resources": 28,
+        "Assets/Sprite": 2196,
+        "Assets/Texture2D": 1540,
+        "ProjectSettings/GraphicsSettings.asset": 1,
+        "ProjectSettings/TagManager.asset": 1
+      },
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "index": "material-source-witnesses.v1.json.gz",
+      "indexSha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+      "decodedSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "decodedBytes": 3,
+      "recordCount": 0,
+      "allRecordFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "gitBlob",
+        "verified"
+      ],
+      "actualReferencedBytesRehashed": 0,
+      "allSizeSha256GitBlobMatched": true,
+      "directoryCounts": {},
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "sourceSceneSha256": "8712c12e4fe8f24ad3610a67e15c568ba256569e1cf1a7f850e0a254f1ad4e13",
+  "sourceSceneBytes": 13570173,
+  "meshRendererCount": 2,
+  "disabledMeshRendererCount": 2,
+  "enabledMeshRenderers": [],
+  "meshRendererStates": [
+    {
+      "rendererFileId": 3099,
+      "gameObjectFileId": 2,
+      "rendererEnabled": 0,
+      "gameObjectLocallyActive": 1
+    },
+    {
+      "rendererFileId": 3100,
+      "gameObjectFileId": 24,
+      "rendererEnabled": 0,
+      "gameObjectLocallyActive": 0
+    }
+  ],
+  "spriteRendererCount": 1513,
+  "exactNullSpritePointerCount": 0,
+  "supplementalMaterialShaderFiles": 0,
+  "externalIncludesVerified": false,
+  "runtimeTextureBindingProven": false,
+  "hierarchyActivationInferred": false,
+  "renderReady": false,
+  "runtimeActivation": false,
+  "scanScope": "Entire decoded witness indexes with canonical schema/path and explicit known URL/credential marker checks; not a universal secret detector. Original bytes inspected as inert data only."
+}
