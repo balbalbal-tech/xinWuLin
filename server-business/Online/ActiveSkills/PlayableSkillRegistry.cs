@@ -47,11 +47,12 @@ internal static class JiayeSource
     internal static LuohanSourceRow Row(int skill,int level)
     {
         if(level!=1||skill is not(36 or 179 or 180))throw new InvalidDataException("jiaye_source_l1_domain");
+        if(skill==36)return ConfiguredRootStageScalars.Create(skill,level);
+        var table=ConfiguredSkillTableParameters.Require(skill,level);
         int x=skill==180?105:75,pb=skill==180?0:20,z=skill==180?0:1,px=skill==180?100:25;
-        var row = new LuohanSourceRow(skill,1,skill==36?8:0,skill==36?6:0,skill==36?3:0,1,skill==180?0:1,skill==36?160:96,
+        return new(skill,1,0,0,table.MissileWaitRaw,1,table.UseAr,table.UseRange,
             0,0,x,pb,100,z,px,2,
             $"damage_life,0,0,0,0,0,0,0,{x},0,0,0,{pb},0,100,100",
             $"state_fetter,0,0,0,0,0,0,0,0,0,{z},0,0,0,100,{px}");
-        return ConfiguredSkillTableParameters.Bind(skill==36&&level==1?ConfiguredRootStageScalars.Bind(row):row);
     }
 }

@@ -15,12 +15,12 @@ internal static class WeituoSource
     {
         if (level != 1 || skill is not (RootSkill or NextSkill))
             throw new NotSupportedException("weituo_source_outside_38_182_L1");
-        var row = new LuohanSourceRow(skill, 1, skill == RootSkill ? 13 : 0, skill == RootSkill ? 10 : 0,
-            skill == RootSkill ? 3 : 0, skill == RootSkill ? 2 : 1, 1, 96,
+        if(skill==RootSkill)return ConfiguredRootStageScalars.Create(skill,level);
+        var table=ConfiguredSkillTableParameters.Require(skill,level);
+        return new(skill, 1, 0, 0,table.MissileWaitRaw,1,table.UseAr,table.UseRange,
             0, 0, 80, 20, 100, 1, 10, 1,
             "damage_life,0,0,0,0,0,0,0,80,0,0,0,20,0,100,100",
             "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,10");
-        return ConfiguredSkillTableParameters.Bind(skill==38&&level==1?ConfiguredRootStageScalars.Bind(row):row);
     }
 
     internal static int GasCost(int current) => ActiveSkillArithmetic.GasCost(2, 0, 0, current);

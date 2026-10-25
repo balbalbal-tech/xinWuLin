@@ -1,0 +1,127 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "functions": [
+    {
+      "start": "0x78a040",
+      "endExclusive": "0x78a288",
+      "sha256": "ef88d4fde181b1052d8fd47ae3b60dd461876d30c66809a3f928d6fb6e120914",
+      "bytes": 584
+    },
+    {
+      "start": "0x78a288",
+      "endExclusive": "0x78c11d",
+      "sha256": "b9dc5d4c55e53de9a73ed5da8404e9ec020f10b0fa1d4b1ad51fcb020b33994a",
+      "bytes": 7829
+    },
+    {
+      "start": "0x77aea6",
+      "endExclusive": "0x77c0cc",
+      "sha256": "4d6b550ff07e9973846eb9f8bbb02e6288b249dfba110b62910a13531d0a027d",
+      "bytes": 4646
+    }
+  ],
+  "families": [
+    {
+      "pathStringVa": "0x13eee93",
+      "loaderCall": "0x78a080",
+      "sourceIdentity": {
+        "sourcePath": "settings/item/cap.txt",
+        "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+        "gitBlob": "1921fb4c1e72ff2c5547baa30a69057840f4518c",
+        "bytes": 763350
+      },
+      "descriptorCounts": {
+        "103": 2290,
+        "108": 1154
+      },
+      "unsupportedNumericRows": []
+    },
+    {
+      "pathStringVa": "0x13eeec4",
+      "loaderCall": "0x78a0a6",
+      "sourceIdentity": {
+        "sourcePath": "settings/item/shoe.txt",
+        "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+        "gitBlob": "f790c63c0e633b1afc78c950ede0f4cb9b03bea7",
+        "bytes": 729435
+      },
+      "descriptorCounts": {
+        "101": 2294,
+        "110": 940
+      },
+      "unsupportedNumericRows": []
+    },
+    {
+      "pathStringVa": "0x13eef41",
+      "loaderCall": "0x78a105",
+      "sourceIdentity": {
+        "sourcePath": "settings/item/ring.txt",
+        "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+        "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+        "bytes": 481617
+      },
+      "descriptorCounts": {
+        "102": 2108
+      },
+      "unsupportedNumericRows": [
+        {
+          "physicalLine": 57,
+          "rawRowSha256": "53fea1ff47cc90fa8a46ff98cf68d4595165ad5c644073a701d3c92f56d10466",
+          "sourceKey": {
+            "genre": 0,
+            "detail": 102,
+            "particular": 42
+          },
+          "rawRestrictionCells": [
+            " ",
+            "",
+            ""
+          ]
+        },
+        {
+          "physicalLine": 58,
+          "rawRowSha256": "c881390257ef81a548aced6cf1ad6801a39f58ff3b2fe00285678f57e24bd44e",
+          "sourceKey": {
+            "genre": 0,
+            "detail": 102,
+            "particular": 43
+          },
+          "rawRestrictionCells": [
+            " ",
+            "",
+            ""
+          ]
+        },
+        {
+          "physicalLine": 1963,
+          "rawRowSha256": "37bd94929d4a07b1f345d340fc67b8763ac9691eac49238718195fe60e1813bc",
+          "sourceKey": {
+            "genre": 0,
+            "detail": 102,
+            "particular": 6005
+          },
+          "rawRestrictionCells": [
+            " ",
+            "",
+            ""
+          ]
+        },
+        {
+          "physicalLine": 1964,
+          "rawRowSha256": "4a32462bb90004a360040aeaea9e2051d31781955a917e555273ad520416ba22",
+          "sourceKey": {
+            "genre": 0,
+            "detail": 102,
+            "particular": 6006
+          },
+          "rawRestrictionCells": [
+            " ",
+            "",
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

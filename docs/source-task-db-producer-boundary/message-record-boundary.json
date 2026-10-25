@@ -1,0 +1,49 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "labels": [
+    {
+      "va": "0x1359de0",
+      "text": "TransferLargePackProcess"
+    },
+    {
+      "va": "0x1359dc0",
+      "text": "ChangeGroupLargePackProcess"
+    },
+    {
+      "va": "0x135a5c8",
+      "text": "[LOGIN/OUT] GatewayLargePackProcess package size invalid (%c)!"
+    },
+    {
+      "va": "0x1359028",
+      "text": "[LOGIN/OUT] TransferLargePackProcess package size invalid (%c)!"
+    }
+  ],
+  "gateway": {
+    "dispatcher": "0x47f55a",
+    "function": "0x47f5b0",
+    "messageByte": 11,
+    "recordArgument": "rsi packet +0x6d; fallback +0x55 after alternate size check",
+    "newLengthField": "+0x69 signed32",
+    "legacyLengthField": "+0x4d loaded64/truncated32",
+    "recordLengthField": "+0 signed32",
+    "baseRecordOffset": "+0x0a signed32",
+    "baseRecordMinimumBytes": "0x1aa",
+    "callTo673f24": "0x47f9eb",
+    "thirdArgument": 0
+  },
+  "transfer": [
+    {
+      "function": "0x46d802",
+      "call": "0x46dba3"
+    },
+    {
+      "function": "0x46e1d0",
+      "call": "0x46e92f"
+    }
+  ],
+  "transferRecordOffset": "unwrapped transfer payload +0x5a",
+  "transferLengthField": "+0x52 uint64",
+  "transferThirdArgument": 1,
+  "missingProducer": "Matching gateway/database service role-create record builder and authoritative initial DB record/default task state, plus later login writes",
+  "noCompleteProtocolOrSecurityClaim": true
+}

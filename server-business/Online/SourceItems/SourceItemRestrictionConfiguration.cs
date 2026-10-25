@@ -8,7 +8,10 @@ internal enum SourceItemRestrictionCompleteness
     UnsupportedTableFamily,
     UnsupportedSourceIdentity,
     UnsupportedRowLayout,
-    UnsupportedNumericDomain
+    UnsupportedNumericDomain,
+    RecoveredCapSubset,
+    RecoveredShoeSubset,
+    RecoveredRingSubset
 }
 
 // The descriptor retains all raw cells, including blank versus numeric zero.
@@ -25,17 +28,24 @@ internal sealed class SourceItemRestrictionConfiguration
 {
     private const string WeaponPath="settings/item/weapon.txt";
     private const string WeaponBlob="3b72aac497c8687abc3d743d7547ceb8c5904b3e";
-    private const string ClothPath="settings/item/cloth.txt";
-    private const string ClothSha="250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6";
-    private const string ClothBlob="6ca6249ec88f42b7d788f3397bbf98d95263d31c";
-    private readonly Lazy<byte[]> clothBytes;
+    private sealed record Family(string Path,string Sha,string Blob,int[] Details,SourceItemRestrictionCompleteness Status);
+    // Exact table identity AND traced native key branch, never header-label inference.
+    private static readonly Family[] families=
+    [
+        new("settings/item/cloth.txt","250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6","6ca6249ec88f42b7d788f3397bbf98d95263d31c",[100,109],SourceItemRestrictionCompleteness.RecoveredClothSubset),
+        new("settings/item/cap.txt","d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439","1921fb4c1e72ff2c5547baa30a69057840f4518c",[103,108],SourceItemRestrictionCompleteness.RecoveredCapSubset),
+        new("settings/item/shoe.txt","f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea","f790c63c0e633b1afc78c950ede0f4cb9b03bea7",[101,110],SourceItemRestrictionCompleteness.RecoveredShoeSubset),
+        new("settings/item/ring.txt","a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448","b6bd08d80bb7cc86d883544db5ef7707e36980d3",[102],SourceItemRestrictionCompleteness.RecoveredRingSubset)
+    ];
+    private readonly IReadOnlyDictionary<string,Lazy<byte[]>> familyBytes;
     private readonly SourceItemConfiguration configuration;
     private readonly Lazy<GsWeaponSourceCatalog> weapons;
 
     internal SourceItemRestrictionConfiguration(SourceItemConfiguration configuration)
     {
         this.configuration=configuration;
-        clothBytes=new(()=>CanonicalItemSourceBytes.ReadTable(configuration,ClothPath,ClothSha,2_000_000));
+        familyBytes=families.ToDictionary(f=>f.Path,
+            f=>new Lazy<byte[]>(()=>CanonicalItemSourceBytes.ReadTable(configuration,f.Path,f.Sha,2_000_000)),StringComparer.Ordinal);
         weapons=new(()=>GsWeaponSourceCatalog.Parse(CanonicalItemSourceBytes.ReadTable(
             configuration,WeaponPath,MobileWeaponSourceTemplates.SourceSha256,1_000_000)));
     }
@@ -47,26 +57,26 @@ internal sealed class SourceItemRestrictionConfiguration
     private SourceItemRestrictionView Read(ConfiguredSourceItemDescriptor source)
     {
         SourceItemRestrictionView Unsupported(SourceItemRestrictionCompleteness status)=>new(source,status,null);
-        bool cloth=source.SourcePath==ClothPath;
-        if(source.SourcePath!=WeaponPath&&!cloth)
+        var family=families.SingleOrDefault(f=>f.Path==source.SourcePath);
+        if(source.SourcePath!=WeaponPath&&family is null)
             return Unsupported(SourceItemRestrictionCompleteness.UnsupportedTableFamily);
-        if(source.SourceSha256!=(cloth?ClothSha:MobileWeaponSourceTemplates.SourceSha256)||source.GitBlob!=(cloth?ClothBlob:WeaponBlob))
+        if(source.SourceSha256!=(family?.Sha??MobileWeaponSourceTemplates.SourceSha256)||source.GitBlob!=(family?.Blob??WeaponBlob))
             return Unsupported(SourceItemRestrictionCompleteness.UnsupportedSourceIdentity);
         var cells=source.RawConfiguration.GetProperty("cells").EnumerateArray().Select(c=>c.GetString()).ToArray();
         // Only the traced ordinary genre/detail constructor branch is supported.
         if(source.Key.Genre!=0||cells.Length!=30||
-            (cloth?source.Key.Detail is not (100 or 109):source.Key.Detail is <0 or >14))
+            (family is not null?!family.Details.Contains(source.Key.Detail):source.Key.Detail is <0 or >14))
             return Unsupported(SourceItemRestrictionCompleteness.UnsupportedRowLayout);
-        if(cloth)
+        if(family is not null)
         {
             // Whole-table reconstruction checks every physical line/hash and the
             // pinned source bytes. Descriptor comes only from the owning reader.
-            _=clothBytes.Value;
+            _=familyBytes[family.Path].Value;
             var origin=configuration.RequireOrigin(source.SourcePath,source.PhysicalLine);
             if(origin.GetProperty("rawRowSha256").GetString()!=source.RawRowSha256||
                 origin.GetRawText()!=source.RawConfiguration.GetRawText())
                 throw new InvalidDataException("item_restriction_row_identity");
-            try{return new(source,SourceItemRestrictionCompleteness.RecoveredClothSubset,
+            try{return new(source,family.Status,
                 OrdinaryWeaponRestrictionEvidenceView.ReadAuthenticated(source.PhysicalLine,source.RawRowSha256,
                     source.Key.Detail,cells.Select(c=>c!).ToArray()));}
             catch(InvalidDataException e) when(e.Message=="weapon_restriction_numeric_evidence_domain")
