@@ -1,0 +1,60 @@
+{
+  "productionFiles": [
+    "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs"
+  ],
+  "baseCommit": "569f85b15444aee67d5e8d036dbc8df7e58f2a11",
+  "expectedV12Sha256": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/LieyangSource.cs",
+    "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+    "server-business/Online/CombatSkills/Resources/lieyang/1056.lua",
+    "server-business/Online/CombatSkills/Resources/lieyang/1069.lua",
+    "server-business/Online/CombatSkills/Resources/lieyang/1070.lua",
+    "server-business/Online/CombatSkills/Resources/lieyang/1201.lua",
+    "tools/configuration-startup-preflight/expected.v12.json"
+  ],
+  "existingSourcePinsChanged": [],
+  "reviewedSourceCount": 75,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1069.lua",
+      "bytes": 1332,
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1070.lua",
+      "bytes": 1045,
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1201.lua",
+      "bytes": 939,
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3"
+    }
+  ],
+  "expectedLines": 84,
+  "priorV11NoncheckpointLines": 81,
+  "newObservations": [
+    "lieyangConsumerParameters",
+    "lieyangOriginalSources"
+  ],
+  "rootActions": [
+    "Apply only listed overlay after exact base verification; preserve all disjoint work.",
+    "Add/check8 exact raw-byte -text paths and checkout fixture.",
+    "Build current actual Host and passive PDB/source identity.",
+    "Build/run V12 checker; require84 lines and exact81 prior noncheckpoint observations.",
+    "Capture additive parent result and narrow isolated deployed original tamper/restore.",
+    "Root alone publishes and verifies all remote hashes."
+  ],
+  "historicalV1ThroughV11Untouched": true,
+  "actualUpdatedHostAndDeployedResultPending": true
+}

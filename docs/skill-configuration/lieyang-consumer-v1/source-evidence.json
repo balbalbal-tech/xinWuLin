@@ -1,0 +1,294 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scripts": [
+    {
+      "sourceSkillId": 1056,
+      "originalPath": "script/skill/明教圣战/烈炀斩.lua",
+      "deployedPath": "CombatSkills/Resources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+      "gitBlob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "authoredParameterLines": [
+        {
+          "line": 32,
+          "text": "\tdamage_factor_x={{1,100},{7,130}},"
+        },
+        {
+          "line": 33,
+          "text": "\tprobability_factor_b={{1,20},{7,20}},"
+        },
+        {
+          "line": 34,
+          "text": "\tprobability_factor_x={{1,100},{7,100}},"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 1069,
+      "originalPath": "script/skill/明教圣战/烈炀斩(子).lua",
+      "deployedPath": "CombatSkills/Resources/lieyang/1069.lua",
+      "bytes": 1332,
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c",
+      "gitBlob": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+      "authoredParameterLines": [
+        {
+          "line": 35,
+          "text": "\tdamage_factor_x={{1,120},{7,240}},"
+        },
+        {
+          "line": 36,
+          "text": "\tprobability_factor_b={{1,20},{7,20}},"
+        },
+        {
+          "line": 37,
+          "text": "\tprobability_factor_x={{1,100},{7,100}},"
+        },
+        {
+          "line": 44,
+          "text": "\tdamage_factor_z={{1,15},{8,50}},"
+        },
+        {
+          "line": 45,
+          "text": "\tprobability_factor_b={{1,20},{7,20}},"
+        },
+        {
+          "line": 46,
+          "text": "\tprobability_factor_x={{1,100},{7,100}},"
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 1070,
+      "originalPath": "script/skill/明教圣战/烈炀斩(招).lua",
+      "deployedPath": "CombatSkills/Resources/lieyang/1070.lua",
+      "bytes": 1045,
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a",
+      "gitBlob": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec"
+    },
+    {
+      "sourceSkillId": 1201,
+      "originalPath": "script/skill/明教圣战/圣火刀法(招子).lua",
+      "deployedPath": "CombatSkills/Resources/lieyang/1201.lua",
+      "bytes": 939,
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3",
+      "gitBlob": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6"
+    }
+  ],
+  "masterTable": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/skill/skills.txt",
+    "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "encoding": "gb18030"
+  },
+  "consumedMasterRows": [
+    {
+      "sourceSkillId": 1056,
+      "sourceLine": 958,
+      "rawRowSha256": "b2412082bcff9be24ea642ce0934cf6ec41b8dfd8fdc9bbd87b6853a36038a02",
+      "maxLevel": 7,
+      "rawLevelScript": "\\script\\skill\\明教圣战\\烈炀斩.lua"
+    },
+    {
+      "sourceSkillId": 1069,
+      "sourceLine": 971,
+      "rawRowSha256": "ed62b1a4084f02ce22caf0830170ed0f1aa3d328c2fbbb4e89f7e95961d5499c",
+      "maxLevel": 7,
+      "rawLevelScript": "\\script\\skill\\明教圣战\\烈炀斩(子).lua"
+    }
+  ],
+  "consumedLevelOnly": 1,
+  "staticRows": [
+    {
+      "sourceSkillId": 1056,
+      "level": 1,
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 100,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "parametersSha256": "2f06e1769c483635c346309342fc0e844c132514d08cda3e288beb9a8e4668d2",
+      "exactOriginalRecords": [
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100"
+        }
+      ],
+      "pureInputs": [
+        {
+          "attack": 0,
+          "weapon": 31,
+          "raw": 0,
+          "chance": 100
+        },
+        {
+          "attack": 1,
+          "weapon": 31,
+          "raw": 1,
+          "chance": 100
+        },
+        {
+          "attack": 7,
+          "weapon": 31,
+          "raw": 7,
+          "chance": 100
+        },
+        {
+          "attack": 17,
+          "weapon": 31,
+          "raw": 17,
+          "chance": 100
+        },
+        {
+          "attack": 1000,
+          "weapon": 31,
+          "raw": 1000,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "sourceSkillId": 1069,
+      "level": 1,
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 120,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "parametersSha256": "d2607a7c2c7f24f9e9ed3a0d60d366f3350e9211f7312d08c26bf512e1067b9d",
+      "exactOriginalRecords": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 3,
+          "Value": "skill_effect_persist_time,3"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 1,
+          "Value": "state_slow,0,0,0,0,0,0,0,0,0,15,0,20,0,100,100"
+        }
+      ],
+      "pureInputs": [
+        {
+          "attack": 0,
+          "weapon": 31,
+          "raw": 0,
+          "chance": 100
+        },
+        {
+          "attack": 1,
+          "weapon": 31,
+          "raw": 1,
+          "chance": 100
+        },
+        {
+          "attack": 7,
+          "weapon": 31,
+          "raw": 8,
+          "chance": 100
+        },
+        {
+          "attack": 17,
+          "weapon": 31,
+          "raw": 20,
+          "chance": 100
+        },
+        {
+          "attack": 1000,
+          "weapon": 31,
+          "raw": 1200,
+          "chance": 100
+        }
+      ]
+    }
+  ],
+  "authoredVsDefault": "X100/X120, PB20 and PX100 are authored. Other coefficient zeroes, M0 and PD100 follow the pinned helper defaults. Fixed actor/weapon/level/probability inputs, caps, schedules and RNG constants remain code.",
+  "sourceOwnership": "Private per-source Lazies load only fixed independently sealed original CombatSkills paths. Existing whole-family script/master/helper validation stays byte-unchanged. Exact full1/5-record defensive snapshots precede parsing. Caller/saved snapshots and NEW cost profiles cannot supply or replace these caches.",
+  "companionRecordBoundary": "1069 base subprob0/subfactor0/persist3 and state_slowZ15 are exact witnesses here, not new execution or configuration of their separately existing owners. All1070/1201/slow/proc/qi policies remain unchanged; no global absence claim.",
+  "runtimeCostSourceNotUsedForParameters": {
+    "sourceSkillId": 1056,
+    "displaySkillId": 11931,
+    "level": 1,
+    "mechanism": "table-default-gas-l1-v1",
+    "tableLine": 958,
+    "tableLineSha256": "b2412082bcff9be24ea642ce0934cf6ec41b8dfd8fdc9bbd87b6853a36038a02",
+    "source": {
+      "localPath": "lieyang/1056.lua",
+      "upstreamPath": "script/skill/明教圣战/烈炀斩.lua",
+      "gitBlob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+      "bytes": 1013
+    },
+    "cost": {
+      "sourceKind": "server-table-default",
+      "sourceField": "cost_gas_point",
+      "consumerKind": "aggregated_qi",
+      "amount": 1
+    }
+  },
+  "costVariant": "Accepted NEW aggregated-qi amount1 to2, with exactly one effective-table cost cell changed and static RuntimeSkillGasTable verification. Original script cannot be re-pinned for this table-cost mechanism; existing alias rejection remains skill_cost_configuration_gas_original_source.",
+  "transitiveCalls": [
+    "OriginalParameters(id) -> private Lazy -> unchanged LieyangSource.ValidateSource -> original selected script/helper rereads",
+    "ReadOriginalParameters -> existing LieyangSource.ValidateLua -> SourceSkillLiteralReader.ReadLevel(helper,script,1,7)",
+    "CompileOriginalParameters -> count -> defensive ToArray -> exact full record equality -> SourceDamageLifeParameters.Parse",
+    "Resolve keeps null/ordinal/finite/rebuild/projection/accuracy/rate guards before new read; unchanged pure Factor and Probability then use parsed operands"
+  ],
+  "noLuaVmOnOldOrNewPath": true,
+  "liveCallsites": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "line": 573
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileLieyangTwo.cs",
+      "line": 44
+    }
+  ],
+  "remoteOriginalByteVerification": "GitHub connector returns UTF8-reencoded original GB18030 text even for base64. Re-encoding to GB18030 reproduces the exact remote Git blob and deployed SHA for1056/1069; no text approximation is accepted."
+}

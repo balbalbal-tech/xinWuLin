@@ -28,12 +28,57 @@ internal static class LieyangRootCombatArithmetic
     private static ExplicitZeroAttackDomain Domain() => ExplicitZeroAttackDomain.Require(
         ExplicitZeroAttackDomain.RequiredOwnerByteOffsets.ToArray().ToDictionary(x => x, _ => 0), true);
 
+    // Independently sealed original L1 records, never caller/saved fields or a
+    // mutable NEW cost-profile source. Full companion records are witnesses only.
+    private static readonly Lazy<SourceDamageLifeParameters> PrimaryParameters=new(()=>LoadOriginalParameters(1056));
+    private static readonly Lazy<SourceDamageLifeParameters> SecondaryParameters=new(()=>LoadOriginalParameters(1069));
+    internal static SourceDamageLifeParameters OriginalParameters(int sourceSkillId)=>sourceSkillId switch
+    {
+        1056=>PrimaryParameters.Value,
+        1069=>SecondaryParameters.Value,
+        _=>throw new NotSupportedException("lieyang_original_parameter_source")
+    };
+    private static SourceDamageLifeParameters LoadOriginalParameters(int sourceSkillId)
+    {
+        ValidateSource(); // Retain all four original scripts plus master/helper gates.
+        string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+        return ReadOriginalParameters(sourceSkillId,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+            File.ReadAllBytes(Path.Combine(root,"lieyang",sourceSkillId.ToString(System.Globalization.CultureInfo.InvariantCulture)+".lua")));
+    }
+    internal static SourceDamageLifeParameters ReadOriginalParameters(int sourceSkillId,byte[] helper,byte[] script)
+    {
+        LieyangSource.ValidateLua(sourceSkillId,script);
+        // The reader authenticates the helper before its bounded, nonexecuting parse.
+        var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,7)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
+        return CompileOriginalParameters(sourceSkillId,records);
+    }
+    internal static SourceDamageLifeParameters CompileOriginalParameters(int sourceSkillId,IReadOnlyList<TumoSourceRecord> records)
+    {
+        ArgumentNullException.ThrowIfNull(records);
+        TumoSourceRecord[] exact=sourceSkillId switch
+        {
+            1056=>[new("SKILL_MAGIC_DAMAGE_ATTRIB",1,"damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100")],
+            1069=>[
+                new("SKILL_LEVEL_BASE_ATTRIB",1,"skill_sub_skill1_probability,0"),
+                new("SKILL_LEVEL_BASE_ATTRIB",2,"skill_sub_skill1_factor,0"),
+                new("SKILL_LEVEL_BASE_ATTRIB",3,"skill_effect_persist_time,3"),
+                new("SKILL_MAGIC_DAMAGE_ATTRIB",1,"damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"),
+                new("SKILL_MAGIC_STATE_ATTRIB",1,"state_slow,0,0,0,0,0,0,0,0,0,15,0,20,0,100,100")],
+            _=>throw new NotSupportedException("lieyang_original_parameter_source")
+        };
+        if(records.Count!=exact.Length)throw new InvalidDataException("lieyang_exact_source_configuration");
+        var snapshot=records.ToArray();
+        if(!snapshot.SequenceEqual(exact))throw new InvalidDataException("lieyang_exact_source_configuration");
+        // M remains its own source field, not a mechanic/clock; the sealed L1 value is0.
+        return SourceDamageLifeParameters.Parse(snapshot.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"));
+    }
+
     internal static BladeRootCombatTrace Resolve(int ordinal, BladePhysicalAttackSnapshot s, int hp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? grant)
     {
         ArgumentNullException.ThrowIfNull(s);
         var plan = LieyangSource.CandidateImpact(ordinal);
-        int coefficientX = ordinal == 1 ? 100 : 120;
         if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || hp < 1 || hp > health.MaxHp ||
             s.Version != 1 || s.InventoryRevision < 1 || s.PlayerLevel != 1 || s.PlayerRoute != 0 ||
             s.Detail != 3 || s.Durability != 70 || s.WeaponGuid == 0 || s.WeaponSerial != s.WeaponGuid ||
@@ -50,13 +95,14 @@ internal static class LieyangRootCombatArithmetic
             throw new InvalidDataException("lieyang_actual_projection");
         int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);
         int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));
+        var parameters=OriginalParameters(plan.SourceSkillId);
         var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);
         uint probability = hit.NextSeed, external = externalSeed;
         int probabilityDraws = 1, externalDraws = 0;
         int? actorDraw = null, weaponDraw = null, attack = null, weapon = null, raw = null;
         ProbabilityDraw? maximum = null, midpoint = null, factor = null;
         BladeRootCombatSettlement? settled = null;
-        int chance = TrainingArithmetic.Probability(new(0, 20, 0, 100, 100, 0, 0, 1));
+        int chance = TrainingArithmetic.Probability(new(parameters.PA,parameters.PB,parameters.PC,parameters.PD,parameters.PX,0,0,1));
         if (!hit.Passed) return Trace("miss");
         int Rand()
         {
@@ -81,7 +127,7 @@ internal static class LieyangRootCombatArithmetic
             throw new InvalidDataException("lieyang_sample_count");
         attack = sample.Values.Attack; weapon = sample.Values.Weapon;
         raw = TrainingArithmetic.Factor(new(new(0, 0, 0, 0, 0),
-            new(0, 0, 0, 0, 0, 0, coefficientX, 0, 0), attack.Value, weapon.Value, 1));
+            parameters.Coefficients, attack.Value, weapon.Value, 1));
         factor = TrainingArithmetic.DrawProbability(probability, chance);
         probability = factor.Value.NextSeed; probabilityDraws++;
         if (!factor.Value.Passed) return Trace("factor_miss");

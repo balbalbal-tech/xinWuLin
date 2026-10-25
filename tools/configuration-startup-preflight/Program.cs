@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v11.json"));
-if(Hash(expectedBytes)!="cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v12.json"));
+if(Hash(expectedBytes)!="37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -45,6 +45,10 @@ foreach(var pin in expected.GetProperty("mingjingOriginalFiles").EnumerateArray(
 foreach(var pin in expected.GetProperty("yangyanOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_yangyan_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("lieyangOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_lieyang_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -154,6 +158,18 @@ int yangyanChance=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(
 if(yangyanRaw!=expected.GetProperty("yangyanPureInputs").GetProperty("raw").GetInt32()||yangyanChance!=expected.GetProperty("yangyanPureInputs").GetProperty("chance").GetInt32())throw new InvalidDataException("preflight_yangyan_pure_inputs_pin");
 Record("yangyanConsumerParameters",new{sourceSkillId=2458,level=1,sha256=yangyanSha256,parameters=yangyan,raw=yangyanRaw,chance=yangyanChance});
 Record("yangyanOriginalSources",expected.GetProperty("yangyanOriginalFiles"));
+// Original1056/1069 L1 operands and pure witness inputs only; never Resolve/Draw.
+var lieyang=new[]{LieyangRootCombatArithmetic.OriginalParameters(1056),LieyangRootCombatArithmetic.OriginalParameters(1069)};
+string lieyangSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(lieyang));
+if(lieyangSha256!=expected.GetProperty("lieyangConsumerParametersSha256").GetString())throw new InvalidDataException("preflight_lieyang_consumer_parameters_pin");
+var lieyangPure=new[]{1056,1069}.Select((id,index)=>{
+ var p=lieyang[index];int raw=Jianxia2.BusinessHost.Training.TrainingArithmetic.Factor(new(new(0,0,0,0,0),p.Coefficients,17,31,1));
+ int chance=Jianxia2.BusinessHost.Training.TrainingArithmetic.Probability(new(p.PA,p.PB,p.PC,p.PD,p.PX,0,0,1));
+ return new{sourceSkillId=id,attack=17,weapon=31,raw,chance};
+}).ToArray();
+if(JsonSerializer.Serialize(lieyangPure)!=JsonSerializer.Serialize(expected.GetProperty("lieyangPureInputs")))throw new InvalidDataException("preflight_lieyang_pure_inputs_pin");
+Record("lieyangConsumerParameters",new{sourceSkillIds=new[]{1056,1069},level=1,sha256=lieyangSha256,parameters=lieyang,pureInputs=lieyangPure});
+Record("lieyangOriginalSources",expected.GetProperty("lieyangOriginalFiles"));
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

@@ -1,0 +1,16 @@
+{
+  "before": {
+    "pins": 8,
+    "mismatches": [
+      "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+      "server-business/Online/ActiveSkills/LieyangSource.cs",
+      "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+      "tools/configuration-startup-preflight/expected.v12.json"
+    ]
+  },
+  "after": {
+    "pins": 8,
+    "mismatches": []
+  },
+  "scope": "8 exact newly consumed V12 source/preflight bytes; no runtime execution"
+}

@@ -1,0 +1,221 @@
+{
+  "status": "PASS_PARENT_ACTUAL_HOST_AND_DEPLOYED_V12",
+  "dateUtc": "2026-10-25",
+  "sourcePacketManifest": "/workspace/scratch/82170c2f696a/skill-lieyang-consumer-configuration-20261025/manifest.json",
+  "sourcePacketManifestSha256": "3cb9e7e8c4c7c0c4aea2b76d777886375124d28e14ca25b061e8953b12136bac",
+  "frozen11PacketModified": false,
+  "actualSnapshotNote": "Root reports actual Host also includes reserve/female predecessor changes CAS-published at7038582. Their review and remote verification are a separate root responsibility, not asserted here. This report identifies the combined compiled bytes, not a skill-only binary.",
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "c5c27707385a285fbfad4e7698cd056e7c05ccf57827ab267d008870e65d42fe",
+    "pdbSha256": "d317a0e4dc5d9fd691be1c3f0066f1a4af768253102fd1cc696d20d6bed73231",
+    "passiveDocumentCount": 681,
+    "mismatches": 0,
+    "all681SourceBytesIndependentlyRehashed": true,
+    "parentProof": {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/lieyang-v12-proof.json",
+      "bytes": 251781,
+      "sha256": "9b10e4e056d9544c9d23264c4da3cece83c67b8da8d0546d6122c3bd67674d9d",
+      "gitBlob": "8473f1d383c8b9d81564364ab16af64d6c96abcc"
+    },
+    "buildLogs": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/lieyang-v12-host-build.log",
+        "bytes": 13664,
+        "sha256": "d950dfe1432da88efc33584a06b2b0039a82de281dc7157ae35dbbd98af7274e",
+        "gitBlob": "80dc9906840ff1561a8050082e130fef7953b34f"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/lieyang-v12-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "5a72056626d75a605b1abf9f60a2db05146f30abe9c39981bbfebdad548e8643",
+        "gitBlob": "3bd8ce98076c301c3636ce5668196167886c4078"
+      }
+    ]
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 84,
+    "result": {
+      "path": "docs/skill-configuration/lieyang-consumer-v1/preflight.v12.20261025.jsonl",
+      "bytes": 25198,
+      "sha256": "6403a23e89fc5ecf70745914d947e06f74e7181aa1a7c384b4775a4a3b861668",
+      "gitBlob": "b1905f9e3e66ab225f31c0a9360ca6a47cd5bcca"
+    },
+    "checkpointPins": {
+      "sources": 75,
+      "resources": 43,
+      "runtimeSources": 29
+    },
+    "expectedV12Sha256": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+    "checkerDll": {
+      "bytes": 54272,
+      "sha256": "b89da4ca1c00550575fc1c8028781b190f3fa518394e399843aa650627578d51",
+      "gitBlob": "0ea68ea385b261d451c7a4e7567d74ad57fcd3a9"
+    },
+    "checkerPdb": {
+      "bytes": 19252,
+      "sha256": "d4c6c5a3afb81dbe59d58a5290a07d452e7f65826df67f248ca569a3128398fc",
+      "gitBlob": "5846a9f8d7bf67a4812d42d7800aef93afa424d8"
+    },
+    "finalStatus": "pass",
+    "priorV11ResultSha256": "770d929a9546376e4f43a668b3792b1578dcaea9ff6318673fdb866663a62af2",
+    "priorV11NoncheckpointLines": 81,
+    "priorLinesByteIdenticalInOriginalOrder": true,
+    "oldNoncheckpointConcatenationSha256": "27acc7b3c64f4664bc20478fb0bd2fd35deb2ba37bae0b434af5bc253bdbb79f",
+    "twoNewObservations": [
+      "lieyangConsumerParameters",
+      "lieyangOriginalSources"
+    ]
+  },
+  "isolatedDeploymentCheck": {
+    "noSourceTreeCopy": true,
+    "copiedActualCompiledOutputOnly": true,
+    "copiedFileCount": 283,
+    "copiedTotalBytes": 31833286,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-20261024/sdk/dotnet",
+      "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/isolated-output/Jianxia2.BusinessHost.Tests.dll",
+      "--source-root",
+      "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src"
+    ],
+    "isolatedBaselineExitCode": 0,
+    "isolatedBaselineOutputExactlyEqualsParentResult": true,
+    "isolatedBaselineStderrBytes": 0,
+    "tamperCount": 4,
+    "checks": [
+      {
+        "tamperTarget": "CombatSkills/Resources/lieyang/1056.lua",
+        "mutation": "single byte XOR at offset20, unchanged length1013",
+        "originalSha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+        "mutatedSha256": "be3a2d94ac653bc95e17965a7add93bd04f57c50156b02b7b6315c92c7fcb2d6",
+        "tamperExitCode": -6,
+        "tamperOutputBytes": 0,
+        "expectedError": "preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1056.lua",
+        "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1056.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 51\n",
+        "restoredExactOriginal": true,
+        "evidence": [
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1056.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1056.stderr",
+            "bytes": 287,
+            "sha256": "4f735400b09c3a02761f289cf470780583916459085391b2b607677584972687",
+            "gitBlob": "ac05de40634dbadd21998e2c802c1ca2f2584aa4"
+          }
+        ]
+      },
+      {
+        "tamperTarget": "CombatSkills/Resources/lieyang/1069.lua",
+        "mutation": "single byte XOR at offset20, unchanged length1332",
+        "originalSha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c",
+        "mutatedSha256": "fb39ace66b69a874d9fbc66dc9693b98844e1e7f37aec117d13eb017e7cd1320",
+        "tamperExitCode": -6,
+        "tamperOutputBytes": 0,
+        "expectedError": "preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1069.lua",
+        "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1069.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 51\n",
+        "restoredExactOriginal": true,
+        "evidence": [
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1069.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1069.stderr",
+            "bytes": 287,
+            "sha256": "ed073be8e5d207ce88e0ba4c3ec50850d350623cc55c7cf5cab605b6a3d5d9eb",
+            "gitBlob": "8e022643aeabe9f898bb6f784f5690527276de12"
+          }
+        ]
+      },
+      {
+        "tamperTarget": "CombatSkills/Resources/lieyang/1070.lua",
+        "mutation": "single byte XOR at offset20, unchanged length1045",
+        "originalSha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a",
+        "mutatedSha256": "729ecc274de588754b1664fd0c664bd756a72557722f1fb7a596ca6a004f2570",
+        "tamperExitCode": -6,
+        "tamperOutputBytes": 0,
+        "expectedError": "preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1070.lua",
+        "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1070.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 51\n",
+        "restoredExactOriginal": true,
+        "evidence": [
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1070.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1070.stderr",
+            "bytes": 287,
+            "sha256": "67287c3171a34e667f30c31d5b876cc0c29ad0375535cb9a164062adde36f270",
+            "gitBlob": "8d97e95411905864d7bdc46ee1d7e8f0709f1f7c"
+          }
+        ]
+      },
+      {
+        "tamperTarget": "CombatSkills/Resources/lieyang/1201.lua",
+        "mutation": "single byte XOR at offset20, unchanged length939",
+        "originalSha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3",
+        "mutatedSha256": "3e448f82985bb004942583ea20208683b9a6bac357d2039feaadf9cb25076a9f",
+        "tamperExitCode": -6,
+        "tamperOutputBytes": 0,
+        "expectedError": "preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1201.lua",
+        "stderr": "Unhandled exception. System.IO.InvalidDataException: preflight_lieyang_original_pin:CombatSkills/Resources/lieyang/1201.lua\n   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/Program.cs:line 51\n",
+        "restoredExactOriginal": true,
+        "evidence": [
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1201.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/tamper-1201.stderr",
+            "bytes": 287,
+            "sha256": "7deee915da396eb3dc842df4753b72317a9b48b9f352e19bba75bdbd408df964",
+            "gitBlob": "888a7098e071b263bfa2cfad20643d6ff29ed22c"
+          }
+        ]
+      }
+    ],
+    "allIsolatedFilesRestoredToExactCopiedHashes": true,
+    "sharedOutputModified": false,
+    "allSharedCompiledOutputFilesHashUnchanged": true,
+    "coreDumpsDisabled": true,
+    "nativeLibrariesCopied": false,
+    "baselineEvidence": [
+      {
+        "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/isolated-baseline.stdout",
+        "bytes": 25198,
+        "sha256": "6403a23e89fc5ecf70745914d947e06f74e7181aa1a7c384b4775a4a3b861668",
+        "gitBlob": "b1905f9e3e66ab225f31c0a9360ca6a47cd5bcca"
+      },
+      {
+        "path": "/workspace/scratch/82170c2f696a/lieyang-v12-integration-20261025/evidence/isolated-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    ]
+  },
+  "boundaries": {
+    "configurationOnly": true,
+    "originalOrLuaExecuted": false,
+    "rngExecuted": false,
+    "gameplayExecuted": false,
+    "hostStoreListenerStarted": false,
+    "sharedSourceOrOutputsWritten": false,
+    "gitWrites": false,
+    "checkoutByteProtection": "ROOT_SEPARATE_EVIDENCE",
+    "publication": "PENDING_ROOT"
+  }
+}

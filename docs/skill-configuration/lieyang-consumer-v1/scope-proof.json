@@ -1,0 +1,85 @@
+{
+  "status": "PASS_EXACT_REVERSION_PROOF",
+  "oneProductionFile": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+  "baseIdentity": {
+    "bytes": 6647,
+    "sha256": "148f0caf372b10e5e31f6b9700de9fd3ab9e0c50f28ce511dcbc270d5b26b4e8",
+    "gitBlob": "2eeb165267375f16c37c2511664f62b7e9fae865"
+  },
+  "newIdentity": {
+    "bytes": 9792,
+    "sha256": "5f84680919369f5e710e942f01f7f8f48356cd274b2707469bf5040fb7b233a7",
+    "gitBlob": "9618ff209b767091b7597d9d82131ee45e3a8001"
+  },
+  "revertingOnlyAddedReaderAndTwoOperandBindingsRestoresExactBaseBytes": true,
+  "existingSourceGateMethodsUnchanged": true,
+  "allOldContractsErrorsGuardsAndReceiptConstructionPreserved": true,
+  "allOldRngClockSeedAndSamplingStatementsUnchanged": true,
+  "L1Only": true,
+  "fixedMechanicsNotConfigured": [
+    "ordinal domain1/2",
+    "offsets333/599 and schedule policy",
+    "NEW finite HP/player/item/domain gates",
+    "zero actor/weapon/probability inputs and arithmetic divisors",
+    "RNG multipliers/seed ownership/draw counts",
+    "series factor100, hitcap95, overridesP0",
+    "slow/proc/qi owners and policies"
+  ],
+  "operationalBoundary": "Each first successful-domain source/ordinal now additionally rereads selected original script/helper and statically parses/compiles before RNG. These fail-closed IO/parser/snapshot failures are new operational dependencies. Existing source-byte gates and old pure admission/errors remain, but not every IO failure ordering is claimed identical. ValidateSource alone is byte-closure-only. No Lua VM dependency is removed or introduced; no literal fallback.",
+  "unchangedSources": [
+    {
+      "path": "server-business/Online/ActiveSkills/LieyangSource.cs",
+      "bytes": 5409,
+      "sha256": "a51bb4c3886f972ede966bc2ca4bb20681e886992957ea32400b4c594346cddb",
+      "gitBlob": "15d018ab65588222755671a61a5bb90e28547ad1"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+      "bytes": 1394,
+      "sha256": "b0553dfe967088c1fa0a544511e1bc7e8d29e4051248ca66e5338ac620a27900",
+      "gitBlob": "ea8197e2d979ef325c35c998f95749471e933570"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "bytes": 15718,
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33",
+      "gitBlob": "4833476b9bcd8bc2dd5bf31ea6e06ea643bc05a3"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileLieyangTwo.cs",
+      "bytes": 4565,
+      "sha256": "cb844982940d70ac198bc0a51dc80b73f907dbe0f1f7245c565769ba50a8e856",
+      "gitBlob": "e85dc714dbf402edb265fcd9fd4a295ffbcbe674"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileBladeRootCombat.cs",
+      "bytes": 65731,
+      "sha256": "8f3fdee1e94dde1a16eb7261bf955b32408f235044d9c8bb464a297a600c93f7",
+      "gitBlob": "91becca27f0a20f14682161141082b81ee597ea2"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+    },
+    {
+      "path": "shared/MobileSkillRuntimeConfiguration.cs",
+      "bytes": 9311,
+      "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be",
+      "gitBlob": "751716ee9f4e209ecf5951398e68f8b67a8452e6"
+    },
+    {
+      "path": "shared/MobileLieyangSlowContract.cs",
+      "bytes": 2751,
+      "sha256": "4f91431403f8b3c435102d3399579c01b87731558b85b1891fecd185d082295e",
+      "gitBlob": "b8e8bb9f7bfa3668763586c81cf205ab865749a4"
+    },
+    {
+      "path": "shared/MobileAggregatedQiRecoveryContract.cs",
+      "bytes": 6944,
+      "sha256": "98e28bc6899e4cd1a5713a833b81510fa5961c5a1711b561593a61f1f72eb45c",
+      "gitBlob": "8dc4605e92640a247b470958d22630bcc4495da8"
+    }
+  ]
+}

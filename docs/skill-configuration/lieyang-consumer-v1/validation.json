@@ -1,0 +1,394 @@
+{
+  "status": "COMPONENT_PASS_ROOT_ACTUAL_GRAPH_AND_DEPLOYED_V12_PENDING",
+  "baseCommit": "569f85b15444aee67d5e8d036dbc8df7e58f2a11",
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-lieyang-consumer-configuration-20261025/overlay/tools/lieyang-consumer-integrity/LieyangConsumerIntegrity.csproj (in 57 ms).\n  LieyangConsumerIntegrity -> /workspace/scratch/82170c2f696a/skill-lieyang-consumer-configuration-20261025/overlay/tools/lieyang-consumer-integrity/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.52\n",
+    "linkedActualProductionFiles": [
+      "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs"
+    ],
+    "dependencyPins": [
+      {
+        "path": "Jianxia2.BusinessHost.dll",
+        "bytes": 15104512,
+        "sha256": "d11daf2ef018010f5c92d2fe38be01cad22b0952b4288607ae433b35ff06a76b",
+        "gitBlob": "3bc26f7847d314a3e7bfd880da845e45da075b7f"
+      },
+      {
+        "path": "Jianxia2.BusinessHost.pdb",
+        "bytes": 1230916,
+        "sha256": "65ff0d287355c9d2c1de4ee44716955041ed47a0e674e595efd304909f165297",
+        "gitBlob": "eef52ed20c127b9a2bbbd438f62a1259673dc9b3"
+      },
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 2384896,
+        "sha256": "f53e9ae76dffacec45f3cf3c6c70b87c996afb8119aaeeda9d9bcd5454187261",
+        "gitBlob": "7a0d38fea12f7143f41f5bbdf77bac798decec22"
+      }
+    ],
+    "dependencySource": "Frozen actual V11 compiled output d11daf2; no new full source tree copy.",
+    "testOnlyWarningSuppression": "CS0436 permits actual linked consumer to shadow its old Host type; no stubs or production suppression."
+  },
+  "runnerComponentCompile": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "  Determining projects to restore...\n  Restored /workspace/scratch/82170c2f696a/skill-lieyang-consumer-configuration-20261025/runner-compile/LieyangV12RunnerCompile.csproj (in 74 ms).\n  LieyangV12RunnerCompile -> /workspace/scratch/82170c2f696a/skill-lieyang-consumer-configuration-20261025/runner-compile/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.72\n",
+    "scope": "V12 Program plus actual changed Lieyang file against frozen V11 actual dependencies; checker not executed."
+  },
+  "component": {
+    "status": "LIEYANG_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "level": 1,
+    "rows": [
+      {
+        "sourceSkillId": 1056,
+        "level": 1,
+        "parameters": {
+          "Coefficients": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "X": 100,
+            "Y": 0,
+            "Z": 0
+          },
+          "Maximum": 0,
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "parametersSha256": "2f06e1769c483635c346309342fc0e844c132514d08cda3e288beb9a8e4668d2",
+        "exactOriginalRecords": [
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100"
+          }
+        ],
+        "pureInputs": [
+          {
+            "attack": 0,
+            "weapon": 31,
+            "raw": 0,
+            "chance": 100
+          },
+          {
+            "attack": 1,
+            "weapon": 31,
+            "raw": 1,
+            "chance": 100
+          },
+          {
+            "attack": 7,
+            "weapon": 31,
+            "raw": 7,
+            "chance": 100
+          },
+          {
+            "attack": 17,
+            "weapon": 31,
+            "raw": 17,
+            "chance": 100
+          },
+          {
+            "attack": 1000,
+            "weapon": 31,
+            "raw": 1000,
+            "chance": 100
+          }
+        ]
+      },
+      {
+        "sourceSkillId": 1069,
+        "level": 1,
+        "parameters": {
+          "Coefficients": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "X": 120,
+            "Y": 0,
+            "Z": 0
+          },
+          "Maximum": 0,
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "parametersSha256": "d2607a7c2c7f24f9e9ed3a0d60d366f3350e9211f7312d08c26bf512e1067b9d",
+        "exactOriginalRecords": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_effect_persist_time,3"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_slow,0,0,0,0,0,0,0,0,0,15,0,20,0,100,100"
+          }
+        ],
+        "pureInputs": [
+          {
+            "attack": 0,
+            "weapon": 31,
+            "raw": 0,
+            "chance": 100
+          },
+          {
+            "attack": 1,
+            "weapon": 31,
+            "raw": 1,
+            "chance": 100
+          },
+          {
+            "attack": 7,
+            "weapon": 31,
+            "raw": 8,
+            "chance": 100
+          },
+          {
+            "attack": 17,
+            "weapon": 31,
+            "raw": 20,
+            "chance": 100
+          },
+          {
+            "attack": 1000,
+            "weapon": 31,
+            "raw": 1200,
+            "chance": 100
+          }
+        ]
+      }
+    ],
+    "parametersSha256": "fc99c7e41259c90ae1baa1664a8a761b1e0a452778cebceac103e3ce14514c17",
+    "rejections": 45,
+    "costVariant": null,
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "costVariant": {
+    "status": "LIEYANG_CONSUMER_COMPONENT_PASS",
+    "componentOnly": true,
+    "actualUpdatedHostPending": true,
+    "level": 1,
+    "rows": [
+      {
+        "sourceSkillId": 1056,
+        "level": 1,
+        "parameters": {
+          "Coefficients": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "X": 100,
+            "Y": 0,
+            "Z": 0
+          },
+          "Maximum": 0,
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "parametersSha256": "2f06e1769c483635c346309342fc0e844c132514d08cda3e288beb9a8e4668d2",
+        "exactOriginalRecords": [
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100"
+          }
+        ],
+        "pureInputs": [
+          {
+            "attack": 0,
+            "weapon": 31,
+            "raw": 0,
+            "chance": 100
+          },
+          {
+            "attack": 1,
+            "weapon": 31,
+            "raw": 1,
+            "chance": 100
+          },
+          {
+            "attack": 7,
+            "weapon": 31,
+            "raw": 7,
+            "chance": 100
+          },
+          {
+            "attack": 17,
+            "weapon": 31,
+            "raw": 17,
+            "chance": 100
+          },
+          {
+            "attack": 1000,
+            "weapon": 31,
+            "raw": 1000,
+            "chance": 100
+          }
+        ]
+      },
+      {
+        "sourceSkillId": 1069,
+        "level": 1,
+        "parameters": {
+          "Coefficients": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "X": 120,
+            "Y": 0,
+            "Z": 0
+          },
+          "Maximum": 0,
+          "PA": 0,
+          "PB": 20,
+          "PC": 0,
+          "PD": 100,
+          "PX": 100
+        },
+        "parametersSha256": "d2607a7c2c7f24f9e9ed3a0d60d366f3350e9211f7312d08c26bf512e1067b9d",
+        "exactOriginalRecords": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_effect_persist_time,3"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_slow,0,0,0,0,0,0,0,0,0,15,0,20,0,100,100"
+          }
+        ],
+        "pureInputs": [
+          {
+            "attack": 0,
+            "weapon": 31,
+            "raw": 0,
+            "chance": 100
+          },
+          {
+            "attack": 1,
+            "weapon": 31,
+            "raw": 1,
+            "chance": 100
+          },
+          {
+            "attack": 7,
+            "weapon": 31,
+            "raw": 8,
+            "chance": 100
+          },
+          {
+            "attack": 17,
+            "weapon": 31,
+            "raw": 20,
+            "chance": 100
+          },
+          {
+            "attack": 1000,
+            "weapon": 31,
+            "raw": 1200,
+            "chance": 100
+          }
+        ]
+      }
+    ],
+    "parametersSha256": "fc99c7e41259c90ae1baa1664a8a761b1e0a452778cebceac103e3ce14514c17",
+    "rejections": 46,
+    "costVariant": {
+      "SourceProfile": "NEW-test-variant",
+      "cost": 2,
+      "staticEffectiveTableVerified": true,
+      "originalParametersUnchanged": true,
+      "changedSourceAliasRejected": true
+    },
+    "resolveSelectDrawCalled": false,
+    "originalLuaOrGsExecuted": false,
+    "hostOrStoreStarted": false
+  },
+  "variantValidation": "Existing shared schema acceptance, exact effective-table pin and existing static table-diff validator, not full startup/cast. Parameters loaded after selected configuration initialization remain original-owned.",
+  "exactOldOutputChecks": "10 pure Factor/Probability pairs across attack0/1/7/17/1000; unchanged Contract/CanonicalRules; unchanged CandidateImpact ordinal errors and serialized-plan values. Other Resolve bytes exact by reversion proof. No Resolve/Draw/RNG traces executed.",
+  "independentReadOnlyReview": {
+    "reviewer": "/root/audit_remaining_configuration_consumers",
+    "status": "NO_BLOCKER_BOUNDED_READ_ONLY_REVIEW",
+    "scope": "One production diff and transitive static dependencies; no builds, tests, writes or result reproduction.",
+    "findings": [
+      "Private per-source Lazies retain whole-family byte gate, exact script pin and helper-authenticated nonexecuting reader, defensive exact1/5 records, then damage_life parser.",
+      "Direct Compile/Read helpers cannot replace production caches; no caller/saved or runtime-cost authority.",
+      "M stays separate and exact snapshots sealM0; companion slow/proc/persist records are witnesses for this consumer only.",
+      "Null, ordinal/source, finite-state, rebuild/projection, Dacheng accuracy and rate checks precede new operand loading; RNG/traces and schedules/caps unchanged.",
+      "Each first valid ordinal adds helper/script rereads and compilation before any RNG; fail-closed IO/parse/snapshot failures are new operational dependencies.",
+      "ValidateSource alone remains byte-closure-only. No Lua dependency introduced or removed."
+    ]
+  },
+  "newRuntimeRowsOrLevels": 0,
+  "noFullSourceTreeCopy": true,
+  "resolveSelectDrawCalled": false,
+  "originalLuaOrGsExecuted": false,
+  "hostOrStoreStarted": false,
+  "sharedSourceWrites": false,
+  "gitWrites": false,
+  "rootPending": [
+    "Actual current Host/PDB build validation",
+    "Eight raw-byte protections and checkout fixture",
+    "Deployed V12 84 lines / exact81 old observations",
+    "Root-generated dated result and isolated deployed original tamper check"
+  ]
+}
