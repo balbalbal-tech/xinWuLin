@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "static preparation order only; no engine invocation",
+  "sha256": "6554e32086fe7f9225aaba6c579ae3f27262c1bba2f9e10441e777f0329e6a80",
+  "noMemberAssignmentBeforeUnload": true,
+  "sameParsedSidecarsConsumed": true,
+  "renderRuntimeTested": false,
+  "baselineGuard": "FAIL as expected: identity validation was after UnloadMap",
+  "fullClientBuild": {
+    "passed": true,
+    "errors": 0,
+    "warnings": [
+      "NU1900 vulnerability cache is read-only; unsuppressed"
+    ],
+    "command": "dotnet build client/Jianxia2.Client.csproj --no-restore -m:1 -nr:false -p:BuildInParallel=false --nologo",
+    "dllSha256": "28883701fa8c20e55b17404bb3ee1fd4b21df041f5b7c0f9cfb599869ae073f0"
+  },
+  "textureRenderAndOtherMethodsByteIdentical": true,
+  "callerScopePolicyUnchanged": true,
+  "OriginalGsPairingRecovered": false
+}

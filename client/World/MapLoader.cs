@@ -38,20 +38,20 @@ public partial class MapLoader : Node3D
     public void LoadMap(string mapPath)
     {
         if (!Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException("Converted map is missing", mapPath);
-        UnloadMap();
+        // Prepare CPU-only inputs before retiring this loader's existing map.
+        // Caller scope retirement and GPU/resource failures remain caller-owned.
         using var doc = JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
         var root = doc.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1) throw new InvalidOperationException("Unsupported converted-map schema");
-        MapId = root.GetProperty("id").GetInt32();
-        MapName = root.GetProperty("name").GetString() ?? "";
-        DisplayName = root.TryGetProperty("displayName", out var displayName) ? displayName.GetString() ?? MapName : MapName;
-        Name = "SourceMap_" + MapId;
-        CameraSize = root.GetProperty("camera").GetProperty("size").GetSingle();
+        int preparedMapId = root.GetProperty("id").GetInt32();
+        string preparedMapName = root.GetProperty("name").GetString() ?? "";
+        string preparedDisplayName = root.TryGetProperty("displayName", out var displayName) ? displayName.GetString() ?? preparedMapName : preparedMapName;
+        float preparedCameraSize = root.GetProperty("camera").GetProperty("size").GetSingle();
         var statistics = root.GetProperty("statistics");
-        SourceSpriteCount = statistics.GetProperty("visibleSpriteRenderers").GetInt32();
-        SourceTileCellCount = statistics.TryGetProperty("sourceTileCells", out var sourceCells) ? sourceCells.GetInt32() : 0;
-        VisibleTileCellCount = statistics.TryGetProperty("visibleTileCells", out var visibleCells) ? visibleCells.GetInt32() : 0;
-        TilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
+        int preparedSourceSpriteCount = statistics.GetProperty("visibleSpriteRenderers").GetInt32();
+        int preparedSourceTileCellCount = statistics.TryGetProperty("sourceTileCells", out var sourceCells) ? sourceCells.GetInt32() : 0;
+        int preparedVisibleTileCellCount = statistics.TryGetProperty("visibleTileCells", out var visibleCells) ? visibleCells.GetInt32() : 0;
+        int preparedTilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
         string nativePath = mapPath.GetBaseDir() + "/navigation.json.gz";
         if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
         using var nativeDocument = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(nativePath));
@@ -63,19 +63,35 @@ public partial class MapLoader : Node3D
         if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
         using var rendering = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(renderingPath));
         Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
-        _sourceGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
-        _navigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
-        if (!_navigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
+        var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
+        var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
+        if (!preparedNavigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
         var spawn = nav.GetProperty("spawn");
-        SourceSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());
+        var preparedSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());
         var bounds = nav.GetProperty("bounds");
+        Rect2 preparedBounds;
         if (bounds.GetArrayLength() == 4)
-            SourceBounds = new Rect2(bounds[0].GetSingle(), bounds[1].GetSingle(), bounds[2].GetSingle() - bounds[0].GetSingle(), bounds[3].GetSingle() - bounds[1].GetSingle());
-        else SourceBounds = default;
+            preparedBounds = new Rect2(bounds[0].GetSingle(), bounds[1].GetSingle(), bounds[2].GetSingle() - bounds[0].GetSingle(), bounds[3].GetSingle() - bounds[1].GetSingle());
+        else preparedBounds = default;
         var nv = nav.GetProperty("vertices");
-        _navVertices = new Vector2[nv.GetArrayLength() / 2];
-        for (int i = 0; i < _navVertices.Length; i++) _navVertices[i] = new Vector2(nv[i * 2].GetSingle(), nv[i * 2 + 1].GetSingle());
-        _navIndices = nav.GetProperty("indices").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        var preparedVertices = new Vector2[nv.GetArrayLength() / 2];
+        for (int i = 0; i < preparedVertices.Length; i++) preparedVertices[i] = new Vector2(nv[i * 2].GetSingle(), nv[i * 2 + 1].GetSingle());
+        var preparedIndices = nav.GetProperty("indices").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        // Commit only after all identity and CPU navigation/ground preparation succeeds.
+        // Texture upload and mesh construction below are deliberately not transactional.
+        UnloadMap();
+        MapId = preparedMapId;
+        MapName = preparedMapName;
+        DisplayName = preparedDisplayName;
+        CameraSize = preparedCameraSize;
+        SourceSpriteCount = preparedSourceSpriteCount;
+        SourceTileCellCount = preparedSourceTileCellCount;
+        VisibleTileCellCount = preparedVisibleTileCellCount;
+        TilemapCount = preparedTilemapCount;
+        Name = "SourceMap_" + MapId;
+        _sourceGround = preparedGround; _navigation = preparedNavigation;
+        SourceSpawn = preparedSpawn; SourceBounds = preparedBounds;
+        _navVertices = preparedVertices; _navIndices = preparedIndices;
         foreach (var texture in root.GetProperty("textures").EnumerateObject())
         {
             string path = texture.Value.GetProperty("path").GetString()!;
