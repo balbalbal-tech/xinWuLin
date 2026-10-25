@@ -26,17 +26,22 @@ internal static class SourceSkillLiteralReader
     }
 
     internal static IReadOnlyList<(string Category, int Index, string Value)> ReadLevel(byte[] helper, byte[] script, int level, int sourceMaximumLevel)
-        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,true);
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,true,true);
+
+    // Preserve all helper-v3 output/rejection bytes; v4 only resolves bounded
+    // comma-separated record constructors using byte-verified native SETMAP order.
+    internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelHelperV3(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,true,false);
 
     // Reproduce historical v1 canonical artifacts without rewriting their statuses.
     internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelMillionV1(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
-        => ReadLevelCore(helper,script,level,sourceMaximumLevel,true,false);
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,true,false,false);
 
     // Reproduce the signed-Int32 v2 cohorts with their original shape gates.
     internal static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelInt32V2(byte[] helper,byte[] script,int level,int sourceMaximumLevel)
-        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,false);
+        => ReadLevelCore(helper,script,level,sourceMaximumLevel,false,false,false);
 
-    private static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelCore(byte[] helper,byte[] script,int level,int sourceMaximumLevel,bool millionV1,bool helperV3)
+    private static IReadOnlyList<(string Category,int Index,string Value)> ReadLevelCore(byte[] helper,byte[] script,int level,int sourceMaximumLevel,bool millionV1,bool helperV3,bool lua4MapV4)
     {
         ArgumentNullException.ThrowIfNull(helper); ArgumentNullException.ThrowIfNull(script);
         if (sourceMaximumLevel is < 1 or > 1000 || level < 1 || level > sourceMaximumLevel)
@@ -46,7 +51,7 @@ internal static class SourceSkillLiteralReader
         if (Convert.ToHexString(SHA256.HashData(helper)) != HelperSha256)
             throw new InvalidDataException("literal_skill_helper_identity");
         // Latin1 is a byte-preserving view. Original GB18030 is allowed in skipped comments only.
-        var root = new Parser(Encoding.Latin1.GetString(script),millionV1).Read();
+        var root = new Parser(Encoding.Latin1.GetString(script),millionV1,lua4MapV4).Read();
         if (root.Values.Count != 0 || root.Named.Count != Categories.Length || root.Named.Keys.Except(Categories, StringComparer.Ordinal).Any())
             throw Unsupported("category_set");
         var result = new List<(string Category, int Index, string Value)>();
@@ -122,7 +127,7 @@ internal static class SourceSkillLiteralReader
         internal readonly Dictionary<string, object> Named = new(StringComparer.Ordinal);
     }
     private sealed class LineMarker { internal static readonly LineMarker Value = new(); }
-    private sealed class Parser(string text,bool millionV1)
+    private sealed class Parser(string text,bool millionV1,bool lua4MapV4)
     {
         private int position, nodes;
         internal Table Read()
@@ -138,22 +143,53 @@ internal static class SourceSkillLiteralReader
         {
             if (depth > 12 || ++nodes > 8192) throw Unsupported("parse_budget");
             Punctuation('{'); var result = new Table();
+            var authored = new List<(string Key,object Value)>();
+            int fieldCount = 0; bool duplicate = false, semicolon = false;
+            Table Finish()
+            {
+                if (!duplicate) return result;
+                // Native Lua4 separates record/list constructor parts with ';'.
+                // V4 deliberately resolves only all-named, comma-separated parts;
+                // do not guess precedence for mixed or multiple constructor parts.
+                if (result.Values.Count != 0 || semicolon) throw Unsupported("duplicate_constructor_shape");
+                result.Named.Clear();
+                // GS recfields 0xf8ca13 flushes 31 pairs; SETMAP 0xf93f81
+                // writes each batch backwards. Earlier key wins within a batch,
+                // later batches overwrite earlier batches (not global first/last).
+                for (int start = 0; start < authored.Count; start += 31)
+                    for (int i = Math.Min(start + 31, authored.Count) - 1; i >= start; i--)
+                        result.Named[authored[i].Key] = authored[i].Value;
+                return result;
+            }
             while (true)
             {
-                Skip(); if (Optional('}')) return result;
-                if (result.Values.Count + result.Named.Count >= 64) throw Unsupported("table_budget");
+                Skip(); if (Optional('}')) return Finish();
+                // Count authored fields, including overwritten entries, so duplicate
+                // collapse never evades the existing 64-field construction budget.
+                if ((lua4MapV4 ? fieldCount : result.Values.Count + result.Named.Count) >= 64) throw Unsupported("table_budget");
+                fieldCount++;
                 if (position < text.Length && IsStart(text[position]))
                 {
                     int saved = position; string key = Identifier(); Skip();
                     if (Optional('='))
                     {
-                        if (!result.Named.TryAdd(key, Value(depth + 1))) throw Unsupported("duplicate_key");
+                        object value = Value(depth + 1);
+                        if (!result.Named.TryAdd(key, value))
+                        {
+                            if (!lua4MapV4) throw Unsupported("duplicate_key");
+                            duplicate = true;
+                        }
+                        authored.Add((key,value));
                     }
                     else { position = saved; result.Values.Add(Value(depth + 1)); }
                 }
                 else result.Values.Add(Value(depth + 1));
-                Skip(); if (Optional('}')) return result;
-                if (!Optional(',') && !Optional(';')) throw Unsupported("table_separator");
+                Skip(); if (Optional('}')) return Finish();
+                if (!Optional(','))
+                {
+                    if (!Optional(';')) throw Unsupported("table_separator");
+                    semicolon = true;
+                }
             }
         }
         private object Value(int depth)

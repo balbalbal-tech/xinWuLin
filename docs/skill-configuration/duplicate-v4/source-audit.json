@@ -1,0 +1,343 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "helperSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+  "sourceIndexSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+  "masterSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "scripts": [
+    {
+      "script": {
+        "upstreamPath": "script/skill/外传新增/剑荡燕云/烟雨迷离标记.lua",
+        "gitBlob": "4dc7f27a48b63db8c6fe51080e15bf323904695a",
+        "sha256": "19c7cdc7d5db41afe9e56c367be032815e242886c471b0aee0f3f93ab386ee15",
+        "bytes": 1218
+      },
+      "sourceSkillIds": [
+        1793
+      ],
+      "maxLevel": 20,
+      "sourceLine": 1673,
+      "rawRowSha256": "d9e8d97468f070743310930483d44d34064fd590dd746b175e71a0a9a7517894",
+      "previousReason": "literal_skill_unsupported:duplicate_key",
+      "newlyReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "authoredRelevantLines": [
+        {
+          "line": 43,
+          "text": "\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性"
+        },
+        {
+          "line": 47,
+          "text": "\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性"
+        }
+      ],
+      "recordConstructorEntries": 7,
+      "nativeBatches": 1,
+      "outcome": "First of two identical empty IMME categories wins; no immediate record is invented.",
+      "examples": [
+        {
+          "level": 1,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "missle_collide_range_h,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 2,
+              "value": "missle_collide_range_w,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 3,
+              "value": "missle_vanish_after_collide,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 4,
+              "value": "missle_damage_interval,18"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 5,
+              "value": "missle_life_time,36"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 6,
+              "value": "missle_vanish_skill_id,1791"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "missle_collide_range_h,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 2,
+              "value": "missle_collide_range_w,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 3,
+              "value": "missle_vanish_after_collide,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 4,
+              "value": "missle_damage_interval,18"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 5,
+              "value": "missle_life_time,36"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 6,
+              "value": "missle_vanish_skill_id,1791"
+            }
+          ]
+        },
+        {
+          "level": 11,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "missle_collide_range_h,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 2,
+              "value": "missle_collide_range_w,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 3,
+              "value": "missle_vanish_after_collide,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 4,
+              "value": "missle_damage_interval,18"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 5,
+              "value": "missle_life_time,36"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 6,
+              "value": "missle_vanish_skill_id,1791"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "missle_collide_range_h,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 2,
+              "value": "missle_collide_range_w,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 3,
+              "value": "missle_vanish_after_collide,1"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 4,
+              "value": "missle_damage_interval,18"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 5,
+              "value": "missle_life_time,36"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 6,
+              "value": "missle_vanish_skill_id,1791"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script": {
+        "upstreamPath": "script/skill/npc技能/孙悟空冲撞.lua",
+        "gitBlob": "75c774107c05d7be52b209ec4ec20525c38d0267",
+        "sha256": "31c8a2634f7da82854c81dc67d8f103e6a2c101a847be4bda414cf123050a8aa",
+        "bytes": 1117
+      },
+      "sourceSkillIds": [
+        30023
+      ],
+      "maxLevel": 20,
+      "sourceLine": 2700,
+      "rawRowSha256": "c50390b9f5c1277ead1fc5ea9c30dc323075aab7f9153dbe915eaff7f2cfcb3f",
+      "previousReason": "literal_skill_unsupported:duplicate_key",
+      "newlyReadableLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "authoredRelevantLines": [
+        {
+          "line": 34,
+          "text": "\t{magic=\"damage_knockdown\","
+        },
+        {
+          "line": 35,
+          "text": "\tdamage_factor_z={{1,2},{10,2}},"
+        },
+        {
+          "line": 36,
+          "text": "       magic=\"damage_life\","
+        },
+        {
+          "line": 37,
+          "text": "       damage_factor_x={{1,100},{10,500},{11,100},{20,500}},"
+        }
+      ],
+      "recordConstructorEntries": 4,
+      "nativeBatches": 1,
+      "outcome": "First magic=damage_knockdown wins; distinct X and Z fields survive in one record. No damage_life record or second record is invented.",
+      "examples": [
+        {
+          "level": 1,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_BASE_ATTRIB",
+              "index": 1,
+              "value": "skill_cast_interval,3"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "skill_param1,100"
+            },
+            {
+              "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+              "index": 1,
+              "value": "damage_knockdown,0,0,0,0,0,0,0,100,0,2,0,0,0,100,100"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_BASE_ATTRIB",
+              "index": 1,
+              "value": "skill_cast_interval,3"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "skill_param1,100"
+            },
+            {
+              "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+              "index": 1,
+              "value": "damage_knockdown,0,0,0,0,0,0,0,500,0,2,0,0,0,100,100"
+            }
+          ]
+        },
+        {
+          "level": 11,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_BASE_ATTRIB",
+              "index": 1,
+              "value": "skill_cast_interval,3"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "skill_param1,100"
+            },
+            {
+              "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+              "index": 1,
+              "value": "damage_knockdown,0,0,0,0,0,0,0,100,0,2,0,0,0,100,100"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "records": [
+            {
+              "category": "SKILL_LEVEL_BASE_ATTRIB",
+              "index": 1,
+              "value": "skill_cast_interval,3"
+            },
+            {
+              "category": "SKILL_LEVEL_MISSLE_ATTRIB",
+              "index": 1,
+              "value": "skill_param1,100"
+            },
+            {
+              "category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+              "index": 1,
+              "value": "damage_knockdown,0,0,0,0,0,0,0,500,0,2,0,0,0,100,100"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "runtimeAdmissionChanged": false
+}

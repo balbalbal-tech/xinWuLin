@@ -23,7 +23,7 @@ foreach(var source in input.RootElement.EnumerateArray())
  {
   IReadOnlyList<(string Category,int Index,string Value)>? old=null,current=null;string? oldError=null,error=null;
   try{old=SourceSkillLiteralReader.ReadLevelInt32V2(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){oldError=e.Message;}
-  try{current=SourceSkillLiteralReader.ReadLevel(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){error=e.Message;}
+  try{current=SourceSkillLiteralReader.ReadLevelHelperV3(helper,script,level,maximum);}catch(Exception e) when(e is NotSupportedException or ArgumentOutOfRangeException){error=e.Message;}
   if(old is not null){if(current is null||!old.SequenceEqual(current))throw new Exception("old Line regression");unchanged++;}
   else if(current is not null)
   {if(oldError is not("literal_skill_unsupported:curve_point_count" or "literal_skill_unsupported:curve_point_or_function" or "literal_skill_unsupported:record_shape_or_budget" or "literal_skill_unsupported:magic_record_shape"))throw new Exception("unrelated domain widened");expanded++;levels.Add(new{level,records=current.Select(x=>new{category=x.Category,index=x.Index,value=x.Value})});}
@@ -32,8 +32,8 @@ foreach(var source in input.RootElement.EnumerateArray())
  if(levels.Count>0)newlyRead.Add(new{source=source.GetProperty("upstreamPath").GetString(),sha256=source.GetProperty("sha256").GetString(),sourceSkillIds=source.GetProperty("sourceSkillIds"),levels});
 }
 string Source(string curve)=>"Include(\"\\\\script\\\\skill\\\\skillfunctions.lua\") SKILL={SKILL_LEVEL_BASE_ATTRIB={{\"skill_param1\","+curve+"}},SKILL_LEVEL_COST_ATTRIB={},SKILL_LEVEL_MISSLE_ATTRIB={},SKILL_MAGIC_DAMAGE_ATTRIB={},SKILL_MAGIC_STATE_ATTRIB={},SKILL_MAGIC_IMME_ATTRIB={}}";
-void Value(string curve,int level,int expected){var v=SourceSkillLiteralReader.ReadLevel(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);if(v[0].Value!="skill_param1,"+expected)throw new Exception("fixture");fixtures++;}
-void Reject(string curve,int level,string reason){try{SourceSkillLiteralReader.ReadLevel(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);}catch(NotSupportedException e) when(e.Message.EndsWith(reason)){fixtures++;return;}throw new Exception("fixture reject");}
+void Value(string curve,int level,int expected){var v=SourceSkillLiteralReader.ReadLevelHelperV3(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);if(v[0].Value!="skill_param1,"+expected)throw new Exception("fixture");fixtures++;}
+void Reject(string curve,int level,string reason){try{SourceSkillLiteralReader.ReadLevelHelperV3(helper,Encoding.ASCII.GetBytes(Source(curve)),level,1000);}catch(NotSupportedException e) when(e.Message.EndsWith(reason)){fixtures++;return;}throw new Exception("fixture reject");}
 Value("{{1,-2147483648},{3,2147483647}}",2,-1);
 Value("{{1,2147483647},{3,-2147483648}}",2,-1);
 Value("{{1,2147483647},{3,2147483647}}",1000,2147483647);
@@ -50,9 +50,9 @@ Value("{{1,5},{10,50},{10,100}}",10,50);
 Reject("{{1,5},{10,50},{10,100}}",11,"curve_result_domain");
 Reject("{{1,3},{1,12}}",1,"curve_result_domain");
 var emptyNamed=Encoding.ASCII.GetBytes(Source("{{1,1},{2,2}}").Replace("SKILL_MAGIC_DAMAGE_ATTRIB={}","SKILL_MAGIC_DAMAGE_ATTRIB={magic=\"damage_life\",damage_factor_x={{1,50},{20,1000}}}"));
-if(SourceSkillLiteralReader.ReadLevel(helper,emptyNamed,1,20).Count!=1)throw new Exception("named category must stay empty");fixtures++;
+if(SourceSkillLiteralReader.ReadLevelHelperV3(helper,emptyNamed,1,20).Count!=1)throw new Exception("named category must stay empty");fixtures++;
 var ignored=Encoding.ASCII.GetBytes(Source("{{1,1},{2,2}}").Replace("SKILL_MAGIC_DAMAGE_ATTRIB={}","SKILL_MAGIC_DAMAGE_ATTRIB={{magic=\"damage_life\",damage_factor_h={{1,500},{20,500}},probability_factor_z={{1,50},{20,50}}}}"));
-if(SourceSkillLiteralReader.ReadLevel(helper,ignored,1,20)[1].Value!="damage_life,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100")throw new Exception("unknown factors applied");fixtures++;
+if(SourceSkillLiteralReader.ReadLevelHelperV3(helper,ignored,1,20)[1].Value!="damage_life,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100")throw new Exception("unknown factors applied");fixtures++;
 File.WriteAllText(args[2],JsonSerializer.Serialize(newlyRead));
 File.WriteAllText(args[4],JsonSerializer.Serialize(rejected));
 Console.WriteLine(JsonSerializer.Serialize(new{status="PINNED_HELPER_V3_INTEGRITY_PASS",scripts=input.RootElement.GetArrayLength(),unchangedLevels=unchanged,expandedLevels=expanded,unchangedRejections,expandedScripts=newlyRead.Count,stillUnsupported,fixtures,admissionChanged=false,originalExecuted=false}));

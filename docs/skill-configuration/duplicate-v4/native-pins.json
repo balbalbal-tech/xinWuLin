@@ -1,0 +1,132 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalPackedSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "derivedElfBytes": 26589960,
+  "originalExecuted": false,
+  "derivation": "Existing static UPX receipt: cloudlane-task-native-inventory/static-unpack-original.json.transport.json; both stored UPX checksums matched; source unchanged.",
+  "officialAnalyticalMappingUrls": [
+    "https://www.lua.org/source/4.0/lparser.c.html",
+    "https://www.lua.org/source/4.0/lvm.c.html",
+    "https://www.lua.org/source/4.0/llimits.h.html",
+    "https://www.lua.org/source/4.0/lcode.c.html"
+  ],
+  "officialVersion": "Lua 4.0.1 website; native byte mapping below is controlling evidence, not version-string equivalence",
+  "recordFieldsPerFlush": 31,
+  "opcodeSetmap": 22,
+  "tObjectBytes": 16,
+  "functions": [
+    {
+      "analyticalName": "record_field",
+      "start": "0xf8c979",
+      "endExclusive": "0xf8ca13",
+      "fileOffset": "0xb8c979",
+      "bytes": 154,
+      "sha256": "6b9026515c8b90cf1b6a8fbf27e3ead97bf1d9d95242a0b20577008c4a880787",
+      "gitBlob": "fec0f03c0ebbebe19a5e6f3948c9a32b4f70938c"
+    },
+    {
+      "analyticalName": "record_fields_flush31",
+      "start": "0xf8ca13",
+      "endExclusive": "0xf8cafc",
+      "fileOffset": "0xb8ca13",
+      "bytes": 233,
+      "sha256": "dec492fe9d721e1da91c0d56826efe3434a2e05b2cdb801cd8c4209f3382959f",
+      "gitBlob": "007bb29f672db6ca60ac717fd48baa876cc70bbe"
+    },
+    {
+      "analyticalName": "constructor_part",
+      "start": "0xf8cc7c",
+      "endExclusive": "0xf8cd23",
+      "fileOffset": "0xb8cc7c",
+      "bytes": 167,
+      "sha256": "af2c51ebaf623bc9fd5676fecbf212bb993e64d18ace6c46f4d93d71438944f2",
+      "gitBlob": "b0bd9271d66601fb2cfd0b8eb19b2f1f6e0c71ae"
+    },
+    {
+      "analyticalName": "constructor",
+      "start": "0xf8cd23",
+      "endExclusive": "0xf8ce69",
+      "fileOffset": "0xb8cd23",
+      "bytes": 326,
+      "sha256": "e589563c19e2c9c9ad1e7f05924aa1dd9fc43647d4510086217b9de8e91608c9",
+      "gitBlob": "a880bfed8e5bb8f4f859714901d7f4f9d831122e"
+    },
+    {
+      "analyticalName": "code1",
+      "start": "0xf9cf36",
+      "endExclusive": "0xf9cf69",
+      "fileOffset": "0xb9cf36",
+      "bytes": 51,
+      "sha256": "9e2e21a0df3f4e60c56a5f4100f7474d25668f18a0500457a30770bca473f6ce",
+      "gitBlob": "a9438159c0cc7e86f0a7faf696d0b8166bce1b98"
+    },
+    {
+      "analyticalName": "code2",
+      "start": "0xf9cf69",
+      "endExclusive": "0xf9d5c1",
+      "fileOffset": "0xb9cf69",
+      "bytes": 1624,
+      "sha256": "a6e079ef9fe07e6dbe0227dbab743dfb44159d92c3c7aef0f42a3b3767daeaab",
+      "gitBlob": "2f3ee230f37c702cbae4ea71a7c31ebf668c295d"
+    },
+    {
+      "analyticalName": "vm_dispatch",
+      "start": "0xf9376e",
+      "endExclusive": "0xf937a5",
+      "fileOffset": "0xb9376e",
+      "bytes": 55,
+      "sha256": "2386c3518757f643852e518a96cd6b39f380870f0cc104c250c18a38ff2b7483",
+      "gitBlob": "943aa283cce9bd08aed4de2924c52bca873581b1"
+    },
+    {
+      "analyticalName": "vm_setmap",
+      "start": "0xf93f81",
+      "endExclusive": "0xf94013",
+      "fileOffset": "0xb93f81",
+      "bytes": 146,
+      "sha256": "5d736f77084348cec108480b9565e39c1a60fa72e626b0d32bb348ea8e24f5b6",
+      "gitBlob": "f2971f3bea94ae62e342552fb9e4468aed4ebf2e"
+    },
+    {
+      "analyticalName": "hash_set",
+      "start": "0xf8f9bc",
+      "endExclusive": "0xf8fb98",
+      "fileOffset": "0xb8f9bc",
+      "bytes": 476,
+      "sha256": "b9c0fe58e3698f2bb8e162a1c7ab585fcfad8ef95d2b335e1dce92c675aad742",
+      "gitBlob": "871badfc43bb768de7ad40cc67a1322cb13022e9"
+    },
+    {
+      "analyticalName": "object_equal",
+      "start": "0xf8b0c6",
+      "endExclusive": "0xf8b1b5",
+      "fileOffset": "0xb8b0c6",
+      "bytes": 239,
+      "sha256": "16fbb5a4c5b8aec60f1c8b669a260a58ba7938a832f69bdc73d473831032f9c1",
+      "gitBlob": "123794c5b10108c9c3ce5335e5da9b7f3e7a9266"
+    }
+  ],
+  "dispatchEntries": [
+    {
+      "name": "vm_opcode22",
+      "virtualAddress": "0x1580198",
+      "fileOffset": "0x1180198",
+      "hex": "413ea1ff",
+      "target": "0xf93f81",
+      "sha256": "eb000fd3fe288457d7200c2daa352ea03f16ec3c850002652bd20fbd92f9727d"
+    },
+    {
+      "name": "codegen_opcode22",
+      "virtualAddress": "0x1581200",
+      "fileOffset": "0x1181200",
+      "hex": "a6bea1ff",
+      "target": "0xf9d04e",
+      "sha256": "9482bb26c013820597f0c21af969b136aa77d6e7641d873ab59e105478bcf683"
+    }
+  ],
+  "originalFile": "SO2GameSvrD",
+  "originalGitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "originalPackedBytes": 4940324
+}

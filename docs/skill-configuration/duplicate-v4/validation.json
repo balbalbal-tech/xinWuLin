@@ -1,0 +1,135 @@
+{
+  "reader": {
+    "status": "PINNED_LUA4_MAP_V4_INTEGRITY_PASS",
+    "scripts": 2420,
+    "unchangedLevels": 24151,
+    "expandedLevels": 40,
+    "unchangedRejections": 19,
+    "expandedScripts": 2,
+    "stillUnsupported": {
+      "literal_skill_unsupported:curve_result_domain": 11,
+      "literal_skill_unsupported:magic_record_shape": 8
+    },
+    "fixtures": 2047,
+    "admissionChanged": false,
+    "originalExecuted": false
+  },
+  "historical": {
+    "status": "HISTORICAL_V1_V2_V3_COST_BYTE_PARITY_PASS",
+    "versions": [
+      {
+        "version": 1,
+        "levels": 24210,
+        "snapshotSha256": "da258986b6d34dd9adc2958a2cab19d65ecc0432a441ae8bf78545719987b64f",
+        "byteIdentical": true
+      },
+      {
+        "version": 2,
+        "levels": 24210,
+        "snapshotSha256": "e2cf5d8f2abb081ac6916fb0d2ac58415f77cb77f5a5ba136c5e1fa0ce3d3317",
+        "byteIdentical": true
+      },
+      {
+        "version": 3,
+        "levels": 24210,
+        "snapshotSha256": "407a8066a95d99677347c42337225530939ddc203af418ca8da8cf50af186e6e",
+        "byteIdentical": true
+      }
+    ],
+    "runtimeCostRows": 26,
+    "manaRows": 18,
+    "configurationSha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed",
+    "originalExecuted": false
+  },
+  "v3Reproduction": {
+    "status": "PINNED_HELPER_V3_INTEGRITY_PASS",
+    "scripts": 2420,
+    "unchangedLevels": 24032,
+    "expandedLevels": 119,
+    "unchangedRejections": 59,
+    "expandedScripts": 8,
+    "stillUnsupported": {
+      "literal_skill_unsupported:curve_result_domain": 11,
+      "literal_skill_unsupported:duplicate_key": 40,
+      "literal_skill_unsupported:magic_record_shape": 8
+    },
+    "fixtures": 19,
+    "admissionChanged": false,
+    "originalExecuted": false
+  },
+  "independentOracle": {
+    "status": "SOURCE_SPECIFIC_INDEPENDENT_ORACLE_PASS",
+    "levels": 40,
+    "records": 180,
+    "luaExecuted": false
+  },
+  "native": {
+    "status": "STATIC_SETMAP_PINS_PASS",
+    "functions": 10,
+    "dispatchEntries": 2,
+    "originalExecuted": false
+  },
+  "v3NewAndRejectedOutputByteIdentical": true,
+  "cohortDeterministicBytesReproduced": true,
+  "builds": {
+    "v4MinimalReader": "PASS, zero warnings/errors",
+    "historyComparison": "PASS, zero warnings/errors",
+    "v3MinimalReader": "PASS, zero warnings/errors",
+    "hostIntegration": "NOT_RUN_PARENT_OWNS_INTEGRATION",
+    "configOnlyPreflight": "PARENT_MUST_REGENERATE_READER_SOURCE_LOCK_AFTER_INTEGRATING_V4"
+  },
+  "evidence": [
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/build.log",
+      "sha256": "5993f1956206edee330c1fd433dc7bd5acadfddc844c5ff4d3cb92cbc03d5d96",
+      "bytes": 339
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/history-build.log",
+      "sha256": "daedb740bc49b383844753624339f1edee8c29ef44dc196198da441f5be157b2",
+      "bytes": 358
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/v3-build.log",
+      "sha256": "07f4681818ff6fdfe633f41519235dc2dce2e89a5c3dee9efad84901dedc8ec3",
+      "bytes": 333
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/preimage-reader.cs",
+      "sha256": "21f8c0edcb9daa5c84afd04bd705f302e1e07a367352273a7254b6396ef569e7",
+      "bytes": 13543
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/preimage-v3-tool.cs",
+      "sha256": "b0489c64477434af5d28a02a8ca7dc87cbb8c16258c195a09dcff1565ca1075d",
+      "bytes": 6706
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/history-check/Program.cs",
+      "sha256": "65b895c0e24926dd5fe74119a3f802da848a6720e8aebb4f9806f642b9953e50",
+      "bytes": 2977
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/history-check/HistoricalReader.cs",
+      "sha256": "94ce86d1e9cb804639ce2ed62e86c29d070e3af8a4f039b5f065950dc74b5d09",
+      "bytes": 13535
+    },
+    {
+      "path": "skill-duplicate-v4-20261025/evidence/pin_native.py",
+      "sha256": "f9eea0df223a003a5d0fcd926ddb2185d0f5415bf5c422c5cd35c96d04195c32",
+      "bytes": 3595
+    }
+  ],
+  "scope": {
+    "originalGsOrLuaExecuted": false,
+    "gameplayTests": false,
+    "listenersStarted": false,
+    "gitWrites": false,
+    "userComputerUsed": false,
+    "runtimeCostRowsChanged": false,
+    "admissionChanged": false,
+    "deploymentInputsAdded": false,
+    "historicalCohortsRewritten": false,
+    "parentSemanticIntegrationWritten": false
+  }
+}

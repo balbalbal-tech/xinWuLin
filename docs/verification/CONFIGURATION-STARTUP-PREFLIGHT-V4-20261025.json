@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "helper V4 production compile and read-only configuration preflight, not gameplay",
+  "baseMain": "1eceacb7dc4ca6aabd1396f52ff216ed361b55e9",
+  "build": {
+    "hostRelease": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "preflightDebug": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "productionProof": {
+    "sourceDocuments": 654,
+    "mismatches": 0,
+    "dllSha256": "643a44ea4dea824a086e994bd5ea3bc0b99a502434cb0191116ee1147aa9ceed",
+    "pdbSha256": "681cb9a3b4016eb059c7bb24f3f30b40b81778b9e56f486139b1b4dc8bf62626"
+  },
+  "preflight": {
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "runtimeRows": 26,
+    "reviewedSources": 19,
+    "embeddedResources": 38,
+    "runtimeSources": 29,
+    "outputByteIdenticalToV3": true,
+    "evidenceSha256": "ca5d94d3f5385108720d7d33f3c2d886e8ca8ab29c86cc0b96238d9132dd5ed1",
+    "historicalEvidence": "docs/verification/configuration-startup-preflight-20261025.evidence.jsonl",
+    "expectedManifest": "tools/configuration-startup-preflight/expected.v2.json"
+  },
+  "historicalExpectedV1Preserved": true,
+  "runtimeAdmissionChanged": false,
+  "gameplayExecuted": false,
+  "originalGsOrLuaExecuted": false
+}
