@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "status": "SOURCE_CONFIGURATION_IMPORTED_WITH_EXPLICIT_SEMANTIC_GAPS_ITEM_READER_SCHEMA_PASS",
-  "asOfUtc": "2026-10-25T05:35:03Z",
+  "asOfUtc": "2026-10-25T05:55:00Z",
   "meaning": {
     "imported": "Source bytes/rows and references are retained and queryable; this is not execution admission.",
     "runtimeEnabled": "Only existing explicit runtime policies apply. This configuration batch grants no additional runtime capability.",
-    "functionalTested": "Functional regression and GUI/gameplay acceptance remain deferred. Fresh narrow production-reader and CLI compilations passed; the actual embedded item reader passed strict resource/schema validation. Full Shared/Host and full cross-catalog checks were not rerun."
+    "functionalTested": "Actual cumulative Shared and BusinessHost compilation passed at the final source head with no source stubs or old DLL substitution. This is compilation and byte/schema linkage, not functional regression, GUI/gameplay acceptance, full cross-catalog execution or deployment; those were not run."
   },
   "source": {
     "repository": "balbalbal-tech/gs",
@@ -504,5 +504,152 @@
     "fullSharedHostClientBuildRerun": false,
     "fullCrossCatalogRerun": false,
     "gameplayGuiOrDeploymentTestsRun": false
+  },
+  "finalSourceCoverage": {
+    "checkpointCommit": "981497ecf0e353b2b16397281d8ef0e8dd996418",
+    "scope": "Final exact-source and authoring-data closure; runtime admission is unchanged. Earlier checkpoint objects retain their original boundaries.",
+    "publicationAudit": {
+      "baseCommit": "a594960770f8e20b3ec2750d26ce72e9b6a2f5ee",
+      "publishedManifests": 78,
+      "leafOccurrences": 266,
+      "distinctFinalLeaves": 251,
+      "boundedParentDirectoryReads": 25,
+      "gitBlobAndByteLengthMismatches": 0,
+      "scope": "Published overlays only, resolved in overwrite order; excludes these new status leaves, unpublished superseded candidates and build/cache evidence."
+    },
+    "skills": {
+      "masterRows": 2895,
+      "exactIndexedScriptBodies": 2420,
+      "indexedScriptBodies": 2420,
+      "materializedScriptRows": 2835,
+      "fullyParsedRows": 2532,
+      "parsedLevels": 27326,
+      "rowsWithUnsupportedLevels": 303,
+      "unsupportedLevels": 2659,
+      "tableOnlySourcePresentRowsWithoutLevelScript": 41,
+      "rowsWithUnavailableExactScriptPathObservation": 19,
+      "exactPathObservation": "18 exact filenames absent from nine fixed-commit full immediate-parent listings; one immediate parent returned 404. No aliases or claims about other repository versions.",
+      "runtimeCostRecords": 26,
+      "runtimeMpRecords": 18,
+      "runtimeTableCostRecords": 8,
+      "runtimePrimaryFamilies": 6,
+      "runtimeAdmissionExpanded": false,
+      "closure": "docs/skill-configuration/LITERAL-INVENTORY-CLOSURE.v1.json",
+      "pathEvidence": "docs/skill-configuration/EXACT-LEVEL-SCRIPT-PATH-AUDIT.v1.json"
+    },
+    "opaqueSkillSyntax": {
+      "exactOriginalBodies": 2420,
+      "completeSyntaxAsts": 2418,
+      "unsupportedDuplicateKeyBodies": 2,
+      "exactOriginalByteIntegerTokens": 69194,
+      "oversizedOpaqueTokens": 828,
+      "scriptsWithOversizedOpaqueTokens": 263,
+      "numericEvaluationOfOpaqueTokensPerformed": false,
+      "computedLevelClassificationsChanged": false,
+      "runtimeParserBoundsChanged": false,
+      "scope": "Syntax preservation and byte provenance only; two rejected bodies retain raw source and no partial AST.",
+      "closure": "docs/skill-configuration/OPAQUE-INVENTORY-CLOSURE.v1.json"
+    },
+    "npcReferences": {
+      "distinctPathReferences": 600,
+      "verifiedFiles": 442,
+      "verifiedOriginalBytes": 474359,
+      "verifiedRowColumnEdges": 787,
+      "unavailableExactPaths": 158,
+      "unavailableRowColumnEdges": 275,
+      "opaqueNonPathCells": 7,
+      "bundles": 20,
+      "indexSha256": "751b45eee5d4a10c1c442fe0d3c3b18f6797ba6ce8b5a00c5a17d1f4ab90936d",
+      "executionEnabled": false
+    },
+    "taskProgressSources": {
+      "killDefinitions": 800,
+      "duplicateIdGroups": 18,
+      "triggerPrizeReferences": 512,
+      "singleCandidateReferences": 464,
+      "duplicateCandidateReferences": 18,
+      "unsupportedTypeTextReferences": 30,
+      "killerConditionDescriptors": 470,
+      "runtimeExecutionAdded": false,
+      "validation": "21 real source files including the modified catalog compile0/0; actual Host compile/resource items evaluated, not full Host build"
+    },
+    "maps": {
+      "catalogMaps": 693,
+      "explicitExistingBindings": 2,
+      "unknownBindingsRemainBlocked": 691,
+      "portableWitnessLoader": "opt-in Linux x64 secure regular-file reader, explicit pinned manifest; no default launch change",
+      "hostPrepareExecuted": false
+    },
+    "equipment": {
+      "canonicalSourceRows": 15710,
+      "admittedDefinitions": 87,
+      "defaultPlanDefinitions": 28,
+      "independentFullSnapshotParity": true,
+      "productionSelectionOnlyConstructorChecked": true
+    },
+    "items": {
+      "exactSources": 195,
+      "decodedSources": 180,
+      "opaqueSources": 15,
+      "unavailableSources": 0,
+      "physicalRows": 94425,
+      "numericDescriptors": 38339
+    },
+    "cumulativeCompile": {
+      "status": "PASS",
+      "sourceHead": "981497ecf0e353b2b16397281d8ef0e8dd996418",
+      "restoreBaseHead": "b05acd42d979066aa3b2279281a51ba015f1f183",
+      "headEquivalence": {
+        "commits": 7,
+        "addedPaths": 24,
+        "projectSourceResourceGlobMatches": 0
+      },
+      "sdk": "8.0.415",
+      "projectCount": 71,
+      "inputFileCount": 1615,
+      "inputBytes": 39211291,
+      "builds": {
+        "shared": {
+          "dllSha256": "a710515476754412544f540576fa556ab82e75f7d979f2cd83ae667f3a10b60f",
+          "pdbSha256": "5f2daac519445a6acabf7c6b6894512de2823df7b840e3e7d8ae3358a36ce4ee",
+          "documentCount": 171,
+          "mismatchCount": 0,
+          "embeddedResourceCount": 7,
+          "warnings": 0,
+          "errors": 0
+        },
+        "host": {
+          "dllSha256": "3f8e9e6079e741e1e22312427d0bf48af8deceeda54e367df19c108423d9d0b7",
+          "pdbSha256": "d004b7c1776aac7228b8f665bf6d5be6a1d97c2be08fcab95dd280d2c48bcc1a",
+          "documentCount": 616,
+          "mismatchCount": 0,
+          "embeddedResourceCount": 49,
+          "warnings": 0,
+          "errors": 0
+        }
+      },
+      "hostElapsed": "00:01:56.59",
+      "sourceManifestSha256": "acae828c98c010e4796218755403dc7459571d2eb6e11309f0bf3105fe907949",
+      "resourceLinkageSha256": "db84b7ca5320c8804a0da9aa2afcdc9f8eb8d81199848f4320c206dbb5a7b5e2",
+      "boundedResourceIntegritySha256": "da3bde73933dc0b4d016f62b53270810a9fc2b05407676060b9304659fe841f5",
+      "functionalTests": "deferred per user; none run",
+      "hostExecuted": false,
+      "listenerStarted": false,
+      "originalGsBinaryExecuted": false,
+      "userDesktopUsed": false,
+      "repositoryChanges": false,
+      "sourceStubsUsed": false,
+      "oldDllSubstitution": false
+    },
+    "cumulativeCompileReceipt": "docs/configuration-status/CUMULATIVE-COMPILE-20261025.json",
+    "validationBoundary": {
+      "fullCrossCatalogReportRerun": false,
+      "clientBuildRerun": false,
+      "functionalTestsRun": false,
+      "hostExecuted": false,
+      "guiAcceptanceRun": false,
+      "deploymentPerformed": false,
+      "historicalReceiptsPreserved": true
+    }
   }
 }
