@@ -110,9 +110,9 @@ internal sealed class StarterStoryMobileV2Catalog
             if(a.Kind==StarterStoryActionKind.Experience)
             {try{if(experienceRulesVersion==StarterStoryMobileExperiencePolicy.Legacy)StarterStoryPolicy.AwardExperience(0,a.Amount);else StarterStoryMobileExperiencePolicy.Award(0,a.Amount,MobileTaskFlowContract.MaximumExperience);}catch(InvalidDataException){return "mobile_task_v2_experience_unsupported";}}
             else if(a.Kind==StarterStoryActionKind.Cash){if(!CashEnabled||a.Amount<=0)return "mobile_task_cash_capability_unavailable";}
-            else if(a.Kind==StarterStoryActionKind.Statistic){if(a.Text!="MainTask_New1B"||a.Amount!=1)return "mobile_task_v2_statistic_unsupported";}
+            else if(a.Kind==StarterStoryActionKind.Statistic){if(!StarterStoryAdmissionPolicy.Shipping.AllowsStatistic(a.Text,a.Amount))return "mobile_task_v2_statistic_unsupported";}
             else if(a.Kind is StarterStoryActionKind.AddTaskVariable or StarterStoryActionKind.SetTaskVariable)
-            {if(a.Key is not(3359 or 3378))return "mobile_task_v2_variable_unsupported";}
+            {if(!StarterStoryAdmissionPolicy.Shipping.AllowsVariable(a.Key))return "mobile_task_v2_variable_unsupported";}
             else if(a.Kind==StarterStoryActionKind.SourceItem)
             {try{_=SourceItems.ResolveGrantArguments(a.Text,a.SourceName);}catch(InvalidOperationException){return "mobile_task_source_item_capability_missing";}}
             else return "mobile_task_v2_action_unsupported";

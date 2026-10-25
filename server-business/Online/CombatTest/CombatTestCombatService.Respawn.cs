@@ -19,7 +19,7 @@ internal sealed partial class CombatTestCombatService
     private static void ObserveDeath(StoredCombatTestCombat combat,StoredCombatTestMonster monster,long unixMs)
     {
         if(!Field(combat)||monster.Hp!=0)return;
-        long due=checked(unixMs+CombatTestDeployment.FieldRespawnDelayMs);
+        long due=checked(unixMs+NewCombatTestMonsterFieldPolicy.Current.RespawnDelayMs);
         if(due>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds())throw new InvalidDataException("combat_test_respawn_deadline_overflow");
         monster.RespawnDueUnixMs=due;
     }

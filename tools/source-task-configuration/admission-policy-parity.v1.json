@@ -1,0 +1,35 @@
+{
+  "baseCommit": "981497ecf0e353b2b16397281d8ef0e8dd996418",
+  "scope": "NEW current policy data extraction; no additional runtime capability",
+  "policySha256": "adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139",
+  "hostBuild": {
+    "actualHost": true,
+    "isolatedFromSharedStaging": true,
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "startupExecuted": false
+  },
+  "parity": {
+    "sourceRows": 3518,
+    "conditionRows": 1870,
+    "prizeRows": 1648,
+    "lexicalBoundaryCases": 30,
+    "byteIdentical": true,
+    "resultSha256": "654c8abcd05f39ece3b979cc69c6174ab0fded595f296332e654a80ce37ddd87",
+    "individualConditionRowsAccepted": 136,
+    "individualPrizeRowsAccepted": 93,
+    "notRuntimeTaskCounts": true
+  },
+  "sharedProjectDependency": {
+    "owner": "skill lane/root integration",
+    "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "include": "StarterStory/Resources/current-task-admission-policy.v1.json",
+    "logicalName": "StarterStory.CurrentAdmissionPolicy",
+    "requiredOccurrences": 1,
+    "projectEditExcludedFromThisManifest": true
+  },
+  "functionalTestsExecuted": false,
+  "originalGSExecuted": false,
+  "runtimeAdmissionWidened": false
+}

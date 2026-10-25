@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <!-- Existing friend-assembly access only; this CLI compiles source rows, never runs gameplay tests. -->
+  <ItemGroup><ProjectReference Include="../../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+</Project>

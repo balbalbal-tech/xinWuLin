@@ -184,7 +184,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         bool away=state.AdventurePlayers[id].Position.Map==CombatTestMapProfile.GsMap;
         var view=new CombatTestCombatSnapshot{Epoch=combat.Epoch,RulesSha256=combat.RulesSha256,SourceCatalogSha256=combat.SourceCatalogSha256,DeploymentId=combat.DeploymentId,
             GsMap=away?CombatTestMapProfile.GsMap:100,ClientMap=away?CombatTestMapProfile.ClientMap:10025,ServerTimeMs=now,
-            CooldownUntilMs=combat.CooldownUntilMs,LastEventId=combat.LastEventId,Events=(Field(combat)?combat.Events.TakeLast(CombatTestDeployment.FieldEventTail):combat.Events).ToArray(),
+            CooldownUntilMs=combat.CooldownUntilMs,LastEventId=combat.LastEventId,Events=(Field(combat)?combat.Events.TakeLast(NewCombatTestMonsterFieldPolicy.Current.EventTail):combat.Events).ToArray(),
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
             {EntityId=m.EntityId,Generation=m.Generation,Revision=m.Revision,TemplateKey=m.TemplateKey,SourceKey=m.SourceKey,
                 Name=m.Name,ModelResource=m.ModelResource,Position=CombatTestMapProfile.Project(m.Position),Level=m.Level,Hp=m.Hp,MaxHp=m.MaxHp,Lifecycle=m.Hp>0?"alive":"dead"}).ToArray():[]};

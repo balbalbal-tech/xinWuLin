@@ -34,7 +34,7 @@ internal sealed class StarterStoryConditionRules
                     // Rebirth is not modeled by this admitted first slice.
                     Tail(3); condition=new(id,StarterStoryConditionKind.MinimumLevel,Value:Number(c[2],1,100)); break;
                 case "Tv":
-                    Tail(5); if(c[2] is not("3359" or "3378") || c[4]!="1") throw Invalid();
+                    Tail(5); if(!StarterStoryAdmissionPolicy.Shipping.AllowsVariableText(c[2]) || c[4]!="1") throw Invalid();
                     condition=new(id,StarterStoryConditionKind.TaskVariableEquals,Number(c[2],1,int.MaxValue),Number(c[3],0,int.MaxValue)); break;
                 case "CheckPlayerRoute":
                     Tail(3); if(c[2]!="1") throw Invalid();
@@ -118,5 +118,64 @@ internal static class StarterStoryConditionEvaluator
         foreach (var rule in rules)
             if (rule is null || !Handlers.TryGetValue(rule.Kind, out var handler) || !handler(rule, context)) return false;
         return true;
+    }
+}
+
+// NEW persistence-owned admission data, not a native GS capability discovery rule.
+// Exact embedded bytes prevent save/client-selected policy or silent widening.
+internal sealed class StarterStoryAdmissionPolicy
+{
+    internal const string ResourceName="StarterStory.CurrentAdmissionPolicy";
+    internal const string Sha256="adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139";
+    private static readonly Lazy<StarterStoryAdmissionPolicy> shipping=new(LoadEmbedded);
+    internal static StarterStoryAdmissionPolicy Shipping=>shipping.Value;
+    private readonly HashSet<int> variables;
+    private readonly HashSet<(string Name,int Amount)> statistics;
+    private StarterStoryAdmissionPolicy(HashSet<int> variables,HashSet<(string Name,int Amount)> statistics)
+    {this.variables=variables;this.statistics=statistics;}
+    internal bool AllowsVariable(int id)=>variables.Contains(id);
+    // The condition compiler historically requires canonical text; the action
+    // compiler parses first. Keep those distinct lexical acceptance domains.
+    internal bool AllowsVariableText(string text)=>variables.Any(id=>id.ToString(CultureInfo.InvariantCulture)==text);
+    internal bool AllowsStatistic(string name,int amount)=>statistics.Contains((name,amount));
+    internal bool AllowsStatisticText(string name,string amount)=>statistics.Any(x=>x.Name==name&&x.Amount.ToString(CultureInfo.InvariantCulture)==amount);
+    private static StarterStoryAdmissionPolicy LoadEmbedded()
+    {
+        using var stream=typeof(StarterStoryAdmissionPolicy).Assembly.GetManifestResourceStream(ResourceName)
+            ??throw new InvalidDataException("task_admission_policy_resource_missing");
+        if(stream.Length is <2 or >16384)throw new InvalidDataException("task_admission_policy_budget");
+        byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1)throw new InvalidDataException("task_admission_policy_changed");
+        return Load(bytes);
+    }
+    internal static StarterStoryAdmissionPolicy Load(byte[] bytes)
+    {
+        if(bytes.Length is <2 or >16384)throw new InvalidDataException("task_admission_policy_budget");
+        bytes=bytes.ToArray();
+        if(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant()!=Sha256)
+            throw new InvalidDataException("task_admission_policy_hash");
+        using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=5});var root=doc.RootElement;
+        Properties(root,"schemaVersion","classification","sourceCommit","taskVariableIds","statistics");
+        if(root.GetProperty("schemaVersion").GetInt32()!=1||root.GetProperty("classification").GetString()!="NEW-current-task-admission-policy-not-native-GS"||
+            root.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c")throw new InvalidDataException("task_admission_policy_identity");
+        var v=root.GetProperty("taskVariableIds");var s=root.GetProperty("statistics");
+        if(v.ValueKind!=JsonValueKind.Array||v.GetArrayLength() is <1 or >256||s.ValueKind!=JsonValueKind.Array||s.GetArrayLength() is <1 or >256)
+            throw new InvalidDataException("task_admission_policy_shape");
+        var variables=new HashSet<int>();var statistics=new HashSet<(string Name,int Amount)>();
+        foreach(var item in v.EnumerateArray())if(!item.TryGetInt32(out int id)||id<=0||!variables.Add(id))throw new InvalidDataException("task_admission_policy_variable");
+        foreach(var item in s.EnumerateArray())
+        {
+            Properties(item,"name","amount");string? name=item.GetProperty("name").GetString();
+            if(string.IsNullOrEmpty(name)||name.Length>128||!item.GetProperty("amount").TryGetInt32(out int amount)||amount<=0||!statistics.Add((name,amount)))
+                throw new InvalidDataException("task_admission_policy_statistic");
+        }
+        return new(variables,statistics);
+    }
+    private static void Properties(JsonElement value,params string[] names)
+    {
+        if(value.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("task_admission_policy_object");
+        var remaining=new HashSet<string>(names,StringComparer.Ordinal);
+        foreach(var property in value.EnumerateObject())if(!remaining.Remove(property.Name))throw new InvalidDataException("task_admission_policy_property");
+        if(remaining.Count!=0)throw new InvalidDataException("task_admission_policy_missing_property");
     }
 }

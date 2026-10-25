@@ -63,7 +63,7 @@ internal sealed class StarterStoryActionRules
         EmptyAfter(cells, 5); int key = Positive(cells[2]);
         // Preserve the existing persistence-owned capability and assignment flag
         // interpretation. No arbitrary variable or additional source mode admitted.
-        if(key is not(3359 or 3378)||!int.TryParse(cells[3],NumberStyles.None,CultureInfo.InvariantCulture,out int amount)||amount<0)
+        if(!StarterStoryAdmissionPolicy.Shipping.AllowsVariable(key)||!int.TryParse(cells[3],NumberStyles.None,CultureInfo.InvariantCulture,out int amount)||amount<0)
             throw new InvalidDataException("starter_action_variable_capability");
         if(cells[4].Length!=0&&!int.TryParse(cells[4],NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out _))
             throw new InvalidDataException("starter_action_variable_assignment_flag");
@@ -72,8 +72,8 @@ internal sealed class StarterStoryActionRules
     private static StarterStoryAction CompileStatistic(int id, string[] cells)
     {
         EmptyAfter(cells, 4);
-        if (cells[2] != "MainTask_New1B" || cells[3] != "1") throw new InvalidDataException("starter_action_statistic_capability");
-        return new(id, StarterStoryActionKind.Statistic, 0, 1, cells[2]);
+        if (!StarterStoryAdmissionPolicy.Shipping.AllowsStatisticText(cells[2],cells[3])) throw new InvalidDataException("starter_action_statistic_capability");
+        return new(id, StarterStoryActionKind.Statistic, 0, Positive(cells[3]), cells[2]);
     }
     private static StarterStoryAction CompileItem(int id, string[] cells, SourceItemCatalog? itemCatalog)
     {
