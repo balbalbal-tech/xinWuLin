@@ -43,6 +43,10 @@ STATIC_MAP71_PATH = 'source-map-render-closure-map71/closure.v1.json.gz'
 STATIC_MAP71_PIN = '7d80b79fb86588ae10a23a5b99a890661696b5ec43258a444f6d1bf30561de1a'
 STATIC_MAP71_SOURCE_PIN = '7b61d8a1894d519cfaf9a1d13e7c69b39f81d769fed6968b00bba9b8d301924b'
 STATIC_MAP71_CONVERTED_PIN = '086add1ca9bf6e2b51b057b27cf440b18ef4a417bcbfc30195cd9890ebb05756'
+STATIC_MAP86_PATH = 'source-map-render-closure-map86/closure.v1.json.gz'
+STATIC_MAP86_PIN = '6f84a57e12ca16d0c7f49e4da2707df60214ec55cce9277c64b5816552a53ca3'
+STATIC_MAP86_SOURCE_PIN = 'c9b3ca8b970a9cb1b6b02944e57c7ae4404da71c616f9411b2bce8e5e9c569a8'
+STATIC_MAP86_CONVERTED_PIN = 'e2efb184927babbceeab5a42da9fbecaf73d1d6f9bbaf6c5fb213d05b6a324d7'
 RENDER_DEP_PATH = 'source-map-render-dependencies/dependencies.v1.json.gz'
 RENDER_DEP_PIN = '9bcb0e0e5483f3832caca4553bf1c4c414fd4e822468f877bbcf8f58749d04ad'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
@@ -231,7 +235,8 @@ class MapConfiguration:
             (STATIC_MAP105_PATH, STATIC_MAP105_PIN, (105,), STATIC_MAP105_SOURCE_PIN, STATIC_MAP105_CONVERTED_PIN),
             (STATIC_MAP67_PATH, STATIC_MAP67_PIN, (67,), STATIC_MAP67_SOURCE_PIN, STATIC_MAP67_CONVERTED_PIN),
             (STATIC_MAP38_PATH, STATIC_MAP38_PIN, (38,), STATIC_MAP38_SOURCE_PIN, STATIC_MAP38_CONVERTED_PIN),
-            (STATIC_MAP71_PATH, STATIC_MAP71_PIN, (71,), STATIC_MAP71_SOURCE_PIN, STATIC_MAP71_CONVERTED_PIN))
+            (STATIC_MAP71_PATH, STATIC_MAP71_PIN, (71,), STATIC_MAP71_SOURCE_PIN, STATIC_MAP71_CONVERTED_PIN),
+            (STATIC_MAP86_PATH, STATIC_MAP86_PIN, (86,), STATIC_MAP86_SOURCE_PIN, STATIC_MAP86_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue

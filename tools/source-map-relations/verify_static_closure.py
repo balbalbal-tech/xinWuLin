@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Configuration-only source closure evidence queries, never renderer/game acceptance."""
 import argparse,json,pathlib,shutil,tempfile
-from query_configuration import MapConfiguration,UNITY,STATIC_CLOSURE_PATH,STATIC_MAP9_PATH,STATIC_MAP105_PATH,STATIC_MAP67_PATH,STATIC_MAP38_PATH,STATIC_MAP71_PATH
+from query_configuration import MapConfiguration,UNITY,STATIC_CLOSURE_PATH,STATIC_MAP9_PATH,STATIC_MAP105_PATH,STATIC_MAP67_PATH,STATIC_MAP38_PATH,STATIC_MAP71_PATH,STATIC_MAP86_PATH
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root);expected=(25,8,9) if (a.config_root/STATIC_MAP9_PATH).parent.exists() else (25,8);expected=expected+((105,) if (a.config_root/STATIC_MAP105_PATH).parent.exists() else ());expected=expected+((67,) if (a.config_root/STATIC_MAP67_PATH).parent.exists() else ());expected=expected+((38,) if (a.config_root/STATIC_MAP38_PATH).parent.exists() else ());expected=expected+((71,) if (a.config_root/STATIC_MAP71_PATH).parent.exists() else ());assert c.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==len(expected)
+ p=argparse.ArgumentParser();p.add_argument('--config-root',type=pathlib.Path,required=True);a=p.parse_args();c=MapConfiguration(a.config_root);expected=(25,8,9) if (a.config_root/STATIC_MAP9_PATH).parent.exists() else (25,8);expected=expected+((105,) if (a.config_root/STATIC_MAP105_PATH).parent.exists() else ());expected=expected+((67,) if (a.config_root/STATIC_MAP67_PATH).parent.exists() else ());expected=expected+((38,) if (a.config_root/STATIC_MAP38_PATH).parent.exists() else ());expected=expected+((71,) if (a.config_root/STATIC_MAP71_PATH).parent.exists() else ());expected=expected+((86,) if (a.config_root/STATIC_MAP86_PATH).parent.exists() else ());assert c.summary()['sourceStaticClosureSummary']['sourceDependencyClosedMaps']==len(expected)
  count=0
  for mid in c._clients:
   e=c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceStaticClosureEvidence']
@@ -15,7 +15,7 @@ def main():
   assert e['verifiedSourcePayloads']==e['declaredSourcePayloads'];assert e['verifiedOriginalTextureBytes']==e['declaredTextures'];assert e.get('verifiedConvertedPngWitnessCount',e['independentConvertedPngWitnessCount'])==e['declaredTextures'];count+=e['declaredTextures']
   assert 'sourceGuidIndex' not in e and e['detailCatalog']['clientMapId']==mid
   e['verifiedSceneMeshObjectReferences'].clear();assert c.query('client-map',UNITY+':'+str(mid))['resourceEvidence']['sourceStaticClosureEvidence']['verifiedSceneMeshObjectReferences']
- assert count==sum({25:887,8:382,9:187,105:113,67:171,38:482,71:223}[mid] for mid in expected)
+ assert count==sum({25:887,8:382,9:187,105:113,67:171,38:482,71:223,86:253}[mid] for mid in expected)
  with tempfile.TemporaryDirectory() as td:
   root=pathlib.Path(td)/'config';shutil.copytree(a.config_root,root);bundle=(root/STATIC_CLOSURE_PATH).parent
   saved=pathlib.Path(td)/'saved';shutil.move(bundle,saved)

@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "86": {
+      "name": "10086_yanmenguan",
+      "mapPayload": "../../client/assets/maps/10086_yanmenguan/map.json",
+      "renderPayload": "../../client/assets/maps/10086_yanmenguan/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map86/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "c9b3ca8b970a9cb1b6b02944e57c7ae4404da71c616f9411b2bce8e5e9c569a8",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map86/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "e2efb184927babbceeab5a42da9fbecaf73d1d6f9bbaf6c5fb213d05b6a324d7"
+}
