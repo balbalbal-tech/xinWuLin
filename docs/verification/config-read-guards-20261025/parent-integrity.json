@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_PARENT_ACTUAL_HOST_COMPILE_PDB_AND_V15_PREFLIGHT",
+  "assembledAtUtc": "2026-10-25T23:29:38Z",
+  "baseMain": "f6e4c2cdc07c50906b3694c53a67c3c2d079bad2",
+  "published": false,
+  "scope": "Bounded reads in the existing medicine configuration catalogs and duplicate-property rejection at the existing NEW CombatTest rules file entry.",
+  "frozenInputManifests": [
+    {
+      "path": "medicine-bounded-read-20261025/manifest.json",
+      "bytes": 737,
+      "sha256": "ec9c24dc331f77cfbeebe2b2cb5e85f794e31337d8d986e7bda194d3312fb54c",
+      "gitBlob": "de3cb1085f1d20f250f205f92872e0cc5e2c6c10",
+      "fileCount": 3
+    },
+    {
+      "path": "npc-config-entry-guard-20261025/manifest.json",
+      "bytes": 1745,
+      "sha256": "b0a62dd742eaead376b275cd583070e341e955242b279adcac397a5f0a03410a",
+      "gitBlob": "103777a39b306883ec60b316652f39615bdc8124",
+      "fileCount": 4
+    },
+    {
+      "path": "config-read-guards-integration-20261025/medicine-bounded-read-supplement-manifest.json",
+      "bytes": 844,
+      "sha256": "fbf1222b0158b69e9ed9f2e6ce0f599ca9d5d7bfd59c14667ff29829ae0eb7ba",
+      "gitBlob": "430cda8353479fe8f3127b4c35cce70d7aee4fb0",
+      "fileCount": 4
+    }
+  ],
+  "basePublicationReceipt": {
+    "path": "semantic-integration-20261025/new-followup-published-receipt.json",
+    "bytes": 19460,
+    "sha256": "b56828b63872ba4fbb254394e3d11e34af22f8d1b9f9e4f7e0a17e73810082b6",
+    "gitBlob": "0119b4e4e9b4df4a33cfa4d70323a6395d393539"
+  },
+  "actualHost": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "40a548af149beca211233c7e190e5e23a606a046a487165544712b4823ebc55b",
+    "pdbSha256": "535b59d4d034050d69cd926bbfff7e8ebcd42d48c2d38f172757db44e8383135",
+    "sourceDocumentCount": 687,
+    "mismatchCount": 0,
+    "capturedProof": {
+      "path": "semantic-integration-20261025/config-read-guards-proof.json",
+      "bytes": 253844,
+      "sha256": "2186e586332cf59b5410553a2d54b1d73069418776a2e91c24f56132079b7538",
+      "gitBlob": "3724fa18f035e1cf6dd0419725882a277b2cae62"
+    },
+    "baselineProof": {
+      "path": "semantic-integration-20261025/new-followup-proof.json",
+      "bytes": 253505,
+      "sha256": "bbc1c8dcb634870f318a8d3c5d93d2a40c442c426516a172f7df10b64b59d151",
+      "gitBlob": "5d4e65d6f1224623a32548bde534c92535a2875f"
+    },
+    "baselineDllSha256": "50e418f9897a2f9f4ffeeaf66a29d5f9eef90d653092edb35636c4bafed595b0",
+    "changedExistingHostDocuments": [
+      "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+      "server-business/Online/ConfiguredMedicineCatalog.cs",
+      "server-business/Online/MobileMedicineDefinitionRegistry.cs"
+    ],
+    "addedHostDocuments": [
+      "server-business/Online/MedicineConfigurationBytes.cs"
+    ],
+    "removedHostDocuments": [],
+    "allOtherHistoricalHostPdbDocumentHashesUnchanged": true,
+    "hostEmbeddedResourcesUnchanged": true,
+    "recordedAssemblyReferenceIdentityMetadataUnchanged": true,
+    "referencedAssemblyBytesComparedOrClaimedUnchanged": false,
+    "referenceBoundary": "AssemblyRef names and versions are recorded metadata, not hashes of referenced DLL bytes.",
+    "selectedCurrentProductionHashesReconciledOnly": 4,
+    "productionSources": [
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "sha256": "f9c19c913002c93c88ef8292a2f0ec6596818ccadc83d212c5fb9325a30199f3",
+        "preimageSha256": "41d75fca68eed7b4ab9a4001128ad3b3df2b7fa62ca7185e1ec03127f01c223b",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/ConfiguredMedicineCatalog.cs",
+        "sha256": "abd97458fc077280b536822c6e10426d101deb12c53b24c875a2729b44a5f49f",
+        "preimageSha256": "6d77319c73c8a5b6e3dd8ce421deb118ea9d825736478b27d861fc070fa62f4d",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/MedicineConfigurationBytes.cs",
+        "sha256": "9f3af97dd7300c22bd15c565629019871d2c7d170ab8d6977caedecfe3f605fa",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/MobileMedicineDefinitionRegistry.cs",
+        "sha256": "d58277654f0952193268afedab0e11cb7a4da68df1563cb51df2cdf9e30c1b42",
+        "preimageSha256": "0a1f3edc1c06a856ebcd4b0c873c7ea02630b88a9a2fe4007b325e7b4f3f07e4",
+        "matchesCapturedPdb": true
+      }
+    ],
+    "buildLogs": [
+      {
+        "path": "semantic-integration-20261025/config-read-guards-host-build.log",
+        "bytes": 13664,
+        "sha256": "1ca76ee7d87aa6a5ae9a65039c06ce225abb2ffbb0d3b03a0c97b8e3bf2f7934",
+        "gitBlob": "f17e19f503d9ca51959e0ff802cfe6d30901b3c5"
+      },
+      {
+        "path": "semantic-integration-20261025/config-read-guards-preflight-build.log",
+        "bytes": 13854,
+        "sha256": "a1f5a76d24ffbd5521a90e853ea7717528e964589efad11a2772d7f06ead97a1",
+        "gitBlob": "8f62c4cc5f3224f6536a32a72eea3e2e2e800471"
+      }
+    ]
+  },
+  "preflight": {
+    "version": 15,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lineCount": 89,
+    "bytes": 26939,
+    "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "datedRepositoryPath": "docs/verification/config-read-guards-20261025/preflight.v15.20261025.jsonl",
+    "entireRevisedV15OutputByteIdentical": true,
+    "capturedResult": {
+      "path": "semantic-integration-20261025/config-read-guards-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "baselineResult": {
+      "path": "semantic-integration-20261025/gs35-v15-revised-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "expectedManifest": {
+      "path": "semantic-integration-20261025/src/tools/configuration-startup-preflight/expected.v15.json",
+      "bytes": 35453,
+      "sha256": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+      "gitBlob": "84f8fe5b77a49ae9972bd73238761acc98fb4594"
+    },
+    "reviewedSourcePins": 84,
+    "resourcePins": 43,
+    "runtimeSourcePins": 29,
+    "runtimeCostRows": 26,
+    "changedProductionOverlapWithReviewedSourcePins": [],
+    "historicalExpectedFilesModified": false,
+    "newRawSourcePinsOrAttributesRequired": false,
+    "boundary": "Retains existing V15 coverage only. The changed readers are not newly exercised as actual Host service paths by this result."
+  },
+  "focusedEvidence": {
+    "medicine": {
+      "repositoryEvidencePath": "docs/item-configuration/medicine-bounded-read/component-evidence.json",
+      "recordedComponent": {
+        "evidenceKind": "historical-pure-reader-component",
+        "compiledHelperSourceSha256": "9f3af97dd7300c22bd15c565629019871d2c7d170ab8d6977caedecfe3f605fa",
+        "recordedResultLines": [
+          "file=configured-supply.v3.json;bytes=298;sha256=e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c;rawByteParity=true",
+          "file=NEW-single-percent-policy.v3.json;bytes=409;sha256=41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4;rawByteParity=true",
+          "file=execution-profiles.v2.json;bytes=224;sha256=ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e;rawByteParity=true",
+          "file=usable.txt;bytes=115583;sha256=3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7;rawByteParity=true",
+          "PASS stableBoundaries=3;initialLengthRejections=8;growthCases=1;truncationCases=1;singleCapturedLength=true;defaults=4;noStageSaveOrRaceStress=true"
+        ],
+        "staticProof": {
+          "openedHandleLengthCapturedOnce": true,
+          "budgetValidationBeforeAllocation": true,
+          "readExactlyThenEofProbe": true,
+          "oldBudgetErrorsRetained": true,
+          "allAffectedCatalogReadAllBytesAndFileInfoRemoved": true,
+          "policyHashBeforeDuplicateJsonPreserved": true,
+          "sourceAndStageAndSaveUnchanged": true
+        },
+        "pathArgumentAdaptationExecuted": false,
+        "newActualHostRuntimeExecuted": false,
+        "stageOrServiceExecuted": false,
+        "growthAndTruncationScope": "one deterministic stream-seam case each; no disk races or stress"
+      },
+      "originalLog": {
+        "path": "medicine-bounded-read-20261025/check.log",
+        "bytes": 1324,
+        "sha256": "4828d0913c860dbfba1e8b7574b4573ce256088e083b919624924fadd970a4ad",
+        "gitBlob": "b830729be1441d509bec92661c7587a9626a75e1"
+      },
+      "hostDependencyUsedByComponent": false,
+      "currentIntegratedReaderOrCatalogReexecuted": false
+    },
+    "npc": {
+      "result": {
+        "status": "component-pass-parent-integration-pending",
+        "checks": 37,
+        "dependencyHostSha256": "50e418f9897a2f9f4ffeeaf66a29d5f9eef90d653092edb35636c4bafed595b0",
+        "copiedHostMatches": true,
+        "manifestSha256": "b0a62dd742eaead376b275cd583070e341e955242b279adcac397a5f0a03410a",
+        "staticProofSha256": "5d413847f3f4050b3045955c19c57653a1b101197f0e6fab0391cb7a3ec574fb",
+        "probeLogSha256": "0ce3406f2195fa6a06829cb37b070ef45f902683184ac08fb57af67505705513",
+        "buildLogSha256": "a379646a3b74ac8f6ec3aa514cd73fd670fdaf6adc04d5df756e63324ed52550",
+        "checkLogSha256": "1683a26bb6badc38e85f09314e6e4ff48005ca82389e3d2338cd2a0a7fc70ba4",
+        "noGameplayOrUserSaveExecution": true
+      },
+      "resultReceipt": {
+        "path": "npc-config-entry-guard-20261025/RESULT.json",
+        "bytes": 683,
+        "sha256": "4b904c00a04a269fd8add2731f0abacae6904ddcfabb313f0b5bdbf642c8eda8",
+        "gitBlob": "4b1b65394a6789ecbfef6ecd8ae06e7c8dc444fa"
+      },
+      "checkLog": {
+        "path": "npc-config-entry-guard-20261025/check.log",
+        "bytes": 1669,
+        "sha256": "1683a26bb6badc38e85f09314e6e4ff48005ca82389e3d2338cd2a0a7fc70ba4",
+        "gitBlob": "869821cbbb2a820ce0703a9cb13fcf204c740db4"
+      },
+      "recordedCheckLines": [
+        "verified_existing_serializer_guards:ok",
+        "default_json_hash_parity:ok",
+        "valid_file_entire_json_hash_parity:ok",
+        "valid_file_entire_json_hash_parity:ok",
+        "valid_file_entire_json_hash_parity:ok",
+        "valid_file_entire_json_hash_parity:ok",
+        "valid_file_entire_json_hash_parity:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "old_duplicate_silent_acceptance_observed:ok",
+        "duplicate_file_rejected_before_overwrite:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "existing_nonduplicate_error_type_preserved:ok",
+        "explicit_missing_file_still_fails:ok",
+        "explicit_empty_path_still_fails:ok",
+        "PASS checks=37; configuration-only; no save, actor, battle, RNG, Lua or GS executed"
+      ],
+      "initialProbeLog": {
+        "path": "npc-config-entry-guard-20261025/probe.log",
+        "bytes": 324,
+        "sha256": "0ce3406f2195fa6a06829cb37b070ef45f902683184ac08fb57af67505705513",
+        "gitBlob": "d06e78ddb14940553b1cd73f4a03d64e2febec47"
+      },
+      "recordedInitialProbeLines": [
+        "typo: JsonException",
+        "duplicate-root: ACCEPTED HitPercent=90 RetaliationMin= RangeMax=",
+        "duplicate-retaliation: ACCEPTED HitPercent=90 RetaliationMin=1 RangeMax=",
+        "duplicate-range: ACCEPTED HitPercent=90 RetaliationMin= RangeMax=12",
+        "duplicate-object: ACCEPTED HitPercent=90 RetaliationMin= RangeMax=",
+        "missing: FileNotFoundException"
+      ],
+      "staticScopeProof": {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "beforeLoadUnchanged": true,
+        "fromValidateThroughEndUnchanged": true,
+        "baseSha256": "41d75fca68eed7b4ab9a4001128ad3b3df2b7fa62ca7185e1ec03127f01c223b",
+        "finalSha256": "f9c19c913002c93c88ef8292a2f0ec6596818ccadc83d212c5fb9325a30199f3"
+      },
+      "outsideLoadAndUniqueHelperBytesUnchanged": true,
+      "currentIntegratedRulesLoadReexecuted": false,
+      "comparisonBoundary": "Historical component compiled the changed rules against frozen Host 50e418. Preserve that baseline for old/new comparisons; the new Host is not its own independent old baseline."
+    }
+  },
+  "unchangedMedicineDefaultFiles": [
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/configured-supply.v3.json",
+      "bytes": 298,
+      "sha256": "e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c",
+      "changedByPacket": false
+    },
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/NEW-single-percent-policy.v3.json",
+      "bytes": 409,
+      "sha256": "41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4",
+      "changedByPacket": false
+    },
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/execution-profiles.v2.json",
+      "bytes": 224,
+      "sha256": "ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e",
+      "changedByPacket": false
+    },
+    {
+      "path": "server-business/Online/MobileMedicine/Resources/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "changedByPacket": false
+    }
+  ],
+  "behaviorBoundaries": {
+    "medicine": [
+      "One opened FileStream, one captured Length, and allocation restricted to 1..caller maximum. Caller maxima are 65,536 or 1,048,576; the helper itself rejects maxima above 1 MiB.",
+      "ReadExactly is followed by one EOF probe. Invalid initial lengths retain configured_medicine_size, medicine_execution_index_length or medicine_execution_source_length; observed short reads and growth add _truncated and _grew.",
+      "The registry original usable comparison copy now also has a 1 MiB budget. Its initial invalid-length family is medicine_legacy_source_sha; valid original bytes are 115,583 bytes and retain their pin.",
+      "Configured path guards remain before opening. Archived policy order remains read, raw SHA check, duplicate check, typed Deserialize and domain validation.",
+      "Other operational IO errors propagate; blanket error-type/timing equivalence is not claimed. Same-length concurrent rewrites, changes after the EOF probe, path authentication and global hot-reload atomicity are not guaranteed.",
+      "No source tables, archive identities, schema, admission, Stage/grant/replay ownership or saves change."
+    ],
+    "npc": [
+      "File.ReadAllText and original Deserialize run first into an unpublished local record, preserving syntax, shape and unknown-field exception subtypes. The same text is then parsed for recursive duplicate decoded names before Validate or return.",
+      "Rules and both nested records have pure defaults and auto-init properties. The only BusinessStore converter factory accepts Known<T>, not these rule types; deserializing this temporary object performs no gameplay or file IO.",
+      "BusinessStore.Json and JsonDocument both use default comment rejection, no trailing commas and effective depth 64. Typed name matching and the uniqueness set remain case-sensitive Ordinal; escaped equal names collide.",
+      "Omitted path retains defaults, explicit missing/empty paths fail, and valid unique configurations preserve complete JSON/hash. Duplicate-bearing input now fails with combat_test_rules_duplicate_property before validation/publication.",
+      "No global serializer, rule domains, arithmetic, actor/skill admission, natural AI, epochs or save migration change. The existing NPC File.ReadAllText is not made size-bounded by this duplicate-entry patch."
+    ]
+  },
+  "historicalEvidencePolicy": "Frozen components and their parent-pending prose are retained verbatim. This parent report resolves actual compile/PDB/V15 integration only. The portable medicine path/source-hash argument adaptation was not rebuilt or rerun. No historical component execution is promoted to actual integrated service execution.",
+  "notRunByThisAssembly": [
+    "builds",
+    "tests",
+    "reader or rules runtime checks",
+    "Host entry point",
+    "service or gameplay",
+    "Stage/grant/replay",
+    "ordinary user-save writes",
+    "original GS/Lua",
+    "broad renderer or gameplay validation",
+    "Git or shared-source writes"
+  ]
+}

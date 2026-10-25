@@ -15,8 +15,8 @@ internal static class MobileMedicineDefinitionRegistry
     private static Index ReadIndex()
     {
         var path=Path.Combine(DirectoryPath,"execution-profiles.v2.json");
-        if(new FileInfo(path).Length is<1 or>65536)throw new InvalidDataException("medicine_execution_index_length");
-        var index=JsonSerializer.Deserialize<Index>(MedicineConfigurationJson.RequireUniqueProperties(File.ReadAllBytes(path),"medicine_execution_duplicate_field"),Json)??throw new InvalidDataException("medicine_execution_index");
+        var bytes=MedicineConfigurationBytes.Read(path,65536,"medicine_execution_index_length");
+        var index=JsonSerializer.Deserialize<Index>(MedicineConfigurationJson.RequireUniqueProperties(bytes,"medicine_execution_duplicate_field"),Json)??throw new InvalidDataException("medicine_execution_index");
         if(index.Version!=2||index.Sources is not{Length:>=1 and<=64}||index.Sources.Any(x=>x is null||!MobileRootMedicineContract.Hash(x.Sha256)||x.Sha256!=x.Sha256.ToLowerInvariant()||
             x.Kind is not("GS" or "NEW")||string.IsNullOrEmpty(x.File)||Path.GetFileName(x.File)!=x.File||!x.File.EndsWith(".txt",StringComparison.Ordinal)||
             x.Kind=="GS"&&x.Sha256!=MobileMedicineSource.Sha256)||index.Sources.Select(x=>x.Sha256).Distinct().Count()!=index.Sources.Length||
@@ -32,15 +32,15 @@ internal static class MobileMedicineDefinitionRegistry
     private static MobileMedicineExecution Read(Index index,string sha,int particular)
     {
         var entry=index.Sources.SingleOrDefault(x=>x.Sha256==sha)??throw new InvalidDataException("medicine_execution_archive_missing");
-        string path=Path.Combine(DirectoryPath,entry.File);if(new FileInfo(path).Length is<1 or>1048576)throw new InvalidDataException("medicine_execution_source_length");
-        var bytes=File.ReadAllBytes(path);var catalog=MobileImmediateMedicineCatalog.ParseVerified(bytes,sha);
+        string path=Path.Combine(DirectoryPath,entry.File);
+        var bytes=MedicineConfigurationBytes.Read(path,1048576,"medicine_execution_source_length");var catalog=MobileImmediateMedicineCatalog.ParseVerified(bytes,sha);
         var def=catalog.Require(1,0,particular,particular==42?ImmediateMedicineEffect.LifePercent:ImmediateMedicineEffect.ManaPercent);
         // Preserve full original bytes and hash the actual full row, not a field projection.
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var enc=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         var rawRows=new List<byte[]>();int start=0;
         for(int at=0;at<=bytes.Length;at++)if(at==bytes.Length||bytes[at]==10)
         {int length=at-start;if(length>0&&bytes[start+length-1]==13)length--;rawRows.Add(bytes.AsSpan(start,length).ToArray());start=at+1;}
-        var original=File.ReadAllBytes(Path.Combine(DirectoryPath,"usable.txt"));
+        var original=MedicineConfigurationBytes.Read(Path.Combine(DirectoryPath,"usable.txt"),1048576,"medicine_legacy_source_sha");
         if(Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant()!=MobileMedicineSource.Sha256)throw new InvalidDataException("medicine_legacy_source_sha");
         int end=Array.IndexOf(original,(byte)10);if(end<0)throw new InvalidDataException("medicine_source_header");
         if(original[end-1]==13)end--;

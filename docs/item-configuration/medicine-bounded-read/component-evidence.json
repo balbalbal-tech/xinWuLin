@@ -1,0 +1,24 @@
+{
+  "evidenceKind": "historical-pure-reader-component",
+  "compiledHelperSourceSha256": "9f3af97dd7300c22bd15c565629019871d2c7d170ab8d6977caedecfe3f605fa",
+  "recordedResultLines": [
+    "file=configured-supply.v3.json;bytes=298;sha256=e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c;rawByteParity=true",
+    "file=NEW-single-percent-policy.v3.json;bytes=409;sha256=41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4;rawByteParity=true",
+    "file=execution-profiles.v2.json;bytes=224;sha256=ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e;rawByteParity=true",
+    "file=usable.txt;bytes=115583;sha256=3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7;rawByteParity=true",
+    "PASS stableBoundaries=3;initialLengthRejections=8;growthCases=1;truncationCases=1;singleCapturedLength=true;defaults=4;noStageSaveOrRaceStress=true"
+  ],
+  "staticProof": {
+    "openedHandleLengthCapturedOnce": true,
+    "budgetValidationBeforeAllocation": true,
+    "readExactlyThenEofProbe": true,
+    "oldBudgetErrorsRetained": true,
+    "allAffectedCatalogReadAllBytesAndFileInfoRemoved": true,
+    "policyHashBeforeDuplicateJsonPreserved": true,
+    "sourceAndStageAndSaveUnchanged": true
+  },
+  "pathArgumentAdaptationExecuted": false,
+  "newActualHostRuntimeExecuted": false,
+  "stageOrServiceExecuted": false,
+  "growthAndTruncationScope": "one deterministic stream-seam case each; no disk races or stress"
+}

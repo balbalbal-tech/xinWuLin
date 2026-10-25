@@ -17,7 +17,7 @@ internal static class ConfiguredMedicineCatalog
  private static byte[] Read(string name,int limit)
  {
   if(string.IsNullOrWhiteSpace(name)||Path.GetFileName(name)!=name)throw new InvalidDataException("configured_medicine_path");
-  var p=Path.Combine(DirectoryPath,name);if(new FileInfo(p).Length is<1||new FileInfo(p).Length>limit)throw new InvalidDataException("configured_medicine_size");return File.ReadAllBytes(p);
+  return MedicineConfigurationBytes.Read(Path.Combine(DirectoryPath,name),limit,"configured_medicine_size");
  }
  private static Index ReadIndex()
  {

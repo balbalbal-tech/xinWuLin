@@ -41,9 +41,38 @@ internal sealed record CombatTestCombatRules
     }
     internal static CombatTestCombatRules Load(string? path)
     {
-        var rules=path is null?new():JsonSerializer.Deserialize<CombatTestCombatRules>(File.ReadAllText(path),BusinessStore.Json)
-            ??throw new InvalidDataException("combat_test_rules_null");
+        CombatTestCombatRules rules;
+        if(path is null)rules=new();
+        else
+        {
+            // Keep the existing text/file semantics and serializer options. A
+            // duplicate (including escaped spelling) must not silently replace
+            // a user's rule or erase a nested policy with a trailing null.
+            string text=File.ReadAllText(path);
+            rules=JsonSerializer.Deserialize<CombatTestCombatRules>(text,BusinessStore.Json)
+                ??throw new InvalidDataException("combat_test_rules_null");
+            // Check before Validate/return, but preserve the existing serializer's
+            // syntax/shape/unknown-field errors rather than replacing their types.
+            using var document=JsonDocument.Parse(text);
+            RequireUniqueProperties(document.RootElement);
+        }
         rules.Validate();return rules;
+    }
+    private static void RequireUniqueProperties(JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Object)
+        {
+            // BusinessStore.Json is case-sensitive: preserve that existing
+            // matching rule. JsonProperty.Name is the decoded JSON spelling.
+            var names=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var property in value.EnumerateObject())
+            {
+                if(!names.Add(property.Name))throw new InvalidDataException("combat_test_rules_duplicate_property");
+                RequireUniqueProperties(property.Value);
+            }
+        }
+        else if(value.ValueKind==JsonValueKind.Array)
+            foreach(var item in value.EnumerateArray())RequireUniqueProperties(item);
     }
     internal void Validate()
     {
