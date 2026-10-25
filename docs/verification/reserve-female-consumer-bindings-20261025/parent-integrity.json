@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "status": "PARENT_INTEGRATION_PASS_CONFIGURATION_ONLY",
+  "dateUtc": "2026-10-25",
+  "published": false,
+  "scope": "Two existing TASK/ITEM consumer bindings, no feature admission expansion",
+  "authority": "Current parent completion for these exact bytes; frozen component-stage pending prose remains historical evidence",
+  "baseline": {
+    "publishedV11Commit": "569f85b15444aee67d5e8d036dbc8df7e58f2a11",
+    "hostSha256": "d11daf2ef018010f5c92d2fe38be01cad22b0952b4288607ae433b35ff06a76b",
+    "publicationAndRemotePreimages": "root-owned, separate from assembly"
+  },
+  "inputManifests": [
+    {
+      "path": "task-starter-reserve-binding-20261025/manifest.json",
+      "bytes": 2668,
+      "sha256": "0a1e33a14d8d5faa8f4ec000ab18458a9fd11ddc62a79a1f64fc81f6f997ab39",
+      "gitBlob": "924a115d707bfd2744948eaa5596a23c35d88aef"
+    },
+    {
+      "path": "female-weapon-canonical-20261025/manifest.json",
+      "bytes": 287,
+      "sha256": "ca84704a3c3abeb6ad41fd987d7f480912b0f9f0113b86cca492e0f829622616",
+      "gitBlob": "40881291580dd244d5b37c1f94105414e37c1147"
+    },
+    {
+      "path": "reserve-female-integration-20261025/female-checker-manifest.json",
+      "bytes": 849,
+      "sha256": "fac90baa89cbaa7aeb9319a2de52cb1917384ad6042a6b24fb1a3138bda37056",
+      "gitBlob": "398bc3dd4b9521dfd9fd44afa00fb08670ace67c"
+    },
+    {
+      "path": "reserve-female-integration-20261025/task-actual-host-manifest.json",
+      "bytes": 1789,
+      "sha256": "7ae0372de0fff979f2aca9f8e3dfc38aa685ab9c05657c45eb3805f67934431a",
+      "gitBlob": "4690b927c7cd10cf96e115ef09daf725b01beb83"
+    }
+  ],
+  "host": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "15d9bbcd62b69a4e3dec859aed7cc92e6975454369be1ed0f58a141ea9d04bac",
+    "pdbSha256": "c1cfe3ad27b9ff61815704662bdd47260647f29d532d4b17654ad4d005bfc7be",
+    "pdbDocumentCount": 681,
+    "pdbMismatchCount": 0,
+    "changedPdbDocumentsExactlyTwo": true,
+    "allOtherPdbDocumentsUnchangedFromV11": true,
+    "embeddedResourceCount": 58,
+    "embeddedResourcesUnchangedFromV11": true,
+    "assemblyReferencesUnchangedFromV11": true,
+    "proofReceipt": {
+      "localArtifact": "semantic-integration-20261025/reserve-female-proof.json",
+      "bytes": 251781,
+      "sha256": "f06f0511735061f5453ce0e6fa27882d4b8d82dea0f3a93a9c78aea9b2e47c97",
+      "gitBlob": "1182bbbea95ad5aafc0a183519a500b507ebb3b0"
+    },
+    "productionSources": [
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+        "preimageSha256": "c49f2bc1fe940ad492fb1d1bdc4f5f5d12e20a9df60f9e44fa7349c02c4e7e45",
+        "integratedSha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
+        "pdbExpectedSha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
+        "pdbActualSha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
+        "overlayAndCurrentSourceMatch": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs",
+        "preimageSha256": "2e96b30f81eab64784a9a3b0a53ef73dfc01159387e31de3aec868684658bdf4",
+        "integratedSha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
+        "pdbExpectedSha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
+        "pdbActualSha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
+        "overlayAndCurrentSourceMatch": true
+      }
+    ],
+    "reviewMethod": "Existing parent proof inspected; only these two current source paths and publication overlays cross-checked against captured PDB receipt. No comparison of later unrelated source changes to this historical build; no assembler build or PDB extraction."
+  },
+  "preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "checkpoint": "V11 unchanged",
+    "publishedCopy": "docs/verification/reserve-female-consumer-bindings-20261025/preflight.v11.20261025.jsonl",
+    "bytes": 24005,
+    "sha256": "770d929a9546376e4f43a668b3792b1578dcaea9ff6318673fdb866663a62af2",
+    "gitBlob": "9d3c4fb2c6cc8814a54e4fd469b15b6ad8407c81",
+    "lines": 82,
+    "allBytesEqualPublishedV11Result": true,
+    "baselineArtifact": "semantic-integration-20261025/yangyan-v11-preflight.jsonl",
+    "reviewedSourceFiles": 68,
+    "resources": 43,
+    "runtimeSources": 29,
+    "changedProductionFilesAlreadyPinned": [],
+    "activeSourceLockRefreshRequired": false,
+    "gitattributesChanged": false,
+    "meaning": "Unchanged configuration startup observations, not gameplay acceptance"
+  },
+  "actualHostChecks": {
+    "task": {
+      "evidence": "docs/task-configuration/starter-original-reserves/actual-host-result.json",
+      "noProductionSourceShadow": true,
+      "allStaticDefinitionPropertiesEqual": true,
+      "staticAdmission": [
+        261,
+        262,
+        263
+      ],
+      "phaseReserves": [
+        {
+          "taskId": 261,
+          "physicalLine": 216,
+          "zeroBasedColumn": 9,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "05df052580e06ac9248d405640cd77ade69a3f88470620c95f58874e4b2e487b"
+        },
+        {
+          "taskId": 261,
+          "physicalLine": 216,
+          "zeroBasedColumn": 10,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "05df052580e06ac9248d405640cd77ade69a3f88470620c95f58874e4b2e487b"
+        },
+        {
+          "taskId": 262,
+          "physicalLine": 217,
+          "zeroBasedColumn": 9,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "3d771414b18aeea3db56810799732241b01faf983b035711b71ba5cd06d05a60"
+        },
+        {
+          "taskId": 262,
+          "physicalLine": 217,
+          "zeroBasedColumn": 10,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "3d771414b18aeea3db56810799732241b01faf983b035711b71ba5cd06d05a60"
+        },
+        {
+          "taskId": 263,
+          "physicalLine": 218,
+          "zeroBasedColumn": 9,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "50462b34db967c043c197667da8238bcbfd345328b7d45cf000bb27c60328480"
+        },
+        {
+          "taskId": 263,
+          "physicalLine": 218,
+          "zeroBasedColumn": 10,
+          "rawCell": "3;50",
+          "reserve": {
+            "FreeCells": 3,
+            "FreeWeight": 50
+          },
+          "rawRowSha256": "50462b34db967c043c197667da8238bcbfd345328b7d45cf000bb27c60328480"
+        }
+      ]
+    },
+    "female": {
+      "evidence": "docs/item-configuration/female-original-weapon/evidence.json",
+      "noProductionSourceShadow": true,
+      "exactOriginalBytes": 671894,
+      "threeCompleteOutputLinesByteIdentical": true,
+      "actualCatalogInitiallyLoaded": false,
+      "baselineCatalogInitiallyLoaded": false,
+      "unknownSourceStateUnchanged": true,
+      "lazyResetPerformed": false,
+      "pureResolveOnly": true,
+      "outputs": [
+        "type=1012;tuple=0/10/64;physicalLine=112;rowSha256=2ee4ef6a5e96b6c0bfc029269dd72e761b5ee47baf04444c299a8b49ab7b96b5;weight=30;fields={\"Genre\":0,\"Detail\":10,\"Series\":0,\"MaximumDurability\":70,\"PhysicalPacked\":1769485,\"MagicPacked\":2162705}",
+        "type=1014;tuple=0/12/10013;physicalLine=986;rowSha256=1258252a60e2d1b932f28540a474655888910705c0afda70795e7185def8e831;weight=20;fields={\"Genre\":0,\"Detail\":12,\"Series\":0,\"MaximumDurability\":70,\"PhysicalPacked\":1769487,\"MagicPacked\":851975}",
+        "type=1004;tuple=0/13/1;physicalLine=224;rowSha256=840f628c239d532ded262fb7dded6b6e62ca16fd20eda66229fe2ac284391d0a;weight=30;fields={\"Genre\":0,\"Detail\":13,\"Series\":0,\"MaximumDurability\":70,\"PhysicalPacked\":2162706,\"MagicPacked\":1769485}"
+      ]
+    }
+  },
+  "taskBoundary": {
+    "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "contractSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+    "sourcePath": "settings/gtask/gtask_main.txt",
+    "sourceBytes": 98596,
+    "sourceSha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+    "sourceGitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+    "physicalLines": [
+      216,
+      217,
+      218
+    ],
+    "zeroBasedPhaseCells": [
+      9,
+      10
+    ],
+    "change": "Ordinary compiler explicitly parses each already-verified 3;50 phase cell and assigns its reserve instead of relying on identical defaults.",
+    "unchanged": [
+      "existing manifest/contract/ten-file/exact-row authentication",
+      "exact task261–263 and 3;50 gate/error",
+      "StarterStoryDefinition defaults and broader GsTaskSourceCatalog parser",
+      "other mode catalogs and optional/NEW profile boundaries",
+      "action/condition data, accept/finish service and admission"
+    ]
+  },
+  "femaleBoundary": {
+    "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "sourcePath": "settings/item/weapon.txt",
+    "sourceBytes": 671894,
+    "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+    "sourceGitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+    "typeTuplePhysicalLine": [
+      {
+        "type": 1012,
+        "tuple": [
+          0,
+          10,
+          64
+        ],
+        "line": 112
+      },
+      {
+        "type": 1014,
+        "tuple": [
+          0,
+          12,
+          10013
+        ],
+        "line": 986
+      },
+      {
+        "type": 1004,
+        "tuple": [
+          0,
+          13,
+          1
+        ],
+        "line": 224
+      }
+    ],
+    "change": "Only Resolve: closed type switch then canonical GsWeaponSourceCatalog.Shipping.Require, Number(4) and Construction.",
+    "rawFluteName": "短笛 ",
+    "protocolFluteLabel": "短笛",
+    "labelsIntentionallyDistinctAndUnchanged": true,
+    "unchanged": [
+      "exact three-type capability and unknown-type error before source access",
+      "protocol labels and generated male source catalog",
+      "RequiredLevel1, slots, NEW female ownership, grant/wire/receipt policy",
+      "all production code outside Resolve",
+      "class/route source fields remain inert; no original equip-permission claim"
+    ],
+    "dependencyErrorChange": "Admitted Resolve calls now depend on canonical source and weapon schema/unique-tuple/numeric/mechanism validation instead of unconditional literals. New first-use failures fail closed without literal or loose-file fallback. Not all Resolve errors are unchanged."
+  },
+  "historicalEvidencePreserved": [
+    "both frozen original component packets and pending prose",
+    "published V11 proof/checkpoint/receipt",
+    "earlier task/medicine parent completion",
+    "historical query/equip/item-forwarding source-hash reports"
+  ],
+  "notExecuted": [
+    "actual task accept/finish or services",
+    "StageClaim or ValidatePlayer",
+    "grants or inventory mutation",
+    "Host service/startup or listeners",
+    "restore/replay or broad gameplay acceptance",
+    "Lua or original GS executable"
+  ],
+  "assemblyActions": "Only explicit frozen files and three parent evidence documents copied. No builds, runtime tests, shared-source/worker/Git changes. Root owns remote preimages and publication."
+}

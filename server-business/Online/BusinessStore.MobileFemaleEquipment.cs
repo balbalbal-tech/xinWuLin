@@ -50,13 +50,20 @@ internal sealed record StoredFemaleEquipmentOwner
 internal static class MobileFemaleEquipmentPolicy
 {
     internal readonly record struct Template(int Weight,WeaponTemplate Fields);
-    internal static Template Resolve(uint type)=>type switch
+    internal static Template Resolve(uint type)
     {
-        1012=>new(30,new(0,10,0,70,SourceAttack.PackPair(new(13,27)),SourceAttack.PackPair(new(17,33)))),
-        1014=>new(20,new(0,12,0,70,SourceAttack.PackPair(new(15,27)),SourceAttack.PackPair(new(7,13)))),
-        1004=>new(30,new(0,13,0,70,SourceAttack.PackPair(new(18,33)),SourceAttack.PackPair(new(13,27)))),
-        _=>throw new InvalidDataException("mobile_female_equipment_unproven_type")
-    };
+        // Keep the NEW three-type admission closed before touching source configuration.
+        var identity=type switch
+        {
+            1012=>(Genre:0,Detail:10,Particular:64),
+            1014=>(Genre:0,Detail:12,Particular:10013),
+            1004=>(Genre:0,Detail:13,Particular:1),
+            _=>throw new InvalidDataException("mobile_female_equipment_unproven_type")
+        };
+        var row=GsWeaponSourceCatalog.Shipping.Require(identity.Genre,identity.Detail,identity.Particular);
+        // Original construction operands only; protocol labels and capability rules remain NEW.
+        return new(row.Number(4),row.Construction());
+    }
     internal static bool HasCapacity(int freeCells,long currentWeight,int maximumWeight,int addedWeight)=>
         freeCells>0&&currentWeight>=0&&maximumWeight>=currentWeight&&addedWeight>=0&&addedWeight<=maximumWeight-currentWeight;
     internal static StoredFemaleEquipmentOwner Create(uint id,int generation)=>new()

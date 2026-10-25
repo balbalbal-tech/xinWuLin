@@ -174,6 +174,10 @@ internal sealed class StarterStoryCatalog
             int id = int.Parse(cells[1], CultureInfo.InvariantCulture);
             if (id is < 261 or > 263 || cells[2] != "0" || cells[9] != "3;50" || cells[10] != "3;50" || cells[11] != "-1" || cells[12] != "-1")
                 throw new InvalidDataException("starter_task_domain");
+            // Bind only the already authenticated, frozen original phase cells.
+            // Keep the 3;50 gate above; this is not broader configurable reserve admission.
+            string[] acceptReserve = cells[9].Split(';');
+            string[] finishReserve = cells[10].Split(';');
             string[] accept = Cells(root.GetProperty("dialogs").EnumerateArray().Single(d => Cells(d)[0] == cells[1] && Cells(d)[1] == "get_talk"));
             string[] finish = Cells(root.GetProperty("dialogs").EnumerateArray().Single(d => Cells(d)[0] == cells[1] && Cells(d)[1] == "finish_talk"));
             // Preserve original contiguous dialogue cells3..22 and tip cell24.
@@ -183,6 +187,8 @@ internal sealed class StarterStoryCatalog
                 accept[23], finish[23], row.GetProperty("line").GetInt32())
                 {
                     SourceRuleIdentity = SourceSha256,
+                    AcceptReserve = new(int.Parse(acceptReserve[0], CultureInfo.InvariantCulture), int.Parse(acceptReserve[1], CultureInfo.InvariantCulture)),
+                    FinishReserve = new(int.Parse(finishReserve[0], CultureInfo.InvariantCulture), int.Parse(finishReserve[1], CultureInfo.InvariantCulture)),
                     RawAcceptDialogueRow = Array.AsReadOnly(accept), RawFinishDialogueRow = Array.AsReadOnly(finish),
                     Actions = StarterStoryActionRules.Compile(cells[7], cells[8], root.GetProperty("actionsAndRewards"), sourceItems),
                     Conditions = StarterStoryConditionRules.Compile(cells[5], cells[6], root.GetProperty("conditions"))

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><NoWarn>$(NoWarn);CS0436</NoWarn><AssemblySearchPaths>{HintPathFromItem};{RawFileName};{TargetFrameworkDirectory}</AssemblySearchPaths></PropertyGroup>
+<ItemGroup><Reference Include="$(StarterReserveHostDirectory)/*.dll"><HintPath>%(Identity)</HintPath></Reference><Compile Include="../../server-business/Online/StarterStory/StarterStoryCatalog.cs" Link="Production/StarterStoryCatalog.cs"/><Content Include="$(StarterReserveHostDirectory)/SourceItems/**/*" Link="SourceItems/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+<Target Name="RequireHost" BeforeTargets="ResolveReferences"><Error Condition="'$(StarterReserveHostDirectory)'==''" Text="Set StarterReserveHostDirectory to a stable baseline Host directory."/></Target>
+</Project>

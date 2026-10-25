@@ -1,0 +1,54 @@
+{
+  "status": "STARTER_RESERVE_STATIC_SOURCE_PASS",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceContractSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+  "originalMainBytes": 98596,
+  "originalMainSha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+  "originalMainGitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+  "rows": [
+    {
+      "taskId": 261,
+      "physicalLine": 216,
+      "rawRowSha256": "05df052580e06ac9248d405640cd77ade69a3f88470620c95f58874e4b2e487b",
+      "cells9and10": [
+        "3;50",
+        "3;50"
+      ]
+    },
+    {
+      "taskId": 262,
+      "physicalLine": 217,
+      "rawRowSha256": "3d771414b18aeea3db56810799732241b01faf983b035711b71ba5cd06d05a60",
+      "cells9and10": [
+        "3;50",
+        "3;50"
+      ]
+    },
+    {
+      "taskId": 263,
+      "physicalLine": 218,
+      "rawRowSha256": "50462b34db967c043c197667da8238bcbfd345328b7d45cf000bb27c60328480",
+      "cells9and10": [
+        "3;50",
+        "3;50"
+      ]
+    }
+  ],
+  "exactDomainGateUnchanged": true,
+  "productionInverseInsertionAudit": true,
+  "unchangedFiles": [
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryDefinition.cs",
+      "sha256": "c35d54d2c6323d643f1f6ce4734eb649691d3b7bc50ebec18ebdd1f0b51f2daf"
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "sha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "sha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de"
+    }
+  ],
+  "actualUpdatedHostBuildPending": true
+}
