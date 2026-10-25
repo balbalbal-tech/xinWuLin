@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "authority": "source-syntax-preservation-not-numeric-or-runtime-support",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceIndexSha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+  "artifactCount": 24,
+  "artifacts": [
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-00.v1.json.gz",
+      "bytes": 29282,
+      "sha256": "6a87dd266c3bb1915fd47967b326ae2e1550213b5baf7329c7d49583ac4c15d7",
+      "payloadSha256": "fd15543daf7536f0da2cf1cf08d75386a9bd0037897368902119ef2f2a5e5004",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+        "sha256": "be33eaefcb7ebbaddb1cb1403f04d06a8cafe8d9afdd672f6c70139a7cb18332"
+      },
+      "computedLevelData": {
+        "sha256": "ad411aae0922badedd92e3239793c7ef3148b7137ff801aecc039c9b1b010088",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 26,
+          "materializedRows": 29,
+          "fullyParsedRows": 29,
+          "rowsWithUnsupportedLevels": 0,
+          "parsedLevels": 145,
+          "unsupportedLevels": 0,
+          "outsideThisInventoryRows": 2866
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 26,
+        "syntaxPreservedScripts": 26,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 0,
+        "preservedIntegerTokens": 1286,
+        "opaqueIntegerTokens": 0
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-02.v1.json.gz",
+      "bytes": 30281,
+      "sha256": "30efe1ee2978f997252bcd6416216e4573e3e5a523840b1f3290f9e24cbd06e0",
+      "payloadSha256": "af62fe5ca367300954fc6db9d953fde36826f488cd7644e017375a29cf0f8a1d",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+        "sha256": "364f36f81bad8cacbe55042f1c92a8333233cbc1f02e7a18c3114830c646748f"
+      },
+      "computedLevelData": {
+        "sha256": "2bae4bd578feb9ccf5eecb729f723e9d49c0f1fe9ec1be7f9c1d9e6972cb58ab",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 31,
+          "materializedRows": 31,
+          "fullyParsedRows": 27,
+          "rowsWithUnsupportedLevels": 4,
+          "parsedLevels": 170,
+          "unsupportedLevels": 28,
+          "outsideThisInventoryRows": 2864
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 31,
+        "syntaxPreservedScripts": 31,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 4,
+        "preservedIntegerTokens": 1164,
+        "opaqueIntegerTokens": 8
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-03.v1.json.gz",
+      "bytes": 35698,
+      "sha256": "0c3f4c0bbf9157269ae2c67bd4a6db2cf54f3c4dbdc41368e1a52bff779d0811",
+      "payloadSha256": "7b1a03255712d3fec70c94479d110e26e6efa43d852bcf110af4b601c84001f4",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.batch-03.v1.json",
+        "sha256": "14cdb23b77a989bd15c2b8e3a6bacfdef06c668631ad7f4e756c3a2a18b22f1b"
+      },
+      "computedLevelData": {
+        "sha256": "fb3a721492105ff493d0ed9e2b6916a1bc91524e58468f5cc546ec6883302c61",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 35,
+          "materializedRows": 35,
+          "fullyParsedRows": 33,
+          "rowsWithUnsupportedLevels": 2,
+          "parsedLevels": 202,
+          "unsupportedLevels": 2,
+          "outsideThisInventoryRows": 2860
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 35,
+        "syntaxPreservedScripts": 35,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 2,
+        "preservedIntegerTokens": 1366,
+        "opaqueIntegerTokens": 4
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-04.v1.json.gz",
+      "bytes": 50095,
+      "sha256": "1aef3987cbfb94973a95aac99ff0718cbe86efde0bc8c9d81b30449fb5d8220b",
+      "payloadSha256": "f3b745584783e86b2193303f04f1b908c86175cdf9734e55f33f6c01942a92d5",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-04.v1.json",
+        "sha256": "30ff2d9851521a862f00f9707ae6790d78018d4fe655c7363d9676ea2d3707af"
+      },
+      "computedLevelData": {
+        "sha256": "8e1d196e42c23015256acc34498b0f07081d61cc5bb737ca6ca0fe1a0979a168",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 52,
+          "materializedRows": 54,
+          "fullyParsedRows": 52,
+          "rowsWithUnsupportedLevels": 2,
+          "parsedLevels": 267,
+          "unsupportedLevels": 11,
+          "outsideThisInventoryRows": 2841
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 52,
+        "syntaxPreservedScripts": 52,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 2,
+        "preservedIntegerTokens": 1902,
+        "opaqueIntegerTokens": 6
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-05.v1.json.gz",
+      "bytes": 47268,
+      "sha256": "e7f7484c3dc7852d7ed0b8f2454e04658d375828f505e26833a31713af2f0205",
+      "payloadSha256": "5912752393bbb50a45c65267f504271329c8c2f1a989051e400a47f7567488d1",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-05.v1.json",
+        "sha256": "9ee834ef83c8dbeaffdba4a94fad73866da9ee3a4426cfe52c7a373dfb369677"
+      },
+      "computedLevelData": {
+        "sha256": "ae5983b0333ca7978d19f0422dfdd9b52b6e6a0a47e681a0ea6502705b18e8ae",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 55,
+          "materializedRows": 61,
+          "fullyParsedRows": 59,
+          "rowsWithUnsupportedLevels": 2,
+          "parsedLevels": 387,
+          "unsupportedLevels": 6,
+          "outsideThisInventoryRows": 2834
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 55,
+        "syntaxPreservedScripts": 55,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 2,
+        "preservedIntegerTokens": 1952,
+        "opaqueIntegerTokens": 4
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-06.v1.json.gz",
+      "bytes": 96286,
+      "sha256": "8817782698910fcb64b9e2347c578f1ddef9a7374a8e25925af50716cbce6a32",
+      "payloadSha256": "73c7e21b2cb7d98a401ae570f572d5a13ec7cf311199447085f6c233f4d85066",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-06.v1.json",
+        "sha256": "3bc8a243f5dc40df0f458bb00dac35bedad9b2289fa1e1781203fab3164af92a"
+      },
+      "computedLevelData": {
+        "sha256": "f22a528f1ab47894453f65fda4552daaf41a4dde7ec620104a53e22c77633a89",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 85,
+          "materializedRows": 93,
+          "fullyParsedRows": 92,
+          "rowsWithUnsupportedLevels": 1,
+          "parsedLevels": 671,
+          "unsupportedLevels": 1,
+          "outsideThisInventoryRows": 2802
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 85,
+        "syntaxPreservedScripts": 85,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 1,
+        "preservedIntegerTokens": 3958,
+        "opaqueIntegerTokens": 4
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-07.v1.json.gz",
+      "bytes": 104049,
+      "sha256": "7df86581bd76f9097b4a9d0903b73ec9279b81d8cc6430b153968373cdfbe844",
+      "payloadSha256": "8207ee9a45b7185ed64e127de875455265fa4bbd74092e0a4080701f1ca1434f",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-07.v1.json",
+        "sha256": "c7782f637a3b94ffc3d597bf3c1c3a9814a342b8722fc72a6d86826f1a3943e7"
+      },
+      "computedLevelData": {
+        "sha256": "63a3925fb082d7fffece8f371260ccd6165414980135a0248cc8a0bfd6b5b848",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 83,
+          "materializedRows": 85,
+          "fullyParsedRows": 82,
+          "rowsWithUnsupportedLevels": 3,
+          "parsedLevels": 435,
+          "unsupportedLevels": 10,
+          "outsideThisInventoryRows": 2810
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 83,
+        "syntaxPreservedScripts": 83,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 2,
+        "preservedIntegerTokens": 4224,
+        "opaqueIntegerTokens": 6
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-08.v1.json.gz",
+      "bytes": 81866,
+      "sha256": "1b03d074e25a6464e122df436310c3078e73abd75300273bd02610c0e223f75c",
+      "payloadSha256": "2833e0c9517091c1939f4b3cc6945db5d9362fab6dcadd2e5236386549e6d721",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-08.v1.json",
+        "sha256": "43779be1576d7ea8f98fced27e6556e2a8c64eed1e6f91a02dc6dc5bb16395dc"
+      },
+      "computedLevelData": {
+        "sha256": "9bfe579881cd185d884ef5dfe25c7325c5c7c82d72d704c70bda92fbd2059d62",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 87,
+          "materializedRows": 96,
+          "fullyParsedRows": 91,
+          "rowsWithUnsupportedLevels": 5,
+          "parsedLevels": 673,
+          "unsupportedLevels": 17,
+          "outsideThisInventoryRows": 2799
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 87,
+        "syntaxPreservedScripts": 87,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 5,
+        "preservedIntegerTokens": 3286,
+        "opaqueIntegerTokens": 10
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-09.v1.json.gz",
+      "bytes": 67028,
+      "sha256": "e7deda122d554ee9524c0d6cdb011318f7ba98029a5837ab24a990fe1c2eab15",
+      "payloadSha256": "73a8a0a47a6ffe142e31ebd4f6d75fccc729a19bc21825cd6fb71771a2c64d7c",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-09.v1.json",
+        "sha256": "572d015a6fb3e8162dd40ab4993ebc5af6871638b8ac2c2366d0410d4844cc63"
+      },
+      "computedLevelData": {
+        "sha256": "dc1815bb75a42f2eda01731f110411f11ad0e52118a23aee175db5b08c91b290",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 74,
+          "materializedRows": 90,
+          "fullyParsedRows": 75,
+          "rowsWithUnsupportedLevels": 15,
+          "parsedLevels": 554,
+          "unsupportedLevels": 121,
+          "outsideThisInventoryRows": 2805
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 74,
+        "syntaxPreservedScripts": 74,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 8,
+        "preservedIntegerTokens": 2822,
+        "opaqueIntegerTokens": 21
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-10.v1.json.gz",
+      "bytes": 92101,
+      "sha256": "50efd7953f71502e3c7ecd0ff070c250e92be32fb869e1bd7da460a5c8624389",
+      "payloadSha256": "9d37fffd0226b81544a364983629d7ac46f05a0d9585e58a930927bd9e6a32b4",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-10.v1.json",
+        "sha256": "19145815bb0cc64870e50c8016619d9e359c52c46e1ccd7246fc47d2a704ae36"
+      },
+      "computedLevelData": {
+        "sha256": "6fc6e73c8cc091fbac33d41833425dd0508facd7fcba37fc34244bae0a657f41",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 76,
+          "materializedRows": 85,
+          "fullyParsedRows": 44,
+          "rowsWithUnsupportedLevels": 41,
+          "parsedLevels": 192,
+          "unsupportedLevels": 222,
+          "outsideThisInventoryRows": 2810
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 76,
+        "syntaxPreservedScripts": 76,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 32,
+        "preservedIntegerTokens": 3610,
+        "opaqueIntegerTokens": 136
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-11.v1.json.gz",
+      "bytes": 78194,
+      "sha256": "a7a3638363e0afc2d17bf2e94cc83e4429429c63027231b9b73697360134c192",
+      "payloadSha256": "c7383d6f441cedc9bdbee39ac4b4ea68be833d6372ae0549130e0180d8488dce",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-11.v1.json",
+        "sha256": "bb3017ef94ca989960a4263d99219be84803984a1391d286ed9c0328fb6618ea"
+      },
+      "computedLevelData": {
+        "sha256": "d1cb6b29d0e547bd450b03809fcb150f253f2bfabbcc022437bf121833b196b4",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 96,
+          "materializedRows": 108,
+          "fullyParsedRows": 95,
+          "rowsWithUnsupportedLevels": 13,
+          "parsedLevels": 471,
+          "unsupportedLevels": 49,
+          "outsideThisInventoryRows": 2787
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 96,
+        "syntaxPreservedScripts": 96,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 13,
+        "preservedIntegerTokens": 3038,
+        "opaqueIntegerTokens": 30
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-12.v1.json.gz",
+      "bytes": 95430,
+      "sha256": "2d2e992cf5fa843958d57b839d17958b66abc9435fd755642e2b1de73ba772e7",
+      "payloadSha256": "bd10c8a318f9e2186053298d029b99dfe1b7235ec32e579cdc4e79042eefee20",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-12.v1.json",
+        "sha256": "fb8ffa88f1f8ff82ff12dedbe031b38cad6ce8aa3e5f848805ab78b45661a374"
+      },
+      "computedLevelData": {
+        "sha256": "e248101c13c6a24419305ac630f205091e83bf73469ad176646a2ea562a250d3",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 120,
+          "materializedRows": 120,
+          "fullyParsedRows": 117,
+          "rowsWithUnsupportedLevels": 3,
+          "parsedLevels": 661,
+          "unsupportedLevels": 13,
+          "outsideThisInventoryRows": 2775
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 120,
+        "syntaxPreservedScripts": 120,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 3,
+        "preservedIntegerTokens": 3696,
+        "opaqueIntegerTokens": 8
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-13.v1.json.gz",
+      "bytes": 110810,
+      "sha256": "90695aa5f868ed852ba72466561e9d8f5aa0f61a90e502a61fb816499a9dad85",
+      "payloadSha256": "a4e4696ee299be8cac2ceb28c50c8af2a9dfda8eea3867702e85f09590318df5",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+        "sha256": "85f7a99363d472a6bf8fad1e0d36247802b23935836489e519e375a6db019d25"
+      },
+      "computedLevelData": {
+        "sha256": "7b342277bbdc5d58aecb0ca92dc34dd9e881aa77943f0c94b7ee43eb8f56d684",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 155,
+          "materializedRows": 155,
+          "fullyParsedRows": 122,
+          "rowsWithUnsupportedLevels": 33,
+          "parsedLevels": 724,
+          "unsupportedLevels": 229,
+          "outsideThisInventoryRows": 2740
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 155,
+        "syntaxPreservedScripts": 155,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 32,
+        "preservedIntegerTokens": 4340,
+        "opaqueIntegerTokens": 84
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-14.v1.json.gz",
+      "bytes": 161385,
+      "sha256": "a381035e0139ce483cb8e6bdf81f7da3c736867b191f34355a9230ba884621be",
+      "payloadSha256": "1bb613661781a697b32702b9248aee42b5c82bb6bac612a44cc737a0efa7a32a",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-14.v1.json",
+        "sha256": "a9706d65700f6311469aaea8c030eeced4682895205c5768e58f4c224225e39c"
+      },
+      "computedLevelData": {
+        "sha256": "8ceb93c3ba19520051b979f12f26ad4291378263fe8c4655e5a5b05c4602ac20",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 192,
+          "materializedRows": 219,
+          "fullyParsedRows": 164,
+          "rowsWithUnsupportedLevels": 55,
+          "parsedLevels": 1640,
+          "unsupportedLevels": 523,
+          "outsideThisInventoryRows": 2676
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 192,
+        "syntaxPreservedScripts": 192,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 45,
+        "preservedIntegerTokens": 6198,
+        "opaqueIntegerTokens": 190
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-15.v1.json.gz",
+      "bytes": 90277,
+      "sha256": "f92cfc274699d0f75c692d998d8573a7b7667eacf1437d47c82e856825f3539d",
+      "payloadSha256": "cd40f27418e3b6b81a20ea61fa41853945c0d4ef1797d56ac6083b7dd13913b3",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-15.v1.json",
+        "sha256": "e026e812e22af1b966a1e449de48bf560e6afead5c85d4b2f1f7155c401a714f"
+      },
+      "computedLevelData": {
+        "sha256": "03ac4b720b0313cd946643c49c050b376a9a645917f15e1b2ab3027b1d5e588c",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 155,
+          "materializedRows": 207,
+          "fullyParsedRows": 199,
+          "rowsWithUnsupportedLevels": 8,
+          "parsedLevels": 3521,
+          "unsupportedLevels": 112,
+          "outsideThisInventoryRows": 2688
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 155,
+        "syntaxPreservedScripts": 154,
+        "unsupportedSyntaxScripts": 1,
+        "scriptsWithOpaqueIntegers": 7,
+        "preservedIntegerTokens": 3752,
+        "opaqueIntegerTokens": 22
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-16.v1.json.gz",
+      "bytes": 108353,
+      "sha256": "754b04e4761bc49c0461b8bdc072ff683fb9384ce5c4f730ec8c2ad0a574c901",
+      "payloadSha256": "4e951dc47dd47810a10d860acd7190af24a6efac2f82902da4655e34d27b800a",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-16.v1.json",
+        "sha256": "dd2b0c7e5e43ad94958b235efd079bb3b1a5c948df446ab6c30e57de812d6f3c"
+      },
+      "computedLevelData": {
+        "sha256": "4a952166c30ddc5e49d90f44cb83616c1671adcf3808647dff72c171d6a694cd",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 132,
+          "materializedRows": 134,
+          "fullyParsedRows": 125,
+          "rowsWithUnsupportedLevels": 9,
+          "parsedLevels": 1682,
+          "unsupportedLevels": 62,
+          "outsideThisInventoryRows": 2761
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 132,
+        "syntaxPreservedScripts": 132,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 9,
+        "preservedIntegerTokens": 4274,
+        "opaqueIntegerTokens": 20
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-17.v1.json.gz",
+      "bytes": 51848,
+      "sha256": "5e17988e9ecb33e0e93c357f06700626404b4cc7c9fb458a45a91d6fc637d1a5",
+      "payloadSha256": "af19fc8552a09af316abd3765bbbd2eb395d0e8447992d8130cdc7fe949ae90b",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-17.v1.json",
+        "sha256": "b34a31a2bf978e17db9abf3041c106b2c6819967dc61ea039f98d7ae1cec2618"
+      },
+      "computedLevelData": {
+        "sha256": "d4ace0e4d68cb92b56629a945e5b4816095404cf4a85ed2f1128fba6c4698f81",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 116,
+          "materializedRows": 119,
+          "fullyParsedRows": 114,
+          "rowsWithUnsupportedLevels": 5,
+          "parsedLevels": 2280,
+          "unsupportedLevels": 100,
+          "outsideThisInventoryRows": 2776
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 116,
+        "syntaxPreservedScripts": 116,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 5,
+        "preservedIntegerTokens": 1806,
+        "opaqueIntegerTokens": 10
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-18.v1.json.gz",
+      "bytes": 53558,
+      "sha256": "f86dac9cfb4470d056edfabbc234e3a7e5df1c80af612cf6eb2f0d71f5c599be",
+      "payloadSha256": "9a0584c5b13926d4372b4fab8a7fc0b1b7bc7004431e2af0eeab79e46f23aab9",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-18.v1.json",
+        "sha256": "c8885c23d5c652203922bd98d709009ac5ac730232a11ecd8b4af4acff934878"
+      },
+      "computedLevelData": {
+        "sha256": "1d78ae7580a55deeea6a44516ca2a2475c34e071dd7d34c5c1f584dce4274b4a",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 99,
+          "materializedRows": 105,
+          "fullyParsedRows": 92,
+          "rowsWithUnsupportedLevels": 13,
+          "parsedLevels": 1551,
+          "unsupportedLevels": 242,
+          "outsideThisInventoryRows": 2790
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 99,
+        "syntaxPreservedScripts": 99,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 13,
+        "preservedIntegerTokens": 1914,
+        "opaqueIntegerTokens": 34
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-19.v1.json.gz",
+      "bytes": 68664,
+      "sha256": "d0ed24ebd63219493b54efd85a62f87ebcae97daf6a3323abfefbbc0bd91f163",
+      "payloadSha256": "1592ec46ee9b089a41c6e3b2a34331033cb6e3f0a609e275496e607bf969d4da",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-19.v1.json",
+        "sha256": "8c8dd2df82cf12345c614f5b816f505515564fb1ca755cb12e35cec1da206759"
+      },
+      "computedLevelData": {
+        "sha256": "3e3db1934f20ef83ab4b2be5b5cb63cbcfc70b7e9ae037bd5b6062ea020f9c07",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 153,
+          "materializedRows": 164,
+          "fullyParsedRows": 142,
+          "rowsWithUnsupportedLevels": 22,
+          "parsedLevels": 970,
+          "unsupportedLevels": 102,
+          "outsideThisInventoryRows": 2731
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 153,
+        "syntaxPreservedScripts": 153,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 22,
+        "preservedIntegerTokens": 2550,
+        "opaqueIntegerTokens": 90
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-20.v1.json.gz",
+      "bytes": 90955,
+      "sha256": "4d5ab2b20be10a0109af3913cf39e9fcc59d83e310893f957c13925eb8b33370",
+      "payloadSha256": "61c8fa428371f7027dad8c71fb4271e8af448a0f7bbe41a8e553fbc7b0de3f2c",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-20.v1.json",
+        "sha256": "f62396ba2e17db623c42556e01665a00eb439643e181b7aa8721d809615bc3d9"
+      },
+      "computedLevelData": {
+        "sha256": "4185bf52b620dd1e90245f9ac6e0d60722d61f952a6c3e3799d7173dec9090fc",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 150,
+          "materializedRows": 169,
+          "fullyParsedRows": 146,
+          "rowsWithUnsupportedLevels": 23,
+          "parsedLevels": 1180,
+          "unsupportedLevels": 380,
+          "outsideThisInventoryRows": 2726
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 150,
+        "syntaxPreservedScripts": 149,
+        "unsupportedSyntaxScripts": 1,
+        "scriptsWithOpaqueIntegers": 21,
+        "preservedIntegerTokens": 3480,
+        "opaqueIntegerTokens": 61
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-21.v1.json.gz",
+      "bytes": 101831,
+      "sha256": "1ed084967acdfdb3134fdbad28cc4162bbf2ec714d57ad6ae4ab70d8a8856c96",
+      "payloadSha256": "d482acf71e58dfe34d3765b23002b8001b42e1e9cd22f9fc1b3a80dc6213a2cc",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-21.v1.json",
+        "sha256": "a1a1212ecff9b8368b9878e6b39a863a07484c07df99d23865aef79d96f5ad05"
+      },
+      "computedLevelData": {
+        "sha256": "0eb24cc1ad3af45ae7c106239c2e70f1226a6424c843b433e116ad80e3a3eecf",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 137,
+          "materializedRows": 279,
+          "fullyParsedRows": 268,
+          "rowsWithUnsupportedLevels": 11,
+          "parsedLevels": 2769,
+          "unsupportedLevels": 45,
+          "outsideThisInventoryRows": 2616
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 137,
+        "syntaxPreservedScripts": 137,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 9,
+        "preservedIntegerTokens": 3868,
+        "opaqueIntegerTokens": 19
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-22.v1.json.gz",
+      "bytes": 45590,
+      "sha256": "4f03bc4a92d806ab8ed7f7dafc9fc94a4a9b9fb5f282f5474f019afe04f977c5",
+      "payloadSha256": "8eed3237fb1995926beac8ee0619426358a8d51c81455347eeb829669ac0a48d",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-22.v1.json",
+        "sha256": "8e53ed322fb751e7f315384233fc00a27087337bc8a64c9e54cf2c08ad882089"
+      },
+      "computedLevelData": {
+        "sha256": "5dab4a197f1dca81db292f16ef57f170622ea0b421f48d88e28b33353f0382ec",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 120,
+          "materializedRows": 171,
+          "fullyParsedRows": 163,
+          "rowsWithUnsupportedLevels": 8,
+          "parsedLevels": 2863,
+          "unsupportedLevels": 150,
+          "outsideThisInventoryRows": 2724
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 120,
+        "syntaxPreservedScripts": 120,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 4,
+        "preservedIntegerTokens": 1500,
+        "opaqueIntegerTokens": 15
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-23.v1.json.gz",
+      "bytes": 81291,
+      "sha256": "c9aae67a0d1e1e668b947b44790f76805a2706aa8522803953ff78dab5acd623",
+      "payloadSha256": "d361d11e9f63b1d1bca33df051899ca0e28a0978799f0969da6f01afc0b210e2",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-23.v1.json",
+        "sha256": "cb61a0ad3cacc3b2b44d498c450f6194cc29a80b3dd442f32bb75bbb1b8a75ba"
+      },
+      "computedLevelData": {
+        "sha256": "87915a10aa560b551c3b94622b15082242c7391dcb87848182eb123e841e8df0",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 190,
+          "materializedRows": 225,
+          "fullyParsedRows": 200,
+          "rowsWithUnsupportedLevels": 25,
+          "parsedLevels": 3316,
+          "unsupportedLevels": 234,
+          "outsideThisInventoryRows": 2670
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 190,
+        "syntaxPreservedScripts": 190,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 22,
+        "preservedIntegerTokens": 3176,
+        "opaqueIntegerTokens": 46
+      }
+    },
+    {
+      "path": "config/skill-configuration/literal-opaque.inventory-24.v1.json.gz",
+      "bytes": 2348,
+      "sha256": "5fd41ebf986c5632f40030dadbb40afd7ce17ef6dc77bbb1a13c127dd94e72bd",
+      "payloadSha256": "0e77692cf1e9154336dc6ad7a9e23312cecc1076913de58b90f6f151154a558a",
+      "sourceInventory": {
+        "path": "config/skill-configuration/literal-sources.inventory-24.v1.json",
+        "sha256": "31389f9e9e237e8b10469efeace0efa97ce3ed9e8a10d7c3f84be4d9516f9ed1"
+      },
+      "computedLevelData": {
+        "sha256": "d5824be8e6fef6e4b9091231fe8d1bbbae5f1af169633bf035753d4defa016dd",
+        "unchangedCoverage": {
+          "masterRows": 2895,
+          "availableScripts": 1,
+          "materializedRows": 1,
+          "fullyParsedRows": 1,
+          "rowsWithUnsupportedLevels": 0,
+          "parsedLevels": 2,
+          "unsupportedLevels": 0,
+          "outsideThisInventoryRows": 2894
+        },
+        "status": "unchanged-existing-bounded-runtime-reader-results-not-reclassified"
+      },
+      "coverage": {
+        "availableScripts": 1,
+        "syntaxPreservedScripts": 1,
+        "unsupportedSyntaxScripts": 0,
+        "scriptsWithOpaqueIntegers": 0,
+        "preservedIntegerTokens": 32,
+        "opaqueIntegerTokens": 0
+      }
+    }
+  ],
+  "counts": {
+    "availableScripts": 2420,
+    "syntaxPreservedScripts": 2418,
+    "unsupportedSyntaxScripts": 2,
+    "scriptsWithOpaqueIntegers": 263,
+    "preservedIntegerTokens": 69194,
+    "opaqueIntegerTokens": 828
+  },
+  "unsupportedSyntax": [
+    {
+      "path": "script/skill/npc技能/孙悟空冲撞.lua",
+      "reason": "opaque_syntax_unsupported:duplicate_key",
+      "sourceSkillIds": [
+        30023
+      ]
+    },
+    {
+      "path": "script/skill/外传新增/剑荡燕云/烟雨迷离标记.lua",
+      "reason": "opaque_syntax_unsupported:duplicate_key",
+      "sourceSkillIds": [
+        1793
+      ]
+    }
+  ],
+  "outsideScope": {
+    "indexedScriptTransportUnresolved": 0,
+    "masterRowsWithoutLevelScript": 41,
+    "masterRowsWithMissingExactScriptPath": 19,
+    "masterRowsWithoutLevelScriptMeaning": "table-only-source-present-not-missing-configuration"
+  },
+  "computedLevelRowsUnchanged": {
+    "materializedRows": 2835,
+    "fullyParsedRows": 2532,
+    "rowsWithUnsupportedLevels": 303,
+    "parsedLevels": 27326,
+    "unsupportedLevels": 2659
+  },
+  "opaqueTokenNumericEvaluationPerformed": false,
+  "runtimeAdmissionChanged": false,
+  "exactMissingPathAudit": {
+    "path": "docs/skill-configuration/EXACT-LEVEL-SCRIPT-PATH-AUDIT.v1.json",
+    "sha256": "962f9b8567e9504b59802107187de38849b4ba41e75380345769a5fd9c190fc3",
+    "bytes": 202128
+  }
+}
