@@ -1,0 +1,151 @@
+# Unified read-only source configuration query
+
+One **thin dispatcher**, not a new configuration corpus, gameplay engine, readiness
+checker or admission policy. Existing readers own parsing, source hashes and all
+domain semantics. Their results remain under `readerResult`; no existing reader,
+configuration, Host source or default behavior is changed.
+
+Inspected at `9cd7315f69eab6f9410865b55d7ee84274502ef3`: `GsConfigInspect` is a
+bounded bootstrap/observation inspector and `configuration-completeness` an
+aggregate corpus audit. Neither provides this cross-domain per-entity query.
+
+## Interface
+
+```sh
+python tools/source-configuration-query/query.py ROOT views
+python tools/source-configuration-query/query.py ROOT skill --id 30023 --level 1
+python tools/source-configuration-query/query.py ROOT skill --id 18 --view table-default-diagnostic
+python tools/source-configuration-query/query.py ROOT map --namespace client-map \
+  --key 10997606fbcb870f23762487239e6a5fa9f7db72:107
+python tools/source-configuration-query/query.py ROOT material \
+  --key 10997606fbcb870f23762487239e6a5fa9f7db72:0b12f9a1aac6dde4cafd6f5166fc07e4
+python tools/source-configuration-query/query.py ROOT item --view restrictions \
+  --genre 0 --detail 107 --particular 1
+python tools/source-configuration-query/query.py ROOT task --id 924 --view finish-item-links
+python tools/source-configuration-query/query.py ROOT npc --view signed-slots \
+  --key npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:48:755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252
+```
+
+`ROOT` is a trusted offline repository root with the published tools/configuration
+inputs. No auto-discovery, network request or download occurs. `views` loads no
+source data. Each query loads **only its selected domain**.
+
+| Kind | Identity | Read-only views / reused readers |
+| --- | --- | --- |
+| `skill` | positive source ID; explicit level | `records`: existing `SkillConfigurationIndex.query`; `--profile v1..v4` selects declared inputs; optional `--version` selects a layer within that profile |
+| `skill` | positive source ID, no level/version | `table-default-diagnostic`: separate existing diagnostic; opt-in only, no merge or fabricated levels |
+| `map` | exact GS/Unity revision and numeric key | existing `MapConfiguration.query`; explicit `gs-map`, `client-map`, `scene`, `teleport` namespaces |
+| `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
+| `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
+| `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`; existing owned-template readers |
+| `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
+
+The API's historical `SourceMonster*` class names do **not** classify every source
+NPC as a combat enemy. Template slots describe conditional initial assignments,
+not a current actor. The adapter never calls the selection policy, RNG or cast.
+
+Item tuples may have several canonical or native declaration candidates. All
+candidates and original order survive; no winner is selected. The stored-key
+view compares only an exactly representable raw tuple: it does not narrow the
+query, prove native insertion/lookup success, or supply inventory availability.
+
+Task scope is the specific **StarterStory source catalog's original tables**, not
+all game tasks. The existing loader compiles metadata transitively, but this tool
+does not expose its admission definitions, effective NEW overlays or evaluate
+live task/actor state. Unsupported finish plans retain their diagnostics even
+when individual item links exist. No finish trace, removal, prize or transaction
+is executed. `--resource-root` optionally identifies that trusted resource folder;
+otherwise it is `ROOT/server-business/Online/StarterStory/Resources`.
+
+## Output and failure contract
+
+Every query has `entity.namespace`, explicit `rawKeys`, `requestedView`,
+`sourceData.available`, `sourceData.readerStatus`, `supportedReadOnlyViews`,
+`unresolved`, `provenance`, and the detached `readerResult`.
+
+`supportedReadOnlyViews` lists implemented interfaces, **not** proof that all their
+data/semantics are supported for the entity. `sourceData.available=true` means
+source evidence exists, not that a skill level is readable or a task plan is
+supported; inspect the retained underlying status/diagnostics. A known entity can
+have an unsupported requested view. Every result keeps:
+
+```json
+{"runtimeAcceptance":"not-evaluated-not-implied","grantsRuntimeAdmission":false,"gameplayExecuted":false}
+```
+
+Status values:
+
+- `SourceDataAvailable`: source entity found; no readiness/admission implication.
+- `NotFoundInPinnedScope`: key absent from that verified finite corpus; no claim
+  about unimported/opaque source or actual inventory/world.
+- `BundleUnavailable`: the selected optional/whole source bundle is absent.
+- `ConfigurationIntegrityRejected`: partial bundle, corrupt pin, rejected source
+  shape or dependency failure. Availability is **unknown (`null`)**, never a
+  fabricated default. Original reason text and relevant artifact paths remain.
+- `InvalidQuery`: malformed/noncanonical key, mismatched namespace or unsupported
+  view. No fallback key/value.
+- `ReaderUnavailable`: required tool, standalone build or .NET runtime missing.
+
+Exit 0 includes typed not-found/unavailable source results; exit 2 means integrity,
+invalid query or missing reader. CLI syntax errors use ordinary argparse usage.
+Optional skill diagnostics are not read/imported in normal mode. Optional map and
+material behavior is exactly the underlying reader's behavior; partial/tampered
+present bundles never become an apparently successful fallback.
+
+## Standalone Host adapter
+
+Skill/map/material require Python only. Item/task/NPC query a separately built
+friend executable referencing the **actual prebuilt Host**, not copied/redefined
+reader source or a test fake. This project is not a Host `ProjectReference` and
+does not build/start the Host:
+
+```sh
+dotnet build tools/source-configuration-query/HostReader.csproj -c Release \
+  -p:HostAssembly=/absolute/repository/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll
+```
+
+The existing friend assembly name `Jianxia2.BusinessHost.Tests` is used in this
+tool's isolated output directory. MSBuild copies required DLL dependencies and the
+two original `SourceItems/Resources/source-item-capabilities.*` files from that
+Host output. Task input files remain at the explicit resource root; do not fake
+missing resources. The wrapper defaults to this project's Release/net8.0 build.
+For a different build directory, put `--host-reader PATH` before the entity kind.
+This option accepts a **trusted build of this adapter**, not arbitrary programs.
+
+The inspected call graph is recorded in `entrypoint-audit.v1.json`. It excludes
+Host startup, BusinessEntry/BusinessStore, services, evaluators, world preparation,
+original GS/Lua, listeners, selector/RNG/casts and all gameplay mutations. Read-only
+metadata compilation is not gameplay execution. Caller-owned offline files are
+not a hostile concurrent filesystem sandbox.
+
+## Verification and checkout bytes
+
+```sh
+python tools/source-configuration-query/test_query.py ROOT \
+  --host-reader /absolute/path/Jianxia2.BusinessHost.Tests.dll \
+  --task-resources /absolute/path/StarterStory/Resources
+```
+
+Tests compare wrapper payloads to existing readers and exercise unknown keys,
+unsupported plans, missing optional diagnostics/layers, absent/partial/tampered
+bundles, dangling roots/ancestors/supplement links, and reader byte pins. The separate Host checks compare actual immutable
+reader objects and verify copied dependency/content parity. These are bounded
+configuration checks, **not** full regression, rendering or gameplay tests.
+
+The dispatcher pins the five existing Python reader/helper files in `PINS` before
+importing them. NPC manifest/receipt hashes are fixed in `HostReader.cs`. These
+seven paths must retain exact published bytes (`-text` in `.gitattributes`);
+intentional reader updates require reviewed pin updates, never silent fallback.
+Existing gzip/sidecar/source pins remain owned by their original readers. See
+`verification.v1.json` for the exact tested scope and checkout requirements.
+
+Whole Host bundle absence is reported only after metadata probes establish an
+actually missing path below an ordinary, non-reparse directory ancestor. Any
+link/reparse ancestor on the missing-path branch is conservatively rejected, even
+a valid directory link. Existing requested entries still reach the original
+authenticated loaders; this probe does not reject them solely for being aliases.
+Dangling links, file ancestors, partial bundles, and other I/O failures are
+integrity rejections, never optional absence. Existing loaders remain unchanged. The focused regression
+uses temporary symlink fixtures only; it does not change permissions. See
+`host-absence-regression.v1.json` for final-build cases and ordinary-output parity.

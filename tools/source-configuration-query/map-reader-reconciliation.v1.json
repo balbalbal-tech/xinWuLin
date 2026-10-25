@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:29",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": "new-map29-boundary-evidence"
+    },
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:33",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": true
+    },
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:107",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": true
+    },
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:134",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": true
+    },
+    {
+      "namespace": "gs-map",
+      "key": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": true
+    },
+    {
+      "namespace": "client-map",
+      "key": "10997606fbcb870f23762487239e6a5fa9f7db72:2147483647",
+      "wrapperEqualsOriginalReader": true,
+      "priorReaderResultUnchanged": true
+    }
+  ],
+  "fullSuiteBeforeOneLineMapPinChange": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "mapReaderSha256": "077d623740995b82563b148e41bb04616549fd4106bd456ead74df69d5a4c978"
+  },
+  "finalMapReaderSha256": "9c2bd841d01b32b6921240daed254cf7ade5d554e888285191ce9cea95503747",
+  "map29Boundary": "10 authored-inactive GUIDs;14297 source cells;0 rendered; SerializedInitialStateOnly; no readiness/runtime admission",
+  "noNewImports": true,
+  "noUnrelatedDomainLoads": true,
+  "runtimeAcceptance": "not-evaluated-not-implied"
+}

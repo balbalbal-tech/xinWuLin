@@ -1,0 +1,330 @@
+{
+  "status": "PASS",
+  "cases": 29,
+  "results": [
+    {
+      "name": "item-raw",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "40cca192001715eba63627a1a3c301015cc196b658bda8abb827a46d4c7b28c4"
+    },
+    {
+      "name": "item-restrictions",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "aa239644f4d3627713afca2bbd8542f3c76941d930d3913565f7c5718a82863f"
+    },
+    {
+      "name": "item-ambiguous",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "3b1bc5176be24ad4b83e663354e6b74212ac3a1448ceab6851529cd3800c8d53"
+    },
+    {
+      "name": "item-native",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "099a0b0353ddcbb080f5af1d62c93f4b9290bcd12b0ee97b85268d6c82cbd656"
+    },
+    {
+      "name": "item-outside-stored",
+      "exit": 0,
+      "status": "NotFoundInPinnedScope",
+      "sourceAvailable": false,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "98bcb3301fd388332d9b919db7a1b667bc3eabc339c0e952bf68e5342ce3e4d0"
+    },
+    {
+      "name": "item-unknown",
+      "exit": 0,
+      "status": "NotFoundInPinnedScope",
+      "sourceAvailable": false,
+      "unresolved": [
+        "source-candidates-not-item-instances-or-availability",
+        "no-native-duplicate-winner-selected",
+        "equipment-use-grant-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "f461c943fd609c29b916a30c7c45e47e2a6a51d86d8d3ee871a1d10e8efd6953"
+    },
+    {
+      "name": "negative",
+      "exit": 2,
+      "status": "InvalidQuery",
+      "sourceAvailable": null,
+      "unresolved": [
+        "expected_nonnegative_source_key"
+      ],
+      "outputSha256": "8390d46ca909da9b659e9e316a8dd956f9947e5f85afe619e01095acd0220276"
+    },
+    {
+      "name": "leading-zero",
+      "exit": 2,
+      "status": "InvalidQuery",
+      "sourceAvailable": null,
+      "unresolved": [
+        "expected_canonical_signed_int32"
+      ],
+      "outputSha256": "328c970ed5e96d2448fac7252cfe9aad3354b45883bca38345a063d4acb00a64"
+    },
+    {
+      "name": "invalid-view",
+      "exit": 2,
+      "status": "InvalidQuery",
+      "sourceAvailable": null,
+      "unresolved": [
+        "unsupported_read_only_view:select"
+      ],
+      "outputSha256": "afbd7f9ac777dfb503c62d3b8833ff950e4504015b58d836883dc126ca4cea0c"
+    },
+    {
+      "name": "badnpc",
+      "exit": 2,
+      "status": "InvalidQuery",
+      "sourceAvailable": null,
+      "unresolved": [
+        "expected_exact_npcs_source_row_key"
+      ],
+      "outputSha256": "0438e1c07598dd8742a3755ba28c25b78626374d134bed1f8c9574794e62b75e"
+    },
+    {
+      "name": "task-raw",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "actor-task-state-inventory-experience-and-completion-unknown",
+        "read-only-source-views-never-transaction-or-task-admission"
+      ],
+      "outputSha256": "93229638d4e36aab05a1dc644edb4602078ce87a77c6d5366cd1817e23882238"
+    },
+    {
+      "name": "task-references",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "actor-task-state-inventory-experience-and-completion-unknown",
+        "read-only-source-views-never-transaction-or-task-admission"
+      ],
+      "outputSha256": "6cfb9990b1f3eb0a3e72ebe1c2b131eb52988501298560b9c49048b15d3baf80"
+    },
+    {
+      "name": "task-plan",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "actor-task-state-inventory-experience-and-completion-unknown",
+        "read-only-source-views-never-transaction-or-task-admission",
+        "occurrence:0:missing-source-row"
+      ],
+      "outputSha256": "9405f9d421f55cfc9bcea440c238ec6cff5c33ee43b831429d637d995afa492f"
+    },
+    {
+      "name": "task-links",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "actor-task-state-inventory-experience-and-completion-unknown",
+        "read-only-source-views-never-transaction-or-task-admission",
+        "occurrence:0:missing-source-row"
+      ],
+      "outputSha256": "cf5da8af34c0be7727974ee29ea5c000ae365838d27cc6b7942ff9857967d7f3"
+    },
+    {
+      "name": "task-unknown",
+      "exit": 0,
+      "status": "NotFoundInPinnedScope",
+      "sourceAvailable": false,
+      "unresolved": [
+        "actor-task-state-inventory-experience-and-completion-unknown",
+        "read-only-source-views-never-transaction-or-task-admission"
+      ],
+      "outputSha256": "817153d89131218c3b317f641f8807999dca5d966fffe65dcee7b517f63492f8"
+    },
+    {
+      "name": "task-absent",
+      "exit": 0,
+      "status": "BundleUnavailable",
+      "sourceAvailable": false,
+      "unresolved": [
+        "starter-story-resource-directory-absent"
+      ],
+      "outputSha256": "2e915626a014af08979049dc39296f587745721c12a4c717fc95bbb603c15bb1"
+    },
+    {
+      "name": "npc-raw",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-npc-row-not-combat-enemy-classification",
+        "current-actor-state-and-ownership-unknown",
+        "no-selection-rng-cast-or-live-admission-evaluated"
+      ],
+      "outputSha256": "1fb7ff7f701768b16fb53511e993139fc913380e9ceb01c91d77caa44ddc65fb"
+    },
+    {
+      "name": "npc-behavior",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-npc-row-not-combat-enemy-classification",
+        "current-actor-state-and-ownership-unknown",
+        "no-selection-rng-cast-or-live-admission-evaluated"
+      ],
+      "outputSha256": "1334665b5c90f4fa0d1c9f803c8e40f71ce249f0ae5dc62111f1dd5c986d74cd"
+    },
+    {
+      "name": "npc-skill-references",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-npc-row-not-combat-enemy-classification",
+        "current-actor-state-and-ownership-unknown",
+        "no-selection-rng-cast-or-live-admission-evaluated"
+      ],
+      "outputSha256": "1dcb78204481254443e4e255d74cedec19c5a0d964b9d3ce29eeb8808ad30fcc"
+    },
+    {
+      "name": "npc-signed-slots",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-npc-row-not-combat-enemy-classification",
+        "current-actor-state-and-ownership-unknown",
+        "no-selection-rng-cast-or-live-admission-evaluated"
+      ],
+      "outputSha256": "7e1b5dcfde01f8b687bd4b3a607ae6c5d664e11d7165a275796731b4e5bd261c"
+    },
+    {
+      "name": "npc-unknown",
+      "exit": 0,
+      "status": "NotFoundInPinnedScope",
+      "sourceAvailable": false,
+      "unresolved": [
+        "source-row-key-not-in-pinned-template-catalog"
+      ],
+      "outputSha256": "dece5d3e7be5ab0f42a79f39d28cbcfe0c6d0201969e75edc35651584e3eaa70"
+    },
+    {
+      "name": "npc-absent",
+      "exit": 0,
+      "status": "BundleUnavailable",
+      "sourceAvailable": false,
+      "unresolved": [
+        "npc-authoring-and-supplement-bundle-absent"
+      ],
+      "outputSha256": "920278390998807d831ccb9c5ceac1bfa3c6c117bc7a8ce2c7c58b09c23c9a19"
+    },
+    {
+      "name": "npc-partial",
+      "exit": 2,
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null,
+      "unresolved": [
+        "single_map_portable_nofollow_open"
+      ],
+      "outputSha256": "6ba82e7a4af1de478d4a3a0b965fb0e24ac9992e7750bba7c42dba6104b3f902"
+    },
+    {
+      "name": "npc-manifest-tampered",
+      "exit": 2,
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null,
+      "unresolved": [
+        "source_monster_configuration_file_pin"
+      ],
+      "outputSha256": "7d878ea9b69f19ede21ae61b752b04524b42e855b7ce4a906ab39561618cae56"
+    },
+    {
+      "name": "npc-receipt-tampered",
+      "exit": 2,
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null,
+      "unresolved": [
+        "source_monster_configuration_file_pin"
+      ],
+      "outputSha256": "7d878ea9b69f19ede21ae61b752b04524b42e855b7ce4a906ab39561618cae56"
+    },
+    {
+      "name": "npc-placement-raw",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-placement-not-runtime-spawn-or-combat-enemy",
+        "source-placement-status-and-template-candidates-retained",
+        "script-reference-not-script-execution",
+        "current-world-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "2277019c41ce7c01fa90432b5cb47e64040af0087daddaeb0c626875c1ca29b8"
+    },
+    {
+      "name": "npc-placement-script",
+      "exit": 0,
+      "status": "SourceDataAvailable",
+      "sourceAvailable": true,
+      "unresolved": [
+        "source-placement-not-runtime-spawn-or-combat-enemy",
+        "source-placement-status-and-template-candidates-retained",
+        "script-reference-not-script-execution",
+        "current-world-and-live-admission-not-evaluated"
+      ],
+      "outputSha256": "babd7e4ff5270a49e578dd4fab9de9104c68ee319ddc2f96cd9620d4e5ac944e"
+    },
+    {
+      "name": "npc-placement-unknown",
+      "exit": 0,
+      "status": "NotFoundInPinnedScope",
+      "sourceAvailable": false,
+      "unresolved": [
+        "source-placement-origin-not-in-pinned-map-catalog"
+      ],
+      "outputSha256": "7ad53c26f1e9cada336d1e7144e6bbbb77f0be825d6d3fff71c34d664b1eb6cc"
+    },
+    {
+      "name": "npc-placement-wrong-map",
+      "exit": 2,
+      "status": "InvalidQuery",
+      "sourceAvailable": null,
+      "unresolved": [
+        "expected_exact_gs_placement_origin_key_and_matching_map_id"
+      ],
+      "outputSha256": "4acd29789929bc21b204741261fd0f13ed15264f2ce0cdb5546e1a3136cb5215"
+    }
+  ],
+  "scope": "bounded immutable configuration query only; no selector, RNG, service, world, gameplay or admission execution"
+}

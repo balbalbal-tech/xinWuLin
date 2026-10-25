@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baseCommit": "d742cf20e7d1748758d44d42f366bfc437c6d064",
+  "dependsOnManifest": "map29-render-closure-20261025/manifest.json",
+  "dependencyPublication": "map29 published at exact baseCommit; parent verified all 22 remote hashes, including final reader pin",
+  "scope": "thin offline read-only source query adapters only; not full regression or runtime admission",
+  "entityKinds": [
+    "skill",
+    "map",
+    "material",
+    "item",
+    "task",
+    "npc",
+    "npc-placement"
+  ],
+  "implementedViews": {
+    "skill": [
+      "records",
+      "table-default-diagnostic"
+    ],
+    "map": [
+      "gs-map",
+      "client-map",
+      "scene",
+      "teleport"
+    ],
+    "material": [
+      "source-facts"
+    ],
+    "item": [
+      "raw",
+      "restrictions",
+      "native-keys"
+    ],
+    "task": [
+      "raw",
+      "references",
+      "finish-plan",
+      "finish-item-links"
+    ],
+    "npc": [
+      "raw",
+      "behavior",
+      "skill-references",
+      "signed-slots"
+    ],
+    "npc-placement": [
+      "raw",
+      "script"
+    ]
+  },
+  "pythonWrapper": {
+    "status": "PASS",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtimeAcceptance": "not-evaluated-not-implied",
+    "gameplayExecuted": false,
+    "stage": "15-test suite before final one-line map pin reconciliation and focused Host absence fix; test 16 executed separately against final Host build"
+  },
+  "hostCli": {
+    "status": "PASS",
+    "cases": 29,
+    "evidence": "host-reader-checks.v1.json",
+    "stage": "29 cases before focused Host absence fix; 18 new absence fixtures and 4 ordinary-output byte comparisons executed after fix"
+  },
+  "directUnderlyingReaderComparisons": {
+    "status": "PASS",
+    "count": 14,
+    "checks": [
+      "item raw exact ordered descriptors",
+      "item book restrictions exact objects",
+      "native exact parsed declarations",
+      "native exact stored declarations",
+      "task raw source rows",
+      "unsupported task source plan row",
+      "unsupported task source plan occurrences",
+      "unsupported task source plan diagnostics",
+      "NPC template exact object",
+      "NPC behavior exact object",
+      "NPC skill references exact object",
+      "NPC signed slots exact object",
+      "NPC placement exact object",
+      "NPC placement script exact object"
+    ],
+    "scope": "direct production immutable-reader JSON structural equality; no state or selector",
+    "stage": "14 comparisons before focused Host absence fix; no underlying readers changed"
+  },
+  "hostBuild": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "prebuiltHostSha256": "ca2af4611b1ed1a6bc8874e41cb102d6e39d08dd78b1bde34bd55211b59f60a8",
+    "hostSourceFilesRebuilt": 0,
+    "pdbSourceBinding": {
+      "documents": 662,
+      "mismatches": 0,
+      "priorProof": "semantic-integration-20261025/npc-caller-proof.json",
+      "proofSha256": "7f9851b8efdd8ff4300967cf6cb85e6e515eae8394bac65b352de315bf1849e2",
+      "recomputedByAdapter": false
+    },
+    "hostReaderSourceSha256": "6ffbd1fb1dc358d88e1f9b7453ce8c0a2af8f4951f06d7a8ca23a13a9be610a8",
+    "hostReaderDllSha256": "e22d4b3906a55f3374a8209e70bf149cf3318b0696c74eaf5840487413029e33",
+    "stage": "final adapter rebuild after absence probe fix; no Host sources rebuilt"
+  },
+  "copiedHostOutput": {
+    "status": "PASS",
+    "dlls": 71,
+    "originalCapabilityFiles": 2,
+    "byteIdentical": true,
+    "evidence": "host-copy-parity.v1.json",
+    "recheckedAfterAbsenceFix": true
+  },
+  "sourceInputChecks": {
+    "npcFetchedAtExactBase": 65,
+    "npcCompressedInputsAllSizeSha256GitBlobVerified": true,
+    "pythonReaderPins": [
+      {
+        "path": "tools/skill-configuration-query/query.py",
+        "bytes": 34651,
+        "sha256": "b49062a376634433c85b17992fd449f0fe3313dd854be6c2268b693bf08011de",
+        "gitBlob": "02a813736b481d8dba33970f29541fa871a73e0c",
+        "requiredAttribute": "-text",
+        "alreadyProtectedAt9cd7315": false
+      },
+      {
+        "path": "tools/source-map-relations/query_configuration.py",
+        "bytes": 34266,
+        "sha256": "9c2bd841d01b32b6921240daed254cf7ade5d554e888285191ce9cea95503747",
+        "gitBlob": "ab18642c1d21d8454da9015bd8565dba24502caf",
+        "requiredAttribute": "-text",
+        "alreadyProtectedAt9cd7315": false
+      },
+      {
+        "path": "tools/source-map-relations/chunked_evidence.py",
+        "bytes": 2925,
+        "sha256": "aaff9678ea6827a16326ad8acd3c3ffc7685982beb0c6bae72dae279c51de318",
+        "gitBlob": "f418282b11f0a0dc0587c88630c7b9da261a1b8b",
+        "requiredAttribute": "-text",
+        "alreadyProtectedAt9cd7315": false
+      },
+      {
+        "path": "tools/source-material-contract/query_configuration.py",
+        "bytes": 4595,
+        "sha256": "638f5244f43e5d2372fe168ef9938648912ac46cf9109f1953fdb0e6981dfae6",
+        "gitBlob": "f2400ec819f1120e2b26b211051d8daabce97e4c",
+        "requiredAttribute": "-text",
+        "alreadyProtectedAt9cd7315": true
+      },
+      {
+        "path": "tools/source-material-contract/source_facts.py",
+        "bytes": 16441,
+        "sha256": "9dce43bc3e4c96905c2edb9ff6d1001022d175fa575d2dcb76d82789b2ae7677",
+        "gitBlob": "9f95d6066f681e02211c23daada10c0fd0ace383",
+        "requiredAttribute": "-text",
+        "alreadyProtectedAt9cd7315": true
+      }
+    ],
+    "map33SupplementManifestFilesVerified": true,
+    "map33ExactQueryPreservesNullAndUnexportedBoundaryEvidence": true,
+    "map29SupplementManifestFilesVerified": true,
+    "map29SerializedInitialStateBoundaryPreserved": true
+  },
+  "requiredCheckoutProtection": [
+    {
+      "path": "tools/skill-configuration-query/query.py",
+      "bytes": 34651,
+      "sha256": "b49062a376634433c85b17992fd449f0fe3313dd854be6c2268b693bf08011de",
+      "gitBlob": "02a813736b481d8dba33970f29541fa871a73e0c",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": false
+    },
+    {
+      "path": "tools/source-map-relations/query_configuration.py",
+      "bytes": 34266,
+      "sha256": "9c2bd841d01b32b6921240daed254cf7ade5d554e888285191ce9cea95503747",
+      "gitBlob": "ab18642c1d21d8454da9015bd8565dba24502caf",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": false
+    },
+    {
+      "path": "tools/source-map-relations/chunked_evidence.py",
+      "bytes": 2925,
+      "sha256": "aaff9678ea6827a16326ad8acd3c3ffc7685982beb0c6bae72dae279c51de318",
+      "gitBlob": "f418282b11f0a0dc0587c88630c7b9da261a1b8b",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": false
+    },
+    {
+      "path": "tools/source-material-contract/query_configuration.py",
+      "bytes": 4595,
+      "sha256": "638f5244f43e5d2372fe168ef9938648912ac46cf9109f1953fdb0e6981dfae6",
+      "gitBlob": "f2400ec819f1120e2b26b211051d8daabce97e4c",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": true
+    },
+    {
+      "path": "tools/source-material-contract/source_facts.py",
+      "bytes": 16441,
+      "sha256": "9dce43bc3e4c96905c2edb9ff6d1001022d175fa575d2dcb76d82789b2ae7677",
+      "gitBlob": "9f95d6066f681e02211c23daada10c0fd0ace383",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": true
+    },
+    {
+      "path": "config/source-monster-authoring/manifest.json",
+      "bytes": 24884,
+      "sha256": "148cbf3fdc0df715fa1353407b3542b135065af55ea112dc336c4447a6b8ce1d",
+      "gitBlob": "d7dd1e54b3f7492880750c9d989532519717f8dc",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": true
+    },
+    {
+      "path": "config/source-monster-unlinked/unlinked-components.v1.receipt.json",
+      "bytes": 277,
+      "sha256": "7246f7f2a5a516aa672bdcaf5bc7aecf88b5fde70f7b466ba35134e7004b0468",
+      "gitBlob": "d398a9e2489265dd114199d0a4996e54e1265c3b",
+      "requiredAttribute": "-text",
+      "alreadyProtectedAt9cd7315": true
+    }
+  ],
+  "newAttributeLines": [
+    "/tools/skill-configuration-query/query.py -text",
+    "/tools/source-map-relations/query_configuration.py -text",
+    "/tools/source-map-relations/chunked_evidence.py -text"
+  ],
+  "unchangedReaderPolicy": {
+    "existingReaderFilesEdited": 0,
+    "ordinarySkillDiagnosticDependenciesAdded": 0,
+    "profileV1HigherLayerDependenciesAdded": 0,
+    "duplicatedSourceCorpora": 0
+  },
+  "boundaries": {
+    "runtimeAcceptance": "not-evaluated-not-implied",
+    "grantsRuntimeAdmission": false,
+    "originalGsOrLuaExecuted": false,
+    "hostStarted": false,
+    "listenersStarted": false,
+    "selectionRngOrCastExecuted": false,
+    "liveActorInventoryOrWorldFactsInvented": false,
+    "gameplayExecuted": false,
+    "sharedSourcesEdited": false,
+    "gitWrites": false,
+    "userComputerAccessed": false
+  },
+  "initialInterfaceInspectionCommit": "9cd7315f69eab6f9410865b55d7ee84274502ef3",
+  "selectedMapReaderReconciliation": {
+    "status": "PASS",
+    "queries": 6,
+    "oldQueriesUnchanged": 5,
+    "newMap29SourceBoundaryPreserved": true,
+    "evidence": "map-reader-reconciliation.v1.json"
+  },
+  "focusedHostAbsenceRegression": {
+    "status": "PASS",
+    "fixtureCases": 18,
+    "ordinaryOutputByteParity": 4,
+    "evidence": "host-absence-regression.v1.json",
+    "noPermissionExperiments": true,
+    "validDirectoryLinkMissingChildRejected": true
+  }
+}

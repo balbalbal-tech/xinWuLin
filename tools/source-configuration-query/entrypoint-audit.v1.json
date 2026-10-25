@@ -1,0 +1,316 @@
+{
+  "status": "INSPECTED",
+  "scope": "Actual prebuilt Host immutable read-only configuration entrypoints; exact methods listed, not whole types",
+  "sourceFiles": [
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "exists": true,
+      "sha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "invokedOrTransitiveDataMethods": [
+        "Current/LoadEmbedded/Load",
+        "FindAll",
+        "Restrictions getter"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "exists": true,
+      "sha256": "db6328119c623889b715b46a5603f1c54b5a871fca82104467928a80057a2962",
+      "invokedOrTransitiveDataMethods": [
+        "FindAll/Read"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "exists": true,
+      "sha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "invokedOrTransitiveDataMethods": [
+        "ReadTable (table byte reconstruction and pin validation)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "exists": true,
+      "sha256": "0ecef7d5a3c01ddde62126a13ae55ddfc2fc8d2b4e9fdaf04d90122529dc06e3",
+      "invokedOrTransitiveDataMethods": [
+        "ReadAuthenticated (source lexical/narrowing view)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceBookRestrictionEvidence.cs",
+      "exists": true,
+      "sha256": "768ee9249ba4f6434966b302fb7b9300d955a5bedfe1c72af90dc68206011932",
+      "invokedOrTransitiveDataMethods": [
+        "ReadAuthenticated (fixed constructor source evidence)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs",
+      "exists": true,
+      "sha256": "07c74cec119ab138d0e69ad7c5ccab05085fc4bebb830c29b4b0cadae5acf936",
+      "invokedOrTransitiveDataMethods": [
+        "Current/Load",
+        "FindParsedDeclarations",
+        "FindStoredDeclarations"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceDropItemInitializerEvidence.cs",
+      "exists": true,
+      "sha256": "02b172ce7888d1a108b5d484d6b7561190523373f89036f6219152e031c5c213",
+      "invokedOrTransitiveDataMethods": [
+        "SourceDropItemInitializerReader.Calls (immutable initializer evidence)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceNativeItemLookupProjection.cs",
+      "exists": true,
+      "sha256": "c9b5f67335075fcb8226a64d6da25d55d8176fafac85c1726b6e0c3d81971a7a",
+      "invokedOrTransitiveDataMethods": [
+        "ProjectNativeLookupKey (existing metadata projection constructed by immutable declaration loader, not query normalization)"
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "exists": true,
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+      "invokedOrTransitiveDataMethods": [
+        "Current/LoadEmbedded/Load/Find (master data only)"
+      ]
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "exists": true,
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb",
+      "invokedOrTransitiveDataMethods": [
+        "Load/Require (pinned coverage data only)"
+      ]
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+      "exists": true,
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be",
+      "invokedOrTransitiveDataMethods": [
+        "Build (immutable source edges)"
+      ]
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+      "exists": true,
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224",
+      "invokedOrTransitiveDataMethods": [
+        "Build (immutable source fields)"
+      ]
+    },
+    {
+      "path": "server-business/Online/GsWeaponSourceCatalog.cs",
+      "exists": true,
+      "sha256": "33a329b0d63a2f1ba57a0a485d700267ef32c5126ed9ee98e45eaf92c0d74016",
+      "invokedOrTransitiveDataMethods": [
+        "Parse (existing ordinary weapon source-row reader)"
+      ]
+    },
+    {
+      "path": "server/GS/SourceSpawnCatalog/New_GsSpawnCatalogReader.cs",
+      "exists": true,
+      "sha256": "0b3e87db4c496b4794436bac2a2f9d31609351bfdebb876fae96c410ddf73f0b",
+      "invokedOrTransitiveDataMethods": [
+        "NativeTemplateHash only (no Read/ReadCore)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemCatalog.cs",
+      "exists": true,
+      "sha256": "a8e2b3b327054193cb7df70d4c75a74c4d9db18f3415c9a11f56a273c8407d6b",
+      "invokedOrTransitiveDataMethods": [
+        "Shipping/LoadDirectory/LoadFromConfiguration/LoadCore/ResolveGrantArguments (metadata loader and pure source argument resolution required by StarterStoryCatalog compilation)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "exists": true,
+      "sha256": "bd7c60586c04c9033b571cbeb2063a943db6f1a25538f41c656ae6df9082f370",
+      "invokedOrTransitiveDataMethods": [
+        "Load/LoadVerified/ReadVerified/VerifyRow"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+      "exists": true,
+      "sha256": "8784f4d3f1f8c4a1d2070409efa21891c0420fe3f617192c861a944e677a0df8",
+      "invokedOrTransitiveDataMethods": [
+        "Compile (descriptor compilation only; returned admissions not queried)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/SourceTaskConfiguration.cs",
+      "exists": true,
+      "sha256": "0b2d2dbd58d1cfd3f02fb4c633b436aa0357638f3d1ff8c1f4ec6cb1fc8b80ae",
+      "invokedOrTransitiveDataMethods": [
+        "LoadFile/Load"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskReferenceIndex.cs",
+      "exists": true,
+      "sha256": "b791d3e1b54eb542903be65c21d50557a6172eb978ff2e03cc0e685f2a7835cc",
+      "invokedOrTransitiveDataMethods": [
+        "GsTaskReferenceIndex constructor/FindRows",
+        "GsKillTriggerCatalog.LoadFile/Load",
+        "GsTaskProgressSourceIndex constructor"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+      "exists": true,
+      "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489",
+      "invokedOrTransitiveDataMethods": [
+        "Compile (not execution)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryConditionRules.cs",
+      "exists": true,
+      "sha256": "d2e7268f3cef6952ab4faeec1dc67e8c5b975a3660734d93d75e22273304bc20",
+      "invokedOrTransitiveDataMethods": [
+        "Compile",
+        "StarterStoryAdmissionPolicy.Shipping/LoadEmbedded/Load (metadata only; no evaluator)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskBooleanExpression.cs",
+      "exists": true,
+      "sha256": "11c2cf9c48878c64e6501de1795cc021ba2fc3e0c9f86e056617298bb72585bf",
+      "invokedOrTransitiveDataMethods": [
+        "Compile (configuration AST only)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskExpressionSyntax.cs",
+      "exists": true,
+      "sha256": "f5d9157d59270f5bee6620bf615dedac03f5ff403aea568e309be998ddcad9a4",
+      "invokedOrTransitiveDataMethods": [
+        "Parse (configuration syntax only)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskCompletionBitmap.cs",
+      "exists": true,
+      "sha256": "82d10cfc408351b81ad7f6fc79bb3c4bb8ec595cbd38b51e27a65ef6a0be7a14",
+      "invokedOrTransitiveDataMethods": [
+        "Project (source binding metadata only)"
+      ]
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "exists": true,
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "invokedOrTransitiveDataMethods": [
+        "TaskIds static initialization only (no NewPlayer)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishConsumptionPlan.cs",
+      "exists": true,
+      "sha256": "73930b3c24ea1cef1cddfacaa0f573b24adcc7a54b31d9513d5359dcc3d85f9b",
+      "invokedOrTransitiveDataMethods": [
+        "GsTaskFinishSourceEvidence.Pinned/Bind",
+        "GsTaskFinishConsumptionPlan.Compile (no TraceAssumptions)"
+      ]
+    },
+    {
+      "path": "server-business/Online/StarterStory/GsTaskFinishItemSourceLinks.cs",
+      "exists": true,
+      "sha256": "45e859096c55222aeb2347d7f97cb7a7c90923743bdcf3abc83e09ee514f5dca",
+      "invokedOrTransitiveDataMethods": [
+        "GsTaskItemPrizeDeclarationIndex.Pinned/FindRawTupleDeclarations",
+        "GsTaskFinishItemSourceLinks.Read"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceMonsterConfiguration.cs",
+      "exists": true,
+      "sha256": "7c89806783867e7cc3220049801f9822e13e4a8550a57fc4880a2893abf4c325",
+      "invokedOrTransitiveDataMethods": [
+        "Load/RequireTemplate/RequireMap (pinned bundle import only)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceSingleMapPopulationPreparation.cs",
+      "exists": true,
+      "sha256": "d03fe3bf10a0a869925a36fdaf9cd9735a15cf9b75df303ef196759ab500d263",
+      "invokedOrTransitiveDataMethods": [
+        "ReadPortableRegularFile only (libc openat/fstat read-only file guard, never PrepareSnapshot)"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+      "exists": true,
+      "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe",
+      "invokedOrTransitiveDataMethods": [
+        "ReadBehavior",
+        "ReadPlacementScript"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceMonsterSkillReferences.cs",
+      "exists": true,
+      "sha256": "44c708ddec595b551e43e57b8cd66b7c3b3fe0f2c5437fecdf3815a3fa99377d",
+      "invokedOrTransitiveDataMethods": [
+        "ReadTemplateSkills/ReadSkillReferences/ReadInteger"
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceMonsterSkillSelectionPolicy.cs",
+      "exists": true,
+      "sha256": "2ee00fcd4b755b759f0d907a7bd2e001742358087f5d5f29f854bb01cf39caac",
+      "invokedOrTransitiveDataMethods": [
+        "SourceMonsterSkillSelectionProjection.ReadTemplate only (never Policy.Evaluate)"
+      ]
+    }
+  ],
+  "assembly": {
+    "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+    "sha256": "ca2af4611b1ed1a6bc8874e41cb102d6e39d08dd78b1bde34bd55211b59f60a8",
+    "pdbSourceBinding": "parent-provided 662 source documents / 0 mismatches; not recomputed by this adapter"
+  },
+  "notInvoked": [
+    "Host Program/Main",
+    "BusinessEntry",
+    "BusinessStore",
+    "StarterStoryService",
+    "StarterStoryConditionEvaluator",
+    "TraceAssumptions",
+    "SourceMonsterSkillSelectionPolicy.Evaluate",
+    "SourceMonsterSkillCallerPolicy",
+    "SourcePopulationAudit.Prepare",
+    "SourceSingleMapPopulationPreparation.PrepareSnapshot",
+    "original GS or Lua",
+    "listeners",
+    "RNG",
+    "inventory/equipment/world/task mutations",
+    "receipt replay"
+  ],
+  "limitations": [
+    "Task loader compiles the fixed StarterStory source catalog metadata transitively; adapter queries only original source tables/reference/finish evidence, not admissions or EffectiveTables",
+    "Item source candidates do not certify native map insertion, duplicate winner, inventory availability or grant/equip use",
+    "NPC templates and placements remain distinct source namespaces, not combat-enemy classification",
+    "Bounded configuration tests are not a functional/gameplay regression"
+  ],
+  "rawBytePinnedExistingPaths": [
+    "config/source-monster-authoring/manifest.json",
+    "config/source-monster-unlinked/unlinked-components.v1.receipt.json"
+  ],
+  "adapterAbsenceProbe": {
+    "method": "SourceConfigurationHostReader.DefinitelyAbsent",
+    "adapterSourceSha256": "6ffbd1fb1dc358d88e1f9b7453ce8c0a2af8f4951f06d7a8ca23a13a9be610a8",
+    "operations": [
+      "Path.TrimEndingDirectorySeparator",
+      "File.GetAttributes",
+      "Path.GetDirectoryName"
+    ],
+    "policy": "Only missing-entry exceptions are inspected further; a missing child requires an existing non-reparse directory ancestor. Any link/reparse ancestor rejects, including valid directory links. An existing requested entry continues to original authenticated loaders without alias rejection by this probe. Non-directory ancestors and all other I/O failures reject.",
+    "newHostEntryPoints": [],
+    "permissionExperimentsExecuted": false
+  }
+}

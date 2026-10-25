@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "controlled temporary dangling/partial/true-absence fixtures; no permissions or security settings changed",
+  "fixtureCases": 18,
+  "checks": [
+    {
+      "kind": "task",
+      "fixture": [
+        "tmpngbv0hjx",
+        "missing-task"
+      ],
+      "status": "BundleUnavailable",
+      "sourceAvailable": false
+    },
+    {
+      "kind": "task",
+      "fixture": [
+        "tmpngbv0hjx",
+        "task-link"
+      ],
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "task",
+      "fixture": [
+        "task-link",
+        "child"
+      ],
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "task",
+      "fixture": [
+        "task-valid-link",
+        "child"
+      ],
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "task",
+      "fixture": [
+        "task-file",
+        "child"
+      ],
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "task",
+      "fixture": [
+        "tmpngbv0hjx",
+        "task-partial"
+      ],
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "authoring",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "authoring",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "supplement",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "supplement",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "receipt",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "receipt",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "config",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "config",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "partial",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "partial",
+      "status": "ConfigurationIntegrityRejected",
+      "sourceAvailable": null
+    },
+    {
+      "kind": "npc",
+      "fixture": "true-absent",
+      "status": "BundleUnavailable",
+      "sourceAvailable": false
+    },
+    {
+      "kind": "npc-placement",
+      "fixture": "true-absent",
+      "status": "BundleUnavailable",
+      "sourceAvailable": false
+    }
+  ],
+  "ordinaryOutputByteParity": [
+    {
+      "case": "item-raw",
+      "byteIdentical": true,
+      "outputSha256": "40cca192001715eba63627a1a3c301015cc196b658bda8abb827a46d4c7b28c4"
+    },
+    {
+      "case": "task-raw",
+      "byteIdentical": true,
+      "outputSha256": "93229638d4e36aab05a1dc644edb4602078ce87a77c6d5366cd1817e23882238"
+    },
+    {
+      "case": "npc-raw",
+      "byteIdentical": true,
+      "outputSha256": "1fb7ff7f701768b16fb53511e993139fc913380e9ceb01c91d77caa44ddc65fb"
+    },
+    {
+      "case": "npc-placement-raw",
+      "byteIdentical": true,
+      "outputSha256": "2277019c41ce7c01fa90432b5cb47e64040af0087daddaeb0c626875c1ca29b8"
+    }
+  ],
+  "hostReaderSourceSha256": "6ffbd1fb1dc358d88e1f9b7453ce8c0a2af8f4951f06d7a8ca23a13a9be610a8",
+  "hostReaderDllSha256": "e22d4b3906a55f3374a8209e70bf149cf3318b0696c74eaf5840487413029e33",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "inaccessibleIoPolicy": "File.GetAttributes failures other than FileNotFoundException/DirectoryNotFoundException propagate; no permission experiments executed",
+  "runtimeAcceptance": "not-evaluated-not-implied",
+  "gameplayExecuted": false,
+  "postBuildDependencyCopyParity": {
+    "dlls": 71,
+    "capabilityFiles": 2,
+    "allBytesIdentical": true
+  },
+  "missingPathAncestorPolicy": "Conservatively reject every link/reparse ancestor, including a valid directory link; existing requested entries still continue to original authenticated loaders."
+}

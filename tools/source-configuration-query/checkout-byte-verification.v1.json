@@ -1,0 +1,12 @@
+{
+  "scope": "isolated checkout byte integrity, not Windows runtime/gameplay",
+  "inputPins": 7,
+  "newExactLines": [
+    "/tools/skill-configuration-query/query.py -text",
+    "/tools/source-map-relations/query_configuration.py -text",
+    "/tools/source-map-relations/chunked_evidence.py -text"
+  ],
+  "beforeMismatches": 3,
+  "afterMismatches": 0,
+  "userSettingsChanged": false
+}
