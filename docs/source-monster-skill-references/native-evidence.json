@@ -1,0 +1,60 @@
+{
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "npc-table-open",
+      "start": "0x5f6f54",
+      "endExclusive": "0x5f6f82",
+      "sha256": "f3a1dad53232b0c25347d591a91cd50ee2b79e425b85c892c93f8fbffac3ba14"
+    },
+    {
+      "name": "four-slot-producer",
+      "start": "0x5f76a8",
+      "endExclusive": "0x5f77cf",
+      "sha256": "b3a06741444183632daa8ff510a6e60d312542a9bb6a552581142b970c1590b5"
+    },
+    {
+      "name": "tab-open",
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "name": "tab-recycle",
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a393",
+      "sha256": "8a19526d5c91ed6a72e6e61e3b77b2e20b37eabc833a0c4fcb6b23b272f65d69"
+    },
+    {
+      "name": "tab-allocate",
+      "start": "0xf5bdd8",
+      "endExclusive": "0xf5beaf",
+      "sha256": "6817f580f64f63578bce0b0ece66332dfe6f5cf4a9d569d276df0db37cc421f4"
+    },
+    {
+      "name": "tab-constructor",
+      "start": "0xf5a27a",
+      "endExclusive": "0xf5a2df",
+      "sha256": "ab575ac35de966172e37290445dd3d23095f8091441e99be981d090df9315126"
+    },
+    {
+      "name": "tab-integer",
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "name": "tab-copy",
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    }
+  ],
+  "vtableAddress": "0x1c269a0",
+  "vtableAddressPoint": "0x1c269b0",
+  "getterSlot": "0x50",
+  "getter": "0xf5afd8",
+  "relocation": "0x1e8c8e8 R_X86_64_GLOB_DAT _ZTV8KTabFile",
+  "originalExecuted": false
+}
