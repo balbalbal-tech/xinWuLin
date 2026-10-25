@@ -1,0 +1,40 @@
+{
+  "rows": 15451,
+  "sha256": "d9bff63616b2d7ec5b138260ba4b0837fe2c6ade8e6743ca5b16c64cae0d3189",
+  "priorHostDllSha256": "36e97a9d5bc8d81ff188bcf378ef71ce4288a6dd6acefa47a3229bfbf93f63c5",
+  "snapshotSourceSha256": "1e203a2b4d6a70a7323cef52eddbf7b1581e78776c8ef5748c8870b80b3c35e9",
+  "sourceBindings": [
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "sourceSha256": "65ef5ff52e9e4c5c3b46e7dc2cbe3ccc04f1a35e1b66f667f8a96ec793c2741c",
+      "compiledBaselineSha256": "65ef5ff52e9e4c5c3b46e7dc2cbe3ccc04f1a35e1b66f667f8a96ec793c2741c",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "sourceSha256": "9600196a37f8008521e5fc896de3691fa9afed2d35885312e83fe4401b5a628a",
+      "compiledBaselineSha256": "9600196a37f8008521e5fc896de3691fa9afed2d35885312e83fe4401b5a628a",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceRestrictionInteger.cs",
+      "sourceSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "compiledBaselineSha256": "6540777f966bab08b14fc04106d5dea5377898f3207480802e69b9695dd637e2",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "sourceSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "compiledBaselineSha256": "b8ede6617a42dca0b0be5a4d7397044c2f311ec6a260bf42917285209b5a9f7d",
+      "match": true
+    },
+    {
+      "path": "server-business/Online/SourceItems/CanonicalItemSourceBytes.cs",
+      "sourceSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "compiledBaselineSha256": "b6beb9506fe3e02b7086bfcf88687f1b97e257961d365f1d02ed2aae96ec2c3c",
+      "match": true
+    }
+  ],
+  "scope": "complete prior six-family raw/numeric/typed source evidence; no equipment predicate or gameplay",
+  "runtimeAdmissionChanged": false
+}
