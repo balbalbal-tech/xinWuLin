@@ -29,6 +29,15 @@ public sealed class SourceSingleMapStartup
     internal SourceSingleMapPreparation Prepared { get; }
     public SourceSingleMapPopulationPreparation? Population {get;}
     private SourceSingleMapStartup(SourceSingleMapPreparation prepared,SourceSingleMapPopulationPreparation? population=null) { Prepared=prepared; Population=population; }
+    /// <summary>Explicit portable witness input, with no default launch or map activation.</summary>
+    public static SourceSingleMapPreparation PrepareConfiguredMapPortable(ReadOnlyMemory<byte> catalog, string sourceKey,
+        SourceMapDefinitionPlan definitions, ReadOnlyMemory<byte> manifest, string expectedManifestSha256,
+        string resourceRoot, ReadOnlyMemory<byte> mapsPackage)
+    {
+        var selected=SourceMapConfigurationSelection.Select(catalog,sourceKey);
+        var witnesses=SourceMapPortableWitnesses.Load(selected,manifest,expectedManifestSha256,resourceRoot);
+        return PrepareConfiguredMap(catalog,sourceKey,definitions,witnesses,mapsPackage);
+    }
     /// <summary>Generic catalog-selected preparation. Explicit byte witnesses remain mandatory;
     /// unknown source associations cannot enter the existing preparation pipeline.</summary>
     public static SourceSingleMapPreparation PrepareConfiguredMap(ReadOnlyMemory<byte> catalog, string sourceKey,

@@ -192,7 +192,7 @@ public sealed class SourceSingleMapPopulationPreparation
     [System.Runtime.InteropServices.DllImport("libc",EntryPoint="fstat",SetLastError=true)]
     private static extern int PortableFStat(int fd,[System.Runtime.InteropServices.Out] byte[] data);
 
-    private static bool PortableRelativePath(string? value)=>value is{Length:>0 and <=240}&&
+    internal static bool PortableRelativePath(string? value)=>value is{Length:>0 and <=240}&&
         !value.Any(c=>char.IsControl(c)||c is ':' or '\\' or '%' or '?' or '#')&&
         !Path.IsPathRooted(value)&&value.Split('/').All(p=>p.Length>0&&p is not("." or "..")&&p.Trim()==p&&
             !p.EndsWith('.')&&p.All(c=>char.IsAsciiLetterOrDigit(c)||c is '.' or '_' or '-')&&
