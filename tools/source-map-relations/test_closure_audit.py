@@ -169,6 +169,10 @@ class Parser(unittest.TestCase):
   workspace=fixture_root();path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz';self.fixture_available(path)
   layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'3':{'name':'10003_chengdufunan'}}}
   self.assertEqual(a.explicit_map_associations(layout,(3,))[3],'Assets/AssetUse/Scene/10003_chengdufunan.unity')
+ def test_map27_explicit_association(self):
+  workspace=fixture_root();path=workspace/'map-all-scene-witnesses-20261025/check/config/source-map-guid-linkage/linkage.v1.json.gz';self.fixture_available(path)
+  layout={'sceneAssociationIndex':str(path),'sceneAssociationSha256':a.ASSOCIATION_PIN,'maps':{'27':{'name':'10027_wudujiao'}}}
+  self.assertEqual(a.explicit_map_associations(layout,(27,))[27],'Assets/AssetUse/Scene/10027_wudujiao.unity')
 if __name__=='__main__':unittest.main()
 
 
