@@ -20,6 +20,8 @@ RESOURCE_PATH = 'source-map-resource-chain/catalog.v1.json.gz'
 RESOURCE_PIN = '46b8ac15b46fdc883ec942fa99ed57ed8f8cbc5650a0362af127f149a948b69a'
 READINESS_PATH = 'source-map-resource-readiness/readiness.v1.json.gz'
 READINESS_PIN = '75f0325569db3a87a815679f0224fd8ae20bbe99d5be680fe241b75e8d96b2b3'
+RENDER_DEP_PATH = 'source-map-render-dependencies/dependencies.v1.json.gz'
+RENDER_DEP_PIN = '9bcb0e0e5483f3832caca4553bf1c4c414fd4e822468f877bbcf8f58749d04ad'
 GUID_PATH = 'source-map-guid-linkage/linkage.v1.json.gz'
 GUID_PIN = '969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc'
 MAX_GZIP = 2 * 1024 * 1024
@@ -179,6 +181,24 @@ class MapConfiguration:
                     raise ValueError('guid_linkage_identity_or_admission_mismatch')
             self._guid_summary = linkage['summary']
 
+        self._render_dependencies = {}
+        self._render_dependency_summary = None
+        if (Path(configuration_root) / RENDER_DEP_PATH).exists():
+            dependencies = read_pinned(configuration_root, RENDER_DEP_PATH, RENDER_DEP_PIN)
+            if (dependencies['unityRevision'] != UNITY or self._resource_chains is None
+                    or dependencies['kind'] != 'NEW-source-render-dependency-witnesses-v1'
+                    or dependencies['runtimeActivation'] is not False):
+                raise ValueError('render_dependency_scope_mismatch')
+            self._render_dependencies = index(dependencies['rows'], 'clientMapId')
+            for mid, evidence in self._render_dependencies.items():
+                source = self._guid_linkage.get(mid)
+                if (source is None or source.get('sourceSceneSha256') != evidence['sourceSceneSha256']
+                        or source.get('sourceScenePath') != evidence['sourceScenePath']
+                        or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady',
+                            'physicalSceneBindingProven', 'textureMaterialClosureVerified'))):
+                    raise ValueError('render_dependency_identity_or_admission_mismatch')
+            self._render_dependency_summary = dependencies['summary']
+
     def _resource_detail(self, mid):
         if self._resource_chains is None:
             return {'status': 'ResourceCatalogUnavailable', 'clientMapKey': UNITY + ':' + str(mid),
@@ -195,6 +215,7 @@ class MapConfiguration:
                 'physicalAssetVerified': False, 'navigationVerified': False, 'runtimeActivation': False,
                 'resourceReadinessEvidence': self._resource_readiness.get(mid),
                 'sourceGuidEvidence': self._guid_linkage.get(mid),
+                'sourceRenderDependencyEvidence': self._render_dependencies.get(mid),
                 'readinessEvidenceScope': 'PinnedOfflineWitnessSnapshot_NotCurrentDeployment'}
 
     def summary(self):
@@ -208,7 +229,8 @@ class MapConfiguration:
                 'resourceCatalogStatus': 'Unavailable' if self._resource_chains is None else 'Verified',
                 'originalResourceModelRows': len(self._resource_models),
                 'resourceReadinessSummary': copy.deepcopy(self._readiness_summary),
-                'sourceGuidLinkageSummary': copy.deepcopy(self._guid_summary)}
+                'sourceGuidLinkageSummary': copy.deepcopy(self._guid_summary),
+                'sourceRenderDependencySummary': copy.deepcopy(self._render_dependency_summary)}
 
     def query(self, namespace, key):
         if namespace not in ('gs-map', 'client-map', 'scene', 'teleport'):

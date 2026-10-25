@@ -1,0 +1,64 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "functionsAndPlt": [
+    {
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a",
+      "bytes": 122
+    },
+    {
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c",
+      "bytes": 259
+    },
+    {
+      "start": "0x44b298",
+      "endExclusive": "0x44b2a8",
+      "sha256": "88d446703d55228c4853d23a536c360b9b67ffb5e2dde4a532e587d2eb982507",
+      "bytes": 16
+    }
+  ],
+  "relocation": "0000000001e8e7f0  0000005200000007 R_X86_64_JUMP_SLOT     0000000000000000 atoi@GLIBC_2.2.5 + 0",
+  "fieldCounts": {
+    "CanonicalSignedInt32": 36046,
+    "EmptyCellDefaultZero": 9439,
+    "AsciiWhitespaceAtoiZero": 4
+  },
+  "newlySupportedCells": [
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 57,
+      "columnZeroBased": 15,
+      "rawText": " ",
+      "rawRowSha256": "53fea1ff47cc90fa8a46ff98cf68d4595165ad5c644073a701d3c92f56d10466",
+      "value": 0
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 58,
+      "columnZeroBased": 15,
+      "rawText": " ",
+      "rawRowSha256": "c881390257ef81a548aced6cf1ad6801a39f58ff3b2fe00285678f57e24bd44e",
+      "value": 0
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 1963,
+      "columnZeroBased": 15,
+      "rawText": " ",
+      "rawRowSha256": "37bd94929d4a07b1f345d340fc67b8763ac9691eac49238718195fe60e1813bc",
+      "value": 0
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 1964,
+      "columnZeroBased": 15,
+      "rawText": " ",
+      "rawRowSha256": "4a32462bb90004a360040aeaea9e2051d31781955a917e555273ad520416ba22",
+      "value": 0
+    }
+  ]
+}

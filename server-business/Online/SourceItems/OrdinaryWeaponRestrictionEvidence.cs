@@ -1,4 +1,3 @@
-using System.Globalization;
 namespace Jianxia2.BusinessHost;
 
 [Flags]
@@ -13,6 +12,8 @@ internal record SourceEquipmentRestrictionEvidence(
     int PhysicalLine,string RawRowSha256,int Detail,
     int RawSex,int RawBody,int RawRoute,short NativeSex,short NativeBody,short NativeRoute)
 {
+    internal IReadOnlyList<SourceRestrictionInteger> NumericEvidence { get; init; } = Array.Empty<SourceRestrictionInteger>();
+
     // Inputs are original signed actor bytes, NOT reconstruction alias-body IDs.
     // Lua GetBody exposes nativeBody+1. These independent flags intentionally do
     // not claim the first native failure reason or full native CanEquip outcome.
@@ -38,7 +39,7 @@ internal sealed record OrdinaryWeaponRestrictionEvidence(
 internal static class OrdinaryWeaponRestrictionEvidenceView
 {
     // Read from the already authenticated source row, with an intentionally strict
-    // decimal/blank domain. Unsupported atoi spellings are not silently imitated.
+    // decimal/blank/ASCII-whitespace-only domain. Unsupported atoi spellings are not silently imitated.
     internal static OrdinaryWeaponRestrictionEvidence Restrictions(this GsWeaponSourceRow row)
     {
         ArgumentNullException.ThrowIfNull(row);
@@ -46,7 +47,7 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
         int detail=row.Number(2,0,14);
         var value=ReadAuthenticated(row.PhysicalLine,row.RawRowSha256,detail,row.Cells);
         return new(value.PhysicalLine,value.RawRowSha256,value.Detail,value.RawSex,value.RawBody,value.RawRoute,
-            value.NativeSex,value.NativeBody,value.NativeRoute);
+            value.NativeSex,value.NativeBody,value.NativeRoute) { NumericEvidence=value.NumericEvidence };
     }
 
     // Caller must bind exact pinned table, physical row and tuple first. Only
@@ -56,19 +57,13 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
     {
         if(cells.Count!=30||!(detail is >=0 and <=14 or >=100 and <=103 or >=108 and <=110))
             throw new InvalidDataException("equipment_restriction_source_domain");
-        int Read(int column)
-        {
-            string value=cells[column];
-            if(value.Length==0)return 0; // Native integer getter's supplied default.
-            if(!int.TryParse(value,NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out int parsed)||
-                parsed.ToString(CultureInfo.InvariantCulture)!=value)
-                throw new InvalidDataException("weapon_restriction_numeric_evidence_domain");
-            return parsed;
-        }
-        int sex=Read(15),body=Read(16),route=Read(27);
+        var numeric=new[]{SourceRestrictionInteger.Read(cells[15]),SourceRestrictionInteger.Read(cells[16]),SourceRestrictionInteger.Read(cells[27])};
+        if(numeric.Any(n=>n.Value is null))throw new InvalidDataException("weapon_restriction_numeric_evidence_domain");
+        int sex=numeric[0].Value!.Value,body=numeric[1].Value!.Value,route=numeric[2].Value!.Value;
         // Native template stores int32, subtracts one from body, then construction
         // narrows to the low16 bits. Preserve signed comparisons after narrowing.
         return new(physicalLine,rawRowSha256,detail,sex,body,route,
-            unchecked((short)sex),unchecked((short)(body-1)),unchecked((short)route));
+            unchecked((short)sex),unchecked((short)(body-1)),unchecked((short)route))
+            { NumericEvidence=Array.AsReadOnly(numeric) };
     }
 }

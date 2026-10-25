@@ -813,7 +813,8 @@
       "original UpdateURL",
       "original hotfixVersion",
       "original settings.json and referenced catalog bytes"
-    ]
+    ],
+    "classification": "Legacy catalog-update path present, not proven selected boot producer"
   },
   "originalDbArchiveEntries": [
     "db/",
@@ -822,9 +823,10 @@
     "db/text.bin",
     "db/worlddb.bin"
   ],
-  "pending": "Original matching-platform/version Addressables build groups or shipped settings/catalog (plus bundle identity closure if catalog lacks source GUID/path).",
+  "pending": "Hash/size-matched resource.bytes and exact custom boot producer/schema, or original matching APK/PAD; no authenticated artifact URL established.",
   "denied": false,
   "runtimeActivation": false,
   "renderReady": false,
-  "gsUnknownAssociations": 691
+  "gsUnknownAssociations": 691,
+  "bootProducerRefinement": "See db-registry-lead-evidence.json: StartGame references missing UpdateMgr and AssetBundleManager; resource.bytes hash/size candidate recovered from hotfix index"
 }
