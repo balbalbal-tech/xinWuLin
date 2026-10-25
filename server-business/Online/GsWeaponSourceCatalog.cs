@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Security.Cryptography;
 using System.Text;
 using GsFoundation.EquipmentAttackSource;
@@ -38,7 +39,8 @@ internal sealed record GsOrdinaryWeaponFields(int Genre,int Detail,int Particula
 internal sealed class GsWeaponSourceCatalog
 {
     internal const string ResourcePath="CombatTestItems/Resources/original/settings/item/weapon.txt";
-    private static readonly Lazy<GsWeaponSourceCatalog> shipping=new(()=>Load(Path.Combine(AppContext.BaseDirectory,ResourcePath),MobileWeaponSourceTemplates.SourceSha256));
+    private static readonly Lazy<GsWeaponSourceCatalog> shipping=new(()=>Parse(CanonicalItemSourceBytes.ReadTable(
+        SourceItemConfiguration.Current,"settings/item/weapon.txt",MobileWeaponSourceTemplates.SourceSha256,1_000_000)));
     internal static GsWeaponSourceCatalog Shipping=>shipping.Value;
     internal IReadOnlyList<string> Headers { get; }
     internal IReadOnlyList<GsWeaponSourceRow> Rows { get; }

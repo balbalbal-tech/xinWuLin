@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -15,8 +16,8 @@ internal sealed record CombatTestItemDefinition(string File, int Line, int Genre
     internal bool IsWeapon => Genre == 0 && Detail is >= 0 and <= 14;
 }
 
-// Reads the original GBK configurations. Embedded selection constrains the closed
-// allowed test subset; it never replaces source parsing for live issuance.
+// Parses the exact original GBK bytes reconstructed from authenticated canonical
+// configuration. Embedded selection still constrains the closed allowed test subset.
 internal sealed class CombatTestItemCatalog
 {
     internal const string ResourceRelativePath = "CombatTestItems/Resources";
@@ -36,7 +37,7 @@ internal sealed class CombatTestItemCatalog
             string relative = f.GetProperty("path").GetString()!;
             if (!relative.StartsWith("original/settings/item/", StringComparison.Ordinal) || relative.Contains("..", StringComparison.Ordinal) || relative.Contains('\\'))
                 throw new InvalidDataException("combat_test_item_source_path");
-            byte[] raw = ReadVerified(Path.Combine(root, relative), f.GetProperty("sha256").GetString()!, 1024 * 1024);
+            byte[] raw = CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,relative["original/".Length..],f.GetProperty("sha256").GetString()!,1024 * 1024);
             if (raw.Length != f.GetProperty("bytes").GetInt32()) throw new InvalidDataException("combat_test_item_source_length");
             using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
             sha1.AppendData(Encoding.ASCII.GetBytes($"blob {raw.Length.ToString(CultureInfo.InvariantCulture)}\0")); sha1.AppendData(raw);

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -32,7 +33,7 @@ internal sealed class CombatTestAppearanceWeaponCatalog
         const string relative = "original/settings/item/weapon.txt";
         if (file.GetProperty("path").GetString() != relative || file.GetProperty("sha256").GetString() != WeaponSha256)
             throw new InvalidDataException("combat_test_appearance_source_path");
-        byte[] raw = ReadVerified(Path.Combine(root, relative), WeaponSha256, 1024 * 1024);
+        byte[] raw = CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,"settings/item/weapon.txt",WeaponSha256,1024 * 1024);
         if (raw.Length != file.GetProperty("bytes").GetInt32()) throw new InvalidDataException("combat_test_appearance_source_length");
         using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
         sha1.AppendData(Encoding.ASCII.GetBytes($"blob {raw.Length.ToString(CultureInfo.InvariantCulture)}\0")); sha1.AppendData(raw);

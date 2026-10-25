@@ -1,0 +1,674 @@
+token2string_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f9d77d:
+  f9d77d:	55                   	push   %rbp
+  f9d77e:	48 89 e5             	mov    %rsp,%rbp
+  f9d781:	48 83 ec 10          	sub    $0x10,%rsp
+  f9d785:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  f9d788:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
+  f9d78c:	81 7d fc ff 00 00 00 	cmpl   $0xff,-0x4(%rbp)
+  f9d793:	7f 18                	jg     f9d7ad
+  f9d795:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  f9d798:	89 c2                	mov    %eax,%edx
+  f9d79a:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f9d79e:	88 10                	mov    %dl,(%rax)
+  f9d7a0:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f9d7a4:	48 83 c0 01          	add    $0x1,%rax
+  f9d7a8:	c6 00 00             	movb   $0x0,(%rax)
+  f9d7ab:	eb 2c                	jmp    f9d7d9
+  f9d7ad:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  f9d7b0:	2d 01 01 00 00       	sub    $0x101,%eax
+  f9d7b5:	48 98                	cltq
+  f9d7b7:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+  f9d7be:	00 
+  f9d7bf:	48 8d 05 ba 0c c8 00 	lea    0xc80cba(%rip),%rax        # 1c1e480
+  f9d7c6:	48 8b 14 02          	mov    (%rdx,%rax,1),%rdx
+  f9d7ca:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f9d7ce:	48 89 d6             	mov    %rdx,%rsi
+  f9d7d1:	48 89 c7             	mov    %rax,%rdi
+  f9d7d4:	e8 0f dc 4a ff       	call   44b3e8
+  f9d7d9:	c9                   	leave
+  f9d7da:	c3                   	ret
+
+getbinopr_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8d083:
+  f8d083:	55                   	push   %rbp
+  f8d084:	48 89 e5             	mov    %rsp,%rbp
+  f8d087:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  f8d08a:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  f8d08d:	83 f8 5e             	cmp    $0x5e,%eax
+  f8d090:	0f 84 96 00 00 00    	je     f8d12c
+  f8d096:	83 f8 5e             	cmp    $0x5e,%eax
+  f8d099:	7f 35                	jg     f8d0d0
+  f8d09b:	83 f8 2d             	cmp    $0x2d,%eax
+  f8d09e:	74 77                	je     f8d117
+  f8d0a0:	83 f8 2d             	cmp    $0x2d,%eax
+  f8d0a3:	7f 0f                	jg     f8d0b4
+  f8d0a5:	83 f8 2a             	cmp    $0x2a,%eax
+  f8d0a8:	74 74                	je     f8d11e
+  f8d0aa:	83 f8 2b             	cmp    $0x2b,%eax
+  f8d0ad:	74 61                	je     f8d110
+  f8d0af:	e9 be 00 00 00       	jmp    f8d172
+  f8d0b4:	83 f8 3c             	cmp    $0x3c,%eax
+  f8d0b7:	0f 84 8b 00 00 00    	je     f8d148
+  f8d0bd:	83 f8 3e             	cmp    $0x3e,%eax
+  f8d0c0:	0f 84 90 00 00 00    	je     f8d156
+  f8d0c6:	83 f8 2f             	cmp    $0x2f,%eax
+  f8d0c9:	74 5a                	je     f8d125
+  f8d0cb:	e9 a2 00 00 00       	jmp    f8d172
+  f8d0d0:	3d 16 01 00 00       	cmp    $0x116,%eax
+  f8d0d5:	74 6a                	je     f8d141
+  f8d0d7:	3d 16 01 00 00       	cmp    $0x116,%eax
+  f8d0dc:	7f 1b                	jg     f8d0f9
+  f8d0de:	3d 0d 01 00 00       	cmp    $0x10d,%eax
+  f8d0e3:	0f 84 82 00 00 00    	je     f8d16b
+  f8d0e9:	3d 14 01 00 00       	cmp    $0x114,%eax
+  f8d0ee:	74 43                	je     f8d133
+  f8d0f0:	3d 01 01 00 00       	cmp    $0x101,%eax
+  f8d0f5:	74 6d                	je     f8d164
+  f8d0f7:	eb 79                	jmp    f8d172
+  f8d0f9:	3d 18 01 00 00       	cmp    $0x118,%eax
+  f8d0fe:	74 4f                	je     f8d14f
+  f8d100:	3d 18 01 00 00       	cmp    $0x118,%eax
+  f8d105:	7c 56                	jl     f8d15d
+  f8d107:	3d 19 01 00 00       	cmp    $0x119,%eax
+  f8d10c:	74 2c                	je     f8d13a
+  f8d10e:	eb 62                	jmp    f8d172
+  f8d110:	b8 00 00 00 00       	mov    $0x0,%eax
+  f8d115:	eb 60                	jmp    f8d177
+  f8d117:	b8 01 00 00 00       	mov    $0x1,%eax
+  f8d11c:	eb 59                	jmp    f8d177
+  f8d11e:	b8 02 00 00 00       	mov    $0x2,%eax
+  f8d123:	eb 52                	jmp    f8d177
+  f8d125:	b8 03 00 00 00       	mov    $0x3,%eax
+  f8d12a:	eb 4b                	jmp    f8d177
+  f8d12c:	b8 04 00 00 00       	mov    $0x4,%eax
+  f8d131:	eb 44                	jmp    f8d177
+  f8d133:	b8 05 00 00 00       	mov    $0x5,%eax
+  f8d138:	eb 3d                	jmp    f8d177
+  f8d13a:	b8 06 00 00 00       	mov    $0x6,%eax
+  f8d13f:	eb 36                	jmp    f8d177
+  f8d141:	b8 07 00 00 00       	mov    $0x7,%eax
+  f8d146:	eb 2f                	jmp    f8d177
+  f8d148:	b8 08 00 00 00       	mov    $0x8,%eax
+  f8d14d:	eb 28                	jmp    f8d177
+  f8d14f:	b8 09 00 00 00       	mov    $0x9,%eax
+  f8d154:	eb 21                	jmp    f8d177
+  f8d156:	b8 0a 00 00 00       	mov    $0xa,%eax
+  f8d15b:	eb 1a                	jmp    f8d177
+  f8d15d:	b8 0b 00 00 00       	mov    $0xb,%eax
+  f8d162:	eb 13                	jmp    f8d177
+  f8d164:	b8 0c 00 00 00       	mov    $0xc,%eax
+  f8d169:	eb 0c                	jmp    f8d177
+  f8d16b:	b8 0d 00 00 00       	mov    $0xd,%eax
+  f8d170:	eb 05                	jmp    f8d177
+  f8d172:	b8 0e 00 00 00       	mov    $0xe,%eax
+  f8d177:	c9                   	leave
+  f8d178:	c3                   	ret
+
+subexpr_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8d179:
+  f8d179:	55                   	push   %rbp
+  f8d17a:	48 89 e5             	mov    %rsp,%rbp
+  f8d17d:	53                   	push   %rbx
+  f8d17e:	48 83 ec 48          	sub    $0x48,%rsp
+  f8d182:	48 89 7d c8          	mov    %rdi,-0x38(%rbp)
+  f8d186:	48 89 75 c0          	mov    %rsi,-0x40(%rbp)
+  f8d18a:	89 55 bc             	mov    %edx,-0x44(%rbp)
+  f8d18d:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d191:	8b 40 08             	mov    0x8(%rax),%eax
+  f8d194:	89 c7                	mov    %eax,%edi
+  f8d196:	e8 bd fe ff ff       	call   f8d058
+  f8d19b:	89 45 e8             	mov    %eax,-0x18(%rbp)
+  f8d19e:	83 7d e8 02          	cmpl   $0x2,-0x18(%rbp)
+  f8d1a2:	74 3b                	je     f8d1df
+  f8d1a4:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d1a8:	48 89 c7             	mov    %rax,%rdi
+  f8d1ab:	e8 b4 e3 ff ff       	call   f8b564
+  f8d1b0:	48 8b 4d c0          	mov    -0x40(%rbp),%rcx
+  f8d1b4:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d1b8:	ba 07 00 00 00       	mov    $0x7,%edx
+  f8d1bd:	48 89 ce             	mov    %rcx,%rsi
+  f8d1c0:	48 89 c7             	mov    %rax,%rdi
+  f8d1c3:	e8 b1 ff ff ff       	call   f8d179
+  f8d1c8:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  f8d1cc:	8b 4d e8             	mov    -0x18(%rbp),%ecx
+  f8d1cf:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d1d3:	89 ce                	mov    %ecx,%esi
+  f8d1d5:	48 89 c7             	mov    %rax,%rdi
+  f8d1d8:	e8 71 f9 00 00       	call   f9cb4e
+  f8d1dd:	eb 13                	jmp    f8d1f2
+  f8d1df:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  f8d1e3:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d1e7:	48 89 d6             	mov    %rdx,%rsi
+  f8d1ea:	48 89 c7             	mov    %rax,%rdi
+  f8d1ed:	e8 77 fc ff ff       	call   f8ce69
+  f8d1f2:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d1f6:	8b 40 08             	mov    0x8(%rax),%eax
+  f8d1f9:	89 c7                	mov    %eax,%edi
+  f8d1fb:	e8 83 fe ff ff       	call   f8d083
+  f8d200:	89 45 e4             	mov    %eax,-0x1c(%rbp)
+  f8d203:	eb 6e                	jmp    f8d273
+  f8d205:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d209:	48 89 c7             	mov    %rax,%rdi
+  f8d20c:	e8 53 e3 ff ff       	call   f8b564
+  f8d211:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  f8d215:	8b 4d e4             	mov    -0x1c(%rbp),%ecx
+  f8d218:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d21c:	89 ce                	mov    %ecx,%esi
+  f8d21e:	48 89 c7             	mov    %rax,%rdi
+  f8d221:	e8 3b fa 00 00       	call   f9cc61
+  f8d226:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f8d229:	89 c0                	mov    %eax,%eax
+  f8d22b:	48 8d 14 00          	lea    (%rax,%rax,1),%rdx
+  f8d22f:	48 8d 05 ca 24 5f 00 	lea    0x5f24ca(%rip),%rax        # 157f700
+  f8d236:	0f b6 44 02 01       	movzbl 0x1(%rdx,%rax,1),%eax
+  f8d23b:	0f be d0             	movsbl %al,%edx
+  f8d23e:	48 8d 4d d0          	lea    -0x30(%rbp),%rcx
+  f8d242:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d246:	48 89 ce             	mov    %rcx,%rsi
+  f8d249:	48 89 c7             	mov    %rax,%rdi
+  f8d24c:	e8 28 ff ff ff       	call   f8d179
+  f8d251:	89 45 ec             	mov    %eax,-0x14(%rbp)
+  f8d254:	48 8d 4d d0          	lea    -0x30(%rbp),%rcx
+  f8d258:	48 8b 55 c0          	mov    -0x40(%rbp),%rdx
+  f8d25c:	8b 5d e4             	mov    -0x1c(%rbp),%ebx
+  f8d25f:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  f8d263:	89 de                	mov    %ebx,%esi
+  f8d265:	48 89 c7             	mov    %rax,%rdi
+  f8d268:	e8 70 fa 00 00       	call   f9ccdd
+  f8d26d:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  f8d270:	89 45 e4             	mov    %eax,-0x1c(%rbp)
+  f8d273:	83 7d e4 0e          	cmpl   $0xe,-0x1c(%rbp)
+  f8d277:	74 20                	je     f8d299
+  f8d279:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f8d27c:	89 c0                	mov    %eax,%eax
+  f8d27e:	48 8d 14 00          	lea    (%rax,%rax,1),%rdx
+  f8d282:	48 8d 05 77 24 5f 00 	lea    0x5f2477(%rip),%rax        # 157f700
+  f8d289:	0f b6 04 02          	movzbl (%rdx,%rax,1),%eax
+  f8d28d:	0f be c0             	movsbl %al,%eax
+  f8d290:	3b 45 bc             	cmp    -0x44(%rbp),%eax
+  f8d293:	0f 8f 6c ff ff ff    	jg     f8d205
+  f8d299:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f8d29c:	48 83 c4 48          	add    $0x48,%rsp
+  f8d2a0:	5b                   	pop    %rbx
+  f8d2a1:	c9                   	leave
+  f8d2a2:	c3                   	ret
+
+expr_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8d2a3:
+  f8d2a3:	55                   	push   %rbp
+  f8d2a4:	48 89 e5             	mov    %rsp,%rbp
+  f8d2a7:	48 83 ec 10          	sub    $0x10,%rsp
+  f8d2ab:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  f8d2af:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
+  f8d2b3:	48 8b 4d f0          	mov    -0x10(%rbp),%rcx
+  f8d2b7:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f8d2bb:	ba ff ff ff ff       	mov    $0xffffffff,%edx
+  f8d2c0:	48 89 ce             	mov    %rcx,%rsi
+  f8d2c3:	48 89 c7             	mov    %rax,%rdi
+  f8d2c6:	e8 ae fe ff ff       	call   f8d179
+  f8d2cb:	c9                   	leave
+  f8d2cc:	c3                   	ret
+
+simpleexp_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8ce69:
+  f8ce69:	55                   	push   %rbp
+  f8ce6a:	48 89 e5             	mov    %rsp,%rbp
+  f8ce6d:	48 83 ec 20          	sub    $0x20,%rsp
+  f8ce71:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f8ce75:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  f8ce79:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8ce7d:	48 8b 40 28          	mov    0x28(%rax),%rax
+  f8ce81:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  f8ce85:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8ce89:	8b 40 08             	mov    0x8(%rax),%eax
+  f8ce8c:	3d 08 01 00 00       	cmp    $0x108,%eax
+  f8ce91:	0f 84 e1 00 00 00    	je     f8cf78
+  f8ce97:	3d 08 01 00 00       	cmp    $0x108,%eax
+  f8ce9c:	7f 20                	jg     f8cebe
+  f8ce9e:	83 f8 28             	cmp    $0x28,%eax
+  f8cea1:	0f 84 f7 00 00 00    	je     f8cf9e
+  f8cea7:	83 f8 7b             	cmp    $0x7b,%eax
+  f8ceaa:	0f 84 b7 00 00 00    	je     f8cf67
+  f8ceb0:	83 f8 25             	cmp    $0x25,%eax
+  f8ceb3:	0f 84 17 01 00 00    	je     f8cfd0
+  f8ceb9:	e9 27 01 00 00       	jmp    f8cfe5
+  f8cebe:	3d 13 01 00 00       	cmp    $0x113,%eax
+  f8cec3:	0f 84 07 01 00 00    	je     f8cfd0
+  f8cec9:	3d 13 01 00 00       	cmp    $0x113,%eax
+  f8cece:	7f 0c                	jg     f8cedc
+  f8ced0:	3d 0b 01 00 00       	cmp    $0x10b,%eax
+  f8ced5:	74 6e                	je     f8cf45
+  f8ced7:	e9 09 01 00 00       	jmp    f8cfe5
+  f8cedc:	3d 1a 01 00 00       	cmp    $0x11a,%eax
+  f8cee1:	74 0c                	je     f8ceef
+  f8cee3:	3d 1b 01 00 00       	cmp    $0x11b,%eax
+  f8cee8:	74 33                	je     f8cf1d
+  f8ceea:	e9 f6 00 00 00       	jmp    f8cfe5
+  f8ceef:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cef3:	48 8b 40 10          	mov    0x10(%rax),%rax
+  f8cef7:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f8cefb:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8ceff:	48 89 c7             	mov    %rax,%rdi
+  f8cf02:	e8 5d e6 ff ff       	call   f8b564
+  f8cf07:	f2 0f 10 45 f8       	movsd  -0x8(%rbp),%xmm0
+  f8cf0c:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f8cf10:	48 89 c7             	mov    %rax,%rdi
+  f8cf13:	e8 76 f2 00 00       	call   f9c18e
+  f8cf18:	e9 dd 00 00 00       	jmp    f8cffa
+  f8cf1d:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf21:	48 8b 50 10          	mov    0x10(%rax),%rdx
+  f8cf25:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf29:	48 89 d6             	mov    %rdx,%rsi
+  f8cf2c:	48 89 c7             	mov    %rax,%rdi
+  f8cf2f:	e8 9b e9 ff ff       	call   f8b8cf
+  f8cf34:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf38:	48 89 c7             	mov    %rax,%rdi
+  f8cf3b:	e8 24 e6 ff ff       	call   f8b564
+  f8cf40:	e9 b5 00 00 00       	jmp    f8cffa
+  f8cf45:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f8cf49:	be ff ff ff ff       	mov    $0xffffffff,%esi
+  f8cf4e:	48 89 c7             	mov    %rax,%rdi
+  f8cf51:	e8 b9 f2 00 00       	call   f9c20f
+  f8cf56:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf5a:	48 89 c7             	mov    %rax,%rdi
+  f8cf5d:	e8 02 e6 ff ff       	call   f8b564
+  f8cf62:	e9 93 00 00 00       	jmp    f8cffa
+  f8cf67:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf6b:	48 89 c7             	mov    %rax,%rdi
+  f8cf6e:	e8 b0 fd ff ff       	call   f8cd23
+  f8cf73:	e9 82 00 00 00       	jmp    f8cffa
+  f8cf78:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf7c:	48 89 c7             	mov    %rax,%rdi
+  f8cf7f:	e8 e0 e5 ff ff       	call   f8b564
+  f8cf84:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf88:	8b 50 40             	mov    0x40(%rax),%edx
+  f8cf8b:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cf8f:	be 00 00 00 00       	mov    $0x0,%esi
+  f8cf94:	48 89 c7             	mov    %rax,%rdi
+  f8cf97:	e8 2b 12 00 00       	call   f8e1c7
+  f8cf9c:	eb 5c                	jmp    f8cffa
+  f8cf9e:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cfa2:	48 89 c7             	mov    %rax,%rdi
+  f8cfa5:	e8 ba e5 ff ff       	call   f8b564
+  f8cfaa:	48 8b 55 e0          	mov    -0x20(%rbp),%rdx
+  f8cfae:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cfb2:	48 89 d6             	mov    %rdx,%rsi
+  f8cfb5:	48 89 c7             	mov    %rax,%rdi
+  f8cfb8:	e8 e6 02 00 00       	call   f8d2a3
+  f8cfbd:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cfc1:	be 29 00 00 00       	mov    $0x29,%esi
+  f8cfc6:	48 89 c7             	mov    %rax,%rdi
+  f8cfc9:	e8 92 e6 ff ff       	call   f8b660
+  f8cfce:	eb 4d                	jmp    f8d01d
+  f8cfd0:	48 8b 55 e0          	mov    -0x20(%rbp),%rdx
+  f8cfd4:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cfd8:	48 89 d6             	mov    %rdx,%rsi
+  f8cfdb:	48 89 c7             	mov    %rax,%rdi
+  f8cfde:	e8 f7 f8 ff ff       	call   f8c8da
+  f8cfe3:	eb 38                	jmp    f8d01d
+  f8cfe5:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8cfe9:	48 8d 35 f0 26 5f 00 	lea    0x5f26f0(%rip),%rsi        # 157f6e0
+  f8cff0:	48 89 c7             	mov    %rax,%rdi
+  f8cff3:	e8 c0 ed 00 00       	call   f9bdb8
+  f8cff8:	eb 23                	jmp    f8d01d
+  f8cffa:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f8cffe:	c7 00 03 00 00 00    	movl   $0x3,(%rax)
+  f8d004:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f8d008:	c7 40 08 ff ff ff ff 	movl   $0xffffffff,0x8(%rax)
+  f8d00f:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f8d013:	8b 50 08             	mov    0x8(%rax),%edx
+  f8d016:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f8d01a:	89 50 04             	mov    %edx,0x4(%rax)
+  f8d01d:	c9                   	leave
+  f8d01e:	c3                   	ret
+
+infix_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f9cc61:
+  f9cc61:	55                   	push   %rbp
+  f9cc62:	48 89 e5             	mov    %rsp,%rbp
+  f9cc65:	48 83 ec 30          	sub    $0x30,%rsp
+  f9cc69:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f9cc6d:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f9cc70:	48 89 55 d8          	mov    %rdx,-0x28(%rbp)
+  f9cc74:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f9cc78:	48 8b 40 28          	mov    0x28(%rax),%rax
+  f9cc7c:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f9cc80:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f9cc83:	83 f8 0c             	cmp    $0xc,%eax
+  f9cc86:	74 07                	je     f9cc8f
+  f9cc88:	83 f8 0d             	cmp    $0xd,%eax
+  f9cc8b:	74 1c                	je     f9cca9
+  f9cc8d:	eb 34                	jmp    f9ccc3
+  f9cc8f:	48 8b 4d d8          	mov    -0x28(%rbp),%rcx
+  f9cc93:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cc97:	ba 01 00 00 00       	mov    $0x1,%edx
+  f9cc9c:	48 89 ce             	mov    %rcx,%rsi
+  f9cc9f:	48 89 c7             	mov    %rax,%rdi
+  f9cca2:	e8 c0 fb ff ff       	call   f9c867
+  f9cca7:	eb 32                	jmp    f9ccdb
+  f9cca9:	48 8b 4d d8          	mov    -0x28(%rbp),%rcx
+  f9ccad:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9ccb1:	ba 01 00 00 00       	mov    $0x1,%edx
+  f9ccb6:	48 89 ce             	mov    %rcx,%rsi
+  f9ccb9:	48 89 c7             	mov    %rax,%rdi
+  f9ccbc:	e8 ea fb ff ff       	call   f9c8ab
+  f9ccc1:	eb 18                	jmp    f9ccdb
+  f9ccc3:	48 8b 4d d8          	mov    -0x28(%rbp),%rcx
+  f9ccc7:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f9cccb:	ba 01 00 00 00       	mov    $0x1,%edx
+  f9ccd0:	48 89 ce             	mov    %rcx,%rsi
+  f9ccd3:	48 89 c7             	mov    %rax,%rdi
+  f9ccd6:	e8 48 fc ff ff       	call   f9c923
+  f9ccdb:	c9                   	leave
+  f9ccdc:	c3                   	ret
+
+postfix_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f9ccdd:
+  f9ccdd:	55                   	push   %rbp
+  f9ccde:	48 89 e5             	mov    %rsp,%rbp
+  f9cce1:	48 83 ec 30          	sub    $0x30,%rsp
+  f9cce5:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f9cce9:	89 75 e4             	mov    %esi,-0x1c(%rbp)
+  f9ccec:	48 89 55 d8          	mov    %rdx,-0x28(%rbp)
+  f9ccf0:	48 89 4d d0          	mov    %rcx,-0x30(%rbp)
+  f9ccf4:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f9ccf8:	48 8b 40 28          	mov    0x28(%rax),%rax
+  f9ccfc:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f9cd00:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f9cd03:	83 f8 0c             	cmp    $0xc,%eax
+  f9cd06:	74 0a                	je     f9cd12
+  f9cd08:	83 f8 0d             	cmp    $0xd,%eax
+  f9cd0b:	74 49                	je     f9cd56
+  f9cd0d:	e9 85 00 00 00       	jmp    f9cd97
+  f9cd12:	48 8b 55 d0          	mov    -0x30(%rbp),%rdx
+  f9cd16:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cd1a:	48 89 d6             	mov    %rdx,%rsi
+  f9cd1d:	48 89 c7             	mov    %rax,%rdi
+  f9cd20:	e8 aa f6 ff ff       	call   f9c3cf
+  f9cd25:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f9cd29:	8b 50 04             	mov    0x4(%rax),%edx
+  f9cd2c:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f9cd30:	89 50 04             	mov    %edx,0x4(%rax)
+  f9cd33:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f9cd37:	8b 50 08             	mov    0x8(%rax),%edx
+  f9cd3a:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f9cd3e:	48 8d 48 08          	lea    0x8(%rax),%rcx
+  f9cd42:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cd46:	48 89 ce             	mov    %rcx,%rsi
+  f9cd49:	48 89 c7             	mov    %rax,%rdi
+  f9cd4c:	e8 68 f9 ff ff       	call   f9c6b9
+  f9cd51:	e9 96 00 00 00       	jmp    f9cdec
+  f9cd56:	48 8b 55 d0          	mov    -0x30(%rbp),%rdx
+  f9cd5a:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cd5e:	48 89 d6             	mov    %rdx,%rsi
+  f9cd61:	48 89 c7             	mov    %rax,%rdi
+  f9cd64:	e8 66 f6 ff ff       	call   f9c3cf
+  f9cd69:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f9cd6d:	8b 50 08             	mov    0x8(%rax),%edx
+  f9cd70:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f9cd74:	89 50 08             	mov    %edx,0x8(%rax)
+  f9cd77:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  f9cd7b:	8b 50 04             	mov    0x4(%rax),%edx
+  f9cd7e:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  f9cd82:	48 8d 48 04          	lea    0x4(%rax),%rcx
+  f9cd86:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cd8a:	48 89 ce             	mov    %rcx,%rsi
+  f9cd8d:	48 89 c7             	mov    %rax,%rdi
+  f9cd90:	e8 24 f9 ff ff       	call   f9c6b9
+  f9cd95:	eb 55                	jmp    f9cdec
+  f9cd97:	48 8b 4d d0          	mov    -0x30(%rbp),%rcx
+  f9cd9b:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f9cd9f:	ba 01 00 00 00       	mov    $0x1,%edx
+  f9cda4:	48 89 ce             	mov    %rcx,%rsi
+  f9cda7:	48 89 c7             	mov    %rax,%rdi
+  f9cdaa:	e8 74 fb ff ff       	call   f9c923
+  f9cdaf:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f9cdb2:	89 c0                	mov    %eax,%eax
+  f9cdb4:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+  f9cdbb:	00 
+  f9cdbc:	48 8d 05 5d 43 5e 00 	lea    0x5e435d(%rip),%rax        # 1581120
+  f9cdc3:	8b 54 02 04          	mov    0x4(%rdx,%rax,1),%edx
+  f9cdc7:	8b 45 e4             	mov    -0x1c(%rbp),%eax
+  f9cdca:	89 c0                	mov    %eax,%eax
+  f9cdcc:	48 8d 0c c5 00 00 00 	lea    0x0(,%rax,8),%rcx
+  f9cdd3:	00 
+  f9cdd4:	48 8d 05 45 43 5e 00 	lea    0x5e4345(%rip),%rax        # 1581120
+  f9cddb:	8b 0c 01             	mov    (%rcx,%rax,1),%ecx
+  f9cdde:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  f9cde2:	89 ce                	mov    %ecx,%esi
+  f9cde4:	48 89 c7             	mov    %rax,%rdi
+  f9cde7:	e8 4a 01 00 00       	call   f9cf36
+  f9cdec:	c9                   	leave
+  f9cded:	c3                   	ret
+
+goiftrue_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f9c867:
+  f9c867:	55                   	push   %rbp
+  f9c868:	48 89 e5             	mov    %rsp,%rbp
+  f9c86b:	53                   	push   %rbx
+  f9c86c:	48 83 ec 28          	sub    $0x28,%rsp
+  f9c870:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f9c874:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  f9c878:	89 55 dc             	mov    %edx,-0x24(%rbp)
+  f9c87b:	83 7d dc 00          	cmpl   $0x0,-0x24(%rbp)
+  f9c87f:	74 07                	je     f9c888
+  f9c881:	b8 29 00 00 00       	mov    $0x29,%eax
+  f9c886:	eb 05                	jmp    f9c88d
+  f9c888:	b8 27 00 00 00       	mov    $0x27,%eax
+  f9c88d:	48 8b 75 e0          	mov    -0x20(%rbp),%rsi
+  f9c891:	48 8b 5d e8          	mov    -0x18(%rbp),%rbx
+  f9c895:	89 c1                	mov    %eax,%ecx
+  f9c897:	ba 01 00 00 00       	mov    $0x1,%edx
+  f9c89c:	48 89 df             	mov    %rbx,%rdi
+  f9c89f:	e8 82 fe ff ff       	call   f9c726
+  f9c8a4:	48 83 c4 28          	add    $0x28,%rsp
+  f9c8a8:	5b                   	pop    %rbx
+  f9c8a9:	c9                   	leave
+  f9c8aa:	c3                   	ret
+
+goiffalse_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f9c8ab:
+  f9c8ab:	55                   	push   %rbp
+  f9c8ac:	48 89 e5             	mov    %rsp,%rbp
+  f9c8af:	53                   	push   %rbx
+  f9c8b0:	48 83 ec 28          	sub    $0x28,%rsp
+  f9c8b4:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f9c8b8:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  f9c8bc:	89 55 dc             	mov    %edx,-0x24(%rbp)
+  f9c8bf:	83 7d dc 00          	cmpl   $0x0,-0x24(%rbp)
+  f9c8c3:	74 07                	je     f9c8cc
+  f9c8c5:	b8 28 00 00 00       	mov    $0x28,%eax
+  f9c8ca:	eb 05                	jmp    f9c8d1
+  f9c8cc:	b8 26 00 00 00       	mov    $0x26,%eax
+  f9c8d1:	48 8b 75 e0          	mov    -0x20(%rbp),%rsi
+  f9c8d5:	48 8b 5d e8          	mov    -0x18(%rbp),%rbx
+  f9c8d9:	89 c1                	mov    %eax,%ecx
+  f9c8db:	ba 00 00 00 00       	mov    $0x0,%edx
+  f9c8e0:	48 89 df             	mov    %rbx,%rdi
+  f9c8e3:	e8 3e fe ff ff       	call   f9c726
+  f9c8e8:	48 83 c4 28          	add    $0x28,%rsp
+  f9c8ec:	5b                   	pop    %rbx
+  f9c8ed:	c9                   	leave
+  f9c8ee:	c3                   	ret
+
+text_or_binary_parser_route
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f894d3:
+  f894d3:	55                   	push   %rbp
+  f894d4:	48 89 e5             	mov    %rsp,%rbp
+  f894d7:	48 83 ec 20          	sub    $0x20,%rsp
+  f894db:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f894df:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  f894e3:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f894e7:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  f894eb:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f894ef:	8b 40 08             	mov    0x8(%rax),%eax
+  f894f2:	85 c0                	test   %eax,%eax
+  f894f4:	74 18                	je     f8950e
+  f894f6:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f894fa:	48 8b 10             	mov    (%rax),%rdx
+  f894fd:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f89501:	48 89 d6             	mov    %rdx,%rsi
+  f89504:	48 89 c7             	mov    %rax,%rdi
+  f89507:	e8 a6 8b 00 00       	call   f920b2
+  f8950c:	eb 16                	jmp    f89524
+  f8950e:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  f89512:	48 8b 10             	mov    (%rax),%rdx
+  f89515:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f89519:	48 89 d6             	mov    %rdx,%rsi
+  f8951c:	48 89 c7             	mov    %rax,%rdi
+  f8951f:	e8 8f 2f 00 00       	call   f8c4b3
+  f89524:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f89528:	48 8b 4d f8          	mov    -0x8(%rbp),%rcx
+  f8952c:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f89530:	ba 00 00 00 00       	mov    $0x0,%edx
+  f89535:	48 89 ce             	mov    %rcx,%rsi
+  f89538:	48 89 c7             	mov    %rax,%rdi
+  f8953b:	e8 97 8f 00 00       	call   f924d7
+  f89540:	c9                   	leave
+  f89541:	c3                   	ret
+
+parser_analytical
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f8c4b3:
+  f8c4b3:	55                   	push   %rbp
+  f8c4b4:	48 89 e5             	mov    %rsp,%rbp
+  f8c4b7:	53                   	push   %rbx
+  f8c4b8:	48 81 ec 48 05 00 00 	sub    $0x548,%rsp
+  f8c4bf:	48 89 bd b8 fa ff ff 	mov    %rdi,-0x548(%rbp)
+  f8c4c6:	48 89 b5 b0 fa ff ff 	mov    %rsi,-0x550(%rbp)
+  f8c4cd:	48 8b 85 b0 fa ff ff 	mov    -0x550(%rbp),%rax
+  f8c4d4:	48 8b 50 20          	mov    0x20(%rax),%rdx
+  f8c4d8:	48 8b 85 b8 fa ff ff 	mov    -0x548(%rbp),%rax
+  f8c4df:	48 89 d6             	mov    %rdx,%rsi
+  f8c4e2:	48 89 c7             	mov    %rax,%rdi
+  f8c4e5:	e8 7b 2b 00 00       	call   f8f065
+  f8c4ea:	48 89 c1             	mov    %rax,%rcx
+  f8c4ed:	48 8b 95 b0 fa ff ff 	mov    -0x550(%rbp),%rdx
+  f8c4f4:	48 8d 5d a0          	lea    -0x60(%rbp),%rbx
+  f8c4f8:	48 8b 85 b8 fa ff ff 	mov    -0x548(%rbp),%rax
+  f8c4ff:	48 89 de             	mov    %rbx,%rsi
+  f8c502:	48 89 c7             	mov    %rax,%rdi
+  f8c505:	e8 b4 13 01 00       	call   f9d8be
+  f8c50a:	48 8d 95 c0 fa ff ff 	lea    -0x540(%rbp),%rdx
+  f8c511:	48 8d 45 a0          	lea    -0x60(%rbp),%rax
+  f8c515:	48 89 d6             	mov    %rdx,%rsi
+  f8c518:	48 89 c7             	mov    %rax,%rdi
+  f8c51b:	e8 ad fc ff ff       	call   f8c1cd
+  f8c520:	48 8d 45 a0          	lea    -0x60(%rbp),%rax
+  f8c524:	48 89 c7             	mov    %rax,%rdi
+  f8c527:	e8 38 f0 ff ff       	call   f8b564
+  f8c52c:	48 8d 45 a0          	lea    -0x60(%rbp),%rax
+  f8c530:	48 89 c7             	mov    %rax,%rdi
+  f8c533:	e8 9f 1d 00 00       	call   f8e2d7
+  f8c538:	8b 45 a8             	mov    -0x58(%rbp),%eax
+  f8c53b:	3d 1c 01 00 00       	cmp    $0x11c,%eax
+  f8c540:	0f 94 c0             	sete   %al
+  f8c543:	0f b6 c8             	movzbl %al,%ecx
+  f8c546:	48 8d 45 a0          	lea    -0x60(%rbp),%rax
+  f8c54a:	48 8d 15 e9 30 5f 00 	lea    0x5f30e9(%rip),%rdx        # 157f63a
+  f8c551:	89 ce                	mov    %ecx,%esi
+  f8c553:	48 89 c7             	mov    %rax,%rdi
+  f8c556:	e8 3f f1 ff ff       	call   f8b69a
+  f8c55b:	48 8d 45 a0          	lea    -0x60(%rbp),%rax
+  f8c55f:	48 89 c7             	mov    %rax,%rdi
+  f8c562:	e8 5f fd ff ff       	call   f8c2c6
+  f8c567:	48 8b 85 c0 fa ff ff 	mov    -0x540(%rbp),%rax
+  f8c56e:	48 81 c4 48 05 00 00 	add    $0x548,%rsp
+  f8c575:	5b                   	pop    %rbx
+  f8c576:	c9                   	leave
+  f8c577:	c3                   	ret
+
+lua_dostring_export
+
+/workspace/scratch/82170c2f696a/task-followon-20261025/../cloudlane-task-native-inventory/derived.data:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000f89940:
+  f89940:	55                   	push   %rbp
+  f89941:	48 89 e5             	mov    %rsp,%rbp
+  f89944:	53                   	push   %rbx
+  f89945:	48 83 ec 18          	sub    $0x18,%rsp
+  f89949:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  f8994d:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  f89951:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  f89955:	48 89 c7             	mov    %rax,%rdi
+  f89958:	e8 7b 1a 4c ff       	call   44b3d8
+  f8995d:	48 89 c2             	mov    %rax,%rdx
+  f89960:	48 8b 4d e0          	mov    -0x20(%rbp),%rcx
+  f89964:	48 8b 5d e0          	mov    -0x20(%rbp),%rbx
+  f89968:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  f8996c:	48 89 de             	mov    %rbx,%rsi
+  f8996f:	48 89 c7             	mov    %rax,%rdi
+  f89972:	e8 d3 fe ff ff       	call   f8984a
+  f89977:	48 83 c4 18          	add    $0x18,%rsp
+  f8997b:	5b                   	pop    %rbx
+  f8997c:	c9                   	leave
+  f8997d:	c3                   	ret

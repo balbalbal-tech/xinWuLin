@@ -1,0 +1,197 @@
+{
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "officialSourceUrls": [
+    "https://www.lua.org/source/4.0/lparser.c.html",
+    "https://www.lua.org/source/4.0/llex.h.html",
+    "https://www.lua.org/source/4.0/llex.c.html",
+    "https://www.lua.org/source/4.0/lcode.c.html"
+  ],
+  "officialSourceVersion": "4.0.1 website source; exact raw archive not downloaded",
+  "priority": {
+    "fileOffset": "0x117f700",
+    "virtualAddress": "0x157f700",
+    "hex": "05050505060606060908040302020202020202020202020201010101",
+    "sha256": "86c161d94c6478421aeb6a26b67d7196570fdcf7509ff844a0fd1e391dc9d012",
+    "pairs": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "tokenStringTables": [
+    {
+      "fileOffset": "0x161e480",
+      "virtualAddress": "0x1c1e480",
+      "words": [
+        "and",
+        "break",
+        "do",
+        "else",
+        "elseif",
+        "end",
+        "for",
+        "function",
+        "if",
+        "local",
+        "nil",
+        "not",
+        "or",
+        "repeat",
+        "return",
+        "then",
+        "until",
+        "while",
+        "",
+        "..",
+        "...",
+        "==",
+        ">=",
+        "<=",
+        "~=",
+        "",
+        "",
+        "<eof>"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "analyticalName": "token2string_analytical",
+      "start": "0xf9d77d",
+      "endExclusive": "0xf9d7db",
+      "bytes": 94,
+      "sha256": "8fc7dd3d7cf7586e2df8b27f38cff39e29fcdd9a6cc04e2a9bce159d7727e1be"
+    },
+    {
+      "analyticalName": "getbinopr_analytical",
+      "start": "0xf8d083",
+      "endExclusive": "0xf8d179",
+      "bytes": 246,
+      "sha256": "4f2b63ab7ac367cb9cfd293b2f95e5e1f5d63b98c794b84ceec9f0e866aca15c"
+    },
+    {
+      "analyticalName": "subexpr_analytical",
+      "start": "0xf8d179",
+      "endExclusive": "0xf8d2a3",
+      "bytes": 298,
+      "sha256": "51510abe568199af42984fec288a611634f5098f393773ca8bce932d88ea6181"
+    },
+    {
+      "analyticalName": "expr_analytical",
+      "start": "0xf8d2a3",
+      "endExclusive": "0xf8d2cd",
+      "bytes": 42,
+      "sha256": "0dcc16f53421c6a79e380e966349d5532043f9cb068bd1e245ca1072fc49b6f1"
+    },
+    {
+      "analyticalName": "simpleexp_analytical",
+      "start": "0xf8ce69",
+      "endExclusive": "0xf8d01f",
+      "bytes": 438,
+      "sha256": "9b2ebfd4f80ee93cbdb4051553e235acddf3859d9d1351badec638a85b00aa88"
+    },
+    {
+      "analyticalName": "infix_analytical",
+      "start": "0xf9cc61",
+      "endExclusive": "0xf9ccdd",
+      "bytes": 124,
+      "sha256": "a2a678d99b9886ea98000f5529112cf90b1a9f7623b5c3d18e3bbdee0d5f2fcf"
+    },
+    {
+      "analyticalName": "postfix_analytical",
+      "start": "0xf9ccdd",
+      "endExclusive": "0xf9cdee",
+      "bytes": 273,
+      "sha256": "081273dcb23652e5d0f4e86e941acce4b080e42dadd036d61a4c7c6089b72e29"
+    },
+    {
+      "analyticalName": "goiftrue_analytical",
+      "start": "0xf9c867",
+      "endExclusive": "0xf9c8ab",
+      "bytes": 68,
+      "sha256": "e38425fd6ffa893d525d0e14c8d9d59ba663eb972b16766ffab644252d086dfb"
+    },
+    {
+      "analyticalName": "goiffalse_analytical",
+      "start": "0xf9c8ab",
+      "endExclusive": "0xf9c8ef",
+      "bytes": 68,
+      "sha256": "c2518e3c15790d5b58f132b82e7c813c7e642b197a9df0279d72afa955c07bed"
+    },
+    {
+      "analyticalName": "text_or_binary_parser_route",
+      "start": "0xf894d3",
+      "endExclusive": "0xf89542",
+      "bytes": 111,
+      "sha256": "792d4ea13f10adb69901e4acaaf9e2eb2d22e8b11370d2b352f00ac9f1f9f5f6"
+    },
+    {
+      "analyticalName": "parser_analytical",
+      "start": "0xf8c4b3",
+      "endExclusive": "0xf8c578",
+      "bytes": 197,
+      "sha256": "d44bacdac0c84155fd47d07f133bf0045a3019497e1c5451fbc3d30d069cd2db"
+    },
+    {
+      "analyticalName": "lua_dostring_export",
+      "start": "0xf89940",
+      "endExclusive": "0xf8997e",
+      "bytes": 62,
+      "sha256": "e8e2c02cf1946dd5eafc95da00e1202c5d2348dd63fccb3cf28f1a8c45626a4e"
+    }
+  ]
+}

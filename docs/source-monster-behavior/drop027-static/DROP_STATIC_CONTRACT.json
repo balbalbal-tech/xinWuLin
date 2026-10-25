@@ -1,0 +1,216 @@
+{
+  "status": "STATIC_CONTRACT_RECOVERED_NOT_RUNTIME_ADMITTED",
+  "originalRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "start": "0x5ad3f6",
+      "endExclusive": "0x5ae3ed",
+      "bytes": 4087,
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767",
+      "disassembly": "local-investigation-only/0x5ad3f6.asm"
+    },
+    {
+      "start": "0x5c5d52",
+      "endExclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "disassembly": "local-investigation-only/0x5c5d52.asm"
+    },
+    {
+      "start": "0x5f682c",
+      "endExclusive": "0x5f6c76",
+      "bytes": 1098,
+      "sha256": "8dfc0aecef7ded428107d015b1f04b7a1e9687e8ca884d73e2593dee9c220084",
+      "disassembly": "0x5f682c.asm"
+    },
+    {
+      "start": "0x5f6c76",
+      "endExclusive": "0x5f6e33",
+      "bytes": 445,
+      "sha256": "5e160803c764d0c06a43bbbfc3f37c4faf169645c29dcbab64b113af7a87907e",
+      "disassembly": "0x5f6c76.asm"
+    },
+    {
+      "start": "0x77a1fc",
+      "endExclusive": "0x77a4db",
+      "bytes": 735,
+      "sha256": "4faee49174d937125919ae1206a9ecb8272bd9f1a9405feae885b6bf1ade611f",
+      "disassembly": "0x77a1fc.asm"
+    },
+    {
+      "start": "0x77a4dc",
+      "endExclusive": "0x77a5a2",
+      "bytes": 198,
+      "sha256": "509dc724251befa73f0aed41db6ae1e76901c45381665d9c0a4b64bc2bd3f975",
+      "disassembly": "local-investigation-only/0x77a4dc.asm"
+    },
+    {
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "bytes": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26",
+      "disassembly": "0xf628c6.asm"
+    }
+  ],
+  "sourceRow": {
+    "name": "无赖",
+    "physicalLine": 48,
+    "rowSha256": "755c855309ad8a6c7100c9c99ab823acc59e7b2015605d409ac8e7609857c252",
+    "dropReferenceColumnZeroBased": 37,
+    "dropReference": "\\settings\\droprate\\npcdroprate027.ini",
+    "dropCountLexical": "1"
+  },
+  "reference": {
+    "sourceRepositoryPath": "settings/droprate/npcdroprate027.ini",
+    "bytes": 873,
+    "sha256": "48a6f7c34ae827e0eea6db8b6b5f61d82fe72790ad16638cc25fcaa8d543fc1f",
+    "gitBlobSha1": "bc85e2e430bf05057bdccd9f3cfa2ff67241f45a"
+  },
+  "randRange": 1000000,
+  "weightSum": 625000,
+  "intervals": [
+    {
+      "section": 1,
+      "startInclusive": 0,
+      "endExclusive": 500000,
+      "tuple": [
+        2,
+        1,
+        11
+      ]
+    },
+    {
+      "section": 2,
+      "startInclusive": 500000,
+      "endExclusive": 580000,
+      "tuple": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "section": 3,
+      "startInclusive": 580000,
+      "endExclusive": 585000,
+      "tuple": [
+        0,
+        100,
+        3
+      ]
+    },
+    {
+      "section": 4,
+      "startInclusive": 585000,
+      "endExclusive": 590000,
+      "tuple": [
+        0,
+        100,
+        21
+      ]
+    },
+    {
+      "section": 5,
+      "startInclusive": 590000,
+      "endExclusive": 595000,
+      "tuple": [
+        0,
+        100,
+        39
+      ]
+    },
+    {
+      "section": 6,
+      "startInclusive": 595000,
+      "endExclusive": 600000,
+      "tuple": [
+        0,
+        100,
+        57
+      ]
+    },
+    {
+      "section": 7,
+      "startInclusive": 600000,
+      "endExclusive": 600000,
+      "tuple": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "section": 8,
+      "startInclusive": 600000,
+      "endExclusive": 605000,
+      "tuple": [
+        0,
+        103,
+        2
+      ]
+    },
+    {
+      "section": 9,
+      "startInclusive": 605000,
+      "endExclusive": 610000,
+      "tuple": [
+        0,
+        103,
+        20
+      ]
+    },
+    {
+      "section": 10,
+      "startInclusive": 610000,
+      "endExclusive": 615000,
+      "tuple": [
+        0,
+        103,
+        38
+      ]
+    },
+    {
+      "section": 11,
+      "startInclusive": 615000,
+      "endExclusive": 620000,
+      "tuple": [
+        0,
+        103,
+        56
+      ]
+    },
+    {
+      "section": 12,
+      "startInclusive": 620000,
+      "endExclusive": 625000,
+      "tuple": [
+        0,
+        107,
+        51
+      ]
+    }
+  ],
+  "unselectedInterval": {
+    "startInclusive": 625000,
+    "endExclusive": 1000000
+  },
+  "rng": {
+    "stateAddress": "0x1e9cda0",
+    "multiplier": 3877,
+    "increment": 29573,
+    "arithmetic": "uint32 wrap; unsigned modulo; range zero returns zero without state update"
+  },
+  "notEstablished": [
+    "Native INI vtable +0x50 exact error/duplicate/numeric grammar",
+    "NPC death caller eligibility and repetition gates",
+    "Global RNG stream seed, ownership and interleaving in rebuilt runtime",
+    "Item constructor 0x779c3a, placement 0x77aa3e and rollback 0x779e18 ownership contracts",
+    "No proof to activate drop grant from mere reference presence"
+  ],
+  "nativeExecuted": false,
+  "gameplayTestsRun": false,
+  "implementation": "server-business/Online/SourceMonsterDropSelection.cs",
+  "runtimeDeathIntegrationEnabled": false
+}

@@ -1,0 +1,460 @@
+{
+  "status": "STATIC_INVESTIGATION_NOT_RUNTIME_ADMISSION",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elfExecuted": false,
+  "versionStrings": [
+    {
+      "fileOffset": "0x117f080",
+      "ascii": "$Lua: Lua 4.0 Copyright (C) 1994-2000 TeCGraf, PUC-Rio $"
+    },
+    {
+      "fileOffset": "0x117fcf9",
+      "ascii": "Lua 4.0"
+    },
+    {
+      "fileOffset": "0x11805a0",
+      "ascii": "Lua 4.0"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    }
+  ],
+  "substitutionSourceLines": {
+    "first": 1528,
+    "last": 1540,
+    "text": "--任务条件处理\nfunction tGtCondition:get_sub(sExpression)\n\tsExpression = gsub(sExpression,\"&\",\" and \");\n\tsExpression = gsub(sExpression,\"|\",\" or \");\n\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtCondition:check(%1)\");\n\treturn sExpression\nend\n\n--参数传入表达式，结果返回1或nil\nfunction tGtCondition:result(sExpression)\n\tsExpression = tGtCondition:get_sub(sExpression);\n\tdostring(\"nConditionResult = \"..sExpression);\n\treturn nConditionResult;"
+  },
+  "officialLanguageReference": "https://www.lua.org/manual/4.0/manual.html#4.5.6",
+  "precedence": "Lua4.0 specification: and/or same precedence, left associative; parentheses explicit; no modern precedence assumed",
+  "nativeParserPatchedEquivalence": "Bounded native logical precedence, token mapping, recursion and grouping verified; full interpreter/VM equivalence not claimed",
+  "summary": {
+    "explicitEmpty": 326,
+    "nonConjunctionExpressions": 38,
+    "allLeavesCurrentlyCompilable": 4,
+    "allLeavesCompilableCurrentBitmapWord": 1
+  },
+  "expressions": [
+    {
+      "taskId": 10,
+      "line": 12,
+      "phase": "accept",
+      "raw": "7|8",
+      "allLeavesCurrentlyCompilable": true,
+      "unsupportedLeaves": [],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 28,
+      "line": 25,
+      "phase": "accept",
+      "raw": "(27|28)&32",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        32
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 29,
+      "line": 26,
+      "phase": "accept",
+      "raw": "(27|28)&31",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        31
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 32,
+      "line": 29,
+      "phase": "accept",
+      "raw": "(35|36)&50",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        50
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 33,
+      "line": 30,
+      "phase": "accept",
+      "raw": "(35|36)&49",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        49
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 268,
+      "line": 223,
+      "phase": "accept",
+      "raw": "300|301",
+      "allLeavesCurrentlyCompilable": true,
+      "unsupportedLeaves": [],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 283,
+      "line": 238,
+      "phase": "accept",
+      "raw": "(347|302)&822&805&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 284,
+      "line": 239,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 285,
+      "line": 240,
+      "phase": "accept",
+      "raw": "(347|302)&822&304&806",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 286,
+      "line": 241,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 287,
+      "line": 242,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 288,
+      "line": 243,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 289,
+      "line": 244,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 290,
+      "line": 245,
+      "phase": "accept",
+      "raw": "(347|302)&822&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 291,
+      "line": 246,
+      "phase": "accept",
+      "raw": "(347|302)&822&805&304",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 292,
+      "line": 247,
+      "phase": "accept",
+      "raw": "(347|302)&822&304&806",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        304
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 388,
+      "line": 341,
+      "phase": "accept",
+      "raw": "1|(359&812)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        812
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 405,
+      "line": 358,
+      "phase": "accept",
+      "raw": "1|(368&813)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        813
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 418,
+      "line": 371,
+      "phase": "accept",
+      "raw": "1|(376&814)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        814
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 436,
+      "line": 389,
+      "phase": "accept",
+      "raw": "1|(391&815)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        815
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 477,
+      "line": 427,
+      "phase": "accept",
+      "raw": "985|986|987",
+      "allLeavesCurrentlyCompilable": true,
+      "unsupportedLeaves": [],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 497,
+      "line": 446,
+      "phase": "accept",
+      "raw": "1|(450&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 507,
+      "line": 456,
+      "phase": "accept",
+      "raw": "1|(456&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 517,
+      "line": 466,
+      "phase": "accept",
+      "raw": "1|(466&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 527,
+      "line": 476,
+      "phase": "accept",
+      "raw": "1|(477&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 537,
+      "line": 486,
+      "phase": "accept",
+      "raw": "1|(486&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 551,
+      "line": 500,
+      "phase": "accept",
+      "raw": "1|(500&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 569,
+      "line": 518,
+      "phase": "accept",
+      "raw": "1|(512&826)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        826
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 662,
+      "line": 609,
+      "phase": "accept",
+      "raw": "(450&576)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 671,
+      "line": 618,
+      "phase": "accept",
+      "raw": "(576&456)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 680,
+      "line": 627,
+      "phase": "accept",
+      "raw": "(576&466)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 689,
+      "line": 636,
+      "phase": "accept",
+      "raw": "(576&477)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 705,
+      "line": 652,
+      "phase": "accept",
+      "raw": "1|(603&835)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        835
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 749,
+      "line": 686,
+      "phase": "accept",
+      "raw": "(576&486)|816",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 765,
+      "line": 702,
+      "phase": "accept",
+      "raw": "(576&500)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 781,
+      "line": 718,
+      "phase": "accept",
+      "raw": "(576&512)|1",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        576
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 858,
+      "line": 795,
+      "phase": "accept",
+      "raw": "747|(748&749)",
+      "allLeavesCurrentlyCompilable": false,
+      "unsupportedLeaves": [
+        748
+      ],
+      "allOtherTaskGatesUnchecked": true
+    },
+    {
+      "taskId": 915,
+      "line": 852,
+      "phase": "accept",
+      "raw": "909|910|911",
+      "allLeavesCurrentlyCompilable": true,
+      "unsupportedLeaves": [],
+      "allOtherTaskGatesUnchecked": true
+    }
+  ]
+}

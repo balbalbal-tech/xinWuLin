@@ -18,11 +18,12 @@ internal static class LuohanSource
     {
         if(level is <1 or >7||skill is not(35 or 177 or 178))throw new InvalidDataException("luohan_source_domain");
         int i=level-1,x=skill==35?MainX[i]:ChildX[i]+(skill==178?50:0),pb=skill==178?0:20,z=skill==178?0:1,px=skill==178?100:25;
-        return new(skill,level,skill==35?(level<5?12:19):0,skill==35?(level<5?9:14):0,
+        var row = new LuohanSourceRow(skill,level,skill==35?(level<5?12:19):0,skill==35?(level<5?9:14):0,
             skill==35?4:0,skill==35&&level>=5?2:1,skill==178?0:1,skill==35?144:96,
             skill==177?SubP[i]:0,skill==177?SubF[i]:0,x,pb,100,z,px,2,
             $"damage_life,0,0,0,0,0,0,0,{x},0,0,0,{pb},0,100,100",
             $"state_fetter,0,0,0,0,0,0,0,0,0,{z},0,0,0,100,{px}");
+        return skill==35&&level==1?ConfiguredRootStageScalars.Bind(row):row;
     }
     internal static LuohanImpactTrace Resolve(LuohanSourceRow source,LuohanQaProfile p,int hp,uint seed)=>
         ResolveCore(source,p,hp,seed,null);
