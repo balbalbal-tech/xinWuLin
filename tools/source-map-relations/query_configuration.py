@@ -123,6 +123,12 @@ STATIC_MAP2_PATH = 'source-map-render-closure-map2/closure.v1.json.gz'
 STATIC_MAP2_PIN = '333fc8219ed6275a99c2ceb7b5aecf8851ea1a6c2dd0e40c0402d5b0b0c200a3'
 STATIC_MAP2_SOURCE_PIN = 'fea27ffe53c1ca7a5c5300bfeb8e093240d14082888e8990c5b564aab40d9edc'
 STATIC_MAP2_CONVERTED_PIN = 'c223a1e3739e2fdc4be965e37613cdd26c3211965ea3fb33bb48bd7a7fe5a95a'
+STATIC_MAP14_PATH = 'source-map-render-closure-map14/closure.v1.json.gz'
+STATIC_MAP14_PIN = '1956e030d4d34f84ac109159014c3cab5c26f4cf40aa5e3432a3cfcd89a3e099'
+STATIC_MAP14_SOURCE_PIN = '1d5158e584018a5bf44a5454040a8d2a3bbd269af681660c2c210b816559dadb'
+STATIC_MAP14_CONVERTED_PIN = '34618d3816b05b53a6edf5ddea8bbacb72935cc79d0d8aa82e907a3c362cd958'
+STATIC_MAP14_INACTIVE_PATH = 'source-map-render-closure-map14/inactive-tilemap-evidence.json.gz'
+STATIC_MAP14_INACTIVE_PIN = '65c9a269148db29bc6de5bcc8a4ce924eebdbdf1e5b080b198c481de73290666'
 STATIC_MAP2_INACTIVE_PATH = 'source-map-render-closure-map2/inactive-source-instance-asset-coverage.json.gz'
 STATIC_MAP2_INACTIVE_PIN = '65bdb6c9e2546d85e0a79bc8f7e8f6ef4ab37092c1c975d80e54ad5623a1621b'
 STATIC_MAP2_HIERARCHY_PATH = 'source-map-render-closure-map2/source-hierarchy-evidence.json.gz'
@@ -383,7 +389,8 @@ class MapConfiguration:
             (STATIC_MAP35_PATH, STATIC_MAP35_PIN, (35,), STATIC_MAP35_SOURCE_PIN, STATIC_MAP35_CONVERTED_PIN),
             (STATIC_MAP39_PATH, STATIC_MAP39_PIN, (39,), STATIC_MAP39_SOURCE_PIN, STATIC_MAP39_CONVERTED_PIN),
             (STATIC_MAP41_PATH, STATIC_MAP41_PIN, (41,), STATIC_MAP41_SOURCE_PIN, STATIC_MAP41_CONVERTED_PIN),
-            (STATIC_MAP2_PATH, STATIC_MAP2_PIN, (2,), STATIC_MAP2_SOURCE_PIN, STATIC_MAP2_CONVERTED_PIN))
+            (STATIC_MAP2_PATH, STATIC_MAP2_PIN, (2,), STATIC_MAP2_SOURCE_PIN, STATIC_MAP2_CONVERTED_PIN),
+            (STATIC_MAP14_PATH, STATIC_MAP14_PIN, (14,), STATIC_MAP14_SOURCE_PIN, STATIC_MAP14_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -503,6 +510,23 @@ class MapConfiguration:
                 current[2]['sourceInactiveInstanceAssetCoverageEvidence'] = {k:v for k,v in coverage.items() if k != 'rows'}
                 current[2]['sourceInactiveInstanceAssetCoverageEvidence']['otherActiveInstanceCounts'] = [len(row['otherActiveExportedInstanceIdsUsingSameSpriteGuid']) for row in coverage['rows']]
                 current[2]['sourceInactiveInstanceAssetCoverageEvidence']['detailCatalog'] = {'path': STATIC_MAP2_INACTIVE_PATH, 'sha256': STATIC_MAP2_INACTIVE_PIN}
+            if 14 in current:
+                tile = read_pinned(configuration_root, STATIC_MAP14_INACTIVE_PATH, STATIC_MAP14_INACTIVE_PIN)
+                if (tile.get('schema') != 'map14-inactive-empty-tilemap-evidence-v1'
+                        or tile.get('sourceSceneSha256') != current[14]['sourceSceneSha256']
+                        or tile.get('sourceTilemapCount') != 9 or tile.get('retainedMapTilemapRecords') != 9
+                        or tile.get('serializedHierarchyActiveEnabledTilemaps') != 8
+                        or tile.get('exportedTilemapIdsExactlyMatchSerializedActiveSet') is not True
+                        or tile.get('inactiveCellCountExactlyVerified') != 0
+                        or tile.get('inactiveSpriteAssetObjectGuidEdgeCount') != 0
+                        or tile.get('inactiveCellsNotSilentlyDropped') is not True
+                        or tile.get('noUnwitnessedInactiveTileAssetEdgeInThisExactEmptyObject') is not True
+                        or tile.get('sourceTilemapGuidReferences') != []
+                        or tile.get('sourceRendererNonBuiltinGuidReferences') != []
+                        or any(tile.get(k) is not False for k in ('globalAssetAbsenceClaimed','sourceSemanticCompletenessClaimed','futureRuntimeActivityProven','renderReady','runtimeActivation'))):
+                    raise ValueError('map14_empty_inactive_tilemap_scope_mismatch')
+                current[14]['sourceInactiveEmptyTilemapEvidence'] = {k:v for k,v in tile.items() if k not in ('allTilemapStateRows','exactSourceTilemapDocument','exactSourceTilemapRendererDocument')}
+                current[14]['sourceInactiveEmptyTilemapEvidence']['detailCatalog'] = {'path': STATIC_MAP14_INACTIVE_PATH, 'sha256': STATIC_MAP14_INACTIVE_PIN}
             if 5 in current:
                 material = read_pinned_plain(configuration_root, STATIC_MAP5_MATERIAL_PATH, STATIC_MAP5_MATERIAL_PIN)
                 discovery = read_pinned_plain(configuration_root, STATIC_MAP5_DISCOVERY_PATH, STATIC_MAP5_DISCOVERY_PIN)

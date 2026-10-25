@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "fullyDecodedPayloads": [
+    {
+      "file": "final.json",
+      "sha256": "fd4dcbec8be55c20dae77c2b6775cad5297a58f770e2012ef15ce65ef367d69c",
+      "bytes": 2667517,
+      "jsonType": "dict",
+      "topLevelRecords": 10,
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "file": "converted-texture-receipts.json",
+      "sha256": "34618d3816b05b53a6edf5ddea8bbacb72935cc79d0d8aa82e907a3c362cd958",
+      "bytes": 1019753,
+      "jsonType": "list",
+      "topLevelRecords": 1100,
+      "knownUrlCredentialMarkersFound": 0
+    },
+    {
+      "file": "inactive-tilemap-evidence.json",
+      "sha256": "b317da86eded1589ef406ba62ea90087753b797fc238e8727524e4a2ac5ea69d",
+      "bytes": 15211,
+      "jsonType": "dict",
+      "topLevelRecords": 34,
+      "knownUrlCredentialMarkersFound": 0
+    }
+  ],
+  "allConvertedRecordsInspected": 1100,
+  "sourceRowsRehashed": 5148
+}
