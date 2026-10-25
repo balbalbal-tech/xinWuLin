@@ -20,6 +20,18 @@ internal sealed class OrdinaryGsHealthDomains
         if(!domains.TryGetValue(value.DomainId,out var trusted)||trusted!=value)throw new InvalidDataException("ordinary_gs_health_archive_unknown");
         return trusted;
     }
+    // Resolve only an already admitted deployment domain. Source names alone never select a winner.
+    // Lifecycle configuration does not declare display IDs; reuse the verified health binding instead.
+    internal MobileNpcHealthDomainV2 RequireSourceDomain(string sourceSha256,string rowSha256,
+        string templateKey,int baseHp,int multiplier)
+    {
+        var candidates=domains.Values.Where(value=>value.GsSourceSha256==sourceSha256&&
+            value.GsRowSha256==rowSha256&&value.GsTemplateKey==templateKey&&
+            value.GsBaseHp==baseHp&&value.NewMultiplier==multiplier).Take(2).ToArray();
+        if(candidates.Length!=1)throw new InvalidDataException(candidates.Length==0?
+            "ordinary_gs_health_source_domain_missing":"ordinary_gs_health_source_domain_ambiguous");
+        return Require(candidates[0]);
+    }
     internal static OrdinaryGsHealthDomains Load(string root)
     {
         var bytes=CombatTestMapCatalog.ReadVerified(Path.Combine(root,"CombatTestMap/Resources/npcs.original.txt"),699994,CombatTestMapCatalog.SourceNpcSha256);

@@ -53,7 +53,7 @@ internal sealed class OrdinaryGsLifecycleDomains
    static int Int(string text,string error){if(!int.TryParse(text,NumberStyles.None,CultureInfo.InvariantCulture,out int n)||n<1||n.ToString(CultureInfo.InvariantCulture)!=text)throw new InvalidDataException(error);return n;}
    int hp=Int(row.Cells[4],"ordinary_gs_lifecycle_source_hp"),frames=Int(row.Cells[9],"ordinary_gs_lifecycle_source_frames");
    if(hp>333333||frames>108000)throw new InvalidDataException("ordinary_gs_lifecycle_source_bounds");
-   var h=new MobileNpcHealthDomainV2("",MobileNpcHealthDomainContract.GsSourceSha256,row.RawRowSha256,key,1183,4058,hp,multiplier,checked(hp*multiplier));h=h with{DomainId=MobileNpcHealthDomainContract.Digest(h)};health.Require(h);
+   var h=health.RequireSourceDomain(MobileNpcHealthDomainContract.GsSourceSha256,row.RawRowSha256,key,hp,multiplier);
    var value=new MobileNpcLifecycleDomainV1("",alias!,h.DomainId,h.GsSourceSha256,h.GsRowSha256,frames,numerator,denominator,frames/denominator);value=value with{DomainId=MobileNpcLifecycleDomainContract.Digest(value)};MobileNpcLifecycleDomainContract.RequireHealth(value,h);
    if(!aliases.TryAdd(value.Alias,value)||!result.TryAdd(value.DomainId,value))throw new InvalidDataException("ordinary_gs_lifecycle_duplicate_domain");
   }

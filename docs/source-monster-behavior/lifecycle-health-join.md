@@ -1,0 +1,9 @@
+# Existing lifecycle consumes verified health configuration
+
+`OrdinaryGsLifecycleDomains.Parse` now obtains its health identity from the already validated `OrdinaryGsHealthDomains` archive instead of reconstructing it with duplicated display prototype/model constants. The join requires an exact source-table hash, physical-row hash, template key, base HP and configured multiplier. It requires exactly one result and then revalidates archive membership; zero or ambiguous matches fail closed. It does not choose the first matching name or the active domain as fallback.
+
+The original full NPC table remains SHA256-pinned. Source respawn column 9, its exact header, strict numeric bounds, scale validation, domain digests and health validation remain unchanged. The shared health contract still admits only its existing explicit display binding. No new templates, maps, models, coordinates, combat behavior, AI, scripts, drops or population are enabled.
+
+At base `a594960770f8e20b3ec2750d26ce72e9b6a2f5ee`, a schema/source check verified the full original table hash and all six lifecycle entries against the three configured health domains. Every health and lifecycle digest input is identical before and after the join: physical line 48, HP 144, multipliers 1/2/3, source 540 frames, and the existing archived NEW one-third scale of 180 frames. The selected `gs-default-x1` profile remains 540 frames. The one-third archives are not promoted to the active policy.
+
+Isolated .NET 8 compilation passed with zero warnings/errors for both modified production consumers, the actual GS table parser and the actual health/lifecycle contract files. Host I/O/display dependencies were compile-only signature substitutes, not executed. This is not a full Host build or a gameplay/respawn regression result; functional testing remains deferred.
