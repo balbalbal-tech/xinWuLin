@@ -1,0 +1,13 @@
+{
+  "before": {
+    "pins": 1,
+    "mismatches": [
+      "tools/configuration-startup-preflight/expected.v4.json"
+    ]
+  },
+  "after": {
+    "pins": 1,
+    "mismatches": []
+  },
+  "scope": "One exact newly consumed preflight v4 manifest; no runtime execution"
+}

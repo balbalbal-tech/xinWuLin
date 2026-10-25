@@ -56,10 +56,12 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
     // Armory 117 uses the generic loader; 113..116 use its dedicated loader branch.
     // Left-pearl 122 uses its dedicated property loader then shared restriction reads,
     // and a separately traced three-copy constructor with a direct return path.
+    // Gang-token 155 uses the generic path; its post-copy helper is separately
+    // traced to preserve these fields (not permission to equip or generate RNG).
     internal static SourceEquipmentRestrictionEvidence ReadAuthenticated(
         int physicalLine,string rawRowSha256,int detail,IReadOnlyList<string> cells)
     {
-        if(cells.Count!=30||!(detail is >=0 and <=14 or >=100 and <=103 or 105 or >=108 and <=110 or >=113 and <=117 or >=119 and <=122))
+        if(cells.Count!=30||!(detail is >=0 and <=14 or >=100 and <=103 or 105 or >=108 and <=110 or >=113 and <=117 or >=119 and <=122 or 155))
             throw new InvalidDataException("equipment_restriction_source_domain");
         var numeric=new[]{SourceRestrictionInteger.Read(cells[15]),SourceRestrictionInteger.Read(cells[16]),SourceRestrictionInteger.Read(cells[27])};
         if(numeric.Any(n=>n.Value is null))throw new InvalidDataException("weapon_restriction_numeric_evidence_domain");

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "baseCommit": "0f20192a4959de431c2950db2ab1d5747536373e",
+  "exitCode": 0,
+  "stderrBytes": 0,
+  "reviewedSources": 33,
+  "embeddedResources": 40,
+  "runtimeSources": 29,
+  "runtimeCostRows": 26,
+  "existingChildL1Rows": 5,
+  "outputLines": 60,
+  "entireOutputByteIdenticalToV3": true,
+  "evidenceSha256": "3c19edb71f4e8b76ea673bf58f68675900226ee342bff6ba79799192bd85b413",
+  "exactChangedSourcePins": [
+    {
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "beforeSha256": "d815d033c021df47e41cb211ac614cd2d06aa791520d1274f9854a345e5b1e28",
+      "afterSha256": "699b980dd96a331edaeadf93c05dad531e504593081bde71df6f9df5404266ab"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "beforeSha256": "2be8a9d1839675f4637c80d1c33578514c62a99422af03e05eccbe7a2571b891",
+      "afterSha256": "d1ebe8da4133d5998d704c32088d5a7e3244e7f6556710acc6de0f2abc104a88"
+    }
+  ],
+  "historicalExpectedV1V2V3Unchanged": true,
+  "negativeCases": [
+    {
+      "case": "stale-v3-source",
+      "path": "server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "stale-v3-source",
+      "path": "server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs",
+      "rejectedBeforeAnyConsumerOutput": true
+    },
+    {
+      "case": "changed-v4-manifest",
+      "rejectedBeforeAnyConsumerOutput": true
+    }
+  ],
+  "gangTokenSemanticAssertionsRerun": false,
+  "scope": "Existing config-only preflight and exact two-pin refresh; gang-token row semantics are verified by the separate audited packet, not claimed by this runner.",
+  "originalOrLuaExecuted": false,
+  "gameplayExecuted": false,
+  "hostEntryPointExecuted": false,
+  "rngExecuted": false,
+  "build": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "hostAndProbeProjectOutputs": 72,
+    "elapsed": "00:02:15.51",
+    "logSha256": "5ac28f824b06aa0219baf18262fea1757250008284a4ad8ce864400a7f90c2f2"
+  }
+}

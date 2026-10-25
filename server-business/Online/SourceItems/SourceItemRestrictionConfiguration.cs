@@ -16,7 +16,8 @@ internal enum SourceItemRestrictionCompleteness
     RecoveredOrnamentSubset,
     RecoveredArmorySubset,
     RecoveredBookSubset,
-    RecoveredLeftPearlSubset
+    RecoveredLeftPearlSubset,
+    RecoveredGangTokenSubset
 }
 
 // The descriptor retains all raw cells, including blank versus numeric zero.
@@ -49,7 +50,8 @@ internal sealed class SourceItemRestrictionConfiguration
         new("settings/item/ornament.txt","7ec3832551d47282cc68db876f8622021fc48bce18435d109f621b819f5a0570","8dd3305bee736c4bb8caf464c366d5798e6d12e4",[119,120,121],SourceItemRestrictionCompleteness.RecoveredOrnamentSubset),
         new("settings/item/armory.txt","5244f6d4b99fb97a3b73d5bf7c2dd40e2e0c714f6ab964f314f1f1a578fe86cc","f141d65e3d94744287d87fa379bc9f34fffce81c",[113,114,115,116,117],SourceItemRestrictionCompleteness.RecoveredArmorySubset),
         new("settings/item/book.txt","f7208c755495b2018bebd0611b08ca8d26f7aa1adf070ea0bdeb6dc8865166bc","e91595b73ad6776a441ef4cc75519721f9fb21bb",[107,112],SourceItemRestrictionCompleteness.RecoveredBookSubset),
-        new("settings/item/left_pearl.txt","d67cd2dbce78df56327c9c2e2d208af25fcc40e424bd82af08d7c92d96b04c05","0b581f96b93e27880a86e9ceed189597febceb51",[122],SourceItemRestrictionCompleteness.RecoveredLeftPearlSubset,CanonicalItemSourceLineEnding.LineFeed)
+        new("settings/item/left_pearl.txt","d67cd2dbce78df56327c9c2e2d208af25fcc40e424bd82af08d7c92d96b04c05","0b581f96b93e27880a86e9ceed189597febceb51",[122],SourceItemRestrictionCompleteness.RecoveredLeftPearlSubset,CanonicalItemSourceLineEnding.LineFeed),
+        new("settings/item/gang_tokens.txt","53ee7d03105c0c579b36b184a330569fa6f67d34889069a8e33d60fdca8d7470","5aab431902a5304bb117ad67ff5db0f3e7aa3db5",[155],SourceItemRestrictionCompleteness.RecoveredGangTokenSubset)
     ];
     private readonly IReadOnlyDictionary<string,Lazy<byte[]>> familyBytes;
     private readonly SourceItemConfiguration configuration;
