@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": 94,
+  "selectedCases": [
+    {
+      "physicalLine": 2,
+      "view": "motion-seeds",
+      "readerResultSha256": "27eb489df0baa2d7b75b091b292ec7134ca5652e3074cf62dd0cd9d4ea66650b"
+    },
+    {
+      "physicalLine": 9,
+      "view": "motion-seeds",
+      "readerResultSha256": "35a0829d4350e2de42aaed55531eb866e05b16bc66889bd124f30c9e809ee726"
+    },
+    {
+      "physicalLine": 13,
+      "view": "motion-seeds",
+      "readerResultSha256": "9831ed7a2d3f0a8fa53b4314664c1ef9d2373bcee62dc78e3c5c315ef11f170b"
+    },
+    {
+      "physicalLine": 3340,
+      "view": "motion-seeds",
+      "readerResultSha256": "d06f2eeae22d2f8a8d41f46aff0ffea1f7ced7dd5e7ea024ad460a3eda8e3121"
+    },
+    {
+      "physicalLine": 4803,
+      "view": "motion-seeds",
+      "readerResultSha256": "1e03062d2ae0e230a1082bc5a6b778de4046df97d8e3a37624dee18db63ccd85"
+    }
+  ],
+  "oldExactJsonParity": [
+    "npc/raw",
+    "npc/behavior",
+    "npc/skill-references",
+    "npc/signed-slots",
+    "npc/native-seeds",
+    "npc/combat-seeds",
+    "npc-placement/raw",
+    "npc-placement/script",
+    "map/client-map/7",
+    "map/client-map/22"
+  ],
+  "mapReaderPin": "d8159ee0b176d14d416fec62da0bc6effa1ebff2987f9d00c9fafdb9d40aa7c0",
+  "allOtherReaderPinsUnchanged": true,
+  "sourceProjectionReimplemented": false,
+  "originalGsOrLuaExecuted": false,
+  "hostStarted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "currentActorObserved": false,
+  "kindFiveGlobalValueSupplied": false
+}

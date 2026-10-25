@@ -1,0 +1,104 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "windows": [
+    {
+      "group": "four-byte-producers",
+      "start": "0x5f71dd",
+      "endExclusive": "0x5f72e1",
+      "bytes": 260,
+      "sha256": "640e092ef97caff2d549ddacee8616e01b9880651979305b27feb6208a93f2ff",
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "movement-kind-gate-copy-and-arguments",
+      "start": "0x5ad5a2",
+      "endExclusive": "0x5ad6bd",
+      "bytes": 283,
+      "sha256": "d2b5f111767d34fe46bd6b43a26b40b58d3e4d6a0932dc91ecbc531216bbe156",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "duration-signed-word-stores",
+      "start": "0x5ae21f",
+      "endExclusive": "0x5ae264",
+      "bytes": 69,
+      "sha256": "346429cd237f061635ea713308dc1a58054951559741e5d2f9396a6cdea35cdd",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    },
+    {
+      "group": "bodyradius-header-boundary",
+      "start": "0x5f7a6e",
+      "endExclusive": "0x5f7af0",
+      "bytes": 130,
+      "sha256": "14404f7439630ab3001865cf056f5bdca5533797f5016a033daef66819f6c9e5",
+      "containingFde": {
+        "start": "0x5f6eec",
+        "endExclusive": "0x5f7db2",
+        "sha256": "71f714d98c70ee44ea1181dba031cb11cbed7d602a1816581de4065fdb02ef38"
+      }
+    },
+    {
+      "group": "bodyradius-header-boundary",
+      "start": "0x5ae2c4",
+      "endExclusive": "0x5ae395",
+      "bytes": 209,
+      "sha256": "a4c4d6a8915a2d48f2d009f818344a6355ec77a995624ec8d50f774f280b9a7d",
+      "containingFde": {
+        "start": "0x5ad3f6",
+        "endExclusive": "0x5ae3ed",
+        "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767"
+      }
+    }
+  ],
+  "attributeCalls": [
+    {
+      "pc": "0x5ad631",
+      "target": "0x60abe0",
+      "hex": "e8aad50500",
+      "sha256": "2d08c4fc3c223d55e014ab1ff8ca358e30c6429ff8c31d51a7c0aaadc5b6d6fc"
+    },
+    {
+      "pc": "0x5ad65e",
+      "target": "0x60abe0",
+      "hex": "e87dd50500",
+      "sha256": "655c0fd3f0bea32241985c25f42166dd4f8ca03953e017dd86ae430093f79021"
+    },
+    {
+      "pc": "0x5ad68c",
+      "target": "0x60abe0",
+      "hex": "e84fd50500",
+      "sha256": "e1cb340fb6f592bb01c068f738d00c2f6e5ce96f1b7354ad094707699ce47f28"
+    },
+    {
+      "pc": "0x5ad6b8",
+      "target": "0x60abe0",
+      "hex": "e823d50500",
+      "sha256": "0743af42d72280e3c85d2d32cf098e3d5567618b8252815e204672c76b04d5ee"
+    }
+  ],
+  "globalRelocation": "0000000001e8e4c8  0000074300000006 R_X86_64_GLOB_DAT      0000000001f67ea0 g_GlobalVariable + 0",
+  "scope": "four default0 BYTE seeds and conditional initial stores/arguments only; header48 non-radius boundary documented",
+  "unavailable": [
+    "actual actor kind and separately reloaded actor d5 bytes",
+    "kind5 global639f0/639f4 values",
+    "attribute writer effects and current command speed",
+    "time conversion and action/clip animation mapping",
+    "header48 helper semantics and actual radius consumer"
+  ],
+  "parserEvidence": "existing source-monster-skill-references/native-evidence.json numeric getter f5afd8/copy f5b6f0; implementation unchanged"
+}

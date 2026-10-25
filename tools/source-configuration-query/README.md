@@ -39,7 +39,7 @@ source data. Each query loads **only its selected domain**.
 | `material` | exact Unity revision and lowercase GUID | existing optional `MaterialSourceFacts.query`, **map134 recovered snapshot only** |
 | `item` | unmodified nonnegative int32 genre/detail/particular | `raw`, `restrictions`, `native-keys`, `native-initial-writes`; canonical `FindAll`, restriction `FindAll`, exact parsed/stored declaration indexes |
 | `task` | positive source main-task ID | `raw`, `references`, `finish-plan`, `finish-item-links`, `prize-targets`; original `StarterStoryCatalog.SourceAdmission.Tables` and existing immutable source indexes/plans |
-| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`; existing owned-template readers |
+| `npc` | exact `npcs:tableSHA:physicalLine:rowSHA` | `raw`, `behavior`, `skill-references`, `signed-slots`, `native-seeds`, `combat-seeds`, `motion-seeds`; existing owned-template readers |
 | `npc-placement` | `--map-id N --origin gs:N:pathSHA:sourceSHA:offset:index` | `raw`, `script`; original placement or script-reference view, distinct from template identity |
 
 The API's historical `SourceMonster*` class names do **not** classify every source
@@ -65,6 +65,16 @@ Unknown HP remains unknown, not fallback 1; signed defense arguments are not
 effective defense. No actor-kind gate, repeated template read or initialization
 reachability is inferred. This remains a template view, not placement or combat
 state. See `docs/source-monster-combat-seeds/`.
+
+`npc --view motion-seeds` forwards the owned exact-row
+`SourceMonsterMotionSeeds.ReadTemplate` result for movement speed and three action
+durations. Authored/parsed/BYTE/signed/conditional-store values remain distinct;
+hurt/dodge/defense destinations remain `18ba/18be/18bc`. Non-five-kind movement
+arguments retain the actual actor-kind gate and unchanged separately read `d5`
+byte assumption. Kind-5 global values remain null, never template substitutions.
+This view does not supply actor observations, current movement, animation binding
+or timing conversion. Template and placement identities remain separate. See
+`docs/source-monster-motion-seeds/`.
 
 Item tuples may have several canonical or native declaration candidates. All
 candidates and original order survive; no winner is selected. The stored-key

@@ -1,0 +1,176 @@
+{
+  "status": "PASS",
+  "baseCommit": "1ad6b4c91a40ad7adad07da280c1519283a0671d",
+  "scope": "frozen motion13 producer packet plus one thin npc/motion-seeds view",
+  "frozenPacket": {
+    "manifest": "npc-motion-action-seeds-20261025/PUBLICATION_FILES.json",
+    "manifestSha256": "f9fa3f804f9f967cef29e098179d8f5b3bbc103db4591a542a02969292b01e5b",
+    "files": 13,
+    "unchanged": true
+  },
+  "freshRemotePreimages": [
+    {
+      "path": ".gitattributes",
+      "ref": "1ad6b4c91a40ad7adad07da280c1519283a0671d",
+      "bytes": 65135,
+      "sha256": "cfdcd4075ef3d24be05e1a95dddc3beb0ec7f6c9bd53b2cfb31e0db9ebc02219",
+      "gitBlob": "cbcb33f42e1327b31a7d11ce11493b2779b32abe"
+    },
+    {
+      "path": "tools/source-configuration-query/HostReader.cs",
+      "ref": "1ad6b4c91a40ad7adad07da280c1519283a0671d",
+      "bytes": 23108,
+      "sha256": "56c22737a85177eaffcef54d571458e3a5f43e7f66274ccf51907c4280a2b5a9",
+      "gitBlob": "9ab567e6194d819b35bf8cd8e196268236796f74"
+    },
+    {
+      "path": "tools/source-configuration-query/README.md",
+      "ref": "1ad6b4c91a40ad7adad07da280c1519283a0671d",
+      "bytes": 12455,
+      "sha256": "3970e12eab944dc3d71966bb2f58e3cdaab7c99beeb54649647e1062bcce5d8e",
+      "gitBlob": "41907d8fc3d0972049e45d36e8732a5a11effc56"
+    },
+    {
+      "path": "tools/source-configuration-query/query.py",
+      "ref": "1ad6b4c91a40ad7adad07da280c1519283a0671d",
+      "bytes": 16794,
+      "sha256": "b7edcc887914198e0adeb3deffc37fc4496c2e66285c7ff8ce6656f1814ba05d",
+      "gitBlob": "5f261b1be492070aa36015c54369431ee6a7e462"
+    }
+  ],
+  "builds": [
+    {
+      "log": "verification/host-build.log",
+      "sha256": "d8202042eea3eec55daf4b86586694b760f13fd035be038ea30323277871ae2a",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/reader-build.log",
+      "sha256": "5d6e3d5613d00f7476716d9a549df456b55084177ba9f5ec4e22d13d52846110",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/baseline-build.log",
+      "sha256": "55885c64b34c41ac295a3f3977bccd90d881789b2e61261e318df28b232db375",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "verification/checker-build.log",
+      "sha256": "375f3eec9a87563f85fd6617f519364c2cbd415b56a599a6469498a0d1f6d8d7",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "buildScope": "actual current V7 Host with real project-reference outputs, no stubs; not fresh full-project rebuild",
+  "buildDocumentCounts": {
+    "host": 676,
+    "adapter": 4
+  },
+  "buildSourceProof": "build-source-proof.json.gz",
+  "directApiChecks": 26,
+  "selectedSourceRows": [
+    2,
+    9,
+    13,
+    3340,
+    4803
+  ],
+  "queryChecks": {
+    "status": "PASS",
+    "checks": 94,
+    "selectedCases": [
+      {
+        "physicalLine": 2,
+        "view": "motion-seeds",
+        "readerResultSha256": "27eb489df0baa2d7b75b091b292ec7134ca5652e3074cf62dd0cd9d4ea66650b"
+      },
+      {
+        "physicalLine": 9,
+        "view": "motion-seeds",
+        "readerResultSha256": "35a0829d4350e2de42aaed55531eb866e05b16bc66889bd124f30c9e809ee726"
+      },
+      {
+        "physicalLine": 13,
+        "view": "motion-seeds",
+        "readerResultSha256": "9831ed7a2d3f0a8fa53b4314664c1ef9d2373bcee62dc78e3c5c315ef11f170b"
+      },
+      {
+        "physicalLine": 3340,
+        "view": "motion-seeds",
+        "readerResultSha256": "d06f2eeae22d2f8a8d41f46aff0ffea1f7ced7dd5e7ea024ad460a3eda8e3121"
+      },
+      {
+        "physicalLine": 4803,
+        "view": "motion-seeds",
+        "readerResultSha256": "1e03062d2ae0e230a1082bc5a6b778de4046df97d8e3a37624dee18db63ccd85"
+      }
+    ],
+    "oldExactJsonParity": [
+      "npc/raw",
+      "npc/behavior",
+      "npc/skill-references",
+      "npc/signed-slots",
+      "npc/native-seeds",
+      "npc/combat-seeds",
+      "npc-placement/raw",
+      "npc-placement/script",
+      "map/client-map/7",
+      "map/client-map/22"
+    ],
+    "mapReaderPin": "d8159ee0b176d14d416fec62da0bc6effa1ebff2987f9d00c9fafdb9d40aa7c0",
+    "allOtherReaderPinsUnchanged": true,
+    "sourceProjectionReimplemented": false,
+    "originalGsOrLuaExecuted": false,
+    "hostStarted": false,
+    "broadTestsReplayed": false,
+    "gameplayExecuted": false,
+    "currentActorObserved": false,
+    "kindFiveGlobalValueSupplied": false
+  },
+  "compileInvariants": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "unchanged": true,
+      "bytes": 9946,
+      "sha256": "e0cfb563cf976882c71503eacdc971d52d22ce55c13be60e43c0fa73ecb35ffe",
+      "gitBlob": "41b16216a737398b04241353ea4715618bcbf22b"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/Program.cs",
+      "unchanged": true,
+      "bytes": 8442,
+      "sha256": "52304393b535d0be52120f405e3bff8a73e23eb6c0b335cd0bd1bb97965dde53",
+      "gitBlob": "bfb034f9e42eca05ff2baeb0bdcd74b08dc80026"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v7.json",
+      "unchanged": true,
+      "bytes": 24229,
+      "sha256": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd",
+      "gitBlob": "c4cde8d824794b833497a0bd1a6887cc2ffbe50c"
+    }
+  ],
+  "staticEvidenceFilesReproduced": 5,
+  "narrowTextProtections": [
+    "docs/source-monster-motion-seeds/four-byte-producers.asm",
+    "docs/source-monster-motion-seeds/movement-kind-gate-copy-and-arguments.asm",
+    "docs/source-monster-motion-seeds/duration-signed-word-stores.asm",
+    "docs/source-monster-motion-seeds/bodyradius-header-boundary.asm",
+    "docs/source-monster-motion-seeds/native-pins.json"
+  ],
+  "checkoutFixture": "checkout-byte-protection.json",
+  "sourceParserAdded": false,
+  "actorKindAssumed": false,
+  "kindFiveGlobalsSupplied": false,
+  "timeConversionSupplied": false,
+  "placementReclassified": false,
+  "hostStarted": false,
+  "originalExecuted": false,
+  "broadTestsReplayed": false,
+  "gameplayExecuted": false,
+  "sharedMirrorWritten": false,
+  "publicationGitWritten": false
+}

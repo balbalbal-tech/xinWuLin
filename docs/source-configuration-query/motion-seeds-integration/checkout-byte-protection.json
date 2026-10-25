@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "fixture": "disposable no-remote Git index checkout, deleted on exit; no commit or publication repository mutation",
+  "coreAutocrlf": true,
+  "protectedExactPaths": [
+    {
+      "path": "docs/source-monster-motion-seeds/four-byte-producers.asm",
+      "consumer": "tools/source-monster-motion-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "0333c413189bb5294b42f473f3b6b69dbc56a1895f3dd7ea35c05721556afe42",
+      "unprotectedCheckoutSha256": "eddf797a3554921e64d78e90c324186bf55a50b988d19bf32ee2877b7a3cf736",
+      "protectedCheckoutSha256": "0333c413189bb5294b42f473f3b6b69dbc56a1895f3dd7ea35c05721556afe42",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-motion-seeds/movement-kind-gate-copy-and-arguments.asm",
+      "consumer": "tools/source-monster-motion-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "3131188248b4863c23a5e0dc3f752e27eacd3cf419c18019fbc8822f9d9ffdba",
+      "unprotectedCheckoutSha256": "2616c02cf46a83f5268fcbe4dff84bdc94175f32dd13b9ec314571c5489bec7a",
+      "protectedCheckoutSha256": "3131188248b4863c23a5e0dc3f752e27eacd3cf419c18019fbc8822f9d9ffdba",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-motion-seeds/duration-signed-word-stores.asm",
+      "consumer": "tools/source-monster-motion-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "0d075d09dc7047b8668bcff6f2b8a42308989076c7b794a4d1de7c7395c18f83",
+      "unprotectedCheckoutSha256": "a20056bdbbbb9ced503ef4458c668ca6419d8b6b73aff9e35a1a552236643d09",
+      "protectedCheckoutSha256": "0d075d09dc7047b8668bcff6f2b8a42308989076c7b794a4d1de7c7395c18f83",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-motion-seeds/bodyradius-header-boundary.asm",
+      "consumer": "tools/source-monster-motion-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "000331b30e5d899a590f89eac7356b6662a6dfec25f82b66b7e629fbf6e85e1f",
+      "unprotectedCheckoutSha256": "4c8ce338bbc0137ecb41cb6abe05b3390fc821c442baa9900e7351a781443bc4",
+      "protectedCheckoutSha256": "000331b30e5d899a590f89eac7356b6662a6dfec25f82b66b7e629fbf6e85e1f",
+      "requiresNarrowTextProtection": true
+    },
+    {
+      "path": "docs/source-monster-motion-seeds/native-pins.json",
+      "consumer": "tools/source-monster-motion-seed-check/pin_native.py static regeneration followed by exact generated-versus-published byte comparison",
+      "originalSha256": "95bedec84e66366059bcb8e09b2b593f1a8636072aa5b497df595c7759c92b30",
+      "unprotectedCheckoutSha256": "bc8bb252ed95986c9afe0cabec04b3ca31d4937d9e869392bb86bf3ae08649a4",
+      "protectedCheckoutSha256": "95bedec84e66366059bcb8e09b2b593f1a8636072aa5b497df595c7759c92b30",
+      "requiresNarrowTextProtection": true
+    }
+  ],
+  "compressedControl": {
+    "path": "tools/source-configuration-query/motion-seeds-check/direct-api.v1.json.gz",
+    "sha256": "d4eb35ba20630e5d9db6e8dab1c50aaa89d1148ea03d91e9249f5808c6fee88e",
+    "binaryAutodetectionPreservesBytes": true
+  },
+  "broaderPatternAdded": false,
+  "sourceOrQueryProtectionsAdded": false,
+  "parentGitWritten": false
+}
