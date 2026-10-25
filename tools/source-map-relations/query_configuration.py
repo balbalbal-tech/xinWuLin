@@ -63,6 +63,12 @@ STATIC_MAP33_PATH = 'source-map-render-closure-map33/closure.v1.json.gz'
 STATIC_MAP33_PIN = '9d79237f8294694bfbfdf8f4ac3ca34f94edf3aeba0625a6a2ece7facf5dd42d'
 STATIC_MAP33_SOURCE_PIN = 'ba8f22a5bb3ee43e8d2f16f1004905a3e816e079733e498c97e9659600508f32'
 STATIC_MAP33_CONVERTED_PIN = 'c59b19f836767e5f06e1aa08c6a342a85ec85b58a985541849702809bffea321'
+STATIC_MAP29_PATH = 'source-map-render-closure-map29/closure.v1.json.gz'
+STATIC_MAP29_PIN = '4d2f1faac2c911cd4ee47250de8900c9cad43d8954a6e8e75f2fa7a00ceb9432'
+STATIC_MAP29_SOURCE_PIN = '599de3da6841802c473de866987c56b5c3c2fdadb8cc447567cc775c273fa023'
+STATIC_MAP29_CONVERTED_PIN = '468b8c91f617f6aed69ea9cb68139d1c97ed24309f8dff71c8266be373aa8761'
+STATIC_MAP29_BOUNDARY_PATH = 'source-map-render-closure-map29/inactive-tile-boundary.json'
+STATIC_MAP29_BOUNDARY_PIN = '59044a7d89dd9e559aa36ab486be099fcc97da082ac8206ba62a0cc5aece04eb'
 STATIC_MAP33_NULL_PATH = 'source-map-render-closure-map33/source-null-sprite-renderers.v1.json'
 STATIC_MAP33_NULL_PIN = 'e93ed75b480b4a2d65cc457df0a9cca26faa0a7f1b4049e111ef95f2502e8b17'
 STATIC_MAP33_UNEXPORTED_PATH = 'source-map-render-closure-map33/unexported-source-evidence.json'
@@ -272,7 +278,8 @@ class MapConfiguration:
             (STATIC_MAP134_PATH, STATIC_MAP134_PIN, (134,), STATIC_MAP134_SOURCE_PIN, STATIC_MAP134_CONVERTED_PIN),
             (STATIC_MAP93_PATH, STATIC_MAP93_PIN, (93,), STATIC_MAP93_SOURCE_PIN, STATIC_MAP93_CONVERTED_PIN),
             (STATIC_MAP107_PATH, STATIC_MAP107_PIN, (107,), STATIC_MAP107_SOURCE_PIN, STATIC_MAP107_CONVERTED_PIN),
-            (STATIC_MAP33_PATH, STATIC_MAP33_PIN, (33,), STATIC_MAP33_SOURCE_PIN, STATIC_MAP33_CONVERTED_PIN))
+            (STATIC_MAP33_PATH, STATIC_MAP33_PIN, (33,), STATIC_MAP33_SOURCE_PIN, STATIC_MAP33_CONVERTED_PIN),
+            (STATIC_MAP29_PATH, STATIC_MAP29_PIN, (29,), STATIC_MAP29_SOURCE_PIN, STATIC_MAP29_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -345,6 +352,23 @@ class MapConfiguration:
                 current[33]['sourceNullRendererEvidence']['detailCatalog'] = {
                     'path': STATIC_MAP33_NULL_PATH, 'sha256': STATIC_MAP33_NULL_PIN}
                 current[33]['sourceUnexportedDependencyEvidence'] = extra
+            if 29 in current:
+                boundary = read_pinned_plain(configuration_root, STATIC_MAP29_BOUNDARY_PATH, STATIC_MAP29_BOUNDARY_PIN)
+                if (boundary.get('schema') != 'map29-undeclared-inactive-tile-sprite-boundary-v1'
+                        or boundary.get('sourceSceneSha256') != current[29]['sourceSceneSha256']
+                        or boundary.get('sourceScenePath') != self._guid_linkage[29]['sourceScenePath']
+                        or boundary.get('edgeClassification') != 'AuthoredInactiveTilemapDependencies'
+                        or boundary.get('activityEvidenceScope') != 'SerializedInitialStateOnly'
+                        or boundary.get('sourceCellCount') != 14297 or boundary.get('renderedCellCount') != 0
+                        or boundary.get('unknownSpriteGuids') != sorted(x['guid'] for x in current[29]['unknownEdges'])
+                        or len(boundary.get('unknownSpriteGuids', [])) != 10
+                        or current[29]['declaredRenderingSourceDependenciesByteClosed'] is not False
+                        or any(boundary.get(k) is not False for k in ('gameObjectLocallyActive',
+                            'exportedTilemapActive', 'guidPathIdentityInferred', 'sourceAbsenceClaimed',
+                            'declaredSourceIndexMutated', 'closureGateRelaxed', 'renderReady', 'runtimeActivation',
+                            'missingCurrentActiveRenderBytesClaimed', 'runtimeCannotActivateLayerClaimed'))):
+                    raise ValueError('map29_inactive_tilemap_boundary_scope_mismatch')
+                current[29]['sourceInactiveTilemapBoundaryEvidence'] = boundary
             # Keep ordinary authoring queries bounded; full indexed edges stay in the pinned catalog.
             heavy = {'sourceGuidIndex', 'verifiedSourceIdentities', 'verifiedTextureIdentities',
                      'edges', 'independentConvertedPngWitnessGuids'}

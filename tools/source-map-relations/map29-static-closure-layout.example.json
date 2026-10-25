@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "29": {
+      "name": "10029_yangzhou",
+      "mapPayload": "../../client/assets/maps/10029_yangzhou/map.json",
+      "renderPayload": "../../client/assets/maps/10029_yangzhou/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map29/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "599de3da6841802c473de866987c56b5c3c2fdadb8cc447567cc775c273fa023",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map29/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "468b8c91f617f6aed69ea9cb68139d1c97ed24309f8dff71c8266be373aa8761"
+}
