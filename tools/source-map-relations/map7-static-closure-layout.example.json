@@ -1,0 +1,19 @@
+{
+  "unityRoot": "../../../original-unity",
+  "conversionManifest": "../../client/assets/maps/conversion-manifest.json",
+  "renderManifest": "../../client/assets/maps/source-rendering-manifest.json",
+  "convertedPngRoot": "../..",
+  "maps": {
+    "7": {
+      "name": "10007_shaolin",
+      "mapPayload": "../../client/assets/maps/10007_shaolin/map.json",
+      "renderPayload": "../../client/assets/maps/10007_shaolin/rendering.json.gz"
+    }
+  },
+  "sceneAssociationIndex": "../../config/source-map-guid-linkage/linkage.v1.json.gz",
+  "sceneAssociationSha256": "969b78f2fa4cdb1756958764f15223b0841372c3e7d401b2d645c4a2b76785bc",
+  "sourceReceiptIndex": "../../config/source-map-render-closure-map7/source-witnesses.v1.json.gz",
+  "sourceReceiptSha256": "eb1db7e4c2c99645f174e327a6ff97c60d1aa76f733d52c6716c86ffe64bc565",
+  "convertedReceiptIndex": "../../config/source-map-render-closure-map7/converted-texture-witnesses.v1.json",
+  "convertedReceiptSha256": "54adb4be50152b8829cf40472b362832658e2cbbc1d2658ad83800ba7b9210fa"
+}

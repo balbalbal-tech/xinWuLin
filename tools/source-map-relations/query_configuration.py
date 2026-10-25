@@ -91,6 +91,14 @@ STATIC_MAP22_PATH = 'source-map-render-closure-map22/closure.v1.json.gz'
 STATIC_MAP22_PIN = 'f07b1dc446e3a966d6fb284297db8a3062fb555c8b1e94a2156f27d8e34cff7b'
 STATIC_MAP22_SOURCE_PIN = 'd2695469359e696e9d13213e5bf932269fe06939d4fac55061173368f94721f1'
 STATIC_MAP22_CONVERTED_PIN = '7361f5c947c1ebcb060ee621886e26eb87b02308fa79309e8f1995d27c538d28'
+STATIC_MAP7_PATH = 'source-map-render-closure-map7/closure.v1.json.gz'
+STATIC_MAP7_PIN = '664b73c4119cdf0350386a344bd6058154523792fc32afaa7097c2a87fc0f1ab'
+STATIC_MAP7_SOURCE_PIN = 'eb1db7e4c2c99645f174e327a6ff97c60d1aa76f733d52c6716c86ffe64bc565'
+STATIC_MAP7_CONVERTED_PIN = '54adb4be50152b8829cf40472b362832658e2cbbc1d2658ad83800ba7b9210fa'
+STATIC_MAP7_HIERARCHY_PATH = 'source-map-render-closure-map7/source-hierarchy-evidence.json.gz'
+STATIC_MAP7_HIERARCHY_PIN = 'cae9859e3aa9bab7f215c31226bcd2372c868ea01a98b23caf5258607a79cff4'
+STATIC_MAP7_COVERAGE_PATH = 'source-map-render-closure-map7/omitted-source-asset-coverage.json.gz'
+STATIC_MAP7_COVERAGE_PIN = '31abde95ffdae9867ca5eabef72ed3eee3d5747d9732c0710782f418e432fc8e'
 STATIC_MAP5_MATERIAL_PATH = 'source-map-render-closure-map5/material-evidence.json'
 STATIC_MAP5_MATERIAL_PIN = 'a734f924208015d8aa340a287bb59acc88ae6cd39d00f748e79d6fdb541096a9'
 STATIC_MAP5_DISCOVERY_PATH = 'source-map-render-closure-map5/material-texture-discovery-boundary.json'
@@ -323,7 +331,8 @@ class MapConfiguration:
             (STATIC_MAP1_PATH, STATIC_MAP1_PIN, (1,), STATIC_MAP1_SOURCE_PIN, STATIC_MAP1_CONVERTED_PIN),
             (STATIC_MAP34_PATH, STATIC_MAP34_PIN, (34,), STATIC_MAP34_SOURCE_PIN, STATIC_MAP34_CONVERTED_PIN),
             (STATIC_MAP5_PATH, STATIC_MAP5_PIN, (5,), STATIC_MAP5_SOURCE_PIN, STATIC_MAP5_CONVERTED_PIN),
-            (STATIC_MAP22_PATH, STATIC_MAP22_PIN, (22,), STATIC_MAP22_SOURCE_PIN, STATIC_MAP22_CONVERTED_PIN))
+            (STATIC_MAP22_PATH, STATIC_MAP22_PIN, (22,), STATIC_MAP22_SOURCE_PIN, STATIC_MAP22_CONVERTED_PIN),
+            (STATIC_MAP7_PATH, STATIC_MAP7_PIN, (7,), STATIC_MAP7_SOURCE_PIN, STATIC_MAP7_CONVERTED_PIN))
         for closure_path, closure_pin, expected_maps, source_pin, converted_pin in bundles:
             if not (Path(configuration_root) / closure_path).parent.exists():
                 continue
@@ -348,6 +357,27 @@ class MapConfiguration:
                         or evidence['integrityStatus'] != 'PASS'
                         or any(evidence[k] is not False for k in ('runtimeActivation', 'renderReady', 'physicalSceneBindingProven'))):
                     raise ValueError('static_closure_identity_or_admission_mismatch')
+            if 7 in current:
+                hierarchy = read_pinned(configuration_root, STATIC_MAP7_HIERARCHY_PATH, STATIC_MAP7_HIERARCHY_PIN)
+                coverage = read_pinned(configuration_root, STATIC_MAP7_COVERAGE_PATH, STATIC_MAP7_COVERAGE_PIN)
+                if (hierarchy.get('schema') != 'map7-exact-serialized-hierarchy-evidence-v1'
+                        or hierarchy.get('unityRevision') != UNITY
+                        or hierarchy.get('sourceSceneSha256') != current[7]['sourceSceneSha256']
+                        or coverage.get('sourceSceneSha256') != current[7]['sourceSceneSha256']
+                        or hierarchy.get('unexportedNonNullSpriteCount') != 87
+                        or hierarchy.get('allUnexportedSpritesHaveVerifiedInactiveAncestor') is not True
+                        or hierarchy.get('sourceHierarchyActiveEnabledMeshRendererCount') != 0
+                        or coverage.get('mapPayloadRetainsAll87InactiveSpriteRecords') is not True
+                        or coverage.get('mapPayloadRetainsEnabledButInactiveMeshRecord') is not True
+                        or len(coverage.get('directOriginalInactiveSpriteTextureEdgesVerified', [])) != 8
+                        or coverage.get('inactiveOriginalTexturePathsNotConverted') != 8
+                        or any(coverage.get(k) is not False for k in ('renderReady','runtimeActivation','sourceSemanticCompletenessClaimed','globalAssetAbsenceClaimed'))):
+                    raise ValueError('map7_inactive_source_boundary_scope_mismatch')
+                current[7]['sourceSerializedHierarchyBoundaryEvidence'] = {k:v for k,v in hierarchy.items() if k not in ('unexportedSpriteRows','enabledMeshRendererRows')}
+                current[7]['sourceSerializedHierarchyBoundaryEvidence']['detailCatalog'] = {'path': STATIC_MAP7_HIERARCHY_PATH, 'sha256': STATIC_MAP7_HIERARCHY_PIN}
+                current[7]['sourceInactiveOriginalAssetCoverageEvidence'] = {k:v for k,v in coverage.items() if k not in ('unexportedSpriteRows','enabledMeshRendererRows','exactCacheMatches','currentDeclaredMetaMatches','directOriginalInactiveSpriteTextureEdgesVerified')}
+                current[7]['sourceInactiveOriginalAssetCoverageEvidence']['verifiedOriginalInactiveSpriteTextureEdgeCount'] = 8
+                current[7]['sourceInactiveOriginalAssetCoverageEvidence']['detailCatalog'] = {'path': STATIC_MAP7_COVERAGE_PATH, 'sha256': STATIC_MAP7_COVERAGE_PIN}
             if 5 in current:
                 material = read_pinned_plain(configuration_root, STATIC_MAP5_MATERIAL_PATH, STATIC_MAP5_MATERIAL_PIN)
                 discovery = read_pinned_plain(configuration_root, STATIC_MAP5_DISCOVERY_PATH, STATIC_MAP5_DISCOVERY_PIN)
