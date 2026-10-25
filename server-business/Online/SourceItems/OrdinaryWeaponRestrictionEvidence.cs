@@ -51,11 +51,11 @@ internal static class OrdinaryWeaponRestrictionEvidenceView
     }
 
     // Caller must bind exact pinned table, physical row and tuple first. Only
-    // ordinary weapons and traced cloth/cap/shoe/ring details reach the common path.
+    // ordinary weapons and traced cloth/cap/shoe/ring/horse details reach the common path.
     internal static SourceEquipmentRestrictionEvidence ReadAuthenticated(
         int physicalLine,string rawRowSha256,int detail,IReadOnlyList<string> cells)
     {
-        if(cells.Count!=30||!(detail is >=0 and <=14 or >=100 and <=103 or >=108 and <=110))
+        if(cells.Count!=30||!(detail is >=0 and <=14 or >=100 and <=103 or 105 or >=108 and <=110))
             throw new InvalidDataException("equipment_restriction_source_domain");
         var numeric=new[]{SourceRestrictionInteger.Read(cells[15]),SourceRestrictionInteger.Read(cells[16]),SourceRestrictionInteger.Read(cells[27])};
         if(numeric.Any(n=>n.Value is null))throw new InvalidDataException("weapon_restriction_numeric_evidence_domain");

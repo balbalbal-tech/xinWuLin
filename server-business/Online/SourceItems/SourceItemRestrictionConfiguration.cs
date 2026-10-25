@@ -11,7 +11,8 @@ internal enum SourceItemRestrictionCompleteness
     UnsupportedNumericDomain,
     RecoveredCapSubset,
     RecoveredShoeSubset,
-    RecoveredRingSubset
+    RecoveredRingSubset,
+    RecoveredHorseSubset
 }
 
 // The descriptor retains all raw cells, including blank versus numeric zero.
@@ -35,7 +36,8 @@ internal sealed class SourceItemRestrictionConfiguration
         new("settings/item/cloth.txt","250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6","6ca6249ec88f42b7d788f3397bbf98d95263d31c",[100,109],SourceItemRestrictionCompleteness.RecoveredClothSubset),
         new("settings/item/cap.txt","d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439","1921fb4c1e72ff2c5547baa30a69057840f4518c",[103,108],SourceItemRestrictionCompleteness.RecoveredCapSubset),
         new("settings/item/shoe.txt","f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea","f790c63c0e633b1afc78c950ede0f4cb9b03bea7",[101,110],SourceItemRestrictionCompleteness.RecoveredShoeSubset),
-        new("settings/item/ring.txt","a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448","b6bd08d80bb7cc86d883544db5ef7707e36980d3",[102],SourceItemRestrictionCompleteness.RecoveredRingSubset)
+        new("settings/item/ring.txt","a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448","b6bd08d80bb7cc86d883544db5ef7707e36980d3",[102],SourceItemRestrictionCompleteness.RecoveredRingSubset),
+        new("settings/item/horse.txt","df600ad11a587baf5ea010d653013bf8b4cae36ed4fb05e0c6cebe10ee72bcdb","d0d0cdb65d5c1e30dc2da3dec01c778e7b9b3c59",[105],SourceItemRestrictionCompleteness.RecoveredHorseSubset)
     ];
     private readonly IReadOnlyDictionary<string,Lazy<byte[]>> familyBytes;
     private readonly SourceItemConfiguration configuration;
