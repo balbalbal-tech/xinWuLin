@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "scope": "actual31 map retained-source population; exact raw wire replay and Godot CPU scene/geometry evidence",
+  "compression": "gzip level9 mtime0; decompressed bytes exactly equal original retained reports",
+  "successfulRuns": [
+    {
+      "batchId": "01",
+      "runId": "20261026T162855Z-5-batch01",
+      "route": [
+        25,
+        36,
+        170,
+        33,
+        3,
+        38
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T162855Z-5-batch01/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T162855Z-5-batch01/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T162855Z-5-batch01/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T162855Z-5-batch01/process-result.json",
+        "population-audit.json": "runs/20261026T162855Z-5-batch01/population-audit.json.gz"
+      }
+    },
+    {
+      "batchId": "02",
+      "runId": "20261026T162923Z-69-batch02",
+      "route": [
+        25,
+        35,
+        14,
+        93,
+        22,
+        105
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T162923Z-69-batch02/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T162923Z-69-batch02/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T162923Z-69-batch02/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T162923Z-69-batch02/process-result.json",
+        "population-audit.json": "runs/20261026T162923Z-69-batch02/population-audit.json.gz"
+      }
+    },
+    {
+      "batchId": "03",
+      "runId": "20261026T162951Z-133-batch03",
+      "route": [
+        25,
+        5,
+        37,
+        8,
+        9,
+        67
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T162951Z-133-batch03/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T162951Z-133-batch03/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T162951Z-133-batch03/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T162951Z-133-batch03/process-result.json",
+        "population-audit.json": "runs/20261026T162951Z-133-batch03/population-audit.json.gz"
+      }
+    },
+    {
+      "batchId": "04",
+      "runId": "20261026T163020Z-199-batch04",
+      "route": [
+        25,
+        41,
+        34,
+        39,
+        168,
+        71
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T163020Z-199-batch04/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T163020Z-199-batch04/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T163020Z-199-batch04/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T163020Z-199-batch04/process-result.json",
+        "population-audit.json": "runs/20261026T163020Z-199-batch04/population-audit.json.gz"
+      }
+    },
+    {
+      "batchId": "05",
+      "runId": "20261026T163048Z-264-batch05",
+      "route": [
+        25,
+        134,
+        1,
+        2,
+        27,
+        29
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T163048Z-264-batch05/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T163048Z-264-batch05/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T163048Z-264-batch05/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T163048Z-264-batch05/process-result.json",
+        "population-audit.json": "runs/20261026T163048Z-264-batch05/population-audit.json.gz"
+      }
+    },
+    {
+      "batchId": "06",
+      "runId": "20261026T163116Z-328-batch06",
+      "route": [
+        25,
+        7,
+        12,
+        4,
+        86,
+        107
+      ],
+      "files": {
+        "wire.jsonl": "runs/20261026T163116Z-328-batch06/wire.jsonl.gz",
+        "wire-latest.json": "runs/20261026T163116Z-328-batch06/wire-latest.json.gz",
+        "population-nodes.json": "runs/20261026T163116Z-328-batch06/population-nodes.json.gz",
+        "process-result.json": "runs/20261026T163116Z-328-batch06/process-result.json",
+        "population-audit.json": "runs/20261026T163116Z-328-batch06/population-audit.json.gz"
+      }
+    }
+  ],
+  "failedRunsPreserved": [
+    {
+      "runId": "20261026T160638Z-2-batch01",
+      "batchId": "01",
+      "route": [
+        25,
+        36,
+        170,
+        33,
+        3,
+        38
+      ],
+      "failureClass": "PRODUCT_GUIDE_LIFECYCLE",
+      "failedCheck": "NEW_guide_real_wulai_model_name_and_entry_position_separate_from_source",
+      "originalPlanSha256": "65d058907a3dd43a2c47bdf296daa79258f03d803fad39a8d86ad69e7a11f9a5",
+      "originalQaRevision": "v1",
+      "files": {
+        "wire.jsonl": "failures/20261026T160638Z-2-batch01/wire.jsonl.gz",
+        "wire-latest.json": "failures/20261026T160638Z-2-batch01/wire-latest.json.gz",
+        "population-nodes.json": "failures/20261026T160638Z-2-batch01/population-nodes.json.gz",
+        "process-result.json": "failures/20261026T160638Z-2-batch01/process-result.json"
+      }
+    },
+    {
+      "runId": "20261026T162519Z-2-batch01",
+      "batchId": "01",
+      "route": [
+        25,
+        36,
+        170,
+        33,
+        3,
+        38
+      ],
+      "failureClass": "QA_EXACT_ROAD_NODE_NAME",
+      "failedCheck": "source_map_resource_node_matches_current31_configuration",
+      "originalPlanSha256": "b23286b1bf88c04fb1851525f8a3dfb7d878ddec726c50e8e83f07b17654b68c",
+      "originalQaRevision": "v3",
+      "files": {
+        "wire.jsonl": "failures/20261026T162519Z-2-batch01/wire.jsonl.gz",
+        "wire-latest.json": "failures/20261026T162519Z-2-batch01/wire-latest.json.gz",
+        "population-nodes.json": "failures/20261026T162519Z-2-batch01/population-nodes.json.gz",
+        "process-result.json": "failures/20261026T162519Z-2-batch01/process-result.json"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4053,
+      "sha256": "8487a98363367b051d545a4470899b2ce13bce2c541731620d0847b3c017ae1d",
+      "gitBlob": "3f44883fa4c9367d081f378af185b1661136b411",
+      "originalSourcePath": "new-world-population-acceptance-20261026/publication-overlay/docs/verification/new-world-population-20261026/README.md",
+      "sourceSha256": "8487a98363367b051d545a4470899b2ce13bce2c541731620d0847b3c017ae1d"
+    },
+    {
+      "path": "audit-source/observe_roster.py",
+      "bytes": 3511,
+      "sha256": "449d293d0d061684d8562f9e05e4f62589254b4beda44ef2e853143816ae9135",
+      "gitBlob": "b2836aa8abe9299e1ae6a0b6d547e6421b6a30e3",
+      "originalSourcePath": "new-world-population-acceptance-20261026/observe_roster.py",
+      "sourceSha256": "449d293d0d061684d8562f9e05e4f62589254b4beda44ef2e853143816ae9135"
+    },
+    {
+      "path": "audit-source/population_acceptance.v1.gd.gz",
+      "bytes": 5610,
+      "sha256": "ba2041de99ea6cf9faedd280342711ce11cffbae6a213800fdb276dce113c313",
+      "gitBlob": "ccedcc031db5cfc09aca2985bb5c81d50008e4d0",
+      "originalSourcePath": "new-world-population-acceptance-20261026/revisions/v1/population_acceptance.gd",
+      "sourceSha256": "e84a5e890e1abcd79c1fa5ecaedd45b66b91118683215ef5026a6b455e690c38",
+      "encoding": "gzip",
+      "decodedBytes": 19662,
+      "decodedSha256": "e84a5e890e1abcd79c1fa5ecaedd45b66b91118683215ef5026a6b455e690c38"
+    },
+    {
+      "path": "audit-source/population_acceptance.v3.gd.gz",
+      "bytes": 7006,
+      "sha256": "a5f88ec11664b44daa2890a9464c40771c6d0081f17d8a229f750fc372ff707d",
+      "gitBlob": "c86e4a16bfd38012c7100b4c3bfbb2a0e275cad1",
+      "originalSourcePath": "new-world-population-acceptance-20261026/revisions/v3/population_acceptance.gd",
+      "sourceSha256": "2ae0136177cd7499aa15c4189189c020183e7395728ac607b391acec089f9756",
+      "encoding": "gzip",
+      "decodedBytes": 25681,
+      "decodedSha256": "2ae0136177cd7499aa15c4189189c020183e7395728ac607b391acec089f9756"
+    },
+    {
+      "path": "audit-source/population_acceptance.v4.gd",
+      "bytes": 26894,
+      "sha256": "82a39f15e53726ef956a1d1136cb90586bc163f494d0cdce502140776d0e7834",
+      "gitBlob": "dab8341cc7d3e6e5a57b4a4012590e402eba784d",
+      "originalSourcePath": "new-world-population-acceptance-20261026/qa/population_acceptance.gd",
+      "sourceSha256": "82a39f15e53726ef956a1d1136cb90586bc163f494d0cdce502140776d0e7834"
+    },
+    {
+      "path": "audit-source/prepare_plan.py",
+      "bytes": 11952,
+      "sha256": "9fe95eb4fb532eca8a01cc620340d205b37b7a4f200fa3953d631629df001e0c",
+      "gitBlob": "98d4839ce84a3c956bdfb04c8e77f03ad450c661",
+      "originalSourcePath": "new-world-population-acceptance-20261026/prepare_plan.py",
+      "sourceSha256": "9fe95eb4fb532eca8a01cc620340d205b37b7a4f200fa3953d631629df001e0c"
+    },
+    {
+      "path": "audit-source/replay_actual_runs.py",
+      "bytes": 4509,
+      "sha256": "876c3942965212f1e942cf76b0f0361c2c80787979efa8d8480bea0e0d087a5b",
+      "gitBlob": "62797cb3485d73728acac9829d1698a4fedd9c9d",
+      "originalSourcePath": "new-world-population-acceptance-20261026/replay_actual_runs.py",
+      "sourceSha256": "876c3942965212f1e942cf76b0f0361c2c80787979efa8d8480bea0e0d087a5b"
+    },
+    {
+      "path": "audit-source/roster-tests.log",
+      "bytes": 1605,
+      "sha256": "49fdad59bafceb0c9d6db5856d3108d12d04995d3ffa3341be6e9ca6f7343138",
+      "gitBlob": "dd02774ee565c984514e1f55fbd795eb9dea25ed",
+      "originalSourcePath": "new-world-population-acceptance-20261026/tests/roster-tests.log",
+      "sourceSha256": "49fdad59bafceb0c9d6db5856d3108d12d04995d3ffa3341be6e9ca6f7343138"
+    },
+    {
+      "path": "audit-source/run_root_serial.py",
+      "bytes": 6921,
+      "sha256": "dfa3144e2e83bbfe85a1ad32bb47467bd381a9fe020aa92e3bf447e4e72475b7",
+      "gitBlob": "46cfb68efd4d7bd4b0a9d537c4e9d3ceb2c89fef",
+      "originalSourcePath": "new-world-population-acceptance-20261026/run_root_serial.py",
+      "sourceSha256": "dfa3144e2e83bbfe85a1ad32bb47467bd381a9fe020aa92e3bf447e4e72475b7"
+    },
+    {
+      "path": "audit-source/summarize_runs.py",
+      "bytes": 2749,
+      "sha256": "0a8a528d5811b9acdfdff6a1bf837629026df2d35157e013f8490daf2eadbc8a",
+      "gitBlob": "e484bd702525475116da16a0e7d92feba07aa0ff",
+      "originalSourcePath": "new-world-population-acceptance-20261026/summarize_runs.py",
+      "sourceSha256": "0a8a528d5811b9acdfdff6a1bf837629026df2d35157e013f8490daf2eadbc8a"
+    },
+    {
+      "path": "audit-source/test_roster_audit.py",
+      "bytes": 4652,
+      "sha256": "a2760bc3c6e3e16d046e022d268034b35d2fe5893a7a5cd243b9e3ccb1df1e0b",
+      "gitBlob": "5402a04c6a4eec1308ec59cfd46206a31aa6fc5b",
+      "originalSourcePath": "new-world-population-acceptance-20261026/tests/test_roster_audit.py",
+      "sourceSha256": "a2760bc3c6e3e16d046e022d268034b35d2fe5893a7a5cd243b9e3ccb1df1e0b"
+    },
+    {
+      "path": "audit-source/validate_run.py",
+      "bytes": 4130,
+      "sha256": "d7075eca5acd0cabd79cc1fd761202b64e039aff36de02161b32cd7a61576eb0",
+      "gitBlob": "0ab8d6e128b5986b34f4f5b28410e4db249f6785",
+      "originalSourcePath": "new-world-population-acceptance-20261026/validate_run.py",
+      "sourceSha256": "d7075eca5acd0cabd79cc1fd761202b64e039aff36de02161b32cd7a61576eb0"
+    },
+    {
+      "path": "evidence/final-postflight.json",
+      "bytes": 504,
+      "sha256": "15214601f22823c70b37aea5888f9c88720ac21d2a146d6057f8de2fd7c5feae",
+      "gitBlob": "0999f8b604d9b5f4f27460a234a4ca9844eed92b",
+      "originalSourcePath": "new-world-population-acceptance-20261026/final-postflight.json",
+      "sourceSha256": "15214601f22823c70b37aea5888f9c88720ac21d2a146d6057f8de2fd7c5feae"
+    },
+    {
+      "path": "evidence/guide-lifecycle-failure-and-qa-correction.json",
+      "bytes": 2500,
+      "sha256": "e4656d7f1509cea38e47105c0df1ec06a7574f7ce767bfbda88b8b6c446d000d",
+      "gitBlob": "9b34a09d9366511ed765594c3e08abedf48f631e",
+      "originalSourcePath": "new-world-population-acceptance-20261026/guide-lifecycle-failure-and-qa-correction.json",
+      "sourceSha256": "e4656d7f1509cea38e47105c0df1ec06a7574f7ce767bfbda88b8b6c446d000d"
+    },
+    {
+      "path": "evidence/independent-replay-audit.json",
+      "bytes": 3013,
+      "sha256": "aecf61a108fe1fb727602c210bad659e9b53a609edf49ca4f396ff35010d57f2",
+      "gitBlob": "a63b71bfcb178f0e4d81a6523f3f01b6c0987029",
+      "originalSourcePath": "new-world-population-acceptance-20261026/independent-replay-audit.json",
+      "sourceSha256": "aecf61a108fe1fb727602c210bad659e9b53a609edf49ca4f396ff35010d57f2"
+    },
+    {
+      "path": "evidence/plan.json.gz",
+      "bytes": 896876,
+      "sha256": "2155b8bd200f304b6608595b6da43aad865c301fac69d3306e55ec664c931113",
+      "gitBlob": "7f32c0791b07f3b4c0161f2f35172b3c152dd8c4",
+      "originalSourcePath": "new-world-population-acceptance-20261026/qa/plan.json",
+      "sourceSha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e",
+      "encoding": "gzip",
+      "decodedBytes": 9077537,
+      "decodedSha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e"
+    },
+    {
+      "path": "evidence/post-run-evidence-manifest.json",
+      "bytes": 1110,
+      "sha256": "4708a65094822f9cb07427ddf5dec674dd9755f58e8508c476e28b3449ae4856",
+      "gitBlob": "64828fd08f7d170c8ddc5768966bdfec151f2597",
+      "originalSourcePath": "new-world-population-acceptance-20261026/post-run-evidence-manifest.json",
+      "sourceSha256": "4708a65094822f9cb07427ddf5dec674dd9755f58e8508c476e28b3449ae4856"
+    },
+    {
+      "path": "evidence/prepared-manifest.json",
+      "bytes": 3145,
+      "sha256": "936d82ae4b538e36e775e55139ac429b2495fe9a4d391349e2b23e0257970bdd",
+      "gitBlob": "4c1314f281233182165354fa4fc4f658ce7615b9",
+      "originalSourcePath": "new-world-population-acceptance-20261026/prepared-manifest.json",
+      "sourceSha256": "936d82ae4b538e36e775e55139ac429b2495fe9a4d391349e2b23e0257970bdd"
+    },
+    {
+      "path": "evidence/runtime-aggregate.json",
+      "bytes": 26693,
+      "sha256": "7127b66a0e5b8f9371717b458f52f1d25f74c7270d4f4f5bca24f58539de605c",
+      "gitBlob": "ce301c7fb1e7ddf321712a063f7fe0e9d320721c",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runtime-aggregate.json",
+      "sourceSha256": "7127b66a0e5b8f9371717b458f52f1d25f74c7270d4f4f5bca24f58539de605c"
+    },
+    {
+      "path": "evidence/runtime-population-identity-matrix.json.gz",
+      "bytes": 377258,
+      "sha256": "2fdc14424a26968dabb8547b3b26315022ebce3e60dbb27530048c3680a7f3f9",
+      "gitBlob": "299d57d9a5567d6f59bc57bf02946189ab066e10",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runtime-population-identity-matrix.json",
+      "sourceSha256": "2ac3c99bf85825d1bcf251f8d00e17fa92fb8a3622e6828b95de57c3fde0bba6",
+      "encoding": "gzip",
+      "decodedBytes": 1787982,
+      "decodedSha256": "2ac3c99bf85825d1bcf251f8d00e17fa92fb8a3622e6828b95de57c3fde0bba6"
+    },
+    {
+      "path": "failures/20261026T160638Z-2-batch01/population-nodes.json.gz",
+      "bytes": 12375,
+      "sha256": "ce94c2de0f302938302aa4e13aa18174385feb3d9d8d3151d920375f9422c859",
+      "gitBlob": "4a0e8ce130e2633e3e87ec89b2690aa81f15011f",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T160638Z-2-batch01/population-nodes.json",
+      "sourceSha256": "88938648ba10482917c3665f5e01b2cf96347dd65511c30fed6a9289ec80c0b1",
+      "encoding": "gzip",
+      "decodedBytes": 170878,
+      "decodedSha256": "88938648ba10482917c3665f5e01b2cf96347dd65511c30fed6a9289ec80c0b1"
+    },
+    {
+      "path": "failures/20261026T160638Z-2-batch01/process-result.json",
+      "bytes": 929,
+      "sha256": "4414b5fc92fff88f6abd25dda679ea94f9047fede13ee83e6ba426e0ae0e105f",
+      "gitBlob": "79828356010dd314a5cf3475932db02f32939439",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T160638Z-2-batch01/process-result.json",
+      "sourceSha256": "4414b5fc92fff88f6abd25dda679ea94f9047fede13ee83e6ba426e0ae0e105f"
+    },
+    {
+      "path": "failures/20261026T160638Z-2-batch01/wire-latest.json.gz",
+      "bytes": 596,
+      "sha256": "593d8b46a2338b2a09345575b77a94ec5d7a26222cc0838ec59a8d2997a11681",
+      "gitBlob": "8404bca624542544bd0439ad8605c0695f663831",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T160638Z-2-batch01/wire-latest.json",
+      "sourceSha256": "50f9a3f76a6ee3c7ac98b5e7bacaff5c49be5b6c134132b2e460950a2ea6d536",
+      "encoding": "gzip",
+      "decodedBytes": 1451,
+      "decodedSha256": "50f9a3f76a6ee3c7ac98b5e7bacaff5c49be5b6c134132b2e460950a2ea6d536"
+    },
+    {
+      "path": "failures/20261026T160638Z-2-batch01/wire.jsonl.gz",
+      "bytes": 8858,
+      "sha256": "5d8c72598a485fd7fa0571301371c194c0f96fae13e8eb129dae17bcc3937600",
+      "gitBlob": "e29580fef66a494ef6bf56bad6b689a9724b8ee1",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T160638Z-2-batch01/wire.jsonl",
+      "sourceSha256": "66af9ced6d50874fa5dfacebb41532e760e7ae93672ec96021647fabf9332545",
+      "encoding": "gzip",
+      "decodedBytes": 72072,
+      "decodedSha256": "66af9ced6d50874fa5dfacebb41532e760e7ae93672ec96021647fabf9332545"
+    },
+    {
+      "path": "failures/20261026T162519Z-2-batch01/population-nodes.json.gz",
+      "bytes": 140332,
+      "sha256": "7efbfb171b1864548f9c804d59331e97dc7afa3378b529d70157a9f3cba499fb",
+      "gitBlob": "688adaff3d170963f557c0f86609b3eb7a7ba34b",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162519Z-2-batch01/population-nodes.json",
+      "sourceSha256": "245d7250c93f3ac2b3838415df29b19b3c2c81f1bb0b19d91489e975a92d9db2",
+      "encoding": "gzip",
+      "decodedBytes": 4205098,
+      "decodedSha256": "245d7250c93f3ac2b3838415df29b19b3c2c81f1bb0b19d91489e975a92d9db2"
+    },
+    {
+      "path": "failures/20261026T162519Z-2-batch01/process-result.json",
+      "bytes": 913,
+      "sha256": "5008187b9d54972faddd55def07ada49638776edccf6a8d6af2f0a14d6f6ba83",
+      "gitBlob": "480a22988d3092f09b06f3b73a0adc1453ff37de",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162519Z-2-batch01/process-result.json",
+      "sourceSha256": "5008187b9d54972faddd55def07ada49638776edccf6a8d6af2f0a14d6f6ba83"
+    },
+    {
+      "path": "failures/20261026T162519Z-2-batch01/wire-latest.json.gz",
+      "bytes": 2717,
+      "sha256": "b75f46467a5e3a0d25d0e3da79c3654d6eb0cfe7d1e182be127eb775e8c4ec1d",
+      "gitBlob": "b4d79ba2caddb13fc62ad86d31d08c240c6c595e",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162519Z-2-batch01/wire-latest.json",
+      "sourceSha256": "f8f2ef61bff586ca36f5d11126a22f0ab5a60abb635155818cb8138e42bcea1e",
+      "encoding": "gzip",
+      "decodedBytes": 12588,
+      "decodedSha256": "f8f2ef61bff586ca36f5d11126a22f0ab5a60abb635155818cb8138e42bcea1e"
+    },
+    {
+      "path": "failures/20261026T162519Z-2-batch01/wire.jsonl.gz",
+      "bytes": 83143,
+      "sha256": "a9a6c4eccef2a62b9e42408e04f43729accaa8fd1a2d78a3d4b7cd4fbb11952f",
+      "gitBlob": "a79bebc124a3eab0412e9b65862b3fe78322aa16",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162519Z-2-batch01/wire.jsonl",
+      "sourceSha256": "bf2e63c0c9ab5c36d2d4d8822d49d4d64e713b90a08f97b8bce7fc3f84a1cd19",
+      "encoding": "gzip",
+      "decodedBytes": 895132,
+      "decodedSha256": "bf2e63c0c9ab5c36d2d4d8822d49d4d64e713b90a08f97b8bce7fc3f84a1cd19"
+    },
+    {
+      "path": "references/product-build-reference.json",
+      "bytes": 2542,
+      "sha256": "8aa7f3676abf6d59078d99c3292e83cf2fe710a0ed1428b260575363ea4593fa",
+      "gitBlob": "beff190e3827765f3ac6a4f3f88303d307d6bd2b",
+      "originalSourcePath": "new-world-population-acceptance-20261026/publication-overlay/docs/verification/new-world-population-20261026/references/product-build-reference.json",
+      "sourceSha256": "8aa7f3676abf6d59078d99c3292e83cf2fe710a0ed1428b260575363ea4593fa"
+    },
+    {
+      "path": "roster_audit.py",
+      "bytes": 6305,
+      "sha256": "e0f61e314b781f74c7e63cc66a6498303320ded26ead6492ea46c4a274cdcdc8",
+      "gitBlob": "da1a18d4f6c5b4fa1bccab2c375d305416dcb5ac",
+      "originalSourcePath": "new-world-population-acceptance-20261026/roster_audit.py",
+      "sourceSha256": "e0f61e314b781f74c7e63cc66a6498303320ded26ead6492ea46c4a274cdcdc8"
+    },
+    {
+      "path": "runs/20261026T162855Z-5-batch01/population-audit.json.gz",
+      "bytes": 753,
+      "sha256": "1ceaff145689478bdf283058a0821766a61c2a65bdb143ae9609586c7dba6054",
+      "gitBlob": "c19ee0b09be0ebf90a83d42596243ad6697d87d2",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162855Z-5-batch01/population-audit.json",
+      "sourceSha256": "7fa03b834fbf00cc9c64a4689e622c13485832d00927d0045d280fef23d3df36",
+      "encoding": "gzip",
+      "decodedBytes": 3058,
+      "decodedSha256": "7fa03b834fbf00cc9c64a4689e622c13485832d00927d0045d280fef23d3df36"
+    },
+    {
+      "path": "runs/20261026T162855Z-5-batch01/population-nodes.json.gz",
+      "bytes": 178631,
+      "sha256": "02485a4a43852d38689d3b51c7940621cfa575b6c89394e24a5955eabaf67115",
+      "gitBlob": "c4150a55350e77ed81fc91d40caa263aaf81998e",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162855Z-5-batch01/population-nodes.json",
+      "sourceSha256": "30958b8591fa8a9d9f97df6f0d3641e5e4a8a77343af72c889f6550e73221a5f",
+      "encoding": "gzip",
+      "decodedBytes": 5084247,
+      "decodedSha256": "30958b8591fa8a9d9f97df6f0d3641e5e4a8a77343af72c889f6550e73221a5f"
+    },
+    {
+      "path": "runs/20261026T162855Z-5-batch01/process-result.json",
+      "bytes": 895,
+      "sha256": "412127453e7b1d0233880e9010c408246737b9d19fe9d56c51474436a1592c66",
+      "gitBlob": "3535b7d90d899974e5357f934725acf6c84bbf0b",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162855Z-5-batch01/process-result.json",
+      "sourceSha256": "412127453e7b1d0233880e9010c408246737b9d19fe9d56c51474436a1592c66"
+    },
+    {
+      "path": "runs/20261026T162855Z-5-batch01/wire-latest.json.gz",
+      "bytes": 3394,
+      "sha256": "bb43557209a62caeb6c7da9fbc280c0b1cdede20c90a5c04b4870958d39ef001",
+      "gitBlob": "a6723afb25d04a0895ead6eb8e29c583257d31f6",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162855Z-5-batch01/wire-latest.json",
+      "sourceSha256": "268a9288ef00ea0012e17eeaf36c3a2c29ba28eabc488775844ee49c4f84ef20",
+      "encoding": "gzip",
+      "decodedBytes": 15943,
+      "decodedSha256": "268a9288ef00ea0012e17eeaf36c3a2c29ba28eabc488775844ee49c4f84ef20"
+    },
+    {
+      "path": "runs/20261026T162855Z-5-batch01/wire.jsonl.gz",
+      "bytes": 104043,
+      "sha256": "fe68dfbe03e4ffbd5e48ff8600e2f1fe8004faec0a7964ba06c3f8420d711428",
+      "gitBlob": "0f559d58948bce0fd966d6880c7a1d037656e80a",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162855Z-5-batch01/wire.jsonl",
+      "sourceSha256": "f481edf287366895cf08344595801fa64511ffaf7ad3cbcb94bfa2dcd6d2a380",
+      "encoding": "gzip",
+      "decodedBytes": 1113113,
+      "decodedSha256": "f481edf287366895cf08344595801fa64511ffaf7ad3cbcb94bfa2dcd6d2a380"
+    },
+    {
+      "path": "runs/20261026T162923Z-69-batch02/population-audit.json.gz",
+      "bytes": 770,
+      "sha256": "7e09eab8d8d801adc02d9be1f5c21eab1e6a90a29f01ed566a7eb606d68db1b3",
+      "gitBlob": "d26dd42f159224dbd7b452c57abf1053781aa9f5",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162923Z-69-batch02/population-audit.json",
+      "sourceSha256": "3078339127df1f679c84d2e41ea5afeae8a599f10f65b3aceba5c2575ea5193c",
+      "encoding": "gzip",
+      "decodedBytes": 3065,
+      "decodedSha256": "3078339127df1f679c84d2e41ea5afeae8a599f10f65b3aceba5c2575ea5193c"
+    },
+    {
+      "path": "runs/20261026T162923Z-69-batch02/population-nodes.json.gz",
+      "bytes": 159642,
+      "sha256": "ccdfbfac8ac5c250eab2a432649a182a93bd66b532d6ca8be704c596243e8779",
+      "gitBlob": "7561064f42773debd1198bd7a82253da6b443432",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162923Z-69-batch02/population-nodes.json",
+      "sourceSha256": "4a8a9fa7c3711292b98de2e7e64d13daaf7c6d6f8588a9651766fc8d912f5ac8",
+      "encoding": "gzip",
+      "decodedBytes": 4431337,
+      "decodedSha256": "4a8a9fa7c3711292b98de2e7e64d13daaf7c6d6f8588a9651766fc8d912f5ac8"
+    },
+    {
+      "path": "runs/20261026T162923Z-69-batch02/process-result.json",
+      "bytes": 895,
+      "sha256": "7244da4bd3e825878a8bd923d12e9de453c87a0f8fd94c8056fce2bbc99bcb3a",
+      "gitBlob": "11101a9ec347a4c915f3f07b14214ead45591f33",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162923Z-69-batch02/process-result.json",
+      "sourceSha256": "7244da4bd3e825878a8bd923d12e9de453c87a0f8fd94c8056fce2bbc99bcb3a"
+    },
+    {
+      "path": "runs/20261026T162923Z-69-batch02/wire-latest.json.gz",
+      "bytes": 3053,
+      "sha256": "46b885933ce6f58d044976065291b2cab659782e460a7a21095c6d6e01f912bc",
+      "gitBlob": "fedbc3a6565826e9c72fab65bf434e9adcfd1605",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162923Z-69-batch02/wire-latest.json",
+      "sourceSha256": "80f3d77bb28b77b45575c98ca2b5dd2764ffc9fa167850f8d2ae0be38091fcec",
+      "encoding": "gzip",
+      "decodedBytes": 14183,
+      "decodedSha256": "80f3d77bb28b77b45575c98ca2b5dd2764ffc9fa167850f8d2ae0be38091fcec"
+    },
+    {
+      "path": "runs/20261026T162923Z-69-batch02/wire.jsonl.gz",
+      "bytes": 92103,
+      "sha256": "2f14a40680fd21041492eca66eab682263171ffedaff173db2a98863337a1bb5",
+      "gitBlob": "b4ce62af2e6e57f785a146f71586f6ef8fbc3729",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162923Z-69-batch02/wire.jsonl",
+      "sourceSha256": "1fb8318a39299e0a6801dd664f06356989fee934b4e562bdffee2a25b5f42e1c",
+      "encoding": "gzip",
+      "decodedBytes": 981709,
+      "decodedSha256": "1fb8318a39299e0a6801dd664f06356989fee934b4e562bdffee2a25b5f42e1c"
+    },
+    {
+      "path": "runs/20261026T162951Z-133-batch03/population-audit.json.gz",
+      "bytes": 767,
+      "sha256": "708e46a81159f7746d8b44db0eb41e95c0a5167b5aaab7622e8f9fa5f4cab0d2",
+      "gitBlob": "a9bca0bc8a235db22f0b810be924c13bde407e77",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162951Z-133-batch03/population-audit.json",
+      "sourceSha256": "f7f8bafc5113156321ae310c774ded09dcfe47f424abd27a437a6fd18d21b298",
+      "encoding": "gzip",
+      "decodedBytes": 3066,
+      "decodedSha256": "f7f8bafc5113156321ae310c774ded09dcfe47f424abd27a437a6fd18d21b298"
+    },
+    {
+      "path": "runs/20261026T162951Z-133-batch03/population-nodes.json.gz",
+      "bytes": 219552,
+      "sha256": "ce5e7c6435f04679797343897a18612f7c5c5a1fe3996b840315200895d48aed",
+      "gitBlob": "34bd11d5943fc0a96c71125d0d6db03718e32ec6",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162951Z-133-batch03/population-nodes.json",
+      "sourceSha256": "f036a175288217c00dc4d227804c3e47c70bec5a825f962d7fc95421971f0c65",
+      "encoding": "gzip",
+      "decodedBytes": 6675541,
+      "decodedSha256": "f036a175288217c00dc4d227804c3e47c70bec5a825f962d7fc95421971f0c65"
+    },
+    {
+      "path": "runs/20261026T162951Z-133-batch03/process-result.json",
+      "bytes": 895,
+      "sha256": "68d87789afe0fc6af121df5fa293eb58514ebf469f3665dd49b97a9ed5233a56",
+      "gitBlob": "a2c9d6ab69b08a362e99543a4f3ce122a963d44c",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162951Z-133-batch03/process-result.json",
+      "sourceSha256": "68d87789afe0fc6af121df5fa293eb58514ebf469f3665dd49b97a9ed5233a56"
+    },
+    {
+      "path": "runs/20261026T162951Z-133-batch03/wire-latest.json.gz",
+      "bytes": 4498,
+      "sha256": "e8fd13bf7eaf5ce077c384ad5dfb25a8c18162bb0e15197662a10c25fd7173c3",
+      "gitBlob": "d2fec6893877ee1685f1913937b1c495b55d1701",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162951Z-133-batch03/wire-latest.json",
+      "sourceSha256": "bcd5f95b99512778bee53ca22d6c8dc18c6ef44236dc8c86f127406acee2539e",
+      "encoding": "gzip",
+      "decodedBytes": 20184,
+      "decodedSha256": "bcd5f95b99512778bee53ca22d6c8dc18c6ef44236dc8c86f127406acee2539e"
+    },
+    {
+      "path": "runs/20261026T162951Z-133-batch03/wire.jsonl.gz",
+      "bytes": 128306,
+      "sha256": "739d2758c4577603122c6202ffe401bcc2cbeb016ba442990161c38f9111d881",
+      "gitBlob": "8dd03827588a734cd0deef6dbe375ac89c261d4c",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T162951Z-133-batch03/wire.jsonl",
+      "sourceSha256": "e5f7ce8172cc290f370c7a7752797f47e87aedd028bc60c90e630992adaae58d",
+      "encoding": "gzip",
+      "decodedBytes": 1438765,
+      "decodedSha256": "e5f7ce8172cc290f370c7a7752797f47e87aedd028bc60c90e630992adaae58d"
+    },
+    {
+      "path": "runs/20261026T163020Z-199-batch04/population-audit.json.gz",
+      "bytes": 763,
+      "sha256": "ae0d95c87e2637db54e129684b108eec3f3a327bd55230ecd243a9bab99949e5",
+      "gitBlob": "3c584f6d01082a7032d1d1354cfbad0552fa12a3",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163020Z-199-batch04/population-audit.json",
+      "sourceSha256": "16e59339eb9ca24d7e8e4338e92b20d8d98d888dc0e3b61125ca96524261d703",
+      "encoding": "gzip",
+      "decodedBytes": 3067,
+      "decodedSha256": "16e59339eb9ca24d7e8e4338e92b20d8d98d888dc0e3b61125ca96524261d703"
+    },
+    {
+      "path": "runs/20261026T163020Z-199-batch04/population-nodes.json.gz",
+      "bytes": 177734,
+      "sha256": "98a58161a7de0b0238c08a7f0469cf2eec59d29f7e9d64837b5b53fa61ee2072",
+      "gitBlob": "47d58f3525ed98f072edb833e091460aab2c050a",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163020Z-199-batch04/population-nodes.json",
+      "sourceSha256": "7654d14979de9cc0d2e931271e8f2bc771a1360fdd067c04e5cfb6c8592f6565",
+      "encoding": "gzip",
+      "decodedBytes": 5285167,
+      "decodedSha256": "7654d14979de9cc0d2e931271e8f2bc771a1360fdd067c04e5cfb6c8592f6565"
+    },
+    {
+      "path": "runs/20261026T163020Z-199-batch04/process-result.json",
+      "bytes": 895,
+      "sha256": "623bb057c4f2fb690a0d7ec1dd9eadf22e31c9f1740fe0f079f292906bd7126a",
+      "gitBlob": "f7d826528db466f6db34377025d59fdef3de28b6",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163020Z-199-batch04/process-result.json",
+      "sourceSha256": "623bb057c4f2fb690a0d7ec1dd9eadf22e31c9f1740fe0f079f292906bd7126a"
+    },
+    {
+      "path": "runs/20261026T163020Z-199-batch04/wire-latest.json.gz",
+      "bytes": 3449,
+      "sha256": "62159ed9ad4d30cb65815b936be41dc229015c6d98ee73b4d98bb461541b412b",
+      "gitBlob": "1a17c55a81cf95e5dcadbdf8c591dcf499f0ff3f",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163020Z-199-batch04/wire-latest.json",
+      "sourceSha256": "0d18e53d9d36bb67526304578088f12423a1c09b204af2db4f9fabdaaf05a514",
+      "encoding": "gzip",
+      "decodedBytes": 16485,
+      "decodedSha256": "0d18e53d9d36bb67526304578088f12423a1c09b204af2db4f9fabdaaf05a514"
+    },
+    {
+      "path": "runs/20261026T163020Z-199-batch04/wire.jsonl.gz",
+      "bytes": 103770,
+      "sha256": "ec08b00602901c07cc0a862b113ed9b1310f355b3e633d1d1f7579fb68ccfa76",
+      "gitBlob": "69e10a8785508b326ef564bc611e9ccaefab954e",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163020Z-199-batch04/wire.jsonl",
+      "sourceSha256": "2b345fefe28af05ba44229eaab229b10a8c159e5d8ce26b738dcc99331debd4a",
+      "encoding": "gzip",
+      "decodedBytes": 1154417,
+      "decodedSha256": "2b345fefe28af05ba44229eaab229b10a8c159e5d8ce26b738dcc99331debd4a"
+    },
+    {
+      "path": "runs/20261026T163048Z-264-batch05/population-audit.json.gz",
+      "bytes": 767,
+      "sha256": "7047faa39fea6431cdd14016182a491f4a2b914bd8f2243bc7ee6a9a6db483c1",
+      "gitBlob": "7e268c053dd763011a9d4f935ac2b756b39e86a3",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163048Z-264-batch05/population-audit.json",
+      "sourceSha256": "5a9e75a6302af4cef14f249c14a9e2e48e0a9a627797292273cbaf1da70b0902",
+      "encoding": "gzip",
+      "decodedBytes": 3068,
+      "decodedSha256": "5a9e75a6302af4cef14f249c14a9e2e48e0a9a627797292273cbaf1da70b0902"
+    },
+    {
+      "path": "runs/20261026T163048Z-264-batch05/population-nodes.json.gz",
+      "bytes": 164071,
+      "sha256": "ffa0a6229949dc7fdbe0a40a982ae58a31f07551e87f240614ec575db38a065a",
+      "gitBlob": "c7a3338593422c4d6b8412b0eb29ba65af1eae5c",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163048Z-264-batch05/population-nodes.json",
+      "sourceSha256": "ae3e0dbc91c8db2c8726cfa60f0b3a2f2ab05565b310f037f251a53d010c0508",
+      "encoding": "gzip",
+      "decodedBytes": 4302885,
+      "decodedSha256": "ae3e0dbc91c8db2c8726cfa60f0b3a2f2ab05565b310f037f251a53d010c0508"
+    },
+    {
+      "path": "runs/20261026T163048Z-264-batch05/process-result.json",
+      "bytes": 895,
+      "sha256": "dcfcfb043a05fc9406c0d4fec690976ffac469456d4a3690cb8f5828118535c7",
+      "gitBlob": "672b852aed1423f6d51eca3c1fb5ba0eba860281",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163048Z-264-batch05/process-result.json",
+      "sourceSha256": "dcfcfb043a05fc9406c0d4fec690976ffac469456d4a3690cb8f5828118535c7"
+    },
+    {
+      "path": "runs/20261026T163048Z-264-batch05/wire-latest.json.gz",
+      "bytes": 3149,
+      "sha256": "e6d5d1ec7d3cbea7c0d20ee15f768df1a1b249c594aade23599d95a2db98db0b",
+      "gitBlob": "303abee03d7d5cc612493680991bc2206bde7781",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163048Z-264-batch05/wire-latest.json",
+      "sourceSha256": "c50e6de15d66e465d7a2b3f9318a705303ad54c1143bea2a79ac84d59b5a9b2e",
+      "encoding": "gzip",
+      "decodedBytes": 13852,
+      "decodedSha256": "c50e6de15d66e465d7a2b3f9318a705303ad54c1143bea2a79ac84d59b5a9b2e"
+    },
+    {
+      "path": "runs/20261026T163048Z-264-batch05/wire.jsonl.gz",
+      "bytes": 94974,
+      "sha256": "8ce926c7dfeb7fa83e905f6b52ede4ed156bfe0b528e3ecb8ca9887767ca2ee3",
+      "gitBlob": "b618ebacd89bfdb7cc232caa5fde3225225a44a0",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163048Z-264-batch05/wire.jsonl",
+      "sourceSha256": "8c08b28478197730fb4a4c220536991000888142e7ef0297630c356f134b9eb2",
+      "encoding": "gzip",
+      "decodedBytes": 958687,
+      "decodedSha256": "8c08b28478197730fb4a4c220536991000888142e7ef0297630c356f134b9eb2"
+    },
+    {
+      "path": "runs/20261026T163116Z-328-batch06/population-audit.json.gz",
+      "bytes": 771,
+      "sha256": "181e42a8249a1cf4a2732e98c28ea0be48df9cbecd49d23630b9f38d024e8a75",
+      "gitBlob": "ce7fe07168be1c45e4875e8d3db6768e70b783f3",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163116Z-328-batch06/population-audit.json",
+      "sourceSha256": "6bd16cfb3a4932038f3adfa59dc066d4f7b374b5d3877a10c07d738a5520bd54",
+      "encoding": "gzip",
+      "decodedBytes": 3066,
+      "decodedSha256": "6bd16cfb3a4932038f3adfa59dc066d4f7b374b5d3877a10c07d738a5520bd54"
+    },
+    {
+      "path": "runs/20261026T163116Z-328-batch06/population-nodes.json.gz",
+      "bytes": 166180,
+      "sha256": "a8daa519d66c96aad20a3180066dbcd4b890e258d07e04dbafe66457fca0b96b",
+      "gitBlob": "1a9f7eeae8366e5661fe62666ede22397e92065c",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163116Z-328-batch06/population-nodes.json",
+      "sourceSha256": "dc1625b7e9afaf5f78ebac3eb69a46709da5d01716162604c5b6bc572274ed03",
+      "encoding": "gzip",
+      "decodedBytes": 4475294,
+      "decodedSha256": "dc1625b7e9afaf5f78ebac3eb69a46709da5d01716162604c5b6bc572274ed03"
+    },
+    {
+      "path": "runs/20261026T163116Z-328-batch06/process-result.json",
+      "bytes": 895,
+      "sha256": "6d79df7fe2a0b4e17e3f24be0bbef3d097911f0fedd1fc792c7ea1d7f118355d",
+      "gitBlob": "c0cc59b06ccbaf91722c204509a734e789e55efb",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163116Z-328-batch06/process-result.json",
+      "sourceSha256": "6d79df7fe2a0b4e17e3f24be0bbef3d097911f0fedd1fc792c7ea1d7f118355d"
+    },
+    {
+      "path": "runs/20261026T163116Z-328-batch06/wire-latest.json.gz",
+      "bytes": 3146,
+      "sha256": "5a7839be7534b2b29981991ad0d241fd64fd901cc93b6f9b79616770c40cc306",
+      "gitBlob": "db20b80bda31391d828a4fb03f40d173daeebf13",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163116Z-328-batch06/wire-latest.json",
+      "sourceSha256": "9da9a91fa8d0e8b5ef99d8c72d9c955a7a401af3ebc53017df2ef2c8e5eaa30d",
+      "encoding": "gzip",
+      "decodedBytes": 14400,
+      "decodedSha256": "9da9a91fa8d0e8b5ef99d8c72d9c955a7a401af3ebc53017df2ef2c8e5eaa30d"
+    },
+    {
+      "path": "runs/20261026T163116Z-328-batch06/wire.jsonl.gz",
+      "bytes": 96576,
+      "sha256": "19c8e824844f40bb0b3d6950e94a2f985fccf6c1606d1a8b5015dffba2470486",
+      "gitBlob": "ff5fb49446f6f0dd391eebc565e39e4536e1085f",
+      "originalSourcePath": "new-world-population-acceptance-20261026/runs/20261026T163116Z-328-batch06/wire.jsonl",
+      "sourceSha256": "009f12caa6aa736c5704b66f29aec3e6467aa7982373640754c38769bca0e7b0",
+      "encoding": "gzip",
+      "decodedBytes": 997575,
+      "decodedSha256": "009f12caa6aa736c5704b66f29aec3e6467aa7982373640754c38769bca0e7b0"
+    },
+    {
+      "path": "validate.py",
+      "bytes": 10800,
+      "sha256": "5a334fca117e9384ecd9b1b9dffd0ce350479ac23182ce433b6a860cc01f373e",
+      "gitBlob": "5f1812f04cff8c8d0d1ac397873118403c83ac11",
+      "originalSourcePath": "new-world-population-acceptance-20261026/publication-overlay/docs/verification/new-world-population-20261026/validate.py",
+      "sourceSha256": "5a334fca117e9384ecd9b1b9dffd0ce350479ac23182ce433b6a860cc01f373e"
+    }
+  ],
+  "excluded": [
+    "original assets",
+    "binaries",
+    "saves",
+    "access token",
+    "host/engine repetitive logs",
+    "caches"
+  ],
+  "limitations": [
+    "not GPU pixel verification",
+    "not AI/combat/quest interaction",
+    "not original GS population authority",
+    "6682 source-body models use explicit fallback; guides are NEW"
+  ]
+}

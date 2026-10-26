@@ -1,0 +1,86 @@
+{
+  "status": "PASS_ACTUAL_RAW_WIRE_REPLAY_AND_ALL31_EXACT_BODY_GEOMETRY_REGISTRATION",
+  "planSha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e",
+  "clientDllSha256": "43f46587a582ee7076e8133849cc04d1ecea774595f7157a43382722cc3a152e",
+  "uniqueMaps": 31,
+  "sourceEntities": 6923,
+  "roleCounts": {
+    "Npc": 748,
+    "Monster": 6097,
+    "Portal": 78
+  },
+  "newGuidesSeparate": 31,
+  "bodiesIncludingNewGuides": 6876,
+  "sourcePortalCarriers": 78,
+  "completeSourceBodyFallbacks": 6682,
+  "observedWireFramesIncludingRepeatedStart25": 758,
+  "observedRosterPagesIncludingRepeatedStart25": 325,
+  "observedRosterAcknowledgementsIncludingRepeatedStart25": 325,
+  "guidesRegisteredWithSourceShaderAndExactWulaiGeometry": 31,
+  "expectedZeroSourceMaps": [
+    168,
+    170
+  ],
+  "batches": [
+    {
+      "batchId": "01",
+      "run": "20261026T162855Z-5-batch01",
+      "status": "PASS",
+      "framesReplayed": 132,
+      "pages": 57,
+      "wireSha256": "f481edf287366895cf08344595801fa64511ffaf7ad3cbcb94bfa2dcd6d2a380",
+      "nodeSha256": "30958b8591fa8a9d9f97df6f0d3641e5e4a8a77343af72c889f6550e73221a5f"
+    },
+    {
+      "batchId": "02",
+      "run": "20261026T162923Z-69-batch02",
+      "status": "PASS",
+      "framesReplayed": 116,
+      "pages": 49,
+      "wireSha256": "1fb8318a39299e0a6801dd664f06356989fee934b4e562bdffee2a25b5f42e1c",
+      "nodeSha256": "4a8a9fa7c3711292b98de2e7e64d13daaf7c6d6f8588a9651766fc8d912f5ac8"
+    },
+    {
+      "batchId": "03",
+      "run": "20261026T162951Z-133-batch03",
+      "status": "PASS",
+      "framesReplayed": 156,
+      "pages": 69,
+      "wireSha256": "e5f7ce8172cc290f370c7a7752797f47e87aedd028bc60c90e630992adaae58d",
+      "nodeSha256": "f036a175288217c00dc4d227804c3e47c70bec5a825f962d7fc95421971f0c65"
+    },
+    {
+      "batchId": "04",
+      "run": "20261026T163020Z-199-batch04",
+      "status": "PASS",
+      "framesReplayed": 132,
+      "pages": 57,
+      "wireSha256": "2b345fefe28af05ba44229eaab229b10a8c159e5d8ce26b738dcc99331debd4a",
+      "nodeSha256": "7654d14979de9cc0d2e931271e8f2bc771a1360fdd067c04e5cfb6c8592f6565"
+    },
+    {
+      "batchId": "05",
+      "run": "20261026T163048Z-264-batch05",
+      "status": "PASS",
+      "framesReplayed": 110,
+      "pages": 46,
+      "wireSha256": "8c08b28478197730fb4a4c220536991000888142e7ef0297630c356f134b9eb2",
+      "nodeSha256": "ae3e0dbc91c8db2c8726cfa60f0b3a2f2ab05565b310f037f251a53d010c0508"
+    },
+    {
+      "batchId": "06",
+      "run": "20261026T163116Z-328-batch06",
+      "status": "PASS",
+      "framesReplayed": 112,
+      "pages": 47,
+      "wireSha256": "009f12caa6aa736c5704b66f29aec3e6467aa7982373640754c38769bca0e7b0",
+      "nodeSha256": "dc1625b7e9afaf5f78ebac3eb69a46709da5d01716162604c5b6bc572274ed03"
+    }
+  ],
+  "gpuPixelsVerified": false,
+  "combatOrAiVerified": false,
+  "questInteractionVerified": false,
+  "originalGsAuthorityRecovered": false,
+  "engineOrListenerStartedByThisAudit": false,
+  "originalFailedRunsPreserved": true
+}

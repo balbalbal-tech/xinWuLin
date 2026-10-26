@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "batchId": "01",
+  "preflight": {
+    "status": "READY_FOR_ROOT_SERIAL_EXECUTION_NOT_RUN",
+    "mapCount": 31,
+    "sourceEntities": 6923,
+    "roleCounts": {
+      "Npc": 748,
+      "Monster": 6097,
+      "Portal": 78
+    },
+    "newGuideCount": 31,
+    "planSha256": "b23286b1bf88c04fb1851525f8a3dfb7d878ddec726c50e8e83f07b17654b68c",
+    "project": "/workspace/scratch/82170c2f696a/new-guide-parent-lifecycle-fix-20261026/client",
+    "baselineMainCommit": "cbfb4bfba34a4481995b7c17e011d27d86aa5959",
+    "engineStarted": false,
+    "listenersStarted": false
+  },
+  "engineMode": "headless",
+  "gpuPixelsVerified": false,
+  "aiCombatVerified": false,
+  "questInteractionsVerified": false,
+  "tokenPersistedByObserver": false,
+  "oldSavesAccessed": false,
+  "syntaxCheckExit": 0,
+  "engineExit": 1,
+  "error": "AssertionError:engine_exit_or_errors",
+  "allOwnedProcessesStopped": true
+}

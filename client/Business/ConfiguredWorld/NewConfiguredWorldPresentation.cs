@@ -95,8 +95,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 {
                     var guide = new NewConfiguredEntityPresentation(row.SpawnId, clientMapId, 0, 0,
                         row.Name, "Npc", row.X, row.Y, row.Z, row.Heading, "", false);
-                    var actor = CreateActor(guide, NewConfiguredPresentationPolicy.Fallback("NEW-guide-no-original-model"), fallbackClosure, font);
-                    actor.Reparent(carrier, false); actor.UpdateState(Vector3.Zero, false, false, true);
+                    var actor = CreateActor(guide, NewConfiguredPresentationPolicy.Fallback("NEW-guide-no-original-model"), fallbackClosure, font, carrier);
+                    actor.UpdateState(Vector3.Zero, false, false, true);
                     actor.SetSourceHeading((float)row.Heading);
                 }
                 foreach (var option in group) _portals.Add(option.Key, (option, carrier));
@@ -108,9 +108,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
     }
 
     private ActorView CreateActor(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
-        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font)
+        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? finalParent = null)
     {
-        var actor = new ActorView(); AddChild(actor);
+        var actor = new ActorView(); (finalParent ?? this).AddChild(actor);
         try
         {
             var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");

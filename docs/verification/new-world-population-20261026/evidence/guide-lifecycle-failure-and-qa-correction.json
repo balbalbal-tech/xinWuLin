@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "classification": "actual-guide-lifecycle-failure-not-waived",
+  "originalFailedRun": "new-world-population-acceptance-20261026/runs/20261026T160638Z-2-batch01",
+  "originalPlanSha256": "65d058907a3dd43a2c47bdf296daa79258f03d803fad39a8d86ad69e7a11f9a5",
+  "firstMapSourceEntityChecksPassed": 68,
+  "originalGuideObservation": {
+    "instanceId": 485767527862,
+    "meshInstanceNodes": 1,
+    "modelPath": "res://assets/characters/monster_10019.gltf",
+    "nativePresentation": true,
+    "nodeName": "Actor_3758096409",
+    "nodePath": "/root/PopulationAcceptance/BusinessMain/@Node@2/ConfiguredWorld_25/@Node3D@17/PortalNpc_3758096409/Actor_3758096409",
+    "position": [
+      70.4000091552734,
+      0.28999999165535,
+      -78.9333343505859
+    ],
+    "sourceHeadingDegrees": 0.0,
+    "sourceMeshCount": 0,
+    "sourcePopulationEntity": false,
+    "visibleInTree": true
+  },
+  "cause": "Guide constructed under presentation then Reparented under carrier; ActorView._ExitTree clears SourceMesh registry, SourceRenderOrder and source shader overrides while the MeshInstance child remains. The counter is not geometry, but its loss is a real registration/presentation defect.",
+  "causeSourcePins": [
+    {
+      "path": "experimental-road170-profile-integration-20261026/build/client/World/ActorView.cs",
+      "sha256": "617c461644d760d482502722110f8b0fef7eaee25b27760ca29d36ce07c9eea5"
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/build/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "sha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c"
+    }
+  ],
+  "productFixByRoot": "new-guide-parent-lifecycle-fix-20261026/runtime-build.json",
+  "preparerModifiedProduct": false,
+  "originalProductAndFailureRetained": true,
+  "qaRevision": 3,
+  "newPlanSha256": "b23286b1bf88c04fb1851525f8a3dfb7d878ddec726c50e8e83f07b17654b68c",
+  "requirements": [
+    "SourceMeshCount>0 for every body including guide",
+    "Actual source shader override and nonnull Texture2D for every mesh surface",
+    "Exact 430 source vertex multiset and 547 unoriented source triangles from 1641 actual indices",
+    "Guide exact final carrier ownership/local zero/global source-ground position/name/path",
+    "Roster source identities and NEW guides remain distinct"
+  ],
+  "qaScope": "Godot scene nodes and CPU geometry/transport, not GPU pixels/AI/quest interactions",
+  "runtimeStatus": "pending root v3 execution"
+}

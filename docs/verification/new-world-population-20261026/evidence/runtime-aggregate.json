@@ -1,0 +1,990 @@
+{
+  "status": "PASS_ALL31_SOURCE_POPULATION_WIRE_AND_NODE_ACCEPTANCE",
+  "planSha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e",
+  "baselineMainCommit": "cbfb4bfba34a4481995b7c17e011d27d86aa5959",
+  "selectedSuccessfulBatches": {
+    "01": "20261026T162855Z-5-batch01",
+    "02": "20261026T162923Z-69-batch02",
+    "03": "20261026T162951Z-133-batch03",
+    "04": "20261026T163020Z-199-batch04",
+    "05": "20261026T163048Z-264-batch05",
+    "06": "20261026T163116Z-328-batch06"
+  },
+  "requiredBatches": 6,
+  "successfulBatches": 6,
+  "requiredUniqueMapIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    12,
+    14,
+    22,
+    25,
+    27,
+    29,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    67,
+    71,
+    86,
+    93,
+    105,
+    107,
+    134,
+    168,
+    170
+  ],
+  "uniquePassedMaps": 31,
+  "missingMapIds": [],
+  "sourceEntityCountAcrossUniquePassedMaps": 6923,
+  "sourceRoleCountsAcrossUniquePassedMaps": {
+    "Npc": 748,
+    "Monster": 6097,
+    "Portal": 78
+  },
+  "newGuideCarriersAcrossUniquePassedMaps": 31,
+  "newGuidesAreNotSourcePopulation": true,
+  "gpuPixelsVerified": false,
+  "aiCombatVerified": false,
+  "questInteractionsVerified": false,
+  "originalGsAuthorityRecovered": false,
+  "maps": [
+    {
+      "clientMapId": 1,
+      "status": "PASS",
+      "sourceEntityCount": 275,
+      "roleCounts": {
+        "Npc": 57,
+        "Monster": 218,
+        "Portal": 0
+      },
+      "identityDigest": "4d4a21372c44b02704fea85263aeea37b6261d7c9c411fc9576493de98f0264e",
+      "rosterPages": 12,
+      "rosterAcknowledgements": 12,
+      "fallbackSourceActors": 275,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163048Z-264-batch05",
+      "sourceBatch": "05"
+    },
+    {
+      "clientMapId": 2,
+      "status": "PASS",
+      "sourceEntityCount": 84,
+      "roleCounts": {
+        "Npc": 81,
+        "Monster": 0,
+        "Portal": 3
+      },
+      "identityDigest": "931055a79e13ee20ec174e3c7c3d5a26f8afe7380c238d2a1331dac90423afb1",
+      "rosterPages": 4,
+      "rosterAcknowledgements": 4,
+      "fallbackSourceActors": 81,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163048Z-264-batch05",
+      "sourceBatch": "05"
+    },
+    {
+      "clientMapId": 3,
+      "status": "PASS",
+      "sourceEntityCount": 173,
+      "roleCounts": {
+        "Npc": 5,
+        "Monster": 164,
+        "Portal": 4
+      },
+      "identityDigest": "21a2efd70f38545b39bdc0e9514cc8f79a555deb488d0feff3a44a651d5a4b96",
+      "rosterPages": 8,
+      "rosterAcknowledgements": 8,
+      "fallbackSourceActors": 129,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162855Z-5-batch01",
+      "sourceBatch": "01"
+    },
+    {
+      "clientMapId": 4,
+      "status": "PASS",
+      "sourceEntityCount": 286,
+      "roleCounts": {
+        "Npc": 14,
+        "Monster": 268,
+        "Portal": 4
+      },
+      "identityDigest": "eda797c15ea44cc83a8055ebedd2b868c5307393d1489db11be4dfc07a395f76",
+      "rosterPages": 12,
+      "rosterAcknowledgements": 12,
+      "fallbackSourceActors": 282,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 5,
+      "status": "PASS",
+      "sourceEntityCount": 831,
+      "roleCounts": {
+        "Npc": 14,
+        "Monster": 814,
+        "Portal": 3
+      },
+      "identityDigest": "1cc6bce8d8e84414c75637b0d477405d932c3f3de5a89cc7cfea8d57278e7db8",
+      "rosterPages": 35,
+      "rosterAcknowledgements": 35,
+      "fallbackSourceActors": 828,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162951Z-133-batch03",
+      "sourceBatch": "03"
+    },
+    {
+      "clientMapId": 7,
+      "status": "PASS",
+      "sourceEntityCount": 391,
+      "roleCounts": {
+        "Npc": 18,
+        "Monster": 370,
+        "Portal": 3
+      },
+      "identityDigest": "3fbdaf707ab89ef624b2bc146dcd17d546740a162f6d7e015f915e39109748fd",
+      "rosterPages": 17,
+      "rosterAcknowledgements": 17,
+      "fallbackSourceActors": 388,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 8,
+      "status": "PASS",
+      "sourceEntityCount": 254,
+      "roleCounts": {
+        "Npc": 2,
+        "Monster": 250,
+        "Portal": 2
+      },
+      "identityDigest": "08c04b2486809f336d5efbc3b22febedc4f879251df025be5c735478ffed4425",
+      "rosterPages": 11,
+      "rosterAcknowledgements": 11,
+      "fallbackSourceActors": 222,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162951Z-133-batch03",
+      "sourceBatch": "03"
+    },
+    {
+      "clientMapId": 9,
+      "status": "PASS",
+      "sourceEntityCount": 186,
+      "roleCounts": {
+        "Npc": 1,
+        "Monster": 181,
+        "Portal": 4
+      },
+      "identityDigest": "56e7113d17599954007fa40011e2d3e4aabd7442cdac77e4f39d280adf095139",
+      "rosterPages": 8,
+      "rosterAcknowledgements": 8,
+      "fallbackSourceActors": 182,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162951Z-133-batch03",
+      "sourceBatch": "03"
+    },
+    {
+      "clientMapId": 12,
+      "status": "PASS",
+      "sourceEntityCount": 90,
+      "roleCounts": {
+        "Npc": 87,
+        "Monster": 0,
+        "Portal": 3
+      },
+      "identityDigest": "41380bb9178efd475d381125d59526412ddcc0817a0252a8864236b0b080f9df",
+      "rosterPages": 4,
+      "rosterAcknowledgements": 4,
+      "fallbackSourceActors": 87,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 14,
+      "status": "PASS",
+      "sourceEntityCount": 230,
+      "roleCounts": {
+        "Npc": 8,
+        "Monster": 218,
+        "Portal": 4
+      },
+      "identityDigest": "1f98da42b32725dfe2d82e58974a3f126a531589ca60464eb7da267e32f1bd12",
+      "rosterPages": 10,
+      "rosterAcknowledgements": 10,
+      "fallbackSourceActors": 189,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162923Z-69-batch02",
+      "sourceBatch": "02"
+    },
+    {
+      "clientMapId": 22,
+      "status": "PASS",
+      "sourceEntityCount": 52,
+      "roleCounts": {
+        "Npc": 49,
+        "Monster": 0,
+        "Portal": 3
+      },
+      "identityDigest": "c5fc1faae32068ef4c1e6d583557f9e1202db99ce6ffc6053844ac8b862defc4",
+      "rosterPages": 3,
+      "rosterAcknowledgements": 3,
+      "fallbackSourceActors": 49,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162923Z-69-batch02",
+      "sourceBatch": "02"
+    },
+    {
+      "clientMapId": 25,
+      "status": "PASS",
+      "sourceEntityCount": 68,
+      "roleCounts": {
+        "Npc": 65,
+        "Monster": 0,
+        "Portal": 3
+      },
+      "identityDigest": "68c9622b7385d1f0d5fda3b6ff6d510aee719af453c5e15285b69dcc637fe4b4",
+      "rosterPages": 3,
+      "rosterAcknowledgements": 3,
+      "fallbackSourceActors": 65,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 27,
+      "status": "PASS",
+      "sourceEntityCount": 221,
+      "roleCounts": {
+        "Npc": 12,
+        "Monster": 206,
+        "Portal": 3
+      },
+      "identityDigest": "37699d0d90ee411081e879207a11686d94742044b70155312e558d5cecf0dea9",
+      "rosterPages": 10,
+      "rosterAcknowledgements": 10,
+      "fallbackSourceActors": 218,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163048Z-264-batch05",
+      "sourceBatch": "05"
+    },
+    {
+      "clientMapId": 29,
+      "status": "PASS",
+      "sourceEntityCount": 53,
+      "roleCounts": {
+        "Npc": 49,
+        "Monster": 0,
+        "Portal": 4
+      },
+      "identityDigest": "0ea2152af3e6c7e440eb50f724bad863b04cc512fffd544c941043571d8fbcb1",
+      "rosterPages": 3,
+      "rosterAcknowledgements": 3,
+      "fallbackSourceActors": 49,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163048Z-264-batch05",
+      "sourceBatch": "05"
+    },
+    {
+      "clientMapId": 33,
+      "status": "PASS",
+      "sourceEntityCount": 14,
+      "roleCounts": {
+        "Npc": 13,
+        "Monster": 0,
+        "Portal": 1
+      },
+      "identityDigest": "689573a81daa09d8ee5013f1b6d47772adb25382bb5963769a7020ae2194edea",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 13,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162855Z-5-batch01",
+      "sourceBatch": "01"
+    },
+    {
+      "clientMapId": 34,
+      "status": "PASS",
+      "sourceEntityCount": 483,
+      "roleCounts": {
+        "Npc": 11,
+        "Monster": 469,
+        "Portal": 3
+      },
+      "identityDigest": "52137c559f0f9739db746d3f158de0a59ca85c868a7cd69099b645017099eb43",
+      "rosterPages": 21,
+      "rosterAcknowledgements": 21,
+      "fallbackSourceActors": 480,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163020Z-199-batch04",
+      "sourceBatch": "04"
+    },
+    {
+      "clientMapId": 35,
+      "status": "PASS",
+      "sourceEntityCount": 602,
+      "roleCounts": {
+        "Npc": 10,
+        "Monster": 591,
+        "Portal": 1
+      },
+      "identityDigest": "fe6dd9ca909624476886737ac22f23e6488c16e8cdb1a81d455fea32f6e82eb2",
+      "rosterPages": 26,
+      "rosterAcknowledgements": 26,
+      "fallbackSourceActors": 601,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162923Z-69-batch02",
+      "sourceBatch": "02"
+    },
+    {
+      "clientMapId": 36,
+      "status": "PASS",
+      "sourceEntityCount": 946,
+      "roleCounts": {
+        "Npc": 12,
+        "Monster": 930,
+        "Portal": 4
+      },
+      "identityDigest": "c7e3dcc69a8334c8cba57e2a50c775a58e07acf546d8ac68cb4bc5440e032127",
+      "rosterPages": 40,
+      "rosterAcknowledgements": 40,
+      "fallbackSourceActors": 942,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162855Z-5-batch01",
+      "sourceBatch": "01"
+    },
+    {
+      "clientMapId": 37,
+      "status": "PASS",
+      "sourceEntityCount": 228,
+      "roleCounts": {
+        "Npc": 12,
+        "Monster": 214,
+        "Portal": 2
+      },
+      "identityDigest": "99c10f157a71bae7d3c81504b25e3b85c408be2b169d0472e443d2152bd6131b",
+      "rosterPages": 10,
+      "rosterAcknowledgements": 10,
+      "fallbackSourceActors": 226,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162951Z-133-batch03",
+      "sourceBatch": "03"
+    },
+    {
+      "clientMapId": 38,
+      "status": "PASS",
+      "sourceEntityCount": 20,
+      "roleCounts": {
+        "Npc": 18,
+        "Monster": 0,
+        "Portal": 2
+      },
+      "identityDigest": "9b58c1f266c234b2e674e609e7db2b419aa93a76c25dd7fb10f54dd11746996e",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 18,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162855Z-5-batch01",
+      "sourceBatch": "01"
+    },
+    {
+      "clientMapId": 39,
+      "status": "PASS",
+      "sourceEntityCount": 258,
+      "roleCounts": {
+        "Npc": 1,
+        "Monster": 254,
+        "Portal": 3
+      },
+      "identityDigest": "d353d69c6684c32c54c20367a8c6fc7d0adb425450c003801cb305d1de87fffe",
+      "rosterPages": 11,
+      "rosterAcknowledgements": 11,
+      "fallbackSourceActors": 199,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163020Z-199-batch04",
+      "sourceBatch": "04"
+    },
+    {
+      "clientMapId": 41,
+      "status": "PASS",
+      "sourceEntityCount": 431,
+      "roleCounts": {
+        "Npc": 3,
+        "Monster": 425,
+        "Portal": 3
+      },
+      "identityDigest": "b5fe785c1d8e748d622786b672acf9df5922d66ce7372ebe925f236cccdca51f",
+      "rosterPages": 18,
+      "rosterAcknowledgements": 18,
+      "fallbackSourceActors": 428,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163020Z-199-batch04",
+      "sourceBatch": "04"
+    },
+    {
+      "clientMapId": 67,
+      "status": "PASS",
+      "sourceEntityCount": 38,
+      "roleCounts": {
+        "Npc": 35,
+        "Monster": 1,
+        "Portal": 2
+      },
+      "identityDigest": "5c2d7dcfada2ca437ce9d76aaaa4be620eaf54e61c4c2898a34e13a9274eedf1",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 36,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162951Z-133-batch03",
+      "sourceBatch": "03"
+    },
+    {
+      "clientMapId": 71,
+      "status": "PASS",
+      "sourceEntityCount": 29,
+      "roleCounts": {
+        "Npc": 26,
+        "Monster": 0,
+        "Portal": 3
+      },
+      "identityDigest": "b94af8482971daa71a765b08a58b3a4059cd71a45cf3371f0a5447c69ce60696",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 26,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163020Z-199-batch04",
+      "sourceBatch": "04"
+    },
+    {
+      "clientMapId": 86,
+      "status": "PASS",
+      "sourceEntityCount": 202,
+      "roleCounts": {
+        "Npc": 22,
+        "Monster": 176,
+        "Portal": 4
+      },
+      "identityDigest": "fbfe49c5fe1dcce199ba637b8396cc26c68ea93ce2d6a5f8b6bc91c68a439438",
+      "rosterPages": 9,
+      "rosterAcknowledgements": 9,
+      "fallbackSourceActors": 198,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 93,
+      "status": "PASS",
+      "sourceEntityCount": 107,
+      "roleCounts": {
+        "Npc": 50,
+        "Monster": 55,
+        "Portal": 2
+      },
+      "identityDigest": "cc9d50527faf7f30ec99d481b480ef7344d0c402e97e6af97cee10a239148396",
+      "rosterPages": 5,
+      "rosterAcknowledgements": 5,
+      "fallbackSourceActors": 105,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162923Z-69-batch02",
+      "sourceBatch": "02"
+    },
+    {
+      "clientMapId": 105,
+      "status": "PASS",
+      "sourceEntityCount": 2,
+      "roleCounts": {
+        "Npc": 1,
+        "Monster": 1,
+        "Portal": 0
+      },
+      "identityDigest": "fff6456d3e09847990d5dbb413314cd6718160a7f520dcd0ae27476b4882be08",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 2,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162923Z-69-batch02",
+      "sourceBatch": "02"
+    },
+    {
+      "clientMapId": 107,
+      "status": "PASS",
+      "sourceEntityCount": 40,
+      "roleCounts": {
+        "Npc": 36,
+        "Monster": 0,
+        "Portal": 4
+      },
+      "identityDigest": "429dce1c07b56aa2f91923d8be02e2053341e19851295f44e39ffe6638a6fcf0",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 36,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163116Z-328-batch06",
+      "sourceBatch": "06"
+    },
+    {
+      "clientMapId": 134,
+      "status": "PASS",
+      "sourceEntityCount": 329,
+      "roleCounts": {
+        "Npc": 36,
+        "Monster": 292,
+        "Portal": 1
+      },
+      "identityDigest": "71eea2917ae78055f44293e8c4d8c1d9c11d7a9563c0343c527d17b557130339",
+      "rosterPages": 14,
+      "rosterAcknowledgements": 14,
+      "fallbackSourceActors": 328,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163048Z-264-batch05",
+      "sourceBatch": "05"
+    },
+    {
+      "clientMapId": 168,
+      "status": "PASS",
+      "sourceEntityCount": 0,
+      "roleCounts": {
+        "Npc": 0,
+        "Monster": 0,
+        "Portal": 0
+      },
+      "identityDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 0,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T163020Z-199-batch04",
+      "sourceBatch": "04"
+    },
+    {
+      "clientMapId": 170,
+      "status": "PASS",
+      "sourceEntityCount": 0,
+      "roleCounts": {
+        "Npc": 0,
+        "Monster": 0,
+        "Portal": 0
+      },
+      "identityDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rosterPages": 2,
+      "rosterAcknowledgements": 2,
+      "fallbackSourceActors": 0,
+      "sourcePortalModelPolicy": "model0+NEW-pulse-not-original-FX",
+      "newGuideCount": 1,
+      "sourceRun": "20261026T162855Z-5-batch01",
+      "sourceBatch": "01"
+    }
+  ],
+  "allAttemptsIncludingFailures": [
+    {
+      "run": "20261026T160638Z-2-batch01",
+      "batchId": "01",
+      "status": "FAIL",
+      "error": "AssertionError:engine_exit_or_errors",
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "FAIL",
+          "phase": "verify_map_and_entities",
+          "failedCheck": "NEW_guide_real_wulai_model_name_and_entry_position_separate_from_source"
+        },
+        {
+          "mapId": 36,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 170,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 33,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 3,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 38,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": "NEW_guide_real_wulai_model_name_and_entry_position_separate_from_source"
+    },
+    {
+      "run": "20261026T162519Z-2-batch01",
+      "batchId": "01",
+      "status": "FAIL",
+      "error": "AssertionError:engine_exit_or_errors",
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 36,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 170,
+          "status": "FAIL",
+          "phase": "verify_map_and_entities",
+          "failedCheck": "source_map_resource_node_matches_current31_configuration"
+        },
+        {
+          "mapId": 33,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 3,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        },
+        {
+          "mapId": 38,
+          "status": "NOT_RUN_AFTER_FAILURE",
+          "phase": null,
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": "source_map_resource_node_matches_current31_configuration"
+    },
+    {
+      "run": "20261026T162855Z-5-batch01",
+      "batchId": "01",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 36,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 170,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 33,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 3,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 38,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    },
+    {
+      "run": "20261026T162923Z-69-batch02",
+      "batchId": "02",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 35,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 14,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 93,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 22,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 105,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    },
+    {
+      "run": "20261026T162951Z-133-batch03",
+      "batchId": "03",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 5,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 37,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 8,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 9,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 67,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    },
+    {
+      "run": "20261026T163020Z-199-batch04",
+      "batchId": "04",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 41,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 34,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 39,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 168,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 71,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    },
+    {
+      "run": "20261026T163048Z-264-batch05",
+      "batchId": "05",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 134,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 1,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 2,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 27,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 29,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    },
+    {
+      "run": "20261026T163116Z-328-batch06",
+      "batchId": "06",
+      "status": "PASS",
+      "error": null,
+      "mapStatuses": [
+        {
+          "mapId": 25,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 7,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 12,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 4,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 86,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        },
+        {
+          "mapId": 107,
+          "status": "PASS",
+          "phase": "map_pass",
+          "failedCheck": null
+        }
+      ],
+      "failedCheck": null,
+      "qualifiedCompleteBatch": true
+    }
+  ]
+}

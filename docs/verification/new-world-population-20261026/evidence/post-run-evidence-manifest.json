@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_EXECUTED_SIX_BATCHES_PLUS_INDEPENDENT_RAW_REPLAY_PASS",
+  "preparedManifestSha256": "936d82ae4b538e36e775e55139ac429b2495fe9a4d391349e2b23e0257970bdd",
+  "qaFrozenAfterV4": true,
+  "engineExecutedByThisAgent": false,
+  "files": [
+    {
+      "path": "replay_actual_runs.py",
+      "bytes": 4509,
+      "sha256": "876c3942965212f1e942cf76b0f0361c2c80787979efa8d8480bea0e0d087a5b"
+    },
+    {
+      "path": "independent-replay-audit.json",
+      "bytes": 3013,
+      "sha256": "aecf61a108fe1fb727602c210bad659e9b53a609edf49ca4f396ff35010d57f2"
+    },
+    {
+      "path": "runtime-population-identity-matrix.json",
+      "bytes": 1787982,
+      "sha256": "2ac3c99bf85825d1bcf251f8d00e17fa92fb8a3622e6828b95de57c3fde0bba6"
+    },
+    {
+      "path": "final-postflight.json",
+      "bytes": 504,
+      "sha256": "15214601f22823c70b37aea5888f9c88720ac21d2a146d6057f8de2fd7c5feae"
+    },
+    {
+      "path": "guide-lifecycle-failure-and-qa-correction.json",
+      "bytes": 2500,
+      "sha256": "e4656d7f1509cea38e47105c0df1ec06a7574f7ce767bfbda88b8b6c446d000d"
+    }
+  ]
+}

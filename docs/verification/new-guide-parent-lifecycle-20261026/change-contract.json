@@ -1,0 +1,11 @@
+{
+  "baseCommit": "cbfb4bfba34a4481995b7c17e011d27d86aa5959",
+  "sourceInputs": 1126,
+  "changedOnly": [
+    "/workspace/scratch/82170c2f696a/new-guide-parent-lifecycle-fix-20261026/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs"
+  ],
+  "baselineFileSha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c",
+  "assetsRegularHardlinked": 20719,
+  "fix": "Initialize guide in its final carrier parent; no live Reparent and no ActorView._ExitTree on initial mount; original ActorView cleanup unchanged",
+  "oldLayoutModified": false
+}

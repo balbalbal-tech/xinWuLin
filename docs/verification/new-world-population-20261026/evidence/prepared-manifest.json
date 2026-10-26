@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_FOR_ROOT_RUNTIME_NOT_EXECUTED_BY_PREPARER",
+  "scope": "31-map exact retained-source population roster+Godot node acceptance",
+  "rootFirstBatchCommand": "python new-world-population-acceptance-20261026/run_root_serial.py --execute --batch 01",
+  "sourceEntityCount": 6923,
+  "sourceRoleCounts": {
+    "Npc": 748,
+    "Monster": 6097,
+    "Portal": 78
+  },
+  "newGuideCountSeparate": 31,
+  "batches": 6,
+  "pureProtocolTests": 18,
+  "purePositionHelperPassed": true,
+  "positionHelperManifest": "position-plan-helper/manifest.json",
+  "sourceCatalogDigestsCompared": 31,
+  "engineExecutedByPreparer": false,
+  "listenersStartedByPreparer": false,
+  "gpuPixelsVerified": false,
+  "aiCombatVerified": false,
+  "questInteractionsVerified": false,
+  "productOrFrozenSourceBinMutated": false,
+  "files": [
+    {
+      "path": "qa/plan.json",
+      "bytes": 9077537,
+      "sha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e"
+    },
+    {
+      "path": "qa/population_acceptance.gd",
+      "bytes": 26894,
+      "sha256": "82a39f15e53726ef956a1d1136cb90586bc163f494d0cdce502140776d0e7834"
+    },
+    {
+      "path": "qa/population_acceptance.tscn",
+      "bytes": 252,
+      "sha256": "db163d7e0d8b8f4da35974aebe8bc96d52c8b9f54ba940b0e7eb63bb9f576c8f"
+    },
+    {
+      "path": "roster_audit.py",
+      "bytes": 6305,
+      "sha256": "e0f61e314b781f74c7e63cc66a6498303320ded26ead6492ea46c4a274cdcdc8"
+    },
+    {
+      "path": "observe_roster.py",
+      "bytes": 3511,
+      "sha256": "449d293d0d061684d8562f9e05e4f62589254b4beda44ef2e853143816ae9135"
+    },
+    {
+      "path": "run_root_serial.py",
+      "bytes": 6921,
+      "sha256": "dfa3144e2e83bbfe85a1ad32bb47467bd381a9fe020aa92e3bf447e4e72475b7"
+    },
+    {
+      "path": "validate_run.py",
+      "bytes": 4130,
+      "sha256": "d7075eca5acd0cabd79cc1fd761202b64e039aff36de02161b32cd7a61576eb0"
+    },
+    {
+      "path": "prepare_plan.py",
+      "bytes": 11952,
+      "sha256": "9fe95eb4fb532eca8a01cc620340d205b37b7a4f200fa3953d631629df001e0c"
+    },
+    {
+      "path": "summarize_runs.py",
+      "bytes": 2749,
+      "sha256": "0a8a528d5811b9acdfdff6a1bf837629026df2d35157e013f8490daf2eadbc8a"
+    },
+    {
+      "path": "tests/test_roster_audit.py",
+      "bytes": 4652,
+      "sha256": "a2760bc3c6e3e16d046e022d268034b35d2fe5893a7a5cd243b9e3ccb1df1e0b"
+    },
+    {
+      "path": "QA-README.md",
+      "bytes": 6551,
+      "sha256": "c641e8852f4442e341288fbba57b696c7ecaa46199fc74a41c2851dc9c3d3616"
+    }
+  ],
+  "qaRevision": 4,
+  "projectPath": "new-guide-parent-lifecycle-fix-20261026/client",
+  "clientDllSha256": "43f46587a582ee7076e8133849cc04d1ecea774595f7157a43382722cc3a152e",
+  "planSha256": "61f8ed85752c9756cc65494700ab566877a5d2f35939cb98f7737a66bee8946e",
+  "originalFailurePreserved": "runs/20261026T160638Z-2-batch01",
+  "originalPlanPreserved": "revisions/v1/plan.json",
+  "guideRegistrationAndShaderOverridesRequired": true,
+  "actualSourceIndexedGeometryRequired": true,
+  "qaRootNamingFailurePreserved": "runs/20261026T162519Z-2-batch01",
+  "previousPlanPreserved": "revisions/v3/plan.json"
+}
