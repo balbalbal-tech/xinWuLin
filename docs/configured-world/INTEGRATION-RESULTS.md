@@ -1,0 +1,37 @@
+# NEW configured world: integrated delivery, 2026-10-26
+
+## Start locally
+
+Pull `main`, then run `Start-ConfiguredWorld-Server.bat`. Wait for `NEW configured world listening 127.0.0.1:9007`, then run `Start-ConfiguredWorld-Client.bat`.
+
+This is **not menu25**. It is a separate, single-local-owner movement/population/portal/UI test world, profile `new-configured-world-v1`, save `runtime/new-configured-world-v1-save`. It neither imports nor deletes old characters. The launcher reuses the existing local Godot configuration; no whole-library editor import is required by the raw-byte NEW asset loaders. C# builds still run unless `-NoBuild` is explicitly requested. Windows PowerShell itself was not executed in this Linux verification.
+
+## Delivered scope
+
+- 189 distinct configured client maps; **29 complete terrain/navigation/ground/render/texture bundles** are admitted. IDs: 1,2,3,4,5,7,8,9,12,14,22,25,27,29,33,34,35,36,37,38,39,41,67,71,86,93,105,107,134. The other160 remain explicitly unavailable, not fabricated terrain.
+- All116 required map core files and20,337 texture PNGs were verified already present in parent `ffcc5b1e`; no cloud cache copying is required. This commit adds31 original world/local-map UI PNGs.
+- Retained worlddb authoring contains30,177 entities:1,152 NPCs,28,730 monsters,295 portals. Forty maps have no retained population rows; that is not evidence the original game had none. The managed29-map traversal observed6,923 distinct population records, not30,177 loaded simultaneously.
+- Unknown/wrong model bindings use verified 无赖 model4058 / `monster_10019`; entity IDs, names and roles remain intact. Intentional empty-model portal NPC carriers stay empty except their label and **explicitly NEW provisional animated pulse**. Original portal FX binding remains unresolved.
+- 37 retained portal routes pass available-map admission. A visible 四海传送使 provides812 directed NEW guide choices across29 maps, grouped into one guide carrier per map. Travel is server-validated against current map/epoch/revision/contact; map-region selection alone never teleports.
+- Original world map artwork,78 region positions, original local-map art and Chinese font are used. The world PNG is788×588;2600×1950 is its logical coordinate canvas. Search, current map, detail, NPC/monster pages and portal walk requests are implemented. The189-map listing is a labelled NEW extension.
+
+## Actual verification
+
+1. Complete BusinessHost build: zero warnings/errors;697 PDB source documents, zero mismatches. Shared:178 documents, zero mismatches. Final Host SHA256 `48fb0587498fc7599609869113463356ee17bc03c97875a008318224918a12ef`; Shared `bd1e464fa2852025e50dc8e7dfb029930551d9ea1a5e71984ccc603bc31d284d`.
+2. Complete client build:1,124 explicit sources, zero warnings/errors;3,255 physical PDB documents, zero mismatches. Final Client SHA256 `8a55654f58e0206ee67b50dedc84614ca1e2719603a2de6646287246f7322991`. This cloud artifact includes verification-only friend metadata; users build the normal repository client project.
+3. All29 bundles pass the actual C# identity parser,420 checks over28 bounded two-map batches. Entry/config/isolated-save checks:88. Prior-profile configuration preflight against the final Host:PASS. Actual Git `core.autocrlf=true` checkout preserves all three new byte-sealed catalogs.
+4. Actual managed Host Serve, driven by duplex streams:29 maps,812 NEW guide edges,37 retained routes,849 population retirements, stale commands, native navigation movement, reconnect, inventory preservation and IO-fault latching.287,274 repeated assertions are **not** a full-game feature count. No listener was used for this matrix.
+5. Portal presentation regression:42 pure checks; the baseline reproduces5 failed assertions. Client recovery:31 checks. Seven additional real managed Host cancellation/EOF/write-failure scenarios:71 checks. Test doubles and native-engine limits are explicit in their reports.
+6. **Final actual official Godot Mono4.6.3 + TCP server smoke:48 checks PASS.** Real map25 loads6,965 mesh instances,66 source identity labels and4 portal carriers; the animated pulse changes scale. World map M/Escape/reopen, original world/local PNGs, source SimHei font and NPC lists work. Normal UI guide actions complete **25→8→25**, with retired prior-world nodes and rebuilt target populations/portals; map8 has253 identity labels and3 portal carriers. Both client and server exit0, no engine ERROR/SCRIPT ERROR, and the spawned server is stopped. See `integration/final-engine-smoke.json` and logs.
+
+The first engine failure is retained: old BusinessMain physics still ran after the NEW scene bypassed legacy initialization. The NEW route now also calls `SetPhysicsProcess(false)`. A separate QA-only error confused logical canvas dimensions with original PNG dimensions; that assertion was corrected without changing original art.
+
+## Remaining boundaries
+
+This is **not original GS authority, original map-ID pairing, full original combat/AI/drop/quest recovery, or all189 maps open**. Runtime map IDs deliberately use a NEW namespace. The authoring source was expressly approved for a temporary isolated world; future GS calibration remains necessary. No original GS binary/Lua was run here.
+
+The real engine run was headless: it proves scene creation, raw resource parsing, TCP state and UI/guide lifecycle, **not Windows GPU pixels, performance, arbitrary mouse walking, combat, or rendering every one of29 maps**. The full29 graph was exercised managed, not rendered29 times. Native Windows local verification remains the user's next step.
+
+Original source-file gaps must be solved rather than hidden. Ten recorded scene conversions fail missing source references; a scene being indexed does not prove a matching NavMeshData exists. The remaining160 configured maps are not silently declared playable.
+
+A forced OS kill between temporary save creation and atomic rename may leave `.tmp-*`; the strict save-directory admission then safely refuses startup instead of silently deleting unknown files. No broad migration or automatic crash-repair rule was added. Do not publish access-token files or test saves; `runtime/` is ignored by Git.

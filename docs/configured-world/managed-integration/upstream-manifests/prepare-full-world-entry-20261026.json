@@ -1,0 +1,120 @@
+{
+  "kind": "new-configured-world-entry-overlay-v1",
+  "ownership": "root integrates; lane did not mutate shared/Git or run listeners/engine",
+  "files": [
+    {
+      "path": "Start-ConfiguredWorld-Client.bat",
+      "bytes": 422,
+      "sha256": "e4c77e442cad67bae66c31162194e52ad6d23d0f47108ec68e37b979d25a154b",
+      "baseSha256": null
+    },
+    {
+      "path": "Start-ConfiguredWorld-Server.bat",
+      "bytes": 422,
+      "sha256": "b133cb0f530cea8eb6611af00d77a937e99d097b7e495fdbb5d1e6b729f35fe2",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 32903,
+      "sha256": "edf531b9d86c3c60d9e561c64008126534069e3879936b7206f3e50de0230485",
+      "baseSha256": "010616a7e5b0bddd685a27ac47ca1cada8ab6ebc7c772196524123d6081bf1e5"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "bytes": 1906,
+      "sha256": "b8fbd719fbe6b1d872a0938e8a6629e22e611643f87c09274d530b88ddae447b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 18936,
+      "sha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldPopulationInfo.cs",
+      "bytes": 3199,
+      "sha256": "23e6faf12c259f5929e0096b96b6f14bf621f8d7a37c4718cb41cdeb14ccd652",
+      "baseSha256": null
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "bytes": 18290,
+      "sha256": "bdbbb12a87a13da4a320cabb3d58960a982fc370286492027c49426f1a86c0e2",
+      "baseSha256": "6554e32086fe7f9225aaba6c579ae3f27262c1bba2f9e10441e777f0329e6a80"
+    },
+    {
+      "path": "docs/configured-world/NEW-PLAYABLE-ENTRY.md",
+      "bytes": 7497,
+      "sha256": "22dee6645ed92dfc873a51c63f162564586c52cda9a2be4b960908d302039264",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/configured-world/loader-budget-audit.json",
+      "bytes": 27606,
+      "sha256": "b6cc17d54d8918d65f2ab41fc01ab20268873f2887afad51222e1d33514f06f1",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "bytes": 3563,
+      "sha256": "5ce957a03b2b7140864567faf0af84190aca0b156a8a75eb94aaf8f86f8b2113",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "bytes": 20906,
+      "sha256": "00bf869aa36108b7723845136eedb965c1ffdf467224d72031db4e6178d33deb",
+      "baseSha256": "4dc68f60b57f01f5bec9caa541a3b84990db0bde7970bdacddc6691a229e7e19"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldAssets.cs",
+      "bytes": 4366,
+      "sha256": "04b33ead173848d120a05e2f59a6d196c414b1fbf6aedc926a50c686ad4dd602",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "bytes": 4726,
+      "sha256": "b0cec59632fdd03b2f861bb16fd8409b6a5168e9272bb4d1edc341450ca4ccc5",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 10784,
+      "sha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldSave.cs",
+      "bytes": 6344,
+      "sha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+      "baseSha256": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldAssetBudget.cs",
+      "bytes": 3853,
+      "sha256": "1c9e4a70b160b531a3c015fb958738737a8e91bd0fde1b9a8665a0dcb8d69c15",
+      "baseSha256": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldEntryProtocol.cs",
+      "bytes": 577,
+      "sha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+      "baseSha256": null
+    },
+    {
+      "path": "tools/configured-world-entry-check/EntryCheck.csproj",
+      "bytes": 783,
+      "sha256": "207fe5d1caa57304fdaede07d48ea191d37e5b9499ca19c07a60244a3413c9fc",
+      "baseSha256": null
+    },
+    {
+      "path": "tools/configured-world-entry-check/Program.cs",
+      "bytes": 7766,
+      "sha256": "70e7f263dbe60470b412dcffc4e313382bc37c1fa4a76b11b88e1394a1d86087",
+      "baseSha256": null
+    }
+  ]
+}

@@ -1,0 +1,1947 @@
+{
+  "kind": "NEW-configured-world-coverage-audit-v1",
+  "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "sourceIndexScope": "complete source scene and NavMeshData trees only; repository existence is not verified bytes",
+  "sourceIndexSha256": "efddd498ccfca7a8f798b2620a76dc8fd7f4cee34a1182b0d54b4e81d78db289",
+  "logicalMaps": 189,
+  "uniqueSceneIds": 189,
+  "uniqueResources": 189,
+  "classificationCounts": {
+    "NativeNavigationConverted": 29,
+    "SceneAbsentFromPinnedCompleteSceneTree": 150,
+    "ScenePresentButConversionMissingSourceReferences": 10
+  },
+  "runtimeRenderAdmissionStillRequiresAssetClosure": true,
+  "doesNotEstablishOriginalGsAuthority": true,
+  "rows": [
+    {
+      "clientMapId": 1,
+      "sceneId": 1,
+      "resourceName": "10001_wulingmeng",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 30449109,
+        "gitBlob": "e8dadff66928d1085da376dea9953a5b7ba1f39c",
+        "path": "Assets/AssetUse/Scene/10001_wulingmeng.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_27.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "9f291516e4cd3bf4b96daef2b014f702",
+        "scene": "Assets/AssetUse/Scene/10001_wulingmeng.unity",
+        "serializedVersion": 22,
+        "sha256": "26a383184d22c025005ca2cb0bd4ab2be4bcf7dcf7dec8db42071c8d65cb1b4a",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 2,
+      "sceneId": 2,
+      "resourceName": "10002_chengdu",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 33367347,
+        "gitBlob": "57d7489a1e19de1d6aa0c97b57c88e54bd193a23",
+        "path": "Assets/AssetUse/Scene/10002_chengdu.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_26.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "dda5ffeb1be5d4847b551b49e11f8378",
+        "scene": "Assets/AssetUse/Scene/10002_chengdu.unity",
+        "serializedVersion": 22,
+        "sha256": "af18e21258fcd390cc6c373b49d0fd7c38329be19168088da90e75b1f5cd2fda",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 3,
+      "sceneId": 3,
+      "resourceName": "10003_chengdufunan",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 10315964,
+        "gitBlob": "6855875273e5315f31c89d928ab0372027d18d61",
+        "path": "Assets/AssetUse/Scene/10003_chengdufunan.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_25.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "d5305a3b5e0e86b48b9d9c3eeabfa3b5",
+        "scene": "Assets/AssetUse/Scene/10003_chengdufunan.unity",
+        "serializedVersion": 22,
+        "sha256": "9519c77ed73ba5808831cf35803080dafbc7d83b263f6f9e236c85ba1644b2de",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 4,
+      "sceneId": 4,
+      "resourceName": "10004_emei",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 20783230,
+        "gitBlob": "417bfc08bc8e2e4f5d372e93fe56d7946e85e10e",
+        "path": "Assets/AssetUse/Scene/10004_emei.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_24.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "76be7bb5d037e634880399fde17db96f",
+        "scene": "Assets/AssetUse/Scene/10004_emei.unity",
+        "serializedVersion": 22,
+        "sha256": "28a26c46339b61519411676b06764decddd26042690d5b562a5f5d9500b18060",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 5,
+      "sceneId": 5,
+      "resourceName": "10005_tangmen",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 19554555,
+        "gitBlob": "070212399101e87dc1ed0d3d92ba0a9e1f14199e",
+        "path": "Assets/AssetUse/Scene/10005_tangmen.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_23.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "fe246f34d10fc7847bc25516023f672e",
+        "scene": "Assets/AssetUse/Scene/10005_tangmen.unity",
+        "serializedVersion": 22,
+        "sha256": "07ffda683a53aaef1205bb0c19680d2aa47c2e47a10a052a9b4161e5e85b2f56",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 6,
+      "sceneId": 6,
+      "resourceName": "10006_jiangeshudao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 7,
+      "sceneId": 7,
+      "resourceName": "10007_shaolin",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 22503058,
+        "gitBlob": "5c27bb39413844dcf4a450954b7f3a0e6c2fb783",
+        "path": "Assets/AssetUse/Scene/10007_shaolin.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_22.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "2869fcd7aac83ec45aa6a41537c2b0cc",
+        "scene": "Assets/AssetUse/Scene/10007_shaolin.unity",
+        "serializedVersion": 22,
+        "sha256": "cad0fc46b8adf708fa070d53a937c891d7c84e3955ebbfaf2d522a564ff06b9f",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 8,
+      "sceneId": 8,
+      "resourceName": "10008_quanzhoufuxi",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 13080411,
+        "gitBlob": "990fc5595e747ed6aba3beb672ed564b46bd475f",
+        "path": "Assets/AssetUse/Scene/10008_quanzhoufuxi.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_21.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "1d3f4674f9c4ba642a6d92c5618f0391",
+        "scene": "Assets/AssetUse/Scene/10008_quanzhoufuxi.unity",
+        "serializedVersion": 22,
+        "sha256": "2bc433a68442d2728a5932544bdff8cd08014555c4b111b12986e465730b37a4",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 9,
+      "sceneId": 9,
+      "resourceName": "10009_quanzhoufubei",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 18600508,
+        "gitBlob": "0e521dfd15ad77582cdc1d3e999ab3c6d1be8260",
+        "path": "Assets/AssetUse/Scene/10009_quanzhoufubei.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_20.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "e412eab18d3bd3040b2c44b65b4bb936",
+        "scene": "Assets/AssetUse/Scene/10009_quanzhoufubei.unity",
+        "serializedVersion": 22,
+        "sha256": "961fa2943d0291e8580383d0d2f53735c3f52069e47158aa9a9c3cf9c6cef440",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 10,
+      "sceneId": 10,
+      "resourceName": "10010_chengdufuxi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 11,
+      "sceneId": 11,
+      "resourceName": "10011_chengdufubei",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 12,
+      "sceneId": 12,
+      "resourceName": "10012_bianjing",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 56275284,
+        "gitBlob": "62a68e58bd688756a62e5ba2353f89763fdaadf4",
+        "path": "Assets/AssetUse/Scene/10012_bianjing.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_19.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "8f890da330ad899459976fb21cc21352",
+        "scene": "Assets/AssetUse/Scene/10012_bianjing.unity",
+        "serializedVersion": 22,
+        "sha256": "f1456b03b3eb4af7099b38fe906a35ba83c505d9512e3ef1b1368fe70d30693b",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 13,
+      "sceneId": 13,
+      "resourceName": "10013_bianjingfuxi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 14,
+      "sceneId": 14,
+      "resourceName": "10014_bianjingfudong",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 24763413,
+        "gitBlob": "8743d67609011f8f98fa37062b2b6fe1ec6f0bcd",
+        "path": "Assets/AssetUse/Scene/10014_bianjingfudong.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_18.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "5afb9d55e569a1742bcf470aac3cae7a",
+        "scene": "Assets/AssetUse/Scene/10014_bianjingfudong.unity",
+        "serializedVersion": 22,
+        "sha256": "fa3ac51635800a32a4aa6bb5d643602d2c479b6e573c20322993e773484222fb",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 15,
+      "sceneId": 15,
+      "resourceName": "10015_erlongshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 16,
+      "sceneId": 16,
+      "resourceName": "10016_liangshanpo",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 17,
+      "sceneId": 17,
+      "resourceName": "10017_jianmenguan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 18,
+      "sceneId": 18,
+      "resourceName": "10018_yezhulin",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 19,
+      "sceneId": 19,
+      "resourceName": "10019_jiangjincun",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 20,
+      "sceneId": 20,
+      "resourceName": "10020_fengdu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 21,
+      "sceneId": 21,
+      "resourceName": "10021_guimenhuilang",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 22,
+      "sceneId": 22,
+      "resourceName": "10022_xiangyang",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 19485876,
+        "gitBlob": "f97ee8c02ef0535795cb660549c63a8de9ecde8d",
+        "path": "Assets/AssetUse/Scene/10022_xiangyang.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_17.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "a1f1fac53f47f2040a655f95a5deedfa",
+        "scene": "Assets/AssetUse/Scene/10022_xiangyang.unity",
+        "serializedVersion": 22,
+        "sha256": "f0b0bd5d8c24bea9accf481c3c596e6baad8c605b8c47ab4805c2ea2edabb25a",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 23,
+      "sceneId": 23,
+      "resourceName": "10023_wulingshanjiao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 24,
+      "sceneId": 24,
+      "resourceName": "10024_wulingshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 25,
+      "sceneId": 25,
+      "resourceName": "10025_quanzhou",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 44497835,
+        "gitBlob": "d1f9e012948b2d97f108d457d419d7d6bccb15ee",
+        "path": "Assets/AssetUse/Scene/10025_quanzhou.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_16.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "f2106a57214aa5041b247d0026093a4f",
+        "scene": "Assets/AssetUse/Scene/10025_quanzhou.unity",
+        "serializedVersion": 22,
+        "sha256": "586871d03e094f9f70f80ab5746b73ec350618a083ce6e4f5ed1b288de35b4bb",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 26,
+      "sceneId": 26,
+      "resourceName": "10026_muxueshanzhuang",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 27,
+      "sceneId": 27,
+      "resourceName": "10027_wudujiao",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 13775143,
+        "gitBlob": "7121560d7a242e05272fb3d5528eac3f03069c2a",
+        "path": "Assets/AssetUse/Scene/10027_wudujiao.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_15.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "cf03812e16f595f4cb6ba8b3f5d167e9",
+        "scene": "Assets/AssetUse/Scene/10027_wudujiao.unity",
+        "serializedVersion": 22,
+        "sha256": "a94731f484118887bab333b5eeabb0ac50efdda5f4705822246f147dbf8b6c6f",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 28,
+      "sceneId": 28,
+      "resourceName": "10028_longquancun",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 29,
+      "sceneId": 29,
+      "resourceName": "10029_yangzhou",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 15748252,
+        "gitBlob": "13c8161823e8524b98cef00c710b3008d08e7e13",
+        "path": "Assets/AssetUse/Scene/10029_yangzhou.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_14.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "a0e53e6b7a22e044ea103e2dc0cd53fb",
+        "scene": "Assets/AssetUse/Scene/10029_yangzhou.unity",
+        "serializedVersion": 22,
+        "sha256": "c563a9e606e0b19e5300ed068f6870579ec150982da7ab6c89c79e8e2129b243",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 30,
+      "sceneId": 30,
+      "resourceName": "10030_qingxidong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 31,
+      "sceneId": 31,
+      "resourceName": "10031_miaoling",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 32,
+      "sceneId": 32,
+      "resourceName": "10032_wuyishan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 33,
+      "sceneId": 33,
+      "resourceName": "10033_mingjiao",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 21915616,
+        "gitBlob": "24ab3e54bf19718ded08e2d26fa938467bf49baa",
+        "path": "Assets/AssetUse/Scene/10033_mingjiao.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_13.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "c8ea162d8b75c2d42b4229ed3f70a597",
+        "scene": "Assets/AssetUse/Scene/10033_mingjiao.unity",
+        "serializedVersion": 22,
+        "sha256": "d14120d2363bf3cf31d53770ab1948efa40abc5904d7f253a3279c032b8ca4eb",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 34,
+      "sceneId": 34,
+      "resourceName": "10034_gaibang",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 13570173,
+        "gitBlob": "e1a55b25d181ba67fa8eb4b947cd58fad5dd930f",
+        "path": "Assets/AssetUse/Scene/10034_gaibang.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_12.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "3a555cbc40162914f9054b7aeced55fb",
+        "scene": "Assets/AssetUse/Scene/10034_gaibang.unity",
+        "serializedVersion": 22,
+        "sha256": "f5b09d0df91d7968a7ac9d648a4127bae69ea1c9c544e8679761b008b6a8e9f9",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 35,
+      "sceneId": 35,
+      "resourceName": "10035_tianboyangfu",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 60315858,
+        "gitBlob": "18a49a4399192d45ea2859554065f9960831a5be",
+        "path": "Assets/AssetUse/Scene/10035_tianboyangfu.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_11.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "f733a0d5c85b4b544a91222781fccdad",
+        "scene": "Assets/AssetUse/Scene/10035_tianboyangfu.unity",
+        "serializedVersion": 22,
+        "sha256": "5914b8223d7cda070090143571a8f9b4bf5419b52e1033662f21d8eb736b01a1",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 36,
+      "sceneId": 36,
+      "resourceName": "10036_wudang",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 33022099,
+        "gitBlob": "da3c8bc29c2e9b46d94666be986697d3614cdeed",
+        "path": "Assets/AssetUse/Scene/10036_wudang.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_10.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "781c39824ebafbe4b90cfc076386e772",
+        "scene": "Assets/AssetUse/Scene/10036_wudang.unity",
+        "serializedVersion": 22,
+        "sha256": "d0294185dfac054e5d98e3b2af67462cdfb5e9fec2568061dbb60e5c7546e38e",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 37,
+      "sceneId": 37,
+      "resourceName": "10037_cuiyan",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 38099784,
+        "gitBlob": "5bd206cd026fd2e300efaf7753f792ce6969f6c4",
+        "path": "Assets/AssetUse/Scene/10037_cuiyan.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_9.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "1c24cf386e7355f46a2fa9cf2c3dd0da",
+        "scene": "Assets/AssetUse/Scene/10037_cuiyan.unity",
+        "serializedVersion": 22,
+        "sha256": "b3ee5f3d486c61633748304bea813f46a82048558f20940c707f7eda14bbb619",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 38,
+      "sceneId": 38,
+      "resourceName": "10038_kunlun",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 4999115,
+        "gitBlob": "4876a5aa68e96f6000befb18aec313da9f866bb2",
+        "path": "Assets/AssetUse/Scene/10038_kunlun.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_8.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "af8f65f29c90f3f4e8230e68fd61083d",
+        "scene": "Assets/AssetUse/Scene/10038_kunlun.unity",
+        "serializedVersion": 22,
+        "sha256": "a527d90f97964f8966e84ca90904a967dc052ece7dac90c720ebcbfdb303bc38",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 39,
+      "sceneId": 39,
+      "resourceName": "10039_bianjingfunan",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 12412738,
+        "gitBlob": "9f260c2659a952f057dc864add283bbacb7222f9",
+        "path": "Assets/AssetUse/Scene/10039_bianjingfunan.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_7.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "5c945d8a3d797ec428ea0da2d8bb18ff",
+        "scene": "Assets/AssetUse/Scene/10039_bianjingfunan.unity",
+        "serializedVersion": 22,
+        "sha256": "2432dc257a785485d433560eebaf979afc2d807a637448299dd7d5efe0740a11",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 40,
+      "sceneId": 40,
+      "resourceName": "10040_yunmengze",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 41,
+      "sceneId": 41,
+      "resourceName": "10041_xinghuacun",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 17975141,
+        "gitBlob": "42681f9c1931dbb8120284cb95d6a7c11d5cb47f",
+        "path": "Assets/AssetUse/Scene/10041_xinghuacun.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_6.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "9124f4c48ce814340a211a70c92eb20b",
+        "scene": "Assets/AssetUse/Scene/10041_xinghuacun.unity",
+        "serializedVersion": 22,
+        "sha256": "ca811fe09f31f57c97a3ea35c0c67f8cb3534e327dbd61ff38143e087c384a40",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 42,
+      "sceneId": 42,
+      "resourceName": "10042_lingbaoshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 43,
+      "sceneId": 43,
+      "resourceName": "10043_wumengbu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 44,
+      "sceneId": 44,
+      "resourceName": "10044_bingxindongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 45,
+      "sceneId": 45,
+      "resourceName": "10045_zhusidongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 46,
+      "sceneId": 46,
+      "resourceName": "10046_loufushan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 47,
+      "sceneId": 47,
+      "resourceName": "10047_bingxindongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 48,
+      "sceneId": 48,
+      "resourceName": "10048_zhusidongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 49,
+      "sceneId": 49,
+      "resourceName": "10049_jinguangdong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 50,
+      "sceneId": 50,
+      "resourceName": "10050_shaolinmishiyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 51,
+      "sceneId": 51,
+      "resourceName": "10051_shaolinmishierceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 52,
+      "sceneId": 52,
+      "resourceName": "10052_liangshuidongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 53,
+      "sceneId": 53,
+      "resourceName": "10053_liangshuidongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 54,
+      "sceneId": 54,
+      "resourceName": "10054_fengmodongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 55,
+      "sceneId": 55,
+      "resourceName": "10055_fengmodongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 56,
+      "sceneId": 56,
+      "resourceName": "10056_yanzidongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 57,
+      "sceneId": 57,
+      "resourceName": "10057_yanzidongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 58,
+      "sceneId": 58,
+      "resourceName": "10058_qingchengshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 59,
+      "sceneId": 59,
+      "resourceName": "10059_funiushan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 60,
+      "sceneId": 60,
+      "resourceName": "10060_rumenmigongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 61,
+      "sceneId": 61,
+      "resourceName": "10061_rumenmigongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 62,
+      "sceneId": 62,
+      "resourceName": "10062_qixingdongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 63,
+      "sceneId": 63,
+      "resourceName": "10063_qixingdongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 64,
+      "sceneId": 64,
+      "resourceName": "10064_yangzhongdongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 65,
+      "sceneId": 65,
+      "resourceName": "10065_yangzhongdongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 66,
+      "sceneId": 66,
+      "resourceName": "10066_yangzhongdongsanceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 67,
+      "sceneId": 67,
+      "resourceName": "10067_yurongfeng",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 5322209,
+        "gitBlob": "001210b83c8a0347dd766f18c758e732e159267a",
+        "path": "Assets/AssetUse/Scene/10067_yurongfeng.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_5.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "3589358e2929744479e404baad0d062b",
+        "scene": "Assets/AssetUse/Scene/10067_yurongfeng.unity",
+        "serializedVersion": 22,
+        "sha256": "b3814a07f5278841635f9fabaf44b88291cc7a746560e0d260f4c958d39ebb81",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 68,
+      "sceneId": 68,
+      "resourceName": "10068_heifengdong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 69,
+      "sceneId": 69,
+      "resourceName": "10069_xiangyundong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 70,
+      "sceneId": 70,
+      "resourceName": "10070_ziguangge",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 71,
+      "sceneId": 71,
+      "resourceName": "10071_dalifu",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 16555818,
+        "gitBlob": "9a74c949d3cb670176e5126cac9c8d296c108b5d",
+        "path": "Assets/AssetUse/Scene/10071_dalifu.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_4.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "cf3055c12875d4643b404cdf7b31bb25",
+        "scene": "Assets/AssetUse/Scene/10071_dalifu.unity",
+        "serializedVersion": 22,
+        "sha256": "56a932f56c87c2b5baad21ba06c63ec2b24c6349582d57764a95d2f2b22da235",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 72,
+      "sceneId": 72,
+      "resourceName": "10072_diancangshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 73,
+      "sceneId": 73,
+      "resourceName": "10073_baishuidongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 74,
+      "sceneId": 74,
+      "resourceName": "10074_baishuidongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 75,
+      "sceneId": 75,
+      "resourceName": "10075_fengyandong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 76,
+      "sceneId": 76,
+      "resourceName": "10076_longhudongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 77,
+      "sceneId": 77,
+      "resourceName": "10077_longhudongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 78,
+      "sceneId": 78,
+      "resourceName": "10078_tianshidongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 79,
+      "sceneId": 79,
+      "resourceName": "10079_tianshidongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 80,
+      "sceneId": 80,
+      "resourceName": "10080_xuezhangditu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 81,
+      "sceneId": 81,
+      "resourceName": "10081_donghaihaibinyi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 82,
+      "sceneId": 82,
+      "resourceName": "10082_donghaihaibiner",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 83,
+      "sceneId": 83,
+      "resourceName": "10083_taohuadao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 84,
+      "sceneId": 84,
+      "resourceName": "10084_qingyindongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 85,
+      "sceneId": 85,
+      "resourceName": "10085_qingyindongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 86,
+      "sceneId": 86,
+      "resourceName": "10086_yanmenguan",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 14154910,
+        "gitBlob": "4d4e8c9021f02670cc484af4ad3c6880cd1a055a",
+        "path": "Assets/AssetUse/Scene/10086_yanmenguan.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_3.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "7cffd9a8fa7b95c4d96094e54120f3c0",
+        "scene": "Assets/AssetUse/Scene/10086_yanmenguan.unity",
+        "serializedVersion": 22,
+        "sha256": "69506ba92099c05243b090b64bcbbcd2105b69f21b13b6d05d7bcbe5e019b90d",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 87,
+      "sceneId": 87,
+      "resourceName": "10087_dacaoyuaner",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 88,
+      "sceneId": 88,
+      "resourceName": "10088_dacaoyuanyi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 89,
+      "sceneId": 89,
+      "resourceName": "10089_wangqibuluo",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 90,
+      "sceneId": 90,
+      "resourceName": "10090_xishuangbannabeibu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 91,
+      "sceneId": 91,
+      "resourceName": "10091_xishuangbannananbu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 92,
+      "sceneId": 92,
+      "resourceName": "10092_banghuizhanchang",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 93,
+      "sceneId": 93,
+      "resourceName": "10093_huiningfu",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 24373610,
+        "gitBlob": "6954a6d37f13aec243cb5966be6350e6c3f67c02",
+        "path": "Assets/AssetUse/Scene/10093_huiningfu.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_2.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "69cb3391f735f5345ad17dc2734267dc",
+        "scene": "Assets/AssetUse/Scene/10093_huiningfu.unity",
+        "serializedVersion": 22,
+        "sha256": "a374f3d12899d02fa6a5ee9294db5e011473513c293a2c4456a78d11781b81fa",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 94,
+      "sceneId": 94,
+      "resourceName": "10094_yunzhong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 95,
+      "sceneId": 95,
+      "resourceName": "10095_huanglongfu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 96,
+      "sceneId": 96,
+      "resourceName": "10096_duanhungu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 97,
+      "sceneId": 97,
+      "resourceName": "10097_shenglingcheng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 98,
+      "sceneId": 98,
+      "resourceName": "10098_zangxuecheng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 99,
+      "sceneId": 99,
+      "resourceName": "10099_honglianshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 100,
+      "sceneId": 100,
+      "resourceName": "10100_tianchi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 101,
+      "sceneId": 101,
+      "resourceName": "10101_xingqing",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 102,
+      "sceneId": 102,
+      "resourceName": "10102_yaowanggu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 103,
+      "sceneId": 103,
+      "resourceName": "10103_longyandongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 104,
+      "sceneId": 104,
+      "resourceName": "10104_longyandongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 105,
+      "sceneId": 105,
+      "resourceName": "10105_huashan",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 4478289,
+        "gitBlob": "ed47a908aa9d6a474707fa88558b40ce98f47c8a",
+        "path": "Assets/AssetUse/Scene/10105_huashan.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_1.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "1fd25b5c0a7db91438c49677da591566",
+        "scene": "Assets/AssetUse/Scene/10105_huashan.unity",
+        "serializedVersion": 22,
+        "sha256": "3165f99c780c0e2a1ff863483b118a09d85bbd8f05637e4d5849195fa868b0dc",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 106,
+      "sceneId": 106,
+      "resourceName": "10106_zichendian",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 107,
+      "sceneId": 107,
+      "resourceName": "10107_fengxiangfu",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 14183615,
+        "gitBlob": "957d0ef49370fe60bf33381ff0119084b7eb4e08",
+        "path": "Assets/AssetUse/Scene/10107_fengxiangfu.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh_0.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "9bad399b540d4234b966c43b9d22ecf1",
+        "scene": "Assets/AssetUse/Scene/10107_fengxiangfu.unity",
+        "serializedVersion": 22,
+        "sha256": "266b981d169e2b0f2142345e4e618df53c095801a5d13c88e55affd1aa88a8ff",
+        "tileVersion": 16,
+        "unity": "2020.3.49f1c1"
+      }
+    },
+    {
+      "clientMapId": 108,
+      "sceneId": 108,
+      "resourceName": "10108_longmenzhen",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 109,
+      "sceneId": 109,
+      "resourceName": "10109_fengxiangfubei",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 110,
+      "sceneId": 110,
+      "resourceName": "10110_fengxiangfunan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 111,
+      "sceneId": 111,
+      "resourceName": "10111_guyangdongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 112,
+      "sceneId": 112,
+      "resourceName": "10112_guyangdongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 113,
+      "sceneId": 113,
+      "resourceName": "10113_guangmingding",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 114,
+      "sceneId": 114,
+      "resourceName": "10114_qinshihuangling",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 115,
+      "sceneId": 115,
+      "resourceName": "10115_yaownagdong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 116,
+      "sceneId": 116,
+      "resourceName": "10116_yaoxiandong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 117,
+      "sceneId": 117,
+      "resourceName": "10117_wangmudongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 118,
+      "sceneId": 118,
+      "resourceName": "10118_wangmudongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 119,
+      "sceneId": 119,
+      "resourceName": "10119_wangmudongsanceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 120,
+      "sceneId": 120,
+      "resourceName": "10120_wuyuejindi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 121,
+      "sceneId": 121,
+      "resourceName": "10121_yanxiagu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 122,
+      "sceneId": 122,
+      "resourceName": "10122_tianshimijing",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 123,
+      "sceneId": 123,
+      "resourceName": "10123_kunlunding",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 124,
+      "sceneId": 124,
+      "resourceName": "10124_huanglingmushiyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 125,
+      "sceneId": 125,
+      "resourceName": "10125_huanglingmushierceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 126,
+      "sceneId": 126,
+      "resourceName": "10126_chongmingdianjiao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 127,
+      "sceneId": 127,
+      "resourceName": "10127_wolongdongyiceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 128,
+      "sceneId": 128,
+      "resourceName": "10128_wolongdongerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 129,
+      "sceneId": 129,
+      "resourceName": "10129_wolongdongsanceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 130,
+      "sceneId": 130,
+      "resourceName": "10130_taixuhuanjing1",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 131,
+      "sceneId": 131,
+      "resourceName": "10131_taixuhuanjing2",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 132,
+      "sceneId": 132,
+      "resourceName": "10132_taixuhuanjing3",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 133,
+      "sceneId": 133,
+      "resourceName": "10133_taixuhuanjing4",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 134,
+      "sceneId": 134,
+      "resourceName": "10134_wulingmeng",
+      "classification": "NativeNavigationConverted",
+      "sourceScene": {
+        "bytes": 31089995,
+        "gitBlob": "6a21ab8858c5c811596e45102f57de51a98786f5",
+        "path": "Assets/AssetUse/Scene/10134_wulingmeng.unity"
+      },
+      "navigationSource": {
+        "asset": "Assets/NavMeshData/NavMesh.asset",
+        "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "guid": "caa70413d28745b4d8b141f2eeac11d3",
+        "scene": "Assets/AssetUse/Scene/10134_wulingmeng.unity",
+        "serializedVersion": 22,
+        "sha256": "7182fae4efe847f7b5d04b770a7283f778325dfa6d31d2f07279221cb470c6ce",
+        "tileVersion": 16,
+        "unity": "2021.3.45f2c1"
+      }
+    },
+    {
+      "clientMapId": 135,
+      "sceneId": 135,
+      "resourceName": "10135_shaolinmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 136,
+      "sceneId": 136,
+      "resourceName": "10136_wudangmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 137,
+      "sceneId": 137,
+      "resourceName": "10137_emeimishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 138,
+      "sceneId": 138,
+      "resourceName": "10138_tangmenmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 139,
+      "sceneId": 139,
+      "resourceName": "10139_yangmenmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 140,
+      "sceneId": 140,
+      "resourceName": "10140_wudumishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 141,
+      "sceneId": 141,
+      "resourceName": "10141_mingjiaomishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 142,
+      "sceneId": 142,
+      "resourceName": "10142_kunlunmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 143,
+      "sceneId": 143,
+      "resourceName": "10143_gaibangmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 144,
+      "sceneId": 144,
+      "resourceName": "10144_cuiyanmishi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 145,
+      "sceneId": 145,
+      "resourceName": "10145_tongtianding",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 146,
+      "sceneId": 146,
+      "resourceName": "10146_dixuangong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 147,
+      "sceneId": 147,
+      "resourceName": "10147_liangshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 148,
+      "sceneId": 148,
+      "resourceName": "10148_haiwaigudao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 149,
+      "sceneId": 149,
+      "resourceName": "10149_tongxinzhen",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 150,
+      "sceneId": 150,
+      "resourceName": "10150_zhandaozhanchang",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 151,
+      "sceneId": 151,
+      "resourceName": "10151_tianmenzhen",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 152,
+      "sceneId": 152,
+      "resourceName": "10152_shanmen",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 153,
+      "sceneId": 153,
+      "resourceName": "10153_cangjiange",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 154,
+      "sceneId": 154,
+      "resourceName": "10154_biwudahuiguanzhongtai",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 155,
+      "sceneId": 155,
+      "resourceName": "10155_biwudahuizhunbeiqu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 156,
+      "sceneId": 156,
+      "resourceName": "10156_biwudahuileitai",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 157,
+      "sceneId": 157,
+      "resourceName": "10157_dayuan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 158,
+      "sceneId": 158,
+      "resourceName": "10158_houhuayuan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 159,
+      "sceneId": 159,
+      "resourceName": "10159_lianhuanwu",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 160,
+      "sceneId": 160,
+      "resourceName": "10160_zizhulin",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 161,
+      "sceneId": 161,
+      "resourceName": "10161_lidaomijing",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 162,
+      "sceneId": 162,
+      "resourceName": "10162_taiyita",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 163,
+      "sceneId": 163,
+      "resourceName": "10163_zhuilongshan",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 164,
+      "sceneId": 164,
+      "resourceName": "10164_jianzhong",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 165,
+      "sceneId": 165,
+      "resourceName": "10165_huifengzhai",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 166,
+      "sceneId": 166,
+      "resourceName": "10166_dalao",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 167,
+      "sceneId": 167,
+      "resourceName": "10167_duobaoqibingerceng",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 168,
+      "sceneId": 168,
+      "resourceName": "10168_yanzhixiaozhu",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 13365662,
+        "gitBlob": "48b81f028170417ce9f02b2d2e5bd6b0c1ec2b7f",
+        "path": "Assets/AssetUse/Scene/10168_yanzhixiaozhu.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 169,
+      "sceneId": 169,
+      "resourceName": "10169_tianyahaijiao",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 3093695,
+        "gitBlob": "00955ef484973c4b398d5b7e408b1bcea78133ad",
+        "path": "Assets/AssetUse/Scene/10169_tianyahaijiao.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 170,
+      "sceneId": 170,
+      "resourceName": "10170_dongfanghuazhu",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 20480241,
+        "gitBlob": "1f9e686bfa5bcd5e0bde3d4386852c602c6ed7a3",
+        "path": "Assets/AssetUse/Scene/10170_dongfanghuazhu.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 171,
+      "sceneId": 171,
+      "resourceName": "10171_yunshanzhidian",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 2742104,
+        "gitBlob": "71bc0bcc7ae5d74e386529e39eb5000f1db6937f",
+        "path": "Assets/AssetUse/Scene/10171_yunshanzhidian.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 501,
+      "sceneId": 501,
+      "resourceName": "10501_wokoudengludidianyi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 502,
+      "sceneId": 502,
+      "resourceName": "10502_wokoudengludidianer",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 503,
+      "sceneId": 503,
+      "resourceName": "10503_xueshanmengjing",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 504,
+      "sceneId": 504,
+      "resourceName": "10504_liaodiyiyunyi",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 505,
+      "sceneId": 505,
+      "resourceName": "10505_liaodiyiyuner",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 506,
+      "sceneId": 506,
+      "resourceName": "10506_taohuazhang",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 507,
+      "sceneId": 507,
+      "resourceName": "10507_shimenshouxizhan 1",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 508,
+      "sceneId": 508,
+      "resourceName": "10508_shimenshouxizhan 2",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 509,
+      "sceneId": 509,
+      "resourceName": "10509_guiwangjie",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 510,
+      "sceneId": 510,
+      "resourceName": "10510_shihuangling",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 511,
+      "sceneId": 511,
+      "resourceName": "10511_tongxinshilian",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 512,
+      "sceneId": 512,
+      "resourceName": "10512_fantianlin",
+      "classification": "SceneAbsentFromPinnedCompleteSceneTree",
+      "sourceScene": null,
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 513,
+      "sceneId": 513,
+      "resourceName": "10513_duobaoqibingzhunbei",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 7477873,
+        "gitBlob": "6d1aacec7eaf69faab2d65f67e16c5330c9ce8c1",
+        "path": "Assets/AssetUse/Scene/10513_duobaoqibingzhunbei.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 514,
+      "sceneId": 514,
+      "resourceName": "10514_duobaoqibingyi",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 13613074,
+        "gitBlob": "edcb9e01b4f1518685fcbdc59b560f94d6470236",
+        "path": "Assets/AssetUse/Scene/10514_duobaoqibingyi.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 515,
+      "sceneId": 515,
+      "resourceName": "10515_duobaoqibinger",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 37776840,
+        "gitBlob": "05b42c91f82e5fe35321687fda38793c5d43e6b6",
+        "path": "Assets/AssetUse/Scene/10515_duobaoqibinger.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 516,
+      "sceneId": 516,
+      "resourceName": "10516_duobaoqibingsan",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 14634161,
+        "gitBlob": "ab298fa5b1d8bdbe7fb2125b5663dc597580303f",
+        "path": "Assets/AssetUse/Scene/10516_duobaoqibingsan.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 517,
+      "sceneId": 517,
+      "resourceName": "10517_chengdu1",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 33368148,
+        "gitBlob": "0dfea9f35de811309510e518d9596c30c9401bfc",
+        "path": "Assets/AssetUse/Scene/10517_chengdu1.unity"
+      },
+      "navigationSource": null
+    },
+    {
+      "clientMapId": 518,
+      "sceneId": 518,
+      "resourceName": "10518_tianlao",
+      "classification": "ScenePresentButConversionMissingSourceReferences",
+      "sourceScene": {
+        "bytes": 3836887,
+        "gitBlob": "0cadeaa40486e2303a9b08343d0f3d1b16641ece",
+        "path": "Assets/AssetUse/Scene/10518_tianlao.unity"
+      },
+      "navigationSource": null
+    }
+  ]
+}

@@ -35,12 +35,25 @@ public partial class MapLoader : Node3D
 
     /// <summary>Caller owns this node and the camera. Accepts a res:// map.json path.
     /// Throws on missing/malformed data rather than substituting a fake map.</summary>
-    public void LoadMap(string mapPath)
+    public void LoadMap(string mapPath)=>LoadMapCore(mapPath,false);
+    // Explicit isolated entry, with a bounded source-pinned map35 exception only.
+    public void LoadConfiguredWorldMap(string mapPath)=>LoadMapCore(mapPath,true);
+    private static byte[] ReadConfiguredWorldAsset(string resourcePath)
+    {
+        using var input=Godot.FileAccess.Open(resourcePath,Godot.FileAccess.ModeFlags.Read);
+        if(input is null)throw new FileNotFoundException("Configured-world asset is missing",resourcePath);
+        ulong length=input.GetLength();
+        if(length==0||length>(ulong)Jianxia2.Shared.ConfiguredWorld.NewConfiguredWorldAssetBudget.MaximumBytes(resourcePath))throw new InvalidDataException("configured_world_asset_size");
+        byte[] bytes=input.GetBuffer((long)length);
+        if((ulong)bytes.Length!=length||input.GetLength()!=length)throw new InvalidDataException("configured_world_asset_changed");
+        Jianxia2.Shared.ConfiguredWorld.NewConfiguredWorldAssetBudget.Validate(resourcePath,bytes);return bytes;
+    }
+    private void LoadMapCore(string mapPath,bool configuredWorld)
     {
         if (!Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException("Converted map is missing", mapPath);
         // Prepare CPU-only inputs before retiring this loader's existing map.
         // Caller scope retirement and GPU/resource failures remain caller-owned.
-        using var doc = JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
+        using var doc = configuredWorld ? JsonDocument.Parse(ReadConfiguredWorldAsset(mapPath)) : JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
         var root = doc.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1) throw new InvalidOperationException("Unsupported converted-map schema");
         int preparedMapId = root.GetProperty("id").GetInt32();
@@ -54,14 +67,14 @@ public partial class MapLoader : Node3D
         int preparedTilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
         string nativePath = mapPath.GetBaseDir() + "/navigation.json.gz";
         if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
-        using var nativeDocument = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(nativePath));
+        using var nativeDocument = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(nativePath) : Godot.FileAccess.GetFileAsBytes(nativePath));
         var nav = nativeDocument.RootElement.GetProperty("navigation");
         string groundPath=mapPath.GetBaseDir()+"/ground.json.gz";
         if(!Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException("Source ground colliders are missing",groundPath);
-        using var groundDocument=Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(groundPath));
+        using var groundDocument=Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(groundPath) : Godot.FileAccess.GetFileAsBytes(groundPath));
         string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
         if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
-        using var rendering = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(Godot.FileAccess.GetFileAsBytes(renderingPath));
+        using var rendering = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));
         Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
         var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
         var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
@@ -99,7 +112,7 @@ public partial class MapLoader : Node3D
             // and keeps the exact same path working in PCK exports with PNGs included as raw files.
             if (Godot.FileAccess.FileExists(path))
             {
-                var bytes = Godot.FileAccess.GetFileAsBytes(path);
+                var bytes = configuredWorld ? ReadConfiguredWorldAsset(path) : Godot.FileAccess.GetFileAsBytes(path);
                 using var img = new Image();
                 if (img.LoadPngFromBuffer(bytes) != Error.Ok) throw new InvalidOperationException("PNG decode failed: " + path);
                 _textures.Add(texture.Name, ImageTexture.CreateFromImage(img));

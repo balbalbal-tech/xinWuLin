@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": 287274,
+  "host": "actual private Serve over managed duplex Stream",
+  "guideEdges": 812,
+  "directEdges": 37,
+  "visitedMaps": 29,
+  "populationRetirements": 849,
+  "queuedStaleCommandsDrained": 30,
+  "movementMaps": 29,
+  "movementPoseSamples": 232,
+  "reconnectPassed": true,
+  "ioFailureLatchPassed": true,
+  "retainedRoutesWithoutSourceGuidePath": 0,
+  "retainedRoutesWithoutTargetGuidePath": 0,
+  "rosterFrames": 9655,
+  "rosterEntities": 218641,
+  "inventoryPreserved": true,
+  "listenersOpened": 0,
+  "engineExecuted": false,
+  "gsLuaExecuted": false,
+  "authority": "NEW temporary independent world; retained worlddb rows are data inputs only; original GS authority is not restored",
+  "checksInterpretation": "Repeated assertion executions, not distinct game features or full-game coverage",
+  "sanitization": {
+    "removedFields": [
+      "saveRoot"
+    ],
+    "testSavesOrAccessTokensIncluded": false
+  }
+}

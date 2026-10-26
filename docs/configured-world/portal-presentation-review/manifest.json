@@ -1,0 +1,183 @@
+{
+  "kind": "portal-presentation-review-publication-packet-v1",
+  "reviewDate": "2026-10-26",
+  "scope": "source-double/API-metadata/merge regression evidence; no native engine, GPU or full client build",
+  "results": {
+    "engineRun": false,
+    "nativeGodotLoaded": false,
+    "gpuRenderingVerified": false,
+    "dotnetSdkVersion": "8.0.415",
+    "net8ReferencePackVersion": "8.0.21",
+    "net8RuntimeVersion": "8.0.21",
+    "merge": {
+      "variants": [
+        "base",
+        "header-already-applied"
+      ],
+      "exactReviewedSnapshotMatch": true,
+      "backend": "strict in-memory unified-diff application",
+      "externalPatchExecutable": false,
+      "targetFilesystemWrites": false
+    },
+    "checks": {
+      "baseline": {
+        "passed": 37,
+        "failed": 5,
+        "expectedFailures": true,
+        "exitCode": 1
+      },
+      "fixed": {
+        "passed": 42,
+        "failed": 0,
+        "expectedFailures": false,
+        "exitCode": 0
+      },
+      "api": {
+        "status": "passed",
+        "exitCode": 0,
+        "realManagedMetadata": true,
+        "applicationBoundaryDoubles": true
+      }
+    }
+  },
+  "validation": "docs/configured-world/portal-presentation-review/evidence/packet-validation.json",
+  "excluded": [
+    "DLL/executable artifacts",
+    "obj/bin/cache directories",
+    "temporary fixtures",
+    "full population or original asset dumps",
+    "machine-specific absolute paths"
+  ],
+  "files": [
+    {
+      "path": "docs/configured-world/portal-presentation-review/REPORT.md",
+      "bytes": 5528,
+      "sha256": "39de326ca673272daf99919be02d3227c5d751ddc0fda12d0f01886bbdcd5ded"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/api-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/baseline-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/baseline-result.log",
+      "bytes": 1934,
+      "sha256": "7fa62da78bf59a8d7e5c242e4253fa4847df275d12f74affee4b0ad29de5610c"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/fixed-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/fixed-result.log",
+      "bytes": 1934,
+      "sha256": "6fd98a1f986d61f359e35479dd6ac2aa6b23023a91deb7ab3fbe1b73d5fa764d"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/inputs.json",
+      "bytes": 3465,
+      "sha256": "844c45186d26e8c056fd02af394dd07147095407a71a31e6797376c9740d76fb"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/merge-result.json",
+      "bytes": 232,
+      "sha256": "fb35236948c45f2c528c2955295a5d1258de8ff762782daefa2a2ce1269b9cec"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/original-patch-smoke.json",
+      "bytes": 2261,
+      "sha256": "bc539c73c7c69c287742b40f66fff3f32b8816dfe6363dd2f03fdfc1ed13f822"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/packet-validation.json",
+      "bytes": 509,
+      "sha256": "42f701885d479dc8fd9e86858805a5d85a5078f0dcce1ea1d1075c3425442854"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/patched-snapshot-summary.json",
+      "bytes": 848,
+      "sha256": "8ed893b30b903912fdc1639d31a1bcea5f5ea384a86cb33727a430155d092155"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/evidence/summary.json",
+      "bytes": 848,
+      "sha256": "8ed893b30b903912fdc1639d31a1bcea5f5ea384a86cb33727a430155d092155"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/.gitignore",
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/ApiBoundaryStubs.cs",
+      "bytes": 2598,
+      "sha256": "f2607f26e8422b6e79f8efd237847cf5c26a8f8eb81b4973dbb5f08cf20a9630"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/Program.cs",
+      "bytes": 10244,
+      "sha256": "ec204506cd9858eab2a664e842f89b6e48bb90c8af915f0b03af47470e90b78b"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/README.md",
+      "bytes": 5353,
+      "sha256": "30fa67bd377d0fec5ae6664cf35582a7dabb9391ccd88656c4276f0ca6bd26a7"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/Stubs.cs",
+      "bytes": 6475,
+      "sha256": "81a8666e72d44330e7aecb39ca57ca5efee53be0cf672255a19e9f38da3d1fe3"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/baseline/NewConfiguredPortalCarrier.cs",
+      "bytes": 2952,
+      "sha256": "28dbd1f8b172b2836397e9f3493f6111c87285d65703260706e207fb2f1e235d"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/baseline/NewConfiguredWorldPresentation.cs",
+      "bytes": 10603,
+      "sha256": "6d9741b038b532014e4cdac709dab6def907c0ba71808b5e260ea57ba0ff9b85"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/baseline/New_ConfiguredWorldMain.cs",
+      "bytes": 18936,
+      "sha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/patches/main-clear-only.patch",
+      "bytes": 1089,
+      "sha256": "80b9ef810b2bb9937ee5e1e298561a3032dd62e01baabd8d087460e9220ca53b"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/patches/main-full.patch",
+      "bytes": 1789,
+      "sha256": "0546336fc73c221190dc6bc1970f1c35d1fac79ee2c8706d331e837640f1fe7a"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/patches/presentation-picking.patch",
+      "bytes": 3979,
+      "sha256": "7d14e87bc6b86032608c5632809597eb6cbbfab699c36044e4634528e6278aa2"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/reference.json",
+      "bytes": 1389,
+      "sha256": "ec759d5a066027aba5bc83c4c1c19d747bb289c31ce5f1e7d02c1ddc188d2d8f"
+    },
+    {
+      "path": "tools/configured-world-portal-presentation-review/run_review.py",
+      "bytes": 17184,
+      "sha256": "7bfbf4336c70cdcf4a7a09d79b76aaaaa11068da5f1d4a3edcdcbd882ccca354"
+    }
+  ]
+}

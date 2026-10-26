@@ -1,0 +1,135 @@
+{
+  "status": "READY_FOR_ROOT_INTEGRATION",
+  "lane": "populate_configured_map_entities",
+  "allFilesNew": true,
+  "recommendedPopulation": "config/new-configured-world/population.packed.v1.json",
+  "logicalPopulationSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+  "sourceAuthority": "NEW-retained-client-data-not-original-authority",
+  "excludedLocalAuthoringFiles": [
+    "config/new-configured-world/population.v1.json",
+    "docs/configured-world-population/retained-source-fields.json.gz"
+  ],
+  "tests": {
+    "plain": 434,
+    "packed": 434,
+    "maps": 189,
+    "entities": 30177,
+    "engineExecuted": false,
+    "listenersStarted": false,
+    "rederivedByteExact": true
+  },
+  "files": [
+    {
+      "path": "config/new-configured-world/population.packed.v1.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json",
+      "baseGitBlob": null,
+      "bytes": 2876767,
+      "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+      "gitBlob": "48739761ca0564c89d595030f0ce3e2ebbf3b7a6"
+    },
+    {
+      "path": "docs/configured-world-population/README.md",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/README.md",
+      "baseGitBlob": null,
+      "bytes": 6757,
+      "sha256": "daf0ef996b49e001d93d14fe471df52496e7e1592244fb6ce46ec4fac1e6d12d",
+      "gitBlob": "725b02d02663ee52c73d061572c2a178cb0e2e70"
+    },
+    {
+      "path": "docs/configured-world-population/derivation-evidence.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/derivation-evidence.json",
+      "baseGitBlob": null,
+      "bytes": 9254,
+      "sha256": "b7f8a68625691e52d0f48582a196bb8664b06b77e7fffd3f19524751d35543da",
+      "gitBlob": "107ee01d9cd415d08f86b1e2cc74a563da06a3a5"
+    },
+    {
+      "path": "docs/configured-world-population/logic-evidence.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/logic-evidence.json",
+      "baseGitBlob": null,
+      "bytes": 1227,
+      "sha256": "93059e637126c73e640ff692a40b5bd9d0abe0332bf4f97efc63e1fa3552de10",
+      "gitBlob": "3f96e66a282e46b939145f7c13959487bcbb9471"
+    },
+    {
+      "path": "docs/configured-world-population/pure-check-packed.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/pure-check-packed.json",
+      "baseGitBlob": null,
+      "bytes": 316,
+      "sha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+      "gitBlob": "72f428d420122c9ec7f0056de9af53abf98b0ad4"
+    },
+    {
+      "path": "docs/configured-world-population/pure-check.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/pure-check.json",
+      "baseGitBlob": null,
+      "bytes": 316,
+      "sha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+      "gitBlob": "72f428d420122c9ec7f0056de9af53abf98b0ad4"
+    },
+    {
+      "path": "docs/configured-world-population/rederive-check.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/rederive-check.json",
+      "baseGitBlob": null,
+      "bytes": 1045,
+      "sha256": "c24656f9f8376660a811afc77c7d8ceb34e8ba7ba608951a217045d97ae2f4f6",
+      "gitBlob": "68f8264faf933fc062366f9a2ac18aff05499314"
+    },
+    {
+      "path": "docs/configured-world-population/retained-source-fields.gzip-base64.json",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/docs/configured-world-population/retained-source-fields.gzip-base64.json",
+      "baseGitBlob": null,
+      "bytes": 874808,
+      "sha256": "8f94366817d51130dcea46411df9c192887f67fc7dbfa4bd19adbafbef572022",
+      "gitBlob": "bc37793bd3b8332f0c097f6613f610e07fd4bcc6"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "baseGitBlob": null,
+      "bytes": 10440,
+      "sha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+      "gitBlob": "1c218ac145601479dba47e0f87d0b6180f4e8199"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredPopulationSession.cs",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationSession.cs",
+      "baseGitBlob": null,
+      "bytes": 3260,
+      "sha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+      "gitBlob": "047909eca748620856c9a911203d1daaccdb62e2"
+    },
+    {
+      "path": "shared/New_ConfiguredPopulationContract.cs",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/shared/New_ConfiguredPopulationContract.cs",
+      "baseGitBlob": null,
+      "bytes": 2085,
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+      "gitBlob": "8a5f65e01f28c105a3ed2d89d31e497af8594559"
+    },
+    {
+      "path": "tools/configured-world-population/check/ConfiguredPopulationCheck.csproj",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/tools/configured-world-population/check/ConfiguredPopulationCheck.csproj",
+      "baseGitBlob": null,
+      "bytes": 605,
+      "sha256": "d02a410b821f923766745ba02f45be5d7fa8e863c7ceafafefc8edff958aea41",
+      "gitBlob": "e0389b92aae906ca9704cf2ec409a5c293c4fa2e"
+    },
+    {
+      "path": "tools/configured-world-population/check/Program.cs",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/tools/configured-world-population/check/Program.cs",
+      "baseGitBlob": null,
+      "bytes": 8122,
+      "sha256": "d336ad71c32a1ac48e1190c4be74549c23ce666391bcb554912f2e630924181e",
+      "gitBlob": "f3fbbc22df287e5a42be3f5a46fd7ada702f00fe"
+    },
+    {
+      "path": "tools/configured-world-population/derive_population.py",
+      "localPath": "/workspace/scratch/82170c2f696a/populate-configured-map-entities-20261026/overlay/tools/configured-world-population/derive_population.py",
+      "baseGitBlob": null,
+      "bytes": 11114,
+      "sha256": "2a9838cb1d00a965b7e11d384a9cf42a380492cd7a839e9d5205ce08a9b62668",
+      "gitBlob": "5b43b08baa8adfb9de954872643831b38f043930"
+    }
+  ]
+}

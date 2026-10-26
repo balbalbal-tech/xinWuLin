@@ -1,0 +1,25 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -26,7 +26,7 @@
+     public override void _Ready()
+     {
+         var canvas=new CanvasLayer{Name="ConfiguredWorldInterface"};AddChild(canvas);
+-        var header=new HBoxContainer{Position=new Vector2(12,12)};canvas.AddChild(header);
++        var header=new HBoxContainer{Position=new Vector2(12,12),Theme=Ui.MakeTheme()};canvas.AddChild(header);
+         status=new Label{Text="NEW 独立测试世界 · 连接中…"};header.AddChild(status);
+         var mapButton=new Button{Text="世界地图 (M)"};header.AddChild(mapButton);mapButton.Pressed+=()=>{if(ready)worldMap.Toggle();};
+         var reconnect=new Button{Text="重新连接"};header.AddChild(reconnect);reconnect.Pressed+=Connect;
+@@ -226,7 +226,12 @@
+         GetViewport().SetInputAsHandled();
+     }
+     private void ClearWorld()
+-    {presentation?.Clear();world?.QueueFree();world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;}
++    {
++        presentation?.Clear();
++        if(world is{ } retired&&GodotObject.IsInstanceValid(retired))
++        {retired.Visible=false;retired.GetParent()?.RemoveChild(retired);retired.QueueFree();}
++        world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;
++    }
+     private void Fail(string reason)
+     {generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
+     public override void _ExitTree(){exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}

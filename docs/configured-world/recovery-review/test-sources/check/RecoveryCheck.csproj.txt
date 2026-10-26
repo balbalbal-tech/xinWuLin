@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>../../semantic-integration-20261025/src/shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath></Reference>
+<Compile Include="../overlay/client/Business/New_ConfiguredWorldClientInputs.cs" Link="ClientInputs.cs" />
+<Compile Include="../../prepare-full-world-entry-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs" Link="LaunchOptions.cs" />
+<Compile Include="../../prepare-full-world-entry-20261026/overlay/client/Business/New_ConfiguredWorldPopulationInfo.cs" Link="PopulationInfo.cs" />
+<Compile Include="../../configured-world-client-build-20261026/Networking/GameConnection.cs" Link="GameConnection.cs" />
+<Compile Include="../../configured-world-client-build-20261026/Networking/ConnectionReceiveDispatcher.cs" Link="ConnectionReceiveDispatcher.cs" />
+</ItemGroup></Project>

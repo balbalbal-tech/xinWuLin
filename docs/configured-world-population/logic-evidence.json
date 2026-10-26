@@ -1,0 +1,38 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "anchors": [
+    {
+      "path": "Creature.cs",
+      "gitBlob": "ad316caa2339ce8fdf09041285f33bbe67311ceb",
+      "rule": "IsNPC charElite==1; IsFriendly charRace==FriendlyForces; IsSevenType charElite==7"
+    },
+    {
+      "path": "CharRaceType.cs",
+      "rule": "Neutral=1,HostileForces=2,FriendlyForces=3",
+      "gitBlob": "8a6d1f5cdd023e47829155b67b785e5eba6f4b1f"
+    },
+    {
+      "path": "TextMgr.cs",
+      "gitBlob": "2256e4fcea9b972b06941f97a19c2974b80f598c",
+      "rule": "GetCharName uses CHAR_NAME; GetSObjName uses SOBJ_NAME"
+    },
+    {
+      "path": "STRING_TEXT_TYPE.cs",
+      "gitBlob": "bce16437a6dff653e0a08054c87d4d1fc2112027",
+      "rule": "CHAR_NAME=9,SOBJ_NAME=13"
+    },
+    {
+      "path": "StringDef.cs",
+      "gitBlob": "31c0b5375add2b5c39b1097a28c48bd48a236f17",
+      "rule": "Chinese language picks stringCN"
+    },
+    {
+      "path": "DBMgr.cs",
+      "gitBlob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "rule": "string key = ((long)type << 32) + id"
+    }
+  ],
+  "rowAuthority": "NEW-retained-client-data-not-original-authority",
+  "originalGsSpawnRecovered": false
+}

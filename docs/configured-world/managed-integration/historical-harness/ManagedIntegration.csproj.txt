@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>../../semantic-integration-20261025/src/shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath><Aliases>BaseShared</Aliases></Reference>
+<Compile Include="../../open-configured-map-runtime-20261026/overlay/shared/New_ConfiguredWorldContract.cs" Link="WorldContract.cs" />
+<Compile Include="../../prepare-full-world-entry-20261026/overlay/shared/New_ConfiguredWorldEntryProtocol.cs" Link="EntryContract.cs" />
+<Compile Include="../../populate-configured-map-entities-20261026/overlay/shared/New_ConfiguredPopulationContract.cs" Link="PopulationContract.cs" />
+<Compile Include="../../open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldCatalog.cs" Link="Catalog.cs" />
+<Compile Include="../../open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldTravel.cs" Link="Travel.cs" />
+<Compile Include="../../populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationCatalog.cs" Link="PopulationCatalog.cs" />
+<Compile Include="../../populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationSession.cs" Link="PopulationSession.cs" />
+<Compile Include="../../prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs" Link="Host.cs" />
+<Compile Include="../../prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldSave.cs" Link="Save.cs" />
+</ItemGroup></Project>

@@ -1,0 +1,63 @@
+using System.Reflection;
+using System.Text.Json;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.BusinessHost.ConfiguredWorld;
+string root=Path.GetFullPath(args[0]),lane=Path.Combine(root,"configured-world-recovery-review-20261026");
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(root,"open-configured-map-runtime-20261026/overlay/config/configured-world/maps.v1.json"),Path.Combine(root,"map-resource-readiness-20261025/inputs/client/assets/maps"));
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(root,"populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json"));var travel=new NewConfiguredWorldTravel(catalog,Array.Empty<NewConfiguredPortal>(),true);
+var serve=typeof(NewConfiguredWorldHost).GetMethod("Serve",BindingFlags.Static|BindingFlags.NonPublic)!;
+string tmp=Path.Combine(Path.GetTempPath(),"new-world-host-recovery-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(tmp);
+int checks=0;var cases=new List<string>();void Check(bool ok,string label){if(!ok)throw new Exception("CHECK_FAILED:"+label);checks++;}
+async Task ReadReady(Stream peer,CancellationToken stop){int next=0,pages=-1;while(pages<0||next<pages){var p=await FrameCodec.ReadAsync(peer,stop);Check(p?.Opcode==NewConfiguredWorldContract.Roster,"roster_frame");var row=JsonSerializer.Deserialize<NewConfiguredWorldRosterPage>(p!.Payload,NewConfiguredWorldContract.Json)!;pages=row.Pages;Check(row.Page==next++,"roster_sequence");await FrameCodec.WriteJsonAsync(peer,NewConfiguredWorldEntryProtocol.RosterAck,new NewConfiguredWorldRosterAck(row.MapEpoch,row.Page),stop);}Check((await FrameCodec.ReadAsync(peer,stop))?.Opcode==NewConfiguredWorldContract.State,"ready_state");}
+try
+{
+ foreach(string scenario in new[]{"cancel-before-join","eof-before-join","cancel-mid-roster","eof-mid-roster","cancel-idle-read","eof-mid-movement","write-failure-mid-roster"})
+ {
+  string dir=Path.Combine(tmp,scenario);NewConfiguredWorldPosition final;
+  using(var save=new NewConfiguredWorldSave(dir,catalog,25))
+  using(var cancel=new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+  {
+   var before=save.Position;var ends=MemoryDuplex.Pair();using var peer=ends.Client;using var server=new WriteFailureStream(ends.Server);
+   var task=(Task)serve.Invoke(null,new object[]{server,catalog,population,travel,save,cancel.Token})!;
+   if(scenario=="cancel-before-join")cancel.Cancel();
+   else if(scenario=="eof-before-join")peer.CompleteOutput();
+   else{
+    await FrameCodec.WriteJsonAsync(peer,NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"local","local",catalog.IdentitySha256,save.AccessToken),cancel.Token);
+    var p=await FrameCodec.ReadAsync(peer,cancel.Token);Check(p?.Opcode==NewConfiguredWorldContract.JoinResult,"accepted_join_frame");var join=JsonSerializer.Deserialize<NewConfiguredWorldJoinResult>(p!.Payload,NewConfiguredWorldContract.Json)!;Check(join.Accepted,"accepted_join");
+    if(scenario=="cancel-mid-roster"||scenario=="eof-mid-roster"||scenario=="write-failure-mid-roster"){
+     var page=await FrameCodec.ReadAsync(peer,cancel.Token);Check(page?.Opcode==NewConfiguredWorldContract.Roster,"first_roster_received");
+     if(scenario=="cancel-mid-roster")cancel.Cancel();else if(scenario=="eof-mid-roster")peer.CompleteOutput();else{server.FailWrites=true;var row=JsonSerializer.Deserialize<NewConfiguredWorldRosterPage>(page!.Payload,NewConfiguredWorldContract.Json)!;await FrameCodec.WriteJsonAsync(peer,NewConfiguredWorldEntryProtocol.RosterAck,new NewConfiguredWorldRosterAck(row.MapEpoch,row.Page),cancel.Token);}
+    }else{
+     await ReadReady(peer,cancel.Token);
+     if(scenario=="cancel-idle-read")cancel.Cancel();
+     else{
+      var current=save.Position;double tx=0,tz=0;bool found=false;
+      foreach(var d in new[]{(2d,0d),(-2d,0d),(0d,2d),(0d,-2d)}){tx=(float)(current.X+d.Item1);tz=(float)(current.Z+d.Item2);if(catalog.ContainsSegment(25,current.X,current.Z,tx,tz)&&catalog.FindPath(25,current.X,current.Z,tx,tz) is not null){found=true;break;}}
+      Check(found,"movement_target_found");await FrameCodec.WriteJsonAsync(peer,NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(current.MapEpoch,current.Revision,tx,tz),cancel.Token);
+      Check((await FrameCodec.ReadAsync(peer,cancel.Token))?.Opcode==NewConfiguredWorldContract.State,"movement_admitted");
+      Check((await FrameCodec.ReadAsync(peer,cancel.Token))?.Opcode==NewConfiguredWorldContract.State,"movement_pose_delivered");peer.CompleteOutput();
+     }
+    }
+   }
+   bool expectedFault=false;try{await task.WaitAsync(TimeSpan.FromSeconds(3));}catch(Exception e)when(e is OperationCanceledException or IOException or InvalidDataException){expectedFault=true;}
+   Check(task.IsCompleted,"host_unwinds_bounded_after_interruption");Check(!save.IsFaulted,"transport_interruption_does_not_latch_save");final=save.Position;Check(catalog.Contains(final.ClientMapId,final.X,final.Z),"final_position_on_native_navigation");
+   Check(final.MapEpoch==before.MapEpoch+(scenario.EndsWith("before-join")?0:1),"only_authenticated_join_advances_epoch");
+   if(scenario is not("eof-mid-movement" or "cancel-idle-read"))Check(expectedFault,"expected_transport_fault_surface:"+scenario);
+  }
+  using(var resumed=new NewConfiguredWorldSave(dir,catalog,25)){Check(resumed.Position==final&&!resumed.IsFaulted,"lease_released_cold_reload_preserves_authority");}
+  cases.Add(scenario);
+ }
+ // An unrelated legacy-shaped directory is rejected before creating the NEW lock or any state.
+ string legacy=Path.Combine(tmp,"legacy-sentinel");Directory.CreateDirectory(legacy);string sentinel=Path.Combine(legacy,"characters.json");File.WriteAllText(sentinel,"DO_NOT_TOUCH");bool refused=false;
+ try{using var forbidden=new NewConfiguredWorldSave(legacy,catalog,25);}catch(InvalidDataException){refused=true;}
+ Check(refused&&Directory.GetFiles(legacy).Length==1&&File.ReadAllText(sentinel)=="DO_NOT_TOUCH","foreign_store_untouched");
+ var result=new{status="PASS",checks,cases,foreignStoreUntouched=true,engineExecuted=false,listenersOpened=0,routeMatrixRepeated=false,authority="NEW temporary independent world only; original GS authority is not restored",boundary="Actual private Serve, production save and in-memory Stream; no actual OS signal/Windows console/launcher/Godot quit was executed"};
+ File.WriteAllText(Path.Combine(lane,"results/host-recovery.json"),JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(result));
+}
+finally{Directory.Delete(tmp,true);}
+sealed class WriteFailureStream(Stream inner):Stream
+{
+ public bool FailWrites;public override bool CanRead=>inner.CanRead;public override bool CanWrite=>inner.CanWrite;public override bool CanSeek=>false;public override long Length=>throw new NotSupportedException();public override long Position{get=>throw new NotSupportedException();set=>throw new NotSupportedException();}
+ public override ValueTask<int> ReadAsync(Memory<byte> b,CancellationToken c=default)=>inner.ReadAsync(b,c);public override ValueTask WriteAsync(ReadOnlyMemory<byte> b,CancellationToken c=default)=>FailWrites?ValueTask.FromException(new IOException("owned_fixture_write_failure")):inner.WriteAsync(b,c);
+ public override int Read(byte[] b,int o,int n)=>inner.Read(b,o,n);public override void Write(byte[] b,int o,int n)=>WriteAsync(b.AsMemory(o,n)).GetAwaiter().GetResult();public override void Flush()=>inner.Flush();public override long Seek(long o,SeekOrigin w)=>throw new NotSupportedException();public override void SetLength(long n)=>throw new NotSupportedException();protected override void Dispose(bool d){inner.Dispose();base.Dispose(d);}
+}

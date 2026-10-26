@@ -1,0 +1,51 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Networking;
+using Jianxia2.Shared;
+
+string root=Path.GetFullPath(args[0]),lane=Path.Combine(root,"configured-world-recovery-review-20261026");
+string tmp=Path.Combine(Path.GetTempPath(),"new-world-recovery-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(tmp);
+int checks=0,oldEscapes=0,newRetirements=0;void Check(bool ok,string label){if(!ok)throw new Exception("CHECK_FAILED:"+label);checks++;}
+try
+{
+    string config=Path.Combine(tmp,"maps.json"),population=Path.Combine(tmp,"population.json"),token=Path.Combine(tmp,"nonexistent-token-not-read");
+    string[] options=["--configured-world-profile","new-configured-world-v1","--configured-world-config",config,"--configured-world-population",population,"--configured-world-token-file",token];
+    var originalConfig=File.ReadAllBytes(Path.Combine(root,"open-configured-map-runtime-20261026/overlay/config/configured-world/maps.v1.json"));
+    var originalPopulation=File.ReadAllBytes(Path.Combine(root,"populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json"));
+    void Refuse(string name){bool rejected=false;try{_ =NewConfiguredWorldClientInputs.Load(options);}catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){rejected=true;}Check(rejected,name);}
+    Refuse("missing_catalog_rejected");File.WriteAllBytes(config,originalConfig);Refuse("missing_population_rejected");
+    File.WriteAllBytes(population,originalPopulation);var first=NewConfiguredWorldClientInputs.Load(options);
+    Check(first.Configuration.Maps.Length==189&&first.Population.Configuration.Entities.Length==30177,"repaired_inputs_load_without_scene_restart");
+    Check(first.CatalogSha256==Convert.ToHexString(SHA256.HashData(originalConfig)).ToLowerInvariant(),"catalog_hash_correct");
+    File.WriteAllText(config,"{broken");Refuse("malformed_catalog_rejected");
+    File.WriteAllText(config,"{\"version\":1,\"profile\":\"new-configured-world-v1\",\"maps\":null}");Refuse("null_map_array_is_controlled_error");
+    File.WriteAllText(config,"{\"version\":1,\"profile\":\"new-configured-world-v1\",\"maps\":[null]}");Refuse("null_map_element_is_controlled_error");
+    File.WriteAllBytes(config,originalConfig);File.WriteAllText(population,"{}");Refuse("malformed_population_rejected");File.WriteAllBytes(population,originalPopulation);
+    var repaired=NewConfiguredWorldClientInputs.Load(options);Check(repaired.CatalogSha256==first.CatalogSha256&&repaired.Population.IdentitySha256==first.Population.IdentitySha256,"reload_after_population_repair");
+    byte[] whitespace=originalConfig.Concat(new byte[]{10}).ToArray();File.WriteAllBytes(config,whitespace);var newer=NewConfiguredWorldClientInputs.Load(options);
+    Check(newer.CatalogSha256!=first.CatalogSha256,"every_retry_reads_current_bytes_not_cached_hash");
+    Check(!File.Exists(token),"loader_does_not_open_token_or_save");
+    foreach(var fatal in new Exception[]{new OutOfMemoryException(),new AccessViolationException(),new NullReferenceException(),new OverflowException()})Check(!NewConfiguredWorldClientInputs.IsRecoverable(fatal),"no_fatal_or_unjustified_exception_swallow");
+    Check(NewConfiguredWorldClientInputs.IsRecoverable(new UnauthorizedAccessException()),"filesystem_access_error_classified");
+    var faults=new Action[]{()=>{using var d=JsonDocument.Parse("{}");_ =d.RootElement.GetProperty("schemaVersion");},()=>{using var d=JsonDocument.Parse("2147483648");_ =d.RootElement.GetInt32();},()=>{using var d=JsonDocument.Parse("[]");_ =d.RootElement[0];}};
+    foreach(var fault in faults)
+    {
+        using var connection=new GameConnection();var ends=MemoryDuplex.Pair();using var peer=ends.Server;connection.AttachOwnedStream(ends.Client);
+        async Task Enqueue(){await FrameCodec.WriteJsonAsync(peer,63006,new{page=0});await FrameCodec.WriteJsonAsync(peer,63006,new{page=1});var limit=DateTime.UtcNow.AddSeconds(3);while(connection.Incoming.Count<2&&DateTime.UtcNow<limit)await Task.Delay(5);Check(connection.Incoming.Count==2,"actual_framecodec_queued_two_pages");}
+        await Enqueue();bool escaped=false;int caught=0;
+        try{ConnectionReceiveDispatcher.Drain(connection,()=>true,_=>fault(),()=>{},maximumPackets:64,rejected:_=>caught++,rejectException:e=>e is IOException or InvalidDataException or JsonException or ArgumentException or InvalidOperationException);}
+        catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){escaped=true;oldEscapes++;}
+        Check(escaped&&caught==0&&connection.Connected,"original_boundary_escapes_and_leaves_roster_transport_open");
+        connection.Incoming.Clear();await Enqueue();int delivered=0;
+        var result=ConnectionReceiveDispatcher.Drain(connection,()=>true,_=>{delivered++;fault();},()=>{},maximumPackets:64,rejected:_=>{caught++;connection.Disconnect(false);},rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
+        Check(result.Stop==ReceiveDrainStop.Rejected&&delivered==1&&caught==1&&!connection.Connected&&connection.Incoming.IsEmpty,"patched_boundary_retires_transport_and_queued_roster");newRetirements++;
+        var fresh=MemoryDuplex.Pair();using var freshPeer=fresh.Server;connection.AttachOwnedStream(fresh.Client);await FrameCodec.WriteJsonAsync(freshPeer,63001,new{accepted=true});
+        var wait=DateTime.UtcNow.AddSeconds(3);while(connection.Incoming.IsEmpty&&DateTime.UtcNow<wait)await Task.Delay(5);
+        int renewed=0;var next=ConnectionReceiveDispatcher.Drain(connection,()=>true,_=>renewed++,()=>{},maximumPackets:64,rejected:_=>throw new Exception("unexpected_rejection"),rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
+        Check(next.Stop==ReceiveDrainStop.Empty&&renewed==1&&connection.Connected,"clean_retry_admits_only_new_transport_packet");
+    }
+    var report=new{status="PASS",checks,originalActualDispatcherResourceErrorsEscaped=oldEscapes,patchedActualDispatcherRetirements=newRetirements,inputRepairRetriesPassed=true,fatalErrorsNotSwallowed=true,listenerOpened=false,engineExecuted=false,testTokenCreated=false,authority="NEW temporary independent world; original GS authority is not restored",boundary="Actual input loader + GameConnection/FrameCodec/Dispatcher over in-memory streams; this does not execute Godot MapLoader or UI callbacks"};
+    File.WriteAllText(Path.Combine(lane,"results/client-recovery.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(report));
+}
+finally{Directory.Delete(tmp,true);}

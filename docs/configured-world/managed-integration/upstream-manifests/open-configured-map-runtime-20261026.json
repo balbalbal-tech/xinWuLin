@@ -1,0 +1,77 @@
+{
+  "kind": "NEW-configured-world-runtime-overlay-v1",
+  "sharedSourceWriter": "root-only",
+  "profile": "new-configured-world-v1",
+  "files": [
+    {
+      "path": "config/configured-world/maps.v1.json",
+      "bytes": 67568,
+      "sha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/configured-world-runtime/README.md",
+      "bytes": 5035,
+      "sha256": "f29d9363b8e38321f522ecfa8474a5880b08864908b2d52f993582836b0fe56d",
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/configured-world-runtime/check.json",
+      "bytes": 224,
+      "sha256": "3b54e6fb5d78b56ae7fe69e99a943920a1bc1f7a27ee8284b23562c90d30e80a",
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/configured-world-runtime/coverage.json",
+      "bytes": 61833,
+      "sha256": "49ac5244bc995e1b6f858ec1f3eba3474bf89b5ef4ad87f0c65001b04307957a",
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/configured-world-runtime/portal-navigation-coverage.json",
+      "bytes": 314,
+      "sha256": "f6cb301f6266fe60e93663e150130c38bfa53e86484ae58b1d0caa5ed0a895b2",
+      "baseGitBlob": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "bytes": 8781,
+      "sha256": "8bd6379100c386869894c61f8b9fdacf24bb62d342a255da829c36bfc56c6063",
+      "baseGitBlob": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldTravel.cs",
+      "bytes": 5816,
+      "sha256": "c1afb3c3cb46747c6470041c6744996cc84ea71752c32fb02c66798ea97dbb13",
+      "baseGitBlob": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "bytes": 3482,
+      "sha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+      "baseGitBlob": null
+    },
+    {
+      "path": "tools/configured-world/build_catalog.py",
+      "bytes": 3614,
+      "sha256": "35126609f9df52476d92ced841ab540174b7294a1c7087ecdbcee9b5ef6f1884",
+      "baseGitBlob": null
+    },
+    {
+      "path": "tools/configured-world-integrity/ConfiguredWorldIntegrity.csproj",
+      "bytes": 589,
+      "sha256": "7868c7df6d8dafba419108d02c2b5ddee027ebd71ea6225c97cbdeff788db70e",
+      "baseGitBlob": null
+    },
+    {
+      "path": "tools/configured-world-integrity/Program.cs",
+      "bytes": 6774,
+      "sha256": "8f83725d05f6d713d74399204420d6cd59cc32495cdbe9b2019cf7556827ccc8",
+      "baseGitBlob": null
+    }
+  ],
+  "checks": 238,
+  "configSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+  "localSourceRoot": "/workspace/scratch/82170c2f696a/open-configured-map-runtime-20261026/overlay",
+  "noGitAction": true
+}

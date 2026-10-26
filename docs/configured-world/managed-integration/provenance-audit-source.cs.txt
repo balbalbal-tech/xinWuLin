@@ -1,0 +1,26 @@
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
+using System.Text.Json;
+var root=Path.GetFullPath(args[0]);
+var summaries=new List<object>();
+foreach(var stem in args.Skip(1)){
+ var dll=stem+".dll";var pdb=stem+".pdb";
+ using var fs=File.OpenRead(pdb);using var provider=MetadataReaderProvider.FromPortablePdbStream(fs);var reader=provider.GetMetadataReader();
+ using var af=File.OpenRead(dll);using var pe=new PEReader(af);var md=pe.GetMetadataReader();
+ var cvEntry=pe.ReadDebugDirectory().Single(d=>d.Type==DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(cvEntry);
+ var pdbId=reader.DebugMetadataHeader!.Id.ToArray();var guid=new Guid(pdbId.AsSpan(0,16));var stamp=BitConverter.ToUInt32(pdbId,16);
+ bool identity=cv.Guid==guid&&cvEntry.Stamp==stamp;
+ var docs=reader.Documents.Select(h=>{var d=reader.GetDocument(h);var p=reader.GetString(d.Name);var algorithm=reader.GetGuid(d.HashAlgorithm);var expected=Convert.ToHexString(reader.GetBlobBytes(d.Hash)).ToLowerInvariant();
+ var exists=File.Exists(p);var actual=exists?Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant():null;
+ return new{path=Path.GetRelativePath(root,p),algorithm=algorithm.ToString(),expectedSha256=expected,actualSha256=actual,exists,match=exists&&algorithm==new Guid("8829d00f-11b8-4213-878b-770e8597ac16")&&actual==expected};}).ToArray();
+ var embedded=new List<object>();
+ var sharedProject=Path.Combine(root,"semantic-integration-20261025/src/shared/Jianxia2.Shared.csproj");
+ var specs=System.Xml.Linq.XDocument.Load(sharedProject).Descendants("EmbeddedResource").ToDictionary(e=>(string)e.Attribute("LogicalName")!,e=>Path.GetFullPath(Path.Combine(Path.GetDirectoryName(sharedProject)!,(string)e.Attribute("Include")!)));
+ foreach(var rh in md.ManifestResources){var r=md.GetManifestResource(rh);var name=md.GetString(r.Name);if(!r.Implementation.IsNil)continue;
+ var br=pe.GetSectionData(pe.PEHeaders.CorHeader!.ResourcesDirectory.RelativeVirtualAddress).GetReader(checked((int)r.Offset),pe.GetSectionData(pe.PEHeaders.CorHeader!.ResourcesDirectory.RelativeVirtualAddress).Length-checked((int)r.Offset));
+ int size=br.ReadInt32();var bytes=br.ReadBytes(size);string embeddedSha=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();specs.TryGetValue(name,out var source);string? current=source is null?null:Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source))).ToLowerInvariant();
+ embedded.Add(new{name,path=source is null?null:Path.GetRelativePath(root,source),bytes=size,embeddedSha256=embeddedSha,currentSha256=current,match=embeddedSha==current});}
+ summaries.Add(new{embeddedResources=embedded,assembly=md.GetString(md.GetAssemblyDefinition().Name),assemblySha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(dll))).ToLowerInvariant(),pdbSha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pdb))).ToLowerInvariant(),assemblyPdbIdentityMatches=identity,pdbGuid=guid,pdbStamp=stamp,documents=docs.Length,mismatches=docs.Count(d=>!d.match),sourceDocuments=docs});
+}
+Console.WriteLine(JsonSerializer.Serialize(summaries,new JsonSerializerOptions{WriteIndented=true}));

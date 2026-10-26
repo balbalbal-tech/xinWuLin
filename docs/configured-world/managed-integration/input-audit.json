@@ -1,0 +1,816 @@
+{
+  "status": "PASS",
+  "auditKind": "Retrospective read-only source/binary provenance audit; existing runtime result reused, no runtime retest",
+  "authority": "NEW temporary independent world; original worlddb rows are data inputs only; original GS authority is not restored",
+  "entryManifestExpectedSha256": "5d23e8b6b8aea094aab8b1775170bc8ca0529eb242fe6001f71b2e4ceb52312b",
+  "upstreamManifests": [
+    {
+      "manifest": {
+        "path": "prepare-full-world-entry-20261026/manifest.json",
+        "bytes": 4212,
+        "sha256": "5d23e8b6b8aea094aab8b1775170bc8ca0529eb242fe6001f71b2e4ceb52312b"
+      },
+      "files": [
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/Start-ConfiguredWorld-Client.bat",
+          "bytes": 422,
+          "sha256": "e4c77e442cad67bae66c31162194e52ad6d23d0f47108ec68e37b979d25a154b",
+          "manifestSha256": "e4c77e442cad67bae66c31162194e52ad6d23d0f47108ec68e37b979d25a154b",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/Start-ConfiguredWorld-Server.bat",
+          "bytes": 422,
+          "sha256": "b133cb0f530cea8eb6611af00d77a937e99d097b7e495fdbb5d1e6b729f35fe2",
+          "manifestSha256": "b133cb0f530cea8eb6611af00d77a937e99d097b7e495fdbb5d1e6b729f35fe2",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/client/Business/BusinessMain.cs",
+          "bytes": 32903,
+          "sha256": "edf531b9d86c3c60d9e561c64008126534069e3879936b7206f3e50de0230485",
+          "manifestSha256": "edf531b9d86c3c60d9e561c64008126534069e3879936b7206f3e50de0230485",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+          "bytes": 1906,
+          "sha256": "b8fbd719fbe6b1d872a0938e8a6629e22e611643f87c09274d530b88ddae447b",
+          "manifestSha256": "b8fbd719fbe6b1d872a0938e8a6629e22e611643f87c09274d530b88ddae447b",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs",
+          "bytes": 18936,
+          "sha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f",
+          "manifestSha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/client/Business/New_ConfiguredWorldPopulationInfo.cs",
+          "bytes": 3199,
+          "sha256": "23e6faf12c259f5929e0096b96b6f14bf621f8d7a37c4718cb41cdeb14ccd652",
+          "manifestSha256": "23e6faf12c259f5929e0096b96b6f14bf621f8d7a37c4718cb41cdeb14ccd652",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/client/World/MapLoader.cs",
+          "bytes": 18290,
+          "sha256": "bdbbb12a87a13da4a320cabb3d58960a982fc370286492027c49426f1a86c0e2",
+          "manifestSha256": "bdbbb12a87a13da4a320cabb3d58960a982fc370286492027c49426f1a86c0e2",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/docs/configured-world/NEW-PLAYABLE-ENTRY.md",
+          "bytes": 7497,
+          "sha256": "22dee6645ed92dfc873a51c63f162564586c52cda9a2be4b960908d302039264",
+          "manifestSha256": "22dee6645ed92dfc873a51c63f162564586c52cda9a2be4b960908d302039264",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/docs/configured-world/loader-budget-audit.json",
+          "bytes": 27606,
+          "sha256": "b6cc17d54d8918d65f2ab41fc01ab20268873f2887afad51222e1d33514f06f1",
+          "manifestSha256": "b6cc17d54d8918d65f2ab41fc01ab20268873f2887afad51222e1d33514f06f1",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/scripts/Start-ConfiguredWorld.ps1",
+          "bytes": 3563,
+          "sha256": "5ce957a03b2b7140864567faf0af84190aca0b156a8a75eb94aaf8f86f8b2113",
+          "manifestSha256": "5ce957a03b2b7140864567faf0af84190aca0b156a8a75eb94aaf8f86f8b2113",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/BusinessEntry.cs",
+          "bytes": 20906,
+          "sha256": "00bf869aa36108b7723845136eedb965c1ffdf467224d72031db4e6178d33deb",
+          "manifestSha256": "00bf869aa36108b7723845136eedb965c1ffdf467224d72031db4e6178d33deb",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldAssets.cs",
+          "bytes": 4366,
+          "sha256": "04b33ead173848d120a05e2f59a6d196c414b1fbf6aedc926a50c686ad4dd602",
+          "manifestSha256": "04b33ead173848d120a05e2f59a6d196c414b1fbf6aedc926a50c686ad4dd602",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldEntry.cs",
+          "bytes": 4726,
+          "sha256": "b0cec59632fdd03b2f861bb16fd8409b6a5168e9272bb4d1edc341450ca4ccc5",
+          "manifestSha256": "b0cec59632fdd03b2f861bb16fd8409b6a5168e9272bb4d1edc341450ca4ccc5",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+          "bytes": 10784,
+          "sha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+          "manifestSha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldSave.cs",
+          "bytes": 6344,
+          "sha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+          "manifestSha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/shared/New_ConfiguredWorldAssetBudget.cs",
+          "bytes": 3853,
+          "sha256": "1c9e4a70b160b531a3c015fb958738737a8e91bd0fde1b9a8665a0dcb8d69c15",
+          "manifestSha256": "1c9e4a70b160b531a3c015fb958738737a8e91bd0fde1b9a8665a0dcb8d69c15",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/shared/New_ConfiguredWorldEntryProtocol.cs",
+          "bytes": 577,
+          "sha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+          "manifestSha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/tools/configured-world-entry-check/EntryCheck.csproj",
+          "bytes": 783,
+          "sha256": "207fe5d1caa57304fdaede07d48ea191d37e5b9499ca19c07a60244a3413c9fc",
+          "manifestSha256": "207fe5d1caa57304fdaede07d48ea191d37e5b9499ca19c07a60244a3413c9fc",
+          "match": true
+        },
+        {
+          "path": "prepare-full-world-entry-20261026/overlay/tools/configured-world-entry-check/Program.cs",
+          "bytes": 7766,
+          "sha256": "70e7f263dbe60470b412dcffc4e313382bc37c1fa4a76b11b88e1394a1d86087",
+          "manifestSha256": "70e7f263dbe60470b412dcffc4e313382bc37c1fa4a76b11b88e1394a1d86087",
+          "match": true
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "open-configured-map-runtime-20261026/manifest.json",
+        "bytes": 2663,
+        "sha256": "f1949bc751a96e553f5c700bae6c39927f46c1196e5e88b02ec24af1a70b927e"
+      },
+      "files": [
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/config/configured-world/maps.v1.json",
+          "bytes": 67568,
+          "sha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+          "manifestSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/docs/configured-world-runtime/README.md",
+          "bytes": 5035,
+          "sha256": "f29d9363b8e38321f522ecfa8474a5880b08864908b2d52f993582836b0fe56d",
+          "manifestSha256": "f29d9363b8e38321f522ecfa8474a5880b08864908b2d52f993582836b0fe56d",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/docs/configured-world-runtime/check.json",
+          "bytes": 224,
+          "sha256": "3b54e6fb5d78b56ae7fe69e99a943920a1bc1f7a27ee8284b23562c90d30e80a",
+          "manifestSha256": "3b54e6fb5d78b56ae7fe69e99a943920a1bc1f7a27ee8284b23562c90d30e80a",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/docs/configured-world-runtime/coverage.json",
+          "bytes": 61833,
+          "sha256": "49ac5244bc995e1b6f858ec1f3eba3474bf89b5ef4ad87f0c65001b04307957a",
+          "manifestSha256": "49ac5244bc995e1b6f858ec1f3eba3474bf89b5ef4ad87f0c65001b04307957a",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/docs/configured-world-runtime/portal-navigation-coverage.json",
+          "bytes": 314,
+          "sha256": "f6cb301f6266fe60e93663e150130c38bfa53e86484ae58b1d0caa5ed0a895b2",
+          "manifestSha256": "f6cb301f6266fe60e93663e150130c38bfa53e86484ae58b1d0caa5ed0a895b2",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldCatalog.cs",
+          "bytes": 8781,
+          "sha256": "8bd6379100c386869894c61f8b9fdacf24bb62d342a255da829c36bfc56c6063",
+          "manifestSha256": "8bd6379100c386869894c61f8b9fdacf24bb62d342a255da829c36bfc56c6063",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldTravel.cs",
+          "bytes": 5816,
+          "sha256": "c1afb3c3cb46747c6470041c6744996cc84ea71752c32fb02c66798ea97dbb13",
+          "manifestSha256": "c1afb3c3cb46747c6470041c6744996cc84ea71752c32fb02c66798ea97dbb13",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+          "bytes": 3482,
+          "sha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+          "manifestSha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/tools/configured-world/build_catalog.py",
+          "bytes": 3614,
+          "sha256": "35126609f9df52476d92ced841ab540174b7294a1c7087ecdbcee9b5ef6f1884",
+          "manifestSha256": "35126609f9df52476d92ced841ab540174b7294a1c7087ecdbcee9b5ef6f1884",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/tools/configured-world-integrity/ConfiguredWorldIntegrity.csproj",
+          "bytes": 589,
+          "sha256": "7868c7df6d8dafba419108d02c2b5ddee027ebd71ea6225c97cbdeff788db70e",
+          "manifestSha256": "7868c7df6d8dafba419108d02c2b5ddee027ebd71ea6225c97cbdeff788db70e",
+          "match": true
+        },
+        {
+          "path": "open-configured-map-runtime-20261026/overlay/tools/configured-world-integrity/Program.cs",
+          "bytes": 6774,
+          "sha256": "8f83725d05f6d713d74399204420d6cd59cc32495cdbe9b2019cf7556827ccc8",
+          "manifestSha256": "8f83725d05f6d713d74399204420d6cd59cc32495cdbe9b2019cf7556827ccc8",
+          "match": true
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "populate-configured-map-entities-20261026/manifest.json",
+        "bytes": 6856,
+        "sha256": "fad19cd9c90b9a14ae12665d08b1335fef9eb4b8fafc39fa5899fd54b5b2f52c"
+      },
+      "files": [
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json",
+          "bytes": 2876767,
+          "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+          "manifestSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/README.md",
+          "bytes": 6757,
+          "sha256": "daf0ef996b49e001d93d14fe471df52496e7e1592244fb6ce46ec4fac1e6d12d",
+          "manifestSha256": "daf0ef996b49e001d93d14fe471df52496e7e1592244fb6ce46ec4fac1e6d12d",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/derivation-evidence.json",
+          "bytes": 9254,
+          "sha256": "b7f8a68625691e52d0f48582a196bb8664b06b77e7fffd3f19524751d35543da",
+          "manifestSha256": "b7f8a68625691e52d0f48582a196bb8664b06b77e7fffd3f19524751d35543da",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/logic-evidence.json",
+          "bytes": 1227,
+          "sha256": "93059e637126c73e640ff692a40b5bd9d0abe0332bf4f97efc63e1fa3552de10",
+          "manifestSha256": "93059e637126c73e640ff692a40b5bd9d0abe0332bf4f97efc63e1fa3552de10",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/pure-check-packed.json",
+          "bytes": 316,
+          "sha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+          "manifestSha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/pure-check.json",
+          "bytes": 316,
+          "sha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+          "manifestSha256": "264128ce3f5d613d4b9d326a73b81b07bee059371e00b56be0300f3111e72e84",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/rederive-check.json",
+          "bytes": 1045,
+          "sha256": "c24656f9f8376660a811afc77c7d8ceb34e8ba7ba608951a217045d97ae2f4f6",
+          "manifestSha256": "c24656f9f8376660a811afc77c7d8ceb34e8ba7ba608951a217045d97ae2f4f6",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/docs/configured-world-population/retained-source-fields.gzip-base64.json",
+          "bytes": 874808,
+          "sha256": "8f94366817d51130dcea46411df9c192887f67fc7dbfa4bd19adbafbef572022",
+          "manifestSha256": "8f94366817d51130dcea46411df9c192887f67fc7dbfa4bd19adbafbef572022",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationCatalog.cs",
+          "bytes": 10440,
+          "sha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+          "manifestSha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationSession.cs",
+          "bytes": 3260,
+          "sha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+          "manifestSha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/shared/New_ConfiguredPopulationContract.cs",
+          "bytes": 2085,
+          "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+          "manifestSha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/tools/configured-world-population/check/ConfiguredPopulationCheck.csproj",
+          "bytes": 605,
+          "sha256": "d02a410b821f923766745ba02f45be5d7fa8e863c7ceafafefc8edff958aea41",
+          "manifestSha256": "d02a410b821f923766745ba02f45be5d7fa8e863c7ceafafefc8edff958aea41",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/tools/configured-world-population/check/Program.cs",
+          "bytes": 8122,
+          "sha256": "d336ad71c32a1ac48e1190c4be74549c23ce666391bcb554912f2e630924181e",
+          "manifestSha256": "d336ad71c32a1ac48e1190c4be74549c23ce666391bcb554912f2e630924181e",
+          "match": true
+        },
+        {
+          "path": "populate-configured-map-entities-20261026/overlay/tools/configured-world-population/derive_population.py",
+          "bytes": 11114,
+          "sha256": "2a9838cb1d00a965b7e11d384a9cf42a380492cd7a839e9d5205ce08a9b62668",
+          "manifestSha256": "2a9838cb1d00a965b7e11d384a9cf42a380492cd7a839e9d5205ce08a9b62668",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "productionCompileInputs": [
+    {
+      "path": "open-configured-map-runtime-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+      "bytes": 3482,
+      "sha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+      "repoPath": "shared/New_ConfiguredWorldContract.cs",
+      "semanticPath": "semantic-integration-20261025/src/shared/New_ConfiguredWorldContract.cs",
+      "semanticSha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+      "semanticMatch": true
+    },
+    {
+      "path": "prepare-full-world-entry-20261026/overlay/shared/New_ConfiguredWorldEntryProtocol.cs",
+      "bytes": 577,
+      "sha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+      "repoPath": "shared/New_ConfiguredWorldEntryProtocol.cs",
+      "semanticPath": "semantic-integration-20261025/src/shared/New_ConfiguredWorldEntryProtocol.cs",
+      "semanticSha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+      "semanticMatch": true
+    },
+    {
+      "path": "populate-configured-map-entities-20261026/overlay/shared/New_ConfiguredPopulationContract.cs",
+      "bytes": 2085,
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+      "repoPath": "shared/New_ConfiguredPopulationContract.cs",
+      "semanticPath": "semantic-integration-20261025/src/shared/New_ConfiguredPopulationContract.cs",
+      "semanticSha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+      "semanticMatch": true
+    },
+    {
+      "path": "open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "bytes": 8781,
+      "sha256": "8bd6379100c386869894c61f8b9fdacf24bb62d342a255da829c36bfc56c6063",
+      "repoPath": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "semanticSha256": "8bd6379100c386869894c61f8b9fdacf24bb62d342a255da829c36bfc56c6063",
+      "semanticMatch": true
+    },
+    {
+      "path": "open-configured-map-runtime-20261026/overlay/server-business/Online/New_ConfiguredWorldTravel.cs",
+      "bytes": 5816,
+      "sha256": "c1afb3c3cb46747c6470041c6744996cc84ea71752c32fb02c66798ea97dbb13",
+      "repoPath": "server-business/Online/New_ConfiguredWorldTravel.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldTravel.cs",
+      "semanticSha256": "c1afb3c3cb46747c6470041c6744996cc84ea71752c32fb02c66798ea97dbb13",
+      "semanticMatch": true
+    },
+    {
+      "path": "populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "bytes": 10440,
+      "sha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+      "repoPath": "server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "semanticSha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+      "semanticMatch": true
+    },
+    {
+      "path": "populate-configured-map-entities-20261026/overlay/server-business/Online/New_ConfiguredPopulationSession.cs",
+      "bytes": 3260,
+      "sha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+      "repoPath": "server-business/Online/New_ConfiguredPopulationSession.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredPopulationSession.cs",
+      "semanticSha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+      "semanticMatch": true
+    },
+    {
+      "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 10784,
+      "sha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+      "repoPath": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldHost.cs",
+      "semanticSha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+      "semanticMatch": true
+    },
+    {
+      "path": "prepare-full-world-entry-20261026/overlay/server-business/Online/New_ConfiguredWorldSave.cs",
+      "bytes": 6344,
+      "sha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+      "repoPath": "server-business/Online/New_ConfiguredWorldSave.cs",
+      "semanticPath": "semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldSave.cs",
+      "semanticSha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+      "semanticMatch": true
+    }
+  ],
+  "runtimeConfigurationInputs": [
+    {
+      "path": "open-configured-map-runtime-20261026/overlay/config/configured-world/maps.v1.json",
+      "bytes": 67568,
+      "sha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+      "repoPath": "config/configured-world/maps.v1.json",
+      "semanticPath": "semantic-integration-20261025/src/config/configured-world/maps.v1.json",
+      "semanticSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+      "semanticMatch": true
+    },
+    {
+      "path": "populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json",
+      "bytes": 2876767,
+      "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+      "repoPath": "config/new-configured-world/population.packed.v1.json",
+      "semanticPath": "semantic-integration-20261025/src/config/new-configured-world/population.packed.v1.json",
+      "semanticSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+      "semanticMatch": true
+    }
+  ],
+  "navigationInputs": [
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10001_wulingmeng/navigation.json.gz",
+      "bytes": 106641,
+      "sha256": "2fa6981158e7da0b214ba1f52a2a83866c1bf249503507ae23f5001ea6a46e89",
+      "clientMapId": 1,
+      "mapsRelativePath": "10001_wulingmeng/navigation.json.gz",
+      "configuredSha256": "2fa6981158e7da0b214ba1f52a2a83866c1bf249503507ae23f5001ea6a46e89",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10002_chengdu/navigation.json.gz",
+      "bytes": 70581,
+      "sha256": "7af7a9325695a40d8b26963c6a1753426167ecccdea96e788554ef3c95de9cca",
+      "clientMapId": 2,
+      "mapsRelativePath": "10002_chengdu/navigation.json.gz",
+      "configuredSha256": "7af7a9325695a40d8b26963c6a1753426167ecccdea96e788554ef3c95de9cca",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10003_chengdufunan/navigation.json.gz",
+      "bytes": 54075,
+      "sha256": "a8b86736de465f9d439253b671388c3d13423823de993d70dde2a85626fe946b",
+      "clientMapId": 3,
+      "mapsRelativePath": "10003_chengdufunan/navigation.json.gz",
+      "configuredSha256": "a8b86736de465f9d439253b671388c3d13423823de993d70dde2a85626fe946b",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10004_emei/navigation.json.gz",
+      "bytes": 133368,
+      "sha256": "028f62a2535c8fad701ddc4ce3f69b65d9f7463b8f1f8421e2380b15404845a2",
+      "clientMapId": 4,
+      "mapsRelativePath": "10004_emei/navigation.json.gz",
+      "configuredSha256": "028f62a2535c8fad701ddc4ce3f69b65d9f7463b8f1f8421e2380b15404845a2",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10005_tangmen/navigation.json.gz",
+      "bytes": 144586,
+      "sha256": "00903726ecf5b9469f56b79a1f28bf4d9a735e8520d199d79d42331c8e01724f",
+      "clientMapId": 5,
+      "mapsRelativePath": "10005_tangmen/navigation.json.gz",
+      "configuredSha256": "00903726ecf5b9469f56b79a1f28bf4d9a735e8520d199d79d42331c8e01724f",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10007_shaolin/navigation.json.gz",
+      "bytes": 175717,
+      "sha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
+      "clientMapId": 7,
+      "mapsRelativePath": "10007_shaolin/navigation.json.gz",
+      "configuredSha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10008_quanzhoufuxi/navigation.json.gz",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "clientMapId": 8,
+      "mapsRelativePath": "10008_quanzhoufuxi/navigation.json.gz",
+      "configuredSha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10009_quanzhoufubei/navigation.json.gz",
+      "bytes": 66563,
+      "sha256": "ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d",
+      "clientMapId": 9,
+      "mapsRelativePath": "10009_quanzhoufubei/navigation.json.gz",
+      "configuredSha256": "ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10012_bianjing/navigation.json.gz",
+      "bytes": 106844,
+      "sha256": "808a8b5b0f0f44d444f26a5ef0001b492ee7488acef3d11e68bfb37b2e18ce9d",
+      "clientMapId": 12,
+      "mapsRelativePath": "10012_bianjing/navigation.json.gz",
+      "configuredSha256": "808a8b5b0f0f44d444f26a5ef0001b492ee7488acef3d11e68bfb37b2e18ce9d",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10014_bianjingfudong/navigation.json.gz",
+      "bytes": 148437,
+      "sha256": "eccb3547519d248a5e2d392983aee78a0395bcace8558775f20bfd530fc702c8",
+      "clientMapId": 14,
+      "mapsRelativePath": "10014_bianjingfudong/navigation.json.gz",
+      "configuredSha256": "eccb3547519d248a5e2d392983aee78a0395bcace8558775f20bfd530fc702c8",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10022_xiangyang/navigation.json.gz",
+      "bytes": 48589,
+      "sha256": "59ae7eae20aa862f222eb2ed9785225e8f95bcffb5fdc5329bbce96f43527738",
+      "clientMapId": 22,
+      "mapsRelativePath": "10022_xiangyang/navigation.json.gz",
+      "configuredSha256": "59ae7eae20aa862f222eb2ed9785225e8f95bcffb5fdc5329bbce96f43527738",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "clientMapId": 25,
+      "mapsRelativePath": "10025_quanzhou/navigation.json.gz",
+      "configuredSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10027_wudujiao/navigation.json.gz",
+      "bytes": 70103,
+      "sha256": "ab6ea77874c10df5cf63a77143c9804be5b84d0d8de7563532efab491ee25870",
+      "clientMapId": 27,
+      "mapsRelativePath": "10027_wudujiao/navigation.json.gz",
+      "configuredSha256": "ab6ea77874c10df5cf63a77143c9804be5b84d0d8de7563532efab491ee25870",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10029_yangzhou/navigation.json.gz",
+      "bytes": 35003,
+      "sha256": "1e5333fbcf4d5c2fc7d575166af1c3e8a5ba122d3e8eebf22a320d7059e0395e",
+      "clientMapId": 29,
+      "mapsRelativePath": "10029_yangzhou/navigation.json.gz",
+      "configuredSha256": "1e5333fbcf4d5c2fc7d575166af1c3e8a5ba122d3e8eebf22a320d7059e0395e",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10033_mingjiao/navigation.json.gz",
+      "bytes": 67609,
+      "sha256": "e7e6ce355ca3808473a3d09403f662106598021be40a7fe6ec9e20538e09a6e8",
+      "clientMapId": 33,
+      "mapsRelativePath": "10033_mingjiao/navigation.json.gz",
+      "configuredSha256": "e7e6ce355ca3808473a3d09403f662106598021be40a7fe6ec9e20538e09a6e8",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10034_gaibang/navigation.json.gz",
+      "bytes": 119259,
+      "sha256": "9a4dca88b1013fbf3b971018ddf377708716c0d2236304cd65f37191d287c282",
+      "clientMapId": 34,
+      "mapsRelativePath": "10034_gaibang/navigation.json.gz",
+      "configuredSha256": "9a4dca88b1013fbf3b971018ddf377708716c0d2236304cd65f37191d287c282",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10035_tianboyangfu/navigation.json.gz",
+      "bytes": 348921,
+      "sha256": "4a5a6f103962e19e8d1b3e3735f03e34c320e1c834a61212154aa9a778a9c4d7",
+      "clientMapId": 35,
+      "mapsRelativePath": "10035_tianboyangfu/navigation.json.gz",
+      "configuredSha256": "4a5a6f103962e19e8d1b3e3735f03e34c320e1c834a61212154aa9a778a9c4d7",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10036_wudang/navigation.json.gz",
+      "bytes": 218471,
+      "sha256": "a9e184be1145074c008ddae09b4b8b3d549c55be63516eca898b75f99aec817a",
+      "clientMapId": 36,
+      "mapsRelativePath": "10036_wudang/navigation.json.gz",
+      "configuredSha256": "a9e184be1145074c008ddae09b4b8b3d549c55be63516eca898b75f99aec817a",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10037_cuiyan/navigation.json.gz",
+      "bytes": 173976,
+      "sha256": "f01d39e89eb43c25e4e4f773ae71ce75abae29ec67ad470d10500a830ac94e8c",
+      "clientMapId": 37,
+      "mapsRelativePath": "10037_cuiyan/navigation.json.gz",
+      "configuredSha256": "f01d39e89eb43c25e4e4f773ae71ce75abae29ec67ad470d10500a830ac94e8c",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10038_kunlun/navigation.json.gz",
+      "bytes": 27590,
+      "sha256": "5aeefc38979db62d819ec70ad0dcf8dadefac9105c397f3629395f06fd40c8c8",
+      "clientMapId": 38,
+      "mapsRelativePath": "10038_kunlun/navigation.json.gz",
+      "configuredSha256": "5aeefc38979db62d819ec70ad0dcf8dadefac9105c397f3629395f06fd40c8c8",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10039_bianjingfunan/navigation.json.gz",
+      "bytes": 61993,
+      "sha256": "ccf0336b1c91fd0bce72e474e9fcdec2f89c3e5f2fe55d98d87e56fe0075dc21",
+      "clientMapId": 39,
+      "mapsRelativePath": "10039_bianjingfunan/navigation.json.gz",
+      "configuredSha256": "ccf0336b1c91fd0bce72e474e9fcdec2f89c3e5f2fe55d98d87e56fe0075dc21",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10041_xinghuacun/navigation.json.gz",
+      "bytes": 112970,
+      "sha256": "978e768eaec1c36ed75e05bad24f88dc2b80facfc6bd51c5dfa089d499e98eee",
+      "clientMapId": 41,
+      "mapsRelativePath": "10041_xinghuacun/navigation.json.gz",
+      "configuredSha256": "978e768eaec1c36ed75e05bad24f88dc2b80facfc6bd51c5dfa089d499e98eee",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10067_yurongfeng/navigation.json.gz",
+      "bytes": 27764,
+      "sha256": "602ef03fb1462c06585939d9c9a8291051e77e6b8e171cc5ac99f6e54f57786b",
+      "clientMapId": 67,
+      "mapsRelativePath": "10067_yurongfeng/navigation.json.gz",
+      "configuredSha256": "602ef03fb1462c06585939d9c9a8291051e77e6b8e171cc5ac99f6e54f57786b",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10071_dalifu/navigation.json.gz",
+      "bytes": 56939,
+      "sha256": "9bcdf0efd6140c889c120184167f3bf37468baaf42da94fb84d722a4c33732a2",
+      "clientMapId": 71,
+      "mapsRelativePath": "10071_dalifu/navigation.json.gz",
+      "configuredSha256": "9bcdf0efd6140c889c120184167f3bf37468baaf42da94fb84d722a4c33732a2",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10086_yanmenguan/navigation.json.gz",
+      "bytes": 87982,
+      "sha256": "5f26dd9ac5cfaeca634fb34d62c052c649ad001582cbead9c3b2fb7ce153d3fd",
+      "clientMapId": 86,
+      "mapsRelativePath": "10086_yanmenguan/navigation.json.gz",
+      "configuredSha256": "5f26dd9ac5cfaeca634fb34d62c052c649ad001582cbead9c3b2fb7ce153d3fd",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10093_huiningfu/navigation.json.gz",
+      "bytes": 69562,
+      "sha256": "5a7c6056664ac1deea2f61a2bc9f16e7774e9e463eaf2a8b786739136dff48d3",
+      "clientMapId": 93,
+      "mapsRelativePath": "10093_huiningfu/navigation.json.gz",
+      "configuredSha256": "5a7c6056664ac1deea2f61a2bc9f16e7774e9e463eaf2a8b786739136dff48d3",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10105_huashan/navigation.json.gz",
+      "bytes": 24931,
+      "sha256": "1186a67d64bd707002c29d171ed8670d273383bab54d217627396acbfda07703",
+      "clientMapId": 105,
+      "mapsRelativePath": "10105_huashan/navigation.json.gz",
+      "configuredSha256": "1186a67d64bd707002c29d171ed8670d273383bab54d217627396acbfda07703",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10107_fengxiangfu/navigation.json.gz",
+      "bytes": 51176,
+      "sha256": "43360ffe56571db618af3cf45a26df329ba06b986d12fd7581fce542c4a16e2e",
+      "clientMapId": 107,
+      "mapsRelativePath": "10107_fengxiangfu/navigation.json.gz",
+      "configuredSha256": "43360ffe56571db618af3cf45a26df329ba06b986d12fd7581fce542c4a16e2e",
+      "match": true
+    },
+    {
+      "path": "map-resource-readiness-20261025/inputs/client/assets/maps/10134_wulingmeng/navigation.json.gz",
+      "bytes": 128322,
+      "sha256": "c23ef907e98ee1cc224920c7e29d4de177fa559cb00d095bb30f0b1566b49cda",
+      "clientMapId": 134,
+      "mapsRelativePath": "10134_wulingmeng/navigation.json.gz",
+      "configuredSha256": "c23ef907e98ee1cc224920c7e29d4de177fa559cb00d095bb30f0b1566b49cda",
+      "match": true
+    }
+  ],
+  "sharedAssembly": {
+    "path": "configured-world-managed-integration-20261026/check/bin/Release/net8.0/Jianxia2.Shared.dll",
+    "bytes": 2449408,
+    "sha256": "bd1e464fa2852025e50dc8e7dfb029930551d9ea1a5e71984ccc603bc31d284d",
+    "semanticPath": "semantic-integration-20261025/src/shared/bin/Release/net8.0/Jianxia2.Shared.dll",
+    "semanticSha256": "bd1e464fa2852025e50dc8e7dfb029930551d9ea1a5e71984ccc603bc31d284d",
+    "semanticMatch": true
+  },
+  "sharedPdb": {
+    "path": "configured-world-managed-integration-20261026/check/bin/Release/net8.0/Jianxia2.Shared.pdb",
+    "bytes": 414028,
+    "sha256": "14c50dee34c20ee041454561dd22b8cc6e5a793f261abaa1311baa44a3111e7e"
+  },
+  "historicalManagedAssembly": {
+    "path": "configured-world-managed-integration-20261026/check/bin/Release/net8.0/ManagedIntegration.dll",
+    "bytes": 151040,
+    "sha256": "01a27091f70d18af0e562cda93c385ec6acd5911f788636e176756a154251aa4"
+  },
+  "historicalManagedPdb": {
+    "path": "configured-world-managed-integration-20261026/check/bin/Release/net8.0/ManagedIntegration.pdb",
+    "bytes": 36484,
+    "sha256": "2371e354b174eb64a9b5ebdcee95f2a5849fd70a2b7a68847644a952da0ac183"
+  },
+  "originalResult": {
+    "sha256": "c6b50c84f8ab12cc3cda6f52be832e0d9fb39a38651b09b738e8c23a7fe65a76",
+    "bytes": 718,
+    "publicCopyRemoves": [
+      "saveRoot"
+    ]
+  },
+  "pdbBinding": {
+    "managedPhysicalDocuments": 15,
+    "sharedPhysicalDocuments": 178,
+    "mismatches": 0,
+    "bothAssemblyPdbIdentitiesMatch": true,
+    "sharedEmbeddedResourcesVerified": 9
+  },
+  "population": {
+    "packedSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+    "decodedSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+    "allCatalogMaps": 189,
+    "allPopulationRecords": 30177,
+    "visitedMapIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      12,
+      14,
+      22,
+      25,
+      27,
+      29,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      67,
+      71,
+      86,
+      93,
+      105,
+      107,
+      134
+    ],
+    "uniquePopulationRecordsAcrossVisitedMaps": 6923,
+    "uniqueRolesAcrossVisitedMaps": {
+      "Npc": 748,
+      "Monster": 6097,
+      "Portal": 78
+    }
+  },
+  "verificationLimits": [
+    "PDB checks prove current source bytes correspond to retained build artifacts, not an independently signed execution attestation.",
+    "Existing result does not contain a pre-run full input digest manifest; this audit binds retained outputs and current matching build/source bytes retrospectively.",
+    "Navigation payloads are pinned and validated by the production catalog; catalog and packed population hashes are audited post-run against upstream manifests.",
+    "No sockets/listeners, Godot engine, GS Lua, legacy accounts/saves, combat/reward/quest parity, graphics or full multiplayer acceptance are covered."
+  ],
+  "redaction": {
+    "excluded": [
+      "test-saves/**",
+      "**/*.access-token",
+      "all character/profile test fixtures",
+      "bin/**",
+      "obj/**",
+      "SDK/cache directories"
+    ],
+    "tokenFileContentsReadForDelivery": false
+  },
+  "ownership": {
+    "sharedOrGitModified": false,
+    "runtimeRetestPerformed": false
+  },
+  "portableReproducer": {
+    "inputVerificationPassed": true,
+    "isolatedBuildPassed": true,
+    "runtimeRetestPerformed": false,
+    "changes": "paths, output destinations and removal of temporary saveRoot output only"
+  }
+}

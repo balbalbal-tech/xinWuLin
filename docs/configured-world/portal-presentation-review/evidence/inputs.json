@@ -1,0 +1,92 @@
+{
+  "sourceMode": "repository-source",
+  "inputs": [
+    {
+      "role": "presentation-policy",
+      "sha256": "08c71d75af2c308537c804c67a28aece963deab78ca3a455605889cda255340b"
+    },
+    {
+      "role": "population-contract",
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d"
+    },
+    {
+      "role": "population-config",
+      "sha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816"
+    }
+  ],
+  "harness": [
+    {
+      "file": "Program.cs",
+      "sha256": "ec204506cd9858eab2a664e842f89b6e48bb90c8af915f0b03af47470e90b78b"
+    },
+    {
+      "file": "Stubs.cs",
+      "sha256": "81a8666e72d44330e7aecb39ca57ca5efee53be0cf672255a19e9f38da3d1fe3"
+    },
+    {
+      "file": "ApiBoundaryStubs.cs",
+      "sha256": "f2607f26e8422b6e79f8efd237847cf5c26a8f8eb81b4973dbb5f08cf20a9630"
+    },
+    {
+      "file": "GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "file": "run_review.py",
+      "sha256": "7bfbf4336c70cdcf4a7a09d79b76aaaaa11068da5f1d4a3edcdcbd882ccca354"
+    },
+    {
+      "file": "reference.json",
+      "sha256": "ec759d5a066027aba5bc83c4c1c19d747bb289c31ce5f1e7d02c1ddc188d2d8f"
+    }
+  ],
+  "engineRun": false,
+  "nativeGodotLoaded": false,
+  "baseline": {
+    "sources": [
+      {
+        "logicalPath": "client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+        "normalizedLfSha256": "28dbd1f8b172b2836397e9f3493f6111c87285d65703260706e207fb2f1e235d",
+        "matchesReviewedSnapshot": true
+      },
+      {
+        "logicalPath": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+        "normalizedLfSha256": "6d9741b038b532014e4cdac709dab6def907c0ba71808b5e260ea57ba0ff9b85",
+        "matchesReviewedSnapshot": true
+      },
+      {
+        "logicalPath": "client/Business/New_ConfiguredWorldMain.cs",
+        "normalizedLfSha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f",
+        "matchesReviewedSnapshot": true
+      }
+    ],
+    "clearWorldSha256": "569128f1ba653b10158c0058a1f44d1e7b83ac2bd1bcb19a574c591547f24d63",
+    "entryProjectionSha256": "4cb549ee1ee44e67f82c7ef09ed8395878efbfb051832b4be2622520a05e56a1"
+  },
+  "fixed": {
+    "sources": [
+      {
+        "logicalPath": "client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+        "normalizedLfSha256": "63e525cbe354697cfbc99e6c7dee6ec8bcc1232ecb6ab514a49ec34f1167426c",
+        "matchesReviewedSnapshot": true
+      },
+      {
+        "logicalPath": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+        "normalizedLfSha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c",
+        "matchesReviewedSnapshot": true
+      },
+      {
+        "logicalPath": "client/Business/New_ConfiguredWorldMain.cs",
+        "normalizedLfSha256": "5bb9813eaaf5587aa0ebb1576286384a681df5e3f8451a0a5681a7db9c70218d",
+        "matchesReviewedSnapshot": true
+      }
+    ],
+    "clearWorldSha256": "02b2f14d06bf1df9821659171afed5657af2f6cbcb4673ec3180fb1802e11cae",
+    "entryProjectionSha256": "4cb549ee1ee44e67f82c7ef09ed8395878efbfb051832b4be2622520a05e56a1"
+  },
+  "api": {
+    "godotSharpSha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "headerSha256": "2483558341371002885a3f2762853550fc64a5193537d9e4a68591f2f7848509",
+    "clearWorldSha256": "02b2f14d06bf1df9821659171afed5657af2f6cbcb4673ec3180fb1802e11cae"
+  }
+}

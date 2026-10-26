@@ -1,0 +1,389 @@
+{
+  "sourceRepository": "balbalbal-tech/jianxia2",
+  "sourceRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "logicRepository": "balbalbal-tech/jian2Code",
+  "logicRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "originalWorldCanvas": [
+    2600,
+    1950
+  ],
+  "sourceRegionCount": 78,
+  "sourceCalibratedLocalMaps": 173,
+  "transport": "fresh GitHub directory download_url or exact base64 file payload; all bytes verified against original Git blobs",
+  "sourceRepositoryModified": false,
+  "engineRun": false,
+  "screenshotClaim": false,
+  "assets": [
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/uitexture/world.png",
+      "destination": "client/assets/ui/source/worldmap/world.png",
+      "gitBlob": "3e54460977a2c5be25a211b1cb9605c7adc40901",
+      "bytes": 1278480,
+      "sha256": "1ffaf34e11403cc9ebd23060d68b3ec926f8a6c13b0d33f94d0fc3c62920ef9a",
+      "pixelSize": [
+        788,
+        588
+      ]
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/uitexture/form_tbg2.png",
+      "destination": "client/assets/ui/source/worldmap/form_tbg2.png",
+      "gitBlob": "e9c82ed40914ef181632afa9722180cac58a2385",
+      "bytes": 132419,
+      "sha256": "d44e3159f7edd748e73c9cb7575d8b6f8bc47e6d82655341d5d688734bb042b5",
+      "pixelSize": [
+        2048,
+        64
+      ]
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/1.png",
+      "gitBlob": "ea41b63fc9d73ac0bb7e80fcb3926cff9714bd35",
+      "bytes": 3249126,
+      "sha256": "20f0afdb0feb100b92f75701a36932099fe3132bedfc9504789fd6115fa8fc5c",
+      "destination": "client/assets/ui/source/worldmap/local/1.png",
+      "pixelSize": [
+        1254,
+        896
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/105.png",
+      "gitBlob": "f385238b63392a0a1c992323f0ffeb7bc49731c1",
+      "bytes": 278060,
+      "sha256": "0f98c110bc7911e8c943a2890f8bc3f9875042df196e8d2aaca469128eb03d95",
+      "destination": "client/assets/ui/source/worldmap/local/105.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/107.png",
+      "gitBlob": "1e8702397b57bb2d59c39e312c483fd4b13b2775",
+      "bytes": 591305,
+      "sha256": "493ba629720c0468715d707f404162cf0d645f621f78fe0fc53603a4c6ce634e",
+      "destination": "client/assets/ui/source/worldmap/local/107.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/12.png",
+      "gitBlob": "2bf7444a07bb32a68197247cc44cc701ebc6a15a",
+      "bytes": 1479189,
+      "sha256": "795b242ea0ae44040276a899a61ce193d4feb1c66d87bf2f5a3f6b8045b6630b",
+      "destination": "client/assets/ui/source/worldmap/local/12.png",
+      "pixelSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/134.png",
+      "gitBlob": "7a54f05a3c7873a343e66c56671056699f2bd461",
+      "bytes": 675621,
+      "sha256": "f2d3bcb86c1b12d76d10792dd4a5f5fe3072ca66d0927c5d8de2fbb0ab8f9259",
+      "destination": "client/assets/ui/source/worldmap/local/134.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/14.png",
+      "gitBlob": "a1533aa6c8f6c49ea1aa1cedc4d823c794692d0a",
+      "bytes": 692640,
+      "sha256": "0447ec7ad7dfd48a89384d258e5f9cc6a7faad49db9117d367820881decc36bc",
+      "destination": "client/assets/ui/source/worldmap/local/14.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/2.png",
+      "gitBlob": "61a4d9f0aa7b956bba1b33cb06ae881138ada318",
+      "bytes": 2336498,
+      "sha256": "ffa0f184bbac99b2231a83878bfd79a8027bfbb69b780dafaf18f44889c4debd",
+      "destination": "client/assets/ui/source/worldmap/local/2.png",
+      "pixelSize": [
+        1184,
+        672
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/22.png",
+      "gitBlob": "498f43909cb7630633539a7ad43dcdeb90744ae0",
+      "bytes": 745278,
+      "sha256": "8e28d28d6ea875379c7f65937c05633f004af076abd528e01896a6bdfa9357d6",
+      "destination": "client/assets/ui/source/worldmap/local/22.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/25.png",
+      "gitBlob": "2374cf385e6ea537a44fd5485cc70da918b1485a",
+      "bytes": 681000,
+      "sha256": "8450c9d8badc586abca5cf5994d91f98ba957c8e9d71ca8228b30894003e477e",
+      "destination": "client/assets/ui/source/worldmap/local/25.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/27.png",
+      "gitBlob": "941a169a2e2afa3c471795d777fddfbe4763f9ed",
+      "bytes": 520259,
+      "sha256": "746f8f93c6df7ce8fcb887dc04102663ebc40ef570db9804c8db49bf5212572c",
+      "destination": "client/assets/ui/source/worldmap/local/27.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/29.png",
+      "gitBlob": "42ef0377a70d3bedf68147f36131ead3090e6bc9",
+      "bytes": 200015,
+      "sha256": "588ac2a78df2bcbaa5c6f9d87f5666ff5a98369b73669ec609ca3d3590252010",
+      "destination": "client/assets/ui/source/worldmap/local/29.png",
+      "pixelSize": [
+        512,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/3.png",
+      "gitBlob": "60a29ccf0826514dc7ed6b6fb3446fe0b7eab4f7",
+      "bytes": 574647,
+      "sha256": "0209d593abc24d64afa2292136ec1326b6550d0c4b81790c4e6070bf474c304b",
+      "destination": "client/assets/ui/source/worldmap/local/3.png",
+      "pixelSize": [
+        448,
+        448
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/33.png",
+      "gitBlob": "a3e8429fa4672747f4cccad1d70ee528d8c09ed8",
+      "bytes": 1145486,
+      "sha256": "32f7400b30d360f6964d442e1d519f6a4e14decc79e17fd7126d1322a6ebe22c",
+      "destination": "client/assets/ui/source/worldmap/local/33.png",
+      "pixelSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/34.png",
+      "gitBlob": "2f69205defc90deae415484cf1d71a631dab7474",
+      "bytes": 378125,
+      "sha256": "11a73dda1e14865fde306685c1624903f048234bb23ecf323b54e22b1cdbe89a",
+      "destination": "client/assets/ui/source/worldmap/local/34.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/35.png",
+      "gitBlob": "b1ce2e61b0cece6a0e1ac57473efd1dc2453cf41",
+      "bytes": 2423703,
+      "sha256": "e59171157c2659c86a9e7a06b7fef05dd3b1ca10f311313a449688bdb843aedf",
+      "destination": "client/assets/ui/source/worldmap/local/35.png",
+      "pixelSize": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/36.png",
+      "gitBlob": "098f71d7ae5fde62ccf2207e6b3004c1293604b7",
+      "bytes": 1360708,
+      "sha256": "58a83e04882cb6a5dfb1ff8af2465901e090138de9ea5f35bd37686f1536518b",
+      "destination": "client/assets/ui/source/worldmap/local/36.png",
+      "pixelSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/37.png",
+      "gitBlob": "2ce4bf8eb7d66a727d1dd3d51d487006730c7ec4",
+      "bytes": 1359917,
+      "sha256": "7fa4320c1031483ad91d4eea07aeb0c1d658489d03d6048e67724db79bd3a7b3",
+      "destination": "client/assets/ui/source/worldmap/local/37.png",
+      "pixelSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/38.png",
+      "gitBlob": "9d2ad8bbac337eda8ae2018f92d74afe0e23a959",
+      "bytes": 310720,
+      "sha256": "174a9c446970d6984ac54dd77f79bca3a2f06e5fce54df500e624447ad55212b",
+      "destination": "client/assets/ui/source/worldmap/local/38.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/39.png",
+      "gitBlob": "0384cff87f2eebff820411fde9a64b5e2980b901",
+      "bytes": 393538,
+      "sha256": "4e15ed3b896185815a769c6235b8a5dc17933520c02a1fcc8e013735cfd40ceb",
+      "destination": "client/assets/ui/source/worldmap/local/39.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/4.png",
+      "gitBlob": "4fa692672152d019de1c4cf630c48acb3a7ce7c1",
+      "bytes": 1643671,
+      "sha256": "fc51062616adb0d7500fbd993304b9fda85ef7e7bd538a60b12dc1f679d8e58b",
+      "destination": "client/assets/ui/source/worldmap/local/4.png",
+      "pixelSize": [
+        992,
+        608
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/41.png",
+      "gitBlob": "1e95d037bbe2975a1c4308a48a4ed395b88f531e",
+      "bytes": 382705,
+      "sha256": "8a40f9e7a4799e9aad4ddefdb55e99fa3e3042ca50232693db8aa9ef14ef546a",
+      "destination": "client/assets/ui/source/worldmap/local/41.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/5.png",
+      "gitBlob": "5c0016696ff00930bc5b6371812c69a88a539b0e",
+      "bytes": 1475416,
+      "sha256": "c5b62b603c31165701d1a6f74378250de908788528e013686ee919ed75ecaf02",
+      "destination": "client/assets/ui/source/worldmap/local/5.png",
+      "pixelSize": [
+        768,
+        672
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/67.png",
+      "gitBlob": "fb1958aa170e7167f66f7b8481733c6671af455a",
+      "bytes": 299221,
+      "sha256": "cd9094ad279dc9117d1714bf7782b8d5e3352c9704a1f4dafae949b4f96a2e94",
+      "destination": "client/assets/ui/source/worldmap/local/67.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/7.png",
+      "gitBlob": "594c2029c05913c6ba5b37a7ef5903c2a527412c",
+      "bytes": 2198221,
+      "sha256": "ffbad7a8a2622b28a4307d32f5a7f91c7a6dba1ed3354b74ff198b602dc2f993",
+      "destination": "client/assets/ui/source/worldmap/local/7.png",
+      "pixelSize": [
+        1120,
+        736
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/71.png",
+      "gitBlob": "1bb85475c4302f30e40a8236eaa463f2c3e83bab",
+      "bytes": 366600,
+      "sha256": "bbd68f7f287edc439b9304f6b12c1775291ce19a057d44d4202359c1be91d584",
+      "destination": "client/assets/ui/source/worldmap/local/71.png",
+      "pixelSize": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/8.png",
+      "gitBlob": "12c37e52f95ee316732d3035f56130f75aee0623",
+      "bytes": 599790,
+      "sha256": "5bb8a9c113bdf39a1cf4da91194b9b06aa936e193aa2c2cb6d0d56a46a46e780",
+      "destination": "client/assets/ui/source/worldmap/local/8.png",
+      "pixelSize": [
+        480,
+        448
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/86.png",
+      "gitBlob": "8619968bd0f9d87d801eb3a13b54e1e5ccd7e6c5",
+      "bytes": 642044,
+      "sha256": "818df820d70100670d9aea4ddaea9cfc3d470ce50c7c1bb0b8d8c23b1262677a",
+      "destination": "client/assets/ui/source/worldmap/local/86.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/9.png",
+      "gitBlob": "044892b27783696ab4fcb101d2b27875ff7f1752",
+      "bytes": 709504,
+      "sha256": "64a9cf8f47d18672a64abda10ee40a02306ab5ac5ed0bce14965cc4d144ca749",
+      "destination": "client/assets/ui/source/worldmap/local/9.png",
+      "pixelSize": [
+        544,
+        448
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "sourcePath": "Assets/OtherAssets/Texture/mapbound/93.png",
+      "gitBlob": "d050b19d63cc0aec872e3a38e090b1d9560e3ae5",
+      "bytes": 751058,
+      "sha256": "5c2c0976b94ea28a00cf2a8a5bd66e1e79b7ec403be3c6208c0266e1e75d3c6a",
+      "destination": "client/assets/ui/source/worldmap/local/93.png",
+      "pixelSize": [
+        1024,
+        512
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}

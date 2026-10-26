@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "passed": 37,
+    "failed": 5,
+    "failedChecks": [
+      "portal-visible-label-click",
+      "guide-visible-name-click",
+      "guide-body-source-mesh-click-once-per-carrier",
+      "controller-clear-hides-and-detaches-world-before-deferred-free",
+      "controller-clear-repeated-is-idempotent"
+    ]
+  },
+  "fixed": {
+    "passed": 42,
+    "failed": 0,
+    "failedChecks": []
+  },
+  "files": [
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+      "baselineSha256": "28dbd1f8b172b2836397e9f3493f6111c87285d65703260706e207fb2f1e235d",
+      "revisedSha256": "63e525cbe354697cfbc99e6c7dee6ec8bcc1232ecb6ab514a49ec34f1167426c"
+    },
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "baselineSha256": "6d9741b038b532014e4cdac709dab6def907c0ba71808b5e260ea57ba0ff9b85",
+      "revisedSha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "baselineSha256": "719f2a92b2af2f04184af90f38e158d9c64e84c1785f5afe455d18d8375b632f",
+      "revisedSha256": "5bb9813eaaf5587aa0ebb1576286384a681df5e3f8451a0a5681a7db9c70218d"
+    }
+  ],
+  "population": {
+    "mapGroups": 149,
+    "nonportalEntities": 29882,
+    "portalCarriers": 295,
+    "fallbackChoices": 29615,
+    "totalRows": 30177
+  }
+}

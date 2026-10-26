@@ -1,0 +1,30 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+
+// Retryable read-only inputs for the separate NEW world. Never opens or changes any save.
+public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOptions Options,
+    NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256)
+{
+    public static NewConfiguredWorldClientInputs Load(string[] args)
+    {
+        var options=NewConfiguredWorldClientOptions.Parse(args);
+        using var file=File.OpenRead(options.Configuration);
+        if(file.Length is <1 or >4*1024*1024)throw new InvalidDataException("configured_world_input_budget");
+        var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);
+        var configuration=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(bytes,NewConfiguredWorldContract.Json)??throw new InvalidDataException("configured_world_catalog_empty");
+        if(configuration.Version!=1||configuration.Profile!=NewConfiguredWorldContract.Profile||configuration.OriginalGsPairingRecovered||
+            configuration.Maps is not{Length:>0 and <=4096}||configuration.Maps.Any(m=>m is null)||
+            configuration.Maps.Select(m=>m.ClientMapId).Distinct().Count()!=configuration.Maps.Length)throw new InvalidDataException("configured_world_catalog_identity");
+        var population=NewConfiguredWorldPopulationInfo.Load(options.Population);
+        return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
+    }
+    // Read/JSON/schema/resource-shape errors may be repaired before an explicit retry.
+    // MapLoader uses GetProperty/GetInt32 and indexed JSON arrays: missing keys,
+    // out-of-range numbers and short arrays must retire the connection, not strand its roster ACK.
+    // Fatal errors such as OutOfMemoryException/AccessViolationException are deliberately not caught.
+    public static bool IsRecoverable(Exception error)=>error is IOException or UnauthorizedAccessException or
+        JsonException or InvalidDataException or ArgumentException or InvalidOperationException or
+        FormatException or KeyNotFoundException or IndexOutOfRangeException;
+}

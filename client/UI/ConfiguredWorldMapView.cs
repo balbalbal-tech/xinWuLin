@@ -1,0 +1,309 @@
+using Godot;
+using System.Globalization;
+
+namespace Jianxia2.Client.UI;
+
+/// <summary>
+/// Actual Godot world-map window, adapted from original WorldMapWindow and
+/// RoleMapForm. Region/list selection opens information, never teleports.
+/// NEW: all runtime-configured maps are listed instead of the original type1
+/// filter; server portal walking/contact remains outside this presentation.
+/// </summary>
+public partial class ConfiguredWorldMapView : Control
+{
+    public event Action<WorldMapPortalSelection>? PortalWalkRequested;
+    public event Action<bool>? OpenChanged;
+    public bool IsOpen => _state.IsOpen;
+    private readonly WorldMapWindowState _state = new();
+    private Control? _window;
+    private Label? _location;
+    private VBoxContainer? _content;
+    private VBoxContainer? _mapRows;
+    private LineEdit? _search;
+    private TextureRect? _currentMarker;
+    private Label? _currentPosition;
+    private OriginalWorldMapLocalMap? _detailImageMap;
+    private Vector2 _detailImageSize;
+    private readonly List<ImageTexture> _ownedTextures = [];
+    private readonly List<AtlasTexture> _ownedAtlasTextures = [];
+    private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
+    private bool _detail;
+    private double _zoom = .5;
+    private int _npcPage;
+    private const int NpcPageSize = 60;
+    private const string WorldTexturePath = "res://assets/ui/source/worldmap/world.png";
+
+    public override void _Ready()
+    {
+        Name = "ConfiguredWorldMap"; Ui.Fill(this); MouseFilter = MouseFilterEnum.Stop;
+        Theme = Ui.MakeTheme(); Visible = false;
+        Resized += () =>
+        {
+            if (!IsOpen) return;
+            long generation = _state.ViewGeneration;
+            Callable.From(() => { if (Current(generation) && IsInsideTree()) BuildWindow(); }).CallDeferred();
+        };
+    }
+    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; OpenChanged = null; }
+    public void SetCatalog(WorldMapCatalog catalog)
+    {
+        _state.SetCatalog(catalog);
+        if (IsOpen) BuildWindow();
+    }
+    public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
+    {
+        bool wasOpen = IsOpen;
+        _state.SetLocation(mapId, x, z, ownerEpoch);
+        if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
+        else if (IsOpen) UpdateLocation();
+    }
+    public bool Open()
+    {
+        if (IsOpen) return true;
+        if (!_state.Open()) return false;
+        _detail = false; _npcPage = 0; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+    }
+    public void Close()
+    {
+        bool wasOpen = IsOpen; _state.Close(); Visible = false; ClearWindow();
+        if (wasOpen) OpenChanged?.Invoke(false);
+    }
+    public void Toggle() { if (IsOpen) Close(); else Open(); }
+    public override void _UnhandledKeyInput(InputEvent @event)
+    {
+        if (!IsOpen || @event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) return;
+        Close(); GetViewport().SetInputAsHandled();
+    }
+    private void ClearWindow()
+    {
+        if (_window is { } window && GodotObject.IsInstanceValid(window))
+        {
+            // Release native texture references before disposing this window's
+            // owned decodes. Never dispose SourceIcons/shared imported textures.
+            foreach (var image in SourcePrefabView.Descendants(window).OfType<TextureRect>()) image.Texture = null;
+            RemoveChild(window); window.QueueFree();
+        }
+        _window = null; _content = null; _mapRows = null; _search = null;
+        _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero;
+        foreach (var atlas in _ownedAtlasTextures) if (GodotObject.IsInstanceValid(atlas)) { atlas.Atlas = null; atlas.Dispose(); }
+        _ownedAtlasTextures.Clear();
+        foreach (var texture in _ownedTextures) if (GodotObject.IsInstanceValid(texture)) texture.Dispose();
+        _ownedTextures.Clear(); _images.Clear();
+    }
+    private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
+    private void BuildWindow()
+    {
+        if (_state.Catalog is not { } catalog) return;
+        string search = _search?.Text ?? ""; _state.RefreshView(); ClearWindow();
+        var blocker = new Control { Name = "WorldMapWindow", MouseFilter = MouseFilterEnum.Stop }; AddChild(blocker); Ui.Fill(blocker); _window = blocker;
+        var dim = new ColorRect { Color = new Color(0, 0, 0, .75f), MouseFilter = MouseFilterEnum.Stop }; blocker.AddChild(dim); Ui.Fill(dim);
+        var margin = new MarginContainer(); blocker.AddChild(margin); Ui.Fill(margin);
+        foreach (string side in new[] { "left", "right", "top", "bottom" }) margin.AddThemeConstantOverride("margin_" + side, 20);
+        var panel = new PanelContainer { Name = "WorldMapPanel" }; margin.AddChild(panel);
+        var column = Ui.Column(panel, 8); column.AddThemeConstantOverride("separation", 8);
+        var titleBand = new Control { Name = "OriginalWorldMapTitleBand", CustomMinimumSize = new(0, 56) }; column.AddChild(titleBand);
+        if (LoadOriginal("res://assets/ui/source/worldmap/form_tbg2.png") is { } titleTexture)
+        {
+            var art = new TextureRect { Texture = titleTexture, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore }; titleBand.AddChild(art); Ui.Fill(art);
+        }
+        var header = new HBoxContainer(); titleBand.AddChild(header); Ui.Fill(header); header.AddChild(Ui.Label("世界地图", 28, Ui.Gold));
+        _location = Ui.Label("", 18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
+        long generation = _state.ViewGeneration;
+        header.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
+        header.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _state.SetCatalog(catalog); BuildWindow(); }));
+        var close = Ui.Button("关闭 ×", () => { if (Current(generation)) Close(); }); close.Name = "WorldMapClose"; header.AddChild(close);
+        var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
+        var left = new VBoxContainer { CustomMinimumSize = new(224, 0) }; body.AddChild(left);
+        _search = Ui.Input("搜索地图名称或编号"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
+        left.AddChild(Ui.Label($"已配置地图 {catalog.Maps.Count} 张", 17, Ui.Muted));
+        var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
+        _search.TextChanged += _ => { if (Current(generation)) FillMapList(); }; FillMapList();
+        _content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddChild(_content);
+        if (_detail) BuildDetail(); else BuildWorld();
+        var note = Ui.Wrap("选择地图查看详情，不会直接传送。NEW：列出当前运行配置的全部地图；跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
+        column.AddChild(note); UpdateLocation();
+    }
+    private void FillMapList()
+    {
+        if (_mapRows is null || _state.Catalog is not { } catalog) return;
+        Ui.Clear(_mapRows); long generation = _state.ViewGeneration;
+        foreach (var map in catalog.Search(_search?.Text))
+        {
+            var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
+                () => { if (Current(generation)) Select(map.Id); }, new(214, 40));
+            button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
+            button.ClipText = true; button.TooltipText = map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
+            _mapRows.AddChild(button);
+        }
+        if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label("未找到匹配地图", 17, Ui.Muted));
+    }
+    private void Select(uint id)
+    {
+        if (!_state.Select(id)) return;
+        _detail = true; _npcPage = 0; BuildWindow();
+    }
+    private void BuildWorld()
+    {
+        if (_content is null || _state.Catalog is not { } catalog) return;
+        var bar = Ui.Row(_content); bar.AddChild(Ui.Label("原版世界地图 · 点击地区查看", 20, Ui.Gold));
+        long generation = _state.ViewGeneration;
+        bar.AddChild(Ui.Button("−", () => { if (!Current(generation)) return; _zoom = Math.Max(.35, _zoom - .15); BuildWindow(); }));
+        bar.AddChild(Ui.Button("＋", () => { if (!Current(generation)) return; _zoom = Math.Min(1, _zoom + .15); BuildWindow(); }));
+        var scroll = new ScrollContainer { Name = "WorldMapRegionScroll", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill }; _content.AddChild(scroll);
+        var size = new Vector2((float)(OriginalWorldMapRegions.Width * _zoom), (float)(OriginalWorldMapRegions.Height * _zoom));
+        var canvas = new Control { Name = "OriginalWorldRegionCanvas", CustomMinimumSize = size, MouseFilter = MouseFilterEnum.Pass }; scroll.AddChild(canvas);
+        var texture = LoadOriginal(WorldTexturePath);
+        if (texture is not null) canvas.AddChild(new TextureRect { Name = "OriginalWorldTexture", Texture = texture, Size = size,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
+        else _content.AddChild(Ui.Wrap("原版世界底图资源尚未恢复（Addressables: world）。当前仅显示原Prefab的真实地区位置；不使用重绘或伪造地图。", 16, Ui.Muted));
+        foreach (var region in OriginalWorldMapRegions.All)
+        {
+            if (catalog.Find(region.MapId) is not { } map) continue;
+            var position = new Vector2((float)(region.X * _zoom), (float)(region.Y * _zoom));
+            var button = Ui.Button(map.Name, () => { if (Current(generation)) Select(map.Id); }, Vector2.Zero);
+            button.Name = "WorldRegion_" + map.Id; button.Position = position - new Vector2(58, 15); button.Size = new(116, 30);
+            button.ClipText = true; button.AddThemeFontSizeOverride("font_size", 16); button.TooltipText = map.Name + " [" + map.Id + "]：查看地图详情";
+            canvas.AddChild(button);
+            if (map.Id == _state.CurrentMapId)
+            {
+                _currentMarker = OriginalCurrentMapFlag(); _currentMarker.Position = position - new Vector2(13, 42); canvas.AddChild(_currentMarker);
+                // The original waits a frame before centering. Wait for Godot's
+                // deferred container layout too, and fence this exact window.
+                Callable.From(() =>
+                {
+                    if (!Current(generation) || !GodotObject.IsInstanceValid(scroll) || !scroll.IsInsideTree()) return;
+                    scroll.ScrollHorizontal = (int)Math.Max(0, position.X - scroll.Size.X / 2);
+                    scroll.ScrollVertical = (int)Math.Max(0, position.Y - scroll.Size.Y / 2);
+                }).CallDeferred();
+            }
+        }
+    }
+    private void BuildDetail()
+    {
+        if (_content is null || _state.Catalog is not { } catalog || catalog.Find(_state.SelectedMapId) is not { } selected) return;
+        long generation = _state.ViewGeneration;
+        var header = Ui.Row(_content); header.AddChild(Ui.Button("← 世界地图", () => { if (!Current(generation)) return; _detail = false; _state.Select(selected.Id); BuildWindow(); }));
+        header.AddChild(Ui.Label(selected.Name + "  [" + selected.Id + "]", 23, Ui.Gold));
+        var portals = catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
+        var npcs = catalog.Npcs.Where(x => x.MapId == selected.Id).ToArray();
+        _content.AddChild(Ui.Wrap($"传送连接 {portals.Length} · NPC {npcs.Count(x => !x.Monster)} · 怪物 {npcs.Count(x => x.Monster)}  |  {Availability(selected.Availability)}", 17, Ui.Muted));
+        BuildDetailImage(selected, portals, npcs);
+        var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
+        var portalRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; portalScroll.AddChild(portalRows);
+        if (portals.Length == 0) portalRows.AddChild(Ui.Label("当前运行配置未提供此图传送连接。", 17, Ui.Muted));
+        foreach (var portal in portals)
+        {
+            var row = new HBoxContainer(); portalRows.AddChild(row);
+            row.AddChild(Icon("icon_chuansong", new(24, 24)));
+            var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
+                (!portal.Available ? " · 当前不可用：" + portal.AvailabilityCode : ""), 17);
+            row.AddChild(label);
+            var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
+            {
+                if (_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation) is { } request)
+                    PortalWalkRequested?.Invoke(request);
+            });
+            action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = selected.Id != _state.CurrentMapId || !portal.Available;
+            action.TooltipText = "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
+        }
+        var pages = Ui.Row(_content); int pageCount = Math.Max(1, (npcs.Length + NpcPageSize - 1) / NpcPageSize); _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
+        pages.AddChild(Ui.Label($"NPC / 怪物配置  {_npcPage + 1}/{pageCount}", 18, Ui.Gold));
+        var prev = Ui.Button("上一页", () => { if (!Current(generation)) return; _npcPage--; BuildWindow(); }); prev.Disabled = _npcPage == 0; pages.AddChild(prev);
+        var next = Ui.Button("下一页", () => { if (!Current(generation)) return; _npcPage++; BuildWindow(); }); next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
+        var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
+        _content.AddChild(npcList);
+        foreach (var npc in npcs.Skip(_npcPage * NpcPageSize).Take(NpcPageSize))
+        {
+            int item = npcList.AddItem($"{(npc.Monster ? "怪" : "NPC")} · {npc.Name}  [{npc.SpawnId}]   X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
+            npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + "\n原始配置坐标，不代表怪物当前存活位置。此列表不会自动寻路或发起攻击。");
+        }
+        if (npcs.Length == 0) npcList.AddItem("此地图暂无已导入NPC / 怪物配置；不代表原版地图没有实体。");
+    }
+    private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)
+    {
+        if (_content is null) return;
+        // Source map_info -> scene_info -> auto_map_setting calibration. Never
+        // stretch a different map or synthesize bounds from entity positions.
+        if (OriginalWorldMapLocalMap.Resolve(selected.Id) is not { } projection || LoadOriginal(projection.TexturePath) is not { } image)
+        {
+            _content.AddChild(Ui.Wrap($"区域地图图片或原始坐标校准未恢复（地图{selected.Id}）。下方连接与实体列表来自当前运行配置。", 16, Ui.Muted)); return;
+        }
+        float scale = Math.Min(560f / projection.Width, DetailImageHeight / projection.Height);
+        var size = new Vector2(projection.Width * scale, projection.Height * scale);
+        _detailImageMap = projection; _detailImageSize = size;
+        var holder = new Control { Name = "WorldMapLocalCanvas", CustomMinimumSize = new(size.X, size.Y), MouseFilter = MouseFilterEnum.Ignore }; _content.AddChild(holder);
+        holder.AddChild(new TextureRect { Texture = image, Size = size, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
+        Vector2? Point(double x, double z) => !double.IsFinite(x) || !double.IsFinite(z) || x < projection.MinX || x > projection.MaxX || z < projection.MinZ || z > projection.MaxZ
+            ? null : new((float)((x - projection.MinX) / (projection.MaxX - projection.MinX) * size.X), (float)((1 - (z - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y));
+        foreach (var npc in npcs)
+            if (Point(npc.X, npc.Z) is { } p) { var icon = Icon(npc.Monster ? "icon_guaiwu" : "icon_npc", new(12, 12)); icon.Position = p - new Vector2(6, 6); holder.AddChild(icon); }
+        foreach (var portal in portals)
+            if (Point(portal.X, portal.Z) is { } p) { var icon = Icon("icon_chuansong", new(18, 18)); icon.Position = p - new Vector2(9, 9); holder.AddChild(icon); }
+        if (selected.Id == _state.CurrentMapId)
+        {
+            _currentMarker = Icon("icon_zishen", new(20, 20)); holder.AddChild(_currentMarker);
+            _currentPosition = Ui.Label("", 16, Ui.Jade); _content.AddChild(_currentPosition);
+            UpdateDetailMarker(projection, size);
+        }
+    }
+    private void UpdateLocation()
+    {
+        if (_location is not null) _location.Text = "当前：" + (_state.Catalog?.Find(_state.CurrentMapId)?.Name ?? "未确认") +
+            (_state.X is double x && _state.Z is double z ? " · X " + Number(x) + " / Z " + Number(z) : " · 位置未确认");
+        if (_detail && _state.SelectedMapId == _state.CurrentMapId && _detailImageMap is { } projection)
+            UpdateDetailMarker(projection, _detailImageSize);
+    }
+    private void UpdateDetailMarker(OriginalWorldMapLocalMap projection, Vector2 size)
+    {
+        if (_currentMarker is null) return;
+        bool known = _state.X is double x && _state.Z is double z && x >= projection.MinX && x <= projection.MaxX && z >= projection.MinZ && z <= projection.MaxZ;
+        _currentMarker.Visible = known;
+        if (known) _currentMarker.Position = new Vector2((float)((_state.X!.Value - projection.MinX) / (projection.MaxX - projection.MinX) * size.X),
+            (float)((1 - (_state.Z!.Value - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y)) - new Vector2(10, 10);
+        if (_currentPosition is not null) _currentPosition.Text = known ? "● 当前角色位置（本机移动呈现）" : "当前角色位置未确认或超出原图边界";
+    }
+    private float DetailImageHeight => Math.Clamp((GetViewportRect().Size.Y - 420) * .4f, 90, 210);
+    private static string Availability(string value) => value switch
+    {
+        "NativeNavigationAvailable" => "原始导航已准备",
+        "NotConverted" => "原场景尚未转换，运行时准入待确认",
+        "SourceReferenceConversionFailed" => "原始资源引用未恢复，运行时准入待确认",
+        _ => value
+    };
+    private static string Number(double value) => value.ToString("0.0", CultureInfo.InvariantCulture);
+    private static TextureRect Icon(string name, Vector2 size) => new() { Texture = SourceIcons.Get(name), CustomMinimumSize = size, Size = size,
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
+    private TextureRect OriginalCurrentMapFlag()
+    {
+        // WorldMapWindow.$mapChess -> UI_Icon.mapChess-001, source atlas pixel rect
+        // (193,579,26,30), original UI_Icon.prefab blob49e30969d67ca53d166db5bec94dd25340f19319.
+        var icon = new TextureRect { CustomMinimumSize = new(26, 30), Size = new(26, 30),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
+        if (LoadOriginal("res://assets/ui/source/UI_Icon_0329f7e3ca.png") is { } atlas)
+        {
+            var region = new AtlasTexture { Atlas = atlas, Region = new(193, 579, 26, 30), FilterClip = true };
+            _ownedAtlasTextures.Add(region); icon.Texture = region;
+        }
+        else icon.Texture = SourceIcons.Get("icon_zishen");
+        return icon;
+    }
+    private Texture2D? LoadOriginal(string path)
+    {
+        if (_images.TryGetValue(path, out var cached)) return cached;
+        Texture2D? texture = null;
+        if (Godot.FileAccess.FileExists(path))
+        {
+            using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
+            if (file is not null && file.GetLength() is > 0 and <= 33554432)
+            {
+                using var image = new Image();
+                if (image.LoadPngFromBuffer(file.GetBuffer((long)file.GetLength())) == Error.Ok && !image.IsEmpty())
+                { var owned = ImageTexture.CreateFromImage(image); _ownedTextures.Add(owned); texture = owned; }
+            }
+        }
+        _images[path] = texture; return texture;
+    }
+}

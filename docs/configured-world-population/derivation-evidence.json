@@ -1,0 +1,325 @@
+{
+  "status": "DATA_PROJECTION_VALIDATED",
+  "configurationSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+  "configurationBytes": 20819379,
+  "schemaReceipts": [
+    {
+      "path": "CreatureSpawn.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "95b25885643bab7f53f2c1bc450003ad53d6dc7b",
+      "sha256": "db22a9d9bfc94e4a11d6a2359a076e070c9fa5c085cb659bbb74edee5c9deb0a"
+    },
+    {
+      "path": "StaticObjectSpawn.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "ea7d3acf6ca4d059beaa8026d6ee8ba427efd8a2",
+      "sha256": "8cb54f2c12951666bfbafdc91d20ac7463530836e0dc4ad85632d56adb410182"
+    },
+    {
+      "path": "CharPrototype.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "419a4cea3dbe84d38d69d3307d4dd976254f1569",
+      "sha256": "c1a9bf0fe69791ec3ca53dc483d101e1695d36719f10b014b38c27462b80f823"
+    },
+    {
+      "path": "SObjPrototype.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "4e4eea6f3f53170b70641f63dbf6807a94ef5841",
+      "sha256": "2c6a36046ea0cbf00850f63fe1a31247bf455e2b9d9e8a80e5828e4713f48164"
+    },
+    {
+      "path": "TeleportPoint.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "2fb4f34256f3d8e63c252e3d782315d062223f1e",
+      "sha256": "06e51bd69acd63a14ae3089087090a373fbaef01b3f494bc86fbd139b4a97258"
+    },
+    {
+      "path": "GameTime.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "78f8eede05e2f8506ffea5001b1281a41f94dfc8",
+      "sha256": "e1ecda485bdf658217c5eabbe9c412c4b99ef6a2f8dc77ba91a644d3a964afc5"
+    },
+    {
+      "path": "string_text_list.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "a9b2ed3be224347e0e76a8b75cf41b206b7755e9",
+      "sha256": "815334dffafdd50aeaa3c9b26f7c9e632336f9040f58ff223f32d0abadd48d79"
+    },
+    {
+      "path": "MapInfo.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "b7f89d78cd5059b9b6758e0ff1c7d7cfd4807f24",
+      "sha256": "32b1ed69b98821a74bacc4e00a71db7965b43ba871f33edbad5420903d78984e"
+    },
+    {
+      "path": "DBMgr.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "sha256": "d6fdb19840fbcb15db0d6a535ee0c86b584338ebe5c7a772c5b28f090787f3a7"
+    }
+  ],
+  "tableEvidence": [
+    {
+      "table": "char_prototype",
+      "offset": 54056,
+      "storedBytes": 37298,
+      "storedSha256": "edc1361e2f2884df4ab47ac21e81aaf87bef125053877504a80af1422eecd611",
+      "compression": "deflate",
+      "decodedBytes": 647365,
+      "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+      "declaredRows": 3376,
+      "decodedRows": 3376,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "creature_spawn",
+      "offset": 93159,
+      "storedBytes": 330181,
+      "storedSha256": "25126ad7fd2ff2ed91d08599db61391202b83f45a580c26b768c61b7561fe41a",
+      "compression": "deflate",
+      "decodedBytes": 1733971,
+      "decodedSha256": "a40bd6347bb036113e92377b51268529843d307500deda3921b65dd44a052b85",
+      "declaredRows": 29896,
+      "decodedRows": 29896,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "map_info",
+      "offset": 744189,
+      "storedBytes": 2852,
+      "storedSha256": "50f3d5ea9906c6e381a77076cb9c834d371fb69605ca6ff2ad2450d90fbb0d7f",
+      "compression": "deflate",
+      "decodedBytes": 17879,
+      "decodedSha256": "913344f234d22d09a0c703a1517b8008e3b5e49001c2230dd92cdf7708d543f2",
+      "declaredRows": 189,
+      "decodedRows": 189,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "sobj_prototype",
+      "offset": 812374,
+      "storedBytes": 5014,
+      "storedSha256": "7831b67769ef45df6b9f47893c7d42e967315362959fb5a7834e51a550d4585a",
+      "compression": "deflate",
+      "decodedBytes": 51123,
+      "decodedSha256": "8bba90f8e29efc783ef2a9f8501cdd917765b4a73573b977760e16df8c135c07",
+      "declaredRows": 436,
+      "decodedRows": 436,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "staticobject_spawn",
+      "offset": 907537,
+      "storedBytes": 5092,
+      "storedSha256": "83295a3fb9f291d08b99a55fdd30108978dbeb801227f77ab8d3f238eac856ab",
+      "compression": "deflate",
+      "decodedBytes": 15044,
+      "decodedSha256": "1b7fbb528c40d7032adb91573ad68721a0105d175b54df4366a42e8451c1b860",
+      "declaredRows": 327,
+      "decodedRows": 327,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "string_text_list",
+      "offset": 912636,
+      "storedBytes": 2179586,
+      "storedSha256": "2b8ec7a82304fbb67e681912b8dec00bd6bef89aba3498439d08dc8e7d7f94a8",
+      "compression": "deflate",
+      "decodedBytes": 11525512,
+      "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+      "declaredRows": 130767,
+      "decodedRows": 130767,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "table": "teleport_point",
+      "offset": 3092222,
+      "storedBytes": 12921,
+      "storedSha256": "5d75f7c93797fe6ccea3a8fb0cf64018ed8e153d6daa0571c2e89ae3ae53d2c5",
+      "compression": "deflate",
+      "decodedBytes": 36303,
+      "decodedSha256": "d8e500b235bb14a0d9ca87f5cabfe75afdefc02dbb2f10fd5090a967bd70c0af",
+      "declaredRows": 652,
+      "decodedRows": 652,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ],
+  "mapRows": 189,
+  "creatureRows": 29896,
+  "projectedCounts": {
+    "Npc": 1152,
+    "Monster": 28730,
+    "Portal": 295
+  },
+  "mapsWithEntities": 149,
+  "mapsWithoutConfiguredEntities": [
+    130,
+    131,
+    132,
+    133,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    152,
+    153,
+    156,
+    157,
+    158,
+    159,
+    160,
+    165,
+    167,
+    168,
+    169,
+    170,
+    171,
+    506,
+    508,
+    509,
+    510,
+    511,
+    513,
+    514,
+    515,
+    516
+  ],
+  "maximumPerMap": 946,
+  "excluded": [
+    {
+      "table": "creature_spawn",
+      "sourceId": 23005,
+      "reason": "prototype_missing",
+      "prototypeId": 0
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 32988,
+      "reason": "prototype_missing",
+      "prototypeId": 0
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35585,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35586,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35587,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35588,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35589,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35590,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35591,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35592,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35593,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 35594,
+      "reason": "map_id_absent_from_retained_map_info",
+      "clientMapId": 999
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 45950,
+      "reason": "prototype_missing",
+      "prototypeId": 0
+    },
+    {
+      "table": "creature_spawn",
+      "sourceId": 46549,
+      "reason": "prototype_missing",
+      "prototypeId": 0
+    }
+  ],
+  "missingNames": [],
+  "portalTargetsUnresolved": [
+    {
+      "sourceId": 409,
+      "clientMapId": 86,
+      "name": "雁门关-天阴圣地"
+    },
+    {
+      "sourceId": 457,
+      "clientMapId": 107,
+      "name": "凤翔府-华山"
+    },
+    {
+      "sourceId": 474,
+      "clientMapId": 114,
+      "name": "秦始皇陵-华山"
+    },
+    {
+      "sourceId": 475,
+      "clientMapId": 116,
+      "name": "遥仙洞-龙泉村"
+    }
+  ],
+  "originalGsSpawnVerification": false,
+  "sourceFieldsSha256": "1fde7c1395dda7b3c04dcbe23136c6fee7cd3ae6feb266ddd229d7f24393c214"
+}

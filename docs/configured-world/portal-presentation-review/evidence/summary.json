@@ -1,0 +1,38 @@
+{
+  "engineRun": false,
+  "nativeGodotLoaded": false,
+  "gpuRenderingVerified": false,
+  "dotnetSdkVersion": "8.0.415",
+  "net8ReferencePackVersion": "8.0.21",
+  "net8RuntimeVersion": "8.0.21",
+  "merge": {
+    "variants": [
+      "base",
+      "header-already-applied"
+    ],
+    "exactReviewedSnapshotMatch": true,
+    "backend": "strict in-memory unified-diff application",
+    "externalPatchExecutable": false,
+    "targetFilesystemWrites": false
+  },
+  "checks": {
+    "baseline": {
+      "passed": 37,
+      "failed": 5,
+      "expectedFailures": true,
+      "exitCode": 1
+    },
+    "fixed": {
+      "passed": 42,
+      "failed": 0,
+      "expectedFailures": false,
+      "exitCode": 0
+    },
+    "api": {
+      "status": "passed",
+      "exitCode": 0,
+      "realManagedMetadata": true,
+      "applicationBoundaryDoubles": true
+    }
+  }
+}

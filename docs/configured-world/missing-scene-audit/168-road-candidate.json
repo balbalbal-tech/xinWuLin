@@ -1,0 +1,46 @@
+{
+  "sceneGitBlob": "48b81f028170417ce9f02b2d2e5bd6b0c1ec2b7f",
+  "roadGameObject": 19,
+  "roadColliderFileId": 12245,
+  "sourceName": "road",
+  "sourceLayer": 28,
+  "sourceTag": "RoadCol",
+  "sourceColliderEnabled": true,
+  "sourceColliderIsTrigger": false,
+  "roadMeshGuid": "3c1d49b3895824d4dae9b880babcee19",
+  "hierarchy": [
+    {
+      "transformFileId": 6138,
+      "gameObjectFileId": 19,
+      "name": "road",
+      "locallyActive": true,
+      "localPosition": "{x: 1.1168255, y: 0, z: 11.683103}",
+      "localRotation": "{x: -0, y: -0, z: -0, w: 1}",
+      "localScale": "{x: 1, y: 1, z: 1}"
+    },
+    {
+      "transformFileId": 6125,
+      "gameObjectFileId": 6,
+      "name": "Collider",
+      "locallyActive": true,
+      "localPosition": "{x: 0, y: 0, z: 0}",
+      "localRotation": "{x: -0, y: -0, z: -0, w: 1}",
+      "localScale": "{x: 1, y: 1, z: 1}"
+    },
+    {
+      "transformFileId": 6145,
+      "gameObjectFileId": 26,
+      "name": "Scene",
+      "locallyActive": true,
+      "localPosition": "{x: 0, y: 0, z: 0}",
+      "localRotation": "{x: 0, y: 0, z: 0, w: 1}",
+      "localScale": "{x: 1, y: 1, z: 1}"
+    }
+  ],
+  "hierarchyActive": true,
+  "meshPayloadCached": false,
+  "walkableTrianglesVerified": false,
+  "sourceNavMeshGuid": "c3911e179bbfb6c439c9a1eb8e53590b",
+  "originalNavMeshRecovered": false,
+  "possibleNEWRoute": "Only after obtaining exact GUID-matched original mesh bytes and verifying horizontal nondegenerate topology; use explicitly source-road-collider-triangles provenance, not unity-native-navmesh."
+}

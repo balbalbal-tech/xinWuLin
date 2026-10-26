@@ -1,0 +1,29 @@
+--- historical-harness/Program.cs
++++ tools/configured-world-managed-integration/Program.cs
+@@ -4,11 +4,12 @@
+ using Jianxia2.Shared.ConfiguredWorld;
+ using Jianxia2.BusinessHost.ConfiguredWorld;
+ 
+-string root=Path.GetFullPath("/workspace/scratch/82170c2f696a");
+-string output=Path.Combine(root,"configured-world-managed-integration-20261026");
+-string runRoot=Path.Combine(output,"test-saves",DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"));Directory.CreateDirectory(runRoot);
+-var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(root,"open-configured-map-runtime-20261026/overlay/config/configured-world/maps.v1.json"),Path.Combine(root,"map-resource-readiness-20261025/inputs/client/assets/maps"));
+-var population=NewConfiguredPopulationCatalog.Load(Path.Combine(root,"populate-configured-map-entities-20261026/overlay/config/new-configured-world/population.packed.v1.json"));
++if(args.Length!=4)throw new ArgumentException("Expected: repository-root output-directory maps-directory temporary-save-root");
++string root=Path.GetFullPath(args[0]);
++string output=Path.GetFullPath(args[1]);Directory.CreateDirectory(Path.Combine(output,"results"));
++string runRoot=Path.GetFullPath(args[3]);Directory.CreateDirectory(runRoot);
++var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(root,"config/configured-world/maps.v1.json"),Path.GetFullPath(args[2]));
++var population=NewConfiguredPopulationCatalog.Load(Path.Combine(root,"config/new-configured-world/population.packed.v1.json"));
+ var originals=population.AllEntities.Where(e=>e.IsPortal).Select(e=>new NewConfiguredPortal("NEW-source-portal:"+e.ClientMapId+":"+e.SourceId,e.ClientMapId,e.SourceId,e.PrototypeId,e.Name,e.X,e.Z,e.DestinationMapId??0,e.ArrivalPointId??0,e.ArrivalX??0,e.ArrivalZ??0,"NEW-worlddb-retained-portal-link-v1",e.SourceMapType,e.DestinationMapType??1)).ToArray();
+ var travel=new NewConfiguredWorldTravel(catalog,originals,true);
+ int checks=0,guideEdges=0,directEdges=0,populationRetirements=0,rosterFrames=0,rosterEntities=0,staleDrains=0,movementMaps=0,movementPoseSamples=0;var visited=new HashSet<uint>();
+@@ -195,7 +196,7 @@
+     Check(active.TryMarkDead(900,e.Entity.EntityId,2),"second_death");active.Dispose();fake.Advance(60);Check(active.Tick(900)==0&&active.IsClosed&&active.Count==0,"unload_cancels_future_respawn");
+ }
+ Check(guideEdges==812&&directEdges==37&&visited.SetEquals(nodes)&&populationRetirements==849,"complete_integration_coverage");
+-var result=new{status="PASS",checks,host="actual private Serve over managed duplex Stream",guideEdges,directEdges,visitedMaps=visited.Count,populationRetirements,queuedStaleCommandsDrained=staleDrains,movementMaps,movementPoseSamples,reconnectPassed=true,ioFailureLatchPassed=true,retainedRoutesWithoutSourceGuidePath=connectivity.Count(c=>!c.sourceGuideToPortalHasBoundedPath),retainedRoutesWithoutTargetGuidePath=connectivity.Count(c=>!c.arrivalToTargetGuideHasBoundedPath),rosterFrames,rosterEntities,inventoryPreserved=true,listenersOpened=0,engineExecuted=false,gsLuaExecuted=false,saveRoot=runRoot};
++var result=new{status="PASS",checks,host="actual private Serve over managed duplex Stream",guideEdges,directEdges,visitedMaps=visited.Count,populationRetirements,queuedStaleCommandsDrained=staleDrains,movementMaps,movementPoseSamples,reconnectPassed=true,ioFailureLatchPassed=true,retainedRoutesWithoutSourceGuidePath=connectivity.Count(c=>!c.sourceGuideToPortalHasBoundedPath),retainedRoutesWithoutTargetGuidePath=connectivity.Count(c=>!c.arrivalToTargetGuideHasBoundedPath),rosterFrames,rosterEntities,inventoryPreserved=true,listenersOpened=0,engineExecuted=false,gsLuaExecuted=false,authority="NEW temporary independent world; original GS authority is not restored"};
+ File.WriteAllText(Path.Combine(output,"results","integration.json"),JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(result));
+ 
+ sealed class FakeTime:TimeProvider

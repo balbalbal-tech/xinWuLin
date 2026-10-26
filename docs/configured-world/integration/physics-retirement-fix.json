@@ -1,0 +1,7 @@
+{
+  "path": "client/Business/BusinessMain.cs",
+  "beforeSha256": "edf531b9d86c3c60d9e561c64008126534069e3879936b7206f3e50de0230485",
+  "afterSha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+  "reason": "Real Mono smoke showed old BusinessMain _PhysicsProcess running after NEW entry bypassed legacy state initialization",
+  "scope": "Disable only old parent physics callback for NEW profile; child controller remains processed"
+}

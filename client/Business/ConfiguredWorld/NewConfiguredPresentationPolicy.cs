@@ -1,0 +1,78 @@
+namespace Jianxia2.Client.Business.ConfiguredWorld;
+
+// Presentation inputs retain real identity and role. Mesh substitution never
+// turns an NPC into the endurance target or grants attack/quest/travel authority.
+public sealed record NewConfiguredEntityPresentation(uint EntityId, uint ClientMapId,
+    uint PrototypeId, uint ModelId, string Name, string Role, double X, double Y,
+    double Z, double Heading, string ResourceName, bool ModelBindingVerified,
+    bool CombatEnabled = false, uint SourceId = 0, long Generation = 1, bool Alive = true);
+public sealed record NewConfiguredPortalPresentation(string Key, uint ClientMapId,
+    uint SpawnId, uint PrototypeId, string Name, double X, double Y, double Z,
+    double Heading, uint TargetClientMapId, bool TravelAvailable, string BlockedReason);
+public sealed record NewConfiguredMeshChoice(string ResourceName, string ModelPath,
+    bool IsFallback, string Reason);
+
+public static class NewConfiguredPresentationPolicy
+{
+    // UID28732 is an instance. The established endurance presentation binds
+    // char_prototype1183 -> resource model4058 -> monster_10019, not model28732.
+    public const uint WulaiPrototypeId = 1183, WulaiModelId = 4058;
+    public const string WulaiResource = "monster_10019";
+    public const string WulaiModelPath = "res://assets/characters/monster_10019.gltf";
+    public const string PortalEffectClassification = "NEW-provisional-portal-pulse-v1";
+    public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
+
+    // Exact pre-existing client presentation bindings. Additional models are
+    // deliberately unverified until an original prototype->resource join and
+    // converted closure are supplied; filenames/species/name guesses do not pass.
+    private static readonly IReadOnlyDictionary<(uint, uint), string> Known =
+        new Dictionary<(uint, uint), string>
+        {
+            [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
+            [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
+            [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource
+        };
+
+    // Exposes only the immutable pre-existing pair join, never a packet-selected
+    // filename. The renderer still verifies the actual resource closure.
+    public static string? KnownResource(uint prototype, uint model) =>
+        Known.TryGetValue((prototype, model), out var resource) ? resource : null;
+
+    public static NewConfiguredMeshChoice Resolve(NewConfiguredEntityPresentation row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        if (!row.ModelBindingVerified) return Fallback("unverified_model_binding");
+        if (!Known.TryGetValue((row.PrototypeId, row.ModelId), out var expected))
+            return Fallback("unmapped_prototype_model");
+        if (!string.Equals(row.ResourceName, expected, StringComparison.Ordinal))
+            return Fallback("wrong_or_missing_model_resource");
+        return new(expected, "res://assets/characters/" + expected + ".gltf", false, "verified_existing_binding");
+    }
+    public static NewConfiguredMeshChoice Fallback(string reason) =>
+        new(WulaiResource, WulaiModelPath, true, reason);
+
+    public static bool IsSyntheticGuide(NewConfiguredPortalPresentation row) =>
+        row.ClientMapId is > 0 and <= 65535 && row.TargetClientMapId is > 0 and <= 65535 &&
+        row.TargetClientMapId != row.ClientMapId && row.PrototypeId == 0 &&
+        row.SpawnId == 0xE0000000u + row.ClientMapId &&
+        row.Key == $"NEW-guide:{row.ClientMapId}:{row.TargetClientMapId}";
+
+    public static void Validate(NewConfiguredEntityPresentation row, uint map)
+    {
+        if (row is null || row.EntityId == 0 || row.Generation <= 0 || row.ClientMapId != map ||
+            !Text(row.Name, 256) || !Text(row.Role, 64) || string.Equals(row.Role, "Portal", StringComparison.OrdinalIgnoreCase) ||
+            !Point(row.X, row.Y, row.Z, row.Heading))
+            throw new InvalidDataException("configured_entity_presentation_identity");
+    }
+    public static void Validate(NewConfiguredPortalPresentation row, uint map)
+    {
+        if (row is null || row.ClientMapId != map || row.SpawnId == 0 || (row.PrototypeId == 0 && !IsSyntheticGuide(row)) ||
+            !Text(row.Key, 256) || !Text(row.Name, 256) || !Point(row.X, row.Y, row.Z, row.Heading) ||
+            (row.TravelAvailable && row.TargetClientMapId == 0) || row.BlockedReason is null ||
+            row.BlockedReason.Length > 512 || row.BlockedReason.Any(char.IsControl))
+            throw new InvalidDataException("configured_portal_presentation_identity");
+    }
+    private static bool Text(string? value, int max) => value is { Length: > 0 } &&
+        value.Length <= max && !value.Any(char.IsControl);
+    private static bool Point(params double[] value) => value.All(v => double.IsFinite(v) && Math.Abs(v) <= 1_000_000);
+}

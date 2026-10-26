@@ -21,8 +21,14 @@ public partial class BusinessMain : Node
     private sealed record Pending(ushort Opcode, long Connection, long Authentication, uint Character);
     private readonly BusinessNpcIdentity _npc = new("gs-script:100:1607:2970:li-feng-shou", 1);
 
+    private bool _configuredWorldEntry;
     public override void _Ready()
     {
+        if (NewConfiguredWorldClientOptions.Requested(OS.GetCmdlineUserArgs()))
+        {
+            _configuredWorldEntry=true; SetProcess(false); SetPhysicsProcess(false); SetProcessInput(false); SetProcessUnhandledInput(false);
+            AddChild(new NewConfiguredWorldMain()); return;
+        }
         if (!ConfigureWorldProfile(OS.GetCmdlineUserArgs())) return;
         if (MobileBootstrapEnabled) { InitializeMobileBootstrap(); return; }
         _connection = new();
@@ -70,7 +76,7 @@ public partial class BusinessMain : Node
     }
     private async void Authenticate(string user, string password, bool register)
     {
-        if (_worldProfileRejected) return;
+        if (_configuredWorldEntry || _worldProfileRejected) return;
         if (MobileBootstrapEnabled) { MobileAuthenticate(user, password, register); return; }
         if (_authPending || _logoutPending || _authenticated) return;
         CancelFactionTravelRecovery(true); RetireConnection(); _authPending = true;
@@ -207,7 +213,7 @@ public partial class BusinessMain : Node
 
     public override void _Process(double delta)
     {
-        if (_worldProfileRejected) return;
+        if (_configuredWorldEntry || _worldProfileRejected) return;
         if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }
         var connection = _connection; long generation = _connectionGeneration;
         var received = ConnectionReceiveDispatcher.Drain(connection,
@@ -428,7 +434,7 @@ public partial class BusinessMain : Node
     { if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_worldProfileRejected) return;
+        if (_configuredWorldEntry || _worldProfileRejected) return;
         if (MobileBootstrapEnabled) { MobileUnhandledInput(e); return; }
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
         {
@@ -453,5 +459,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { if (_worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { if (_configuredWorldEntry) return; if (_configuredWorldEntry || _worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }

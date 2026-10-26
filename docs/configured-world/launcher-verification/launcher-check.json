@@ -1,0 +1,191 @@
+{
+  "status": "PASS_STATIC_AND_PYTHON_MODEL_ONLY",
+  "checks": 44,
+  "results": [
+    {
+      "name": "frozen-entry-manifest-chain",
+      "pass": true
+    },
+    {
+      "name": "frozen-19-payloads-exact",
+      "pass": true
+    },
+    {
+      "name": "supplement-two-payloads-exact",
+      "pass": true
+    },
+    {
+      "name": "supplement-base-hashes-exact",
+      "pass": true
+    },
+    {
+      "name": "only-header-theme-changed",
+      "pass": true
+    },
+    {
+      "name": "theme-import-present",
+      "pass": true
+    },
+    {
+      "name": "server-requires-windows-x64",
+      "pass": true
+    },
+    {
+      "name": "separate-new-config-and-save",
+      "pass": true
+    },
+    {
+      "name": "only-Godot-read-from-old-config",
+      "pass": true
+    },
+    {
+      "name": "no-config-or-save-writes",
+      "pass": true
+    },
+    {
+      "name": "JSON-root-and-property-validation",
+      "pass": true
+    },
+    {
+      "name": "JSON-order-business-then-mobile",
+      "pass": true
+    },
+    {
+      "name": "server-exit-before-client-config",
+      "pass": true
+    },
+    {
+      "name": "token-required-before-config",
+      "pass": true
+    },
+    {
+      "name": "no-legacy-profile-or-feature-switches",
+      "pass": true
+    },
+    {
+      "name": "strict-version-match",
+      "pass": true
+    },
+    {
+      "name": "no-full-library-editor-import",
+      "pass": true
+    },
+    {
+      "name": "build-and-client-failure-gates-before-launch",
+      "pass": true
+    },
+    {
+      "name": "NoBuild-skips-build-and-no-import-added",
+      "pass": true
+    },
+    {
+      "name": "bat-correct-client-server-and-exit-code",
+      "pass": true
+    },
+    {
+      "name": "PowerShell-lexical-delimiter-sanity-not-native-parser",
+      "pass": true
+    },
+    {
+      "name": "model-explicit-path-skips-malformed-config",
+      "pass": true
+    },
+    {
+      "name": "model-business-path",
+      "pass": true
+    },
+    {
+      "name": "model-mobile-path-overrides-business",
+      "pass": true
+    },
+    {
+      "name": "model-mobile-without-property-retains-business",
+      "pass": true
+    },
+    {
+      "name": "model-ignored-legacy-fields-do-not-select-path",
+      "pass": true
+    },
+    {
+      "name": "model-missing-config-files-fallback",
+      "pass": true
+    },
+    {
+      "name": "model-first-existing-candidate",
+      "pass": true
+    },
+    {
+      "name": "model-command-before-prompt",
+      "pass": true
+    },
+    {
+      "name": "model-quoted-prompt",
+      "pass": true
+    },
+    {
+      "name": "model-relative-path-rooted-to-repo",
+      "pass": true
+    },
+    {
+      "name": "model-quoted-saved-path",
+      "pass": true
+    },
+    {
+      "name": "model-reject-null",
+      "pass": true
+    },
+    {
+      "name": "model-reject-number",
+      "pass": true
+    },
+    {
+      "name": "model-reject-bool",
+      "pass": true
+    },
+    {
+      "name": "model-reject-array",
+      "pass": true
+    },
+    {
+      "name": "model-reject-object",
+      "pass": true
+    },
+    {
+      "name": "model-reject-empty",
+      "pass": true
+    },
+    {
+      "name": "model-reject-whitespace",
+      "pass": true
+    },
+    {
+      "name": "model-reject-array-root",
+      "pass": true
+    },
+    {
+      "name": "model-reject-string-root",
+      "pass": true
+    },
+    {
+      "name": "model-reject-empty-root",
+      "pass": true
+    },
+    {
+      "name": "model-reject-malformed-object",
+      "pass": true
+    },
+    {
+      "name": "model-invalid-later-config-fails-closed",
+      "pass": true
+    }
+  ],
+  "entryManifestSha256": "5d23e8b6b8aea094aab8b1775170bc8ca0529eb242fe6001f71b2e4ceb52312b",
+  "supplementManifestSha256": "b6b97e602d934e2f99c2f492ef723f815a32e5ca48737be5ad3f43a8ae286eb1",
+  "nativePowerShellParse": "NOT RUN: pwsh/PowerShell unavailable in this executor",
+  "nativePowerShellExecution": "NOT RUN",
+  "WindowsLaunch": "NOT RUN",
+  "GodotImport": "INTENTIONALLY NOT REQUESTED: NEW runtime consumers read source bytes; launcher has no editor/import flags.",
+  "fontNote": "Ui.MakeTheme -> SourceFonts.Load reads simhei.ttf bytes directly; editor import is not a font-loading prerequisite.",
+  "configPrecedence": "Explicit -Godot; otherwise business JSON then mobile JSON overrides; missing Godot properties ignored; malformed or invalid present fields fail closed; then known candidates, PATH godot, prompt.",
+  "verificationLimit": "Static invariants plus independently implemented Python behavior model are not a native PowerShell syntax, process, or rendering acceptance."
+}

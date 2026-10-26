@@ -1,0 +1,66 @@
+{
+  "writesOutsideLane": false,
+  "sharedOrGitChanged": false,
+  "results": [
+    {
+      "variant": "base",
+      "exactOverlayMatch": true,
+      "commands": [
+        {
+          "patch": "presentation-picking.patch",
+          "dryRun": true,
+          "exitCode": 0,
+          "log": "checking file client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs\nchecking file client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs\n"
+        },
+        {
+          "patch": "presentation-picking.patch",
+          "dryRun": false,
+          "exitCode": 0,
+          "log": "patching file client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs\npatching file client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs\n"
+        },
+        {
+          "patch": "main-full.patch",
+          "dryRun": true,
+          "exitCode": 0,
+          "log": "checking file client/Business/New_ConfiguredWorldMain.cs\n"
+        },
+        {
+          "patch": "main-full.patch",
+          "dryRun": false,
+          "exitCode": 0,
+          "log": "patching file client/Business/New_ConfiguredWorldMain.cs\n"
+        }
+      ]
+    },
+    {
+      "variant": "header-already-applied",
+      "exactOverlayMatch": true,
+      "commands": [
+        {
+          "patch": "presentation-picking.patch",
+          "dryRun": true,
+          "exitCode": 0,
+          "log": "checking file client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs\nchecking file client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs\n"
+        },
+        {
+          "patch": "presentation-picking.patch",
+          "dryRun": false,
+          "exitCode": 0,
+          "log": "patching file client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs\npatching file client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs\n"
+        },
+        {
+          "patch": "main-clear-only.patch",
+          "dryRun": true,
+          "exitCode": 0,
+          "log": "checking file client/Business/New_ConfiguredWorldMain.cs\n"
+        },
+        {
+          "patch": "main-clear-only.patch",
+          "dryRun": false,
+          "exitCode": 0,
+          "log": "patching file client/Business/New_ConfiguredWorldMain.cs\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -226,7 +226,12 @@
+         GetViewport().SetInputAsHandled();
+     }
+     private void ClearWorld()
+-    {presentation?.Clear();world?.QueueFree();world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;}
++    {
++        presentation?.Clear();
++        if(world is{ } retired&&GodotObject.IsInstanceValid(retired))
++        {retired.Visible=false;retired.GetParent()?.RemoveChild(retired);retired.QueueFree();}
++        world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;
++    }
+     private void Fail(string reason)
+     {generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
+     public override void _ExitTree(){exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
