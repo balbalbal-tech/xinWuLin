@@ -1,0 +1,61 @@
+{
+  "pureChecks": {
+    "passed": true,
+    "checks": 18,
+    "engineExecuted": false,
+    "role": "diagnostic marker, not actor",
+    "inputConversion": "Godot X/Y/-Z to source X/Y/Z",
+    "wholeScenePhysicsVerified": false
+  },
+  "finalBuild": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": [
+      "NU1900 at restore and build; read-only vulnerability cache, unsuppressed"
+    ],
+    "mode": "isolated full-source linked project; original SDK/settings/resources, pinned prebuilt shared/protocol references",
+    "sourceCount": 1112,
+    "allInputHashesRecheckedAfterBuild": true,
+    "clientDllSha256": "ce6abdbda8949a48ebb77d348b0c550d7b87d132c0a655116a320164ebd63646",
+    "pdbProof": {
+      "status": "PASS",
+      "verifiedPhysicalSourceDocuments": 1115,
+      "godotGeneratedVirtualDocuments": 2105,
+      "changedCompleteClassesVerified": true,
+      "noOldClientAssemblyReference": true,
+      "assemblyReferences": [
+        "System.Runtime",
+        "GodotSharp",
+        "System.Runtime.InteropServices",
+        "System.Numerics.Vectors",
+        "System.Collections",
+        "Jianxia2.Shared",
+        "System.Text.Json",
+        "System.Collections.Concurrent",
+        "MobileWorldProtocol",
+        "System.Net.Sockets",
+        "System.Linq",
+        "System.Reflection.Metadata",
+        "System.Security.Cryptography",
+        "System.Threading",
+        "System.Diagnostics.StackTrace",
+        "System.Text.RegularExpressions",
+        "MobileAttributeProtocol",
+        "System.IO.Compression",
+        "System.Console",
+        "System.Memory",
+        "System.Text.Encoding.Extensions",
+        "System.Net.Primitives",
+        "System.Collections.Immutable",
+        "System.Diagnostics.TraceSource"
+      ]
+    }
+  },
+  "engineRunForThisChange": false,
+  "previousSmokeDoesNotCoverProbe": true,
+  "scope": "local diagnostic marker only, no actor/owner/protocol/save",
+  "initializationFailureCleanupIncluded": true,
+  "mainAndAdmissionUnchanged": true,
+  "configurationSha256Unchanged": "eae8dcfbb1bb81f6f10d23ea2244b834a7f41e6c33dd08bae914a96ace870667",
+  "isolatedInputReceiptSha256": "95cbdf6ff160316ab98d75f75a0b535a6a155e2e0c6f73c51ff558c37cdbab98"
+}
