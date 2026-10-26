@@ -23,7 +23,7 @@ internal static class DamoRootCombatArithmetic
     private static readonly Lazy<DamoRootFactor> Factor = new(() =>
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
-        return DamoRootFactor.Parse(TumoSourceConfig.ReadDamo(31, 1,
+        return DamoRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("damo",31, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "damo", "31.lua"))));
     });

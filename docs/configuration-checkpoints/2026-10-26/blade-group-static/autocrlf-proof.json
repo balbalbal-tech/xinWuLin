@@ -1,0 +1,324 @@
+{
+  "before": {
+    "mismatches": 17,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+        "expectedSha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5",
+        "checkoutSha256": "2c22e6f377b66a64127a662b0778fb013ea2f56fe0abfa55f9030dd8823e8c4b",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+        "expectedSha256": "558a6e15d544431bc520d9a323c97c50df9cc889b16982f75a80942f580f6c44",
+        "checkoutSha256": "2dec0e506ee4c7719cbdba9659ddf1fcaa9a3b1d8c0db9ef4455c33e1518bc89",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+        "expectedSha256": "98c580751ab7d168a65db5d3b6d137d7a4dc8617302c27fc9c7a066f17d2c5c7",
+        "checkoutSha256": "5224068029715a08c25bd2173a8d77816f05ae7ba5a788202d028ac9d801b220",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+        "expectedSha256": "df1ed0bdac18c061dfbaad55884bf61292d8996d82b198610f4e4a5eac4184af",
+        "checkoutSha256": "c3ff5d075589c99165909ad352f59e430caa490b1f4dc67828ecf3b03a928abb",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+        "expectedSha256": "0c8c79b0a26b764f1be4e8c7f6c081dba7d838eba52aeb8b8e10f33ea775c200",
+        "checkoutSha256": "8a60768f668765f9b5becd0cef0f3095fbc0003c11c8fe71f869287d00f0dc48",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+        "expectedSha256": "8b7fdef8b91dad11fadddb3c2799396f1fdf14ff003bb21473e5dfa5c01e6702",
+        "checkoutSha256": "9b1a96560aa08a75504e92c414777e02cf2397c69eeae96113aab7f9d8d16162",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+        "expectedSha256": "bf7a010f71ff559e0fe5452bc3e755da98bbe6139f2efdd74f7f4555050f56c6",
+        "checkoutSha256": "1cb6f3f073bbd0f4e50538e3163e1d3d4c7c307c7f4681292dccf833ef82fa8d",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+        "expectedSha256": "32576f000a606da016910aa9431d62f67c78c85f5a97ae726ecc4d534e92480e",
+        "checkoutSha256": "f7dd0be0b195146e576260661b18b3a60120f9d80a4ba5d9f4692b24e21742b7",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+        "expectedSha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419",
+        "checkoutSha256": "01c513ac49e5e9453a9cfac322578e36e9a5034464f555c8a02ea2dfb5ae52de",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+        "expectedSha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+        "checkoutSha256": "1e2f2a02fed26d5594b143563fb264c8cd70fbe3eedc0f4e2f0597b930f71112",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+        "expectedSha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9",
+        "checkoutSha256": "b23a2acd9eb16c53e6386e610c63491bb98910ae9e37c97d926053302f9f7a97",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+        "expectedSha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c",
+        "checkoutSha256": "83f3ff50f8364ebf7025cf829da1bae6362c2591bec1204a417dada90dc5acd3",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+        "expectedSha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4",
+        "checkoutSha256": "d2436245dbb2c849f929fd66fbabc7ceb021364dfd1341e7e5049ca42cd1b8b1",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+        "expectedSha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693",
+        "checkoutSha256": "01539d5d606e0a2c4c35b8a3226f859abdc222da2ce1bc6d41195afa76e891b1",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+        "expectedSha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4",
+        "checkoutSha256": "74309f63787fa62373a4d92c4ca2a12b52749f75a9cb539db0a6686b36000ba6",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+        "expectedSha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328",
+        "checkoutSha256": "6690f007531ad2f7d8ccbf56d0783ef9e0d065a0b822a04360ee516d79a24928",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+        "expectedSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "checkoutSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+        "expectedSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "checkoutSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/zhanmo/24.lua",
+        "expectedSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "checkoutSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+        "expectedSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "checkoutSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/fengmo/25.lua",
+        "expectedSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "checkoutSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+        "expectedSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "checkoutSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+        "expectedSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+        "checkoutSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/damo/31.lua",
+        "expectedSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "checkoutSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/damo/172.lua",
+        "expectedSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+        "checkoutSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v21.json",
+        "expectedSha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5",
+        "checkoutSha256": "5edcf61e737cac8ba1444b99ef9806da614655661cddee6abee78edc22c707d5",
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "mismatches": 0,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+        "expectedSha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5",
+        "checkoutSha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+        "expectedSha256": "558a6e15d544431bc520d9a323c97c50df9cc889b16982f75a80942f580f6c44",
+        "checkoutSha256": "558a6e15d544431bc520d9a323c97c50df9cc889b16982f75a80942f580f6c44",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+        "expectedSha256": "98c580751ab7d168a65db5d3b6d137d7a4dc8617302c27fc9c7a066f17d2c5c7",
+        "checkoutSha256": "98c580751ab7d168a65db5d3b6d137d7a4dc8617302c27fc9c7a066f17d2c5c7",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+        "expectedSha256": "df1ed0bdac18c061dfbaad55884bf61292d8996d82b198610f4e4a5eac4184af",
+        "checkoutSha256": "df1ed0bdac18c061dfbaad55884bf61292d8996d82b198610f4e4a5eac4184af",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+        "expectedSha256": "0c8c79b0a26b764f1be4e8c7f6c081dba7d838eba52aeb8b8e10f33ea775c200",
+        "checkoutSha256": "0c8c79b0a26b764f1be4e8c7f6c081dba7d838eba52aeb8b8e10f33ea775c200",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+        "expectedSha256": "8b7fdef8b91dad11fadddb3c2799396f1fdf14ff003bb21473e5dfa5c01e6702",
+        "checkoutSha256": "8b7fdef8b91dad11fadddb3c2799396f1fdf14ff003bb21473e5dfa5c01e6702",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+        "expectedSha256": "bf7a010f71ff559e0fe5452bc3e755da98bbe6139f2efdd74f7f4555050f56c6",
+        "checkoutSha256": "bf7a010f71ff559e0fe5452bc3e755da98bbe6139f2efdd74f7f4555050f56c6",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+        "expectedSha256": "32576f000a606da016910aa9431d62f67c78c85f5a97ae726ecc4d534e92480e",
+        "checkoutSha256": "32576f000a606da016910aa9431d62f67c78c85f5a97ae726ecc4d534e92480e",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+        "expectedSha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419",
+        "checkoutSha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+        "expectedSha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+        "checkoutSha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+        "expectedSha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9",
+        "checkoutSha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+        "expectedSha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c",
+        "checkoutSha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+        "expectedSha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4",
+        "checkoutSha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+        "expectedSha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693",
+        "checkoutSha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+        "expectedSha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4",
+        "checkoutSha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+        "expectedSha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328",
+        "checkoutSha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+        "expectedSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "checkoutSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+        "expectedSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "checkoutSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/zhanmo/24.lua",
+        "expectedSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "checkoutSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+        "expectedSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "checkoutSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/fengmo/25.lua",
+        "expectedSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "checkoutSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+        "expectedSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "checkoutSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+        "expectedSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+        "checkoutSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/damo/31.lua",
+        "expectedSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "checkoutSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/damo/172.lua",
+        "expectedSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+        "checkoutSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v21.json",
+        "expectedSha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5",
+        "checkoutSha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5",
+        "match": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "scope": "Versioned configuration-only closure of ten existing Blade group/L1 consumers; no additional runtime admission",
+  "baseMain": "9ff2dfce1f79d6ff149df9208459f7da49ed03cd",
+  "predecessor": "expected.v20.json",
+  "predecessorExpectedSha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+  "expectedV21Sha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5",
+  "sourceCounts": {
+    "before": 113,
+    "after": 138,
+    "new": 25,
+    "refreshed": 1
+  },
+  "resourcesUnchanged": 43,
+  "runtimeSourcesUnchanged": 29,
+  "runtimeRowsUnchanged": 26,
+  "deployedIndependentSealCounts": {
+    "before": 29,
+    "after": 38,
+    "new": 9
+  },
+  "newReviewedPins": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "sha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "sha256": "558a6e15d544431bc520d9a323c97c50df9cc889b16982f75a80942f580f6c44"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+      "sha256": "98c580751ab7d168a65db5d3b6d137d7a4dc8617302c27fc9c7a066f17d2c5c7"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+      "sha256": "df1ed0bdac18c061dfbaad55884bf61292d8996d82b198610f4e4a5eac4184af"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+      "sha256": "0c8c79b0a26b764f1be4e8c7f6c081dba7d838eba52aeb8b8e10f33ea775c200"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+      "sha256": "8b7fdef8b91dad11fadddb3c2799396f1fdf14ff003bb21473e5dfa5c01e6702"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+      "sha256": "bf7a010f71ff559e0fe5452bc3e755da98bbe6139f2efdd74f7f4555050f56c6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+      "sha256": "32576f000a606da016910aa9431d62f67c78c85f5a97ae726ecc4d534e92480e"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+      "sha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "sha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+      "sha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+      "sha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "sha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+      "sha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+      "sha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+      "sha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/zhanmo/24.lua",
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/fengmo/25.lua",
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/damo/31.lua",
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/damo/172.lua",
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+    }
+  ],
+  "refreshedReviewedPins": [
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "oldSha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
+      "newSha256": "749cf50a2b352c27cc8cfa379f8e8e9a7d8e5b0d4a5fdc680471acc52f0e40b6"
+    }
+  ],
+  "newDeployedSeals": [
+    {
+      "path": "CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "CombatSkills/Resources/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    },
+    {
+      "path": "CombatSkills/Resources/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "CombatSkills/Resources/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "CombatSkills/Resources/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "CombatSkills/Resources/wuchang/1910.lua",
+      "bytes": 1004,
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+    },
+    {
+      "path": "CombatSkills/Resources/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "CombatSkills/Resources/damo/172.lua",
+      "bytes": 1418,
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+    }
+  ],
+  "newObservations": [
+    {
+      "group": "tumo",
+      "sourceSkillId": 2359,
+      "level": 1,
+      "masterLine": 2054,
+      "masterRowSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "configurationSha256": "3496be361cdd70ead9d2e90792bb8eb99eba1439d8ef51c8eea0ef223082ecd4"
+    },
+    {
+      "group": "wubu",
+      "sourceSkillId": 2360,
+      "level": 1,
+      "masterLine": 2055,
+      "masterRowSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "configurationSha256": "34d583edc1dc2d131ee1c11ca1a69c2cb0bce27a51689c7c0e49595997418461"
+    },
+    {
+      "group": "dacheng",
+      "sourceSkillId": 30,
+      "level": 1,
+      "masterLine": 31,
+      "masterRowSha256": "a7bd524bd979565fabd5fb9f6937281be5ffa20f20b7bc755447e6ccd0f3a888",
+      "configurationSha256": "35d313dd7abead57e7387ad84cd2c5e0d809a641047266d67badba457979da60"
+    },
+    {
+      "group": "zhanmo",
+      "sourceSkillId": 24,
+      "level": 1,
+      "masterLine": 25,
+      "masterRowSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "configurationSha256": "13040cfa7984461caa1b1e71183e1ce654a0464d5573ff8b55302be32c553ccf"
+    },
+    {
+      "group": "ranmu",
+      "sourceSkillId": 27,
+      "level": 1,
+      "masterLine": 28,
+      "masterRowSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "configurationSha256": "d0b0d6845bb3ff539be104a5b360ce64eefcf45f467c8a98a85c79b6f81b5a07"
+    },
+    {
+      "group": "fengmo",
+      "sourceSkillId": 25,
+      "level": 1,
+      "masterLine": 26,
+      "masterRowSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "configurationSha256": "293cf233dfb84b7b24a3c8d9c6e6f41e52b378c00129f7745e864de220a61fe2"
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 28,
+      "level": 1,
+      "masterLine": 29,
+      "masterRowSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "configurationSha256": "04f101979cf726f552ab6f0d31e2d16aec9736f6ce45fbb95342cee3e16955f9"
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 1910,
+      "level": 1,
+      "masterLine": 1769,
+      "masterRowSha256": "72448021f18a9bc13ccf5e99d5ad40f718882854efcb6071c70e67f868bcf75f",
+      "configurationSha256": "1be94d991923ed3d0471a06568713b1aa59c90e66c01b7b6bf6dd71c82f601d4"
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 31,
+      "level": 1,
+      "masterLine": 32,
+      "masterRowSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "configurationSha256": "e37e16600a020ede8b1e0733ccfa980d65fdd674ea68cf8a199370327e318c79"
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 172,
+      "level": 1,
+      "masterLine": 161,
+      "masterRowSha256": "513d9927202ae8b319478e2eec9f4cd26bcfe83b38b6f14731de0aa64af6b59a",
+      "configurationSha256": "97a9ba798d8814cd7f01989cdbd7adf950d8bf8c6c50050cdf7e28452c27035a"
+    }
+  ],
+  "existingPinnedDependencies": [
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "bytes": 15718,
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33",
+      "gitBlob": "4833476b9bcd8bc2dd5bf31ea6e06ea643bc05a3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "bytes": 7445,
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+      "gitBlob": "1f688f755758caa13554847422c13b9cddc5e609"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+      "bytes": 1394,
+      "sha256": "b0553dfe967088c1fa0a544511e1bc7e8d29e4051248ca66e5338ac620a27900",
+      "gitBlob": "ea8197e2d979ef325c35c998f95749471e933570"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "bytes": 2732,
+      "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b",
+      "gitBlob": "10d5e5fb0cab41024d8c8f5d4e3f30df41cd0578"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "bytes": 4583,
+      "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b",
+      "gitBlob": "cb93949e035626bd005e95bb5b02d3263dffdf85"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "gitBlob": "8b55627410a86bf74e0086665872b709f027870f"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430",
+      "gitBlob": "1ef69841444425861690c59da36d43386255a93e"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+      "gitBlob": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "bytes": 8539,
+      "sha256": "19a3c2af34e58e8a0c3daf8f318bdcab3462bd705d72f93989304b22f3f5f4ca",
+      "gitBlob": "93a1d30b40375f97d7bb8a27dd977252a971ea10"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "bytes": 4426,
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb",
+      "gitBlob": "42cb13b82d8f27e0c15cc42b0389346cefbba8fa"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+      "bytes": 11353,
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224",
+      "gitBlob": "8391d5b55590b3490da8618f3c187fe86fdaf282"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+      "bytes": 4985,
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be",
+      "gitBlob": "85d62b75cc60cda04609fddb87a635e82869f44d"
+    }
+  ],
+  "productionManifests": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/bind-group-static-reader-20261026/manifest.json",
+      "bytes": 2823,
+      "sha256": "93838b5a4d81394ed3283ca07109aebf2fb77f85b21f0ea4e41c5546dabc2824",
+      "gitBlob": "16320170cca138e000f7e8591fe614f0a801c07f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/bind-blade-damage-consumers-20261026/FINAL_MANIFEST.json",
+      "bytes": 9554,
+      "sha256": "b78a39f902a3c6ae50083f3485ab6a1ab80c0f0d674b4d01b6de1cd9f94ca0be",
+      "gitBlob": "9421bab3e8d5f3f9dc56cd94f29b2d2ab3e5d7c7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/bind-blade-startup-sources-20261026/FINAL_MANIFEST.json",
+      "bytes": 4397,
+      "sha256": "78521ae02dbc849677bdbb3c67dd372d90c6675a812a5e38979211f2c414a547",
+      "gitBlob": "2c797bbff2c98b590a6ba269709ae094879bb384"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+    "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+    "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+    "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+    "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+    "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+    "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+    "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+    "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+    "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+    "server-business/Online/CombatSkills/Resources/zhanmo/24.lua",
+    "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+    "server-business/Online/CombatSkills/Resources/fengmo/25.lua",
+    "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+    "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+    "server-business/Online/CombatSkills/Resources/damo/31.lua",
+    "server-business/Online/CombatSkills/Resources/damo/172.lua",
+    "tools/configuration-startup-preflight/expected.v21.json"
+  ],
+  "independentAudit": {
+    "path": "/workspace/scratch/82170c2f696a/verify-blade-source-closure-20261026/overlay/docs/skill-configuration/blade-static-closure-v1/v21-pin-suggestions.json",
+    "bytes": 9204,
+    "sha256": "4cab294394255e31b738e8075039456550406b505cf369ed3ed1d5aa8e3057bc",
+    "gitBlob": "20f0e415e5b70e021223c1c627f8702fc0ecd6f3"
+  },
+  "sourceAuthority": [
+    {
+      "sourceSkillId": 2359,
+      "group": "tumo",
+      "sourcePath": "\\script\\skill\\少林俗家\\屠魔刀法.lua",
+      "sourceMaximumLevel": 1,
+      "masterLine": 2054,
+      "masterRowSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/tumo/2359.lua",
+        "bytes": 1353,
+        "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+        "gitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246"
+      }
+    },
+    {
+      "sourceSkillId": 2360,
+      "group": "wubu",
+      "sourcePath": "\\script\\skill\\少林俗家\\无怖刀法.lua",
+      "sourceMaximumLevel": 1,
+      "masterLine": 2055,
+      "masterRowSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/wubu/2360.lua",
+        "bytes": 1352,
+        "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+        "gitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917"
+      }
+    },
+    {
+      "sourceSkillId": 30,
+      "group": "dacheng",
+      "sourcePath": "\\script\\skill\\少林俗家\\大乘如来心法.lua",
+      "sourceMaximumLevel": 10,
+      "masterLine": 31,
+      "masterRowSha256": "a7bd524bd979565fabd5fb9f6937281be5ffa20f20b7bc755447e6ccd0f3a888",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/dacheng/30.lua",
+        "bytes": 1127,
+        "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+        "gitBlob": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc"
+      }
+    },
+    {
+      "sourceSkillId": 24,
+      "group": "zhanmo",
+      "sourcePath": "\\script\\skill\\少林俗家\\斩魔刀法.lua",
+      "sourceMaximumLevel": 5,
+      "masterLine": 25,
+      "masterRowSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/zhanmo/24.lua",
+        "bytes": 1262,
+        "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+        "gitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5"
+      }
+    },
+    {
+      "sourceSkillId": 27,
+      "group": "ranmu",
+      "sourcePath": "\\script\\skill\\少林俗家\\燃木刀法.lua",
+      "sourceMaximumLevel": 7,
+      "masterLine": 28,
+      "masterRowSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/ranmu/27.lua",
+        "bytes": 1293,
+        "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+        "gitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86"
+      }
+    },
+    {
+      "sourceSkillId": 25,
+      "group": "fengmo",
+      "sourcePath": "\\script\\skill\\少林俗家\\封魔棍法.lua",
+      "sourceMaximumLevel": 5,
+      "masterLine": 26,
+      "masterRowSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/fengmo/25.lua",
+        "bytes": 1357,
+        "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+        "gitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb"
+      }
+    },
+    {
+      "sourceSkillId": 28,
+      "group": "wuchang",
+      "sourcePath": "\\script\\skill\\少林俗家\\无常棍法.lua",
+      "sourceMaximumLevel": 7,
+      "masterLine": 29,
+      "masterRowSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/28.lua",
+        "bytes": 1375,
+        "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+        "gitBlob": "eb97250735abc05ca0b82f857f439321adb97d36"
+      }
+    },
+    {
+      "sourceSkillId": 1910,
+      "group": "wuchang",
+      "sourcePath": "\\script\\skill\\少林俗家\\无常刀法(子).lua",
+      "sourceMaximumLevel": 7,
+      "masterLine": 1769,
+      "masterRowSha256": "72448021f18a9bc13ccf5e99d5ad40f718882854efcb6071c70e67f868bcf75f",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/wuchang/1910.lua",
+        "bytes": 1004,
+        "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+        "gitBlob": "e61416791323a01fc23b06e0735e5ac4ee07e87f"
+      }
+    },
+    {
+      "sourceSkillId": 31,
+      "group": "damo",
+      "sourcePath": "\\script\\skill\\少林俗家\\达摩武经.lua",
+      "sourceMaximumLevel": 7,
+      "masterLine": 32,
+      "masterRowSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/damo/31.lua",
+        "bytes": 1052,
+        "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+        "gitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5"
+      }
+    },
+    {
+      "sourceSkillId": 172,
+      "group": "damo",
+      "sourcePath": "\\script\\skill\\少林俗家\\达摩武经(子).lua",
+      "sourceMaximumLevel": 7,
+      "masterLine": 161,
+      "masterRowSha256": "513d9927202ae8b319478e2eec9f4cd26bcfe83b38b6f14731de0aa64af6b59a",
+      "categoryQueryBudgets": [
+        6,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        5,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "script": {
+        "path": "server-business/Online/CombatSkills/Resources/damo/172.lua",
+        "bytes": 1418,
+        "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+        "gitBlob": "a9ad25749071afe56daa3abc7d3087c408684365"
+      }
+    }
+  ],
+  "oldRunnerInverseExact": true,
+  "oldExpectedInverseExact": true,
+  "remotePreimages": {
+    "baseCommit": "9ff2dfce1f79d6ff149df9208459f7da49ed03cd",
+    "path": "/workspace/scratch/82170c2f696a/blade-group-preflight-v21-20261026/remote-preimages.json",
+    "sha256": "a8aa308d4a05be2638c2ddb6b26563b59060869b8d971c9029c31f2c412cbc9d",
+    "exact": true
+  },
+  "historyExpectedFilesUnchanged": [
+    {
+      "path": "tools/configuration-startup-preflight/expected.v1.json",
+      "bytes": 16361,
+      "sha256": "44bad5e96ae0aa43f5def28dc51d96354a4a16f8c959d2c20f2d322a17bfaefd",
+      "gitBlob": "a5e2ea924e0325fae81f63040cbbdd89380d48ed"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v2.json",
+      "bytes": 16447,
+      "sha256": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+      "gitBlob": "65b26b402644dd319df8aa4e431add546c8be806"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v3.json",
+      "bytes": 20245,
+      "sha256": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44",
+      "gitBlob": "7a4179aa7caf420c022543fd8792ba9c599c895c"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v4.json",
+      "bytes": 20260,
+      "sha256": "cbca2e9c6f1883f697bd4d8883d2945996cb60b534a5e00fffa3e50ab9402924",
+      "gitBlob": "d12a0528097b5ff7d08512c97443012923f2b118"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v5.json",
+      "bytes": 21050,
+      "sha256": "15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743",
+      "gitBlob": "b9a35cc351fdc9df7e0d96d319bfa844f9d4507e"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v6.json",
+      "bytes": 23085,
+      "sha256": "94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd",
+      "gitBlob": "ceb9d9b2e182d8207f068fd82dcfab0298540e92"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v7.json",
+      "bytes": 24229,
+      "sha256": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd",
+      "gitBlob": "c4cde8d824794b833497a0bd1a6887cc2ffbe50c"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v8.json",
+      "bytes": 26875,
+      "sha256": "cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8",
+      "gitBlob": "b35d4cd2279605a130b8e0371297a55bf2f2d133"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v9.json",
+      "bytes": 28389,
+      "sha256": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+      "gitBlob": "c8443eccdafe8af5a5624db9fc73106f72c6554a"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v10.json",
+      "bytes": 29839,
+      "sha256": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+      "gitBlob": "3ef452cab1560136d32c67b830c8dc25460f60f7"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v11.json",
+      "bytes": 30556,
+      "sha256": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+      "gitBlob": "993fe21e22e900bdfccb8331f526ef272265eee7"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v12.json",
+      "bytes": 32889,
+      "sha256": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+      "gitBlob": "c17517734de8dbb6c274e1ecb394840bc5107696"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v13.json",
+      "bytes": 33073,
+      "sha256": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+      "gitBlob": "9e1b2c44657e52930f0535a7f64d9d9ff2fff91b"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v14.json",
+      "bytes": 34145,
+      "sha256": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+      "gitBlob": "714ebf7d3fedd706a48d0c4e80aae09c57dd3616"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v15.json",
+      "bytes": 35453,
+      "sha256": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+      "gitBlob": "84f8fe5b77a49ae9972bd73238761acc98fb4594"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v16.json",
+      "bytes": 35453,
+      "sha256": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+      "gitBlob": "93956694fa20b45cbf666bd3c5125f8716da22f9"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v17.json",
+      "bytes": 37499,
+      "sha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+      "gitBlob": "0bcd7a9ad76f94ea1a9bf3518d9140976d307100"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v18.json",
+      "bytes": 42338,
+      "sha256": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+      "gitBlob": "d98dda82178d6a290ecde5a14ca8d38d8716d949"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v19.json",
+      "bytes": 44487,
+      "sha256": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+      "gitBlob": "02a693d6bfd0193a10fd77a23950c2ef2aff693b"
+    },
+    {
+      "path": "tools/configuration-startup-preflight/expected.v20.json",
+      "bytes": 46700,
+      "sha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+      "gitBlob": "a909dcb04945950011b0742cfdbc8b8cebea773b"
+    }
+  ],
+  "expectedOutput": {
+    "oldLines": 100,
+    "newLines": 110,
+    "oldNonCheckpointExact": 99,
+    "onlyOldCheckpointChange": "sources 113 -> 138; resources 43 and runtimeSources 29 unchanged"
+  },
+  "boundaries": [
+    "All 19 rebound callsites remain owned by the separate core/consumer packets; this packet edits only tools/docs.",
+    "Nine fixed CombatSkills original files are pinned separately from mutable cost-profile runtime source copies. Helper, master, manifest and Dacheng30 reuse independent existing original seals.",
+    "Only ten existing L1 consumers are observed. Manifest companions 2362/2363/2364 remain source-only witnesses; no new scheduling or effect execution.",
+    "Each complete emitted configuration is hashed. The exact old typed parser is called; BladeRootFactor2359/2360 itself validates only its damage-row/domain subset, not the full record set.",
+    "Next1910/172 use unchanged ValidateNextConfiguration plus SourceDamageLifeParameters.Parse and Maximum0 guard. No factor Evaluate, Resolve, RNG, state mutation, store, listeners, native Lua or GS execution.",
+    "No aggregate BladeRootCombatDefinitions initializer/validator is invoked; no whole-aggregate no-Lua assertion.",
+    "Configuration hashes are independently identical across frozen core, damage and startup focused evidence and the read-only original-source auditor; no legacy VM oracle was invoked.",
+    "All historical expected v1-v20 bytes are untouched; current actual Host/PDB/preflight acceptance remains root-owned."
+  ],
+  "actualRootHostAndPreflightPending": true
+}

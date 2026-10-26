@@ -1,0 +1,71 @@
+--- a/server-business/Online/ActiveSkills/BladeActionDefinitions.cs
++++ b/server-business/Online/ActiveSkills/BladeActionDefinitions.cs
+@@ -27,8 +27,8 @@
+     internal static void ValidateOriginalSources(string resourceRoot)
+     {
+         var helper=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua"));
+-        var tumo=TumoSourceConfig.Read(2359,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"tumo","2359.lua")));
+-        var wubu=TumoSourceConfig.ReadWubu(2360,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"wubu","2360.lua")));
++        var tumo=TumoSourceConfig.ReadOriginalLiteral("tumo",2359,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"tumo","2359.lua")));
++        var wubu=TumoSourceConfig.ReadOriginalLiteral("wubu",2360,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"wubu","2360.lua")));
+         if(tumo.SkillId!=Tumo.SourceSkillId||tumo.Level!=Tumo.Level||tumo.ManaPointCost!=Tumo.ManaCost||
+            wubu.SkillId!=Wubu.SourceSkillId||wubu.Level!=Wubu.Level||wubu.ManaPointCost!=Wubu.ManaCost)
+             throw new InvalidDataException("blade_action_source_configuration_domain");
+--- a/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs
++++ b/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs
+@@ -272,28 +272,28 @@
+         WenshuRootCombatArithmetic.ValidateSource();
+         DaxumiRootCombatArithmetic.ValidateSource();
+         FuhuRootCombatArithmetic.ValidateSource();
+-        _=DachengPassiveSource.Parse(TumoSourceConfig.ReadDacheng(30,1,
++        _=DachengPassiveSource.Parse(TumoSourceConfig.ReadOriginalLiteral("dacheng",30,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"dacheng","30.lua"))));
+-        var zhanmo=TumoSourceConfig.ReadZhanmo(24,1,
++        var zhanmo=TumoSourceConfig.ReadOriginalLiteral("zhanmo",24,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"zhanmo","24.lua")));
+         _=ZhanmoRootFactor.Parse(zhanmo);
+         if(zhanmo.SkillId!=Zhanmo.SourceSkillId||zhanmo.Level!=Zhanmo.Level||zhanmo.ManaPointCost!=Zhanmo.ManaCost)
+             throw new InvalidDataException("blade_root_zhanmo_source_configuration_domain");
+-        var ranmu=TumoSourceConfig.ReadRanmu(27,1,
++        var ranmu=TumoSourceConfig.ReadOriginalLiteral("ranmu",27,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"ranmu","27.lua")));
+         _=RanmuRootFactor.Parse(ranmu);
+         if(ranmu.SkillId!=Ranmu.SourceSkillId||ranmu.Level!=Ranmu.Level||ranmu.ManaPointCost!=Ranmu.ManaCost)
+             throw new InvalidDataException("blade_root_ranmu_source_configuration_domain");
+-        var fengmo=TumoSourceConfig.ReadFengmo(25,1,
++        var fengmo=TumoSourceConfig.ReadOriginalLiteral("fengmo",25,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"fengmo","25.lua")));
+         _=FengmoRootFactor.Parse(fengmo);
+         if(fengmo.SkillId!=Fengmo.SourceSkillId||fengmo.Level!=Fengmo.Level||fengmo.ManaPointCost!=Fengmo.ManaCost)
+             throw new InvalidDataException("blade_root_fengmo_source_configuration_domain");
+-        var wuchang=TumoSourceConfig.ReadWuchang(28,1,
++        var wuchang=TumoSourceConfig.ReadOriginalLiteral("wuchang",28,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","28.lua")));
+         _=WuchangRootFactor.Parse(wuchang);
+@@ -301,10 +301,10 @@
+             throw new InvalidDataException("blade_root_wuchang_source_configuration_domain");
+         //1910 damage is admitted only by the closed NEW followup contract.
+         // Its original knockback and other child/missile effects stay unexecuted.
+-        WuchangRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadWuchang(1910,1,
++        WuchangRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadOriginalLiteral("wuchang",1910,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"wuchang","1910.lua"))));
+-        var damo=TumoSourceConfig.ReadDamo(31,1,
++        var damo=TumoSourceConfig.ReadOriginalLiteral("damo",31,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"damo","31.lua")));
+         _=DamoRootFactor.Parse(damo);
+@@ -312,7 +312,7 @@
+             throw new InvalidDataException("blade_root_damo_source_configuration_domain");
+         //172 damage is admitted only by the closed NEW followup contract.
+         // Original vertigo/children/missile remain source proof only.
+-        DamoRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadDamo(172,1,
++        DamoRootFactor.ValidateNextConfiguration(TumoSourceConfig.ReadOriginalLiteral("damo",172,1,
+             File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua")),
+             File.ReadAllBytes(Path.Combine(resourceRoot,"damo","172.lua"))));
+         if(BladeRootCombatArithmetic.Contract!=MobileBladeRootCombatContract.RulesId||!MobileBladeRootCombatContract.IsCatalogShapeValid(All))

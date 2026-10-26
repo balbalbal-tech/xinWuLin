@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v20.json"));
-if(Hash(expectedBytes)!="3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v21.json"));
+if(Hash(expectedBytes)!="f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -73,6 +73,10 @@ foreach(var pin in expected.GetProperty("beggarOriginalFiles").EnumerateArray())
 foreach(var pin in expected.GetProperty("monsterStickOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_monster_stick_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("bladeGroupOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_blade_group_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -281,6 +285,39 @@ foreach(var pin in expected.GetProperty("monsterStickL1Configurations").Enumerat
  string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration)),parameterSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(parameters));
  if(configurationSha256!=pin.GetProperty("configurationSha256").GetString()||parameterSha256!=pin.GetProperty("parameterSha256").GetString())throw new InvalidDataException("preflight_monster_stick_configuration_pin:"+id);
  Record("monsterStickL1Configuration",new{sourceSkillId=id,level,configurationSha256,parameterSha256,configuration,parameters});
+}
+// Ten existing group/L1 source consumers only. Do not initialize the aggregate
+// BladeRootCombatDefinitions or call Evaluate/Resolve, child scheduling or RNG.
+foreach(var pin in expected.GetProperty("bladeGroupL1Configurations").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ string group=pin.GetProperty("group").GetString()!;
+ string ownedGroup=id switch {2359=>"tumo",2360=>"wubu",30=>"dacheng",24=>"zhanmo",27=>"ranmu",25=>"fengmo",28 or 1910=>"wuchang",31 or 172=>"damo",_=>throw new InvalidDataException("preflight_blade_group_skill_domain")};
+ if(level!=1||group!=ownedGroup)throw new InvalidDataException("preflight_blade_group_level_or_group_domain");
+ var definition=SourceSkillConfiguration.Current.Require(id);
+ if(definition.SourceLine!=pin.GetProperty("masterLine").GetInt32()||definition.RawRowSha256!=pin.GetProperty("masterRowSha256").GetString())throw new InvalidDataException("preflight_blade_group_master_pin");
+ string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+ var configuration=TumoSourceConfig.ReadOriginalLiteral(group,id,level,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,group,id+".lua")));
+ // The old BladeRootFactor guard is damage-row-only, not a full-record guard.
+ // The configuration SHA below independently seals every emitted record.
+ string typedGuard;
+ switch(id) {
+  case 2359: case 2360: _=BladeRootFactor.Parse(configuration);typedGuard="BladeRootFactor.Parse";break;
+  case 30: _=DachengPassiveSource.Parse(configuration);typedGuard="DachengPassiveSource.Parse";break;
+  case 24: _=ZhanmoRootFactor.Parse(configuration);typedGuard="ZhanmoRootFactor.Parse";break;
+  case 27: _=RanmuRootFactor.Parse(configuration);typedGuard="RanmuRootFactor.Parse";break;
+  case 25: _=FengmoRootFactor.Parse(configuration);typedGuard="FengmoRootFactor.Parse";break;
+  case 28: _=WuchangRootFactor.Parse(configuration);typedGuard="WuchangRootFactor.Parse";break;
+  case 31: _=DamoRootFactor.Parse(configuration);typedGuard="DamoRootFactor.Parse";break;
+  case 1910: case 172:
+   if(id==1910)WuchangRootFactor.ValidateNextConfiguration(configuration);else DamoRootFactor.ValidateNextConfiguration(configuration);
+   var parameters=SourceDamageLifeParameters.Parse(configuration.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"&&r.Value.StartsWith("damage_life,",StringComparison.Ordinal)));
+   if(parameters.Maximum!=0)throw new NotSupportedException(id==1910?"wuchang_next_factor_cap_not_admitted":"damo_next_factor_cap_not_admitted");
+   typedGuard=id==1910?"WuchangRootFactor.ValidateNextConfiguration+SourceDamageLifeParameters.Parse":"DamoRootFactor.ValidateNextConfiguration+SourceDamageLifeParameters.Parse";break;
+  default:throw new InvalidDataException("preflight_blade_group_typed_domain");
+ }
+ string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration));
+ if(configurationSha256!=pin.GetProperty("configurationSha256").GetString())throw new InvalidDataException("preflight_blade_group_configuration_pin:"+id);
+ Record("bladeGroupL1Configuration",new{group,sourceSkillId=id,level,configurationSha256,typedGuard,configuration});
 }
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {

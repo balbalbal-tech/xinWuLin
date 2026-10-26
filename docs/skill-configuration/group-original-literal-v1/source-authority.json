@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "authority": "original-source-reading-not-execution-admission",
+  "basePublishedCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "originalSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "method": "TumoSourceConfig.ReadOriginalLiteral(string group,int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)",
+  "visibility": "internal static",
+  "sourceOnly": true,
+  "legacyVmInvoked": false,
+  "configurations": [
+    {
+      "group": "tumo",
+      "sourceSkillId": 2359,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\屠魔刀法.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "gitBlob": "fb7040622b5b4449e4efe86afaeef7312d360246",
+      "masterLine": 2054,
+      "masterRowSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "sourceMaximumLevel": 1,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,30"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,20"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_collide_npc_missle,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life_monster,400,400,400,400,400,0,0,0,0,0,0,20,0,100,100"
+        }
+      ],
+      "manaPointCost": 1,
+      "orderedRecordsCompactUtf8Sha256": "218b4f8864474cb364d3989db15fef08d66eaa1c426572dcbae2e86711c45160",
+      "orderedRecordsCompactUtf8Bytes": 470
+    },
+    {
+      "group": "tumo",
+      "sourceSkillId": 2363,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\屠魔刀法(招).lua",
+      "bytes": 1140,
+      "sha256": "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91",
+      "gitBlob": "63724126aad85e26149f384cbf01683cc9d4ed3e",
+      "masterLine": 2058,
+      "masterRowSha256": "1c79b1a09be8b29f53392aabac48aaa9b5a04fdadcd093690cf745555af3afd0",
+      "sourceMaximumLevel": 1,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_collide_npc_missle,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life_monster,500,500,500,500,500,0,0,0,0,0,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "38d0a0fc0d7762ea095dc5290e9d2ad6af55045abbd93fb16ebb43c5a3e80a40",
+      "orderedRecordsCompactUtf8Bytes": 215
+    },
+    {
+      "group": "tumo",
+      "sourceSkillId": 2362,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\屠魔刀法(招子).lua",
+      "bytes": 1035,
+      "sha256": "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b",
+      "gitBlob": "9f0936b8e735dfec25f6f035d73e67667b6a78ee",
+      "masterLine": 2057,
+      "masterRowSha256": "682ce90b419b04d86695109aff9771ffcca48837bd5231a24ef623bc5a2bb84f",
+      "sourceMaximumLevel": 1,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_effect_persist_time,8"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_state_template_id,6"
+        },
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 1,
+          "Value": "state_attack_add_spec,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "452c07acb0e42467f07b64f72c72e9cd08851ea4d1fe859c14dcf76f60e546d5",
+      "orderedRecordsCompactUtf8Bytes": 289
+    },
+    {
+      "group": "wubu",
+      "sourceSkillId": 2360,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\无怖刀法.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "gitBlob": "e32401513a761483b3c1597eefb6a5887a9a4917",
+      "masterLine": 2055,
+      "masterRowSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "sourceMaximumLevel": 1,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,30"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,20"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_collide_npc_missle,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life_monster,320,320,320,320,320,0,0,0,0,0,0,20,0,100,100"
+        }
+      ],
+      "manaPointCost": 1,
+      "orderedRecordsCompactUtf8Sha256": "ac7bb3094e0fe47c19ac939cee177e6b428a66de483d07c66750c29476f8e252",
+      "orderedRecordsCompactUtf8Bytes": 470
+    },
+    {
+      "group": "wubu",
+      "sourceSkillId": 2364,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\无怖刀法(招).lua",
+      "bytes": 1140,
+      "sha256": "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252",
+      "gitBlob": "3b2b0857339b27838661bd1a36db20976029d9bf",
+      "masterLine": 2059,
+      "masterRowSha256": "a79d444f2ced348fe6bc6c947aa5c37e08cbb290177460e35dbf3990e39d4bcc",
+      "sourceMaximumLevel": 1,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_collide_npc_missle,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life_monster,400,400,400,400,400,0,0,0,0,0,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "4fe677fc68676bcdc80a5348ca88759e2f373e40a8b913bb55306273d8463b22",
+      "orderedRecordsCompactUtf8Bytes": 215
+    },
+    {
+      "group": "zhanmo",
+      "sourceSkillId": 24,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\斩魔刀法.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+      "gitBlob": "d6ac672c04a1f62d33d2d03fffedfeb398be70a5",
+      "masterLine": 25,
+      "masterRowSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "sourceMaximumLevel": 5,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,2"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 2,
+          "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": 2,
+      "orderedRecordsCompactUtf8Sha256": "50dfef4cd88235a55d757d3b55c03d15275ae02640457b1d573565ae3ac6669f",
+      "orderedRecordsCompactUtf8Bytes": 480
+    },
+    {
+      "group": "ranmu",
+      "sourceSkillId": 27,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\燃木刀法.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "gitBlob": "1a294364117c6b700cd1f282895cd4bc332abf86",
+      "masterLine": 28,
+      "masterRowSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "sourceMaximumLevel": 7,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,5"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 2,
+          "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,200,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": 5,
+      "orderedRecordsCompactUtf8Sha256": "8dc8d26759d378e9dbf94d5f6b495a1cc0cd7e9229bd27c5e5755989bbd05da5",
+      "orderedRecordsCompactUtf8Bytes": 480
+    },
+    {
+      "group": "fengmo",
+      "sourceSkillId": 25,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\封魔棍法.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+      "gitBlob": "45ce0442f2a58da2cd6d231650eecb540b65e2bb",
+      "masterLine": 26,
+      "masterRowSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "sourceMaximumLevel": 5,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,3"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_vanish_after_collide,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 2,
+          "Value": "missle_damage_interval,-1"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 2,
+          "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": 3,
+      "orderedRecordsCompactUtf8Sha256": "a7ff0219fe27d9d0168a3920788d09912f0b8c79d3aa93407dcdac3dfeca5371",
+      "orderedRecordsCompactUtf8Bytes": 658
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 28,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\无常棍法.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "gitBlob": "eb97250735abc05ca0b82f857f439321adb97d36",
+      "masterLine": 29,
+      "masterRowSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "sourceMaximumLevel": 7,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        2,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,6"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_vanish_after_collide,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 2,
+          "Value": "missle_damage_interval,-1"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 2,
+          "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": 6,
+      "orderedRecordsCompactUtf8Sha256": "fdb2cb2774bc102ad6914005853e1f3d7070242005174efe13f0b8d58ed8ead5",
+      "orderedRecordsCompactUtf8Bytes": 653
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 1910,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\无常刀法(子).lua",
+      "bytes": 1004,
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+      "gitBlob": "e61416791323a01fc23b06e0735e5ac4ee07e87f",
+      "masterLine": 1769,
+      "masterRowSha256": "72448021f18a9bc13ccf5e99d5ad40f718882854efcb6071c70e67f868bcf75f",
+      "sourceMaximumLevel": 7,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,0,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 2,
+          "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "e27b9e5bfbb12de8453257ae31a1249d625b46a49cdd47805f5f131a0d05a504",
+      "orderedRecordsCompactUtf8Bytes": 222
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 31,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\达摩武经.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "gitBlob": "09fd809f9c7303105770637c30c6b5a0907709c5",
+      "masterLine": 32,
+      "masterRowSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "sourceMaximumLevel": 7,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,14"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+        }
+      ],
+      "manaPointCost": 14,
+      "orderedRecordsCompactUtf8Sha256": "2c83e226a29f2e63e6beea7e4fe2a5d550111c334b4c499162e838d45af308a5",
+      "orderedRecordsCompactUtf8Bytes": 189
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 172,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\达摩武经(子).lua",
+      "bytes": 1418,
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+      "gitBlob": "a9ad25749071afe56daa3abc7d3087c408684365",
+      "masterLine": 161,
+      "masterRowSha256": "513d9927202ae8b319478e2eec9f4cd26bcfe83b38b6f14731de0aa64af6b59a",
+      "sourceMaximumLevel": 7,
+      "categoryQueryBudgets": [
+        6,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "categoryRecordCounts": [
+        5,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 3,
+          "Value": "skill_sub_skill2_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 4,
+          "Value": "skill_sub_skill2_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 5,
+          "Value": "skill_effect_persist_time,2"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 1,
+          "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "706c6a91cd9097c12f30932e09c0f0394e7c134336e49bd4f9bff7427718ea97",
+      "orderedRecordsCompactUtf8Bytes": 655
+    },
+    {
+      "group": "dacheng",
+      "sourceSkillId": 30,
+      "level": 1,
+      "sourcePath": "\\script\\skill\\少林俗家\\大乘如来心法.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b",
+      "gitBlob": "a923f1aee6aa94532f7fc2d0ad1ee070b8b3abbc",
+      "masterLine": 31,
+      "masterRowSha256": "a7bd524bd979565fabd5fb9f6937281be5ffa20f20b7bc755447e6ccd0f3a888",
+      "sourceMaximumLevel": 10,
+      "categoryQueryBudgets": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "categoryRecordCounts": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "records": [
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 1,
+          "Value": "state_life_max_percent_add,0,0,0,0,0,0,0,0,0,5,0,0,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 2,
+          "Value": "state_neili_max_point_add,0,0,0,0,0,0,0,0,0,10,0,0,0,100,100"
+        },
+        {
+          "Category": "SKILL_MAGIC_STATE_ATTRIB",
+          "Index": 3,
+          "Value": "state_accuracy_point_increase,0,0,0,0,0,0,0,0,0,20,0,0,0,100,100"
+        }
+      ],
+      "manaPointCost": null,
+      "orderedRecordsCompactUtf8Sha256": "9278314bda7bd5850075b06737266b774020eaa884df7f87e07dbd083b147baf",
+      "orderedRecordsCompactUtf8Bytes": 368
+    }
+  ],
+  "authenticatedInputs": [
+    {
+      "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430",
+      "gitBlob": "1ef69841444425861690c59da36d43386255a93e"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "bytes": 15718,
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33",
+      "gitBlob": "4833476b9bcd8bc2dd5bf31ea6e06ea643bc05a3"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "bytes": 8539,
+      "sha256": "19a3c2af34e58e8a0c3daf8f318bdcab3462bd705d72f93989304b22f3f5f4ca",
+      "gitBlob": "93a1d30b40375f97d7bb8a27dd977252a971ea10"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "bytes": 7445,
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a",
+      "gitBlob": "1f688f755758caa13554847422c13b9cddc5e609"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json",
+      "bytes": 1374251,
+      "sha256": "500bf4019dc2dc8783d72b8ea2cbe0d3cf8c72684e020284eda6ebdd942353be",
+      "gitBlob": "625905bc1c5d537643c7749d3fc1c95428ec0f75"
+    },
+    {
+      "path": "config/skill-configuration/all-source-skills.v1.json.gz",
+      "bytes": 350162,
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484",
+      "gitBlob": "319e64d51a37780b0d4178b4ca11f495ea4c40ee"
+    }
+  ],
+  "recordHashEncoding": "UTF-8 compact JSON array with record property order Category,Index,Value; no newline; strings ASCII",
+  "sentinelCapability": "For each of six original categories, ordinal record count must be strictly smaller than its manifest query budget; the remaining query observes helper -1.",
+  "legacyPreservation": {
+    "status": "LEGACY_PREIMAGE_RECOVERED_EXACTLY",
+    "additionOnly": true,
+    "unchangedLegacyWrapperCount": 8,
+    "unchangedPrepareGroup": true,
+    "unchangedPrepareDachengOriginal": true,
+    "unchangedReadGroupVmPath": true,
+    "unchangedManifestAndIdentityCode": true,
+    "preimageSha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
+    "candidateSha256": "749cf50a2b352c27cc8cfa379f8e8e9a7d8e5b0d4a5fdc680471acc52f0e40b6",
+    "addedLines": 17,
+    "onlyProductionFile": "server-business/Online/ActiveSkills/TumoSourceConfig.cs"
+  },
+  "errorBoundary": {
+    "preserved": "Unchanged manifest/group/level/master/path/helper/script gates; pure cost shape; bounded sentinel overflow error for accepted literal syntax.",
+    "new": "literal_skill_unsupported:* parser/shape/domain/budget errors; full bounded literal parsing can change failure precedence.",
+    "removedForNewPathOnly": "Native Lua library/VM/load/instruction/runtime-query availability failures.",
+    "unchangedLegacyApis": true
+  },
+  "validation": {
+    "path": "docs/skill-configuration/group-original-literal-v1/validation.json",
+    "bytes": 12956,
+    "sha256": "ceb6871a783bacf1877d8610f6f51eb2dee27400f640c97381eb0b37946850e3",
+    "gitBlob": "e0a9957c7736a34fb10aa92db3d325ac23106781",
+    "status": "GROUP_ORIGINAL_LITERAL_PASS",
+    "checks": 220,
+    "isolatedCases": 35,
+    "nativeImportAttempts": 0
+  }
+}

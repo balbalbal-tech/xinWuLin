@@ -20,7 +20,7 @@ internal static class RanmuRootCombatArithmetic
     private static readonly Lazy<RanmuRootFactor> Factor = new(() =>
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
-        return RanmuRootFactor.Parse(TumoSourceConfig.ReadRanmu(27, 1,
+        return RanmuRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("ranmu",27, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "ranmu", "27.lua"))));
     });

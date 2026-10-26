@@ -71,8 +71,8 @@ internal static class BladeRootCombatArithmetic
         byte[] functions=File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua"));
         return new Dictionary<int,BladeRootFactor>
         {
-            [2359]=BladeRootFactor.Parse(TumoSourceConfig.Read(2359,1,functions,File.ReadAllBytes(Path.Combine(root,"tumo","2359.lua")))),
-            [2360]=BladeRootFactor.Parse(TumoSourceConfig.ReadWubu(2360,1,functions,File.ReadAllBytes(Path.Combine(root,"wubu","2360.lua"))))
+            [2359]=BladeRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("tumo",2359,1,functions,File.ReadAllBytes(Path.Combine(root,"tumo","2359.lua")))),
+            [2360]=BladeRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("wubu",2360,1,functions,File.ReadAllBytes(Path.Combine(root,"wubu","2360.lua"))))
         };
     });
 

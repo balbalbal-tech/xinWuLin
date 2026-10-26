@@ -21,7 +21,7 @@ internal static class FengmoRootCombatArithmetic
     private static readonly Lazy<FengmoRootFactor> Factor = new(() =>
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
-        return FengmoRootFactor.Parse(TumoSourceConfig.ReadFengmo(25, 1,
+        return FengmoRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("fengmo",25, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "fengmo", "25.lua"))));
     });

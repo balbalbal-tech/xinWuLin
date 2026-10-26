@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NoWarn>$(NoWarn);CS0436</NoWarn><UseAppHost>false</UseAppHost><DebugType>none</DebugType>
+  <Sources>$(RepositoryRoot)/server-business/Online/ActiveSkills</Sources>
+  <Resources>$(RepositoryRoot)/server-business/Online/CombatSkills/Resources</Resources>
+ </PropertyGroup>
+ <Target Name="RequireExplicitInputs" BeforeTargets="ResolveReferences">
+  <Error Condition="'$(RepositoryRoot)'==''" Text="Set RepositoryRoot explicitly to the source repository root." />
+  <Error Condition="'$(BaselineHostDirectory)'==''" Text="Set BaselineHostDirectory explicitly to immutable managed Host dependencies; they are never copied." />
+ </Target>
+ <ItemGroup>
+  <Reference Include="$(BaselineHostDirectory)/*.dll"><HintPath>%(Identity)</HintPath><Aliases>global,baseline</Aliases><Private>false</Private></Reference>
+  <Compile Include="Program.cs" />
+  <Compile Include="$(Sources)/BladeActionDefinitions.cs;$(Sources)/BladeRootCombatDefinitions.cs;$(Sources)/TumoSourceConfig.cs" Link="Production/%(Filename)%(Extension)" />
+  <Compile Include="$(Sources)/SourceSkillLiteralReader.cs;$(Sources)/SourceSkillConfiguration.cs;$(RepositoryRoot)/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="Production/%(Filename)%(Extension)" />
+  <Compile Include="$(Sources)/DachengPassiveSource.cs;$(Sources)/ZhanmoRootFactor.cs;$(Sources)/RanmuRootFactor.cs;$(Sources)/FengmoRootFactor.cs;$(Sources)/WuchangRootFactor.cs;$(Sources)/DamoRootFactor.cs" Link="Production/%(Filename)%(Extension)" />
+  <EmbeddedResource Include="$(Sources)/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" />
+  <EmbeddedResource Include="$(RepositoryRoot)/config/skill-configuration/all-source-skills.v1.json.gz" LogicalName="SourceSkills.ConfigurationCoverage" />
+  <Content Include="$(Resources)/tumo/source-manifest.json" Link="CombatSkills/Resources/tumo/source-manifest.json" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+</Project>

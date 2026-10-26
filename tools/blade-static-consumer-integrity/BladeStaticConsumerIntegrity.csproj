@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><NoWarn>$(NoWarn);CS0436</NoWarn>
+    <CoreCandidate Condition="'$(CoreCandidate)'==''">$(RepositoryRoot)/server-business/Online/ActiveSkills/TumoSourceConfig.cs</CoreCandidate>
+  </PropertyGroup>
+  <Target Name="RequireExplicitInputs" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(RepositoryRoot)'==''" Text="Set RepositoryRoot to the source repository root." />
+    <Error Condition="'$(BaselineHostDirectory)'==''" Text="Set BaselineHostDirectory to an existing immutable managed Host output." />
+    <Error Condition="!Exists('$(CoreCandidate)')" Text="The original static core source must exist at CoreCandidate (defaults to RepositoryRoot production source)." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(BaselineHostDirectory)/*.dll"><HintPath>%(Identity)</HintPath><Private>false</Private></Reference>
+    <Compile Include="Program.cs"/>
+    <Compile Include="$(CoreCandidate)" Link="Production/TumoSourceConfig.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs" Link="Production/SourceSkillLiteralReader.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/BladeRootFactor.cs" Link="Production/BladeRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/ZhanmoRootFactor.cs" Link="Production/ZhanmoRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/RanmuRootFactor.cs" Link="Production/RanmuRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/FengmoRootFactor.cs" Link="Production/FengmoRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/WuchangRootFactor.cs" Link="Production/WuchangRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/DamoRootFactor.cs" Link="Production/DamoRootFactor.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs" Link="Production/SourceDamageLifeParameters.cs"/>
+    <Content Include="$(RepositoryRoot)/server-business/Online/CombatSkills/Resources/tumo/source-manifest.json" Link="CombatSkills/Resources/tumo/source-manifest.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

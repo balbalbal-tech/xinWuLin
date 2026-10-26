@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "basePublishedCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "authority": "source-reading-not-gameplay-admission",
+  "productionFileCount": 2,
+  "changedCallCount": 10,
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+      "preimage": {
+        "bytes": 2831,
+        "sha256": "bea9c852956629228596fa4f062082162dd925e048b6033aee3146de3c7f7624",
+        "gitBlob": "f2df47ef2a346fefe75cf2a8cb1f748aad51fa79"
+      },
+      "output": {
+        "bytes": 2871,
+        "sha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419",
+        "gitBlob": "795b859e42b8bc1b9c24dcfabf67472ecfa0b322"
+      },
+      "inverseCallChangesRestoresExactPreimage": true,
+      "callReplacements": [
+        {
+          "from": "TumoSourceConfig.Read(2359,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"tumo\",2359,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadWubu(2360,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"wubu\",2360,1,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "preimage": {
+        "bytes": 36723,
+        "sha256": "c8bfb2d1b2bf10843c96f7f11382c0fe1cd060b26201a37a9e319c23850091b1",
+        "gitBlob": "0bb4b6999973070e884fdf3b0d1ce444c2a5e47c"
+      },
+      "output": {
+        "bytes": 36867,
+        "sha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+        "gitBlob": "1f49667d650dccd1ec951d6b14daffda9483b858"
+      },
+      "inverseCallChangesRestoresExactPreimage": true,
+      "callReplacements": [
+        {
+          "from": "TumoSourceConfig.ReadDacheng(30,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"dacheng\",30,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadZhanmo(24,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"zhanmo\",24,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadRanmu(27,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"ranmu\",27,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadFengmo(25,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"fengmo\",25,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadWuchang(28,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",28,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadWuchang(1910,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",1910,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadDamo(31,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",31,1,"
+        },
+        {
+          "from": "TumoSourceConfig.ReadDamo(172,1,",
+          "to": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",172,1,"
+        }
+      ]
+    }
+  ],
+  "baselineManagedReferences": [
+    {
+      "filename": "Jianxia2.BusinessHost.dll",
+      "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b"
+    },
+    {
+      "filename": "Jianxia2.Shared.dll",
+      "sha256": "75d3a9fbcc052e72654806991267fe690983487d4cc9c2444940913c325a2f5f"
+    }
+  ],
+  "proof": "Reverse only the declared call substitutions in each candidate and require the exact preimage SHA256; no other byte may change."
+}

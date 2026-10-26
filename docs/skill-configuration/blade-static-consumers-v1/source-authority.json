@@ -1,0 +1,465 @@
+{
+  "baseCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "coreCandidate": {
+    "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+    "sha256": "749cf50a2b352c27cc8cfa379f8e8e9a7d8e5b0d4a5fdc680471acc52f0e40b6"
+  },
+  "literalReader": {
+    "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+    "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33"
+  },
+  "sourceManifest": {
+    "path": "server-business/Online/CombatSkills/Resources/tumo/source-manifest.json",
+    "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+  },
+  "originalHelper": {
+    "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "bytes": 7016
+  },
+  "sourceLinkedUnchangedTypes": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootFactor.cs",
+      "sha256": "79e6c54d33b77a575c2d193f40e498cc8cc0379bbed77284342d11fc51cda9f9"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+      "sha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "sha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+      "sha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+      "sha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+      "sha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+      "sha256": "b0553dfe967088c1fa0a544511e1bc7e8d29e4051248ca66e5338ac620a27900"
+    }
+  ],
+  "baselineManagedReferences": [
+    {
+      "path": "$(BaselineHostDirectory)/Jianxia2.BusinessHost.dll",
+      "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+      "copied": false
+    },
+    {
+      "path": "$(BaselineHostDirectory)/Jianxia2.Shared.dll",
+      "sha256": "75d3a9fbcc052e72654806991267fe690983487d4cc9c2444940913c325a2f5f",
+      "copied": false
+    },
+    {
+      "path": "$(BaselineHostDirectory)/Jianxia2.BusinessScripts.dll",
+      "sha256": "e3c8c318ab21d85947d08de0a9ff1b790af38c624732f2b488ff590acfcbc1b1",
+      "copied": false
+    }
+  ],
+  "configurations": [
+    {
+      "group": "tumo",
+      "sourceSkillId": 2359,
+      "level": 1,
+      "originalScriptBytes": 1353,
+      "originalScriptSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u5c60\u9b54\u5200\u6cd5.lua",
+      "MaxLevel": 1,
+      "SourceLine": 2054,
+      "RawRowSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "configurationSha256": "3496be361cdd70ead9d2e90792bb8eb99eba1439d8ef51c8eea0ef223082ecd4",
+      "configuration": {
+        "SkillId": 2359,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,400,400,400,400,400,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      }
+    },
+    {
+      "group": "wubu",
+      "sourceSkillId": 2360,
+      "level": 1,
+      "originalScriptBytes": 1352,
+      "originalScriptSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u65e0\u6016\u5200\u6cd5.lua",
+      "MaxLevel": 1,
+      "SourceLine": 2055,
+      "RawRowSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "configurationSha256": "34d583edc1dc2d131ee1c11ca1a69c2cb0bce27a51689c7c0e49595997418461",
+      "configuration": {
+        "SkillId": 2360,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,320,320,320,320,320,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      }
+    },
+    {
+      "group": "zhanmo",
+      "sourceSkillId": 24,
+      "level": 1,
+      "originalScriptBytes": 1262,
+      "originalScriptSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u65a9\u9b54\u5200\u6cd5.lua",
+      "MaxLevel": 5,
+      "SourceLine": 25,
+      "RawRowSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "configurationSha256": "13040cfa7984461caa1b1e71183e1ce654a0464d5573ff8b55302be32c553ccf",
+      "configuration": {
+        "SkillId": 24,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,2"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 2
+      }
+    },
+    {
+      "group": "ranmu",
+      "sourceSkillId": 27,
+      "level": 1,
+      "originalScriptBytes": 1293,
+      "originalScriptSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u71c3\u6728\u5200\u6cd5.lua",
+      "MaxLevel": 7,
+      "SourceLine": 28,
+      "RawRowSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "configurationSha256": "d0b0d6845bb3ff539be104a5b360ce64eefcf45f467c8a98a85c79b6f81b5a07",
+      "configuration": {
+        "SkillId": 27,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,5"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,200,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 5
+      }
+    },
+    {
+      "group": "fengmo",
+      "sourceSkillId": 25,
+      "level": 1,
+      "originalScriptBytes": 1357,
+      "originalScriptSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u5c01\u9b54\u68cd\u6cd5.lua",
+      "MaxLevel": 5,
+      "SourceLine": 26,
+      "RawRowSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "configurationSha256": "293cf233dfb84b7b24a3c8d9c6e6f41e52b378c00129f7745e864de220a61fe2",
+      "configuration": {
+        "SkillId": 25,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_vanish_after_collide,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 2,
+            "Value": "missle_damage_interval,-1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      }
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 28,
+      "level": 1,
+      "originalScriptBytes": 1375,
+      "originalScriptSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u65e0\u5e38\u68cd\u6cd5.lua",
+      "MaxLevel": 7,
+      "SourceLine": 29,
+      "RawRowSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "configurationSha256": "04f101979cf726f552ab6f0d31e2d16aec9736f6ce45fbb95342cee3e16955f9",
+      "configuration": {
+        "SkillId": 28,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,6"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_vanish_after_collide,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 2,
+            "Value": "missle_damage_interval,-1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 6
+      }
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 1910,
+      "level": 1,
+      "originalScriptBytes": 1004,
+      "originalScriptSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u65e0\u5e38\u5200\u6cd5(\u5b50).lua",
+      "MaxLevel": 7,
+      "SourceLine": 1769,
+      "RawRowSha256": "72448021f18a9bc13ccf5e99d5ad40f718882854efcb6071c70e67f868bcf75f",
+      "configurationSha256": "1be94d991923ed3d0471a06568713b1aa59c90e66c01b7b6bf6dd71c82f601d4",
+      "configuration": {
+        "SkillId": 1910,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,0,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": null
+      }
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 31,
+      "level": 1,
+      "originalScriptBytes": 1052,
+      "originalScriptSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u8fbe\u6469\u6b66\u7ecf.lua",
+      "MaxLevel": 7,
+      "SourceLine": 32,
+      "RawRowSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "configurationSha256": "e37e16600a020ede8b1e0733ccfa980d65fdd674ea68cf8a199370327e318c79",
+      "configuration": {
+        "SkillId": 31,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,14"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 14
+      }
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 172,
+      "level": 1,
+      "originalScriptBytes": 1418,
+      "originalScriptSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+      "sourcePath": "\\script\\skill\\\u5c11\u6797\u4fd7\u5bb6\\\u8fbe\u6469\u6b66\u7ecf(\u5b50).lua",
+      "MaxLevel": 7,
+      "SourceLine": 161,
+      "RawRowSha256": "513d9927202ae8b319478e2eec9f4cd26bcfe83b38b6f14731de0aa64af6b59a",
+      "configurationSha256": "97a9ba798d8814cd7f01989cdbd7adf950d8bf8c6c50050cdf7e28452c27035a",
+      "configuration": {
+        "SkillId": 172,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_sub_skill2_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 4,
+            "Value": "skill_sub_skill2_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 5,
+            "Value": "skill_effect_persist_time,2"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+          }
+        ],
+        "ManaPointCost": null
+      }
+    }
+  ]
+}

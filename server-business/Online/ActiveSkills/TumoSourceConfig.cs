@@ -42,6 +42,23 @@ internal static class TumoSourceConfig
         // token and does not relax the existing execution owner's resource gates.
         return new(skillId,level,records.AsReadOnly(),cost);
     }
+    // Static original-only path. The legacy VM APIs above are unchanged.
+    internal static TumoSourceConfiguration ReadOriginalLiteral(string group,int skillId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        var source=PrepareGroup(group,skillId,level,functions,script);
+        var records=SourceSkillLiteralReader.ReadLevel(source.Helper,source.Script,level,source.MaximumLevel)
+            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
+        string[] categories=["SKILL_LEVEL_BASE_ATTRIB","SKILL_LEVEL_COST_ATTRIB","SKILL_LEVEL_MISSLE_ATTRIB",
+            "SKILL_MAGIC_DAMAGE_ATTRIB","SKILL_MAGIC_STATE_ATTRIB","SKILL_MAGIC_IMME_ATTRIB"];
+        // The original query budget includes the terminating -1 sentinel. The
+        // literal reader emits dense ordinal records, so N records need N+1 queries.
+        for(int category=0;category<categories.Length;category++)
+            if(records.Count(row=>row.Category==categories[category])>=source.CategoryQueryBudgets[category])
+                throw new InvalidDataException("mana_source_unterminated");
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category=="SKILL_LEVEL_COST_ATTRIB").Select(r=>r.Value),0,int.MaxValue,"tumo_configuration_cost_shape");
+        return new(skillId,level,records.AsReadOnly(),cost);
+    }
     // Static provenance preparation only; never enters OriginalManaBatch.Reader.
     // Keep all legacy manifest/group/level/catalog/identity checks shared verbatim.
     internal static (byte[] Helper,byte[] Script,int MaximumLevel,int[] CategoryQueryBudgets) PrepareDachengOriginal(

@@ -1,0 +1,51 @@
+{
+  "productionUniqueFileCount": 11,
+  "callSubstitutions": 19,
+  "host": {
+    "dllSha256": "4454662de4971a03082bbce6bf3b9c0df6a953aaa569daad6521680ff9402150",
+    "pdbSha256": "c921ef02dd46e25dc4f3c4b045806372c601444cb03d4a7a74de9141fa82b1db",
+    "documentCount": 689,
+    "mismatchCount": 0
+  },
+  "actualFinalHostBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "preflightBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "buildProjectReferences": false
+  },
+  "preflight": {
+    "version": 21,
+    "lines": 110,
+    "sha256": "a09dc58318fedf75d49c395c4d7acf1de3e0b76696e3a904aaf20092496b2026",
+    "priorNonCheckpointLinesUnchanged": 99,
+    "sourcePinsBefore": 113,
+    "sourcePinsAfter": 138,
+    "refreshedExistingPins": 1,
+    "addedReviewedPins": 25,
+    "resources": 43,
+    "runtimeSources": 29,
+    "addedFixedOriginalFileSeals": 9,
+    "newObservations": 10
+  },
+  "componentsNotSummed": {
+    "coreChecks": 220,
+    "coreIsolatedCases": 35,
+    "coreOriginalManifestMembers": 13,
+    "arithmeticChecks": 168,
+    "startupChecks": 93,
+    "startupPortableScopeChecks": 4,
+    "startupPortableBaselineChecks": 2
+  },
+  "scope": "Actual final merged Host compile and PDB identity plus configuration-only preflight. Component and historical checks remain separately scoped, not pooled into a gameplay count.",
+  "limitations": [
+    "Only10existing L1 source configurations bound through19read sites; no new executable skill/level admission. Three manifest-only companions are not new gameplay.",
+    "Legacy VM reader APIs remain unchanged. This is not a claim that the entire process or every aggregate caller is free of native Lua.",
+    "BladeRootFactor guard for2359/2360 is narrower than a whole-record validator; full ordered output comparison is separate evidence.",
+    "Sentinel query budgets include the terminating query: each category record count must be strictly below its budget.",
+    "These preflight/component checks do not invoke aggregate BladeRoot or server startup, Evaluate/Resolve, cast, RNG, network, engine or user saves. Any separate post-build aggregate-validator probe is recorded independently and is not included in these counts.",
+    "A first partial staging attempt stopped before two startup writes because their manifest used nested preimages. The intermediate build is not final acceptance; guarded correction and complete final build/PDB are the result recorded here."
+  ]
+}

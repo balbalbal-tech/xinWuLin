@@ -59,7 +59,7 @@ internal static class ZhanmoRootCombatArithmetic
     private static readonly Lazy<ZhanmoRootFactor> Factor = new(() =>
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
-        return ZhanmoRootFactor.Parse(TumoSourceConfig.ReadZhanmo(24, 1,
+        return ZhanmoRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("zhanmo",24, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "zhanmo", "24.lua"))));
     });

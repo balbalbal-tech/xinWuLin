@@ -19,7 +19,7 @@ internal static class DamoNextCombatArithmetic
     private static readonly Lazy<SourceDamageLifeParameters> Source=new(()=>
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        var configuration=TumoSourceConfig.ReadDamo(172,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
+        var configuration=TumoSourceConfig.ReadOriginalLiteral("damo",172,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root,"damo","172.lua")));
         ValidateSource(configuration);
         var parameters=SourceDamageLifeParameters.Parse(configuration.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"&&r.Value.StartsWith("damage_life,",StringComparison.Ordinal)));

@@ -1,0 +1,147 @@
+{
+  "baseCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "inverseDiffExact": true,
+  "files": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 9744,
+      "sha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5",
+      "gitBlob": "b02effa483ccd809e37d8d2ce03c5f9d46b480d0",
+      "baseGitBlob": "9fb7cd46b38065848b61264aafa23b82b7bff4e2",
+      "baseSha256": "df2ec1501c837b5589a8456a77ee27c8429bb0b655cce275d37f7858bc99380d",
+      "baseBytes": 9704,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.Read(2359,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"tumo\",2359,"
+        },
+        {
+          "before": "TumoSourceConfig.ReadWubu(2360,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wubu\",2360,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 15951,
+      "sha256": "558a6e15d544431bc520d9a323c97c50df9cc889b16982f75a80942f580f6c44",
+      "gitBlob": "8311da746d6ca06e6f4bdeda7b2ef65087570964",
+      "baseGitBlob": "19ab026ae79c3432d2665595514f64378f872620",
+      "baseSha256": "e49658d7d02dd739baf3ea4e3d2c9d38945991b6ff9eb5d97165c45fc0aae252",
+      "baseBytes": 15933,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadZhanmo(24,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"zhanmo\",24,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 2173,
+      "sha256": "98c580751ab7d168a65db5d3b6d137d7a4dc8617302c27fc9c7a066f17d2c5c7",
+      "gitBlob": "ccc66e80b7fbb36cd1545632a15e2bc8d4c9ff63",
+      "baseGitBlob": "877ff63915970ae0920c8a8ac46bfa0e0fdd54f2",
+      "baseSha256": "675bfd786c623fb7ec8061261fa63290f1bc119221fc06320c31dc31517f600c",
+      "baseBytes": 2155,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadRanmu(27,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"ranmu\",27,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 2210,
+      "sha256": "df1ed0bdac18c061dfbaad55884bf61292d8996d82b198610f4e4a5eac4184af",
+      "gitBlob": "002adafdf853005bd9ad26e594df88f235182b07",
+      "baseGitBlob": "426e8a9b6d577b203be769f9cca78691de5731b1",
+      "baseSha256": "ce5954f7696c6cba868bdbeb17e91a1775fb3bbdb5e9ccc859624dcf72b258dc",
+      "baseBytes": 2192,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadFengmo(25,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"fengmo\",25,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 2439,
+      "sha256": "0c8c79b0a26b764f1be4e8c7f6c081dba7d838eba52aeb8b8e10f33ea775c200",
+      "gitBlob": "38dad5c81cbc03b2d48e9cd9332283fe2d365c66",
+      "baseGitBlob": "4f7d77246f8344987ae45627b7b4bb2e93a2a9c2",
+      "baseSha256": "c1a5b416f1a2d770ebd1389ca551db8ccfd70027b20bf66b5d7641b9dc6aa505",
+      "baseBytes": 2421,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadWuchang(28,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",28,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 3292,
+      "sha256": "8b7fdef8b91dad11fadddb3c2799396f1fdf14ff003bb21473e5dfa5c01e6702",
+      "gitBlob": "9e24bee2812d4512d0891ebf643ed1a38445b90d",
+      "baseGitBlob": "7028f24e6533e1b79a7e885dd976e60e0dd10519",
+      "baseSha256": "ea3138e536fe61d5ad192b5bfe59dda1162652f73fa85de935e681d998045381",
+      "baseBytes": 3274,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadWuchang(1910,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",1910,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 2542,
+      "sha256": "bf7a010f71ff559e0fe5452bc3e755da98bbe6139f2efdd74f7f4555050f56c6",
+      "gitBlob": "ab78fe186c050587a6fda10d369df46b0059d82e",
+      "baseGitBlob": "f050d704f5e806cc6b714d223c43f117b197c022",
+      "baseSha256": "ccd0703ffaf71da5891893c1bb9f9d68bde8a604749a89e50c80757cb944065e",
+      "baseBytes": 2524,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadDamo(31,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",31,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+      "operation": "modify",
+      "bytes": 3070,
+      "sha256": "32576f000a606da016910aa9431d62f67c78c85f5a97ae726ecc4d534e92480e",
+      "gitBlob": "80cd56b9caeb363212d4a7bd174ba5fa3a76aa03",
+      "baseGitBlob": "08cdd1de731513ce8e1cdbe1e70250fdc3a280cd",
+      "baseSha256": "b9c29d8267db571824b7e6077224b0ca9bdced97a9facb215d098947e35e5798",
+      "baseBytes": 3052,
+      "inverseDiffExact": true,
+      "replacements": [
+        {
+          "before": "TumoSourceConfig.ReadDamo(172,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",172,"
+        }
+      ]
+    }
+  ],
+  "scope": "Only the nine listed read expression substitutions; reverse substitutions restore the recorded original full-file bytes."
+}

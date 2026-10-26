@@ -1,0 +1,116 @@
+{
+  "productionFiles": 8,
+  "privateReadSubstitutions": 9,
+  "originalIds": [
+    2359,
+    2360,
+    24,
+    27,
+    25,
+    28,
+    1910,
+    31,
+    172
+  ],
+  "level": 1,
+  "inverseDiffExact": true,
+  "byteChangesOnly": [
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.Read(2359,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"tumo\",2359,"
+        },
+        {
+          "before": "TumoSourceConfig.ReadWubu(2360,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wubu\",2360,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadZhanmo(24,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"zhanmo\",24,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadRanmu(27,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"ranmu\",27,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadFengmo(25,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"fengmo\",25,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadWuchang(28,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",28,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadWuchang(1910,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"wuchang\",1910,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadDamo(31,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",31,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs",
+      "changes": [
+        {
+          "before": "TumoSourceConfig.ReadDamo(172,",
+          "after": "TumoSourceConfig.ReadOriginalLiteral(\"damo\",172,"
+        }
+      ]
+    }
+  ],
+  "preserved": [
+    "private Lazy and dictionary caches",
+    "original byte file paths",
+    "groups, skills and L1",
+    "typed validator bodies and post-parse cap errors",
+    "factor/damage/RNG/receipt code",
+    "execution admission and playable scope"
+  ],
+  "typedGuardScope": {
+    "2359,2360": "Existing narrow guard verifies ID/L1/MP and single damage vector only; it does not validate every base/missile/state category. Full ordered record equivalence is independently tested here, not claimed as its guard.",
+    "24,27,25,28,31,1910,172": "Existing guards validate their expected complete ordered sequences; unchanged."
+  },
+  "newStaticBoundary": [
+    "Uses SourceSkillLiteralReader.ReadLevel; cannot execute arbitrary Lua constructs.",
+    "Manifest per-category budgets include one final sentinel; category count >= budget rejects mana_source_unterminated.",
+    "Native VM-loading failures are intentionally removed from these nine private reads, not asserted equivalent. Unsupported static literal grammar retains named literal_skill_unsupported:<reason> fences."
+  ],
+  "noNewFallback": "No NEW cost tree or alternate source fallback",
+  "runtimeOperationsExecuted": [],
+  "nativeImportAttempts": 0,
+  "actualPrivateConsumerOrFullHostBuild": "Root integration gate, not claimed by this source-linked component test."
+}

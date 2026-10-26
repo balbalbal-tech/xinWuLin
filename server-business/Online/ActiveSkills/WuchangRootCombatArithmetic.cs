@@ -22,7 +22,7 @@ internal static class WuchangRootCombatArithmetic
     private static readonly Lazy<WuchangRootFactor> Factor = new(() =>
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
-        return WuchangRootFactor.Parse(TumoSourceConfig.ReadWuchang(28, 1,
+        return WuchangRootFactor.Parse(TumoSourceConfig.ReadOriginalLiteral("wuchang",28, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "wuchang", "28.lua"))));
     });

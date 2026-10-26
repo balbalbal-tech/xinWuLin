@@ -1,0 +1,860 @@
+{
+  "nativeImportAttempts": 0,
+  "status": "BLADE_PRIVATE_CONSUMER_STATIC_SOURCE_PASS",
+  "checks": 168,
+  "configurationCount": 9,
+  "originalHelperSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+  "configurations": [
+    {
+      "group": "tumo",
+      "sourceSkillId": 2359,
+      "level": 1,
+      "originalScriptBytes": 1353,
+      "originalScriptSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u5C60\u9B54\u5200\u6CD5.lua",
+      "MaxLevel": 1,
+      "SourceLine": 2054,
+      "RawRowSha256": "2bd91e55d93bba123e056cf9e45cbd959b4c1a7c617624bd1b4cb2c574d42c01",
+      "configurationSha256": "3496be361cdd70ead9d2e90792bb8eb99eba1439d8ef51c8eea0ef223082ecd4",
+      "configuration": {
+        "SkillId": 2359,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,400,400,400,400,400,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      }
+    },
+    {
+      "group": "wubu",
+      "sourceSkillId": 2360,
+      "level": 1,
+      "originalScriptBytes": 1352,
+      "originalScriptSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u65E0\u6016\u5200\u6CD5.lua",
+      "MaxLevel": 1,
+      "SourceLine": 2055,
+      "RawRowSha256": "0a9fe159282b65a44c5f6c610feadd201fb17df201c045c1f0c88353ae20d869",
+      "configurationSha256": "34d583edc1dc2d131ee1c11ca1a69c2cb0bce27a51689c7c0e49595997418461",
+      "configuration": {
+        "SkillId": 2360,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,320,320,320,320,320,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      }
+    },
+    {
+      "group": "zhanmo",
+      "sourceSkillId": 24,
+      "level": 1,
+      "originalScriptBytes": 1262,
+      "originalScriptSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u65A9\u9B54\u5200\u6CD5.lua",
+      "MaxLevel": 5,
+      "SourceLine": 25,
+      "RawRowSha256": "b74fe32b69b9aec8af7faf26f81e821fe069996da6a312ca942cb3149d4535f1",
+      "configurationSha256": "13040cfa7984461caa1b1e71183e1ce654a0464d5573ff8b55302be32c553ccf",
+      "configuration": {
+        "SkillId": 24,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,2"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 2
+      }
+    },
+    {
+      "group": "ranmu",
+      "sourceSkillId": 27,
+      "level": 1,
+      "originalScriptBytes": 1293,
+      "originalScriptSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u71C3\u6728\u5200\u6CD5.lua",
+      "MaxLevel": 7,
+      "SourceLine": 28,
+      "RawRowSha256": "d41bf477160352214507b077a87bcdc2ae4fa7f07492553925eb91d245a9ac72",
+      "configurationSha256": "d0b0d6845bb3ff539be104a5b360ce64eefcf45f467c8a98a85c79b6f81b5a07",
+      "configuration": {
+        "SkillId": 27,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,5"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,200,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 5
+      }
+    },
+    {
+      "group": "fengmo",
+      "sourceSkillId": 25,
+      "level": 1,
+      "originalScriptBytes": 1357,
+      "originalScriptSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u5C01\u9B54\u68CD\u6CD5.lua",
+      "MaxLevel": 5,
+      "SourceLine": 26,
+      "RawRowSha256": "e2284898abbd6bc1169c66bd02209469b99d77510baadc15ffac8dc352d6257a",
+      "configurationSha256": "293cf233dfb84b7b24a3c8d9c6e6f41e52b378c00129f7745e864de220a61fe2",
+      "configuration": {
+        "SkillId": 25,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_vanish_after_collide,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 2,
+            "Value": "missle_damage_interval,-1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_add_enmity_p,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      }
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 28,
+      "level": 1,
+      "originalScriptBytes": 1375,
+      "originalScriptSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u65E0\u5E38\u68CD\u6CD5.lua",
+      "MaxLevel": 7,
+      "SourceLine": 29,
+      "RawRowSha256": "9aff777dbb99af90b5146d35db9892d44ed19a5ac40dc5c11a25b6cb2a3c9819",
+      "configurationSha256": "04f101979cf726f552ab6f0d31e2d16aec9736f6ce45fbb95342cee3e16955f9",
+      "configuration": {
+        "SkillId": 28,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,6"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_vanish_after_collide,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 2,
+            "Value": "missle_damage_interval,-1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": 6
+      }
+    },
+    {
+      "group": "wuchang",
+      "sourceSkillId": 1910,
+      "level": 1,
+      "originalScriptBytes": 1004,
+      "originalScriptSha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u65E0\u5E38\u5200\u6CD5(\u5B50).lua",
+      "MaxLevel": 7,
+      "SourceLine": 1769,
+      "RawRowSha256": "72448021f18a9bc13ccf5e99d5ad40f718882854efcb6071c70e67f868bcf75f",
+      "configurationSha256": "1be94d991923ed3d0471a06568713b1aa59c90e66c01b7b6bf6dd71c82f601d4",
+      "configuration": {
+        "SkillId": 1910,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,0,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 2,
+            "Value": "damage_knockback,0,0,0,0,0,0,0,0,0,1,0,0,0,100,100"
+          }
+        ],
+        "ManaPointCost": null
+      }
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 31,
+      "level": 1,
+      "originalScriptBytes": 1052,
+      "originalScriptSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u8FBE\u6469\u6B66\u7ECF.lua",
+      "MaxLevel": 7,
+      "SourceLine": 32,
+      "RawRowSha256": "d2a360f67cee9af5448598020d78f66f793cc55f1d0f40287c5a57359a0c4549",
+      "configurationSha256": "e37e16600a020ede8b1e0733ccfa980d65fdd674ea68cf8a199370327e318c79",
+      "configuration": {
+        "SkillId": 31,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,14"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 14
+      }
+    },
+    {
+      "group": "damo",
+      "sourceSkillId": 172,
+      "level": 1,
+      "originalScriptBytes": 1418,
+      "originalScriptSha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6",
+      "sourcePath": "\\script\\skill\\\u5C11\u6797\u4FD7\u5BB6\\\u8FBE\u6469\u6B66\u7ECF(\u5B50).lua",
+      "MaxLevel": 7,
+      "SourceLine": 161,
+      "RawRowSha256": "513d9927202ae8b319478e2eec9f4cd26bcfe83b38b6f14731de0aa64af6b59a",
+      "configurationSha256": "97a9ba798d8814cd7f01989cdbd7adf950d8bf8c6c50050cdf7e28452c27035a",
+      "configuration": {
+        "SkillId": 172,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_sub_skill2_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 4,
+            "Value": "skill_sub_skill2_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 5,
+            "Value": "skill_effect_persist_time,2"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,140,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+          }
+        ],
+        "ManaPointCost": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "name": "typed_level_2359",
+      "type": "NotSupportedException",
+      "error": "blade_factor_level_or_configuration_domain"
+    },
+    {
+      "name": "typed_cost_2359",
+      "type": "NotSupportedException",
+      "error": "blade_factor_level_or_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_2359",
+      "type": "InvalidDataException",
+      "error": "blade_factor_damage_row_shape"
+    },
+    {
+      "name": "typed_unproved_vector_2359",
+      "type": "NotSupportedException",
+      "error": "blade_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_2359_0",
+      "type": "NotSupportedException",
+      "error": "tumo_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_2359_2",
+      "type": "NotSupportedException",
+      "error": "tumo_configuration_level_domain"
+    },
+    {
+      "name": "static_group_2359",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_2359",
+      "type": "NotSupportedException",
+      "error": "tumo_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_2359",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_2359",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_2360",
+      "type": "NotSupportedException",
+      "error": "blade_factor_level_or_configuration_domain"
+    },
+    {
+      "name": "typed_cost_2360",
+      "type": "NotSupportedException",
+      "error": "blade_factor_level_or_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_2360",
+      "type": "InvalidDataException",
+      "error": "blade_factor_damage_row_shape"
+    },
+    {
+      "name": "typed_unproved_vector_2360",
+      "type": "NotSupportedException",
+      "error": "blade_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_2360_0",
+      "type": "NotSupportedException",
+      "error": "wubu_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_2360_2",
+      "type": "NotSupportedException",
+      "error": "wubu_configuration_level_domain"
+    },
+    {
+      "name": "static_group_2360",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_2360",
+      "type": "NotSupportedException",
+      "error": "wubu_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_2360",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_2360",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_24",
+      "type": "NotSupportedException",
+      "error": "zhanmo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_cost_24",
+      "type": "NotSupportedException",
+      "error": "zhanmo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_24",
+      "type": "InvalidDataException",
+      "error": "zhanmo_factor_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_24",
+      "type": "NotSupportedException",
+      "error": "zhanmo_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_24_0",
+      "type": "NotSupportedException",
+      "error": "zhanmo_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_24_2",
+      "type": "NotSupportedException",
+      "error": "zhanmo_configuration_level_domain"
+    },
+    {
+      "name": "static_group_24",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_24",
+      "type": "NotSupportedException",
+      "error": "zhanmo_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_24",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_24",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_27",
+      "type": "NotSupportedException",
+      "error": "ranmu_factor_configuration_domain"
+    },
+    {
+      "name": "typed_cost_27",
+      "type": "NotSupportedException",
+      "error": "ranmu_factor_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_27",
+      "type": "InvalidDataException",
+      "error": "ranmu_factor_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_27",
+      "type": "NotSupportedException",
+      "error": "ranmu_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_27_0",
+      "type": "NotSupportedException",
+      "error": "ranmu_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_27_2",
+      "type": "NotSupportedException",
+      "error": "ranmu_configuration_level_domain"
+    },
+    {
+      "name": "static_group_27",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_27",
+      "type": "NotSupportedException",
+      "error": "ranmu_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_27",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_27",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_25",
+      "type": "NotSupportedException",
+      "error": "fengmo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_cost_25",
+      "type": "NotSupportedException",
+      "error": "fengmo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_25",
+      "type": "InvalidDataException",
+      "error": "fengmo_factor_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_25",
+      "type": "NotSupportedException",
+      "error": "fengmo_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_25_0",
+      "type": "NotSupportedException",
+      "error": "fengmo_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_25_2",
+      "type": "NotSupportedException",
+      "error": "fengmo_configuration_level_domain"
+    },
+    {
+      "name": "static_group_25",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_25",
+      "type": "NotSupportedException",
+      "error": "fengmo_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_25",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_25",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_28",
+      "type": "NotSupportedException",
+      "error": "wuchang_factor_configuration_domain"
+    },
+    {
+      "name": "typed_cost_28",
+      "type": "NotSupportedException",
+      "error": "wuchang_factor_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_28",
+      "type": "InvalidDataException",
+      "error": "wuchang_factor_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_28",
+      "type": "NotSupportedException",
+      "error": "wuchang_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_28_0",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_28_2",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_level_domain"
+    },
+    {
+      "name": "static_group_28",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_28",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_28",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_28",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_1910",
+      "type": "NotSupportedException",
+      "error": "wuchang_next_configuration_domain"
+    },
+    {
+      "name": "typed_cost_1910",
+      "type": "NotSupportedException",
+      "error": "wuchang_next_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_1910",
+      "type": "InvalidDataException",
+      "error": "wuchang_next_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_1910",
+      "type": "NotSupportedException",
+      "error": "wuchang_next_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_1910_0",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_1910_2",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_level_domain"
+    },
+    {
+      "name": "static_group_1910",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_1910",
+      "type": "NotSupportedException",
+      "error": "wuchang_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_1910",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_1910",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_31",
+      "type": "NotSupportedException",
+      "error": "damo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_cost_31",
+      "type": "NotSupportedException",
+      "error": "damo_factor_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_31",
+      "type": "InvalidDataException",
+      "error": "damo_factor_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_31",
+      "type": "NotSupportedException",
+      "error": "damo_factor_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_31_0",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_31_2",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_level_domain"
+    },
+    {
+      "name": "static_group_31",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_31",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_31",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_31",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "typed_level_172",
+      "type": "NotSupportedException",
+      "error": "damo_next_configuration_domain"
+    },
+    {
+      "name": "typed_cost_172",
+      "type": "NotSupportedException",
+      "error": "damo_next_configuration_domain"
+    },
+    {
+      "name": "typed_missing_damage_172",
+      "type": "InvalidDataException",
+      "error": "damo_next_record_shape"
+    },
+    {
+      "name": "typed_unproved_vector_172",
+      "type": "NotSupportedException",
+      "error": "damo_next_unproved_configuration"
+    },
+    {
+      "name": "static_pinned_level_172_0",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_level_domain"
+    },
+    {
+      "name": "static_pinned_level_172_2",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_level_domain"
+    },
+    {
+      "name": "static_group_172",
+      "type": "NotSupportedException",
+      "error": "wrong_configuration_skill_domain"
+    },
+    {
+      "name": "static_skill_172",
+      "type": "NotSupportedException",
+      "error": "damo_configuration_skill_domain"
+    },
+    {
+      "name": "static_script_identity_172",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    },
+    {
+      "name": "static_helper_identity_172",
+      "type": "InvalidDataException",
+      "error": "tumo_configuration_source_identity"
+    }
+  ],
+  "legacyReadInvoked": false,
+  "luaGsCastRngDamageReceiptExecuted": false,
+  "scope": "source-linked core \u002B original literal parser \u002B unchanged typed validators; exact consumer inverse-diff; full Host integration separate"
+}

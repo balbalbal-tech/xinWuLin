@@ -27,8 +27,8 @@ internal static class BladeActionDefinitions
     internal static void ValidateOriginalSources(string resourceRoot)
     {
         var helper=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua"));
-        var tumo=TumoSourceConfig.Read(2359,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"tumo","2359.lua")));
-        var wubu=TumoSourceConfig.ReadWubu(2360,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"wubu","2360.lua")));
+        var tumo=TumoSourceConfig.ReadOriginalLiteral("tumo",2359,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"tumo","2359.lua")));
+        var wubu=TumoSourceConfig.ReadOriginalLiteral("wubu",2360,1,helper,File.ReadAllBytes(Path.Combine(resourceRoot,"wubu","2360.lua")));
         if(tumo.SkillId!=Tumo.SourceSkillId||tumo.Level!=Tumo.Level||tumo.ManaPointCost!=Tumo.ManaCost||
            wubu.SkillId!=Wubu.SourceSkillId||wubu.Level!=Wubu.Level||wubu.ManaPointCost!=Wubu.ManaCost)
             throw new InvalidDataException("blade_action_source_configuration_domain");

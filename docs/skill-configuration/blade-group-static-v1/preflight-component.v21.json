@@ -1,0 +1,43 @@
+{
+  "status": "BLADE_GROUP_V21_RUNNER_COMPILE_AND_CLOSURE_PASS",
+  "scope": "Thin one-source preflight runner compile against root actual merged Host; no preflight or gameplay execution by component",
+  "command": "source cumulative-compile-20261025/env.sh && dotnet build blade-group-preflight-v21-20261026/runner-compile/Runner.csproj -c Release -m:1 --nologo",
+  "warnings": 0,
+  "errors": 0,
+  "buildLogSha256": "9152a0f861f8d1f7c0a3352ec531c7107d58ed0c4d9fb519f0526498e89c8c40",
+  "componentDllSha256": "1d323e5cae7df37cdf4dcff50c81166d8356c5d1da0b641aa766b5aa4634ef2b",
+  "componentPdbSha256": "5a5da93b0234f7dba62470d5fadef0db3b2bd8875b9acecb7b80271145ef29e0",
+  "actualHost": {
+    "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+    "sha256": "4454662de4971a03082bbce6bf3b9c0df6a953aaa569daad6521680ff9402150",
+    "beforeAfterHashEqual": true,
+    "parentPassiveProofPath": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/blade-group-v21-host-proof.json",
+    "parentPassiveProofSha256": "d5cfdac6524cbb9481b2f0b52637865c893c9cb5ce95aba30b327097d650c57c",
+    "pdbDocuments": 689,
+    "pdbMismatches": 0,
+    "allCapturedSourceHashesRechecked": true
+  },
+  "managedReferences": 71,
+  "privateCopy": false,
+  "sourceShadows": false,
+  "newDllCount": 1,
+  "dllTreeCopied": false,
+  "runnerExecuted": false,
+  "reviewedSourcePinsExactAgainstMergedRoot": 138,
+  "independentAuditCompared": {
+    "newReviewedUnchangedPins": 15,
+    "newDeployedSeals": 9,
+    "configurationsBySourceId": 10,
+    "configurationOrder": "startup call order; auditor lists Dacheng last, keyed identity exact"
+  },
+  "auditedDraft": {
+    "expectedSha256": "de72c771157eadbd103d87c120eb964ba4974eea482a9109f952953a990df9e6",
+    "runnerSha256": "751b4c9f1f0de9eb86fbc8a437eeece062e660ed9e394441f48cee3b2c79846d",
+    "preservedLocalDirectory": "/workspace/scratch/82170c2f696a/blade-group-preflight-v21-20261026/audited-draft",
+    "finalExpectedSha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5",
+    "onlyExpectedChange": "baseMain a09d50d3fa5269a6555d15861471a16699a0139f -> published V20 9ff2dfce1f79d6ff149df9208459f7da49ed03cd",
+    "onlyRunnerChange": "resulting manifest SHA literal",
+    "pinsSealsObservationsByteEquivalent": true
+  },
+  "actualRootPreflightPending": true
+}
