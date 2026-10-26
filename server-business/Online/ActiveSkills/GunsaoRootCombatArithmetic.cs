@@ -27,7 +27,7 @@ internal static class GunsaoRootCombatArithmetic
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
         ValidateSourceTableBytes(File.ReadAllBytes(Path.Combine(root, "native", "skills.txt")));
-        var config = GunsaoSourceConfig.Read(2337, 1,
+        var config = GunsaoSourceConfig.ReadOriginalLiteral(2337, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "gunsao", "2337.lua")));
         ValidateConfiguration(config); return config;

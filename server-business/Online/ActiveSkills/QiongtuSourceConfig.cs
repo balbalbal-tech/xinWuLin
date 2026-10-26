@@ -4,8 +4,8 @@ using System.Text;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// One byte-pinned2336 L1 configuration file. Original data is read through
-// the existing bounded NEW Lua bridge. No original GS binary or gameplay runs.
+// Byte-pinned2336 L1 configuration. Legacy Read retains its bounded VM API;
+// the existing production parameter owner uses ReadOriginalLiteral.
 internal static class QiongtuSourceConfig
 {
     internal const string FunctionsHash="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
@@ -13,10 +13,7 @@ internal static class QiongtuSourceConfig
     private static readonly string[] Categories=["SKILL_LEVEL_BASE_ATTRIB","SKILL_LEVEL_COST_ATTRIB","SKILL_LEVEL_MISSLE_ATTRIB","SKILL_MAGIC_DAMAGE_ATTRIB","SKILL_MAGIC_STATE_ATTRIB","SKILL_MAGIC_IMME_ATTRIB"];
     internal static TumoSourceConfiguration Read(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
-        if(level!=1)throw new NotSupportedException("qiongtu_source_L1_only");
-        if(sourceId!=2336)throw new NotSupportedException("qiongtu_only_source2336");
-        const int length=1354; const string hash=SourceHash;
-        byte[] f=RequireOriginal(functions,7016,FunctionsHash),s=RequireOriginal(script,length,hash);
+        var(f,s)=PrepareOriginal(sourceId,level,functions,script);
         using var reader=new PrivateReader(f,s,sourceId);var records=new List<TumoSourceRecord>();
         for(int category=0;category<Categories.Length;category++)
         {
@@ -30,6 +27,30 @@ internal static class QiongtuSourceConfig
             }
             if(!ended)throw new InvalidDataException("qiongtu_configuration_unterminated");
         }
+        return Complete(sourceId,level,records);
+    }
+    // Nonexecuting existing L1 consumer; legacy Read retains its VM path.
+    internal static TumoSourceConfiguration ReadOriginalLiteral(int sourceId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        var(f,s)=PrepareOriginal(sourceId,level,functions,script);
+        int maximum=SourceSkillConfiguration.Current.Require(sourceId).MaxLevel
+            ??throw new InvalidDataException("qiongtu_source_level_domain");
+        var records=SourceSkillLiteralReader.ReadLevel(f,s,level,maximum)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToList();
+        return Complete(sourceId,level,records);
+    }
+    private static (byte[] Helper,byte[] Script) PrepareOriginal(int sourceId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        if(level!=1)throw new NotSupportedException("qiongtu_source_L1_only");
+        if(sourceId!=2336)throw new NotSupportedException("qiongtu_only_source2336");
+        const int length=1354; const string hash=SourceHash;
+        byte[] f=RequireOriginal(functions,7016,FunctionsHash),s=RequireOriginal(script,length,hash);
+        return (f,s);
+    }
+    private static TumoSourceConfiguration Complete(int sourceId,int level,List<TumoSourceRecord> records)
+    {
         var costs=records.Where(r=>r.Category==Categories[1]).ToArray();
         if(costs.Length!=1||costs[0].Index!=1||costs[0].Value!="cost_mana_point,1")throw new InvalidDataException("qiongtu_exact_MP1");
         return new(sourceId,level,records.AsReadOnly(),1);

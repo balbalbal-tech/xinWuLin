@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v19.json"));
-if(Hash(expectedBytes)!="f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v20.json"));
+if(Hash(expectedBytes)!="3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -69,6 +69,10 @@ foreach(var pin in expected.GetProperty("pinnedDamageOriginalFiles").EnumerateAr
 foreach(var pin in expected.GetProperty("beggarOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_beggar_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("monsterStickOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_monster_stick_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -260,6 +264,23 @@ foreach(var pin in expected.GetProperty("beggarL1Configurations").EnumerateArray
  string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration)),typedSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(typed,typed.GetType()));
  if(configurationSha256!=pin.GetProperty("configurationSha256").GetString()||typedSha256!=pin.GetProperty("typedSha256").GetString())throw new InvalidDataException("preflight_beggar_configuration_pin:"+id);
  Record("beggarL1Configuration",new{sourceSkillId=id,level,configurationSha256,typedSha256,configuration,typed});
+}
+// Existing original NPC-primary parameter sources only; no monster AI,
+// snapshot capture, Resolve, child/missile dispatch or probability/RNG call.
+QiongtuRootCombatArithmetic.ValidateSource();GunsaoRootCombatArithmetic.ValidateSource();
+foreach(var pin in expected.GetProperty("monsterStickL1Configurations").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ if(id is not(2336 or 2337)||level!=1)throw new InvalidDataException("preflight_monster_stick_configuration_domain");
+ var definition=SourceSkillConfiguration.Current.Require(id);
+ if(definition.SourceLine!=pin.GetProperty("masterLine").GetInt32()||definition.RawRowSha256!=pin.GetProperty("masterRowSha256").GetString())throw new InvalidDataException("preflight_monster_stick_master_pin");
+ string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+ byte[] helper=File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),script=File.ReadAllBytes(Path.Combine(root,id==2336?"qiongtu":"gunsao",id+".lua"));
+ var configuration=id==2336?QiongtuSourceConfig.ReadOriginalLiteral(id,level,helper,script):GunsaoSourceConfig.ReadOriginalLiteral(id,level,helper,script);
+ if(id==2336)QiongtuRootCombatArithmetic.ValidateConfiguration(configuration);else GunsaoRootCombatArithmetic.ValidateConfiguration(configuration);
+ var parameters=SourceDamageMonsterParameters.Parse(configuration);
+ string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration)),parameterSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(parameters));
+ if(configurationSha256!=pin.GetProperty("configurationSha256").GetString()||parameterSha256!=pin.GetProperty("parameterSha256").GetString())throw new InvalidDataException("preflight_monster_stick_configuration_pin:"+id);
+ Record("monsterStickL1Configuration",new{sourceSkillId=id,level,configurationSha256,parameterSha256,configuration,parameters});
 }
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {

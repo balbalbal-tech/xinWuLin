@@ -1,0 +1,123 @@
+{
+  "baseCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "publishedV19ExpectedSha256": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+  "sourcePacketManifestSha256": "b9576b843073c00f6fbbe6d264b0a8e0635596653ad6984bc5012186b518ec9e",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+      "sha256": "261b672b45560b10c7173ea6fa777311c6e5bc31740656f56580df272a4b301c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+      "sha256": "a96c13583d63752bea04ab4d7845495a3a8f88f68c726021f5006269ca515aa1"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+      "sha256": "ad882981daa51e82680ddf03c7b4370f102b0152ce30634cce1860340c774290"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+      "sha256": "f502e2b6da23495ff16272d0ea952f6896ddfa9973ddfe0ef982b5680a244f29"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    }
+  ],
+  "alreadySealedDirectDependencies": [
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "sha256": "a400dba5ef1327fddda14d0b0d13dc796c000601ab1d1bc7575bfcbc068dd464"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "sha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a"
+    }
+  ],
+  "helperAndMasterAlreadySealed": "jingangOriginalFiles",
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "CombatSkills/Resources/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+    "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+    "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+    "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+    "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+    "tools/configuration-startup-preflight/expected.v20.json"
+  ],
+  "expectedV20Sha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+  "reviewedSourceCount": 113,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 29,
+  "newObservations": [
+    {
+      "step": "monsterStickL1Configuration",
+      "sourceSkillId": 2336,
+      "level": 1
+    },
+    {
+      "step": "monsterStickL1Configuration",
+      "sourceSkillId": 2337,
+      "level": 1
+    }
+  ],
+  "previousLines": 98,
+  "previousNoncheckpointLinesExpectedByteIdentical": 97,
+  "checkpointOnlyChange": {
+    "sourcesBefore": 107,
+    "sourcesAfter": 113
+  },
+  "expectedLines": 100,
+  "priorRunnerInverseByteExact": true,
+  "priorManifestInverseByteExact": true,
+  "historyLocksUnchanged": {
+    "expected.v9.json": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+    "expected.v11.json": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+    "expected.v8.json": "cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8",
+    "expected.v12.json": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+    "expected.v5.json": "15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743",
+    "expected.v2.json": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+    "expected.v17.json": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+    "expected.v16.json": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+    "expected.v13.json": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+    "expected.v18.json": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+    "expected.v19.json": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+    "expected.v14.json": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+    "expected.v1.json": "44bad5e96ae0aa43f5def28dc51d96354a4a16f8c959d2c20f2d322a17bfaefd",
+    "expected.v15.json": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+    "expected.v10.json": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+    "expected.v3.json": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44",
+    "expected.v4.json": "cbca2e9c6f1883f697bd4d8883d2945996cb60b534a5e00fffa3e50ab9402924",
+    "expected.v6.json": "94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd",
+    "expected.v7.json": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd"
+  },
+  "componentReferenceHostSha256": "a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952",
+  "componentReferences": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tools/configuration-startup-preflight/bin/Release/net8.0",
+  "rootActualHostAndV20Preflight": "PENDING_ROOT"
+}

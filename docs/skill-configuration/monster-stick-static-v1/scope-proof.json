@@ -1,0 +1,58 @@
+{
+  "baseCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "extractionProofs": [
+    {
+      "family": "Qiongtu",
+      "legacyReadInverseByteExact": true,
+      "preparationAndCompletionBlocksExact": true,
+      "validationIdentityNativeReaderTailUnchanged": true,
+      "consumerOneCallInverseExact": true
+    },
+    {
+      "family": "Gunsao",
+      "legacyReadInverseByteExact": true,
+      "preparationAndCompletionBlocksExact": true,
+      "validationIdentityNativeReaderTailUnchanged": true,
+      "consumerOneCallInverseExact": true
+    }
+  ],
+  "legacyNativeQueryBudgetsAndUsingDisposeUnchanged": true,
+  "newStaticCatalogDependencyAfterOldIdentityGates": true,
+  "consumerPrivateCachesAndFullFiveRecordGuardsUnchanged": true,
+  "SourceDamageMonsterParseUnchanged": true,
+  "initialLaunch": {
+    "status": "FAILED_BEFORE_CHECKER_ENTRY",
+    "reason": "Private=false dependencies omitted from runtime deps; Host FileNotFound despite symlinks",
+    "stderrSha256": "ae9a6730069960458c1d4ed2f4e3b8712074bc846a149d1dbc2ce19281937ab3",
+    "stdoutBytes": 0,
+    "nativeOrGameplayCodeExecuted": false
+  },
+  "resolvedLaunch": {
+    "status": "PASS",
+    "method": "BCL-only same-output launcher registers frozen managed baseline resolver before loading checker",
+    "baselineIdentityChecked": true,
+    "managedDllTreesCopied": 0,
+    "focusedChecks": 47,
+    "stderrBytes": 0
+  },
+  "builds": [
+    {
+      "name": "component-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "b9f730ae3351a418b5b8d1639a6239daad98aa96370ad0e79dec20c3976e5d5f"
+    },
+    {
+      "name": "launcher-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "8b48bddcb6efe72f3ee422f394467843f8436609ba3ee1b2cb344d7314571fbb"
+    }
+  ],
+  "outputBudget": "Approximately1.7MiB including source/resources/build output; dependency links reuse immutable baseline",
+  "legacyReadPrivateVmResolveRngCastTickReplayExecuted": false,
+  "monsterAiSkillAdmissionDamageApplicationChanged": false,
+  "unusedGunsaoRawL1Unchanged": true,
+  "rootActualHostAndPreflight": "PENDING_ROOT"
+}

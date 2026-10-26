@@ -1,0 +1,96 @@
+{
+  "before": {
+    "mismatches": 5,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+        "expectedSha256": "261b672b45560b10c7173ea6fa777311c6e5bc31740656f56580df272a4b301c",
+        "checkoutSha256": "96077fbd18379aae8a75da23fe234ff90684ea1c67c4ec8eab08517e622f2a36",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+        "expectedSha256": "a96c13583d63752bea04ab4d7845495a3a8f88f68c726021f5006269ca515aa1",
+        "checkoutSha256": "dfeb1aa8957eaf8055a13042c75556d758193976976a39ebc7c662b79b10ec58",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+        "expectedSha256": "ad882981daa51e82680ddf03c7b4370f102b0152ce30634cce1860340c774290",
+        "checkoutSha256": "1cfc8d16c00102d0afc5c66403c9b68d645262ab52248dd833cfabc37523039c",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+        "expectedSha256": "f502e2b6da23495ff16272d0ea952f6896ddfa9973ddfe0ef982b5680a244f29",
+        "checkoutSha256": "bdbac3eae4f8af76010fd51cbc19c1d765b5bb82780d671cbc9462537c6cea25",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+        "expectedSha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+        "checkoutSha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+        "expectedSha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+        "checkoutSha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v20.json",
+        "expectedSha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+        "checkoutSha256": "db50d612dae4cf4d1e487d8ce0036c19fd9c0288bf8584ea1d277202fad053ee",
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "mismatches": 0,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+        "expectedSha256": "261b672b45560b10c7173ea6fa777311c6e5bc31740656f56580df272a4b301c",
+        "checkoutSha256": "261b672b45560b10c7173ea6fa777311c6e5bc31740656f56580df272a4b301c",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+        "expectedSha256": "a96c13583d63752bea04ab4d7845495a3a8f88f68c726021f5006269ca515aa1",
+        "checkoutSha256": "a96c13583d63752bea04ab4d7845495a3a8f88f68c726021f5006269ca515aa1",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+        "expectedSha256": "ad882981daa51e82680ddf03c7b4370f102b0152ce30634cce1860340c774290",
+        "checkoutSha256": "ad882981daa51e82680ddf03c7b4370f102b0152ce30634cce1860340c774290",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+        "expectedSha256": "f502e2b6da23495ff16272d0ea952f6896ddfa9973ddfe0ef982b5680a244f29",
+        "checkoutSha256": "f502e2b6da23495ff16272d0ea952f6896ddfa9973ddfe0ef982b5680a244f29",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+        "expectedSha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+        "checkoutSha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+        "expectedSha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+        "checkoutSha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v20.json",
+        "expectedSha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+        "checkoutSha256": "3dacd7b99a8bff0e4c3d9464b19d6567c19df81c7dc54ef7224c4e5bc7673e2d",
+        "match": true
+      }
+    ]
+  }
+}

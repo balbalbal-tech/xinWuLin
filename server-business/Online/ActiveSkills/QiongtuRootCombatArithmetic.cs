@@ -26,7 +26,7 @@ internal static class QiongtuRootCombatArithmetic
     {
         string root = Path.Combine(AppContext.BaseDirectory, "CombatSkills", "Resources");
         ValidateSourceTableBytes(File.ReadAllBytes(Path.Combine(root, "native", "skills.txt")));
-        var config = QiongtuSourceConfig.Read(2336, 1,
+        var config = QiongtuSourceConfig.ReadOriginalLiteral(2336, 1,
             File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(root, "qiongtu", "2336.lua")));
         ValidateConfiguration(config); return config;

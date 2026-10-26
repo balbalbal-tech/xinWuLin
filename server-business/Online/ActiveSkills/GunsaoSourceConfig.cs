@@ -14,8 +14,7 @@ internal static class GunsaoSourceConfig
     private static readonly string[] Categories=["SKILL_LEVEL_BASE_ATTRIB","SKILL_LEVEL_COST_ATTRIB","SKILL_LEVEL_MISSLE_ATTRIB","SKILL_MAGIC_DAMAGE_ATTRIB","SKILL_MAGIC_STATE_ATTRIB","SKILL_MAGIC_IMME_ATTRIB"];
     internal static TumoSourceConfiguration Read(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
-        if(sourceId!=SourceId||level!=1)throw new NotSupportedException("gunsao_source_L1_only");
-        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1354,SourceSha256);
+        var(f,s)=PrepareOriginal(sourceId,level,functions,script);
         using var reader=new PrivateReader(f,s);var records=new List<TumoSourceRecord>();
         for(int category=0;category<Categories.Length;category++)
         {
@@ -29,6 +28,28 @@ internal static class GunsaoSourceConfig
             }
             if(!terminated)throw new InvalidDataException("gunsao_source_unterminated");
         }
+        return Complete(sourceId,level,records);
+    }
+    // Nonexecuting existing L1 consumer; legacy Read retains its VM path.
+    internal static TumoSourceConfiguration ReadOriginalLiteral(int sourceId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        var(f,s)=PrepareOriginal(sourceId,level,functions,script);
+        int maximum=SourceSkillConfiguration.Current.Require(sourceId).MaxLevel
+            ??throw new InvalidDataException("gunsao_source_level_domain");
+        var records=SourceSkillLiteralReader.ReadLevel(f,s,level,maximum)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToList();
+        return Complete(sourceId,level,records);
+    }
+    private static (byte[] Helper,byte[] Script) PrepareOriginal(int sourceId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        if(sourceId!=SourceId||level!=1)throw new NotSupportedException("gunsao_source_L1_only");
+        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1354,SourceSha256);
+        return (f,s);
+    }
+    private static TumoSourceConfiguration Complete(int sourceId,int level,List<TumoSourceRecord> records)
+    {
         var result=new TumoSourceConfiguration(sourceId,level,records.AsReadOnly(),ManaCost);
         Validate(result);return result;
     }

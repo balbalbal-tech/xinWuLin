@@ -34,14 +34,25 @@ public sealed class NavigationMesh
 
     public static NavigationMesh Load(string path)
     {
-        if (new FileInfo(path).Length > 64*1024*1024) throw new InvalidDataException("navigation_payload_too_large");
         using var doc=JsonDocument.Parse(ReadPayload(path));
         return FromJson(doc.RootElement.GetProperty("navigation"));
     }
     public static byte[] ReadPayload(string path)
     {
-        if(new FileInfo(path).Length>64*1024*1024)throw new InvalidDataException("navigation_payload_too_large");
-        return DecodePayload(File.ReadAllBytes(path),path.EndsWith(".gz",StringComparison.OrdinalIgnoreCase));
+        using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+        return DecodePayload(ReadBoundedPayload(input),path.EndsWith(".gz",StringComparison.OrdinalIgnoreCase));
+    }
+    // One handle and one captured length; growth cannot drive an unbounded allocation.
+    // This detects length changes, not same-length concurrent rewrites/atomic content identity.
+    private static byte[] ReadBoundedPayload(Stream input)
+    {
+        long capturedLength=input.Length;
+        if(capturedLength<0||capturedLength>64L*1024*1024)throw new InvalidDataException("navigation_payload_too_large");
+        byte[] bytes=new byte[(int)capturedLength];
+        try { input.ReadExactly(bytes); }
+        catch(EndOfStreamException error) { throw new InvalidDataException("navigation_payload_changed",error); }
+        if(input.ReadByte()!=-1)throw new InvalidDataException("navigation_payload_changed");
+        return bytes;
     }
     public static byte[] DecodePayload(byte[] data,bool compressed)
     {

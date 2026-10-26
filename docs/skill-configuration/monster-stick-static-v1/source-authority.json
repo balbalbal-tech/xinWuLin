@@ -1,0 +1,161 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceFiles": [
+    {
+      "path": "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+      "sourceSkillId": 2336,
+      "upstreamPath": "\\script\\skill\\\u4e10\u5e2e\u6c61\u8863\\\u7a77\u9014\u68cd\u6cd5.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+      "gitBlob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "sourceMaximumLevel": 1,
+      "masterLine": 2031,
+      "masterRowSha256": "c95d1f2c24b8d535d2239bf9d21e4c52d162d7fced9ba5016b78fd86544ab5d9"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+      "sourceSkillId": 2337,
+      "upstreamPath": "\\script\\skill\\\u4e10\u5e2e\u6c61\u8863\\\u68cd\u626b\u516d\u5408.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+      "gitBlob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "sourceMaximumLevel": 1,
+      "masterLine": 2032,
+      "masterRowSha256": "c89ee01ee06cf4ed2517c1840e408f8df65a7ddb62788221b90d43344a269251"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    }
+  ],
+  "completeFiveRecordConfigurations": [
+    {
+      "sourceSkillId": 2336,
+      "level": 1,
+      "configurationSha256": "8121e23827996e729a81c48e48e0a97003733965c35b72a53c611fc9347679ed",
+      "configuration": {
+        "SkillId": 2336,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,432,432,432,432,432,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      },
+      "parameterSha256": "a935a4bc77bacb524c4479c22c0d85fa692935114ca0d5c32a90b7de3c431ba8",
+      "parameters": {
+        "Coefficients": {
+          "A": 432,
+          "B": 432,
+          "C": 432,
+          "D": 432,
+          "E": 432,
+          "F": 0,
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 2031,
+      "masterRowSha256": "c95d1f2c24b8d535d2239bf9d21e4c52d162d7fced9ba5016b78fd86544ab5d9"
+    },
+    {
+      "sourceSkillId": 2337,
+      "level": 1,
+      "configurationSha256": "d55590692b23b2c881dbf3f8569d80d068872540d2333b3040231893b603c3a9",
+      "configuration": {
+        "SkillId": 2337,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,162,162,162,162,162,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      },
+      "parameterSha256": "842a20d6b0e5c510a65158d463bb7c1572bc1eb786203abffaf581ed0ae4f663",
+      "parameters": {
+        "Coefficients": {
+          "A": 162,
+          "B": 162,
+          "C": 162,
+          "D": 162,
+          "E": 162,
+          "F": 0,
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 2032,
+      "masterRowSha256": "c89ee01ee06cf4ed2517c1840e408f8df65a7ddb62788221b90d43344a269251"
+    }
+  ],
+  "existingTypedConsumer": "SourceDamageMonsterParameters.Parse remains strict2336/2337 L1 with five ordered records and M0",
+  "sourceOnlyCompanionWitness": "Sub2340/2342 probability30/factor20 and missile-collide0 remain configuration witnesses, not new dispatch",
+  "costProfileIndependent": true
+}

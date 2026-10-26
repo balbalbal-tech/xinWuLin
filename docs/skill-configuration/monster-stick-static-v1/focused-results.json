@@ -1,0 +1,126 @@
+{
+  "status": "MONSTER_STICK_STATIC_PASS",
+  "checks": 47,
+  "configurations": [
+    {
+      "sourceSkillId": 2336,
+      "level": 1,
+      "configurationSha256": "8121e23827996e729a81c48e48e0a97003733965c35b72a53c611fc9347679ed",
+      "configuration": {
+        "SkillId": 2336,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,432,432,432,432,432,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      },
+      "parameterSha256": "a935a4bc77bacb524c4479c22c0d85fa692935114ca0d5c32a90b7de3c431ba8",
+      "parameters": {
+        "Coefficients": {
+          "A": 432,
+          "B": 432,
+          "C": 432,
+          "D": 432,
+          "E": 432,
+          "F": 0,
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 2031,
+      "masterRowSha256": "c95d1f2c24b8d535d2239bf9d21e4c52d162d7fced9ba5016b78fd86544ab5d9"
+    },
+    {
+      "sourceSkillId": 2337,
+      "level": 1,
+      "configurationSha256": "d55590692b23b2c881dbf3f8569d80d068872540d2333b3040231893b603c3a9",
+      "configuration": {
+        "SkillId": 2337,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,30"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,20"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "missle_collide_npc_missle,0"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life_monster,162,162,162,162,162,0,0,0,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 1
+      },
+      "parameterSha256": "842a20d6b0e5c510a65158d463bb7c1572bc1eb786203abffaf581ed0ae4f663",
+      "parameters": {
+        "Coefficients": {
+          "A": 162,
+          "B": 162,
+          "C": 162,
+          "D": 162,
+          "E": 162,
+          "F": 0,
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 2032,
+      "masterRowSha256": "c89ee01ee06cf4ed2517c1840e408f8df65a7ddb62788221b90d43344a269251"
+    }
+  ],
+  "legacyReadInvoked": false,
+  "privateVmInvoked": false,
+  "resolveRngCastTickReplayLuaGsExecuted": false,
+  "monsterAiChildOrDamageExecutionChanged": false
+}

@@ -1,0 +1,43 @@
+{
+  "productionUniqueFileCount": 5,
+  "host": {
+    "dllSha256": "5f3a9d272ac7ced558a6b5610f1354a0b16df36232d0aa3cc32178a7fb129831",
+    "pdbSha256": "dd918c0d9cacbc79b79938fea6b8fbff458428cf1f64ab195e082d68529f70f1",
+    "documentCount": 689,
+    "mismatchCount": 0
+  },
+  "shared": {
+    "dllSha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8",
+    "pdbSha256": "4bf35ce769f550a67725757e81b6758a2b80e3c3ceaf21f6504ee902f27bab8d",
+    "documentCount": 174,
+    "mismatchCount": 0
+  },
+  "actualCombinedBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "preflight": {
+    "version": 20,
+    "lines": 100,
+    "sha256": "e0b74753a4adf91ffe47514e6d4fdfe89563cfdab39309806bc38a7e565eac4d",
+    "priorNonCheckpointLinesUnchanged": 97,
+    "sourcePinsBefore": 107,
+    "sourcePinsAfter": 113,
+    "resources": 43,
+    "runtimeSources": 29,
+    "newObservations": 2
+  },
+  "components": {
+    "monsterStickFocusedChecks": 47,
+    "navigationBoundedChecks": 16,
+    "additionalFullClientBuildThisBatch": false,
+    "additionalClickReachFixtureThisBatch": false
+  },
+  "scope": "Actual combined Host and Shared compile/PDB proof plus configuration-only preflight. Component tests remain separately scoped. No gameplay, Lua/GS, cast, RNG, listener, network, engine or user saves.",
+  "limitations": [
+    "Only existing2336/2337 private L1 parameter readers are static; no monster AI or execution expansion.",
+    "Initial thin checker assembly-load failure is preserved and does not count as a production guard result. BCL resolver is tooling only.",
+    "Navigation read budget is encoded payload allocation limit plus separate decoded output limit, not total RAM cap or atomic content identity.",
+    "The previous full-client and52click checks remain historical a09d50d evidence; not claimed rerun for this Shared body-only loader change."
+  ]
+}
