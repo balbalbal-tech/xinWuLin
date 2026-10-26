@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED_RUNTIME_STARTUP",
+  "process": {
+    "startedUtc": "2026-10-26T05:14:35Z",
+    "finishedUtc": "2026-10-26T05:14:35Z",
+    "exitCode": 153,
+    "timeoutSeconds": 110,
+    "killAfterSeconds": 5,
+    "attempt": 1
+  },
+  "runLogBytes": 0,
+  "inProcessResultProduced": false,
+  "validatorCheckpointsRecorded": [],
+  "nativeImportAttemptCount": null,
+  "configurationStateObserved": null,
+  "limitations": "No in-process checkpoint was captured. Do not infer pass, configuration transition, or native-import zero from an empty log. The product validators were not retried.",
+  "diagnosticRuntimeProbe": {
+    "probe": "dotnet --info only, no project assemblies",
+    "exitCode": 153,
+    "fileLimitKiB": 2048
+  },
+  "syscallTracing": "unavailable: ptrace denied; no escalation or bypass"
+}

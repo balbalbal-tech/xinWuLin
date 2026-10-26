@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "phase": "complete",
+  "inputManifestSha256": "303724e0cdfe725e9b5fb909ed5a506de043e4d9ba3c9c97110c80792ab8d819",
+  "nativeImportAttempts": 0,
+  "configurationInitiallyInitialized": false,
+  "configurationAfterActionInitialized": false,
+  "configurationAfterRootInitialized": true,
+  "configurationIdentity": "9B14A89BF32CA3CF7C43813CE9BE7DE9DE5D2FB61B4A6C5CA578AE5765777AED",
+  "attemptedValidators": [
+    "BladeActionDefinitions.ValidateOriginalSources(string)",
+    "BladeRootCombatDefinitions.ValidateOriginalSources(string)"
+  ],
+  "loadedProductAssemblies": [
+    "Jianxia2.BusinessScripts",
+    "Jianxia2.Shared",
+    "Jianxia2.BusinessHost",
+    "GsFoundation.WalkStep"
+  ],
+  "events": [
+    {
+      "step": "inputPins",
+      "evidence": {
+        "actualBaseDirectory": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/",
+        "sourceFiles": 110,
+        "assemblyFiles": 71,
+        "deploymentDataFiles": 82
+      }
+    },
+    {
+      "step": "nativeGuardInstalled",
+      "evidence": {
+        "assembly": "Jianxia2.BusinessScripts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "failClosed": true
+      }
+    },
+    {
+      "step": "embeddedPins",
+      "evidence": {
+        "count": 43
+      }
+    },
+    {
+      "step": "actionValidator",
+      "evidence": {
+        "status": "pass",
+        "runtimeConfigurationInitialized": false,
+        "nativeImportAttempts": 0
+      }
+    },
+    {
+      "step": "rootValidator",
+      "evidence": {
+        "status": "pass",
+        "runtimeConfigurationInitialized": true,
+        "configurationIdentity": "9B14A89BF32CA3CF7C43813CE9BE7DE9DE5D2FB61B4A6C5CA578AE5765777AED",
+        "nativeImportAttempts": 0
+      }
+    },
+    {
+      "step": "postPins",
+      "evidence": {
+        "unchanged": true,
+        "nativeImportAttempts": 0
+      }
+    }
+  ],
+  "error": null,
+  "scope": "Only two exact source validators and configuration-state inspection; no Host entry/constructor, aggregate startup, Lua/GS VM, resolver/evaluator, cast/RNG, network/listener, engine, store/save or RuntimeSkillCostSource.ValidateStartup.",
+  "limitations": "Root initializes managed immutable configuration/caches and code-page registration. This is not full 26-row runtime-source validation, every lazy parameter getter, gameplay, or original runtime equivalence."
+}

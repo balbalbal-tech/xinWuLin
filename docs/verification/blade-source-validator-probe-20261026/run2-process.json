@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "attempt": 2,
+  "startedUtc": "2026-10-26T05:19:33.079543+00:00",
+  "finishedUtc": "2026-10-26T05:19:34.406015+00:00",
+  "exitCode": 0,
+  "durationSeconds": 1.3264648040058091,
+  "timeoutSeconds": 110,
+  "killGraceSeconds": 5,
+  "combinedOutputBudgetBytes": 1048576,
+  "combinedOutputReadBytes": 838,
+  "savedLogBytes": 838,
+  "resultBudgetBytes": 262144,
+  "terminationReason": null,
+  "sentSigterm": false,
+  "sentSigkill": false,
+  "coreDumpLimitBytes": 0,
+  "processFileSizeLimit": "inherited unlimited; persistent output separately supervised",
+  "command": [
+    "/workspace/scratch/82170c2f696a/recovery-20261024/sdk/dotnet",
+    "exec",
+    "--runtimeconfig",
+    "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+    "--depsfile",
+    "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.deps.json",
+    "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/ReadOnlyBladeAudit20261026.dll",
+    "/workspace/scratch/82170c2f696a/audit-blade-runtime-initializers-20261026/input-manifest.json",
+    "/workspace/scratch/82170c2f696a/audit-blade-runtime-initializers-20261026/run2-result.json"
+  ]
+}

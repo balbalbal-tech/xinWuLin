@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": 1,
+  "purpose": "read-only-two-validator-integration-not-Host-or-gameplay",
+  "repositoryRoot": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src",
+  "deploymentRoot": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0",
+  "expectedV21": {
+    "path": "tools/configuration-startup-preflight/expected.v21.json",
+    "bytes": 55630,
+    "sha256": "f1bb24743fc3221a6f982f9be2f71f08759c36ca3b1b34f54fdf014a64e18ac5"
+  },
+  "expectedRuntimeIdentity": "9B14A89BF32CA3CF7C43813CE9BE7DE9DE5D2FB61B4A6C5CA578AE5765777AED",
+  "assemblies": [
+    {
+      "path": "Admission1228.dll",
+      "bytes": 39424,
+      "sha256": "cd65455d5229ae83e78e5e0ef078af782c605daaa13985933aa8088b753903bb"
+    },
+    {
+      "path": "GsFoundation.ActiveAiOwnership.dll",
+      "bytes": 44544,
+      "sha256": "3c441885259d02a7632bf1419a5eb5b9395d0f8c12e04a38d635f39d243200d8"
+    },
+    {
+      "path": "GsFoundation.ActiveEnemySearch.dll",
+      "bytes": 38400,
+      "sha256": "7922fa05564b9cfa66ae533e040f8171c88963faf43481b940eda4ece8931a2b"
+    },
+    {
+      "path": "GsFoundation.ActorCommands.dll",
+      "bytes": 12288,
+      "sha256": "aae4a1efcdca7f0229fdea8b1082a4738ce1fdeb25f0103380390b10b9be7164"
+    },
+    {
+      "path": "GsFoundation.ActorInitialization.dll",
+      "bytes": 13824,
+      "sha256": "afc05cb90ea28894189007d06326bd09e488d0e44d393618cc2ed93fe89add01"
+    },
+    {
+      "path": "GsFoundation.ActorSubobjects.dll",
+      "bytes": 12800,
+      "sha256": "b0b2c25dcffa3e153315c5773fa7a88b162568d5a3894dbf416113035ca75d34"
+    },
+    {
+      "path": "GsFoundation.AllocationArithmetic.dll",
+      "bytes": 4608,
+      "sha256": "9a01f1b8ae3ea871bff4e3ccbb50a046b3a1c41420b281b336f11d51f673059d"
+    },
+    {
+      "path": "GsFoundation.AttributeConstruction.dll",
+      "bytes": 14848,
+      "sha256": "fb8868a906d7697713bab3ea5e8529fe656fa2124d2dd0016f1269234b57323c"
+    },
+    {
+      "path": "GsFoundation.AttributeFreshReset.dll",
+      "bytes": 13312,
+      "sha256": "afe91c20890ba856b66fbac9b5fe861c05915109f6ab6cfe1c7dc651e9acc707"
+    },
+    {
+      "path": "GsFoundation.AttributePackets.dll",
+      "bytes": 9728,
+      "sha256": "3aeeaac9c1c24db17d2147a4801ff6bb67b8489b0da1c6ee9aad63bdfc6dec8c"
+    },
+    {
+      "path": "GsFoundation.CharacterConstruction.dll",
+      "bytes": 10240,
+      "sha256": "646bbbebd4b41e1f530b8d9024bbfc2b851af4d2fbc94395b93effe7ad486c8a"
+    },
+    {
+      "path": "GsFoundation.CheckerComposition.dll",
+      "bytes": 8704,
+      "sha256": "720254efd98a99deb7b68e2b804151919dd2c805d46592b4ade267ce90afb751"
+    },
+    {
+      "path": "GsFoundation.CheckerDrain.dll",
+      "bytes": 7680,
+      "sha256": "c6f4418eb69b4c4e941e9d9789d8de5c19bb1577a699893ebb60550e470b37db"
+    },
+    {
+      "path": "GsFoundation.CheckerRouting.dll",
+      "bytes": 13312,
+      "sha256": "7298022f14e22e0959a2ee8de4c6e39cf92a014ebd06e71d2d7cb36db250da5e"
+    },
+    {
+      "path": "GsFoundation.Ef8ManagedStorage.dll",
+      "bytes": 27136,
+      "sha256": "b73a22f5b90b00238c58e27ebfc50dd4b1a9799c34cdeb013677d3a8e6ef82a9"
+    },
+    {
+      "path": "GsFoundation.EquipmentAttackSource.dll",
+      "bytes": 25088,
+      "sha256": "4a800969c09cbb8091f8149f43f0696aaa64e8feb1159189b51c1fbca3c46422"
+    },
+    {
+      "path": "GsFoundation.EventCenterStatistics.dll",
+      "bytes": 7680,
+      "sha256": "ce3bed114b01dc9f6872ecd496996c9866a80696f7aada2c9a022347b0bed79e"
+    },
+    {
+      "path": "GsFoundation.HeartbeatMaintenance.dll",
+      "bytes": 48128,
+      "sha256": "10646c6183e4674d119cf46cb489c41dbe131b8f312c0f81275be014e1cbbfaa"
+    },
+    {
+      "path": "GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 6656,
+      "sha256": "2569800a49f8475e48e94a4c5b28d0b23288899b052655dac7b6ea9d1244d283"
+    },
+    {
+      "path": "GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 12288,
+      "sha256": "3b7f3f297288bddd38b8881fc561289284021da86a737ca1b05e496feb8dcc26"
+    },
+    {
+      "path": "GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "796e56dad0e62adc9d9f646a8c637606911ba5ec6c1c74b0aafe9c843b020ea4"
+    },
+    {
+      "path": "GsFoundation.Lifecycle.dll",
+      "bytes": 40960,
+      "sha256": "d7161566c980d351b80dc683364825ae9357531d5a5e9696aa43f0b6ecdfd5fd"
+    },
+    {
+      "path": "GsFoundation.MobileRegionSampling.dll",
+      "bytes": 28160,
+      "sha256": "649abde8c0836b905cd97f5f3a116002e3f1009a5693d0585d142d4297b986dc"
+    },
+    {
+      "path": "GsFoundation.MovementOccupancy.dll",
+      "bytes": 11264,
+      "sha256": "d74b080825e3013687118742040bfa9e7de49e0e049c3ee144831abd0ccae9be"
+    },
+    {
+      "path": "GsFoundation.MovementProbe.dll",
+      "bytes": 16896,
+      "sha256": "3b92e54c568848680fe9db0c71853c0a2008d396b4534888d229b2ff0752a062"
+    },
+    {
+      "path": "GsFoundation.NativeSkill701.dll",
+      "bytes": 721920,
+      "sha256": "e5779a1c9cf51e4e3defebfe1068d05dcd1e4bfe7ec84c8b6a2e919c79b7cd56"
+    },
+    {
+      "path": "GsFoundation.NpcChild1240.dll",
+      "bytes": 12800,
+      "sha256": "3bf67fa87f3dd24a9b1876fb77e91048b64a5b427a9faca9cc61b95742439b71"
+    },
+    {
+      "path": "GsFoundation.NpcChild1388.dll",
+      "bytes": 9728,
+      "sha256": "b49e09d640dc11733f8682dc07f40452c3b0c6cb66c559c1409ce566062335ef"
+    },
+    {
+      "path": "GsFoundation.NpcChild14d8.dll",
+      "bytes": 30208,
+      "sha256": "cdaef72b6cf1a3e9d84ffb23e3df8ce3b32dd21451aed7494f9503abddc7a9fb"
+    },
+    {
+      "path": "GsFoundation.NpcConstructionPrerequisites.dll",
+      "bytes": 6656,
+      "sha256": "5fd9a09acecbc8a4799a2e5bc8adbb4f3bc2a62d3e926208f0ae2c7b307a57d5"
+    },
+    {
+      "path": "GsFoundation.NpcFreshConstruction.dll",
+      "bytes": 158208,
+      "sha256": "df0306f4fd3ed6e8c651df8be9d10faa306ab17bf1c469685973e20ecf09c842"
+    },
+    {
+      "path": "GsFoundation.NpcLateChildren.dll",
+      "bytes": 10752,
+      "sha256": "7b6e9b5ca26311f79331cbfa276f43550d60a97febe9741afac8d03613feeee9"
+    },
+    {
+      "path": "GsFoundation.PassiveRegeneration1228.dll",
+      "bytes": 42496,
+      "sha256": "571e0c1406e9f5a6d61c1e3cf9fb2afbcaf1a49a83ad7914675966b8373d46c5"
+    },
+    {
+      "path": "GsFoundation.PlayerBaseAttributes.dll",
+      "bytes": 16896,
+      "sha256": "02a057e1bcae415d25c56db10c4e6169b32fb8470479135a8a492655278ad97f"
+    },
+    {
+      "path": "GsFoundation.PlayerBaseRecordSource.dll",
+      "bytes": 14336,
+      "sha256": "86e90449f384eda6c678538a58c533b8034c03093d52602ec3b2c87c6366fa4f"
+    },
+    {
+      "path": "GsFoundation.PlayerCallbackBinding.dll",
+      "bytes": 8192,
+      "sha256": "82d21e1496561a21d48798c2b8f6ffd429aeef9bb2779565c17d92457af46e5d"
+    },
+    {
+      "path": "GsFoundation.PlayerLocalQueueConsumer.dll",
+      "bytes": 10752,
+      "sha256": "6acb45019759c660371901795335f17168eacdf98f8a0b38aae9a48758cfdc9b"
+    },
+    {
+      "path": "GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "59ced1c8507f45db0a91e3689c55a010be0a8be7be97cb277bb479457ce1cdfd"
+    },
+    {
+      "path": "GsFoundation.PlayerPreCheckerLeaves.dll",
+      "bytes": 6144,
+      "sha256": "7742304d4258c7275015ac2538956a5bcf1da7bb4e703d85475fe39568f078b0"
+    },
+    {
+      "path": "GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8704,
+      "sha256": "c0b74adad208677e1e118b2c60f098a1416a638acd75e9617266084ca1747b8e"
+    },
+    {
+      "path": "GsFoundation.PlayerTaskStateBinding.dll",
+      "bytes": 156160,
+      "sha256": "0f58bef9a1c353fd6ec87eb226662e6b0c18d0a2cab137890b8ad7ab9e7d9ae7"
+    },
+    {
+      "path": "GsFoundation.PlayerZeroAttackSource.dll",
+      "bytes": 13824,
+      "sha256": "c04b6bbadbee5311a5d64220bc2ab70a18b647df276c8b4b84bea62416fc2219"
+    },
+    {
+      "path": "GsFoundation.RegionReceivers.dll",
+      "bytes": 6656,
+      "sha256": "49bfa3e489ae9769eee6d6437b0e5862452420be4b3cf995f0ac8a260f7157a0"
+    },
+    {
+      "path": "GsFoundation.RegionTopology.dll",
+      "bytes": 12800,
+      "sha256": "2bcc9310f2be9686c2128dc428e38dae365c28710a54fb92e3f4d840db0f4a27"
+    },
+    {
+      "path": "GsFoundation.RelationVectorBinding.dll",
+      "bytes": 24064,
+      "sha256": "e06ceeaccffae65c8c9268dd5497ca6dfc15d7797c5d10969f7ce2b58b0fa758"
+    },
+    {
+      "path": "GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 13824,
+      "sha256": "ce6606af8276b80e072fb51b737d636c54bf94cccfb7759008b38f993a255ded"
+    },
+    {
+      "path": "GsFoundation.SendBuffer.dll",
+      "bytes": 24064,
+      "sha256": "0e3e15e05cfb3207b16d109d5ecb5e83f9dee9ec4e4062a791fed5729a3692e9"
+    },
+    {
+      "path": "GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 8704,
+      "sha256": "23ee8ede6226618d0cef60da51321d9bf34034f0824249bbffb526991b3ff7cd"
+    },
+    {
+      "path": "GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 6144,
+      "sha256": "97856c7c5142e36fbee3b9e9ba107a39229620a4f7e73b25a164e0be2ea61432"
+    },
+    {
+      "path": "GsFoundation.SourceFrameClock.dll",
+      "bytes": 12288,
+      "sha256": "97ef146ce208344f0274f57f05dfbf672d26d0216648ccbfd8a05b756820fa7c"
+    },
+    {
+      "path": "GsFoundation.SourceLoop.dll",
+      "bytes": 14848,
+      "sha256": "fd579aa8691d1a2d70725fd709cc8265c463f1825a925cf4b3fd31fd3027e809"
+    },
+    {
+      "path": "GsFoundation.WalkDispatch.dll",
+      "bytes": 49664,
+      "sha256": "cd631495a28a69b4c4c790001d82a328b6203a43d03f9860297ea7c757102a43"
+    },
+    {
+      "path": "GsFoundation.WalkStep.dll",
+      "bytes": 1368576,
+      "sha256": "17f5667e144a7a9bc03071209010af2ee4135e812f254d6d0d037f776bbeb90f"
+    },
+    {
+      "path": "GsFoundation.WorldSetTime24.dll",
+      "bytes": 6656,
+      "sha256": "6ad964fbe9c2a5e8dfa764654d2eb86bd4b62b7ca94a07293597afc1c50bfe50"
+    },
+    {
+      "path": "Jianxia2.BusinessHost.dll",
+      "bytes": 15147008,
+      "sha256": "4454662de4971a03082bbce6bf3b9c0df6a953aaa569daad6521680ff9402150"
+    },
+    {
+      "path": "Jianxia2.BusinessScripts.dll",
+      "bytes": 658432,
+      "sha256": "e3c8c318ab21d85947d08de0a9ff1b790af38c624732f2b488ff590acfcbc1b1"
+    },
+    {
+      "path": "Jianxia2.MobileMetric.dll",
+      "bytes": 25088,
+      "sha256": "af3ad96338eeeb90df2d2cbbde7d51c8053c7a694df7b9158c190b3ba81719cf"
+    },
+    {
+      "path": "Jianxia2.MobileSourceMovementOrder.dll",
+      "bytes": 17920,
+      "sha256": "dee6c2ad5970f6c81850369ccbbb070736f729a50f00bcd8247efae004a16375"
+    },
+    {
+      "path": "Jianxia2.MobileWorldRegions.dll",
+      "bytes": 27648,
+      "sha256": "479b6c15cf076e49b256e43ee6d4f1a7075432c098b510a10752f2541dd2e43c"
+    },
+    {
+      "path": "Jianxia2.Shared.dll",
+      "bytes": 2389504,
+      "sha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8"
+    },
+    {
+      "path": "Jianxia2.SourceMapDefinitions.dll",
+      "bytes": 36352,
+      "sha256": "073829181f6fd72c9f51fc8d2b2f23a3cb5cd08d481ea7584df41bffda525db7"
+    },
+    {
+      "path": "MobileAttributeProtocol.dll",
+      "bytes": 18944,
+      "sha256": "8a1b20321cbc8b96bcbbedb701cd79ce7e1f62a671b332431f851b9c51318005"
+    },
+    {
+      "path": "MobileWorldProtocol.dll",
+      "bytes": 236544,
+      "sha256": "8072cc1fbcce256d5631555da5b11b76ee4ef7c48222cf321e1583019484f4ac"
+    },
+    {
+      "path": "New.GsSourceSpawnCatalog.dll",
+      "bytes": 41984,
+      "sha256": "74707c2795fe0793b8dbcaa547b116d844c393e115357f1917ea7a64cc55dcdc"
+    },
+    {
+      "path": "Recovered.GsConfiguration.dll",
+      "bytes": 61440,
+      "sha256": "58518637079778e84f852e775fdf1e77f69734050fbd2c57496d457647f16d56"
+    },
+    {
+      "path": "Recovered.GsFiles.dll",
+      "bytes": 15872,
+      "sha256": "481523697fb348d2404752fc0376dc6947cd59394a9e60596ff088aceb3c4ce8"
+    },
+    {
+      "path": "Recovered.GsMaps.dll",
+      "bytes": 24064,
+      "sha256": "b8aa6194b4fa1ecac0ceb23ac12c7a8ece0efc8cf38d557803c30af26568e69b"
+    },
+    {
+      "path": "Recovered.GsPak.dll",
+      "bytes": 16896,
+      "sha256": "e1f0ab8e4843c392783452c224e51b5dc1b36892c08bc069e24146fe4905f13b"
+    },
+    {
+      "path": "Recovered.GsRegionGrid.dll",
+      "bytes": 16384,
+      "sha256": "c620e573b831446bd45e320b2f729a4781d9405bf1a36665cf0a3b5338c18fc3"
+    },
+    {
+      "path": "Recovered.GsWorldSlotAllocation.dll",
+      "bytes": 15872,
+      "sha256": "bbf5e589cc01da961dd38a7c32c72ba02b1677a83a56a13328a684f04d8bcf75"
+    },
+    {
+      "path": "Recovered.SystemTimeTask.dll",
+      "bytes": 9216,
+      "sha256": "6a00cb8c34daaf66709233ab5c1b1d08d2024502a62d3d523005cd53dd65a16f"
+    }
+  ],
+  "auditedSourceFiles": [
+    {
+      "path": "server/GS/WalkStep/ConfiguredSkillManaDebit.Domains.Generated.cs",
+      "bytes": 107,
+      "sha256": "3a06e9a322edea603f2f4ac981eb2c7fd6444f981d510ffb1ab4d8c813f90a71"
+    },
+    {
+      "path": "server/GS/WalkStep/ConfiguredSkillManaDebit.Generated.cs",
+      "bytes": 991,
+      "sha256": "b709c43f1267dcd094f2a60117f742e609d3333561b43d615f601e7278015f71"
+    },
+    {
+      "path": "server/GS/WalkStep/ConfiguredSkillManaDebit.Runtime.cs",
+      "bytes": 692,
+      "sha256": "bb5d028bda9603204236f48e632c3caf43a55321a96791f04de6c3b9f1dcdfb2"
+    },
+    {
+      "path": "server/GS/WalkStep/ConfiguredSkillManaDebit.V2.Generated.cs",
+      "bytes": 557,
+      "sha256": "e948f7ca6fe07670055fc6095af10237b369e3cea510f6f44f77504fddadc210"
+    },
+    {
+      "path": "server/GS/WalkStep/ConfiguredSkillManaDebit.cs",
+      "bytes": 2452,
+      "sha256": "1fc0fa6d5255eaeb000631ed433c73fd65f165296fbac8ab9ead8340c5560180"
+    },
+    {
+      "path": "server-business/ModernLua/LuaVm.cs",
+      "bytes": 9602,
+      "sha256": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+      "bytes": 4140,
+      "sha256": "401525375afca4ee07735a680255553c6564f38555433b711c42d777c137075a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangRootCombatArithmetic.cs",
+      "bytes": 15625,
+      "sha256": "b561fc1f07f3bd81c2326cb56ca99add8298b94ee6d504c81a6e412f4e1d5b7c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+      "bytes": 4380,
+      "sha256": "38a3a8a03b80726d356a73044fa3ac11a4ae385d4fb918888932d8e9def2706f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangSourceConfig.cs",
+      "bytes": 8108,
+      "sha256": "7cb61be045e9a699c49e7c8efd905863efcbfb8566b4e0558c36fabf5d79a0a2"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeActionDefinitions.cs",
+      "bytes": 2871,
+      "sha256": "534546ec8da1b30f92df7de81df3af67f77f06adc43cc7d30ef23d8bea2cc419"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs",
+      "bytes": 9744,
+      "sha256": "acfeae727f1b9387dda1398fd4119f030131f946d4a2f6c58bfad703c6549fa5"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "bytes": 36867,
+      "sha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+      "bytes": 2490,
+      "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+      "bytes": 1682,
+      "sha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs",
+      "bytes": 1380,
+      "sha256": "972884387698796bb8c2c597666f0a7f9a860287d1d056b1a33260f4357e12c3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs",
+      "bytes": 2369,
+      "sha256": "dc2a8860e8df0f5fb0b2a9f81c66fa94843b0bde07bb9c9d651cfbc2aa86f6af"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs",
+      "bytes": 993,
+      "sha256": "2d92dc6fa55aa2e69ef1992e938582ea10db234b01a643ed1c0bbf8bdda0f7fb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+      "bytes": 4583,
+      "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DamoRootFactor.cs",
+      "bytes": 5115,
+      "sha256": "4842739217bf8dc59487e6f071a8cd13a9eb20c9c95620f8fecb82de85ad1328"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiRootCombatArithmetic.cs",
+      "bytes": 4510,
+      "sha256": "daf29c112e006c3b3a655b65c8045691b9bc26d38588eb856a8c05b93c0ff501"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+      "bytes": 6309,
+      "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FengmoRootFactor.cs",
+      "bytes": 4001,
+      "sha256": "a57678245aaa0363a2d1c58c85d83b66a31824eeb608cd206aff2a2725aa0693"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FuhuRootCombatArithmetic.cs",
+      "bytes": 2585,
+      "sha256": "3aeb592546f827f88da5f20f6a237c5ffd977f6790b505e69d33b5e0a3132702"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+      "bytes": 1990,
+      "sha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+      "bytes": 6393,
+      "sha256": "f502e2b6da23495ff16272d0ea952f6896ddfa9973ddfe0ef982b5680a244f29"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+      "bytes": 8294,
+      "sha256": "a96c13583d63752bea04ab4d7845495a3a8f88f68c726021f5006269ca515aa1"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+      "bytes": 9853,
+      "sha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeRootCombatArithmetic.cs",
+      "bytes": 2535,
+      "sha256": "3d66f6a8dd6dac31aa8dbc28ef0550ab5a7397ec124f86352e22a0d8f025db84"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JingangRootCombatArithmetic.cs",
+      "bytes": 14954,
+      "sha256": "8b848b4bd7124afd4f840ee7b47143e3304dc03a6d73a1d0e37acc6b72115aa8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JingangSource.cs",
+      "bytes": 6505,
+      "sha256": "af0e7e05d741efc25a0a60324c460fe7a6926af1571ee38492743374dbd6bf02"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LieyangSource.cs",
+      "bytes": 5409,
+      "sha256": "a51bb4c3886f972ede966bc2ca4bb20681e886992957ea32400b4c594346cddb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LiuheRootCombatArithmetic.cs",
+      "bytes": 16195,
+      "sha256": "2e5290ce48831cc4be1ee75709862e57527ac35e0f5bac3ce873d84ea60ab08e"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+      "bytes": 3698,
+      "sha256": "c92d0687273169f01758a8f8b7331d0cebecbe4a38d72d7e2cb9a8f12c80d3eb"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LiuheSourceConfig.cs",
+      "bytes": 7373,
+      "sha256": "071afddb101d9a1899436f08235b8564b2e058be3a641b08a8f1ecd68c7086e5"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanRootCombatArithmetic.cs",
+      "bytes": 11892,
+      "sha256": "e3a3bde0025b726d66447a1292f41c5203f19b929a22d6db67da5a30aad27600"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSource.cs",
+      "bytes": 2906,
+      "sha256": "7a1286266d61263c557051b93d2f92865f62dda905dfbc2fab09bd96aa655063"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSourceRow.cs",
+      "bytes": 391,
+      "sha256": "4c41399b1166faf208d806eb2c77c3622106ef41ead621cd1805f78918aed94b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanWholeModels.cs",
+      "bytes": 5554,
+      "sha256": "5d04d3acb5361893808e9d9bfacc60985cce4b7b2afdcc82ded6a6812e90742a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaRootCombatArithmetic.cs",
+      "bytes": 14829,
+      "sha256": "010e6457e078ccf6141ee83156973ed393a29a21839e441c4fb258d72f8c9889"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+      "bytes": 4407,
+      "sha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+      "bytes": 6396,
+      "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+      "bytes": 9702,
+      "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "bytes": 3819,
+      "sha256": "ee5f2995e724bf6d223d2861e357a0bca19f3d0d1130a3b2be9a74b889fab147"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayerRootExtensionDefinitions.cs",
+      "bytes": 3534,
+      "sha256": "8458b13174c5e3bf4ca35dcbdf2ccac536cfc905460127098fc6ede8261ecaf6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+      "bytes": 6218,
+      "sha256": "ad882981daa51e82680ddf03c7b4370f102b0152ce30634cce1860340c774290"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+      "bytes": 7436,
+      "sha256": "261b672b45560b10c7173ea6fa777311c6e5bc31740656f56580df272a4b301c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RanmuRootFactor.cs",
+      "bytes": 3828,
+      "sha256": "7cb964fc392414c469271b38968ac6c5da1cee04c367aa5ce9d1823b407ccbb4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+      "bytes": 11365,
+      "sha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+      "bytes": 6106,
+      "sha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+      "bytes": 7987,
+      "sha256": "d5f00b32e710fc7af244a0323eb82701d1532888f6d8e7ffa1f254507d0f53b4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs",
+      "bytes": 1354,
+      "sha256": "c34350a38c859b3b59e663706929f730b60391bf03d1082610aca8c4f446a7d3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs",
+      "bytes": 1394,
+      "sha256": "b0553dfe967088c1fa0a544511e1bc7e8d29e4051248ca66e5338ac620a27900"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs",
+      "bytes": 3634,
+      "sha256": "a400dba5ef1327fddda14d0b0d13dc796c000601ab1d1bc7575bfcbc068dd464"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs",
+      "bytes": 4102,
+      "sha256": "192fa22cdf7f22486c8db5f7ace36b649f737afd80ada283d30099ea523f3d84"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceFuhuL1Snapshot.cs",
+      "bytes": 4972,
+      "sha256": "1e326a692113bb89f9a5c2acab3a4965054997d8a646a85cf8c9e6b06ed0de79"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs",
+      "bytes": 1810,
+      "sha256": "b4124af36681016dbb73e0936dd3d1c4a1cac7470ba5349dd7317e0b728260c4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs",
+      "bytes": 2732,
+      "sha256": "c5b21041542a7624d960bcfcd6e7df28cba3e1ec282f55434cd170610f71c37b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+      "bytes": 1731,
+      "sha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "bytes": 7445,
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs",
+      "bytes": 15718,
+      "sha256": "99d208ffc86fc03dd1ee929f9b7c8b0b1d767ec44c9520460d5389cb99f61d33"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillTableParameters.cs",
+      "bytes": 1311,
+      "sha256": "c2215cfa124465e102337b2358652e5834fb9fd7cf0c6ed661b2a2116e089922"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceType1PrimaryParameters.cs",
+      "bytes": 10673,
+      "sha256": "28442ceb2a3360c23016a24c315e0851fe5794079f05fd01e825ea9b528bd016"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+      "bytes": 9177,
+      "sha256": "749cf50a2b352c27cc8cfa379f8e8e9a7d8e5b0d4a5fdc680471acc52f0e40b6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoRootCombatArithmetic.cs",
+      "bytes": 2577,
+      "sha256": "84b5d0c66d274d612dc90a93b4efb8a738952d32f6c8364820911c41e94df860"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WeituoSource.cs",
+      "bytes": 3131,
+      "sha256": "f2058e4e994696e1b7c2cd3b3f0b7d3dbb6bdf44ebd684df6bbf2b778cc84f29"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WenshuRootCombatArithmetic.cs",
+      "bytes": 2611,
+      "sha256": "e64f6b0304b6700bf92d2b94367f6c93578c281a6e5731a5b7b5201393958b4f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WenshuSource.cs",
+      "bytes": 694,
+      "sha256": "f05686b61df19e1d913bbc3f17e65e2a7176bac74fe0e02013d0331c7c1f88d0"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuchangRootFactor.cs",
+      "bytes": 5156,
+      "sha256": "32655b4959dffc59f0491607ae38e61f8ef7b0b26259e1a6145e28f3c807e1e4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingRootCombatArithmetic.cs",
+      "bytes": 7724,
+      "sha256": "b7411a1af67fd994fe2bb9f5e3d614ca43169fa5ed376f5067b286cfe5d2e179"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingSource.cs",
+      "bytes": 1761,
+      "sha256": "2fe694e6e2fe8a675011c7d29f35cfca050a2df4de4f560b0c16cc257c4d13e4"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "bytes": 4536,
+      "sha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+      "bytes": 9602,
+      "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ZhanmoRootFactor.cs",
+      "bytes": 3841,
+      "sha256": "68f41626acd8f5c75cf9e5d6ec46fd5d7dbbc0dc7fb243d1fa02845a8f4abd6c"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileJingang.cs",
+      "bytes": 7356,
+      "sha256": "1796b93667f2b1288f7270a32fc48e49d6bb3b8a7512fb5163e23752c9f92641"
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d"
+    },
+    {
+      "path": "shared/MobileAggregatedQiExtensionContract.cs",
+      "bytes": 7133,
+      "sha256": "17f7784f0aa487a977f3b49998ec181250d9d7b34e34f9c5f7dd8efa74b8c837"
+    },
+    {
+      "path": "shared/MobileAggregatedQiRecoveryContract.cs",
+      "bytes": 6944,
+      "sha256": "98e28bc6899e4cd1a5713a833b81510fa5961c5a1711b561593a61f1f72eb45c"
+    },
+    {
+      "path": "shared/MobileAggregatedQiRootContract.cs",
+      "bytes": 5096,
+      "sha256": "a5f53eb74a610b343e3cc7cbce29d6b2233b9e0f7113acb01f281e20a50d9c7c"
+    },
+    {
+      "path": "shared/MobileBawangRootContract.cs",
+      "bytes": 5872,
+      "sha256": "1be8e6ae8a0d4247a2f29045a1b1eae0573cbb860921ad75f97dd22f39296dda"
+    },
+    {
+      "path": "shared/MobileBladeActionProtocol.cs",
+      "bytes": 3371,
+      "sha256": "87b07a1f949569f2dfcb4dba04822604a92103666e48bb3aa3d0ce1cf86fe404"
+    },
+    {
+      "path": "shared/MobileBladeCooldownProtocol.cs",
+      "bytes": 2700,
+      "sha256": "9021630c304fc2bbb435f107d9b3c2301ad705f1fbb666ffc43a03ad171aa9ef"
+    },
+    {
+      "path": "shared/MobileBladeManaV2.Generated.cs",
+      "bytes": 753,
+      "sha256": "ba9e6f661b98f739ef097dbdcc4b246544ac97c4b810545c521a863b5d7870f2"
+    },
+    {
+      "path": "shared/MobileBladeManaV2Contract.cs",
+      "bytes": 3588,
+      "sha256": "ee2cc829695b1c1ebe80b72d5df7503becbccb45cbb46ebce104e3e9043bfbe5"
+    },
+    {
+      "path": "shared/MobileBladeRootAdmissionShapes.cs",
+      "bytes": 10157,
+      "sha256": "fa4b811309e08f7975fbd523f49b0d17039270566a80ddcb9a7ff97baeec41fd"
+    },
+    {
+      "path": "shared/MobileBladeRootCombatProtocol.cs",
+      "bytes": 7176,
+      "sha256": "20f92e9f359b8ca99f9cd9ba48745667a35ebafaf308cc4b858532e26beb8c4c"
+    },
+    {
+      "path": "shared/MobileBladeRootEnduranceProtocol.cs",
+      "bytes": 5380,
+      "sha256": "bc9bd6308a61f93370697e8e73574a1a62c7d512bffa2468211f460f54d1f077"
+    },
+    {
+      "path": "shared/MobileBladeRootFieldProtocol.cs",
+      "bytes": 2157,
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b"
+    },
+    {
+      "path": "shared/MobileGunsaoRootContract.cs",
+      "bytes": 4497,
+      "sha256": "db2cee549abf4f96f771cdb586007db1d1157c52b38783ff0e28324a9ba275e6"
+    },
+    {
+      "path": "shared/MobileLieyangSlowAuditContract.cs",
+      "bytes": 1234,
+      "sha256": "3d8ce11cdf5fb309904cbbbc5fe5969eb156969e366b123ae8662723dea91720"
+    },
+    {
+      "path": "shared/MobileLiuheRootContract.cs",
+      "bytes": 5962,
+      "sha256": "0730b3ffd3f27b4edfe9e8182d04f5f1248b09b4ac42247f3d9291964980666f"
+    },
+    {
+      "path": "shared/MobileLuohanRootProtocol.cs",
+      "bytes": 3709,
+      "sha256": "1abb8a2662790b430bbbf1aac715c7f6bd9806dff97affe1931cd6e55ea8479a"
+    },
+    {
+      "path": "shared/MobileMeihuaRootContract.cs",
+      "bytes": 3758,
+      "sha256": "dbf2b787c5f84fa3e46ad4beceaca1cd1f18119f49c181ddd19a37fa34cb1550"
+    },
+    {
+      "path": "shared/MobileMingjingRootContract.cs",
+      "bytes": 4822,
+      "sha256": "f6088f4a572f51b07f49b4cd0aa286a65fa9b4710808b6b4a42287c4b538320c"
+    },
+    {
+      "path": "shared/MobilePlayerRootBatch2Contract.cs",
+      "bytes": 5404,
+      "sha256": "ae5586071fa64bd1acdfbee3c3930eb097db2bb063dffd577cf58d40255d2783"
+    },
+    {
+      "path": "shared/MobilePlayerRootExtensionContract.cs",
+      "bytes": 4931,
+      "sha256": "5752705e03cb16b76f9d990b1c20b4e8997e338810041b4925f09bd96810388e"
+    },
+    {
+      "path": "shared/MobilePlayerRootWeaponContract.Generated.cs",
+      "bytes": 1012,
+      "sha256": "751a8f4972c355483b23c8df0de4edda5e61a368c8075dd03d60fa49db6a824c"
+    },
+    {
+      "path": "shared/MobilePlayerRootWeaponContract.cs",
+      "bytes": 3897,
+      "sha256": "827dbbecf4a54fc22f725b14b01d89d4b6ff7e1049c9a1175a80d2034da550f7"
+    },
+    {
+      "path": "shared/MobileQiongtuRootContract.cs",
+      "bytes": 4001,
+      "sha256": "0302bc263fc06b43661ee906b37e36f1288af834f17ca8e1016f138ffd11b5e7"
+    },
+    {
+      "path": "shared/MobileSkillCostDomains.cs",
+      "bytes": 7471,
+      "sha256": "272849045450ad23268b8f44891d492a288c8fd609d290d119c4aa8d29e190f4"
+    },
+    {
+      "path": "shared/MobileSkillRuntimeConfiguration.cs",
+      "bytes": 9311,
+      "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be"
+    },
+    {
+      "path": "shared/MobileTumoWeaponProtocol.cs",
+      "bytes": 3431,
+      "sha256": "64d3005dd300b4c5cee838bf0d59e711fbaa96763de1fb4e428f0d1426acd815"
+    },
+    {
+      "path": "shared/New_MobileOrdinaryDefinitions.cs",
+      "bytes": 8516,
+      "sha256": "ebf8bc53e7f1ae96aecb83ef4cc95f158eb0ce59a3234f83706518561931210f"
+    },
+    {
+      "path": "shared/PlayerSkillCatalog.Generated.cs",
+      "bytes": 37920,
+      "sha256": "815e37f44ab114a68d62568ee9011506978d021a30154673d4d89f676e4e7f16"
+    },
+    {
+      "path": "shared/PlayerSkillCatalog.cs",
+      "bytes": 1281,
+      "sha256": "8075ebf39b4e7ec610d2dc41a1596f2c4e937309f71ac139fd959e71d6c40534"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "bytes": 4426,
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationParameters.cs",
+      "bytes": 11353,
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224"
+    },
+    {
+      "path": "shared/SourceSkills/SkillConfigurationRelations.cs",
+      "bytes": 4985,
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be"
+    },
+    {
+      "path": "shared/SourceTargetDefense.cs",
+      "bytes": 4873,
+      "sha256": "6ac4c1993f5db1d7b93c9b6271772ee18ce33082473bf73c8266bfd22dfae88f"
+    },
+    {
+      "path": "tests/ExportSkillManaDefinitions/OriginalManaBatch.cs",
+      "bytes": 8539,
+      "sha256": "19a3c2af34e58e8a0c3daf8f318bdcab3462bd705d72f93989304b22f3f5f4ca"
+    }
+  ],
+  "deploymentDataFiles": [
+    {
+      "path": "CombatSkills/Resources/bawang/107.lua",
+      "bytes": 1308,
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+    },
+    {
+      "path": "CombatSkills/Resources/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"
+    },
+    {
+      "path": "CombatSkills/Resources/damo/172.lua",
+      "bytes": 1418,
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+    },
+    {
+      "path": "CombatSkills/Resources/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "CombatSkills/Resources/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "CombatSkills/Resources/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    },
+    {
+      "path": "CombatSkills/Resources/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "CombatSkills/Resources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "CombatSkills/Resources/jingang/2380.lua",
+      "bytes": 1235,
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    {
+      "path": "CombatSkills/Resources/legacy-gs35/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1069.lua",
+      "bytes": 1332,
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1070.lua",
+      "bytes": 1045,
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a"
+    },
+    {
+      "path": "CombatSkills/Resources/lieyang/1201.lua",
+      "bytes": 939,
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3"
+    },
+    {
+      "path": "CombatSkills/Resources/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "path": "CombatSkills/Resources/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "CombatSkills/Resources/meihua/2377.lua",
+      "bytes": 1018,
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "path": "CombatSkills/Resources/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    },
+    {
+      "path": "CombatSkills/Resources/native/gs1228.lua",
+      "bytes": 1064,
+      "sha256": "42941014c7df51ea1dd876fae8cf114875cb291d5c618cf2c6ca45f5bfc6a621"
+    },
+    {
+      "path": "CombatSkills/Resources/native/magic_attenuation.txt",
+      "bytes": 455,
+      "sha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea"
+    },
+    {
+      "path": "CombatSkills/Resources/native/manifest.json",
+      "bytes": 1568,
+      "sha256": "878e958181d9487d2952a38abb3225bd16dfc8244d3f03835d6c7c43c366d752"
+    },
+    {
+      "path": "CombatSkills/Resources/native/skill_process_callback_s.lua",
+      "bytes": 24358,
+      "sha256": "903117c75ae86b487ff776bee01e434a85a8980bc3bf6b0c60628d2e0ecb683a"
+    },
+    {
+      "path": "CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "CombatSkills/Resources/npc701/701.lua",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    },
+    {
+      "path": "CombatSkills/Resources/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "CombatSkills/Resources/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "CombatSkills/Resources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "CombatSkills/Resources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    },
+    {
+      "path": "CombatSkills/Resources/root-weapons/source-manifest.json",
+      "bytes": 658,
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6"
+    },
+    {
+      "path": "CombatSkills/Resources/teacher/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41"
+    },
+    {
+      "path": "CombatSkills/Resources/teacher/luohan35.source.base64",
+      "bytes": 2997,
+      "sha256": "f939d7135ea75d785d7241a56e53a14ae1902f2e6077f4696fd19a6d69701916"
+    },
+    {
+      "path": "CombatSkills/Resources/teacher/manifest.json",
+      "bytes": 745,
+      "sha256": "95363aeb438ba892170ac79328442d22e58ff56041b75f7be44f1238cccb5670"
+    },
+    {
+      "path": "CombatSkills/Resources/teacher/skill_tree.lua",
+      "bytes": 3661,
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361"
+    },
+    {
+      "path": "CombatSkills/Resources/teacher/teacher.lua",
+      "bytes": 3176,
+      "sha256": "dade0a4b34c7c095f5888fd2120bf0a4fb9add8a911ed1c5a8f6fe48fd3863e7"
+    },
+    {
+      "path": "CombatSkills/Resources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "CombatSkills/Resources/tumo/2362.lua",
+      "bytes": 1035,
+      "sha256": "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b"
+    },
+    {
+      "path": "CombatSkills/Resources/tumo/2363.lua",
+      "bytes": 1140,
+      "sha256": "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91"
+    },
+    {
+      "path": "CombatSkills/Resources/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+    },
+    {
+      "path": "CombatSkills/Resources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "CombatSkills/Resources/wubu/2364.lua",
+      "bytes": 1140,
+      "sha256": "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252"
+    },
+    {
+      "path": "CombatSkills/Resources/wuchang/1910.lua",
+      "bytes": 1004,
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+    },
+    {
+      "path": "CombatSkills/Resources/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/188.lua",
+      "bytes": 1172,
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/189.lua",
+      "bytes": 1340,
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/190.lua",
+      "bytes": 1001,
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/191.lua",
+      "bytes": 1001,
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "CombatSkills/Resources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    },
+    {
+      "path": "CombatSkills/Resources/yangyan/2465.lua",
+      "bytes": 1273,
+      "sha256": "b9e49bc0de4693023269172df90288184971a2a8f578ff751b75f4d5c54bb6ee"
+    },
+    {
+      "path": "CombatSkills/Resources/yangyan/2481.lua",
+      "bytes": 977,
+      "sha256": "f747f3e8e535d57ca5a33144e0b5672755c3c82046a7880c4d0d9f2da838936a"
+    },
+    {
+      "path": "CombatSkills/Resources/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    },
+    {
+      "path": "config/runtime-skill-costs.json",
+      "bytes": 19669,
+      "sha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed"
+    },
+    {
+      "path": "config/runtime-skill-sources/bawang/107.lua",
+      "bytes": 1308,
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+    },
+    {
+      "path": "config/runtime-skill-sources/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "config/runtime-skill-sources/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "config/runtime-skill-sources/fuhu/46.lua",
+      "bytes": 1559,
+      "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381"
+    },
+    {
+      "path": "config/runtime-skill-sources/gas/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    },
+    {
+      "path": "config/runtime-skill-sources/gas/36.lua",
+      "bytes": 1317,
+      "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8"
+    },
+    {
+      "path": "config/runtime-skill-sources/gas/38.lua",
+      "bytes": 1355,
+      "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257"
+    },
+    {
+      "path": "config/runtime-skill-sources/gas/39.lua",
+      "bytes": 1355,
+      "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd"
+    },
+    {
+      "path": "config/runtime-skill-sources/gas/41.lua",
+      "bytes": 1387,
+      "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054"
+    },
+    {
+      "path": "config/runtime-skill-sources/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    },
+    {
+      "path": "config/runtime-skill-sources/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "config/runtime-skill-sources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "config/runtime-skill-sources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "path": "config/runtime-skill-sources/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "path": "config/runtime-skill-sources/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "config/runtime-skill-sources/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    },
+    {
+      "path": "config/runtime-skill-sources/native/effective-gas-skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "config/runtime-skill-sources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "config/runtime-skill-sources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "config/runtime-skill-sources/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "config/runtime-skill-sources/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "config/runtime-skill-sources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "config/runtime-skill-sources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    },
+    {
+      "path": "config/runtime-skill-sources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "config/runtime-skill-sources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "config/runtime-skill-sources/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "config/runtime-skill-sources/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "config/runtime-skill-sources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    },
+    {
+      "path": "config/runtime-skill-sources/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    }
+  ],
+  "expectedEmbeddedResources": [
+    {
+      "name": "MobileSkillRuntime.ExecutionTemplates",
+      "bytes": 62169,
+      "sha256": "8c4f6fbbcefbdbfc9f029fb4de738da006c754bf72da1a48fc44c8d5d5346aad"
+    },
+    {
+      "name": "MobilePortalPolicy.Legacy25To8",
+      "bytes": 818,
+      "sha256": "5a9a8f448aebaeb4f57f960b4d547efd2cb9c0f686646fd7c460fe66c2f1449c"
+    },
+    {
+      "name": "MobileMapPolicy.ExistingBundles",
+      "bytes": 1001,
+      "sha256": "3b617374b18c967cb4ff99d7dcb0e4a7297e06b56071945abe69d85fe593697d"
+    },
+    {
+      "name": "SourceSkills.MasterTable",
+      "bytes": 1374251,
+      "sha256": "500bf4019dc2dc8783d72b8ea2cbe0d3cf8c72684e020284eda6ebdd942353be"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.Manifest",
+      "bytes": 4144,
+      "sha256": "c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed"
+    },
+    {
+      "name": "SourceSkills.ConfigurationCoverage",
+      "bytes": 350162,
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-000",
+      "bytes": 204800,
+      "sha256": "caf23870599c9d0908fca06b300cd9704479bc8d115c37ae8e5d04466ccbb89a"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-001",
+      "bytes": 204800,
+      "sha256": "e07cdeecc45dfbef1eb7e16f71f3c33dc3c82e59f374da090f3c42567b5f639a"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-002",
+      "bytes": 204800,
+      "sha256": "370de765b7cbfd62469befb8ef4c676399b3599da2b1ee446032c166b939bc9e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-003",
+      "bytes": 204800,
+      "sha256": "150e23f33d06d8e5d72b835eebc8e8a354d6b34961247d0e1df4cfda7ab9026e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-004",
+      "bytes": 204800,
+      "sha256": "e9402e2f45b060b83e43d0cac29d97b8e7f2d0ae0daf3ddeefd910488b68dc58"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-005",
+      "bytes": 204800,
+      "sha256": "fb954dc66606fa72d94a7426cdb4ae1d5d8ce48d9558fe37c15d70f76ea60be5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-006",
+      "bytes": 204800,
+      "sha256": "2a480cefe0f5bbd2da28c2da986c1928054e1f95e8a6eeff4c592534bcf08635"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-007",
+      "bytes": 204800,
+      "sha256": "1d149108c4312db16638287087417bab2505b16846873e6e745764756890cd21"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-008",
+      "bytes": 204800,
+      "sha256": "734939c277c044b11a3568c9e7762d681d82265913c70c12e8b0579eedda92b5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-009",
+      "bytes": 204800,
+      "sha256": "546a15892a1e70ca1278a779e24037cbb6ef34afdc81f4e4889eb58f8a2ca3b3"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-010",
+      "bytes": 204800,
+      "sha256": "b746d0175f3768d18b894c53ca2edc940b686ab6a9ca17496b1375a1e94311a8"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-011",
+      "bytes": 204800,
+      "sha256": "74260bb411cd0065f7eb1dacaa000c0c4244ef447f877811a6bc198cf21d96d5"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-012",
+      "bytes": 204800,
+      "sha256": "9abd4048e04b44fc6c156b4d8aae2dc6758e5d6ec943586d2f929d248bd1c149"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-013",
+      "bytes": 204800,
+      "sha256": "145f2cdb3ef3d418f583b54c9e58e3133e0e3532124389359907a6327911c38b"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-014",
+      "bytes": 204800,
+      "sha256": "65d9a664ad4a45a0dcce4cddbfc527e991e16038efcacc265252962344ec067e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-015",
+      "bytes": 204800,
+      "sha256": "4e2eea5676c999d6d1eeb69f04c27aba5d54aad2963472f38d80ae3e29b8c0f1"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-016",
+      "bytes": 204800,
+      "sha256": "66b97df1e6c18c05587d7d9ab172f0357aaf2b6afb45d3f2cdcad2bb9b7c5065"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-017",
+      "bytes": 204800,
+      "sha256": "4b77a51c5a9effdd5aa7034c3e1b8fb7b04103fa168cf9e6e3edd5773261139e"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-018",
+      "bytes": 204800,
+      "sha256": "cffe77cd14e4b7567575e2665e6db5cd74aab5c0eb9dedf0242a8f1da68f5c23"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-019",
+      "bytes": 204800,
+      "sha256": "7943e00ee8d2a4b9fe92d7217559168de51ef7c874ad81ee3b8e859567c8bdad"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-020",
+      "bytes": 204800,
+      "sha256": "82ad4b47304ac1bcca1731ff17bba37b042077298b0baadaab4f3cb54f39f04d"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-021",
+      "bytes": 204800,
+      "sha256": "248ef0409d634099e6bc875eb88e6be788a3cc5056ea94dfc645003dc5137bc6"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-022",
+      "bytes": 204800,
+      "sha256": "2afd8ff4877da3ff426c81624c2ca6500150c321aeef85d12650cd9a58cd06a0"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-023",
+      "bytes": 204800,
+      "sha256": "74130ec3392df6fbac24a4b5b176ceb23316da5851f1fbb820668518be268fad"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-024",
+      "bytes": 204800,
+      "sha256": "8ae0c90e77b0a75af0373b5c818b0924259aa67cbe3fb264d997c5011f0c7d3c"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-025",
+      "bytes": 204800,
+      "sha256": "845159ed06a44099f214e0663a002ddeacbe5dc420ae9d90ad26e7c9fba65796"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-026",
+      "bytes": 204800,
+      "sha256": "e407e52b56f664ccac7f88ccc037f3d519a6ce0b8892e5147c0b7a2c7f90bae2"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-027",
+      "bytes": 204800,
+      "sha256": "bd733fbac0b7ceba6c86af1cb5902fd548d5c8c005b6fbdfe18e5097d7de0f07"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-028",
+      "bytes": 204800,
+      "sha256": "e03da4ae12edfa1852320861d91cceed147f36b4cc15f205b01f90185f2cce3c"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-029",
+      "bytes": 204800,
+      "sha256": "8eb3668d83ef37c6a81d2ca91d773ca591990e0ff875f1df96c97fbd4a84b3ce"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-030",
+      "bytes": 204800,
+      "sha256": "59c625fb46864a7c4d2d2d93cdf6be7f9204a7b560d70926ce9e721a63f72f06"
+    },
+    {
+      "name": "SourceItems.FullConfiguration.part-031",
+      "bytes": 147433,
+      "sha256": "c45b2254d0208c3b64dca155baf99db33f04f4cbe0ca595dc3ce33d5fb975c6f"
+    },
+    {
+      "name": "ConfiguredChildLevels.ExistingL1",
+      "bytes": 5327,
+      "sha256": "5742647fdd201ea53174659f6dae92139f8954d03cbaafa231863992088b72e4"
+    },
+    {
+      "name": "ConfiguredChildLevels.Luohan177178",
+      "bytes": 7290,
+      "sha256": "ed95bd51e6ebe1a29f9aa2d4176d52b367dac334624122bd3b9874b984030a33"
+    },
+    {
+      "name": "ConfiguredRootLevels.Fuhu46L1",
+      "bytes": 1876,
+      "sha256": "6f60474d3b57ceaa5625ecd227653d544b6394998de0030ec3f6c524929879cf"
+    },
+    {
+      "name": "ConfiguredRootLevels.Ordinary1_2_3_6L1",
+      "bytes": 1864,
+      "sha256": "53608f28c447b44df617e36a50f021edbb69833edc7902c02ceee7d3f777a239"
+    },
+    {
+      "name": "ConfiguredRootLevels.Daxumi41L1",
+      "bytes": 1677,
+      "sha256": "eeef70e31afe7c9d42023556adfd276881f6abccb8669793b49120aac83c836b"
+    }
+  ]
+}

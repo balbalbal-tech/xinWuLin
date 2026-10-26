@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_TWO_EXACT_SOURCE_VALIDATORS",
+  "sourceAudit": "REPORT.md",
+  "executionEvidence": [
+    "run2-process.json",
+    "run2.log",
+    "run2-result.json"
+  ],
+  "preservedFailedAttempt": [
+    "process.json",
+    "run.log",
+    "attempt1-result.json"
+  ],
+  "attempts": 2,
+  "successfulTargetInvocationCount": 2,
+  "nativeImportAttempts": 0,
+  "expectedConfigurationIdentity": "9B14A89BF32CA3CF7C43813CE9BE7DE9DE5D2FB61B4A6C5CA578AE5765777AED",
+  "productFilesModified": false,
+  "addedDeploymentTool": {
+    "path": "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/ReadOnlyBladeAudit20261026.dll",
+    "bytes": 31744,
+    "sha256": "e87d6870d211094ddc6695978406b7e15a0565e3d1cd6adfc664938ee42b70a0"
+  },
+  "artifacts": [
+    {
+      "path": "audit-blade-runtime-initializers-20261026/REPORT.md",
+      "bytes": 12473,
+      "sha256": "10f23e7efa425664d3478c1c154a0f0c55976450f9f74bddf9dbdd1cc2edc25b"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/ReadOnlyBladeAudit.cs",
+      "bytes": 12170,
+      "sha256": "f7e1bcc639d52f9acc88f34378f114a9ad33b0d48f458aedb16812a4cc871f6f"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/attempt1-result.json",
+      "bytes": 829,
+      "sha256": "a64b20c83b1254c8f35a7dbde780e1251a16890f30ba54ac8588ebc8fb003bc3"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/compiler.rsp",
+      "bytes": 22606,
+      "sha256": "005358b3e99d7c5bac163a712f703b5372a8555e99c886ecf38e0440d0287d52"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/input-manifest.json",
+      "bytes": 55322,
+      "sha256": "303724e0cdfe725e9b5fb909ed5a506de043e4d9ba3c9c97110c80792ab8d819"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/prepare_manifest.py",
+      "bytes": 5748,
+      "sha256": "12ffeaf96ea4397b3470c61489e6a21dff890dc95c2fa601b6d6a3009e45da6a"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/process.json",
+      "bytes": 144,
+      "sha256": "cac6e30415864bf1c28ec783a0cb0d402791e58d380b026d51eb9b5dcc1a1fd6"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/run2-process.json",
+      "bytes": 1365,
+      "sha256": "123e812960dce1c76b9058b79bd09f71ccbb31fbde69c77498286a4b5f92af7c"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/run2-result.json",
+      "bytes": 2439,
+      "sha256": "70258cd876d3119072a0d1e589d83cfd2fdf0ea06281189527ae485dde219360"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/run2.log",
+      "bytes": 838,
+      "sha256": "2c88b3e6c54708b88c71572a10c507600a8228124fceec7c7a01b2b64720cc35"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/runtime-info-probe.json",
+      "bytes": 89,
+      "sha256": "cb73ff91227153feaa45c46968e64cb2dc9274880fbc39ac26beed6176e562b6"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/runtime-info-probe.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/runtime-probe.log",
+      "bytes": 247,
+      "sha256": "01c79a7d47475a07737aecab58d739206fd0dcf4a572f2efdab84f037f393c00"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/runtime-probe.strace",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit-blade-runtime-initializers-20261026/supervise_run2.py",
+      "bytes": 3512,
+      "sha256": "f328c78bc055ffa2f7de5014cf792c3ce28cd048f2ced9b563a94f84f39003ca"
+    },
+    {
+      "path": "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/ReadOnlyBladeAudit20261026.dll",
+      "bytes": 31744,
+      "sha256": "e87d6870d211094ddc6695978406b7e15a0565e3d1cd6adfc664938ee42b70a0"
+    }
+  ],
+  "artifactBytesExcludingThisManifest": 149526,
+  "scope": "Read-only configuration validation; managed singleton/cache/provider initialization allowed and observed. No gameplay/engine/server entry/store/save execution. Not full26-row proof or every lazy getter."
+}
