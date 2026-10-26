@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "run": "map168-runtime-acceptance-20261026/runs/20261026T151929Z",
+  "runtimeScope": "headless Godot 25 -> 168 -> 25; normal injected mouse events, TCP authority, public scene nodes",
+  "checksPassed": 1117,
+  "checksTotal": 1117,
+  "distinctCheckNames": 35,
+  "authorityEntries": [
+    {
+      "wireSeq": 2,
+      "position": {
+        "clientMapId": 25,
+        "runtimeMapId": 1000025,
+        "mapEpoch": 2,
+        "revision": 2,
+        "x": 70.40000534057617,
+        "z": 78.9333381652832
+      }
+    },
+    {
+      "wireSeq": 24,
+      "position": {
+        "clientMapId": 168,
+        "runtimeMapId": 1000168,
+        "mapEpoch": 3,
+        "revision": 5,
+        "x": 17.777938801303524,
+        "z": 8.04623803528476
+      }
+    },
+    {
+      "wireSeq": 198,
+      "position": {
+        "clientMapId": 25,
+        "runtimeMapId": 1000025,
+        "mapEpoch": 4,
+        "revision": 35,
+        "x": 70.40000534057617,
+        "z": 78.9333381652832
+      }
+    }
+  ],
+  "groundClicks": 32,
+  "ordinaryMoveRequests": 33,
+  "guideTravelRequests": 2,
+  "retiredWorldMouseEvents": 4,
+  "normalMousePressDispatches": 36,
+  "maximumDispatchWorldError": 2.03704917112191e-06,
+  "maximumViewportPixelError": 8.63167442730628e-05,
+  "boundaryReject": {
+    "requestSeq": 77,
+    "rejectSeq": 78,
+    "stateSeq": 79,
+    "code": "configured_world_no_path",
+    "poseAndRevisionUnchanged": true
+  },
+  "rapidWireSequences": [
+    40,
+    43
+  ],
+  "renderFrameRuns": [
+    {
+      "mapId": 25,
+      "frames": [
+        11,
+        74
+      ],
+      "sampleCount": 64
+    },
+    {
+      "mapId": 168,
+      "frames": [
+        77,
+        534
+      ],
+      "sampleCount": 458
+    },
+    {
+      "mapId": 25,
+      "frames": [
+        540,
+        595
+      ],
+      "sampleCount": 56
+    }
+  ],
+  "roadFramesFartherThan1eMinus4FromAnyAuthoritySnapshot": 236,
+  "snapshotDistanceThreshold": 0.0001,
+  "navigationAudit": {
+    "status": "PASS",
+    "serverStrictRoadCheck": true,
+    "renderFloatRepresentationAllowanceOnly": true,
+    "renderChordCheck": "analytic_original_triangle_interval_union_with_two_display_ULPs",
+    "navigationRulesRelaxed": false,
+    "serverCount": 162,
+    "renderCount": 578,
+    "acceptedRoutes": 32,
+    "renderSegments": 575,
+    "representationalBoundarySamples": 0,
+    "representationalExamples": [],
+    "errors": [],
+    "errorCount": 0
+  },
+  "independentNavigationReplayExit": 0,
+  "independentNavigationReplayMatchesRecorded": true,
+  "sourceDraws": 6094,
+  "decodedDistinctTextureResources": 98,
+  "textureFilesHashVerified": 98,
+  "nativeNavigationAssetsUnchanged": 29,
+  "isolatedSaveProfileConfigVerified": true,
+  "saveContentsPublished": false,
+  "tokenOpened": false,
+  "gpuPixelsVerified": false,
+  "physicalMouseHardwareVerified": false,
+  "allOwnedProcessesStopped": true,
+  "evidence": [
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/pointer-result.json",
+      "sha256": "2fb30aa79564c9551d8ed59b8f6ac5fc0ae9639a51230e55b7fda887322fc772"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/wire.jsonl",
+      "sha256": "e8a0b72c3920793c3219b69931b8ada050992130b07a1662c2dbeede08f9a2d2"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/navigation-audit.json",
+      "sha256": "c5e52c33c451372f5a85d14615f0919522b6b26e42c6caafcc6c738818a04b4b"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/process-result.json",
+      "sha256": "e854d570847dd0b6828adf1c89bf873a39f0efdd3b7ff690ef83bd79db37e4ad"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/engine.log",
+      "sha256": "8b4c2e12aa45ffb209de138ce9f66b0bf1ab58fc816830de753b7010c37d22af"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/host.log",
+      "sha256": "24cf4d386843dec3280dcc0588ffdc17cb4e48271261da6cf6f58b0d0267f64d"
+    },
+    {
+      "sourcePath": "map168-runtime-acceptance-20261026/runs/20261026T151929Z/observer.log",
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    }
+  ],
+  "errors": []
+}

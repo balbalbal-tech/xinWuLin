@@ -52,7 +52,7 @@ public static class NewConfiguredWorldHost
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(stop);
         NewConfiguredPopulationSession? actors=null;
         // Revision advances for accepted commands/transitions, not interpolation ticks; TCP orders pose samples.
-        var path=new Queue<Vec3>();Task<Packet?>? pending=null;double previous=Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency;
+        var path=new Queue<NewConfiguredWorldPathPoint>();Task<Packet?>? pending=null;double previous=Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency;
         async Task Roster()
         {
             actors?.Dispose();actors=NewConfiguredPopulationSession.Create(population,current.ClientMapId,current.MapEpoch);
@@ -106,7 +106,7 @@ public static class NewConfiguredWorldHost
                         {
                             var move=Read<NewConfiguredWorldMoveRequest>(packet);
                             if(move.MapEpoch!=current.MapEpoch||move.Revision!=current.Revision)throw new InvalidOperationException("configured_world_stale_scope");
-                            var route=catalog.FindPath(current.ClientMapId,current.X,current.Z,move.TargetX,move.TargetZ)??throw new InvalidOperationException("configured_world_no_path");
+                            var route=catalog.FindAuthoritativePath(current.ClientMapId,current.X,current.Z,move.TargetX,move.TargetZ)??throw new InvalidOperationException("configured_world_no_path");
                             path.Clear();foreach(var point in route)path.Enqueue(point);
                             current=current with{Revision=checked(current.Revision+1)};await State();
                         }
@@ -127,9 +127,9 @@ public static class NewConfiguredWorldHost
                 while(path.TryPeek(out var target)&&remaining>0)
                 {
                     double dx=target.X-current.X,dz=target.Z-current.Z,d=Math.Sqrt(dx*dx+dz*dz);
-                    if(!catalog.ContainsSegment(current.ClientMapId,current.X,current.Z,target.X,target.Z)){path.Clear();break;}
-                    if(d<=remaining){current=current with{X=target.X,Z=target.Z};remaining-=d;path.Dequeue();changed=true;}
-                    else{double x=current.X+dx/d*remaining,z=current.Z+dz/d*remaining;if(!catalog.ContainsSegment(current.ClientMapId,current.X,current.Z,x,z)){path.Clear();break;}current=current with{X=x,Z=z};remaining=0;changed=true;}
+                    if(!catalog.TryResolveMovementStep(current.ClientMapId,current.X,current.Z,target.X,target.Z,out var resolved)){path.Clear();break;}
+                    if(d<=remaining){current=current with{X=resolved.X,Z=resolved.Z};remaining-=d;path.Dequeue();changed=true;}
+                    else{double x=current.X+dx/d*remaining,z=current.Z+dz/d*remaining;if(!catalog.TryResolveMovementStep(current.ClientMapId,current.X,current.Z,x,z,out var step)){path.Clear();break;}current=current with{X=step.X,Z=step.Z};remaining=0;changed=true;}
                 }
                 if(changed){if(path.Count==0)save.Commit(current);await State();}
             }

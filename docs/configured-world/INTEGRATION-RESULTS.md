@@ -1,5 +1,8 @@
 # NEW configured world: integrated delivery, 2026-10-26
 
+> 2026-10-26 NEW168 增量：原 BAT 菜单26现选择独立 `maps.NEW168.v1.json` 与 `runtime/new-configured-world-road168-v1-save`，30图（29原导航+168临时点道路导航）。旧29可通过 `Start-ConfiguredWorld.ps1 -Target Server/Client -NativeOnly` 分别启动。旧存档不迁移、不删除。168已通过云端Godot headless实际进入/鼠标移动/绕行/往返传送验收，不代表Windows GPU画面或全部玩法验收；详见 [本次验收](map168-runtime-20261026/README.md)。以下此前29图证据保留原时间/版本口径。
+
+
 ## Updated legacy launcher entry and full29-map headless check
 
 The original `Start-MobileTest-Server.bat` / `Start-MobileTest-Client.bat` now offer **26: NEW configured world /29 maps**. Select26 at both ends. The original `Start-MobileEquipmentCrossMap-Server.bat` / Client pair also offers26; Enter preserves its old direct equipment mode and M opens the full test menu. Existing1–25, first default8, old saved selection and old saves are unchanged. The standalone ConfiguredWorld BATs remain supported. This is still a separate single-owner NEW profile, not an upgrade of old combat or a migration of characters.

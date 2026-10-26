@@ -23,7 +23,8 @@ public static class NewConfiguredWorldContract
     }
 }
 public sealed record NewConfiguredMap(uint ClientMapId,int RuntimeMapId,uint SceneId,string ResourceName,string DisplayName,
-    bool IsWild,string Availability,string? NavigationSha256,double? EntryX,double? EntryZ,string? EntryPolicy)
+    bool IsWild,string Availability,string? NavigationSha256,double? EntryX,double? EntryZ,string? EntryPolicy,
+    [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] NewConfiguredRoadCandidateSelection? ExperimentalNavigation=null)
 {
     [JsonIgnore] public string SceneIdentity=>$"Assets/AssetUse/Scene/{ResourceName}.unity";
     [JsonIgnore] public string ResourceDirectory=>$"res://assets/maps/{ResourceName}";

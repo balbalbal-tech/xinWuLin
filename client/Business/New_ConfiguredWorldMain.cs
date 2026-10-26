@@ -71,9 +71,16 @@ public partial class NewConfiguredWorldMain:Node
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
         if(!ready||position is null||hero is null||camera is null||map is null)return;
+        if(map.UsesExperimentalPointRoad)
+        {
+            var visual=map.AdvanceConfiguredRoadPresentation(delta);
+            if(visual.Moving)hero.FacePoint(visual.Point);
+            // Frame-by-frame source-validated doubles already interpolate; bypass ActorView's unverified chord lerp only for NEW168.
+            hero.UpdateState(visual.Point,visual.Moving,false,true);
+        }
         camera.Position=hero.Position+new Vector3(0,14.001f,0);
         noStateSeconds+=delta;
-        if(noStateSeconds>.3)hero.UpdateState(map.RenderActorPosition(new((float)position.X,0,(float)position.Z)),false,false);
+        if(noStateSeconds>.3&&!map.UsesExperimentalPointRoad)hero.UpdateState(map.RenderConfiguredActorPosition(position.X,position.Z),false,false);
         if(pendingPortal is{ } key&&!travelSent&&commandRevision is null&&queuedMove is null)
         {
             var p=portals.FirstOrDefault(s=>s.Portal.Key==key&&s.Available)?.Portal;
@@ -106,7 +113,8 @@ public partial class NewConfiguredWorldMain:Node
     private void AcceptPosition(NewConfiguredWorldPosition next)
     {
         NewConfiguredWorldContract.Validate(next);
-        if(configuration!.Maps.All(m=>m.ClientMapId!=next.ClientMapId))throw new InvalidDataException("configured_world_unknown_map");
+        var configuredRow=configuration!.Maps.SingleOrDefault(m=>m.ClientMapId==next.ClientMapId)??throw new InvalidDataException("configured_world_unknown_map");
+        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(configuredRow,options!.NavigationUse);
         if(position is{ } before)
         {
             if(next.MapEpoch<before.MapEpoch||next.Revision<before.Revision)throw new InvalidDataException("configured_world_stale_state");
@@ -118,13 +126,13 @@ public partial class NewConfiguredWorldMain:Node
         position=next;noStateSeconds=0;
         if(changed){ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;roster.Clear();nextPage=pages=0;worldMap.Close();ClearWorld();}
         if(ready&&map is not null&&hero is not null)
-        {hero.UpdateState(map.RenderActorPosition(new((float)next.X,0,(float)next.Z)),moving,false);worldMap.SetLocation(next.ClientMapId,next.X,next.Z,next.MapEpoch);FlushMove();}
+        {if(map.UsesExperimentalPointRoad)map.TargetConfiguredRoadPresentation(next.X,next.Z);else hero.UpdateState(map.RenderConfiguredActorPosition(next.X,next.Z),moving,false);worldMap.SetLocation(next.ClientMapId,next.X,next.Z,next.MapEpoch);FlushMove();}
     }
     private void AcceptRoster(NewConfiguredWorldRosterPage page)
     {
         if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||
             page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException("configured_world_roster_scope");
-        if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException("configured_world_population_server_identity");pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}
+        if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException("configured_world_population_server_identity");NewConfiguredWorldNavigationPolicy.ValidateRuntimeMapSet(configuration!,page.PlayableMapIds,options!.NavigationUse);pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}
         else if(page.Pages!=pages||page.PlayableMapIds.Length!=0||page.PopulationSha256.Length!=0)throw new InvalidDataException("configured_world_roster_sequence");
         if(page.Entities.Any(e=>e.Entity.ClientMapId!=position.ClientMapId||e.Entity.EntityId==0||e.Generation<1))throw new InvalidDataException("configured_world_roster_entity");
         roster.AddRange(page.Entities);portals=portals.Concat(page.Portals).ToArray();nextPage++;
@@ -139,12 +147,14 @@ public partial class NewConfiguredWorldMain:Node
     {
         if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException("configured_world_assets_not_admitted");
         var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);
+        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options!.NavigationUse);
         var candidate=new Node3D{Name="ConfiguredWorld_"+row.ClientMapId,Visible=false};AddChild(candidate);
         try
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
-            var loader=new MapLoader();candidate.AddChild(loader);loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
-            var avatar=new ActorView();candidate.AddChild(avatar);avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);avatar.UpdateState(loader.RenderActorPosition(new((float)position.X,0,(float)position.Z)),false,false,true);
+            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoad168Map(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
+            loader.ResetConfiguredRoadPresentation(position.X,position.Z);
+            var avatar=new ActorView();candidate.AddChild(avatar);avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,false,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
             long epoch=position.MapEpoch;
             view.Mount(loader,row.ClientMapId,epoch,
@@ -155,7 +165,7 @@ public partial class NewConfiguredWorldMain:Node
             world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;candidate.Visible=true;ready=true;
             var catalog=BuildWorldMapCatalog();
             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
-            status.Text=$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图";
+            status.Text=$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":" · NEW168 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
         }
         catch{candidate.QueueFree();throw;}
     }
@@ -172,12 +182,12 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var target in configuration.Maps.Where(m=>playable.Contains(m.ClientMapId)&&m.ClientMapId!=source.ClientMapId))
         {
             string key=$"NEW-guide:{source.ClientMapId}:{target.ClientMapId}";
-            detail[key]=new(key,source.ClientMapId,0xE0000000u+source.ClientMapId,"四海传送使",source.EntryX!.Value,source.EntryZ!.Value,target.ClientMapId,"NEW-configured-map-guide-network-v1",false,"需先进入来源地图");
+            detail[key]=new(key,source.ClientMapId,0xE0000000u+source.ClientMapId,"四海传送使",NewConfiguredWorldNavigationPolicy.ConfiguredEntry(source).X,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(source).Z,target.ClientMapId,"NEW-configured-map-guide-network-v1",false,"需先进入来源地图");
         }
         foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available,s.Code);}
         return new WorldMapCatalog(catalogHash,
-            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?"NEW 已接入（原GS映射未恢复）":"当前资源集未匹配；配置参考（未接入）")),
+            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":"NEW168 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?"NEW 168源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
             populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位")));
     }

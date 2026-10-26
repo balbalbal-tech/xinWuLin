@@ -1,0 +1,7 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Cannot instantiate C# script because the associated class could not be found. Script: 'res://Business/BusinessMain.cs'. Make sure the script exists and contains a class definition with a name that matches the filename of the script exactly (it's case-sensitive).
+   at: can_instantiate (modules/mono/csharp_script.cpp:2360)
+   GDScript backtrace (most recent call first):
+       [0] _run (/workspace/scratch/82170c2f696a/map168-runtime-acceptance-20261026/qa/map168_acceptance.gd:78)
+POINTER_RESULT {"clicks":0,"failedCheck":"world_mount_timeout_25","samples":0,"status":"FAIL"}

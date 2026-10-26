@@ -1,0 +1,51 @@
+{
+  "status": "PASS_PURE_ONLY",
+  "inMemoryTransportByteIdentity": true,
+  "tokenRedaction": true,
+  "auditCases": [
+    {
+      "name": "valid_straight",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "outside_render",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "valid_curved_source_corners",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "inside_endpoints_illegal_chord",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    },
+    {
+      "name": "outside_authoritative_double",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "missed_render_frame",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    }
+  ],
+  "engineStarted": false,
+  "listenersStarted": false
+}

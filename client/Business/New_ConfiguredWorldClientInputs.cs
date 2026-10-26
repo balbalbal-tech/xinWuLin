@@ -12,11 +12,14 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         var options=NewConfiguredWorldClientOptions.Parse(args);
         using var file=File.OpenRead(options.Configuration);
         if(file.Length is <1 or >4*1024*1024)throw new InvalidDataException("configured_world_input_budget");
-        var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);
+        var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("configured_world_input_changed");
+        using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});
+        NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(document.RootElement);
         var configuration=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(bytes,NewConfiguredWorldContract.Json)??throw new InvalidDataException("configured_world_catalog_empty");
         if(configuration.Version!=1||configuration.Profile!=NewConfiguredWorldContract.Profile||configuration.OriginalGsPairingRecovered||
             configuration.Maps is not{Length:>0 and <=4096}||configuration.Maps.Any(m=>m is null)||
             configuration.Maps.Select(m=>m.ClientMapId).Distinct().Count()!=configuration.Maps.Length)throw new InvalidDataException("configured_world_catalog_identity");
+        foreach(var row in configuration.Maps)NewConfiguredWorldNavigationPolicy.ValidateSelection(row,configuration.Profile,configuration.UnityRevision);
         var population=NewConfiguredWorldPopulationInfo.Load(options.Population);
         return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
     }

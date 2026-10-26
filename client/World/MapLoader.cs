@@ -138,7 +138,7 @@ public partial class MapLoader : Node3D
     {
         foreach (Node child in GetChildren()) { RemoveChild(child); child.Free(); }
         ReleaseManagedResources();
-        _navigation = null; _sourceGround = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
+        _navigation = null; _experimentalRoad = null; _roadPresentation = null; _sourceGround = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
         _sourceAnimations.Clear(); MapId = 0; BatchCount = 0; LoadedTilemapBatchCount = 0;
     }
 
@@ -177,8 +177,8 @@ public partial class MapLoader : Node3D
     public Vector3 RenderActorPosition(Jianxia2.Shared.Vec3 networkPosition)
     {var p=_sourceGround?.ResolveActorPosition(networkPosition)??networkPosition;return new(p.X,p.Y,-p.Z);}
 
-    public bool IsWalkable(Vector2 point) => _navigation?.Contains(point.X, point.Y) ?? false;
-    public bool IsWalkableSegment(Vector2 from, Vector2 to) => _navigation?.ContainsSegment(new(from.X,0,from.Y),new(to.X,0,to.Y)) ?? false;
+    public bool IsWalkable(Vector2 point) => _experimentalRoad?.Contains(point.X,point.Y) ?? (_navigation?.Contains(point.X, point.Y) ?? false);
+    public bool IsWalkableSegment(Vector2 from, Vector2 to) => _experimentalRoad?.ContainsSegment(from.X,from.Y,to.X,to.Y) ?? (_navigation?.ContainsSegment(new(from.X,0,from.Y),new(to.X,0,to.Y)) ?? false);
 
     private sealed class SourceAnimation
     {

@@ -30,7 +30,7 @@ public sealed class NewConfiguredWorldTravel
             foreach(var source in catalog.PlayableMaps)
             foreach(var target in catalog.PlayableMaps)
                 if(source.ClientMapId!=target.ClientMapId)list.Add(new($"NEW-guide:{source.ClientMapId}:{target.ClientMapId}",source.ClientMapId,
-                    checked(0xE0000000u+source.ClientMapId),0,"四海传送使",source.EntryX!.Value,source.EntryZ!.Value,target.ClientMapId,0,target.EntryX!.Value,target.EntryZ!.Value,"NEW-configured-map-guide-network-v1"));
+                    checked(0xE0000000u+source.ClientMapId),0,"四海传送使",catalog.Entry(source.ClientMapId).X,catalog.Entry(source.ClientMapId).Z,target.ClientMapId,0,catalog.Entry(target.ClientMapId).X,catalog.Entry(target.ClientMapId).Z,"NEW-configured-map-guide-network-v1"));
         }
         var index=new Dictionary<string,NewConfiguredPortalStatus>(StringComparer.Ordinal);
         foreach(var portal in list)

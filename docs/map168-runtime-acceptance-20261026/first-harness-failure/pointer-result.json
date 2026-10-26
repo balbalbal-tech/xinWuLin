@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "detail": {
+
+      },
+      "name": "plan_and_output_present",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "real_business_scene_loaded",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "new_entry_disables_legacy_business_physics",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "world_mount_timeout_25",
+      "passed": false,
+      "phase": "setup"
+    }
+  ],
+  "clicks": [],
+  "elapsedMilliseconds": 45038,
+  "exitCode": 1,
+  "failedCheck": "world_mount_timeout_25",
+  "gpuPixelsVerified": false,
+  "map168Presentation": "NEW double path-segment safe presentation; final freeze required",
+  "maps": [],
+  "mouseCoordinateObservations": [],
+  "originalGsPairingRecovered": false,
+  "phases": [],
+  "planSha256": "6417b9a92c202bbe951415f18cce600f620a8049ed1d6f2fb6a7a0fe1d038c28",
+  "productLogicOrStateModifiedByProbe": false,
+  "samples": [],
+  "scope": "NEW explicit point-road 25->168->25; actual pointer/TCP/public scene nodes; no physical hardware/GPU pixels claim",
+  "status": "FAIL",
+  "statusLabels": ""
+}
