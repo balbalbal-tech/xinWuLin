@@ -39,10 +39,10 @@ public static class NewConfiguredWorldEntry
         var travel=new NewConfiguredWorldTravel(catalog,originals,includeNewWorldGuides:true);
         using var stop=new CancellationTokenSource();Console.CancelKeyPress+=(_,e)=>{e.Cancel=true;stop.Cancel();};
         using var signal=OperatingSystem.IsWindows()?null:System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM,c=>{c.Cancel=true;stop.Cancel();});
-        if(options.NavigationUse==NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest)
+        if(options.NavigationUse!=NewConfiguredWorldNavigationUse.NativeOnly)
         {
-            if(!catalog.PlayableMaps.Any(m=>m.ClientMapId==168))throw new InvalidDataException("configured_world_road168_test_assets_incomplete");
-            Console.WriteLine("NEW168 ISOLATED TEST: radius=0 point agent; NOT original NavMesh/radius/height/dynamic-obstacle recovery. Use a separate NEW save directory. Existing native29/ordinary/Blade saves are not migrated, deleted or reset.");
+            if(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(options.NavigationUse).Any(id=>!catalog.PlayableMaps.Any(m=>m.ClientMapId==id)))throw new InvalidDataException("configured_world_road_test_assets_incomplete");
+            Console.WriteLine("NEW SOURCE ROAD ISOLATED TEST: radius=0 point agent; NOT original NavMesh/radius/height/dynamic-obstacle recovery. Use a separate NEW save directory. Existing native29/ordinary/Blade saves are not migrated, deleted or reset.");
         }
         using var save=new NewConfiguredWorldSave(options.Save,catalog,start);
         Console.WriteLine($"NEW configured world: {all.Maps.Count} configured, {all.NativeNavigationCount} native-navigation, {catalog.PlayableMaps.Count} complete local asset bundles; start {save.Position.ClientMapId}. NOT original GS pairing. Old saves are never imported.");

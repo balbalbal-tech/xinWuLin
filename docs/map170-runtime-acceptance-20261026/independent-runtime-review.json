@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "run": "map170-runtime-acceptance-20261026/runs/20261026T154413Z",
+  "checksPassed": 2269,
+  "checksTotal": 2269,
+  "distinctCheckNames": 43,
+  "groundMouseClicks": 65,
+  "normalMouseDispatches": 71,
+  "oldWorldMouseDispatches": 6,
+  "moveRequests": 66,
+  "guideRequests": 3,
+  "authorityEntries": [
+    {
+      "wireSeq": 2,
+      "position": {
+        "clientMapId": 25,
+        "runtimeMapId": 1000025,
+        "mapEpoch": 2,
+        "revision": 2,
+        "x": 70.40000534057617,
+        "z": 78.9333381652832
+      }
+    },
+    {
+      "wireSeq": 25,
+      "position": {
+        "clientMapId": 168,
+        "runtimeMapId": 1000168,
+        "mapEpoch": 3,
+        "revision": 5,
+        "x": 17.777938801303524,
+        "z": 8.04623803528476
+      }
+    },
+    {
+      "wireSeq": 197,
+      "position": {
+        "clientMapId": 170,
+        "runtimeMapId": 1000170,
+        "mapEpoch": 4,
+        "revision": 35,
+        "x": 30.81443920597059,
+        "z": 15.549697909108614
+      }
+    },
+    {
+      "wireSeq": 409,
+      "position": {
+        "clientMapId": 25,
+        "runtimeMapId": 1000025,
+        "mapEpoch": 5,
+        "revision": 68,
+        "x": 70.40000534057617,
+        "z": 78.9333381652832
+      }
+    }
+  ],
+  "boundaryRejections": [
+    {
+      "mapId": 168,
+      "requestSeq": 76,
+      "rejectSeq": 77,
+      "stateSeq": 78,
+      "revision": 13,
+      "poseAndRevisionUnchanged": true
+    },
+    {
+      "mapId": 170,
+      "requestSeq": 258,
+      "rejectSeq": 259,
+      "stateSeq": 260,
+      "revision": 44,
+      "poseAndRevisionUnchanged": true
+    }
+  ],
+  "rapidCoalescing": [
+    {
+      "mapId": 168,
+      "wireSequences": [
+        40,
+        43
+      ]
+    },
+    {
+      "mapId": 170,
+      "wireSequences": [
+        213,
+        216
+      ]
+    }
+  ],
+  "maximumDispatchWorldError": 2.03704917112191e-06,
+  "maximumViewportPixelError": 8.63167442730628e-05,
+  "renderFrameRuns": [
+    {
+      "mapId": 25,
+      "firstFrame": 13,
+      "lastFrame": 78,
+      "count": 66
+    },
+    {
+      "mapId": 168,
+      "firstFrame": 81,
+      "lastFrame": 538,
+      "count": 458
+    },
+    {
+      "mapId": 170,
+      "firstFrame": 541,
+      "lastFrame": 1089,
+      "count": 549
+    },
+    {
+      "mapId": 25,
+      "firstFrame": 1096,
+      "lastFrame": 1150,
+      "count": 55
+    }
+  ],
+  "smoothPresentationEvidence": [
+    {
+      "mapId": 168,
+      "framesFartherThan1eMinus4FromAnyAuthoritySnapshot": 238
+    },
+    {
+      "mapId": 170,
+      "framesFartherThan1eMinus4FromAnyAuthoritySnapshot": 313
+    }
+  ],
+  "navigationAudit": {
+    "status": "PASS",
+    "serverStrictRoadCheck": true,
+    "renderFloatRepresentationAllowanceOnly": true,
+    "renderChordCheck": "analytic_original_triangle_interval_union_with_two_display_ULPs",
+    "navigationRulesRelaxed": false,
+    "serverCount": 334,
+    "renderCount": 1128,
+    "serverMaps": {
+      "25": 25,
+      "168": 136,
+      "170": 173
+    },
+    "renderMaps": {
+      "25": 121,
+      "168": 458,
+      "170": 549
+    },
+    "acceptedRoutes": 64,
+    "renderSegments": 1124,
+    "representationalSegments": 0,
+    "representationalBoundarySamples": 0,
+    "representationalExamples": [],
+    "errors": [],
+    "errorCount": 0
+  },
+  "independentAuditReplayMatches": true,
+  "decodedSourceRenderings": {
+    "168": {
+      "allPinnedSourceDrawNamesMatched": true,
+      "draws": 6094,
+      "gpuPixelsVerified": false,
+      "textures": 98
+    },
+    "170": {
+      "allPinnedSourceDrawNamesMatched": true,
+      "draws": 9332,
+      "gpuPixelsVerified": false,
+      "textures": 112
+    }
+  },
+  "nativeFilesHashVerified": 29,
+  "textureFilesHashVerified": 210,
+  "freshSaveProfileVerified": true,
+  "tokenOpened": false,
+  "saveContentsPublished": false,
+  "gpuPixelsVerified": false,
+  "physicalMouseHardwareVerified": false,
+  "originalNavMeshRecovered": false,
+  "allOwnedProcessesStopped": true,
+  "evidence": [
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/pointer-result.json",
+      "sha256": "2db0d3d80dd4d5b87c909d92089955d01c2a26b9d50cdb26a9af228263d727ab"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/wire.jsonl",
+      "sha256": "53859fb19641d1d3c4c1b99687025b494d1ab5f40315e73543a2d5063d38139d"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/navigation-audit.json",
+      "sha256": "6cfe955e12da490cca994ada1f7a95a344442083ab4d59b6d783d93610c9e988"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/process-result.json",
+      "sha256": "adc8e3ba62126ad57000fbb40e961c8a329340b1c145814b7b8da5130b1f1cd2"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/engine.log",
+      "sha256": "e871bd2d0ff3c6593e229a134235e104197b3844b964c7567564dec703f6e5a1"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/host.log",
+      "sha256": "ca67057c3127a6483807b2d6302fd196d263af3d62bdb23266bb667becc51679"
+    },
+    {
+      "sourcePath": "map170-runtime-acceptance-20261026/runs/20261026T154413Z/syntax-check.log",
+      "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8"
+    }
+  ],
+  "errors": []
+}

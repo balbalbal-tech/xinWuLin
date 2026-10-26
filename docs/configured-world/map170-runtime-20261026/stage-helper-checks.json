@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "directories are physical",
+    "files share source inode",
+    "idempotent same bytes",
+    "no symbolic links",
+    "different byte collision refused",
+    "existing symlink refused",
+    "output escape refused",
+    "original source unchanged"
+  ],
+  "sourceSha256": "96c93b7b74b954760f686fecdec0262043fbc5c5feab541bcbbdb05a28225290",
+  "scope": "helper fixture tests; root actual runtime assets were separately materialized and engine-tested"
+}

@@ -1,17 +1,18 @@
 using System.Security.Cryptography;
-using Jianxia2.Experimental.Map168;
+using Jianxia2.Experimental.SourceRoad;
 
 namespace Jianxia2.Shared.ConfiguredWorld;
 
 /// <summary>Pure point navigation. Does not implement/replace NavigationMesh or confer runtime authority by itself.</summary>
 public sealed class NewConfiguredWorldRoadNavigationAdapter
 {
-    private readonly NewSourceRoadNavigation navigation;
-    private NewConfiguredWorldRoadNavigationAdapter(NewSourceRoadNavigation value){navigation=value;}
+    private readonly NewRegisteredRoadNavigation navigation;
+    private NewConfiguredWorldRoadNavigationAdapter(NewRegisteredRoadNavigation value){navigation=value;}
+    public uint ClientMapId=>checked((uint)navigation.ClientMapId);
     public bool RuntimeAdmitted=>false;
     public bool IsOriginalNativeNavigation=>false;
     public string Rule=>NewConfiguredWorldNavigationPolicy.RoadRule;
-    public NewSourceRoadNavigation.RoadPoint EntryCandidate=>navigation.EntryCandidate;
+    public NewRegisteredRoadNavigation.RoadPoint EntryCandidate=>navigation.EntryCandidate;
 
     public static NewConfiguredWorldRoadNavigationAdapter Compile(NewConfiguredMap row,string profile,string revision,ReadOnlyMemory<byte> bytes)
     {
@@ -21,7 +22,7 @@ public sealed class NewConfiguredWorldRoadNavigationAdapter
         byte[] snapshot=bytes.ToArray();
         if(Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant()!=row.ExperimentalNavigation.ArtifactSha256)
             throw NewConfiguredWorldNavigationPolicy.Bad("road_artifact_pin");
-        var road=NewSourceRoadNavigation.LoadMap168Candidate(snapshot.AsMemory());
+        var road=NewRegisteredRoadNavigation.LoadRegisteredCandidate(checked((int)row.ClientMapId),snapshot.AsMemory());
         if(road.EntryCandidate.X!=row.ExperimentalNavigation.EntryX||road.EntryCandidate.Y!=row.ExperimentalNavigation.EntryY||road.EntryCandidate.Z!=row.ExperimentalNavigation.EntryZ)
             throw NewConfiguredWorldNavigationPolicy.Bad("road_entry_pin");
         return new(road);
@@ -31,7 +32,7 @@ public sealed class NewConfiguredWorldRoadNavigationAdapter
     public bool Contains(double x,double z,double agentRadius=0,bool requireHeightClearance=false)=>navigation.Contains(x,z,agentRadius,requireHeightClearance);
     public bool ContainsSegment(double fromX,double fromZ,double toX,double toZ,double agentRadius=0,bool requireHeightClearance=false)=>
         navigation.ContainsSegment(fromX,fromZ,toX,toZ,agentRadius,requireHeightClearance);
-    public IReadOnlyList<NewSourceRoadNavigation.RoadPoint>? FindPath(double fromX,double fromZ,double toX,double toZ,double agentRadius=0,bool requireHeightClearance=false)
+    public IReadOnlyList<NewRegisteredRoadNavigation.RoadPoint>? FindPath(double fromX,double fromZ,double toX,double toZ,double agentRadius=0,bool requireHeightClearance=false)
     {
         var path=navigation.FindPath(fromX,fromZ,toX,toZ,agentRadius,requireHeightClearance);
         if(path is null||path.Length is <1 or >NewConfiguredWorldContract.MaximumPathPoints)return null;
@@ -44,11 +45,11 @@ public sealed class NewConfiguredWorldRoadNavigationAdapter
         }
         return Array.AsReadOnly(path);
     }
-    public bool TryResolvePointStep(double fromX,double fromZ,double toX,double toZ,out NewSourceRoadNavigation.RoadPoint resolved,
+    public bool TryResolvePointStep(double fromX,double fromZ,double toX,double toZ,out NewRegisteredRoadNavigation.RoadPoint resolved,
         double agentRadius=0,bool requireHeightClearance=false)=>navigation.TryResolvePointStep(fromX,fromZ,toX,toZ,out resolved,agentRadius,requireHeightClearance);
 
     /// <summary>Future float consumers must revalidate the quantized XZ, not relax road tolerance.</summary>
-    public bool TryResolveFloatPointStep(double fromX,double fromZ,double toX,double toZ,out NewSourceRoadNavigation.RoadPoint resolved)
+    public bool TryResolveFloatPointStep(double fromX,double fromZ,double toX,double toZ,out NewRegisteredRoadNavigation.RoadPoint resolved)
     {
         resolved=default;
         if(!double.IsFinite(toX)||!double.IsFinite(toZ))return false;

@@ -9,7 +9,7 @@ public sealed record NewConfiguredRoadBundlePins(string MapSha256,string GroundS
 public sealed record NewConfiguredNavigationStatus(string Kind,string Rule,bool OriginalNativeNavigation,
     bool RuntimeAdmitted,bool ExperimentalEvaluationAvailable,string Code);
 
-/// <summary>Only a separate explicit integration-test launch may use road navigation; this is not production acceptance.</summary>
+/// <summary>Only an explicit finite integration-test launch may use registered road navigation; this is not production acceptance.</summary>
 public static class NewConfiguredWorldNavigationPolicy
 {
     public const uint RoadClientMapId=168,RoadSceneId=168,RoadResourceId=10168;
@@ -25,26 +25,28 @@ public static class NewConfiguredWorldNavigationPolicy
     public const string SourceSceneSha256="10267ac22528406e66788ca58c9e114813aed4256596d5f03fbaf403f39d0b60";
     public const string SourceMeshSha256="956ac8a62cc7cdb4f6101cdf0b53e624628020a97dcd00d81ea60230e1d81671";
     public const string PendingCode="NEW168_pending_root_render_and_server_client_engine_acceptance";
+    public static string PendingCodeFor(uint id)=>$"NEW{id}_pending_root_render_and_server_client_engine_acceptance";
     public const double EntryX=17.777938801303524,EntryY=0,EntryZ=8.04623803528476;
 
     public static void ValidateSelection(NewConfiguredMap row,string profile,string unityRevision)
     {
         ArgumentNullException.ThrowIfNull(row);
         if(row.ExperimentalNavigation is not{} e)return;
-        if(profile!=NewConfiguredWorldContract.Profile||unityRevision!=SourceRevision||
-            row.ClientMapId!=RoadClientMapId||row.RuntimeMapId!=NewConfiguredWorldContract.RuntimeMapId(RoadClientMapId)||
-            row.SceneId!=RoadSceneId||row.ResourceName!=RoadResource||row.Availability!="SourceReferenceConversionFailed"||
+        var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);
+        if(profile!=NewConfiguredWorldContract.Profile||unityRevision!=pin.Source.Revision||
+            row.RuntimeMapId!=NewConfiguredWorldContract.RuntimeMapId(pin.ClientMapId)||
+            row.SceneId!=pin.SceneId||row.ResourceName!=pin.ResourceName||row.Availability!="SourceReferenceConversionFailed"||
             row.NavigationSha256 is not null||row.EntryX is not null||row.EntryZ is not null||row.EntryPolicy is not null)
             throw Bad("scope_or_native_replacement");
-        if(e.Kind!=RoadKind||e.Rule!=RoadRule||e.ArtifactSha256!=RoadArtifactSha256||e.EntryPolicy!=RoadEntryPolicy||
-            e.EntryX!=EntryX||e.EntryY!=EntryY||e.EntryZ!=EntryZ)throw Bad("explicit_pinned_selection_required");
+        if(e.Kind!=RoadKind||e.Rule!=RoadRule||e.ArtifactSha256!=pin.ArtifactSha256||e.EntryPolicy!=RoadEntryPolicy||
+            e.EntryX!=pin.EntryX||e.EntryY!=pin.EntryY||e.EntryZ!=pin.EntryZ)throw Bad("explicit_pinned_selection_required");
         if(e.Bundle is{} b){Digest(b.MapSha256);Digest(b.GroundSha256);Digest(b.RenderingSha256);}
     }
 
     public static NewConfiguredNavigationStatus Describe(NewConfiguredMap row,bool nativeRuntimeAdmitted=false,bool candidateLoaded=false,bool roadTestAdmitted=false)
     {
         if(row.ExperimentalNavigation is not null)
-            return new(RoadKind,RoadRule,false,roadTestAdmitted,candidateLoaded,roadTestAdmitted?"NEW168_isolated_point_test_not_original_native":PendingCode);
+            return new(RoadKind,RoadRule,false,roadTestAdmitted,candidateLoaded,roadTestAdmitted?$"NEW{row.ClientMapId}_isolated_point_test_not_original_native":PendingCodeFor(row.ClientMapId));
         if(row.Availability==NewConfiguredWorldContract.NavigationReady)
             return new(NativeKind,"original-native-navigation",true,nativeRuntimeAdmitted,false,nativeRuntimeAdmitted?"native_admitted":"native_pending_assets");
         return new("unavailable","none",false,false,false,row.Availability);
@@ -67,7 +69,7 @@ public static class NewConfiguredWorldNavigationPolicy
         if(row.ExperimentalNavigation is not null)
         {
             ValidateSelection(row,NewConfiguredWorldContract.Profile,SourceRevision);
-            if(use!=NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest||row.ExperimentalNavigation.Bundle is null)throw Bad(PendingCode);
+            if(!NewConfiguredWorldNavigationUseParser.AllowsRoadMap(use,row.ClientMapId)||row.ExperimentalNavigation.Bundle is null)throw Bad(PendingCodeFor(row.ClientMapId));
         }
         else if(row.Availability!=NewConfiguredWorldContract.NavigationReady)throw Bad("runtime_unavailable");
     }

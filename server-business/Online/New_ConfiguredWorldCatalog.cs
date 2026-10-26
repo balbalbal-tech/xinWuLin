@@ -34,7 +34,7 @@ public sealed class NewConfiguredWorldCatalog
         if(!Path.IsPathFullyQualified(configurationPath)||!Path.IsPathFullyQualified(mapsDirectory))throw Bad("absolute_paths_required");
         string root=Path.GetFullPath(mapsDirectory);
         return Compile(ReadBounded(configurationPath,MaximumConfigurationBytes),row=>ReadBounded(Path.Combine(root,row.ResourceName,"navigation.json.gz"),MaximumNavigationBytes),
-            row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredWorldNavigationPolicy.RoadArtifact),2*1024*1024),use);
+            row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile),2*1024*1024),use);
     }
     /// <summary>Snapshot callback permits a verified local cache without copying large asset bundles.</summary>
     public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly)
@@ -63,7 +63,7 @@ public sealed class NewConfiguredWorldCatalog
                 if(readExperimentalNavigation is null)throw Bad("experimental_reader_required");
                 byte[] candidate=readExperimentalNavigation(row)??throw Bad("experimental_candidate_missing");
                 road.Add(row.ClientMapId,NewConfiguredWorldRoadNavigationAdapter.Compile(row,c.Profile,c.UnityRevision,candidate));
-                if(use==NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest)
+                if(NewConfiguredWorldNavigationUseParser.AllowsRoadMap(use,row.ClientMapId))
                 {NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,use);roadRuntime.Add(row.ClientMapId);}
             }
             if(row.Availability!=NewConfiguredWorldContract.NavigationReady)
@@ -85,7 +85,7 @@ public sealed class NewConfiguredWorldCatalog
             if(!mesh.IsNative||!mesh.Contains((float)x,(float)z))throw Bad("entry_not_walkable");
             nav.Add(row.ClientMapId,mesh);
         }
-        if(use==NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest&&roadRuntime.Count!=1)throw Bad("road_test_requires_exact_168_selection");
+        if(!roadRuntime.SetEquals(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(use)))throw Bad("road_test_requires_exact_explicit_selection");
         if(nav.Count==0)throw Bad("no_playable_maps");
         return new(Sha(bytes),c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime);
     }

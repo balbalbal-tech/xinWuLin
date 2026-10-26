@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "detail": {
+
+      },
+      "name": "plan_and_output_present",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "real_business_scene_loaded",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "new_entry_disables_legacy_business_physics",
+      "passed": true,
+      "phase": "setup"
+    },
+    {
+      "detail": {
+
+      },
+      "name": "world_mount_timeout_25",
+      "passed": false,
+      "phase": "setup"
+    }
+  ],
+  "clicks": [],
+  "elapsedMilliseconds": 45800,
+  "exitCode": 1,
+  "failedCheck": "world_mount_timeout_25",
+  "gpuPixelsVerified": false,
+  "maps": [],
+  "mouseCoordinateObservations": [],
+  "originalGsPairingRecovered": false,
+  "phases": [],
+  "planSha256": "5c575180288fed2b457b1634574fe108c9adb4a0cdf363fe01a063e8e6b0dda2",
+  "productLogicOrStateModifiedByProbe": false,
+  "roadPresentation": "NEW168+170 double path-segment safe presentation; final hashes bound by plan",
+  "samples": [],
+  "scope": "NEW explicit point-road 25->168->170->25; actual pointer/TCP/public scene nodes; no physical hardware/GPU pixels claim",
+  "status": "FAIL",
+  "statusLabels": "NEW 世界未就绪：数据被拒绝：Original model load failed: res://assets/characters/player_unity_1011.gltf source-model-load-failed:res://assets/characters/player_unity_1011.gltf:asset_read_failed:manifest.json:asset_symlink_refused"
+}

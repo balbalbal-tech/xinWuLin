@@ -75,7 +75,7 @@ public partial class NewConfiguredWorldMain:Node
         {
             var visual=map.AdvanceConfiguredRoadPresentation(delta);
             if(visual.Moving)hero.FacePoint(visual.Point);
-            // Frame-by-frame source-validated doubles already interpolate; bypass ActorView's unverified chord lerp only for NEW168.
+            // Frame-by-frame source-validated doubles already interpolate; bypass ActorView's unverified chord lerp only for the explicitly selected NEW source-road maps.
             hero.UpdateState(visual.Point,visual.Moving,false,true);
         }
         camera.Position=hero.Position+new Vector3(0,14.001f,0);
@@ -152,7 +152,7 @@ public partial class NewConfiguredWorldMain:Node
         try
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
-            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoad168Map(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
+            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
             var avatar=new ActorView();candidate.AddChild(avatar);avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,false,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
@@ -165,7 +165,7 @@ public partial class NewConfiguredWorldMain:Node
             world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;candidate.Visible=true;ready=true;
             var catalog=BuildWorldMapCatalog();
             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
-            status.Text=$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":" · NEW168 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
+            status.Text=$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
         }
         catch{candidate.QueueFree();throw;}
     }
@@ -187,7 +187,7 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available,s.Code);}
         return new WorldMapCatalog(catalogHash,
-            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":"NEW168 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?"NEW 168源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
+            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
             populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位")));
     }

@@ -5,10 +5,10 @@ namespace Jianxia2.Shared.ConfiguredWorld;
 
 /// <summary>Integrity audit, not renderer acceptance, source collision equivalence or map admission.</summary>
 public sealed record NewConfiguredRoadBundleAudit(string MapSha256,string NavigationSha256,string GroundSha256,
-    string RenderingSha256,int TextureCount)
+    string RenderingSha256,int TextureCount,uint ClientMapId=168)
 {
     public bool RuntimeAdmitted=>false;
-    public string AdmissionCode=>NewConfiguredWorldNavigationPolicy.PendingCode;
+    public string AdmissionCode=>NewConfiguredWorldNavigationPolicy.PendingCodeFor(ClientMapId);
 }
 
 /// <summary>Independent NEW168 four-file contract. Never weakens the native bundle validator.</summary>
@@ -20,6 +20,7 @@ public static class NewConfiguredWorldRoadBundleContract
     {
         ArgumentNullException.ThrowIfNull(readTexture);
         NewConfiguredWorldNavigationPolicy.ValidateSelection(row,profile,revision);
+        var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);
         var e=row.ExperimentalNavigation??throw Bad("selection_missing");
         var pins=e.Bundle??throw Bad("four_sidecar_pins_missing");
         byte[] map=Snapshot(mapBytes,row.ResourceDirectory+"/map.json",pins.MapSha256);
@@ -37,15 +38,15 @@ public static class NewConfiguredWorldRoadBundleContract
             if(v.GetProperty("sourceCommit").GetString()!=revision)throw Bad("revision");
         }
         var root=m.RootElement;
-        if(root.GetProperty("id").GetUInt32()!=NewConfiguredWorldNavigationPolicy.RoadResourceId||
-            root.GetProperty("name").GetString()!=NewConfiguredWorldNavigationPolicy.RoadResource||row.SceneIdentity!=NewConfiguredWorldNavigationPolicy.SourceScene)
+        if(root.GetProperty("id").GetUInt32()!=pin.ResourceId||
+            root.GetProperty("name").GetString()!=pin.ResourceName||row.SceneIdentity!=pin.SceneIdentity)
             throw Bad("map_identity");
         var sources=root.GetProperty("sources");
-        if(sources.GetProperty(NewConfiguredWorldNavigationPolicy.SourceScene).GetString()!=NewConfiguredWorldNavigationPolicy.SourceSceneSha256||
-            sources.GetProperty("Assets/Mesh/pb_Mesh248494_0.asset").GetString()!=NewConfiguredWorldNavigationPolicy.SourceMeshSha256)
+        if(sources.GetProperty(pin.SceneIdentity).GetString()!=pin.Source.SceneSha256||
+            sources.GetProperty(pin.MeshSourcePath).GetString()!=pin.Source.MeshSha256)
             throw Bad("source_proof");
         foreach(var sidecar in new[]{g.RootElement,r.RootElement})
-            if(sidecar.GetProperty("sourceSceneSha256").GetString()!=NewConfiguredWorldNavigationPolicy.SourceSceneSha256)throw Bad("sidecar_scene");
+            if(sidecar.GetProperty("sourceSceneSha256").GetString()!=pin.Source.SceneSha256)throw Bad("sidecar_scene");
         // The old rounded embedded road projection is render-export metadata, not the selected navigation.
         // It must not claim a recovered native bake, and this class never executes it.
         if(root.TryGetProperty("navigation",out var embedded)&&
@@ -65,7 +66,7 @@ public static class NewConfiguredWorldRoadBundleContract
             _=Snapshot(supplied,path,hash);
         }
         if(count==0)throw Bad("textures_empty");
-        return new(pins.MapSha256,e.ArtifactSha256,pins.GroundSha256,pins.RenderingSha256,count);
+        return new(pins.MapSha256,e.ArtifactSha256,pins.GroundSha256,pins.RenderingSha256,count,row.ClientMapId);
     }
     private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,string expected)
     {

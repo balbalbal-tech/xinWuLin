@@ -13,9 +13,9 @@ $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
 # Both ends select the same immutable catalog and navigation policy.
 # NativeOnly retains the prior 29-map catalog and save without migration.
-$MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168.v1.json' }
-$Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-point-agent-isolated-test-v1' }
-$DefaultSave = if ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-v1-save' }
+$MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
+$Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
+$DefaultSave = if ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
@@ -27,7 +27,7 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
-if (-not $NativeOnly) { Write-Host 'Map 168 uses NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
+if (-not $NativeOnly) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
 Write-Host 'Currently integrated: 29 maps. Configuration catalog: 189 entries (not the original game''s implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased.'
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'

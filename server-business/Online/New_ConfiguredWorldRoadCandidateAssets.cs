@@ -11,7 +11,7 @@ public static class NewConfiguredWorldRoadCandidateAssets
         string root=Path.GetFullPath(projectRoot),map=Path.Combine(root,"assets","maps",row.ResourceName);
         byte[] Read(string name)=>NewConfiguredWorldAssetBudget.Read(Path.Combine(map,name),row.ResourceDirectory+"/"+name);
         byte[] candidate;
-        using(var input=File.OpenRead(Path.Combine(map,NewConfiguredWorldNavigationPolicy.RoadArtifact)))
+        using(var input=File.OpenRead(Path.Combine(map,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile)))
         {
             if(input.Length is <1 or >2*1024*1024)throw new InvalidDataException("configured_world_road_budget");
             candidate=new byte[(int)input.Length];input.ReadExactly(candidate);if(input.ReadByte()!=-1)throw new InvalidDataException("configured_world_road_changed");
@@ -23,6 +23,6 @@ public static class NewConfiguredWorldRoadCandidateAssets
     {
         try{_=Audit(row,revision,projectRoot);return null;}
         catch(Exception e)when(e is IOException or System.Text.Json.JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)
-        {return "invalid_NEW168_assets:"+e.GetType().Name+":"+e.Message;}
+        {return "invalid_NEW_source_road_assets:"+e.GetType().Name+":"+e.Message;}
     }
 }

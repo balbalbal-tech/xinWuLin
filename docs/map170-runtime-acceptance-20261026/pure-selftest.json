@@ -1,0 +1,93 @@
+{
+  "status": "PASS_PURE_ONLY",
+  "inMemoryTransportByteIdentity": true,
+  "tokenRedaction": true,
+  "auditCases": [
+    {
+      "name": "168_valid_straight",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "168_outside_render",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "168_valid_curved_source_corners",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "168_inside_endpoints_illegal_chord",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    },
+    {
+      "name": "168_outside_authoritative_double",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "168_missed_render_frame",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    },
+    {
+      "name": "170_valid_straight",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "170_outside_render",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "170_valid_curved_source_corners",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "errorCount": 0
+    },
+    {
+      "name": "170_inside_endpoints_illegal_chord",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    },
+    {
+      "name": "170_outside_authoritative_double",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 2
+    },
+    {
+      "name": "170_missed_render_frame",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "passed": true,
+      "errorCount": 1
+    }
+  ],
+  "engineStarted": false,
+  "listenersStarted": false
+}
