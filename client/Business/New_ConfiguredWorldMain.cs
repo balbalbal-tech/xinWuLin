@@ -155,7 +155,7 @@ public partial class NewConfiguredWorldMain:Node
             world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;candidate.Visible=true;ready=true;
             var catalog=BuildWorldMapCatalog();
             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
-            status.Text=$"{row.DisplayName} · NEW 世界 {playable.Count}/{configuration.Maps.Length} 张资源齐备 · 点击行走 / 传送NPC / M世界地图";
+            status.Text=$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图";
         }
         catch{candidate.QueueFree();throw;}
     }
@@ -177,7 +177,7 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available,s.Code);}
         return new WorldMapCatalog(catalogHash,
-            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?"NEW 已接入（原GS映射未恢复）":"缺少完整本地地图资源")),
+            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,playable.Contains(m.ClientMapId)?"NEW 已接入（原GS映射未恢复）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
             populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位")));
     }

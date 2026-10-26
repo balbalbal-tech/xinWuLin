@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "hud_fraction_regression",
+      "exitCode": 1,
+      "rejected": true,
+      "failedChecks": [
+        "client/Business/New_ConfiguredWorldMain.cs:patched_sha256",
+        "client/Business/New_ConfiguredWorldMain.cs:patched_git_blob",
+        "client/Business/New_ConfiguredWorldMain.cs:replacement_0_occurs_once",
+        "client/Business/New_ConfiguredWorldMain.cs:all_other_bytes_match_8179136_preimage",
+        "client/Business/New_ConfiguredWorldMain.cs:preimage_git_blob",
+        "hud_keeps_dynamic_counts_and_no_fraction"
+      ]
+    },
+    {
+      "case": "guide_admission_mutation",
+      "exitCode": 1,
+      "rejected": true,
+      "failedChecks": [
+        "client/UI/ConfiguredWorldMapView.cs:patched_sha256",
+        "client/UI/ConfiguredWorldMapView.cs:patched_git_blob",
+        "client/UI/ConfiguredWorldMapView.cs:all_other_bytes_match_8179136_preimage",
+        "client/UI/ConfiguredWorldMapView.cs:preimage_git_blob",
+        "portal_action_and_admission_preserved"
+      ]
+    },
+    {
+      "case": "powershell_quote_regression",
+      "exitCode": 1,
+      "rejected": true,
+      "failedChecks": [
+        "scripts/Start-ConfiguredWorld.ps1:patched_sha256",
+        "scripts/Start-ConfiguredWorld.ps1:patched_git_blob",
+        "scripts/Start-ConfiguredWorld.ps1:replacement_0_occurs_once",
+        "scripts/Start-ConfiguredWorld.ps1:all_other_bytes_match_8179136_preimage",
+        "scripts/Start-ConfiguredWorld.ps1:preimage_git_blob",
+        "scripts/Start-ConfiguredWorld.ps1:exactly_one_display_line_changed",
+        "launcher_disclaims_installed_total"
+      ]
+    }
+  ]
+}

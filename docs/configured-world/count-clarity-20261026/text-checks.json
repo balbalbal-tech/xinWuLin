@@ -1,0 +1,296 @@
+{
+  "status": "PASS",
+  "scope": "source/text only; no engine, native PowerShell, full client compilation or GPU acceptance",
+  "checks": 72,
+  "failures": [],
+  "results": [
+    {
+      "name": "six_display_source_and_entry_document_paths_only",
+      "passed": true
+    },
+    {
+      "name": "base_is_latest_legacy_launcher_commit",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:replacement_1_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "client/Business/New_ConfiguredWorldMain.cs:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_5_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_4_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_3_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_2_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_1_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "client/UI/ConfiguredWorldMapView.cs:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:exactly_one_display_line_changed",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-ConfiguredWorld.ps1:powershell_display_quotes_balanced",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:exactly_one_display_line_changed",
+      "passed": true
+    },
+    {
+      "name": "scripts/Start-MobileTestMenu.ps1:powershell_display_quotes_balanced",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:replacement_2_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:replacement_1_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:patched_sha256",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:patched_git_blob",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_5_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_4_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_3_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_2_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_1_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:replacement_0_occurs_once",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:all_other_bytes_match_8179136_preimage",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:preimage_git_blob",
+      "passed": true
+    },
+    {
+      "name": "hud_keeps_dynamic_counts_and_no_fraction",
+      "passed": true
+    },
+    {
+      "name": "admission_predicate_and_all_catalog_rows_unchanged",
+      "passed": true
+    },
+    {
+      "name": "unmatched_is_current_resource_reference",
+      "passed": true
+    },
+    {
+      "name": "world_map_list_uses_entries_not_map_total",
+      "passed": true
+    },
+    {
+      "name": "world_map_explicitly_disclaims_original_game_total",
+      "passed": true
+    },
+    {
+      "name": "unintegrated_entries_explicitly_reference_only",
+      "passed": true
+    },
+    {
+      "name": "search_and_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "portal_action_and_admission_preserved",
+      "passed": true
+    },
+    {
+      "name": "source_font_and_existing_layout_preserved",
+      "passed": true
+    },
+    {
+      "name": "window_close_reopen_owner_fences_preserved",
+      "passed": true
+    },
+    {
+      "name": "source_recovery_switch_keys_preserved",
+      "passed": true
+    },
+    {
+      "name": "launcher_disclaims_installed_total",
+      "passed": true
+    },
+    {
+      "name": "menu26_corrects_count_not_compatibility",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:configuration_not_completion_denominator",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:old_headless_product_pin_retained",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:not_original_missing_or_unreleased_claim",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:legacy_menu_compatibility_retained",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/NEW-PLAYABLE-ENTRY.md:no_all189_maps_claim",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:configuration_not_completion_denominator",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:old_headless_product_pin_retained",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:not_original_missing_or_unreleased_claim",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:legacy_menu_compatibility_retained",
+      "passed": true
+    },
+    {
+      "name": "docs/configured-world/INTEGRATION-RESULTS.md:no_all189_maps_claim",
+      "passed": true
+    }
+  ]
+}

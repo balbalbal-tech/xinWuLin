@@ -154,7 +154,7 @@ try {
     Write-Host ''
     Write-Host 'NEW 配置世界（26）' -ForegroundColor Cyan
     Write-Host '26. NEW configured world / 29 maps [ConfiguredWorld]'
-    Write-Host '   29张资源完整地图；其余配置未开放。独立9007端口和新档，不继承旧技能/存档。'
+    Write-Host '   已接入29图；配置目录189条（非实装总数）。未接入条目仅作当前资源集配置参考。独立9007端口和新档，不继承旧技能/存档。'
     Write-Host '   save: runtime/new-configured-world-v1-save；只复用已有Godot路径，不要求旧Lua/pak。'
     Write-Host '旧存档不迁移、不合并。旧1-25继续使用原预设三项资源路径；第26项不修改旧选择记录。'
     while ($true) {

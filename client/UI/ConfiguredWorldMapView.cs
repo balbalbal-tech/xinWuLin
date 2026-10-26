@@ -116,13 +116,13 @@ public partial class ConfiguredWorldMapView : Control
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
         var left = new VBoxContainer { CustomMinimumSize = new(224, 0) }; body.AddChild(left);
         _search = Ui.Input("搜索地图名称或编号"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
-        left.AddChild(Ui.Label($"已配置地图 {catalog.Maps.Count} 张", 17, Ui.Muted));
+        left.AddChild(Ui.Label($"配置目录 {catalog.Maps.Count} 条", 17, Ui.Muted));
         var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
         _search.TextChanged += _ => { if (Current(generation)) FillMapList(); }; FillMapList();
         _content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddChild(_content);
         if (_detail) BuildDetail(); else BuildWorld();
-        var note = Ui.Wrap("选择地图查看详情，不会直接传送。NEW：列出当前运行配置的全部地图；跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
+        var note = Ui.Wrap("选择条目查看详情，不会直接传送。NEW：配置目录条数并非原游戏实装地图总数；未接入条目仅作配置参考。跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
         column.AddChild(note); UpdateLocation();
     }
     private void FillMapList()
@@ -157,7 +157,7 @@ public partial class ConfiguredWorldMapView : Control
         var texture = LoadOriginal(WorldTexturePath);
         if (texture is not null) canvas.AddChild(new TextureRect { Name = "OriginalWorldTexture", Texture = texture, Size = size,
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
-        else _content.AddChild(Ui.Wrap("原版世界底图资源尚未恢复（Addressables: world）。当前仅显示原Prefab的真实地区位置；不使用重绘或伪造地图。", 16, Ui.Muted));
+        else _content.AddChild(Ui.Wrap("当前资源集未匹配原版世界底图（Addressables: world）。当前仅显示原Prefab的真实地区位置；不使用重绘或伪造地图。", 16, Ui.Muted));
         foreach (var region in OriginalWorldMapRegions.All)
         {
             if (catalog.Find(region.MapId) is not { } map) continue;
@@ -229,7 +229,7 @@ public partial class ConfiguredWorldMapView : Control
         // stretch a different map or synthesize bounds from entity positions.
         if (OriginalWorldMapLocalMap.Resolve(selected.Id) is not { } projection || LoadOriginal(projection.TexturePath) is not { } image)
         {
-            _content.AddChild(Ui.Wrap($"区域地图图片或原始坐标校准未恢复（地图{selected.Id}）。下方连接与实体列表来自当前运行配置。", 16, Ui.Muted)); return;
+            _content.AddChild(Ui.Wrap($"当前资源集未匹配区域地图图片或坐标校准（配置{selected.Id}）。下方连接与实体列表仅供配置参考。", 16, Ui.Muted)); return;
         }
         float scale = Math.Min(560f / projection.Width, DetailImageHeight / projection.Height);
         var size = new Vector2(projection.Width * scale, projection.Height * scale);
@@ -269,8 +269,8 @@ public partial class ConfiguredWorldMapView : Control
     private static string Availability(string value) => value switch
     {
         "NativeNavigationAvailable" => "原始导航已准备",
-        "NotConverted" => "原场景尚未转换，运行时准入待确认",
-        "SourceReferenceConversionFailed" => "原始资源引用未恢复，运行时准入待确认",
+        "NotConverted" => "当前资源集尚未接入；配置参考",
+        "SourceReferenceConversionFailed" => "当前资源集引用未匹配；配置参考",
         _ => value
     };
     private static string Number(double value) => value.ToString("0.0", CultureInfo.InvariantCulture);

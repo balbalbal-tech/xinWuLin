@@ -1,0 +1,142 @@
+{
+  "schema": "world-map-count-clarity-text-contract/v1",
+  "baseCommit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+  "files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "preimageSha256": "bdcfde2ba371601d86a38f9734fa85f822a476a4421f8026532bb8c698ccfb6c",
+      "preimageGitBlob": "20a16f19744fd81b2ede792a93446eb444f84a90",
+      "receiptCommit": "703a35ef583f58390e02f07d037593750535a3ee",
+      "sha256": "aa4e843196d4a632bf64b0dae78d7a7df940cf0a9c99703b5553a40c4f083894",
+      "gitBlob": "1ac46c1eec2a6854e35d59dd5fcdc2fef80f9c2f",
+      "replacements": [
+        {
+          "before": "NEW 世界 {playable.Count}/{configuration.Maps.Length} 张资源齐备",
+          "after": "NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数）"
+        },
+        {
+          "before": "\"缺少完整本地地图资源\"",
+          "after": "\"当前资源集未匹配；配置参考（未接入）\""
+        }
+      ]
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "preimageSha256": "030e5e827cedbb0a20c3f74b7fa4cdadbfb842e7ca3eb6d48937e0226212a462",
+      "preimageGitBlob": "4eecee7fc5dd5f7cac384192fcb7f019176ad135",
+      "receiptCommit": "703a35ef583f58390e02f07d037593750535a3ee",
+      "sha256": "5d3b7ff1069588a00bbbeea81423a61204649c8520c1f8532a124fb4d3adf994",
+      "gitBlob": "c234db1609e7257d175387d9220090623e633b60",
+      "replacements": [
+        {
+          "before": "已配置地图 {catalog.Maps.Count} 张",
+          "after": "配置目录 {catalog.Maps.Count} 条"
+        },
+        {
+          "before": "选择地图查看详情，不会直接传送。NEW：列出当前运行配置的全部地图；跨图仍需到本图传送NPC并由服务器校验。",
+          "after": "选择条目查看详情，不会直接传送。NEW：配置目录条数并非原游戏实装地图总数；未接入条目仅作配置参考。跨图仍需到本图传送NPC并由服务器校验。"
+        },
+        {
+          "before": "原版世界底图资源尚未恢复（Addressables: world）。当前仅显示原Prefab的真实地区位置；不使用重绘或伪造地图。",
+          "after": "当前资源集未匹配原版世界底图（Addressables: world）。当前仅显示原Prefab的真实地区位置；不使用重绘或伪造地图。"
+        },
+        {
+          "before": "区域地图图片或原始坐标校准未恢复（地图{selected.Id}）。下方连接与实体列表来自当前运行配置。",
+          "after": "当前资源集未匹配区域地图图片或坐标校准（配置{selected.Id}）。下方连接与实体列表仅供配置参考。"
+        },
+        {
+          "before": "\"NotConverted\" => \"原场景尚未转换，运行时准入待确认\"",
+          "after": "\"NotConverted\" => \"当前资源集尚未接入；配置参考\""
+        },
+        {
+          "before": "\"SourceReferenceConversionFailed\" => \"原始资源引用未恢复，运行时准入待确认\"",
+          "after": "\"SourceReferenceConversionFailed\" => \"当前资源集引用未匹配；配置参考\""
+        }
+      ]
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "preimageSha256": "107ea36c722ea2edf9ca43561fabeda7fe143ea73c5cc03a2bfe0c2cffaa1695",
+      "preimageGitBlob": "a82e3dbb37f4e2f5b6234ef10a5f3b78006467c2",
+      "receiptCommit": "703a35ef583f58390e02f07d037593750535a3ee",
+      "sha256": "1b6ba2bb3403cab7293777a67f4171a2bb75e73d93db03a35a5b31702c356b1c",
+      "gitBlob": "8cac7a0263b43295ac0a11e8e897db23548dddf0",
+      "replacements": [
+        {
+          "before": "189 catalog records are not 189 loaded maps. Missing terrain/navigation/textures remain unavailable.",
+          "after": "Currently integrated: 29 maps. Configuration catalog: 189 entries (not the original game''s implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased."
+        }
+      ]
+    },
+    {
+      "path": "scripts/Start-MobileTestMenu.ps1",
+      "preimageSha256": "74b8dc9c89d209f2633178caca74b3747bea73e377ef0672e3a3764d1e195b03",
+      "preimageGitBlob": "254d695a16569cd190adfe9dd0b2e09da975ebef",
+      "receiptCommit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+      "sha256": "cd0d3cc9cac3cc88e3888eaa2b844a89f915bf2f29278bc9d3ada71bdbd359cd",
+      "gitBlob": "9295ea79bf342882127f20315f67006cd22258bd",
+      "replacements": [
+        {
+          "before": "29张资源完整地图；其余配置未开放。独立9007端口和新档，不继承旧技能/存档。",
+          "after": "已接入29图；配置目录189条（非实装总数）。未接入条目仅作当前资源集配置参考。独立9007端口和新档，不继承旧技能/存档。"
+        }
+      ]
+    },
+    {
+      "path": "docs/configured-world/NEW-PLAYABLE-ENTRY.md",
+      "preimageSha256": "b807afcb9ee9d135589631341dc48406b9484f6922c2f39f541660043ac3c302",
+      "preimageGitBlob": "789c62920e41586c0c3f29fbd713ca74e9cd4285",
+      "receiptCommit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+      "sha256": "1ff8e9810bcd5ac25ded7fc741badb86d72b6ef5e62e3d88c8c3eddb3e86ebae",
+      "gitBlob": "ee351021282844ad1ddfa9f0331e9765c223c924",
+      "replacements": [
+        {
+          "before": "or access to the other160 maps.",
+          "after": "or access to the other160 configuration entries (not a count of missing original-game maps)."
+        },
+        {
+          "before": "The pinned catalog has189 map records and189 distinct scene identities/load addresses. The pinned physical Unity scene-file index has43 `.unity` files, totaling845,739,342bytes; the converted native-navigation batch has29 maps. These denominators are not interchangeable.",
+          "after": "The catalog contains **189 configuration / SceneInstance references**, not the total number of implemented maps in the original game and not a completion denominator. The current repository has **44 scene paths / 43 distinct scene assets**: the same `10001` LFS object occurs at two paths; 39 assets match `map_info`, and four are wedding entries. These are current repository inventory counts, not an asserted original-game total. **29 maps are integrated and actually traversed in Mono/TCP headless checks**; the next resource-recovery priority is the other ten scene assets matched to `map_info`. The remaining catalog entries are configuration references: no matching bundle in the current resource set does not prove the original game lacked or never released a map."
+        },
+        {
+          "before": "incomplete maps remain searchable but are excluded from guide destinations and server travel.",
+          "after": "unmatched configuration entries remain searchable as references but are excluded from guide destinations and server travel."
+        }
+      ]
+    },
+    {
+      "path": "docs/configured-world/INTEGRATION-RESULTS.md",
+      "preimageSha256": "65ab1bb15f4a24c6a9e69ec478fc359a3f61e25f4b00a8d78a3560eb95d005fa",
+      "preimageGitBlob": "8a47156bdcecf4d0ebea2c23c7858bfaf771160b",
+      "receiptCommit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+      "sha256": "ebfdf0560dc4aabc8c894cfecc7d7d9ed9ac437f14f3da0837b8b67532bf87e4",
+      "gitBlob": "39b1a1229c1224d6665186bff2ffd2145959b56d",
+      "replacements": [
+        {
+          "before": "or access to the other160 maps.",
+          "after": "or access to the other160 configuration entries (not a count of missing original-game maps)."
+        },
+        {
+          "before": "189 distinct configured client maps; **29 complete terrain/navigation/ground/render/texture bundles** are admitted.",
+          "after": "**189 configuration / SceneInstance references, not the original game's implemented-map total or a completion denominator**; **29 complete terrain/navigation/ground/render/texture bundles** are integrated and admitted."
+        },
+        {
+          "before": "The other160 remain explicitly unavailable, not fabricated terrain.",
+          "after": "The other160 entries remain configuration references unmatched by current resource admission; this does not establish that original-game maps are missing or unreleased. The repository inventory is44 scene paths /43 distinct assets (duplicate `10001` LFS object at two paths), comprising39 `map_info` matches and4 wedding entries. After the29 actually verified maps, the other10 `map_info`-matched scene assets are the next recovery priority."
+        },
+        {
+          "before": "The189-map listing is a labelled NEW extension.",
+          "after": "The189-entry configuration listing is a labelled NEW extension, not an original-game map count."
+        },
+        {
+          "before": "or all189 maps open",
+          "after": "or every configuration entry admitted"
+        },
+        {
+          "before": "Original source-file gaps must be solved rather than hidden. Ten recorded scene conversions fail missing source references; a scene being indexed does not prove a matching NavMeshData exists. The remaining160 configured maps are not silently declared playable.",
+          "after": "Current resource-set conversion and reference gaps must be solved rather than hidden. Ten scene assets matched to `map_info` are the immediate recovery target; a scene being indexed does not prove a matching NavMeshData or complete bundle has been recovered. Other unmatched configuration entries are not silently declared playable, nor treated as proof of missing or unreleased original-game maps."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "world-map-count-clarity-full-client-check/v1",
+  "status": "PASS",
+  "scope": "Supplementary full client compile and source/PDB consistency check; no engine execution",
+  "baseCommit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+  "baseline": "mobile-weapon-contact-703-revalidation-20261026/full-client-candidate",
+  "completedUtc": "2026-10-26T13:16:55Z",
+  "frozenSourceOverlayManifestSha256": "3f7380b477d03e11f94b37f8baf780e7d8f8a61d97d1d4e910f1f4656ba7f62b",
+  "frozenOverlayFilesUnchanged": 16,
+  "sourceCount": 1125,
+  "actualCompileInputs": 1128,
+  "embeddedResources": 7,
+  "assemblyReferencesAtCompile": 168,
+  "sdk": "Godot.NET.Sdk/4.6.3",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildElapsedSeconds": 95.48,
+  "sourceDelta": {
+    "status": "PASS",
+    "sameSourcePathSet": true,
+    "sourceCount": 1125,
+    "changedOnly": [
+      "Business/New_ConfiguredWorldMain.cs",
+      "UI/ConfiguredWorldMapView.cs"
+    ],
+    "added": [],
+    "removed": [],
+    "ironSpearHelperSha256": "4c76cabac335e3a6d96352ad385cdc07d95fbc4e9d00be67b5165c128e302f2f",
+    "ironSpearMainSha256": "8cca1380e71e8b48d998384356b2a6c667cc9f0f559a6e86ee4e0a1b05f56ded"
+  },
+  "assemblySha256": "cab02d64417d07f650f145e3d56b53830d7ff9b57d325a68972b039a87ab6269",
+  "pdbSha256": "4b5b49010f1a84b07bc6903f55aa603f5ef08b9127d4a6bd9d8f4ba5ee9f5978",
+  "pdbGuid": "a3d572e8-1725-495b-9cba-ed90003430d3",
+  "pdbExplicitInputs": 1125,
+  "pdbVerifiedPhysicalDocuments": 3256,
+  "pdbPhysicalCompilerGeneratedDocuments": 2131,
+  "pdbVirtualGeneratedDocuments": 0,
+  "pdbMismatches": 0,
+  "assemblyPdbIdentityMatches": true,
+  "allExplicitInputsIncluded": true,
+  "noOldSelfAssemblyReference": true,
+  "protectedOriginalFiles": 2336,
+  "protectedOriginalHashesUnchanged": true,
+  "engineRun": false,
+  "listenerStarted": false,
+  "sharedModified": false,
+  "originalEngineLayoutModified": false,
+  "gitModified": false,
+  "clientNotDistributionBinary": true,
+  "verificationOnlyFriendMetadata": [
+    "Jianxia2.BusinessHost.Tests"
+  ],
+  "qualification": "This subsequent check supersedes only the initial source-only packet full-client-build NOT_RUN state. The frozen 16-file packet is unchanged. Prior 48-check and 29-map engine evidence remains pinned to its original product and binary; it is not transferred to this build.",
+  "evidence": [
+    {
+      "path": "full-client-check/build.log",
+      "sha256": "d0b7e365d8658cab2c23ed0d6cde712bd4f1d21de664445751d3b935494066b4",
+      "bytes": 220
+    },
+    {
+      "path": "full-client-check/client-pdb-summary.json",
+      "sha256": "e7455342b4a1473d5224dc2b3c4f9ace9890e0118c0ca4d29012b13701650db0",
+      "bytes": 1322
+    },
+    {
+      "path": "full-client-check/candidate-delta-check.json",
+      "sha256": "d14e59956418ed2783c9a8ea3ad3c8790b9a5245445cd57fa31529a3d6909a26",
+      "bytes": 397
+    },
+    {
+      "path": "full-client-check/final-verification.json",
+      "sha256": "becc8ce44fa081414c6d7e517fbd3a19592534df90e0909d13e2ee5dc3e37976",
+      "bytes": 914
+    },
+    {
+      "path": "full-client-check/compiler-source-inputs.json",
+      "sha256": "26c1f79d354a7e2e402b9ef29ac8d62e7b64a01cb72ee03c1bc3046329444d6a",
+      "bytes": 264503
+    },
+    {
+      "path": "full-client-check/client-source-inputs.json",
+      "sha256": "3811f92b44627b697056a6bbcb48074db77a8f72efca841ea4ac4525abf5bf34",
+      "bytes": 579691
+    },
+    {
+      "path": "full-client-check/actual-compile-input-hashes.json",
+      "sha256": "0a37f78c7ec88245ca86fc1e02ff67004c50dafaa941f962553151ae81b9a51b",
+      "bytes": 286852
+    },
+    {
+      "path": "full-client-check/actual-reference-input-hashes.json",
+      "sha256": "38de8ca9ac8db7c8ae672bcc6a37451a84b96453b029de3b24ff4c8feddf7b68",
+      "bytes": 43412
+    },
+    {
+      "path": "full-client-check/actual-resource-input-hashes.json",
+      "sha256": "c746f3e61724788abb5bb93d506af4f9a352c44cbe53d3af4b4a81dec56a7886",
+      "bytes": 1771
+    },
+    {
+      "path": "full-client-check/protected-original-inputs-before.json",
+      "sha256": "c0264ece0a46df8bcd075754e4089d22bc1a4aaa4ef39538e91464ebcab9ab52",
+      "bytes": 594012
+    }
+  ]
+}

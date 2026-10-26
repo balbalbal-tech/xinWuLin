@@ -21,7 +21,7 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
-Write-Host '189 catalog records are not 189 loaded maps. Missing terrain/navigation/textures remain unavailable.'
+Write-Host 'Currently integrated: 29 maps. Configuration catalog: 189 entries (not the original game''s implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased.'
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'
     $dll = Join-Path $Root 'server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll'

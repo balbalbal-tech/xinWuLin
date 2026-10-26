@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Roslyn syntax and token comparison only; not a client semantic build or engine execution",
+  "checks": 9,
+  "results": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "tokenCount": 3948,
+      "changedTextTokens": 4,
+      "syntaxErrors": 0,
+      "nonTextTokenChanges": 0
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "tokenCount": 4392,
+      "changedTextTokens": 8,
+      "syntaxErrors": 0,
+      "nonTextTokenChanges": 0
+    }
+  ]
+}
