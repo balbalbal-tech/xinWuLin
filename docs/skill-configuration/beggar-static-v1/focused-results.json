@@ -1,0 +1,193 @@
+{
+  "status": "BEGGAR_STATIC_SOURCE_PASS",
+  "checks": 42,
+  "configurations": [
+    {
+      "sourceSkillId": 107,
+      "level": 1,
+      "configurationSha256": "8c683c6196616a8aabcbfa89e0d35cd34afc710b574fef686f0fae82b703b352",
+      "configuration": {
+        "SkillId": 107,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_effect_persist_time,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,4"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+          }
+        ],
+        "ManaPointCost": 4
+      },
+      "typedSha256": "8c683c6196616a8aabcbfa89e0d35cd34afc710b574fef686f0fae82b703b352",
+      "typed": {
+        "SkillId": 107,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_effect_persist_time,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,4"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,180,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+          }
+        ],
+        "ManaPointCost": 4
+      },
+      "masterLine": 102,
+      "masterRowSha256": "db1e804ec6fab4e0d9623912642222e56a8edd6bb5ede407614982431521e94b"
+    },
+    {
+      "sourceSkillId": 110,
+      "level": 1,
+      "configurationSha256": "b5e0c031f2c42042c387531f877ac44484baecf2a70b4135897e64963b1cd4fb",
+      "configuration": {
+        "SkillId": 110,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_effect_persist_time,1"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,5"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+          },
+          {
+            "Category": "SKILL_MAGIC_STATE_ATTRIB",
+            "Index": 1,
+            "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+          }
+        ],
+        "ManaPointCost": 5
+      },
+      "typedSha256": "ac5906931854de27fe88fdc67889eb7a81c726aa8ba1a0912856071a5775548c",
+      "typed": {
+        "Configuration": {
+          "SkillId": 110,
+          "Level": 1,
+          "Records": [
+            {
+              "Category": "SKILL_LEVEL_BASE_ATTRIB",
+              "Index": 1,
+              "Value": "skill_sub_skill1_probability,0"
+            },
+            {
+              "Category": "SKILL_LEVEL_BASE_ATTRIB",
+              "Index": 2,
+              "Value": "skill_sub_skill1_factor,0"
+            },
+            {
+              "Category": "SKILL_LEVEL_BASE_ATTRIB",
+              "Index": 3,
+              "Value": "skill_effect_persist_time,1"
+            },
+            {
+              "Category": "SKILL_LEVEL_COST_ATTRIB",
+              "Index": 1,
+              "Value": "cost_mana_point,5"
+            },
+            {
+              "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+              "Index": 1,
+              "Value": "damage_life,0,0,0,0,0,0,0,200,0,0,0,20,0,100,100"
+            },
+            {
+              "Category": "SKILL_MAGIC_STATE_ATTRIB",
+              "Index": 1,
+              "Value": "state_vertigo,0,0,0,0,0,0,0,0,0,0,0,0,0,100,15"
+            }
+          ],
+          "ManaPointCost": 5
+        },
+        "Damage": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 200,
+          "Y": 0,
+          "Z": 0
+        },
+        "CapM": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 105,
+      "masterRowSha256": "31aab04e3ac8d7ba15e2e795dac0c495bd7889f7cbd2ba16944900846858bcd9"
+    }
+  ],
+  "legacyReadInvoked": false,
+  "privateVmInvoked": false,
+  "resolveRngCastTickReplayLuaGsExecuted": false,
+  "vertigoOrChildExecutionAdded": false
+}

@@ -105,6 +105,11 @@ public sealed record CombatTestState
     public int CombatManaCost { get; init; }
     public int CombatStaminaCost { get; init; }
     public int CombatCooldownMs { get; init; }
+    // V2 presentation/planning hint only. Null preserves legacy V1 JSON.
+    // Conservative lower bound across currently learned, server-executable skills;
+    // never grants a cast, bypasses navigation or supplies original attack units.
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public double? CombatApproachReach { get; init; }
 }
 public sealed record CombatTestReply : Versioned
 {
@@ -118,4 +123,13 @@ public sealed record CombatTestReply : Versioned
     public bool WasReplay { get; init; }
     public string Code { get; init; } = "";
     public CombatTestState? State { get; init; }
+}
+
+// Explicit narrow-range reply boundary: V1/null remains byte-compatible; V2
+// requires the new client. Requests/opcodes, saves and rules hashes are unchanged.
+public static class CombatTestApproachReachContract
+{
+    public static bool Valid(double? reach) => reach is null || double.IsFinite(reach.Value) && reach.Value >= .1 && reach.Value < .5;
+    public static int ReplyVersion(CombatTestState? state) => state?.CombatApproachReach is null ? 1 : 2;
+    public static bool ValidReply(CombatTestReply reply) => Valid(reply.State?.CombatApproachReach) && reply.Version == ReplyVersion(reply.State);
 }

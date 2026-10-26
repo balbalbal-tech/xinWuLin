@@ -6,7 +6,8 @@ using Jianxia2.BusinessHost.Training;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Configuration only, through the existing source-built bounded NEW Lua bridge.
+// Configuration only. Legacy Read retains the VM API; the existing production
+// parameter owner uses the nonexecuting ReadOriginalLiteral entry.
 // This module has no ordinary ability registration, cast, state or RNG owner.
 internal sealed record LiuheL1Parameters(TumoSourceConfiguration Configuration,
     FactorCoefficients Damage, int CapM, int PA, int PB, int PC, int PD, int PX);
@@ -19,9 +20,7 @@ internal static class LiuheSourceConfig
         "SKILL_LEVEL_MISSLE_ATTRIB","SKILL_MAGIC_DAMAGE_ATTRIB","SKILL_MAGIC_STATE_ATTRIB","SKILL_MAGIC_IMME_ATTRIB"];
     internal static LiuheL1Parameters Read(int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
-        if(skillId!=110)throw new NotSupportedException("liuhe_source110_only");
-        if(level!=1)throw new NotSupportedException("liuhe_source_L1_only");
-        var f=RequireBytes(functions,7016,FunctionsHash);var s=RequireBytes(script,1322,SourceHash);
+        var(f,s)=PrepareOriginal(skillId,level,functions,script);
         using var reader=new Reader(f,s);var records=new List<TumoSourceRecord>();
         for(int category=0;category<Categories.Length;category++)
         {
@@ -35,6 +34,29 @@ internal static class LiuheSourceConfig
             }
             if(!terminated)throw new InvalidDataException("liuhe_configuration_unterminated");
         }
+        return Compile(skillId,level,records);
+    }
+    // Existing original-only L1 consumer; never constructs the legacy VM reader.
+    internal static LiuheL1Parameters ReadOriginalLiteral(int skillId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        var(f,s)=PrepareOriginal(skillId,level,functions,script);
+        int maximum=SourceSkillConfiguration.Current.Require(skillId).MaxLevel
+            ??throw new InvalidDataException("liuhe_source_level_domain");
+        var records=SourceSkillLiteralReader.ReadLevel(f,s,level,maximum)
+            .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToList();
+        return Compile(skillId,level,records);
+    }
+    private static (byte[] Helper,byte[] Script) PrepareOriginal(int skillId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        if(skillId!=110)throw new NotSupportedException("liuhe_source110_only");
+        if(level!=1)throw new NotSupportedException("liuhe_source_L1_only");
+        var f=RequireBytes(functions,7016,FunctionsHash);var s=RequireBytes(script,1322,SourceHash);
+        return (f,s);
+    }
+    private static LiuheL1Parameters Compile(int skillId,int level,List<TumoSourceRecord> records)
+    {
         TumoSourceRecord[] expected=[
             new(Categories[0],1,"skill_sub_skill1_probability,0"),
             new(Categories[0],2,"skill_sub_skill1_factor,0"),

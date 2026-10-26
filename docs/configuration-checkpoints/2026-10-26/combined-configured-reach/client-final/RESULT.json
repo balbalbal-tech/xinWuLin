@@ -1,0 +1,47 @@
+{
+  "status": "PASS_FINAL_COMBINATION",
+  "frozenComponentManifestSha256": "b61c726b33e48cebdc2a2299a32e664df12251239ee119ee381970879a50a6cd",
+  "clientSources": 1112,
+  "physicalPdbDocuments": 1115,
+  "virtualGodotGeneratedPdbDocuments": 2105,
+  "pdbMismatches": 0,
+  "clientBuildWarnings": 0,
+  "clientBuildErrors": 0,
+  "nugetAuditEnabled": true,
+  "nu1900Warnings": 0,
+  "pureChecks": 52,
+  "actualRootHostUsed": true,
+  "runtimeCopiedAssembliesMatchInputs": true,
+  "productionHostRecompiledByThisFixture": false,
+  "clientVerificationOnlyFriendMetadata": true,
+  "clientNotDistributionBinary": true,
+  "casts": 0,
+  "network": 0,
+  "engine": 0,
+  "saves": 0,
+  "qaPublishedSources": [
+    {
+      "link": "QA/NewMapTestCarrier.cs",
+      "path": "/workspace/scratch/82170c2f696a/map105-navigation-probe-20261026/overlay/client/QA/NewMapTestCarrier.cs",
+      "sha256": "f90c6279a38109909e620eadaff5701e68529a9c6f3d0cfc77ea205a9c9709a8"
+    },
+    {
+      "link": "QA/NewMapNavigationProbe.cs",
+      "path": "/workspace/scratch/82170c2f696a/map105-navigation-probe-20261026/overlay/client/QA/NewMapNavigationProbe.cs",
+      "sha256": "bab65e819b2b0e6c4e7484e09a2b3421ed1d6e6524c5e36fafedab961ec57794"
+    }
+  ],
+  "assemblySha256": {
+    "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll": "a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952",
+    "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.pdb": "3d3343eb7f471d27dd42acc3f93256e20a4d349ce0eaf76670e631075f0ac3cc",
+    "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll": "baadea8c86a0b6d8eb21be23d95f6dd6ff7cabbc09f1460741a343f2f6b674f6",
+    "semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.pdb": "d53d336233f693e27dfab171c08cc191e3b1e38bcd121f3916548234813fccec",
+    "npc-configured-click-reach-20261026/client-build/.godot/mono/temp/bin/Release/Jianxia2.Client.dll": "97a865138c1ff931ac94e58444fdeb6891d74aef5c76411fd6a44d8644ee0af1",
+    "npc-configured-click-reach-20261026/client-build/.godot/mono/temp/bin/Release/Jianxia2.Client.pdb": "4053a8b2a1c0f8e3fed4a99447c8d16cffad37f5503582ef56c8cd54820b683e",
+    "npc-configured-click-reach-20261026/checks/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll": "c4008b45d5cabd914e18550d5beb49746b04dfa4fa0880cc129bb65b222e1142",
+    "npc-configured-click-reach-20261026/checks/bin/Release/net8.0/Jianxia2.BusinessHost.dll": "a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952",
+    "npc-configured-click-reach-20261026/checks/bin/Release/net8.0/Jianxia2.Shared.dll": "baadea8c86a0b6d8eb21be23d95f6dd6ff7cabbc09f1460741a343f2f6b674f6",
+    "npc-configured-click-reach-20261026/checks/bin/Release/net8.0/Jianxia2.Client.dll": "97a865138c1ff931ac94e58444fdeb6891d74aef5c76411fd6a44d8644ee0af1"
+  },
+  "scope": "Root frozen final combination: published QA probe + NPC configured click reach + final Shared navigation radius + root V18/task projection/deployment diagnostics. Not represented as an already-published main assembly."
+}

@@ -13,7 +13,7 @@ internal sealed class CombatTestClickAttackIntent
 {
     internal const long MaximumWaitMs = 30_000;
     private sealed record Pending(CombatTestTargetRef Target, Vec3 TargetPosition, Vec3 Destination,
-        CombatTestAttackChoice Choice, int WeaponType, long Sequence, long MinimumPositionRevision, bool RequestedMove, long StartedAt);
+        CombatTestAttackChoice Choice, int WeaponType, long Sequence, long MinimumPositionRevision, bool RequestedMove, long StartedAt, double? Reach);
     private Pending? _pending;
     internal CombatTestTargetRef? Selected { get; private set; }
     internal bool PendingAttack => _pending is not null;
@@ -30,20 +30,20 @@ internal sealed class CombatTestClickAttackIntent
 
     internal bool Begin(CombatTestTargetRef target, Vec3 targetPosition, Vec3 destination,
         CombatTestAttackChoice choice, int weaponType, long expectedMovementSequence,
-        long minimumPositionRevision, bool requestedMove, long nowMs)
+        long minimumPositionRevision, bool requestedMove, long nowMs,double? reach=null)
     {
         if (target is null || choice is null || _pending is not null || Selected != target || target.CharacterId == 0 || target.CharacterGeneration < 1 ||
             target.EntityId <= 0 || target.TargetGeneration < 1 || target.TargetRevision < 1 || target.AuthenticationEpoch < 1 || target.ViewEpoch < 1 ||
             string.IsNullOrWhiteSpace(target.MovementSession) || string.IsNullOrWhiteSpace(target.MapEpoch) || string.IsNullOrWhiteSpace(target.CombatEpoch) ||
-            !CombatTestAttackPlanner.InRange(destination, targetPosition) || choice.SkillId <= 0 || choice.Level < 1 ||
+            !CombatTestAttackPlanner.InRange(destination, targetPosition,reach) || choice.SkillId <= 0 || choice.Level < 1 ||
             weaponType is < -1 or > 14 || expectedMovementSequence < 0 || minimumPositionRevision < 0 || nowMs < 0)
             return false;
         _pending = new(target, targetPosition, destination, choice, weaponType, expectedMovementSequence,
-            minimumPositionRevision, requestedMove, nowMs); RetirementReason = ""; return true;
+            minimumPositionRevision, requestedMove, nowMs,reach); RetirementReason = ""; return true;
     }
     internal CombatTestAttackPoll Poll(CombatTestTargetRef? currentTarget, Vec3 targetPosition,
         AdventureMovementState? movement, int weaponType, bool contextActive, bool modalOpen,
-        bool foreignMutation, bool canCastNow, long nowMs, out CombatTestAttackDispatch? dispatch)
+        bool foreignMutation, bool canCastNow, long nowMs, out CombatTestAttackDispatch? dispatch,double? currentReach=null)
     {
         dispatch = null;
         if (_pending is not { } p) return CombatTestAttackPoll.None;
@@ -52,6 +52,7 @@ internal sealed class CombatTestClickAttackIntent
         if (!contextActive || modalOpen || foreignMutation) return Retire("attack_context_retired");
         if (currentTarget is null || currentTarget != p.Target || Selected != p.Target || targetPosition != p.TargetPosition)
             return Retire("attack_target_changed_or_lost");
+        if(currentReach!=p.Reach||!CombatTestApproachReachContract.Valid(currentReach))return Retire("attack_reach_changed");
         if (weaponType != p.WeaponType) return Retire("attack_weapon_changed");
         if (movement is null || movement.CharacterId != p.Target.CharacterId || movement.CharacterGeneration != p.Target.CharacterGeneration ||
             movement.Session != p.Target.MovementSession || movement.GsMap != 105 || movement.ClientMap != 10008)
@@ -61,7 +62,7 @@ internal sealed class CombatTestClickAttackIntent
         if (movement.Code is null || movement.Code.Length != 0) return Retire("attack_movement_rejected");
         if (!movement.Destination.IsFinite || movement.Destination.Y != 0) return Retire("attack_invalid_movement_endpoint");
         if (!movement.Saved || movement.Moving || movement.PositionRevision < p.MinimumPositionRevision) return CombatTestAttackPoll.Waiting;
-        if (!CombatTestAttackPlanner.InRange(movement.Position, p.TargetPosition)) return Retire("attack_arrival_out_of_range");
+        if (!CombatTestAttackPlanner.InRange(movement.Position, p.TargetPosition,p.Reach)) return Retire("attack_arrival_out_of_range");
         if (p.RequestedMove && (CombatTestAttackPlanner.DistanceSquared(movement.Destination, p.Destination) > .0004 ||
             CombatTestAttackPlanner.DistanceSquared(movement.Position, p.Destination) > .0004)) return Retire("attack_arrival_not_owned_endpoint");
         // Busy read-only polling/freshness must wait, not erase the user's click.

@@ -1,0 +1,72 @@
+{
+  "status": "ORDINARY_VARIABLE_PREFLIGHT_PASS",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "defaultCases": [
+    {
+      "id": 261,
+      "finish": false,
+      "initialFlag": -7,
+      "code": ""
+    },
+    {
+      "id": 261,
+      "finish": true,
+      "initialFlag": -7,
+      "code": ""
+    },
+    {
+      "id": 262,
+      "finish": false,
+      "initialFlag": -7,
+      "code": ""
+    },
+    {
+      "id": 262,
+      "finish": true,
+      "initialFlag": -7,
+      "code": ""
+    },
+    {
+      "id": 263,
+      "finish": false,
+      "initialFlag": -7,
+      "code": ""
+    },
+    {
+      "id": 263,
+      "finish": true,
+      "initialFlag": 0,
+      "code": ""
+    }
+  ],
+  "counterCases": [
+    {
+      "amount": 0,
+      "accept": "starter_task_progress_order",
+      "finish": ""
+    },
+    {
+      "amount": 1,
+      "accept": "",
+      "finish": "starter_task_progress_order"
+    },
+    {
+      "amount": 2,
+      "accept": "starter_task_progress_order",
+      "finish": "starter_task_progress_order"
+    }
+  ],
+  "oldEmptyAccept": "",
+  "newEmptyAccept": "starter_task_progress_order",
+  "actualFinishCounterRejected": true,
+  "defaultFinishUnchanged": true,
+  "signedInt32FlagBoundary": true,
+  "orderedTvSemantics": true,
+  "task263FlagTransitions": true,
+  "mobileIndependent": true,
+  "laterHandlersUnchanged": true,
+  "earlierContactAndReservePriority": true,
+  "inputUnchanged": true,
+  "acceptExecuteGrantSaveCalled": false,
+  "actualIntegratedHostBuildPending": true
+}

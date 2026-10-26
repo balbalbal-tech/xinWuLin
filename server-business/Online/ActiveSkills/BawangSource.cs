@@ -28,7 +28,7 @@ internal static class BawangSource
         byte[] functions=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua"));
         byte[] skills=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skills.txt"));
         RequireSkills(skills);
-        return BawangSourceConfig.Read(SkillId,Level,functions,script);
+        return BawangSourceConfig.ReadOriginalLiteral(SkillId,Level,functions,script);
     }
     internal static void RequireSkills(ReadOnlySpan<byte> bytes)
     {

@@ -24,8 +24,9 @@ internal sealed class ConfiguredCombatTestItemCatalog
     internal ConfiguredCombatTestItemCatalog(string root)
     {
         using var selectionFile=File.OpenRead(Path.Combine(root,ManifestFile));
-        if(selectionFile.Length is <1 or >1048576)throw new InvalidDataException("configured_equipment_json_budget");
-        var selection=new byte[checked((int)selectionFile.Length)];selectionFile.ReadExactly(selection);
+        long selectionLength=selectionFile.Length;
+        if(selectionLength is <1 or >1048576)throw new InvalidDataException("configured_equipment_json_budget");
+        var selection=new byte[checked((int)selectionLength)];selectionFile.ReadExactly(selection);
         if(selectionFile.ReadByte()!=-1)throw new InvalidDataException("configured_equipment_selection_changed");
         if(GsFullItemCatalog.Hash(selection)!=Registry.Identity)throw new InvalidDataException("configured_equipment_deployment_identity");
         var sourceManifest=Embedded("ConfiguredEquipment.SourceTables");

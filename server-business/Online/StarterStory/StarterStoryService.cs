@@ -310,7 +310,9 @@ internal sealed partial class StarterStoryService
                         projectedCash = checked(projectedCash + action.Amount);
         }
         catch (OverflowException) { return "starter_cash_overflow"; }
-        return OrdinarySourceGrantCapacityCode(player, task.Actions?.Accept);
+        string itemCode = OrdinarySourceGrantCapacityCode(player, task.Actions?.Accept);
+        if (itemCode.Length != 0) return itemCode;
+        return OrdinarySourceVariableCode(player, taskId, task.Actions?.Accept, false);
     }
     private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
     {
@@ -345,7 +347,9 @@ internal sealed partial class StarterStoryService
             if (actor.Economy!.Cash > long.MaxValue - plan.Cash) return "starter_cash_overflow";
         }
         if ((taskId is 269 or 270 or 271) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
-        return OrdinarySourceGrantCapacityCode(player, task.Actions?.Finish);
+        string itemCode = OrdinarySourceGrantCapacityCode(player, task.Actions?.Finish);
+        if (itemCode.Length != 0) return itemCode;
+        return OrdinarySourceVariableCode(player, taskId, task.Actions?.Finish, true);
     }
     private bool TaskVisible(StoredAdventurePlayer player, int taskId) =>
         player.MobileTaskFlow is not null ? catalog.Definitions.ContainsKey(taskId) :
@@ -434,6 +438,34 @@ internal sealed partial class StarterStoryService
             if (freeCells < 1 || freeWeight < catalog.OriginalReward.Weight) return "starter_inventory_capacity";
             freeCells--; freeWeight -= catalog.OriginalReward.Weight; nextId++;
         }
+        return "";
+    }
+    // Ordinary 261..263 storage protocol only; later handlers and MobileV2 own
+    // their separate transitions. Project configured Tv actions, never repair them.
+    private static string OrdinarySourceVariableCode(StoredAdventurePlayer player, int taskId,
+        IReadOnlyList<StarterStoryAction>? actions, bool finish)
+    {
+        if (taskId is < 261 or > 263 || actions is null) return "";
+        long counter = player.Tasks[3359], flag = player.Tasks[3378];
+        try
+        {
+            foreach (var action in actions)
+            {
+                if (action.Kind is not (StarterStoryActionKind.AddTaskVariable or StarterStoryActionKind.SetTaskVariable)) continue;
+                // The unchanged action compiler admits only these two variables.
+                if (action.Key is not (3359 or 3378)) return "starter_task_variable_domain";
+                long prior = action.Key == 3359 ? counter : flag;
+                long value = action.Kind == StarterStoryActionKind.AddTaskVariable ? checked(prior + action.Amount) : action.Amount;
+                if (action.Key == 3359) counter = value; else flag = value;
+            }
+            if (counter is < int.MinValue or > int.MaxValue || flag is < int.MinValue or > int.MaxValue)
+                return "starter_task_variable_domain";
+            // Accept adds one active task; Finish replaces active with completed.
+            if (counter != checked(player.Tasks[3359] + (finish ? 0 : 1))) return "starter_task_progress_order";
+            if (player.StarterTown is null && (taskId == 263 || Complete(player, 263) || ActiveSlot(player, 263) != 0) && flag != 0)
+                return "starter_task3378_partial";
+        }
+        catch (OverflowException) { return "starter_task_variable_domain"; }
         return "";
     }
     private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => p.MobileTaskFlow is not null ? MobileTaskFlowPolicy.Active(p,taskId) : Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);

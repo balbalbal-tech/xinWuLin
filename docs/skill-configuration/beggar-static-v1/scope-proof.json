@@ -1,0 +1,44 @@
+{
+  "baseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "exactExtractionProofs": [
+    {
+      "family": "Bawang",
+      "legacyReadInverseByteExact": true,
+      "originalProvenanceBlockExact": true,
+      "pureCompileBlockExact": true,
+      "identityAndNativeReaderTailUnchanged": true,
+      "wrapperOneCallInverseExact": true
+    },
+    {
+      "family": "Liuhe",
+      "legacyReadInverseByteExact": true,
+      "originalProvenanceBlockExact": true,
+      "pureCompileBlockExact": true,
+      "identityAndNativeReaderTailUnchanged": true,
+      "wrapperOneCallInverseExact": true
+    }
+  ],
+  "commentOnlyChanges": "SourceConfig headers distinguish legacy VM Read from new literal production entry",
+  "newStaticDependency": "ReadOriginalLiteral looks up the original SourceSkillConfiguration maximum after unchanged ID/level/helper/script checks; production wrapper already retains raw master SHA and exact row checks before this entry",
+  "legacyReadVmQueryBudgetAndDisposeUnchanged": true,
+  "originalStaticProbeCompleteRecords": [
+    6,
+    6
+  ],
+  "focusedChecks": 42,
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "6a2cd79147c0381c2506ee7dd3102ad287c6905b7147e9eb6c64b554d61663de"
+  },
+  "existingTypedCompilerDependencies": [
+    "SourceDamageLifeParameters.Parse (Bawang owned damage)",
+    "BawangSourceConfig.Compile (extracted exact cost/record guards)",
+    "LiuheSourceConfig.Compile (extracted exact record and complete vector parsing)"
+  ],
+  "legacyReadPrivateVmResolveRngCastTickReplayExecuted": false,
+  "newStateOrCompanionExecution": false,
+  "runtimeCostProfileIntentionallyInvalidAndNotRead": true,
+  "rootActualHostAndPreflight": "PENDING_ROOT"
+}

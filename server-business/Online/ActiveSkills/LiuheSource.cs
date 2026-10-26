@@ -20,7 +20,7 @@ internal static class LiuheSource
     internal static LiuheL1Parameters Load(string resources)
     {
         byte[] skills=File.ReadAllBytes(Path.Combine(resources,"native","skills.txt"));RequireSkills(skills);
-        return LiuheSourceConfig.Read(SkillId,Level,
+        return LiuheSourceConfig.ReadOriginalLiteral(SkillId,Level,
             File.ReadAllBytes(Path.Combine(resources,"native","skillfunctions.lua")),
             File.ReadAllBytes(Path.Combine(resources,"liuhe","110.lua")));
     }

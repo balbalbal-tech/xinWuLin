@@ -35,9 +35,11 @@ public partial class BusinessMain
         { _ui.SetAdventureNotice(reason, true); return; }
         if (!CombatTestSkillResourcesReady(state, out reason))
         { _ui.SetAdventureNotice(reason, true); return; }
-        if (_adventure.Map is not { } map || !map.TryCombatTestAttackDestination(movement.Position, monster.Position, out var destination))
+        if(!CombatTestAttackPlanner.CanPlan(state.CombatApproachReach))
+        { _ui.SetAdventureNotice("当前测试攻击距离过窄，无法在安全避让范围内自动靠近；请手动调整位置后施放。",true); return; }
+        if (_adventure.Map is not { } map || !map.TryCombatTestAttackDestination(movement.Position, monster.Position, out var destination,state.CombatApproachReach))
         { _ui.SetAdventureNotice("无法安全靠近这个目标，请换一个位置或目标。", true); return; }
-        bool move = movement.Moving || !CombatTestAttackPlanner.InRange(movement.Position, monster.Position);
+        bool move = movement.Moving || !CombatTestAttackPlanner.InRange(movement.Position, monster.Position,state.CombatApproachReach);
         long sequence = movement.LastSequence;
         if (move)
         {
@@ -49,7 +51,7 @@ public partial class BusinessMain
             sequence = _adventureSequence;
         }
         if (!_combatTestClickAttack.Begin(target, monster.Position, destination, choice!, state.EquippedWeaponType,
-            sequence, movement.PositionRevision, move, checked((long)Time.GetTicksMsec())))
+            sequence, movement.PositionRevision, move, checked((long)Time.GetTicksMsec()),state.CombatApproachReach))
         { CancelCombatTestClickAttack("attack_begin_rejected"); _ui.SetAdventureNotice("目标已变化，请重新选择。", true); return; }
         _combatTestClickAttackChoice = choice; _combatTestClickAttackLocalSequence = _adventureSequence;
         _ui.SetAdventureNotice((move ? "正在靠近，停稳后使用" : "准备使用") + choice!.Name + "进行一次攻击。");
@@ -73,7 +75,7 @@ public partial class BusinessMain
             map.IsWalkableSegment(new((float)movement.Position.X, (float)movement.Position.Z), new((float)monster.Position.X, (float)monster.Position.Z));
         var result = _combatTestClickAttack.Poll(targetCurrent ? target : null, monster?.Position ?? default,
             _adventureMovement, _combatTestState?.EquippedWeaponType ?? -1, context, !CombatTestUiAlive || _ui.ModalOpen,
-            foreign, canCast, checked((long)Time.GetTicksMsec()), out var dispatch);
+            foreign, canCast, checked((long)Time.GetTicksMsec()), out var dispatch,_combatTestState?.CombatApproachReach);
         if (result == CombatTestAttackPoll.Retired)
         {
             _combatTestClickAttackChoice = null; _combatTestClickAttackLocalSequence = 0;

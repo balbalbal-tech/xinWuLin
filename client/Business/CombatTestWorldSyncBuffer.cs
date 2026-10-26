@@ -25,13 +25,13 @@ internal sealed class CombatTestWorldSyncBuffer
         return new(){KnownCombatEpoch=old?.State.Combat?.Epoch??"",InventoryHash=old?.Metadata.Inventory.Hash??"",MonsterHash=old?.Metadata.Monsters.Hash??""};
     }
     private static bool SameScope(CombatTestState a,CombatTestState b)=>a.CharacterId==b.CharacterId&&a.Generation==b.Generation&&a.Map==b.Map&&
-        a.PolicyId==b.PolicyId&&a.ItemCatalogSha256==b.ItemCatalogSha256&&
+        a.PolicyId==b.PolicyId&&a.ItemCatalogSha256==b.ItemCatalogSha256&&a.CombatApproachReach==b.CombatApproachReach&&
         (a.Combat is null&&b.Combat is null || a.Combat is {} x&&b.Combat is {} y&&x.PolicyId==y.PolicyId&&x.Epoch==y.Epoch&&
         x.RulesSha256==y.RulesSha256&&x.SourceCatalogSha256==y.SourceCatalogSha256&&x.DeploymentId==y.DeploymentId&&x.GsMap==y.GsMap&&x.ClientMap==y.ClientMap);
     internal bool TryPrepare(Owner owner,CombatTestReply reply,out Candidate candidate)
     {
         candidate=null!;
-        if(Failed||reply.State is not{} state||state.Items is null||state.Combat is {Monsters:null}||!reply.Saved||!reply.SkillsDetached||!CombatTestWorldSyncCodec.ValidMetadata(reply.WorldSync)||
+        if(Failed||!CombatTestApproachReachContract.ValidReply(reply)||reply.State is not{} state||state.Items is null||state.Combat is {Monsters:null}||!reply.Saved||!reply.SkillsDetached||!CombatTestWorldSyncCodec.ValidMetadata(reply.WorldSync)||
             owner.Connection<=0||owner.View.AuthenticationEpoch<=0||owner.View.ViewEpoch<=0||
             state.CharacterId!=owner.View.CharacterId||state.Generation!=owner.View.CharacterGeneration||state.Map!=owner.View.GsMap)return false;
         var meta=reply.WorldSync!;

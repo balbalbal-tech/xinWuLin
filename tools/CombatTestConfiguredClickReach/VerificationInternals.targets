@@ -1,0 +1,5 @@
+<Project>
+  <!-- Test-build metadata only. Do not inject into the distributed client build.
+       Complete client bodies/Godot generated code are compiled unchanged. -->
+  <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" /></ItemGroup>
+</Project>

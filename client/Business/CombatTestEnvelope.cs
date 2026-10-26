@@ -53,9 +53,11 @@ internal static class CombatTestEnvelope
             var state=root.GetProperty("state");
             if(state.ValueKind!=JsonValueKind.Null)
             {
+                bool hasReach=state.TryGetProperty("combatApproachReach",out var reach);
+                if(hasReach&&(reach.ValueKind!=JsonValueKind.Number||!reach.TryGetDouble(out double n)||!CombatTestApproachReachContract.Valid(n)))return false;
                 bool hasDirectory=state.TryGetProperty("equipmentDirectory",out var directory);
                 if(hasDirectory&&(!CombatTestEquipmentDirectoryView.ValidJson(directory)))return false;
-                if(!Object(state,StateFields+(hasDirectory?" equipmentDirectory":""))||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
+                if(!Object(state,StateFields+(hasDirectory?" equipmentDirectory":"")+(hasReach?" combatApproachReach":""))||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
                     !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+1+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
                 var combat=state.GetProperty("combat");
                 if(combat.ValueKind!=JsonValueKind.Null)
@@ -73,7 +75,7 @@ internal static class CombatTestEnvelope
                 }
             }
             var parsed=JsonSerializer.Deserialize<CombatTestReply>(packet.Payload,StrictOptions);
-            if(parsed is null||parsed.Version!=1||!Hex(parsed.RequestId,32)||parsed.RequestOpcode is not(CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command)||
+            if(parsed is null||!CombatTestApproachReachContract.ValidReply(parsed)||!Hex(parsed.RequestId,32)||parsed.RequestOpcode is not(CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command)||
                 !Text(parsed.Code))return false;
             // Accepted/null or Accepted/unsaved is retained as a matched result
             // so the controller can enter recovery rather than invent success.
@@ -95,7 +97,7 @@ internal static class CombatTestEnvelope
     }
     internal static bool Valid(CombatTestState? state,bool detached=false)
     {
-        if(state is not {} s ||s.EquipmentDirectory is{} directory&&(s.Map!=100||s.MenuToken is not{Length:32}||!CombatTestEquipmentDirectoryContract.ValidPage(directory))||s.PolicyId!=CombatTestContract.Policy||!s.Enabled||s.CharacterId==0||s.Generation<=0||
+        if(state is not {} s ||!CombatTestApproachReachContract.Valid(s.CombatApproachReach)||s.EquipmentDirectory is{} directory&&(s.Map!=100||s.MenuToken is not{Length:32}||!CombatTestEquipmentDirectoryContract.ValidPage(directory))||s.PolicyId!=CombatTestContract.Policy||!s.Enabled||s.CharacterId==0||s.Generation<=0||
             !Revision(s.ActorRevision)||!Revision(s.PlayerRevision)||!Revision(s.Revision,true)||s.NpcKey!=CombatTestContract.NpcKey||
             s.MenuToken is null||s.MenuToken.Length!=0&&!Hex(s.MenuToken,32)||s.MenuExpiresUnixMs<0||
             (s.MenuToken.Length==0)!=(s.MenuExpiresUnixMs==0)||s.Level is <1 or >60||s.Potential<0||s.NextLevelExperience<0||

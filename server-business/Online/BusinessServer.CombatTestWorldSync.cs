@@ -9,7 +9,7 @@ public sealed partial class BusinessServer
     // not a second authenticated session or a server-side copy of client arrays.
     private sealed record CombatTestWorldScope(string MovementSession, string MapEpoch,
         int Map, int GsMap, int ClientMap, int? CombatGsMap, int? CombatClientMap, string? CombatPolicy, string? CombatEpoch,
-        string? Rules, string? Source, string? Deployment);
+        string? Rules, string? Source, string? Deployment, double? ApproachReach);
 
     private CombatTestWorldScope? CombatTestWorldScopeFor(Peer peer, CombatTestCaller caller, CombatTestState state)
     {
@@ -20,7 +20,7 @@ public sealed partial class BusinessServer
             selection.Epoch != CombatTestTravelEpoch(player) || state.Map != movement.GsMap) return null;
         var combat = state.Combat;
         return new(movement.Session, selection.Epoch, state.Map, movement.GsMap, movement.ClientMap, combat?.GsMap, combat?.ClientMap,
-            combat?.PolicyId, combat?.Epoch, combat?.RulesSha256, combat?.SourceCatalogSha256, combat?.DeploymentId);
+            combat?.PolicyId, combat?.Epoch, combat?.RulesSha256, combat?.SourceCatalogSha256, combat?.DeploymentId,state.CombatApproachReach);
     }
 
     // Pure encoder preparation shared with the focused Host fixture. It always
@@ -28,6 +28,9 @@ public sealed partial class BusinessServer
     internal static CombatTestReply PrepareCombatTestWorldReply(CombatTestReply full,
         CombatTestWorldSyncRequest? request, bool scopeMatches)
     {
+        if(!CombatTestApproachReachContract.Valid(full.State?.CombatApproachReach))
+            throw new InvalidDataException("combat_test_approach_reach_domain");
+        full=full with{Version=CombatTestApproachReachContract.ReplyVersion(full.State)};
         var metadata = full.WorldSync;
         if (metadata is not null && (!CombatTestWorldSyncCodec.ValidMetadata(metadata) ||
             WireJson.Encode(full).Length - WireJson.Encode(full with { WorldSync = null }).Length > CombatTestWorldSyncCodec.MaximumMetadataBytes))

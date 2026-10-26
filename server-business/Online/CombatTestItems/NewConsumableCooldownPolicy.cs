@@ -26,8 +26,15 @@ internal static class NewConsumableCooldownPolicy
     internal static void VerifyDeployment(string root)
     {
         var path = Path.Combine(root, ManifestFile);
-        if (!File.Exists(path) || new FileInfo(path).Length is < 1 or > 4096) throw Bad("deployment_missing_or_size");
-        if (GsFullItemCatalog.Hash(File.ReadAllBytes(path)) != Current.Identity) throw Bad("deployment_identity");
+        if (!File.Exists(path)) throw Bad("deployment_missing_or_size");
+        using var stream = File.OpenRead(path);
+        long length = stream.Length;
+        if (length is < 1 or > 4096) throw Bad("deployment_missing_or_size");
+        var bytes = new byte[(int)length];
+        try { stream.ReadExactly(bytes); }
+        catch (EndOfStreamException e) { throw new InvalidDataException("new_consumable_cooldown_deployment_truncated", e); }
+        if (stream.ReadByte() != -1) throw Bad("deployment_changed");
+        if (GsFullItemCatalog.Hash(bytes) != Current.Identity) throw Bad("deployment_identity");
     }
     internal static Snapshot Parse(byte[] bytes)
     {

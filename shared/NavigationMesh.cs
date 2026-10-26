@@ -228,11 +228,19 @@ public sealed class NavigationMesh
         }
         return result;
     }
+    // NEW API contract: XZ radius bounds are inclusive. Empty requests retain the
+    // legacy no-op behavior; positive requests reject nonfinite/negative/reversed radii.
+    // No feasible candidate returns an empty list; existing count/path/attempt budgets remain.
     public List<Vec3> SampleSpawnPoints(Vec3 origin,int count,float minDistance,float maxDistance)
     {
         if(count<=0)return [];if(count>1000)throw new ArgumentOutOfRangeException(nameof(count));
+        if(!float.IsFinite(minDistance)||minDistance<0)throw new ArgumentOutOfRangeException(nameof(minDistance));
+        if(!float.IsFinite(maxDistance)||maxDistance<0||maxDistance<minDistance)throw new ArgumentOutOfRangeException(nameof(maxDistance));
         var components=Candidates(origin,origin).Where(i=>Inside(origin,i)).Select(i=>_components[i]).ToHashSet();
-        var candidates=Enumerable.Range(0,_polygons.Length).Where(i=>components.Contains(_components[i])).Select(i=>_centers[i] with{Y=origin.Y}).Where(p=>Length(p,origin)>=minDistance).OrderBy(p=>Length(p,origin));
+        // Length already subtracts/multiplies in double; do not square float radii.
+        var candidates=Enumerable.Range(0,_polygons.Length).Where(i=>components.Contains(_components[i])).Select(i=>_centers[i] with{Y=origin.Y})
+            .Select(p=>(Point:p,Distance:Length(p,origin))).Where(p=>p.Distance>=minDistance&&p.Distance<=maxDistance)
+            .OrderBy(p=>p.Distance).Select(p=>p.Point);
         var chosen=new List<Vec3>();int attempts=0;
         foreach(var p in candidates)
         {

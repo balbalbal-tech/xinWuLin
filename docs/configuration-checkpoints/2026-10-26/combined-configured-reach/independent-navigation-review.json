@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": 645,
+  "results": [
+    {
+      "name": "10025_quanzhou",
+      "cases": 116,
+      "accepted": 87,
+      "rejected": 29,
+      "segments": 87,
+      "narrowRejected": 29,
+      "bentAttempts": 6,
+      "bentAccepted": 6,
+      "bentSegments": 16,
+      "overlappingNoMove": true,
+      "scope": "pure planner exercise only; MapLoader gate still excludes this map"
+    },
+    {
+      "name": "10008_quanzhoufuxi",
+      "cases": 100,
+      "accepted": 75,
+      "rejected": 25,
+      "segments": 75,
+      "narrowRejected": 25,
+      "bentAttempts": 6,
+      "bentAccepted": 6,
+      "bentSegments": 20,
+      "overlappingNoMove": true,
+      "scope": "production MapLoader eligible"
+    },
+    {
+      "name": "10105_huashan",
+      "cases": 112,
+      "accepted": 84,
+      "rejected": 28,
+      "segments": 84,
+      "narrowRejected": 28,
+      "bentAttempts": 6,
+      "bentAccepted": 6,
+      "bentSegments": 17,
+      "overlappingNoMove": true,
+      "scope": "pure planner exercise only; MapLoader gate still excludes this map"
+    }
+  ],
+  "engineExecuted": false,
+  "sourceFilesModified": false,
+  "scope": "bounded actual-nav algorithm checks, not server movement execution",
+  "inputPins": {
+    "npc-configured-click-reach-20261026/overlay/client/Business/CombatTestAttackPlanner.cs": "97664941d4ab8189ab13846d983c20bdf692197966f674d168276d2f59b94ca8",
+    "npc-configured-click-reach-20261026/overlay/client/World/MapLoader.CombatTestAttack.cs": "7ba1b26518ce96a9d74bcb458daf14dcbf1f1fcbeaca1634e779b7043ef2eb5c",
+    "npc-configured-click-reach-20261026/shared-build/bin/Release/net8.0/Jianxia2.Shared.dll": "fe518ee2cd2eaf5a788709c7e537f58f72e701ea9d96c1f6b038aea51c8104d6",
+    "map-resource-readiness-20261025/inputs/client/assets/maps/10025_quanzhou/navigation.json.gz": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "map-resource-readiness-20261025/inputs/client/assets/maps/10008_quanzhoufuxi/navigation.json.gz": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+    "map-resource-readiness-20261025/inputs/client/assets/maps/10105_huashan/navigation.json.gz": "1186a67d64bd707002c29d171ed8670d273383bab54d217627396acbfda07703"
+  },
+  "plannerCopyMatchesCurrent": true,
+  "retainedNoMovementOverlapBoundary": "Existing InRange fast path returns unchanged from==target; it does not create an approach segment or remove a preexisting overlap."
+}

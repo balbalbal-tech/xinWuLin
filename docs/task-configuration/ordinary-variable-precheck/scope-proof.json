@@ -1,0 +1,44 @@
+{
+  "status": "ORDINARY_VARIABLE_SCOPE_PASS",
+  "baseSha256": "9a666deecfd1f32085d735b55560ee550b8a7cd6083a11e7f79a5919e6807d78",
+  "resultSha256": "733c53141fdac17e07af1f4eac198c9e2370f164c720d2a5dbe4ad2e5a683069",
+  "inverseRestoresAllThreePriorGates": true,
+  "helper": "    // Ordinary 261..263 storage protocol only; later handlers and MobileV2 own\n    // their separate transitions. Project configured Tv actions, never repair them.\n    private static string OrdinarySourceVariableCode(StoredAdventurePlayer player, int taskId,\n        IReadOnlyList<StarterStoryAction>? actions, bool finish)\n    {\n        if (taskId is < 261 or > 263 || actions is null) return \"\";\n        long counter = player.Tasks[3359], flag = player.Tasks[3378];\n        try\n        {\n            foreach (var action in actions)\n            {\n                if (action.Kind is not (StarterStoryActionKind.AddTaskVariable or StarterStoryActionKind.SetTaskVariable)) continue;\n                // The unchanged action compiler admits only these two variables.\n                if (action.Key is not (3359 or 3378)) return \"starter_task_variable_domain\";\n                long prior = action.Key == 3359 ? counter : flag;\n                long value = action.Kind == StarterStoryActionKind.AddTaskVariable ? checked(prior + action.Amount) : action.Amount;\n                if (action.Key == 3359) counter = value; else flag = value;\n            }\n            if (counter is < int.MinValue or > int.MaxValue || flag is < int.MinValue or > int.MaxValue)\n                return \"starter_task_variable_domain\";\n            // Accept adds one active task; Finish replaces active with completed.\n            if (counter != checked(player.Tasks[3359] + (finish ? 0 : 1))) return \"starter_task_progress_order\";\n            if (player.StarterTown is null && (taskId == 263 || Complete(player, 263) || ActiveSlot(player, 263) != 0) && flag != 0)\n                return \"starter_task3378_partial\";\n        }\n        catch (OverflowException) { return \"starter_task_variable_domain\"; }\n        return \"\";\n    }\n",
+  "gates": "AcceptCode and FinishCode, after every existing error including ordinary item capacity",
+  "scope": "ordinary261..263 only; nonnull executable source-action phases",
+  "sourceOfCounterInvariant": "ValidatePlayer: Tasks3359 == completed + active.Length; Accept adds active, Finish swaps active for completed",
+  "sourceOfFlagInvariant": "ValidatePlayer: StarterTown is null && (Complete263 || active263) -> Tasks3378 == 0",
+  "arithmetic": "Add checked(long + int), Set int; original sequence; only final signed Int32 domain",
+  "unchangedFiles": [
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "63fff8254bd7b4844bc24fe3309a47c9a1bf0bcc9f8a9c77b544e6bb88955b8b"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Actions.cs",
+      "sha256": "f59b80ec7f160b4d1dc8e32aa1d19d99270a017ef96b8a1e4400b3d819c3f982"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+      "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489"
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/current-task-admission-policy.v1.json",
+      "sha256": "adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139"
+    }
+  ],
+  "oldConsumerReproduction": {
+    "status": "ORDINARY_ACCEPT_COUNTER_PREFLIGHT_REPRODUCED",
+    "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "sourceCounter": 0,
+    "compiledAcceptActions": 0,
+    "oldCode": "",
+    "actualAcceptStageWouldUseNonnullActionsAndSkipFallback": true,
+    "storageRequiresCompletedPlusActive": true,
+    "acceptExecuteGrantSaveCalled": false
+  }
+}

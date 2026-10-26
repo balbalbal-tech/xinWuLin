@@ -85,8 +85,8 @@ internal sealed class ConfiguredConsumableCatalog
     }
     private static byte[] Read(string path,int limit)
     {
-        using var stream=File.OpenRead(path);if(stream.Length is <1||stream.Length>limit)throw Bad("input_budget");
-        byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw Bad("input_changed");return bytes;
+        using var stream=File.OpenRead(path);long length=stream.Length;if(length is <1||length>limit)throw Bad("input_budget");
+        byte[] bytes=new byte[checked((int)length)];stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw Bad("input_changed");return bytes;
     }
     private static bool Hex(string? value)=>value is{Length:64}&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
     private static T Decode<T>(byte[] bytes)

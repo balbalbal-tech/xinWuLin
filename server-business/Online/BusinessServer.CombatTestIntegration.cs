@@ -47,11 +47,23 @@ public sealed partial class BusinessServer
         _combatTest.DecorateSkill=(state,id,view)=>DecorateCombatTestSkill(state,id,view,rules);
         _combatTest.DecorateState=(state,id,view)=>view with
         {
+            CombatApproachReach=CombatTestGuaranteedApproachReach(state,id,rules),
             Combat=_combatTestCombat.Snapshot(state,id,Now),Items=CombatTestItemPolicy.View(state,id,Now),
             EquippedWeaponType=CombatTestItemPolicy.EquippedStats(state.AdventurePlayers[id]).WeaponType,
             ItemCatalogSha256=CombatTestItemPolicy.CatalogSha256,CombatManaCost=rules.ManaCost,CombatStaminaCost=rules.StaminaCost,CombatCooldownMs=rules.CooldownMs,
             Menu=view.Map==105?[new("travel-return",view.Hp<=0?"复活回泉州（测试）":"返回泉州",true),new("reset-monsters","重置测试怪物",view.Hp>0)]:view.Menu
         };
+    }
+    // NEW conservative endpoint-planning hint. Only the already learned and
+    // already executable catalog members contribute; an empty set grants nothing.
+    internal static double? CombatTestGuaranteedApproachReach(OnlineState state,uint id,CombatTestCombatRules rules)
+    {
+        if(state.CombatTestWorld?.Players.GetValueOrDefault(id) is not{} test)return null;
+        double minimum=double.PositiveInfinity;
+        foreach(var (skillId,level) in test.Learned)
+            if(level>0&&CombatTestCatalog.TryGet(skillId,out var skill)&&CombatTestCombatService.Executable(skill))
+                minimum=Math.Min(minimum,rules.TargetRangeLimit(skill.UseRange));
+        return minimum<.5?minimum:null;
     }
     // Shared by the actual Host skill-page callback and the service-chain regression.
     // This exact identity is presentation metadata, never a new execution capability.

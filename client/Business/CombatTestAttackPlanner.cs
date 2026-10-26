@@ -2,9 +2,9 @@ using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
 /// <summary>Bounded endpoint planning only; never movement/damage authority.
-/// The unchanged Host clamps every executable cast range to at least0.5. Its
-/// wire lacks individual reach, so this NEW adapter deliberately approaches
-/// closer instead of guessing source spell ranges. Original HeroController's
+/// Legacy V1 preserves its0.5 guaranteed floor. Explicit narrow-range V2 supplies
+/// a conservative learned/executable reach bound, not individual source reach.
+/// This NEW adapter approaches closer without guessing. Original HeroController's
 /// range-based keep-distance/callback shape is retained, not its missing data.</summary>
 internal static class CombatTestAttackPlanner
 {
@@ -16,8 +16,24 @@ internal static class CombatTestAttackPlanner
     internal const float CenterExclusionRadius = .10f;
     internal static double DistanceSquared(Vec3 a, Vec3 b)
     { double x = (double)a.X - b.X, z = (double)a.Z - b.Z; return x * x + z * z; }
-    internal static bool InRange(Vec3 actor, Vec3 target) => actor.IsFinite && target.IsFinite &&
-        actor.Y == 0 && target.Y == 0 && DistanceSquared(actor, target) <= MaximumCastDistance * MaximumCastDistance;
+    internal static bool CanPlan(double? reach) => TryMaximum(reach,out _);
+    private static bool TryMaximum(double? reach,out float maximum)
+    {
+        maximum=MaximumCastDistance;
+        if(!CombatTestApproachReachContract.Valid(reach))return false;
+        if(reach is null)return true;
+        // Preserve the center-exclusion disk and a finite endpoint/arrival reserve.
+        // An extremely narrow server setting need not admit automatic approach.
+        maximum=(float)Math.Min(MaximumCastDistance,reach.Value-.05);
+        if(maximum<=CenterExclusionRadius+.02f)return false;
+        double outer=Math.Min(PlannedStopDistance,(double)maximum-.02);
+        double inner=(double)CenterExclusionRadius+.005;
+        if(outer<=inner)return false;
+        return true;
+    }
+    internal static bool InRange(Vec3 actor, Vec3 target,double? reach=null) =>
+        TryMaximum(reach,out float maximum) && actor.IsFinite && target.IsFinite &&
+        actor.Y == 0 && target.Y == 0 && DistanceSquared(actor, target) <= maximum * maximum;
 
     internal static bool KeepsTargetCenterClear(Vec3 from, Vec3 to, Vec3 target)
     {
@@ -28,12 +44,12 @@ internal static class CombatTestAttackPlanner
         return x * x + z * z >= (double)CenterExclusionRadius * CenterExclusionRadius;
     }
 
-    internal static bool TryChoose(NavigationMesh navigation, Vec3 from, Vec3 target, out Vec3 destination)
+    internal static bool TryChoose(NavigationMesh navigation, Vec3 from, Vec3 target, out Vec3 destination,double? reach=null)
     {
         destination = default;
-        if (navigation is null || !from.IsFinite || !target.IsFinite || from.Y != 0 || target.Y != 0 ||
+        if (!TryMaximum(reach,out float maximum) || navigation is null || !from.IsFinite || !target.IsFinite || from.Y != 0 || target.Y != 0 ||
             !navigation.Contains(from.X, from.Z) || !navigation.Contains(target.X, target.Z)) return false;
-        if (InRange(from, target) && navigation.ContainsSegment(from, target)) { destination = from; return true; }
+        if (InRange(from, target,reach) && navigation.ContainsSegment(from, target)) { destination = from; return true; }
         var route = navigation.FindPath(from, target);
         if (route is null || route.Count == 0) return false;
         Vec3 prior = from;
@@ -46,14 +62,16 @@ internal static class CombatTestAttackPlanner
         // Prefer the incoming path tangent, then bounded angular alternatives.
         // Narrow source-nav edges can require a smaller safe ring. No snap,
         // teleport, target-center fallback or unchecked straight-line route.
-        foreach (double radius in new[] { (double)PlannedStopDistance, .25, .15 })
+        double outer=Math.Min(PlannedStopDistance,(double)maximum-.02),inner=(double)CenterExclusionRadius+.005;
+        double[] radii=reach is null?[(double)PlannedStopDistance,.25,.15]:[outer,(outer+inner)/2,inner];
+        foreach (double radius in radii)
         for (int n = 0; n < 16; n++)
         {
             int step = n == 0 ? 0 : (n + 1) / 2 * (n % 2 == 1 ? 1 : -1);
             double angle = step * Math.PI / 8, c = Math.Cos(angle), s = Math.Sin(angle);
             Vec3 point = new((float)(target.X + radius * (ux * c - uz * s)), 0,
                 (float)(target.Z + radius * (ux * s + uz * c)));
-            if (!InRange(point, target) || !navigation.Contains(point.X, point.Z) || !navigation.ContainsSegment(point, target)) continue;
+            if (!InRange(point, target,reach) || !navigation.Contains(point.X, point.Z) || !navigation.ContainsSegment(point, target)) continue;
             var approach = navigation.FindPath(from, point);
             if (approach is null || approach.Count == 0) continue;
             Vec3 anchor = from; bool valid = true;

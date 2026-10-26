@@ -1,0 +1,11 @@
+{
+  "scope": "extracted production read blocks; not integrated Host",
+  "result": [
+    "PASS equipment;defaultBytes=27189;sha256=23b8eefcc3eb7164549fbb817cb465a26c5a1b35c4d48bdc54e7edea8ef83d61;lengthReads=1;validBoundaries=2;invalidBoundaries=3;growth=1;truncation=1",
+    "PASS consumable;defaultBytes=5729;sha256=f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837;lengthReads=1;validBoundaries=2;invalidBoundaries=3;growth=1;truncation=1",
+    "PASS cooldown;defaultBytes=189;sha256=c4b4817c5eebe170b9eb62229c798e9021dbc71526b2a3162c7b0cfafb261ed5;lengthReads=1;validBoundaries=2;invalidBoundaries=3;growth=1;truncation=1",
+    "scope=extracted-production-read-blocks;noHostOrServiceExecution=true;noSameLengthRewriteAtomicityClaim=true"
+  ],
+  "v18PinChangeRequired": false,
+  "portableWrapperRun": "PASS; exact source verification and final published csproj executed"
+}

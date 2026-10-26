@@ -1,0 +1,108 @@
+{
+  "before": {
+    "mismatches": 5,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/BawangSourceConfig.cs",
+        "expectedSha256": "7cb61be045e9a699c49e7c8efd905863efcbfb8566b4e0558c36fabf5d79a0a2",
+        "checkoutSha256": "85fd1a12a36ddbd52799e361adeb661592cb070464eb48ec875a88986893c58c",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+        "expectedSha256": "38a3a8a03b80726d356a73044fa3ac11a4ae385d4fb918888932d8e9def2706f",
+        "checkoutSha256": "561d44dea95d89ed56d063f4d5c6f5db62b656598d2d58ba515f12d671449dd1",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/LiuheSourceConfig.cs",
+        "expectedSha256": "071afddb101d9a1899436f08235b8564b2e058be3a641b08a8f1ecd68c7086e5",
+        "checkoutSha256": "7e50a8fc3dde57dbe3604b5a8504abe11e07f5a2b120cab8d27bcd56c78a4c19",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+        "expectedSha256": "c92d0687273169f01758a8f8b7331d0cebecbe4a38d72d7e2cb9a8f12c80d3eb",
+        "checkoutSha256": "f9852b6208eef15611b484b8501dd63cb384d37753369e6388e24dd36072fb55",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/bawang/107.lua",
+        "expectedSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+        "checkoutSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/liuhe/110.lua",
+        "expectedSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+        "checkoutSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v19.json",
+        "expectedSha256": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+        "checkoutSha256": "9bd41c0005d0661501b9c59fce58f766685f6e6dc3201b2da842534195e7967a",
+        "match": false
+      },
+      {
+        "path": "tools/CombatTestConfiguredClickReach/legacy-wire.json",
+        "expectedSha256": "dc122debc790ce6b2633d5f8299bbd8a1ca2ff8a4eceba24ba902345c46c4210",
+        "checkoutSha256": "dc122debc790ce6b2633d5f8299bbd8a1ca2ff8a4eceba24ba902345c46c4210",
+        "match": true
+      }
+    ]
+  },
+  "after": {
+    "mismatches": 0,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/BawangSourceConfig.cs",
+        "expectedSha256": "7cb61be045e9a699c49e7c8efd905863efcbfb8566b4e0558c36fabf5d79a0a2",
+        "checkoutSha256": "7cb61be045e9a699c49e7c8efd905863efcbfb8566b4e0558c36fabf5d79a0a2",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+        "expectedSha256": "38a3a8a03b80726d356a73044fa3ac11a4ae385d4fb918888932d8e9def2706f",
+        "checkoutSha256": "38a3a8a03b80726d356a73044fa3ac11a4ae385d4fb918888932d8e9def2706f",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/LiuheSourceConfig.cs",
+        "expectedSha256": "071afddb101d9a1899436f08235b8564b2e058be3a641b08a8f1ecd68c7086e5",
+        "checkoutSha256": "071afddb101d9a1899436f08235b8564b2e058be3a641b08a8f1ecd68c7086e5",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+        "expectedSha256": "c92d0687273169f01758a8f8b7331d0cebecbe4a38d72d7e2cb9a8f12c80d3eb",
+        "checkoutSha256": "c92d0687273169f01758a8f8b7331d0cebecbe4a38d72d7e2cb9a8f12c80d3eb",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/bawang/107.lua",
+        "expectedSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+        "checkoutSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/liuhe/110.lua",
+        "expectedSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+        "checkoutSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v19.json",
+        "expectedSha256": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+        "checkoutSha256": "f296dca85f289dca8494b3e4b286aa95fba6ba1a2593d7f86dd15e55547e8e1b",
+        "match": true
+      },
+      {
+        "path": "tools/CombatTestConfiguredClickReach/legacy-wire.json",
+        "expectedSha256": "dc122debc790ce6b2633d5f8299bbd8a1ca2ff8a4eceba24ba902345c46c4210",
+        "checkoutSha256": "dc122debc790ce6b2633d5f8299bbd8a1ca2ff8a4eceba24ba902345c46c4210",
+        "match": true
+      }
+    ]
+  }
+}

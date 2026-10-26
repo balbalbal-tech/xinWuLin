@@ -1,0 +1,45 @@
+{
+  "productionUniqueFileCount": 18,
+  "host": {
+    "dllSha256": "a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952",
+    "pdbSha256": "3d3343eb7f471d27dd42acc3f93256e20a4d349ce0eaf76670e631075f0ac3cc",
+    "documentCount": 689,
+    "mismatchCount": 0
+  },
+  "shared": {
+    "dllSha256": "baadea8c86a0b6d8eb21be23d95f6dd6ff7cabbc09f1460741a343f2f6b674f6",
+    "pdbSha256": "d53d336233f693e27dfab171c08cc191e3b1e38bcd121f3916548234813fccec",
+    "documentCount": 174,
+    "mismatchCount": 0
+  },
+  "actualHostBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "preflightBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "buildProjectReferences": false
+  },
+  "preflight": {
+    "version": 19,
+    "lines": 98,
+    "sha256": "4e2e66e15c853a81b6d8c4bf8ea1f549c798cf9c0dce216847749f428fae4e00",
+    "priorNonCheckpointLinesUnchanged": 95,
+    "sourcePinsBefore": 101,
+    "sourcePinsAfter": 107,
+    "resources": 43,
+    "runtimeSources": 29,
+    "newObservations": 2
+  },
+  "scope": "Actual combined Host plus Shared compile/PDB proof, configuration-only preflight, and separately recorded full-client final combination plus 52 pure configured-click checks.",
+  "limitations": [
+    "No cast, original Lua, listener, network gameplay, engine or user save execution in this batch.",
+    "Client validation DLL contains friend metadata for internal tests; sources are delivered, not that distribution binary.",
+    "Explicit narrow-range configuration requires same-batch client for reply V2; default V1/null wire unchanged.",
+    "Reach is conservative planner hint only; server still owns cast range/navigation/receipt admission.",
+    "Navigation SampleSpawnPoints has no current shipping call; radius fix is an API contract repair, not observed player bug.",
+    "Ordinary variable projection only 261\u2013263; MobileV2 and later handlers remain independent.",
+    "Read budgets do not guarantee atomic snapshots against same-length in-place rewrites."
+  ]
+}
