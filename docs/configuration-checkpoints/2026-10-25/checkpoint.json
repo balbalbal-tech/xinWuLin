@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "title": "Five-lane configuration checkpoint",
   "snapshot": {
-    "capturedAtUtc": "2026-10-26T00:12:02Z",
+    "capturedAtUtc": "2026-10-26T01:10:13Z",
     "repository": "balbalbal-tech/xinWuLin",
-    "publishedCommit": "27b3a6cbf6edb7c88544d017016ffae0cbddee1b",
-    "publicationEvidence": "map105_local",
+    "publishedCommit": "66289f1490b907e33a863dd822bc030a01f2f364",
+    "publicationEvidence": "npc_approach",
     "sourceMirror": "semantic-integration-20261025/src",
-    "scope": "Reconcile eight verified publication receipts and selected published source hashes. Preserve earlier source observations; no fresh broad audit, build, test or engine execution.",
+    "scope": "Refresh the existing ledger from the verified NPC approach publication and its recorded parent evidence. Earlier source observations retain their timestamps; no fresh source audit, build, test, service or engine execution.",
     "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
     "originalUnityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
     "newMapConversionCommit": "c68294fadf3699c5e9892bf28839a628f893071d",
@@ -224,7 +224,7 @@
         "observedAtUtc": "2026-10-25T21:03:33Z"
       }
     ],
-    "checkpointPreimagePublication": "54e9d6bdcb3a63c94831be1ca7f6f0931b8a1331",
+    "checkpointPreimagePublication": "f04fe89af461f65c95295960992dae2ad349e204",
     "checkpointPreimageUnchangedThroughBaseline": true,
     "newPublishedProductionObservations": [
       {
@@ -480,7 +480,159 @@
         "observationKind": "selected current source mirror"
       }
     ],
-    "priorObservationBoundary": "Earlier observedPublishedProductionFiles retain their original observation timestamps; this refresh does not claim a full re-audit."
+    "priorObservationBoundary": "All earlier source observation lists retain their original timestamps and historical meanings. Only the 15 published NPC approach production hashes below are added from the verified receipt and frozen parent source evidence.",
+    "latestPublishedProductionObservations": [
+      {
+        "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+        "sha256": "33f8921ba6b47e28819f649ca9e3c52a5f363f7d13317c54c12732f4d278f67b",
+        "gitBlob": "b47a3155cada41d0735aaa0e3ed37d1da647511c",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/BusinessServer.CombatTestRespawn.cs",
+        "sha256": "8e77ead17d0575216cb36c1b169874210056bf2732c9263897b67e3253e5478c",
+        "gitBlob": "048d356ead1624449cf89d67d7f30bf848b72c5f",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/BusinessStore.CombatTest.cs",
+        "sha256": "b21c7460dfcd91a7b831d664c16b51c3d11ae8a8abb1a81b6199ca329dd73075",
+        "gitBlob": "689f480875169b8b82059d32c310ff6a1a15cde2",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestApproachPolicy.cs",
+        "sha256": "6a3a83bea796ee1480a232504fbb5100335b02ddf56017d5d8d71f5f4ae21b08",
+        "gitBlob": "5ad08229ac9712d66b4d75a1ad06ff6bd4ef469c",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatModels.cs",
+        "sha256": "fb147a2cbc36a185403c80d660ee57a263f754cae1be7b109b4f1f9d86e8d36b",
+        "gitBlob": "8040565ef4f9c6de807b65641483c081742ca128",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "sha256": "862d5784571d146f020a4bc86c3d559a0322fc35ec9a5281348fb6b440ed2b0a",
+        "gitBlob": "e5b2ce314b5742173a99ba3cd6afa34684aa5d0d",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs",
+        "sha256": "527fcd57336986a46714859e268a2cf251d52c1e256f924c7a4797cd7bd276fa",
+        "gitBlob": "dfadd0f414501a8728b1c5b27502ccff25c32598",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+        "sha256": "823dd384db3f2c6e7510347a83eea72f017e4684e68f596c403cf10f4b5b1d28",
+        "gitBlob": "721c7895075570636106fec39c86f7650c68acea",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+        "sha256": "4385b681820611ab44fe5e93c6e42d49e8984820893194de731e4f4f07fd2a2b",
+        "gitBlob": "2d560886a0f4cb1b2c1eb76fb31c02abab71dd76",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
+        "sha256": "ae1e8adf35456b0dab8c0b16e9f6a2971fd70e3d8914e5a8e2662cf5acab3938",
+        "gitBlob": "3bf6fe8595a745cb02aa34ca73cbe5541bb0fcb6",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+        "sha256": "8f8ac8c853192b4a84c5396c8ab9c0a9749d3d9ceb1b34fe3c35606bb11f7aea",
+        "gitBlob": "0e9da8052cb0d72b8f12cc3acd86f8d342a2a0b4",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestModels.cs",
+        "sha256": "24624e53608231a9bc04aba596b774eac8a56ba733d86f046dfa9f3b4cfa89d4",
+        "gitBlob": "0b58fd06e80e1525e747e6decfbd7514c73a794f",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.Respawn.cs",
+        "sha256": "ed4060debe49d0321a592a0f1405a6e19b080c5b437eaae2fc9a8a2053e9a8bf",
+        "gitBlob": "68895ae0f7560ebf66b22cd2bd64ed4f981e48d9",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.Validation.cs",
+        "sha256": "268f80a93f0cfdeb86215107fac2395c6cfc650203bd99ebc89b281168acf7da",
+        "gitBlob": "444d85d108f89faa52c2e55ca6ddcf2a5e43380a",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.cs",
+        "sha256": "f4f454f3f5d45ca8453613f4672023c8a6313eb44bfe70201a9a92ead2e59a8e",
+        "gitBlob": "79e51eeda542e3d507a1785c0127bab24c3222d1",
+        "publication": "npc_approach",
+        "matchesPublishedBlob": true,
+        "matchesRecordedActualHostPdb": true,
+        "observedAtUtc": "2026-10-26T01:10:13Z",
+        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+      }
+    ]
   },
   "readinessLevels": [
     "imported_source_bytes",
@@ -528,7 +680,11 @@
         "server-business/Online/SourceFixedRuntimeFactory.cs:SourceFixedRootLease.CreateCore",
         "server-business/Online/MobileNpc701PracticeSource.cs:Resolve",
         "server-business/Online/MobileNpc701RootSource.cs:Resolve",
-        "server-business/Online/CombatTest/CombatTestCombatRules.cs:Load/RetaliationDamage/TargetRangeLimit"
+        "server-business/Online/CombatTest/CombatTestCombatRules.cs:Load/RetaliationDamage/TargetRangeLimit",
+        "server-business/Online/BusinessServer.CombatTestIntegration.cs:InitializeCombatTest",
+        "server-business/Online/BusinessServer.CombatTestRespawn.cs:TickCombatTestRespawns",
+        "server-business/Online/CombatTest/CombatTestService.Respawn.cs:TickRespawns",
+        "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs:PrepareApproach/ApplyApproachRow"
       ],
       "remainingAuthority": [
         "Current actor/holder ownership, lifetime, current state and common-loop invocation",
@@ -539,9 +695,11 @@
         "docs/source-monster-skill-caller/README.md",
         "docs/source-monster-script-initial-hash/README.md",
         "docs/npc701-configuration/CONSUMER-BINDING.md",
-        "docs/npc701-configuration/parent-integration.v14.json"
+        "docs/npc701-configuration/parent-integration.v14.json",
+        "docs/NEW-COMBAT-TEST-DISCRETE-APPROACH.md",
+        "docs/verification/npc-discrete-approach-20261026/parent-integrity.json"
       ],
-      "newPolicyBoundary": "Optional NEW retaliation and narrowing-only target range preserve null/default JSON and hash. Strict file entry now rejects duplicate properties. None restores natural AI.",
+      "newPolicyBoundary": "Optional NEW retaliation and narrowing-only target range preserve null/default JSON and hash; duplicate rule fields fail closed. Published discrete approach is separately default-off and fresh-only, binds the whole rules hash, rejects old-world migration, and uses a bounded persisted movement journal. It does not recover natural AI, original speed, heading or animation.",
       "workstreamStatus": "open; published checkpoint is not project completion"
     },
     {
@@ -1011,13 +1169,24 @@
       "auditReceiptLocation": "audit workspace, not repository-relative",
       "auditReceiptSha256": "13f64ab2a09349de8c0622b00c7351bdfbbbcce0c29584c83d45f8e7e20b7a85",
       "remoteBlobsVerifiedInReceipt": true
+    },
+    "npc_approach": {
+      "status": "published",
+      "commit": "66289f1490b907e33a863dd822bc030a01f2f364",
+      "repositoryEvidencePath": "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
+      "auditReceiptPath": "semantic-integration-20261025/npc-approach-published-receipt.json",
+      "auditReceiptLocation": "audit workspace, not repository-relative",
+      "auditReceiptSha256": "8ee75011654be661c95c2830744acbf522c6e587b47b038766bab320e03fcc4f",
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 36,
+      "actualHostFixtureResultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
     }
   },
   "latestRecordedIntegrity": {
-    "publication": "v16",
-    "hostDllSha256": "4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462",
-    "hostPdbSha256": "809c6867bd6751db625346d449dbfb330cc9dc177cdd03a6102648b598b79a93",
-    "sourceDocuments": 687,
+    "publication": "npc_approach",
+    "hostDllSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "hostPdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+    "sourceDocuments": 689,
     "mismatches": 0,
     "hostBuildWarnings": 0,
     "hostBuildErrors": 0,
@@ -1028,7 +1197,18 @@
     "resourcePins": 43,
     "runtimeSourcePins": 29,
     "runtimeCostRows": 26,
-    "meaning": "Recorded actual Host/PDB and preflight integrity, not gameplay acceptance; not rerun by this checkpoint."
+    "meaning": "Recorded actual Host/PDB, unchanged default V16 preflight and bounded actual-Host fixture runs (51 no-cast checks plus 29 legal C# proxy checks including three casts/RNG). Not complete gameplay/network/engine acceptance; nothing was rerun by this documentation refresh.",
+    "preflightVersion": 16,
+    "allPriorV16LinesByteIdentical": true,
+    "repositoryEvidencePath": "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
+    "actualHostFocusedChecks": {
+      "basicNoCast": 51,
+      "legalCSharpProxy": 29,
+      "acceptedCSharpCasts": 3,
+      "existingCSharpRngExecuted": true,
+      "historicalPure17Repeated": false,
+      "resultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
+    }
   },
   "pendingWork": [],
   "dependencyChanges": [
@@ -1042,7 +1222,8 @@
     "GS35 original loading is deliberately outside live Cast/Tick field access; already created instances bridge only a successfully prepared static cache. Local graph/save atomicity does not cover outer BusinessServer checkpoints.",
     "NEW policies preserve omitted/null defaults, but explicit policy objects enter existing rules identity and incompatible saved history still rejects.",
     "Medicine and task read guards intentionally name bounded-read/duplicate errors; successful default parity is not blanket failure-order equivalence. Weapon V16 refreshes its existing raw source pin.",
-    "MapLoader CPU preparation precedes only loader-owned retirement. It does not undo caller retirement or make later GPU construction transactional."
+    "MapLoader CPU preparation precedes only loader-owned retirement. It does not undo caller retirement or make later GPU construction transactional.",
+    "NEW approach adds a creation-only whole-rules marker and persisted movement replay dependencies only when explicitly enabled for a fresh isolated world; old unmarked worlds reject opt-in without migration. Null/default serialization remains unchanged."
   ],
   "denominatorEvidence": [
     {
@@ -1129,11 +1310,12 @@
     "resolutionStatus": "Both material texture dependencies remain unresolved",
     "evidenceAuthority": "Reported bounded default-branch index observation only; no saved receipt and no independent re-verification as pinned-source evidence. Not included in verified byte coverage."
   },
-  "pendingWorkScope": "No pending publication packet among the eight reconciled changes. All five workstreams and the overall project remain open; this is not an assertion that all future work is done.",
+  "pendingWorkScope": "No pending publication packet among the reconciled changes, including the published NPC approach policy. All five workstreams and the overall project remain open; original authority gaps and complete runtime acceptance remain unresolved.",
   "deferredValidation": {
     "legacySkill35": "Live-only binding and cache bridge are published at V15. Persistence replay remains the fixed receipt witness; Cast/Tick gameplay execution and whole live/replay closure are not claimed. Recorded zero-cast preparation/cache checks remain focused evidence.",
-    "map105EngineSmoke": "Not performed. A trusted matching official Godot Mono runtime is not provisioned; the installed standard Godot runtime cannot execute the C# project as a substitute. Dedicated-scene opt-in refusal, real load/unload and engine checks remain.",
-    "broadGameplay": "Deferred under configuration-first scope. No natural AI, renderer, full physics, original GS/Lua or broad gameplay acceptance follows from component/CPU checks."
+    "map105EngineSmoke": "Not performed. The trusted matching official Godot Mono engine has not been downloaded or run. The installed standard Godot runtime is not a C# substitute. Dedicated-scene opt-in refusal, real load/unload and engine checks remain.",
+    "broadGameplay": "Deferred under configuration-first scope. Recorded bounded C# proxy fixtures do not establish original natural AI, renderer, full physics, original GS/Lua, network or complete gameplay acceptance.",
+    "npcApproach": "Default-off fresh-only implementation and bounded actual-Host 51/29 fixtures are published. The 29-check scenario uses three existing generic C# proxy casts and RNG; do not call all evidence no-cast. Existing client code snaps positions. Network, real engine, walking animation, original AI and complete runtime acceptance remain unverified."
   },
   "deferredEngineeringNotes": [
     {
@@ -1214,6 +1396,62 @@
       "preservedBoundary": "Default main/autoload unchanged; no network, saves or admission; no engine/GPU/whole-scene physics acceptance.",
       "status": "published",
       "repositoryEvidencePath": "docs/mobile-map-policy/LOCAL-MAP105-TEST-CARRIER.md"
+    },
+    {
+      "publication": "npc_approach",
+      "commit": "66289f1490b907e33a863dd822bc030a01f2f364",
+      "lanes": "npc_monster",
+      "status": "published",
+      "change": "Default-off, fresh-only discrete approach uses the existing server timer, owner proposal, nav policy, persisted movement journal and replay. Existing client projection consumes higher revisions and snaps positions.",
+      "preservedBoundary": "Null fields retain old JSON/hash and fixed-spawn behavior. No old-save migration, new protocol, original natural AI, original speed, walking animation or network/engine acceptance.",
+      "repositoryEvidencePath": "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
+      "policy": {
+        "policyId": "new-test-discrete-approach-v1",
+        "defaultEnabled": false,
+        "freshOnly": true,
+        "creationMarkerBindsWholeRulesHash": true,
+        "oldUnmarkedWorldEvenEmptyRejected": true,
+        "oldSaveMigration": false,
+        "defaultIntervalMs": 2000,
+        "intervalMsRange": [
+          2000,
+          60000
+        ],
+        "defaultMaximumMovesPerEpoch": 16,
+        "maximumMovesPerEpochRange": [
+          1,
+          32
+        ],
+        "maximumOwnerHistoryMoves": 64,
+        "epochBudgetSharedAcrossTargets": true,
+        "resetChangesEpochOrRestoresBudget": false,
+        "travelChangesEpochButRetainsHistoryCap": true,
+        "automaticHistoryTrimming": false,
+        "positionUnits": "NEW projected XZ units, not recovered original speed or metres"
+      },
+      "replayAndOwnership": "Movement, commands, respawns and upgrades merge by receipt cursor and continuous TestRevision; replay checks policy, selection, generation, from/to and final Position. ServerObservedOwner is an observation input, not cryptographic historical authenticity.",
+      "failureBoundary": "Definite BeforeReplace failure discards the private proposal with unchanged disk/live state. Uncertain post-replace failure latches global recovery; stale retries/checkpoints remain blocked until reload.",
+      "attemptBoundary": "Private throttle is separate from persisted atomicity. Time/dead-owner/budget-ineligible polls do not clone. Eligible no-segment attempts may clone once per interval but do not commit, save or append history.",
+      "rngBoundary": "Approach itself neither attacks nor draws RNG. Shared validation can replay existing C# cast RNG without advancing live RNG state.",
+      "recordedChecks": {
+        "actualHostBasicNoCast": 51,
+        "actualHostLegalProxy": 29,
+        "legalProxyScenarios": 1,
+        "legalProxySkillId": 2107,
+        "acceptedExistingCSharpCasts": 3,
+        "existingCSharpRngExecuted": true,
+        "legalProxyMoves": 2,
+        "legalProxyRespawns": 1,
+        "historicalPureChecks": 17,
+        "historicalFiniteNavVectors": 289,
+        "pureRepeatedAgainstFinalHost": false,
+        "sourcePrimary": null,
+        "equipmentCount": 0,
+        "originalLuaOrGsExecuted": false,
+        "networkOrEngineExecuted": false,
+        "userSaveUsed": false,
+        "actualHostResultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
+      }
     }
   ],
   "priorRecordedIntegrity": {
@@ -1245,6 +1483,25 @@
     "cpuChecks": 12,
     "engineExecuted": false,
     "gpuAcceptance": false,
-    "wholeScenePhysicsVerified": false
+    "wholeScenePhysicsVerified": false,
+    "trustedMonoEngineDownloaded": false,
+    "trustedMonoEngineRun": false
+  },
+  "previousRecordedIntegrity": {
+    "publication": "v16",
+    "hostDllSha256": "4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462",
+    "hostPdbSha256": "809c6867bd6751db625346d449dbfb330cc9dc177cdd03a6102648b598b79a93",
+    "sourceDocuments": 687,
+    "mismatches": 0,
+    "hostBuildWarnings": 0,
+    "hostBuildErrors": 0,
+    "preflightLines": 89,
+    "preflightResultSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "allPriorV15LinesByteIdentical": true,
+    "sourcePins": 84,
+    "resourcePins": 43,
+    "runtimeSourcePins": 29,
+    "runtimeCostRows": 26,
+    "meaning": "Recorded actual Host/PDB and preflight integrity, not gameplay acceptance; not rerun by this checkpoint."
   }
 }

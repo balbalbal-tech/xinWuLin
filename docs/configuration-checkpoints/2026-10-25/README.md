@@ -1,8 +1,8 @@
 # Five-lane configuration checkpoint — refreshed 26 October 2026
 
-**Verified published baseline: `27b3a6cbf6edb7c88544d017016ffae0cbddee1b`.** All five workstreams remain open. This updates the existing 25 October ledger; it is not a project-completion percentage.
+**Verified published baseline: `66289f1490b907e33a863dd822bc030a01f2f364`.** All five workstreams remain open. This updates the existing 25 October ledger; it is not a project-completion percentage.
 
-**Publication/source reconciliation:** 2026-10-26T00:12:02Z. Eight later verified publication receipts and selected changed-source hashes were reconciled; earlier source observations retain their timestamps. No build, test, engine run or fresh broad source audit was performed for this update. Exact commits, evidence paths and boundaries are in the [machine-readable ledger](checkpoint.json).
+**Publication/source reconciliation:** 2026-10-26T01:10:13Z. The published NPC approach receipt and final parent evidence are now reconciled with the earlier ledger; earlier source observations retain their timestamps. This documentation refresh performed no build, test, service, engine run or fresh broad source audit. Exact commits, evidence paths and boundaries are in the [machine-readable ledger](checkpoint.json).
 
 ## Separate data coverage from admission
 
@@ -11,7 +11,7 @@ The four stages are **imported source bytes → authenticated source-only projec
 | Lane | Source coverage | Existing consumers and remaining boundary |
 |---|---|---|
 | **Skills** | 2,895 master rows; 29,946 readable of 29,985 indexed row-levels; 24,191 readable of 24,210 unique script-levels. Remaining: 39 / 19 unsupported respectively, 41 empty-script rows, 19 missing exact paths and 5 unknown maxima. | Existing root/child providers and ordinary 1 / 2 / 3 / 6 L1 rows remain source-backed; recent bindings are below. Runtime cost configuration remains 26 rows. Readability is not cast, learning, higher-level or effect admission. |
-| **NPC / monster** | 4,952 physical template rows; immutable seed, selector/caller and script-initial-hash projections. | Existing `SourceWorldPopulation` and `SourceFixedRootLease` serve bounded **NEW** stationary/display profiles and gated source fields. Recent source-only APIs add no natural AI, current actor state or template-winner authority. NPC 701 / L2 now binds two existing NEW practice/Root wrappers; it does not establish natural AI. |
+| **NPC / monster** | 4,952 physical template rows; immutable seed, selector/caller and script-initial-hash projections. | Existing `SourceWorldPopulation` and `SourceFixedRootLease` serve bounded **NEW** stationary/display profiles and gated source fields. Recent source-only APIs add no natural AI, current actor state or template-winner authority. NPC 701 / L2 binds two existing NEW practice/Root wrappers. The published, default-off fresh-only discrete approach is a separate NEW policy, not natural AI. |
 | **Tasks** | 1,272 main rows; 1,268 finish-plan projections / 4 blocked. Prize/progress projections remain source-only. | Original shipping cohort **261 / 262 / 263** consumes authenticated actions, conditions and dialogue; reward and reserves are now bound. Plans are not inventory deletion, awards, progress or completion. Other NEW sidecars are not original-row restoration. |
 | **Items** | 38,339 canonical descriptors; 18,021 partial restriction views / 20,318 unsupported. 30,216 native initial-write declarations = 30,132 canonical + 84 native-only; 127 unsupported key declarations remain separate. | Existing canonical readers retained; fixed medicine, three female equipment types and Root stick/spear metadata now consume original operands. Initial writes do not prove final items, script availability, equip/use or grant authority. |
 | **Maps** | 189 client records; 29-scene batch. **Published: 24 narrow declared byte-closed + 5 partial**. All 29 original recovered scenes have static audit coverage; no unattempted candidate remains in that batch. **691 GS/client associations remain unknown.** | Existing online carrier 25 / 8, offline 9 and two portal directions retain their admission; the new default-off local 105 test scene is separate. Byte closure is not physical loader binding, navigation, renderer acceptance, whole-scene semantics or activation. |
@@ -53,8 +53,29 @@ These are actual existing-consumer changes, not more source-only catalog views. 
 | [`fde9a59`](../../verification/config-read-guards-20261025/parent-integrity.json) | Medicine single-handle bounded reads, including original usable comparison; rules entry rejects duplicates after the original Deserialize. | Policy hash/error precedence documented; no full filesystem snapshot or global serializer change. |
 | [`99f4a25` · V16](../../configuration-startup-preflight/weapon-source-length-v16/parent-integration.v16.json) | Existing weapon reader captures Length once; one existing reviewed source pin refreshed. | No new catalog/grant capability; 84 / 43 / 29 pins and every V15 result line retained. |
 | [`27b3a6c`](../../mobile-map-policy/LOCAL-MAP105-TEST-CARRIER.md) | Independent default-off local map105 geometry scene; 117 payloads and 12 CPU checks recorded. | Explicit opt-in only; no network, save, player/NPC/story creation or online admission. Engine/GPU smoke remains unperformed. |
+| [`66289f1`](../../verification/npc-discrete-approach-20261026/parent-integrity.json) | Default-off, fresh-only NEW discrete approach through the existing timer, owner proposal, nav policy and persisted replay. | Old null JSON/hash and fixed spawn retained; no old-save migration. Actual Host passed 51 no-cast checks and 29 legal C# proxy checks including three casts/RNG; not original AI, animation or network/engine acceptance. |
 
-The independent local 105 carrier does not alter the normal Main scene or autoloads. It verifies exact payload lengths/hashes, native navigation and a source-ground query, not full Unity physics or a render-ready world. **A trusted matching official Godot Mono runtime is not provisioned; installed standard Godot is not a substitute for the C# runtime.** Real scene launch, missing-opt-in refusal, load/unload and engine acceptance remain to be done. No runtime was downloaded or engine started for this checkpoint.
+**NEW approach boundaries:** opt-in is only for a genuinely fresh empty isolated
+world; the creation marker binds the whole rules hash. An old unmarked world,
+even empty, cannot opt in, and a marked world cannot silently change/disable its
+bound rules. The default budget is **16 moves per epoch** (configurable 1–32),
+shared across targets; the hard cap is **64 moves across the owner's retained
+history**. Reset does not change Epoch or restore its budget. Travel starts a new
+Epoch but retains the history cap; no history is automatically trimmed.
+
+Movement merges with command/respawn/upgrade history by receipt cursor and strict
+TestRevision. Replay checks the selected policy, generation, from/to and final
+Position, not merely whether a saved point is walkable. Server-observed owner
+position is an observation input, not cryptographic historical authenticity.
+Definite **BeforeReplace** failure leaves live/disk state unchanged; uncertain
+post-replace failure latches **global recovery**, blocking stale retries/checkpoints
+until reload. The private attempt throttle is separate from persisted atomicity:
+eligible no-segment attempts may clone once per interval but never save or grow
+history. Approach itself neither attacks nor draws RNG; shared validation can
+replay already committed C# casts. The unchanged client **snaps positions**; no
+walking animation, heading or original movement speed is established.
+
+The independent local 105 carrier does not alter the normal Main scene or autoloads. It verifies exact payload lengths/hashes, native navigation and a source-ground query, not full Unity physics or a render-ready world. **A trusted matching official Godot Mono runtime is not provisioned; installed standard Godot is not a substitute for the C# runtime.** Real scene launch, missing-opt-in refusal, load/unload and engine acceptance remain to be done. The trusted Mono engine has not been downloaded or run; the map engine smoke remains unperformed.
 
 ## Remaining original authority gaps
 
@@ -76,10 +97,12 @@ NPC 701 / L2 remains complete as two existing wrappers, not natural AI. GS35 liv
 
 ## Latest recorded integrity and still-open acceptance
 
-The published V16 parent records actual Host build **0 warnings / 0 errors**, **687 PDB source documents / 0 mismatches**. Host DLL: `4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462`. The preflight has **89 lines**, SHA-256 `6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f`; **all lines are byte-identical to corrected V15**. It covers **84 source / 43 resource / 29 runtime-source** pins and the same **26** runtime cost rows. These are recorded integrity checks, not service/gameplay execution.
+The published NPC approach parent at `66289f1` records actual Host build **0 warnings / 0 errors**, **689 PDB source documents / 0 mismatches**. Host DLL: `410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b`; PDB: `7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c`. The unchanged default V16 preflight has **89 lines**, SHA-256 `6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f`; **all lines are byte-identical to published V16 and corrected V15**. It retains **84 source / 43 resource / 29 runtime-source** pins and the same **26** runtime cost rows. Default preflight parity does not itself exercise the enabled approach policy.
+
+Separate bounded runs against that **actual Host** passed the frozen **51-check no-cast fixture** and **29-check legal generic C# proxy fixture**. The latter is one scenario: movement → three existing skill 2107 casts with deterministic C# RNG → legitimate death/respawn → later movement at the same timestamp/receipt cursor → full replay and exact cold-reload fingerprint. It is not no-cast evidence or original skill recovery. The **17 pure policy checks**, including 289 navigation vectors, remain earlier component evidence and were not rerun against the final Host. See [the actual-Host result](../../verification/npc-discrete-approach-20261026/actual-host/RESULT.json). These are bounded temporary-save checks, not network, engine, original AI or complete runtime acceptance.
 
 The complete client project also compiled, most recently with the local 105 carrier: **0 errors / 1 NU1900 warning**. That warning concerns unavailable vulnerability metadata; this is **not a completed dependency security audit**. The recorded **117 payload checks / 12 CPU checks** do not establish engine, GPU, full-scene physics, screenshot parity or runtime readiness. See [client evidence](../../mobile-map-policy/local-map105-test-evidence.json).
 
-Historical component-only pending prose remains historical. Matching parent integration reports and verified publication receipts establish later compile/PDB completion, not a retroactive service test. AssemblyRef names/versions likewise do not prove referenced DLL byte equality. No original GS/Lua, Host entry point, gameplay, renderer or broad regression acceptance is claimed by this documentation pass.
+Historical component-only prose remains historical. Matching parent reports and verified receipts establish later compile/PDB completion and the separately recorded actual-Host focused runs; they do not turn every old component check into an actual-Host test. AssemblyRef names/versions do not prove referenced DLL byte equality. This documentation refresh executed no tests or services. The recorded C# proxy scenario does not establish original GS/Lua, natural AI, networking, engine/rendering, animation or broad regression acceptance.
 
 **The project remains open across all five lanes.** The published changes above should not be repeated as pending implementations; remaining authority gaps and engine/gameplay acceptance must stay explicit. Update publication status and acceptance evidence together without widening admission or guessing missing original facts.
