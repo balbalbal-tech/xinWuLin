@@ -1,0 +1,1110 @@
+{
+  "batchId": "03",
+  "checks": [
+    {
+      "name": "plan_dictionary",
+      "passed": true
+    },
+    {
+      "name": "batch_selected_by_environment",
+      "passed": true
+    },
+    {
+      "name": "product_input_paths_present",
+      "passed": true
+    },
+    {
+      "name": "actual_configuration_matches_declarations",
+      "passed": true
+    },
+    {
+      "name": "actual_population_matches_declared_entities",
+      "passed": true
+    },
+    {
+      "name": "real_business_scene_loaded",
+      "passed": true
+    },
+    {
+      "name": "new_entry_retires_legacy_physics",
+      "passed": true
+    }
+  ],
+  "combatVerified": false,
+  "configurationSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+  "deadlineMilliseconds": 75000,
+  "elapsedMilliseconds": 19860,
+  "exitCode": 0,
+  "expectedClientDllSha256": "8a55654f58e0206ee67b50dedc84614ca1e2719603a2de6646287246f7322991",
+  "gpuPixelsVerified": false,
+  "maps": [
+    {
+      "checks": [
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 66,
+            "expected": 66.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 4,
+            "expected": 4.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              1024,
+              512
+            ],
+            "expected": [
+              1024,
+              512
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 60,
+            "expectedFirstPageRows": 60
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 3926,
+      "declaredMapDraws": 6965,
+      "declaredMonsterNodesMatched": 0,
+      "declaredNpcNodesMatched": 65,
+      "declaredTextureFiles": 887,
+      "detailNpcListRows": 60,
+      "elapsedMilliseconds": 3351,
+      "entityIdentityLabels": 66,
+      "entityModelMeshInstances": 65,
+      "localTexturePixelSize": [
+        1024,
+        512
+      ],
+      "mapId": 25,
+      "mapMeshInstances": 6965,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "泉州",
+      "phase": "map_pass",
+      "portalCarrierNodes": 4,
+      "startMilliseconds": 575,
+      "status": "PASS",
+      "worldInstanceId": 28202501629,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_25"
+    },
+    {
+      "checks": [
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "guide_source_is_current_map",
+          "passed": true
+        },
+        {
+          "detail": {
+            "heading": "四海传送使 → 唐门",
+            "matchingActions": 1
+          },
+          "name": "exact_unique_enabled_normal_guide_action",
+          "passed": true
+        },
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 829,
+            "expected": 829.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 4,
+            "expected": 4.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              768,
+              672
+            ],
+            "expected": [
+              768,
+              672
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 60,
+            "expectedFirstPageRows": 60
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 8200,
+      "declaredMapDraws": 4055,
+      "declaredMonsterNodesMatched": 814,
+      "declaredNpcNodesMatched": 14,
+      "declaredTextureFiles": 926,
+      "detailNpcListRows": 60,
+      "elapsedMilliseconds": 4274,
+      "entityIdentityLabels": 829,
+      "entityModelMeshInstances": 828,
+      "exactGuideLabel": "四海传送使 → 唐门\nX 70.4 / Z 78.9 · NEW-configured-map-guide-network-v1",
+      "guideSourceMapId": 25,
+      "localTexturePixelSize": [
+        768,
+        672
+      ],
+      "mapId": 5,
+      "mapMeshInstances": 4055,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "唐门",
+      "phase": "map_pass",
+      "portalCarrierNodes": 4,
+      "startMilliseconds": 3926,
+      "status": "PASS",
+      "worldInstanceId": 547289578326,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_5"
+    },
+    {
+      "checks": [
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "guide_source_is_current_map",
+          "passed": true
+        },
+        {
+          "detail": {
+            "heading": "四海传送使 → 汴京府东",
+            "matchingActions": 1
+          },
+          "name": "exact_unique_enabled_normal_guide_action",
+          "passed": true
+        },
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 227,
+            "expected": 227.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 5,
+            "expected": 5.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              1024,
+              512
+            ],
+            "expected": [
+              1024,
+              512
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 60,
+            "expectedFirstPageRows": 60
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 12245,
+      "declaredMapDraws": 5809,
+      "declaredMonsterNodesMatched": 218,
+      "declaredNpcNodesMatched": 8,
+      "declaredTextureFiles": 1100,
+      "detailNpcListRows": 60,
+      "elapsedMilliseconds": 4044,
+      "entityIdentityLabels": 227,
+      "entityModelMeshInstances": 226,
+      "exactGuideLabel": "四海传送使 → 汴京府东\nX 14.9 / Z 78.9 · NEW-configured-map-guide-network-v1",
+      "guideSourceMapId": 5,
+      "localTexturePixelSize": [
+        1024,
+        512
+      ],
+      "mapId": 14,
+      "mapMeshInstances": 5809,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "汴京府东",
+      "phase": "map_pass",
+      "portalCarrierNodes": 5,
+      "startMilliseconds": 8201,
+      "status": "PASS",
+      "worldInstanceId": 1164254919510,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_14"
+    },
+    {
+      "checks": [
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "guide_source_is_current_map",
+          "passed": true
+        },
+        {
+          "detail": {
+            "heading": "四海传送使 → 会宁府",
+            "matchingActions": 1
+          },
+          "name": "exact_unique_enabled_normal_guide_action",
+          "passed": true
+        },
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 106,
+            "expected": 106.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 3,
+            "expected": 3.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              1024,
+              512
+            ],
+            "expected": [
+              1024,
+              512
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 60,
+            "expectedFirstPageRows": 60
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 14941,
+      "declaredMapDraws": 4674,
+      "declaredMonsterNodesMatched": 55,
+      "declaredNpcNodesMatched": 50,
+      "declaredTextureFiles": 460,
+      "detailNpcListRows": 60,
+      "elapsedMilliseconds": 2696,
+      "entityIdentityLabels": 106,
+      "entityModelMeshInstances": 105,
+      "exactGuideLabel": "四海传送使 → 会宁府\nX 61.9 / Z 74.7 · NEW-configured-map-guide-network-v1",
+      "guideSourceMapId": 14,
+      "localTexturePixelSize": [
+        1024,
+        512
+      ],
+      "mapId": 93,
+      "mapMeshInstances": 4674,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "会宁府",
+      "phase": "map_pass",
+      "portalCarrierNodes": 3,
+      "startMilliseconds": 12245,
+      "status": "PASS",
+      "worldInstanceId": 1586503891790,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_93"
+    },
+    {
+      "checks": [
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "guide_source_is_current_map",
+          "passed": true
+        },
+        {
+          "detail": {
+            "heading": "四海传送使 → 成都府南",
+            "matchingActions": 1
+          },
+          "name": "exact_unique_enabled_normal_guide_action",
+          "passed": true
+        },
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 170,
+            "expected": 170.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 5,
+            "expected": 5.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              448,
+              448
+            ],
+            "expected": [
+              448,
+              448
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 60,
+            "expectedFirstPageRows": 60
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 17910,
+      "declaredMapDraws": 1495,
+      "declaredMonsterNodesMatched": 164,
+      "declaredNpcNodesMatched": 5,
+      "declaredTextureFiles": 761,
+      "detailNpcListRows": 60,
+      "elapsedMilliseconds": 2968,
+      "entityIdentityLabels": 170,
+      "entityModelMeshInstances": 169,
+      "exactGuideLabel": "四海传送使 → 成都府南\nX 104.5 / Z 70.4 · NEW-configured-map-guide-network-v1",
+      "guideSourceMapId": 93,
+      "localTexturePixelSize": [
+        448,
+        448
+      ],
+      "mapId": 3,
+      "mapMeshInstances": 1495,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "成都府南",
+      "phase": "map_pass",
+      "portalCarrierNodes": 5,
+      "startMilliseconds": 14942,
+      "status": "PASS",
+      "worldInstanceId": 1850459831118,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_3"
+    },
+    {
+      "checks": [
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "guide_source_is_current_map",
+          "passed": true
+        },
+        {
+          "detail": {
+            "heading": "四海传送使 → 华山",
+            "matchingActions": 1
+          },
+          "name": "exact_unique_enabled_normal_guide_action",
+          "passed": true
+        },
+        {
+          "name": "tcp_target_world_visible",
+          "passed": true
+        },
+        {
+          "name": "native_map_resource_node_matches_configuration",
+          "passed": true
+        },
+        {
+          "name": "native_map_meshes_created",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 3,
+            "expected": 3.0
+          },
+          "name": "declared_entity_and_new_guide_label_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "duplicates": []
+          },
+          "name": "entity_actor_node_identities_unique",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingIds": [],
+            "nameMismatches": []
+          },
+          "name": "all_declared_npc_monster_ids_and_names_present",
+          "passed": true
+        },
+        {
+          "name": "declared_npc_monster_category_counts_match",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingMeshEntityIds": []
+          },
+          "name": "all_declared_entity_models_have_mesh_nodes",
+          "passed": true
+        },
+        {
+          "detail": {
+            "wrongFontEntityIds": []
+          },
+          "name": "all_declared_entity_name_fonts_use_source_bytes",
+          "passed": true
+        },
+        {
+          "name": "one_explicit_new_guide_actor_present",
+          "passed": true
+        },
+        {
+          "detail": {
+            "stalePortalNodes": []
+          },
+          "name": "all_portals_owned_by_current_world_only",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 1,
+            "expected": 1.0
+          },
+          "name": "source_portals_and_new_guide_carrier_count",
+          "passed": true
+        },
+        {
+          "detail": {
+            "missingPortalIds": []
+          },
+          "name": "every_declared_portal_identity_and_guide_present",
+          "passed": true
+        },
+        {
+          "name": "new_map_ui_starts_closed",
+          "passed": true
+        },
+        {
+          "name": "map_ui_and_header_source_font_identity",
+          "passed": true
+        },
+        {
+          "name": "real_world_map_search_control_present",
+          "passed": true
+        },
+        {
+          "name": "world_map_opens_and_marks_correct_current_map",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_image_canvas_present",
+          "passed": true
+        },
+        {
+          "name": "current_map_original_local_texture_loaded",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": [
+              512,
+              512
+            ],
+            "expected": [
+              512,
+              512
+            ]
+          },
+          "name": "local_texture_source_pixel_dimensions",
+          "passed": true
+        },
+        {
+          "name": "local_texture_source_bytes_unchanged",
+          "passed": true
+        },
+        {
+          "detail": {
+            "actual": 2,
+            "expectedFirstPageRows": 2
+          },
+          "name": "current_map_details_use_declared_population_page",
+          "passed": true
+        },
+        {
+          "name": "current_map_details_close_without_stale_window",
+          "passed": true
+        }
+      ],
+      "completedMilliseconds": 19859,
+      "declaredMapDraws": 1315,
+      "declaredMonsterNodesMatched": 1,
+      "declaredNpcNodesMatched": 1,
+      "declaredTextureFiles": 113,
+      "detailNpcListRows": 2,
+      "elapsedMilliseconds": 1948,
+      "entityIdentityLabels": 3,
+      "entityModelMeshInstances": 2,
+      "exactGuideLabel": "四海传送使 → 华山\nX 61.9 / Z 61.9 · NEW-configured-map-guide-network-v1",
+      "guideSourceMapId": 3,
+      "localTexturePixelSize": [
+        512,
+        512
+      ],
+      "mapId": 105,
+      "mapMeshInstances": 1315,
+      "meshCountEqualsDeclaredDraws": true,
+      "name": "华山",
+      "phase": "map_pass",
+      "portalCarrierNodes": 1,
+      "startMilliseconds": 17911,
+      "status": "PASS",
+      "worldInstanceId": 2121797745486,
+      "worldPath": "/root/ConfiguredWorldMapBatchObserver/BusinessMain/@Node@2/ConfiguredWorld_105"
+    }
+  ],
+  "originalGsPairingRecovered": false,
+  "originalPortalFxRecovered": false,
+  "phase": "map_pass",
+  "planSha256": "768c244f10b3254a6342813852b4c61ddffaa2eb548334e89dec99b37a4d4ba0",
+  "plannedRoute": [
+    25.0,
+    5.0,
+    14.0,
+    93.0,
+    3.0,
+    105.0
+  ],
+  "populationPackedSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+  "productSourceOrAssemblyModifiedByProbe": false,
+  "runId": "20261026T093713Z-77",
+  "scope": "real Mono/TCP ordinary NEW-guide sequential map traversal",
+  "status": "PASS",
+  "strictProductCliUnchanged": true
+}

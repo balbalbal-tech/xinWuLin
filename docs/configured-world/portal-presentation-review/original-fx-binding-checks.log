@@ -1,0 +1,21 @@
+PASS pinned-untruncated-original-code-path-index
+PASS all-29-source-snapshots-reproduce-pinned-git-blobs
+PASS pure-data-decoder-pin
+PASS retained-worlddb-pin
+PASS 197-blocks-no-scriptable-table
+PASS retained-portals-283-script16-and-12-script373
+PASS all-295-no-model-modelsfx-or-trigger-spell-binding
+PASS script16-all-arguments-null
+PASS script373-three-uninterpreted-argument-strings
+PASS static-controller-not-a-script-or-modelsfx-consumer
+PASS static-controller-only-clears-effect-handle-no-effect-creation
+PASS static-model-load-is-gated-on-nonzero-model
+PASS separate-effectobject-packet-path-exists
+PASS effectobject-consumes-first-sfx-config-combo-zero
+PASS sfx-string-to-addressable-name-chain
+PASS addressable-key-not-inferred-numeric-fx-id
+PASS opcode369-world-sfx-requires-unit-not-static-controller
+PASS script-type-12-does-not-supply-script16-or373-file
+PASS reviewed-cached-indexes-do-not-name-mainlua-scriptbin-or-script16-373
+PASS 691-effect-prefab-index-entries-without-a-portal-join
+STATIC_BINDING_REVIEW checks=20 exactBinding=false runtimeChanged=false

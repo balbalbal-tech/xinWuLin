@@ -1,0 +1,20 @@
+{
+  "classification": "QA_ONLY_NUMERIC_ARRAY_COMPARISON",
+  "productDefect": false,
+  "productFilesOrAssemblyModified": false,
+  "failedRun": "batch-01-20261026T093216Z-15",
+  "preserved": "configured-world-client-build-20261026/map-batch-evidence/first-run-numeric-array-qa-failure",
+  "actualPixelSize": [
+    1024,
+    512
+  ],
+  "declaredPixelSize": [
+    1024,
+    512
+  ],
+  "fix": "Explicit int width/height; compare scalar values, not mixed numeric-type arrays",
+  "otherNumericAssertions": "All other plan count/id uses explicitly int; no other numeric-array equality in batch GDScript",
+  "newGdscriptSha256": "60034b57d7afad784f6ab481e6eb5dc47f1121f9dc9ab47756568d3caafb0472",
+  "scriptComplexity": "Once scan SourceIdentityName and dictionary by Actor_id; each actor own subtree only, not whole-world per actor",
+  "engineRerun": "PENDING_ROOT"
+}

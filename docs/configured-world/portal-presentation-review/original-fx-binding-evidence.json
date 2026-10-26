@@ -1,0 +1,420 @@
+{
+  "status": "NO_EXACT_PORTAL_TO_EFFECT_BINDING",
+  "runtimeChanged": false,
+  "keepNewPulse": true,
+  "originalLuaExecuted": false,
+  "originalGsExecuted": false,
+  "nativeGodotExecuted": false,
+  "checksPassed": 20,
+  "checks": [
+    "pinned-untruncated-original-code-path-index",
+    "all-29-source-snapshots-reproduce-pinned-git-blobs",
+    "pure-data-decoder-pin",
+    "retained-worlddb-pin",
+    "197-blocks-no-scriptable-table",
+    "retained-portals-283-script16-and-12-script373",
+    "all-295-no-model-modelsfx-or-trigger-spell-binding",
+    "script16-all-arguments-null",
+    "script373-three-uninterpreted-argument-strings",
+    "static-controller-not-a-script-or-modelsfx-consumer",
+    "static-controller-only-clears-effect-handle-no-effect-creation",
+    "static-model-load-is-gated-on-nonzero-model",
+    "separate-effectobject-packet-path-exists",
+    "effectobject-consumes-first-sfx-config-combo-zero",
+    "sfx-string-to-addressable-name-chain",
+    "addressable-key-not-inferred-numeric-fx-id",
+    "opcode369-world-sfx-requires-unit-not-static-controller",
+    "script-type-12-does-not-supply-script16-or373-file",
+    "reviewed-cached-indexes-do-not-name-mainlua-scriptbin-or-script16-373",
+    "691-effect-prefab-index-entries-without-a-portal-join"
+  ],
+  "world": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "blockCount": 197,
+    "scriptablePresent": false,
+    "relatedBlocks": [
+      {
+        "table": "scene_info",
+        "offset": 805143,
+        "storedBytes": 7231
+      },
+      {
+        "table": "spell_level_effect_info",
+        "offset": 842395,
+        "storedBytes": 39791
+      },
+      {
+        "table": "auto_missile_dis_sfx",
+        "offset": 3606858,
+        "storedBytes": 91
+      }
+    ]
+  },
+  "retainedPortalSnapshotSha256": "a038abdd16999eabca26b0020723fa9978328321c8f2a94710b23e2e28c6dedd",
+  "portals": {
+    "total": 295,
+    "playScript16": 283,
+    "playScript373": 12,
+    "script373Args": {
+      "3|2|;21:14:30,1535": 4,
+      "1|2|;21:14:30,1535": 4,
+      "2|2|;21:14:30,1535": 4
+    }
+  },
+  "cachedIndexes": [
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/logic-tree.json",
+      "sha256": "ce05a500ec2a2922aa0544174b673a370d627e02811d7019d17c5c74d2188444",
+      "treeSha": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "entries": 2037,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/resources-tree.json",
+      "sha256": "ee168252e29cfa2d6c46c10aaa7736e03ea1b536b99c330f7c368416a645ccd2",
+      "treeSha": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+      "entries": 10568,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/otherassets-tree.json",
+      "sha256": "85d802716b872beb8a49aa241efe7ae1f29bf68a47b02d6b451135b66bbcc0a3",
+      "treeSha": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+      "entries": 1854,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/assetuse-tree.json",
+      "sha256": "a95ea831f64d2d44cd30c2be8f77c3d94cbdbc84525a8ee37db883f51ac2081f",
+      "treeSha": "a19bc4facc4cd71542e08d985443013948119bcc",
+      "entries": 4002,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/assets-tree.json",
+      "sha256": "74413f0c3870b5ff0aa9e990939a3599f09123a744376cef042c19b30dee419e",
+      "treeSha": null,
+      "entries": 46,
+      "truncated": null,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/fakeserver-tree.json",
+      "sha256": "acdce5fd26ded6aaff1597fcb80284cd4ff1174b008d89468ac71dab78368e42",
+      "treeSha": "009490782fa4372a5081425a0f85fe7c2e743376",
+      "entries": 10,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    },
+    {
+      "cache": "populate-configured-map-entities-20261026/evidence/monobehaviour-tree.json",
+      "sha256": "61e9391119838f863a2322a0d5921d94f1fa3d563b126a1b30dd1c44c016f321",
+      "treeSha": "d1b3eed037ab274b336fa187a0066410bf0c6ac2",
+      "entries": 1182,
+      "truncated": false,
+      "exactScriptPathMatches": []
+    }
+  ],
+  "effectPrefabIndexCount": 691,
+  "sources": [
+    {
+      "localPath": "source/AddressableManager.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AddressableManager.cs",
+      "gitBlob": "a36ff6c328c54cf91a69ab98631f082e4244b13b",
+      "normalizedSnapshotSha256": "135e49a07d107516b0c57e57a87c32f79f8ea44004301b94ad90bb649f3732ba",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AddressableManager.cs"
+    },
+    {
+      "localPath": "source/AppGame.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AppGame.cs",
+      "gitBlob": "1d1666b862a1d3f22a4cf9fd9a493e34bc41859f",
+      "normalizedSnapshotSha256": "84ff2999c60d12943d600ee8b030a1498e147af106d2c57d1157f4ef13ee034a",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppGame.cs"
+    },
+    {
+      "localPath": "source/DBMgr.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "DBMgr.cs",
+      "gitBlob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "normalizedSnapshotSha256": "62c1aefd907064c268188a4c2c6649dfba59247c3eaf8717915487157c51cda0",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DBMgr.cs"
+    },
+    {
+      "localPath": "source/EffectEventDelegate.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "EffectEventDelegate.cs",
+      "gitBlob": "ebc76b754300d9c080da0fac28aa365e477dbec2",
+      "normalizedSnapshotSha256": "0b04cde1e5f49e91b3237e5255ab3c1ad1e27ab78067e21484f909ef90639d81",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EffectEventDelegate.cs"
+    },
+    {
+      "localPath": "source/EffectManager.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "EffectManager.cs",
+      "gitBlob": "7936177c2fab728f34ed0c8ea7bb6e5d853b56b1",
+      "normalizedSnapshotSha256": "cab64698d57f2d6e34c0231229e686803b5c1948061b9c9db271ffbb01bebc6e",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EffectManager.cs"
+    },
+    {
+      "localPath": "source/EffectObject.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "EffectObject.cs",
+      "gitBlob": "6458d54c5ac946e71fbfa487c4f88c6979db7695",
+      "normalizedSnapshotSha256": "f7a0a4f133caa2d347ad9e2edfdb4066840e9da41b72dd926138d105a3ceec36",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EffectObject.cs"
+    },
+    {
+      "localPath": "source/EffectObjectController.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "EffectObjectController.cs",
+      "gitBlob": "b85d8607cca6a2c61bd733229d8ddaa9e81dca32",
+      "normalizedSnapshotSha256": "a92b2ff8bae46600e566db71a2240b3c0d25647e159a2fd306881ff00515f231",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EffectObjectController.cs"
+    },
+    {
+      "localPath": "source/GameSessionHandler.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "gitBlob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "normalizedSnapshotSha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs"
+    },
+    {
+      "localPath": "source/IpcAppearance.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "IpcAppearance.cs",
+      "gitBlob": "798a96422bc8e2df30d4825b3a971eee7fff42b4",
+      "normalizedSnapshotSha256": "36c302d3f959594e04379eece4650640c4b773feba100ef43afe9bd540e84328",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IpcAppearance.cs"
+    },
+    {
+      "localPath": "source/Locatable.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Locatable.cs",
+      "gitBlob": "18478bd30a30904e594bb28b6b3617e08c233482",
+      "normalizedSnapshotSha256": "d499c38a6db7ab2c33aa6433101a590fe69a25dc8ea31ff80310465b0d969537",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Locatable.cs"
+    },
+    {
+      "localPath": "source/LocatableController.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LocatableController.cs",
+      "gitBlob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48",
+      "normalizedSnapshotSha256": "53430ed7894fcb73c29580b3899ae09dace55b74112fc26bdb125dac087a1d8c",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LocatableController.cs"
+    },
+    {
+      "localPath": "source/LuaMgr.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LuaMgr.cs",
+      "gitBlob": "520f26b4b60ff229488a9f5e25bb00b024eb3540",
+      "normalizedSnapshotSha256": "ebea1bd2f0875498c7cdd169fca9ab311ebf2302e006faa4257d31685ca7bf54",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LuaMgr.cs"
+    },
+    {
+      "localPath": "source/ObjectController.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ObjectController.cs",
+      "gitBlob": "0ed34d7fce089fec08107a763df8b4666a8b21b0",
+      "normalizedSnapshotSha256": "bb6e599c6af4bd31f79d73e7f7a886481b5ae708492572763c1daefb44895d99",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectController.cs"
+    },
+    {
+      "localPath": "source/ObjectDef.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ObjectDef.cs",
+      "gitBlob": "30aa1477ee086f13586a2968f07ce690d91d02c4",
+      "normalizedSnapshotSha256": "157b0986fe6e5eb686c2313f92e0ef6ecb655e56ebbfbae0c62184dc0ea74f03",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectDef.cs"
+    },
+    {
+      "localPath": "source/ParserCache.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ParserCache.cs",
+      "gitBlob": "c60c8d0940d1292bcb67be0a78e2e088f58f5120",
+      "normalizedSnapshotSha256": "f5b9443b218dcc9b89761bc483d589e01024f089ff027117978f51286aa9dc45",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ParserCache.cs"
+    },
+    {
+      "localPath": "source/SObjPrototype.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SObjPrototype.cs",
+      "gitBlob": "4e4eea6f3f53170b70641f63dbf6807a94ef5841",
+      "normalizedSnapshotSha256": "01442cf863bd17a6b6e0ceccbc0eea97ce8abfaaf109457ff0adb8a59b7ad8a1",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SObjPrototype.cs"
+    },
+    {
+      "localPath": "source/SceneInfo.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SceneInfo.cs",
+      "gitBlob": "c37038dc97315484abe0e5d13a774ba8dc2bbf93",
+      "normalizedSnapshotSha256": "60a8e2d0d12ad5f1188c81ea2871d984b07421cb5d3a4e6ce99c30e279ca6ab5",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SceneInfo.cs"
+    },
+    {
+      "localPath": "source/SceneLoader.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SceneLoader.cs",
+      "gitBlob": "ecb652b3de00842dda9dc0cf2a391594350bcf3c",
+      "normalizedSnapshotSha256": "acab3282a3bb17948eeb569f78e2a5e9a2cf1517abd97770a77dc376ba754082",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SceneLoader.cs"
+    },
+    {
+      "localPath": "source/SceneProxyManager.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SceneProxyManager.cs",
+      "gitBlob": "276358d2383529577344a27153b9af3f47432322",
+      "normalizedSnapshotSha256": "ba9da8f0659867f645b3547ffbab32cc4c1b05574a3b18fb592cbc4eaddeda98",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SceneProxyManager.cs"
+    },
+    {
+      "localPath": "source/ScriptDBEntry.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ScriptDBEntry.cs",
+      "gitBlob": "edf0598f80cf418cfebd08262a74b10f2e30c227",
+      "normalizedSnapshotSha256": "1849bfe6409287d9e1db5bea2328611286bc6cf45e8ae3d22906148825c90300",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ScriptDBEntry.cs"
+    },
+    {
+      "localPath": "source/ScriptHotfixMgr.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ScriptHotfixMgr.cs",
+      "gitBlob": "9896ae12fe9c9f24cf232c85a9df59f8887b05af",
+      "normalizedSnapshotSha256": "c589639fe1ba8d77af87ad164548375cf15ade269e5666bbfda2d5d4c3f283ac",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ScriptHotfixMgr.cs"
+    },
+    {
+      "localPath": "source/ScriptType.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ScriptType.cs",
+      "gitBlob": "cc1e17d099e2da45b1048051253928e7e60b06fc",
+      "normalizedSnapshotSha256": "bcd5d2f0634250ac2c896383138b7949e8eab3491de539775f620a7cdd174bce",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ScriptType.cs"
+    },
+    {
+      "localPath": "source/Scriptable.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Scriptable.cs",
+      "gitBlob": "8b7075c27c9ba00ff32fd1356b79e623d2f0bc02",
+      "normalizedSnapshotSha256": "4280f2f1a7e105f16f2c3e59273f93100f828165cbb3d328daa35a5b34228561",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Scriptable.cs"
+    },
+    {
+      "localPath": "source/SfxMgr.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SfxMgr.cs",
+      "gitBlob": "c6d6b70bbfc78d80fe5598e43838427b3b6ca5a4",
+      "normalizedSnapshotSha256": "be5a74d60965a696a2d0308cf0395fc9afb45f7241d57b1f43c5e0ba71f7bf34",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SfxMgr.cs"
+    },
+    {
+      "localPath": "source/SpellEffect.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellEffect.cs",
+      "gitBlob": "86886e3e2f676af58a433ad26fe806e01923392c",
+      "normalizedSnapshotSha256": "c7d8090aff3ae5fd19368a17895d71460dd347f54eb3ba216123d5f366192fb8",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellEffect.cs"
+    },
+    {
+      "localPath": "source/StaticObject.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "StaticObject.cs",
+      "gitBlob": "d094cb37d21e8d742175777117e6ade65a9b6be1",
+      "normalizedSnapshotSha256": "4ecf68207a8932cfc85cf929ace4ccd016e594675a388eebae4b07b85aea91c7",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/StaticObject.cs"
+    },
+    {
+      "localPath": "source/StaticObjectController.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "StaticObjectController.cs",
+      "gitBlob": "631700553218462d09a1caa2f2ca806b5492c02d",
+      "normalizedSnapshotSha256": "25432ff85071588c16ea96030918523389502bc31a59a19f03011d68e9154e9d",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/StaticObjectController.cs"
+    },
+    {
+      "localPath": "source/StaticObjectSpawn.cs",
+      "repository": "balbalbal-tech/jian2Code",
+      "revision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "StaticObjectSpawn.cs",
+      "gitBlob": "ea7d3acf6ca4d059beaa8026d6ee8ba427efd8a2",
+      "normalizedSnapshotSha256": "2e9ebfaf3f6b3dd928654b487376cf43f5d5198cbaef8e479a749f7b46d8e5f5",
+      "originalNewlineStyle": "CRLF",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/StaticObjectSpawn.cs"
+    },
+    {
+      "localPath": "source/UnityFakeServer.cs",
+      "repository": "balbalbal-tech/jianxia2",
+      "revision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/FakeServer/FakeServer.cs",
+      "gitBlob": "0df70cdac93b92fadfeb619eee591019a6277163",
+      "normalizedSnapshotSha256": "7c9c27889492f4484e776a192b441c565bf447aa9b0ce156cb7ae8843da528ac",
+      "originalNewlineStyle": "LF",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/FakeServer/FakeServer.cs"
+    }
+  ],
+  "limits": [
+    "Path enumeration is not a content search of every original file.",
+    "Cached asset names/GUID indexes do not prove scene-coordinate or script-to-FX bindings.",
+    "No original Lua, GS, source C#, native engine, or asset was executed."
+  ]
+}

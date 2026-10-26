@@ -1,5 +1,12 @@
 # NEW configured-world playable entry
 
+## Updated legacy launcher entry and full29-map headless check
+
+The original `Start-MobileTest-Server.bat` / `Start-MobileTest-Client.bat` now offer **26: NEW configured world /29 maps**. Select26 at both ends. The original `Start-MobileEquipmentCrossMap-Server.bat` / Client pair also offers26; Enter preserves its old direct equipment mode and M opens the full test menu. Existing1–25, first default8, old saved selection and old saves are unchanged. The standalone ConfiguredWorld BATs remain supported. This is still a separate single-owner NEW profile, not an upgrade of old combat or a migration of characters.
+
+Subsequent verification traversed **all29 admitted maps** in6 sequential real Mono/TCP headless batches:908 assertions,748 NPCs,6097 monsters,29 NEW guides and107 total portal carriers. All clients and their test servers exited0. This later test is pinned to product commit `703a35ef583f58390e02f07d037593750535a3ee` / Client SHA `8a55654f58e0206ee67b50dedc84614ca1e2719603a2de6646287246f7322991`; it does not claim GPU pixels, combat, original FX, or access to the other160 maps. See [the full29-map report](../configured-world-map-batches-20261026/REPORT.md). The original two-map48-check evidence below is retained as the earlier milestone. Native Windows PowerShell was unavailable; the launcher update has53 static/byte-integrity checks, not a claimed Windows execution.
+
+
 This is a separate explicitly selected temporary world, **not** original GS recovery, not menu25/BladeRootEndurance, and not an old-save upgrade. It uses original client map identities with a separate runtime namespace (`1,000,000 + clientMapId`) and user-authorized retained client rows for NEW population/portal placement. Original GS IDs are never inferred from client IDs.
 
 ## Start on a prepared Windows checkout
