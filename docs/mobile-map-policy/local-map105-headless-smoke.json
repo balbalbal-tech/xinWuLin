@@ -1,0 +1,65 @@
+{
+  "approvedRunCount": 1,
+  "exitCode": 0,
+  "startUtc": "2026-10-26T04:02:28Z",
+  "endUtc": "2026-10-26T04:02:30Z",
+  "timeoutSeconds": 117,
+  "killGraceSeconds": 3,
+  "headless": true,
+  "gpuPixelsVerified": false,
+  "wholeScenePhysicsVerified": false,
+  "OriginalGsPairingRecovered": false,
+  "officialDownload": {
+    "zipBytes": 100887313,
+    "zipSha256": "702a8a6785060203fd46373adf864586ecf0c377ac685d7107dde66b1eba0a9e",
+    "expandedBytes": 222769102,
+    "entries": 94,
+    "engine": "/workspace/scratch/82170c2f696a/godot-mono-smoke-20261026/engine/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "engineSha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+    "safePaths": true,
+    "freeBytesAfter": 1341222912
+  },
+  "officialRelease": {
+    "officialRepository": "godotengine/godot-builds",
+    "tag": "4.6.3-stable",
+    "releaseUrl": "https://github.com/godotengine/godot-builds/releases/tag/4.6.3-stable",
+    "asset": {
+      "name": "Godot_v4.6.3-stable_mono_linux_x86_64.zip",
+      "bytes": 100887313,
+      "sha256": "702a8a6785060203fd46373adf864586ecf0c377ac685d7107dde66b1eba0a9e",
+      "url": "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_mono_linux_x86_64.zip"
+    },
+    "status": "Archive downloaded and size/SHA256 verified after explicit authorization; one headless execution completed"
+  },
+  "scene": "res://QA/NewMapTestCarrier.tscn",
+  "explicitArgument": "--new-local-map105-test",
+  "quitAfterFrames": 2,
+  "loaded": {
+    "mapId": 10105,
+    "draws": 1315,
+    "textures": 113,
+    "nativePolygons": 576
+  },
+  "defaultMainModified": false,
+  "autoloadPresent": false,
+  "businessConnectionCreated": false,
+  "ordinarySaveAccessed": false,
+  "assetMount": "117 existing verified cache paths via local symbolic links; no asset duplicates",
+  "scope": "Real Mono engine, .NET script, decoded map/material/mesh creation and entry navigation/ground smoke; not interactive gameplay, complete source physics or pixel acceptance",
+  "command": "timeout --signal=TERM --kill-after=3s 117s <verified-cloud-mono-engine> --headless --path <existing-cloud-client-project> res://QA/NewMapTestCarrier.tscn --quit-after 2 -- --new-local-map105-test",
+  "environment": "DOTNET_ROOT existing SDK; temporary HOME/XDG under godot-mono-smoke-20261026; no engine install/global changes",
+  "clientAssembly": {
+    "sha256": "9665f7c74b644356849a2b34a3249a98c1db1c449e26c287a4d96140eff92414",
+    "bytes": 14366208
+  },
+  "assetManifest": {
+    "path": "client/assets/config/new-map-test-carrier-v1.json",
+    "sha256": "eae8dcfbb1bb81f6f10d23ea2244b834a7f41e6c33dd08bae914a96ace870667",
+    "files": 117,
+    "declaredTotalBytes": 12035652
+  },
+  "elapsedSecondsFromRecordedUtc": 2,
+  "clockNote": "start/end retained verbatim from date -u, matching UTC; ls local mtime displays Oct25 due to display timezone, not measured clock drift.",
+  "exactCommand": "timeout --signal=TERM --kill-after=3s 117s godot-mono-smoke-20261026/engine/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64 --headless --path map-carrier-consumption-20261025/project-evaluation/client res://QA/NewMapTestCarrier.tscn --quit-after 2 -- --new-local-map105-test",
+  "originalLogSha256": "c11b4201fd402abad8378f2007536ff597ce8fee7242578983ad42b7caf19437"
+}
