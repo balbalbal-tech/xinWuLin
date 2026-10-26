@@ -1,0 +1,257 @@
+{
+  "status": "PASS_FINAL_COMBINATION",
+  "noProductChanges": true,
+  "verificationOnlyNotDistributionArtifact": true,
+  "baselineCommit": "1f4baef58a2667223cb5ad471fe42f804093b292",
+  "sourceCount": 1113,
+  "physicalPdbDocuments": 1116,
+  "virtualGodotGeneratedPdbDocuments": 2105,
+  "clientDllSha256": "06a7599002de5a30cf439d9a4ac506a0e2f7a67d737eee507cfb9387a2d056f7",
+  "clientPdbSha256": "f2d6344cb87b022ad7f229ac494249ece2b0d433c967d13a2c66b65799f5d4af",
+  "referenceDllSha256": "675eddfeb8c547da0c777e1206c2c646de2901ab2bada80089d3fdbce53f6df8",
+  "clientProjectSha256": "5d7ceaacbea7a3fc877e383c19899d154cd907a7292e8705b52757c2293648a4",
+  "rootHostSha256": "4454662de4971a03082bbce6bf3b9c0df6a953aaa569daad6521680ff9402150",
+  "rootSharedSha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8",
+  "frozenComponentManifests": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/verify-combat-reply-route-20261026/manifest.json",
+      "sha256": "3d1d9454f11853269788f25a136dbd6ce6368453b4086807a7219176b3c04a9f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/task-mobile-menu-lifetime-20261026/manifest.json",
+      "sha256": "7ac4e36d672d6a167644eff001d5a7823b24682ca33ddae2c8da4e0478f88c85"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/repair-equipment-presentation-revised-20261026/manifest.json",
+      "sha256": "983830f04deca68b7fda317bd868f23e41b6b74d99a9f42e694617bb2272439d"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/repair-equipment-presentation-20261026/manifest.json",
+      "sha256": "43080b9ca92d67b0ca5f906d371493fd6576554d1e86b8a55d25ad133b756d08"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/npc-configured-click-reach-20261026/final-combination/manifest.json",
+      "sha256": "33a583b6fc5289b42d957bc8264607a9ebd857bd9f2ae70e4f0314098d6d7037"
+    }
+  ],
+  "sdkEnvironment": {
+    "path": "/workspace/scratch/82170c2f696a/cumulative-compile-20261025/env.sh",
+    "sha256": "49c1834a87889ae680f6e23066a5cab6b5b3191950a8c35b04f777ae5820d4ad"
+  },
+  "executedMetadataAuditor": {
+    "path": "/workspace/scratch/82170c2f696a/client-consumer-fixes-20261026/final-combination/pdb-audit/bin/Release/net8.0/PdbAudit.dll",
+    "sha256": "d87681e6fe48a80fb2dff7af1e6bde642c66185c35fd99806152e694d6c528fe"
+  },
+  "evidenceFiles": [
+    {
+      "path": "Client.before.csproj.txt",
+      "bytes": 229811,
+      "sha256": "259031be96fc82fb104201f7373ac64b078b2b5cff1c779ccdccf1b80bb1d674"
+    },
+    {
+      "path": "Client.final.csproj.txt",
+      "bytes": 230046,
+      "sha256": "5d7ceaacbea7a3fc877e383c19899d154cd907a7292e8705b52757c2293648a4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5873,
+      "sha256": "fb89752b8f3faecd22594e40c721e685b1831477dded0083a7ab24f9d820d605"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 7088,
+      "sha256": "3fed5b2d297974193b626add3ed161d8d33b39309cedbaeea8369a614103145f"
+    },
+    {
+      "path": "artifact-hashes.after.json",
+      "bytes": 10807,
+      "sha256": "e612400f30858ac56126982990763e811531ac58eefdd0e748a1a5c3caddbf04"
+    },
+    {
+      "path": "artifact-hashes.before.json",
+      "bytes": 7580,
+      "sha256": "a61c8f2dba6c7e1acfffbb9687818029b8154e0d35e5ee784e86e7200c00b8d3"
+    },
+    {
+      "path": "build-client.sh",
+      "bytes": 485,
+      "sha256": "5f34a07bf09f2c8981cc1050e1116377a8c3ca1a8f25ea5b277f72ad14124fe6"
+    },
+    {
+      "path": "build-pdb-audit.sh",
+      "bytes": 346,
+      "sha256": "a4cb5d95d5f8e55a45908409a74f5d6ec11760ecf2e7deaea5ed136704d89237"
+    },
+    {
+      "path": "client-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "client-build.log",
+      "bytes": 376,
+      "sha256": "dc9de8f11e1ee9f5caf191fe48ce6a312bc2c89ce1f0fdfa1a36bc8bc3066f8e"
+    },
+    {
+      "path": "client-pdb-summary.json",
+      "bytes": 1322,
+      "sha256": "67c5996cdcbfe1ea3f08299afbd29a9d917e29434a85f539e246e1db140c0d62"
+    },
+    {
+      "path": "client-source-inputs.json",
+      "bytes": 323962,
+      "sha256": "672dc2f789c3f5453c8051b858b606f21acf84b9baa2a2bfdd36b123af014c44"
+    },
+    {
+      "path": "dotnet-info.txt",
+      "bytes": 1167,
+      "sha256": "5bad25c5e8a58d0f3f68f6ef761d2b23063535bb803ab178a160557b03522d16"
+    },
+    {
+      "path": "frozen-component-files-verified.json",
+      "bytes": 10334,
+      "sha256": "d380e7a3d8ce87ff7eff8b6b47cd537a85996df9c965eddfa8b569c91e474c5f"
+    },
+    {
+      "path": "frozen-packet-manifests.json",
+      "bytes": 968,
+      "sha256": "2c60912ec64e236e1a7f15c94a5a6872028943b74560c6ac65c2df8a59c44560"
+    },
+    {
+      "path": "pdb-audit/PdbAudit.csproj",
+      "bytes": 265,
+      "sha256": "fbbe88f03f4f2a7c2cefa75b6184eace91aeae9fa56e0361267432c52a4513c6"
+    },
+    {
+      "path": "pdb-audit/Program.cs",
+      "bytes": 4681,
+      "sha256": "5f812ada8ddbcf7d57c61d058b1cedfe68389c951da2fd423a5569895c795121"
+    },
+    {
+      "path": "pdb-audit-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "pdb-audit-build.initial.log",
+      "bytes": 380,
+      "sha256": "02104bc95ca1497220c41d66e0102c8a8241738a614a5c996ae49268078f9263"
+    },
+    {
+      "path": "pdb-audit-build.log",
+      "bytes": 293,
+      "sha256": "1791748c3d14881f7d9366efe99d57ac21074268a029d86a8ff2d40ba930acec"
+    },
+    {
+      "path": "pdb-audit.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "pdb-audit.initial.log",
+      "bytes": 1021,
+      "sha256": "1629f5bad518c3435acc6216a5e38a4482dfea14c2df7c5fe7de3e13bc40c999"
+    },
+    {
+      "path": "pdb-audit.log",
+      "bytes": 1126,
+      "sha256": "36b87ea14c1f23206bbd8ad55bf4129a1a55e7a6ce627d838aefa480e645bff9"
+    },
+    {
+      "path": "pdb-physical-documents.json",
+      "bytes": 371655,
+      "sha256": "8261feb31bd070361ebcd1d87737c2b629a2d82435ec98ef4f155c278c6e25d3"
+    },
+    {
+      "path": "pdb-virtual-generated-documents.json",
+      "bytes": 949246,
+      "sha256": "16c3058ec16c4046a2e3665ede9337996c111461eb7e8842e373a0eccbcef138"
+    },
+    {
+      "path": "postcheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "postcheck.log",
+      "bytes": 7088,
+      "sha256": "3fed5b2d297974193b626add3ed161d8d33b39309cedbaeea8369a614103145f"
+    },
+    {
+      "path": "postcheck.py",
+      "bytes": 7293,
+      "sha256": "ee9f0b45df1d6dad46d5cba6180deb338a1758a348bc28398e9df2cda3964d33"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 5731,
+      "sha256": "a29eb7f1c1d80b6b58c3b63f9ba31461aa58c411044ecbc3f4ea2c09e577e3dc"
+    },
+    {
+      "path": "prepare.initial.log",
+      "bytes": 447,
+      "sha256": "dac12ae4e4acab67b2fab7b4c6fab0532bea542276e73db281f37a2a460bd4da"
+    },
+    {
+      "path": "prepare.initial.py.txt",
+      "bytes": 6734,
+      "sha256": "c5bf8226473cec9b5c1155bd8efc33de4631bdff3c6a88db63e8def62a8084d1"
+    },
+    {
+      "path": "prepare.log",
+      "bytes": 1392,
+      "sha256": "551c879154868f3c1bf8b4708bc5801d173bb3901c9737b3d22aeb2a81bc6746"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 6881,
+      "sha256": "47101a231243aa6b073d7bbeb0cc41493d4dee280a2264284b248367d603e4b1"
+    },
+    {
+      "path": "project.diff",
+      "bytes": 6977,
+      "sha256": "893e821f5eae0d47bc3087768f15acf7df61d2ffcbd3899376a75060c0d60a27"
+    },
+    {
+      "path": "references-resources.after.json",
+      "bytes": 3509,
+      "sha256": "1abaa4da1d51368a677337586c7e5fd5eb4f039e12113dc03953987cef79e4c5"
+    },
+    {
+      "path": "references-resources.before.json",
+      "bytes": 3509,
+      "sha256": "1abaa4da1d51368a677337586c7e5fd5eb4f039e12113dc03953987cef79e4c5"
+    },
+    {
+      "path": "reproduce.sh",
+      "bytes": 1670,
+      "sha256": "f9229be0693969ffe9cfe5924fcfac82c7294dffea51b162f27a3d337c7eac7c"
+    },
+    {
+      "path": "restore-audit-evidence.json",
+      "bytes": 685,
+      "sha256": "518b882fca62ec916bbac6b25eeb29b2e72e843ae9357086aaaefc05375c25c6"
+    },
+    {
+      "path": "run-pdb-audit.sh",
+      "bytes": 415,
+      "sha256": "de0f458f0c0916d5191c3a02c073939a6b3d229ffde6c4406aa46911a351d861"
+    },
+    {
+      "path": "source-inputs.after.json",
+      "bytes": 323962,
+      "sha256": "672dc2f789c3f5453c8051b858b606f21acf84b9baa2a2bfdd36b123af014c44"
+    },
+    {
+      "path": "source-inputs.before.json",
+      "bytes": 323643,
+      "sha256": "a13e1918c5336d8e01c86a31e54d78bdaeb5f924dcfde7acc4bcb10b14285c1d"
+    }
+  ],
+  "evidenceBytes": 2858776,
+  "excludedFromEvidencePacket": [
+    "pdb-audit/bin/",
+    "pdb-audit/obj/"
+  ]
+}

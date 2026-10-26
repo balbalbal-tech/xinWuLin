@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/client-consumer-fixes-20261026/final-combination/prepare.py", line 62, in <module>
+    assert [ET.tostring(c) for c in xml.findall('.//'+tag)]==[ET.tostring(c) for c in newxml.findall('.//'+tag)],tag
+AssertionError: Reference
+Exit: 1. Before project write. XML Reference values unchanged; assertion included insignificant tail whitespace introduced before helper Compile.

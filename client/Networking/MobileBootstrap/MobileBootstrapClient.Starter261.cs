@@ -46,7 +46,8 @@ public sealed partial class MobileBootstrapClient
         SubmitStarter261(StarterStoryOp.Close,TaskFlowVersion==0?new StarterStoryCloseRequest{Session=menu.Session}:TaskFlowRequest() with{Session=menu.Session}); }
     private bool SubmitStarter261(ushort opcode,Versioned request)
     {
-        TickStarter261();if(!CanUseStarter261||_starter261Pending is not null)return false;
+        TickStarter261();if(!CanUseStarter261||_starter261Pending is not null||
+            !MobileStarter261SessionLifetime.HasRequiredSnapshot(opcode,_starter261Reply))return false;
         _starter261Sending=true;
         try
         {
@@ -112,8 +113,8 @@ public sealed partial class MobileBootstrapClient
     private void TickStarter261()
     {
         if(_starter261Npc is not null && (!CanUseStarter261||!ReferenceEquals(_starter261Npc,CurrentStarter261Npc)||
-            EnableSourceWorld&&(_starter261Reply?.Menu is{} menu&&menu.ExpiresUnixMs<=_unixMilliseconds()||
-            _starter261Reply?.InventoryContext is{} inventory&&inventory.ExpiresUnixMs<=_unixMilliseconds())))
+            MobileStarter261SessionLifetime.ShouldRetire(_starter261Reply,EnableSourceWorld,
+                _starter261Pending is not null,_unixMilliseconds())))
         {RetireStarter261();RetireFixedTaskSelection();}
     }
     private void RetireStarter261()

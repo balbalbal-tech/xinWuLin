@@ -1,0 +1,17 @@
+[
+  {
+    "source": "/workspace/scratch/82170c2f696a/npc-configured-click-reach-20261026/overlay/client/Business/BusinessMain.CombatTestClickAttack.cs",
+    "sha256": "21a23a7d9b57260175b41de6825c1332fcbf94ae7130e04917e602e5b602243d",
+    "expression": "var complete = _combatTestSkillSaved && _combatTestSkillAcceptedSession == movement.Session ? _combatTestSkillPages.Complete : null;"
+  },
+  {
+    "source": "/workspace/scratch/82170c2f696a/verify-combat-reply-route-20261026/overlay/client/Business/BusinessMain.CombatTestClickAttack.cs",
+    "sha256": "4e774af4eb7d6ca485e832201eaec3f34f641c28bbb2a32c91c533d8118f53a9",
+    "expression": "IReadOnlyList<CombatTestSkillView>? complete = _combatTestSkillSaved && _combatTestSkillAcceptedSession == movement.Session\n            ? CombatTestLegacySkillSync ? _combatTestSkillPages.Complete\n                : IndependentSkillSyncReady ? _combatTestLearnedById.Values.ToArray() : null\n            : null;"
+  },
+  {
+    "source": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTestSkillSync.cs",
+    "sha256": "3fc4a404e40340490ffff9ded852a642b334baa143c70e0a5bf45b7d4b7609da",
+    "readinessExpression": "!CombatTestLegacySkillSync && _skillSyncNegotiated && !_skillSyncFailed && _combatTestSkillSync.Ready && _skillSyncOwner == CurrentSkillSyncOwner"
+  }
+]

@@ -1,0 +1,38 @@
+--- Client.before.csproj
++++ Client.final.csproj
+@@ -62,7 +62,7 @@
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatSkills.cs" Link="Business/BusinessMain.CombatSkills.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTest.cs" Link="Business/BusinessMain.CombatTest.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTestCast.cs" Link="Business/BusinessMain.CombatTestCast.cs" />
+-    <Compile Include="/workspace/scratch/82170c2f696a/npc-configured-click-reach-20261026/overlay/client/Business/BusinessMain.CombatTestClickAttack.cs" Link="Business/BusinessMain.CombatTestClickAttack.cs" />
++    <Compile Include="/workspace/scratch/82170c2f696a/verify-combat-reply-route-20261026/overlay/client/Business/BusinessMain.CombatTestClickAttack.cs" Link="Business/BusinessMain.CombatTestClickAttack.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTestDirectory.cs" Link="Business/BusinessMain.CombatTestDirectory.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTestFeedback.cs" Link="Business/BusinessMain.CombatTestFeedback.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.CombatTestItems.cs" Link="Business/BusinessMain.CombatTestItems.cs" />
+@@ -146,7 +146,7 @@
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestEquipmentAppearance.cs" Link="Business/CombatTestEquipmentAppearance.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestEquipmentDirectoryView.cs" Link="Business/CombatTestEquipmentDirectoryView.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestItemGate.cs" Link="Business/CombatTestItemGate.cs" />
+-    <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestItemIconCatalog.cs" Link="Business/CombatTestItemIconCatalog.cs" />
++    <Compile Include="/workspace/scratch/82170c2f696a/repair-equipment-presentation-revised-20261026/overlay/client/Business/CombatTestItemIconCatalog.cs" Link="Business/CombatTestItemIconCatalog.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestMapAssets.cs" Link="Business/CombatTestMapAssets.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestMonsterProjection.cs" Link="Business/CombatTestMonsterProjection.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestSkillBook.cs" Link="Business/CombatTestSkillBook.cs" />
+@@ -280,7 +280,7 @@
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceOwnerMotion.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.SourceOwnerMotion.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs" />
+-    <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs" />
++    <Compile Include="/workspace/scratch/82170c2f696a/task-mobile-menu-lifetime-20261026/overlay/client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.TaskNotifications.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.TaskNotifications.cs" />
+     <Compile Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.TestPreparation.cs" Link="Networking/MobileBootstrap/MobileBootstrapClient.TestPreparation.cs" />
+@@ -1134,5 +1134,7 @@
+     <EmbeddedResource Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/Data/EquipmentLocomotion.v1.json" LogicalName="Jianxia2.Client.EquipmentLocomotion.v1.json" />
+     <EmbeddedResource Include="/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/Data/ConsumableIcons.v1.json" LogicalName="Jianxia2.Client.ConsumableIcons.v1.json" />
+     <InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" />
+-  <Compile Include="/workspace/scratch/82170c2f696a/map105-navigation-probe-20261026/overlay/client/QA/NewMapNavigationProbe.cs" Link="QA/NewMapNavigationProbe.cs" /><Reference Include="Jianxia2.Shared"><HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath></Reference></ItemGroup>
++  <Compile Include="/workspace/scratch/82170c2f696a/map105-navigation-probe-20261026/overlay/client/QA/NewMapNavigationProbe.cs" Link="QA/NewMapNavigationProbe.cs" /><Reference Include="Jianxia2.Shared"><HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath></Reference>
++    <Compile Include="/workspace/scratch/82170c2f696a/task-mobile-menu-lifetime-20261026/overlay/client/Networking/MobileBootstrap/MobileStarter261SessionLifetime.cs" Link="Networking/MobileBootstrap/MobileStarter261SessionLifetime.cs" />
++  </ItemGroup>
+ </Project>

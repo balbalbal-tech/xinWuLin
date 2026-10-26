@@ -1,0 +1,33 @@
+--- map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestItemIconCatalog.cs	2026-10-25 15:30:15.467867992 -0700
++++ /workspace/scratch/82170c2f696a/repair-equipment-presentation-revised-20261026/overlay/client/Business/CombatTestItemIconCatalog.cs	2026-10-25 22:49:58.223346098 -0700
+@@ -42,6 +42,21 @@
+         new(0,3,53,"戒刀",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",10001,"UI_Item:wea_bla_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",1523,2,104,112,9,4,7,4),
+         new(0,8,86,"锡杖",2,"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",30597,"UI_Item:wea_can_003a0","res://assets/ui/source/UI_Item_d6c2b728b1.png",364,363,118,118,0,0,2,2),
+     });
++    // Exact source-sprite reuse only, not a model/Unity-item mapping or inventory admission.
++    // Canonical weapon.txt line1070 (0/14/10002) and line1120 (0/14/10016)
++    // both specify wea_dagger_01aa0.spr; line79 (0/5/40) and line363
++    // (0/5/2219) both specify wea_sta_014a0.spr. Lines976/68 (0/5/10003,
++    // 0/5/29) specify wea_sta_003a0.spr. See the source-sprite audit.
++    private static readonly IReadOnlyList<CombatTestItemIconIdentity> SourceSpriteAliases=Array.AsReadOnly(new[]
++    {
++        SameSourceSprite(0,5,29,10003,"水火棍"),
++        SameSourceSprite(0,14,10016,10002,"匕首02"),
++        SameSourceSprite(0,5,2219,40,"烈焰"),
++    });
++    private static CombatTestItemIconIdentity SameSourceSprite(int genre,int detail,int donorParticular,int particular,string name)
++        =>Items.Single(x=>x.Genre==genre&&x.Detail==detail&&x.Particular==donorParticular&&x.Slot==2&&
++            x.SourceSha256==CombatTestEquipmentAppearance.WeaponSourceSha256) with{Particular=particular,Name=name};
++
+     // Pure original itemTypeID lookup; does not admit inventory or issue equipment.
+     internal static CombatTestItemIconIdentity? FindMobile(uint itemTypeId)
+     {
+@@ -60,7 +75,7 @@
+         if(item is {Genre:1})return CombatTestConsumableIconCatalog.Current.Find(item);
+         if(item is not {Genre:0,Quantity:1})return null;
+         if(ConfiguredWeaponDefinitions.FindSource(item.Genre,item.Detail,item.Particular) is{} configured&&item.Name==configured.Name&&item.SourceCatalogSha256==CombatTestEquipmentAppearance.WeaponSourceSha256&&item.AllowedEquipmentSlot==2)return FindMobile(configured.VisualAlias);
+-        return Items.FirstOrDefault(x=>x.Genre==item.Genre&&x.Detail==item.Detail&&x.Particular==item.Particular&&
++        return Items.Concat(SourceSpriteAliases).FirstOrDefault(x=>x.Genre==item.Genre&&x.Detail==item.Detail&&x.Particular==item.Particular&&
+             x.Name==item.Name&&x.SourceSha256==item.SourceCatalogSha256&&x.Slot==item.AllowedEquipmentSlot&&
+             (x.Slot!=2||item.WeaponType==item.Detail));
+     }

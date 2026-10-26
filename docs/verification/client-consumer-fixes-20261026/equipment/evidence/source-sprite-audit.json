@@ -1,0 +1,926 @@
+{
+  "scope": "28-entry current configured grant plan; presentation only",
+  "canonicalExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "originalClientSource": {
+    "link": "Business/CombatTestItemIconCatalog.cs",
+    "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestItemIconCatalog.cs",
+    "sha256": "3ab8aed9d56284eb77f0c44b18dbf39e91f73567c5e19b34ecdc5f9d739c8b91"
+  },
+  "planPath": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment.v1.json",
+  "planSha256": "23b8eefcc3eb7164549fbb817cb465a26c5a1b35c4d48bdc54e7edea8ef83d61",
+  "counts": {
+    "actionable-exact-source-sprite": 2,
+    "already-registered": 2,
+    "metadata-only-exact-source-sprite": 1,
+    "no-registered-sprite": 23
+  },
+  "entries": [
+    {
+      "tuple": [
+        0,
+        5,
+        29
+      ],
+      "name": "水火棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 68,
+      "rawRowSha256": "ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_003a0.spr",
+      "status": "already-registered",
+      "donor": {
+        "tuple": [
+          0,
+          5,
+          29
+        ],
+        "name": "水火棍",
+        "physicalLine": 68,
+        "rawRowSha256": "ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",
+        "sourceSprite": "\\image\\item\\weapon\\wea_sta_003a0.spr",
+        "iconId": 30649,
+        "iconKey": "UI_Item_1:wea_sta_003a0",
+        "texturePath": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "region": [
+          1425,
+          354,
+          110,
+          116
+        ],
+        "padding": [
+          7,
+          1,
+          3,
+          3
+        ]
+      },
+      "asset": {
+        "localPath": "/workspace/scratch/82170c2f696a/endurance-camp-expanded-host/checkout/client/assets/ui/source/UI_Item_1_48766e6738.png",
+        "exists": false
+      }
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10016
+      ],
+      "name": "新手匕首",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1120,
+      "rawRowSha256": "65506daf4fd75ea1da825ddc290186bf78ea0227daaf000492f72928856f8877",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01aa0.spr",
+      "status": "already-registered",
+      "donor": {
+        "tuple": [
+          0,
+          14,
+          10016
+        ],
+        "name": "新手匕首",
+        "physicalLine": 1120,
+        "rawRowSha256": "65506daf4fd75ea1da825ddc290186bf78ea0227daaf000492f72928856f8877",
+        "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01aa0.spr",
+        "iconId": 30672,
+        "iconKey": "UI_Item:wea_dagger_01aa0",
+        "texturePath": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "region": [
+          124,
+          124,
+          120,
+          118
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "asset": {
+        "localPath": "/workspace/scratch/82170c2f696a/endurance-camp-expanded-host/checkout/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "exists": true,
+        "bytes": 4680734,
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+        "width": 2048,
+        "height": 2048,
+        "checked": "PNG header and crop bounds, not Godot render"
+      }
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        27
+      ],
+      "name": "侠少棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 66,
+      "rawRowSha256": "9674c940460b8eb181a90e70a3bb8106afabcc4e15212808f3ee42b1189ca2ee",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_001a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        10003
+      ],
+      "name": "水火棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 976,
+      "rawRowSha256": "d8ef7feac42c54fd85102ea8b8dbc73beda77ffaea5a6df4756ffdd147908e05",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_003a0.spr",
+      "status": "metadata-only-exact-source-sprite",
+      "donor": {
+        "tuple": [
+          0,
+          5,
+          29
+        ],
+        "name": "水火棍",
+        "physicalLine": 68,
+        "rawRowSha256": "ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",
+        "sourceSprite": "\\image\\item\\weapon\\wea_sta_003a0.spr",
+        "iconId": 30649,
+        "iconKey": "UI_Item_1:wea_sta_003a0",
+        "texturePath": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "region": [
+          1425,
+          354,
+          110,
+          116
+        ],
+        "padding": [
+          7,
+          1,
+          3,
+          3
+        ]
+      },
+      "asset": {
+        "localPath": "/workspace/scratch/82170c2f696a/endurance-camp-expanded-host/checkout/client/assets/ui/source/UI_Item_1_48766e6738.png",
+        "exists": false
+      },
+      "publishedAssetMetadata": {
+        "ref": "1f4baef58a2667223cb5ad471fe42f804093b292",
+        "path": "client/assets/ui/source/UI_Item_1_48766e6738.png",
+        "size": 5747703,
+        "gitBlob": "827db3e893cc4a6b2df9e5ea69e7b5b98d20dc18",
+        "htmlUrl": "https://github.com/balbalbal-tech/xinWuLin/blob/1f4baef58a2667223cb5ad471fe42f804093b292/client/assets/ui/source/UI_Item_1_48766e6738.png",
+        "binaryFetched": false,
+        "declaredSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+        "declaredDimensions": [
+          2048,
+          2048
+        ],
+        "localBytesSha256Measured": false,
+        "renderVerified": false
+      },
+      "descriptorEvidence": {
+        "path": "client/assets/ui/source/runtime-item-icons.json",
+        "localPath": "/workspace/scratch/82170c2f696a/skill-icon-binding-audit-20261026/evidence/remote-item-icons.json",
+        "sha256": "0863d0023ce6377bc00537c64c61265a92c310eea044510430b294f36b0a93bf"
+      }
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10002
+      ],
+      "name": "匕首02",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1070,
+      "rawRowSha256": "7a475ad89835770a318bb1703799ba8048378b2f0e9040056554161a07706a71",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01aa0.spr",
+      "status": "actionable-exact-source-sprite",
+      "donor": {
+        "tuple": [
+          0,
+          14,
+          10016
+        ],
+        "name": "新手匕首",
+        "physicalLine": 1120,
+        "rawRowSha256": "65506daf4fd75ea1da825ddc290186bf78ea0227daaf000492f72928856f8877",
+        "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01aa0.spr",
+        "iconId": 30672,
+        "iconKey": "UI_Item:wea_dagger_01aa0",
+        "texturePath": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "region": [
+          124,
+          124,
+          120,
+          118
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "asset": {
+        "localPath": "/workspace/scratch/82170c2f696a/endurance-camp-expanded-host/checkout/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "exists": true,
+        "bytes": 4680734,
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+        "width": 2048,
+        "height": 2048,
+        "checked": "PNG header and crop bounds, not Godot render"
+      },
+      "descriptorEvidence": {
+        "path": "client/assets/ui/source/runtime-item-icons.json",
+        "localPath": "/workspace/scratch/82170c2f696a/skill-icon-binding-audit-20261026/evidence/remote-item-icons.json",
+        "sha256": "0863d0023ce6377bc00537c64c61265a92c310eea044510430b294f36b0a93bf"
+      }
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        28
+      ],
+      "name": "齐眉棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 67,
+      "rawRowSha256": "02e66f50939eb292bddbd365cd1af82ae7f6210df269aef56d33da7118d39ed7",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_002a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        30
+      ],
+      "name": "四平棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 69,
+      "rawRowSha256": "4d8e8cfff38270bb2089ddd9662f0900e260ec1833ba7b01376ddf62f8fba2af",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_004a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        31
+      ],
+      "name": "普渡棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 70,
+      "rawRowSha256": "b15255422126781e88ce82d2c3ac4fbda28dd75cc8c5c6ebc43a102657612666",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_005a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        32
+      ],
+      "name": "鹤舞棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 71,
+      "rawRowSha256": "9026feb476f2cfd3d1b9fdfe5009a2783e135e6cc57c21dfcb20ef1b9f9b675a",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_006a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        33
+      ],
+      "name": "分水棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 72,
+      "rawRowSha256": "288a872e74f6e3a3dc847c35ad26b66668e279d56096f0bf0780b460d12ae2ac",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_007a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        34
+      ],
+      "name": "潜龙棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 73,
+      "rawRowSha256": "f1b5038c7270963232c328dec7cfacdef32535574742c35b7f602c788c3984bb",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_008a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        35
+      ],
+      "name": "紫金梁",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 74,
+      "rawRowSha256": "892e2f07ac9500c5b4762e36f9d703d319269a6c63a1b2e8413051675447c54f",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_009a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        36
+      ],
+      "name": "打狗棒",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 75,
+      "rawRowSha256": "186a9858916e29edaa812fdbc967028f3c799c32f34d0a4951b507fca72ef9b0",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_010a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        37
+      ],
+      "name": "紧那罗棒",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 76,
+      "rawRowSha256": "0b273c6c9a507b442cbe0be0e7a4f4161a56e719c9f5b5ba1c7dd0cb9f2b54b1",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_011a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        38
+      ],
+      "name": "天蛇棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 77,
+      "rawRowSha256": "aef93b866626c6ec6212631d3a48dcf89d701543ec584179445c9f42cfac7a52",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_012a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        39
+      ],
+      "name": "青龙棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 78,
+      "rawRowSha256": "fc400dfecdbb29cb4307ac67ea737b8b871afe15278ca9b7131d20a6818e9c25",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_013a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        40
+      ],
+      "name": "烈焰",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 79,
+      "rawRowSha256": "45d0d2b9b1614f1681c6d4d2aade7f1d623c6e1c8efc7fe3e7a69197eb10573a",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_014a0.spr",
+      "status": "actionable-exact-source-sprite",
+      "donor": {
+        "tuple": [
+          0,
+          5,
+          2219
+        ],
+        "name": "伏魔金刚之战意棍",
+        "physicalLine": 363,
+        "rawRowSha256": "4727cea1c329d772ca40d743ef1bfa287420117cf820ae0e9bd2bdd2f4e06c35",
+        "sourceSprite": "\\image\\item\\weapon\\wea_sta_014a0.spr",
+        "iconId": 32700,
+        "iconKey": "UI_Item_4:wea_sta_014a0",
+        "texturePath": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+        "region": [
+          1541,
+          1250,
+          112,
+          116
+        ],
+        "padding": [
+          5,
+          4,
+          3,
+          0
+        ]
+      },
+      "asset": {
+        "localPath": "/workspace/scratch/82170c2f696a/endurance-camp-expanded-host/checkout/client/assets/ui/source/UI_Item_4_cf87ba3a63.png",
+        "exists": true,
+        "bytes": 5850542,
+        "sha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+        "width": 2048,
+        "height": 2048,
+        "checked": "PNG header and crop bounds, not Godot render"
+      },
+      "descriptorEvidence": {
+        "path": "docs/EquipmentItemIcons/source-contract.json",
+        "localPath": "/workspace/scratch/82170c2f696a/repair-equipment-presentation-revised-20261026/evidence/remote-equipment-source-contract.json",
+        "sha256": "48ac92cc01fbbe875f6e54d0302309b543c570a2cb334d0de611f6bf0fa6e09d"
+      }
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        41
+      ],
+      "name": "玉柱",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 80,
+      "rawRowSha256": "bb2b0a6075dc24330a8b13732f6c4f465d884304b8dbb14a8d7d42c00c32246c",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_015a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        5,
+        42
+      ],
+      "name": "神针",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 81,
+      "rawRowSha256": "d1ab24754d7b80c69d29c30b16cacb07406c126a69e742f0fde0e8a3b1f0a83b",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_016a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10001
+      ],
+      "name": "匕首01",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1069,
+      "rawRowSha256": "92bdb8b8ee056b5dd80f22da27f7c38d8ccda280ae97e518e3ac84ed07303b8a",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10003
+      ],
+      "name": "匕首03",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1071,
+      "rawRowSha256": "64d40916a80afd2ef20d01323c32496446568ec7e6c505810bb8a1653e01a2aa",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_01ba0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10004
+      ],
+      "name": "匕首04",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1072,
+      "rawRowSha256": "7e11eef83181e8b65c15e2f3834681366c4d2a92fc3e204af316ade462fe0720",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_02a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10005
+      ],
+      "name": "匕首05",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1073,
+      "rawRowSha256": "d968bd780437ba198bbaa9e2a900d779f30f02620516ff0a5af54a7bea6259ef",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_03a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10006
+      ],
+      "name": "匕首06",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1074,
+      "rawRowSha256": "843195c343fd51d023cfb446f467ce9da496578198764b5aeadbd3ef53526f9e",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_04a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10007
+      ],
+      "name": "匕首07",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1075,
+      "rawRowSha256": "a10c3b84ddaf75f305bc361487d920a1c0275c5c2f53962aff3615f28ebf0e08",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_05a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10008
+      ],
+      "name": "匕首08",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1076,
+      "rawRowSha256": "cc92c149d038bee7fb872f18d8deb4ff1c1abe9913706cf7d376b3e22d8746d7",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_05a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10009
+      ],
+      "name": "匕首09",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1077,
+      "rawRowSha256": "aa587b8c586a24e7c8d65f9ac260f2d4e75023250a8196b1b33e13e9e0315d40",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_06a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "tuple": [
+        0,
+        14,
+        10010
+      ],
+      "name": "匕首10",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1078,
+      "rawRowSha256": "55ba08b27cfc48d7ba79491df53d8a50c754f8c6aad4a4cff9f4de372dabb3f1",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_07a0.spr",
+      "status": "no-registered-sprite"
+    }
+  ],
+  "otherGrantEquipment": [
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        0,
+        4219
+      ],
+      "name": "护法罗汉之斗气手",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 379,
+      "rawRowSha256": "6d270e406164a5d49d7310f303820b5a312d0edb153828be84e79436487f55af",
+      "sourceSprite": "\\image\\item\\weapon\\wea_han_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        1,
+        6219
+      ],
+      "name": "秘毒刺客之隐秘针",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 393,
+      "rawRowSha256": "2ecf029cfcc40110d9593ad100557b36600b177b8d9216cb5b5394038074eed6",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dar_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        2,
+        14219
+      ],
+      "name": "无我道人之四象法剑",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 457,
+      "rawRowSha256": "b71835f34e4eaf0420c0f29948d3a200a0480d60f35016b5d829a469109d7814",
+      "sourceSprite": "\\image\\item\\weapon\\wea_swd_023a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        3,
+        2219
+      ],
+      "name": "伏魔金刚之战意刀",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 355,
+      "rawRowSha256": "9baf22ce81a1b16e809956c971f0751cd6757afc7615d69299053916bd1386d0",
+      "sourceSprite": "\\image\\item\\weapon\\wea_bla_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        4,
+        18219
+      ],
+      "name": "奋威将军之穿甲弓",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 505,
+      "rawRowSha256": "141bd8d89304320c76b49d794b35df4ae57fd7a29fa214b2d9eb30603652a086",
+      "sourceSprite": "\\image\\item\\weapon\\wea_gon_012a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        5,
+        2219
+      ],
+      "name": "伏魔金刚之战意棍",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 363,
+      "rawRowSha256": "4727cea1c329d772ca40d743ef1bfa287420117cf820ae0e9bd2bdd2f4e06c35",
+      "sourceSprite": "\\image\\item\\weapon\\wea_sta_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        6,
+        17219
+      ],
+      "name": "奋武将军之透甲枪",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 489,
+      "rawRowSha256": "9a70ef70865f276f745aa0e6039cb9c9440080418d6859e7a13223793a49bfad",
+      "sourceSprite": "\\image\\item\\weapon\\wea_qan_012a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        7,
+        20219
+      ],
+      "name": "黑无常之猛毒刀",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 521,
+      "rawRowSha256": "01fb389b7d737a879a4d5e2f6f05e8544b51562ee022b546dbd4ab5574a1c94b",
+      "sourceSprite": "\\image\\item\\weapon\\wea_ddao_012a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        8,
+        3219
+      ],
+      "name": "传经法师之禅静杖",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 371,
+      "rawRowSha256": "e4b0fb1264a85a8d1989ea9b27fb7f844d6b50047abd1c35ff5a629e97fffa56",
+      "sourceSprite": "\\image\\item\\weapon\\wea_can_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        9,
+        15219
+      ],
+      "name": "闲云侠道之灵风刺",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 473,
+      "rawRowSha256": "a8f2e959ceecb756dc2668847bc2c8c6509c35476021e2145d0f07eb5d4ca18e",
+      "sourceSprite": "\\image\\item\\weapon\\wea_bru_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        10,
+        9219
+      ],
+      "name": "海月使之法音琴",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 411,
+      "rawRowSha256": "17d4654c0b950a6c807136b048b729d15e7e8498a9ebed4c4002c29716713b9e",
+      "sourceSprite": "\\image\\item\\weapon\\wea_qin_014a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        11,
+        21219
+      ],
+      "name": "白无常之诡毒爪",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 537,
+      "rawRowSha256": "17f06c72da8c7d6dc5145a5bfabdbb1c83971050a120bc841cfaecc462cc3971",
+      "sourceSprite": "\\image\\item\\weapon\\wea_zhua_012a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        12,
+        9
+      ],
+      "name": "悬虹",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 218,
+      "rawRowSha256": "c25f6164c2c27e4fc97cca7b44d3a7565ef88b87b67fa92f2c1cba54f9665f6b",
+      "sourceSprite": "\\image\\item\\weapon\\Wea_di_009a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        13,
+        9
+      ],
+      "name": "销魂",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 232,
+      "rawRowSha256": "945b46549b7babf431540d385f017cbcd9df718a896cb930987e7577a7aed148",
+      "sourceSprite": "\\image\\item\\weapon\\Wea_lingzhi_014a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        14,
+        10011
+      ],
+      "name": "匕首11",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 1079,
+      "rawRowSha256": "640ef40ad9132b515c2ba6abdcf2410b539f58a725b267f42f2fd5a3fe7a62ba",
+      "sourceSprite": "\\image\\item\\weapon\\wea_dagger_08a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        100,
+        13
+      ],
+      "name": "蓝鲸皮甲",
+      "sourcePath": "settings/item/cloth.txt",
+      "sourceSha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "physicalLine": 14,
+      "rawRowSha256": "d2f426ff7f14ded2bc84c15d50c41aa7c3555c372b13a7706a013c35291e04f8",
+      "sourceSprite": "\\image\\item\\cloth\\man1_arm_013a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        101,
+        2219
+      ],
+      "name": "伏魔金刚之战意装",
+      "sourcePath": "settings/item/shoe.txt",
+      "sourceSha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "physicalLine": 196,
+      "rawRowSha256": "11b4cedc52511bb58ff3cc6f78ecd15012f6ec75be7bf17e3a9a11f516fb90ee",
+      "sourceSprite": "\\image\\item\\shoe\\man1_tro_017a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        103,
+        2219
+      ],
+      "name": "伏魔金刚之战意头盔",
+      "sourcePath": "settings/item/cap.txt",
+      "sourceSha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "physicalLine": 196,
+      "rawRowSha256": "39749a63dfa437df84e9f469c8572f9dfe0cbf8b419b84b8c0f71e11d8db0479",
+      "sourceSprite": "\\image\\item\\cap\\man1_cap_017a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-equipment",
+      "tuple": [
+        0,
+        102,
+        10
+      ],
+      "name": "墨玉玉佩",
+      "sourcePath": "settings/item/ring.txt",
+      "sourceSha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "physicalLine": 11,
+      "rawRowSha256": "0f6e1b6afb663c8822baf3b09fb0644c744209e18840d694eeb75719c45e8135",
+      "sourceSprite": "\\image\\item\\ring\\ring_010a0.spr",
+      "status": "no-registered-sprite"
+    },
+    {
+      "action": "grant-appearance-weapons",
+      "tuple": [
+        0,
+        3,
+        53
+      ],
+      "name": "戒刀",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 98,
+      "rawRowSha256": "5cf0b6a884380f4740c462c3b8c3a17a45a1613a927117dcb4a65d02198b82f5",
+      "sourceSprite": "\\image\\item\\weapon\\wea_bla_003a0.spr",
+      "status": "already-registered"
+    },
+    {
+      "action": "grant-appearance-weapons",
+      "tuple": [
+        0,
+        8,
+        86
+      ],
+      "name": "锡杖",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "physicalLine": 140,
+      "rawRowSha256": "88e639807b054e0e34613c08a1028de7d2387e1161a4b26de7fdd76d4ec3d162",
+      "sourceSprite": "\\image\\item\\weapon\\wea_can_003a0.spr",
+      "status": "already-registered"
+    }
+  ],
+  "allGrantEquipmentTuples": 49,
+  "allGrantBoundIconsBefore": 19,
+  "allGrantBoundIconsAfter": 22
+}

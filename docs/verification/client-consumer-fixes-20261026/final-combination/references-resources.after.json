@@ -1,0 +1,60 @@
+{
+  "references": [
+    {
+      "include": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "8072cc1fbcce256d5631555da5b11b76ee4ef7c48222cf321e1583019484f4ac"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "8a1b20321cbc8b96bcbbedb701cd79ce7e1f62a671b332431f851b9c51318005"
+    },
+    {
+      "include": "Jianxia2.Shared",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "sha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8"
+    }
+  ],
+  "embeddedResources": [
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/assets/config/source-skill-presentation-v1.json",
+      "logicalName": "Jianxia2.Client.SourceSkillPresentation.v1.json",
+      "sha256": "b6d65d2998a6a2d8f9887af3e2e8cfea6faf9c62ef8b506e38dbdab3ebf928d3"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/assets/config/source-single-presentation-v1.json",
+      "logicalName": "Jianxia2.Client.SourceSinglePresentation.v1.json",
+      "sha256": "4108f85b0dda2159c9d47ce43be178a182460a972917a2adf887a209567314f5"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/assets/config/source-skill-visual-routes-v1.json",
+      "logicalName": "Jianxia2.Client.SourceSkillVisualRoutes.v1.json",
+      "sha256": "97e0413884fa3b5128d0b67ee86b8483c6adb12c1d2e5069878956b233dbfb5e"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/assets/config/legacy-presentation-registration-v1.json",
+      "logicalName": "Jianxia2.Client.LegacyPresentationRegistration.v1.json",
+      "sha256": "04e4a83c0985b53ee1f332da71448fb4c6bb44c669e54fafb8ad790204c2ccb1"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/Data/EquipmentAppearance.v1.json",
+      "logicalName": "Jianxia2.Client.EquipmentAppearance.v1.json",
+      "sha256": "9cbbf51137b482dd6b2370831b7755440975b4a208a3657e2a8dad30ea392878"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/Data/EquipmentLocomotion.v1.json",
+      "logicalName": "Jianxia2.Client.EquipmentLocomotion.v1.json",
+      "sha256": "9c028dd8996febbf9be2c1d53e52df71919314ca0ee5fe69e966322c6ca826c2"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/Data/ConsumableIcons.v1.json",
+      "logicalName": "Jianxia2.Client.ConsumableIcons.v1.json",
+      "sha256": "db28bf6365a9e71bb72fe7cdda4208f9f12e88a9319670831ae983cf0c3a58c2"
+    }
+  ],
+  "verificationOnlyFriendMetadata": [
+    "Jianxia2.BusinessHost.Tests"
+  ],
+  "noProjectReferences": true
+}

@@ -1,0 +1,105 @@
+{
+  "baselineCommit": "1f4baef58a2667223cb5ad471fe42f804093b292",
+  "productionFiles": [
+    {
+      "target": "client/Business/CombatTestItemIconCatalog.cs",
+      "baselinePath": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestItemIconCatalog.cs",
+      "baselineSha256": "3ab8aed9d56284eb77f0c44b18dbf39e91f73567c5e19b34ecdc5f9d739c8b91",
+      "overlayPath": "/workspace/scratch/82170c2f696a/repair-equipment-presentation-revised-20261026/overlay/client/Business/CombatTestItemIconCatalog.cs",
+      "overlaySha256": "12b0349f1acd67e677e6b6f4b08f069bcc554c07843b99f13048bd90f087f6ac"
+    }
+  ],
+  "canonicalPlanSha256": "23b8eefcc3eb7164549fbb817cb465a26c5a1b35c4d48bdc54e7edea8ef83d61",
+  "sharedReadOnlyAssembly": {
+    "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/shared/bin/Release/net8.0/Jianxia2.Shared.dll",
+    "sha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8"
+  },
+  "remoteSourceContract": {
+    "path": "docs/EquipmentItemIcons/source-contract.json",
+    "ref": "1f4baef58a2667223cb5ad471fe42f804093b292",
+    "gitBlob": "dbae8a3cb8f1d16f43febc5817a3cdc5aede0ced",
+    "sha256": "48ac92cc01fbbe875f6e54d0302309b543c570a2cb334d0de611f6bf0fa6e09d"
+  },
+  "checks": {
+    "baseline": {
+      "status": "PASS",
+      "mode": "baseline",
+      "assertions": 142,
+      "grantEntries": 28,
+      "boundIcons": 2,
+      "allEquipmentGrantEntries": 49,
+      "allEquipmentGrantBoundIcons": 19,
+      "engineRun": false,
+      "networkRun": false,
+      "saveMutation": false
+    },
+    "patched": {
+      "status": "PASS",
+      "mode": "patched",
+      "assertions": 148,
+      "grantEntries": 28,
+      "boundIcons": 5,
+      "allEquipmentGrantEntries": 49,
+      "allEquipmentGrantBoundIcons": 22,
+      "engineRun": false,
+      "networkRun": false,
+      "saveMutation": false
+    }
+  },
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "66cbc1bbbf0e5bbedda2385c4cb3086bdeffa615df6ce88f218a34c90f382f15"
+    },
+    {
+      "path": "evidence/baseline-check.log",
+      "sha256": "3ed94a864e501a479cae26212c37e7ef3f740d0b3cce3f447b365c98a0523b90"
+    },
+    {
+      "path": "evidence/patch.diff",
+      "sha256": "a391034e12ee4502102ff0664a7e60f5f0cef3abe19ec958cd6c1c5497c1b91f"
+    },
+    {
+      "path": "evidence/patched-check.log",
+      "sha256": "777c223efcc69987e78cc367234460c6435b27fb60729154f1af3ad0abb26952"
+    },
+    {
+      "path": "evidence/remote-equipment-source-contract.json",
+      "sha256": "48ac92cc01fbbe875f6e54d0302309b543c570a2cb334d0de611f6bf0fa6e09d"
+    },
+    {
+      "path": "evidence/remote-missing-texture-metadata.json",
+      "sha256": "1435c5972bc3c7b1c90a2fa4b432530d8cafe1aa8b7b066c6cc3179af3ecb56f"
+    },
+    {
+      "path": "evidence/source-sprite-audit.json",
+      "sha256": "441042ca0f140deae0b86825bcca9d84bdf065d778fce20bb6c2d1499478bc9c"
+    },
+    {
+      "path": "evidence/source-sprite-audit.log",
+      "sha256": "b8890404e8419f04a9b6bd33fe3ff3eb32fd6e60110be327e3202a7100585494"
+    },
+    {
+      "path": "overlay/client/Business/CombatTestItemIconCatalog.cs",
+      "sha256": "12b0349f1acd67e677e6b6f4b08f069bcc554c07843b99f13048bd90f087f6ac"
+    },
+    {
+      "path": "reproduce.sh",
+      "sha256": "c7a7f0acb6aca52d89fbdd2a00515f6ecc88cd0aa38535bf019c5e1919cb8407"
+    },
+    {
+      "path": "tests/EquipmentSourceSpriteLookup.Check.csproj",
+      "sha256": "e20f6f3b767937b5eececc37b536722245bb476fb6d585199f0bf6f7b14237c6"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "73d0e1da423447586fe11aee6722230e82ae218faed67e5d0084d148860fa2b0"
+    },
+    {
+      "path": "tests/audit_source_sprites.py",
+      "sha256": "ce571b98b4d0b1837b8918db285de6dc7c2df71bdd39aef28d60a27ada356d85"
+    }
+  ],
+  "thirdAliasValidationBoundary": "Revised only: exact source row/sprite and existing registry metadata plus current published git blob/size verified; PNG not materialized, declared PNG SHA256/dimensions not locally measured, no rendering.",
+  "stage": "final-three-alias-overlay"
+}

@@ -30,7 +30,13 @@ public partial class BusinessMain
             !AdventureGameplayReady || CombatTestForeignMutation || CombatTestMutationPending)
         { _ui.SetAdventureNotice(reason.Length > 0 ? reason : "请等待位置与服务器操作确认，再点击目标。", true); return; }
         var state = _combatTestState!;
-        var complete = _combatTestSkillSaved && _combatTestSkillAcceptedSession == movement.Session ? _combatTestSkillPages.Complete : null;
+        // Independent skill sync does not populate the legacy page buffer. Use
+        // the same current-owner admitted book as the cast/visual paths; no new
+        // skill cache, fallback capability or authority is created here.
+        IReadOnlyList<CombatTestSkillView>? complete = _combatTestSkillSaved && _combatTestSkillAcceptedSession == movement.Session
+            ? CombatTestLegacySkillSync ? _combatTestSkillPages.Complete
+                : IndependentSkillSyncReady ? _combatTestLearnedById.Values.ToArray() : null
+            : null;
         if (!CombatTestDefaultAttack.TryChoose(complete, _ui.CombatTestSkillBindings, state.EquippedWeaponType, out var choice, out reason))
         { _ui.SetAdventureNotice(reason, true); return; }
         if (!CombatTestSkillResourcesReady(state, out reason))

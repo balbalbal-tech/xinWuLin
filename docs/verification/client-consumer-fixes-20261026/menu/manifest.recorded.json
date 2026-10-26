@@ -1,0 +1,77 @@
+{
+  "overlay": "/workspace/scratch/82170c2f696a/task-mobile-menu-lifetime-20261026/overlay",
+  "baseClientInventory": "/workspace/scratch/82170c2f696a/npc-configured-click-reach-20261026/final-combination/client-source-inputs.json",
+  "scope": "client-only finite menu lifetime and pending preservation; no server/shared edits",
+  "files": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs",
+      "operation": "update",
+      "bytes": 9364,
+      "sha256": "0ff3b19dd444cbe6c3fa2c860df7816e5f4a4d4cd941e5dfe0f013d11ded6ba3",
+      "gitBlob": "cbe97d27e01478dd53ad4dc020fe932b9b8498e9",
+      "baseBytes": 9328,
+      "baseSha256": "da431b241f54bc64c5284298d7645fc2d3f7b5e717e42b5dfcefca4350c7ec5f",
+      "baseGitBlob": "0ef0d0dd8c43c3ca58997563d743e7d01d6a78c9"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileStarter261SessionLifetime.cs",
+      "operation": "add",
+      "bytes": 1211,
+      "sha256": "f2ea6b088921f879d3e539ed7538d25bf46a5663921f12ea2e71d74e6f73005e",
+      "gitBlob": "32c5d750e49cd3d415c10f200d92f708da8dcaaa",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/task-configuration/mobile-menu-lifetime/README.md",
+      "operation": "add",
+      "bytes": 6378,
+      "sha256": "5c41cff05764ed5b7a4d9de4934a572719a0c76b50f6c341fe4933b5daac530d",
+      "gitBlob": "0702d23eb00ed048d23662314746e0448180f9a8",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/task-configuration/mobile-menu-lifetime/component-result.json",
+      "operation": "add",
+      "bytes": 2738,
+      "sha256": "f4c24959e18cd7b05208980cbbcd9033b526ee3c5d159a60c6c5e14b48c518ef",
+      "gitBlob": "48dd8fee8120be3169fccdc00c27b9e6d646511b",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    },
+    {
+      "path": "docs/task-configuration/mobile-menu-lifetime/scope-proof.json",
+      "operation": "add",
+      "bytes": 5100,
+      "sha256": "4e639e1d889e29af2d738da45053474198d159a6d77639c345b079782a587e1d",
+      "gitBlob": "f94801b27c9d0b15693b4987147867eed49d0414",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    },
+    {
+      "path": "tools/mobile-task-menu-lifetime/MobileTaskMenuLifetime.csproj",
+      "operation": "add",
+      "bytes": 1008,
+      "sha256": "f1d69c76706163f1ee48d23c2377ed2e067a58b0b09be1d93c564992e5622ae0",
+      "gitBlob": "b9db9fcc56c11c36ae94729f7b0e6339c8d36555",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    },
+    {
+      "path": "tools/mobile-task-menu-lifetime/Program.cs",
+      "operation": "add",
+      "bytes": 4997,
+      "sha256": "aafda69aef1ad4ba135262926854913a3a21425409f31225cb6f78b3ec3f4f01",
+      "gitBlob": "4d1fed5bebf2c5fa128346e160a5fddf2c49165c",
+      "baseBytes": null,
+      "baseSha256": null,
+      "baseGitBlob": null
+    }
+  ]
+}

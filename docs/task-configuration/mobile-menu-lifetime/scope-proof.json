@@ -1,0 +1,91 @@
+{
+  "status": "STATIC_CALLSITE_SCOPE_PASS",
+  "baselineClientInventory": "npc-configured-click-reach-20261026/final-combination/client-source-inputs.json",
+  "exactlyTwoExistingProductionEdits": true,
+  "receiveMethodUnchanged": true,
+  "retirementMethodUnchanged": true,
+  "ownerAndNpcInvalidationPrecedesExpiryUnchanged": true,
+  "sourceWorldPendingExpiryIntentionallyChanged": true,
+  "sourceWorldInventoryOnlyScopePreserved": true,
+  "ordinaryServiceAndUiUnchanged": true,
+  "mobileControlDeadlineMilliseconds": 120000,
+  "serverMenuLifetimeSeconds": 60,
+  "clockDelegatesUnchanged": true,
+  "actualFacadeExecuted": false,
+  "actualNetworkOrUiClaim": false,
+  "clientInputs": [
+    {
+      "link": "Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs",
+      "sha256": "da431b241f54bc64c5284298d7645fc2d3f7b5e717e42b5dfcefca4350c7ec5f"
+    },
+    {
+      "link": "Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs",
+      "sha256": "53a10bbe224725681ebddc01bf132d1c0184aa4cb847ae23990f1e35242be5ac"
+    },
+    {
+      "link": "Networking/MobileBootstrap/MobileBootstrapClient.FixedTasks.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.FixedTasks.cs",
+      "sha256": "98d7e06faa541cae797384582dd442520cb10734cd710083dfccf2f17da73357"
+    },
+    {
+      "link": "Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "f8f4078d9cd2de0c3723487323ab94ac71188097ad51107cac7951a0f355f003"
+    },
+    {
+      "link": "Business/BusinessMain.MobileStarter261.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.MobileStarter261.cs",
+      "sha256": "0bc59ebc3611e30f23f3262227ae7a574febd629d8a3d17ea4b5d4cbdc0ef107"
+    },
+    {
+      "link": "UI/GameUi.MobileStarter261.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/UI/GameUi.MobileStarter261.cs",
+      "sha256": "f719a1776a6dbbbb148449638194a0234d14bb302bb8622acf80284c47847692"
+    },
+    {
+      "link": "Business/BusinessMain.StarterStory.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "daa90a87024ebf323fa622d56ab58a01310c94daa15fd0f3079e20bc97983f18"
+    },
+    {
+      "link": "UI/GameUi.StarterStory.cs",
+      "path": "/workspace/scratch/82170c2f696a/map-carrier-consumption-20261025/project-evaluation/client/UI/GameUi.StarterStory.cs",
+      "sha256": "6540c9719c1a15d532ddaf518799cab1050f009c12436508968ca1e518fee8ce"
+    }
+  ],
+  "serverReadOnlyEvidence": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.StarterStory.cs",
+      "sha256": "71d9c6dc1a533c25f00ec0409bfc05b88cc23684e6c0360bc5dc474db34d3b46"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileStarter261.cs",
+      "sha256": "a310bf8af9b54204de799a860b0f52c2242243ef7167399688c116d57003eb8b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskFlowV2.cs",
+      "sha256": "d137d68e2c71ad667b4696b6162f93d8b78f3b5523382bc0b5cffc95d5ee8673"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskInventorySession.cs",
+      "sha256": "b53a13894c6decf7b3f91a33b813edbc06fb1fb2d99169c9d8f85f3daec7e2eb"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.cs",
+      "sha256": "733c53141fdac17e07af1f4eac198c9e2370f164c720d2a5dbe4ad2e5a683069"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "63fff8254bd7b4844bc24fe3309a47c9a1bf0bcc9f8a9c77b544e6bb88955b8b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820"
+    }
+  ],
+  "initialOpenAlreadyRequiresStateSnapshot": true,
+  "standardMobileRetirementPreservesNpcSelection": true,
+  "incomingExpiredReplacementMenuValidationUnchanged": true
+}

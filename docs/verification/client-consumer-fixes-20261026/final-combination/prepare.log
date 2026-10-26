@@ -1,0 +1,28 @@
+{
+  "status": "PASS_PREFLIGHT_AND_LINKS",
+  "priorSources": 1112,
+  "candidateSources": 4,
+  "resultSources": 1113,
+  "unmodifiedPriorSources": 1109,
+  "projectSha256": "5d7ceaacbea7a3fc877e383c19899d154cd907a7292e8705b52757c2293648a4",
+  "references": [
+    {
+      "include": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "8072cc1fbcce256d5631555da5b11b76ee4ef7c48222cf321e1583019484f4ac"
+    },
+    {
+      "include": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "8a1b20321cbc8b96bcbbedb701cd79ce7e1f62a671b332431f851b9c51318005"
+    },
+    {
+      "include": "Jianxia2.Shared",
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "sha256": "a20377f24af6425b9001384339c4531e4fc1aafe223ff06c84d89d88b9ac6ae8"
+    }
+  ],
+  "friend": [
+    "Jianxia2.BusinessHost.Tests"
+  ]
+}
