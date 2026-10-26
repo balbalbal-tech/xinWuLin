@@ -18,15 +18,18 @@ $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point
 $DefaultSave = if ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
+$NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 if (-not (Test-Path -LiteralPath $Maps -PathType Leaf)) { throw "Configured world catalog missing: $Maps" }
 if (-not (Test-Path -LiteralPath $Population -PathType Leaf)) { throw "Population configuration missing: $Population" }
+if (-not (Test-Path -LiteralPath $NpcSource -PathType Leaf)) { throw "NPC source catalog missing: $NpcSource" }
 . (Join-Path $Root 'scripts/Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
+Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.'
 if (-not $NativeOnly) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
 Write-Host 'Currently integrated: 29 maps. Configuration catalog: 189 entries (not the original game''s implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased.'
 if ($Target -eq 'Server') {
@@ -35,7 +38,7 @@ if ($Target -eq 'Server') {
     if (-not $NoBuild) { & $dotnet build $project -c Release; if ($LASTEXITCODE -ne 0) { throw 'Server build failed; nothing launched.' } }
     if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { throw "Built server missing: $dll" }
     $arguments = @($dll,'--configured-world-profile','new-configured-world-v1','--configured-world-config',$Maps,
-        '--configured-world-navigation',$Navigation,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',"$Port")
+        '--configured-world-navigation',$Navigation,'--configured-world-npc-source',$NpcSource,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',"$Port")
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
@@ -81,5 +84,5 @@ if (-not $NoBuild) {
 # NEW runtime consumers read source PNG/TTF/model bytes directly. Do not run a
 # full-library editor import on every launch or create duplicate import caches.
 if (-not (Test-Path -LiteralPath (Join-Path $ClientRoot '.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') -PathType Leaf)) { throw 'Built client missing. Run without -NoBuild after pulling changes.' }
-& $Godot --path $ClientRoot 'res://Business/Business.tscn' -- '--configured-world-profile' 'new-configured-world-v1' '--configured-world-config' $Maps '--configured-world-navigation' $Navigation '--configured-world-population' $Population '--configured-world-token-file' $token '--port' "$Port"
+& $Godot --path $ClientRoot 'res://Business/Business.tscn' -- '--configured-world-profile' 'new-configured-world-v1' '--configured-world-config' $Maps '--configured-world-navigation' $Navigation '--configured-world-population' $Population '--configured-world-npc-source' $NpcSource '--configured-world-token-file' $token '--port' "$Port"
 exit $LASTEXITCODE

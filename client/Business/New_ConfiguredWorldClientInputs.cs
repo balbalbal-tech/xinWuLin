@@ -5,7 +5,7 @@ namespace Jianxia2.Client.Business;
 
 // Retryable read-only inputs for the separate NEW world. Never opens or changes any save.
 public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOptions Options,
-    NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256)
+    NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256,NewConfiguredNpcSourceCatalog? NpcSource=null)
 {
     public static NewConfiguredWorldClientInputs Load(string[] args)
     {
@@ -21,7 +21,9 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
             configuration.Maps.Select(m=>m.ClientMapId).Distinct().Count()!=configuration.Maps.Length)throw new InvalidDataException("configured_world_catalog_identity");
         foreach(var row in configuration.Maps)NewConfiguredWorldNavigationPolicy.ValidateSelection(row,configuration.Profile,configuration.UnityRevision);
         var population=NewConfiguredWorldPopulationInfo.Load(options.Population);
-        return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
+        var source=options.NpcSource is null?null:NewConfiguredNpcSourceCatalog.Load(options.NpcSource);
+        if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
+        return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),source);
     }
     // Read/JSON/schema/resource-shape errors may be repaired before an explicit retry.
     // MapLoader uses GetProperty/GetInt32 and indexed JSON arrays: missing keys,

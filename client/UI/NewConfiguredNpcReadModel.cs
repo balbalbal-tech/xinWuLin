@@ -1,0 +1,68 @@
+using Jianxia2.Shared.ConfiguredWorld;
+
+namespace Jianxia2.Client.UI;
+
+/// <summary>NEW source-preview presentation only. No quest state or execution authority.</summary>
+public sealed class NewConfiguredNpcReadModel
+{
+    public sealed record Row(string Name, string Label, string Key, int Page, bool Enabled, bool Closes = false);
+    public bool IsOpen { get; private set; }
+    public bool Pending { get; private set; }
+    public long Generation { get; private set; }
+    public string Body { get; private set; } = "";
+    public IReadOnlyList<Row> Rows { get; private set; } = Array.Empty<Row>();
+
+    public void Show(NewConfiguredNpcReadResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        if (result.Version != NewConfiguredNpcReadProtocol.Version || result.ExecutionEnabled ||
+            result.ExecutionStatus != "unsupported-read-only" || result.Kind is not ("Menu" or "SourcePreview") ||
+            result.Pages < 1 || result.Pages > 100000 || result.Page < 0 || result.Page >= result.Pages ||
+            result.Lines is null || result.Choices is null || result.Lines.Length > NewConfiguredNpcReadProtocol.LinesPerPage ||
+            result.Choices.Length > NewConfiguredNpcReadProtocol.ChoicesPerPage || result.NpcName is null ||
+            result.Title is null || result.ChoiceKey is null || string.IsNullOrEmpty(result.MenuToken) ||
+            result.Kind == "Menu" && result.ChoiceKey != "" || result.Kind == "SourcePreview" && result.ChoiceKey == "")
+            throw new InvalidDataException("NEW NPC preview contract is invalid or not read-only.");
+        if (result.Lines.Any(line => line is null || line.Length > NewConfiguredNpcReadProtocol.MaximumLineCharacters) ||
+            result.Choices.Any(choice => choice is null || string.IsNullOrEmpty(choice.Key) || choice.Label is null || choice.Kind is null) ||
+            result.Choices.Select(choice => choice.Key).Distinct(StringComparer.Ordinal).Count() != result.Choices.Length)
+            throw new InvalidDataException("NEW NPC preview contains invalid source text or choices.");
+
+        var rows = new List<Row>();
+        for (int i = 0; i < result.Choices.Length; i++)
+        {
+            var choice = result.Choices[i];
+            rows.Add(new("NewNpcReadChoice_" + i, "[只读] " + choice.Label, choice.Key, 0, true));
+        }
+        if (result.Page > 0) rows.Add(new("NewNpcReadPrevious", "上一页（只读）", result.ChoiceKey, result.Page - 1, true));
+        if (result.Page + 1 < result.Pages) rows.Add(new("NewNpcReadNext", "下一页（只读）", result.ChoiceKey, result.Page + 1, true));
+        if (result.Kind == "SourcePreview") rows.Add(new("NewNpcReadBack", "返回 NPC 源资料菜单", "", 0, true));
+        rows.Add(new("NewNpcReadExecutionDisabled", "接取 / 提交 / 功能执行：未实现，已禁用", "", 0, false));
+        rows.Add(new("NewNpcReadClose", "关闭", "", 0, true, true));
+        string body = result.Lines.Length == 0 ? "[源正文缺失；不生成替代对话]" : string.Join("\n", result.Lines);
+        Body = result.NpcName + "\n" + result.Title + "\n" +
+            $"NEW 只读源资料 · 第 {result.Page + 1}/{result.Pages} 页；不是可接任务状态\n" +
+            "原 NGUI 色码适配显示；NpcName / PlayerName 占位符原样保留。\n" + body.Replace("\\n", "\n");
+        Rows = rows.AsReadOnly();
+        Generation++;
+        IsOpen = true;
+        Pending = false;
+    }
+
+    public bool TryRead(long generation, string rowName, out string key, out int page)
+    {
+        key = ""; page = 0;
+        if (!IsOpen || Pending || generation != Generation) return false;
+        var row = Rows.FirstOrDefault(value => value.Name == rowName);
+        if (row is null || !row.Enabled || row.Closes) return false;
+        key = row.Key; page = row.Page; Pending = true; return true;
+    }
+    public bool CanClose(long generation) => IsOpen && generation == Generation;
+    public void SetPending(bool pending) { if (IsOpen) Pending = pending; }
+    public bool Close()
+    {
+        bool wasOpen = IsOpen;
+        Generation++; IsOpen = false; Pending = false; Body = ""; Rows = Array.Empty<Row>();
+        return wasOpen;
+    }
+}

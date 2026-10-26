@@ -1,0 +1,55 @@
+{
+  "profile": "NEW-map-population-task-acceptance-plan-v1",
+  "sourceContextCommit": "561a84f4f59c36fcabc4d3a54ef41080042a53d5",
+  "map": {
+    "clientMapId": 168,
+    "displayName": "胭脂小筑",
+    "sceneAvailabilityAtPinnedMain": "SourceReferenceConversionFailed",
+    "sourcePopulationStatus": "NO_RETAINED_POPULATION_ROWS_NOT_ORIGINAL_EMPTY_PROOF",
+    "expectedCounts": {
+      "Npc": 0,
+      "Monster": 0,
+      "Portal": 0
+    },
+    "expectedEntityIds": {
+      "Npc": [],
+      "Monster": [],
+      "Portal": []
+    },
+    "expectedIdentityDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sourceSpawnGateCounts": {
+      "placeholder": 0,
+      "nonzeroStage": 0,
+      "nonzeroTrait": 0
+    },
+    "originalGsNpcCount": null,
+    "originalGsMonsterCount": null,
+    "npcsWithExplicitRoleTasks": 0,
+    "uniqueRoleTaskIds": [],
+    "historicalHeadlessNodeCountEvidence": null,
+    "acceptance": {
+      "sceneGate": "WAIT_FOR_SCENE_ACCEPTANCE",
+      "populationGate": "NOT_RUNTIME_TESTED",
+      "npcTaskSourceGate": "STATIC_SOURCE_INDEX_READY",
+      "npcTaskRuntimeGate": "UNBOUND_NOT_IMPLEMENTED",
+      "npcTaskInteractionGate": "NOT_RUN",
+      "allScenesPlayable": false,
+      "runtimeRegistrationEnabled": false
+    }
+  },
+  "npcs": [],
+  "taskRoleBindings": [],
+  "executionChecks": [
+    "Scene accepted first; preserve current map chain and exact source pin",
+    "Compare roster EntityId/SourceId/PrototypeId/map ownership set and counts to this catalog; no invented entities on zero-source maps",
+    "Verify each node model/name/fallback provenance and reachable interaction approach; count-only and visual-only checks are insufficient",
+    "Bind exact spawn/prototype quest references with epoch/generation/distance authorization; do not reuse legacy profile capability without integration",
+    "Exercise eligible and ineligible NPC task menus, accept/progress/submit, requirements, inventory capacity and reward-once behavior",
+    "Reject stale map/epoch/entity generations, replayed choices and disconnect-after-request; verify persistence in an isolated test save",
+    "Do not mark tested until real client event→NEW Host route→authoritative quest state→client UI evidence exists"
+  ],
+  "engineStarted": false,
+  "mapRegistered": false,
+  "saveChanged": false,
+  "taskInteractionTested": false
+}

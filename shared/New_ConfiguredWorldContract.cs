@@ -36,9 +36,9 @@ public sealed record NewConfiguredPortal(string Key,uint SourceClientMapId,uint 
     double X,double Z,uint TargetClientMapId,uint TeleportPointId,double TargetX,double TargetZ,string Rule,
     uint SourceMapType=1,uint TargetMapType=1);
 public sealed record NewConfiguredPortalStatus(NewConfiguredPortal Portal,bool Available,string Code);
-public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,string Account,string CharacterName,string CatalogSha256,string AccessToken);
-public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,string CatalogSha256,NewConfiguredWorldPosition? Position);
+public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,string Account,string CharacterName,string CatalogSha256,string AccessToken,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null);
+public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,string CatalogSha256,NewConfiguredWorldPosition? Position,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null);
 public sealed record NewConfiguredWorldMoveRequest(long MapEpoch,long Revision,double TargetX,double TargetZ);
 public sealed record NewConfiguredWorldTravelRequest(long MapEpoch,long Revision,string PortalKey);
 public sealed record NewConfiguredWorldState(NewConfiguredWorldPosition Position);
-public sealed record NewConfiguredWorldRejected(string Code,long MapEpoch,long Revision);
+public sealed record NewConfiguredWorldRejected(string Code,long MapEpoch,long Revision,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? NpcRequestId=null);

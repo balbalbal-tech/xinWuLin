@@ -1,5 +1,7 @@
 # NEW configured world: integrated delivery, 2026-10-26
 
+> NPC增量：同一BAT菜单26现同时加载固定NPC来源配置。走近源NPC后可点击查看原任务关联/对白与功能资料；这是明确NEW只读预览，不启用接取、完成或奖励。当前31图人口已逐图验收；详见[只读交互实测](../new-configured-world-npc-interaction/ACTUAL-READONLY-ACCEPTANCE.md)。
+
 > 后续170增量：同一BAT菜单26默认选择 `maps.NEW168-170.v1.json` 与独立 `runtime/new-configured-world-road168-170-v1-save`，当前31图。25→168→170→25已通过云端headless真实输入/传送验收；原29模式保留。详见[170验收](map170-runtime-20261026/README.md)。下文168/29历史证据保留原版本范围，不代表旧存档自动兼容。
 
 > 2026-10-26 NEW168 增量：原 BAT 菜单26现选择独立 `maps.NEW168.v1.json` 与 `runtime/new-configured-world-road168-v1-save`，30图（29原导航+168临时点道路导航）。旧29可通过 `Start-ConfiguredWorld.ps1 -Target Server/Client -NativeOnly` 分别启动。旧存档不迁移、不删除。168已通过云端Godot headless实际进入/鼠标移动/绕行/往返传送验收，不代表Windows GPU画面或全部玩法验收；详见 [本次验收](map168-runtime-20261026/README.md)。以下此前29图证据保留原时间/版本口径。

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "classification": "manual-source-and-static-marker-review-not-PowerShell-parser-or-runtime",
+  "scriptSha256": "1641be25f0f52fe7f6fd6f911957001ee296d924ccf3c813173292c749a2da12",
+  "windowsPowerShell51": "NOT_RUN",
+  "checkedDesignProperties": [
+    "#requires 5.1; .NET Framework ZipArchive APIs only",
+    "fixed catalog SHA, exact source paths, no discovery/download",
+    "source opens Read/FileShare.Read and retained through ZIP readback",
+    "pointer rejected before size/hash, wrong size avoids unbounded hashing",
+    "source reparse points, UNC and mapped network drives refused",
+    "new unique output child only; output inside source root refused",
+    "CreateNew partial ZIP and no-overwrite Move after readback",
+    "actual closed ZIP <=24MiB; every entry exact path/size/SHA checked",
+    "missing/access denied/partial statuses preserved; no fake completeness",
+    "no source delete/write, credentials, network, original-game or Git commands"
+  ],
+  "limits": [
+    "PowerShell syntax binding and Windows-specific drive/locking behavior require actual Windows5.1 execution.",
+    "Reference Python ZIP_STORED layout is not claimed byte-identical to .NET NoCompression."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "dual identical NPC source option",
+    "fixed source path",
+    "source file required",
+    "read-only warning",
+    "no new save or migration",
+    "existing Godot selection build unchanged",
+    "no write destructive operations"
+  ],
+  "scope": "source-static checks only; Windows PowerShell execution NOT_RUN",
+  "sourceSha256": "bfb291261188f46c273ee2f5fb6f111deaa622d32e2a3e9896bd3ce8207a995a"
+}

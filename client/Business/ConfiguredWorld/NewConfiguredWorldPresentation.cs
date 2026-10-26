@@ -108,9 +108,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
     }
 
     private ActorView CreateActor(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
-        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? finalParent = null)
+        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null)
     {
-        var actor = new ActorView(); (finalParent ?? this).AddChild(actor);
+        var actor = new ActorView(); (parent ?? this).AddChild(actor);
         try
         {
             var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");
@@ -148,6 +148,25 @@ public partial class NewConfiguredWorldPresentation : Node3D
         }
         if (meshKey.Length != 0) key = meshKey;
         return key.Length != 0;
+    }
+    // NEW pointer affordance only. Exact identity, generation and 2-unit contact are server-owned.
+    public bool TryPickNpc(Camera3D camera,Vector2 screen,out uint entityId)
+    {
+        entityId=0;
+        if(!Current||!IsVisibleInTree()||!screen.IsFinite()||!GodotObject.IsInstanceValid(camera)||!camera.IsInsideTree()||!GetViewport().GetVisibleRect().HasPoint(screen))return false;
+        float meshDistance=float.PositiveInfinity,labelDistance=float.PositiveInfinity;uint labelId=0;
+        foreach(var (id,value) in _actors)
+        {
+            if(value.Row.Role!="Npc"||!value.Row.Alive||!value.Actor.IsVisibleInTree()||value.Actor.Dead||camera.IsPositionBehind(value.Actor.GlobalPosition))continue;
+            if(value.Actor.TrySourceMeshHit(camera.ProjectRayOrigin(screen),camera.ProjectRayNormal(screen),float.MaxValue,out float hit)&&hit<meshDistance){meshDistance=hit;entityId=id;}
+            foreach(var label in value.Actor.GetChildren().OfType<Label3D>().Where(x=>x.Name=="SourceIdentityName"&&x.IsVisibleInTree()))
+            {
+                var anchor=camera.UnprojectPosition(label.GlobalPosition);
+                if(new Rect2(anchor-new Vector2(85,18),new Vector2(170,36)).HasPoint(screen)&&screen.DistanceSquaredTo(anchor)<labelDistance){labelDistance=screen.DistanceSquaredTo(anchor);labelId=id;}
+            }
+        }
+        if(entityId==0)entityId=labelId;
+        return entityId!=0;
     }
     public void Clear()
     {

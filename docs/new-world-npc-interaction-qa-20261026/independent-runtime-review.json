@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "READONLY_SOURCE_NPC_INTERACTION_NOT_QUEST_COMPLETION",
+  "actualRun": "20261026T164854Z",
+  "checks": 5562,
+  "groundClicks": 101,
+  "npcClicks": 10,
+  "uiClicks": 14,
+  "pairedWheelNotches": 14,
+  "rawTcpChecks": 20,
+  "sourceTextAndAuthorityAudit": {
+    "status": "PASS",
+    "serverStrictRoadCheck": true,
+    "renderFloatRepresentationAllowanceOnly": true,
+    "renderChordCheck": "analytic_original_triangle_interval_union_with_two_display_ULPs",
+    "navigationRulesRelaxed": false,
+    "serverCount": 635,
+    "renderCount": 4665,
+    "serverMaps": {
+      "25": 494,
+      "1": 141
+    },
+    "renderMaps": {
+      "25": 4184,
+      "1": 481
+    },
+    "npcOpens": 10,
+    "npcReads": 7,
+    "npcResults": 15,
+    "npcRejects": 2,
+    "taskTransitions": 0,
+    "rewardWrites": 0,
+    "acceptedRoutes": 102,
+    "renderSegments": 4662,
+    "representationalSegments": 0,
+    "representationalBoundarySamples": 0,
+    "representationalExamples": [],
+    "errors": [],
+    "errorCount": 0
+  },
+  "independentGeometryReplay": true,
+  "replayRequested": true,
+  "allTokensIrreversiblyAliased": true,
+  "tokenFieldsChecked": 56,
+  "taskTransitions": 0,
+  "rewardWrites": 0,
+  "inventoryProjectionUnchanged": true,
+  "expectedDisconnectWarnings": [
+    "WARNING: NEW 世界未就绪：连接已断开：连接已断开，状态与保存结果需重新向服务器确认"
+  ],
+  "originalTaskExecutionRecovered": false,
+  "gpuPixelsVerified": false,
+  "physicalMouseHardwareVerified": false,
+  "engineStartedByVerifier": false,
+  "listenersStartedByVerifier": false,
+  "savesOrTokensReadByVerifier": false,
+  "errors": []
+}

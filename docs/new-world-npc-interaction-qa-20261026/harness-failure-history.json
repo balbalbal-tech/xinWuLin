@@ -1,0 +1,364 @@
+{
+  "failures": [
+    {
+      "run": "new-world-npc-interaction-qa-20261026/runs/20261026T163532Z",
+      "status": "FAIL_HARNESS_INPUT_NOT_PRODUCT_PAGINATION",
+      "failedCheck": "wire_event_timeout",
+      "knownGdSha256": null,
+      "firstRunOverlappedPreparationEdits": true,
+      "checksPassed": 491,
+      "failedChecks": [
+        {
+          "detail": {
+            "field": "npcResultCount",
+            "minimum": 4
+          },
+          "name": "wire_event_timeout",
+          "passed": false,
+          "phase": "map25_source_publisher_verifier_real_mouse"
+        }
+      ],
+      "uiMouseClicks": [
+        {
+          "name": "NewNpcReadChoice_0",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            720.75146484375
+          ]
+        }
+      ],
+      "uiButtonInputs": [],
+      "uiButtonSignals": [],
+      "uiButtonStates": [],
+      "syntaxCheckExit": 0,
+      "engineExit": 1,
+      "allOwnedProcessesStopped": true,
+      "originalEvidenceHashes": {
+        "pointer-result.json": "6cd9cc9572507b1e24a17b8bf19e3935b03b50af83d45f0c460bb261364fa32f",
+        "process-result.json": "bb6c25d38805d21a0ed953adcf1f967a0d0c6145ba719dd9d5afc419c9ac408e",
+        "engine.log": "70d1edf945b1f913f5d96163b3be5274d0582bd801436f70670b4dc3132220c8"
+      }
+    },
+    {
+      "run": "new-world-npc-interaction-qa-20261026/runs/20261026T163937Z",
+      "status": "FAIL_HARNESS_INPUT_NOT_PRODUCT_PAGINATION",
+      "failedCheck": "wire_event_timeout",
+      "knownGdSha256": "d5048b97b8e54178e419f022d69fa8856ab89a274ac14484b21f705b117154bf",
+      "firstRunOverlappedPreparationEdits": false,
+      "checksPassed": 500,
+      "failedChecks": [
+        {
+          "detail": {
+            "field": "npcResultCount",
+            "minimum": 4
+          },
+          "name": "wire_event_timeout",
+          "passed": false,
+          "phase": "map25_source_publisher_verifier_real_mouse"
+        }
+      ],
+      "uiMouseClicks": [
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@220/NewNpcReadChoice_0",
+          "buttonRect": [
+            333.0,
+            709.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@220/NewNpcReadChoice_0",
+          "name": "NewNpcReadChoice_0",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@227/NewNpcReadNext",
+          "buttonRect": [
+            333.0,
+            709.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@227/NewNpcReadNext",
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@235/NewNpcReadNext",
+          "buttonRect": [
+            333.0,
+            694.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@235/NewNpcReadNext",
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            720.75146484375
+          ]
+        }
+      ],
+      "uiButtonInputs": [],
+      "uiButtonSignals": [],
+      "uiButtonStates": [],
+      "syntaxCheckExit": 0,
+      "engineExit": 1,
+      "allOwnedProcessesStopped": true,
+      "originalEvidenceHashes": {
+        "pointer-result.json": "d3f5a7ef144821c8fd4a02d08f3687eb0ff8e5a859c2083755c6c1dd338d6691",
+        "process-result.json": "bb6c25d38805d21a0ed953adcf1f967a0d0c6145ba719dd9d5afc419c9ac408e",
+        "engine.log": "37d74e6c19832f7231e9b53d8c24eacd6e0da8ffe0580f9069786bc8b7095efe"
+      }
+    },
+    {
+      "run": "new-world-npc-interaction-qa-20261026/runs/20261026T164556Z",
+      "status": "FAIL_HARNESS_INPUT_NOT_PRODUCT_PAGINATION",
+      "failedCheck": "wire_event_timeout",
+      "knownGdSha256": "2bcf5e359465ca0dec8315328f4a5b12ade14e46e31ec78da745c8e19d3bdef5",
+      "firstRunOverlappedPreparationEdits": false,
+      "checksPassed": 488,
+      "failedChecks": [
+        {
+          "detail": {
+            "field": "npcResultCount",
+            "minimum": 4
+          },
+          "name": "wire_event_timeout",
+          "passed": false,
+          "phase": "map25_source_publisher_verifier_real_mouse"
+        }
+      ],
+      "uiMouseClicks": [
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@220/NewNpcReadChoice_0",
+          "buttonRect": [
+            333.0,
+            709.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@220/NewNpcReadChoice_0",
+          "name": "NewNpcReadChoice_0",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@227/NewNpcReadNext",
+          "buttonRect": [
+            333.0,
+            709.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@227/NewNpcReadNext",
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            735.75146484375
+          ]
+        },
+        {
+          "buttonPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@235/NewNpcReadNext",
+          "buttonRect": [
+            333.0,
+            694.87646484375,
+            1012.0,
+            69.0
+          ],
+          "clipRect": [
+            327.75,
+            708.750671386719,
+            775.5,
+            52.5
+          ],
+          "hoveredPath": "/root/NpcReadAcceptance/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@235/NewNpcReadNext",
+          "name": "NewNpcReadNext",
+          "phase": "map25_source_publisher_verifier_real_mouse",
+          "screen": [
+            712.5,
+            720.75146484375
+          ]
+        }
+      ],
+      "uiButtonInputs": [
+        {
+          "button": 1,
+          "instance": 519254851191,
+          "localPosition": [
+            506.0,
+            34.5
+          ],
+          "name": "NewNpcReadChoice_0",
+          "pressed": true,
+          "t": 7229
+        },
+        {
+          "button": 1,
+          "instance": 519254851191,
+          "localPosition": [
+            506.0,
+            34.5
+          ],
+          "name": "NewNpcReadChoice_0",
+          "pressed": false,
+          "t": 7246
+        },
+        {
+          "button": 1,
+          "instance": 525261094740,
+          "localPosition": [
+            506.0,
+            34.5
+          ],
+          "name": "NewNpcReadNext",
+          "pressed": true,
+          "t": 7437
+        },
+        {
+          "button": 1,
+          "instance": 525261094740,
+          "localPosition": [
+            506.0,
+            34.5
+          ],
+          "name": "NewNpcReadNext",
+          "pressed": false,
+          "t": 7454
+        }
+      ],
+      "uiButtonSignals": [
+        {
+          "instance": 519254851191,
+          "name": "NewNpcReadChoice_0",
+          "signal": "button_down",
+          "t": 7229
+        },
+        {
+          "instance": 519254851191,
+          "name": "NewNpcReadChoice_0",
+          "signal": "button_up",
+          "t": 7247
+        },
+        {
+          "instance": 519254851191,
+          "name": "NewNpcReadChoice_0",
+          "signal": "pressed",
+          "t": 7247
+        },
+        {
+          "instance": 525261094740,
+          "name": "NewNpcReadNext",
+          "signal": "button_down",
+          "t": 7437
+        },
+        {
+          "instance": 525261094740,
+          "name": "NewNpcReadNext",
+          "signal": "button_up",
+          "t": 7454
+        },
+        {
+          "instance": 525261094740,
+          "name": "NewNpcReadNext",
+          "signal": "pressed",
+          "t": 7454
+        }
+      ],
+      "uiButtonStates": [
+        {
+          "at": "before_release",
+          "disabled": false,
+          "instance": 519254851191,
+          "name": "NewNpcReadChoice_0",
+          "pressed": true
+        },
+        {
+          "at": "before_release",
+          "disabled": false,
+          "instance": 525261094740,
+          "name": "NewNpcReadNext",
+          "pressed": true
+        },
+        {
+          "at": "before_release",
+          "disabled": false,
+          "instance": 531669991000,
+          "name": "NewNpcReadNext",
+          "pressed": false
+        }
+      ],
+      "syntaxCheckExit": 0,
+      "engineExit": 1,
+      "allOwnedProcessesStopped": true,
+      "originalEvidenceHashes": {
+        "pointer-result.json": "7ac058489ad7113a0d7667cc2795bd7a30021ddb825cad49f8398dab7274be34",
+        "process-result.json": "bb6c25d38805d21a0ed953adcf1f967a0d0c6145ba719dd9d5afc419c9ac408e",
+        "engine.log": "37d74e6c19832f7231e9b53d8c24eacd6e0da8ffe0580f9069786bc8b7095efe"
+      }
+    }
+  ],
+  "diagnosis": "Wheel press lacked same-index release; GUI mouse_focus_mask retained previous receiver. Mouse hover alone was not proof of delivered click. Third run target got no gui_input/button_down/pressed; final paired-wheel run reached page2 with product bytes unchanged.",
+  "primarySource": "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/scene/main/viewport.cpp",
+  "sourceLines": "1753-1863",
+  "productChanged": false
+}

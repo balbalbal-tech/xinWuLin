@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "sourceContextCommit": "561a84f4f59c36fcabc4d3a54ef41080042a53d5",
+  "commits": [
+    {
+      "commit": "703a35ef583f58390e02f07d037593750535a3ee",
+      "parent": "ffcc5b1e0b7b704367d106320b06c3a67a42be58",
+      "receiptPath": "configured-world-integration-20261026/published-receipt.json",
+      "receiptSha256": "a330f22123d1c29db8e87d5f5f9539c3a3b15c6b838573c6782051cf2cf27160"
+    },
+    {
+      "commit": "75b0aad26b235075a6314c5e4f9e8f443bf54de4",
+      "parent": "703a35ef583f58390e02f07d037593750535a3ee",
+      "receiptPath": "weapon-contact-publication-20261026/published-receipt.json",
+      "receiptSha256": "4fd3f392b97fcfbfc5a7a87ff86ec6657f31fc6ca90f03e10ce616fd635081bb"
+    },
+    {
+      "commit": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+      "parent": "75b0aad26b235075a6314c5e4f9e8f443bf54de4",
+      "receiptPath": "world-followup-integration-20261026/published-receipt.json",
+      "receiptSha256": "22695e5f0603743800a942606fbddbd23d46b48e8cf8a41baacee19eabb42ea9"
+    },
+    {
+      "commit": "a6e24dcf6a4d7c3c2e7689a2213c23720beb9260",
+      "parent": "8179136d6127e47f326f85884f06a3086d5dfeb4",
+      "receiptPath": "world-map-count-clarity-20261026/published-receipt.json",
+      "receiptSha256": "d4c6b5065b96039e3ffc87b36d6dd58bd57b50001169e9243ce3df2e11cde59d"
+    },
+    {
+      "commit": "561a84f4f59c36fcabc4d3a54ef41080042a53d5",
+      "parent": "a6e24dcf6a4d7c3c2e7689a2213c23720beb9260",
+      "receiptPath": "publication-evidence-integration-20261026/published-receipt.json",
+      "receiptSha256": "1c20dbed81a4c9ffd6a72204d1b6e7f5c48d1994b0faea070c3248b118abb4c3"
+    }
+  ],
+  "files": [
+    {
+      "repositoryPath": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 10784,
+      "sha256": "0208190a4eb79af92fbd5829a3cf671b71c9ebbfdb35c25608c805f8491539c6",
+      "gitBlob": "d40e5b4b28c4a9fd6393dd155c5cc17e5612a373"
+    },
+    {
+      "repositoryPath": "server-business/Online/New_ConfiguredPopulationCatalog.cs",
+      "bytes": 10440,
+      "sha256": "670606cc441ddf0e089dabeea3a3e45f0b2ba9d3414bf26cb328c458bc1b502c",
+      "gitBlob": "1c218ac145601479dba47e0f87d0b6180f4e8199"
+    },
+    {
+      "repositoryPath": "server-business/Online/New_ConfiguredPopulationSession.cs",
+      "bytes": 3260,
+      "sha256": "365d5965ac7daa84d517028732de9eca56e9bafa02dc36dafb79a24a26f4d86a",
+      "gitBlob": "047909eca748620856c9a911203d1daaccdb62e2"
+    },
+    {
+      "repositoryPath": "shared/New_ConfiguredWorldContract.cs",
+      "bytes": 3482,
+      "sha256": "fb2f711537a8ccbb73e33bb13c735dcaa0eac39c59c8eb302c1a90dbdd5e2e52",
+      "gitBlob": "89f1404856582d8686663dfe622ad665ee46b658"
+    },
+    {
+      "repositoryPath": "shared/New_ConfiguredPopulationContract.cs",
+      "bytes": 2085,
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+      "gitBlob": "8a5f65e01f28c105a3ed2d89d31e497af8594559"
+    },
+    {
+      "repositoryPath": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "bytes": 10565,
+      "sha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c",
+      "gitBlob": "2504cee72fc03af3241c5abd86f16993d79ef4de"
+    },
+    {
+      "repositoryPath": "config/new-configured-world/population.packed.v1.json",
+      "bytes": 2876767,
+      "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+      "gitBlob": "48739761ca0564c89d595030f0ce3e2ebbf3b7a6"
+    },
+    {
+      "repositoryPath": "config/configured-world/maps.v1.json",
+      "bytes": 67568,
+      "sha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+      "gitBlob": "8cae4b3dab3e635e7bdc14da43788e0f4a70bbdd"
+    },
+    {
+      "repositoryPath": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 18495,
+      "sha256": "aa4e843196d4a632bf64b0dae78d7a7df940cf0a9c99703b5553a40c4f083894",
+      "gitBlob": "1ac46c1eec2a6854e35d59dd5fcdc2fef80f9c2f"
+    }
+  ],
+  "note": "Exact bytes matched latest published receipt per path across contiguous703\u219275b\u2192817\u2192a6e\u2192561; this is not engine execution credit."
+}

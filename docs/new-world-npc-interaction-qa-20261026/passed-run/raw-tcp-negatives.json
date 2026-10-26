@@ -1,0 +1,107 @@
+{
+  "status": "PASS_EXPLICIT_RAW_TCP_NEGATIVES_NOT_UI",
+  "checks": [
+    {
+      "name": "source_hash_handshake_mismatch",
+      "passed": true
+    },
+    {
+      "name": "source_hash_handshake_exact",
+      "passed": true
+    },
+    {
+      "name": "real_map1_roster",
+      "passed": true
+    },
+    {
+      "name": "old_epoch",
+      "passed": true,
+      "code": "configured_npc_stale_scope",
+      "npcRequestId": 1
+    },
+    {
+      "name": "old_revision",
+      "passed": true,
+      "code": "configured_npc_stale_scope",
+      "npcRequestId": 2
+    },
+    {
+      "name": "wrong_generation",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 3
+    },
+    {
+      "name": "forged_spawn",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 4
+    },
+    {
+      "name": "spawn_not_prototype",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 5
+    },
+    {
+      "name": "unknown_entity",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 6
+    },
+    {
+      "name": "actual_same_map_monster",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 7
+    },
+    {
+      "name": "actual_same_map_far_npc",
+      "passed": true,
+      "code": "configured_npc_too_far",
+      "npcRequestId": 8
+    },
+    {
+      "name": "live_guide_not_population_npc",
+      "passed": true,
+      "code": "configured_npc_target_identity",
+      "npcRequestId": 9
+    },
+    {
+      "name": "real_close_contact_no_choice_menu",
+      "passed": true
+    },
+    {
+      "name": "request_id_replay",
+      "passed": true
+    },
+    {
+      "name": "unbound_gap_quest_not_injected",
+      "passed": true
+    },
+    {
+      "name": "failed_read_consumes_token",
+      "passed": true
+    },
+    {
+      "name": "fresh_open_after_failed_read",
+      "passed": true
+    },
+    {
+      "name": "new_connection_epoch",
+      "passed": true
+    },
+    {
+      "name": "token_cannot_cross_connection",
+      "passed": true
+    },
+    {
+      "name": "new_owner_can_open",
+      "passed": true
+    }
+  ],
+  "taskTransitions": 0,
+  "rewardWrites": 0,
+  "actualTokensPublished": false,
+  "startsServer": false
+}

@@ -1,0 +1,5 @@
+{
+  "name": "StringDef.cs",
+  "gitBlob": "31c0b5375add2b5c39b1097a28c48bd48a236f17",
+  "content": "public class StringDef\r\n{\r\n\tpublic static string GetText(string_text_list entry)\r\n\t{\r\n\t\t//IL_0008: Unknown result type (might be due to invalid IL or missing references)\r\n\t\t//IL_000d: Unknown result type (might be due to invalid IL or missing references)\r\n\t\t//IL_000e: Unknown result type (might be due to invalid IL or missing references)\r\n\t\t//IL_0020: Expected I4, but got Unknown\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tMULTILANG langType = AppStart.Instance.langType;\r\n\t\t\tswitch ((int)langType)\r\n\t\t\t{\r\n\t\t\tcase 0:\r\n\t\t\t\treturn entry.stringEN;\r\n\t\t\tcase 1:\r\n\t\t\t\treturn entry.stringCN;\r\n\t\t\tcase 2:\r\n\t\t\t\treturn entry.stringVN;\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn string.Empty;\r\n\t}\r\n}\r\n"
+}
