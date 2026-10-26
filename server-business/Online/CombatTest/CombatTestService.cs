@@ -33,12 +33,12 @@ internal sealed partial class CombatTestService
     private string SourcePrimaryAdmissionCode()=>SourcePrimaryAdmission?.Invoke()??"combat_test_source_executor_unavailable";
     internal Action<string>? BeforeStageForTest { get; set; }
     internal CombatTestService(BusinessStore store, bool enabled, Func<CombatTestCaller, bool, string?> authorize,
-        Func<CombatTestCaller, string?> contact, Func<bool> otherSaved, TimeProvider? clock = null)
+        Func<CombatTestCaller, string?> contact, Func<bool> otherSaved, TimeProvider? clock = null, string? approachRulesSha256 = null)
     {
         if (!enabled && store.State.CombatTestWorld is not null) throw new InvalidDataException("combat_test_mode_required_for_existing_save");
         this.store = store; Enabled = enabled; this.authorize = authorize; this.contact = contact;
         this.otherSaved = otherSaved; this.clock = clock ?? TimeProvider.System;
-        store.EnableCombatTestWorld(enabled, Now); Validate(store.State);
+        store.EnableCombatTestWorld(enabled, Now, approachRulesSha256); Validate(store.State);
     }
     private long Now => clock.GetUtcNow().ToUnixTimeMilliseconds();
     internal void Invalidate(long peerId) => menus.Remove(peerId);

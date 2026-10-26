@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ACTUAL_ROOT_HOST_INTEGRATION",
+  "actualHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "actualPdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+  "rootPdbDocuments": 689,
+  "rootPdbMismatches": 0,
+  "basicFixtureChecks": 51,
+  "basicScope": "frozen no-cast suite",
+  "legalFixtureChecks": 29,
+  "legalScope": "one bounded NEW generic C# proxy scenario: three casts with existing deterministic C# RNG, two moves, one legitimate death/respawn, same-cursor/time ordering and cold reload",
+  "pure17Repeated": false,
+  "productionSourcesCompiled": false,
+  "fixtureProgramsUnmodified": true,
+  "actualHostBytesCopiedToBothRuntimeDirectories": true,
+  "rootProofSha256": "deeeefef900100cdab5be8849f3f7d7816072a583fa5dbe5980d22a5ad75686a",
+  "rootPreflightSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+  "rootPreflightLines": 89,
+  "noOriginalLuaOrGsExecution": true,
+  "noNativeLuaModuleLoaded": true,
+  "noNetworkOrEngine": true,
+  "noUserSave": true,
+  "temporarySaveDirectories": [
+    "/workspace/scratch/82170c2f696a/npc-approach-integration-20261026/basic-save",
+    "/workspace/scratch/82170c2f696a/npc-approach-integration-20261026/legal-save"
+  ],
+  "oldPacketsUnmodified": true
+}

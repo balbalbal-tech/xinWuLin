@@ -1,0 +1,39 @@
+{
+  "Rules": {
+    "PolicyId": "new-source-monster-single-impact-five-models-v2",
+    "HitPercent": 90,
+    "CooldownMs": 1000,
+    "ManaCost": 1,
+    "StaminaCost": 1,
+    "LevelDamage": 2,
+    "SkillLevelPercent": 5,
+    "SourceRangeScale": 0.01,
+    "MaximumTargets": 16,
+    "RetainedEvents": 24,
+    "MonsterRetaliates": true
+  },
+  "World": {
+    "PolicyId": "new-isolated-combat-test-v1",
+    "WorldId": "",
+    "CreatedUnixMs": 0,
+    "Players": {}
+  },
+  "Combat": {
+    "PolicyId": "new-source-monster-single-impact-five-models-v2",
+    "Epoch": "",
+    "RulesSha256": "",
+    "SourceCatalogSha256": "",
+    "ReturnPosition": {
+      "Map": 0,
+      "XQ16": 0,
+      "YQ16": 0
+    },
+    "RandomSeed": 0,
+    "CooldownUntilMs": 0,
+    "LastEventId": 0,
+    "SpawnGeneration": 1,
+    "Monsters": {},
+    "Events": [],
+    "Resolutions": []
+  }
+}

@@ -19,7 +19,8 @@ internal sealed partial class CombatTestService
         if(!world.Players.TryGetValue(caller.CharacterId,out var heldTest))return Reject("combat_test_respawn_not_due");
         long now=Now;
         bool upgrade=CombatTestCombatService.HasPopulationUpgrade(state,caller.CharacterId);
-        if(!upgrade&&!CombatTestCombatService.HasDueRespawn(state,caller.CharacterId,now))return Reject("combat_test_respawn_not_due");
+        bool respawn=CombatTestCombatService.HasDueRespawn(state,caller.CharacterId,now);
+        if(!upgrade&&!respawn&&!combat.HasDueApproach(state,caller.CharacterId,now))return Reject("combat_test_respawn_not_due");
         executing=true;int published=0;string? before=null;
         try
         {
@@ -27,7 +28,7 @@ internal sealed partial class CombatTestService
             BusinessStore.Validate(state);store.ValidateCombatTestExtra?.Invoke(state);
             if(PreparedWholeTransition.Fingerprint(state)!=before)throw new InvalidOperationException("combat_test_respawn_preimage_changed");
             var next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state,BusinessStore.Json),BusinessStore.Json)!;
-            code=upgrade?combat.PreparePopulationUpgrade(next,caller.CharacterId,now):combat.PrepareRespawn(next,caller.CharacterId,now);if(code.Length!=0)return Reject(code);
+            code=upgrade?combat.PreparePopulationUpgrade(next,caller.CharacterId,now):respawn?combat.PrepareRespawn(next,caller.CharacterId,now):combat.PrepareApproach(next,caller.CharacterId,now);if(code.Length!=0)return Reject(code);
             var t=next.CombatTestWorld!.Players[caller.CharacterId];string candidate=PreparedWholeTransition.Fingerprint(next);
             BusinessStore.Validate(next);store.ValidateCombatTestExtra?.Invoke(next);
             if(PreparedWholeTransition.Fingerprint(next)!=candidate)throw new InvalidOperationException("combat_test_respawn_candidate_changed");

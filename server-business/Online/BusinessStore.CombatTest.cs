@@ -6,14 +6,21 @@ internal sealed partial class BusinessStore
 {
     internal Action<OnlineState>? ValidateCombatTestExtra { get; set; }
     // Startup-only opt-in. Never labels a populated ordinary save as a test save.
-    internal void EnableCombatTestWorld(bool enabled, long now)
+    internal void EnableCombatTestWorld(bool enabled, long now, string? approachRulesSha256 = null)
     {
         if (!enabled) return;
-        if (State.CombatTestWorld is not null) { CombatTestService.Validate(State); return; }
+        if (approachRulesSha256 is not null && !Adventure.AdventureInitialPolicy.HashValid(approachRulesSha256))
+            throw new InvalidDataException("combat_test_approach_identity");
+        if (State.CombatTestWorld is not null)
+        {
+            if (State.CombatTestWorld.ApproachRulesSha256 != approachRulesSha256)
+                throw new InvalidDataException("combat_test_approach_fresh_history_required");
+            CombatTestService.Validate(State); return;
+        }
         if (State.Characters.Count != 0 || State.AdventurePlayers.Count != 0 || State.Gameplay.Actors.Count != 0)
             throw new InvalidDataException("combat_test_empty_save_required");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
-        next.CombatTestWorld = new() { WorldId = Guid.NewGuid().ToString("N"), CreatedUnixMs = now };
+        next.CombatTestWorld = new() { WorldId = Guid.NewGuid().ToString("N"), CreatedUnixMs = now, ApproachRulesSha256 = approachRulesSha256 };
         Write(next); State.CombatTestWorld = next.CombatTestWorld;
     }
     internal void CommitCombatTest(OnlineState proposal, Action publish, Action validateContext)

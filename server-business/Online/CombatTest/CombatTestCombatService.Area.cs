@@ -15,7 +15,7 @@ internal sealed partial class CombatTestCombatService
             m.Revision<1||m.Revision>AdventureInitialPolicy.MaximumRevision||
             (Field(combat)?m.Generation<combat.SpawnGeneration||m.Generation>1_000_000:m.Generation!=combat.SpawnGeneration))return false;
         var d=spawn.Definition;
-        return m.Position==spawn.Position&&map.Navigation.Contains(m.Position)&&m.TemplateKey==d.Template&&
+        return PositionBound(combat,m,spawn.Position)&&map.Navigation.Contains(m.Position)&&m.TemplateKey==d.Template&&
             m.SourceKey==SpawnSourceKey(spawn,combat.DeploymentId)&&m.Name==d.Name&&m.ModelResource==VisualResource(d)&&
             m.Level==d.TemplateLevel&&m.MaxHp==d.MaxHp&&m.PhysicalMin==d.PhysicalBonusMin&&m.PhysicalMax==d.PhysicalBonusMax&&
             m.OuterDefense==d.PhysicalDefense&&m.InnerDefense==d.InnerDefense;

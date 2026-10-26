@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+<ConsumerSourceRoot Condition="'$(ConsumerSourceRoot)'==''">$(MSBuildThisFileDirectory)../../..</ConsumerSourceRoot>
+<ConsumerHostDirectory Condition="'$(ConsumerHostDirectory)'==''">$(ConsumerSourceRoot)/server-business/Online/bin/Release/net8.0</ConsumerHostDirectory></PropertyGroup>
+<ItemGroup><Reference Include="$(ConsumerHostDirectory)/*.dll" /><Compile Include="$(ConsumerSourceRoot)/client/Business/CombatTestMonsterProjection.cs" Link="Client/CombatTestMonsterProjection.cs" /></ItemGroup></Project>

@@ -20,6 +20,7 @@ internal sealed class StoredCombatTestCombat
     [JsonRequired] public List<StoredCombatTestResolution> Resolutions { get; set; } = [];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<StoredCombatTestRespawn>? Respawns { get; set; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredCombatTestPopulationUpgrade? PopulationUpgrade { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<StoredCombatTestApproach>? Moves { get; set; }
 }
 internal sealed class StoredCombatTestMonster
 {

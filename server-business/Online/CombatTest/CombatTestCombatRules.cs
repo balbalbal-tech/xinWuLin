@@ -26,6 +26,8 @@ internal sealed record CombatTestCombatRules
     // Null preserves old JSON/hash. Nonnull limits can only narrow the old clamp.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public CombatTestTargetRangeRules? TargetRange { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestApproachRules? Approach { get; init; }
     private static readonly CombatTestTargetRangeRules LegacyTargetRange=new();
     internal double TargetRangeLimit(int sourceUseRange)
     {
@@ -82,6 +84,7 @@ internal sealed record CombatTestCombatRules
             throw new InvalidDataException("combat_test_rules_domain");
         Retaliation?.Validate();
         TargetRange?.Validate();
+        Approach?.Validate();
     }
     internal string Sha256=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(this,BusinessStore.Json));
 }

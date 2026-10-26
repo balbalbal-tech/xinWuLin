@@ -38,7 +38,7 @@ internal sealed partial class CombatTestCombatService
     {
         var world=next.CombatTestWorld!;var t=world.Players[id];var p=next.AdventurePlayers[id];var combat=t.Combat!;
         if(p.Position.Map!=105||!Field(combat)||combat.Respawns is null)return "combat_test_respawn_not_field";
-        long previous=Math.Max(t.Receipts[^1].AcceptedUnixMs,Math.Max(combat.Respawns.LastOrDefault()?.UnixMs??0,combat.PopulationUpgrade?.UnixMs??0));
+        long previous=Math.Max(t.Receipts[^1].AcceptedUnixMs,LastSystemStamp(combat));
         if(now<previous||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds())return "combat_test_clock_invalid";
         var due=Due(combat,now);if(due.Length==0)return "combat_test_respawn_not_due";
         if(combat.Respawns.Count>=CombatTestService.MaximumReceipts||t.Revision>=AdventureInitialPolicy.MaximumRevision-2||

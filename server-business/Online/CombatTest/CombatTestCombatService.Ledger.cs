@@ -15,16 +15,21 @@ internal sealed partial class CombatTestCombatService
         var resolutions=actual?.Resolutions??[];
         var byOperation=resolutions.ToDictionary(r=>r.Intent.OperationId,StringComparer.Ordinal);
         if(byOperation.Count!=resolutions.Count||resolutions.Count>CombatTestService.MaximumReceipts)throw new InvalidDataException("combat_test_resolution_capacity");
-        var projection=new StoredCombatTestCombat();bool hasCombat=false,learned=false;int level=1,hp=100,maxHp=100,mana=0,maxMana=0,stamina=0,maxStamina=0,currentMap=100;
+        var projection=new StoredCombatTestCombat{Moves=rules.Approach is null?null:[]};long epochStarted=0;bool hasCombat=false,learned=false;int level=1,hp=100,maxHp=100,mana=0,maxMana=0,stamina=0,maxStamina=0,currentMap=100;
         bool sourceActive=false;
         int resolutionCount=0;HashSet<long> issuedBefore=[];
         void Require(bool okay){if(!okay)throw new InvalidDataException("combat_test_resolution_replay_mismatch");}
+        var moves=actual?.Moves??[];int move=0;
         var respawns=actual?.Respawns??[];var upgrade=actual?.PopulationUpgrade;bool upgraded=false;int system=0,cursor=0;
         void RespawnAtCursor()
         {
-            while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor||!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor)
+            while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor||!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor||move<moves.Count&&moves[move].AfterReceiptCount==cursor)
             {
                 Require(hasCombat&&currentMap==105);
+                if(move<moves.Count&&moves[move].AfterReceiptCount==cursor&&
+                    (system==respawns.Count||respawns[system].AfterReceiptCount!=cursor||moves[move].TestRevisionBefore<respawns[system].TestRevisionBefore)&&
+                    (upgraded||upgrade is null||upgrade.AfterReceiptCount!=cursor||moves[move].TestRevisionBefore<upgrade.TestRevisionBefore))
+                {ApplyApproachRow(projection,moves[move++],state.CombatTestWorld!.WorldId,id,test.Generation,hp,epochStarted);continue;}
                 if(!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor&&
                     (system==respawns.Count||respawns[system].AfterReceiptCount!=cursor||upgrade.TestRevisionBefore<respawns[system].TestRevisionBefore))
                 {
@@ -65,7 +70,7 @@ internal sealed partial class CombatTestCombatService
             {
                 Require(currentMap==100&&level==60&&learned&&hp>0&&q.TargetMap==105&&AdventureInitialPolicy.PositionDomain(row.Position));
                 Require(DeploymentFollows(projection.DeploymentId,row.DeploymentId));
-                projection.SpawnGeneration=NextFullGeneration(hasCombat?projection:null,row.DeploymentId);hasCombat=true;projection.Epoch=q.OperationId;
+                projection.SpawnGeneration=NextFullGeneration(hasCombat?projection:null,row.DeploymentId);hasCombat=true;projection.Epoch=q.OperationId;epochStarted=row.UnixMs;
                 if(row.DeploymentId==CombatTestDeployment.HumanoidDense&&projection.DeploymentId!=row.DeploymentId)projection.Events.Clear();
                 projection.DeploymentId=row.DeploymentId;
                 projection.ReturnPosition=row.Position;projection.CooldownUntilMs=0;projection.RandomSeed=unchecked(id*2654435761u+(uint)projection.SpawnGeneration);
@@ -119,7 +124,7 @@ internal sealed partial class CombatTestCombatService
             }
             Emit(projection,q,"Completed",0,target.Hp,target.Hp,hp,hp,manaBefore,mana,row.UnixMs);
         }
-        RespawnAtCursor();Require(system==respawns.Count&&(upgrade is not null)==upgraded);
+        RespawnAtCursor();Require(system==respawns.Count&&(upgrade is not null)==upgraded&&move==moves.Count);
         Require(resolutionCount==resolutions.Count&&currentMap==player.Position.Map&&hp==player.Hp&&maxHp==player.MaxHp&&mana==test.Resources.Mana&&
             maxMana==test.Resources.MaxMana&&stamina==test.Resources.Stamina&&maxStamina==test.Resources.MaxStamina&&hasCombat==(actual is not null));
         Require(sourceActive==(test.SourcePrimary is not null));
@@ -128,7 +133,7 @@ internal sealed partial class CombatTestCombatService
             actual.RandomSeed==projection.RandomSeed&&actual.CooldownUntilMs==projection.CooldownUntilMs&&actual.LastEventId==projection.LastEventId&&
             actual.Events.SequenceEqual(projection.Events)&&actual.Monsters.Count==projection.Monsters.Count);
         foreach(var (key,m) in projection.Monsters)
-            Require(actual.Monsters.TryGetValue(key,out var held)&&held.Generation==m.Generation&&held.Revision==m.Revision&&held.Hp==m.Hp&&held.RespawnDueUnixMs==m.RespawnDueUnixMs);
+            Require(actual.Monsters.TryGetValue(key,out var held)&&held.Generation==m.Generation&&held.Revision==m.Revision&&held.Hp==m.Hp&&held.RespawnDueUnixMs==m.RespawnDueUnixMs&&held.Position==m.Position);
     }
     private static CombatTestEquipmentStats HistoricalEquipment(StoredCombatTestPlayer test,Dictionary<int,long> equipment,HashSet<long> issuedBefore)
     {

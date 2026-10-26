@@ -55,7 +55,8 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         test.Combat=new(){Epoch=request.OperationId,RulesSha256=rules.Sha256,SourceCatalogSha256=CombatTestMapCatalog.SourceNpcSha256,
             DeploymentId=CombatTestDeployment.HumanoidDense,
             ReturnPosition=p.Position,RandomSeed=unchecked(id*2654435761u+(uint)generation),SpawnGeneration=generation,
-            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0,Respawns=history?.Respawns??[],PopulationUpgrade=history?.PopulationUpgrade};
+            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0,Respawns=history?.Respawns??[],PopulationUpgrade=history?.PopulationUpgrade,
+            Moves=rules.Approach is null?null:history?.Moves??[]};
         if(history is not null&&history.DeploymentId!=CombatTestDeployment.HumanoidDense)test.Combat.Events.Clear();
         if(test.Combat.RandomSeed==0)test.Combat.RandomSeed=1;
         Spawn(test.Combat);
@@ -188,6 +189,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
             {EntityId=m.EntityId,Generation=m.Generation,Revision=m.Revision,TemplateKey=m.TemplateKey,SourceKey=m.SourceKey,
                 Name=m.Name,ModelResource=m.ModelResource,Position=CombatTestMapProfile.Project(m.Position),Level=m.Level,Hp=m.Hp,MaxHp=m.MaxHp,Lifecycle=m.Hp>0?"alive":"dead"}).ToArray():[]};
+        if(rules.Approach is not null)view=view with{Differences=view.Differences+"NEW默认关闭的离散靠近测试已显式启用；限频、限步数、出生点范围内直线nav段，仅快照位置跳变，非原版AI/行走动画；复活保持已提交位置，重置回出生点。"};
         return Field(combat)?view with{Differences=view.Differences+CombatTestAreaPolicy.Differences+(combat.DeploymentId==CombatTestDeployment.HumanoidDense?
             "NEW全图80人形测试目标与10秒服务端重生；旧测试图自动版本升级，不改角色装备技能。离线到期上线就绪后各补一次，非原版刷怪。":
             "NEW全图40测试目标（36无赖）与10秒服务端重生；离线到期只在上线就绪后各补一次，不是原版刷怪。")}:view;
@@ -195,6 +197,10 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
     internal void Validate(OnlineState state,uint id)
     {
         var p=state.AdventurePlayers[id];var test=state.CombatTestWorld!.Players[id];
+        if(state.CombatTestWorld.ApproachRulesSha256!=(rules.Approach is null?null:rules.Sha256))
+            throw new InvalidDataException("combat_test_approach_fresh_history_required");
+        if(test.Combat is{} marked && ((rules.Approach is null)!=(marked.Moves is null)))
+            throw new InvalidDataException("combat_test_approach_journal_required");
         if(test.SourcePrimary is not null&&SourcePrimaryRulesCode!="")throw new InvalidDataException(SourcePrimaryRulesCode);
         ValidateLedger(state,id);
         if(test.Combat is not{} combat){if(p.Position.Map!=100)throw new InvalidDataException("combat_test_missing_travel");return;}
@@ -210,7 +216,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             if(!combat.Monsters.TryGetValue(spawn.Id,out var m)||m.EntityId!=spawn.Id||(Field(combat)?m.Generation<combat.SpawnGeneration||m.Generation>1_000_000:m.Generation!=combat.SpawnGeneration)||m.Revision<1||m.Revision>AdventureInitialPolicy.MaximumRevision||
                 (Field(combat)?(m.Hp==0)!=(m.RespawnDueUnixMs is not null):m.RespawnDueUnixMs is not null)||
                 m.TemplateKey!=d.Template||m.SourceKey!=SpawnSourceKey(spawn,combat.DeploymentId)||m.Name!=d.Name||m.ModelResource!=VisualResource(d)||
-                m.Position!=spawn.Position||m.Level!=d.TemplateLevel||m.MaxHp!=d.MaxHp||m.Hp<0||m.Hp>m.MaxHp||
+                !PositionBound(combat,m,spawn.Position)||m.Level!=d.TemplateLevel||m.MaxHp!=d.MaxHp||m.Hp<0||m.Hp>m.MaxHp||
                 m.PhysicalMin!=d.PhysicalBonusMin||m.PhysicalMax!=d.PhysicalBonusMax||m.OuterDefense!=d.PhysicalDefense||m.InnerDefense!=d.InnerDefense)
                 throw new InvalidDataException("combat_test_monster_source_mismatch");
         }

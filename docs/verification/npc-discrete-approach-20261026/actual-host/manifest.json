@@ -1,0 +1,97 @@
+{
+  "scope": "PASS_ACTUAL_ROOT_HOST_INTEGRATION",
+  "actualHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "files": [
+    {
+      "path": "RESULT.json",
+      "sha256": "198d0e605516d5883ef6e5fb54a8de4f6a9a2d3c841b9eb3457fa9ea4f96822a",
+      "bytes": 1301
+    },
+    {
+      "path": "input-pins.json",
+      "sha256": "5408beb705378ac9260012022d82f8cd9843b57ca3d50153010f01f3046f263a",
+      "bytes": 1194
+    },
+    {
+      "path": "commands.txt",
+      "sha256": "3483aa456e1c7ed22297703ef147808495ec4da8b78b94bdbf8e4f1a137067c3",
+      "bytes": 1176
+    },
+    {
+      "path": "basic-build.log",
+      "sha256": "419812284cd0ab0aa5268bba71de45f4a9b63f709a51daff4ce4c900a8cfdeb4",
+      "bytes": 359
+    },
+    {
+      "path": "legal-build.log",
+      "sha256": "203a1e98f85c9ec48cc77aad79dcda37886c0235e4d46fd1c728898bf383eb8b",
+      "bytes": 411
+    },
+    {
+      "path": "basic-check.log",
+      "sha256": "8cf69351f5bbf850fb36fb283b52c1c4bd3115eb88d2f3e2b03108df40795ea8",
+      "bytes": 1911
+    },
+    {
+      "path": "legal-check.log",
+      "sha256": "c3e0626f0a51cf6131a67d20c7cb5e4fb1a97090b5f1c70f394bd23d2921fed4",
+      "bytes": 1150
+    },
+    {
+      "path": "basic/Program.cs",
+      "sha256": "d4ffaace101e73c3520b5787d6ae9fa6d35118ec71d900b7f24c18a410e527ac",
+      "bytes": 13805
+    },
+    {
+      "path": "basic/Fixture.csproj",
+      "sha256": "302206d220a56323cbd9eef5363f67228f0c7d926bb0db5b1341a073a9854d1e",
+      "bytes": 963
+    },
+    {
+      "path": "legal/Program.cs",
+      "sha256": "98475a9445fc10cbae430bcf6615572ff72c4f970e0f16177ca2e07f8743d64e",
+      "bytes": 8436
+    },
+    {
+      "path": "legal/CombatTestApproachLegalInterleave.csproj",
+      "sha256": "805ca15d4400da2513a3fd88be7c68a127a96e85e018fadaf476a95de252d271",
+      "bytes": 718
+    }
+  ],
+  "runtimeAssemblies": [
+    {
+      "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b"
+    },
+    {
+      "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "74f74ae52e06761dd55842fc3b4184387fb1ba3618756d5425f59d4936c1a9f2"
+    },
+    {
+      "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+      "sha256": "42b258da865d03343bd996491bba601b6a79c5048b7a932dd016ee56bcb96441"
+    },
+    {
+      "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b"
+    },
+    {
+      "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "041c8827842ed7c5cc4b5a2d041fff45e7c8e3aad0224ae326220e5fffb2da9d"
+    },
+    {
+      "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+      "sha256": "42b258da865d03343bd996491bba601b6a79c5048b7a932dd016ee56bcb96441"
+    }
+  ],
+  "fixtureSaves": [
+    {
+      "path": "npc-approach-integration-20261026/basic-save/main/business-world.json",
+      "sha256": "b87386dcb246a86fc4a3db22d83c7f7befae9ec5f93c05cc1920c6ceb14835d3"
+    },
+    {
+      "path": "npc-approach-integration-20261026/legal-save/main/business-world.json",
+      "sha256": "7c54d76cfb7e6400ae2d266bad721f2fc8eef80437dfd611af2bb7d96e2ec5c4"
+    }
+  ]
+}

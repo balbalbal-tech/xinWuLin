@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_PARENT_ACTUAL_HOST_COMPILE_PDB_DEFAULT_V16_AND_TWO_FROZEN_FOCUSED_FIXTURES",
+  "assembledAtUtc": "2026-10-26T00:57:21Z",
+  "baseMain": "f04fe89af461f65c95295960992dae2ad349e204",
+  "published": false,
+  "scope": "NEW default-off, fresh-history discrete approach in the existing isolated combat-test owner and persistence path; not recovered original AI.",
+  "frozenInputManifests": [
+    {
+      "path": "npc-new-discrete-approach-20261026/manifest.json",
+      "bytes": 8489,
+      "sha256": "23bbb3e993cfa331556934013e090a46c18360bf6978c4eb39a8eec137118997",
+      "gitBlob": "8a1a625c490c70865c967570bafdd74f3d69ae59",
+      "fileCount": 21
+    },
+    {
+      "path": "npc-approach-legal-interleave-20261026/manifest.json",
+      "bytes": 2313,
+      "sha256": "06f125c8e43e72b4944cfe397250707a013b451cff05f0e3c4fb2927b25ac2d2",
+      "gitBlob": "682a04217557bf1cf7bf3f64d7f162121f9235a1",
+      "fileCount": 4
+    },
+    {
+      "path": "npc-approach-integration-20261026/manifest.json",
+      "bytes": 3478,
+      "sha256": "afe30eede393434ccd22b8ec85df94cd15a2cbd53f8ade663872d080c5c4fcc8",
+      "gitBlob": "1f1a5b204f8d7b62c8175fb9bc1a79cad304f765",
+      "fileCount": 11,
+      "publicationBoundary": "Seven evidence files and the manifest copied; four exact source entries already present in the final tools union."
+    }
+  ],
+  "basePublicationReceipt": {
+    "path": "semantic-integration-20261025/resumed-checkpoint-published-receipt.json",
+    "bytes": 1453,
+    "sha256": "9c57e72eb9d170a363759afc1be1628d994049f6cb939ce4e47dce841e4f5967",
+    "gitBlob": "8371a6b9dbbabf8952d8bd8edead5390e521777f"
+  },
+  "finalInputUnion": {
+    "fileCount": 23,
+    "productionFiles": 15,
+    "modifiedProductionFiles": 13,
+    "newProductionFiles": 2,
+    "supplementReplacements": [
+      "docs/NEW-COMBAT-TEST-DISCRETE-APPROACH.md",
+      "server-business/Online/BusinessServer.CombatTestRespawn.cs"
+    ],
+    "supplementNewFiles": [
+      "tools/CombatTestApproachLegalInterleave/CombatTestApproachLegalInterleave.csproj",
+      "tools/CombatTestApproachLegalInterleave/Program.cs"
+    ],
+    "supplementProductionLogicChanges": 0
+  },
+  "actualHost": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "dllSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "pdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+    "sourceDocumentCount": 689,
+    "mismatchCount": 0,
+    "capturedProof": {
+      "path": "semantic-integration-20261025/approach-final-proof.json",
+      "bytes": 254548,
+      "sha256": "deeeefef900100cdab5be8849f3f7d7816072a583fa5dbe5980d22a5ad75686a",
+      "gitBlob": "59e499f357b5cd87d2b1388b172d3ea4d9a3ba7a"
+    },
+    "buildLog": {
+      "path": "semantic-integration-20261025/approach-final-host-build.log",
+      "bytes": 13664,
+      "sha256": "0bb786cbe88114eaacfc0865b34d2f9defc9f3a5e5b17f6d02e8fc74bf295e97",
+      "gitBlob": "1541062b36fe5d6fc7d26b8a12cf56ae2a33af53"
+    },
+    "baselineProof": {
+      "path": "semantic-integration-20261025/weapon-v16-proof.json",
+      "bytes": 253844,
+      "sha256": "77752fbc1825a96b1dcf90a5b84eb0006058f9422c85350757cf08d458c90f35",
+      "gitBlob": "62f1d13593462fd3e6047ef20bfe5550f5a84221"
+    },
+    "baselineDllSha256": "4bc5fb67707966edb9dce254caaaa392fb91c1f62fe8424fd48414fa2f05a462",
+    "changedExistingHostDocuments": [
+      "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "server-business/Online/BusinessServer.CombatTestRespawn.cs",
+      "server-business/Online/BusinessStore.CombatTest.cs",
+      "server-business/Online/CombatTest/CombatTestCombatModels.cs",
+      "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "server-business/Online/CombatTest/CombatTestModels.cs",
+      "server-business/Online/CombatTest/CombatTestService.Respawn.cs",
+      "server-business/Online/CombatTest/CombatTestService.Validation.cs",
+      "server-business/Online/CombatTest/CombatTestService.cs"
+    ],
+    "addedHostDocuments": [
+      "server-business/Online/CombatTest/CombatTestApproachPolicy.cs",
+      "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs"
+    ],
+    "removedHostDocuments": [],
+    "allOtherHistoricalHostPdbDocumentHashesUnchanged": true,
+    "hostEmbeddedResourcesUnchanged": true,
+    "recordedAssemblyReferenceIdentityMetadataUnchanged": true,
+    "referencedAssemblyBytesComparedOrClaimedUnchanged": false,
+    "selectedCurrentProductionHashesReconciledOnly": 15,
+    "productionSources": [
+      {
+        "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+        "sha256": "33f8921ba6b47e28819f649ca9e3c52a5f363f7d13317c54c12732f4d278f67b",
+        "preimageSha256": "2fa53d37f4614337976f8f33164f6588fe429a2b80bd29475dcc50c9dbfd331c",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/BusinessServer.CombatTestRespawn.cs",
+        "sha256": "8e77ead17d0575216cb36c1b169874210056bf2732c9263897b67e3253e5478c",
+        "preimageSha256": "80f60e1f6085e3ae6ef147012eee951f946286934b3e31961da756f4146f0ce9",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/BusinessStore.CombatTest.cs",
+        "sha256": "b21c7460dfcd91a7b831d664c16b51c3d11ae8a8abb1a81b6199ca329dd73075",
+        "preimageSha256": "fe01ba1055e14664bf014e00f2cf1569c2dd668e8f4f8565670d1febce3376ba",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestApproachPolicy.cs",
+        "sha256": "6a3a83bea796ee1480a232504fbb5100335b02ddf56017d5d8d71f5f4ae21b08",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatModels.cs",
+        "sha256": "fb147a2cbc36a185403c80d660ee57a263f754cae1be7b109b4f1f9d86e8d36b",
+        "preimageSha256": "9fb9f6a1cc330f49659e2912576b54e754440f95fa2b24d3b041aeec0e0deab3",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+        "sha256": "862d5784571d146f020a4bc86c3d559a0322fc35ec9a5281348fb6b440ed2b0a",
+        "preimageSha256": "f9c19c913002c93c88ef8292a2f0ec6596818ccadc83d212c5fb9325a30199f3",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs",
+        "sha256": "527fcd57336986a46714859e268a2cf251d52c1e256f924c7a4797cd7bd276fa",
+        "preimageSha256": null,
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+        "sha256": "823dd384db3f2c6e7510347a83eea72f017e4684e68f596c403cf10f4b5b1d28",
+        "preimageSha256": "ed0f433d58b3aa22f2dd461915d14c6f97df2af596e300a96e0b581b51773c73",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+        "sha256": "4385b681820611ab44fe5e93c6e42d49e8984820893194de731e4f4f07fd2a2b",
+        "preimageSha256": "83a5007d711e8ce6186401058cd34345330789356d6cc39b8f57152756d73a50",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
+        "sha256": "ae1e8adf35456b0dab8c0b16e9f6a2971fd70e3d8914e5a8e2662cf5acab3938",
+        "preimageSha256": "37bbfab20396b4d5e85d70009ebda24a6c7b790f40470e9cbd35a98c2bcb836c",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+        "sha256": "8f8ac8c853192b4a84c5396c8ab9c0a9749d3d9ceb1b34fe3c35606bb11f7aea",
+        "preimageSha256": "27066f5bade7079727be363b2cd9ddc69b00b224a34d5d927227c6eab8499123",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestModels.cs",
+        "sha256": "24624e53608231a9bc04aba596b774eac8a56ba733d86f046dfa9f3b4cfa89d4",
+        "preimageSha256": "be46b88b7565a76163ba892a73de063cdc0b24be7e13a69419dcb7b585bba250",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.Respawn.cs",
+        "sha256": "ed4060debe49d0321a592a0f1405a6e19b080c5b437eaae2fc9a8a2053e9a8bf",
+        "preimageSha256": "7b0897b261ba84d95477eb92551c5c8d0cc3cf70e76f66f380a3d3053c73a9bb",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.Validation.cs",
+        "sha256": "268f80a93f0cfdeb86215107fac2395c6cfc650203bd99ebc89b281168acf7da",
+        "preimageSha256": "2aeb8f58fb0baba40de5a777bdb81bc9d06468651bef5c1b60e520e93e265320",
+        "matchesCapturedPdb": true
+      },
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.cs",
+        "sha256": "f4f454f3f5d45ca8453613f4672023c8a6313eb44bfe70201a9a92ead2e59a8e",
+        "preimageSha256": "b15e1f35eeb0b942b87c2b60b3be049e2881a1bd7e0c20a48d684943748ca925",
+        "matchesCapturedPdb": true
+      }
+    ],
+    "enabledApproachFixtureExecutedAgainstThisParentHost": true,
+    "actualFocusedFixtures": {
+      "manifest": {
+        "path": "npc-approach-integration-20261026/manifest.json",
+        "bytes": 3478,
+        "sha256": "afe30eede393434ccd22b8ec85df94cd15a2cbd53f8ade663872d080c5c4fcc8",
+        "gitBlob": "1f1a5b204f8d7b62c8175fb9bc1a79cad304f765"
+      },
+      "publishedManifestPath": "docs/verification/npc-discrete-approach-20261026/actual-host/manifest.json",
+      "publishedFileMap": {
+        "RESULT.json": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json",
+        "input-pins.json": "docs/verification/npc-discrete-approach-20261026/actual-host/input-pins.json",
+        "commands.txt": "docs/verification/npc-discrete-approach-20261026/actual-host/commands.txt",
+        "basic-build.log": "docs/verification/npc-discrete-approach-20261026/actual-host/basic-build.log",
+        "legal-build.log": "docs/verification/npc-discrete-approach-20261026/actual-host/legal-build.log",
+        "basic-check.log": "docs/verification/npc-discrete-approach-20261026/actual-host/basic-check.log",
+        "legal-check.log": "docs/verification/npc-discrete-approach-20261026/actual-host/legal-check.log",
+        "basic/Program.cs": "tools/CombatTestDiscreteApproach/Fixture/Program.cs",
+        "basic/Fixture.csproj": "tools/CombatTestDiscreteApproach/Fixture/Fixture.csproj",
+        "legal/Program.cs": "tools/CombatTestApproachLegalInterleave/Program.cs",
+        "legal/CombatTestApproachLegalInterleave.csproj": "tools/CombatTestApproachLegalInterleave/CombatTestApproachLegalInterleave.csproj"
+      },
+      "result": {
+        "status": "PASS_ACTUAL_ROOT_HOST_INTEGRATION",
+        "actualHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+        "actualPdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+        "rootPdbDocuments": 689,
+        "rootPdbMismatches": 0,
+        "basicFixtureChecks": 51,
+        "basicScope": "frozen no-cast suite",
+        "legalFixtureChecks": 29,
+        "legalScope": "one bounded NEW generic C# proxy scenario: three casts with existing deterministic C# RNG, two moves, one legitimate death/respawn, same-cursor/time ordering and cold reload",
+        "pure17Repeated": false,
+        "productionSourcesCompiled": false,
+        "fixtureProgramsUnmodified": true,
+        "actualHostBytesCopiedToBothRuntimeDirectories": true,
+        "rootProofSha256": "deeeefef900100cdab5be8849f3f7d7816072a583fa5dbe5980d22a5ad75686a",
+        "rootPreflightSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+        "rootPreflightLines": 89,
+        "noOriginalLuaOrGsExecution": true,
+        "noNativeLuaModuleLoaded": true,
+        "noNetworkOrEngine": true,
+        "noUserSave": true,
+        "temporarySaveDirectories": [
+          "/workspace/scratch/82170c2f696a/npc-approach-integration-20261026/basic-save",
+          "/workspace/scratch/82170c2f696a/npc-approach-integration-20261026/legal-save"
+        ],
+        "oldPacketsUnmodified": true
+      },
+      "basicNoCastChecks": 51,
+      "legalCSharpProxyChecks": 29,
+      "pure17Repeated": false,
+      "fixtureToolSourcesByteIdenticalToFrozenInputs": true,
+      "unchangedLinkedClientProjection": {
+        "path": "map-carrier-consumption-20261025/project-evaluation/client/Business/CombatTestMonsterProjection.cs",
+        "bytes": 11112,
+        "sha256": "a42ff345eec0e7cb92288e6c9e998b6105f7fa44b907ea064bbe6349d8356ab2",
+        "gitBlob": "46aff47e0b1477832ba24c33f2f710292a571d15"
+      },
+      "runtimeAssemblies": [
+        {
+          "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+          "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b"
+        },
+        {
+          "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+          "sha256": "74f74ae52e06761dd55842fc3b4184387fb1ba3618756d5425f59d4936c1a9f2"
+        },
+        {
+          "path": "npc-approach-integration-20261026/basic/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+          "sha256": "42b258da865d03343bd996491bba601b6a79c5048b7a932dd016ee56bcb96441"
+        },
+        {
+          "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+          "sha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b"
+        },
+        {
+          "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+          "sha256": "041c8827842ed7c5cc4b5a2d041fff45e7c8e3aad0224ae326220e5fffb2da9d"
+        },
+        {
+          "path": "npc-approach-integration-20261026/legal/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+          "sha256": "42b258da865d03343bd996491bba601b6a79c5048b7a932dd016ee56bcb96441"
+        }
+      ],
+      "temporaryFixtureSaves": [
+        {
+          "path": "npc-approach-integration-20261026/basic-save/main/business-world.json",
+          "sha256": "b87386dcb246a86fc4a3db22d83c7f7befae9ec5f93c05cc1920c6ceb14835d3"
+        },
+        {
+          "path": "npc-approach-integration-20261026/legal-save/main/business-world.json",
+          "sha256": "7c54d76cfb7e6400ae2d266bad721f2fc8eef80437dfd611af2bb7d96e2ec5c4"
+        }
+      ],
+      "binariesOrFixtureSavesIncludedInPublication": false,
+      "productionShadowSourcesCompiled": false
+    },
+    "boundary": "Actual Host compilation, PDB integrity, unchanged default V16 preflight and exact reruns of the frozen 51-check no-cast fixture and 29-check legal C# proxy fixture are established. The 17 pure checks remain earlier component evidence. This is not a network, engine or complete runtime acceptance."
+  },
+  "defaultV16Preflight": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "lines": 89,
+    "bytes": 26939,
+    "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+    "capturedResult": {
+      "path": "semantic-integration-20261025/approach-final-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "baselineResult": {
+      "path": "semantic-integration-20261025/weapon-v16-preflight.jsonl",
+      "bytes": 26939,
+      "sha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+      "gitBlob": "686b1251b23ff2a80c7df58f61653c2188d82294"
+    },
+    "exactByteParityWithPublishedV16": true,
+    "buildLog": {
+      "path": "semantic-integration-20261025/approach-final-preflight-build.log",
+      "bytes": 13854,
+      "sha256": "04c94d4be86d05ded32b73ce828a0aeac28e48b99a87f007672b102327c315c6",
+      "gitBlob": "dcb3f8173683910e1dd30bf9812b4d078f649515"
+    },
+    "reviewedSourceFiles": 84,
+    "resources": 43,
+    "runtimeSources": 29,
+    "lock": {
+      "path": "semantic-integration-20261025/src/tools/configuration-startup-preflight/expected.v16.json",
+      "bytes": 35453,
+      "sha256": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+      "gitBlob": "93956694fa20b45cbf666bd3c5125f8716da22f9"
+    },
+    "changedProductionPathsIntersectingActiveReviewedPins": [],
+    "activeLockChanged": false,
+    "doesNotExerciseEnabledApproachGameplay": true
+  },
+  "componentEvidence": {
+    "componentHostSha256": "d28fbfdf5600be27404311056a5c8af04569c4d3614da784c201bbd5d7eb3bbd",
+    "componentPdbSha256": "b9d4069e265703433835491d08455e4c009c3ce0e9c2bf5dcd7721d8cba0c7a5",
+    "sourceDocuments": 689,
+    "pdbMismatches": 0,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "originalNoCastFixture": {
+      "checks": 51,
+      "result": {
+        "path": "npc-new-discrete-approach-20261026/RESULT.json",
+        "bytes": 1041,
+        "sha256": "943b0b791ad22f6410abaf2a787a8ec37ab690abfb0f5d4435609f251e5f1473",
+        "gitBlob": "5c432c1dfde35456216731c50a4c322864ce57bd"
+      },
+      "log": {
+        "path": "npc-new-discrete-approach-20261026/fixture-check-final.log",
+        "bytes": 1911,
+        "sha256": "8cf69351f5bbf850fb36fb283b52c1c4bd3115eb88d2f3e2b03108df40795ea8",
+        "gitBlob": "910ac09270f19f68dfba326e362f3a261f5d35c8"
+      },
+      "passLabels": [
+        "approach_config_unknown_rejected",
+        "approach_config_duplicate_rejected",
+        "explicit_approach_object_opt_in",
+        "explicit_null_legacy_rules_hash",
+        "legacy_default_rules_world_combat_json_bytes",
+        "existing_empty_world_no_migration",
+        "migration_rejected_before_write",
+        "fresh_world_marked",
+        "fresh_history_moves_empty",
+        "first_interval_no_step",
+        "remote_client_accepts_before_snapshot",
+        "first_discrete_step",
+        "one_journal_row",
+        "system_step_changes_only_test_revision",
+        "remote_client_accepts_new_monster_position_revision",
+        "existing_sync_hash_changes_for_step",
+        "remote_client_rejects_same_state_revision_position_change",
+        "position_revision_committed",
+        "full_live_and_ledger_validate",
+        "definite_failure_live_unchanged",
+        "definite_failure_disk_unchanged",
+        "definite_failure_retry",
+        "same_time_repeat_throttled",
+        "tampered_step_endpoint",
+        "tampered_cursor",
+        "tampered_total_revision",
+        "tampered_stamp_digest",
+        "reversed_moves",
+        "missing_journal",
+        "missing_world_marker",
+        "final_position_not_replayed",
+        "synthetic_respawn_preparation",
+        "respawn_keeps_last_committed_position",
+        "synthetic_move_respawn_shape_total_order",
+        "synthetic_death_without_command_not_admitted",
+        "reset_retains_budget_and_returns_to_birth",
+        "move_reset_order_replay",
+        "step_after_reset",
+        "stale_command_after_system_step",
+        "scene_fence_discards_private_proposal",
+        "marked_world_reconfiguration_rejected",
+        "marked_world_reconfiguration_rejected",
+        "reconfiguration_no_write",
+        "uncertain_recovery_latched",
+        "uncertain_live_owner_not_published",
+        "uncertain_disk_contains_candidate",
+        "uncertain_durable_candidate_replays",
+        "uncertain_retry_blocked",
+        "explicit_reload_recovers_durable_position",
+        "fixture_only_pure_setup_actions_no_cast_source_or_items",
+        "no_lua_native_module_loaded"
+      ],
+      "castExecuted": false,
+      "originalLuaOrNativeExecuted": false,
+      "syntheticDeathFullReplayRejected": true
+    },
+    "purePolicy": {
+      "checks": 17,
+      "finiteNavigationVectors": 289,
+      "accepted": 129,
+      "rejected": 160,
+      "log": {
+        "path": "npc-new-discrete-approach-20261026/pure-check.log",
+        "bytes": 417,
+        "sha256": "4d163c0511a76ed04de30dd6285959bec7f6a73f83b88f84ee04d63eabbd5a92",
+        "gitBlob": "564f32c1866e9bd5a0bf3607ca76e4af655b7bf8"
+      },
+      "passLabels": [
+        "policy_roundtrip",
+        "identity",
+        "rate_lower",
+        "rate_upper",
+        "budget_zero",
+        "budget_upper",
+        "step_nan",
+        "trigger_inf",
+        "stop_order",
+        "tether_upper",
+        "persisted_rate_edge",
+        "epoch_budget_edge",
+        "history_budget_edge",
+        "negative_or_backward",
+        "owner_at_birth_no_step",
+        "foreign_map",
+        "finite_nav_grid_bounds_and_determinism"
+      ],
+      "boundary": "Source-linked pure policy component; not an enabled production service or engine run."
+    },
+    "subsequentLegalCSharpProxyInterleave": {
+      "checks": 29,
+      "scenarios": 1,
+      "acceptedCasts": 3,
+      "skillId": 2107,
+      "moves": 2,
+      "respawns": 1,
+      "result": {
+        "path": "npc-approach-legal-interleave-20261026/RESULT.json",
+        "bytes": 1417,
+        "sha256": "3753689237fea3314ff61d1b1652bf40cb8ed613bf791ea5598bfafc9dbf72d8",
+        "gitBlob": "25e6deb445bbb518d8d39deae7dcbee8895c24ce"
+      },
+      "log": {
+        "path": "npc-approach-legal-interleave-20261026/check.log",
+        "bytes": 1150,
+        "sha256": "c3e0626f0a51cf6131a67d20c7cb5e4fb1a97090b5f1c70f394bd23d2921fed4",
+        "gitBlob": "f02d6e24da0f2f3821405645285d1ee781b7e744"
+      },
+      "passLabels": [
+        "existing_generic_csharp_skill_domain",
+        "source_executor_and_equipment_paths_absent",
+        "move_before_legal_cast",
+        "untouched_original_template_and_initial_rng",
+        "legal_cast_1_accepted_",
+        "cast_1_deterministic_hp_and_rng",
+        "cast_1_full_replay",
+        "legal_cast_2_accepted_",
+        "cast_2_deterministic_hp_and_rng",
+        "cast_2_full_replay",
+        "legal_cast_3_accepted_",
+        "cast_3_deterministic_hp_and_rng",
+        "cast_3_full_replay",
+        "legal_death_due_and_moved_position",
+        "legal_death_event",
+        "cast_receipts_total_order",
+        "legal_due_respawn_accepted",
+        "legal_respawn_keeps_moved_position_and_advances_life",
+        "respawn_total_order_revision",
+        "legal_move_cast_respawn_full_replay",
+        "post_respawn_move_same_timestamp",
+        "post_respawn_step_uses_new_life_and_previous_position",
+        "same_cursor_same_time_strict_revision_order",
+        "respawn_and_movement_do_not_draw_rng",
+        "full_legal_interleave_final_replay",
+        "move_respawn_revision_tie_rejected",
+        "no_original_skill_executor_admitted",
+        "no_lua_native_module_loaded",
+        "legal_interleave_disk_reload_exact_fingerprint"
+      ],
+      "rolls": [
+        82,
+        97,
+        68
+      ],
+      "targetHp": [
+        144,
+        22,
+        22,
+        0,
+        144
+      ],
+      "sourcePrimary": null,
+      "equipmentCount": 0,
+      "areaSkill": false,
+      "sameTimestampAndReceiptCursorOrderedByTestRevision": true,
+      "fullReplayAndColdReloadFingerprint": true,
+      "revisionTieTamperRejected": true,
+      "originalLuaOrNativeExecuted": false,
+      "existingGenericCSharpRngExecuted": true,
+      "boundary": "One isolated temporary-save legal proxy scenario. It neither changes the earlier no-cast scope nor proves original skill semantics."
+    },
+    "defaultSerialization": {
+      "goldenFixture": {
+        "path": "npc-new-discrete-approach-20261026/legacy-default.json",
+        "bytes": 854,
+        "sha256": "37a87c25d2ce80d9f234a743d2225b0a03c92d689256c1d8787e1034186864ee",
+        "gitBlob": "d25a7f00a683ab46b130c63ad44c0fb9d0c3ef06"
+      },
+      "oldNullRulesWorldCombatSerializationParityRecorded": true,
+      "nullOptionalMembersOmitted": [
+        "Approach",
+        "ApproachRulesSha256",
+        "Moves"
+      ],
+      "legacyFixedSpawnContractRetainedWhenNull": true
+    },
+    "frozenEvidenceFiles": [
+      {
+        "path": "npc-new-discrete-approach-20261026/RESULT.json",
+        "bytes": 1041,
+        "sha256": "943b0b791ad22f6410abaf2a787a8ec37ab690abfb0f5d4435609f251e5f1473",
+        "gitBlob": "5c432c1dfde35456216731c50a4c322864ce57bd"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/preimages.json",
+        "bytes": 1745,
+        "sha256": "5d6559b0cf9cefe4e331c659aa9113a1a3c5bf5a03f87e14bfc474c63778589f",
+        "gitBlob": "9e39b04587b697da5f3aae5653fb2521fcc76394"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/component-source-manifest.json",
+        "bytes": 159514,
+        "sha256": "063bcf46e4dbd7df8eb83ffba3f13ba4a0d1b8d5bd2bdc18c7d5cea4a9c194e3",
+        "gitBlob": "42450678d2872fcb1931a6abdfde00cbabf678e1"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/pdb-proof.json",
+        "bytes": 149646,
+        "sha256": "74b718a5b22c22f88c4c4b6d364f1a371b18fd2c7731468b37b426a424b230b1",
+        "gitBlob": "72d5c8aa9e1f18c40fe1d54999a25a1668b963eb"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/client-remote-proof.json",
+        "bytes": 1100,
+        "sha256": "a14f9a9bcd3127afdb023180a6f848cfc4b8c802d54a377768dbcbcaf6acacea",
+        "gitBlob": "0f494f54d1f3c7359ff1677379d963f0e5237019"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/static-callsite-proof.json",
+        "bytes": 3259,
+        "sha256": "ba58c8b1f6d09022cd39f128bea3f45bfa55cef32238cae6c1157033201fc305",
+        "gitBlob": "489fb1fd03028301a0fc84636a1248beeb31925b"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/legacy-default.json",
+        "bytes": 854,
+        "sha256": "37a87c25d2ce80d9f234a743d2225b0a03c92d689256c1d8787e1034186864ee",
+        "gitBlob": "d25a7f00a683ab46b130c63ad44c0fb9d0c3ef06"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/fixture-check-final.log",
+        "bytes": 1911,
+        "sha256": "8cf69351f5bbf850fb36fb283b52c1c4bd3115eb88d2f3e2b03108df40795ea8",
+        "gitBlob": "910ac09270f19f68dfba326e362f3a261f5d35c8"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/pure-check.log",
+        "bytes": 417,
+        "sha256": "4d163c0511a76ed04de30dd6285959bec7f6a73f83b88f84ee04d63eabbd5a92",
+        "gitBlob": "564f32c1866e9bd5a0bf3607ca76e4af655b7bf8"
+      },
+      {
+        "path": "npc-new-discrete-approach-20261026/reproduce.sh",
+        "bytes": 1746,
+        "sha256": "5aefb1d08ea43947b04fcef5c19890c3ed7d9f5c4ec4ac9cf127a1665614e41a",
+        "gitBlob": "bd5112e6fc52437551665e8318a80ed463e043f2"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/Program.cs",
+        "bytes": 8436,
+        "sha256": "98475a9445fc10cbae430bcf6615572ff72c4f970e0f16177ca2e07f8743d64e",
+        "gitBlob": "915b9c81480e68d97e4a36af70171c3ba13b0e4b"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/LegalInterleave.csproj",
+        "bytes": 596,
+        "sha256": "753bc2695ec2f43c4b3f05e4e8d20400056af7edf9536c78c088883c5ad3c026",
+        "gitBlob": "bc856ea70575deea8644faf8505bf7ac8ba4a4f7"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/build.log",
+        "bytes": 373,
+        "sha256": "2790f0cb79a1167b583de7dddfc1d26fbc53b120f0d03ba29878f0709a02c083",
+        "gitBlob": "6172427e60c01735035f1707b602da3b449b90e6"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/check.log",
+        "bytes": 1150,
+        "sha256": "c3e0626f0a51cf6131a67d20c7cb5e4fb1a97090b5f1c70f394bd23d2921fed4",
+        "gitBlob": "f02d6e24da0f2f3821405645285d1ee781b7e744"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/RESULT.json",
+        "bytes": 1417,
+        "sha256": "3753689237fea3314ff61d1b1652bf40cb8ed613bf791ea5598bfafc9dbf72d8",
+        "gitBlob": "25e6deb445bbb518d8d39deae7dcbee8895c24ce"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/static-cast-proof.json",
+        "bytes": 1666,
+        "sha256": "3ca62b2c84a04f79657d3af7aec25bd811836351164b1d4f66cfb92e42c5b594",
+        "gitBlob": "3f17700057923873008106f620783e6e835eee83"
+      },
+      {
+        "path": "npc-approach-legal-interleave-20261026/reproduce.sh",
+        "bytes": 665,
+        "sha256": "9c3980061a9aaeb6892e441df506fae08ec4b4fe827ab2c539cfa67c85638cf7",
+        "gitBlob": "3259f602818b7f157e4e8d6930a969f79f4c7e0b"
+      }
+    ]
+  },
+  "reviewBoundaries": {
+    "freshOnly": "Shipping constructor forwards the whole-rules creation marker. Existing unmarked worlds, even empty, cannot opt in; marked worlds cannot change/disable the whole bound rule set. No migration.",
+    "chronology": "Moves, command receipts, respawns and population records merge by receipt cursor and continuous TestRevision. Replay repeats policy/selection/from/to checks and requires final Position equality, not merely a walkable point.",
+    "budgets": "Default 16 moves per epoch; configurable 1–32. Reset does not change epoch or restore its budget. Travel changes epoch but preserves the hard 64-move owner history cap. No automatic trimming.",
+    "observation": "ServerObservedOwner is a bounded server observation input, not cryptographic proof of historic player position. The operation digest proves internal consistency only.",
+    "atomicity": "Existing private proposal, ownership/reference/fingerprint/readiness fences and single test-player publication are retained. Definite BeforeReplace failure leaves disk/live unchanged; uncertain post-replace failure latches global recovery and blocks stale retries/checkpoints until reload.",
+    "attemptThrottle": "Private per-owner throttle limits eligible attempts but is not persisted transaction state. Time/dead-owner/budget-ineligible polls do not clone. Eligible no-segment attempts can clone once per interval; they do not commit, save or append history.",
+    "rng": "Approach itself creates no attack and draws no RNG. Shared validation can deterministically replay prior committed C# casts without advancing the live RNG state.",
+    "client": "Unchanged client source at the fixed base consumes same-generation higher monster/test revisions and full snapshot hashes; its view snaps updated positions. No walking animation or heading was invented.",
+    "noProtocolOrAdmissionWidening": true
+  },
+  "byteProtection": {
+    "activeReviewedProductionSourcePinRefreshRequired": false,
+    "blanketCSharpMinusTextAdded": false,
+    "goldenDefaultSerializationFixtureExactTextConsumer": "tools/CombatTestDiscreteApproach/Fixture/Program.cs:29-30",
+    "goldenFixtureAttributesAdded": true,
+    "checkoutFixtureResult": {
+      "path": "npc-approach-integration-20261026/overlay/docs/combat-test-approach/checkout-byte-protection.json",
+      "bytes": 249,
+      "sha256": "ef0529822dd894a9159a444b9ccfbd6c1840beb41ce08775cf1b03ce3e0aa2d7",
+      "gitBlob": "56c33549bd2706f6addd0683f3d9dc91344e1168",
+      "beforeMismatches": 1,
+      "afterMismatches": 0
+    }
+  },
+  "notEstablished": [
+    "original natural NPC AI or original movement/respawn semantics",
+    "original Lua/GS execution",
+    "network gameplay acceptance",
+    "real engine/GPU/pixel acceptance",
+    "walking animation or heading",
+    "real user-save migration or deployment",
+    "endurance or complete runtime acceptance"
+  ],
+  "assemblyActions": {
+    "newBuilds": false,
+    "newTests": false,
+    "serviceExecution": false,
+    "sharedSourceWrites": false,
+    "gitWrites": false,
+    "preimagesReadFromFixedRemoteCommit": true,
+    "remotePreimages": {
+      "path": "npc-approach-integration-20261026/remote-preimages.json",
+      "bytes": 8083,
+      "sha256": "e6cc4a1a08795ad104eba7f670fad0625edc2e07ebae06284da2d42cf2f9b363",
+      "gitBlob": "5aee1ebe7dbf3478c44761c42faa2e044dcbadb0"
+    }
+  }
+}

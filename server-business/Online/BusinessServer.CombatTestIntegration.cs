@@ -21,7 +21,7 @@ public sealed partial class BusinessServer
         var rules=CombatTestCombatRules.Load(options.CombatTestRulesPath);
         _combatTestCombat=new(_combatTestMap,rules);
         _combatTestItems=new(options.CombatTestItemRoot??Path.Combine(AppContext.BaseDirectory,CombatTestItemCatalog.ResourceRelativePath));
-        _combatTest=new(_store,true,CombatTestAuthority,CombatTestContact,TravelSourcesSaved,_time);
+        _combatTest=new(_store,true,CombatTestAuthority,CombatTestContact,TravelSourcesSaved,_time,rules.Approach is null?null:rules.Sha256);
         _combatTest.SourcePrimaryAdmission=()=>_combatTestCombat.SourcePrimaryRulesCode;
         _store.ValidateCombatTestExtra=state=>
         {

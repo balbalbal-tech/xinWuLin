@@ -7,6 +7,8 @@ internal sealed class StoredCombatTestWorld
     [JsonRequired] public string PolicyId { get; set; } = CombatTestContract.Policy;
     [JsonRequired] public string WorldId { get; set; } = "";
     [JsonRequired] public long CreatedUnixMs { get; set; }
+    // Creation-only identity: never added to an existing world.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ApproachRulesSha256 { get; set; }
     [JsonRequired] public Dictionary<uint, StoredCombatTestPlayer> Players { get; set; } = [];
 }
 internal sealed class StoredCombatTestPlayer
