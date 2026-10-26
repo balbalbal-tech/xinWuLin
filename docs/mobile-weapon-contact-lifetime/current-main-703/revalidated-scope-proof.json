@@ -1,0 +1,81 @@
+{
+  "status": "CURRENT_703_CONTACT_LIFETIME_STATIC_REVIEW_PASS",
+  "observedAtUtc": "2026-10-26T09:31:57.872350+00:00",
+  "mainCommit": "703a35ef583f58390e02f07d037593750535a3ee",
+  "staticAssertionCount": 30,
+  "checks": {
+    "receive_validate_inventory_correlate_retire_suffix_byte_identical": true,
+    "pending_fields_unchanged": true,
+    "load_state_and_error_assignments_unchanged": true,
+    "pending_snapshot_returned_without_projection": true,
+    "projection_only_changes_contact_canclaim_and_catalog_canclaim": true,
+    "projection_uses_record_copy_and_no_in_place_row_mutation": true,
+    "getter_tryclaim_submit_have_three_expiry_calls": true,
+    "expiry_receives_actual_pending_flag_and_existing_clock": true,
+    "claim_only_requires_current_exact_nonempty_unexpired_token": true,
+    "state_and_open_request_methods_byte_identical": true,
+    "existing_request_watchdog_still_120000_monotonic_ms": true,
+    "existing_wall_clock_default_still_utc_unix_ms": true,
+    "business_process_reads_current_expiry_projected_snapshot": true,
+    "business_signature_includes_revoked_contact_token": true,
+    "stale_callback_rechecks_projected_snapshot_reference": true,
+    "ui_spear_claim_needs_ready_nonempty_contact_and_canclaim": true,
+    "ui_catalog_claim_needs_ready_nonempty_contact_and_canclaim": true,
+    "test_supply_rechecks_current_snapshot_reference": true,
+    "server_original_contact_remains_60000ms": true,
+    "server_claim_still_checks_contact_token_and_revisions": true,
+    "server_precommit_still_calls_contact_validator": true,
+    "fresh_pure_execution_45_pass": true,
+    "pure_execution_actual_current_shared": true,
+    "new_seven_paths_absent_on_pinned_accessible_commit": true,
+    "observed_main_is_pinned_703_commit": true,
+    "all_1124_client_sources_unchanged_after_tests": true,
+    "original_8_file_packet_unchanged": true,
+    "current_shared_assembly_unchanged_after_tests": true,
+    "existing_engine_release_outputs_match_recorded_hashes": true,
+    "existing_engine_staged_outputs_match_recorded_hashes": true
+  },
+  "sourceEvidence": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Networking/MobileBootstrap/MobileBootstrapClient.IronSpear.cs",
+      "sha256": "8382fc967ea098cefe1c5c3314598b5fceaaa4fb26b1ec73ea1815495588759c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "f8f4078d9cd2de0c3723487323ab94ac71188097ad51107cac7951a0f355f003"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Networking/MobileBootstrap/MobileBootstrapClient.TestSupply.cs",
+      "sha256": "7e65aa443a33545f76941b31476c45aee030d22a4ba8a57be62433cb1225529f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Business/BusinessMain.MobileIronSpear.cs",
+      "sha256": "79daf112806a0a880170dff8f46e82ec24bdae74f7e3e5097f1d220bf3ad17b9"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Business/BusinessMain.MobileBootstrap.cs",
+      "sha256": "4f7482e5a24c5809d798ff8b438fe5dfebc31a473ef05a613796e164234ac578"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/UI/GameUi.MobileIronSpear.cs",
+      "sha256": "8e9b51af3202bcb4cbe2a9364b4991f2d8dcbbaacd65b7f22360f696fafcbd32"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileIronSpear.cs",
+      "sha256": "3b4653546fb0e861ebb58294f98805c70526d651448ae2a0a29689262e0b691e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatPractice.cs",
+      "sha256": "b56a5078059e89a2966b57908ff6bd296634667b0cacf7229fdfc9c8833e9c34"
+    }
+  ],
+  "pureCheckCount": 45,
+  "actualFacadeExecuted": false,
+  "fullClientCandidateCompiled": false,
+  "engineStarted": false,
+  "listenerStarted": false,
+  "originalGameplayRulesChanged": false,
+  "sharedChanged": false,
+  "mainChanged": false,
+  "integrationOwner": "root"
+}

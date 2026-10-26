@@ -21,12 +21,16 @@ public sealed partial class MobileBootstrapClient
     private bool IronSpearAdmitted=>EnableIronSpear&&_ironSpearAccepted;
     public bool CanUseWeaponSupply=>WeaponSupplyAdmitted&&CanUseIronSpear;
     public bool CanUseIronSpear=>IronSpearAdmitted&&CanUseCombatPractice;
-    public MobileIronSpearSnapshot IronSpear=>new(_ironSpearState,_ironSpearValue,_ironSpearError);
+    public MobileIronSpearSnapshot IronSpear
+    {get{TickIronSpearContact();return new(_ironSpearState,_ironSpearValue,_ironSpearError);}}
+    private void TickIronSpearContact()=>_ironSpearValue=MobileIronSpearContactLifetime.Expire(
+        _ironSpearValue,_ironSpearPending is not null,_unixMilliseconds());
     public bool TryRequestIronSpearState()=>SubmitIronSpear(MobileIronSpearOp.StateRequest,new EmptyRequest());
     public bool TryOpenIronSpear()=>CanMutateLivingHero&&_ironSpearValue is {} s&&SubmitIronSpear(MobileIronSpearOp.Open,new MobileIronSpearOpenRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision});
     public bool TryClaimIronSpear()=>TryClaimWeaponSupply(0);
     public bool TryClaimWeaponSupply(uint type)
     {
+        TickIronSpearContact();
         if(!CanMutateLivingHero||_ironSpearValue is not {ContactToken.Length:>0} s)return false;
         bool legacy=type is 0 or 1006;
         if(legacy?!s.CanClaim:!WeaponSupplyAdmitted||s.Supplies?.SingleOrDefault(x=>x.Type==type) is not {CanClaim:true})return false;
@@ -35,7 +39,12 @@ public sealed partial class MobileBootstrapClient
 
     private bool SubmitIronSpear(ushort opcode,Versioned value)
     {
+        TickIronSpearContact();
         if(!CanUseIronSpear||!CanMutateLivingHero||_ironSpearPending is not null||EquipmentState is not {Active:true,Busy:false})return false;
+        // Recheck after the caller constructed its intent: a later Tick may have
+        // revoked that lease. State/Open deliberately do not require old contact.
+        if(opcode==MobileIronSpearOp.Claim&&!MobileIronSpearContactLifetime.HasCurrentContact(
+            _ironSpearValue,(value as MobileIronSpearClaimRequest)?.ContactToken,_unixMilliseconds()))return false;
         _ironSpearSending=true;
         try{_ironSpearPending=SendControl(opcode,value);_ironSpearOpcode=opcode;_ironSpearState=MobileIronSpearLoadState.Loading;_ironSpearError="";return true;}
         finally{_ironSpearSending=false;}
