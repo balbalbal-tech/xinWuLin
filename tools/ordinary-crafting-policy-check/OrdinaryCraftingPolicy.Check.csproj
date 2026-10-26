@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CS0436</NoWarn><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../..</RepositoryRoot>
+    <AssemblySearchPaths>{HintPathFromItem};{RawFileName};{TargetFrameworkDirectory};$(BaselineHostDirectory)</AssemblySearchPaths>
+  </PropertyGroup>
+  <Target Name="RequireBaseline" BeforeTargets="ResolveReferences"><Error Condition="'$(BaselineHostDirectory)' == ''" Text="Set BaselineHostDirectory to pre-change Host binaries." /></Target>
+  <ItemGroup>
+    <Compile Include="Program.cs"/><Compile Include="PolicySlice.cs"/>
+    <Compile Include="$(RepositoryRoot)/server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs" Link="OrdinaryCraftingCatalog.cs"/>
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(BaselineHostDirectory)/Jianxia2.BusinessHost.dll</HintPath><Aliases>global,baseline</Aliases></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(BaselineHostDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

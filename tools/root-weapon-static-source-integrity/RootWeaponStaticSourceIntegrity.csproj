@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NoWarn>$(NoWarn);CS0436</NoWarn><RepositoryRoot Condition="'$(RepositoryRoot)'==''">$(MSBuildThisFileDirectory)../..</RepositoryRoot></PropertyGroup>
+ <Target Name="RequireBaseline" BeforeTargets="ResolveReferences"><Error Condition="'$(BaselineHostDirectory)'==''" Text="Set BaselineHostDirectory to the immutable pre-change managed Host output." /></Target>
+ <ItemGroup>
+  <Reference Include="$(BaselineHostDirectory)/*.dll"><HintPath>%(Identity)</HintPath><Aliases>global,baseline</Aliases></Reference>
+  <Compile Include="Program.cs" />
+  <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs" Link="Production/RootWeaponSourceConfig.cs" />
+  <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs" Link="Production/RootWeaponCombatArithmetic.cs" />
+  <Content Include="$(SourceResourceRoot)/native/skillfunctions.lua" Link="CombatSkills/Resources/native/skillfunctions.lua" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="$(SourceResourceRoot)/root-weapons/*" Link="CombatSkills/Resources/root-weapons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+</Project>

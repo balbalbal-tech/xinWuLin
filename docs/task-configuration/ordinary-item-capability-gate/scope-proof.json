@@ -1,0 +1,37 @@
+{
+  "status": "ORDINARY_ITEM_GATE_SCOPE_PASS",
+  "onlyAddedSourceBlock": "            // Ordinary storage/equipment owns only the original singleton weapon.\n            // Other source-admitted Item grants require the separate MobileV2 adapter.\n            if (action.Text != \"0,0,10015,1,1,-1,-1,-1,-1,-1,-1\" || action.SourceName != StarterStoryCatalog.RewardName)\n                return \"starter_item_capability_unsupported\";\n",
+  "invertingAddedBlockRestoresWholeService": true,
+  "baseSha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+  "resultSha256": "eb447382e4027ff3ac365d9520c81b5ed9d754131f2af290a05e6557a98220ba",
+  "unchangedCallgraphFiles": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "5a41e2767bf9178da7fa1b0174b4b25fa4274d25484d6dbdec1a65ef207c807f"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Actions.cs",
+      "sha256": "f59b80ec7f160b4d1dc8e32aa1d19d99270a017ef96b8a1e4400b3d819c3f982"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryMobileV2Capabilities.cs",
+      "sha256": "aa64edc0c41da4b86f7abbc3dd44a2d6dfc74e218710859339eb94cddcb81cd1"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd"
+    },
+    {
+      "path": "server-business/Online/SourceItems/Resources/source-item-capabilities.json",
+      "sha256": "10988792c68c43eb055d3798f8cea5549c1382868286b0e27771c23bcd16564b"
+    }
+  ],
+  "ordinaryAcceptAndFinishBeforeStage": true,
+  "sameGuardInGrantWeapon": true,
+  "mobileV2Unchanged": true,
+  "actualGrantOrSaveExecuted": false
+}

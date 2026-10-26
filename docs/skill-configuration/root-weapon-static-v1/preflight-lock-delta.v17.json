@@ -1,0 +1,100 @@
+{
+  "baseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+  "sourcePacketManifestSha256": "075aa9322c844f6f632f73d1ae024051468aab9e95329d86636419b16103a7d6",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+      "sha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+      "sha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    }
+  ],
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/root-weapons/source-manifest.json",
+      "bytes": 658,
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6"
+    },
+    {
+      "path": "CombatSkills/Resources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "CombatSkills/Resources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+    "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+    "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+    "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+    "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+    "tools/configuration-startup-preflight/expected.v17.json"
+  ],
+  "expectedV17Sha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+  "reviewedSourceCount": 89,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeSourcesMeaning": "deployed runtime cost/source data pins, not C# file count",
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 17,
+  "previousLines": 89,
+  "previousNoncheckpointLinesExpectedByteIdentical": 88,
+  "checkpointOnlyChange": {
+    "sourcesBefore": 84,
+    "sourcesAfter": 89
+  },
+  "newObservations": [
+    {
+      "step": "rootWeaponL1Configuration",
+      "sourceSkillId": 116,
+      "level": 1
+    },
+    {
+      "step": "rootWeaponL1Configuration",
+      "sourceSkillId": 722,
+      "level": 1
+    }
+  ],
+  "expectedLines": 91,
+  "priorRunnerInverseByteExact": true,
+  "priorManifestInverseByteExact": true,
+  "historyLocksUnchanged": {
+    "expected.v9.json": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+    "expected.v11.json": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+    "expected.v8.json": "cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8",
+    "expected.v12.json": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+    "expected.v5.json": "15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743",
+    "expected.v2.json": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+    "expected.v16.json": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+    "expected.v13.json": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+    "expected.v14.json": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+    "expected.v1.json": "44bad5e96ae0aa43f5def28dc51d96354a4a16f8c959d2c20f2d322a17bfaefd",
+    "expected.v15.json": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+    "expected.v10.json": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+    "expected.v3.json": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44",
+    "expected.v4.json": "cbca2e9c6f1883f697bd4d8883d2945996cb60b534a5e00fffa3e50ab9402924",
+    "expected.v6.json": "94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd",
+    "expected.v7.json": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd"
+  },
+  "actualRootHostBuild": "PENDING_ROOT",
+  "actualRootV17Preflight": "PENDING_ROOT"
+}

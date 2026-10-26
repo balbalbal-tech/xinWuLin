@@ -15,6 +15,29 @@ internal static class RootWeaponSourceConfig
 
     internal static TumoSourceConfiguration Read(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
+        var source=PrepareOriginal(sourceId,level,functions,script);
+        var records=OriginalManaBatch.ReadLevel(source.Helper,source.Script,level,source.MaximumLevel)
+            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category==Categories[1]).Select(r=>r.Value),0,1000000,"root_weapon_source_cost_shape");
+        // Missing cost remains unknown, never silently free. Existing combat owners
+        // still validate their supported level, exact rules and resource contract.
+        return new(sourceId,level,records.AsReadOnly(),cost);
+    }
+    // Nonexecuting source reader for the existing116/722 private L1 consumers.
+    // The legacy Read API above retains its VM behavior and is not used here.
+    // Provenance preparation is shared; literal syntax adds a fail-closed fence.
+    internal static TumoSourceConfiguration ReadOriginalLiteral(int sourceId,int level,
+        ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
+        var source=PrepareOriginal(sourceId,level,functions,script);
+        var records=SourceSkillLiteralReader.ReadLevel(source.Helper,source.Script,level,source.MaximumLevel)
+            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
+        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category==Categories[1]).Select(r=>r.Value),0,1000000,"root_weapon_source_cost_shape");
+        return new(sourceId,level,records.AsReadOnly(),cost);
+    }
+    private static (byte[] Helper,byte[] Script,int MaximumLevel) PrepareOriginal(
+        int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
+    {
         var definition=SourceSkillConfiguration.Current.Require(sourceId);
         if(!definition.MaxLevel.HasValue||level<1||level>definition.MaxLevel.Value)
             throw new NotSupportedException("root_weapon_source_level_domain");
@@ -24,12 +47,7 @@ internal static class RootWeaponSourceConfig
         if(source.SourcePath!=definition.LevelScript)
             throw new InvalidDataException("root_weapon_source_catalog_path");
         byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
-        var records=OriginalManaBatch.ReadLevel(helper,bytes,level,definition.MaxLevel.Value)
-            .Select(row=>new TumoSourceRecord(row.Category,row.Index,row.Value)).ToList();
-        int? cost=OriginalManaBatch.ReadManaPointCost(records.Where(r=>r.Category==Categories[1]).Select(r=>r.Value),0,1000000,"root_weapon_source_cost_shape");
-        // Missing cost remains unknown, never silently free. Existing combat owners
-        // still validate their supported level, exact rules and resource contract.
-        return new(sourceId,level,records.AsReadOnly(),cost);
+        return (helper,bytes,definition.MaxLevel.Value);
     }
     private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,SourceIdentity identity)
     {

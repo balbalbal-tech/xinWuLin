@@ -1076,3 +1076,11 @@ server-business/Online/MobileMedicine/Resources/usable.txt -text
 
 # Exact legacy JSON baseline used by NEW approach integrity fixture
 /tools/CombatTestDiscreteApproach/legacy-default.json -text
+
+# Root weapon static source closure V17 byte seals
+/server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs -text
+/server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs -text
+/server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json -text
+/server-business/Online/CombatSkills/Resources/root-weapons/116.lua -text
+/server-business/Online/CombatSkills/Resources/root-weapons/722.lua -text
+/tools/configuration-startup-preflight/expected.v17.json -text

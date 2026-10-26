@@ -1,0 +1,35 @@
+{
+  "productionFileCount": 6,
+  "host": {
+    "dllSha256": "176922de8833c1c59a4d342199447f25dc3d57f02dbe634da73e668514daa820",
+    "pdbSha256": "fc803c46d5b1c97610b1720b678fe09fe5c255f6d6f1f0bc9174b88fd4070476",
+    "documentCount": 689,
+    "mismatchCount": 0
+  },
+  "actualHostBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualPreflightBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "preflight": {
+    "version": 17,
+    "lines": 91,
+    "sha256": "15e9f66fb0d303eaf19e2f038d15d3d795ce4222008d080cda51146132d7e8ff",
+    "priorNonCheckpointLinesUnchanged": 88,
+    "sourcePinsBefore": 84,
+    "sourcePinsAfter": 89,
+    "resources": 43,
+    "runtimeSources": 29,
+    "newObservations": 2
+  },
+  "scope": "Actual combined Host compile and source PDB matching plus configuration-only preflight. No original Lua, gameplay, store, listener or RNG execution. Component fixtures remain separately scoped.",
+  "limitations": [
+    "Crafting V1 remains frozen; historical receipts do not record a hot-adjustable reservation cost.",
+    "Ordinary task alternate Item fails before staging; MobileV2 is the admitted alternate adapter.",
+    "Root weapons only private existing L1 source parameter reads are static; other aggregate paths may still use Lua.",
+    "No GPU, network gameplay or user saves exercised."
+  ]
+}

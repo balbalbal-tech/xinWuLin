@@ -33,9 +33,9 @@ internal sealed class OrdinaryCraftingService
         string code = Eligibility(p, a);
         if (code.Length == 0) code = authorize(caller, true) ?? "";
         if (code.Length == 0 && (!otherSaved() || !IsSaved)) code = "craft_save_pending";
-        int stamina = c?.Stamina ?? 100;
+        int stamina = c?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina;
         return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, OrdinaryCraftingPolicy.Id, 1,
-            stamina, 100, pending is null ? 0 : 2, stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
+            stamina, OrdinaryCraftingPolicy.InitialStamina, pending is null ? 0 : OrdinaryCraftingPolicy.Cost, stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
             pending is null ? null : new(pending.RequestId, pending.StartedUnixMs, pending.DueUnixMs),
             last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId));
     }
@@ -52,7 +52,7 @@ internal sealed class OrdinaryCraftingService
         code = Eligibility(p, a); if (code.Length != 0) return Reject(code);
         if (request.ExpectedActorRevision != a.Revision || request.ExpectedPlayerRevision != p.Revision) return Reject("craft_revision_stale");
         long now = Now;
-        if (now < p.CreatedUtc.ToUnixTimeMilliseconds() || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - 3000) return Reject("craft_clock_unsupported");
+        if (now < p.CreatedUtc.ToUnixTimeMilliseconds() || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - OrdinaryCraftingPolicy.DurationMs) return Reject("craft_clock_unsupported");
         return Transaction(caller, p, a, true, (np, na) =>
         {
             if (np.OrdinaryCrafting is null)
@@ -61,10 +61,10 @@ internal sealed class OrdinaryCraftingService
                     AdoptionActorRevision = na.Revision, AdoptionPlayerRevision = np.Revision };
                 na.Skills.Add(1, new(1, 1, 1, 0));
             }
-            np.OrdinaryCrafting.Stamina -= 2;
+            np.OrdinaryCrafting.Stamina -= OrdinaryCraftingPolicy.Cost;
             np.OrdinaryCrafting.Receipts.Add(new() { RequestId = request.RequestId, Generation = caller.Generation,
                 ExpectedActorRevision = request.ExpectedActorRevision, ExpectedPlayerRevision = request.ExpectedPlayerRevision,
-                StartedUnixMs = now, DueUnixMs = now + 3000, ExecutionEpoch = epoch, OwnerSession = caller.OwnerToken, StartPosition = np.Position });
+                StartedUnixMs = now, DueUnixMs = now + OrdinaryCraftingPolicy.DurationMs, ExecutionEpoch = epoch, OwnerSession = caller.OwnerToken, StartPosition = np.Position });
         });
     }
     internal OrdinaryCraftingResult Cancel(OrdinaryCraftingCaller caller, OrdinaryCraftingCancelRequest request)
@@ -111,7 +111,7 @@ internal sealed class OrdinaryCraftingService
             r.Code = reason; r.Status = reason.Length == 0 ? "completed" : "cancelled";
             r.TerminalUnixMs = now; r.TerminalActorRevision = na.Revision + 1; r.TerminalPlayerRevision = np.Revision + 1;
             if (cancel is not null) { r.CancelRequestId = cancel.RequestId; r.CancelExpectedActorRevision = cancel.ExpectedActorRevision; r.CancelExpectedPlayerRevision = cancel.ExpectedPlayerRevision; }
-            if (reason.Length != 0) np.OrdinaryCrafting!.Stamina += 2;
+            if (reason.Length != 0) np.OrdinaryCrafting!.Stamina += OrdinaryCraftingPolicy.Cost;
             else
             {
                 long id = np.Inventory.NextInstanceId++;
@@ -176,7 +176,7 @@ internal sealed class OrdinaryCraftingService
         if (p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is { Completed: false }) return "craft_growth_pending";
         if (OrdinaryCraftingPolicy.Pending(p) is not null) return "craft_pending";
         if (p.OrdinaryCrafting?.Receipts.Count >= OrdinaryCraftingPolicy.MaximumReceipts) return "craft_history_capacity";
-        if ((p.OrdinaryCrafting?.Stamina ?? 100) < 2) return "craft_stamina_insufficient";
+        if ((p.OrdinaryCrafting?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina) < OrdinaryCraftingPolicy.Cost) return "craft_stamina_insufficient";
         return OutputRoom(p);
     }
     private static string OutputRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells < 1 ? "craft_inventory_full" :
@@ -198,14 +198,14 @@ internal sealed class OrdinaryCraftingService
                 if (!AdventureInitialPolicy.ProfileValid(p) || s.CombatSkills.ContainsKey(id) || (s.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(s,id)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
                     c.Version != 1 || c.PolicyId != OrdinaryCraftingPolicy.Id || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
                     c.Generation != p.CharacterGeneration || c.AdoptionActorRevision < 1 || c.AdoptionActorRevision >= a.Revision || c.AdoptionPlayerRevision < 1 || c.AdoptionPlayerRevision >= p.Revision ||
-                    c.Stamina is < 0 or > 100 || c.Receipts is not { Count: >= 1 and <= OrdinaryCraftingPolicy.MaximumReceipts } || c.Receipts.Any(r => r is null) ||
+                    c.Stamina is < 0 or > OrdinaryCraftingPolicy.InitialStamina || c.Receipts is not { Count: >= 1 and <= OrdinaryCraftingPolicy.MaximumReceipts } || c.Receipts.Any(r => r is null) ||
                     !a.Skills.TryGetValue(1, out var skill) || skill != new LifeSkill(1, 1, 1, 0)) throw new InvalidDataException("craft_schema");
                 HashSet<string> ids = []; HashSet<long> products = []; long ar = c.AdoptionActorRevision, pr = c.AdoptionPlayerRevision, at = p.CreatedUtc.ToUnixTimeMilliseconds();
                 foreach (var r in c.Receipts)
                 {
                     if (!OrdinaryCraftingPolicy.RequestValid(r.RequestId) || !ids.Add(r.RequestId) || r.Generation != c.Generation || r.RecipeId != 1 ||
                         r.ExpectedActorRevision < ar || r.ExpectedActorRevision >= a.Revision || r.ExpectedPlayerRevision < pr || r.ExpectedPlayerRevision >= p.Revision ||
-                        r.StartedUnixMs < at || r.StartedUnixMs > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - 3000 || r.DueUnixMs != r.StartedUnixMs + 3000 ||
+                        r.StartedUnixMs < at || r.StartedUnixMs > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - OrdinaryCraftingPolicy.DurationMs || r.DueUnixMs != r.StartedUnixMs + OrdinaryCraftingPolicy.DurationMs ||
                         !Guid.TryParseExact(r.ExecutionEpoch, "N", out _) || r.OwnerSession <= 0 || !AdventureInitialPolicy.PositionDomain(r.StartPosition)) throw new InvalidDataException("craft_receipt");
                     if (r.Status == "pending")
                     {
@@ -229,7 +229,7 @@ internal sealed class OrdinaryCraftingService
                     }
                     else if (r.CancelExpectedActorRevision != 0 || r.CancelExpectedPlayerRevision != 0 || r.Code == "craft_cancelled") throw new InvalidDataException("craft_cancel_missing");
                 }
-                if (c.Stamina != 100 - 2 * c.Receipts.Count(r => r.Status is "completed" or "pending")) throw new InvalidDataException("craft_stamina_history");
+                if (c.Stamina != OrdinaryCraftingPolicy.InitialStamina - OrdinaryCraftingPolicy.Cost * c.Receipts.Count(r => r.Status is "completed" or "pending")) throw new InvalidDataException("craft_stamina_history");
             }
             foreach (var item in p.Inventory.Items.Values)
                 if ((OrdinaryCraftingPolicy.IsProduct(item) || item.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256) && !IsOwnedProduct(p, item)) throw new InvalidDataException("craft_unowned_product");

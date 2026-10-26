@@ -1,0 +1,138 @@
+{
+  "originalRepository": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceFiles": [
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+      "bytes": 658,
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+      "gitBlob": "67032fab5ba785d30277ad01b0cab6301d94de39"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+      "gitBlob": "be071d5c85df543c7f64f5b0008cfb050f02298a"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+      "gitBlob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    }
+  ],
+  "masterRows": [
+    {
+      "sourceSkillId": 116,
+      "sourceLine": 110,
+      "rawRowSha256": "33d030f0cf5076bb7e2deb1e47bf752a83a522ca2229c5f672e1b94f7fe1842f",
+      "maxLevel": 7
+    },
+    {
+      "sourceSkillId": 722,
+      "sourceLine": 684,
+      "rawRowSha256": "dfcc58a4a781f2d0a56e89f2a12dc7c098bc9b88d647c3467617477b50ef8ecf",
+      "maxLevel": 7
+    }
+  ],
+  "existingConsumerLevel": 1,
+  "completeStaticConfigurations": [
+    {
+      "sourceSkillId": 116,
+      "level": 1,
+      "configurationSha256": "c100ead391dd03bb7f9ccae9f63149304d51ae4fb322a25ba534dc025982bf98",
+      "configuration": {
+        "SkillId": 116,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_burst_time,12"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_nextskill_wait_time,4"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 4,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_missle_num,1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,55,0,45,0,0,80,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      },
+      "masterLine": 110,
+      "masterRowSha256": "33d030f0cf5076bb7e2deb1e47bf752a83a522ca2229c5f672e1b94f7fe1842f"
+    },
+    {
+      "sourceSkillId": 722,
+      "level": 1,
+      "configurationSha256": "8ff9cf33df97ffd89d9e6437901012647278bc2dff54b2e1bbe0776d6f5361bc",
+      "configuration": {
+        "SkillId": 722,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_burst_time,36"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_missle_num,3"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,30,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      },
+      "masterLine": 684,
+      "masterRowSha256": "dfcc58a4a781f2d0a56e89f2a12dc7c098bc9b88d647c3467617477b50ef8ecf"
+    }
+  ],
+  "costProfileOwnership": "Independent CombatSkills/Resources/root-weapons original paths and manifest; not config/runtime-skill-sources, not MobileSkillRuntimeConfiguration, not RuntimeSkillCostSource",
+  "authorityLimitation": "No extra source levels, companions, missile counts, skills or playable denominator admitted."
+}

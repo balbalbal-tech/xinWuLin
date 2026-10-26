@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v16.json"));
-if(Hash(expectedBytes)!="068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v17.json"));
+if(Hash(expectedBytes)!="6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -57,6 +57,10 @@ foreach(var pin in expected.GetProperty("npc701OriginalFiles").EnumerateArray())
 foreach(var pin in expected.GetProperty("legacyGs35OriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_legacy_gs35_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("rootWeaponOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_root_weapon_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -199,6 +203,21 @@ var legacyGs35Parameters=LegacyGs35OriginalParameters.Current;string legacyGs35P
 if(legacyGs35ParametersSha256!=expected.GetProperty("legacyGs35ParametersSha256").GetString()||LegacyGs35OriginalParameters.MasterRowSha256!=expected.GetProperty("legacyGs35MasterRowSha256").GetString())throw new InvalidDataException("preflight_legacy_gs35_parameters_pin");
 Record("legacyGs35LiveParameters",new{sourceSkillId=35,level=1,sha256=legacyGs35ParametersSha256,parameters=legacyGs35Parameters,masterRowSha256=LegacyGs35OriginalParameters.MasterRowSha256,replayBound=false});
 Record("legacyGs35OriginalSources",expected.GetProperty("legacyGs35OriginalFiles"));
+// Static original-only configuration and private-cache preparation. No Resolve,
+// item capture, owner, probability/external RNG, or legacy VM-reading API.
+RootWeaponCombatArithmetic.ValidateSource();
+foreach(var pin in expected.GetProperty("rootWeaponL1Configurations").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ if(id is not(116 or 722)||level!=1)throw new InvalidDataException("preflight_root_weapon_configuration_domain");
+ var definition=SourceSkillConfiguration.Current.Require(id);
+ if(definition.SourceLine!=pin.GetProperty("masterLine").GetInt32()||definition.RawRowSha256!=pin.GetProperty("masterRowSha256").GetString())throw new InvalidDataException("preflight_root_weapon_master_pin");
+ string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
+ var configuration=RootWeaponSourceConfig.ReadOriginalLiteral(id,level,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,"root-weapons",id+".lua")));
+ RootWeaponCombatArithmetic.ValidateConfiguration(configuration);
+ string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration));
+ if(configurationSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_root_weapon_configuration_pin:"+id);
+ Record("rootWeaponL1Configuration",new{sourceSkillId=id,level,configurationSha256,configuration});
+}
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {
  using var stream=assembly.GetManifestResourceStream(name)!; using var memory=new MemoryStream(); stream.CopyTo(memory);Record("deployedResource",new {name,bytes=memory.Length,sha256=Hash(memory.ToArray())});

@@ -1,0 +1,84 @@
+{
+  "before": {
+    "mismatches": 3,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+        "expectedSha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654",
+        "checkoutSha256": "bf01bc9402beac91d7eb9e3d39a0fde318f90ed23b6a018a9ca1d48f5fe5cc07",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+        "expectedSha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a",
+        "checkoutSha256": "68465a81cc082c8083f5a329c0eb9fb8eca9aa2697bf49e5f35bd6f5a572c995",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+        "expectedSha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+        "checkoutSha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+        "expectedSha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+        "checkoutSha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+        "expectedSha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+        "checkoutSha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v17.json",
+        "expectedSha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+        "checkoutSha256": "107f5178e18e93e4a4ef2818abf6d806b4055f39d33be8d3472abfaadbee45f6",
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "mismatches": 0,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+        "expectedSha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654",
+        "checkoutSha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+        "expectedSha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a",
+        "checkoutSha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+        "expectedSha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+        "checkoutSha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+        "expectedSha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+        "checkoutSha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+        "expectedSha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+        "checkoutSha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v17.json",
+        "expectedSha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+        "checkoutSha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+        "match": true
+      }
+    ]
+  }
+}

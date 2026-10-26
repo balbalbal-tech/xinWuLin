@@ -30,7 +30,7 @@ internal static class RootWeaponCombatArithmetic
     private static SourceDamageLifeParameters Read(int source)
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        var c=RootWeaponSourceConfig.Read(source,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,"root-weapons",source+".lua")));
+        var c=RootWeaponSourceConfig.ReadOriginalLiteral(source,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),File.ReadAllBytes(Path.Combine(root,"root-weapons",source+".lua")));
         ValidateConfiguration(c);
         var parameters=SourceDamageLifeParameters.Parse(c.Records.Single(r=>r.Category=="SKILL_MAGIC_DAMAGE_ATTRIB"&&r.Value.StartsWith("damage_life,",StringComparison.Ordinal)));
         if(parameters.Maximum!=0)throw new NotSupportedException("root_weapon_factor_cap_not_admitted");

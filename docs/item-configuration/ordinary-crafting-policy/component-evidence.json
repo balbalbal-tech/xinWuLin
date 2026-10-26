@@ -1,0 +1,19 @@
+{
+  "kind": "historical-policy-slice-and-catalog-component",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "result": [
+    "PASS frozenV1=100/2/3000;recipeDefaultOwnerReceiptJsonIdentical=true;historyCountCases=6;staminaBoundaryCases=5;clockBoundaryCases=4;refundStillFrozenV1Cost=true;noStartTickCancelSaveOrGameplay=true;scope=policy-slice-and-catalog-component"
+  ],
+  "staticProof": {
+    "exactInverseEditAllThreeFiles": true,
+    "onlyFrozenConstConsumerSubstitutions": true,
+    "policyIdAndValuesUnchanged": true,
+    "noRuntimeConfigurationAdded": true,
+    "refundCostStillV1Frozen2": true,
+    "noReceiptOrSaveSchemaChange": true,
+    "noOwnershipOrTransactionGateChange": true
+  },
+  "fullServiceModelRuntimeTested": false,
+  "stageOrSaveInvoked": false,
+  "portableBaselineArgumentAdaptationExecuted": false
+}

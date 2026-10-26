@@ -416,6 +416,10 @@ internal sealed partial class StarterStoryService
         foreach (var action in actions)
         {
             if (action.Kind != StarterStoryActionKind.SourceItem) continue;
+            // Ordinary storage/equipment owns only the original singleton weapon.
+            // Other source-admitted Item grants require the separate MobileV2 adapter.
+            if (action.Text != "0,0,10015,1,1,-1,-1,-1,-1,-1,-1" || action.SourceName != StarterStoryCatalog.RewardName)
+                return "starter_item_capability_unsupported";
             if (nextId > int.MaxValue) return "starter_item_identity_exhausted";
             if (freeCells < 1 || freeWeight < catalog.OriginalReward.Weight) return "starter_inventory_capacity";
             freeCells--; freeWeight -= catalog.OriginalReward.Weight; nextId++;

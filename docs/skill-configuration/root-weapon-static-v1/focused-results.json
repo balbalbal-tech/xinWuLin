@@ -1,0 +1,92 @@
+{
+  "status": "ROOT_WEAPON_STATIC_SOURCE_PASS",
+  "checks": 70,
+  "configurations": [
+    {
+      "sourceSkillId": 116,
+      "level": 1,
+      "configurationSha256": "c100ead391dd03bb7f9ccae9f63149304d51ae4fb322a25ba534dc025982bf98",
+      "configuration": {
+        "SkillId": 116,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_burst_time,12"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 2,
+            "Value": "skill_nextskill_wait_time,4"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 3,
+            "Value": "skill_sub_skill1_probability,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 4,
+            "Value": "skill_sub_skill1_factor,0"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_missle_num,1"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,55,0,45,0,0,80,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      },
+      "masterLine": 110,
+      "masterRowSha256": "33d030f0cf5076bb7e2deb1e47bf752a83a522ca2229c5f672e1b94f7fe1842f"
+    },
+    {
+      "sourceSkillId": 722,
+      "level": 1,
+      "configurationSha256": "8ff9cf33df97ffd89d9e6437901012647278bc2dff54b2e1bbe0776d6f5361bc",
+      "configuration": {
+        "SkillId": 722,
+        "Level": 1,
+        "Records": [
+          {
+            "Category": "SKILL_LEVEL_BASE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_burst_time,36"
+          },
+          {
+            "Category": "SKILL_LEVEL_COST_ATTRIB",
+            "Index": 1,
+            "Value": "cost_mana_point,3"
+          },
+          {
+            "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+            "Index": 1,
+            "Value": "skill_missle_num,3"
+          },
+          {
+            "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+            "Index": 1,
+            "Value": "damage_life,0,0,0,0,0,0,0,30,0,0,0,20,0,100,100"
+          }
+        ],
+        "ManaPointCost": 3
+      },
+      "masterLine": 684,
+      "masterRowSha256": "dfcc58a4a781f2d0a56e89f2a12dc7c098bc9b88d647c3467617477b50ef8ecf"
+    }
+  ],
+  "legacyReadInvoked": false,
+  "resolveRngCastTickReplayLuaGsExecuted": false,
+  "scope": "original bytes, complete L1 configurations, old pure validator, pure factor only"
+}

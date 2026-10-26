@@ -13,7 +13,7 @@ internal sealed class StoredOrdinaryCrafting
     [JsonRequired] public int Generation { get; set; }
     [JsonRequired] public long AdoptionActorRevision { get; set; }
     [JsonRequired] public long AdoptionPlayerRevision { get; set; }
-    [JsonRequired] public int Stamina { get; set; } = 100;
+    [JsonRequired] public int Stamina { get; set; } = OrdinaryCraftingPolicy.InitialStamina;
     [JsonRequired] public List<StoredCraftReceipt> Receipts { get; set; } = [];
 }
 internal sealed class StoredCraftReceipt

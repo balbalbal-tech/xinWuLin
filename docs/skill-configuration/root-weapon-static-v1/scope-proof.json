@@ -1,0 +1,40 @@
+{
+  "baseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "legacyReadRecoveredByInverseExtraction": true,
+  "provenancePreparationExactOldBytes": true,
+  "manifestLoaderAndRequireOriginalUnchanged": true,
+  "consumerExactSingleCallSubstitution": true,
+  "privateLazyOwnershipUnchanged": true,
+  "validateConfigurationAndResolveBodiesByteUnchanged": true,
+  "literalReaderUnchanged": true,
+  "productionStaticCallPath": [
+    "RootWeaponCombatArithmetic private Stick/Spear Lazy",
+    "Read(source)",
+    "RootWeaponSourceConfig.ReadOriginalLiteral",
+    "PrepareOriginal (catalog/level/manifest/path/helper/script identity)",
+    "SourceSkillLiteralReader.ReadLevel (nonexecuting)",
+    "OriginalManaBatch.ReadManaPointCost (pure)",
+    "unchanged ValidateConfiguration (exact 7/4 records)",
+    "SourceDamageLifeParameters.Parse"
+  ],
+  "legacyOnlyVmCallRemains": "RootWeaponSourceConfig.Read -> OriginalManaBatch.ReadLevel -> Reader -> LuaVm",
+  "newPathDoesNotReachVm": true,
+  "currentCostProfileNotRead": true,
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "1c52359fb010c50dcf89198a2d56103dcdd23d861c8ecbceafbb229f37dd1d34"
+  },
+  "focusedChecks": 70,
+  "rootActualHostBuild": "PENDING_ROOT",
+  "rootActualV17Preflight": "PENDING_ROOT",
+  "operationalDelta": "Native Lua availability/load/query failures intentionally disappear for only this existing private consumer path; nonliteral/custom-helper variants accepted by VM may now be rejected after the preserved identity preparation. This is not all old failure-mode equivalence. Legacy Read API still uses its original VM path.",
+  "unchangedDomains": [
+    "existing 116/722 L1 identities",
+    "MP3 exact source record witness and existing runtime cost separation",
+    "exact 7/4 records",
+    "all snapshot/item/owner/health gates",
+    "all RNG/seeds/clock/settlement/receipts/schema"
+  ]
+}

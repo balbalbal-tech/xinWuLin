@@ -1,0 +1,28 @@
+{
+  "status": "V17_SOURCE_CLOSURE_COMPONENT_PASS",
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "879c799f67027887833bdae4283e5f82b1b11492ca30b0cc035bb8233448ba91",
+    "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "compiledChangedProductionFiles": 2,
+    "fullHostGraphBuild": false,
+    "runnerExecuted": false
+  },
+  "sourcePacketFrozen": true,
+  "productionFocusedChecks": 70,
+  "newReviewedPins": 5,
+  "newDeployedPins": 3,
+  "newConfigurationObservations": 2,
+  "previousSourcePinsUnchanged": 84,
+  "resourcesUnchanged": 43,
+  "runtimeSourcesUnchanged": 29,
+  "runtimeCostRowsUnchanged": 26,
+  "historicalLocksUnchanged": 16,
+  "expectedOutputLines": 91,
+  "oldNoncheckpointLinesExpectedIdentical": 88,
+  "onlyOldObservationChange": "checkpointPins.sources 84 -> 89",
+  "allLegacyReadCallsRemainOutsideNewRunnerPath": true,
+  "nativeLuaGsResolveRngCastTickReplayExecuted": false,
+  "rootActualHostAndDeployedPreflight": "PENDING_ROOT"
+}

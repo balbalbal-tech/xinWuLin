@@ -5,7 +5,7 @@ namespace Jianxia2.BusinessHost.OrdinaryCrafting;
 
 internal sealed class OrdinaryCraftingCatalog
 {
-    internal static OrdinaryCraftingRecipe Recipe(int known) => new(1, "窝头", 1, "家传技艺", 1, known, 2, 0, 3000, 54, "unknown", 1, 1, 1, 0, 999);
+    internal static OrdinaryCraftingRecipe Recipe(int known) => new(1, "窝头", 1, "家传技艺", 1, known, OrdinaryCraftingPolicy.Cost, 0, OrdinaryCraftingPolicy.DurationMs, 54, "unknown", 1, 1, 1, 0, 999);
     internal OrdinaryCraftingCatalog(string root)
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
