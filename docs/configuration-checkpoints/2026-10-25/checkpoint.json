@@ -2,637 +2,232 @@
   "schemaVersion": 1,
   "title": "Five-lane configuration checkpoint",
   "snapshot": {
-    "capturedAtUtc": "2026-10-26T01:10:13Z",
+    "capturedAtUtc": "2026-10-26T04:38:14Z",
     "repository": "balbalbal-tech/xinWuLin",
-    "publishedCommit": "66289f1490b907e33a863dd822bc030a01f2f364",
-    "publicationEvidence": "npc_approach",
-    "sourceMirror": "semantic-integration-20261025/src",
-    "scope": "Refresh the existing ledger from the verified NPC approach publication and its recorded parent evidence. Earlier source observations retain their timestamps; no fresh source audit, build, test, service or engine execution.",
+    "publishedCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+    "roundBaseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+    "scope": "Published five-lane delivery reconciliation only. No build, engine or gameplay execution performed by this documentation refresh.",
     "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
     "originalUnityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
     "newMapConversionCommit": "c68294fadf3699c5e9892bf28839a628f893071d",
-    "observedPublishedProductionFiles": [
+    "checkpointPreimagesReadAtCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+    "historicalLedgerEvidenceBaseline": "66289f1490b907e33a863dd822bc030a01f2f364",
+    "publicationEvidenceKeys": [
+      "map105-smoke",
+      "resumed-server",
+      "map105-probe",
+      "resumed-v18",
+      "combined-reach"
+    ],
+    "verifiedPublicationFileOccurrences": 141,
+    "localReceiptPayloadHashMismatches": 0,
+    "remoteVerificationAuthority": "Each of the five publication receipts records remote head and all remote blobs verified; current documentation work also rehashed every corresponding payload or peer file.",
+    "latestPublishedProductionObservations": [
       {
-        "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
-        "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b",
-        "gitBlob": "2591efc286362c38a6de9508a12816ee4cf53358",
-        "publication": "v13",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
+        "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs",
+        "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+        "bytes": 3287,
+        "sha256": "4b9849bae7adfd27f947d97a8a3629254a174bcd81f24561a0468dd0962c2f89",
+        "gitBlob": "a2b11b27cde8dd82c4f59811a7392111eee791c4"
       },
       {
-        "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
-        "sha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160",
-        "gitBlob": "b9c77d0f2101b77936f69f4ae9060daecb7c1681",
-        "publication": "v10",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
+        "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs",
+        "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+        "bytes": 2475,
+        "sha256": "7bf0828f7e4f6e68d0409249b5e2457b1c4bb76c0fc65efadad34d4e4e6df039",
+        "gitBlob": "5ab4c7f1ee8b4cfe48e8af33b127dfd840fb9444"
       },
       {
-        "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
-        "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b",
-        "gitBlob": "cb93949e035626bd005e95bb5b02d3263dffdf85",
-        "publication": "v9",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
-        "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800",
-        "gitBlob": "43d31d27339326f5543442fb20793c7bc265994c",
-        "publication": "v13",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
-        "sha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb",
-        "gitBlob": "a95dcda711d1fb2249933391c590c175fd9e431c",
-        "publication": "v10",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
-        "sha256": "5f84680919369f5e710e942f01f7f8f48356cd274b2707469bf5040fb7b233a7",
-        "gitBlob": "9618ff209b767091b7597d9d82131ee45e3a8001",
-        "publication": "v12",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
-        "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37",
-        "gitBlob": "4c705a2844887c8ad92dc822bc8d2e3bedc988fe",
-        "publication": "v10",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
-        "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718",
-        "gitBlob": "8cd002ca15696f4fe6500d0bfa82225bd4d0c2d6",
-        "publication": "v10",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
-        "sha256": "27b7a8f9ae1245118d03db1a1ef06b922b25bc74b1ee2a34d221caa85810fb98",
-        "gitBlob": "5cf92e3e8992e5cd618e17f776801facd3c5119d",
-        "publication": "v9",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
-        "sha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
-        "gitBlob": "5aaf68ccf09a4054c1ba51afea0342dc5c7bbf70",
-        "publication": "v9",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
-        "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b",
-        "gitBlob": "c8e54a65cd22b97c84f9e854b4bc1b65857cefed",
-        "publication": "v11",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileDachengPassive.cs",
-        "sha256": "6ef932229b1a60884c2f52a7a4abe2aaddf2f0c40cc549d782119555220c706c",
-        "gitBlob": "84150863b9dda12f93e73b47d93162cac0b36f56",
-        "publication": "v9",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs",
-        "sha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
-        "gitBlob": "4d168b8c51420b851397c29082cfb3bf83d8dccf",
-        "publication": "reserve_female",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
-        "sha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
-        "gitBlob": "7d06d372fba06e72c257688ac76659076bdcac45",
-        "publication": "task_medicine",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileMedicineSource.cs",
-        "sha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
-        "gitBlob": "d21371b460d382a9f8214e583eac643125ae427c",
-        "publication": "task_medicine",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileRootMedicine.cs",
-        "sha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
-        "gitBlob": "b42d045fd4d3af6615ac3df6667738c2f2eff71d",
-        "publication": "task_medicine",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs",
-        "sha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
-        "gitBlob": "bbc7e8c50441e4816adc47a08a5e31d067fed09e",
-        "publication": "root_metadata",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/MobileImmediateMedicineCatalog.cs",
-        "sha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
-        "gitBlob": "ad2c1cba8a2e48133a57cf143637730f40863677",
-        "publication": "task_medicine",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/MobilePracticeMissileSource.cs",
-        "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
-        "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d",
-        "publication": "v10",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/SourceMonsterScriptInitialHash.cs",
-        "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
-        "gitBlob": "5c642ea8ffebea44de84fd1e06510b9b55e0ea5b",
-        "publication": "npc_script",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
-      },
-      {
-        "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
-        "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
-        "gitBlob": "ad48cf70220e460cf24496b4839d7762ff950490",
-        "publication": "reserve_female",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
+        "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs",
+        "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+        "bytes": 20809,
+        "sha256": "9b393963428d0c7d5d9287b99173dcddc6ba4ca8fc6fc91c9489bc281bd2bbbd",
+        "gitBlob": "7972f2de96f9cc2cf58ab92ae295b596bfc7d793"
       },
       {
         "path": "server-business/Online/StarterStory/StarterStoryService.cs",
-        "sha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
-        "gitBlob": "22d0aafe22f9bc9f7188727d3c9e9747b4774574",
-        "publication": "task_medicine",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T20:01:21Z"
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 38352,
+        "sha256": "733c53141fdac17e07af1f4eac198c9e2370f164c720d2a5dbe4ad2e5a683069",
+        "gitBlob": "417b04aa5bf3ee5d2818180ac7b4c87ce29999f8"
       },
       {
-        "path": "server-business/Online/MobileNpc701OriginalParameters.cs",
-        "sha256": "77f604c0d1c4640a2a8dbe16d11e2fb1f3542f0a47f26694521d1ba6904e7c8d",
-        "gitBlob": "959d8724036623e011cbd0c2b4d3521a4f2add88",
-        "publication": "v14",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T21:03:33Z"
+        "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+        "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+        "bytes": 6106,
+        "sha256": "180970338f623f30fbc0e6c3445d8eea4887b920087935272ae3fca98c955654",
+        "gitBlob": "eafa7791b8eaf92f0783f557c5d507781507a2cd"
       },
       {
-        "path": "server-business/Online/MobileNpc701PracticeSource.cs",
-        "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c",
-        "gitBlob": "80e0b8a6092970ed8ff3fe06bd029a010b26ff8e",
-        "publication": "v14",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T21:03:33Z"
+        "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+        "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+        "bytes": 11365,
+        "sha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a",
+        "gitBlob": "ba33f0bda900d4589f595b0a7c145dd29f1b089a"
       },
       {
-        "path": "server-business/Online/MobileNpc701RootSource.cs",
-        "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a",
-        "gitBlob": "9ac5e81c5ed60c7407b6e7f332dfa400ce116933",
-        "publication": "v14",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T21:03:33Z"
-      }
-    ],
-    "priorProductionHashesObservedAtUtc": "2026-10-25T20:01:21Z",
-    "observedOriginalResources": [
-      {
-        "path": "server-business/Online/CombatSkills/Resources/npc701/701.lua",
-        "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
-        "gitBlob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
-        "publication": "v14",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-25T21:03:33Z"
-      }
-    ],
-    "checkpointPreimagePublication": "f04fe89af461f65c95295960992dae2ad349e204",
-    "checkpointPreimageUnchangedThroughBaseline": true,
-    "newPublishedProductionObservations": [
-      {
-        "path": "client/Business/MobileBootstrapAssets.cs",
-        "sha256": "6b3fd466f6a228c16fe2b5275cceea1b3558e1c15cdd9f03384afc706f6304bf",
-        "gitBlob": "63f9f07db9425315897f79803a597dd3f6fe601e",
-        "publication": "map_carrier",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "client/QA/NewMapNavigationProbe.cs",
+        "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+        "bytes": 2455,
+        "sha256": "bab65e819b2b0e6c4e7484e09a2b3421ed1d6e6524c5e36fafedab961ec57794",
+        "gitBlob": "94fde748f85e83122dcec7db017a50b194b6c17a"
       },
       {
         "path": "client/QA/NewMapTestCarrier.cs",
-        "sha256": "9db29fca78d3d5213db49421850c4d3161343decad96c3cc4b2dfb63ac3939d1",
-        "gitBlob": "8d98b914848d1f572d2d8bdd1b652ed3e72da406",
-        "publication": "map105_local",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "client/QA/NewMapTestCarrier.tscn",
-        "sha256": "e8326f14e72421695ac61e72306c14ec4124738d2898b90c69a4e36a787a95b1",
-        "gitBlob": "4a48ea5ac8db116a1420d3591e58a94727673e84",
-        "publication": "map105_local",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "client/QA/NewMapTestCarrierContract.cs",
-        "sha256": "ee2456194817364569281541dea947b61c0d39833bc2231d465bbadc39fe156b",
-        "gitBlob": "689fdf4f04f2e687244ddb1271ac092a6beb21b0",
-        "publication": "map105_local",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "client/World/MapLoader.cs",
-        "sha256": "6554e32086fe7f9225aaba6c579ae3f27262c1bba2f9e10441e777f0329e6a80",
-        "gitBlob": "2437cd980c12b8841dab17d4f819bf4606ff6d55",
-        "publication": "map_preparation",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "client/assets/config/new-map-test-carrier-v1.json",
-        "sha256": "eae8dcfbb1bb81f6f10d23ea2244b834a7f41e6c33dd08bae914a96ace870667",
-        "gitBlob": "051362aa0bb6be67c9610fe2a51a313457789dcd",
-        "publication": "map105_local",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
-        "sha256": "9c9f40f0253424598262aacdb0b4dac361025f9b47d849b876e805746c060176",
-        "gitBlob": "003d7e2ca418c485bbb7a422268e8207b4ca7ea0",
-        "publication": "v15",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
-        "sha256": "26739653846a098f165258567df0251ce614b80b83018a44ef0731a52330e3fd",
-        "gitBlob": "739863e0550a3da6faf4a2c3d3820ac4e6f0234e",
-        "publication": "v15",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
-        "sha256": "6de96cab518388798990f735e39dda6995e2bc23f4bc1a88b8487a201d4640a8",
-        "gitBlob": "bc313e124383873878b273984d0b5e5c052f3483",
-        "publication": "v15",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
-        "sha256": "2cbd6379d947ff04b4133e6de6e439ab56db839a6addf5c5c05b5e6a5b275e96",
-        "gitBlob": "c249213a16c712ec7ac8a345082a63092953aedb",
-        "publication": "v15",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/BusinessServer.MobileRootMedicine.cs",
-        "sha256": "5afb376c72ae791855440474b09b1c0664075ab56afbfe81a07724d9cffc170e",
-        "gitBlob": "df3f70fa8262d18ebfbc206bd7a09004a8a9f630",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
-        "sha256": "416601c3414d7bbb0baaf61294d82fd957f9501791c7153c625e91f78721a269",
-        "gitBlob": "6e22907bf607d8525fcb04ab1e6fb10f54ed892f",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
-        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
-        "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
-        "publication": "v15",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
-        "sha256": "f9c19c913002c93c88ef8292a2f0ec6596818ccadc83d212c5fb9325a30199f3",
-        "gitBlob": "707b25c1ac84bf8b566cbf9c2d05c96c06dcb6c6",
-        "publication": "read_guards",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
-        "sha256": "ed0f433d58b3aa22f2dd461915d14c6f97df2af596e300a96e0b581b51773c73",
-        "gitBlob": "fa9780a493c0f6aeebd4beeba41d9cf6ea636340",
-        "publication": "new_three_lane",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
-        "sha256": "83a5007d711e8ce6186401058cd34345330789356d6cc39b8f57152756d73a50",
-        "gitBlob": "39514cfae6cb80d9d6b4d3f525e5598f1a5e56d9",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs",
-        "sha256": "331f95e12cc58bbc39e6f15a249488e72cb77db4be95d2e73c5ccafc3b94e089",
-        "gitBlob": "5a95c9cbdc2091ecd8000dc3496287964546be6f",
-        "publication": "new_three_lane",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
-        "sha256": "27066f5bade7079727be363b2cd9ddc69b00b224a34d5d927227c6eab8499123",
-        "gitBlob": "8109aa7a8483a7cc3af317e889fd1a2d381ac4dc",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+        "bytes": 6555,
+        "sha256": "f90c6279a38109909e620eadaff5701e68529a9c6f3d0cfc77ea205a9c9709a8",
+        "gitBlob": "7a8357681b96be0715b8e57fb22c7449d7da4c34"
       },
       {
         "path": "server-business/Online/ConfiguredMedicineCatalog.cs",
-        "sha256": "abd97458fc077280b536822c6e10426d101deb12c53b24c875a2729b44a5f49f",
-        "gitBlob": "89621e017ace39cecc4b96794e93a63194981c8f",
-        "publication": "read_guards",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "commit": "671095c237d3900e72f8492c72eea820072a112a",
+        "bytes": 6565,
+        "sha256": "459d8d3f78791d39a38c762d039b427d71f8b74a233761d7309a1196c0afb20d",
+        "gitBlob": "610b4f4c476d8d77b4b68e36ab1454e28b102c45"
       },
       {
-        "path": "server-business/Online/ConfiguredMedicineSupplyCapacity.cs",
-        "sha256": "1734eee3f90e7b5698dd1aafb4e84d648077c34593eeb1949a5ccdcc12b2c3eb",
-        "gitBlob": "8acd49e4c20c7dafb6cee2c085eec7e9fb0fbaa6",
-        "publication": "new_three_lane",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+        "commit": "671095c237d3900e72f8492c72eea820072a112a",
+        "bytes": 4407,
+        "sha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38",
+        "gitBlob": "f9c9588359f6da7fb9ae639ec53789e4892d4040"
       },
       {
-        "path": "server-business/Online/ConfiguredMedicineSupplyProfile.cs",
-        "sha256": "8478ebeb9450d1fd24c47969224b7d49e282bb9a06e4e93aff9eb9fc0da95a16",
-        "gitBlob": "eae3a061056bab3e92e9766d58dfc2a33223075a",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+        "commit": "671095c237d3900e72f8492c72eea820072a112a",
+        "bytes": 9853,
+        "sha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779",
+        "gitBlob": "cf77da02685fd25c7aa6f9fa59d648bab55403c9"
       },
       {
-        "path": "server-business/Online/GsWeaponSourceCatalog.cs",
-        "sha256": "1793f242a7441d2a0e4b103d90345a5e9484ce4edfb742058d68af94f094e1ee",
-        "gitBlob": "a59f1435806e5ea2039b5f571344a66ef75cc152",
-        "publication": "v16",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+        "commit": "671095c237d3900e72f8492c72eea820072a112a",
+        "bytes": 4536,
+        "sha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81",
+        "gitBlob": "dd209c586ab3bec063c41cb4216c77b1d84402d0"
       },
       {
-        "path": "server-business/Online/MedicineConfigurationBytes.cs",
-        "sha256": "9f3af97dd7300c22bd15c565629019871d2c7d170ab8d6977caedecfe3f605fa",
-        "gitBlob": "7ad306b7e9025bcee1f0b4f03a36b5a65906abae",
-        "publication": "read_guards",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 14588,
+        "sha256": "72b6f8948ea649a320d373f47fb575ccc7e4da9405f7a6c581af665d700d94ce",
+        "gitBlob": "bc80e84bc776fb828bea7c7301fde10ee0108a41"
       },
       {
-        "path": "server-business/Online/MedicineConfigurationJson.cs",
-        "sha256": "4130f1f9a9825b0397f419b1179bcf7662fde0e2ddde57f13933091e653c182e",
-        "gitBlob": "7fc928a68446a5038e5e0427a80be2cfc69e8ed1",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/CombatTestItems/ConfiguredConsumableCatalog.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 7931,
+        "sha256": "0e61b4f1adb867ebbf34b44e0612faa25aef89993a9089c880c6807b6f6a1ac6",
+        "gitBlob": "09f47ec7bdd61dcc8c019f10db0ccb2c9529af52"
       },
       {
-        "path": "server-business/Online/MobileMedicineDefinitionRegistry.cs",
-        "sha256": "d58277654f0952193268afedab0e11cb7a4da68df1563cb51df2cdf9e30c1b42",
-        "gitBlob": "e9567ad516c1824534e81d99761cbb8173845ac9",
-        "publication": "read_guards",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "server-business/Online/CombatTestItems/NewConsumableCooldownPolicy.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 3689,
+        "sha256": "639c68606c63d8c7df76b7574d90e38dcf8180f4a5c6e90881e5541a1f7acd65",
+        "gitBlob": "7072b067ec8ceeaa2e0359247e7c72e2c6eff9f8"
       },
       {
-        "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
-        "sha256": "c7d2a261a64838133e522a620422d7bbc6e14e72572291409aaebc733f1bb8d9",
-        "gitBlob": "7dc68919ce29324d27a052162b22640eeea148eb",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "shared/NavigationMesh.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 16146,
+        "sha256": "19d3405e214c18429ee1623b41f85c2eca3263eada1faa0e9f4885e365de2d74",
+        "gitBlob": "66405d19dde5cae8f0e3f0c0fa9763e4df410918"
       },
       {
-        "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
-        "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820",
-        "gitBlob": "7d2101132315e85ebb513accd3d9dfe192fab0e6",
-        "publication": "new_followup",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
+        "path": "client/Business/BusinessMain.CombatTestClickAttack.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 6622,
+        "sha256": "21a23a7d9b57260175b41de6825c1332fcbf94ae7130e04917e602e5b602243d",
+        "gitBlob": "6a2bce7c4bac36ee6fd94f3737f705c3ee5d4dac"
       },
       {
-        "path": "shared/New_MapBundleIdentityContract.cs",
-        "sha256": "fd848bf8c6c224804a381d49ae471a60f76f83257eace34e51f6fdea3ec30d91",
-        "gitBlob": "71fe2660f1746efefbe4372b4ad0adeef697a984",
-        "publication": "map_carrier",
-        "matchesPublishedBlob": true,
-        "observedAtUtc": "2026-10-26T00:12:02Z",
-        "observationKind": "selected current source mirror"
-      }
-    ],
-    "priorObservationBoundary": "All earlier source observation lists retain their original timestamps and historical meanings. Only the 15 published NPC approach production hashes below are added from the verified receipt and frozen parent source evidence.",
-    "latestPublishedProductionObservations": [
+        "path": "client/Business/CombatTestAttackPlanner.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 5424,
+        "sha256": "97664941d4ab8189ab13846d983c20bdf692197966f674d168276d2f59b94ca8",
+        "gitBlob": "64b2e9c24f2fdc9c22a7de68ffc6f7e2b61f0034"
+      },
+      {
+        "path": "client/Business/CombatTestClickAttackIntent.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 5645,
+        "sha256": "9d6100e4bf83a4844a3b95083628604419f53480727bde23c187274e5af31ffa",
+        "gitBlob": "a09886c023509de34df479ed2aba1cd1bfea7341"
+      },
+      {
+        "path": "client/Business/CombatTestEnvelope.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 16304,
+        "sha256": "89daf83c8034ac38b83d06bb3cc04a44a4fa01e92711626ff139e3d732436a4c",
+        "gitBlob": "9cec2294620868ec1fcc64c2102df122fee0cd31"
+      },
+      {
+        "path": "client/Business/CombatTestWorldSyncBuffer.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 5175,
+        "sha256": "8bdc44c0c8b4d397388a100196bd32530dab377771c96207a03a87caede36353",
+        "gitBlob": "65e52c30f84c600e03b2ee890dae59444de5f677"
+      },
+      {
+        "path": "client/World/MapLoader.CombatTestAttack.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 593,
+        "sha256": "7ba1b26518ce96a9d74bcb458daf14dcbf1f1fcbeaca1634e779b7043ef2eb5c",
+        "gitBlob": "c760c677c7912feec5a10c54113f5bfd681a72e3"
+      },
       {
         "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
-        "sha256": "33f8921ba6b47e28819f649ca9e3c52a5f363f7d13317c54c12732f4d278f67b",
-        "gitBlob": "b47a3155cada41d0735aaa0e3ed37d1da647511c",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 10950,
+        "sha256": "d9d1cce485446afde28d5915e8c8f3437b035c55bcfe594710e437fc72f82047",
+        "gitBlob": "31acac213984abd3d62416cf6aa08e49a4f341e1"
       },
       {
-        "path": "server-business/Online/BusinessServer.CombatTestRespawn.cs",
-        "sha256": "8e77ead17d0575216cb36c1b169874210056bf2732c9263897b67e3253e5478c",
-        "gitBlob": "048d356ead1624449cf89d67d7f30bf848b72c5f",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "server-business/Online/BusinessServer.CombatTestWorldSync.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 6217,
+        "sha256": "80da6ffc8ee46316aae58ca82df38be1a290935e901a00c48efe4421b48ab971",
+        "gitBlob": "8a215052866a3cabefd2c0148b6fd7fe3e09ea73"
       },
       {
-        "path": "server-business/Online/BusinessStore.CombatTest.cs",
-        "sha256": "b21c7460dfcd91a7b831d664c16b51c3d11ae8a8abb1a81b6199ca329dd73075",
-        "gitBlob": "689f480875169b8b82059d32c310ff6a1a15cde2",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "shared/CombatTestProtocol.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 7015,
+        "sha256": "db2785c7799dea8b10e828b3ae8df25af4a827342b75cf96fe3fd504860a135e",
+        "gitBlob": "f501e257bef187f7d8cb132e40fc5c271dec636f"
       },
       {
-        "path": "server-business/Online/CombatTest/CombatTestApproachPolicy.cs",
-        "sha256": "6a3a83bea796ee1480a232504fbb5100335b02ddf56017d5d8d71f5f4ae21b08",
-        "gitBlob": "5ad08229ac9712d66b4d75a1ad06ff6bd4ef469c",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "server-business/Online/ActiveSkills/BawangSourceConfig.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 8108,
+        "sha256": "7cb61be045e9a699c49e7c8efd905863efcbfb8566b4e0558c36fabf5d79a0a2",
+        "gitBlob": "021238598162117e601f60c748ddbaea9a8620f6"
       },
       {
-        "path": "server-business/Online/CombatTest/CombatTestCombatModels.cs",
-        "sha256": "fb147a2cbc36a185403c80d660ee57a263f754cae1be7b109b4f1f9d86e8d36b",
-        "gitBlob": "8040565ef4f9c6de807b65641483c081742ca128",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 4380,
+        "sha256": "38a3a8a03b80726d356a73044fa3ac11a4ae385d4fb918888932d8e9def2706f",
+        "gitBlob": "a2265ec61bc4e980df2bb341129147bde04e1f79"
       },
       {
-        "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
-        "sha256": "862d5784571d146f020a4bc86c3d559a0322fc35ec9a5281348fb6b440ed2b0a",
-        "gitBlob": "e5b2ce314b5742173a99ba3cd6afa34684aa5d0d",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "server-business/Online/ActiveSkills/LiuheSourceConfig.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 7373,
+        "sha256": "071afddb101d9a1899436f08235b8564b2e058be3a641b08a8f1ecd68c7086e5",
+        "gitBlob": "9921beb4d0fd317718a6857ea8ba37e23e40a0f7"
       },
       {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs",
-        "sha256": "527fcd57336986a46714859e268a2cf251d52c1e256f924c7a4797cd7bd276fa",
-        "gitBlob": "dfadd0f414501a8728b1c5b27502ccff25c32598",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
-        "sha256": "823dd384db3f2c6e7510347a83eea72f017e4684e68f596c403cf10f4b5b1d28",
-        "gitBlob": "721c7895075570636106fec39c86f7650c68acea",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
-        "sha256": "4385b681820611ab44fe5e93c6e42d49e8984820893194de731e4f4f07fd2a2b",
-        "gitBlob": "2d560886a0f4cb1b2c1eb76fb31c02abab71dd76",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
-        "sha256": "ae1e8adf35456b0dab8c0b16e9f6a2971fd70e3d8914e5a8e2662cf5acab3938",
-        "gitBlob": "3bf6fe8595a745cb02aa34ca73cbe5541bb0fcb6",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
-        "sha256": "8f8ac8c853192b4a84c5396c8ab9c0a9749d3d9ceb1b34fe3c35606bb11f7aea",
-        "gitBlob": "0e9da8052cb0d72b8f12cc3acd86f8d342a2a0b4",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestModels.cs",
-        "sha256": "24624e53608231a9bc04aba596b774eac8a56ba733d86f046dfa9f3b4cfa89d4",
-        "gitBlob": "0b58fd06e80e1525e747e6decfbd7514c73a794f",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestService.Respawn.cs",
-        "sha256": "ed4060debe49d0321a592a0f1405a6e19b080c5b437eaae2fc9a8a2053e9a8bf",
-        "gitBlob": "68895ae0f7560ebf66b22cd2bd64ed4f981e48d9",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestService.Validation.cs",
-        "sha256": "268f80a93f0cfdeb86215107fac2395c6cfc650203bd99ebc89b281168acf7da",
-        "gitBlob": "444d85d108f89faa52c2e55ca6ddcf2a5e43380a",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
-      },
-      {
-        "path": "server-business/Online/CombatTest/CombatTestService.cs",
-        "sha256": "f4f454f3f5d45ca8453613f4672023c8a6313eb44bfe70201a9a92ead2e59a8e",
-        "gitBlob": "79e51eeda542e3d507a1785c0127bab24c3222d1",
-        "publication": "npc_approach",
-        "matchesPublishedBlob": true,
-        "matchesRecordedActualHostPdb": true,
-        "observedAtUtc": "2026-10-26T01:10:13Z",
-        "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+        "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+        "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+        "bytes": 3698,
+        "sha256": "c92d0687273169f01758a8f8b7331d0cebecbe4a38d72d7e2cb9a8f12c80d3eb",
+        "gitBlob": "c09ccd3d94c9820b88301e79e51238ae2a241104"
       }
-    ]
+    ],
+    "priorObservations": "Retained unchanged in snapshotHistory and existing publication entries; not represented as newly re-executed checks."
   },
   "readinessLevels": [
     "imported_source_bytes",
@@ -665,9 +260,13 @@
       "evidencePaths": [
         "docs/skill-configuration/ordinary-l1-rows-v1/README.md",
         "docs/skill-configuration/existing-child-l1-v1/README.md",
-        "docs/skill-configuration/gs35-legacy-live-v1/parent-integration.v15.json"
+        "docs/skill-configuration/gs35-legacy-live-v1/parent-integration.v15.json",
+        "docs/skill-configuration/root-weapon-static-v1/README.md",
+        "docs/skill-configuration/pinned-damage-static-v1/README.md",
+        "docs/skill-configuration/beggar-static-v1/README.md"
       ],
-      "workstreamStatus": "open; published checkpoint is not project completion"
+      "workstreamStatus": "open; user requested continued five-lane advancement; each delivery is a checkpoint, not a stopping condition",
+      "newConsumerBoundary": "Static original reads only for existing private L1 owners. Legacy and aggregate readers can still require Lua; parser failure semantics differ intentionally. No cast/level/child/effect admission expansion."
     },
     {
       "id": "npc_monster",
@@ -697,10 +296,12 @@
         "docs/npc701-configuration/CONSUMER-BINDING.md",
         "docs/npc701-configuration/parent-integration.v14.json",
         "docs/NEW-COMBAT-TEST-DISCRETE-APPROACH.md",
-        "docs/verification/npc-discrete-approach-20261026/parent-integrity.json"
+        "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
+        "docs/NEW-COMBAT-TEST-CONFIGURED-CLICK-REACH.md"
       ],
       "newPolicyBoundary": "Optional NEW retaliation and narrowing-only target range preserve null/default JSON and hash; duplicate rule fields fail closed. Published discrete approach is separately default-off and fresh-only, binds the whole rules hash, rejects old-world migration, and uses a bounded persisted movement journal. It does not recover natural AI, original speed, heading or animation.",
-      "workstreamStatus": "open; published checkpoint is not project completion"
+      "workstreamStatus": "open; user requested continued five-lane advancement; each delivery is a checkpoint, not a stopping condition",
+      "configuredReachCompatibility": "Explicit minimum below 0.5 requires matching V2 client; default V1/null bytes unchanged. Planner hint grants no cast. Original AI gaps unchanged."
     },
     {
       "id": "task",
@@ -727,10 +328,15 @@
       "evidencePaths": [
         "docs/source-task-finish-consumption/README.md",
         "docs/source-task-db-producer-boundary/README.md",
-        "docs/source-task-item-accept-optin/README.md"
+        "docs/source-task-item-accept-optin/README.md",
+        "docs/task-configuration/ordinary-item-capability-gate/README.md",
+        "docs/task-configuration/ordinary-chain-precheck/README.md",
+        "docs/task-configuration/ordinary-accept-cash-precheck/README.md",
+        "docs/task-configuration/ordinary-variable-precheck/README.md"
       ],
-      "newPolicyBoundary": "NEW override shape/path failures close; one-stream task reader bounds bytes; only MobileV2 intersects its prior nonnegative terminal values with signed Int32 persistence. No task or variable admission expansion.",
-      "workstreamStatus": "open; published checkpoint is not project completion"
+      "newPolicyBoundary": "Ordinary Item/chain/cash/variable phase gates now reject incompatible NEW overrides before effects while preserving documented error order. 261-263 variable projection is storage-contract checking, not state repair; MobileV2 and later handlers remain independent.",
+      "workstreamStatus": "open; user requested continued five-lane advancement; each delivery is a checkpoint, not a stopping condition",
+      "shippingOriginalTaskIdsScope": "Specific default StarterStory original cohort only; not the number of tasks in the whole game."
     },
     {
       "id": "item",
@@ -752,10 +358,13 @@
       "evidencePaths": [
         "docs/item-configuration/native-restrictions/GANG_TOKEN_ADAPTER.md",
         "docs/item-configuration/native-base-scalar-initial-write/README.md",
-        "docs/item-configuration/native-admission/REPORT.md"
+        "docs/item-configuration/native-admission/REPORT.md",
+        "docs/item-configuration/ordinary-crafting-policy/README.md",
+        "docs/item-configuration/medicine-index-snapshot/README.md",
+        "docs/item-configuration/deployment-bounded-read/README.md"
       ],
-      "newPolicyBoundary": "Existing NEW medicine capacity, exact requested definition, duplicate-property and bounded-read guards are published. Existing weapon source reads capture Length once. Original equip/use/grant authority gaps remain.",
-      "workstreamStatus": "open; published checkpoint is not project completion"
+      "newPolicyBoundary": "Frozen V1 crafting constants consumed; medicine uses one index snapshot per applicable call/enumeration; three deployment reads use captured same-handle lengths. No historic archive removal, hot-edit permission, complete filesystem atomicity or native equip/use/grant expansion.",
+      "workstreamStatus": "open; user requested continued five-lane advancement; each delivery is a checkpoint, not a stopping condition"
     },
     {
       "id": "map",
@@ -796,7 +405,10 @@
         "docs/map-source-linkage/ADDRESSABLE-REGISTRY.md",
         "docs/mobile-map-policy/CARRIER-BUNDLE-CONSUMPTION.md",
         "docs/mobile-map-policy/MAP-LOADER-PREPARATION.md",
-        "docs/mobile-map-policy/LOCAL-MAP105-TEST-CARRIER.md"
+        "docs/mobile-map-policy/LOCAL-MAP105-TEST-CARRIER.md",
+        "docs/mobile-map-policy/local-map105-headless-smoke.json",
+        "docs/mobile-map-policy/LOCAL-MAP105-NAVIGATION-PROBE.md",
+        "docs/mobile-map-policy/NAVIGATION-SPAWN-RADIUS-CONTRACT.md"
       ],
       "originalBatchStatus": "All 29 original recovered scenes have published static audit coverage: 24 narrow declared exported-byte-closed and 5 partial. This is not readiness for all 189 client maps.",
       "newConsumerBoundary": "Shared identity and preparation-before-loader-retirement are published for existing consumers. The independent local map105 test scene is default-off, has no network/save/player/NPC/story creation and does not expand online map admission.",
@@ -807,11 +419,17 @@
         "published": true,
         "payloadFilesVerified": 117,
         "cpuChecksRecorded": 12,
-        "engineExecuted": false,
+        "engineExecuted": true,
         "gpuAcceptance": false,
-        "onlineAdmissionExpanded": false
+        "onlineAdmissionExpanded": false,
+        "engineExecutionScope": "one official Mono headless run, 2 frames/2 seconds before later probe",
+        "engineRunCount": 1,
+        "laterProbeEngineExecuted": false,
+        "laterProbePureChecks": 18,
+        "wholeScenePhysicsVerified": false,
+        "originalGsPairingRecovered": false
       },
-      "workstreamStatus": "open; published checkpoint is not project completion"
+      "workstreamStatus": "open; user requested continued five-lane advancement; each delivery is a checkpoint, not a stopping condition"
     }
   ],
   "completedBindings": [
@@ -1180,37 +798,126 @@
       "remoteBlobsVerifiedInReceipt": true,
       "remoteVerifiedFileCount": 36,
       "actualHostFixtureResultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
+    },
+    "map105-smoke": {
+      "status": "published",
+      "commit": "514f535f5260bc96961990191a3b77f32e1d45cc",
+      "parent": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+      "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-headless-smoke.json",
+      "evidenceSha256": "c64235ef44cae9190dc8f5ac412a37c0e2a06af22c67fabb6c14f983544129b1",
+      "evidenceGitBlob": "aca46adb74980859bb71eec3a2714a01ad2ed366",
+      "remoteHeadVerifiedInReceipt": true,
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 2,
+      "localReceiptPayloadVerifiedFileOccurrences": 2
+    },
+    "resumed-server": {
+      "status": "published",
+      "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+      "parent": "514f535f5260bc96961990191a3b77f32e1d45cc",
+      "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/resumed-server/parent-integration.json",
+      "evidenceSha256": "9203d15519b5cc1a6891d8c78b17febe7d5ab84c78617b61340387eaf176dea0",
+      "evidenceGitBlob": "49d985355af270eb5436fa6e2e8414d7846e60d6",
+      "remoteHeadVerifiedInReceipt": true,
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 32,
+      "localReceiptPayloadVerifiedFileOccurrences": 32
+    },
+    "map105-probe": {
+      "status": "published",
+      "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+      "parent": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+      "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-navigation-probe-check.json",
+      "evidenceSha256": "168bfb59e9b8e0f2d862c8d83325492c7e790d9ff492ef40a24f955d63506189",
+      "evidenceGitBlob": "b80d9c44de99104044afa301769498b7a3fef6c7",
+      "remoteHeadVerifiedInReceipt": true,
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 8,
+      "localReceiptPayloadVerifiedFileOccurrences": 8
+    },
+    "resumed-v18": {
+      "status": "published",
+      "commit": "671095c237d3900e72f8492c72eea820072a112a",
+      "parent": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+      "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/pinned-damage-server/parent-integration.json",
+      "evidenceSha256": "c4165e5ac6b1e9f926ea254b27aa92f53fd0386142cffd8a4622cf7e0d12e685",
+      "evidenceGitBlob": "ef95ffdb25b7a2f01809cf4fdae049db37faa63f",
+      "remoteHeadVerifiedInReceipt": true,
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 34,
+      "localReceiptPayloadVerifiedFileOccurrences": 34
+    },
+    "combined-reach": {
+      "status": "published",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "parent": "671095c237d3900e72f8492c72eea820072a112a",
+      "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+      "evidenceSha256": "9e871c67259ce4a86cecacd3ddba4fc6aa80c90a855507b95cc572089f5d785d",
+      "evidenceGitBlob": "b9d50a986629e24668b47b647b9ddb046076ebaf",
+      "remoteHeadVerifiedInReceipt": true,
+      "remoteBlobsVerifiedInReceipt": true,
+      "remoteVerifiedFileCount": 65,
+      "localReceiptPayloadVerifiedFileOccurrences": 65
     }
   },
   "latestRecordedIntegrity": {
-    "publication": "npc_approach",
-    "hostDllSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
-    "hostPdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+    "publication": "combined-reach",
+    "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+    "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+    "hostDllSha256": "a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952",
+    "hostPdbSha256": "3d3343eb7f471d27dd42acc3f93256e20a4d349ce0eaf76670e631075f0ac3cc",
     "sourceDocuments": 689,
     "mismatches": 0,
     "hostBuildWarnings": 0,
     "hostBuildErrors": 0,
-    "preflightLines": 89,
-    "preflightResultSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
-    "allPriorV15LinesByteIdentical": true,
-    "sourcePins": 84,
+    "shared": {
+      "dllSha256": "baadea8c86a0b6d8eb21be23d95f6dd6ff7cabbc09f1460741a343f2f6b674f6",
+      "pdbSha256": "d53d336233f693e27dfab171c08cc191e3b1e38bcd121f3916548234813fccec",
+      "documentCount": 174,
+      "mismatchCount": 0
+    },
+    "preflightVersion": 19,
+    "preflightLines": 98,
+    "preflightResultSha256": "4e2e66e15c853a81b6d8c4bf8ea1f549c798cf9c0dce216847749f428fae4e00",
+    "sourcePins": 107,
     "resourcePins": 43,
     "runtimeSourcePins": 29,
     "runtimeCostRows": 26,
-    "meaning": "Recorded actual Host/PDB, unchanged default V16 preflight and bounded actual-Host fixture runs (51 no-cast checks plus 29 legal C# proxy checks including three casts/RNG). Not complete gameplay/network/engine acceptance; nothing was rerun by this documentation refresh.",
-    "preflightVersion": 16,
-    "allPriorV16LinesByteIdentical": true,
-    "repositoryEvidencePath": "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
-    "actualHostFocusedChecks": {
-      "basicNoCast": 51,
-      "legalCSharpProxy": 29,
-      "acceptedCSharpCasts": 3,
-      "existingCSharpRngExecuted": true,
-      "historicalPure17Repeated": false,
-      "resultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
-    }
+    "priorV18NoncheckpointLinesByteIdentical": 95,
+    "oldRowsPreservedAsOrderedSubsequence": true,
+    "wholeV18FileByteIdentical": false,
+    "preflightNewObservations": 2,
+    "preflightRepositoryPath": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/preflight.v19.jsonl",
+    "preflightBuildWarnings": 0,
+    "preflightBuildErrors": 0,
+    "actualHostPureChecks": {
+      "checks": 52,
+      "actualRootHostUsed": true,
+      "runtimeCopiedAssembliesMatchInputs": true,
+      "casts": 0,
+      "network": 0,
+      "engine": 0,
+      "saves": 0,
+      "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/client-final/RESULT.json"
+    },
+    "meaning": "Actual combined Host/Shared compile and PDB identity plus configuration-only preflight; separate final complete client compilation and 52 pure configured-click checks. Not original AI, full gameplay, CI or deployment acceptance."
   },
-  "pendingWork": [],
+  "pendingWork": [
+    {
+      "lane": "map",
+      "status": "candidate-under-review-not-integrated-not-published",
+      "target": "navigation bounded-read",
+      "nextAction": "finish bounded-reader evidence and review, then integrate only the verified candidate",
+      "countsAsPublished": false
+    },
+    {
+      "lane": "skill",
+      "status": "candidate-under-review-not-integrated-not-published",
+      "target": "2336/2337 static parameter consumers",
+      "nextAction": "verify original-byte/static-parser/consumer boundaries and existing gates before integration",
+      "countsAsPublished": false
+    }
+  ],
   "dependencyChanges": [
     "Static Dacheng/Mingjing consumers remove native Lua load/query dependency; separate legacy APIs retained.",
     "Fixed medicine relocates loose-file errors to canonical-source errors; direct Load(path) and NEW paths retained.",
@@ -1241,7 +948,8 @@
     "Do not promote local pending artifacts into published coverage.",
     "Preserve source ownership, raw identities, admission, error order, replay, caps and NEW/default modes.",
     "Missing-source work requires new authoritative inputs; do not guess protocols, actor state, file existence or template winners.",
-    "Historical component pending prose stays unchanged; committed integration reports and receipts establish later completion."
+    "Historical component pending prose stays unchanged; committed integration reports and receipts establish later completion.",
+    "Continue the user-requested five-lane work beyond each delivery; distinguish unpublished candidates from published completion and preserve exact evidence boundaries."
   ],
   "nonClaims": {
     "overallCompletionPercentage": null,
@@ -1252,7 +960,10 @@
     "gameplayRendererOrBroadTestsRunForThisCheckpoint": false,
     "securityAuditComplete": false,
     "engineSmokeComplete": false,
-    "overallProjectComplete": false
+    "overallProjectComplete": false,
+    "engineSmokeCompleteMeaning": "False for broad/interactive/probe/final-combination acceptance; one prior bounded headless smoke is separately recorded as passed.",
+    "ciVerifiedByThisCheckpoint": false,
+    "deploymentPerformedForThisCheckpoint": false
   },
   "completedSourceClosures": [
     {
@@ -1310,12 +1021,13 @@
     "resolutionStatus": "Both material texture dependencies remain unresolved",
     "evidenceAuthority": "Reported bounded default-branch index observation only; no saved receipt and no independent re-verification as pinned-source evidence. Not included in verified byte coverage."
   },
-  "pendingWorkScope": "No pending publication packet among the reconciled changes, including the published NPC approach policy. All five workstreams and the overall project remain open; original authority gaps and complete runtime acceptance remain unresolved.",
+  "pendingWorkScope": "The five listed commits are published. Navigation bounded-read and 2336/2337 static parameter candidates continue and are not yet integrated/published at this fixed snapshot. The user explicitly requires continued advancement across all five lanes; a delivery checkpoint is not a stopping condition. Original authority gaps and broad acceptance remain unresolved.",
   "deferredValidation": {
     "legacySkill35": "Live-only binding and cache bridge are published at V15. Persistence replay remains the fixed receipt witness; Cast/Tick gameplay execution and whole live/replay closure are not claimed. Recorded zero-cast preparation/cache checks remain focused evidence.",
-    "map105EngineSmoke": "Not performed. The trusted matching official Godot Mono engine has not been downloaded or run. The installed standard Godot runtime is not a C# substitute. Dedicated-scene opt-in refusal, real load/unload and engine checks remain.",
-    "broadGameplay": "Deferred under configuration-first scope. Recorded bounded C# proxy fixtures do not establish original natural AI, renderer, full physics, original GS/Lua, network or complete gameplay acceptance.",
-    "npcApproach": "Default-off fresh-only implementation and bounded actual-Host 51/29 fixtures are published. The 29-check scenario uses three existing generic C# proxy casts and RNG; do not call all evidence no-cast. Existing client code snaps positions. Network, real engine, walking animation, original AI and complete runtime acceptance remain unverified."
+    "map105EngineSmoke": "One official Mono headless run is published at 514f535 (2 frames/2 seconds, exit 0). It predates the diagnostic probe. No second engine run; probe input/UI/executing cleanup, GPU pixels, complete original physics and broad acceptance remain unverified.",
+    "broadGameplay": "Configuration-first scope continues. Current five-commit batch records one isolated headless map-load smoke and separately pure/compile checks, not original GS/Lua, original natural AI, networking, save/end-to-end gameplay or full renderer/physics acceptance. Historical approach C# proxy casts remain separately scoped.",
+    "npcApproach": "Default-off fresh-only implementation and bounded actual-Host 51/29 fixtures are published. The 29-check scenario uses three existing generic C# proxy casts and RNG; do not call all evidence no-cast. Existing client code snaps positions. Network, real engine, walking animation, original AI and complete runtime acceptance remain unverified.",
+    "configuredClickReach": "52 actual-Host pure checks and final full client compile are recorded. No network/cast/engine/save execution for this change. Narrow V2 requires same-batch client; hint is not authority."
   },
   "deferredEngineeringNotes": [
     {
@@ -1452,6 +1164,99 @@
         "userSaveUsed": false,
         "actualHostResultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
       }
+    },
+    {
+      "id": "crafting-v1-and-ordinary-item-gate",
+      "status": "published",
+      "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+      "evidencePaths": [
+        "docs/item-configuration/ordinary-crafting-policy/README.md",
+        "docs/task-configuration/ordinary-item-capability-gate/README.md"
+      ],
+      "summary": "Frozen crafting V1 constants consumed without changing values; ordinary alternative Item fails before staging; MobileV2 remains independent.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/resumed-server/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "root-weapon-static-l1",
+      "status": "published",
+      "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+      "evidencePaths": [
+        "docs/skill-configuration/root-weapon-static-v1/README.md"
+      ],
+      "summary": "Existing private GS116/722 L1 parameter owners use nonexecuting authenticated original literal reads; legacy VM API retained; no new admission.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/resumed-server/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "map105-diagnostic-probe",
+      "status": "published",
+      "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+      "evidencePaths": [
+        "docs/mobile-map-policy/LOCAL-MAP105-NAVIGATION-PROBE.md"
+      ],
+      "summary": "Local diagnostic cursor only; 18 pure checks and full client compile; earlier two-frame engine smoke does not cover this change.",
+      "integratedParentEvidence": "docs/mobile-map-policy/local-map105-navigation-probe-check.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "medicine-index-and-ordinary-chain-cash",
+      "status": "published",
+      "commit": "671095c237d3900e72f8492c72eea820072a112a",
+      "evidencePaths": [
+        "docs/item-configuration/medicine-index-snapshot/README.md",
+        "docs/task-configuration/ordinary-chain-precheck/README.md",
+        "docs/task-configuration/ordinary-accept-cash-precheck/README.md"
+      ],
+      "summary": "One captured medicine index; ordinary contiguous chain and checked cash preflight before effects. No global file snapshot, archive revocation, rewards or save execution.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/pinned-damage-server/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "pinned-damage-static-l1",
+      "status": "published",
+      "commit": "671095c237d3900e72f8492c72eea820072a112a",
+      "evidencePaths": [
+        "docs/skill-configuration/pinned-damage-static-v1/README.md"
+      ],
+      "summary": "Existing parameter reads 2374/51/42/188/189 use original static parser; 190/191/2377 are family seals only.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/pinned-damage-server/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "beggar-static-l1",
+      "status": "published",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "evidencePaths": [
+        "docs/skill-configuration/beggar-static-v1/README.md"
+      ],
+      "summary": "Existing Bawang107/Liuhe110 private L1 owners use original static reads; no vertigo implementation or cast admission.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "ordinary-variable-and-item-read-budgets",
+      "status": "published",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "evidencePaths": [
+        "docs/task-configuration/ordinary-variable-precheck/README.md",
+        "docs/item-configuration/deployment-bounded-read/README.md"
+      ],
+      "summary": "Only ordinary 261-263 ordered Tv3359/Tv3378 projections; same-handle captured-length deployment reads for three item configuration readers. No state repair or same-length rewrite atomicity.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
+    },
+    {
+      "id": "spawn-radius-and-configured-click-reach",
+      "status": "published",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "evidencePaths": [
+        "docs/mobile-map-policy/NAVIGATION-SPAWN-RADIUS-CONTRACT.md",
+        "docs/NEW-COMBAT-TEST-CONFIGURED-CLICK-REACH.md"
+      ],
+      "summary": "Unused shipping SampleSpawnPoints API contract corrected; explicit narrowed effective reach uses matching-client Reply V2. Default V1/null wire unchanged; hint grants no cast.",
+      "integratedParentEvidence": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+      "runtimeAcceptanceExpanded": false
     }
   ],
   "priorRecordedIntegrity": {
@@ -1471,21 +1276,30 @@
     "meaning": "Recorded actual Host/PDB and configuration preflight integrity, not gameplay acceptance."
   },
   "latestRecordedClientIntegrity": {
-    "publication": "map105_local",
-    "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-test-evidence.json",
+    "publication": "combined-reach",
+    "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+    "repositoryEvidencePath": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/client-final/RESULT.json",
     "actualFullProjectBuild": true,
+    "clientSources": 1112,
+    "physicalPdbDocuments": 1115,
+    "godotGeneratedVirtualDocuments": 2105,
+    "pdbMismatches": 0,
+    "warnings": 0,
     "errors": 0,
-    "warnings": 1,
-    "warningCode": "NU1900",
+    "nugetAuditEnabled": true,
+    "nu1900Warnings": 0,
     "securityAuditCompleted": false,
-    "clientDllSha256": "9665f7c74b644356849a2b34a3249a98c1db1c449e26c287a4d96140eff92414",
-    "verifiedPayloadFiles": 117,
-    "cpuChecks": 12,
-    "engineExecuted": false,
+    "clientDllSha256": "97a865138c1ff931ac94e58444fdeb6891d74aef5c76411fd6a44d8644ee0af1",
+    "clientPdbSha256": "4053a8b2a1c0f8e3fed4a99447c8d16cffad37f5503582ef56c8cd54820b683e",
+    "includesPublishedQaProbe": true,
+    "actualRootHostUsed": true,
+    "pureChecks": 52,
+    "clientVerificationOnlyFriendMetadata": true,
+    "clientNotDistributionBinary": true,
+    "engineExecutedForThisCombination": false,
     "gpuAcceptance": false,
     "wholeScenePhysicsVerified": false,
-    "trustedMonoEngineDownloaded": false,
-    "trustedMonoEngineRun": false
+    "trustedMonoEarlierSmoke": "Recorded separately in latestRecordedMap105EngineSmoke; it predates probe and final combination."
   },
   "previousRecordedIntegrity": {
     "publication": "v16",
@@ -1503,5 +1317,855 @@
     "runtimeSourcePins": 29,
     "runtimeCostRows": 26,
     "meaning": "Recorded actual Host/PDB and preflight integrity, not gameplay acceptance; not rerun by this checkpoint."
+  },
+  "snapshotHistory": [
+    {
+      "historical": true,
+      "snapshot": {
+        "capturedAtUtc": "2026-10-26T01:10:13Z",
+        "repository": "balbalbal-tech/xinWuLin",
+        "publishedCommit": "66289f1490b907e33a863dd822bc030a01f2f364",
+        "publicationEvidence": "npc_approach",
+        "sourceMirror": "semantic-integration-20261025/src",
+        "scope": "Refresh the existing ledger from the verified NPC approach publication and its recorded parent evidence. Earlier source observations retain their timestamps; no fresh source audit, build, test, service or engine execution.",
+        "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "originalUnityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "newMapConversionCommit": "c68294fadf3699c5e9892bf28839a628f893071d",
+        "observedPublishedProductionFiles": [
+          {
+            "path": "server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs",
+            "sha256": "aa564a7ef9c6d7086482a28b5d903e9c6b74981d6ae7cfe88c951cb85da7af9b",
+            "gitBlob": "2591efc286362c38a6de9508a12816ee4cf53358",
+            "publication": "v13",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs",
+            "sha256": "d273e7c03e8b947cb4731e31f9fcb0707f4af8ac3ce055d0f54e9e5b1e1eb160",
+            "gitBlob": "b9c77d0f2101b77936f69f4ae9060daecb7c1681",
+            "publication": "v10",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/DachengPassiveSource.cs",
+            "sha256": "340be2fffa95793854ec7380e2df5d2a23c0c4fe5d843faa4f3bcf10f671ab4b",
+            "gitBlob": "cb93949e035626bd005e95bb5b02d3263dffdf85",
+            "publication": "v9",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/DaxumiSource.cs",
+            "sha256": "8f027672ab40f1d95bcd90a89a190f374da1ad0277032756547f457245e7d800",
+            "gitBlob": "43d31d27339326f5543442fb20793c7bc265994c",
+            "publication": "v13",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/FuhuSource.cs",
+            "sha256": "61930ec0db2a238731634637d9095d0dcc3276610b2db8b3ddd3a35ef8af2acb",
+            "gitBlob": "a95dcda711d1fb2249933391c590c175fd9e431c",
+            "publication": "v10",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs",
+            "sha256": "5f84680919369f5e710e942f01f7f8f48356cd274b2707469bf5040fb7b233a7",
+            "gitBlob": "9618ff209b767091b7597d9d82131ee45e3a8001",
+            "publication": "v12",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs",
+            "sha256": "8de2f062ab121cd5a631c6de32389d4da4813c7b0b2c31f66de15a991cef9d37",
+            "gitBlob": "4c705a2844887c8ad92dc822bc8d2e3bedc988fe",
+            "publication": "v10",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+            "sha256": "03e8f0f5af6bffcae78f98e1120eefe0d9309cf23d96c6eaf3088fe8921da718",
+            "gitBlob": "8cd002ca15696f4fe6500d0bfa82225bd4d0c2d6",
+            "publication": "v10",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs",
+            "sha256": "27b7a8f9ae1245118d03db1a1ef06b922b25bc74b1ee2a34d221caa85810fb98",
+            "gitBlob": "5cf92e3e8992e5cd618e17f776801facd3c5119d",
+            "publication": "v9",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/TumoSourceConfig.cs",
+            "sha256": "eedaeb2f7ecf16f87bb62bb0a00547bfa8f2a9eccf914a55b32fd412f9958dc7",
+            "gitBlob": "5aaf68ccf09a4054c1ba51afea0342dc5c7bbf70",
+            "publication": "v9",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+            "sha256": "a797f00306e912bc8728fe9cd67345f4e7a605bed89ce28d1d64da025e13015b",
+            "gitBlob": "c8e54a65cd22b97c84f9e854b4bc1b65857cefed",
+            "publication": "v11",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileDachengPassive.cs",
+            "sha256": "6ef932229b1a60884c2f52a7a4abe2aaddf2f0c40cc549d782119555220c706c",
+            "gitBlob": "84150863b9dda12f93e73b47d93162cac0b36f56",
+            "publication": "v9",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileFemaleEquipment.cs",
+            "sha256": "53a94fc4421486e89273bc64f41e32c3c3510f4724b88c7b8668a5b264954464",
+            "gitBlob": "4d168b8c51420b851397c29082cfb3bf83d8dccf",
+            "publication": "reserve_female",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileHpMedicineSource.cs",
+            "sha256": "b6c6796c8ef3053e57742f076befde632575bdbb45c86a98181e67b7e0503e23",
+            "gitBlob": "7d06d372fba06e72c257688ac76659076bdcac45",
+            "publication": "task_medicine",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileMedicineSource.cs",
+            "sha256": "522a2e556fe5230d49793d4c56816cbeee3cc64af0e40c9c557e92532b083cf5",
+            "gitBlob": "d21371b460d382a9f8214e583eac643125ae427c",
+            "publication": "task_medicine",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileRootMedicine.cs",
+            "sha256": "1d5cf227ae7b4a27919ead9ff2d150187667f70689b76651de333af7a573145a",
+            "gitBlob": "b42d045fd4d3af6615ac3df6667738c2f2eff71d",
+            "publication": "task_medicine",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileRootWeaponExtension.cs",
+            "sha256": "111b9c8c2e4292f149b237fa2c664e71d8f07c631f24058e67da8e00c6b8c93e",
+            "gitBlob": "bbc7e8c50441e4816adc47a08a5e31d067fed09e",
+            "publication": "root_metadata",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/MobileImmediateMedicineCatalog.cs",
+            "sha256": "1afc10237c707c003f3b83e068caab2bc525e295684d5fc29550f710bac0c51f",
+            "gitBlob": "ad2c1cba8a2e48133a57cf143637730f40863677",
+            "publication": "task_medicine",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/MobilePracticeMissileSource.cs",
+            "sha256": "ce9bd431a09d124bc67059c143c8b8badcc3adc284bf0ee6c701c75a364b139a",
+            "gitBlob": "d844e08bc1f545b09b638cdf12180154df8f221d",
+            "publication": "v10",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/SourceMonsterScriptInitialHash.cs",
+            "sha256": "31bedcae7273af66a27622a65633db024bd40c8f455801965459dc4f5ae7f2c7",
+            "gitBlob": "5c642ea8ffebea44de84fd1e06510b9b55e0ea5b",
+            "publication": "npc_script",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+            "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd",
+            "gitBlob": "ad48cf70220e460cf24496b4839d7762ff950490",
+            "publication": "reserve_female",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+            "sha256": "52d3485d8fee0ccbe7faf48f300131249260f865ad200adf2ca023a0b22294de",
+            "gitBlob": "22d0aafe22f9bc9f7188727d3c9e9747b4774574",
+            "publication": "task_medicine",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T20:01:21Z"
+          },
+          {
+            "path": "server-business/Online/MobileNpc701OriginalParameters.cs",
+            "sha256": "77f604c0d1c4640a2a8dbe16d11e2fb1f3542f0a47f26694521d1ba6904e7c8d",
+            "gitBlob": "959d8724036623e011cbd0c2b4d3521a4f2add88",
+            "publication": "v14",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T21:03:33Z"
+          },
+          {
+            "path": "server-business/Online/MobileNpc701PracticeSource.cs",
+            "sha256": "f8d9aab0de0c33e2532f6aa739e72b809948db9afe5972f7fab952ba822afb9c",
+            "gitBlob": "80e0b8a6092970ed8ff3fe06bd029a010b26ff8e",
+            "publication": "v14",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T21:03:33Z"
+          },
+          {
+            "path": "server-business/Online/MobileNpc701RootSource.cs",
+            "sha256": "f2705371fdae2156f04c344a8fce55d4df690be8e19294b31b6a717ece91bb4a",
+            "gitBlob": "9ac5e81c5ed60c7407b6e7f332dfa400ce116933",
+            "publication": "v14",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T21:03:33Z"
+          }
+        ],
+        "priorProductionHashesObservedAtUtc": "2026-10-25T20:01:21Z",
+        "observedOriginalResources": [
+          {
+            "path": "server-business/Online/CombatSkills/Resources/npc701/701.lua",
+            "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+            "gitBlob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+            "publication": "v14",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-25T21:03:33Z"
+          }
+        ],
+        "checkpointPreimagePublication": "f04fe89af461f65c95295960992dae2ad349e204",
+        "checkpointPreimageUnchangedThroughBaseline": true,
+        "newPublishedProductionObservations": [
+          {
+            "path": "client/Business/MobileBootstrapAssets.cs",
+            "sha256": "6b3fd466f6a228c16fe2b5275cceea1b3558e1c15cdd9f03384afc706f6304bf",
+            "gitBlob": "63f9f07db9425315897f79803a597dd3f6fe601e",
+            "publication": "map_carrier",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "client/QA/NewMapTestCarrier.cs",
+            "sha256": "9db29fca78d3d5213db49421850c4d3161343decad96c3cc4b2dfb63ac3939d1",
+            "gitBlob": "8d98b914848d1f572d2d8bdd1b652ed3e72da406",
+            "publication": "map105_local",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "client/QA/NewMapTestCarrier.tscn",
+            "sha256": "e8326f14e72421695ac61e72306c14ec4124738d2898b90c69a4e36a787a95b1",
+            "gitBlob": "4a48ea5ac8db116a1420d3591e58a94727673e84",
+            "publication": "map105_local",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "client/QA/NewMapTestCarrierContract.cs",
+            "sha256": "ee2456194817364569281541dea947b61c0d39833bc2231d465bbadc39fe156b",
+            "gitBlob": "689fdf4f04f2e687244ddb1271ac092a6beb21b0",
+            "publication": "map105_local",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "client/World/MapLoader.cs",
+            "sha256": "6554e32086fe7f9225aaba6c579ae3f27262c1bba2f9e10441e777f0329e6a80",
+            "gitBlob": "2437cd980c12b8841dab17d4f819bf4606ff6d55",
+            "publication": "map_preparation",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "client/assets/config/new-map-test-carrier-v1.json",
+            "sha256": "eae8dcfbb1bb81f6f10d23ea2244b834a7f41e6c33dd08bae914a96ace870667",
+            "gitBlob": "051362aa0bb6be67c9610fe2a51a313457789dcd",
+            "publication": "map105_local",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+            "sha256": "9c9f40f0253424598262aacdb0b4dac361025f9b47d849b876e805746c060176",
+            "gitBlob": "003d7e2ca418c485bbb7a422268e8207b4ca7ea0",
+            "publication": "v15",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+            "sha256": "26739653846a098f165258567df0251ce614b80b83018a44ef0731a52330e3fd",
+            "gitBlob": "739863e0550a3da6faf4a2c3d3820ac4e6f0234e",
+            "publication": "v15",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+            "sha256": "6de96cab518388798990f735e39dda6995e2bc23f4bc1a88b8487a201d4640a8",
+            "gitBlob": "bc313e124383873878b273984d0b5e5c052f3483",
+            "publication": "v15",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+            "sha256": "2cbd6379d947ff04b4133e6de6e439ab56db839a6addf5c5c05b5e6a5b275e96",
+            "gitBlob": "c249213a16c712ec7ac8a345082a63092953aedb",
+            "publication": "v15",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/BusinessServer.MobileRootMedicine.cs",
+            "sha256": "5afb376c72ae791855440474b09b1c0664075ab56afbfe81a07724d9cffc170e",
+            "gitBlob": "df3f70fa8262d18ebfbc206bd7a09004a8a9f630",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.MobileRootMedicineV3.cs",
+            "sha256": "416601c3414d7bbb0baaf61294d82fd957f9501791c7153c625e91f78721a269",
+            "gitBlob": "6e22907bf607d8525fcb04ab1e6fb10f54ed892f",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
+            "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+            "gitBlob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+            "publication": "v15",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+            "sha256": "f9c19c913002c93c88ef8292a2f0ec6596818ccadc83d212c5fb9325a30199f3",
+            "gitBlob": "707b25c1ac84bf8b566cbf9c2d05c96c06dcb6c6",
+            "publication": "read_guards",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+            "sha256": "ed0f433d58b3aa22f2dd461915d14c6f97df2af596e300a96e0b581b51773c73",
+            "gitBlob": "fa9780a493c0f6aeebd4beeba41d9cf6ea636340",
+            "publication": "new_three_lane",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+            "sha256": "83a5007d711e8ce6186401058cd34345330789356d6cc39b8f57152756d73a50",
+            "gitBlob": "39514cfae6cb80d9d6b4d3f525e5598f1a5e56d9",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs",
+            "sha256": "331f95e12cc58bbc39e6f15a249488e72cb77db4be95d2e73c5ccafc3b94e089",
+            "gitBlob": "5a95c9cbdc2091ecd8000dc3496287964546be6f",
+            "publication": "new_three_lane",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+            "sha256": "27066f5bade7079727be363b2cd9ddc69b00b224a34d5d927227c6eab8499123",
+            "gitBlob": "8109aa7a8483a7cc3af317e889fd1a2d381ac4dc",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ConfiguredMedicineCatalog.cs",
+            "sha256": "abd97458fc077280b536822c6e10426d101deb12c53b24c875a2729b44a5f49f",
+            "gitBlob": "89621e017ace39cecc4b96794e93a63194981c8f",
+            "publication": "read_guards",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ConfiguredMedicineSupplyCapacity.cs",
+            "sha256": "1734eee3f90e7b5698dd1aafb4e84d648077c34593eeb1949a5ccdcc12b2c3eb",
+            "gitBlob": "8acd49e4c20c7dafb6cee2c085eec7e9fb0fbaa6",
+            "publication": "new_three_lane",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/ConfiguredMedicineSupplyProfile.cs",
+            "sha256": "8478ebeb9450d1fd24c47969224b7d49e282bb9a06e4e93aff9eb9fc0da95a16",
+            "gitBlob": "eae3a061056bab3e92e9766d58dfc2a33223075a",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/GsWeaponSourceCatalog.cs",
+            "sha256": "1793f242a7441d2a0e4b103d90345a5e9484ce4edfb742058d68af94f094e1ee",
+            "gitBlob": "a59f1435806e5ea2039b5f571344a66ef75cc152",
+            "publication": "v16",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/MedicineConfigurationBytes.cs",
+            "sha256": "9f3af97dd7300c22bd15c565629019871d2c7d170ab8d6977caedecfe3f605fa",
+            "gitBlob": "7ad306b7e9025bcee1f0b4f03a36b5a65906abae",
+            "publication": "read_guards",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/MedicineConfigurationJson.cs",
+            "sha256": "4130f1f9a9825b0397f419b1179bcf7662fde0e2ddde57f13933091e653c182e",
+            "gitBlob": "7fc928a68446a5038e5e0427a80be2cfc69e8ed1",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/MobileMedicineDefinitionRegistry.cs",
+            "sha256": "d58277654f0952193268afedab0e11cb7a4da68df1563cb51df2cdf9e30c1b42",
+            "gitBlob": "e9567ad516c1824534e81d99761cbb8173845ac9",
+            "publication": "read_guards",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/StarterStory/GsTaskSourceCatalog.cs",
+            "sha256": "c7d2a261a64838133e522a620422d7bbc6e14e72572291409aaebc733f1bb8d9",
+            "gitBlob": "7dc68919ce29324d27a052162b22640eeea148eb",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+            "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820",
+            "gitBlob": "7d2101132315e85ebb513accd3d9dfe192fab0e6",
+            "publication": "new_followup",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          },
+          {
+            "path": "shared/New_MapBundleIdentityContract.cs",
+            "sha256": "fd848bf8c6c224804a381d49ae471a60f76f83257eace34e51f6fdea3ec30d91",
+            "gitBlob": "71fe2660f1746efefbe4372b4ad0adeef697a984",
+            "publication": "map_carrier",
+            "matchesPublishedBlob": true,
+            "observedAtUtc": "2026-10-26T00:12:02Z",
+            "observationKind": "selected current source mirror"
+          }
+        ],
+        "priorObservationBoundary": "All earlier source observation lists retain their original timestamps and historical meanings. Only the 15 published NPC approach production hashes below are added from the verified receipt and frozen parent source evidence.",
+        "latestPublishedProductionObservations": [
+          {
+            "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+            "sha256": "33f8921ba6b47e28819f649ca9e3c52a5f363f7d13317c54c12732f4d278f67b",
+            "gitBlob": "b47a3155cada41d0735aaa0e3ed37d1da647511c",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/BusinessServer.CombatTestRespawn.cs",
+            "sha256": "8e77ead17d0575216cb36c1b169874210056bf2732c9263897b67e3253e5478c",
+            "gitBlob": "048d356ead1624449cf89d67d7f30bf848b72c5f",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/BusinessStore.CombatTest.cs",
+            "sha256": "b21c7460dfcd91a7b831d664c16b51c3d11ae8a8abb1a81b6199ca329dd73075",
+            "gitBlob": "689f480875169b8b82059d32c310ff6a1a15cde2",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestApproachPolicy.cs",
+            "sha256": "6a3a83bea796ee1480a232504fbb5100335b02ddf56017d5d8d71f5f4ae21b08",
+            "gitBlob": "5ad08229ac9712d66b4d75a1ad06ff6bd4ef469c",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatModels.cs",
+            "sha256": "fb147a2cbc36a185403c80d660ee57a263f754cae1be7b109b4f1f9d86e8d36b",
+            "gitBlob": "8040565ef4f9c6de807b65641483c081742ca128",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+            "sha256": "862d5784571d146f020a4bc86c3d559a0322fc35ec9a5281348fb6b440ed2b0a",
+            "gitBlob": "e5b2ce314b5742173a99ba3cd6afa34684aa5d0d",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Approach.cs",
+            "sha256": "527fcd57336986a46714859e268a2cf251d52c1e256f924c7a4797cd7bd276fa",
+            "gitBlob": "dfadd0f414501a8728b1c5b27502ccff25c32598",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Area.cs",
+            "sha256": "823dd384db3f2c6e7510347a83eea72f017e4684e68f596c403cf10f4b5b1d28",
+            "gitBlob": "721c7895075570636106fec39c86f7650c68acea",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs",
+            "sha256": "4385b681820611ab44fe5e93c6e42d49e8984820893194de731e4f4f07fd2a2b",
+            "gitBlob": "2d560886a0f4cb1b2c1eb76fb31c02abab71dd76",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs",
+            "sha256": "ae1e8adf35456b0dab8c0b16e9f6a2971fd70e3d8914e5a8e2662cf5acab3938",
+            "gitBlob": "3bf6fe8595a745cb02aa34ca73cbe5541bb0fcb6",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+            "sha256": "8f8ac8c853192b4a84c5396c8ab9c0a9749d3d9ceb1b34fe3c35606bb11f7aea",
+            "gitBlob": "0e9da8052cb0d72b8f12cc3acd86f8d342a2a0b4",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestModels.cs",
+            "sha256": "24624e53608231a9bc04aba596b774eac8a56ba733d86f046dfa9f3b4cfa89d4",
+            "gitBlob": "0b58fd06e80e1525e747e6decfbd7514c73a794f",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestService.Respawn.cs",
+            "sha256": "ed4060debe49d0321a592a0f1405a6e19b080c5b437eaae2fc9a8a2053e9a8bf",
+            "gitBlob": "68895ae0f7560ebf66b22cd2bd64ed4f981e48d9",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestService.Validation.cs",
+            "sha256": "268f80a93f0cfdeb86215107fac2395c6cfc650203bd99ebc89b281168acf7da",
+            "gitBlob": "444d85d108f89faa52c2e55ca6ddcf2a5e43380a",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          },
+          {
+            "path": "server-business/Online/CombatTest/CombatTestService.cs",
+            "sha256": "f4f454f3f5d45ca8453613f4672023c8a6313eb44bfe70201a9a92ead2e59a8e",
+            "gitBlob": "79e51eeda542e3d507a1785c0127bab24c3222d1",
+            "publication": "npc_approach",
+            "matchesPublishedBlob": true,
+            "matchesRecordedActualHostPdb": true,
+            "observedAtUtc": "2026-10-26T01:10:13Z",
+            "observationKind": "verified publication receipt and frozen parent source evidence; no fresh broad source audit"
+          }
+        ]
+      },
+      "readmePreimageAtCommit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "readmeGitBlob": "b2a8020b7a11a61ed83c8aa0d2651d77270ee49a",
+      "checkpointGitBlob": "2e035420ab2ddce4725c69cda55e6d32ed6f51be",
+      "meaning": "Prior ledger self-reported 66289f1; preserved as history, not the current published baseline."
+    }
+  ],
+  "recordedIntegrityHistory": [
+    {
+      "historical": true,
+      "server": {
+        "publication": "npc_approach",
+        "hostDllSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+        "hostPdbSha256": "7c6caca9870729bf2fb364edb6ed9eb7075a914026c5004a568c47b0ca64f23c",
+        "sourceDocuments": 689,
+        "mismatches": 0,
+        "hostBuildWarnings": 0,
+        "hostBuildErrors": 0,
+        "preflightLines": 89,
+        "preflightResultSha256": "6ed68f8272383c6bc56206c6aa068fdaf595dc99f375983b6eef0ca3b5f74e4f",
+        "allPriorV15LinesByteIdentical": true,
+        "sourcePins": 84,
+        "resourcePins": 43,
+        "runtimeSourcePins": 29,
+        "runtimeCostRows": 26,
+        "meaning": "Recorded actual Host/PDB, unchanged default V16 preflight and bounded actual-Host fixture runs (51 no-cast checks plus 29 legal C# proxy checks including three casts/RNG). Not complete gameplay/network/engine acceptance; nothing was rerun by this documentation refresh.",
+        "preflightVersion": 16,
+        "allPriorV16LinesByteIdentical": true,
+        "repositoryEvidencePath": "docs/verification/npc-discrete-approach-20261026/parent-integrity.json",
+        "actualHostFocusedChecks": {
+          "basicNoCast": 51,
+          "legalCSharpProxy": 29,
+          "acceptedCSharpCasts": 3,
+          "existingCSharpRngExecuted": true,
+          "historicalPure17Repeated": false,
+          "resultPath": "docs/verification/npc-discrete-approach-20261026/actual-host/RESULT.json"
+        }
+      },
+      "client": {
+        "publication": "map105_local",
+        "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-test-evidence.json",
+        "actualFullProjectBuild": true,
+        "errors": 0,
+        "warnings": 1,
+        "warningCode": "NU1900",
+        "securityAuditCompleted": false,
+        "clientDllSha256": "9665f7c74b644356849a2b34a3249a98c1db1c449e26c287a4d96140eff92414",
+        "verifiedPayloadFiles": 117,
+        "cpuChecks": 12,
+        "engineExecuted": false,
+        "gpuAcceptance": false,
+        "wholeScenePhysicsVerified": false,
+        "trustedMonoEngineDownloaded": false,
+        "trustedMonoEngineRun": false
+      },
+      "deferredValidation": {
+        "legacySkill35": "Live-only binding and cache bridge are published at V15. Persistence replay remains the fixed receipt witness; Cast/Tick gameplay execution and whole live/replay closure are not claimed. Recorded zero-cast preparation/cache checks remain focused evidence.",
+        "map105EngineSmoke": "Not performed. The trusted matching official Godot Mono engine has not been downloaded or run. The installed standard Godot runtime is not a C# substitute. Dedicated-scene opt-in refusal, real load/unload and engine checks remain.",
+        "broadGameplay": "Deferred under configuration-first scope. Recorded bounded C# proxy fixtures do not establish original natural AI, renderer, full physics, original GS/Lua, network or complete gameplay acceptance.",
+        "npcApproach": "Default-off fresh-only implementation and bounded actual-Host 51/29 fixtures are published. The 29-check scenario uses three existing generic C# proxy casts and RNG; do not call all evidence no-cast. Existing client code snaps positions. Network, real engine, walking animation, original AI and complete runtime acceptance remain unverified."
+      },
+      "pendingWorkScope": "No pending publication packet among the reconciled changes, including the published NPC approach policy. All five workstreams and the overall project remain open; original authority gaps and complete runtime acceptance remain unresolved."
+    }
+  ],
+  "latestRecordedMap105EngineSmoke": {
+    "publication": "map105-smoke",
+    "commit": "514f535f5260bc96961990191a3b77f32e1d45cc",
+    "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-headless-smoke.json",
+    "runCount": 1,
+    "engine": "official Godot 4.6.3 stable Mono Linux x86_64",
+    "officialArchiveSha256": "702a8a6785060203fd46373adf864586ecf0c377ac685d7107dde66b1eba0a9e",
+    "engineSha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+    "startUtc": "2026-10-26T04:02:28Z",
+    "endUtc": "2026-10-26T04:02:30Z",
+    "elapsedSeconds": 2,
+    "frames": 2,
+    "exitCode": 0,
+    "headless": true,
+    "scene": "res://QA/NewMapTestCarrier.tscn",
+    "explicitArgument": "--new-local-map105-test",
+    "loaded": {
+      "mapId": 10105,
+      "draws": 1315,
+      "textures": 113,
+      "nativePolygons": 576
+    },
+    "clientAssemblySha256": "9665f7c74b644356849a2b34a3249a98c1db1c449e26c287a4d96140eff92414",
+    "verifiedPayloadFiles": 117,
+    "defaultMainModified": false,
+    "autoloadPresent": false,
+    "businessConnectionCreated": false,
+    "ordinarySaveAccessed": false,
+    "coversLaterProbe": false,
+    "coversFinalConfiguredReachCombination": false,
+    "gpuPixelsVerified": false,
+    "wholeScenePhysicsVerified": false,
+    "originalGsPairingRecovered": false,
+    "meaning": "One real-engine load/create/nav-ground smoke only; not interactive input, player movement, endurance or render acceptance."
+  },
+  "map105ProbeEvidence": {
+    "publication": "map105-probe",
+    "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+    "repositoryEvidencePath": "docs/mobile-map-policy/local-map105-navigation-probe-check.json",
+    "pureChecks": 18,
+    "actualNewHelper": true,
+    "diagnosticOnlyNotActor": true,
+    "fullSourceClientCompile": true,
+    "componentBuildWarnings": "NU1900 recorded in that historical build; final combined client later records zero warnings.",
+    "engineRunForThisChange": false,
+    "previousSmokeDoesNotCoverProbe": true,
+    "inputUiAndExecutingCleanupAcceptance": "pending-not-run"
+  },
+  "configuredClickReachCompatibility": {
+    "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+    "repositoryEvidencePath": "docs/NEW-COMBAT-TEST-CONFIGURED-CLICK-REACH.md",
+    "narrowEffectiveMinimumDomain": "0.1 <= minimum < 0.5",
+    "narrowReplyVersion": 2,
+    "matchingSameBatchClientRequired": true,
+    "oldStrictClientAcceptsV2": false,
+    "defaultReplyVersion": 1,
+    "defaultHint": "omitted-null",
+    "defaultWireBytesUnchanged": true,
+    "defaultPlannerStopAndArrival": [
+      0.35,
+      0.45
+    ],
+    "conservativeHintNotSkillSpecific": true,
+    "hintGrantsCast": false,
+    "serverRevalidatesActualCast": true,
+    "newOpcodes": false,
+    "saveMigration": false,
+    "deploymentPerformedByThisBatch": false
+  },
+  "continuationPolicy": {
+    "userRequestedContinuedFiveLanes": true,
+    "deliveryIsStopCondition": false,
+    "overallProjectComplete": false,
+    "avoidInventingMissingAuthority": true,
+    "currentResourceConstraint": "Low disk headroom: prefer thin overlays, bounded reads and reuse of verified inputs; do not generate large duplicate trees for the ledger."
+  },
+  "roundEvidenceIndex": [
+    {
+      "path": "docs/mobile-map-policy/local-map105-headless-smoke.json",
+      "commit": "514f535f5260bc96961990191a3b77f32e1d45cc",
+      "bytes": 3383,
+      "sha256": "c64235ef44cae9190dc8f5ac412a37c0e2a06af22c67fabb6c14f983544129b1",
+      "gitBlob": "aca46adb74980859bb71eec3a2714a01ad2ed366"
+    },
+    {
+      "path": "docs/configuration-checkpoints/2026-10-26/resumed-server/parent-integration.json",
+      "commit": "a846dbbfeda8b8341e40c87261c1dfe781411961",
+      "bytes": 1324,
+      "sha256": "9203d15519b5cc1a6891d8c78b17febe7d5ab84c78617b61340387eaf176dea0",
+      "gitBlob": "49d985355af270eb5436fa6e2e8414d7846e60d6"
+    },
+    {
+      "path": "docs/mobile-map-policy/LOCAL-MAP105-NAVIGATION-PROBE.md",
+      "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+      "bytes": 3426,
+      "sha256": "687c0a332e16288385933b5c7be465f62b903ed21084267056bb93f481dc9a16",
+      "gitBlob": "a724174d251a873383253b22ac5567748576787c"
+    },
+    {
+      "path": "docs/mobile-map-policy/local-map105-navigation-probe-check.json",
+      "commit": "cbcdd6bb63088a68840b0c44238caf9db23cdeea",
+      "bytes": 2196,
+      "sha256": "168bfb59e9b8e0f2d862c8d83325492c7e790d9ff492ef40a24f955d63506189",
+      "gitBlob": "b80d9c44de99104044afa301769498b7a3fef6c7"
+    },
+    {
+      "path": "docs/configuration-checkpoints/2026-10-26/pinned-damage-server/parent-integration.json",
+      "commit": "671095c237d3900e72f8492c72eea820072a112a",
+      "bytes": 1678,
+      "sha256": "c4165e5ac6b1e9f926ea254b27aa92f53fd0386142cffd8a4622cf7e0d12e685",
+      "gitBlob": "ef95ffdb25b7a2f01809cf4fdae049db37faa63f"
+    },
+    {
+      "path": "docs/NEW-COMBAT-TEST-CONFIGURED-CLICK-REACH.md",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "bytes": 6234,
+      "sha256": "9e45a9766efecde124bd21794ee9af47c2356c92cf4f5b7a42744163bca30116",
+      "gitBlob": "787aab4e9519eb7f54d1f03bdae88c6b5222f877"
+    },
+    {
+      "path": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/parent-integration.json",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "bytes": 1976,
+      "sha256": "9e871c67259ce4a86cecacd3ddba4fc6aa80c90a855507b95cc572089f5d785d",
+      "gitBlob": "b9d50a986629e24668b47b647b9ddb046076ebaf"
+    },
+    {
+      "path": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/preflight.v19.jsonl",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "bytes": 33012,
+      "sha256": "4e2e66e15c853a81b6d8c4bf8ea1f549c798cf9c0dce216847749f428fae4e00",
+      "gitBlob": "936c38b9af1771b13c485c8f88600c5492cc1ab3"
+    },
+    {
+      "path": "docs/configuration-checkpoints/2026-10-26/combined-configured-reach/client-final/RESULT.json",
+      "commit": "a09d50d3fa5269a6555d15861471a16699a0139f",
+      "bytes": 3166,
+      "sha256": "016af08becd002d2cd902bed74ca9fc597f8cb11fc35ab6b9bda0ad5bf870ce1",
+      "gitBlob": "82596b274c8006a9da52699386b6b21d6b860616"
+    }
+  ],
+  "documentationRefreshVerification": {
+    "receiptFileOccurrencesChecked": 141,
+    "receiptPayloadHashMismatches": 0,
+    "v18NoncheckpointRowsCompared": 95,
+    "v18RowsPreservedByteForByteAndOrder": true,
+    "freshBuildsRun": false,
+    "freshEngineRuns": 0,
+    "sourceOrGitEdits": false,
+    "historyPreserved": true
   }
 }

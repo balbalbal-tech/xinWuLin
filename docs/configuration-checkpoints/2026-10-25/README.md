@@ -1,3 +1,58 @@
+# 五路配置恢复与现有消费者交付总览 · 2026-10-26
+
+**当前已核验发布：`a09d50d3fa5269a6555d15861471a16699a0139f`。五路持续推进，本轮交付不是停止点，也不是全项目完成。** 本轮从 `dfdb0d4dee35d60d2a753e176634d2b92dddec82` 连续增加五个提交；全部逐文件远端核验已完成。原总览以 `66289f1` 为截面，原文保留在本页末尾并明确标为历史；其“Mono 未运行”、旧 V16 与旧客户端 warning 状态不再代表当前结论。
+
+本次只更新文档并复核已发布证据，没有重新编译、运行引擎或执行玩法。[机器可读台账](checkpoint.json)保留历史快照、精确提交、证据路径与边界。始终区分：**原始源数据 → 只读配置投影 → 既有消费者接入 → 单独的运行验收**。
+
+## 本轮已发布的五个提交
+
+| 提交 | 实际交付 | 范围与未包含内容 |
+|---|---|---|
+| `514f535f5260bc96961990191a3b77f32e1d45cc` | [本地 map105 官方 Mono headless smoke](../../mobile-map-policy/local-map105-headless-smoke.json) | **仅一次**，04:02:28–04:02:30 UTC、两帧、退出码 0；不覆盖随后新增 probe。 |
+| `a846dbbfeda8b8341e40c87261c1dfe781411961` | [V17 服务端整合](../2026-10-26/resumed-server/parent-integration.json)：冻结 crafting V1 常量消费、ordinary Item capability 提前拒绝、既有 GS116/722 L1 参数改为静态原文读取 | crafting 仍是原 V1 的 100/2/3000；不能据此热改历史成本/时长。Ordinary 不把另一已准入物品错发为固定武器；MobileV2 仍是独立适配器。未新增技能/物品准入。 |
+| `cbcdd6bb63088a68840b0c44238caf9db23cdeea` | [map105 navigation/ground diagnostic cursor](../../mobile-map-policy/LOCAL-MAP105-NAVIGATION-PROBE.md) | **18 项纯检查 + 完整源码客户端编译**；只是诊断标记，不是玩家/actor。该改动未再运行引擎，鼠标/UI/执行中清理尚未验收。 |
+| `671095c237d3900e72f8492c72eea820072a112a` | [V18 服务端整合](../2026-10-26/pinned-damage-server/parent-integration.json)：medicine 单次 index 快照、ordinary chain/cash precheck、Meihua/Indra/Wuying 既有参数静态读取 | 五个参数来源 2374/51/42/188/189；190/191/2377 仅 family byte seals。Index 快照不是文件系统原子快照或即时撤销；任务修正提前对齐现有存储约束，不执行奖励/存档。 |
+| `a09d50d3fa5269a6555d15861471a16699a0139f` | [V19 最终组合](../2026-10-26/combined-configured-reach/parent-integration.json)：Bawang107/Liuhe110 L1 静态读取、ordinary 261–263 变量阶段预检、三处 item deployment bounded reads、导航采样半径契约、NEW configured click reach | 两条新技能配置观察不授予施法或眩晕实现；变量投影不修复/重置状态。读取预算不保证同长度原位改写原子性。`SampleSpawnPoints` 当前无 shipping caller，是 API 契约修正，不冒称已观察到玩家缺陷。 |
+
+普通任务的新 Item → chain → cash → variable prechecks 已按依赖顺序整合；既有错误优先级与 MobileV2 独立路径的边界见各报告。静态技能读取仅替换这些既有私有参数入口：原字节/主表/helper 身份、原记录验证与缓存所有权保留；这些入口不再依赖 native Lua，但**不意味着全服务端或所有 legacy/aggregate 路径已无 Lua**，也不意味着所有旧错误情形完全相同。
+
+## 当前组合的构建与配置证据
+
+| 证据 | 当前记录 |
+|---|---|
+| 实际 Host | **689 PDB source documents / 0 mismatch；0 warnings / 0 errors**；DLL SHA256 `a4f67c6c67e57276555acd9f4f7a24b409dab357aedd6c70314f41cf723ff952`。 |
+| 实际 Shared | **174 PDB source documents / 0 mismatch**；DLL SHA256 `baadea8c86a0b6d8eb21be23d95f6dd6ff7cabbc09f1460741a343f2f6b674f6`。 |
+| V19 配置 preflight | **98 行；107 source / 43 resource / 29 runtime-source pins；26 runtime-cost rows 不变**。旧 V18 的 **95 条非 checkpoint 行按顺序逐字节保留**，不是声称旧输出完整文件或连续前缀相同。新观察为107/110。 |
+| 最终完整客户端组合 | **1,112 源文件；1,115 physical + 2,105 Godot-generated PDB documents；0 mismatch；0 warnings / 0 errors**。包含已发布 QA probe，不是旧客户端 DLL 替代。 |
+| 配置点击范围纯检查 | **52 项**，引用上述实际 Host，实际运行副本与输入程序集一致；**0 cast / 0 network / 0 engine / 0 save**。验证客户端仅加 friend metadata，**不是分发二进制**。 |
+
+V19 [JSONL](../2026-10-26/combined-configured-reach/preflight.v19.jsonl) SHA256：`4e2e66e15c853a81b6d8c4bf8ea1f549c798cf9c0dce216847749f428fae4e00`。客户端与纯检查见[最终组合结果](../2026-10-26/combined-configured-reach/client-final/RESULT.json)。当前客户端记录 `NuGetAudit=true`、NU1900 为 0；**不是完整依赖安全审计结论，也不是 CI 或发布部署证明**。历史 51/29 项 approach fixture 包含三次 C# proxy cast/RNG，仍是各自历史证据，不能混写为本轮 52 项 no-cast 检查。
+
+### 窄范围 V2 的明确兼容性要求
+
+[Configured click reach](../../NEW-COMBAT-TEST-CONFIGURED-CLICK-REACH.md)仅在显式有效最小范围 **<0.5** 时发非空 hint 与 Reply **V2**；**须同批更新客户端/服务端**，旧严格客户端会拒绝。默认及有效最小范围 ≥0.5 仍为 **V1 / omitted-null**，原 wire bytes、0.35/0.45 路径规则保持。Hint 只是保守规划提示，不能授予 cast；真正施法仍由服务端复核技能、距离、导航、成本、所有权及 receipts。没有新 opcode、存档字段或迁移；窄范围不足安全间距时明确拒绝自动接近，不扩大服务端范围。
+
+### map105 smoke 与后续 probe 必须分开
+
+一次已发布 smoke 使用官方 **Godot 4.6.3 Mono**，真实加载隔离场景并创建地图/material/mesh；记录 **1,315 draws、113 textures、576 native polygons**，复用117个已核验资源路径。它只有两帧/两秒的 headless 观察，**不是 GPU 像素、完整原版物理、角色移动、网络或持续运行验收**。后来加入的诊断 cursor 只有18项纯 helper 检查及编译，最终组合也仅重新编译；**没有第二次引擎运行，不把旧 smoke 延伸到 probe 输入/UI/生命周期**。Main、autoload、online 25/8 admission 与 offline9 策略未因此扩张。
+
+## 五路仍开放：源覆盖、权威缺口与下一步
+
+- **技能**：2,895 master rows；29,946/29,985 indexed row-levels、24,191/24,210 unique script-levels 可读。39/19 不支持等级、41 empty-script rows、19 missing-exact-path rows、5 unknown maxima 的分母边界保留；不是可施放技能数。新静态入口不解除缺失文件/曲线/magic-shape 的原始证据要求。
+- **NPC**：4,952 源模板行及现有 NEW policies 不等于原始自然 AI；actor/holder 生命周期、当前状态、manager winner 与 common-loop 权威缺口未解除。NEW approach / click hint 不是原版速度、朝向或 walking animation。
+- **任务**：1,272 main rows，1,268 finish projections、4 blocked。924/949 仍缺7001/7002；1007/1009 仍缺原版 `Plate` registration/initialization。默认特定 StarterStory 原始 cohort 261/262/263 **不是全游戏只有三个任务**。新 prechecks 没有恢复原始 role-create/save/load 默认值或 Item 消耗事务。
+- **物品**：38,339 canonical descriptors；18,021 partial restriction views / 20,318 unsupported；30,216 native initial-write declarations 的原分母保留。重复 winner、final family construction、actor-domain、callback/transaction 权威仍缺，不能扩大 native equip/use/grant。
+- **地图**：原29-scene batch 为 **24 narrow declared byte-closed + 5 partial**，不是全部189个 client records。1/5/29/107/134 的 false gates 与 **691 个 GS↔client 物理关联未知**保持；不得用名称、ID或文件名替代原始 registry/loader/physical binding。
+
+**持续工作而非交付即停：**当前继续检查导航 bounded-read 候选及2336/2337静态参数候选；二者在本截面**尚未合入/发布**，不计为完成项。后续继续五路寻找可验证的小范围消费者接入与原始证据，先验证再整合，不能把暂时无新结果当作停止条件。低磁盘余量下优先薄层、有界读取与复用已核验输入，不为总览生成大副本。真实缺失权威仍保持 fail-closed；不伪造关联、源文件、原始状态或默认值。
+
+## 历史快照（保留原文，不代表当前状态）
+
+下列原文读取自 `a09d50d3fa5269a6555d15861471a16699a0139f` 下尚未刷新的总览，其自报证据截面为 `66289f1` / 2026-10-26 01:10:13 UTC。旧的“未运行 smoke”、V16、client warning 与“无待发布 packet”只描述当时状态；**当前状态以上述新摘要及 JSON 当前字段为准**。历史组件说明不因最终整合而自动变成重新运行过的测试。
+
+<details>
+<summary>展开此前正式总览原文</summary>
+
 # Five-lane configuration checkpoint — refreshed 26 October 2026
 
 **Verified published baseline: `66289f1490b907e33a863dd822bc030a01f2f364`.** All five workstreams remain open. This updates the existing 25 October ledger; it is not a project-completion percentage.
@@ -106,3 +161,6 @@ The complete client project also compiled, most recently with the local 105 carr
 Historical component-only prose remains historical. Matching parent reports and verified receipts establish later compile/PDB completion and the separately recorded actual-Host focused runs; they do not turn every old component check into an actual-Host test. AssemblyRef names/versions do not prove referenced DLL byte equality. This documentation refresh executed no tests or services. The recorded C# proxy scenario does not establish original GS/Lua, natural AI, networking, engine/rendering, animation or broad regression acceptance.
 
 **The project remains open across all five lanes.** The published changes above should not be repeated as pending implementations; remaining authority gaps and engine/gameplay acceptance must stay explicit. Update publication status and acceptance evidence together without widening admission or guessing missing original facts.
+
+
+</details>
