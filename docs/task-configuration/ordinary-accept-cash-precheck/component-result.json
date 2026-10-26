@@ -1,0 +1,43 @@
+{
+  "status": "ORDINARY_ACCEPT_CASH_PREFLIGHT_PASS",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "cases": [
+    {
+      "cash": 0,
+      "old": "",
+      "current": ""
+    },
+    {
+      "cash": 9223372036854775757,
+      "old": "",
+      "current": ""
+    },
+    {
+      "cash": 9223372036854775758,
+      "old": "",
+      "current": "starter_cash_overflow"
+    },
+    {
+      "cash": 9223372036854775807,
+      "old": "",
+      "current": "starter_cash_overflow"
+    }
+  ],
+  "distinctOrderedCashCumulativeBoundaryPassed": true,
+  "originalNoCashAcceptUnchanged": true,
+  "mobileCases": [
+    {
+      "cash": 0,
+      "old": "",
+      "current": ""
+    },
+    {
+      "cash": 9223372036854775807,
+      "old": "mobile_task_v2_reward_domain",
+      "current": "mobile_task_v2_reward_domain"
+    }
+  ],
+  "playerAndActorUnchanged": true,
+  "grantOrSaveCalled": false,
+  "actualIntegratedHostBuildPending": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ORDINARY_ACCEPT_CASH_SCOPE_PASS",
+  "baseSha256": "bfc5e6b35eef1ca444e01f1b09adcad036c6a20260bf9ca166e493162fd43f7e",
+  "resultSha256": "9a666deecfd1f32085d735b55560ee550b8a7cd6083a11e7f79a5919e6807d78",
+  "onlyAddedBlock": "        // Project the same ordered Int64 cash additions before any accept effects.\n        long projectedCash = actor.Economy!.Cash!.Value;\n        try\n        {\n            if (task.Actions is { } acceptActions)\n                foreach (var action in acceptActions.Accept)\n                    if (action.Kind == StarterStoryActionKind.Cash)\n                        projectedCash = checked(projectedCash + action.Amount);\n        }\n        catch (OverflowException) { return \"starter_cash_overflow\"; }\n",
+  "inverseRestoresWholeChainAndItemGatedService": true,
+  "baselineReproduction": {
+    "status": "OLD_ACCEPT_CASH_OVERFLOW_PREFLIGHT_REPRODUCED",
+    "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "cash": 9223372036854775758,
+    "acceptCash": 50,
+    "code": "",
+    "grantOrSaveCalled": false
+  },
+  "cashParser": "CompileAmount -> Positive: int.TryParse(NumberStyles.None), number > 0; no zero or negative Money admitted",
+  "executionArithmetic": "ApplySourceActions Cash ordinary branch checked(long prior + int action.Amount)",
+  "candidateArithmetic": "same checked Int64 per Cash action, original Accept list order, local projection only",
+  "unchangedFiles": [
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryActionRules.cs",
+      "sha256": "63b3f7c8a97c9368f387965a933732c56ed510d10d4f8ada4b03acee303bd489"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Actions.cs",
+      "sha256": "f59b80ec7f160b4d1dc8e32aa1d19d99270a017ef96b8a1e4400b3d819c3f982"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820"
+    }
+  ]
+}

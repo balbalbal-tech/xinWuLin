@@ -48,7 +48,7 @@ internal static class IndraRootCombatArithmetic
             ??throw new InvalidDataException("indra_original51_level_domain");
         // Keep original damage bytes distinct from cost-only NEW-test-variant
         // scripts. This compiler grants no cast, child, state or level authority.
-        return SourceSingleXzDamageParameters.Compile(OriginalManaBatch.ReadLevel(helper,source,1,maximum));
+        return SourceSingleXzDamageParameters.Compile(SourceSkillLiteralReader.ReadLevel(helper,source,1,maximum));
     }
 
     internal static void ValidateSource()

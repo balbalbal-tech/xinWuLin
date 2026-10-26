@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NoWarn>$(NoWarn);CS0436</NoWarn><RepositoryRoot Condition="'$(RepositoryRoot)'==''">$(MSBuildThisFileDirectory)../..</RepositoryRoot></PropertyGroup>
+ <Target Name="RequireBaseline" BeforeTargets="ResolveReferences"><Error Condition="'$(BaselineHostDirectory)'==''" Text="Set BaselineHostDirectory to immutable pre-change managed Host output." /></Target>
+ <ItemGroup>
+  <Reference Include="$(BaselineHostDirectory)/*.dll"><HintPath>%(Identity)</HintPath></Reference>
+  <Compile Include="Program.cs" />
+  <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/MeihuaSource.cs" Link="Production/MeihuaSource.cs" />
+  <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs" Link="Production/IndraRootCombatArithmetic.cs" />
+  <Compile Include="$(RepositoryRoot)/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs" Link="Production/WuyingThreeImpactSource.cs" />
+  <Content Include="$(SourceResourceRoot)/native/skillfunctions.lua;$(SourceResourceRoot)/native/skills.txt" Link="CombatSkills/Resources/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="$(SourceResourceRoot)/meihua/*" Link="CombatSkills/Resources/meihua/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="$(SourceResourceRoot)/indra/*" Link="CombatSkills/Resources/indra/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="$(SourceResourceRoot)/wuying/*" Link="CombatSkills/Resources/wuying/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+</Project>

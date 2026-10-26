@@ -1,0 +1,40 @@
+{
+  "status": "V18_REVISED_SOURCE_CLOSURE_STATIC_PASS",
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "76deed1cb7ad5d5af71544e882d87e77b7bf547c96dcdbca3c968bc8559d05e1",
+    "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+    "compiledSourceFiles": 6,
+    "sourceScope": "runner + current three providers + frozen V17 two providers",
+    "fullHostGraphBuild": false,
+    "runnerExecuted": false,
+    "scopeNote": "Historical compile of identical runner logic with superseded expected hash. Revised runner only changes its expected SHA literal; current integrated build remains parent-owned."
+  },
+  "sourcePacketFocusedChecks": 67,
+  "newReviewedPins": 12,
+  "newDeployedPins": 8,
+  "newParameterObservations": 5,
+  "familyOnlySourceIds": [
+    2377,
+    190,
+    191
+  ],
+  "previousReviewedSourcePinsUnchanged": 89,
+  "resourcesUnchanged": 43,
+  "runtimeSourcesUnchanged": 29,
+  "runtimeCostRowsUnchanged": 26,
+  "historicalLocksUnchanged": 17,
+  "expectedOutputLines": 96,
+  "oldNoncheckpointLinesExpectedIdentical": 90,
+  "onlyOldObservationChange": "checkpointPins.sources 89 -> 101",
+  "allParametersReadThroughOriginalOwnedCaches": true,
+  "legacyVmResolveRngCastTickReplayExecuted": false,
+  "rootActualHostAndV18Preflight": "PENDING_ROOT",
+  "guardPinAdded": {
+    "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+    "sha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083"
+  },
+  "superseded100PinResultNotFinalAcceptance": true,
+  "revisionTestsExecuted": false
+}

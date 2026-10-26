@@ -1,0 +1,274 @@
+{
+  "status": "PINNED_DAMAGE_STATIC_PASS",
+  "checks": 67,
+  "configurations": [
+    {
+      "sourceSkillId": 2374,
+      "level": 1,
+      "sourceBytes": 1386,
+      "sourceSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+      "configurationRecordsSha256": "7ebafd6f10c73bc5841f2ebe7a2025188e997fa5beae751781dea797329b633a",
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_gaslimit,-10"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "missle_vanish_after_collide,1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 2,
+          "Value": "missle_damage_interval,-1"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 3,
+          "Value": "missle_collide_npc_missle,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life_monster,200,200,200,200,200,0,0,0,0,0,0,20,0,100,100"
+        }
+      ],
+      "parameterSha256": "45ce9a54f703adb861c8ac85c4b20d5d8d9d69a5677059af1458e0422835fd77",
+      "parameters": {
+        "Coefficients": {
+          "A": 200,
+          "B": 200,
+          "C": 200,
+          "D": 200,
+          "E": 200,
+          "F": 0,
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 2069,
+      "masterRowSha256": "60ce40d670969e329071859df05b82724b54b6bb202b8cbbf487cb55f3897418"
+    },
+    {
+      "sourceSkillId": 51,
+      "level": 1,
+      "sourceBytes": 1246,
+      "sourceSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+      "configurationRecordsSha256": "81abbbfccdf106de4f253bafad710b4b5498ec0bcd31843c8b9a3ead5a165d86",
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_COST_ATTRIB",
+          "Index": 1,
+          "Value": "cost_mana_point,65"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,180,0,100,0,20,0,100,100"
+        }
+      ],
+      "parameterSha256": "9951e3e222d9154ab9686f8ee5b0ebd16748d57fdad9472a5f10bb1f0c648fd8",
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 180,
+          "Y": 0,
+          "Z": 100
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 50,
+      "masterRowSha256": "46f0a0dcab6f2cc76857c48c5b998a86d22f0900b284ead1e9ddfa95f5262308"
+    },
+    {
+      "sourceSkillId": 42,
+      "level": 1,
+      "sourceBytes": 1248,
+      "sourceSha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "configurationRecordsSha256": "3dc731f3b0c269910d3e41053d7ac51a4a1b6fa7dfa65518365877ffde60a301",
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_burst_time,12"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_nextskill_wait_time,6"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_missle_num,3"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,30,0,0,0,20,0,100,100"
+        }
+      ],
+      "parameterSha256": "260859b1dd723af34b6e7b03e3866bc2adf97d071182e42ef197bc7979482308",
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 30,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 42,
+      "masterRowSha256": "1d464ae4697e7515e56257f51b812bb49dbc8edc55093ff29041aecbeac0a328"
+    },
+    {
+      "sourceSkillId": 188,
+      "level": 1,
+      "sourceBytes": 1172,
+      "sourceSha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+      "configurationRecordsSha256": "2c5bf7d9b98089c4f84dd1508a00878d4c421b6496098cf2b2e515a912814469",
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_nextskill_wait_time,2"
+        },
+        {
+          "Category": "SKILL_LEVEL_MISSLE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_missle_num,1"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,30,0,0,0,20,0,100,100"
+        }
+      ],
+      "parameterSha256": "260859b1dd723af34b6e7b03e3866bc2adf97d071182e42ef197bc7979482308",
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 30,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 177,
+      "masterRowSha256": "3bf6c4ba2e15752e20f4cd0e44eb683e80db97793685ebd214143c4218c06cfc"
+    },
+    {
+      "sourceSkillId": 189,
+      "level": 1,
+      "sourceBytes": 1340,
+      "sourceSha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+      "configurationRecordsSha256": "3421e2585b2bc92dbde24fa1ba4b7eefbd00206b8e138db473e81af60c93e148",
+      "records": [
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 1,
+          "Value": "skill_sub_skill1_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 2,
+          "Value": "skill_sub_skill1_factor,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 3,
+          "Value": "skill_sub_skill2_probability,0"
+        },
+        {
+          "Category": "SKILL_LEVEL_BASE_ATTRIB",
+          "Index": 4,
+          "Value": "skill_sub_skill2_factor,0"
+        },
+        {
+          "Category": "SKILL_MAGIC_DAMAGE_ATTRIB",
+          "Index": 1,
+          "Value": "damage_life,0,0,0,0,0,0,0,85,0,0,0,20,0,100,100"
+        }
+      ],
+      "parameterSha256": "8acc2fa5b3f9e4ddbaf0671866bacbfce4cf14a9742691a8050718edc3fbb512",
+      "parameters": {
+        "Coefficients": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "X": 85,
+          "Y": 0,
+          "Z": 0
+        },
+        "Maximum": 0,
+        "PA": 0,
+        "PB": 20,
+        "PC": 0,
+        "PD": 100,
+        "PX": 100
+      },
+      "masterLine": 178,
+      "masterRowSha256": "ce61f7019f49b8ba7ffbb569b359d0ea3e22c6cf4f833c920b4b8df84164fa8d"
+    }
+  ],
+  "legacyVmReadingApisInvoked": false,
+  "resolveRngCastTickReplayLuaGsExecuted": false,
+  "newCostProfileIntentionallyInvalid": true,
+  "sourceOnlyFamilySealsDoNotAdmit1901912377": true
+}

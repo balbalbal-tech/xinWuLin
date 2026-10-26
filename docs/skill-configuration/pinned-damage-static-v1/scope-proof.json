@@ -1,0 +1,37 @@
+{
+  "baseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+  "baseProductionHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "changedProductionFiles": 3,
+  "eachFileExactOneReaderCallSubstitution": true,
+  "allOtherSourceBytesRecoveredByInverse": true,
+  "sourceIdentityNullDomainAndTypedGuardsUnchanged": true,
+  "cacheAndConsumerArithmeticBodiesUnchanged": true,
+  "fixedOriginalScriptsActuallyParsed": 5,
+  "completeL1RecordCounts": {
+    "2374": 6,
+    "51": 4,
+    "42": 4,
+    "188": 3,
+    "189": 5
+  },
+  "focusedChecks": 67,
+  "componentBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "logSha256": "5ef32c86553e5d0dba26f32a05b12dbbd00a0a8073d46bf1c2c2a8c5f13bb6ed",
+    "baselineReusedReadOnlyFromPriorPacket": true
+  },
+  "newCostProfileInvalidWithoutChangingOriginalParameters": true,
+  "oldVmReaderNotInvokedForComparison": true,
+  "nativeLuaFailureModesIntentionallyRemovedForTheseFiveParameterReads": true,
+  "noAggregateStartupOrGlobalNoLuaClaim": true,
+  "actualRootHostBuild": "PENDING_ROOT",
+  "actualRootV18Preflight": "PENDING_ROOT",
+  "transitiveNewPath": [
+    "existing private cache/read API",
+    "unchanged source/helper SHA/length and catalog/domain guards",
+    "SourceSkillLiteralReader.ReadLevel",
+    "unchanged original typed parameter compiler"
+  ],
+  "newAdmissionOrFamilyEffectExecution": false
+}

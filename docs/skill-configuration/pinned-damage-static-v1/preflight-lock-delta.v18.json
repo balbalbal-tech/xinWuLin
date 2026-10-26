@@ -1,0 +1,184 @@
+{
+  "baseCommit": "dfdb0d4dee35d60d2a753e176634d2b92dddec82",
+  "predecessorV17ManifestSha256": "9a2d651bedee2c26e9088b5e731a2f402bdc96f68f3db2dcfdac22210029c250",
+  "predecessorV17ExpectedSha256": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+  "sourcePacketManifestSha256": "0c1429e5fd38b4e5724ce3ab904f73ac1294541ad80e32a4425fc34efd67703e",
+  "existingSourcePinsChanged": [],
+  "newReviewedSourceFiles": [
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+      "sha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+      "sha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "sha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/meihua/2374.lua",
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/meihua/2377.lua",
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/indra/51.lua",
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+      "sha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083"
+    }
+  ],
+  "newDeployedOriginalFiles": [
+    {
+      "path": "CombatSkills/Resources/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "CombatSkills/Resources/meihua/2377.lua",
+      "bytes": 1018,
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "path": "CombatSkills/Resources/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/188.lua",
+      "bytes": 1172,
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/189.lua",
+      "bytes": 1340,
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/190.lua",
+      "bytes": 1001,
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52"
+    },
+    {
+      "path": "CombatSkills/Resources/wuying/191.lua",
+      "bytes": 1001,
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2"
+    }
+  ],
+  "newRawByteProtectionPaths": [
+    "server-business/Online/ActiveSkills/MeihuaSource.cs",
+    "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+    "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+    "server-business/Online/CombatSkills/Resources/meihua/2374.lua",
+    "server-business/Online/CombatSkills/Resources/meihua/2377.lua",
+    "server-business/Online/CombatSkills/Resources/indra/51.lua",
+    "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+    "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+    "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+    "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+    "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+    "tools/configuration-startup-preflight/expected.v18.json",
+    "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs"
+  ],
+  "expectedV18Sha256": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+  "reviewedSourceCount": 101,
+  "resourceCount": 43,
+  "runtimeSourceCount": 29,
+  "runtimeCostRows": 26,
+  "independentDeployedPinsTotal": 25,
+  "familyOnlySourceIds": [
+    2377,
+    190,
+    191
+  ],
+  "newObservations": [
+    {
+      "step": "pinnedDamageL1Parameters",
+      "sourceSkillId": 2374,
+      "level": 1
+    },
+    {
+      "step": "pinnedDamageL1Parameters",
+      "sourceSkillId": 51,
+      "level": 1
+    },
+    {
+      "step": "pinnedDamageL1Parameters",
+      "sourceSkillId": 42,
+      "level": 1
+    },
+    {
+      "step": "pinnedDamageL1Parameters",
+      "sourceSkillId": 188,
+      "level": 1
+    },
+    {
+      "step": "pinnedDamageL1Parameters",
+      "sourceSkillId": 189,
+      "level": 1
+    }
+  ],
+  "previousLines": 91,
+  "previousNoncheckpointLinesExpectedByteIdentical": 90,
+  "checkpointOnlyChange": {
+    "sourcesBefore": 89,
+    "sourcesAfter": 101
+  },
+  "expectedLines": 96,
+  "priorRunnerInverseByteExact": true,
+  "priorManifestInverseByteExact": true,
+  "historyLocksUnchanged": {
+    "expected.v9.json": "860500f736221a4167ab2659047a43954328c40474b59e550ceb0b7b99eb5177",
+    "expected.v11.json": "cf30906533b11e2e1de6f7d70bf54014d7729ecbc654ef0747bf1e3f94a1026c",
+    "expected.v8.json": "cff65471e21609794f33fd60c0e35c1fde7635c0fa825e78fdeec6a6f08c00a8",
+    "expected.v12.json": "37f61f801596c100bdccfcc66d808f9977c483f50e07817eadadb8b2c624a767",
+    "expected.v5.json": "15593c419710a0274074cd4d72fc5d5ec9844c66255e78cc73801c95ce713743",
+    "expected.v2.json": "86f920b80a6ca853b422d825e323ed24836437f2bd991b0c9895034825108d53",
+    "expected.v17.json": "6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7",
+    "expected.v16.json": "068bfcc62aa2d4b99e0f3aa6395c75fb7c08ff8cbbd55cd266ff30b7f853af18",
+    "expected.v13.json": "159322e687d6fea6e74a950eeff27352052ff2ffbc0fba856d0c0b7e65294295",
+    "expected.v14.json": "f4279cb4e2104bd3dfa01022bec58a64cdaaddd4265ffe2ef8e3f2002c1e98ee",
+    "expected.v1.json": "44bad5e96ae0aa43f5def28dc51d96354a4a16f8c959d2c20f2d322a17bfaefd",
+    "expected.v15.json": "c13c2d25987d789785f1e94e1bedee1000df7288ffa535e8a39ea784dbc68202",
+    "expected.v10.json": "405a3abfc465ae791a70f2d0568165769fbaf3f2a6b59063a8b5cf1f25271682",
+    "expected.v3.json": "9f075bf0c8384109089cf9ac861fbf3bfeb1aedd97bceeb663bc5d3a6a40bd44",
+    "expected.v4.json": "cbca2e9c6f1883f697bd4d8883d2945996cb60b534a5e00fffa3e50ab9402924",
+    "expected.v6.json": "94b4797a1fd8a4d42ff4122a50c25f53b098b92c16de64b40fd124ae96c75cdd",
+    "expected.v7.json": "43413ff5f4feb3ea0a26fd9d5c2f4e34998c03b4f76fc58ed14006c142429ffd"
+  },
+  "rootActualHostAndV18Preflight": "PENDING_ROOT",
+  "closureCorrection": "Add existing directly consumed SourceSingleXzDamageParameters typed category/companion/count/domain guard; no production or behavior change.",
+  "supersededUnpublishedDeltaManifestSha256": "9bcd59ab0f28e07601c24c7a8a43c870c230d08fbec2c33f4a0b013799fd4962",
+  "supersededExpectedV18Sha256": "d5e3c1e98d34401aa46f7a8abdfb81c8648b7623c3b9e4a27007c792acb38103"
+}

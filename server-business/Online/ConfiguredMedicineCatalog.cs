@@ -25,12 +25,15 @@ internal static class ConfiguredMedicineCatalog
   if(i.Version!=3||i.Policies is not{Length:>=1 and<=64}||i.Policies.Any(p=>p is null||!MobileRootMedicineContract.Hash(p.Sha256)||p.Sha256!=p.Sha256.ToLowerInvariant()||Path.GetFileName(p.File)!=p.File)||
    i.Policies.Select(p=>p.Sha256).Distinct().Count()!=i.Policies.Length||!i.Policies.Any(p=>p.Sha256==i.ActivePolicySha256))throw new InvalidDataException("configured_medicine_index_shape");return i;
  }
- internal static IEnumerable<ConfiguredMedicineDefinition> ArchivedDefinitions()=>ReadIndex().Policies.Select(p=>Archived(p.Sha256));
+ internal static IEnumerable<ConfiguredMedicineDefinition> ArchivedDefinitions()
+ {var i=ReadIndex();return i.Policies.Select(p=>ReadPolicy(i,p.Sha256));}
  internal static bool Enabled=>ReadIndex().Enabled;
- internal static ConfiguredMedicineDefinition Active()=>Archived(ReadIndex().ActivePolicySha256);
- internal static ConfiguredMedicineDefinition Archived(string policySha)
+ internal static ConfiguredMedicineDefinition Active()
+ {var i=ReadIndex();return ReadPolicy(i,i.ActivePolicySha256);}
+ internal static ConfiguredMedicineDefinition Archived(string policySha)=>ReadPolicy(ReadIndex(),policySha);
+ private static ConfiguredMedicineDefinition ReadPolicy(Index i,string policySha)
  {
-  var i=ReadIndex();var a=i.Policies.SingleOrDefault(x=>x.Sha256==policySha)??throw new InvalidDataException("configured_medicine_policy_archive_missing");var bytes=Read(a.File,65536);
+  var a=i.Policies.SingleOrDefault(x=>x.Sha256==policySha)??throw new InvalidDataException("configured_medicine_policy_archive_missing");var bytes=Read(a.File,65536);
   if(Hash(bytes)!=policySha)throw new InvalidDataException("configured_medicine_policy_hash");
   var p=JsonSerializer.Deserialize<Policy>(MedicineConfigurationJson.RequireUniqueProperties(bytes,"configured_medicine_duplicate_field"),Json)??throw new InvalidDataException("configured_medicine_policy");
   if(p.Version!=3||p.Genre!=1||p.Detail!=0||p.Particular<1||p.Effect is not("life_percent" or "mana_percent")||p.Mechanism!=MobileRootMedicineV3Contract.Mechanism||

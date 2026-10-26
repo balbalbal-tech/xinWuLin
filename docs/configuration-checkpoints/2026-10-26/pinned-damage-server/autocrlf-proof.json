@@ -1,0 +1,168 @@
+{
+  "before": {
+    "mismatches": 5,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+        "expectedSha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38",
+        "checkoutSha256": "774549d0ea058547103b17ca119cfbf1996762db062feff0e9bddef2b77a48a6",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+        "expectedSha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779",
+        "checkoutSha256": "3aed34dd70b84a687456264b8ad2dc6e9346d162fd962ddf1be36585ca0cb0dc",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+        "expectedSha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81",
+        "checkoutSha256": "0f30feefe31f56f1a62a139bd108ddfc34d255c5125c258cafb2ffa61815eaf1",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/meihua/2374.lua",
+        "expectedSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+        "checkoutSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/meihua/2377.lua",
+        "expectedSha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972",
+        "checkoutSha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/indra/51.lua",
+        "expectedSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+        "checkoutSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+        "expectedSha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "checkoutSha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+        "expectedSha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+        "checkoutSha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+        "expectedSha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+        "checkoutSha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+        "expectedSha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+        "checkoutSha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+        "expectedSha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+        "checkoutSha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v18.json",
+        "expectedSha256": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+        "checkoutSha256": "a3574bea4e3853db92f1c02530f71f54d8d766eef99b10148b99e9e4955bac87",
+        "match": false
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+        "expectedSha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083",
+        "checkoutSha256": "c61aaec1bbce532d4a7ae34183f7bbc3ffa42ba5ca2bb4e62eb027fc0b8dfb24",
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "mismatches": 0,
+    "files": [
+      {
+        "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+        "expectedSha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38",
+        "checkoutSha256": "daa622dac9718738c0584bfae304003f296a79823f9905962ba9a7b894740a38",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+        "expectedSha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779",
+        "checkoutSha256": "2114f1a17a75bae8865e9c058c2db4996883a478736306c0dbfadd56956cd779",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+        "expectedSha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81",
+        "checkoutSha256": "e06d2d6bb9dde1c8e39d426645239f09b5784f9020ce7c4c18f3a5dce1c67f81",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/meihua/2374.lua",
+        "expectedSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+        "checkoutSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/meihua/2377.lua",
+        "expectedSha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972",
+        "checkoutSha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/indra/51.lua",
+        "expectedSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+        "checkoutSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+        "expectedSha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "checkoutSha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+        "expectedSha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+        "checkoutSha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+        "expectedSha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+        "checkoutSha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+        "expectedSha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+        "checkoutSha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+        "expectedSha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+        "checkoutSha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+        "match": true
+      },
+      {
+        "path": "tools/configuration-startup-preflight/expected.v18.json",
+        "expectedSha256": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+        "checkoutSha256": "f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae",
+        "match": true
+      },
+      {
+        "path": "server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs",
+        "expectedSha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083",
+        "checkoutSha256": "da2638580e78eb0ea05fbd92191cdd4f079f12af07d2eb626ce2d797c3cf0083",
+        "match": true
+      }
+    ]
+  }
+}

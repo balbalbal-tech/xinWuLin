@@ -9,8 +9,8 @@ void Record(string step,object evidence)=>Console.WriteLine(JsonSerializer.Seria
 // Verify reviewed production source identity before invoking any Host consumer.
 if(args.Length!=2||args[0]!="--source-root")throw new ArgumentException("usage: --source-root <repository-root>");
 string sourceRoot=Path.GetFullPath(args[1]);
-byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v17.json"));
-if(Hash(expectedBytes)!="6c7f43a4934c5d5fa2de1244e882c58d7befbe7f121dff0c99cebf7770c446d7")throw new InvalidDataException("preflight_manifest_pin");
+byte[] expectedBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"expected.v18.json"));
+if(Hash(expectedBytes)!="f5ebadacdeaaca43fe2de981d1f0a858137867455562afb50240d784223b42ae")throw new InvalidDataException("preflight_manifest_pin");
 using var expectedDocument=JsonDocument.Parse(expectedBytes);
 var expected=expectedDocument.RootElement;
 foreach(var pin in expected.GetProperty("reviewedSourceFiles").EnumerateArray()) {
@@ -61,6 +61,10 @@ foreach(var pin in expected.GetProperty("legacyGs35OriginalFiles").EnumerateArra
 foreach(var pin in expected.GetProperty("rootWeaponOriginalFiles").EnumerateArray()) {
  string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
  if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_root_weapon_original_pin:"+path);
+}
+foreach(var pin in expected.GetProperty("pinnedDamageOriginalFiles").EnumerateArray()) {
+ string path=pin.GetProperty("path").GetString()!;byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,path));
+ if(bytes.Length!=pin.GetProperty("bytes").GetInt32()||Hash(bytes)!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_pinned_damage_original_pin:"+path);
 }
 Record("checkpointPins",new {sources=expected.GetProperty("reviewedSourceFiles").GetArrayLength(),resources=expected.GetProperty("resources").GetArrayLength(),runtimeSources=expected.GetProperty("runtimeSources").GetArrayLength()});
 RuntimeSkillCostSource.ValidateStartup();
@@ -217,6 +221,25 @@ foreach(var pin in expected.GetProperty("rootWeaponL1Configurations").EnumerateA
  string configurationSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(configuration));
  if(configurationSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_root_weapon_configuration_pin:"+id);
  Record("rootWeaponL1Configuration",new{sourceSkillId=id,level,configurationSha256,configuration});
+}
+// Existing original-pinned parameter owners only. Family2377/190/191 are
+// byte witnesses, never additional executable parameter observations.
+MeihuaSource.ValidateSource();
+WuyingThreeImpactSource.ValidateOriginalSources(Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources"));
+foreach(var pin in expected.GetProperty("pinnedDamageL1Parameters").EnumerateArray()) {
+ int id=pin.GetProperty("sourceSkillId").GetInt32(),level=pin.GetProperty("level").GetInt32();
+ if(level!=1)throw new InvalidDataException("preflight_pinned_damage_level");
+ var definition=SourceSkillConfiguration.Current.Require(id);
+ if(definition.SourceLine!=pin.GetProperty("masterLine").GetInt32()||definition.RawRowSha256!=pin.GetProperty("masterRowSha256").GetString())throw new InvalidDataException("preflight_pinned_damage_master_pin");
+ object parameters=id switch {
+  2374=>MeihuaSource.Parameters,
+  51=>IndraRootCombatArithmetic.Parameters,
+  42 or 188 or 189=>WuyingThreeImpactSource.DamageParameters(id),
+  _=>throw new InvalidDataException("preflight_pinned_damage_source_domain")
+ };
+ string parameterSha256=Hash(JsonSerializer.SerializeToUtf8Bytes(parameters,parameters.GetType()));
+ if(parameterSha256!=pin.GetProperty("sha256").GetString())throw new InvalidDataException("preflight_pinned_damage_parameters_pin:"+id);
+ Record("pinnedDamageL1Parameters",new{sourceSkillId=id,level,parameterSha256,parameters});
 }
 foreach(var assembly in new[]{typeof(MobileMapDefinition).Assembly,typeof(RuntimeSkillCostSource).Assembly}) {
  foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("MobileMapPolicy.")||n.StartsWith("MobilePortalPolicy.")||n.StartsWith("SourceItems.FullConfiguration")||n.StartsWith("SourceSkills.")||n=="MobileSkillRuntime.ExecutionTemplates"||n.StartsWith("ConfiguredChildLevels.")||n.StartsWith("ConfiguredRootLevels."))) {

@@ -51,7 +51,7 @@ internal static class WuyingThreeImpactSource
         // admits L1 only. No child registration or source clock conversion.
         int maximum=SourceSkillConfiguration.Current.Require(sourceSkillId).MaxLevel
             ??throw new InvalidDataException("wuying_damage_source_level");
-        var records=OriginalManaBatch.ReadLevel(helper,script,1,maximum);
+        var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,maximum);
         return SourceSingleXzDamageParameters.Compile(records);
     }
     internal static void Validate()

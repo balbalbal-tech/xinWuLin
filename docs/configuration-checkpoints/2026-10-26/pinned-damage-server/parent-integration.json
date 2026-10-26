@@ -1,0 +1,42 @@
+{
+  "productionUniqueFileCount": 5,
+  "host": {
+    "dllSha256": "1a0955d302d3b14e05deb281c5915b0b907ec1ab1180ce7e646db98978364b4b",
+    "pdbSha256": "3c96df8dad7073263d0b206c83b20fb4b9efa04789bb700b94f24a0e1632d382",
+    "documentCount": 689,
+    "mismatchCount": 0
+  },
+  "actualHostBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "revisedPreflightBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "buildProjectReferences": false,
+    "reason": "No Host source changed after actual combined Host build; only V18 source-lock files revised."
+  },
+  "preflight": {
+    "version": 18,
+    "lines": 96,
+    "sha256": "490270f04a8be47ea0b741027e276859b11b2347bb4462d237c0f27b57678150",
+    "priorNonCheckpointLinesUnchanged": 90,
+    "sourcePinsBefore": 89,
+    "sourcePinsAfter": 101,
+    "resources": 43,
+    "runtimeSources": 29,
+    "newObservations": 5
+  },
+  "supersededCandidate": {
+    "sourcePins": 100,
+    "status": "Historical-only; peer found missing SourceSingleXzDamageParameters reviewed pin, corrected before publication."
+  },
+  "scope": "Configuration-only; no original Lua, gameplay, store, listener or RNG execution. Focused component fixtures remain separately scoped.",
+  "limitations": [
+    "Only source parameters for existing L1 consumers; not new executable skills.",
+    "190/191/2377 are family byte seals, not new executable observations.",
+    "Medicine snapshot is one captured index, not atomic policy-file snapshot or immediate revocation.",
+    "Ordinary chain/cash prechecks reject incompatible NEW rules before staging; MobileV2 stays independent.",
+    "Cash overflow moves before Item capacity; earlier context gates remain first."
+  ]
+}

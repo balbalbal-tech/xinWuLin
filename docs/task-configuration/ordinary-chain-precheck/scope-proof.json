@@ -1,0 +1,52 @@
+{
+  "status": "ORDINARY_CHAIN_PRECHECK_SCOPE_PASS",
+  "baseSha256": "eb447382e4027ff3ac365d9520c81b5ed9d754131f2af290a05e6557a98220ba",
+  "resultSha256": "bfc5e6b35eef1ca444e01f1b09adcad036c6a20260bf9ca166e493162fd43f7e",
+  "onlyReplacement": {
+    "old": "else if (task.Conditions is null && taskId > 261 && !Complete(player, taskId - 1))",
+    "new": "else if (taskId > 261 && !Complete(player, taskId - 1))"
+  },
+  "inverseRestoresItemGateWholeService": true,
+  "originalAuthority": {
+    "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "file": "settings/gtask/gtask_condition.txt",
+    "fileSha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+    "physicalLine": 3,
+    "lineSha256WithoutTerminator": "12cd41ba111f3c840f5c59a006fa3e2a2b373e987f20ec056685cc0c8180dadf",
+    "cells": [
+      "1",
+      "ExTask",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Lv（等级检测，填70表示大于等于70级）",
+      ""
+    ],
+    "compiledKind": "PreviousTaskComplete"
+  },
+  "unchangedFiles": [
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "63fff8254bd7b4844bc24fe3309a47c9a1bf0bcc9f8a9c77b544e6bb88955b8b"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.MobileV2.cs",
+      "sha256": "79dee85bae1f61352f86cf2446a2af055b448d0ab9d28bfdcfc25511b6164820"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryConditionRules.cs",
+      "sha256": "d2e7268f3cef6952ab4faeec1dc67e8c5b975a3660734d93d75e22273304bc20"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "sha256": "dd798a565fb55416a6a62117b0014e48c823df1ee1cbd7a177c7469a3d9429dd"
+    }
+  ],
+  "precheckAfterOriginalConditions": true,
+  "mobileV2EarlyReturnUnchanged": true,
+  "cityTourGenderBranchUnchanged": true,
+  "actualAcceptExecuteGrantSaveCalled": false
+}

@@ -46,7 +46,7 @@ internal static class MeihuaSource
         int maximum=SourceSkillConfiguration.Current.Require(SkillId).MaxLevel
             ??throw new InvalidDataException("meihua_source_level_domain");
         // Cost-only NEW-test-variant scripts never become damage authority.
-        var records=OriginalManaBatch.ReadLevel(helper,source,Level,maximum)
+        var records=SourceSkillLiteralReader.ReadLevel(helper,source,Level,maximum)
             .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
         return SourceDamageMonsterParameters.CompileSingle(records);
     }

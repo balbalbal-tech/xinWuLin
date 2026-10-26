@@ -1,0 +1,67 @@
+{
+  "status": "ORDINARY_TASK_CHAIN_GATE_COMPONENT_PASS",
+  "baselineHostSha256": "410d06d1ded0b08598e095d35ae439920095206868411795fef0b0d2d57a9d9b",
+  "originalCondition": {
+    "sourceId": 1,
+    "kind": "PreviousTaskComplete"
+  },
+  "defaults": [
+    {
+      "task": 261,
+      "completed": [],
+      "code": ""
+    },
+    {
+      "task": 262,
+      "completed": [
+        261
+      ],
+      "code": ""
+    },
+    {
+      "task": 263,
+      "completed": [
+        261,
+        262
+      ],
+      "code": ""
+    }
+  ],
+  "defaultSkipOld": "starter_prerequisite",
+  "defaultSkipNew": "starter_prerequisite",
+  "originalConditionErrorPriorityUnchanged": true,
+  "oldEmptyConditionPrecheck": "",
+  "newEmptyConditionPrecheck": "starter_prerequisite",
+  "afterPredecessorStillAccepted": true,
+  "earlierWrongNpcErrorUnchanged": true,
+  "mobileV2EmptyConditionCanAcceptUnchanged": true,
+  "cityCases": [
+    {
+      "gender": "male",
+      "task": 264,
+      "predecessorComplete": false,
+      "code": "starter_prerequisite"
+    },
+    {
+      "gender": "male",
+      "task": 264,
+      "predecessorComplete": true,
+      "code": ""
+    },
+    {
+      "gender": "female",
+      "task": 265,
+      "predecessorComplete": false,
+      "code": "starter_prerequisite"
+    },
+    {
+      "gender": "female",
+      "task": 265,
+      "predecessorComplete": true,
+      "code": ""
+    }
+  ],
+  "playerUnchanged": true,
+  "acceptExecuteGrantOrSaveCalled": false,
+  "actualIntegratedHostBuildPending": true
+}

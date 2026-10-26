@@ -298,8 +298,18 @@ internal sealed partial class StarterStoryService
             if (catalog.CityTour is null || !Complete(player, CityTourPolicy.PreviousTask(taskId, player.Gender))) return "starter_prerequisite";
             if (taskId != CityTourPolicy.FirstTask(player.Gender) && player.CityTour is null) return "city_adoption_required";
         }
-        else if (task.Conditions is null && taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
+        else if (taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
         if (player.Tasks[3359] == int.MaxValue) return "starter_task_counter_exhausted";
+        // Project the same ordered Int64 cash additions before any accept effects.
+        long projectedCash = actor.Economy!.Cash!.Value;
+        try
+        {
+            if (task.Actions is { } acceptActions)
+                foreach (var action in acceptActions.Accept)
+                    if (action.Kind == StarterStoryActionKind.Cash)
+                        projectedCash = checked(projectedCash + action.Amount);
+        }
+        catch (OverflowException) { return "starter_cash_overflow"; }
         return OrdinarySourceGrantCapacityCode(player, task.Actions?.Accept);
     }
     private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
