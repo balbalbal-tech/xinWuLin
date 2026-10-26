@@ -1,0 +1,223 @@
+{
+  "schema": "jx2res-unity-typed-readonly-v1",
+  "status": "typed_indexed",
+  "parser": {
+    "name": "UnityPy",
+    "version": "1.25.4",
+    "type_tree_reader": "Python",
+    "schema_source": "embedded TypeTree only"
+  },
+  "limits": {
+    "input_bytes": 67108864,
+    "expansion_bytes": 134217728,
+    "object_bytes": 33554432,
+    "text_bytes": 16777216,
+    "total_text_bytes": 67108864,
+    "objects": 50000,
+    "report_bytes": 2097152,
+    "output_file_bytes": 33554432,
+    "memory_bytes": 805306368,
+    "cpu_seconds": 45,
+    "wall_seconds": 60,
+    "subprocess_output_bytes": 131072
+  },
+  "input": {
+    "sha256": "e03a6e8dd7d5249e4a49d5b9d5b3fba7c4eda7ce064e8f998b9fdcda32276292",
+    "file_bytes": 795842,
+    "signature": "UnityFS",
+    "bundle_format": 7,
+    "player_version": "5.x.x",
+    "unity_version": "2019.4.40f1",
+    "declared_file_bytes": 795842,
+    "compressed_info_bytes": 66,
+    "expanded_info_bytes": 91,
+    "archive_flags": 67,
+    "uncompressed_data_hash_header": "00000000000000000000000000000000",
+    "block_count": 1,
+    "declared_expanded_bytes": 8545240,
+    "compressed_data_bytes": 795712,
+    "unused_data_region_bytes": 0,
+    "directory": [
+      {
+        "path": "CAB-13e414cb40348034127bb33e735a0d8c",
+        "offset": 0,
+        "bytes": 8545240,
+        "flags": 4
+      }
+    ],
+    "blocks": [
+      {
+        "expanded_offset": 0,
+        "file_offset": 130,
+        "expanded_bytes": 8545240,
+        "compressed_bytes": 795712,
+        "flags": 65
+      }
+    ],
+    "object_index_preflight_issues": []
+  },
+  "serialized_files": [
+    {
+      "name": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "unity_version": "2019.4.40f1",
+      "format_version": 21,
+      "file_bytes": 8545240,
+      "metadata_bytes": 2537,
+      "data_offset": 4096,
+      "endian": "<",
+      "type_tree_enabled": true,
+      "type_count": 2,
+      "object_count": 2,
+      "script_type_count": 0,
+      "external_count": 0,
+      "class_types": [
+        {
+          "class_id": 142,
+          "embedded_type_tree": true
+        },
+        {
+          "class_id": 49,
+          "embedded_type_tree": true
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "serialized_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "path_id": "1",
+      "class_id": 142,
+      "class_name": "AssetBundle",
+      "byte_start": 4096,
+      "byte_size": 188,
+      "embedded_type_tree": true,
+      "payload_status": "parsed",
+      "name": "catalog.bundle"
+    },
+    {
+      "serialized_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "path_id": "6422620557110490046",
+      "class_id": 49,
+      "class_name": "TextAsset",
+      "byte_start": 4288,
+      "byte_size": 8540952,
+      "embedded_type_tree": true,
+      "payload_status": "parsed",
+      "name": "catalog"
+    }
+  ],
+  "containers": [
+    {
+      "source_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "bundle_path_id": "1",
+      "path": "Assets/AddressableAssetsData/TempCatalogFolder/catalog.json",
+      "preload_index": 0,
+      "preload_size": 1,
+      "asset": {
+        "file_id": 0,
+        "path_id": "6422620557110490046",
+        "resolution": "local_resolved",
+        "target_class_id": 49,
+        "target_class_name": "TextAsset"
+      },
+      "preload": [
+        {
+          "file_id": 0,
+          "path_id": "6422620557110490046",
+          "resolution": "local_resolved",
+          "target_class_id": 49,
+          "target_class_name": "TextAsset"
+        }
+      ]
+    }
+  ],
+  "text_assets": [
+    {
+      "serialized_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "path_id": "6422620557110490046",
+      "name": "catalog",
+      "bytes": 8540936,
+      "sha256": "046a492d443e277835f5acfabad0e7d1a7db40e7885a2ee4252f32fea01100c2",
+      "git_blob": "c6cffc8e7a5b98ce440ee0f158b4193b85a336d9",
+      "output": "textasset-0-6422620557110490046.bin",
+      "byte_equal_to_expected_file": true
+    }
+  ],
+  "references": [
+    {
+      "source_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "source_path_id": "1",
+      "field": "$.m_PreloadTable[0]",
+      "file_id": 0,
+      "path_id": "6422620557110490046",
+      "resolution": "local_resolved",
+      "target_class_id": 49,
+      "target_class_name": "TextAsset"
+    },
+    {
+      "source_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "source_path_id": "1",
+      "field": "$.m_Container[0][1].asset",
+      "file_id": 0,
+      "path_id": "6422620557110490046",
+      "resolution": "local_resolved",
+      "target_class_id": 49,
+      "target_class_name": "TextAsset"
+    },
+    {
+      "source_file": "CAB-13e414cb40348034127bb33e735a0d8c",
+      "source_path_id": "1",
+      "field": "$.m_MainAsset.asset",
+      "file_id": 0,
+      "path_id": "0",
+      "resolution": "null"
+    }
+  ],
+  "original_code_executed": false,
+  "external_files_loaded": 0,
+  "extraction_uses_original_asset_paths": false,
+  "class_counts": {
+    "AssetBundle": 1,
+    "TextAsset": 1
+  },
+  "reference_capabilities": {
+    "NavMeshData": {
+      "class_id": 238,
+      "observed_objects": 0,
+      "status": "not_observed_in_this_input",
+      "geometry_decoded": false,
+      "navigation_runtime_validated": false
+    },
+    "Mesh": {
+      "class_id": 43,
+      "observed_objects": 0,
+      "status": "not_observed_in_this_input",
+      "geometry_decoded": false,
+      "navigation_runtime_validated": false
+    },
+    "Sprite": {
+      "class_id": 213,
+      "observed_objects": 0,
+      "status": "not_observed_in_this_input",
+      "geometry_decoded": false,
+      "navigation_runtime_validated": false
+    },
+    "Texture2D": {
+      "class_id": 28,
+      "observed_objects": 0,
+      "status": "not_observed_in_this_input",
+      "geometry_decoded": false,
+      "navigation_runtime_validated": false
+    }
+  },
+  "exact_text_verification": {
+    "status": "matched",
+    "sha256": "046a492d443e277835f5acfabad0e7d1a7db40e7885a2ee4252f32fea01100c2",
+    "bytes": 8540936,
+    "git_blob": "c6cffc8e7a5b98ce440ee0f158b4193b85a336d9",
+    "byte_equal_to_expected_file": true,
+    "container_paths": [
+      "Assets/AddressableAssetsData/TempCatalogFolder/catalog.json"
+    ]
+  }
+}

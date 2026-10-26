@@ -1,0 +1,58 @@
+--- live-pointer-movement-20261026/qa-dispatch-fix/live_pointer.preimage.gd	2026-10-26 04:59:15.251204355 -0700
++++ live-pointer-movement-20261026/qa/live_pointer.gd	2026-10-26 04:59:15.269605562 -0700
+@@ -36,7 +36,18 @@
+             "wantedViewport": [wanted.x, wanted.y], "actualViewport": [event.position.x, event.position.y],
+             "embedderInput": expected["embedderInput"], "finalTransform": expected["finalTransform"],
+             "windowSize": expected["windowSize"], "errorPixels": error})
+-        _check(error < 0.01, "normal_mouse_event_reaches_expected_viewport_coordinates")
++        if not _check(error < 0.01, "normal_mouse_event_reaches_expected_viewport_coordinates"):
++            return
++        var ground_target: Dictionary = expected.get("groundTarget", {})
++        if not ground_target.is_empty():
++            var origin: Vector3 = camera.project_ray_origin(event.position)
++            var direction: Vector3 = camera.project_ray_normal(event.position)
++            var hit: Vector3 = origin + direction * (-origin.y / direction.y)
++            var world_error: float = Vector2(hit.x, -hit.z).distance_to(Vector2(float(ground_target["x"]), float(ground_target["z"])))
++            report["mouseCoordinateObservations"][-1]["dispatchWorldTarget"] = {"x": hit.x, "z": -hit.z}
++            report["mouseCoordinateObservations"][-1]["dispatchWorldError"] = world_error
++            report["mouseCoordinateObservations"][-1]["dispatchCameraPosition"] = [camera.global_position.x, camera.global_position.y, camera.global_position.z]
++            _check(world_error < float(plan["mouseProjectionTolerance"]), "dispatched_mouse_camera_ray_matches_planned_target")
+ 
+ func _process(delta: float) -> void:
+     if finished:
+@@ -173,10 +184,10 @@
+         return false
+     report["clicks"].append({"t": Time.get_ticks_msec() - started, "phase": phase, "name": name_of_click, "mapId": active_id,
+         "target": point, "screen": [screen.x, screen.y], "wireBefore": _wire().get("seq", 0)})
+-    _mouse(screen)
+-    return true
++    _mouse(screen, point)
++    return not finished
+ 
+-func _mouse(screen: Vector2) -> void:
++func _mouse(screen: Vector2, ground_target: Dictionary = {}) -> void:
+     # Camera3D.unproject_position and Control.get_global_rect are viewport-local.
+     # Input.parse_input_event enters Window._window_input -> push_input(false),
+     # which applies get_final_transform().affine_inverse() before Node._Input.
+@@ -184,7 +195,7 @@
+     var transform: Transform2D = get_viewport().get_final_transform()
+     var embedder_position: Vector2 = transform * screen
+     var window_size: Vector2i = DisplayServer.window_get_size(get_window().get_window_id())
+-    pending_mouse_observations.append({"viewportPosition": screen,
++    pending_mouse_observations.append({"viewportPosition": screen, "groundTarget": ground_target,
+         "embedderInput": [embedder_position.x, embedder_position.y],
+         "finalTransform": [transform.x.x, transform.x.y, transform.y.x, transform.y.y, transform.origin.x, transform.origin.y],
+         "windowSize": [window_size.x, window_size.y]})
+@@ -203,6 +214,12 @@
+     release.global_position = embedder_position
+     release.pressed = false
+     Input.parse_input_event(release)
++    # parse_input_event may buffer until the next engine input flush. Camera
++    # following can move between projection and that flush even after arrival.
++    # Flush ordinary buffered events now (no private controller calls/state edits),
++    # so the generated target and actual _UnhandledInput ray use one camera pose.
++    Input.flush_buffered_events()
++    _check(pending_mouse_observations.is_empty(), "normal_pointer_batch_dispatched_before_camera_advances")
+ 
+ func _move(point: Dictionary, label: String) -> bool:
+     var count := int(_wire().get("moveCount", 0))

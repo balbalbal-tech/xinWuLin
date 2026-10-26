@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "repository": "balbalbal-tech/jianxia2",
+  "revision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "scope": "nine complete candidate subtrees; not an exhaustive original ExportedProject audit",
+  "assetsTopLevelEntryCount": 46,
+  "coverage": [
+    {
+      "path": "Assets/Resources",
+      "gitTree": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+      "entryCount": 10568,
+      "truncated": false,
+      "snapshotSha256": "d994207e0286461e03c47ebba5be67344a5e88f88ec1f23944279ef6ecb5ff7a"
+    },
+    {
+      "path": "Assets/OtherAssets",
+      "gitTree": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+      "entryCount": 1854,
+      "truncated": false,
+      "snapshotSha256": "1dc745cf0730fc605573f595cbb7759d37b00da63f7e5b316f07075ea0517933"
+    },
+    {
+      "path": "Assets/AssetUse",
+      "gitTree": "a19bc4facc4cd71542e08d985443013948119bcc",
+      "entryCount": 4002,
+      "truncated": false,
+      "snapshotSha256": "12850048c87972396964a3fd560f75046ecf32ef4daab1f704c0beea6b2aa477"
+    },
+    {
+      "path": "Assets/MonoBehaviour",
+      "gitTree": "d1b3eed037ab274b336fa187a0066410bf0c6ac2",
+      "entryCount": 1182,
+      "truncated": false,
+      "snapshotSha256": "7f3f17f82ab929f97fc139ec0c4bc47bccb0ed884db40cb0830d5cb5c43bdc1f"
+    },
+    {
+      "path": "Assets/FakeServer",
+      "gitTree": "009490782fa4372a5081425a0f85fe7c2e743376",
+      "entryCount": 10,
+      "truncated": false,
+      "snapshotSha256": "6944b5f7522d77de4a5a87e7af1046468940776c8d43054cff8e46af2e004ec4"
+    },
+    {
+      "path": "Assets/XLua",
+      "gitTree": "65698bccf2b1d2509a933c8ebafa20effa904a3e",
+      "entryCount": 172,
+      "truncated": false,
+      "snapshotSha256": "5afb41abefdd42ab4ed8cd144a02e8c35c62c13980b2ec2fa0a30b0174d7a1d2"
+    },
+    {
+      "path": "Assets/Scripts",
+      "gitTree": "488373e6f5475efb2988b69383a80bc1f48ca657",
+      "entryCount": 1469,
+      "truncated": false,
+      "snapshotSha256": "413dfd060acd5f15a8a26ea6d8ac89094c57fa0198671a28326d9550884707a0"
+    },
+    {
+      "path": "Assets/Editor",
+      "gitTree": "8273d5d79c12e525c44b0f5672f2b09f9ddedb49",
+      "entryCount": 14,
+      "truncated": false,
+      "snapshotSha256": "68222251b06b5dd832d9da09940d860db80cc6634c94591ef5571baf8ccf9c43"
+    },
+    {
+      "path": "Assets/Plugins",
+      "gitTree": "59f9d2af34267686aef011af847091d4cc9f93db",
+      "entryCount": 519,
+      "truncated": false,
+      "snapshotSha256": "1fb53bfc83c158d66119dad4b4ca8f41254ec88159e8d87ca145d0c29b864a7e"
+    }
+  ],
+  "coveredTreeEntryCount": 19790,
+  "targetLogicalNames": [
+    "main",
+    "Base",
+    "GetDBEntry",
+    "AttrName",
+    "NetBuffer",
+    "RunScriptArgs",
+    "SpellLevelArgs"
+  ],
+  "environmentLuaCandidateCount": 0,
+  "sameStemCSharpNotLua": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Combat/SpellLevelArgs.cs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bebb4b79200ec1947ee3569352d31f2ade2465a0",
+      "size": 13291
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Combat/SpellLevelArgs.cs.meta",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "027fa4537a147fd80393890bdf4d8ed260c504dc",
+      "size": 278
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Network/NetBuffer.cs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "895bf555232695dfbb086c36306d42963d934be0",
+      "size": 7863
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Network/NetBuffer.cs.meta",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "aea22700657fc3b661912f97a58a0c0d34ac7621",
+      "size": 278
+    }
+  ],
+  "frameworkLuaPathsNotTargets": [
+    {
+      "path": "Assets/XLua/Resources/perf/memory.lua.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2a2584a5b820a6202fcb6ad5d0f0da209da2c88c",
+      "size": 928
+    },
+    {
+      "path": "Assets/XLua/Resources/perf/profiler.lua.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b1089f56410516ecfae08c760eb87ad229d0e551",
+      "size": 4362
+    },
+    {
+      "path": "Assets/XLua/Resources/tdr/tdr.lua.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "67ff36960c45bc9647efd7ed06e1cd7988becc08",
+      "size": 3201
+    },
+    {
+      "path": "Assets/XLua/Resources/xlua/util.lua.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cc6bc1537f3bb51f6d402ddddee2bb3ff6c3c06b",
+      "size": 6033
+    },
+    {
+      "path": "Assets/XLua/Src/Editor/Template/TemplateCommon.lua.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "43e43bbd66f1fb5dc533efbe091e47ca5b67e723",
+      "size": 17972
+    }
+  ],
+  "ordinaryGitBodiesRead": 10,
+  "ordinaryGitBodyBytes": 40193,
+  "allBodyGitBlobsReproduced": true,
+  "unportedLuaExplicitSourceLines": [
+    {
+      "line": 78,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 128,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 154,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 169,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 204,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 215,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 240,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 277,
+      "text": "string text2 = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 300,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 316,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 332,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 346,
+      "text": "string text = null; // M5: LuaMgr 未移植, 技能等级 Lua 数值降级(走表默认)"
+    },
+    {
+      "line": 409,
+      "text": "// M5: LuaMgr 未移植"
+    }
+  ],
+  "metadata404Attempts": 4,
+  "originalLuaExecuted": false,
+  "engineExecuted": false,
+  "productionChanged": false,
+  "originalEnvironmentTextRecovered": false,
+  "portalFxBindingRecovered": false
+}

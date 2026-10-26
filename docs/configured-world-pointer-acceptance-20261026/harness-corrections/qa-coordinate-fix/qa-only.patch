@@ -1,0 +1,79 @@
+--- live-pointer-movement-20261026/qa-coordinate-fix/live_pointer.preimage.gd	2026-10-26 04:52:18.749714432 -0700
++++ live-pointer-movement-20261026/qa/live_pointer.gd	2026-10-26 04:52:18.772102350 -0700
+@@ -15,6 +15,7 @@
+ var active_id := 0
+ var phase := "setup"
+ var sample_clock := 0.0
++var pending_mouse_observations: Array[Dictionary] = []
+ const DEADLINE_MS := 180000
+ 
+ func _ready() -> void:
+@@ -22,9 +23,21 @@
+     out = OS.get_environment("JX_POINTER_OUT")
+     report = {"status": "RUNNING", "gpuPixelsVerified": false, "originalGsPairingRecovered": false,
+         "productLogicOrStateModifiedByProbe": false, "scope": "NEW actual InputEventMouseButton, production TCP, native navigation, public hero Node3D",
+-        "checks": [], "clicks": [], "samples": [], "phases": [], "maps": []}
++        "checks": [], "clicks": [], "samples": [], "phases": [], "maps": [], "mouseCoordinateObservations": []}
+     call_deferred("_run")
+ 
++func _input(event: InputEvent) -> void:
++    # Observe only: do not mark handled or bypass the product _UnhandledInput.
++    if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not pending_mouse_observations.is_empty():
++        var expected: Dictionary = pending_mouse_observations.pop_front()
++        var wanted: Vector2 = expected["viewportPosition"]
++        var error: float = event.position.distance_to(wanted)
++        report["mouseCoordinateObservations"].append({"t": Time.get_ticks_msec() - started,
++            "wantedViewport": [wanted.x, wanted.y], "actualViewport": [event.position.x, event.position.y],
++            "embedderInput": expected["embedderInput"], "finalTransform": expected["finalTransform"],
++            "windowSize": expected["windowSize"], "errorPixels": error})
++        _check(error < 0.01, "normal_mouse_event_reaches_expected_viewport_coordinates")
++
+ func _process(delta: float) -> void:
+     if finished:
+         return
+@@ -164,17 +177,30 @@
+     return true
+ 
+ func _mouse(screen: Vector2) -> void:
++    # Camera3D.unproject_position and Control.get_global_rect are viewport-local.
++    # Input.parse_input_event enters Window._window_input -> push_input(false),
++    # which applies get_final_transform().affine_inverse() before Node._Input.
++    # Supply embedder/window pixels, not viewport pixels, to avoid double scaling.
++    var transform: Transform2D = get_viewport().get_final_transform()
++    var embedder_position: Vector2 = transform * screen
++    var window_size: Vector2i = DisplayServer.window_get_size(get_window().get_window_id())
++    pending_mouse_observations.append({"viewportPosition": screen,
++        "embedderInput": [embedder_position.x, embedder_position.y],
++        "finalTransform": [transform.x.x, transform.x.y, transform.y.x, transform.y.y, transform.origin.x, transform.origin.y],
++        "windowSize": [window_size.x, window_size.y]})
+     var press := InputEventMouseButton.new()
++    press.window_id = get_window().get_window_id()
+     press.button_index = MOUSE_BUTTON_LEFT
+     press.button_mask = MOUSE_BUTTON_MASK_LEFT
+-    press.position = screen
+-    press.global_position = screen
++    press.position = embedder_position
++    press.global_position = embedder_position
+     press.pressed = true
+     Input.parse_input_event(press)
+     var release := InputEventMouseButton.new()
++    release.window_id = get_window().get_window_id()
+     release.button_index = MOUSE_BUTTON_LEFT
+-    release.position = screen
+-    release.global_position = screen
++    release.position = embedder_position
++    release.global_position = embedder_position
+     release.pressed = false
+     Input.parse_input_event(release)
+ 
+@@ -193,6 +219,10 @@
+         if not server.is_empty() and int(wire.get("moveCount", 0)) >= minimum_moves and int(server.get("clientMapId", 0)) == active_id:
+             var hero_distance := Vector2(hero.global_position.x, -hero.global_position.z).distance_to(Vector2(float(point["x"]), float(point["z"])))
+             var moves: Array = wire["moves"]
++            if not _check(_distance_payload(moves[-1]["payload"], point) < float(plan["mouseProjectionTolerance"]), "wire_move_target_matches_projected_pointer", {"expected": point, "actualMove": moves[-1]["payload"]}):
++                return false
++            if not _check(pending_mouse_observations.is_empty(), "injected_mouse_press_observed_by_normal_viewport_input"):
++                return false
+             if _pos_distance(server, point) < float(plan["arrivalTolerance"]) and hero_distance < float(plan["renderArrivalTolerance"]) and _distance_payload(moves[-1]["payload"], point) < float(plan["mouseProjectionTolerance"]):
+                 settle_count += 1
+                 if settle_count >= 3:

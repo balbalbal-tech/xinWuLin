@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "runId": "20261026T120834Z",
+  "engineExit": 0,
+  "navigationAuditExit": 0,
+  "allOwnedProcessesStopped": true,
+  "probeElapsedMilliseconds": 31015,
+  "maps": [
+    25,
+    8,
+    35
+  ],
+  "scope": "authored normal Godot pointer input -> actual pinned product controller -> real loopback Host -> public rendered hero Node3D and native-navigation audit",
+  "groundClicks": 51,
+  "normalMousePressObservations": 58,
+  "wireMoveRequests": 49,
+  "authoritativePositionSamples": 280,
+  "acceptedRoutesAudited": 45,
+  "renderedPositionSamples": 954,
+  "renderedSameInstanceSegments": 950,
+  "navigationErrors": 0,
+  "assertionExecutionsIncludingRepeatedPolling": 3051,
+  "distinctCheckNamesNotFeatureCount": 27,
+  "assertionCounts": {
+    "plan_and_output_present": 1,
+    "real_business_scene_loaded": 1,
+    "real_tcp_world_hero_camera_mounted_25": 1,
+    "click_is_visible_ground_not_ui_or_portal": 51,
+    "camera_ray_roundtrip_matches_navigation_target": 51,
+    "normal_mouse_event_reaches_expected_viewport_coordinates": 58,
+    "dispatched_mouse_camera_ray_matches_planned_target": 51,
+    "normal_pointer_batch_dispatched_before_camera_advances": 58,
+    "wire_move_target_matches_projected_pointer": 1353,
+    "injected_mouse_press_observed_by_normal_viewport_input": 1353,
+    "wire_authority_and_rendered_hero_arrive": 40,
+    "three_visible_nonportal_nearby_targets": 3,
+    "rapid_three_clicks_send_first_and_last_not_middle": 3,
+    "outside_navigation_rejected_by_real_host": 3,
+    "invalid_target_preserves_authoritative_position_and_revision": 3,
+    "native_blocked_straight_line_detour_witness_present": 3,
+    "guide_real_search_available": 2,
+    "guide_source_map_button": 2,
+    "ordinary_guide_action_unique": 2,
+    "real_tcp_world_hero_camera_mounted_8": 2,
+    "cross_map_old_pointer_does_not_move_new_owner": 2,
+    "real_tcp_world_hero_camera_mounted_35": 3,
+    "transport_disconnect_after_next_real_move_armed": 1,
+    "real_socket_drop_retires_product_world": 1,
+    "normal_reconnect_control_present": 1,
+    "queued_old_target_not_sent_before_disconnect": 1,
+    "old_queued_and_offline_pointer_events_do_not_resume_after_reconnect": 1
+  },
+  "functionalScenarios": [
+    "normal camera-projected pointer move and authoritative/render arrival on maps25/8/35",
+    "rapid3 presses coalesce to first+last; last target arrives on maps25/8/35",
+    "native exterior no_path rejection preserves authority/revision; next valid move recovers",
+    "nearby source-polygon target with blocked straight segment reached through native detour",
+    "ordinary NEW guide25->8->35 and four old-world transition pointer presses do not move new owner",
+    "forced transport disconnect with queued old click, two offline inputs, normal reconnect, epoch4->5, no replay, fresh pointer works"
+  ],
+  "retainedQaFailures": [
+    {
+      "runId": "20261026T114539Z",
+      "cause": "QA viewport/window coordinate mismatch; product correctly rejected malformed target",
+      "productPatch": false
+    },
+    {
+      "runId": "20261026T115410Z",
+      "cause": "QA buffered input observed next camera pose; rapid first+last coalescing was already correct",
+      "productPatch": false
+    }
+  ],
+  "scopeLimits": {
+    "hardwareMouseVerified": false,
+    "gpuPixelsVerified": false,
+    "originalGsPairingRecovered": false,
+    "combatVerified": false,
+    "newProductFixClaimed": false,
+    "laterCandidateAssembliesTested": false
+  },
+  "transportFaultInjection": {
+    "newEpochStateDelaySeconds": 0.25,
+    "disconnect": "close after next real MoveRequest forwarded; no fabricated/mutated/reordered game frames"
+  },
+  "warningClassification": "EXPECTED_INJECTED_DISCONNECT_ONLY"
+}

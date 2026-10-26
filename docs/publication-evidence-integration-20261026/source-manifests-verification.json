@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "files": 85,
+  "bytes": 785034,
+  "collisions": [],
+  "checkedFields": [
+    "bytes",
+    "sha256",
+    "gitBlob where originally present",
+    "byte-equality to final overlay"
+  ],
+  "sources": [
+    {
+      "path": "live-pointer-movement-20261026/publication/publication-manifest.json",
+      "sha256": "f49c93057b5ea8bff772481d7a51ca35a3473fce9913642c3461cd1fee7ffb5d",
+      "files": 45,
+      "bytes": 218367,
+      "verified": true
+    },
+    {
+      "path": "jx2res-typed-reader-20261026/publication-manifest.json",
+      "sha256": "e5895f5cd44dae3d1d77bd710fe89ba2ebcc6b837b4481e01feaccb4105745db",
+      "files": 22,
+      "bytes": 78266,
+      "verified": true
+    },
+    {
+      "path": "portal-script-bin-review-20261026/publication-manifest.json",
+      "sha256": "eeda2e1aa3014d9783e1176708afa71a4bfd04bea670f658c8f9b6c53e5c75c2",
+      "files": 14,
+      "bytes": 470269,
+      "verified": true
+    },
+    {
+      "path": "portal-lua-environment-export-review-20261026/publication-manifest.json",
+      "sha256": "a626e271cb4586ac56e7c30d66f68d40be84465ad204087f5b6f1189bc8e3e84",
+      "files": 4,
+      "bytes": 18132,
+      "verified": true
+    }
+  ]
+}

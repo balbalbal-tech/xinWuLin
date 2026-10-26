@@ -1,0 +1,187 @@
+[
+  {
+    "name": "pointer-frozen-packet",
+    "exitCode": 0,
+    "elapsedSeconds": 0.088,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/configured-world-pointer-qa/verify_packet.py"
+    ],
+    "log": "pointer-frozen-packet.log",
+    "logBytes": 713
+  },
+  {
+    "name": "portal-script-reader",
+    "exitCode": 0,
+    "elapsedSeconds": 0.07,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/configured-world-portal-script-review/test_script_bundle.py"
+    ],
+    "log": "portal-script-reader.log",
+    "logBytes": 2908
+  },
+  {
+    "name": "scene-inventory-original",
+    "exitCode": 0,
+    "elapsedSeconds": 9.972,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/jx2res-map-dependencies-20261026/test_scene_inventory.py"
+    ],
+    "log": "scene-inventory-original.log",
+    "logBytes": 3633
+  },
+  {
+    "name": "catalog-original",
+    "exitCode": 0,
+    "elapsedSeconds": 1.127,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/jx2res-map-dependencies-20261026/test_catalog.py"
+    ],
+    "log": "catalog-original.log",
+    "logBytes": 2284
+  },
+  {
+    "name": "source-matrix-original",
+    "exitCode": 0,
+    "elapsedSeconds": 0.589,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/jx2res-map-dependencies-20261026/test_matrix.py"
+    ],
+    "log": "source-matrix-original.log",
+    "logBytes": 1853
+  },
+  {
+    "name": "typed-reader-default",
+    "exitCode": 1,
+    "elapsedSeconds": 0.483,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res_typed_reader/test_reader.py"
+    ],
+    "log": "typed-reader-default.log",
+    "logBytes": 3685
+  },
+  {
+    "name": "typed-reader-real-input",
+    "exitCode": 0,
+    "elapsedSeconds": 2.644,
+    "command": [
+      "/workspace/scratch/82170c2f696a/jx2res-typed-reader-20261026/.venv/bin/python",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res_typed_reader/test_reader.py",
+      "--catalog-bundle",
+      "/workspace/scratch/82170c2f696a/jx2res-intake-20261026/library-upload-20261026/catalog.bundle",
+      "--exact-catalog-json",
+      "/workspace/scratch/82170c2f696a/jx2res-map-dependencies-20261026/catalog-exact.json",
+      "--output-root",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/scratch-test-output"
+    ],
+    "log": "typed-reader-real-input.log",
+    "logBytes": 2141
+  },
+  {
+    "name": "typed-reader-default-locked",
+    "command": [
+      "/workspace/scratch/82170c2f696a/jx2res-typed-reader-20261026/.venv/bin/python",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res_typed_reader/test_reader.py"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "status": "PASS",
+    "elapsedSeconds": 1.523,
+    "log": "typed-reader-default-locked.log",
+    "logBytes": 2248
+  },
+  {
+    "name": "scene-inventory-adapter-tests",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res-scene-inventory/run_inventory.py",
+      "--audit-workspace",
+      "/workspace/scratch/82170c2f696a",
+      "test"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "status": "PASS",
+    "elapsedSeconds": 10.905,
+    "log": "scene-inventory-adapter-tests.log",
+    "logBytes": 4360
+  },
+  {
+    "name": "scene-inventory-adapter-validate",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res-scene-inventory/run_inventory.py",
+      "--audit-workspace",
+      "/workspace/scratch/82170c2f696a",
+      "validate"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "status": "PASS",
+    "elapsedSeconds": 0.693,
+    "log": "scene-inventory-adapter-validate.log",
+    "logBytes": 209
+  },
+  {
+    "name": "scene-inventory-adapter-inputs",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res-scene-inventory/run_inventory.py",
+      "--audit-workspace",
+      "/workspace/scratch/82170c2f696a",
+      "verify-inputs"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "status": "PASS",
+    "elapsedSeconds": 0.129,
+    "log": "scene-inventory-adapter-inputs.log",
+    "logBytes": 83
+  },
+  {
+    "name": "scene-inventory-missing-input-rejection",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res-scene-inventory/run_inventory.py",
+      "--audit-workspace",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026",
+      "verify-inputs"
+    ],
+    "exitCode": 2,
+    "expectedExitCode": 2,
+    "status": "PASS",
+    "elapsedSeconds": 0.063,
+    "log": "scene-inventory-missing-input-rejection.log",
+    "logBytes": 134
+  },
+  {
+    "name": "scene-inventory-adapter-safety-tests",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/scratch/82170c2f696a/publication-evidence-integration-20261026/publication-overlay/tools/jx2res-scene-inventory/test_adapter.py"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "status": "PASS",
+    "testsPassed": 8,
+    "log": "scene-inventory-adapter-safety-tests.log"
+  }
+]

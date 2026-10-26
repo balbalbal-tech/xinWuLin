@@ -1,0 +1,107 @@
+{
+  "kind": "actual-script-bin-static-review-v1",
+  "actualInputVerified": true,
+  "inputBytes": 60611,
+  "inputSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+  "outerIndex": {
+    "compression": "deflate",
+    "decodedBytes": 640739,
+    "decodedSha256": "9106aa90fd77469907d24bd9578d664b7f21c1fb04a86d9c6e0dc70374400c1a",
+    "indexBytes": 33552,
+    "bodyBytes": 607187,
+    "entryCount": 907,
+    "unreadBytes": 0
+  },
+  "bodyResults": {
+    "strictUtf8Entries": 907,
+    "skillsDirectoryEntries": 907,
+    "entriesWithFunctionMain": 907,
+    "script16HandlerRecovered": false,
+    "script373HandlerRecovered": false,
+    "portalFxBindingRecovered": false
+  },
+  "syntheticReaderTests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "catalogChain": {
+    "mainKeyIndex": 14151,
+    "mainEntryIndex": 9803,
+    "bundleEntryIndex": 3871,
+    "environmentAssets": 7,
+    "nextInputBytes": 11328,
+    "nextInputSha256": "df0aef2a23042b2bb0e378206b902a08a658b578abd83d34e82e006cef88ad3f",
+    "nextInputPayloadRead": false
+  },
+  "originalLuaExecuted": false,
+  "originalGsExecuted": false,
+  "runtimeOrGitModified": false,
+  "keepNewPulse": true,
+  "files": [
+    {
+      "path": "docs/configured-world/portal-presentation-review/SCRIPT-BUNDLE-ACTUAL-REVIEW.md",
+      "bytes": 5866,
+      "sha256": "0c423578cced76abba5ad9fb277673ac114e195efb1e6d2a366d1a80519178a2"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/main-lua-catalog-chain.json",
+      "bytes": 7138,
+      "sha256": "4c25111391fcb43751c22bf83183bb4e87a89c2d96539fd8f81b36337cbb3c40"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-bin-actual-decode.log",
+      "bytes": 725,
+      "sha256": "131ac8bc7087789dee0d671b4a21a7484191ad080733424a4e19d9bfd53c0086"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-bin-index.json",
+      "bytes": 412781,
+      "sha256": "ea795d20ade58913c946657461ae763d3402318c3dab43458a1b090a301437f7"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-bin-reader-tests.log",
+      "bytes": 2908,
+      "sha256": "f5ef6e58ce269f7a278568007d82b70e66294033a01d2bc215056adfb9b0dde4"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-bin-source-provenance.json",
+      "bytes": 4525,
+      "sha256": "52f1837b9347417d265ac3dbe77869492f236c11ed0d8352c401c97b7c6e722e"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-bin-static-crosscheck.log",
+      "bytes": 195,
+      "sha256": "9df501f8e9369cae3fcb37e1b5c9fa3806ffe90900f6adb8e811cdea210f82bf"
+    },
+    {
+      "path": "docs/configured-world/portal-presentation-review/script-text-scan.json",
+      "bytes": 8790,
+      "sha256": "9338b80d56854d559095ff1870e9d1a02266ce32fae04abc0fb4edd5ad0923fc"
+    },
+    {
+      "path": "tools/configured-world-portal-script-review/.gitignore",
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+    },
+    {
+      "path": "tools/configured-world-portal-script-review/README.md",
+      "bytes": 2469,
+      "sha256": "696d3487e49190879ef7cf3fe9b53dd13c3da9882bf8b66fbd9d9b2e1c0e3226"
+    },
+    {
+      "path": "tools/configured-world-portal-script-review/scan_script_text.py",
+      "bytes": 6746,
+      "sha256": "a024488076ad5e7fb3399bd2ac47c552207be2d5cb5e960b5ad7eeabf64829e7"
+    },
+    {
+      "path": "tools/configured-world-portal-script-review/script_bundle.py",
+      "bytes": 8050,
+      "sha256": "cb5f5576f8e05797ad53117adb281150b25a6177bdb6cca7c3802360127e0cda"
+    },
+    {
+      "path": "tools/configured-world-portal-script-review/test_script_bundle.py",
+      "bytes": 6212,
+      "sha256": "ea16a0c78e31ef7531aaab327f3d4020b03643999157c3dedaaea2de84a0edcd"
+    }
+  ]
+}

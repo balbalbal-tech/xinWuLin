@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "tests": 33,
+  "independentReview": "PASS after removing caller-supplied expected model",
+  "publicValidatorSignature": "validate_inventory(document)",
+  "expectedInjectionPositionalRejected": true,
+  "expectedInjectionKeywordRejected": true,
+  "forgedAdmissionDocumentRejected": true,
+  "sourceWorldTablesRederived": true,
+  "sceneDenominator": 43,
+  "cohorts": {
+    "ExistingVerified29": 29,
+    "ConfiguredAwaitingRecovery10": 10,
+    "CatalogOnly4": 4
+  },
+  "newAdmissions": 0,
+  "sourceInputsUnchanged": true,
+  "resourcesDownloaded": 0,
+  "originalGameCodeExecuted": false,
+  "productionSharedMainEdited": false
+}

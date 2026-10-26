@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+MAP_SOURCE_RENDERERS draws=6965 tiles=1490 frames=2322 materials=887 animations=160 instance_uniforms=0
+MAP_LOADED id=10025 sprites=5475 batches=6965 textures=887 native_polygons=1806 exact_source_geometry=true
+POINTER_PHASE map_25_first_pointer_move
+POINTER_PHASE map_25_rapid_last_target
+POINTER_PHASE map_25_navigation_boundary
+POINTER_PHASE map_25_blocked_straight_line_detour
+POINTER_PHASE cross_map_old_pointer_scope_25_to_8
+MAP_SOURCE_RENDERERS draws=2479 tiles=949 frames=1297 materials=382 animations=34 instance_uniforms=0
+MAP_LOADED id=10008 sprites=1530 batches=2479 textures=382 native_polygons=1225 exact_source_geometry=true
+POINTER_PHASE map_8_first_pointer_move
+POINTER_PHASE map_8_rapid_last_target
+POINTER_PHASE map_8_navigation_boundary
+POINTER_PHASE map_8_blocked_straight_line_detour
+POINTER_PHASE cross_map_old_pointer_scope_8_to_35
+MAP_SOURCE_RENDERERS draws=9222 tiles=2896 frames=3966 materials=1065 animations=273 instance_uniforms=0
+MAP_LOADED id=10035 sprites=6326 batches=9222 textures=1065 native_polygons=9240 exact_source_geometry=true
+POINTER_PHASE map_35_first_pointer_move
+POINTER_PHASE map_35_rapid_last_target
+POINTER_PHASE map_35_navigation_boundary
+POINTER_PHASE map_35_blocked_straight_line_detour
+POINTER_PHASE disconnect_pending_pointer_then_normal_reconnect
+WARNING: NEW 世界未就绪：连接已断开：连接已断开，状态与保存结果需重新向服务器确认
+     at: void Jianxia2.Client.Business.NewConfiguredWorldMain.Fail(string) (res://Business/New_ConfiguredWorldMain.cs:232)
+     C# backtrace (most recent call first):
+         [0] void Godot.GD.PushWarning(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:396)
+         [1] void Jianxia2.Client.Business.NewConfiguredWorldMain.Fail(string) (/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Business/New_ConfiguredWorldMain.cs:232)
+         [2] void Jianxia2.Client.Business.NewConfiguredWorldMain._Process(double) (/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/Business/New_ConfiguredWorldMain.cs:65)
+         [3] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+         [4] bool Jianxia2.Client.Business.NewConfiguredWorldMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/configured-world-client-build-20261026/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs:140)
+         [5] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+MAP_SOURCE_RENDERERS draws=9222 tiles=2896 frames=3966 materials=1065 animations=273 instance_uniforms=0
+MAP_LOADED id=10035 sprites=6326 batches=9222 textures=1065 native_polygons=9240 exact_source_geometry=true
+POINTER_RESULT {"clicks":51,"failedCheck":"","samples":954,"status":"PASS_PENDING_OFFLINE_NAVIGATION_AUDIT"}

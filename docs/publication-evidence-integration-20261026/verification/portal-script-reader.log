@@ -1,0 +1,38 @@
+test_body_shorter_than_declared (__main__.ContainerTests.test_body_shorter_than_declared) ... ok
+test_control_in_name (__main__.ContainerTests.test_control_in_name) ... ok
+test_controls_not_plain_lua (__main__.ContainerTests.test_controls_not_plain_lua) ... ok
+test_cumulative_budget (__main__.ContainerTests.test_cumulative_budget) ... ok
+test_deflate (__main__.ContainerTests.test_deflate) ... ok
+test_deflate_tail (__main__.ContainerTests.test_deflate_tail) ... ok
+test_duplicate_names (__main__.ContainerTests.test_duplicate_names) ... ok
+test_empty_index (__main__.ContainerTests.test_empty_index) ... ok
+test_expansion_budget (__main__.ContainerTests.test_expansion_budget) ... ok
+test_gzip (__main__.ContainerTests.test_gzip) ... ok
+test_gzip_tail (__main__.ContainerTests.test_gzip_tail) ... ok
+test_input_hash_guard (__main__.ContainerTests.test_input_hash_guard) ... ok
+test_input_size_guard (__main__.ContainerTests.test_input_size_guard) ... ok
+test_invalid_utf8_name (__main__.ContainerTests.test_invalid_utf8_name) ... ok
+test_known_bytecode_signature_is_not_executed (__main__.ContainerTests.test_known_bytecode_signature_is_not_executed) ... ok
+test_lfs_pointer (__main__.ContainerTests.test_lfs_pointer) ... ok
+test_luajit_signature (__main__.ContainerTests.test_luajit_signature) ... ok
+test_missing_index_terminator (__main__.ContainerTests.test_missing_index_terminator) ... ok
+test_pathlike_names_are_only_logical_strings (__main__.ContainerTests.test_pathlike_names_are_only_logical_strings) ... ok
+test_raw_budget (__main__.ContainerTests.test_raw_budget) ... ok
+test_raw_two_entry_offsets_and_hashes (__main__.ContainerTests.test_raw_two_entry_offsets_and_hashes) ... ok
+test_text_not_interpreted (__main__.ContainerTests.test_text_not_interpreted) ... ok
+test_truncated_compression_does_not_pass_directory (__main__.ContainerTests.test_truncated_compression_does_not_pass_directory) ... ok
+test_truncated_length (__main__.ContainerTests.test_truncated_length) ... ok
+test_truncated_name (__main__.ContainerTests.test_truncated_name) ... ok
+test_uint7_continuation_overflow (__main__.ContainerTests.test_uint7_continuation_overflow) ... ok
+test_uint7_int_overflow (__main__.ContainerTests.test_uint7_int_overflow) ... ok
+test_uint7_max_positive_int (__main__.ContainerTests.test_uint7_max_positive_int) ... ok
+test_uint7_noncanonical (__main__.ContainerTests.test_uint7_noncanonical) ... ok
+test_unaccounted_body_tail (__main__.ContainerTests.test_unaccounted_body_tail) ... ok
+test_uncompressed (__main__.ContainerTests.test_uncompressed) ... ok
+test_unknown_bytes_not_claimed_encryption (__main__.ContainerTests.test_unknown_bytes_not_claimed_encryption) ... ok
+test_zero_length_entry_is_not_invented_data (__main__.ContainerTests.test_zero_length_entry_is_not_invented_data) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.003s
+
+OK

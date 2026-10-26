@@ -1,0 +1,47 @@
+{
+  "classification": "QA_COORDINATE_SPACE_ERROR_NOT_PRODUCT_MOVEMENT_FAILURE",
+  "firstRunPreserved": "live-pointer-movement-20261026/runs/20261026T114539Z",
+  "firstFailure": "pointer_arrival_timeout",
+  "inputActuallyReachedProduct": true,
+  "wireMoveCount": 1,
+  "expectedTarget": {
+    "x": 72.5500053405762,
+    "z": 78.9333381652832
+  },
+  "actualWireTarget": {
+    "x": 239.17486572265625,
+    "z": 5.783339977264404
+  },
+  "hostRejection": "configured_world_no_path",
+  "authorityPositionAndRevisionUnchanged": true,
+  "cameraProjectionPrecheckPassed": true,
+  "inferredHeadlessWindowTransform": {
+    "viewportToEmbedderScale": 0.044444444444444446,
+    "viewportToEmbedderOffset": [
+      0,
+      12
+    ],
+    "note": "64px window inferred from exact observed values and project1440x900 stretch; next run records actual public transform/window size"
+  },
+  "predictedWrongWireTarget": [
+    239.17487335205072,
+    5.783350372314345
+  ],
+  "maxCoordinateResidual": 1.039504994082563e-05,
+  "qaFix": "viewport local -> actual get_final_transform -> Input.parse_input_event; no product change; normal _input observer and immediate wire-target assertion added",
+  "arrivalNavigationTolerancesUnchanged": true,
+  "engineStartedByDiagnoser": false,
+  "listenersStartedByDiagnoser": false,
+  "primarySources": [
+    "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/scene/main/viewport.cpp",
+    "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/scene/main/window.cpp"
+  ],
+  "preimageSha256": "254db2d96c302e75fb82f07ea16e879f39d33cc7cba4de02c80f07e060ca9a3e",
+  "fixedQaSha256": "81ca9f1366312c7499e6901bf68f30d7af4e44487812fd4ebc2933dfcf31b4ac",
+  "originalEvidenceHashes": {
+    "pointer-result.json": "d922a4644cd2a57ca7f956c98a3ffe300b727505ec368545b05a39ec28761579",
+    "wire.jsonl": "843a64c1ce0677a616ee231ffb2327349c9c6665f3b52ac875a475e680455d36",
+    "process-result.json": "e375ebd133851e0b65ab1fd51ab3d3de883e7377633decae445d48e203d8cd9e",
+    "engine.log": "b21bc0e515192fddb6458aff3ea00ecf3539b315f221789c49a88d43df19d44e"
+  }
+}

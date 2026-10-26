@@ -1,0 +1,78 @@
+{
+  "classification": "QA_BUFFERED_INPUT_CAMERA_TIMING_NOT_MIDDLE_TARGET_ASSERTION",
+  "runPreserved": "live-pointer-movement-20261026/runs/20261026T115410Z",
+  "firstNormalPointerPassed": true,
+  "rapidMoveCommandsObserved": 2,
+  "rapidFirstAndLastOnly": true,
+  "intermediateTargetTransmitted": false,
+  "measuredCommonXShift": [
+    {
+      "click": "rapid_first",
+      "clickMilliseconds": 4055,
+      "dispatchMilliseconds": 4064,
+      "expectedTarget": {
+        "x": 73.9500053405762,
+        "z": 78.9333381652832
+      },
+      "actualWireTarget": {
+        "x": 73.95706939697266,
+        "z": 78.93333435058594
+      },
+      "targetDeltaX": 0.0070640563964587955,
+      "targetDeltaZ": -3.814697265625e-06,
+      "cameraXReconstructedAtProjection": 72.50387652926977,
+      "cameraXReconstructedAtDispatch": 72.51094011094835,
+      "viewportCoordinateErrorPixels": 6.82393801980652e-05
+    },
+    {
+      "click": "rapid_last",
+      "clickMilliseconds": 4055,
+      "dispatchMilliseconds": 4065,
+      "expectedTarget": {
+        "x": 73.9023014973809,
+        "z": 78.5709915021397
+      },
+      "actualWireTarget": {
+        "x": 73.90936279296875,
+        "z": 78.57099151611328
+      },
+      "targetDeltaX": 0.0070612955878459616,
+      "targetDeltaZ": 1.3973576074022276e-08,
+      "cameraXReconstructedAtProjection": 72.50387898490261,
+      "cameraXReconstructedAtDispatch": 72.51094028049046,
+      "viewportCoordinateErrorPixels": 0.0
+    }
+  ],
+  "cause": "parse_input_event buffered until next engine input flush; camera follow advanced between camera projection and dispatch, after first arrival within original render tolerance",
+  "fix": "QA calls public Input.flush_buffered_events after each ordinary press/release pair, without engine process-frame advance; read-only _input now projects actual incoming viewport event with current camera and strictly compares planned world target",
+  "unchangedAssertions": [
+    "actual wire final target must match planned final target <0.002",
+    "last target authority/render arrival",
+    "exact first+last command count",
+    "all native navigation checks"
+  ],
+  "actualPublicTransform": [
+    0.0444444455206394,
+    0.0,
+    0.0,
+    0.0444444455206394,
+    0.0,
+    12.0
+  ],
+  "actualPublicWindowSize": [
+    0,
+    0
+  ],
+  "windowSizeNote": "headless DisplayServer reports 0,0; prior64 was effective stretch inference, not a measured window; corrected code uses measured transform, no hardcoded size",
+  "productPatchNeeded": false,
+  "engineStartedByDiagnoser": false,
+  "listenersStartedByDiagnoser": false,
+  "preimageSha256": "81ca9f1366312c7499e6901bf68f30d7af4e44487812fd4ebc2933dfcf31b4ac",
+  "fixedQaSha256": "db5682ac5bfc9f86363a603303e46a27f381541cf9028a76ac279940165e856b",
+  "originalEvidenceHashes": {
+    "pointer-result.json": "8ad76bcccedb33bce75e67768c167617b8388d5cae8dc5dee772205516a84902",
+    "wire.jsonl": "b957210b2fcc3641d925873b246965aea003b7dd5a7d1d14799e14509187fe0a",
+    "process-result.json": "e375ebd133851e0b65ab1fd51ab3d3de883e7377633decae445d48e203d8cd9e",
+    "engine.log": "6e0d0999c8c68b0da7c19d3bb096c30ee2edbdf016784ba35e99ed306150f62b"
+  }
+}

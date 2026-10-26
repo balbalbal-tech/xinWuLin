@@ -1,0 +1,52 @@
+{
+  "input_receipt": {
+    "library_file_id": "libfile_5ff2d994eaf08191be3e3529de5a8f19",
+    "file_id": "file_000000006d1c81f5ac3922aa5fa6b673",
+    "file_name": "catalog.bundle",
+    "current_version_number": 0,
+    "workspace_path": "/workspace/scratch/82170c2f696a/jx2res-intake-20261026/library-upload-20261026/catalog.bundle",
+    "size_bytes": 795842,
+    "method": "GET",
+    "actual_bytes": 795842,
+    "sha256": "e03a6e8dd7d5249e4a49d5b9d5b3fba7c4eda7ce064e8f998b9fdcda32276292",
+    "library_xattr": "libfile_5ff2d994eaf08191be3e3529de5a8f19",
+    "source_commit": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+    "source_lfs_identity_matches": true,
+    "first16_hex": "556e69747946530000000007352e782e",
+    "regular_file": true,
+    "symlink": false
+  },
+  "catalog_exact_receipt": {
+    "path": "/workspace/scratch/82170c2f696a/jx2res-map-dependencies-20261026/catalog-exact.json",
+    "bytes": 8540936,
+    "git_blob": "c6cffc8e7a5b98ce440ee0f158b4193b85a336d9",
+    "sha256": "046a492d443e277835f5acfabad0e7d1a7db40e7885a2ee4252f32fea01100c2",
+    "valid_json": true,
+    "keys": [
+      "m_BucketDataString",
+      "m_BuildResultHash",
+      "m_EntryDataString",
+      "m_ExtraDataString",
+      "m_InstanceProviderData",
+      "m_InternalIdPrefixes",
+      "m_InternalIds",
+      "m_KeyDataString",
+      "m_LocatorId",
+      "m_ProviderIds",
+      "m_ResourceProviderData",
+      "m_SceneProviderData",
+      "m_resourceTypes"
+    ],
+    "verified_against_pinned_remote_catalog_blob": true,
+    "producer": "map_bundle_scene_dependencies",
+    "independent_check": "intake agent; hashing and JSON syntax only; no duplicated packed-table parser"
+  },
+  "bundled_input_bytes_in_overlay": 0,
+  "original_code_executed": false,
+  "source_fixture_publication_owner": "root; raw bundle intentionally omitted here",
+  "unitypy_official_project": "https://pypi.org/project/UnityPy/1.25.4/",
+  "upstream_source": "https://github.com/K0lb3/UnityPy",
+  "bounded_unityfs_origin": "assetbundle-resource-audit-20261026/index_bundle.py",
+  "bounded_unityfs_original_sha256": "3e24bc08a8f1ccf56a97dc5498c02c6329888e378fa4714d36f5ef50a7dd2b0f",
+  "original_input_unchanged_after_publication_tests": true
+}

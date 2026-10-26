@@ -1,0 +1,56 @@
+{
+  "status": "EXPECTED_INJECTED_DISCONNECT_ONLY",
+  "engineWarningCount": 1,
+  "engineErrors": [],
+  "warning": "WARNING: NEW 世界未就绪：连接已断开：连接已断开，状态与保存结果需重新向服务器确认",
+  "warningOrigin": "NewConfiguredWorldMain.Fail -> GD.PushWarning, ordinary product disconnected-state reporting; displayed C# warning backtrace is not an uncaught exception",
+  "phaseBeforeWarning": "disconnect_pending_pointer_then_normal_reconnect",
+  "hostExpectedCaughtException": "CONFIGURED_WORLD_SESSION_CLOSED IOException:Unable to read data from the transport connection: Connection reset by peer.",
+  "disconnectControlNonce": 27249,
+  "observerArmedNonce": 27249,
+  "observerAcknowledgedNonce": 27249,
+  "lastFirstSessionFrame": {
+    "seq": 409,
+    "seconds": 27.68571,
+    "session": 1,
+    "direction": "c2s",
+    "opcode": 63002,
+    "payload": {
+      "mapEpoch": 4,
+      "revision": 48,
+      "targetX": 257.41668701171875,
+      "targetZ": 61.86667251586914
+    }
+  },
+  "nextFrameReconnectJoin": {
+    "seq": 410,
+    "seconds": 28.126533,
+    "session": 2,
+    "direction": "c2s",
+    "opcode": 63000,
+    "payload": {
+      "version": 1,
+      "profile": "new-configured-world-v1",
+      "account": "local",
+      "characterName": "新侠客",
+      "catalogSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+      "accessToken": "[REDACTED]"
+    }
+  },
+  "reconnectedPosition": {
+    "clientMapId": 35,
+    "runtimeMapId": 1000035,
+    "mapEpoch": 5,
+    "revision": 50,
+    "x": 256.1789146651863,
+    "z": 61.86667251586914
+  },
+  "newPointerAfterReconnectMoveSequence": 465,
+  "newPointerAfterReconnectFinalStateSequence": 468,
+  "allOwnedProcessesStopped": true,
+  "postDisconnectAssertions": {
+    "real_socket_drop_retires_product_world": 1,
+    "queued_old_target_not_sent_before_disconnect": 1,
+    "old_queued_and_offline_pointer_events_do_not_resume_after_reconnect": 1
+  }
+}

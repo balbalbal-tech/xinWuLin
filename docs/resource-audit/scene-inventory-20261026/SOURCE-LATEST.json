@@ -1,0 +1,23 @@
+{
+  "report": "CATALOG-VERIFIED.md",
+  "mapMatrix": "map-dependency-matrix.catalog-v2.json",
+  "catalogIndex": "catalog-decoded-index.json",
+  "downloadOrder": "ten-map-catalog-download-order.json",
+  "testCounts": {
+    "sourceMatrix": 17,
+    "catalog": 25
+  },
+  "objectsAndNavigationStillPending": true,
+  "resourceAcquisitionFacts": "RESOURCE-ACQUISITION-FACTS.md",
+  "missing150Paths": "missing150-exact-paths.json",
+  "tenMapDeduplicatedDownloads": "ten-map-deduplicated-downloads.json",
+  "countingScopeCorrection": "COUNTING-SCOPE-CORRECTION.md",
+  "countingScopeFacts": "counting-scope-correction.json",
+  "missing150PathsInterpretation": "Pinned-tree set difference only; NOT 150 missing normal maps or an acquisition/development target",
+  "sceneInventoryReport": "SCENE-INVENTORY.md",
+  "sceneInventory": "scene-inventory.v1.json",
+  "sceneInventoryTool": "scene_inventory.py",
+  "sceneInventoryTests": "test_scene_inventory.py",
+  "sceneInventoryTestCount": 33,
+  "catalogOnlyCallChain": "catalog-only-call-chain.json"
+}

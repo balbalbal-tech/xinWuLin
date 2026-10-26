@@ -1,0 +1,44 @@
+{
+  "schema": "jx2res-typed-reader-handoff-v1",
+  "final_report": "report.json",
+  "status": "real_catalog_object_layer_verified",
+  "input_sha256": "e03a6e8dd7d5249e4a49d5b9d5b3fba7c4eda7ce064e8f998b9fdcda32276292",
+  "class_counts": {
+    "AssetBundle": 1,
+    "TextAsset": 1
+  },
+  "exact_text_verification": {
+    "status": "matched",
+    "sha256": "046a492d443e277835f5acfabad0e7d1a7db40e7885a2ee4252f32fea01100c2",
+    "bytes": 8540936,
+    "git_blob": "c6cffc8e7a5b98ce440ee0f158b4193b85a336d9",
+    "container_paths": [
+      "Assets/AddressableAssetsData/TempCatalogFolder/catalog.json"
+    ]
+  },
+  "tests_passed": 20,
+  "tests_failed": 0,
+  "real_cli_negative_cases_passed": 2,
+  "scene_navigation_parsed": false,
+  "navmesh_class_id": 238,
+  "input_unchanged_sha256_verified": true,
+  "exact_json_byte_equality": true,
+  "system_or_engine_modified": false,
+  "full_unitypy_dependency_check_passed": false,
+  "omitted_export_only_dependencies": [
+    "astc-encoder-py",
+    "etcpak",
+    "fmod-toolkit",
+    "texture2ddecoder"
+  ],
+  "permission_blockers": [],
+  "publication_runtime": "CPython3.12 Linux x86_64",
+  "publishable_overlay_excludes": [
+    "original catalog.bundle",
+    "full catalog JSON",
+    "venv",
+    "wheels",
+    "temporary runtime outputs"
+  ],
+  "byte_equality_checked_inside_worker": true
+}

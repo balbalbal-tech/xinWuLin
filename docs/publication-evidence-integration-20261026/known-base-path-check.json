@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "checkedOverlayFiles": 129,
+  "errors": [],
+  "knownLocalOverlaps": [],
+  "mainContext": "a6e24dcf6a4d7c3c2e7689a2213c23720beb9260",
+  "completeRemoteMainTreeChecked": false,
+  "scope": "All publication target paths checked using exact untruncated a6e subtrees; no whole-main recursive tree was needed. Root must recheck HEAD before writing.",
+  "allPublicationTargetsCheckedAgainstPinnedRemoteMain": true,
+  "allPublicationTargetsAbsent": true,
+  "targetPathCoverage": 129,
+  "remoteTargetPathConflicts": 0,
+  "missingAncestorCoverage": {
+    "tools/configured-world-pointer-qa": 11,
+    "tools/configured-world-portal-script-review": 5,
+    "tools/jx2res-scene-inventory": 7,
+    "tools/jx2res_typed_reader": 10,
+    "docs/publication-evidence-integration-20261026": 20,
+    "docs/configured-world-pointer-acceptance-20261026": 34,
+    "docs/configured-world/portal-presentation-review/script-bin-actual-decode.log": 1,
+    "docs/configured-world/portal-presentation-review/script-bin-review-manifest.json": 1,
+    "docs/configured-world/portal-presentation-review/unity-lua-export-validation.log": 1,
+    "docs/configured-world/portal-presentation-review/script-bin-index.json": 1,
+    "docs/configured-world/portal-presentation-review/script-text-scan.json": 1,
+    "docs/configured-world/portal-presentation-review/main-lua-catalog-chain.json": 1,
+    "docs/configured-world/portal-presentation-review/UNITY-LUA-EXPORT-SCOPE-REVIEW.md": 1,
+    "docs/configured-world/portal-presentation-review/unity-lua-export-scope-validation.json": 1,
+    "docs/configured-world/portal-presentation-review/script-bin-static-crosscheck.log": 1,
+    "docs/configured-world/portal-presentation-review/script-bin-source-provenance.json": 1,
+    "docs/configured-world/portal-presentation-review/unity-lua-export-source-provenance.json": 1,
+    "docs/configured-world/portal-presentation-review/SCRIPT-BUNDLE-ACTUAL-REVIEW.md": 1,
+    "docs/configured-world/portal-presentation-review/script-bin-reader-tests.log": 1,
+    "docs/resource-audit": 29
+  },
+  "remoteTreeSnapshots": [
+    {
+      "prefix": "docs",
+      "path": "main-docs-tree.json",
+      "gitTree": "d61143561fdf5d17a054dbcd8db8971bf16a3f9e",
+      "entries": 1033,
+      "snapshotSha256": "c43af0330397e888689d46122e2d7500d242c680d4a766e307339c0f6de4dcd6"
+    },
+    {
+      "prefix": "tools",
+      "path": "main-tools-tree.json",
+      "gitTree": "1eceb89c27c18fa0e17196102fa092d158a7c77a",
+      "entries": 351,
+      "snapshotSha256": "e2f9bf4bd8ec6130ed00fd2d26dc0fd58277b17d463a6ba5e8c79166a260eb4a"
+    },
+    {
+      "prefix": "docs/configured-world",
+      "path": "main-configured-world-tree.json",
+      "gitTree": "c07d347b7e644401c82db9b5ac7e738e6d235dbe",
+      "entries": 12,
+      "snapshotSha256": "90485ffe7296a175fbccaefa15a95aa4e1e9df025bde3dfc7437e883f7a750c8"
+    },
+    {
+      "prefix": "docs/configured-world/portal-presentation-review",
+      "path": "main-portal-presentation-review-tree.json",
+      "gitTree": "09cc56690b8614d6bf51e90632a0ad0ad626fd36",
+      "entries": 6,
+      "snapshotSha256": "1015580df4b8866a0c9cd7a352986cb8442d5c2e4d743290777fbf5934d1dd28"
+    }
+  ],
+  "remotePinProvenance": "Root supplied docs/tools trees bound to current a6e main; two nested trees fetched read-only by this pack task; all four untruncated."
+}

@@ -1,0 +1,225 @@
+{
+  "catalogSha256": "046a492d443e277835f5acfabad0e7d1a7db40e7885a2ee4252f32fea01100c2",
+  "catalogGitBlob": "c6cffc8e7a5b98ce440ee0f158b4193b85a336d9",
+  "catalogIndexSha256": "f0811be8b86184b6f27dbdee9138e247dec112f03fd31f5f5485b81b75f7c1c7",
+  "validatedCatalogIndexReused": true,
+  "sourceAnchor": "LuaMgr.SyncInitEnv explicitly loads address main.lua",
+  "mainKey": {
+    "keyIndex": 14151,
+    "key": "main.lua",
+    "keyDataSpan": [
+      631298,
+      631311
+    ],
+    "entryIndices": [
+      9803
+    ]
+  },
+  "mainEntry": {
+    "entryIndex": 9803,
+    "packedEntryOffset": 274488,
+    "internalIdIndex": 9802,
+    "internalId": "Assets/Lua/main.lua.txt",
+    "providerIndex": 1,
+    "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+    "dependencyKeyIndex": 3871,
+    "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+    "dependencyEntryIndices": [
+      3871
+    ],
+    "dependencyHash": -316136779,
+    "extraDataOffset": -1,
+    "extraData": null,
+    "primaryKeyIndex": 14151,
+    "primaryKey": "main.lua",
+    "resourceTypeIndex": 8,
+    "resourceType": {
+      "m_AssemblyName": "UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "m_ClassName": "UnityEngine.TextAsset"
+    }
+  },
+  "bundleEntry": {
+    "entryIndex": 3871,
+    "packedEntryOffset": 108392,
+    "internalIdIndex": 3871,
+    "internalId": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\Android\\lua_assets_all.bundle",
+    "providerIndex": 0,
+    "provider": "UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider",
+    "dependencyKeyIndex": -1,
+    "dependencyKey": null,
+    "dependencyEntryIndices": [],
+    "dependencyHash": 0,
+    "extraDataOffset": 3254317,
+    "extraData": {
+      "assembly": "Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "class": "UnityEngine.ResourceManagement.ResourceProviders.AssetBundleRequestOptions",
+      "data": {
+        "m_Hash": "2f09875f2aa50c909f3f7c587996cbd5",
+        "m_Crc": 1874250534,
+        "m_Timeout": 0,
+        "m_ChunkedTransfer": false,
+        "m_RedirectLimit": -1,
+        "m_RetryCount": 0,
+        "m_BundleName": "cb575c67ca22c3b75e94debaec570f7c",
+        "m_AssetLoadMode": 0,
+        "m_BundleSize": 11328,
+        "m_UseCrcForCachedBundles": true,
+        "m_UseUWRForLocalBundles": false,
+        "m_ClearOtherCachedVersionsWhenLoaded": false
+      }
+    },
+    "primaryKeyIndex": 3871,
+    "primaryKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+    "resourceTypeIndex": 0,
+    "resourceType": {
+      "m_AssemblyName": "Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "m_ClassName": "UnityEngine.ResourceManagement.ResourceProviders.IAssetBundleResource"
+    }
+  },
+  "environmentTextAssets": [
+    {
+      "entryIndex": 9800,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/AttrName.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14145,
+          "key": "AttrName.lua"
+        },
+        {
+          "keyIndex": 14146,
+          "key": "cdbf6da2a73f971428c2dcfb2b245486"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9801,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/Base.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14147,
+          "key": "Base.lua"
+        },
+        {
+          "keyIndex": 14148,
+          "key": "5cd3ed6d9da6daa4e9430e915ad4e9ac"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9802,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/GetDBEntry.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14149,
+          "key": "GetDBEntry.lua"
+        },
+        {
+          "keyIndex": 14150,
+          "key": "68443ca36ddfbef45b37b6e0e4ca3167"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9803,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/main.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14151,
+          "key": "main.lua"
+        },
+        {
+          "keyIndex": 14152,
+          "key": "93b3293f746062640b4592a58381bed0"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9804,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/NetBuffer.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14153,
+          "key": "NetBuffer.lua"
+        },
+        {
+          "keyIndex": 14154,
+          "key": "79b2257bb5d547a47bcff186d0f3aef9"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9805,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/RunScriptArgs.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14155,
+          "key": "RunScriptArgs.lua"
+        },
+        {
+          "keyIndex": 14156,
+          "key": "aa34251e3bf097c45b67b5e2360e2fc7"
+        }
+      ]
+    },
+    {
+      "entryIndex": 9806,
+      "provider": "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      "internalId": "Assets/Lua/SpellLevelArgs.lua.txt",
+      "dependencyKey": "lua_assets_all_2f09875f2aa50c909f3f7c587996cbd5.bundle",
+      "dependencyEntryIndices": [
+        3871
+      ],
+      "locatorKeys": [
+        {
+          "keyIndex": 14157,
+          "key": "SpellLevelArgs.lua"
+        },
+        {
+          "keyIndex": 14158,
+          "key": "1b404234a8976144fafd9ec79a07d220"
+        }
+      ]
+    }
+  ],
+  "nextInputPointer": {
+    "path": "vn.adnx.jx2/assets/aa/Android/lua_assets_all.bundle",
+    "git_blob_sha": "7bb2d62f8f3af5e5c42988735827b2ad29a9ff90",
+    "pointer_bytes": 130,
+    "lfs_oid_sha256": "df0aef2a23042b2bb0e378206b902a08a658b578abd83d34e82e006cef88ad3f",
+    "lfs_object_bytes": 11328,
+    "pointer_git_blob_verified": true,
+    "lfs_object_downloaded": false
+  },
+  "actualEnvironmentTextRead": false,
+  "caution": "Exact asset/provider/dependency mapping is proven; bundle payload/text and portal binding are not."
+}

@@ -1,0 +1,988 @@
+{
+  "kind": "MapSceneCountingScopeCorrection",
+  "resourceCommit": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+  "interpretation": "150 is the set difference between configured catalog scene-bundle names and this pinned repository tree; NOT 150 missing normal playable maps or an automatic acquisition/reconstruction target.",
+  "uniqueCounts": {
+    "mapInfoRows": 189,
+    "mapInfoId": 189,
+    "mapInfoSceneId": 189,
+    "mapLoadAddress": 189,
+    "referencedSceneEntry": 189,
+    "referencedSceneInternalId": 189,
+    "referencedSceneBundleEntry": 189,
+    "referencedSceneBundleInternalId": 189,
+    "referencedSceneBundleHash128": 189,
+    "mapDisplayNames": 186,
+    "allCatalogSceneEntries": 193,
+    "pinnedTreeScenePaths": 44,
+    "pinnedTreeUniqueSceneBasenames": 43,
+    "configuredScenesInPinnedTree": 39,
+    "configuredSceneBundleNamesAbsentFromPinnedTree": 150
+  },
+  "independentVisualLayoutsOrNormalPlayableMapCount": null,
+  "noConfiguredKeyAliasCollapseObserved": true,
+  "uniqueCatalogIdentityDoesNotProveUniqueArtOrReleasedGameplay": true,
+  "absentFromPinnedTreeDoesNotProveObsoleteUnreleasedOrGloballyAbsent": true,
+  "existingVerifiedNativeNavigationMaps": 29,
+  "newlyVerifiedNativeNavigationMaps": 0,
+  "originalTypeCounts": [
+    {
+      "type": 1,
+      "typeName": "WorldMap",
+      "count": 132
+    },
+    {
+      "type": 3,
+      "typeName": "GuildHome",
+      "count": 4
+    },
+    {
+      "type": 4,
+      "typeName": "ZiGuangGe",
+      "count": 1
+    },
+    {
+      "type": 5,
+      "typeName": "GuildWar",
+      "count": 1
+    },
+    {
+      "type": 6,
+      "typeName": "HuaShanZhiDian",
+      "count": 1
+    },
+    {
+      "type": 7,
+      "typeName": "WeeklyActivity",
+      "count": 2
+    },
+    {
+      "type": 8,
+      "typeName": "LiaoDiYiYun",
+      "count": 2
+    },
+    {
+      "type": 9,
+      "typeName": "XueShanHuanJing",
+      "count": 1
+    },
+    {
+      "type": 10,
+      "typeName": "TaiXuHuanJing",
+      "count": 4
+    },
+    {
+      "type": 11,
+      "typeName": "LiangShan",
+      "count": 1
+    },
+    {
+      "type": 12,
+      "typeName": "ShiMenMiShi",
+      "count": 10
+    },
+    {
+      "type": 13,
+      "typeName": "DiXuanGong",
+      "count": 1
+    },
+    {
+      "type": 14,
+      "typeName": "XlxfBattle",
+      "count": 1
+    },
+    {
+      "type": 15,
+      "typeName": "TongTianDing",
+      "count": 1
+    },
+    {
+      "type": 16,
+      "typeName": "CangJianShanZhuang",
+      "count": 7
+    },
+    {
+      "type": 17,
+      "typeName": "ShiMenBattlePrepare",
+      "count": 1
+    },
+    {
+      "type": 18,
+      "typeName": "ShiMenBattle",
+      "count": 1
+    },
+    {
+      "type": 19,
+      "typeName": "BiWuDaHuiMatch",
+      "count": 1
+    },
+    {
+      "type": 20,
+      "typeName": "BiWuDaHuiPrepare",
+      "count": 1
+    },
+    {
+      "type": 21,
+      "typeName": "BiWuDaHui",
+      "count": 1
+    },
+    {
+      "type": 22,
+      "typeName": "FanTianLin",
+      "count": 2
+    },
+    {
+      "type": 23,
+      "typeName": "ShanHeHuanJing",
+      "count": 3
+    },
+    {
+      "type": 24,
+      "typeName": "JianDangYanYun",
+      "count": 1
+    },
+    {
+      "type": 25,
+      "typeName": "TongXinZhen",
+      "count": 1
+    },
+    {
+      "type": 26,
+      "typeName": "LiDaoMiJing",
+      "count": 1
+    },
+    {
+      "type": 27,
+      "typeName": "TianMenZhenMatch",
+      "count": 1
+    },
+    {
+      "type": 28,
+      "typeName": "TianMenZhen",
+      "count": 1
+    },
+    {
+      "type": 30,
+      "typeName": "GongChengZhan",
+      "count": 1
+    },
+    {
+      "type": 99,
+      "typeName": null,
+      "count": 4
+    }
+  ],
+  "originalIsDungeonTrueCount": 0,
+  "originalWorldMapWindow": {
+    "listSource": "world-map-ui-20261026/evidence/WorldMapWindow.cs:147-184",
+    "listFilter": "type == 1 && Id not in {1,134,67}",
+    "listEligibleConfiguredCount": 129,
+    "listEligibleIds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      166,
+      168,
+      169,
+      170,
+      171,
+      518
+    ],
+    "listEligiblePinnedTreeIntersectionCount": 30,
+    "listEligibilityIsNotRuntimeVisibilityOrEntryPermission": true,
+    "markerRecordCount": 78,
+    "markerIds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      46,
+      58,
+      59,
+      67,
+      71,
+      72,
+      81,
+      82,
+      83,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      105,
+      107,
+      108,
+      109,
+      110,
+      113,
+      114,
+      121,
+      123,
+      126,
+      134,
+      888,
+      889
+    ],
+    "markerConfiguredCount": 76,
+    "markerUnconfiguredIds": [
+      888,
+      889
+    ],
+    "markerPinnedTreeIntersectionCount": 28,
+    "markerSelfActiveCount": 74,
+    "markerSelfInactiveIds": [
+      67,
+      134,
+      888,
+      889
+    ],
+    "markerSelfActiveConfiguredCount": 74,
+    "markerSelfActivePinnedTreeIntersectionCount": 26,
+    "markerSelfActiveIsNotHierarchyOrRuntimeVisibilityProof": true,
+    "markerListEligibleIntersectionCount": 73
+  },
+  "pinnedTreeConfiguredSceneGroups": [
+    {
+      "label": "原配置 isMainCity=true；不改写成现实地理城市分类",
+      "basis": "map_info.flags.isMainCity",
+      "rows": [
+        {
+          "mapId": 2,
+          "displayName": "成都",
+          "sceneId": 2,
+          "loadAddress": "10002_chengdu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 12,
+          "displayName": "汴京",
+          "sceneId": 12,
+          "loadAddress": "10012_bianjing",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 22,
+          "displayName": "襄阳",
+          "sceneId": 22,
+          "loadAddress": "10022_xiangyang",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 25,
+          "displayName": "泉州",
+          "sceneId": 25,
+          "loadAddress": "10025_quanzhou",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 29,
+          "displayName": "扬州",
+          "sceneId": 29,
+          "loadAddress": "10029_yangzhou",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 67,
+          "displayName": "玉融峰",
+          "sceneId": 67,
+          "loadAddress": "10067_yurongfeng",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 71,
+          "displayName": "大理府",
+          "sceneId": 71,
+          "loadAddress": "10071_dalifu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        },
+        {
+          "mapId": 107,
+          "displayName": "凤翔府",
+          "sceneId": 107,
+          "loadAddress": "10107_fengxiangfu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": true,
+          "isDungeon": false
+        }
+      ],
+      "count": 8
+    },
+    {
+      "label": "其他原 type1 WorldMap；不得统称野外/已开放常规地图",
+      "basis": "map_info.type==1 && !flags.isMainCity",
+      "rows": [
+        {
+          "mapId": 1,
+          "displayName": "新手村武林盟",
+          "sceneId": 1,
+          "loadAddress": "10001_wulingmeng",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 3,
+          "displayName": "成都府南",
+          "sceneId": 3,
+          "loadAddress": "10003_chengdufunan",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 4,
+          "displayName": "峨嵋",
+          "sceneId": 4,
+          "loadAddress": "10004_emei",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 5,
+          "displayName": "唐门",
+          "sceneId": 5,
+          "loadAddress": "10005_tangmen",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 7,
+          "displayName": "少林",
+          "sceneId": 7,
+          "loadAddress": "10007_shaolin",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 8,
+          "displayName": "泉州府西",
+          "sceneId": 8,
+          "loadAddress": "10008_quanzhoufuxi",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 9,
+          "displayName": "泉州府北",
+          "sceneId": 9,
+          "loadAddress": "10009_quanzhoufubei",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 14,
+          "displayName": "汴京府东",
+          "sceneId": 14,
+          "loadAddress": "10014_bianjingfudong",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 27,
+          "displayName": "五毒教",
+          "sceneId": 27,
+          "loadAddress": "10027_wudujiao",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 33,
+          "displayName": "明教",
+          "sceneId": 33,
+          "loadAddress": "10033_mingjiao",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 34,
+          "displayName": "丐帮",
+          "sceneId": 34,
+          "loadAddress": "10034_gaibang",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 35,
+          "displayName": "天波杨府",
+          "sceneId": 35,
+          "loadAddress": "10035_tianboyangfu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 36,
+          "displayName": "武当",
+          "sceneId": 36,
+          "loadAddress": "10036_wudang",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 37,
+          "displayName": "翠烟",
+          "sceneId": 37,
+          "loadAddress": "10037_cuiyan",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 38,
+          "displayName": "昆仑",
+          "sceneId": 38,
+          "loadAddress": "10038_kunlun",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 39,
+          "displayName": "汴京府南",
+          "sceneId": 39,
+          "loadAddress": "10039_bianjingfunan",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 41,
+          "displayName": "杏花村",
+          "sceneId": 41,
+          "loadAddress": "10041_xinghuacun",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 86,
+          "displayName": "雁门关",
+          "sceneId": 86,
+          "loadAddress": "10086_yanmenguan",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 93,
+          "displayName": "会宁府",
+          "sceneId": 93,
+          "loadAddress": "10093_huiningfu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 134,
+          "displayName": "武林盟",
+          "sceneId": 134,
+          "loadAddress": "10134_wulingmeng",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 168,
+          "displayName": "胭脂小筑",
+          "sceneId": 168,
+          "loadAddress": "10168_yanzhixiaozhu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 169,
+          "displayName": "天涯海角",
+          "sceneId": 169,
+          "loadAddress": "10169_tianyahaijiao",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 170,
+          "displayName": "洞房花烛",
+          "sceneId": 170,
+          "loadAddress": "10170_dongfanghuazhu",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 171,
+          "displayName": "云山之巅",
+          "sceneId": 171,
+          "loadAddress": "10171_yunshanzhidian",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 518,
+          "displayName": "天牢",
+          "sceneId": 518,
+          "loadAddress": "10518_tianlao",
+          "originalType": 1,
+          "originalTypeName": "WorldMap",
+          "isMainCity": false,
+          "isDungeon": false
+        }
+      ],
+      "count": 25
+    },
+    {
+      "label": "非 type1 场景配置；按原枚举保留，不擅改成副本或野外",
+      "basis": "map_info.type!=1",
+      "rows": [
+        {
+          "mapId": 105,
+          "displayName": "华山",
+          "sceneId": 105,
+          "loadAddress": "10105_huashan",
+          "originalType": 6,
+          "originalTypeName": "HuaShanZhiDian",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 513,
+          "displayName": "夺宝奇兵准备",
+          "sceneId": 513,
+          "loadAddress": "10513_duobaoqibingzhunbei",
+          "originalType": 3,
+          "originalTypeName": "GuildHome",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 514,
+          "displayName": "夺宝奇兵一",
+          "sceneId": 514,
+          "loadAddress": "10514_duobaoqibingyi",
+          "originalType": 3,
+          "originalTypeName": "GuildHome",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 515,
+          "displayName": "夺宝奇兵二",
+          "sceneId": 515,
+          "loadAddress": "10515_duobaoqibinger",
+          "originalType": 3,
+          "originalTypeName": "GuildHome",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 516,
+          "displayName": "夺宝奇兵三",
+          "sceneId": 516,
+          "loadAddress": "10516_duobaoqibingsan",
+          "originalType": 3,
+          "originalTypeName": "GuildHome",
+          "isMainCity": false,
+          "isDungeon": false
+        },
+        {
+          "mapId": 517,
+          "displayName": "成都攻城战",
+          "sceneId": 517,
+          "loadAddress": "10517_chengdu1",
+          "originalType": 30,
+          "originalTypeName": "GongChengZhan",
+          "isMainCity": false,
+          "isDungeon": false
+        }
+      ],
+      "count": 6
+    }
+  ],
+  "catalogOnlyScenesPresentInTree": [
+    {
+      "entryIndex": 9447,
+      "primaryKey": "10519_yanzhixiaozhujiehun",
+      "internalId": "Assets/AssetUse/Scene/10519_yanzhixiaozhujiehun.unity",
+      "dependencyEntryIndices": [
+        4959,
+        0
+      ],
+      "classification": "jiehun命名层婚礼候选；没有map_info行/玩法启用证明"
+    },
+    {
+      "entryIndex": 9448,
+      "primaryKey": "10520_tianyahaijiaojiehun",
+      "internalId": "Assets/AssetUse/Scene/10520_tianyahaijiaojiehun.unity",
+      "dependencyEntryIndices": [
+        4960,
+        0
+      ],
+      "classification": "jiehun命名层婚礼候选；没有map_info行/玩法启用证明"
+    },
+    {
+      "entryIndex": 9449,
+      "primaryKey": "10521_dongfanghuazhujiehun",
+      "internalId": "Assets/AssetUse/Scene/10521_dongfanghuazhujiehun.unity",
+      "dependencyEntryIndices": [
+        4961,
+        0
+      ],
+      "classification": "jiehun命名层婚礼候选；没有map_info行/玩法启用证明"
+    },
+    {
+      "entryIndex": 9450,
+      "primaryKey": "10522_yunshanzhidianjiehun",
+      "internalId": "Assets/AssetUse/Scene/10522_yunshanzhidianjiehun.unity",
+      "dependencyEntryIndices": [
+        4962,
+        0
+      ],
+      "classification": "jiehun命名层婚礼候选；没有map_info行/玩法启用证明"
+    }
+  ],
+  "sameNameExamples": [
+    {
+      "displayName": "太虚幻境",
+      "mapIds": [
+        130,
+        131,
+        132,
+        133
+      ],
+      "type": 10,
+      "interpretation": "same display name, four distinct configured paths; shared art or stage semantics not proven"
+    }
+  ],
+  "relatedNameExamples": [
+    {
+      "mapIds": [
+        2,
+        517
+      ],
+      "names": [
+        "成都",
+        "成都攻城战"
+      ],
+      "types": [
+        1,
+        30
+      ]
+    },
+    {
+      "mapIds": [
+        1,
+        134
+      ],
+      "names": [
+        "新手村武林盟",
+        "武林盟"
+      ],
+      "types": [
+        1,
+        1
+      ]
+    },
+    {
+      "configuredIds": [
+        168,
+        169,
+        170,
+        171
+      ],
+      "catalogOnlyNameNumbers": [
+        519,
+        520,
+        521,
+        522
+      ],
+      "interpretation": "related names with jiehun suffix, separate catalog paths; no shared geometry or enabled wedding gameplay proof"
+    }
+  ],
+  "groupingLimitations": [
+    "门派GS原始表使用GS map ID，不能直接替代客户端map_info ID；现有客户端字段不足确认全部10门派功能分类",
+    "新手村为原map_info名称证据，不等于完整教学流程证明",
+    "519–522婚礼分类仅来自jiehun key/path命名，无map_info行",
+    "type1不等于常规开放野外；所有189 flags.isDungeon=false也不能否定活动/实例用途"
+  ],
+  "duplicateWulingmeng": {
+    "paths": [
+      "install_time_pack/assets/assetpack/scene_scenes_10001_wulingmeng.bundle",
+      "vn.adnx.jx2/assets/scene_scenes_10001_wulingmeng.bundle"
+    ],
+    "gitBlob": "2ad0b4d6f5d7c5eae9f2b6eb2a00e8db214e187d",
+    "pointerBytes": 133,
+    "lfsOidSha256": "eb2899f4bd7c5cf96f9caf56ed5adfd8d2e1e95a568a9efa1464d5b2f34b7249",
+    "lfsObjectBytes": 18192469,
+    "conclusion": "same Git LFS object referenced at two repository paths, not two scene assets or two gameplay instances",
+    "resourcePayloadDownloaded": false
+  },
+  "sourceIdentities": [
+    {
+      "path": "jx2res-map-dependencies-20261026/map-dependency-matrix.catalog-v2.json",
+      "bytes": 3582562,
+      "sha256": "cf6787fac36614e0d6788f3eaa0547793116e060fec9f571481a8737655e7297",
+      "gitBlob": "409a461d0fb3f2e5b2d1157195a9228d5b7695d3"
+    },
+    {
+      "path": "jx2res-map-dependencies-20261026/catalog-decoded-index.json",
+      "bytes": 17004706,
+      "sha256": "f0811be8b86184b6f27dbdee9138e247dec112f03fd31f5f5485b81b75f7c1c7",
+      "gitBlob": "136ef93c30e00beb78b02e6d1c8cc8a693380d62"
+    },
+    {
+      "path": "jx2res-intake-20261026/tree.json",
+      "bytes": 1767463,
+      "sha256": "142b04112eb01896b4a8136ed0c98ca66e0a0ac7049ab3ad62471aa3e963f892",
+      "gitBlob": "340968cb19346d8ecaf09e6abfc5bdce767e6630"
+    },
+    {
+      "path": "world-map-ui-20261026/evidence/WorldMapWindow.cs",
+      "bytes": 8030,
+      "sha256": "09e7affd0b21bf5b572c4de06dc716c9b8d8c7a104d7691dce8dca0f1586da0a",
+      "gitBlob": "c7cdda6974a1e8758df3a1b13226f4154310fdc0"
+    },
+    {
+      "path": "world-map-ui-20261026/evidence/WorldMapWindow.prefab",
+      "bytes": 606704,
+      "sha256": "eb4dfa4281f51a3d608ec952194433dfb0b4fc144cbb249fb8f2bdddfff03e1d",
+      "gitBlob": "173827a87779b2fce94181941cafcab700ed64cd"
+    },
+    {
+      "path": "world-map-ui-20261026/evidence/world-regions.json",
+      "bytes": 7653,
+      "sha256": "043e4759ec5d2247a2e35aec266ffc945582dc48054718a6f721bf9409049c81",
+      "gitBlob": "4adfe5db5752cac5562d96d5e4db27d50c938e19"
+    },
+    {
+      "path": "jx2res-map-dependencies-20261026/wulingmeng-identical-path-lfs-pointer.txt",
+      "bytes": 133,
+      "sha256": "6410795c87ef79b8741ca4d5b7402e05cb7fbb3868a4052703a436fe121e33f2",
+      "gitBlob": "2ad0b4d6f5d7c5eae9f2b6eb2a00e8db214e187d"
+    }
+  ],
+  "checks": "PASS: uniqueness/counts, pinned-tree intersection, list filter, marker active flags, categories, duplicate pointer identity"
+}

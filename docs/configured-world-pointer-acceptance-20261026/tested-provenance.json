@@ -1,0 +1,55 @@
+{
+  "testedWorldCodeCommit": "703a35ef583f58390e02f07d037593750535a3ee",
+  "testedClientDllSha256": "8a55654f58e0206ee67b50dedc84614ca1e2719603a2de6646287246f7322991",
+  "testedSharedDllSha256": "bd1e464fa2852025e50dc8e7dfb029930551d9ea1a5e71984ccc603bc31d284d",
+  "testedHostDllSha256": "48fb0587498fc7599609869113463356ee17bc03c97875a008318224918a12ef",
+  "engineSha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+  "configurationSha256": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+  "capturedQaSha256": "db5682ac5bfc9f86363a603303e46a27f381541cf9028a76ac279940165e856b",
+  "capturedPlanSha256": "baeefcf0c0507f526d619d7136e5f4a98d9abdd6b3c7c03937d921c07e2af840",
+  "mainContextAtHandoff": "8179136; this is not a claim that a full main817 build was executed",
+  "laterCandidateAssemblyTested": false,
+  "sourceIdentitySubset": [
+    {
+      "repositoryPath": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "bdcfde2ba371601d86a38f9734fa85f822a476a4421f8026532bb8c698ccfb6c",
+      "pdbDocumentSha256Matches": true,
+      "published703SourceSha256Matches": true,
+      "notInIncrementalPublicationManifest": false,
+      "gitBlob": "20a16f19744fd81b2ede792a93446eb444f84a90"
+    },
+    {
+      "repositoryPath": "client/World/MapLoader.cs",
+      "sha256": "bdbbb12a87a13da4a320cabb3d58960a982fc370286492027c49426f1a86c0e2",
+      "pdbDocumentSha256Matches": true,
+      "published703SourceSha256Matches": true,
+      "notInIncrementalPublicationManifest": false,
+      "gitBlob": "9e549bb680f373172b499577dccde55f1c9d1017"
+    },
+    {
+      "repositoryPath": "client/World/ActorView.cs",
+      "sha256": "617c461644d760d482502722110f8b0fef7eaee25b27760ca29d36ce07c9eea5",
+      "pdbDocumentSha256Matches": true,
+      "published703SourceSha256Matches": null,
+      "notInIncrementalPublicationManifest": true,
+      "gitBlob": null
+    },
+    {
+      "repositoryPath": "client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+      "sha256": "63e525cbe354697cfbc99e6c7dee6ec8bcc1232ecb6ab514a49ec34f1167426c",
+      "pdbDocumentSha256Matches": true,
+      "published703SourceSha256Matches": true,
+      "notInIncrementalPublicationManifest": false,
+      "gitBlob": "7d06450b8f3f6496989800aa0de6fced5c9c280a"
+    },
+    {
+      "repositoryPath": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "sha256": "149bc6f045e301d49dd5683af422ce2935142000ca8bb7d116c97d7b1f5d7e2c",
+      "pdbDocumentSha256Matches": true,
+      "published703SourceSha256Matches": true,
+      "notInIncrementalPublicationManifest": false,
+      "gitBlob": "2504cee72fc03af3241c5abd86f16993d79ef4de"
+    }
+  ],
+  "verificationScope": "existing 703 NEW world behavior via pinned 8a55654 client and 48fb058 Host; no new product fix, no test credit transferred to later source/count wording candidates"
+}
