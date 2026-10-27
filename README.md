@@ -1,3 +1,23 @@
+## 当前 Windows 启动：只用 server / client（2026-10-27）
+
+项目根目录只保留 `server.bat` 和 `client.bat` 两个启动入口：先双击 `server.bat`，等待监听成功，再双击 `client.bat`。不再选择菜单；默认就是原菜单 **28** 的当前测试模式：31 图配置＋战斗＋源动作＋手动升级。仍需 Windows x64、.NET 8 SDK 和 Godot 4.6.3 **.NET 版**；首次启动会构建。
+
+- 两端直接调用原 `scripts/Start-ConfiguredWorld.ps1`，固定传入 `-All31Combat -All31SourceMotion -ManualLevel`；没有切到其他开发候选。
+- 仍用默认端口 **9007**、`runtime/saves-new-world-all31-manual-motion-schema5-v1` 和 `all31manuallevel.access-token`；已有同模式存档继续使用，不改名、不清空、不迁移其他旧档。首次角色默认从地图 1 开始。
+- 31 图是当前配置范围，不是新增的全图联合验收：该组合此前的实际联合验收只覆盖地图 1/2；临时战斗/手动升级规则不是原 GS 成长与数值恢复。
+- 不要同时启动占用 9007 的旧模式。底层 PowerShell、内部构建/测试助手和历史资料保留；历史文档里已删除的 `Start-*.bat` 仅是旧入口说明，不再是当前启动指引。
+
+可从命令提示符传递原脚本支持的参数（服务端和客户端自定义端口必须一致；只在已有成功构建时使用 `-NoBuild`）：
+
+```bat
+server.bat -NoBuild -Port 9007
+client.bat -NoBuild -Port 9007 -Godot "C:\Game Tools\Godot_v4.6.3-stable_mono_win64.exe"
+```
+
+脚本以 BAT 所在项目目录为工作目录；含空格的路径须加双引号。双击启动失败时会保留窗口供阅读。脚本/非交互调用前设置 `set XINWULIN_NO_PAUSE=1`，失败就不暂停并原样返回非零退出码；从其他 BAT 调用时使用 `call server.bat ...` / `call client.bat ...`。不要重复传入已固定的模式参数；这是启动入口精简，不新增玩法、存档格式或 Windows 实机验收结论。
+
+---
+
 # NEXT任务日志候选（独立于已验发布）
 
 原任务窗口已接入普通角色的服务端任务记录；支持当前泉州任务人物导航，不自动接取或交付。来源、NEW差异与测试边界见 [任务日志](docs/TaskJournal/README.md)。
