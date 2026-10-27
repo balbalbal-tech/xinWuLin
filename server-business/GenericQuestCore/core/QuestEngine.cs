@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 namespace XinWuLin.GenericNewQuest;
-public sealed class QuestEngine {
+public sealed partial class QuestEngine {
  private readonly object gate=new();private readonly Guid owner=Guid.NewGuid();private readonly Deployment deployment;private readonly ITrustedWorld world;private readonly IConfirmedDeathReader deaths;private readonly IMonotonicClock clock;private readonly IQuestJournal journal;
  private Aggregate state;private long lastClock;private long lastDeathSequence;private bool faulted;private bool busy;private ContactEvidence? pending;
  public bool Faulted {get {lock(gate)return faulted;}}
@@ -17,12 +17,7 @@ public sealed class QuestEngine {
  private long Now(){long t=clock.Milliseconds;if(t<lastClock||t<0)throw new InvalidOperationException("clock_regression");lastClock=t;return t;}
  private long Sequence(){long s=deaths.LatestSequence;if(s<lastDeathSequence||s<0)throw new InvalidOperationException("death_sequence_regression");lastDeathSequence=s;return s;}
  private WorldContext Current(){var c=world.Read();if(c.CharacterId!=state.CharacterId||c.Connection!=state.World.Connection||!c.Alive||c.Epoch<state.World.Epoch||(c.Epoch==state.World.Epoch&&(c.MapId!=state.World.MapId||c.PoseRevision<state.World.PoseRevision)))throw new InvalidOperationException("owner_retired_or_dead");return c;}
- private void Eligible(QuestDefinition q,WorldContext c) {
-  if(c.Level<1||c.Career<0||c.Career>22||c.Level<q.MinLevel||(q.MaxLevel>0&&c.Level>q.MaxLevel))throw new InvalidOperationException("level_gate");
-  if(q.CareerMask!=0&&(q.CareerMask&(1<<c.Career))==0)throw new InvalidOperationException("career_gate");
-  if((q.Sect!=0&&q.Sect!=c.Sect)||(q.Gender!=0&&q.Gender!=c.Gender)||(q.Camp!=0&&q.Camp!=c.Camp))throw new InvalidOperationException("role_gate");
-  if(q.Prerequisites.Any(id=>!state.Quests.Any(x=>x.QuestId==id&&x.Phase==QuestPhase.Completed&&state.Rewards.Any(r=>r.QuestId==id&&r.InstanceId==x.InstanceId&&r.SourceSha256==x.SourceSha256))))throw new InvalidOperationException("prerequisite_gate");
- }
+ private void Eligible(QuestDefinition q,WorldContext c) => RecoveryRules.Eligible(q,c,state);
  public ContactEvidence Prepare(uint questId,ActionKind action,NpcIdentity npc) {lock(gate){using var operation=Enter();Check();var c=Current();var q=deployment.Get(questId);Eligible(q,c);var existing=state.Quests.SingleOrDefault(x=>x.QuestId==questId);
   var targets=action switch {ActionKind.Accept=>q.Publishers,ActionKind.Submit=>q.Verifiers,ActionKind.Talk when q.Primitive=="Talk"=>q.TalkTargets,_=>throw new InvalidOperationException("action_kind")};
   if(action==ActionKind.Accept?existing is not null:existing is null||existing.Phase!=(action==ActionKind.Submit?QuestPhase.Ready:QuestPhase.Active))throw new InvalidOperationException("quest_phase");
