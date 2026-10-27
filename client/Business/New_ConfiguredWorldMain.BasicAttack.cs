@@ -1,0 +1,48 @@
+using Godot;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+
+public partial class NewConfiguredWorldMain
+{
+    private readonly NewConfiguredBasicAttackSelection basicAttackSelection=new();
+    private PanelContainer? basicAttackBar;private Button? basicAttackButton;private Label? basicAttackNotice;
+    private bool BasicAttackTextFocused=>GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
+    private NewAll31ClientScope? BasicAttackOwner=>all31Scope is{} owner&&position is{} current&&owner.ConnectionGeneration==generation&&owner.MapId==current.ClientMapId&&owner.MapEpoch==current.MapEpoch?owner:null;
+    private void CreateBasicAttackBar(CanvasLayer canvas,Theme? theme)
+    {
+        basicAttackBar=new PanelContainer{Name="ConfiguredBasicAttackBar",Theme=theme,AnchorLeft=.5f,AnchorRight=.5f,AnchorTop=1,AnchorBottom=1,OffsetLeft=-105,OffsetRight=105,OffsetTop=-108,OffsetBottom=-12,Visible=false,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(basicAttackBar);
+        var box=new VBoxContainer();basicAttackBar.AddChild(box);box.AddChild(new Label{Text="NEW 徒手 · 非原版技能栏",HorizontalAlignment=HorizontalAlignment.Center});
+        basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="复用当前服务端普通攻击；先点击怪物选择并攻击。没有技能学习、装备授予或原版公式。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
+        basicAttackNotice=new Label{Name="ConfiguredBasicAttackNotice",Text="先点击怪物选择并攻击",HorizontalAlignment=HorizontalAlignment.Center};box.AddChild(basicAttackNotice);
+    }
+    private void RememberBasicAttackTarget(NewConfiguredAll31Attack issued)
+    {if(BasicAttackOwner is{} owner)basicAttackSelection.CaptureIssued(owner,all31Client.InstanceId,issued);RefreshBasicAttackBar();}
+    private void ClearBasicAttackSelection(){basicAttackSelection.Clear();RefreshBasicAttackBar();}
+    private bool TryResolveBasicAttackTarget(out uint entity)=>basicAttackSelection.TryResolve(BasicAttackOwner,all31Client.InstanceId,all31Client.Published,connection.Connected,!PlayerHealthHeroDead,out entity);
+    private bool BasicAttackInputAllowed(uint entity)
+    {
+        bool world=BasicAttackOwner is not null&&all31MapRegistry is not null&&presentation is not null;
+        return new NewConfiguredBasicAttackGate(options?.All31CombatEnabled==true,connection.Connected,ready,PlayerHealthAllowsAction,world,
+            all31MapRegistry?.Candidates.ContainsKey(entity)==true,all31Client.Ready,BasicAttackTextFocused,travelSent||commandRevision is not null||queuedMove is not null,
+            worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen,npcClient.Pending is not null,world&&FieldAiAttackPose(entity,out _)).Allows;
+    }
+    private void RefreshBasicAttackBar()
+    {
+        if(basicAttackBar is null||basicAttackButton is null||basicAttackNotice is null||!GodotObject.IsInstanceValid(basicAttackBar)||!GodotObject.IsInstanceValid(basicAttackButton)||!GodotObject.IsInstanceValid(basicAttackNotice))return;
+        basicAttackBar.Visible=options?.All31CombatEnabled==true;
+        bool selected=TryResolveBasicAttackTarget(out uint entity);bool allowed=selected&&BasicAttackInputAllowed(entity);basicAttackButton.Disabled=!allowed;
+        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"先点击怪物选择并攻击":all31Client.AttackPending||all31Client.WaitingForHealth?"等待服务器确认；不会连发":allowed?$"当前目标 {entity}":"当前不可攻击；不会排队";
+    }
+    private void AttackSelectedBasicTarget()
+    {
+        if(!TryResolveBasicAttackTarget(out uint entity)){status.Text="NEW普通攻击：没有当前生命的目标，请重新点击怪物";RefreshBasicAttackBar();return;}
+        if(!BasicAttackInputAllowed(entity)){status.Text="NEW普通攻击：输入/地图/目标状态尚未就绪；未发送，也不会自动重试";RefreshBasicAttackBar();return;}
+        // Keep the existing final gate, current world/target/pose versions, sequence and transport.
+        AttackAll31Monster(entity);RefreshBasicAttackBar();
+    }
+    private bool HandleBasicAttackShortcut(InputEvent input)
+    {
+        if(options?.All31CombatEnabled!=true||input is not InputEventKey{Pressed:true,Echo:false} key||key.Keycode is not (Key.Key1 or Key.Kp1)||key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||BasicAttackTextFocused)return false;
+        AttackSelectedBasicTarget();GetViewport().SetInputAsHandled();return true;
+    }
+}

@@ -37,7 +37,7 @@ public partial class NewConfiguredWorldMain
   var request=all31Client.TryAttack(all31Scope,entity,position.Revision,allowed);
   if(request is null){status.Text="NEW全图战斗：等待完整本图状态/上次响应或目标已死亡；未发送攻击";return;}
   request=request with{RuntimePoseRevision=runtimePose};
-  CloseNpc();pendingPortal=null;presentation.SelectNewCombatTarget(entity);combatPendingAt=combatClock.GetTimestamp();ObserveAll31MotionIssued(request);_=connection.SendAsync(NewConfiguredAll31CombatProtocol.Attack,request);
+  CloseNpc();pendingPortal=null;presentation.SelectNewCombatTarget(entity);combatPendingAt=combatClock.GetTimestamp();ObserveAll31MotionIssued(request);RememberBasicAttackTarget(request);_=connection.SendAsync(NewConfiguredAll31CombatProtocol.Attack,request);
  }
  private void AcceptAll31Health(NewConfiguredAll31HealthPage value)
  {
@@ -52,5 +52,5 @@ public partial class NewConfiguredWorldMain
   if(options?.All31CombatEnabled!=true)throw new InvalidDataException("all31_result_mode");
   if(all31Scope is null)return;if(all31Client.AcceptResult(all31Scope,value)){ObserveAll31MotionResult(value);status.Text="NEW全图战斗服务器："+value.Code+"；HP/击杀仅以完整权威快照为准";}
  }
- private void ClearAll31Map(){ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
+ private void ClearAll31Map(){ClearBasicAttackSelection();ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
 }

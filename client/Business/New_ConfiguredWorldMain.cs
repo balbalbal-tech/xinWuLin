@@ -54,7 +54,7 @@ public partial class NewConfiguredWorldMain:Node
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);
         guide1203=new();canvas.AddChild(guide1203);guide1203.Configure(()=>GuideContext,GuideNpc,q=>connection.SendPacketAsync(new Packet(NewConfiguredGuide1203Protocol.Action,NewConfiguredGuide1203Protocol.Encode(q))),GuideInteractionAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail);
         manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>PlayerHealthEnabled&&!HasPlayerHealthRosterAck?null:ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail);
-        CreateFieldAiNotice(canvas,header.Theme);CreatePlayerHealthView(canvas,header.Theme);
+        CreateFieldAiNotice(canvas,header.Theme);CreatePlayerHealthView(canvas,header.Theme);CreateBasicAttackBar(canvas,header.Theme);
         Connect();
     }
     private static byte[] ReadBounded(string path,int maximum)
@@ -96,7 +96,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        TickPlayerHealth();TickFieldAi();
+        TickPlayerHealth();TickFieldAi();RefreshBasicAttackBar();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if(PlayerHealthEnabled&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
@@ -335,6 +335,7 @@ public partial class NewConfiguredWorldMain:Node
         if(worldMap.IsOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){worldMap.Close();GetViewport().SetInputAsHandled();}return;}
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))
         {pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text="已取消传送意图；已发送的步行仍由服务器处理，不会自动传送";GetViewport().SetInputAsHandled();return;}
+        if(HandleBasicAttackShortcut(input))return;
         if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;
         if(presentation.TryPickPortal(camera,click.Position,out var key))
         {
