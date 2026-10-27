@@ -12,11 +12,14 @@ public sealed partial class WorldCombatCore
         ValidateRecovered(registry,committed,authenticatedCharacterId,currentMapEpoch);
         return new WorldCombatCore(committed,currentMapEpoch,journal,geometry,time??TimeProvider.System);
     }
-    private WorldCombatCore(CombatMutation committed,long currentEpoch,ICombatJournalRecovery journal,IServerHitGeometry geometry,TimeProvider time)
+    public static WorldCombatCore RestoreRuntimeField(CombatMapRegistry registry,string characterId,long epoch,ICombatJournalRecovery journal,IServerHitGeometry geometry,IServerRuntimeTargetPose poses,TimeProvider? time=null)
+    {ArgumentNullException.ThrowIfNull(poses);if(registry.PolicyId!=FieldRuntimeCombatPolicy.Id)throw new InvalidDataException("field_registry_required");var committed=journal.ReadCurrent();ValidateRecovered(registry,committed,characterId,epoch);return new(committed,epoch,journal,geometry,time??TimeProvider.System,poses);}
+    private WorldCombatCore(CombatMutation committed,long currentEpoch,ICombatJournalRecovery journal,IServerHitGeometry geometry,TimeProvider time,IServerRuntimeTargetPose? runtimePoses=null)
     {
-        this.journal=journal;this.geometry=geometry;this.time=time;started=time.GetTimestamp();
+        this.journal=journal;this.geometry=geometry;this.time=time;this.runtimePoses=runtimePoses;RequirePoseBinding(committed.After.PolicyId,journal,runtimePoses);started=time.GetTimestamp();
         state=committed.After;checkpoint=committed.AfterCheckpoint;logicalTimeFloor=committed.ObservedAtMilliseconds;lastObserved=logicalTimeFloor;
         var after=state with{Revision=checked(state.Revision+1),MapEpoch=currentEpoch};
+        if(runtimePoses is not null)((IRuntimePoseCombatJournal)journal).BindRuntimeCore(this);
         var resume=Proposal("Resume",after,null,0,null,null,logicalTimeFloor);
         if(!Publish(resume))throw BadRestore(faulted?"resume_outcome_unknown":"resume_cas_rejected");
     }
@@ -24,7 +27,8 @@ public sealed partial class WorldCombatCore
     {
         if(!ValidIdentity(characterId)||receipt.After is null)throw BadRestore("owner");
         var s=receipt.After;
-        if(s.CharacterId!=characterId||!ValidIdentity(s.CharacterId)||s.PolicyId!=NewCombatPolicy.Id||s.MapId!=registry.MapId||s.RuntimeMapId!=registry.RuntimeMapId||s.RegistrySha256!=All31Registry.FileSha256||s.MapSubsetSha256!=registry.SubsetSha256||s.MapEpoch<1||currentEpoch<=s.MapEpoch)
+        if(!FieldRuntimeCombatPolicy.HitShapeValid(receipt,registry.PolicyId==FieldRuntimeCombatPolicy.Id))throw BadRestore("runtime_hit_shape");
+        if(s.CharacterId!=characterId||!ValidIdentity(s.CharacterId)||s.PolicyId!=registry.PolicyId||s.MapId!=registry.MapId||s.RuntimeMapId!=registry.RuntimeMapId||s.RegistrySha256!=All31Registry.FileSha256||s.MapSubsetSha256!=registry.SubsetSha256||s.MapEpoch<1||currentEpoch<=s.MapEpoch)
             throw BadRestore("owner_profile_scope");
         if(!Hex(s.InstanceId,32)||!Hex(receipt.TransactionId,32)||!Hex(receipt.AfterCheckpoint,64)||!Hex(receipt.MutationSha256,64)||
             s.Revision<0||s.Revision>=NewCombatPolicy.MaximumMutations||receipt.ObservedAtMilliseconds is <0 or >NewCombatPolicy.MaximumLogicalMilliseconds)

@@ -1,0 +1,158 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;
+using XinWuLin.All31ManualLevel.Persistence;
+using XinWuLin.All31SourceMonsters;
+using WirePose=Jianxia2.Shared.ConfiguredWorld.NewFieldAiPose;
+namespace Jianxia2.BusinessHost.ConfiguredWorld;
+
+// Constructed by Serve ONLY after actual access-token authorization, and only for explicit NEW save profile.
+// Session has no client-created authority fields. Roster completion is called after every real ACK.
+internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatSession
+{
+ readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;
+ readonly Func<NewConfiguredWorldPosition> position;readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;
+ readonly MapJournal journal;readonly AggregateLease lease;readonly long connection,epoch;readonly string character;
+ readonly NewFieldRuntimePoseSource poseSource;readonly NewFieldMonsterSkillConfiguration configuration;readonly TimeProvider time;
+ NewConfiguredPopulationSession? acknowledgedRoster;NewFieldAiController? ai;NewFieldMonsterSkillDispatch? dispatch;
+ readonly Dictionary<uint,(long Sequence,NewFieldMonsterSkillCue Cue)> cues=new();readonly HashSet<uint> moving=new();
+ // Client observation is a recent-presentation fence, never the geometry used for damage.
+ const int PublishedPoseWindowMilliseconds=750,MaximumPublishedPosesPerEntity=16;
+ sealed record PublishedPose(long Generation,long TargetRevision,long PoseRevision,long Timestamp);
+ readonly Dictionary<uint,List<PublishedPose>> published=new();
+ long lastRequest,lastPoll,frameSequence,cueSequence,lastPublicationTimestamp;bool disposed;
+ public bool IsFaulted=>core.IsFaulted||save.IsFaulted||ai?.IsRetired==true;
+ public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
+ internal bool RosterReady=>acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&ai is not null&&!disposed;
+ internal NewConfiguredFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,
+  NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,TimeProvider? time=null)
+ {
+  if(!Monitor.IsEntered(gate))throw new InvalidOperationException("field_session_shared_host_gate_required");
+  if(!save.IsRuntimeFieldProfile||save.OwnerLease is null||save.ConnectionGeneration<1||entry.ClientMapId!=3||catalog.RequirePlayable(3).ExperimentalNavigation is not null)throw new InvalidOperationException("field_real_authorized_fresh_profile_required");
+  configuration=save.FieldConfiguration??throw new InvalidOperationException("field_explicit_configuration_required");if(!configuration.Enabled)throw new InvalidOperationException("field_disabled");
+  this.gate=gate;this.save=save;this.catalog=catalog;this.position=position;this.time=time??TimeProvider.System;
+  lease=save.OwnerLease;connection=save.ConnectionGeneration;epoch=entry.MapEpoch;var previous=save.Aggregate.Read();character=previous.CharacterId;
+  bool entering=true;NewConfiguredWorldPosition Current()=>entering?entry:position();
+  var scoped=CombatMapRegistry.ForRuntimeFieldMap(save.Registry,3);var geometry=new Geometry(catalog,Current);poseSource=new(gate);
+  journal=save.Aggregate.PrepareRuntimeFieldMapEntry(lease,previous,()=>new(character,connection,NewConfiguredQuest1201Save.Stored(Current()),!disposed),geometry,poseSource);
+  try
+  {
+   if(previous.Maps.ContainsKey(3))core=WorldCombatCore.RestoreRuntimeField(scoped,character,epoch,journal,geometry,poseSource,this.time);
+   else
+   {
+    var all=population.GetMap(3).ToDictionary(x=>x.EntityId);var roster=scoped.Monsters.Values.Select(row=>{
+     if(!all.TryGetValue(row.EntityId,out var e)||!Matches(e,row))throw new InvalidDataException("field_source_roster_mismatch");return new RuntimeMonsterObservation(row,1,true);
+    }).ToArray();core=WorldCombatCore.CreateRuntimeField(scoped,roster,epoch,character,journal,geometry,poseSource,this.time);
+   }
+   owner=core.BindAuthenticatedOwner(character);if(!core.UpdateOwner(owner,3,epoch,entry.Revision,entry.X,entry.Z,true))throw new InvalidOperationException("field_initial_owner_pose");entering=false;
+  }catch{journal.Dispose();throw;}
+ }
+ static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
+ bool CurrentOwner()=>!disposed&&ReferenceEquals(save.OwnerLease,lease)&&save.ConnectionGeneration==connection&&save.Aggregate.IsCurrentMapOwner(lease,journal,character,connection,3,epoch);
+ NewFieldAiOwner OwnerFrame()
+ {
+  if(!Monitor.IsEntered(gate))throw new InvalidOperationException("field_provider_host_gate");var p=position();
+  return new(lease,connection,character,p,!disposed,CurrentOwner(),acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&acknowledgedRoster.ClientMapId==3&&acknowledgedRoster.MapEpoch==epoch,true);
+ }
+ internal void CompleteRosterAcknowledgement(NewConfiguredPopulationSession actors)
+ {
+  lock(gate)
+  {
+   if(disposed||acknowledgedRoster is not null||!CurrentOwner()||actors.IsClosed||actors.ClientMapId!=3||actors.MapEpoch!=epoch)throw new InvalidOperationException("field_full_roster_ack_scope_once");
+   _=ProjectRoster(actors.Snapshot().Entities);acknowledgedRoster=actors;
+   try{ai=new(gate,core,owner,catalog,lease,connection,OwnerFrame,new(),time);poseSource.Attach(ai);dispatch=new(ai,configuration);}
+   catch{disposed=true;ai?.Dispose();core.Dispose();journal.Dispose();throw;}
+  }
+ }
+ void Ready()
+ {
+  var p=position();if(!RosterReady||!CurrentOwner()||IsFaulted||p.ClientMapId!=3||p.RuntimeMapId!=1_000_003||p.MapEpoch!=epoch)throw new InvalidOperationException("field_current_owner_ack_required");
+ }
+ public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
+ {
+  lock(gate)
+  {
+   var p=position();NewConfiguredAll31AttackResult Result(string c)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,c,InstanceId,core.Snapshot().Revision,core.Checkpoint);
+   if(!RosterReady||!CurrentOwner()||IsFaulted)return Result("Rejected:field_owner_ack");
+   if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
+   if(r.MapId!=3||r.MapEpoch!=epoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
+   if(r.RuntimePoseRevision is null or <1)return Result("Rejected:runtime_pose_required");
+   var target=ai!.Snapshot().SingleOrDefault(x=>x.EntityId==r.EntityId);
+   if(target is null||target.Generation!=r.Generation||target.TargetRevision!=r.TargetRevision)return Result("Rejected:life_revision");
+   if(r.RuntimePoseRevision>target.PoseRevision||!WasRecentlyPublished(r.EntityId,r.Generation,r.TargetRevision,r.RuntimePoseRevision.Value))return Result("Rejected:runtime_pose_observation");
+   // Persist the actual live owner before Core/journal validation; never fake or snap owner coordinates.
+   save.Commit(p);var outcome=ai!.PlayerAttack(new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision),target.PoseRevision);
+   return Result(outcome.Code);
+  }
+ }
+ // Called once each actual Host movement loop, even while the player's live pose differs from the saved root.
+ internal void TickRuntime()
+ {
+  lock(gate)
+  {
+   Ready();var before=ai!.Snapshot().ToDictionary(x=>x.EntityId);ai.Tick();if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
+   var after=ai.Snapshot();moving.Clear();foreach(var pose in after)if(before.TryGetValue(pose.EntityId,out var old)&&(pose.X!=old.X||pose.Z!=old.Z))moving.Add(pose.EntityId);
+   foreach(var pose in after){var permit=ai.TryIssueStrike(pose.EntityId);if(permit is not null&&dispatch!.TryCreateCue(permit,out var cue))cues[pose.EntityId]=(checked(++cueSequence),cue!);}
+   Prune(after,position());
+  }
+ }
+ void Prune(NewFieldAiPose[] poses,NewConfiguredWorldPosition p)
+ {
+  var current=poses.ToDictionary(x=>x.EntityId);
+  foreach(var id in cues.Keys.ToArray())
+  {
+   var c=cues[id].Cue.ServerObservation;
+   if(!current.TryGetValue(id,out var t)||c.InstanceId!=InstanceId||c.MapId!=3||c.MapEpoch!=epoch||c.ConnectionGeneration!=connection||c.WorldRevision!=p.Revision||c.Generation!=t.Generation||c.TargetRevision!=t.TargetRevision||c.PoseRevision!=t.PoseRevision||!ai!.TryGetCueAgeMilliseconds(c,out _))cues.Remove(id);
+  }
+ }
+ internal NewFieldAiFrame Poll(NewFieldAiPoll poll)
+ {
+  lock(gate)
+  {
+   NewConfiguredFieldAiProtocol.Validate(poll);Ready();var p=position();
+   if(poll.RequestId<=lastPoll||poll.ConnectionGeneration!=connection||poll.MapId!=3||poll.RuntimeMapId!=p.RuntimeMapId||poll.MapEpoch!=epoch||poll.WorldRevision!=p.Revision||poll.InstanceId!=InstanceId||poll.AfterCueSequence>cueSequence)throw new InvalidOperationException("field_poll_stale_scope");
+   lastPoll=poll.RequestId;var poses=ai!.Snapshot();Prune(poses,p);if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
+   var wire=poses.Select(t=>new WirePose(t.EntityId,1183,t.Generation,t.TargetRevision,t.PoseRevision,t.X,t.Z,moving.Contains(t.EntityId))).ToArray();
+   var visible=new List<NewFieldAiAttackCue>();foreach(var saved in cues.Values.OrderBy(x=>x.Sequence))
+   {
+    var c=saved.Cue;if(saved.Sequence<=poll.AfterCueSequence||!ai.TryGetCueAgeMilliseconds(c.ServerObservation,out int age))continue;
+    var o=c.ServerObservation;visible.Add(new(saved.Sequence,o.EntityId,o.Generation,o.TargetRevision,o.PoseRevision,c.DisplaySpellId,c.SourceLevelRecordId,c.Animation,age,c.NewWindupMilliseconds,c.NewRecoveryMilliseconds));
+   }
+   var frame=new NewFieldAiFrame(1,poll.RequestId,connection,3,p.RuntimeMapId,epoch,p.Revision,InstanceId,checked(++frameSequence),wire,visible.ToArray());NewConfiguredFieldAiProtocol.Validate(frame);RecordPublished(poses);return frame;
+  }
+ }
+ long PublicationTimestamp()
+ {
+  long now=time.GetTimestamp();if(now<lastPublicationTimestamp)throw new InvalidOperationException("field_publication_clock_backwards");lastPublicationTimestamp=now;return now;
+ }
+ bool Recent(long timestamp,long now)
+ {double elapsed=time.GetElapsedTime(timestamp,now).TotalMilliseconds;return double.IsFinite(elapsed)&&elapsed>=0&&elapsed<=PublishedPoseWindowMilliseconds;}
+ bool WasRecentlyPublished(uint entity,long generation,long targetRevision,long poseRevision)
+ {
+  long now=PublicationTimestamp();return published.TryGetValue(entity,out var rows)&&rows.Any(x=>x.Generation==generation&&x.TargetRevision==targetRevision&&x.PoseRevision==poseRevision&&Recent(x.Timestamp,now));
+ }
+ void RecordPublished(NewFieldAiPose[] poses)
+ {
+  long now=PublicationTimestamp();foreach(var p in poses)
+  {
+   if(!published.TryGetValue(p.EntityId,out var rows))published[p.EntityId]=rows=new();
+   rows.RemoveAll(x=>x.Generation!=p.Generation||x.TargetRevision!=p.TargetRevision||x.PoseRevision==p.PoseRevision||!Recent(x.Timestamp,now));
+   rows.Add(new(p.Generation,p.TargetRevision,p.PoseRevision,now));if(rows.Count>MaximumPublishedPosesPerEntity)rows.RemoveRange(0,rows.Count-MaximumPublishedPosesPerEntity);
+  }
+ }
+ public bool Tick(){lock(gate){Ready();var p=position();return core.Tick(p.MapEpoch).Code=="Committed";}}
+ public NewConfiguredAll31HealthPage[] Health()
+ {
+  lock(gate){if(IsFaulted||disposed)throw new InvalidOperationException("field_faulted_no_view");var s=core.Snapshot();var p=position();if(s.MapId!=p.ClientMapId||s.MapEpoch!=p.MapEpoch)throw new InvalidOperationException("field_health_scope");
+   var rows=s.Targets.Select(t=>new NewConfiguredAll31HealthRow(t.Identity.EntityId,t.Generation,$"{s.InstanceId}:{t.Identity.EntityId}:{t.Generation}",t.Revision,t.Hp,100)).ToArray();
+   var whole=new NewConfiguredAll31HealthSnapshot(1,s.MapId,s.RuntimeMapId,s.MapEpoch,p.Revision,s.InstanceId,s.Revision,s.RegistrySha256,s.MapSubsetSha256,core.Checkpoint,rows);string sha=NewConfiguredAll31CombatProtocol.Hash(whole);int pages=Math.Max(1,(rows.Length+31)/32);
+   if(pages>30||rows.Length>save.Registry.Budgets[s.MapId].MaximumRuntimeTargets)throw new InvalidDataException("field_health_budget");
+   return Enumerable.Range(0,pages).Select(i=>new NewConfiguredAll31HealthPage(1,s.MapId,s.RuntimeMapId,s.MapEpoch,p.Revision,s.InstanceId,s.Revision,s.RegistrySha256,s.MapSubsetSha256,core.Checkpoint,sha,i,pages,rows.Length,rows.Skip(i*32).Take(32).ToArray())).ToArray();}
+ }
+ public NewConfiguredEntityState[] ProjectRoster(NewConfiguredEntityState[] source)
+ {
+  lock(gate){var targets=core.Snapshot().Targets.ToDictionary(x=>x.Identity.EntityId);int seen=0;var result=source.Select(x=>{if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("field_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);}).ToArray();if(seen!=targets.Count)throw new InvalidDataException("field_roster_missing");return result;}
+ }
+ public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();moving.Clear();published.Clear();ai?.Dispose();core.Dispose();journal.Dispose();}}
+ sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
+ {public bool Admits(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&p.X==s.OwnerX&&p.Z==s.OwnerZ&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
+}

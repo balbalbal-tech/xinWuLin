@@ -10,7 +10,12 @@ public static class NewConfiguredAll31CombatProtocol
  public const int RowsPerPage=32,MaximumPages=30;
  public static string Hash(NewConfiguredAll31HealthSnapshot s)=>Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(s,new JsonSerializerOptions(JsonSerializerDefaults.Web)))).ToLowerInvariant();
 }
-public sealed record NewConfiguredAll31Attack(int Version,long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,uint EntityId,long Generation,long TargetRevision);
+public sealed record NewConfiguredAll31Attack(int Version,long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,uint EntityId,long Generation,long TargetRevision)
+{
+ // Required only by an explicitly negotiated NEW field-AI target. Old ctor/deconstruct and null wire stay unchanged.
+ [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+ public long? RuntimePoseRevision { get; init; }
+}
 public sealed record NewConfiguredAll31AttackResult(int Version,long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,string Code,string CombatInstanceId,long CombatRevision,string Checkpoint);
 public sealed record NewConfiguredAll31HealthRow(uint EntityId,long Generation,string LifeId,long TargetRevision,int Hp,int MaxHp);
 // Hash is over this full ordered snapshot, never over a single page. Empty map: one page, zero rows.

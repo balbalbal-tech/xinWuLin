@@ -17,6 +17,7 @@ public sealed partial class WorldCombatCore:IDisposable
          Target=mutation.After.Targets.Single(x=>x.Identity.EntityId==mutation.EntityId);MutationSha256=mutation.MutationSha256;
          Checkpoint=mutation.AfterCheckpoint;CombatRevision=mutation.After.Revision;HpBefore=hpBefore;}
     }
+    private readonly IServerRuntimeTargetPose? runtimePoses;
     private readonly object gate=new();private readonly ICombatJournal journal;private readonly IServerHitGeometry geometry;
     private readonly TimeProvider time;private readonly long started;private readonly long logicalTimeFloor;private readonly Dictionary<string,DeathReceipt> issued=new(StringComparer.Ordinal);
     private CombatSnapshot state;private string checkpoint;private OwnerHandle? owner;
@@ -25,10 +26,11 @@ public sealed partial class WorldCombatCore:IDisposable
     public bool IsFaulted{get{lock(gate)return faulted;}}
     public string Checkpoint{get{lock(gate)return checkpoint;}}
     public CombatSnapshot Snapshot(){lock(gate){RequireReadable();return state;}}
-    private WorldCombatCore(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long epoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider time)
+    private WorldCombatCore(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long epoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider time,IServerRuntimeTargetPose? runtimePoses=null)
     {
         if(epoch<1||!ValidIdentity(characterId))throw new InvalidDataException("combat_owner_epoch");
-        this.journal=journal;this.geometry=geometry;this.time=time;started=time.GetTimestamp();logicalTimeFloor=0;
+        this.journal=journal;this.geometry=geometry;this.time=time;this.runtimePoses=runtimePoses;
+        RequirePoseBinding(registry.PolicyId,journal,runtimePoses);started=time.GetTimestamp();logicalTimeFloor=0;
         if(roster.Count!=registry.Monsters.Count)throw new InvalidDataException("combat_roster_count");
         var observed=roster.ToDictionary(x=>x.Identity.EntityId);
         foreach(var x in registry.Monsters.Values)
@@ -36,14 +38,27 @@ public sealed partial class WorldCombatCore:IDisposable
             if(!observed.TryGetValue(x.EntityId,out var o)||o.Identity!=x||!o.Alive||o.Generation!=1)
                 throw new InvalidDataException("combat_roster_source_or_fresh_life");
         }
-        state=new(NewCombatPolicy.Id,Guid.NewGuid().ToString("N"),registry.MapId,registry.RuntimeMapId,epoch,0,characterId,All31Registry.FileSha256,registry.SubsetSha256,-1,
+        state=new(registry.PolicyId,Guid.NewGuid().ToString("N"),registry.MapId,registry.RuntimeMapId,epoch,0,characterId,All31Registry.FileSha256,registry.SubsetSha256,-1,
             registry.Monsters.Values.OrderBy(x=>x.EntityId).Select(x=>new TargetState(x,1,1,NewCombatPolicy.MaximumHp,null)).ToImmutableArray());
+        if(runtimePoses is not null)((IRuntimePoseCombatJournal)journal).BindRuntimeCore(this);
         checkpoint="";var initial=Proposal("Genesis",state,null,0,null,null,0);
         if(!Publish(initial))throw new InvalidDataException(faulted?"combat_genesis_outcome_unknown":"combat_genesis_rejected");
     }
     public static WorldCombatCore CreateFresh(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> authoritativeRoster,
         long mapEpoch,string authenticatedCharacterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider? time=null)
     {ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(authoritativeRoster);ArgumentNullException.ThrowIfNull(authenticatedCharacterId);ArgumentNullException.ThrowIfNull(journal);ArgumentNullException.ThrowIfNull(geometry);return new(registry,authoritativeRoster,mapEpoch,authenticatedCharacterId,journal,geometry,time??TimeProvider.System);}
+    public static WorldCombatCore CreateRuntimeField(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long mapEpoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,IServerRuntimeTargetPose poses,TimeProvider? time=null)
+    {ArgumentNullException.ThrowIfNull(poses);if(registry.PolicyId!=FieldRuntimeCombatPolicy.Id)throw new InvalidDataException("field_registry_required");return new(registry,roster,mapEpoch,characterId,journal,geometry,time??TimeProvider.System,poses);}
+    // Exact in-process source ownership only; strings or a deserialized query are not proof.
+    public bool OwnsRuntimePoseSource(IServerRuntimeTargetPose source)
+    {lock(gate)return !closed&&!faulted&&source is not null&&ReferenceEquals(runtimePoses,source);}
+    public bool OwnsRuntimeBinding(ICombatJournal candidateJournal,IServerRuntimeTargetPose source)
+    {lock(gate)return !closed&&!faulted&&source is not null&&ReferenceEquals(journal,candidateJournal)&&ReferenceEquals(runtimePoses,source);}
+    private static void RequirePoseBinding(string policyId,ICombatJournal journal,IServerRuntimeTargetPose? poses)
+    {
+        if(policyId==NewCombatPolicy.Id){if(poses is not null)throw new InvalidDataException("legacy_pose_extension_forbidden");return;}
+        if(policyId!=FieldRuntimeCombatPolicy.Id||poses is null||journal is not IRuntimePoseCombatJournal owned||!ReferenceEquals(owned.RuntimePoseSource,poses))throw new InvalidDataException("field_owned_journal_pose_binding");
+    }
     // Call ONLY after real Host authentication. No protocol is permitted to deserialize/construct a handle.
     public OwnerHandle BindAuthenticatedOwner(string characterId)
     {lock(gate){RequireWritable();if(characterId!=state.CharacterId)throw new InvalidDataException("combat_foreign_owner");owner=new();ownerAlive=false;worldRevision=0;lastRequest=0;return owner;}}
@@ -54,7 +69,9 @@ public sealed partial class WorldCombatCore:IDisposable
     // ONLY the serialized Host pose loop may call this; it is not a client RPC or revision bypass.
     public bool RefreshOwnerPose(OwnerHandle handle,uint map,long epoch,long revision,double x,double z,bool alive)
     {lock(gate){if(!Writable||owner is null||handle is null||!ReferenceEquals(owner,handle)||map!=state.MapId||epoch!=state.MapEpoch||worldRevision<1||revision!=worldRevision||!CombatMapRegistry.Finite(x)||!CombatMapRegistry.Finite(z))return false;ownerX=x;ownerZ=z;ownerAlive=alive;return true;}}
-    public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)
+    public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)=>AttackInternal(handle,request,null);
+    public AttackOutcome AttackAtRuntimePose(OwnerHandle handle,AttackIntent request,long expectedPoseRevision)=>AttackInternal(handle,request,expectedPoseRevision);
+    private AttackOutcome AttackInternal(OwnerHandle handle,AttackIntent request,long? expectedPoseRevision)
     {
         lock(gate)
         {
@@ -62,6 +79,7 @@ public sealed partial class WorldCombatCore:IDisposable
             if(owner is null||handle is null||!ReferenceEquals(owner,handle)||!ownerAlive||worldRevision<1)return new("Rejected:owner");
             if(request is null||request.RequestSequence<=lastRequest||request.RequestSequence<=0)return new("Rejected:sequence");
             if(request.MapId!=state.MapId||request.MapEpoch!=state.MapEpoch||request.WorldRevision!=worldRevision)return new("Rejected:scope");
+            if((runtimePoses is null)!=(expectedPoseRevision is null)||expectedPoseRevision is <1)return new("Rejected:runtime_pose_policy");
             int index=-1;for(int i=0;i<state.Targets.Length;i++)if(state.Targets[i].Identity.EntityId==request.EntityId){index=i;break;}
             if(index<0)return new("Rejected:source_target");var target=state.Targets[index];
             if(target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return new("Rejected:life_revision");
@@ -69,14 +87,22 @@ public sealed partial class WorldCombatCore:IDisposable
             if(state.Revision>=NewCombatPolicy.MaximumMutations||target.Revision==long.MaxValue)return new("Rejected:budget");
             if(!Clock(out long now))return new("Rejected:clock");
             if(state.LastAcceptedAttackAtMilliseconds>=0&&now-state.LastAcceptedAttackAtMilliseconds<NewCombatPolicy.CooldownMilliseconds)return new("Rejected:cooldown");
-            double dx=ownerX-target.Identity.X,dz=ownerZ-target.Identity.Z;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new("Rejected:range");
-            bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,target.Identity.X,target.Identity.Z));}catch{admitted=false;}finally{inExternalCall=false;}
+            RuntimeHitObservation? runtimeHit=null;double targetX=target.Identity.X,targetZ=target.Identity.Z;
+            if(runtimePoses is not null)
+            {
+                RuntimeTargetPoseObservation? pose=null;var query=new RuntimeTargetPoseQuery(this,state.InstanceId,state.MapId,state.MapEpoch,target);
+                try{inExternalCall=true;pose=runtimePoses.Capture(query);}catch{return new("Rejected:runtime_pose");}finally{inExternalCall=false;}
+                if(!FieldRuntimeCombatPolicy.PoseValid(query,pose)||pose!.PoseRevision!=expectedPoseRevision)return new("Rejected:runtime_pose");
+                targetX=pose.X;targetZ=pose.Z;runtimeHit=new(FieldRuntimeCombatPolicy.Id,worldRevision,ownerX,ownerZ,pose);
+            }
+            double dx=ownerX-targetX,dz=ownerZ-targetZ;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new("Rejected:range");
+            bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,targetX,targetZ));}catch{admitted=false;}finally{inExternalCall=false;}
             if(!admitted)return new("Rejected:geometry");
             int damage=Math.Min(target.Hp,NewCombatPolicy.Damage),hp=target.Hp-damage;
             var afterTarget=target with{Hp=hp,Revision=target.Revision+1,DiedAtMilliseconds=hp==0?now:null};
             var after=state with{Revision=state.Revision+1,LastAcceptedAttackAtMilliseconds=now,Targets=state.Targets.SetItem(index,afterTarget)};
             string? deathId=hp==0?$"{state.InstanceId}:{target.Identity.EntityId}:{target.Generation}":null;
-            var mutation=Proposal("Damage",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now);
+            var mutation=Proposal("Damage",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now,runtimeHit);
             // Allocate the candidate before persistence; it remains private until exact acknowledgement.
             DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;
             if(!Publish(mutation))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
@@ -113,9 +139,9 @@ public sealed partial class WorldCombatCore:IDisposable
         if(!double.IsFinite(elapsed)||elapsed<0||elapsed>NewCombatPolicy.MaximumLogicalMilliseconds-logicalTimeFloor)return false;
         now=checked(logicalTimeFloor+(long)elapsed);if(now<lastObserved)return false;lastObserved=now;return true;
     }
-    private CombatMutation Proposal(string kind,CombatSnapshot after,uint? target,int damage,string? killer,string? death,long observedAt)
+    private CombatMutation Proposal(string kind,CombatSnapshot after,uint? target,int damage,string? killer,string? death,long observedAt,RuntimeHitObservation? runtimeHit=null)
     {
-        var p=new CombatMutation(kind,Guid.NewGuid().ToString("N"),checkpoint,state.Revision,NewCombatPolicy.Hash(after),after,target,damage,killer,death,observedAt,"");
+        var p=new CombatMutation(kind,Guid.NewGuid().ToString("N"),checkpoint,state.Revision,NewCombatPolicy.Hash(after),after,target,damage,killer,death,observedAt,""){RuntimeHit=runtimeHit};
         return p with{MutationSha256=NewCombatPolicy.Hash(p)};
     }
     private bool Publish(CombatMutation p)

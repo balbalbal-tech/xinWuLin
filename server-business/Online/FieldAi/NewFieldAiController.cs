@@ -75,7 +75,7 @@ internal sealed class NewFieldAiController : IDisposable
         if(connectionGeneration<1)throw new InvalidDataException("NEW_field_ai_connection");
         gate=serializedHostGate;core=combat;this.owner=owner;this.navigation=navigation;lease=authenticatedOwnerLease;
         this.connectionGeneration=connectionGeneration;readOwner=currentAuthenticatedOwner;this.policy=policy;clock=time??TimeProvider.System;started=clock.GetTimestamp();lastTimestamp=started;
-        var s=core.Snapshot();mapId=s.MapId;mapEpoch=s.MapEpoch;instanceId=s.InstanceId;characterId=s.CharacterId;
+        var s=core.Snapshot();if(s.PolicyId==FieldRuntimeCombatPolicy.Id&&policy.Leash>FieldRuntimeCombatPolicy.Leash)throw new InvalidDataException("field_policy_leash");mapId=s.MapId;mapEpoch=s.MapEpoch;instanceId=s.InstanceId;characterId=s.CharacterId;
         // Explicit tiny field pilot; no city/newcomer/NPC inference from a numeric source bitmask.
         if(mapId!=3||s.RuntimeMapId!=1_000_003||core.IsFaulted)throw new InvalidDataException("NEW_field_ai_map3_only");
         if(!navigation.RequirePlayable(mapId).IsWild)throw new InvalidDataException("NEW_field_ai_wild_only");
@@ -89,8 +89,27 @@ internal sealed class NewFieldAiController : IDisposable
     {lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant");return slots.Values.OrderBy(s=>s.Target.Identity.EntityId).Select(Pose).ToArray();}}
     private static NewFieldAiPose Pose(Slot s)=>new(s.Target.Identity.EntityId,s.Target.Generation,s.Target.Revision,s.PoseRevision,s.X,s.Z,s.Mode);
 
+    internal bool OwnsHostGate(object candidate)=>ReferenceEquals(gate,candidate);
+    internal bool OwnsRuntimePoseSource(IServerRuntimeTargetPose source)=>core.OwnsRuntimePoseSource(source);
+    // Called only by the exact bound server pose source while the serialized Host gate is held.
+    // Readable during our own Core/journal call; not a client DTO or general mutation entry.
+    internal RuntimeTargetPoseObservation CaptureRuntimePose(RuntimeTargetPoseQuery query)
+    {
+        if(!Monitor.IsEntered(gate)||retired||core.IsFaulted||!ReferenceEquals(query.Owner,core)||query.InstanceId!=instanceId||query.MapId!=mapId||query.MapEpoch!=mapEpoch)
+            throw new InvalidOperationException("field_runtime_pose_owner");
+        var actual=core.Snapshot().Targets.SingleOrDefault(t=>t.Identity.EntityId==query.Target.Identity.EntityId);
+        if(actual is null||actual.Identity!=query.Target.Identity||actual.Generation!=query.Target.Generation||actual.Revision!=query.Target.Revision||actual.Hp<=0)
+            throw new InvalidOperationException("field_runtime_pose_life");
+        if(slots.TryGetValue(actual.Identity.EntityId,out var slot))
+        {
+            if(slot.Target.Generation!=actual.Generation||slot.Target.Revision!=actual.Revision||slot.Mode is NewFieldAiMode.Dead or NewFieldAiMode.DisabledNoNavigation)
+                throw new InvalidOperationException("field_runtime_pose_slot");
+            return new(instanceId,mapId,mapEpoch,actual.Identity.EntityId,actual.Generation,actual.Revision,slot.PoseRevision,slot.X,slot.Z);
+        }
+        return new(instanceId,mapId,mapEpoch,actual.Identity.EntityId,actual.Generation,actual.Revision,1,actual.Identity.X,actual.Identity.Z);
+    }
     // Only a real successful Core call may acquire aggro. A serialized/fabricated AttackOutcome is never accepted.
-    internal AttackOutcome PlayerAttack(AttackIntent intent)
+    internal AttackOutcome PlayerAttack(AttackIntent intent,long? expectedRuntimePoseRevision=null)
     {
         lock(gate)
         {
@@ -98,11 +117,13 @@ internal sealed class NewFieldAiController : IDisposable
             if(!slots.TryGetValue(intent.EntityId,out var slot)||slot.Mode==NewFieldAiMode.DisabledNoNavigation)
                 return new("Rejected:NEW_ai_pilot_target");
             // Main schema5 damage still addresses spawn. Do not enable ghost hits at the old spawn after a chase.
-            if(slot.X!=slot.Target.Identity.X||slot.Z!=slot.Target.Identity.Z)return new("Rejected:NEW_ai_dynamic_player_hit_not_integrated");
+            bool field=core.Snapshot().PolicyId==FieldRuntimeCombatPolicy.Id;
+            if(!field&&(slot.X!=slot.Target.Identity.X||slot.Z!=slot.Target.Identity.Z))return new("Rejected:NEW_ai_dynamic_player_hit_not_integrated");
+            if(field&&expectedRuntimePoseRevision is null or <1)return new("Rejected:runtime_pose_required");
             if(intent.MapId!=mapId||intent.MapEpoch!=mapEpoch||intent.WorldRevision!=frame.Position.Revision)
                 return new("Rejected:scope");
             AttackOutcome result;
-            try{busy=true;result=core.Attack(owner,intent);}finally{busy=false;}
+            try{busy=true;result=field?core.AttackAtRuntimePose(owner,intent,expectedRuntimePoseRevision!.Value):core.Attack(owner,intent);}finally{busy=false;}
             if(result.Code=="Committed")
             {
                 if(!Synchronize())return result;
@@ -269,6 +290,18 @@ internal sealed class NewFieldAiController : IDisposable
             return true;
         }
         catch{Retire();return false;}
+    }
+    // Conservative age from the same monotonic origin as actual permit consumption.
+    // +1 avoids understating a fractional millisecond truncated in the persisted context clock.
+    internal bool TryGetCueAgeMilliseconds(NewFieldAiStrike observation,out int age)
+    {
+        lock(gate)
+        {
+            age=0;if(!Clock(out long now)||observation.ConsumedAtMilliseconds is not long consumed||
+                observation.InstanceId!=instanceId||observation.MapId!=mapId||observation.MapEpoch!=mapEpoch||
+                observation.ConnectionGeneration!=connectionGeneration||observation.CharacterId!=characterId||consumed<0||consumed>now)return false;
+            long elapsed=now-consumed+1;if(elapsed>250)return false;age=(int)elapsed;return true;
+        }
     }
     private bool Clock(out long now)
     {

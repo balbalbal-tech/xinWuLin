@@ -1,0 +1,98 @@
+using Godot;
+using Jianxia2.Client.Business.FieldAi;
+using Jianxia2.Client.World;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+
+public partial class NewConfiguredWorldMain
+{
+    private readonly NewFieldAiPresentationState fieldAi=new();
+    private NewFieldAiClientScope? fieldAiScope;
+    private readonly Dictionary<uint,ActorView> fieldAiActors=new();
+    private long fieldAiServerGeneration;
+    private double fieldAiPollAt=-1;
+    private Label? fieldAiNotice;
+    private const string FieldAiNotice="NEW map3实验 · 当前测试未启用受伤\n怪物不扣玩家HP；玩家可反打移动怪；跨图禁用";
+    private void CreateFieldAiNotice(CanvasLayer canvas,Theme? theme)
+    {
+        fieldAiNotice=new Label{Name="NewFieldAiExperimentNotice",Text=FieldAiNotice,Position=new Vector2(12,52),Theme=theme,Visible=false,MouseFilter=Control.MouseFilterEnum.Ignore};canvas.AddChild(fieldAiNotice);
+    }
+    private void UpdateFieldAiNotice()
+    {
+        bool enabled=options?.FieldAiEnabled==true;if(fieldAiNotice is not null)fieldAiNotice.Visible=enabled;
+        worldMap?.SetExperimentalMapLock(enabled?3u:null,enabled?"NEW map3实验；当前测试未启用受伤；跨图已禁用":"");
+    }
+    private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;
+    private NewFieldAiClientScope? CurrentFieldAiScope=>options?.FieldAiEnabled==true&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==3&&all31Client.HasPublished&&all31Client.InstanceId.Length==32
+        ?new(generation,fieldAiServerGeneration,3,1_000_003,position.MapEpoch,all31Client.InstanceId):null;
+    private void AdmitFieldAiJoin(NewConfiguredWorldJoinResult value)
+    {
+        bool wanted=options?.FieldAiEnabled==true;
+        if((value.FieldAiMode??"")!=(wanted?NewConfiguredFieldAiProtocol.Mode:"")||(wanted?value.FieldAiConnectionGeneration is null or <=0:value.FieldAiConnectionGeneration is not null))
+            throw new InvalidDataException("field_ai_join_not_mutually_negotiated");
+        fieldAiServerGeneration=value.FieldAiConnectionGeneration??0;
+    }
+    private void ObserveFieldAiHealth()
+    {
+        if(CurrentFieldAiScope is not{} scope||all31MapRegistry is null){ClearFieldAiMap();return;}
+        if(fieldAiScope!=scope)
+        {
+            ClearFieldAiMap();
+            var ids=all31MapRegistry.Candidates.Values.Where(r=>r.MapId==3&&r.PrototypeId==1183&&r.ModelId==4058&&r.SourceJoinCombat&&!r.SourceUndead).Select(r=>r.EntityId).ToArray();
+            if(ids.Length!=40)throw new InvalidDataException("field_ai_pilot_source_closure");
+            fieldAi.Bind(scope,ids);fieldAiScope=scope;
+        }
+        // Cancel an active old-life/old-revision attack before replacing the accepted health model.
+        foreach(var pair in fieldAiActors.ToArray())
+        {
+            if(!all31Client.Published.TryGetValue(pair.Key,out var life)||!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiActors.Remove(pair.Key);continue;}
+            pair.Value.ReconcileNewFieldAiHealth(scope,life.Generation,life.TargetRevision,life.Hp>0);
+        }
+        fieldAi.ObserveHealth(scope,all31Client.Published.Values.Select(r=>new NewFieldAiKnownLife(r.EntityId,r.Generation,r.TargetRevision,r.Hp>0)).ToArray());
+    }
+    private void TickFieldAi()
+    {
+        if(CurrentFieldAiScope is not{} scope||position is null){if(fieldAiScope is not null)ClearFieldAiMap();return;}
+        if(fieldAiScope!=scope)ObserveFieldAiHealth();
+        if(fieldAiScope!=scope)return;
+        double now=FieldAiNow;
+        // Per-entity lease: a fresh frame for OTHER actors must not keep a skipped old-life pose alive.
+        foreach(var pair in fieldAiActors.ToArray())
+        {
+            if(!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiActors.Remove(pair.Key);continue;}
+            if(!all31Client.Published.TryGetValue(pair.Key,out var life)||!fieldAi.TryCurrentPoseRevision(scope,pair.Key,life.Generation,life.TargetRevision,now,out _))pair.Value.CancelNewFieldAiPresentation();
+        }
+        if(fieldAiPollAt>=0&&now-fieldAiPollAt<100)return; // NEW bounded 10Hz poll; no autonomous attack command.
+        var poll=fieldAi.BeginPoll(scope,position.Revision,now);
+        if(poll is not null){fieldAiPollAt=now;_=connection.SendAsync(NewConfiguredFieldAiProtocol.Poll,poll);}
+    }
+    private void AcceptFieldAiFrame(NewFieldAiFrame frame)
+    {
+        if(options?.FieldAiEnabled!=true||fieldAiServerGeneration<1)throw new InvalidDataException("field_ai_frame_without_negotiation");
+        if(CurrentFieldAiScope is not{} scope||fieldAiScope!=scope||position is null||presentation is null||map is null)return;
+        var batch=fieldAi.Accept(scope,position.Revision,frame,FieldAiNow);if(batch is null)return;
+        foreach(var pose in batch.Poses)
+        {
+            var actor=presentation.ResolveAll31MotionTarget(scope.MapEpoch,pose.EntityId);
+            if(actor is null||!GodotObject.IsInstanceValid(actor)||actor.IsQueuedForDeletion())continue;
+            if(fieldAiActors.TryGetValue(pose.EntityId,out var old)&&old!=actor&&GodotObject.IsInstanceValid(old))old.CancelNewFieldAiPresentation();
+            // Native map renderer owns source-to-Godot Z reflection and terrain height; no raw-coordinate shortcut.
+            if(actor.ApplyNewFieldAiPose(scope,pose,map.RenderConfiguredActorPosition(pose.X,pose.Z)))fieldAiActors[pose.EntityId]=actor;
+        }
+        foreach(var cue in batch.Cues)
+            if(fieldAiActors.TryGetValue(cue.EntityId,out var actor)&&GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())
+                try{actor.PlayNewFieldAiAttack(scope,cue,map.RenderConfiguredActorPosition(position.X,position.Z));}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){actor.CancelNewFieldAiPresentation();SetMeta("field_ai_visual_fallback",e.GetType().Name);}
+    }
+    private bool FieldAiAttackPose(uint entity,out long? poseRevision)
+    {
+        poseRevision=null;
+        if(options?.FieldAiEnabled!=true||position?.ClientMapId!=3||all31MapRegistry is null||!all31MapRegistry.Candidates.TryGetValue(entity,out var source)||source.PrototypeId!=1183)return true;
+        if(CurrentFieldAiScope is not{} scope||fieldAiScope!=scope||!all31Client.Published.TryGetValue(entity,out var life)||!fieldAi.TryCurrentPoseRevision(scope,entity,life.Generation,life.TargetRevision,FieldAiNow,out long revision))return false;
+        poseRevision=revision;return true;
+    }
+    private void ClearFieldAiMap()
+    {
+        foreach(var actor in fieldAiActors.Values)if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.CancelNewFieldAiPresentation();
+        fieldAiActors.Clear();fieldAi.Clear();fieldAiScope=null;fieldAiPollAt=-1;
+    }
+}

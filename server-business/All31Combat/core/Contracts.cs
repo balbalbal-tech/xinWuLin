@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Collections.Immutable;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace XinWuLin.All31Combat;
 
 public static class NewCombatPolicy
@@ -24,7 +25,8 @@ public interface IServerHitGeometry { bool Admits(HitSegment serverDerivedSegmen
 public enum JournalStatus { Committed,Rejected,OutcomeUnknown }
 public sealed record JournalAcknowledgement(JournalStatus Status,string MutationSha256,string Checkpoint);
 public sealed record CombatMutation(string Kind,string TransactionId,string BeforeCheckpoint,long BeforeRevision,
-    string AfterCheckpoint,CombatSnapshot After,uint? EntityId,int Damage,string? KillerCharacterId,string? DeathId,long ObservedAtMilliseconds,string MutationSha256);
+    string AfterCheckpoint,CombatSnapshot After,uint? EntityId,int Damage,string? KillerCharacterId,string? DeathId,long ObservedAtMilliseconds,string MutationSha256)
+{ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public RuntimeHitObservation? RuntimeHit {get;init;} }
 // Must be an owned server transaction/CAS store. No default or client-controlled implementation exists.
 // Persist Mutation.After + receipt atomically; validate BeforeCheckpoint/revision/instance under the same lock.
 public interface ICombatJournal { JournalAcknowledgement Commit(CombatMutation proposal); }
@@ -32,3 +34,32 @@ public interface ICombatJournal { JournalAcknowledgement Commit(CombatMutation p
 public interface ICombatJournalRecovery:ICombatJournal { CombatMutation ReadCurrent(); }
 public sealed record AttackOutcome(string Code,int Damage=0,TargetState? Target=null,WorldCombatCore.DeathReceipt? Death=null);
 public sealed record RespawnOutcome(string Code,int Count=0);
+
+public sealed record RuntimeTargetPoseQuery(WorldCombatCore Owner,string InstanceId,uint MapId,long MapEpoch,TargetState Target);
+public sealed record RuntimeTargetPoseObservation(string InstanceId,uint MapId,long MapEpoch,uint EntityId,long Generation,long TargetRevision,long PoseRevision,double X,double Z);
+public sealed record RuntimeHitObservation(string PolicyId,long OwnerWorldRevision,double OwnerX,double OwnerZ,RuntimeTargetPoseObservation Target);
+// Trusted server-owned live pose source, never constructed from packet coordinates.
+public interface IServerRuntimeTargetPose { RuntimeTargetPoseObservation Capture(RuntimeTargetPoseQuery query); }
+public interface IRuntimePoseCombatJournal:ICombatJournalRecovery { IServerRuntimeTargetPose? RuntimePoseSource {get;} void BindRuntimeCore(WorldCombatCore owner); }
+public static class FieldRuntimeCombatPolicy
+{
+ public const string Id="NEW-map3-source-identity-runtime-hit-v1";
+ public const double Leash=12;
+ public static bool Finite(double x)=>double.IsFinite(x)&&Math.Abs(x)<=1_000_000;
+ public static bool PoseValid(RuntimeTargetPoseQuery q,RuntimeTargetPoseObservation? p)
+ {
+  var t=q.Target;var r=t.Identity;
+  if(p is null||q.MapId!=3||p.InstanceId!=q.InstanceId||p.MapId!=q.MapId||p.MapEpoch!=q.MapEpoch||p.EntityId!=r.EntityId||p.Generation!=t.Generation||p.TargetRevision!=t.Revision||p.PoseRevision<1||!Finite(p.X)||!Finite(p.Z))return false;
+  bool pilot=r.PrototypeId==1183&&r.ModelId==4058&&r.Role=="Monster"&&r.SourceTable=="creature_spawn"&&r.SourceJoinCombat&&!r.SourceUndead;
+  double dx=p.X-r.X,dz=p.Z-r.Z;
+  return pilot?dx*dx+dz*dz<=Leash*Leash:p.X==r.X&&p.Z==r.Z;
+ }
+ public static bool HitShapeValid(CombatMutation p,bool field)
+ {
+  if(!field||p.Kind!="Damage")return p.RuntimeHit is null;
+  var h=p.RuntimeHit;if(h is null||h.PolicyId!=Id||h.OwnerWorldRevision<1||!Finite(h.OwnerX)||!Finite(h.OwnerZ)||p.EntityId is not uint id)return false;
+  var t=p.After.Targets.SingleOrDefault(t=>t.Identity.EntityId==id);if(t is null)return false;
+  if(!PoseValid(new(null!,p.After.InstanceId,p.After.MapId,p.After.MapEpoch,t with{Revision=t.Revision-1}),h.Target))return false;
+  double dx=h.OwnerX-h.Target.X,dz=h.OwnerZ-h.Target.Z;return dx*dx+dz*dz<=NewCombatPolicy.Range*NewCombatPolicy.Range;
+ }
+}

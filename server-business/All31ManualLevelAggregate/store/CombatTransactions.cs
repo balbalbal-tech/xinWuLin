@@ -29,11 +29,11 @@ public sealed partial class FreshCombatQuestStore
    return Commit(current.Position,current.Inventory,current.Quest,current.Combat,progress);
   }
  }
- private static void ValidateCombatState(CombatSnapshot? state,All31Registry registry,string characterId,QuestWorldPosition position)
+ private static void ValidateCombatState(CombatSnapshot? state,All31Registry registry,string characterId,QuestWorldPosition position,bool field=false)
  {
   if(state is null)return;
-  var map=CombatMapRegistry.ForMap(registry,state.MapId);
-  if(state.PolicyId!=NewCombatPolicy.Id||!Id(state.InstanceId)||state.RuntimeMapId!=map.RuntimeMapId||state.RegistrySha256!=All31Registry.FileSha256||state.MapSubsetSha256!=map.SubsetSha256||state.MapEpoch<1||state.MapEpoch>position.MapEpoch||state.CharacterId!=characterId||state.Revision is <0 or >4096||state.LastAcceptedAttackAtMilliseconds < -1||state.LastAcceptedAttackAtMilliseconds>NewCombatPolicy.MaximumLogicalMilliseconds||state.Targets.IsDefault||state.Targets.Length!=map.Monsters.Count)throw Conflict("combat_snapshot_scope");
+  var map=field?CombatMapRegistry.ForRuntimeFieldMap(registry,state.MapId):CombatMapRegistry.ForMap(registry,state.MapId);
+  if(state.PolicyId!=map.PolicyId||!Id(state.InstanceId)||state.RuntimeMapId!=map.RuntimeMapId||state.RegistrySha256!=All31Registry.FileSha256||state.MapSubsetSha256!=map.SubsetSha256||state.MapEpoch<1||state.MapEpoch>position.MapEpoch||state.CharacterId!=characterId||state.Revision is <0 or >4096||state.LastAcceptedAttackAtMilliseconds < -1||state.LastAcceptedAttackAtMilliseconds>NewCombatPolicy.MaximumLogicalMilliseconds||state.Targets.IsDefault||state.Targets.Length!=map.Monsters.Count)throw Conflict("combat_snapshot_scope");
   uint last=0;long hits=0,maxRespawns=0;
   foreach(var t in state.Targets)
   {
@@ -45,6 +45,7 @@ public sealed partial class FreshCombatQuestStore
  private void ValidateDelta(CombatSnapshot? before,CombatMutation p,long priorObserved)
  {
   var a=p.After;
+  if(!FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile))throw Conflict("runtime_hit_shape");
   if(before is null)
   {
    if(p.Kind!="Genesis"||p.BeforeCheckpoint!=""||p.BeforeRevision!=0||a.Revision!=0||a.LastAcceptedAttackAtMilliseconds!=-1||p.Damage!=0||p.EntityId is not null||p.KillerCharacterId is not null||p.DeathId is not null||p.ObservedAtMilliseconds!=0||a.Targets.Any(t=>t.Generation!=1||t.Revision!=1||t.Hp!=100||t.DiedAtMilliseconds is not null))throw Conflict("combat_fresh_genesis_only");return;
@@ -61,7 +62,9 @@ public sealed partial class FreshCombatQuestStore
    var old=before.Targets[changed[0]];var next=a.Targets[changed[0]];
    int damage=Math.Min(old.Hp,NewCombatPolicy.Damage);int hp=old.Hp-damage;
    if(old.Hp<=0||p.Damage!=damage||next!=old with{Hp=hp,Revision=old.Revision+1,DiedAtMilliseconds=hp==0?p.ObservedAtMilliseconds:null}||a.LastAcceptedAttackAtMilliseconds!=p.ObservedAtMilliseconds||before.LastAcceptedAttackAtMilliseconds>=0&&p.ObservedAtMilliseconds-before.LastAcceptedAttackAtMilliseconds<750)throw Conflict("combat_damage_delta_or_cooldown");
-   double dx=current.Position.X-old.Identity.X,dz=current.Position.Z-old.Identity.Z;if(dx*dx+dz*dz>2.25)throw Conflict("combat_stored_range");
+   double tx=old.Identity.X,tz=old.Identity.Z;
+   if(IsRuntimeFieldProfile){var h=p.RuntimeHit!;if(h.OwnerWorldRevision!=current.Position.Revision||h.OwnerX!=current.Position.X||h.OwnerZ!=current.Position.Z)throw Conflict("runtime_owner_not_durable_pose");tx=h.Target.X;tz=h.Target.Z;}
+   double dx=current.Position.X-tx,dz=current.Position.Z-tz;if(dx*dx+dz*dz>2.25)throw Conflict("combat_stored_range");
    string? death=hp==0?$"{before.InstanceId}:{old.Identity.EntityId}:{old.Generation}":null;
    if(p.DeathId!=death||p.KillerCharacterId!=(hp==0?current.CharacterId:null))throw Conflict("combat_death_zero_crossing");
   }

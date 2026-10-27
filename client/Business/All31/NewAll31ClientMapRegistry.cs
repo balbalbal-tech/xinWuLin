@@ -45,5 +45,18 @@ public sealed class NewAll31ClientMapRegistry
   var rows=registry.ForMap(mapId);Candidates=new ReadOnlyDictionary<uint,MonsterRow>(rows.Where(r=>r.SourceJoinCombat&&!r.SourceUndead).ToDictionary(r=>r.EntityId));ReadOnly=new ReadOnlyDictionary<uint,MonsterRow>(rows.Where(r=>!r.SourceJoinCombat||r.SourceUndead).ToDictionary(r=>r.EntityId));
   if(Candidates.Count>930)throw new InvalidDataException("all31_client_target_budget");
  }
+ // Separate, explicit display admission for the fresh-only runtime-hit Host profile.
+ // Hash ALL original map rows (164 on map3); the 40 Wulai AI pilot is a different selection.
+ // This is a semantic policy/source binding, not a preset resource-file hash gate.
+ public static NewAll31ClientMapRegistry ForFieldPilot(All31Registry registry,uint mapId,string mode)
+ {
+  ArgumentNullException.ThrowIfNull(registry);
+  if(mapId!=3||mode!=Jianxia2.Shared.ConfiguredWorld.NewConfiguredFieldAiProtocol.Mode)throw new InvalidDataException("field_client_registry_explicit_map3_mode");
+  const string PolicyId="NEW-map3-source-identity-runtime-hit-v1";
+  var semantic=new{RegistrySha256=All31Registry.FileSha256,PolicyId,MapId=mapId,SourceRows=registry.ForMap(mapId).OrderBy(x=>x.EntityId).ToArray()};
+  string subset=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(semantic))).ToLowerInvariant();
+  return new(registry,mapId,subset);
+ }
+ private NewAll31ClientMapRegistry(All31Registry registry,uint mapId,string fieldSubset):this(registry,mapId){SubsetSha256=fieldSubset;}
  public string ReadOnlyReason(uint id)=>ReadOnly.TryGetValue(id,out var row)?(row.SourceUndead?"来源标记不死：当前NEW模式只读，不生成HP或击杀":"来源标记不可参战：当前NEW模式只读，不生成HP或击杀"):"当前地图没有此可攻击来源实体";
 }
