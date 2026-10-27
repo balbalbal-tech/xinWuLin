@@ -1,0 +1,24 @@
+public enum QuestConditionType
+{
+	None,
+	TalkNPC,
+	KillCreature,
+	DefeatCreature,
+	HaveCheque,
+	HaveItem,
+	UseItem,
+	SubmitItem,
+	PlayExplorer,
+	PlayStory,
+	CastSpell,
+	Question,
+	FinishQuest,
+	FinishActivity,
+	ConvoyAuto,
+	ConvoyFollow,
+	BattleScore,
+	FriendCount,
+	LevelReach,
+	Placeholder,
+	Count
+}

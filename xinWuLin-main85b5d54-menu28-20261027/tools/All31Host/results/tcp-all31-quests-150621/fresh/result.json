@@ -1,0 +1,138 @@
+{
+  "status": "PASS_RAW_TCP_GUIDE1203_FRESH_NOT_UI",
+  "checks": [
+    {
+      "name": "actual_fresh1201_and1202_not_seeded",
+      "passed": true
+    },
+    {
+      "name": "actual_prerequisite_completed270",
+      "passed": true
+    },
+    {
+      "name": "authenticated_NEW_guide_profile",
+      "passed": true
+    },
+    {
+      "name": "read_NotAccepted_xp270",
+      "passed": true
+    },
+    {
+      "name": "OpenAccept_not_accepted_yet",
+      "passed": true
+    },
+    {
+      "name": "cancelled_accept_capability_rejected",
+      "passed": true,
+      "code": "stale_capability"
+    },
+    {
+      "name": "read_NotAccepted_xp270",
+      "passed": true
+    },
+    {
+      "name": "explicit_accept_committed_active_no_reward",
+      "passed": true
+    },
+    {
+      "name": "read_Active_xp270",
+      "passed": true
+    },
+    {
+      "name": "arrival_is_not_exploration",
+      "passed": true
+    },
+    {
+      "name": "OpenPrompt_is_not_exploration",
+      "passed": true
+    },
+    {
+      "name": "read_Active_xp270",
+      "passed": true
+    },
+    {
+      "name": "cancel_only_retires_capability",
+      "passed": true
+    },
+    {
+      "name": "cancelled_exploration_token_rejected",
+      "passed": true,
+      "code": "stale_capability"
+    },
+    {
+      "name": "read_Active_xp270",
+      "passed": true
+    },
+    {
+      "name": "expired10s_exploration_token_rejected",
+      "passed": true,
+      "code": "rejected_or_stale"
+    },
+    {
+      "name": "read_Active_xp270",
+      "passed": true
+    },
+    {
+      "name": "actual_reconnect_new_connection_generation",
+      "passed": true
+    },
+    {
+      "name": "reconnect_old_capability_rejected",
+      "passed": true,
+      "code": "stale_capability"
+    },
+    {
+      "name": "read_Active_xp270",
+      "passed": true
+    },
+    {
+      "name": "explicit_confirm_only_ready_no_reward",
+      "passed": true
+    },
+    {
+      "name": "exploration_request_replay_rejected",
+      "passed": true,
+      "code": "replayed_request"
+    },
+    {
+      "name": "read_Ready_xp270",
+      "passed": true
+    },
+    {
+      "name": "submit_prompt_not_reward",
+      "passed": true
+    },
+    {
+      "name": "cancelled_submit_token_rejected",
+      "passed": true,
+      "code": "stale_capability"
+    },
+    {
+      "name": "read_Ready_xp270",
+      "passed": true
+    },
+    {
+      "name": "explicit650_receipt_total920_once",
+      "passed": true
+    },
+    {
+      "name": "submit_request_replay_rejected",
+      "passed": true,
+      "code": "replayed_request"
+    },
+    {
+      "name": "read_Completed_xp920",
+      "passed": true
+    }
+  ],
+  "totalExperience": 920,
+  "questInstance": "25f016c9-a1e9-4c72-9e0b-dc9630a2b75c",
+  "explorationEvent": "581bb55e-32e5-4c32-8a45-84e9b524bacf",
+  "submissionEvent": "23d2e956-a7ff-4ebf-a473-b9e7f34bccf4",
+  "serverConnectionGeneration": 4,
+  "elapsedSeconds": 82.14,
+  "engineStarted": false,
+  "listenersStarted": false,
+  "bearersPersisted": false,
+  "originalEscortOrCombatRecovered": false
+}

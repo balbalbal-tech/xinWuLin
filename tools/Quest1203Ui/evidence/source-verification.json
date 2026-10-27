@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "checks": 7,
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "questSource": {
+    "questTypeID": 1203,
+    "questFlags": {
+      "isWatchStatus": true,
+      "isAutoAccept": false,
+      "isAutoSubmit": false,
+      "isStoryMode": false,
+      "isEnterSceneAeap": false,
+      "isLeaveSceneAeap": false,
+      "isCantArchive": false,
+      "isCantCancel": false,
+      "isPendReqQuest": false,
+      "isAnyReqQuest": false,
+      "isAnyCondition": false,
+      "isCancelFailed": false,
+      "isRemoveFailed": false,
+      "isDescForever": false,
+      "isShowSubmit": false,
+      "isHideTracker": false,
+      "isCantSfxHint": false,
+      "isNeedJoinGuild": false,
+      "isSkippable": false,
+      "isHeadless": false,
+      "isCheckOnlyActvtJoinable": false,
+      "isReferActvtWhenSubmit": false,
+      "isCantAcceptFullable": true,
+      "isCantSubmitFullable": true,
+      "isCantAcceptChequeFullable": false,
+      "isMapLimitHave": false,
+      "isCycleRemove": false,
+      "isPrivate": false
+    },
+    "questShow": 0,
+    "questClass": 2,
+    "questSubClass": 0,
+    "questPublisher": {
+      "objType": 2,
+      "objID": 13420
+    },
+    "questVerifier": {
+      "objType": 2,
+      "objID": 13548
+    },
+    "questGuider": {
+      "objType": 0,
+      "objID": 0
+    },
+    "questReferActvt": 0,
+    "questTimeMax": 0,
+    "questSameAsID": 0,
+    "questRepeatType": 0,
+    "questRepeatMax": 0,
+    "questLimitMapType": 0,
+    "questLimitMapID": 0,
+    "questReqMinLv": 1,
+    "questReqMaxLv": 0,
+    "questReqSect": 0,
+    "questReqCareer": 2,
+    "questReqGender": 0,
+    "questReqCamp": 0,
+    "questReqQuests": [
+      1202
+    ],
+    "questReqCheques": null,
+    "questReqItems": null,
+    "questReqQuestion": {
+      "questionId": 0,
+      "optionId": 1
+    },
+    "questReqExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questInitCheques": null,
+    "questInitItems": null,
+    "questInitExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questRewardCheques": [
+      {
+        "chequeType": 1,
+        "chequeValue": 650,
+        "isExtra": false,
+        "chance": 0.0
+      }
+    ],
+    "questRewardItems": null,
+    "questRewardExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questSubmitTest": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questSubmitRevise": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questWatchPlay": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questConditions": [
+      {
+        "conditionType": 8,
+        "conditionIds": [
+          2
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          1
+        ],
+        "conditionFlags": [
+          true,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 1,
+          "objID": 2
+        }
+      }
+    ],
+    "questScripts": [
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      }
+    ],
+    "questBeforeDialogues": [
+      1203100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "questAfterDialogues": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "questSkipCostID": 0,
+    "questSkipCost": 0,
+    "questCancelCostID": 0,
+    "questCancelCost": 10,
+    "questSortOrder": 0,
+    "questLeftId": 3
+  },
+  "questSha256": "eccd59896f8d0f3474ef558a38d2135609a0ce6507d53b1d3c0a08ee26efe5e0",
+  "npcs": [
+    {
+      "source": {
+        "spawnId": 13420,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1002,
+        "level": 0,
+        "round": 0,
+        "map_id": 1,
+        "map_type": 1,
+        "x": -26.689899444580078,
+        "y": 0.0,
+        "z": -26.454599380493164,
+        "o": 180.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "binaryRowSha256": "4afaf8687a00c1e56a65e732041631b229408b7b9f2c679ef1b576b7122b2fa4"
+    },
+    {
+      "source": {
+        "spawnId": 13548,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1067,
+        "level": 0,
+        "round": 0,
+        "map_id": 1,
+        "map_type": 1,
+        "x": -27.14739990234375,
+        "y": 0.0,
+        "z": 0.3445959985256195,
+        "o": 180.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "binaryRowSha256": "67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"
+    }
+  ],
+  "guideSource": {
+    "Id": 2,
+    "name": "耶律飞鸿",
+    "map_id": 1,
+    "map_type": 1,
+    "x": -34.79999923706055,
+    "y": 0.0,
+    "z": -10.699999809265137
+  },
+  "guideCanonicalSha256": "8f7197ba348f5c177b03ab9de23fe63352c2b8759747f6368c93d24462313682",
+  "sourceTextChecks": [
+    {
+      "field": "QUEST_NAME",
+      "kind": 15,
+      "stringId": "64424510643",
+      "language": "stringCN",
+      "text": "大破辽援",
+      "sha256": "587de4d367e4e82199ed281a6e3238d537ed6d17e01c9dcc9361e8958f7e3e65",
+      "status": "PRESENT"
+    },
+    {
+      "field": "QUEST_DESC",
+      "kind": 16,
+      "stringId": "68719477939",
+      "language": "stringCN",
+      "text": null,
+      "sha256": null,
+      "status": "MISSING_OR_EMPTY"
+    },
+    {
+      "field": "QUEST_TRACE_BAR",
+      "kind": 34,
+      "stringId": "146028889267",
+      "language": "stringCN",
+      "text": "陪同门派首座上山，观看门派首座击败前来阻拦的[00fc00]辽国援手[-]。",
+      "sha256": "4b6852f0254c8f5e093bf7b66e5cd298e9c5690520848f0f722d756daea91d5a",
+      "status": "PRESENT"
+    }
+  ],
+  "assetCount": 6
+}

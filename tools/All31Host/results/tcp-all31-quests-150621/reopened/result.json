@@ -1,0 +1,45 @@
+{
+  "status": "PASS_RAW_TCP_GUIDE1203_REOPENED_NOT_UI",
+  "checks": [
+    {
+      "name": "authenticated_NEW_guide_profile",
+      "passed": true
+    },
+    {
+      "name": "read_Completed_xp920",
+      "passed": true
+    },
+    {
+      "name": "same_persisted_submission_and_quest_instance",
+      "passed": true
+    },
+    {
+      "name": "actual_new_connection_generation",
+      "passed": true
+    },
+    {
+      "name": "reopened_completed_no_new_submit_prompt",
+      "passed": true,
+      "code": "rejected_or_stale"
+    },
+    {
+      "name": "reopened_no_bearer_no_duplicate_reward",
+      "passed": true,
+      "code": "stale_capability"
+    },
+    {
+      "name": "read_Completed_xp920",
+      "passed": true
+    }
+  ],
+  "totalExperience": 920,
+  "questInstance": "25f016c9-a1e9-4c72-9e0b-dc9630a2b75c",
+  "explorationEvent": "581bb55e-32e5-4c32-8a45-84e9b524bacf",
+  "submissionEvent": "23d2e956-a7ff-4ebf-a473-b9e7f34bccf4",
+  "serverConnectionGeneration": 5,
+  "elapsedSeconds": 0.299,
+  "engineStarted": false,
+  "listenersStarted": false,
+  "bearersPersisted": false,
+  "originalEscortOrCombatRecovered": false
+}

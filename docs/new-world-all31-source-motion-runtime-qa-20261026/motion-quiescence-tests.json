@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "engineStarted": false,
+  "checks": [
+    {
+      "name": "real_old_navigation_residual_rejected",
+      "passed": true
+    },
+    {
+      "name": "settled_real_endpoint_accepted",
+      "passed": true
+    },
+    {
+      "name": "short_time_rejected",
+      "passed": true
+    },
+    {
+      "name": "too_few_frames_rejected",
+      "passed": true
+    },
+    {
+      "name": "moving_server_rejected",
+      "passed": true
+    },
+    {
+      "name": "nonterminal_move_rejected",
+      "passed": true
+    },
+    {
+      "name": "moving_render_rejected",
+      "passed": true
+    }
+  ],
+  "rootThresholdUnchanged": 1e-05
+}

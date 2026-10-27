@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/NewRegisteredRoadNavigation.cs" />
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/SourceRoadRegistry.cs" />
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/New_ConfiguredRoadProfileRegistry.cs" />
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/New_ConfiguredWorldContract.cs" />
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/New_ConfiguredWorldNavigationPolicy.cs" />
+<Compile Include="../../new-world-all31-integrated-host-20261026/build/shared/src/New_ConfiguredWorldNavigationUse.cs" />
+<Compile Include="../overlay/shared/New_ConfiguredWorldRoadNavigationAdapter.cs" />
+</ItemGroup></Project>

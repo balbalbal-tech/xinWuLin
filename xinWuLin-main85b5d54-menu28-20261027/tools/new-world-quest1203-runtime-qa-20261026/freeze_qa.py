@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Pin final physical product and QA inputs; never runs engine/listeners."""
+import argparse,hashlib,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent.parent;Q=Path(__file__).resolve().parent;I=ROOT/'new-world-quest1203-host-20261026';P=I/'build/client'
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--manifest-sha',required=True);ap.add_argument('--client-sha',required=True);a=ap.parse_args();assert sha(I/'manifest.json')==a.manifest_sha
+ data=json.loads((I/'manifest.json').read_text());hashes={}
+ def pin(path,expected=None):
+  p=Path(path);p=p if p.is_absolute() else ROOT/p
+  assert p.is_file() and not any(x.is_symlink() for x in (p,*p.parents)),str(p)
+  digest=sha(p);assert expected is None or digest==expected,str(p);hashes[p.relative_to(ROOT).as_posix()]=digest
+ def scan(value):
+  if isinstance(value,dict):
+   if 'sha256' in value:
+    path=value.get('sourcePath',value.get('runtimePath',value.get('path')))
+    if path and (ROOT/path).is_file():pin(path,value['sha256'])
+   for child in value.values():scan(child)
+  elif isinstance(value,list):
+   for child in value:scan(child)
+ pin(I/'manifest.json');scan(data)
+ for asset in data['existingAssetDependencies']:pin(asset['runtimePath'],asset['sha256'])
+ for base in (P/'assets',P/'.godot/mono/temp/bin/Release',P/'.godot/mono/temp/bin/Debug',I/'build/server/bin/Release/net8.0'):
+  for p in base.rglob('*'):
+   if p.is_file():pin(p)
+ for p in P.rglob('*.cs'):pin(p)
+ for p in I.glob('source-inputs.json'):
+  pin(p)
+  for rows in json.loads(p.read_text()).values():
+   for row in rows:
+    pin(row['source'],row['sha256']);pin(row['compilePath'],row['sha256'])
+ for name in ('project.godot','Business/Business.tscn'):pin(P/name)
+ for p in (I/'results').glob('*proof.json'):pin(p)
+ config='experimental-road170-profile-integration-20261026/overlay/config/configured-world/maps.NEW168-170.v1.json';source='population-task-acceptance-matrix-20261026/runtime-source-v1/npc-readonly-source.v1.json.gz';policy='new-world-quest1201-host-20261026/overlay/config/new-configured-world/quest1201-new-policy.v1.json';registry='new-world-quest1203-host-20261026/overlay/config/new-configured-world/monster1087-registry.v1.json'
+ for p in (config,source,policy,registry,'semantic-integration-20261025/src/config/new-configured-world/population.packed.v1.json'):pin(p)
+ plan=json.loads((Q/'qa/plan.json').read_text());plan['status']='READY_FROZEN_FOR_ROOT_ONLY_NOT_EXECUTED';(Q/'qa/plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
+ for p in Q.iterdir():
+  if p.is_file() and p.suffix in ('.py','.md','.json') and p.name!='runtime-pins.json':pin(p)
+ for p in (Q/'ground-route').iterdir():
+  if p.is_file():pin(p)
+ for p in (Q/'qa').iterdir():
+  if p.is_file():pin(p)
+ client=P/'.godot/mono/temp/bin/Release/Jianxia2.Client.dll';shared=P/'.godot/mono/temp/bin/Release/Jianxia2.Shared.dll';server=I/'build/server/bin/Release/net8.0/Jianxia2.BusinessHost.dll'
+ assert sha(client)==a.client_sha
+ pins={'frozen':True,'status':'READY_FROZEN_FOR_ROOT_ONLY_NOT_EXECUTED','integrationManifestSha256':a.manifest_sha,'clientSha256':sha(client),'sharedSha256':sha(shared),'serverSha256':sha(server),'configPath':config,'sourcePath':source,'policyPath':policy,'registryPath':registry,'frozenFiles':hashes}
+ (Q/'runtime-pins.json').write_text(json.dumps(pins,indent=2)+'\n');print(json.dumps({'status':pins['status'],'files':len(hashes),'runtimePinsSha256':sha(Q/'runtime-pins.json'),'engineStarted':False,'listenersStarted':False}))
+if __name__=='__main__':main()

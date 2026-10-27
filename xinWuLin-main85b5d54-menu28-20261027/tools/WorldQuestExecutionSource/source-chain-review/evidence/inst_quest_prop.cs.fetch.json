@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "using System.Collections.Generic;\r\n\r\npublic class inst_quest_prop\r\n{\r\n\tpublic enum Status\r\n\t{\r\n\t\tIsFinished = 1,\r\n\t\tIsFailed = 2,\r\n\t\tIsHide = 4,\r\n\t\tProtoPrivate = 0x10000,\r\n\t\tForConditions = 0x20000,\r\n\t\tForRewards = 0x40000,\r\n\t\tForDialogues = 0x80000,\r\n\t\tForSubClass = 0x100000,\r\n\t\tForVerifier = 0x200000\r\n\t}\r\n\r\n\tpublic struct Condition\r\n\t{\r\n\t\tpublic long progress;\r\n\r\n\t\tpublic long userData;\r\n\t}\r\n\r\n\tpublic uint questTypeID;\r\n\r\n\tpublic uint questStatus;\r\n\r\n\tpublic long questAcceptTime;\r\n\r\n\tpublic long questExpireTime;\r\n\r\n\tpublic List<Condition> questConditions;\r\n\r\n\tpublic Dictionary<byte, long> questArgs;\r\n\r\n\tpublic Dictionary<string, string> questStrArgs;\r\n\r\n\tpublic void Load(NetBuffer pck)\r\n\t{\r\n\t\tpck.Read(out uint _);\r\n\t\tpck.Read(out questTypeID);\r\n\t\tpck.Read(out questStatus);\r\n\t\tpck.Read(out questAcceptTime);\r\n\t\tpck.Read(out questExpireTime);\r\n\t\tpck.Read(out byte value2);\r\n\t\tif (value2 != 0)\r\n\t\t{\r\n\t\t\tquestConditions = new List<Condition>(value2);\r\n\t\t\tCondition item = default(Condition);\r\n\t\t\tfor (byte b = 0; b < value2; b++)\r\n\t\t\t{\r\n\t\t\t\tpck.Read(out item.progress);\r\n\t\t\t\tpck.Read(out item.userData);\r\n\t\t\t\tquestConditions.Add(item);\r\n\t\t\t}\r\n\t\t}\r\n\t\tpck.Read(out byte value3);\r\n\t\tif (value3 != 0)\r\n\t\t{\r\n\t\t\tquestArgs = new Dictionary<byte, long>(value3);\r\n\t\t\tfor (byte b2 = 0; b2 < value3; b2++)\r\n\t\t\t{\r\n\t\t\t\tpck.Read(out byte value4);\r\n\t\t\t\tpck.Read(out long value5);\r\n\t\t\t\tquestArgs.Add(value4, value5);\r\n\t\t\t}\r\n\t\t}\r\n\t\tpck.Read(out byte value6);\r\n\t\tif (value6 != 0)\r\n\t\t{\r\n\t\t\tquestStrArgs = new Dictionary<string, string>(value6);\r\n\t\t\tfor (byte b3 = 0; b3 < value6; b3++)\r\n\t\t\t{\r\n\t\t\t\tpck.Read(out string value7);\r\n\t\t\t\tpck.Read(out string value8);\r\n\t\t\t\tquestStrArgs.Add(value7, value8);\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n}\r\n"
+  },
+  "isError": false
+}

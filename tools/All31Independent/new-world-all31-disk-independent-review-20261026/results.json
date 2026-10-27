@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "assertions": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "mode": "clean",
+      "status": "PASS"
+    },
+    {
+      "mode": "valid-orphan",
+      "status": "PASS"
+    },
+    {
+      "mode": "corrupt-orphan",
+      "status": "PASS"
+    },
+    {
+      "mode": "context-changed",
+      "status": "PASS"
+    },
+    {
+      "mode": "wrong-generation",
+      "status": "PASS"
+    }
+  ]
+}

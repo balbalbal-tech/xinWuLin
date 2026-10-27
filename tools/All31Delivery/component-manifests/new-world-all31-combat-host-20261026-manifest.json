@@ -1,0 +1,2781 @@
+{
+  "kind": "NEW-all31-combat-host-v1",
+  "files": [
+    {
+      "path": "config/new-configured-world/all31-monster-registry.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/config/new-configured-world/all31-monster-registry.v1.json",
+      "bytes": 7512328,
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+    },
+    {
+      "path": "server-business/Online/New_All31Authority_GuideSession.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_All31Authority_GuideSession.cs",
+      "bytes": 10873,
+      "sha256": "b5e447876f02dfc26da4bd568ad827def546f486bde075db937d76710a779cd5"
+    },
+    {
+      "path": "server-business/Online/New_All31Authority_Wire.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_All31Authority_Wire.cs",
+      "bytes": 2897,
+      "sha256": "d3a62766a80ba3402b3351e8f6509b6b7bab92899d8828e71ce5ef2c99377fd3"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31CombatSession.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31CombatSession.cs",
+      "bytes": 5989,
+      "sha256": "0f1ab038ad1a0258042ed80e597b8c3ddbba7ba4bc7a6cb2f8a548488283b8fc"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31Guide1203Session.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31Guide1203Session.cs",
+      "bytes": 5233,
+      "sha256": "31dfd47f9ee86526f468e941a957a0622bd0e432418dea33d9789a425e5ef154"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31Quest1202Session.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31Quest1202Session.cs",
+      "bytes": 6487,
+      "sha256": "2b64584f498d0113a3c3e7882b34eec13da4fb4060c838678e91839fdfb9a214"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31WorldSave.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31WorldSave.cs",
+      "bytes": 6483,
+      "sha256": "0e06880a4a645cf2ee863daf7271c0aa10b04080ad589ca3c140fe4ea334552c"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredGuide1203Session.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredGuide1203Session.cs",
+      "bytes": 5221,
+      "sha256": "5a06cec9fb2b51f4d3e1476b7c21dd0887a0b98b28424fd7b3d13dc43caa9aea"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredGuideSessionInterface.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredGuideSessionInterface.cs",
+      "bytes": 248,
+      "sha256": "8d765b3d02ef943a0ddfc0316c8e5af6c416480a7a1da65f466416b42646a4b1"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "bytes": 10442,
+      "sha256": "deea33adc99cf37788dbdeb651c80b06ec91defed13bb930c6b03548703eac30"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 23608,
+      "sha256": "4bfcc958df78f205739fc4a31bae62f1107243cb391ec820371def0391d892da"
+    },
+    {
+      "path": "shared/New_ConfiguredAll31CombatProtocol.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/shared/New_ConfiguredAll31CombatProtocol.cs",
+      "bytes": 1998,
+      "sha256": "835cdec4d8985a80611206322da0f3237c24f0e4ed670556e561c062f8dceb0d"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "sourcePath": "new-world-all31-combat-host-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+      "bytes": 5191,
+      "sha256": "9f7d5a0566682d13cf9a383be1f34f2d13fe24dcd10fb449930b9ca390f4cdb8"
+    }
+  ],
+  "runtime": [
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Admission1228.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Admission1228.dll",
+      "bytes": 39424,
+      "sha256": "cd65455d5229ae83e78e5e0ef078af782c605daaa13985933aa8088b753903bb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Admission1228.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Admission1228.pdb",
+      "bytes": 16384,
+      "sha256": "2ec1fe82be59742bbd9aa77a05a93e7c4c43d939b9af37223641feeab05dfc15"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31Combat.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31Combat.dll",
+      "bytes": 47104,
+      "sha256": "abc5745c910e2844b1eef4a835cd821afefef8d6541f2a62ee6d5c0e39ad8972"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31Combat.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31Combat.pdb",
+      "bytes": 18780,
+      "sha256": "0cecdad0c2048fea1ef7d9ac697c1fd8bf76d1474ff1b3a74e51e5fad7fd29bf"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31CombatAggregate.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31CombatAggregate.dll",
+      "bytes": 116224,
+      "sha256": "ac528d6d38b29e9c909bc7150da0a13baae04dacd4f41f95289355ee4b264a3a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31CombatAggregate.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31CombatAggregate.pdb",
+      "bytes": 30660,
+      "sha256": "3a3682759d99ea3c541bda146d0e61fab19d52b9a51f22185f35cee96135e311"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31MonsterRegistry.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31MonsterRegistry.dll",
+      "bytes": 37376,
+      "sha256": "5f946161736c2b1a268d443f9c56f8d1504b1d0b2fbaa4880c95e5f4f36f428c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/All31MonsterRegistry.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/All31MonsterRegistry.pdb",
+      "bytes": 15476,
+      "sha256": "9a37863654dc8cce90ab4bd95d7211e7562658211783962ee00742025c633274"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatHealthReplication.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatHealthReplication.dll",
+      "bytes": 15872,
+      "sha256": "be9aa807b4d70e17a3cd46ab6fb440f6a4c3e6ab030097cf544cc6e2fd2f0287"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatHealthReplication.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatHealthReplication.pdb",
+      "bytes": 12460,
+      "sha256": "3a3d3c6035a14336e0137d56507fa796c881abca2d0082980d076dbfc99036bc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatQuestAggregate.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatQuestAggregate.dll",
+      "bytes": 79360,
+      "sha256": "cde99a6e913c47b92b7c4c7ebd2322a83a150a2422d3195e04db140a03ca43fb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatQuestAggregate.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatQuestAggregate.pdb",
+      "bytes": 23676,
+      "sha256": "64e525caff8a3439af6547fec7414b4b7bd077d62a91ca20dff2af8182ff742c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatQuestAggregate1203.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatQuestAggregate1203.dll",
+      "bytes": 97792,
+      "sha256": "947c1e9613739a7e632f94ce95d17194fb85e438a059d1106aa5e8faa63b5c2b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/CombatQuestAggregate1203.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/CombatQuestAggregate1203.pdb",
+      "bytes": 27060,
+      "sha256": "1e9060d22dc8e05e3f7ede34fb56d722de71db15d2b169d4292f20f326644f30"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll",
+      "bytes": 44544,
+      "sha256": "3c441885259d02a7632bf1419a5eb5b9395d0f8c12e04a38d635f39d243200d8"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.pdb",
+      "bytes": 18148,
+      "sha256": "753e579858bb185dd576441c785379928442562ff11ba1b4e66399356f7947dc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll",
+      "bytes": 38400,
+      "sha256": "7922fa05564b9cfa66ae533e040f8171c88963faf43481b940eda4ece8931a2b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.pdb",
+      "bytes": 16000,
+      "sha256": "6473cdc8500009b7443891227b3dc40413bb383f4ad1bca4674f780d946689f3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorCommands.dll",
+      "bytes": 12288,
+      "sha256": "aae4a1efcdca7f0229fdea8b1082a4738ce1fdeb25f0103380390b10b9be7164"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorCommands.pdb",
+      "bytes": 12448,
+      "sha256": "985d7915ec5a62356db3fcd230f1097d20b2372bf745b86aa6b013e1f6e73e08"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorInitialization.dll",
+      "bytes": 13824,
+      "sha256": "afc05cb90ea28894189007d06326bd09e488d0e44d393618cc2ed93fe89add01"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorInitialization.pdb",
+      "bytes": 12020,
+      "sha256": "207518b86775f004c20eb7dbda385803c5d90b454e04f5ed7fef4c90198e5333"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll",
+      "bytes": 12800,
+      "sha256": "b0b2c25dcffa3e153315c5773fa7a88b162568d5a3894dbf416113035ca75d34"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorSubobjects.pdb",
+      "bytes": 12052,
+      "sha256": "f7a48b5c3edc78e0bfc30baabd124e8fc3dfe1a1d54d44ac5439ba516dd7bd66"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll",
+      "bytes": 4608,
+      "sha256": "9a01f1b8ae3ea871bff4e3ccbb50a046b3a1c41420b281b336f11d51f673059d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AllocationArithmetic.pdb",
+      "bytes": 10796,
+      "sha256": "90486a14ebaed4aab359791d204fe623843c6ef0f03c6c6dba7cda076eb21104"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll",
+      "bytes": 14848,
+      "sha256": "fb8868a906d7697713bab3ea5e8529fe656fa2124d2dd0016f1269234b57323c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeConstruction.pdb",
+      "bytes": 13532,
+      "sha256": "7478be65645441de4bd7f43c9657b2e69d1ca892e3a4e70eec12bcc0628de4e4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll",
+      "bytes": 13312,
+      "sha256": "afe91c20890ba856b66fbac9b5fe861c05915109f6ab6cfe1c7dc651e9acc707"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeFreshReset.pdb",
+      "bytes": 12736,
+      "sha256": "5c2e666540081c16a9056e052979f4faccb639e92c6c2312a05dcbf87a111f4b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+      "bytes": 9728,
+      "sha256": "3aeeaac9c1c24db17d2147a4801ff6bb67b8489b0da1c6ee9aad63bdfc6dec8c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributePackets.pdb",
+      "bytes": 11744,
+      "sha256": "23708a55ba1a9c7bcc73514dc1844e3a7e17daf17ffefe5567609af94a72aaea"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll",
+      "bytes": 10240,
+      "sha256": "646bbbebd4b41e1f530b8d9024bbfc2b851af4d2fbc94395b93effe7ad486c8a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CharacterConstruction.pdb",
+      "bytes": 12524,
+      "sha256": "ca4e78e94297a8cfc7c712cba4897f72d8b7a91eed5169c5c620c2e2113ea027"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+      "bytes": 8704,
+      "sha256": "720254efd98a99deb7b68e2b804151919dd2c805d46592b4ade267ce90afb751"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerComposition.pdb",
+      "bytes": 12124,
+      "sha256": "e92752805387d73fa7c79d311fe888a3d547d9329b31c7cf3a2eeec5c03902de"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+      "bytes": 7680,
+      "sha256": "c6f4418eb69b4c4e941e9d9789d8de5c19bb1577a699893ebb60550e470b37db"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerDrain.pdb",
+      "bytes": 11244,
+      "sha256": "007853cab0962dd9c6f7c4152c38f5e5d7b2585307d96944dac6d26ae35be0c4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+      "bytes": 13312,
+      "sha256": "7298022f14e22e0959a2ee8de4c6e39cf92a014ebd06e71d2d7cb36db250da5e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerRouting.pdb",
+      "bytes": 14736,
+      "sha256": "d58e1cc3cadc21b3998dfa30e37106f06504f3b4ea4e715b081f0e1c721a20ff"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll",
+      "bytes": 27136,
+      "sha256": "b73a22f5b90b00238c58e27ebfc50dd4b1a9799c34cdeb013677d3a8e6ef82a9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.pdb",
+      "bytes": 15456,
+      "sha256": "49e72d4c191e8f96305bb66c42534ea0308caae692a16ef98e18c9220af1f4cc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll",
+      "bytes": 25088,
+      "sha256": "4a800969c09cbb8091f8149f43f0696aaa64e8feb1159189b51c1fbca3c46422"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.pdb",
+      "bytes": 14400,
+      "sha256": "e25879b89f77331ccd89c0bfdeefe85b62f425803934a1c1ed7a629abcb92c7e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll",
+      "bytes": 7680,
+      "sha256": "ce3bed114b01dc9f6872ecd496996c9866a80696f7aada2c9a022347b0bed79e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EventCenterStatistics.pdb",
+      "bytes": 11436,
+      "sha256": "4486cdf8c8ca151d45377509ea42996b186aee243082575f363a052190dc252e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll",
+      "bytes": 48128,
+      "sha256": "10646c6183e4674d119cf46cb489c41dbe131b8f312c0f81275be014e1cbbfaa"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.pdb",
+      "bytes": 19056,
+      "sha256": "c138f45b262362ccffc96bfdd9b7d127e21185317b03f0afca9a4664cec30cfc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 6656,
+      "sha256": "2569800a49f8475e48e94a4c5b28d0b23288899b052655dac7b6ea9d1244d283"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.pdb",
+      "bytes": 11180,
+      "sha256": "8493e91a888377adf1052878aa084f2218af3eb786fe77ddabb092cb5d44766a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 12288,
+      "sha256": "3b7f3f297288bddd38b8881fc561289284021da86a737ca1b05e496feb8dcc26"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.pdb",
+      "bytes": 14468,
+      "sha256": "dd052651857b4b981f6fb34dc816ad99036e10095ba6dd12540c78f3f41af868"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "796e56dad0e62adc9d9f646a8c637606911ba5ec6c1c74b0aafe9c843b020ea4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12100,
+      "sha256": "bc347445fc9368890a7a241f87593cfe66599cb4d8d92e633479deac1a2b3531"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Lifecycle.dll",
+      "bytes": 40960,
+      "sha256": "d7161566c980d351b80dc683364825ae9357531d5a5e9696aa43f0b6ecdfd5fd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Lifecycle.pdb",
+      "bytes": 17968,
+      "sha256": "9c8d2e90edec31863211a0072fc1eaf46fc8996b4547aced8323d39394ea94f1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll",
+      "bytes": 28160,
+      "sha256": "649abde8c0836b905cd97f5f3a116002e3f1009a5693d0585d142d4297b986dc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MobileRegionSampling.pdb",
+      "bytes": 15096,
+      "sha256": "fdcaf007906c324158be7bab9d0f6248e0dc52ecac32cb146b9a12fc015ea320"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll",
+      "bytes": 11264,
+      "sha256": "d74b080825e3013687118742040bfa9e7de49e0e049c3ee144831abd0ccae9be"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementOccupancy.pdb",
+      "bytes": 12124,
+      "sha256": "99668e6a0da878927e7028e4f9fa867c19b836eb735b77f2b72c44c4051c324e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementProbe.dll",
+      "bytes": 16896,
+      "sha256": "3b92e54c568848680fe9db0c71853c0a2008d396b4534888d229b2ff0752a062"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementProbe.pdb",
+      "bytes": 13164,
+      "sha256": "657001e15f581bfa060a85d8b7b46b9048dfb21d241c2b443d25255633f7b9d5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NativeSkill701.dll",
+      "bytes": 721920,
+      "sha256": "e5779a1c9cf51e4e3defebfe1068d05dcd1e4bfe7ec84c8b6a2e919c79b7cd56"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NativeSkill701.pdb",
+      "bytes": 26644,
+      "sha256": "fc8dc2f05fd9a9896acf6e970d6a468090e5eb1b21d5e2214d4ec58be53fbaf0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1240.dll",
+      "bytes": 12800,
+      "sha256": "3bf67fa87f3dd24a9b1876fb77e91048b64a5b427a9faca9cc61b95742439b71"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1240.pdb",
+      "bytes": 12424,
+      "sha256": "832c0564687ef54186651d5784ba2fe201d3679222dfb84b8a3a15c2524b7623"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1388.dll",
+      "bytes": 9728,
+      "sha256": "b49e09d640dc11733f8682dc07f40452c3b0c6cb66c559c1409ce566062335ef"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1388.pdb",
+      "bytes": 11736,
+      "sha256": "18876d1c342a855170daa2ceffb35ae2a86da42f656a18dd09ccf00648a62615"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll",
+      "bytes": 30208,
+      "sha256": "cdaef72b6cf1a3e9d84ffb23e3df8ce3b32dd21451aed7494f9503abddc7a9fb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild14d8.pdb",
+      "bytes": 15760,
+      "sha256": "3d471a0a3a285e4a54596a5f7418617a189a8ae01256cb852a9f4fcfb7b64e40"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll",
+      "bytes": 6656,
+      "sha256": "5fd9a09acecbc8a4799a2e5bc8adbb4f3bc2a62d3e926208f0ae2c7b307a57d5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.pdb",
+      "bytes": 11280,
+      "sha256": "a58a2d787b1118f81dc8845d0437a10a79fff51111ffbd5b297148823d5cd904"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll",
+      "bytes": 158208,
+      "sha256": "5ed8850dbcf1b97ca780375b95e120cbe41b6feaed094ff30107019ce68e9657"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.pdb",
+      "bytes": 39208,
+      "sha256": "4510173d404accb1fc94586e5f020ca3a3db853d5bfd289c9803ae43394eb587"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll",
+      "bytes": 10752,
+      "sha256": "7b6e9b5ca26311f79331cbfa276f43550d60a97febe9741afac8d03613feeee9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcLateChildren.pdb",
+      "bytes": 12032,
+      "sha256": "59ec53ffd7a99c2708600dc0976d36d987f502ec5a014a2d33016e382e351a75"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll",
+      "bytes": 42496,
+      "sha256": "571e0c1406e9f5a6d61c1e3cf9fb2afbcaf1a49a83ad7914675966b8373d46c5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.pdb",
+      "bytes": 17280,
+      "sha256": "ced751f71b14dc8faa448973ecb025790aa4e1b999562f06000b2e9a46f2cd47"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll",
+      "bytes": 16896,
+      "sha256": "02a057e1bcae415d25c56db10c4e6169b32fb8470479135a8a492655278ad97f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.pdb",
+      "bytes": 12796,
+      "sha256": "b0d9d524e3bde37afd8123ab124f55a0f05f3db2cfec4d720ca03daaf4693c6b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll",
+      "bytes": 14336,
+      "sha256": "86e90449f384eda6c678538a58c533b8034c03093d52602ec3b2c87c6366fa4f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.pdb",
+      "bytes": 12292,
+      "sha256": "da848d3a18157c10bfd1867e73f097528046459a37846793fd7dbb6d3c4b4270"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll",
+      "bytes": 8192,
+      "sha256": "82d21e1496561a21d48798c2b8f6ffd429aeef9bb2779565c17d92457af46e5d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.pdb",
+      "bytes": 11688,
+      "sha256": "e4e449b04d33b6f2a0bac4c1bce81609e361b05b6c93245f3a1a5d54e788e976"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll",
+      "bytes": 10752,
+      "sha256": "6acb45019759c660371901795335f17168eacdf98f8a0b38aae9a48758cfdc9b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "bytes": 12360,
+      "sha256": "61dbbe84839fde4ed6eb2709312d648ee31f67ebae2fdb42359a0567b0dfd4b5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "59ced1c8507f45db0a91e3689c55a010be0a8be7be97cb277bb479457ce1cdfd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11788,
+      "sha256": "07632e80a7a8294209bbe3821eef2baed989c5bac6f1c6a588ea5bafdba39385"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll",
+      "bytes": 6144,
+      "sha256": "7742304d4258c7275015ac2538956a5bcf1da7bb4e703d85475fe39568f078b0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "bytes": 11324,
+      "sha256": "3cd698f7515c1934f06057c19edf3421af3a0153b6835ff36e5cec483f0dc82f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8704,
+      "sha256": "c0b74adad208677e1e118b2c60f098a1416a638acd75e9617266084ca1747b8e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12084,
+      "sha256": "1f18684e8fa218581b9ac7c3a36ce931d3968adbdf5b4a03a1b354c36f98d4f0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll",
+      "bytes": 156160,
+      "sha256": "0f58bef9a1c353fd6ec87eb226662e6b0c18d0a2cab137890b8ad7ab9e7d9ae7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.pdb",
+      "bytes": 14468,
+      "sha256": "f0edbe50fa874225d42bfb18fff790b9ec199611f7f7d34a852be2476b28028c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll",
+      "bytes": 13824,
+      "sha256": "c04b6bbadbee5311a5d64220bc2ab70a18b647df276c8b4b84bea62416fc2219"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.pdb",
+      "bytes": 12320,
+      "sha256": "d409f478096e2e151024a2c466bc321eadb6f07ef7a863dd461974d87a0ff0de"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionReceivers.dll",
+      "bytes": 6656,
+      "sha256": "49bfa3e489ae9769eee6d6437b0e5862452420be4b3cf995f0ac8a260f7157a0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionReceivers.pdb",
+      "bytes": 11448,
+      "sha256": "5cf43028a53e3b90f24fdc27a929ee37e96fbdd3417976875dcb831bab4c3266"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionTopology.dll",
+      "bytes": 12800,
+      "sha256": "2bcc9310f2be9686c2128dc428e38dae365c28710a54fb92e3f4d840db0f4a27"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionTopology.pdb",
+      "bytes": 12340,
+      "sha256": "762a65b14fc161713898e9b7fe8b867a4bdb3b845d315e2801d93b6e02608d81"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "bytes": 24064,
+      "sha256": "e06ceeaccffae65c8c9268dd5497ca6dfc15d7797c5d10969f7ce2b58b0fa758"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RelationVectorBinding.pdb",
+      "bytes": 16272,
+      "sha256": "744b39d4ab8ac1b66492955132047de5cb039bf43f474e0d261ca04c51ac9b55"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 13824,
+      "sha256": "ce6606af8276b80e072fb51b737d636c54bf94cccfb7759008b38f993a255ded"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "bytes": 12632,
+      "sha256": "f2ba7b339806f4a2d03e15413d88201567d8ef558b06411d959b11cab75500f1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SendBuffer.dll",
+      "bytes": 24064,
+      "sha256": "0e3e15e05cfb3207b16d109d5ecb5e83f9dee9ec4e4062a791fed5729a3692e9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SendBuffer.pdb",
+      "bytes": 13600,
+      "sha256": "4ec86a514701ef883ea64de959371db3e03b5dc841e3218ce75dab7da579ad90"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 8704,
+      "sha256": "23ee8ede6226618d0cef60da51321d9bf34034f0824249bbffb526991b3ff7cd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.pdb",
+      "bytes": 13076,
+      "sha256": "d5ce784a8cdd8c3383527b6202689b56679cad2b71a3a915901ec863a382d4e6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 6144,
+      "sha256": "97856c7c5142e36fbee3b9e9ba107a39229620a4f7e73b25a164e0be2ea61432"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.pdb",
+      "bytes": 11172,
+      "sha256": "74ab5ba88da45b7c501671fcf984e481e446af47582f76a1c371a51976b851ad"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll",
+      "bytes": 12288,
+      "sha256": "97ef146ce208344f0274f57f05dfbf672d26d0216648ccbfd8a05b756820fa7c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceFrameClock.pdb",
+      "bytes": 11732,
+      "sha256": "cf30be25ba33e9886cd127fc4b72b52d5b0f5ebd6f076a2f518b844d0f54c106"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceLoop.dll",
+      "bytes": 14848,
+      "sha256": "fd579aa8691d1a2d70725fd709cc8265c463f1825a925cf4b3fd31fd3027e809"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceLoop.pdb",
+      "bytes": 12952,
+      "sha256": "2eea1097e99512c0cce45ab3f2325e2e072b4fa9b898b7052f334d8068b17202"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkDispatch.dll",
+      "bytes": 49664,
+      "sha256": "cd631495a28a69b4c4c790001d82a328b6203a43d03f9860297ea7c757102a43"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkDispatch.pdb",
+      "bytes": 19064,
+      "sha256": "5ed3488ea9baa040040673fac25363afa1d16b2fa62230754911179e9afd9525"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkStep.dll",
+      "bytes": 1368576,
+      "sha256": "7e46118a152a50dcf666b99a97b9b90b1111fe4da711345a0dfcddda755c97e9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkStep.pdb",
+      "bytes": 175264,
+      "sha256": "633787a37276e44357e2704534a16ba852055dae9a148b7fd9f9ab39662c9cbf"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll",
+      "bytes": 6656,
+      "sha256": "6ad964fbe9c2a5e8dfa764654d2eb86bd4b62b7ca94a07293597afc1c50bfe50"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WorldSetTime24.pdb",
+      "bytes": 11536,
+      "sha256": "ee96dd0124f8c74152eedd58a3a9dcdc0f59a61e9b41af1e095e746653b0e8df"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GuideAuthority1203.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GuideAuthority1203.dll",
+      "bytes": 35840,
+      "sha256": "c85cbf6539a69e092d2895ce968717115e0bd3af9cabe0dabde969015894a77f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/GuideAuthority1203.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/GuideAuthority1203.pdb",
+      "bytes": 15684,
+      "sha256": "905b9b805c6933ec6ac482867eaad4d54a88e3c9bb5310fe6a4606333f506248"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost",
+      "bytes": 72568,
+      "sha256": "61e8b53f2143acca210a0e0dbc73afb56b6cea1fbc27ada1c968f3ff8c36b4bf"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.deps.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.deps.json",
+      "bytes": 34592,
+      "sha256": "6be77296720f9cc31e697dc814aa54dd233e58070459f5f3fed3e9ca9760faf0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 15365632,
+      "sha256": "9a6c8e46a91cc968b1aca852a09c28736b5bfe0506c87359b5849ce22763b1b2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+      "bytes": 1287580,
+      "sha256": "01d819bd65dacebe6f2bc0270ad0839000d0b2afa8a95912fd281308f7457dd5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+      "bytes": 328,
+      "sha256": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessScripts.dll",
+      "bytes": 658432,
+      "sha256": "e3c8c318ab21d85947d08de0a9ff1b790af38c624732f2b488ff590acfcbc1b1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessScripts.pdb",
+      "bytes": 130456,
+      "sha256": "c3926dfa3144d5feac3e74f67238bb33ca432adfb30b31fee3a75fed882126b0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileMetric.dll",
+      "bytes": 25088,
+      "sha256": "0f200e5885a2bca379c078aba34394a016fb28d69a4d6100167ba35b16ba056b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileMetric.pdb",
+      "bytes": 15128,
+      "sha256": "1147c976574264dbdc420083b25b2ed8f4c4c665f3457ceae7f50d02d06c9bfd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll",
+      "bytes": 17920,
+      "sha256": "dee6c2ad5970f6c81850369ccbbb070736f729a50f00bcd8247efae004a16375"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.pdb",
+      "bytes": 13776,
+      "sha256": "5dfd5d56299919b9ae892349f8b97931c8a571c0c56a13802b14a69f00cfb989"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll",
+      "bytes": 27648,
+      "sha256": "fcb3cce1158409fe810036b443b591993e2b7cfd5ece1f9e9f0a72bd71840ff9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileWorldRegions.pdb",
+      "bytes": 15064,
+      "sha256": "8d9386c187b7cdd0bfe08f791af96a53e5c856e9dc5ab2c6dd9942e7e2d4d3e6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "bytes": 2667008,
+      "sha256": "7579c583d8efc473ec747e8a08689d5d8a610ec61bf36cbfb3ac67a540937285"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.Shared.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.Shared.pdb",
+      "bytes": 456576,
+      "sha256": "15b5e27cd1a2f9c47048c6a51faf0fdfd18eb207f4d2afc263a134a79a36d305"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll",
+      "bytes": 36352,
+      "sha256": "073829181f6fd72c9f51fc8d2b2f23a3cb5cd08d481ea7584df41bffda525db7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.pdb",
+      "bytes": 17632,
+      "sha256": "72e579f36e3028259a790a79b2bf8c7eaac7a80824d2d45ed19252f0a9abaadd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 18944,
+      "sha256": "8a1b20321cbc8b96bcbbedb701cd79ce7e1f62a671b332431f851b9c51318005"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/MobileAttributeProtocol.pdb",
+      "bytes": 12948,
+      "sha256": "b376c14a4b30bc56f72a2b63ea79f5cd5e0890770ecbdb8523bf3d10e74487c8"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "bytes": 236544,
+      "sha256": "8072cc1fbcce256d5631555da5b11b76ee4ef7c48222cf321e1583019484f4ac"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/MobileWorldProtocol.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/MobileWorldProtocol.pdb",
+      "bytes": 71564,
+      "sha256": "ff24c792526aff2a5f3ae320b4cb57487b3dd7102ca69114cf22dc6f9c0ee6b5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/NEW-single-percent-policy.v3.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/NEW-single-percent-policy.v3.json",
+      "bytes": 409,
+      "sha256": "41c2b921a4fa7566380f1a11d2e87134991ea2fb41faaf6977bd8ab760a007e4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll",
+      "bytes": 41984,
+      "sha256": "74707c2795fe0793b8dbcaa547b116d844c393e115357f1917ea7a64cc55dcdc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/New.GsSourceSpawnCatalog.pdb",
+      "bytes": 19624,
+      "sha256": "09aa51a8e992d2b5529ee7c5721def784b7e9a9b282e714785b62cf32c5214f5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Quest1201FrozenModel.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Quest1201FrozenModel.dll",
+      "bytes": 48640,
+      "sha256": "5d06c1fa3c91ca8ed10edb3a58222d6596122bf2af34ff4f4d7875436cbea374"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Quest1201FrozenModel.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Quest1201FrozenModel.pdb",
+      "bytes": 17692,
+      "sha256": "355aebd007152de8c2a09c6226eb5605ffd1ac48a1364c724d7c74986c619657"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestAuthority.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestAuthority.dll",
+      "bytes": 55808,
+      "sha256": "167ff4c7a8cfc888b48cf22676a20711c55d5fbde971b5ed710677c6b797fd44"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestAuthority.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestAuthority.pdb",
+      "bytes": 19220,
+      "sha256": "9c3f7cb3275e234d2ede416a52fe73a8c5576f2f9a803857ba3bf88c81f371f1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestStore.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestStore.dll",
+      "bytes": 39936,
+      "sha256": "1c5d25357701438445a0a1bb30e34e90adccabaf18a9793ce3abc12048a4b080"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestStore.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestStore.pdb",
+      "bytes": 17772,
+      "sha256": "af12526f5cd8dc3b34decc85310880262084da2be4d87a4f6607dec9e511b237"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestStoreDurability.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestStoreDurability.dll",
+      "bytes": 11264,
+      "sha256": "3a9d3a1034179a2d69ade69cf86937cedcf6900f512a650e0ca354fa5be82860"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/QuestStoreDurability.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/QuestStoreDurability.pdb",
+      "bytes": 11932,
+      "sha256": "9f1233de929e55cfc0c6d86f98c097f6d1f2f6a46ed784204d03856194614002"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsConfiguration.dll",
+      "bytes": 61440,
+      "sha256": "58518637079778e84f852e775fdf1e77f69734050fbd2c57496d457647f16d56"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsConfiguration.pdb",
+      "bytes": 25304,
+      "sha256": "d7f5ed10b43493b0476185848880b2c1831fb3353ca60713926f40a88248f545"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsFiles.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsFiles.dll",
+      "bytes": 15872,
+      "sha256": "481523697fb348d2404752fc0376dc6947cd59394a9e60596ff088aceb3c4ce8"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsFiles.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsFiles.pdb",
+      "bytes": 12816,
+      "sha256": "0317dfa10b2df625cbf83c8ea96fa2a9016cd3afc46338edf83efb9bdf9b0f84"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsMaps.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsMaps.dll",
+      "bytes": 24064,
+      "sha256": "b8aa6194b4fa1ecac0ceb23ac12c7a8ece0efc8cf38d557803c30af26568e69b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsMaps.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsMaps.pdb",
+      "bytes": 14548,
+      "sha256": "51cf0534be857847f0ae8ec43142b292ac0264ec068569a3441fb2f0c7f7f1df"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsPak.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsPak.dll",
+      "bytes": 16896,
+      "sha256": "e1f0ab8e4843c392783452c224e51b5dc1b36892c08bc069e24146fe4905f13b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsPak.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsPak.pdb",
+      "bytes": 13704,
+      "sha256": "bef1b3cfa2d3a0705c736aa006b55eaed06066b1ee13cc50f280ad69d238329d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsRegionGrid.dll",
+      "bytes": 16384,
+      "sha256": "c620e573b831446bd45e320b2f729a4781d9405bf1a36665cf0a3b5338c18fc3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsRegionGrid.pdb",
+      "bytes": 13276,
+      "sha256": "a6342fae5647ddb7c20075bf8791570240c7a622d4dd747016a09275ea766303"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll",
+      "bytes": 15872,
+      "sha256": "bbf5e589cc01da961dd38a7c32c72ba02b1677a83a56a13328a684f04d8bcf75"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.pdb",
+      "bytes": 12736,
+      "sha256": "19f5ae4e31be663f3c2fdcc0598bcaaebabe3dc55cb9ecef6f20af16d9d3cc01"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.SystemTimeTask.dll",
+      "bytes": 9216,
+      "sha256": "6a00cb8c34daaf66709233ab5c1b1d08d2024502a62d3d523005cd53dd65a16f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/Recovered.SystemTimeTask.pdb",
+      "bytes": 12008,
+      "sha256": "dc15a2e021ddb9fb7c1a5f44dce4642d25b99de79ec00014a82ca494e474c59e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/SourceItems/Resources/original/settings/item/other.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/SourceItems/Resources/original/settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/WorldCombatCore.dll",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/WorldCombatCore.dll",
+      "bytes": 51712,
+      "sha256": "4fbf6196d2ac69c314bb41b08ec63420247ae9e49545f6f00c8c51af4c6d262a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/WorldCombatCore.pdb",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/WorldCombatCore.pdb",
+      "bytes": 19532,
+      "sha256": "2bf420f6bbbe267ec7f827a97065049f424eec8aabb6fc9736396e1980b50507"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/appearance-weapons.catalog.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/appearance-weapons.catalog.json",
+      "bytes": 3192,
+      "sha256": "5452362ec9ca4d545b90445d192e9a440a1f98534464f5090cebaf06de090736"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/bawang/107.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/bawang/107.lua",
+      "bytes": 1308,
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/canonical-creature1116-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/canonical-creature1116-v1.json",
+      "bytes": 668,
+      "sha256": "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/canonical-creature1166-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/canonical-creature1166-v1.json",
+      "bytes": 661,
+      "sha256": "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/canonical-creature1183-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/canonical-creature1183-v1.json",
+      "bytes": 652,
+      "sha256": "5ff564508a94f8d8fb9f3fac82145dc5b6a2acd0ebfb16918288bd1d2681e733"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/canonical-creature1449-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/canonical-creature1449-v1.json",
+      "bytes": 652,
+      "sha256": "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/canonical-creature1797-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/canonical-creature1797-v1.json",
+      "bytes": 667,
+      "sha256": "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/catalog.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/catalog.json",
+      "bytes": 27246,
+      "sha256": "63492b902dad38ff09a3b216af76b70b7a5c08e60554e15bdebf2469276f355d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/city-source-contract.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/city-source-contract.json",
+      "bytes": 25121,
+      "sha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/combat-test-inventory-limits.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/combat-test-inventory-limits.v1.json",
+      "bytes": 163,
+      "sha256": "611a36157945debefae0bf70715a2d67c8c3c1e6b51329dfaa3007166a01a595"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/bawang/107.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/bawang/107.lua",
+      "bytes": 1308,
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/damo/31.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/fengmo/25.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/fuhu/46.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/fuhu/46.lua",
+      "bytes": 1559,
+      "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gas/35.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gas/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gas/36.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gas/36.lua",
+      "bytes": 1317,
+      "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gas/38.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gas/38.lua",
+      "bytes": 1355,
+      "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gas/39.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gas/39.lua",
+      "bytes": 1355,
+      "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gas/41.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gas/41.lua",
+      "bytes": 1387,
+      "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/gunsao/2337.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/indra/51.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/jingang/2376.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/lieyang/1056.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/liuhe/110.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/meihua/2374.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/mingjing/2367.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/native/effective-gas-skills.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/native/effective-gas-skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/native/skillfunctions.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/native/skills.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/qiongtu/2336.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/ranmu/27.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/root-weapons/116.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/root-weapons/722.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/tumo/2359.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/wubu/2360.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/wuchang/28.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/wuying/42.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/yangyan/2458.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/runtime-skill-sources/zhanmo/24.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/runtime-skill-sources/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-000.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-000.json",
+      "bytes": 104556,
+      "sha256": "b3e88ae92429df24f073985e870d4b9496cc1f71e38edad4ec05d0847a0e2965"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-001.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-001.json",
+      "bytes": 120093,
+      "sha256": "accfec95c2780c1d3820c91ca277c5dccf8f4145c68d94614715cb3024792833"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-002.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-002.json",
+      "bytes": 119762,
+      "sha256": "242224e92547635fc8a80afb0fe11ea16967cec9e354628cf0e11cfab5636a81"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-003.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-003.json",
+      "bytes": 113807,
+      "sha256": "7b79c586f9b65891b2024d5ae14ae16120656d28f14f475e5755a31af0598241"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-004.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-004.json",
+      "bytes": 113813,
+      "sha256": "a917e893e21b8decd9ab7801eaff1d665d819484817c637e8da22e76d7e74ed9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-005.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-005.json",
+      "bytes": 109701,
+      "sha256": "3192837434b4f4a9534066d148f461aa95db71fa6cd153b10d0766beb8ee9b46"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-006.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-006.json",
+      "bytes": 81977,
+      "sha256": "2c0638d97a49d575a69e4b2eabb8e34296322c3ff8ff2f2fd739dc07e81090fe"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-007.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-007.json",
+      "bytes": 104116,
+      "sha256": "39f5f196639ed167462fa2a8e3d9c0acd5d6e233b92429ed7a599e08ee9f5f91"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-008.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-008.json",
+      "bytes": 95395,
+      "sha256": "1b8919a2d1098227d4c275659dc6ed75cbc87b32fdaa0903dbec4939721d994d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-009.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-009.json",
+      "bytes": 125959,
+      "sha256": "9e31a9554ddcf27744159e18898b69eff9917f7922482d1b320df82e8146c198"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-010.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-010.json",
+      "bytes": 123199,
+      "sha256": "3ce08a12ed7563e336a363b91f9efe82265c8f93b55ac19c34402d74841e3325"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-011.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-011.json",
+      "bytes": 117528,
+      "sha256": "20818e451a2237c6847fd40d7b7f375b9b9e306a4ce7f856cac957a76d364ab1"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-012.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-012.json",
+      "bytes": 110404,
+      "sha256": "2396f9291ea202bea88950bb3cf7052a71ba0602e92367f231dc74754eeedc43"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-013.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-013.json",
+      "bytes": 122717,
+      "sha256": "39c8c2c0489efc906a661dad3f25152ca98f5b2de9f02285eaf0dd181d96a3e0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-014.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-014.json",
+      "bytes": 129189,
+      "sha256": "764a4548736c16f3eddb1ef772ed36fbf484890a5531743ecfc92316d1d861fa"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-015.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-015.json",
+      "bytes": 116514,
+      "sha256": "bf0ab2a5a680965994d735384f4446cd1c403df00183b5c740431314f98ebd4c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-016.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-016.json",
+      "bytes": 109255,
+      "sha256": "888322b5bce1fc5569c2ce056922ff686444903063c1b3edfee2ab3cdf982a46"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-017.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-017.json",
+      "bytes": 128947,
+      "sha256": "dece45cff347c8912d163920c0faeb2bec3f155bdddc1e0ec74851d8be3d1c6a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-018.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-018.json",
+      "bytes": 120871,
+      "sha256": "7509c9ab72a69dd386604fdf5afded42a4d5de05bfa6752ecf456b0f468d05e3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-019.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-019.json",
+      "bytes": 83679,
+      "sha256": "3869ac141962580ec3ca8b1b117238d12b5e4209687e78a99763d3e3630b87ef"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-020.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-020.json",
+      "bytes": 122571,
+      "sha256": "928c0f318ec69d8134170b73c78c4ec7747e7b963779f38d0afad3ffa696ba60"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-021.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-021.json",
+      "bytes": 122323,
+      "sha256": "043d5bb2e0ed6bf7d4bc3de4d3b7186a46972f80a629cc00f9b0b1e98038de0b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-022.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-022.json",
+      "bytes": 126373,
+      "sha256": "28437a02eb152d13f771ccb75afa54dbb195bcce7107501f389de13dc52075cf"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-023.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-023.json",
+      "bytes": 129804,
+      "sha256": "249ddcf494db4c35d7bd53827d5e5deb22ae22c06ca49614223da0e77f3cf1c2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-024.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-024.json",
+      "bytes": 130326,
+      "sha256": "13189fb83833afad5eef7cc4cd8f59e65357ceae94ae9f315f0c6ab06cefe85c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-025.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-025.json",
+      "bytes": 123882,
+      "sha256": "363c8aa62c2d4a0cb4f3f6a9bc0ba3309e45fd50ded1906611052f38ed3ec01c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-026.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-026.json",
+      "bytes": 130720,
+      "sha256": "d618fac87ef2f0000d50fde093785920313f75ee41c5258ae114f1029078f346"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-027.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-027.json",
+      "bytes": 114020,
+      "sha256": "f81a0458c037978920e0eda6020d8fec87b5675c4d664dbeee1126a12c94977a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-028.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-028.json",
+      "bytes": 129652,
+      "sha256": "50a354f0d2a32c991d56c22616d478a1412e0453fa35698930d1f6db02c5ae81"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-029.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-029.json",
+      "bytes": 129687,
+      "sha256": "30f56aec659327451f85e6d999f7961a5d68d186ac23e21f834fac3466dc6e5c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-030.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-030.json",
+      "bytes": 127791,
+      "sha256": "93a0b85378cab44d7976eaf973adc307b19fcd70440169a9d7f2c5f0fd6ef59c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-031.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-031.json",
+      "bytes": 129563,
+      "sha256": "bb8ba58815023da56f93fa5e8f51ff0ba0b46d63a404117c4552b04f5b53e796"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-032.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-032.json",
+      "bytes": 123826,
+      "sha256": "50ae9ae04bc35ffd063ebeb5ab1db2a650c3e139c5453e292ed99f8be79778bb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-033.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-033.json",
+      "bytes": 130906,
+      "sha256": "adc387e89e2d0c40ec12cc27c7b7b6f87a39e2b2826e707d3c817c8b541e6f20"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-034.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-034.json",
+      "bytes": 103180,
+      "sha256": "7f3b5686723b2665ed176ee7cce52590cf706891bcd8434e80b2471499c15b3d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-035.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-035.json",
+      "bytes": 122410,
+      "sha256": "5429707f623ac2e14b6eb0f607f594338936df5f210cb12f871612a665841f70"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-036.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-036.json",
+      "bytes": 116021,
+      "sha256": "b9a51e1818d3ba5a27aa8871e4b3305112c012084798c1d7401767d7cddcec14"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-037.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-037.json",
+      "bytes": 128456,
+      "sha256": "7d68932729112e13e0b32a257fe89d36aa0e104289204b3ac23d9bc57ddc0dd2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/maps-038.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/maps-038.json",
+      "bytes": 76646,
+      "sha256": "19f7cea989ee84de2de38cb670a8d61140cb2a19f5822d5bf07a47eb8cb3b65d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/source-populations-v1.manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/source-populations-v1.manifest.json",
+      "bytes": 7481,
+      "sha256": "4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/templates-000.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/templates-000.json",
+      "bytes": 130342,
+      "sha256": "f6cd80a34d4f7b998113c5aecf6649ad94c3c873021df8a4b910b4a0f880943d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/templates-001.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/templates-001.json",
+      "bytes": 130789,
+      "sha256": "ffcfb74631047375e96d96a36fabf9ac435b0708297c70f0be0616bbfeef08fe"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/config/source-populations-v1/templates-002.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/config/source-populations-v1/templates-002.json",
+      "bytes": 26936,
+      "sha256": "b9ed1167abd808737f735df76eef2732e5240757fe0492d009dc5ebf97564a4a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-consumables.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-consumables.v1.json",
+      "bytes": 5729,
+      "sha256": "f263205a6d0b368456dd3d0ec655e84a866bfd2b9cd088e51893d2e38f738837"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment-appearance-contract.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment-appearance-contract.json",
+      "bytes": 1970,
+      "sha256": "3ecaee4033e233d319ae0c95f574406c8182803a014b86fcbeac8f929e78155d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment-definitions-1.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-1.v1.json",
+      "bytes": 35872,
+      "sha256": "a1eabb75fbac95e3f0d65d59f8be72cd93a3ff478ed19ec825844d60aa669a14"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment-definitions-2.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-2.v1.json",
+      "bytes": 35556,
+      "sha256": "09f23129079875190a3be046530ba160d38e4dbb8662b7964e71f8d72f2eba1e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment-definitions-3.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-3.v1.json",
+      "bytes": 24494,
+      "sha256": "810a34fbd9757bafe5aa80266b8b0845367ddc2ecd1fbbcae5b899126540d2df"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment-directory.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment-directory.v1.json",
+      "bytes": 825,
+      "sha256": "5db674849a21f38e340a4da82f87402be3b5c3053b354ae18128d0fe6c163256"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-equipment.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-equipment.v1.json",
+      "bytes": 27189,
+      "sha256": "23b8eefcc3eb7164549fbb817cb465a26c5a1b35c4d48bdc54e7edea8ef83d61"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-sources-v3/registry.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-sources-v3/registry.json",
+      "bytes": 27,
+      "sha256": "f360eb4b097f3b13d1c15128912a4459a5215a7c5447f2b7a02fe47c48c918b0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/configured-supply.v3.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/configured-supply.v3.json",
+      "bytes": 298,
+      "sha256": "e38ee7a6797f7867d37749c91544aef7ef3b36a0f6a2ae7089b6154353c9b04c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/current-task-admission-policy.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/current-task-admission-policy.v1.json",
+      "bytes": 290,
+      "sha256": "adeb1b693f948d4e263908a8bc6fb6b7f61af8663c19173bab09e6aebefa3139"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/dacheng/30.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/dacheng/30.lua",
+      "bytes": 1127,
+      "sha256": "f35875b6ae08f616448a56833a65ab01dd20fac9c15575cc2fc0c97832f2ec7b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/damo/172.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/damo/172.lua",
+      "bytes": 1418,
+      "sha256": "15d1a5ef2f1681a24b838d1bf9723244cbc0eab9add360f4bad4235d2b4b19c6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/damo/31.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/damo/31.lua",
+      "bytes": 1052,
+      "sha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/display-resource-closure.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/display-resource-closure.json",
+      "bytes": 15793,
+      "sha256": "da715168044dce44d9cf05b8e14a855b296e7ce1ad27df8f8c9ad7e6af4a95c8"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/execution-profiles.v2.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/execution-profiles.v2.json",
+      "bytes": 224,
+      "sha256": "ab4209f977e9bd590c36939aba44e332cde3dc24167c28defbfd761de5b27d5e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/female-source-contract.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/female-source-contract.json",
+      "bytes": 7177,
+      "sha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/female-visual-identity.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/female-visual-identity.json",
+      "bytes": 4617,
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/fengmo/25.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/fengmo/25.lua",
+      "bytes": 1357,
+      "sha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/first-slice-source-contract.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/first-slice-source-contract.json",
+      "bytes": 13324,
+      "sha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/full-source-tables.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/full-source-tables.json",
+      "bytes": 7677,
+      "sha256": "4855bfbe3ae89b609e94af84218813edd78ca7a84174dc1e56bf32b26b48d4c6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/gunsao/2337.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/gunsao/2337.lua",
+      "bytes": 1354,
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/indra/51.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/indra/51.lua",
+      "bytes": 1246,
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/jingang/2376.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/jingang/2376.lua",
+      "bytes": 1412,
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/jingang/2380.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/jingang/2380.lua",
+      "bytes": 1235,
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/legacy-gs35/35.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/legacy-gs35/35.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/lieyang/1056.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/lieyang/1056.lua",
+      "bytes": 1013,
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/lieyang/1069.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/lieyang/1069.lua",
+      "bytes": 1332,
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/lieyang/1070.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/lieyang/1070.lua",
+      "bytes": 1045,
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/lieyang/1201.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/lieyang/1201.lua",
+      "bytes": 939,
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/liuhe/110.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/liuhe/110.lua",
+      "bytes": 1322,
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/manifest.json",
+      "bytes": 2038,
+      "sha256": "1333451410010b4f731c64b7d433b0bfbefa3ba346524bb897670b8325d2f0de"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/meihua/2374.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/meihua/2374.lua",
+      "bytes": 1386,
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/meihua/2377.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/meihua/2377.lua",
+      "bytes": 1018,
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/mingjing/2367.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/mingjing/2367.lua",
+      "bytes": 1523,
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/gs1228.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/gs1228.lua",
+      "bytes": 1064,
+      "sha256": "42941014c7df51ea1dd876fae8cf114875cb291d5c618cf2c6ca45f5bfc6a621"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/magic_attenuation.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/magic_attenuation.txt",
+      "bytes": 455,
+      "sha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/manifest.json",
+      "bytes": 1568,
+      "sha256": "878e958181d9487d2952a38abb3225bd16dfc8244d3f03835d6c7c43c366d752"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/skill_process_callback_s.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/skill_process_callback_s.lua",
+      "bytes": 24358,
+      "sha256": "903117c75ae86b487ff776bee01e434a85a8980bc3bf6b0c60628d2e0ecb683a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/skillfunctions.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/native/skills.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/new-consumable-cooldown.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/new-consumable-cooldown.v1.json",
+      "bytes": 189,
+      "sha256": "c4b4817c5eebe170b9eb62229c798e9021dbc71526b2a3162c7b0cfafb261ed5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/npc701/701.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/npc701/701.lua",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/npcs.original.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/npcs.original.txt",
+      "bytes": 699994,
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/ordinary-gs-health-domains-v2.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-health-domains-v2.json",
+      "bytes": 646,
+      "sha256": "2bb4fb8a272481bc3918b0e15814410ff7e47a4578b9950d88fc676fac6e903e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/ordinary-gs-lifecycle-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-lifecycle-v1.json",
+      "bytes": 1221,
+      "sha256": "dbeccabfe1f90269d6535cda47053476726fec012e7487e0422d7b31567aba9f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/ordinary-gs-template-adapters-v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-template-adapters-v1.json",
+      "bytes": 179,
+      "sha256": "07000c4a54a1dd82e3957e9b7341fb645b8e642bd3ee79933661fb562d1b68f2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/maps/map_list.ini",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/maps/map_list.ini",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/lib/globalfunctions.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/system_switch_config.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/system_switch_config.lua",
+      "bytes": 6989,
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/task/faction/faction_head.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/task/faction/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/task/global_task/gtask_data.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/task/global_task/gtask_head.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/task/global_task/npc_talk.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/task/global_task/npc_talk.lua",
+      "bytes": 2238,
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/\u4e2d\u539f\u4e00\u533a/\u5c11\u6797/npc/\u5c11\u6797\u65b9\u4e08.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/\u4e2d\u539f\u4e00\u533a/\u5c11\u6797/npc/\u5c11\u6797\u65b9\u4e08.lua",
+      "bytes": 2183,
+      "sha256": "69a239d8ed1d4c355b90e14ad2f856129ddab6612aa4d99283e3a37726d523f5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+      "bytes": 2901,
+      "sha256": "7470035bb2c0fbe266db76f61798cb24df9ea3f1d4cd0f283503d97b88ee4f4f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u95e8\u6d3e\u63a5\u5f15\u4eba.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u95e8\u6d3e\u63a5\u5f15\u4eba.lua",
+      "bytes": 434,
+      "sha256": "364362d2c6e6dd1f401a72c90a0ce6f42641f5161cbf7924c2b0dc749065c2aa"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/gtask/gtask_condition.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/gtask/gtask_dialog.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/gtask/gtask_main.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/gtask/gtask_prize.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/cap.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/cap.txt",
+      "bytes": 763350,
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/cloth.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/cloth.txt",
+      "bytes": 824147,
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/other.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/ring.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/shoe.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/shoe.txt",
+      "bytes": 729435,
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/usable.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/item/weapon.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/npc_search.ini",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/npc_search.ini",
+      "bytes": 29141,
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/original/settings/trigger/kill.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/original/settings/trigger/kill.txt",
+      "bytes": 63659,
+      "sha256": "76b956bed14bb5b14b5423299d73b355f2c1c991264ba53f81995797f8e1084d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/qiongtu/2336.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/qiongtu/2336.lua",
+      "bytes": 1354,
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/quanzhou-navigation-provenance.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/quanzhou-navigation-provenance.json",
+      "bytes": 4347,
+      "sha256": "e32fcaa367303764c6fd3dfe1f6b9ddbf2dd2cdf11b50e743e66f74e4e118aa4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/quanzhou-navigation.json.gz",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/quanzhou-navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/quanzhou-west-Npc_S.dat",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/quanzhou-west-Npc_S.dat",
+      "bytes": 1709,
+      "sha256": "b0ac086554b0730bc5025d8f5a0090e3010bb5f18960b7e1bed401538e48e4bf"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/quanzhou-west-navigation.json.gz",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/quanzhou-west-navigation.json.gz",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/quanzhou-west.ini.raw",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/quanzhou-west.ini.raw",
+      "bytes": 477,
+      "sha256": "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/ranmu/27.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/ranmu/27.lua",
+      "bytes": 1293,
+      "sha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/recipe.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/recipe.txt",
+      "bytes": 84458,
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/root-weapons/116.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/root-weapons/116.lua",
+      "bytes": 1502,
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/root-weapons/722.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/root-weapons/722.lua",
+      "bytes": 1173,
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/root-weapons/source-manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/root-weapons/source-manifest.json",
+      "bytes": 658,
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/sect-guide-worlddb.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/sect-guide-worlddb.json",
+      "bytes": 4719,
+      "sha256": "3e98419eb366b7738910231c341d0fe42b5f80ff766c3a5483ac482d1e8832fa"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/semantic-anchor-projection.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/semantic-anchor-projection.json",
+      "bytes": 3331,
+      "sha256": "761bc6af5f51dcbe1143002aedbac5e40d89f4d4f61d655a4b42c57296e81c80"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/shaolin-navigation.json.gz",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/shaolin-navigation.json.gz",
+      "bytes": 175717,
+      "sha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/shaolin-npc-semantic-anchors.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/shaolin-npc-semantic-anchors.json",
+      "bytes": 4913,
+      "sha256": "d482d32eab45b36df528f031c4e905a077ebcb90ae164e57ab1aabe14e75defa"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/shaolin-worlddb.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/shaolin-worlddb.json",
+      "bytes": 3952,
+      "sha256": "43396fee356707e60eb45ec18d0090d45b011bedb1fda03d3238bdf2fe3f4681"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/skills_compose.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/skills_compose.txt",
+      "bytes": 1702,
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-contract.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-contract.json",
+      "bytes": 3621,
+      "sha256": "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-item-capabilities.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-item-capabilities.json",
+      "bytes": 2649,
+      "sha256": "10988792c68c43eb055d3798f8cea5549c1382868286b0e27771c23bcd16564b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-item-capabilities.sha256",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-item-capabilities.sha256",
+      "bytes": 65,
+      "sha256": "1e6751129f92254ab6f5c14fa879687d44f9dde1eda6c763ce2ec39d12f9a7a2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-kill-trigger.v1.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-kill-trigger.v1.json",
+      "bytes": 85259,
+      "sha256": "763b6a3aa170f43f87da0bbfcc46474209a0c295f373a1ad2ee6aea890def764"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-manifest.json",
+      "bytes": 1032,
+      "sha256": "f96490bc727879ad30f9fb152b275b426371ab4b9fc7d5c9d495a8ce515dfea6"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-task-configuration.v1.json.gz",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-task-configuration.v1.json.gz",
+      "bytes": 403751,
+      "sha256": "b9d9c2ab39b91a76e947001790c6f7751250c73ad4e46e76f653c501138580ec"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/source-task-provenance.v1.json.gz",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/source-task-provenance.v1.json.gz",
+      "bytes": 77515,
+      "sha256": "cb4bb47b64242be51208542b4fcb65294c42e769729f9fda3e677836f6dd2aff"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/task-runtime-bindings.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/task-runtime-bindings.json",
+      "bytes": 914,
+      "sha256": "4f0c5b9dae6fd75fd35fd239f8ef52e0284fe77bb5368965b9a78542b5f54aab"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/teacher/faction_head.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/teacher/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/teacher/luohan35.source.base64",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/teacher/luohan35.source.base64",
+      "bytes": 2997,
+      "sha256": "f939d7135ea75d785d7241a56e53a14ae1902f2e6077f4696fd19a6d69701916"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/teacher/manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/teacher/manifest.json",
+      "bytes": 745,
+      "sha256": "95363aeb438ba892170ac79328442d22e58ff56041b75f7be44f1238cccb5670"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/teacher/skill_tree.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/teacher/skill_tree.lua",
+      "bytes": 3661,
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/teacher/teacher.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/teacher/teacher.lua",
+      "bytes": 3176,
+      "sha256": "dade0a4b34c7c095f5888fd2120bf0a4fb9add8a911ed1c5a8f6fe48fd3863e7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/tumo/2359.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/tumo/2359.lua",
+      "bytes": 1353,
+      "sha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/tumo/2362.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/tumo/2362.lua",
+      "bytes": 1035,
+      "sha256": "63547eb0019a4a728dd1d3dd40984fdfa30ceaf4a33a0fa6fac99ef1b323f79b"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/tumo/2363.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/tumo/2363.lua",
+      "bytes": 1140,
+      "sha256": "7ec56358a5e29c180eef245e541de1c2c64fa5a7a06dd887fbc65258e683ca91"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/tumo/source-manifest.json",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/tumo/source-manifest.json",
+      "bytes": 4994,
+      "sha256": "25abb5e1ba13341af29e1dc28eea66a187f0e48ee5b0e40276974c15b2728430"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/usable.txt",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wubu/2360.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wubu/2360.lua",
+      "bytes": 1352,
+      "sha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wubu/2364.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wubu/2364.lua",
+      "bytes": 1140,
+      "sha256": "3618ac61a4cf3fbba72cb7bfba89e56661b1141851ad6924e70224848bae2252"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuchang/1910.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuchang/1910.lua",
+      "bytes": 1004,
+      "sha256": "749a30a294c6835aeb3d8692995a67c7b6c94171624327af904d4a21f38c7cb5"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuchang/28.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuchang/28.lua",
+      "bytes": 1375,
+      "sha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuying/188.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuying/188.lua",
+      "bytes": 1172,
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuying/189.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuying/189.lua",
+      "bytes": 1340,
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuying/190.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuying/190.lua",
+      "bytes": 1001,
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuying/191.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuying/191.lua",
+      "bytes": 1001,
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/wuying/42.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/wuying/42.lua",
+      "bytes": 1248,
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/yangyan/2458.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/yangyan/2458.lua",
+      "bytes": 1486,
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/yangyan/2465.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/yangyan/2465.lua",
+      "bytes": 1273,
+      "sha256": "b9e49bc0de4693023269172df90288184971a2a8f578ff751b75f4d5c54bb6ee"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/yangyan/2481.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/yangyan/2481.lua",
+      "bytes": 977,
+      "sha256": "f747f3e8e535d57ca5a33144e0b5672755c3c82046a7880c4d0d9f2da838936a"
+    },
+    {
+      "path": "server-business/Online/bin/Release/net8.0/zhanmo/24.lua",
+      "sourcePath": "new-world-all31-combat-host-20261026/build/server/bin/Release/net8.0/zhanmo/24.lua",
+      "bytes": 1262,
+      "sha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+    }
+  ],
+  "supportFiles": [
+    {
+      "path": "README.md",
+      "bytes": 8797,
+      "sha256": "3aba3304e813247cb19dce6a5200f1f7942c3fa2451866f9711a379c80e90664"
+    },
+    {
+      "path": "build/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "build/fault-tests/FaultTests.csproj",
+      "bytes": 528,
+      "sha256": "3f18f9f0f1279746c7178a60ccc7ec3baa4fec925c8dc4341cff0ffcff41d743"
+    },
+    {
+      "path": "build/fault-tests/Program.cs",
+      "bytes": 7214,
+      "sha256": "729cee5bfe345a6f4907df9d9bced22c883218f2a230d5b078d387b561c1223e"
+    },
+    {
+      "path": "build/freeze.py",
+      "bytes": 6118,
+      "sha256": "85c664147a6de038ef2faa100efa04de06857cb935d711dec5fa26b0e2ec8677"
+    },
+    {
+      "path": "build/prepare_server.py",
+      "bytes": 1625,
+      "sha256": "04ed2163937cbed07a6178bdca05fa64abae0cf49b27245fe1879d0bcc65ba0a"
+    },
+    {
+      "path": "build/qa/audit_protocol_secrets.py",
+      "bytes": 3108,
+      "sha256": "688776bc559f16d296188e2fde681c5a9bc39c060987bfdf49835368b859f530"
+    },
+    {
+      "path": "build/qa/capability_redaction.py",
+      "bytes": 2374,
+      "sha256": "9a9aa16d0a5b730940c34b967b5c8782ddaa538cee567be113f2b724af2da6c1"
+    },
+    {
+      "path": "build/qa/combat-contact-plan.json",
+      "bytes": 5716,
+      "sha256": "07aeb063b2808631469395b3a061dd7130423024c2e0d95153f7b5d7b2f41880"
+    },
+    {
+      "path": "build/qa/guide_codec.py",
+      "bytes": 1496,
+      "sha256": "71d56c642d4d79f48aa2e40c636fc1af368d887f86e7ba5a34b119d430638f87"
+    },
+    {
+      "path": "build/qa/health_evidence.py",
+      "bytes": 1396,
+      "sha256": "fafd65e7df3f022c9c349b94eae0b66247073dab3ab165b6acbed734ec61c498"
+    },
+    {
+      "path": "build/qa/native-contact-plan.json",
+      "bytes": 4985,
+      "sha256": "a67fd7e5ca8aa6e960ab288146d9f27fbfef37393ca256bbbdfffa90950589fb"
+    },
+    {
+      "path": "build/qa/qa/plan.json",
+      "bytes": 1184841,
+      "sha256": "5f4bdb0c611339c89c6080b9df0cbee43e1173d8541ebbc0a7a564823d9acbb4"
+    },
+    {
+      "path": "build/qa/quest1201_tcp_primitives.py",
+      "bytes": 7140,
+      "sha256": "02b5d0c5a4c1006817eec7e483fd8b4bac8bb45c8f76fe60d59e22a8476b21b5"
+    },
+    {
+      "path": "build/qa/raw_foreground_capability_probe.py",
+      "bytes": 4739,
+      "sha256": "5c42f663eb543e25062c81f55870bfa1d377e2f8af09a3f3d10e10d8a7b0b955"
+    },
+    {
+      "path": "build/qa/raw_movement_read_cancel_probe.py",
+      "bytes": 5752,
+      "sha256": "cb86411e96bb03436b1ad2b2e72df4dd0476688973e41d9ae9f3c1324890b276"
+    },
+    {
+      "path": "build/qa/raw_tcp_combat1202.py",
+      "bytes": 13336,
+      "sha256": "349661b4b9f6e167cdcd565c7122b1a07d1cb8db27ade2b7cc99a4e589068369"
+    },
+    {
+      "path": "build/qa/raw_tcp_guide1203.py",
+      "bytes": 11337,
+      "sha256": "c6552a12afb875b7cd7679c1ac191a3c75fb6164e3c7de76a501f71d011a1a85"
+    },
+    {
+      "path": "build/run_compat1202_tcp.py",
+      "bytes": 3288,
+      "sha256": "071874ab17c61d99b028ffa2567457868f7438704f3e1b4f66208ccb2f9eef93"
+    },
+    {
+      "path": "build/run_compat1203_tcp.py",
+      "bytes": 3351,
+      "sha256": "03ae7857ecf35997265e9a6483b21ea7f1ca67e6bdbce88e049e60cdedd61433"
+    },
+    {
+      "path": "build/run_profile_smoke.py",
+      "bytes": 5573,
+      "sha256": "1bb2ada477f2b5db25b54e4ad46dfc83e241b66be7205d42e42d978432fa0c74"
+    },
+    {
+      "path": "build/run_tcp_all31.py",
+      "bytes": 9491,
+      "sha256": "045755efb1816541184847ec8d284abd92a57dae87fac4d87410e44a4489a01f"
+    },
+    {
+      "path": "build/run_tcp_foreground.py",
+      "bytes": 3669,
+      "sha256": "6ff1b857de47d8c5d8dfd18bbeb38db7c702e73dafd147a50491ad0ba35e0373"
+    },
+    {
+      "path": "build/run_tcp_movement.py",
+      "bytes": 3693,
+      "sha256": "a129e272decc5fe462c59960dea7ae36abf73df25fb0cd18720412dd83a43c56"
+    },
+    {
+      "path": "build/run_tcp_quests.py",
+      "bytes": 3785,
+      "sha256": "6eec87c82b7cb4c626e8bfb40dc507dd09f1bc37a8ff002816b957e267d31218"
+    },
+    {
+      "path": "build/server/Jianxia2.BusinessHost.csproj",
+      "bytes": 172428,
+      "sha256": "458d30b24fbf8faffdb2bb991d5739ab20a33afc4b4a874271393752e12a2f5a"
+    },
+    {
+      "path": "build/shared/Jianxia2.Shared.csproj",
+      "bytes": 35063,
+      "sha256": "a32ca9753d49467c0efe4c08fb23c1854a98bcba6327c942ab725abd5c11293e"
+    },
+    {
+      "path": "dependency-pins.json",
+      "bytes": 786,
+      "sha256": "efb7e83f09097df7ec31f23008813d05785858ebc727202f74a916c681d60701"
+    },
+    {
+      "path": "results/client-fixtures/README.txt",
+      "bytes": 347,
+      "sha256": "09c81208e23bdf7616116f0af72464209731fb7442da403cec4ba814b7a636ac"
+    },
+    {
+      "path": "results/client-fixtures/health-map1-epoch2-rev1.json",
+      "bytes": 48084,
+      "sha256": "3c3758d059f7499baf7e9d03a1c63a9fb127e73ff220a50b59815122c8336902"
+    },
+    {
+      "path": "results/client-fixtures/health-map2-epoch3-rev0.json",
+      "bytes": 625,
+      "sha256": "19464af74aecafda22e50364d8b7b2aeeb2cbdd58018027ac7d781087b103f8a"
+    },
+    {
+      "path": "results/client-fixtures/health-map36-epoch19-rev0.json",
+      "bytes": 212452,
+      "sha256": "f2c86c442016acedcf6f91a8338392b1769c1438f6d04c94ec5765630559fa63"
+    },
+    {
+      "path": "results/client-fixtures/health-map67-epoch24-rev0.json",
+      "bytes": 628,
+      "sha256": "f6c587fecbd8db287283f32658a1b5482d7b7c8271dd5e0cfb47526dda2a9c84"
+    },
+    {
+      "path": "results/client-fixtures/quest1202-commit.json",
+      "bytes": 1257,
+      "sha256": "f0eb75673831540991d923715a779be442a32d0b10526fc5a8054425dfa8e292"
+    },
+    {
+      "path": "results/client-fixtures/quest1202-inspect_no_cap.json",
+      "bytes": 928,
+      "sha256": "5f1d91e2cf1bcffc4658a95b440024f29b39bbecd448f0b975f60139434bc41d"
+    },
+    {
+      "path": "results/client-fixtures/quest1202-progress.json",
+      "bytes": 849,
+      "sha256": "ffaaee237c274c458dda3da4253d7ca6a2c6baea81253554505436b844bf4a46"
+    },
+    {
+      "path": "results/fault-build.log",
+      "bytes": 2723,
+      "sha256": "2e94a61d90c33808b188e12065a4fedcd51ff2826dcd6c69a3383e0bfc32036c"
+    },
+    {
+      "path": "results/server-build.log",
+      "bytes": 2311,
+      "sha256": "7ef3ab6a3a38eaebd6031cb3ddbd7455632488c1fbfed0dc3b13202addd4bfb0"
+    },
+    {
+      "path": "results/shared-build.log",
+      "bytes": 383,
+      "sha256": "671300284f5ad1a5adfde4a6614271b64a7fdd3b2a0384886bc01ec1703761a8"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 4464,
+      "sha256": "01ca561eb27f5d1ae1fcb29fbfefb61654a8f95a9aacb31b2bf22edb3d115ebc"
+    },
+    {
+      "path": "results/tcp-all31-145720/failure.json",
+      "bytes": 643,
+      "sha256": "3d795cb857f7b7368f014197aa8510af84797941b9c03478d32696be82e63cdf"
+    },
+    {
+      "path": "results/tcp-all31-150535/result.json",
+      "bytes": 5548,
+      "sha256": "d4741babf5e0514bd21549cc5f5f414bfa8b2dd28eaea121e37a5d3e2af57295"
+    },
+    {
+      "path": "results/tcp-all31-foreground-151422/fresh/result.json",
+      "bytes": 2226,
+      "sha256": "270be8aea1ce27e966159942d1ee3b293fceb1d6643ce648319bea3c2e955802"
+    },
+    {
+      "path": "results/tcp-all31-foreground-151422/restart.json",
+      "bytes": 160,
+      "sha256": "d948ae89c1dcc9b3c85442688ce5c0be432fc2c11b27976b193b028c04522394"
+    },
+    {
+      "path": "results/tcp-all31-movement-151410/fresh/result.json",
+      "bytes": 3308,
+      "sha256": "7caf6a91f4afeae5a3f207453f166120ca811de43e32380b1aff99d3a1496cb5"
+    },
+    {
+      "path": "results/tcp-all31-movement-151410/reopened/result.json",
+      "bytes": 516,
+      "sha256": "e8ee873a84b177959dbefb91b16be2a0d29a3d0c827f2146144ce36d8d27c1e2"
+    },
+    {
+      "path": "results/tcp-all31-movement-151410/restart.json",
+      "bytes": 237,
+      "sha256": "1e6b033dfb8ac028b1af7044a3340581f031f2f54c1dd7f45f045b8618257bae"
+    },
+    {
+      "path": "results/tcp-all31-quests-150621/fresh/actual-prerequisite1201-1202/result.json",
+      "bytes": 5704,
+      "sha256": "22338176dd8aeacfa733d0e404285e7a46fe31fa2997989e7da7382c84cd8e0a"
+    },
+    {
+      "path": "results/tcp-all31-quests-150621/fresh/result.json",
+      "bytes": 3024,
+      "sha256": "f55c0234f95654a45ea7bdc345ce287aba925709d13bab9f41ad2cc012c40437"
+    },
+    {
+      "path": "results/tcp-all31-quests-150621/reopened/result.json",
+      "bytes": 1130,
+      "sha256": "ee7a5b0e1bcd39481e9d5a9e77039375ceb84ac88027294dc6e3ad6b6b47afbd"
+    },
+    {
+      "path": "results/tcp-all31-quests-150621/restart.json",
+      "bytes": 239,
+      "sha256": "7b4c9c05654729be9465789e496a0be292fd397affbcd96583d324ac3e896ac9"
+    },
+    {
+      "path": "results/tcp-compat1202-151254/fresh/result.json",
+      "bytes": 5571,
+      "sha256": "011ba1d4c5eecd1eb67627794b6119825dc6a0bbd6058665e589764f98f67cba"
+    },
+    {
+      "path": "results/tcp-compat1202-151254/reopened/result.json",
+      "bytes": 1931,
+      "sha256": "41e32c533fe6b10a57fa457062812a0db324b6db7e865ead7cb583d73c135d47"
+    },
+    {
+      "path": "results/tcp-compat1202-151254/restart-receipt.json",
+      "bytes": 595,
+      "sha256": "533afa7168135d6abc2815a60989decb281c85d1438eef76c64ffbdc690ce943"
+    },
+    {
+      "path": "results/tcp-first.stdout",
+      "bytes": 1199,
+      "sha256": "b1d57ad0629609435c96ddd26714d4ee0fd64d114f86f025f179b26bf47b9897"
+    },
+    {
+      "path": "results/tcp-guide1203-151035/fresh/actual-prerequisite1201-1202/result.json",
+      "bytes": 5571,
+      "sha256": "b1e872df7ecabcd1a14df9ca99ea72efae50f7cd1b3086614af7f548e8f613e3"
+    },
+    {
+      "path": "results/tcp-guide1203-151035/fresh/result.json",
+      "bytes": 3025,
+      "sha256": "4836eb4f00a27ae2c87e9c7a37d637646baf019c229acb13e27df90947323586"
+    },
+    {
+      "path": "results/tcp-guide1203-151035/reopened/result.json",
+      "bytes": 1130,
+      "sha256": "353130d12a44ffb74ccead6151dd6f4ceefd4b4a34c2d5413608fec465a65151"
+    },
+    {
+      "path": "results/tcp-guide1203-151035/restart-receipt.json",
+      "bytes": 594,
+      "sha256": "f5fc32eda8446fa4f6aa9fdf9f4d5f6e35e28da25d8b29de1f0cd16a8b5fe99d"
+    },
+    {
+      "path": "results/tcp-profile-smoke-151130/result.json",
+      "bytes": 869,
+      "sha256": "650d1bacef67da014f9a6ad6e65d29985a823e1b7cd2b98f1f85b32ca29ff5ae"
+    },
+    {
+      "path": "results/travel-fault-final.json",
+      "bytes": 3544,
+      "sha256": "4c565b74a68fc0f8dab9e4ea9f865ce22402ed1b8824c258cf820543abfe0985"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 265045,
+      "sha256": "9f7fd95ba4bc2ff6f34348c7d7fd6407d282c1a2e9ff5ca15d8bd03268e5ba89"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 670,
+      "sha256": "5be3fc55b92b0c3083d78177569d0a917631e8bb78373bc841aa90aadae01ae0"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "new-world-quest1203-host-20261026",
+      "manifestSha256": "f1e0bf39df634e39991501f8e49d8240b32243af1bc6e7b0f22508ba98743e2a"
+    },
+    {
+      "package": "new-world-all31-combat-registry-20261026",
+      "manifestSha256": "3a18f9e39b91ae3348e1fc7e163daf8a0cf3053b10c524d8b2ebeb1aa6ee7224"
+    },
+    {
+      "package": "new-world-all31-combat-core-20261026",
+      "manifestSha256": "c4b4a020b402a2f0fb2c995bd6e37c5b539dbc16b4c0863343918ddb6eb0dd90"
+    },
+    {
+      "package": "new-world-all31-combat-aggregate-20261026",
+      "manifestSha256": "97815c2dbe4c079822996616b9dcdee0ca8928ec359b47bb307eee680f509120"
+    },
+    {
+      "package": "new-world-all31-host-independent-review-20261026",
+      "manifestSha256": "f0278325367404046548e753c79c2633826c43a821aae27e842e919a5a7ae4af"
+    }
+  ],
+  "productionRegistryTarget": "config/new-configured-world/all31-monster-registry.v1.json",
+  "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+  "mode": "NEW-all31-source-gated-combat-quest1201-1203-v1",
+  "tokenFile": "all31combat.access-token",
+  "markerFile": "all31combat-world.profile.json",
+  "suggestedSave": "runtime/saves-new-world-all31-combat-v1",
+  "startMapRestrictedTo1": false,
+  "oldReadonly31Preserved": true,
+  "oldQuest1201Preserved": true,
+  "oldCombat1202Preserved": true,
+  "oldGuide1203Preserved": true,
+  "summary": {
+    "status": "PASS",
+    "actualTcp": [
+      {
+        "name": "all31MapsAndRestart",
+        "path": "results/tcp-all31-150535/result.json",
+        "sha256": "d4741babf5e0514bd21549cc5f5f414bfa8b2dd28eaea121e37a5d3e2af57295",
+        "status": "PASS",
+        "checks": 76
+      },
+      {
+        "name": "all31Quest1201And1202",
+        "path": "results/tcp-all31-quests-150621/fresh/actual-prerequisite1201-1202/result.json",
+        "sha256": "22338176dd8aeacfa733d0e404285e7a46fe31fa2997989e7da7382c84cd8e0a",
+        "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+        "checks": 47
+      },
+      {
+        "name": "all31Guide1203",
+        "path": "results/tcp-all31-quests-150621/fresh/result.json",
+        "sha256": "f55c0234f95654a45ea7bdc345ce287aba925709d13bab9f41ad2cc012c40437",
+        "status": "PASS_RAW_TCP_GUIDE1203_FRESH_NOT_UI",
+        "checks": 29
+      },
+      {
+        "name": "all31GuideRestart",
+        "path": "results/tcp-all31-quests-150621/reopened/result.json",
+        "sha256": "ee7a5b0e1bcd39481e9d5a9e77039375ceb84ac88027294dc6e3ad6b6b47afbd",
+        "status": "PASS_RAW_TCP_GUIDE1203_REOPENED_NOT_UI",
+        "checks": 7
+      },
+      {
+        "name": "all31Movement",
+        "path": "results/tcp-all31-movement-151410/fresh/result.json",
+        "sha256": "7caf6a91f4afeae5a3f207453f166120ca811de43e32380b1aff99d3a1496cb5",
+        "status": "PASS_ACTUAL_HOST_LOOP_READ_CANCEL_DONT_STOP_MOVE",
+        "checks": 17
+      },
+      {
+        "name": "all31MovementRestart",
+        "path": "results/tcp-all31-movement-151410/reopened/result.json",
+        "sha256": "e8ee873a84b177959dbefb91b16be2a0d29a3d0c827f2146144ce36d8d27c1e2",
+        "status": "PASS_ACTUAL_HOST_RESTART_PRESERVED_MOVEMENT_POSE",
+        "checks": 2
+      },
+      {
+        "name": "all31ForegroundCapabilities",
+        "path": "results/tcp-all31-foreground-151422/fresh/result.json",
+        "sha256": "270be8aea1ce27e966159942d1ee3b293fceb1d6643ce648319bea3c2e955802",
+        "status": "PASS_ACTUAL_HOST_LOOP_BACKGROUND_PRESERVES_NPC_1201_1202_CAPABILITIES",
+        "checks": 21
+      },
+      {
+        "name": "old1202",
+        "path": "results/tcp-compat1202-151254/fresh/result.json",
+        "sha256": "011ba1d4c5eecd1eb67627794b6119825dc6a0bbd6058665e589764f98f67cba",
+        "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+        "checks": 47
+      },
+      {
+        "name": "old1202Restart",
+        "path": "results/tcp-compat1202-151254/reopened/result.json",
+        "sha256": "41e32c533fe6b10a57fa457062812a0db324b6db7e865ead7cb583d73c135d47",
+        "status": "PASS_RAW_TCP_COMBAT1202_REOPENED_NOT_UI",
+        "checks": 10
+      },
+      {
+        "name": "oldGuidePrerequisites",
+        "path": "results/tcp-guide1203-151035/fresh/actual-prerequisite1201-1202/result.json",
+        "sha256": "b1e872df7ecabcd1a14df9ca99ea72efae50f7cd1b3086614af7f548e8f613e3",
+        "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+        "checks": 47
+      },
+      {
+        "name": "oldGuide1203",
+        "path": "results/tcp-guide1203-151035/fresh/result.json",
+        "sha256": "4836eb4f00a27ae2c87e9c7a37d637646baf019c229acb13e27df90947323586",
+        "status": "PASS_RAW_TCP_GUIDE1203_FRESH_NOT_UI",
+        "checks": 29
+      },
+      {
+        "name": "oldGuideRestart",
+        "path": "results/tcp-guide1203-151035/reopened/result.json",
+        "sha256": "353130d12a44ffb74ccead6151dd6f4ceefd4b4a34c2d5413608fec465a65151",
+        "status": "PASS_RAW_TCP_GUIDE1203_REOPENED_NOT_UI",
+        "checks": 7
+      },
+      {
+        "name": "profileStartupSmoke",
+        "path": "results/tcp-profile-smoke-151130/result.json",
+        "sha256": "650d1bacef67da014f9a6ad6e65d29985a823e1b7cd2b98f1f85b32ca29ff5ae",
+        "status": "PASS",
+        "checks": 4
+      }
+    ],
+    "travelFaults": {
+      "cases": 14,
+      "assertions": 98,
+      "actualHostServe": true,
+      "realDiskHooks": true,
+      "noAfterFrames": true,
+      "testOnlyReflection": true
+    },
+    "compiled": {
+      "warnings": 0,
+      "errors": 0,
+      "hostSha256": "9a6c8e46a91cc968b1aca852a09c28736b5bfe0506c87359b5849ce22763b1b2",
+      "sharedSha256": "7579c583d8efc473ec747e8a08689d5d8a610ec61bf36cbfb3ac67a540937285"
+    },
+    "sourceMonsterRows": 6097,
+    "candidates": 6088,
+    "readonlyEntities": 9,
+    "nonRespawningCandidates": 11,
+    "zeroCandidateMaps": 12,
+    "maximumHpRows": 930,
+    "maximumHealthPages": 30,
+    "sourceRuntimeSemantics": "NEW stationary one source row one entity, not original GS dynamic population",
+    "fullQuestExperience": 920,
+    "engineExecuted": false,
+    "port9007Used": false,
+    "windowsExecution": "NOT_RUN"
+  },
+  "engineAccepted": false,
+  "windowsExecution": "NOT_RUN",
+  "newSaveOnly": true,
+  "originalGsRecovered": false
+}

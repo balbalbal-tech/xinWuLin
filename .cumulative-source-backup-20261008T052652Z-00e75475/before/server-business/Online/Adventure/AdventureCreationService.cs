@@ -1,0 +1,124 @@
+using System.Text.Json;
+using Jianxia2.BusinessScripts;
+namespace Jianxia2.BusinessHost.Adventure;
+
+// Called under the existing BusinessServer gate. Construction is a NEW staged
+// transaction; it invokes no original login, quest, reward or growth source.
+internal sealed class AdventureCreationService
+{
+    private readonly BusinessStore _store;
+    private readonly NpcLearningService _npc;
+    private readonly TimeProvider _clock;
+    private readonly Func<AdventurePosition, bool> _validPosition;
+    private bool _executing;
+    internal AdventureCreationService(BusinessStore store, NpcLearningService npc, TimeProvider clock, Func<AdventurePosition, bool> validPosition)
+    {
+        _store = store; _npc = npc; _clock = clock; _validPosition = validPosition;
+        Validate(store.State);
+        foreach (var player in store.State.AdventurePlayers.Values)
+            if (!_validPosition(player.Position)) throw new InvalidDataException("adventure_loaded_position_not_on_navigation");
+    }
+    internal AdventureCreationResult Create(string account, string creationId, string name, uint appearanceId, string gender)
+    {
+        if (_executing) throw new InvalidOperationException("adventure_creation_reentry");
+        if (account is null || !BusinessStore.AccountNameValid(account) || !_store.State.Accounts.ContainsKey(account)) return new(false, true, "adventure_account_unknown");
+        if (creationId is not { Length: 32 } || !creationId.All(char.IsAsciiHexDigit))
+            return new(false, true, "adventure_creation_nonce_invalid");
+        if (name is null) return new(false, true, "adventure_character_name_invalid");
+        string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant()), request = AdventureInitialPolicy.RequestDigest(name, appearanceId, gender);
+        string key = AdventureInitialPolicy.CreationKey(account, nonce);
+        if (_store.State.AdventureCreations.TryGetValue(key, out var prior))
+            return prior.RequestSha256 == request ? new(true, _npc.IsSaved, "", prior.CharacterId, true) : new(false, _npc.IsSaved, "adventure_creation_nonce_conflict");
+        if (!BusinessStore.CharacterNameValid(name)) return new(false, true, "adventure_character_name_invalid");
+        if (appearanceId != AdventureInitialPolicy.AppearanceId || !AdventureInitialPolicy.GenderValid(gender)) return new(false, true, "adventure_presentation_unsupported");
+        if (!_npc.IsSaved || _store.PendingWantedMapEntry is not null) return new(false, false, "adventure_existing_save_pending");
+        if (_store.State.Characters.Values.Count(c => c.Account == account) >= AdventureInitialPolicy.MaximumCharactersPerAccount)
+            return new(false, true, "adventure_character_slots_full");
+        if (_store.State.Characters.Count >= AdventureInitialPolicy.MaximumPlayers || _store.State.NextCharacterId == uint.MaxValue)
+            return new(false, true, "adventure_character_capacity");
+        if (_store.State.Characters.Values.Any(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase))) return new(false, true, "adventure_character_name_taken");
+        if (!_validPosition(AdventureInitialPolicy.Spawn)) return new(false, true, "adventure_spawn_not_on_navigation");
+        var now = _clock.GetUtcNow();
+        if (now.Offset != TimeSpan.Zero || now < DateTimeOffset.UnixEpoch) return new(false, true, "adventure_creation_clock_unsupported");
+        _executing = true;
+        try
+        {
+            uint id = _store.CreateAdventurePlayer(account, key, nonce, request, name, appearanceId, gender, now,
+                (actorId, map) => _npc.PrepareNewActorMembership(actorId, map));
+            return new(true, true, "", id);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        { return new(false, false, "adventure_creation_save_failed"); }
+        catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException or OverflowException)
+        {
+            string code = ex.Message.StartsWith("adventure_", StringComparison.Ordinal) ? ex.Message : "adventure_creation_admission_failed";
+            return new(false, _npc.IsSaved, code);
+        }
+        finally { _executing = false; }
+    }
+
+    internal static void Validate(OnlineState state)
+    {
+        if (state.AdventurePlayers is null || state.AdventureCreations is null || state.AdventurePlayers.Count > AdventureInitialPolicy.MaximumPlayers ||
+            state.AdventureCreations.Count != state.AdventurePlayers.Count) throw new InvalidDataException("adventure_store_schema");
+        foreach (var (id, p) in state.AdventurePlayers)
+        {
+            if (p is null || p.CharacterId != id || !state.Characters.TryGetValue(id, out var owned) || !state.Gameplay.Actors.TryGetValue(id, out var actor) ||
+                owned.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind || owned.ProvenanceDescription != AdventureInitialPolicy.Provenance ||
+                p.CharacterGeneration != actor.Generation || p.PolicyId != AdventureInitialPolicy.Id || p.PolicyVersion != AdventureInitialPolicy.Version ||
+                p.PolicySha256 != AdventureInitialPolicy.Sha256 || p.Revision is < 1 or > AdventureInitialPolicy.MaximumRevision ||
+                p.CreatedUtc.Offset != TimeSpan.Zero || p.CreatedUtc < DateTimeOffset.UnixEpoch || p.AppearanceId != AdventureInitialPolicy.AppearanceId ||
+                !AdventureInitialPolicy.GenderValid(p.Gender) || p.Experience is < 0 or > 2000000000 || p.Sect is < 0 or > 255 || p.Route is < 0 or > 255 ||
+                p.MaxHp is < 1 or > 1000000 || p.Hp < 0 || p.Hp > p.MaxHp || actor.Level is < 1 or > 99 || actor.Potential is null ||
+                actor.Economy is not { Cash: not null, ForgetTask1941: not null, Skill3Recipes: not null } || actor.Travel is null ||
+                p.MovementProfileId != AdventureInitialPolicy.MovementId || p.MovementProfileRevision != AdventureInitialPolicy.MovementRevision ||
+                !AdventureInitialPolicy.PositionDomain(p.Position) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
+                p.Tasks is null || p.Tasks.Count != AdventureInitialPolicy.TaskIds.Count || AdventureInitialPolicy.TaskIds.Any(task => !p.Tasks.ContainsKey(task)) ||
+                p.Tasks.Values.Any(value => value is < int.MinValue or > int.MaxValue))
+                throw new InvalidDataException("adventure_player_schema");
+            if (state.Wanted.ContainsKey(id) || state.WantedTurnIns.ContainsKey(id) || state.WantedLifecycles.ContainsKey(id) ||
+                state.WantedCombat?.Players.ContainsKey(id) == true || state.WantedWarrants.ContainsKey(id) || state.WantedRecoveries.ContainsKey(id) ||
+                state.WantedMapEntries.ContainsKey(id) || state.PlayerGrowth.ContainsKey(id)) throw new InvalidDataException("adventure_parallel_authority_forbidden");
+            // Training rounds are independent diagnostic fixtures, not actual HP/EXP/task authority.
+            CityTour.CityTourPolicy.ValidateAdoption(p);
+            ValidateInventory(p.Inventory, actor.Level);
+        }
+        if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
+            throw new InvalidDataException("adventure_origin_without_player");
+        HashSet<uint> receipts = [];
+        foreach (var (key, r) in state.AdventureCreations)
+        {
+            if (r is null || !BusinessStore.AccountNameValid(r.Account) || !state.Accounts.ContainsKey(r.Account) ||
+                !AdventureInitialPolicy.HashValid(r.NonceSha256) || !AdventureInitialPolicy.HashValid(r.RequestSha256) ||
+                key != AdventureInitialPolicy.CreationKey(r.Account, r.NonceSha256) || !receipts.Add(r.CharacterId) ||
+                !state.AdventurePlayers.TryGetValue(r.CharacterId, out var player) || !state.Characters.TryGetValue(r.CharacterId, out var owned) ||
+                r.Account != owned.Account || r.Name != owned.Name || r.CharacterGeneration != player.CharacterGeneration ||
+                r.AppearanceId != player.AppearanceId || r.Gender != player.Gender || r.PolicyId != player.PolicyId || r.PolicySha256 != player.PolicySha256 ||
+                r.CreatedUtc != player.CreatedUtc || r.RequestSha256 != AdventureInitialPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender))
+                throw new InvalidDataException("adventure_creation_receipt_schema");
+        }
+        if (SectionBytes(state) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
+    }
+    internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
+    internal static void ValidateInventory(StoredAdventureInventory? inventory, int level)
+    {
+        if (inventory is null || inventory.Version is not (1 or 2) || inventory.Width != AdventureInitialPolicy.BagWidth || inventory.Height != AdventureInitialPolicy.BagHeight ||
+            inventory.MaximumWeight != AdventureInitialPolicy.MaximumWeight || inventory.NextInstanceId is < 1 or > (long)int.MaxValue + 1 ||
+            inventory.BagSlots is not { Count: AdventureInitialPolicy.BagWidth * AdventureInitialPolicy.BagHeight } ||
+            inventory.Equipment is null || inventory.Equipment.Count > 16 || inventory.Items is null || inventory.Items.Count > 80)
+            throw new InvalidDataException("adventure_inventory_schema");
+        foreach (var (id, item) in inventory.Items)
+            if (item is null || id < 1 || id >= inventory.NextInstanceId || id > int.MaxValue || item.InstanceId != id || item.Generation < 1 ||
+                item.Genre is < 0 or > 1000000 || item.Detail is < 0 or > 1000000 || item.Particular is < 0 or > 1000000 ||
+                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !CityTour.CityTourPolicy.QuantityValid(item, inventory.Version) || item.Weight is < 0 or > 1000000 ||
+                item.RequiredLevel is < 1 or > 99 || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
+                throw new InvalidDataException("adventure_item_schema");
+        HashSet<long> located = [];
+        foreach (long id in inventory.BagSlots)
+            if (id != 0 && (!inventory.Items.ContainsKey(id) || !located.Add(id))) throw new InvalidDataException("adventure_bag_ownership");
+        foreach (var (slot, id) in inventory.Equipment)
+            if (slot is < 1 or > 16 || !inventory.Items.TryGetValue(id, out var item) || item.EquipmentSlot != slot || item.RequiredLevel > level || !located.Add(id))
+                throw new InvalidDataException("adventure_equipment_ownership");
+        if (located.Count != inventory.Items.Count || inventory.CurrentWeight > inventory.MaximumWeight) throw new InvalidDataException("adventure_inventory_capacity");
+    }
+}

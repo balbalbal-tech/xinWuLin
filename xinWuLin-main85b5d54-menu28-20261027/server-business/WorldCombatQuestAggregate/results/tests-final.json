@@ -1,0 +1,301 @@
+{
+  "status": "PASS",
+  "passed": 73,
+  "failed": 0,
+  "windowsExecution": "NOT_RUN",
+  "engineExecution": "NOT_RUN",
+  "checks": [
+    {
+      "name": "existing1201authority view shares sameaggregate andowner",
+      "status": "PASS"
+    },
+    {
+      "name": "full lastmutation durable for safe clockrestore",
+      "status": "PASS"
+    },
+    {
+      "name": "Resume atomicallyadvancesworldandcombat withouthealorclockprogress",
+      "status": "PASS"
+    },
+    {
+      "name": "Resume rejectsheal andclockcredit andnormalcommitpath",
+      "status": "PASS"
+    },
+    {
+      "name": "Damage afterRespawn cannot rewindpersistedlogicalclock",
+      "status": "PASS"
+    },
+    {
+      "name": "changed evaluatedcombat policy refusesexistingstore",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh single owner starts1201NotAccepted zeroXP no combat no1202",
+      "status": "PASS"
+    },
+    {
+      "name": "old1201 save refused no migration",
+      "status": "PASS"
+    },
+    {
+      "name": "1202 cannot seedactive before genuine1201 complete",
+      "status": "PASS"
+    },
+    {
+      "name": "real1201 AcceptTalkSubmit makes70 then1202SourceAccept",
+      "status": "PASS"
+    },
+    {
+      "name": "1202 source identity and contact gate",
+      "status": "PASS"
+    },
+    {
+      "name": "repeat1202accept does not resetprogress",
+      "status": "PASS"
+    },
+    {
+      "name": "genesis persists exact210 independently sourced monsters",
+      "status": "PASS"
+    },
+    {
+      "name": "four genuine committed hits atomicallycreditone noXP",
+      "status": "PASS"
+    },
+    {
+      "name": "kill beforeAccept never retroactive",
+      "status": "PASS"
+    },
+    {
+      "name": "three distinct deaths ready exactlythree no200XPreward",
+      "status": "PASS"
+    },
+    {
+      "name": "respawn generation unique death credits newlife",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate mutation rejected and identicalbytes",
+      "status": "PASS"
+    },
+    {
+      "name": "CAS movement after preparedmutation rejects",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong owner lease rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "rebind retires old lease",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong character bind rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh core cannot reset persisted combat after reopen",
+      "status": "PASS"
+    },
+    {
+      "name": "second process writer exclusive lease",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory ordinal exact keys survivecombatandreopen",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered existing snapshot rejected on reopen",
+      "status": "PASS"
+    },
+    {
+      "name": "source portal row cannot replace monster identity even withnewhash",
+      "status": "PASS"
+    },
+    {
+      "name": "swapped sourcehash domains denied",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed damage99 neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed two-targets neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed fake-death neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed wrong-killer neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed early-clock neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed reused-id neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed epoch neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed foreign-character neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed logical-time-overflow neverwrites",
+      "status": "PASS"
+    },
+    {
+      "name": "1202Submit exact200 receipt derivedTotal270 once survivesreload",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit requiresReady not justcompletedpredecessor",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit cancel andnewissuance retire oldobject",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit expires at30sec monotonic boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit movement retirescap evenreturntosamecontact",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit rebind retirespreviousowner authorization",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit wrongNPC source epoch farcontact rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Submit has no public authorizationconstructor orwritableXP",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "reward commitfault AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "separateprocess rewardcrash AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic lethal fault AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "separate process lethal crash AfterCommitDirectorySync",
+      "status": "PASS"
+    }
+  ]
+}

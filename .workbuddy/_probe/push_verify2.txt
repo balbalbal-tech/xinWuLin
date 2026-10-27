@@ -1,0 +1,18 @@
+﻿BEFORE origin/main = 1961fd433e99ada95a0215d9f5e63dc72e88d398
+BEFORE ref file = 
+FETCH output = git : From https://github.com/balbalbal-tech/xinWuLin
+所在位置 行:445 字符: 638
++ ... Null; $f = (git -c "credential.helper=" fetch origin main 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (From https://gi...l-tech/xinWuLin 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ * branch              main       -> FETCH_HEAD
+   1961fd43..70327390  main       -> origin/main
+
+AFTER origin/main = 1961fd433e99ada95a0215d9f5e63dc72e88d398
+AFTER ref file = 
+AFTER status = ## main...origin/main [ahead 1]
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/

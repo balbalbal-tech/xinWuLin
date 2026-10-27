@@ -1,0 +1,82 @@
+{
+  "profile": "NEW-quest1203-authority-session-v1",
+  "recommendedProductionRoot": "server-business/WorldGuide1203Authority",
+  "actualDiskTests": 120,
+  "productionLayoutTests": 120,
+  "hostWired": false,
+  "engineRun": false,
+  "fileCount": 14,
+  "totalBytes": 42254,
+  "files": [
+    {
+      "path": "Directory.Build.props",
+      "bytes": 432,
+      "sha256": "ac0ed87a487a153ec72eec9669e2fa5bcc004df273cbd542e8a53b4124542585"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7336,
+      "sha256": "6d8a042f8673621be1cb0be4440c3c576f65fc0981e4b3169491e8f98c1126e7"
+    },
+    {
+      "path": "evidence/build.log",
+      "bytes": 1276,
+      "sha256": "392e20e8cc00ca9474d837e7c317b69d8225b17edf2bc75023e7bf994fb3b41c"
+    },
+    {
+      "path": "evidence/dependency-pins.json",
+      "bytes": 761,
+      "sha256": "c3d8d8f9e5eb4cd7c4fc437183498d680ff619abb21cbfd6e5851fc3a7e070fd"
+    },
+    {
+      "path": "evidence/production-layout-proof.json",
+      "bytes": 2770,
+      "sha256": "a7e11a6da6c06a4797d4e11fdbdeb318cfcfcee4d2668b7746ca1c8413d589cb"
+    },
+    {
+      "path": "evidence/tests.log",
+      "bytes": 78,
+      "sha256": "42cefb05632a45824b440c101f8eadee0b3c240dc32a27c59c1514729ec35e2e"
+    },
+    {
+      "path": "src/Adapter.csproj",
+      "bytes": 749,
+      "sha256": "ac32f09bc080abab4769cc384a81777a9f71fd1c680783f7aabe3e2fcdfcacba"
+    },
+    {
+      "path": "src/GuideSession.cs",
+      "bytes": 10123,
+      "sha256": "b630be75fcd89808168bac1f5e6e7a4f42e5deb1d04d8ce7a5223dcc88d4363e"
+    },
+    {
+      "path": "src/Wire.cs",
+      "bytes": 2898,
+      "sha256": "918cf4b54125fe3be6ed4897b180b1d3837db77cf4892047fb1c63ca72f3305f"
+    },
+    {
+      "path": "tests/Fixtures.cs",
+      "bytes": 4039,
+      "sha256": "f0a8f3406f4ea5b8f82d05259e208082bd29539bbba34130e10c6434809edb58"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 10709,
+      "sha256": "6f65969dd38417e4c32769b1497921b708852c3f6ed639ed187d022c389eb3ab"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 336,
+      "sha256": "448eadf9db81b3ff612320697229bfc2691e559243499bbf662ade20d242d05c"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 673,
+      "sha256": "71a50741951942469e603f059b9a4e60ff6442ab0423ab1b2e830e90ebf34648"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "run": "20261026T200914Z",
+  "failedCheck": "explicit_confirmation_button_repeats_NEW_replacement",
+  "cause": "QA read unity_source_text metadata instead of actual caption Label.Text; SourcePrefabView.SetSourceText only updates Text",
+  "productChangeRequired": false,
+  "actualFullCaptionVisibility": "not independently isolated by old combined assertion; preserve full visibility check and add detailed observations"
+}

@@ -1,0 +1,270 @@
+{
+  "status": "full-client-compile-PASS-runtime-NOT_RUN",
+  "profile": "NEW-all31-receipt-source-finished-v1",
+  "pureAssertions": 285,
+  "staticChecks": 15,
+  "compileCSharp": 1171,
+  "embeddedResources": 7,
+  "warnings": 0,
+  "errors": 0,
+  "baseAndDependencies": [
+    {
+      "path": "new-world-all31-integrated-host-20261026/manifest.json",
+      "bytes": 67753,
+      "sha256": "b7aa79afea00b2d5311ef54a6cf707d1b407b6836d8d9ecd8f490973f2e03a9e"
+    },
+    {
+      "path": "new-world-all31-combat-client-20261026/manifest.json",
+      "bytes": 7946,
+      "sha256": "083c8f0b6f78b17b772bd09ccc62642f0ff9f704949eb5d87263f0025bf80d4e"
+    },
+    {
+      "path": "new-world-combat-source-motion-r2-20261026/manifest.json",
+      "bytes": 2011,
+      "sha256": "2ddb16ca4e43d214f1bf5fa10c01bef8d5687e7301981c0ccc4fa1e336d8684f"
+    },
+    {
+      "path": "new-world-all31-combat-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "bytes": 2667008,
+      "sha256": "7579c583d8efc473ec747e8a08689d5d8a610ec61bf36cbfb3ac67a540937285"
+    }
+  ],
+  "binary": {
+    "path": "new-world-all31-source-motion-client-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "bytes": 14945792,
+    "sha256": "2b6a4a1887c35c2b24c6e11756aa175ef6eec2d2a884f6254d3862a107274178"
+  },
+  "files": [
+    {
+      "path": "new-world-all31-source-motion-client-20261026/README.md",
+      "bytes": 3830,
+      "sha256": "c67bbbfd6fedf8db89aa017c6d4a4637425ce6b53a75c6c8f4077b4e982f8934"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/build/source-pins.json",
+      "bytes": 339608,
+      "sha256": "43528cf46fb24a7902395f2bcfce7140a63085f5056348e6a7937c768911d66b"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/evidence/full-build-first-missing-reference.log",
+      "bytes": 464724,
+      "sha256": "e6607fdd0d1bb7efb42f50aac7dfa1e34f069fd752b588825eab006976f0ae38"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/evidence/full-build.log",
+      "bytes": 306,
+      "sha256": "9fcd80747a6463655352a241c309b138c0985f129e71b091ac97a5ce7e0daf29"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/evidence/pure-tests.log",
+      "bytes": 72,
+      "sha256": "55c3f05a6466dbc30040cd5dabf5526a1a8c1ab0552e9d179123824537b8324f"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/evidence/source-motion-resource-closure.json",
+      "bytes": 7528,
+      "sha256": "028a0f1dd1e33b9ed73e91eeaf6097a338bb8033a1f7f78a7e50756a9df4971e"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/evidence/static-checks.json",
+      "bytes": 578,
+      "sha256": "f3222a297a76f4f5920b43d9beb7d2e0ba73bf47a3425dd196a11a11c0b7b6b6"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/All31MotionState.cs",
+      "bytes": 6838,
+      "sha256": "c5e3ceb06e7a07da2f132bb434c86a36db0ff1d40c564534fefb3d6247db5f1e"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.All31Motion.cs",
+      "bytes": 634,
+      "sha256": "353511d40e60ef11d6ba3fc723aa1acf380e8b8e2f1fce4d15988dd032a77c4f"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "bytes": 5851,
+      "sha256": "020adff4b67c7077206df7804153142b4ca9ff98d32b756c45ea1c5d76724863"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/New_ConfiguredWorldMain.All31.cs",
+      "bytes": 4617,
+      "sha256": "c607d1017c0788cc74212824f5c737d7eed66ab1838d22b74597c1900d7100c2"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/New_ConfiguredWorldMain.All31Motion.cs",
+      "bytes": 1831,
+      "sha256": "7b70baa541f108ce8c0559fbe76cd77029d0d33ea57fdedc4b66b55ade08de49"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+      "bytes": 3081,
+      "sha256": "c590fb791866c3a705d25740733df785020a61990575aafd7918a1ecf614f523"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 36708,
+      "sha256": "8b751b0ce0ca4ef04af56894cf652236db519ceb696385e3db9f8e419ddf8c8b"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/World/ActorView.All31SourceMotion.cs",
+      "bytes": 5379,
+      "sha256": "9240819d5f5f357c9d74d1ca3b804cc9dafcd9ed83920a86f4b9c27c8163ebb0"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/overlay/client/World/All31SourceMotionPresentation.cs",
+      "bytes": 3564,
+      "sha256": "cb4794f707f736ead8985a595b5bea01cb45edad8af20f2d167efda238c0f064"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/scripts/check_boundaries.py",
+      "bytes": 2658,
+      "sha256": "631ba7825cb8866bb22172a60429b9183743b460fc61c2ed8a3b7fb24a840931"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/scripts/freeze.py",
+      "bytes": 1720,
+      "sha256": "580fbb1ea6342de60d0160d823478fde684c56fe36c844bc82e054699203fbec"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/scripts/prepare_compile.py",
+      "bytes": 2375,
+      "sha256": "41956b6c0fc5e74d7ff0cbc7c74a816c6ef98fd9391bd67b359f191a8805cc2e"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/tests/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/tests/Program.cs",
+      "bytes": 7566,
+      "sha256": "1cb26846ce8eba1244c96324a43f3208c37f11aa87471c9b5f7582bb0bdb2cb4"
+    },
+    {
+      "path": "new-world-all31-source-motion-client-20261026/tests/Tests.csproj",
+      "bytes": 886,
+      "sha256": "eaaedd79e004f8aa0fb3fda917426cc095d5261647d11b26125f59d290883968"
+    }
+  ],
+  "runtimeResources": [
+    {
+      "resource": "res://assets/characters/player_unity_1011.gltf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/player_unity_1011.gltf",
+      "bytes": 736301,
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/player_unity_1011.gltf",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/player_unity_1011.gltf",
+      "stagedBytes": 736301
+    },
+    {
+      "resource": "res://assets/characters/player_unity_1011.bin",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/player_unity_1011.bin",
+      "bytes": 1460480,
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/player_unity_1011.bin",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/player_unity_1011.bin",
+      "stagedBytes": 1460480
+    },
+    {
+      "resource": "res://assets/characters/textures/af1faf2ca7b9174e.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "bytes": 8323,
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "stagedBytes": 8323
+    },
+    {
+      "resource": "res://assets/characters/textures/4f4ab5e83064641f.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/4f4ab5e83064641f.png",
+      "bytes": 10499,
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/textures/4f4ab5e83064641f.png",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/textures/4f4ab5e83064641f.png",
+      "stagedBytes": 10499
+    },
+    {
+      "resource": "res://assets/characters/textures/4b84bbe1fba37b93.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "bytes": 34050,
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "stagedBytes": 34050
+    },
+    {
+      "resource": "res://assets/characters/textures/3ed8a31e4e6956c4.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "bytes": 23511,
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "stagedBytes": 23511
+    },
+    {
+      "resource": "res://assets/characters/monster_10019.gltf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/monster_10019.gltf",
+      "bytes": 190395,
+      "sha256": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/monster_10019.gltf",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/monster_10019.gltf",
+      "stagedBytes": 190395
+    },
+    {
+      "resource": "res://assets/characters/monster_10019.bin",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/monster_10019.bin",
+      "bytes": 301512,
+      "sha256": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/monster_10019.bin",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/monster_10019.bin",
+      "stagedBytes": 301512
+    },
+    {
+      "resource": "res://assets/characters/textures/8de1104bbce1fa20.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/8de1104bbce1fa20.png",
+      "bytes": 17560,
+      "sha256": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/textures/8de1104bbce1fa20.png",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/textures/8de1104bbce1fa20.png",
+      "stagedBytes": 17560
+    },
+    {
+      "resource": "res://assets/characters/manifest.json",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/characters/manifest.json",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/characters/manifest.json",
+      "stagedBytes": 1668151
+    },
+    {
+      "resource": "res://assets/fonts/simhei.ttf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/fonts/simhei.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/assets/fonts/simhei.ttf",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/assets/fonts/simhei.ttf",
+      "stagedBytes": 9753388
+    },
+    {
+      "resource": "res://SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "source": "new-world-combat-source-motion-20261026/overlay/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "stagedBytes": 178096
+    },
+    {
+      "resource": "res://SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "source": "endurance-camp-host/checkout/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30",
+      "sourcePath": "new-world-all31-integrated-host-20261026/build/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "stagedPath": "new-world-all31-source-motion-client-20261026/build/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "stagedBytes": 178096
+    }
+  ],
+  "fullSceneUiStaging": "Pending independent runtime integration; source-motion resources present",
+  "engineClaim": false
+}

@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "assertions": 14,
+  "failed": 2,
+  "checks": [
+    {
+      "mode": "clean",
+      "status": "FAIL",
+      "error": "System.Exception: ack must match actual valid durable publication\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Check|0_0(Boolean b, String message, \u003C\u003Ec__DisplayClass0_0\u0026) in /workspace/scratch/82170c2f696a/new-world-all31-disk-independent-review-20261026/tests/Program.cs:line 10\n   at Program.\u003CMain\u003E$(String[] args) in /workspace/scratch/82170c2f696a/new-world-all31-disk-independent-review-20261026/tests/Program.cs:line 20"
+    },
+    {
+      "mode": "valid-orphan",
+      "status": "FAIL",
+      "error": "System.Exception: ack must match actual valid durable publication\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Check|0_0(Boolean b, String message, \u003C\u003Ec__DisplayClass0_0\u0026) in /workspace/scratch/82170c2f696a/new-world-all31-disk-independent-review-20261026/tests/Program.cs:line 10\n   at Program.\u003CMain\u003E$(String[] args) in /workspace/scratch/82170c2f696a/new-world-all31-disk-independent-review-20261026/tests/Program.cs:line 20"
+    },
+    {
+      "mode": "corrupt-orphan",
+      "status": "PASS"
+    },
+    {
+      "mode": "context-changed",
+      "status": "PASS"
+    },
+    {
+      "mode": "wrong-generation",
+      "status": "PASS"
+    }
+  ]
+}

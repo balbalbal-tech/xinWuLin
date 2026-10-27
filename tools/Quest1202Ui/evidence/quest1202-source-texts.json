@@ -1,0 +1,46 @@
+{
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceLogicRef": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "enumGitBlob": "bce16437a6dff653e0a08054c87d4d1fc2112027",
+  "texts": [
+    {
+      "field": "QUEST_NAME",
+      "kind": 15,
+      "stringId": "64424510642",
+      "language": "stringCN",
+      "text": "血战天阴教",
+      "sha256": "af306b4f4f269b1f661296e3dc4868a0463644062124d9d16fbf08b3ac94f78d",
+      "status": "PRESENT"
+    },
+    {
+      "field": "QUEST_DESC",
+      "kind": 16,
+      "stringId": "68719477938",
+      "language": "stringCN",
+      "text": null,
+      "sha256": null,
+      "status": "MISSING_OR_EMPTY"
+    },
+    {
+      "field": "QUEST_TRACE_BAR",
+      "kind": 34,
+      "stringId": "146028889266",
+      "language": "stringCN",
+      "text": "学会使用武功，并且到附近杀死3个[00fc00]天阴死卫[-]。",
+      "sha256": "91ea9eb6ae341409a1bbff8d81b11cbb88895075910cf6b7a13fb764e7b8c168",
+      "status": "PRESENT"
+    }
+  ],
+  "sourceTableReceipt": {
+    "table": "string_text_list",
+    "offset": 912636,
+    "storedSha256": "2b8ec7a82304fbb67e681912b8dec00bd6bef89aba3498439d08dc8e7d7f94a8",
+    "compression": "deflate",
+    "decodedBytes": 11525512,
+    "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+    "declaredRows": 130767,
+    "decodedRows": 130767,
+    "duplicateKeys": 0,
+    "unreadBytes": 0
+  }
+}

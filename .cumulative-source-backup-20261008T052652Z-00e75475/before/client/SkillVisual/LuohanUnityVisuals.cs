@@ -1,0 +1,127 @@
+using Godot;
+using Jianxia2.Client.World;
+
+namespace Jianxia2.Client.SkillVisual;
+
+public readonly record struct SkillVisualFence(uint CharacterId, long SelectionEpoch, long LifecycleRevision);
+
+/// <summary>Opt-in presentation seam for an already validated server event. No timers infer a
+/// hit, no HP values enter this class, and no GS35/Unity11069 identity is asserted by this module.
+/// The caller owns authority validation and supplies a monotonic local selection epoch.</summary>
+public partial class LuohanUnityVisuals : Node
+{
+    private sealed record Active(long Cast, ActorView Caster, ActorView? Target, Node Node);
+    private readonly List<Active> _active = new();
+    private readonly HashSet<(long Cast, long Event, uint Actor, string Phase)> _seen = new();
+    private readonly HashSet<long> _cancelled = new();
+    private LuohanSourceData? _data;
+    private SkillVisualFence _fence;
+    private bool _enabled;
+    private long _highestEpoch;
+    public const int MaximumEventsPerContext = 4096;
+    public const int MaximumActiveVisuals = 32;
+    public bool AutomaticAdvance { get; set; } = true;
+    public string Diagnostic { get; private set; } = "inactive";
+    public int ActiveCount { get { Prune(); return _active.Count; } }
+    public int AcceptedEventCount => _seen.Count;
+    public SkillVisualFence CurrentFence => _fence;
+    public bool Activate(SkillVisualFence fence)
+    {
+        if (fence.CharacterId == 0 || fence.SelectionEpoch <= 0 || fence.LifecycleRevision < 0 || fence.SelectionEpoch < _highestEpoch)
+            return Reject("stale_or_invalid_context");
+        if (fence.SelectionEpoch == _highestEpoch)
+        {
+            if (!_enabled || fence.CharacterId != _fence.CharacterId || fence.LifecycleRevision < _fence.LifecycleRevision) return Reject("retired_context");
+            if (fence == _fence) return true;
+        }
+        ClearActive(); _seen.Clear(); _cancelled.Clear();
+        _fence = fence; _highestEpoch = fence.SelectionEpoch; _enabled = true; Diagnostic = "ready"; return true;
+    }
+    public bool PlayChant(SkillVisualFence fence, long castId, long eventId, ActorView caster)
+    {
+        if (!Admit(fence, castId, eventId, caster, "Chant")) return false;
+        LuohanSourceAnimation? animation = null;
+        try
+        {
+            _data ??= LuohanSourceData.Load();
+            animation = new LuohanSourceAnimation { AutomaticAdvance = false }; caster.AddChild(animation);
+            if (!animation.Initialize(caster, _data)) { animation.QueueFree(); return Reject("unsupported_original_actor_clip_binding"); }
+            _active.Add(new Active(castId, caster, null, animation));
+            _seen.Add((castId, eventId, caster.EntityId, "Chant")); Diagnostic = "original_unity_chant_playing"; return true;
+        }
+        catch (Exception error)
+        {
+            if (animation is not null && GodotObject.IsInstanceValid(animation)) animation.Stop();
+            return Reject("source_animation_failed:" + error.Message);
+        }
+    }
+    public bool PlayImpact(SkillVisualFence fence, long castId, long eventId, ActorView caster, ActorView target)
+    {
+        if (!Admit(fence, castId, eventId, target, "Hurt") || !Valid(caster)) return false;
+        LuohanMeshImpact? impact = null;
+        try
+        {
+            _data ??= LuohanSourceData.Load();
+            impact = new LuohanMeshImpact { AutomaticAdvance = false }; AddChild(impact); impact.Initialize(_data, target);
+            _active.Add(new Active(castId, caster, target, impact));
+            _seen.Add((castId, eventId, target.EntityId, "Hurt")); Diagnostic = "original_unity_hurt_playing"; return true;
+        }
+        catch (Exception error)
+        {
+            if (impact is not null && GodotObject.IsInstanceValid(impact)) impact.Stop();
+            return Reject("source_effect_failed:" + error.Message);
+        }
+    }
+    private bool Admit(SkillVisualFence fence, long cast, long eventId, ActorView actor, string phase)
+    {
+        Diagnostic = ""; Prune();
+        if (!_enabled || fence != _fence) return Reject("stale_context");
+        if (cast <= 0 || eventId <= 0 || !Valid(actor)) return Reject("invalid_event_actor");
+        if (_cancelled.Contains(cast)) return Reject("cancelled_cast");
+        if (_seen.Contains((cast, eventId, actor.EntityId, phase))) return Reject("duplicate_event");
+        // Never evict receipts and let a late duplicate replay. A new selected context resets this bound.
+        if (_seen.Count >= MaximumEventsPerContext || _active.Count >= MaximumActiveVisuals) return Reject("visual_capacity");
+        return true;
+    }
+    public override void _Ready() => ProcessPriority = 25;
+    public override void _Process(double delta) { if (AutomaticAdvance) Advance(delta); }
+    public void Advance(double delta)
+    {
+        if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
+        foreach (var item in _active.ToArray())
+        {
+            if (!Valid(item.Caster) || (item.Target is not null && !Valid(item.Target))) { CancelCast(item.Cast); continue; }
+            if (!GodotObject.IsInstanceValid(item.Node)) continue;
+            if (item.Node is LuohanSourceAnimation animation) animation.Advance(delta);
+            if (item.Node is LuohanMeshImpact impact) impact.Advance(delta);
+        }
+        Prune();
+    }
+    public void CancelCast(long castId)
+    {
+        if (castId <= 0) return;
+        if (_cancelled.Count >= MaximumEventsPerContext) { Invalidate(); return; }
+        _cancelled.Add(castId);
+        foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item.Node);
+        Prune();
+    }
+    public void Despawn(ActorView actor)
+    {
+        foreach (var item in _active.Where(a => a.Caster == actor || a.Target == actor).ToArray()) CancelCast(item.Cast);
+    }
+    /// <summary>Logout, disconnect, menu replacement, profile change or actor generation retirement.
+    /// Reactivation requires a strictly newer selection epoch; an old Changed cannot unlock it.</summary>
+    public void Invalidate() { ClearActive(); _enabled = false; Diagnostic = "retired_context"; }
+    private void ClearActive() { foreach (var item in _active) Stop(item.Node); _active.Clear(); }
+    private static void Stop(Node node)
+    {
+        if (!GodotObject.IsInstanceValid(node)) return;
+        if (node is LuohanMeshImpact impact) impact.Stop();
+        if (node is LuohanSourceAnimation animation) animation.Stop();
+    }
+    private void Prune() => _active.RemoveAll(a => !GodotObject.IsInstanceValid(a.Node) || a.Node.IsQueuedForDeletion()
+        || a.Node is LuohanMeshImpact { Finished: true } || a.Node is LuohanSourceAnimation { Finished: true });
+    private static bool Valid(ActorView actor) => GodotObject.IsInstanceValid(actor) && actor.IsInsideTree() && !actor.IsQueuedForDeletion();
+    private bool Reject(string reason) { Diagnostic = reason; return false; }
+    public override void _ExitTree() { Invalidate(); _data = null; }
+}

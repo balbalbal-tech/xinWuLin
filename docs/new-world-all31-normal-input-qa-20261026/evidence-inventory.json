@@ -1,0 +1,542 @@
+{
+  "schema": "NEW-all31-evidence-v1",
+  "fullRun": "20261026T224532Z",
+  "smokeRun": "20261026T224210Z",
+  "files": [
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/replay_guide_wire.py",
+      "bytes": 10342,
+      "sha256": "dc3c17466dbe3c63e031f8d9949128ab1ee7b2c8de26192b0cb95d446d671408"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/guide_codec.py",
+      "bytes": 1496,
+      "sha256": "71d56c642d4d79f48aa2e40c636fc1af368d887f86e7ba5a34b119d430638f87"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/audit_protocol_secrets.py",
+      "bytes": 3108,
+      "sha256": "688776bc559f16d296188e2fde681c5a9bc39c060987bfdf49835368b859f530"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/test_replay_all31_wire.py",
+      "bytes": 11310,
+      "sha256": "0f7af5d1e2b159a27f1c9d2867435b585fb83c723a67f967872c1827b397b7f9"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/health_evidence_all31.py",
+      "bytes": 3871,
+      "sha256": "2c3304032b7092be906ef9ce60d95f64051a97c825c50917322fe83ea1461f31"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/freeze_qa.py",
+      "bytes": 3646,
+      "sha256": "93fac974c9adf6e587fcf3e182e40c4222cc65c4dc102c015249dd46f749cdc3"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/test_health_evidence_all31.py",
+      "bytes": 1743,
+      "sha256": "4c4b8486a939ec4beeb0943dcaf6d4bc17fe6d7532b9dae5d06ebbbaf551fad6"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/capability_redaction.py",
+      "bytes": 2374,
+      "sha256": "9a9aa16d0a5b730940c34b967b5c8782ddaa538cee567be113f2b724af2da6c1"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/wire_observer.py",
+      "bytes": 11650,
+      "sha256": "5c6e6ed3f7d16bc8156693069ebe92eb712e5290085f045eefceffae0aada0e5"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/replay_all31_wire.py",
+      "bytes": 19773,
+      "sha256": "a7ecf4f103ad9e999bd3b11f31be9f1c0e2b4edc401de0ea369710ba217d85f9"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/test_identity_normalization.py",
+      "bytes": 1630,
+      "sha256": "75b4caa3dbd74448165a777af700c44611c4523bd436a7113c1ab225a7f3161c"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/run_root_serial.py",
+      "bytes": 10163,
+      "sha256": "b4e87720efe9b349396717c1aed1a4280ae4543225d826a9b3e4ad9e426dc7c8"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/test_observer_all31.py",
+      "bytes": 1024,
+      "sha256": "1c2b62812118c8359b43fe7d04bb728303fdc71650a6fca2122603667bc565d0"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/replay-all31-pins.json",
+      "bytes": 804,
+      "sha256": "c40897b2b9f0037240dab3430d4f6d179865f5bface5a599c93f0f3312a6e311"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/runtime-pins.json.gz",
+      "bytes": 1356650,
+      "sha256": "7ffca3dd2ce3374502a46a8b4a3c5b946dae13acd86f8b46427ac9eb20c4fc25"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/health-evidence-tests.json",
+      "bytes": 1113,
+      "sha256": "573fbce7603ab3c6d6862b4e97d663c1370fceff5e62b2b14934b370981db109"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/coverage-plan.json",
+      "bytes": 9547,
+      "sha256": "9354097607b8710dd9544d0962929bc1cc89d4d405ede4fd5a4380f9a9c290eb"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/combat-contact-plan.json",
+      "bytes": 5716,
+      "sha256": "07aeb063b2808631469395b3a061dd7130423024c2e0d95153f7b5d7b2f41880"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/observer-pure-tests.json",
+      "bytes": 454,
+      "sha256": "8beb80999932f9d77b60b0182a10d98c829cfd235dbb022b35f8ebd86d3a42a2"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/replay-all31-tests.json",
+      "bytes": 2597,
+      "sha256": "9625e1acab0fc0474e951630269e2ebe34a3d3a6e32999f9a13adb95ec1c3d79"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source1203-exact-expectations.json",
+      "bytes": 7241,
+      "sha256": "c01adf3c7b9d7a233c4a40bad68c082d2c73e6f9bc04998ce6c164e2da49a8f8"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/identity-normalization-tests.json",
+      "bytes": 869,
+      "sha256": "273898691e1cc8d19f1acf718fdc3f1d8539f89e416dd93ff4f7b7990481ff7c"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/native-contact-plan.json",
+      "bytes": 4985,
+      "sha256": "a67fd7e5ca8aa6e960ab288146d9f27fbfef37393ca256bbbdfffa90950589fb"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/qa/guide1203_acceptance.tscn",
+      "bytes": 250,
+      "sha256": "0487284789dc63172986ee1f1c3bcf484fd5e7b9de9c01c517bf6abe34923357"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/qa/guide1203_acceptance.gd",
+      "bytes": 95430,
+      "sha256": "0c6d26bfee4254b0e568edb850e853b3ed3683e0620a4b61e05b224900ef6e8d"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/qa/plan.json",
+      "bytes": 5096746,
+      "sha256": "ef46099bab2d59521334920426979c0563c06ae6c8c8a4c2b46c30758cb98b97"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/expected-coverage.json",
+      "bytes": 3636751,
+      "sha256": "e197b22e5c8ce836b1809c389150e3d349753f5e48bc73e5b899b62e0c69ce01"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/resource-closure.json",
+      "bytes": 4619872,
+      "sha256": "6d662d162bda4698a1b6dbfa9e8e5c014ad8ab4254384a2da2c156faa694bf49"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/manifest.json",
+      "bytes": 2112,
+      "sha256": "5f55d41c660521b4ca17a1d2bfc514a83e9f39b63f305649c598ac2302e8ae08"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/scripts/coverage.py",
+      "bytes": 14372,
+      "sha256": "4ce46b88eecc91377fae41f3b21659119c3482494e4787c41eae1bfd315b550e"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/scripts/test_coverage.py",
+      "bytes": 3928,
+      "sha256": "0b41a9f9c3c4a36c8fc79380a94987cc52cd80d97f957c016bebc3bc1b58c1d9"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/coverage-fixture/scripts/verify.py",
+      "bytes": 4121,
+      "sha256": "909398dc3acc99d63988d91a4342522b790ba70bd7fc5739ce2fb0a70c410910"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/verify_recorded_run.py",
+      "bytes": 5092,
+      "sha256": "a89f523c63abdabdfc5dd594964d3c56ff19207dd89539d9cad07d7a0a482505"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/test_packet.py",
+      "bytes": 3714,
+      "sha256": "fc6de8026e4c74b260b3145167059268f18527f160c5cc76ebd2ea90f50ea57f"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/packet-negative-tests.json",
+      "bytes": 1148,
+      "sha256": "a130564c1eda3740e0f1df688cca9c3ed4375363d9ab00fd681df4a825e02919"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/verification.json",
+      "bytes": 17732,
+      "sha256": "9ce66d8688671c6f8b34db351c93c17d9d8930a65af97ecb8365487a124af5eb"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/process-result.json",
+      "bytes": 6677,
+      "sha256": "24630fe1f17da71d8e6b1e8af7bc6ee231a150907e72782186327f96529f3e12"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/syntax-check.log",
+      "bytes": 78,
+      "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/pointer-result.json.gz",
+      "bytes": 127581,
+      "sha256": "e5d5656b29598ce60dcd70ccba9440aee1e8af646f9939646aeca28e1cbf9c36"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/wire.jsonl.gz",
+      "bytes": 48303,
+      "sha256": "6769f2da52a8006bbfb6a11d42f536c52aac6b54b1251a35e1cdebb79cc68bab"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/all31-wire-replay.json",
+      "bytes": 2340,
+      "sha256": "a14b4e0a22281f8403e6248fbd5d6a343fd744a778a12aadbd2d2e46bd66cedd"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/host.log",
+      "bytes": 789,
+      "sha256": "1d1e98f31c275188719baa11a0ddea8518610a779d7dbccd70470c10ecb3d69a"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/portable-wire-replay.json",
+      "bytes": 200,
+      "sha256": "cad0603e2d6c1a0816e9ab2e81c4e6d726095acc656d2fd9b951679984c60bdf"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/engine.log",
+      "bytes": 2189,
+      "sha256": "660838b634f9bada7a744000d9cfbabf71af64313746cafe36aa4406520ce243"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/fresh/all31-scene-coverage.json",
+      "bytes": 912,
+      "sha256": "2351d10d1dd24217fcc0b75c3586c23fdc87da6070b20468251b9cb37aa4f0fa"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/pointer-result.json.gz",
+      "bytes": 3197,
+      "sha256": "bf495edd0664cd3a44b6a4630e415d0e42569111fe53eaa17b1618daae02ee47"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/wire.jsonl.gz",
+      "bytes": 5956,
+      "sha256": "ad25610af23b183004ecfca1e889b3e38cab62813fda7af421428b71215d44e9"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/all31-wire-replay.json",
+      "bytes": 1220,
+      "sha256": "a558ef84417ab52f777a8ac17f22a25494ba8857888339102ffc9533cfd7d9a1"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/host.log",
+      "bytes": 789,
+      "sha256": "1d1e98f31c275188719baa11a0ddea8518610a779d7dbccd70470c10ecb3d69a"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/portable-wire-replay.json",
+      "bytes": 198,
+      "sha256": "361e636d9b8232755fc3bc57e91a51099d58b108f6802259bcc446bcc4ae561d"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/engine.log",
+      "bytes": 447,
+      "sha256": "cd7a1a0709dc42ddfcde70823cd1ca5c61af067ea46f96bfdc4ab65d5baab63e"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/smoke-run/reopened/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/process-result.json",
+      "bytes": 15995,
+      "sha256": "831b33f2b02865d297a03161f4639b2aefb8cb11e4a6283c2983718f0b6cd150"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/syntax-check.log",
+      "bytes": 78,
+      "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/pointer-result.json.gz",
+      "bytes": 508805,
+      "sha256": "c5a3170db6a1270424c363d914357b87c3eb69eef5e8048bfea3353fd9879dea"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/wire.jsonl.gz",
+      "bytes": 226983,
+      "sha256": "149a89704e011c3f86f3650d8caad61113257ac759441d956c07fddfea0883ed"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/all31-wire-replay.json",
+      "bytes": 8144,
+      "sha256": "bebfcd2e5df37ebf6f064b1585f52412d0392addc779a4a5ac3c9226e170807c"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/host.log",
+      "bytes": 789,
+      "sha256": "1d1e98f31c275188719baa11a0ddea8518610a779d7dbccd70470c10ecb3d69a"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/portable-wire-replay.json",
+      "bytes": 699,
+      "sha256": "5ce8a2fbed9e5db0aa99604518bf87243d146789c00c57922e447373b687c51f"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/engine.log",
+      "bytes": 10047,
+      "sha256": "a3d66b9bd3143a0e315a73e45041ae409a3baa7fe15376e8b7692608fb30617b"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/fresh/all31-scene-coverage.json",
+      "bytes": 4729,
+      "sha256": "2bdee6bf2da003e9f29005f5e9ec898707fecddc4cd733f3872a53f8b61c1407"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/pointer-result.json.gz",
+      "bytes": 3438,
+      "sha256": "5d53e7db813635d35beeba82bc0d9358a2c2d366bc1484db9f4c3d839c3d4667"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/wire.jsonl.gz",
+      "bytes": 6071,
+      "sha256": "efa232c9e7350acc693503541b17f91a420067c92afeba3de35c65bd5feb63ea"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/all31-wire-replay.json",
+      "bytes": 1793,
+      "sha256": "f206215dce36d030964492fa0f3571ce70e1c00898688c743cfe1324781325cf"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/host.log",
+      "bytes": 789,
+      "sha256": "1d1e98f31c275188719baa11a0ddea8518610a779d7dbccd70470c10ecb3d69a"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/portable-wire-replay.json",
+      "bytes": 648,
+      "sha256": "fca5f4641e7f189c1ed8b74e9ca668a8b1e1787bde018ef88fbe2daa0197f229"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/engine.log",
+      "bytes": 462,
+      "sha256": "e1f86db7fedbae6224026a6e624627bc1f7e47e33d7629141312af9c7b69a43e"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/full-run/reopened/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/failed-v1/process-result.json",
+      "bytes": 726,
+      "sha256": "50d2d9a6be4a02b530913c11b69238f37a12a8ea7146e7dc07b0bb8d55b3c24c"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/failed-v1/pointer-result.json.gz",
+      "bytes": 48811,
+      "sha256": "7a73219aa4c4c98a12a62c72020432b56bdb6d44d41d4f075c4ee3c08fdefc64"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/failed-v1/wire.jsonl.gz",
+      "bytes": 20301,
+      "sha256": "e178557ff6484f7fd9024e072245ff8efa6f3b0c6f5147791bb08a8a6e3390af"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v1-json-numeric-array-types/diagnosis.json",
+      "bytes": 377,
+      "sha256": "eaa6dae37c72121053fd950d95faf379c4b5cfcb1effedf32bf6ed5580131a6e"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v1-json-numeric-array-types/guide1203_acceptance.gd",
+      "bytes": 92978,
+      "sha256": "4bf58ec53244db87102fc5f2785fb6c22cdf5bf76d1178e01a96e5073ce2845e"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v1-json-numeric-array-types/run_root_serial.py",
+      "bytes": 10163,
+      "sha256": "b4e87720efe9b349396717c1aed1a4280ae4543225d826a9b3e4ad9e426dc7c8"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v1-json-numeric-array-types/runtime-pins.json.gz",
+      "bytes": 1356543,
+      "sha256": "977419d27ddbb4b803fbfd9f5b0692f836e7d21162f2cfed6226149f2745ecea"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v2-smoke-pass-before-readonly-hardening/guide1203_acceptance.gd",
+      "bytes": 94154,
+      "sha256": "736e5b60221af0a3c5fcb6125945cc633df6477f42af3177c3a3e70abb42249c"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v2-smoke-pass-before-readonly-hardening/run_root_serial.py",
+      "bytes": 10163,
+      "sha256": "b4e87720efe9b349396717c1aed1a4280ae4543225d826a9b3e4ad9e426dc7c8"
+    },
+    {
+      "path": "tools/new-world-all31-normal-input-qa-20261026/history/v2-smoke-pass-before-readonly-hardening/runtime-pins.json.gz",
+      "bytes": 1356549,
+      "sha256": "047ef77b478aa665de3f16263c1602489f0ad0d1ebee7524b2732328aee6b5dc"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/audit.py",
+      "bytes": 2103,
+      "sha256": "4abeeb2bc324c139e6e598e72d7066ba1d4eec8ff01e0fa693b3fc4eda065e05"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/extra-input-pins.json",
+      "bytes": 1374,
+      "sha256": "eaba27bb4c926774fac34a9175a106c709fb40b6794691b19d0a57263541c684"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/coverage.py",
+      "bytes": 3135,
+      "sha256": "84fadf772b88d1e944473a1296aa32ecf987f30c3d0381486eba1d2770eb564f"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/results.json",
+      "bytes": 12667,
+      "sha256": "5e300b643ab440f4beffa30b07355427a3670a97697e96e706bee6bc9e7861fe"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/README.md",
+      "bytes": 908,
+      "sha256": "e7cd81606d5a9dc286c3693d41c5c6ee66bc776c490969b44ea44666e169eca5"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/coverage-results.json",
+      "bytes": 4885,
+      "sha256": "e4fa170199f6bc7cb31f218cd542a95d5f0492fcdff1daa5d7b22154922eba42"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-final-independent-review-20261026/manifest.json",
+      "bytes": 926,
+      "sha256": "1a6564209cadbf2d6c82861194db405cc67758eb000c0b766a8ef8b67d04dec0"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/build.log",
+      "bytes": 223,
+      "sha256": "1df7baec2eaac175cf2e2b1bd9b61254a394fab9e86b7cde8515428e1ed15649"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/full-reopened.json",
+      "bytes": 473,
+      "sha256": "c8323c3a8193b2245564dbe890e748e313ae5b7040e7755fb988ebc48833d4e4"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/smoke-fresh.json",
+      "bytes": 630,
+      "sha256": "1915845f5f42e3e3d675b320cd38a5827de9b10bf7b5a5db23b8ddd76db98447"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/QuestRuntimeAudit.cs",
+      "bytes": 11309,
+      "sha256": "a775417423825eb729a291f9d3884595562bb9f348cbd03dbb4781a711ff71cb"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/full-fresh.json",
+      "bytes": 1320,
+      "sha256": "279dfbcc8d513032c7a66e809dee6678925377192e2797cf711e097ddbaaccde"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/smoke-reopened-missing-flag.json",
+      "bytes": 530,
+      "sha256": "8f767310a87f6b920970fac8be379db2e0d07c2c4dee477b2979f199ab874566"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/QuestRuntimeAudit.csproj",
+      "bytes": 734,
+      "sha256": "87ca066eb798fa5562f096e022b79c3116751a730dde6847e32d56ace38b0aa0"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/README.md",
+      "bytes": 895,
+      "sha256": "61e4ab8468ec0e12135258372411b1450492dd258c531b393fbb509fa8283180"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/smoke-reopened.json",
+      "bytes": 473,
+      "sha256": "c8323c3a8193b2245564dbe890e748e313ae5b7040e7755fb988ebc48833d4e4"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/manifest.json",
+      "bytes": 1706,
+      "sha256": "504498b6a79a3eb7de4fa8cb2b0a9f5df2c66e7f749c15359215b715c59e6261"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/build-reopen-phase.log",
+      "bytes": 223,
+      "sha256": "c43fbe75ae2171923961aa56577cbbba32222244419c254d38c64543f7ef7354"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/independent/new-world-all31-native-independent-review-20261026/input-pins.json",
+      "bytes": 7123,
+      "sha256": "85d90f3fc030a87a3b82283fe23450a6e403ebe19088b309414b457fb50dd6e3"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json",
+      "bytes": 1070659,
+      "sha256": "e34b45dfa998b41c46487a909a45c2a411b4151c0dd1ca3acb9591d34b5910ab"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/interaction-contract.json",
+      "bytes": 9506,
+      "sha256": "1c53f87b9046159e4ac53d48da627b5b0c2223bbdab9431878f11cb47790f245"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/manifest.json",
+      "bytes": 43509,
+      "sha256": "38348111f4350fcedc3ec22d7518d8cef9a2787ef940c227707e36e287c9aaff"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/clarification-manifest.json",
+      "bytes": 560,
+      "sha256": "ef289fadbd2bc4fc29682c51718fab2f7160fa35f6f2a60bb17a48afaa7e843e"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/scope-clarification.json",
+      "bytes": 1861,
+      "sha256": "d564c7524a08083e8b4d6b05aff9efc2dea000f775ee6875dceb38003cdbd51e"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/public-inputs/registry.json.gz",
+      "bytes": 697680,
+      "sha256": "cf45538a117d9dfe6fdcabea9eac7d24f25d51eed31c883c06997cff43b7c1b4"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/public-inputs/maps.json",
+      "bytes": 69033,
+      "sha256": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8"
+    },
+    {
+      "path": "docs/new-world-all31-normal-input-qa-20261026/README.md",
+      "bytes": 2898,
+      "sha256": "6527902f8b89dc6eccf31fe44e9211e515270cf195ad4abbdd5c2316898d259d"
+    }
+  ]
+}

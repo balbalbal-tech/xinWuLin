@@ -1,0 +1,218 @@
+{
+  "status": "PASS_NEW_QUEST1201_UI_AND_ACTUAL_HOST_RESTART_XP70_ONCE",
+  "preflight": {
+    "status": "READY_FROZEN_EXPLICIT",
+    "integrationManifestSha256": "ee0acc2f26b4e2ab469eb4974d8899e9d74e5a6d8892b28730794aa271f825b7",
+    "clientSha256": "926d34db8ca34f4bf6ce2389e7cecb9966161c87fe5e6d7b1cbf4263cae4fa42",
+    "sharedSha256": "d9e9b1a94b71b136c83d474492dd8052992ccd5d585a25159e46f42fdc46fc32",
+    "serverSha256": "25d50b50181eeb49cf0f25c85ea28e7add73ceb84f13c2c0675ad1a7f4382cb5",
+    "scriptPaths": 349,
+    "engineStarted": false,
+    "listenersStarted": false
+  },
+  "oldSavesAccessed": false,
+  "productBytesModified": false,
+  "phases": [
+    {
+      "phase": "fresh",
+      "engineExit": 0,
+      "auditExit": 0,
+      "checks": 4793,
+      "audit": {
+        "status": "PASS",
+        "serverStrictRoadCheck": true,
+        "renderFloatRepresentationAllowanceOnly": true,
+        "renderChordCheck": "analytic_original_triangle_interval_union_with_two_display_ULPs",
+        "navigationRulesRelaxed": false,
+        "serverCount": 536,
+        "renderCount": 4122,
+        "serverMaps": {
+          "1": 536
+        },
+        "renderMaps": {
+          "1": 4122
+        },
+        "npcOpens": 7,
+        "npcReads": 0,
+        "npcResults": 7,
+        "npcRejects": 0,
+        "taskTransitions": 3,
+        "rewardWrites": 1,
+        "questPages": 4,
+        "questCancelled": 6,
+        "questRejected": 0,
+        "questSnapshots": [
+          {
+            "phase": "NotAccepted",
+            "xp": 0,
+            "progress": 0,
+            "revision": 0,
+            "checkpoint": "4c4d497a27837fa7a385b267bb0c9714bc45d5391ea8d8785b7c494966e80c0f"
+          },
+          {
+            "phase": "NotAccepted",
+            "xp": 0,
+            "progress": 0,
+            "revision": 0,
+            "checkpoint": "4c4d497a27837fa7a385b267bb0c9714bc45d5391ea8d8785b7c494966e80c0f"
+          },
+          {
+            "phase": "NotAccepted",
+            "xp": 0,
+            "progress": 0,
+            "revision": 0,
+            "checkpoint": "4c4d497a27837fa7a385b267bb0c9714bc45d5391ea8d8785b7c494966e80c0f"
+          },
+          {
+            "phase": "Active",
+            "xp": 0,
+            "progress": 0,
+            "revision": 1,
+            "checkpoint": "a5f077bc5a52e3d777106d575dc26b2e87652071a3c4acd9f5852f7df6553a32"
+          },
+          {
+            "phase": "Active",
+            "xp": 0,
+            "progress": 0,
+            "revision": 1,
+            "checkpoint": "a5f077bc5a52e3d777106d575dc26b2e87652071a3c4acd9f5852f7df6553a32"
+          },
+          {
+            "phase": "Active",
+            "xp": 0,
+            "progress": 0,
+            "revision": 1,
+            "checkpoint": "a5f077bc5a52e3d777106d575dc26b2e87652071a3c4acd9f5852f7df6553a32"
+          },
+          {
+            "phase": "Active",
+            "xp": 0,
+            "progress": 0,
+            "revision": 1,
+            "checkpoint": "a5f077bc5a52e3d777106d575dc26b2e87652071a3c4acd9f5852f7df6553a32"
+          },
+          {
+            "phase": "Active",
+            "xp": 0,
+            "progress": 0,
+            "revision": 1,
+            "checkpoint": "a5f077bc5a52e3d777106d575dc26b2e87652071a3c4acd9f5852f7df6553a32"
+          },
+          {
+            "phase": "Ready",
+            "xp": 0,
+            "progress": 1,
+            "revision": 2,
+            "checkpoint": "2c7baa0429381e28212c94c7ad4235b711dd744965b316ec2aa3f94661ba6386"
+          },
+          {
+            "phase": "Completed",
+            "xp": 70,
+            "progress": 1,
+            "revision": 3,
+            "checkpoint": "18067503a39893cd13dc38b2f74332b8e911258357629396c1f4b12963864ecd"
+          }
+        ],
+        "reopened": false,
+        "questCommittedActions": [
+          "Accept",
+          "Talk",
+          "Submit"
+        ],
+        "acceptedRoutes": 88,
+        "renderSegments": 4121,
+        "representationalSegments": 0,
+        "representationalBoundarySamples": 0,
+        "representationalExamples": [],
+        "errors": [],
+        "errorCount": 0
+      },
+      "portableWireReplay": {
+        "status": "PASS_PORTABLE_WIRE_REPLAY",
+        "reopened": false,
+        "commits": [
+          "Accept",
+          "Talk",
+          "Submit"
+        ],
+        "rewardWrites": 1,
+        "pages": 4,
+        "cancelled": 6,
+        "snapshots": 10,
+        "finalPhase": "Completed",
+        "finalExperience": 70,
+        "renderingAndNavigationClaim": false
+      }
+    },
+    {
+      "phase": "reopened",
+      "engineExit": 0,
+      "auditExit": 0,
+      "checks": 22,
+      "audit": {
+        "status": "PASS",
+        "serverStrictRoadCheck": true,
+        "renderFloatRepresentationAllowanceOnly": true,
+        "renderChordCheck": "analytic_original_triangle_interval_union_with_two_display_ULPs",
+        "navigationRulesRelaxed": false,
+        "serverCount": 4,
+        "renderCount": 21,
+        "serverMaps": {
+          "1": 4
+        },
+        "renderMaps": {
+          "1": 21
+        },
+        "npcOpens": 1,
+        "npcReads": 0,
+        "npcResults": 1,
+        "npcRejects": 0,
+        "taskTransitions": 0,
+        "rewardWrites": 0,
+        "questPages": 0,
+        "questCancelled": 0,
+        "questRejected": 0,
+        "questSnapshots": [
+          {
+            "phase": "Completed",
+            "xp": 70,
+            "progress": 1,
+            "revision": 3,
+            "checkpoint": "18067503a39893cd13dc38b2f74332b8e911258357629396c1f4b12963864ecd"
+          }
+        ],
+        "reopened": true,
+        "questCommittedActions": [],
+        "acceptedRoutes": 0,
+        "renderSegments": 20,
+        "representationalSegments": 0,
+        "representationalBoundarySamples": 0,
+        "representationalExamples": [],
+        "errors": [],
+        "errorCount": 0
+      },
+      "portableWireReplay": {
+        "status": "PASS_PORTABLE_WIRE_REPLAY",
+        "reopened": true,
+        "commits": [],
+        "rewardWrites": 0,
+        "pages": 0,
+        "cancelled": 0,
+        "snapshots": 1,
+        "finalPhase": "Completed",
+        "finalExperience": 70,
+        "renderingAndNavigationClaim": false
+      }
+    }
+  ],
+  "hostRestarts": [
+    {
+      "previousPid": 26,
+      "newPid": 88,
+      "samePrivateSaveDirectory": true,
+      "previousProcessExitedBeforeRestart": true
+    }
+  ],
+  "frozenInputsUnchanged": true,
+  "allOwnedProcessesStopped": true
+}

@@ -1,0 +1,20 @@
+﻿=== ls-remote refs/heads/main ===
+70327390dc5e4071ee8296ab98157fa1f230eeb2	refs/heads/main
+=== fetch origin/main ===
+git : From https://github.com/balbalbal-tech/xinWuLin
+所在位置 行:445 字符: 519
++ ... im(); $f = (git -c "credential.helper=" fetch "https://$user`:$pw@git ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (From https://gi...l-tech/xinWuLin 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   1961fd43..70327390  main       -> origin/main
+=== status -sb ===
+## main...origin/main [ahead 1]
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/
+=== local origin/main ===
+1961fd433e99ada95a0215d9f5e63dc72e88d398
+=== HEAD ===
+70327390dc5e4071ee8296ab98157fa1f230eeb2

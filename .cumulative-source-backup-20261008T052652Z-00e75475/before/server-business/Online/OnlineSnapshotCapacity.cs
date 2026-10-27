@@ -1,0 +1,88 @@
+using System.Text.Json;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.WantedCombat;
+using Jianxia2.BusinessScripts;
+using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
+
+namespace Jianxia2.BusinessHost;
+
+// NEW shared admission policy, not rollback of source effects. Every admitted
+// operation fits its complete bounded delta while retaining one terminal source
+// invocation for every actionable canonical assignment. Only that assignment's
+// terminal invocation may spend its reservation; new acceptance reserves it first.
+internal static class OnlineSnapshotCapacity
+{
+    internal const int MaximumBytes = 8 * 1024 * 1024;
+    // Eight <=24KiB NPC events, their additional snapshot indentation, one
+    // <=512-byte actor growth, party/scalar growth, and a map-entry receipt fit.
+    internal const int NpcEntryGrowthBytes = 256 * 1024;
+    internal const int WantedEntryGrowthBytes = 64 * 1024;
+    internal const int AccountGrowthBytes = 1024;
+
+    internal static bool HasLifecycleReservation(StoredWantedLifecycle profile) =>
+        !profile.RecoveryBlocked && (profile.Tasks[1100] == 1 ||
+            profile.Timer500 is { State: "running" } || profile.Region600 is { State: "registered" });
+
+    internal static long LifecycleReserveBytes(OnlineState state, int perProfile,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false)
+    {
+        long owners = state.WantedLifecycles.Count(p => p.Key != spendingLifecycle && HasLifecycleReservation(p.Value));
+        return checked((owners + (addsLifecycleReservation ? 1 : 0)) * perProfile);
+    }
+
+    internal static long WarrantReserveBytes(OnlineState state) =>
+        checked((long)state.WantedWarrants.Values.Count(p => WantedWarrantService.Pending(p.Receipt)) * WantedWarrantService.SnapshotGrowthReserveBytes);
+
+    internal static long RecoverySourceReserveBytes(OnlineState state, int perProfile, uint? spending = null) =>
+        checked((long)state.WantedRecoveries.Values.Count(p => p.CharacterId != spending && WantedRecoveryService.Pending(p.Receipt) &&
+            p.Receipt is { CancelRequired: true, CancelOperationId.Length: 0 }) * perProfile);
+
+    internal static long RecoveryReserveBytes(OnlineState state, uint? spending = null) =>
+        checked((long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * WantedRecoveryPolicy.SnapshotGrowthReserveBytes +
+            RecoverySourceReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spending));
+
+    internal static long GrowthReserveBytes(OnlineState state) => checked((long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * PlayerGrowthService.SnapshotGrowthReserveBytes);
+
+    internal static int Bytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json).Length;
+
+    internal static bool CanAdmit(OnlineState state, int growthBytes, int retiredBytes = 0,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false)
+    {
+        if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
+        return (long)Bytes(state) - retiredBytes + growthBytes +
+            LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
+            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) + RecoveryReserveBytes(state, spendingLifecycle) + GrowthReserveBytes(state) <= MaximumBytes;
+    }
+
+    internal static bool CanAdmitActor(OnlineState state, int growthBytes,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false) =>
+        (long)NpcLearningService.ActorDataBytes(state.Gameplay) + growthBytes +
+        LifecycleReserveBytes(state, WantedTurnInService.ActorGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
+        (long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * 1024 + (long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * 1024 <= NpcLearningService.MaximumActorDataBytes;
+
+    internal static string? NpcAdmission(OnlineState state, string entry)
+    {
+        if (!CanAdmitActor(state, entry == "wanted-recovery" ? 0 : NpcLearningService.ActorGrowthReserveBytes)) return "actor_data_budget_exceeded";
+        return CanAdmit(state, entry == "server-position" ? WantedMapEntryPersistence.MovementSnapshotReserveBytes : entry == "wanted-warrant" ? WantedWarrantService.SnapshotGrowthReserveBytes : entry == "wanted-recovery" ? 0 : NpcEntryGrowthBytes)
+            ? null : "online_snapshot_budget";
+    }
+
+    // Staged NEW transactions may shrink an already crowded legacy snapshot.
+    // They may not worsen the protected capacity deficit or exceed the reader cap.
+    internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
+    {
+        int bytes = Bytes(state);
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state);
+        return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
+    }
+
+    internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state);
+
+    internal static void RequireImportRoom(OnlineState state)
+    {
+        if (!CanAdmit(state, 0)) throw new InvalidDataException("online_snapshot_budget");
+        if (!CanAdmitActor(state, 0)) throw new InvalidDataException("actor_data_budget_exceeded");
+    }
+}

@@ -1,0 +1,101 @@
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CityTour;
+using Jianxia2.BusinessScripts;
+
+namespace Jianxia2.BusinessHost.StarterStory;
+
+internal sealed partial class StarterStoryService
+{
+    // Add this validator to BusinessStore.Validate for all loads and writes. It
+    // cannot be deferred until the first story request: partial/tampered snapshots
+    // must fail cold admission rather than expose a reward-replay opportunity.
+    internal static void Validate(OnlineState state)
+    {
+        foreach (var (id, player) in state.AdventurePlayers)
+        {
+            if (!state.Gameplay.Actors.TryGetValue(id, out var actor)) throw new InvalidDataException("starter_actor_missing");
+            ValidatePlayer(player, actor);
+        }
+    }
+    private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor)
+    {
+        if (p.Tasks is null || p.Tasks.Count != AdventureInitialPolicy.TaskIds.Count || AdventureInitialPolicy.TaskIds.Any(id => !p.Tasks.ContainsKey(id)))
+            throw new InvalidDataException("starter_tasks_incomplete");
+        CityTourPolicy.ValidateAdoption(p);
+        IReadOnlyList<int> sequence = p.CityTour is null ? new[] { 261, 262, 263 } : CityTourPolicy.FullTaskIds;
+        long allBits = sequence.Aggregate(0L, (mask, id) => mask | StarterStoryPolicy.CompletionMask(id));
+        if ((p.Tasks[3016] & ~allBits) != 0 || p.Tasks[2956] != 0 &&
+            (p.Tasks[2956] is < int.MinValue or > int.MaxValue || !sequence.Contains((int)p.Tasks[2956])) ||
+            p.Tasks[3359] < 0 || p.Tasks[3359] > sequence.Count || p.Tasks[3378] is < int.MinValue or > int.MaxValue ||
+            Enumerable.Range(2978, 30).Any(id => p.Tasks[id] != 0)) throw new InvalidDataException("starter_task_domain");
+        var active = Enumerable.Range(2968, 10).Select(id => p.Tasks[id]).Where(value => value != 0).ToArray();
+        if (active.Length > 1 || active.Any(id => id < int.MinValue || id > int.MaxValue || !sequence.Contains((int)id)) ||
+            active.Any(id => Complete(p, checked((int)id)))) throw new InvalidDataException("starter_active_task_domain");
+        int completed = sequence.Count(id => Complete(p, id));
+        if (sequence.Take(completed).Any(id => !Complete(p, id)) ||
+            (active.Length == 1 && (completed >= sequence.Count || active[0] != sequence[completed])) ||
+            p.Tasks[3359] != completed + active.Length)
+            throw new InvalidDataException("starter_task_progress_order");
+        if (p.CityTour is not null && (!Complete(p, 263) || !(Complete(p, 264) || active.Contains(264))))
+            throw new InvalidDataException("city_adoption_without_entry");
+        // Source3378 is untouched until task263 acceptance; afterwards both source
+        // writes set it to0. Its previous value is not guessed on older phases.
+        if ((Complete(p, 263) || active.Contains(263)) && p.Tasks[3378] != 0)
+            throw new InvalidDataException("starter_task3378_partial");
+        if (p.Experience is < 0 or > StarterStoryPolicy.ExperienceCap || actor.Economy?.Cash is null || actor.Economy.Cash < 0)
+            throw new InvalidDataException("starter_reward_domain");
+        AdventureCreationService.ValidateInventory(p.Inventory, actor.Level);
+        CityTourPolicy.ValidateCompletions(p, id => Complete(p, id));
+        var rewards = p.Inventory.Items.Values.Where(item =>
+            item.SourceCatalogSha256 == StarterStoryCatalog.SourceSha256 ||
+            (item.Genre == StarterStoryCatalog.RewardGenre && item.Detail == StarterStoryCatalog.RewardDetail && item.Particular == StarterStoryCatalog.RewardParticular)).ToArray();
+        // Completion records history, not current assets. Later legitimate
+        // spending, growth, trading or consumption may remove the reward/balance.
+        // Only instances actually held now have their pinned metadata checked.
+        if (rewards.Any(item => !IsSourceWeapon(item)))
+            throw new InvalidDataException("starter_reward_item_binding");
+        foreach (var item in p.Inventory.Items.Values)
+        {
+            var definition = CityTourPolicy.ItemDefinition(item);
+            if (definition is not null || item.SourceCatalogSha256 == CityTourCatalog.SourceSha256)
+                if (p.CityTour is null || definition is null || !CityTourPolicy.IsPinnedItem(item, definition))
+                    throw new InvalidDataException("city_reward_item_binding");
+        }
+    }
+
+    private StarterStoryView Project(StoredAdventurePlayer player, LearningActor actor, string npcKey)
+    {
+        var tasks = catalog.Definitions.Values.OrderBy(task => task.Id).Select(task =>
+        {
+            string accept = AcceptCode(player, actor, npcKey, task.Id), finish = FinishCode(player, actor, npcKey, task.Id);
+            return new StarterStoryTaskView(task.Id, task.Name, task.FromKey, task.ToKey, ActiveSlot(player, task.Id) != 0,
+                Complete(player, task.Id), ObjectiveMet(player, task.Id), accept.Length == 0, finish.Length == 0, accept, finish,
+                RenderDialogue(task.AcceptDialogue, task.FromNpc, state.Characters[player.CharacterId].Name),
+                RenderDialogue(task.FinishDialogue, task.ToNpc, state.Characters[player.CharacterId].Name));
+        }).ToArray();
+        var items = player.Inventory.Items.Values.OrderBy(item => item.InstanceId).Select(item => new StarterStoryItemView(
+            item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name, item.Quantity,
+            player.Inventory.BagSlots.IndexOf(item.InstanceId),
+            player.Inventory.Equipment.SingleOrDefault(pair => pair.Value == item.InstanceId).Key,
+            item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray();
+        return new(player.CharacterId, player.CharacterGeneration, player.Revision, actor.Level, player.Experience, actor.Economy!.Cash!.Value,
+            player.Inventory.FreeCells, player.Inventory.CurrentWeight, player.Inventory.MaximumWeight, player.Tasks[3359], player.Tasks[3378],
+            Array.AsReadOnly(tasks), Array.AsReadOnly(items), Complete(player, 261) ? 1 : 0,
+            catalog.CityTour is null ? StarterStoryCatalog.SourceSha256 : CityTourCatalog.SourceSha256,
+            catalog.CityTour is null ? StarterStoryPolicy.Id : CityTourPolicy.Id,
+            player.CityTour is not null && (Complete(player, 268) || ActiveSlot(player, 268) != 0) ? 1 : 0, player.Inventory.Version);
+    }
+
+    // Source gtask_head845–848 substitutes NpcName, GetSafeName and <sex>.
+    // Source gf_GetPlayerSexName returns 大侠 for Sex1. Supported production
+    // players are male only. Safe-name escaping below is an explicit NEW
+    // presentation policy because native GetSafeName behavior is unproved.
+    private static IReadOnlyList<string> RenderDialogue(IReadOnlyList<string> source, string npcName, string playerName)
+    {
+        string safe = playerName.Replace('<', '＜').Replace('>', '＞').Replace('[', '［').Replace(']', '］');
+        return Array.AsReadOnly(source.Select(line => line
+            .Replace("NpcName", "<color=green>" + npcName + "<color>", StringComparison.Ordinal)
+            .Replace("PlayerName", "<color=green>" + safe + "<color>", StringComparison.Ordinal)
+            .Replace("<sex>", "大侠", StringComparison.Ordinal)).ToArray());
+    }
+}

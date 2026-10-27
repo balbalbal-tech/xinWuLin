@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "int",
+      "passed": true
+    },
+    {
+      "name": "JSON integral float",
+      "passed": true
+    },
+    {
+      "name": "uint32max",
+      "passed": true
+    },
+    {
+      "name": "zero",
+      "passed": true
+    },
+    {
+      "name": "negative",
+      "passed": true
+    },
+    {
+      "name": "fractional",
+      "passed": true
+    },
+    {
+      "name": "NaN",
+      "passed": true
+    },
+    {
+      "name": "infinity",
+      "passed": true
+    },
+    {
+      "name": "overflow",
+      "passed": true
+    },
+    {
+      "name": "string",
+      "passed": true
+    },
+    {
+      "name": "bool",
+      "passed": true
+    },
+    {
+      "name": "all31fourIdentityLists_JSON_float_exact_integer_equivalence",
+      "passed": true
+    }
+  ],
+  "duplicatesPreserved": true,
+  "gameOrServerStarted": false
+}

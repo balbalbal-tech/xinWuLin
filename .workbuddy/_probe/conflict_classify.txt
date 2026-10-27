@@ -1,0 +1,111 @@
+== 68 'unknown local value' conflicts: which baseline does the LF-normalized disk match? ==
+  delivered1104 : 3
+  delivered1063 : 1
+  delivered973  : 4
+  stable785     : 9
+  main1961      : 50
+  NONE          : 1
+
+== detail ==
+  README.md                                                    -> delivered973  (disk 9629B, lf 9491B)
+  client/Business/AdventureCreationController.cs               -> main1961  (disk 6435B, lf 6334B)
+  client/Business/AdventureEnvelope.cs                         -> main1961  (disk 11566B, lf 11435B)
+  client/Business/AdventureMovementController.cs               -> main1961  (disk 9082B, lf 8940B)
+  client/Business/AdventureNpcAssets.cs                        -> stable785  (disk 4226B, lf 4169B)
+  client/Business/AdventureView.cs                             -> main1961  (disk 12510B, lf 12312B)
+  client/Business/AdventureWorldController.cs                  -> main1961  (disk 5419B, lf 5339B)
+  client/Business/BusinessMain.StarterStory.cs                 -> main1961  (disk 14614B, lf 14423B)
+  client/Business/BusinessMain.Training.cs                     -> stable785  (disk 7966B, lf 7839B)
+  client/Business/BusinessMain.cs                              -> main1961  (disk 22893B, lf 22535B)
+  client/Business/CityTourNpcAssets.cs                         -> main1961  (disk 5889B, lf 5820B)
+  client/Business/StarterStoryEnvelope.cs                      -> main1961  (disk 10891B, lf 10797B)
+  client/QA/CityTourControllerLiveAcceptance.cs                -> main1961  (disk 35469B, lf 35045B)
+  client/QA/run_city_tour_live.py                              -> main1961  (disk 14377B, lf 14152B)
+  client/QA/run_source_ui_slice1_probe.sh                      -> main1961  (disk 4507B, lf 4438B)
+  client/SkillVisual/LuohanMeshImpact.cs                       -> main1961  (disk 6790B, lf 6673B)
+  client/SkillVisual/LuohanSourceData.cs                       -> main1961  (disk 6796B, lf 6701B)
+  client/SkillVisual/LuohanSourceHashes.cs                     -> main1961  (disk 361B, lf 354B)
+  client/SkillVisual/LuohanUnityVisuals.cs                     -> main1961  (disk 7171B, lf 7044B)
+  client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs         -> main1961  (disk 21147B, lf 20915B)
+  client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn       -> None  (disk 224B, lf 220B)
+  client/SkillVisual/README.md                                 -> main1961  (disk 10401B, lf 10342B)
+  client/SkillVisual/Source/luohan-unity.json                  -> main1961  (disk 108150B, lf 108149B)
+  client/SkillVisual/Source/provenance.json                    -> main1961  (disk 6568B, lf 6431B)
+  client/UI/GameUi.Adventure.cs                                -> main1961  (disk 5828B, lf 5746B)
+  client/UI/GameUi.AdventureCreation.cs                        -> main1961  (disk 5110B, lf 5038B)
+  client/UI/GameUi.CharacterPresentation.cs                    -> main1961  (disk 14554B, lf 14335B)
+  client/UI/GameUi.Source.cs                                   -> delivered1104  (disk 11764B, lf 11681B)
+  client/UI/GameUi.SourceCharacters.cs                         -> delivered1104  (disk 12993B, lf 12883B)
+  client/UI/GameUi.StarterStory.cs                             -> stable785  (disk 18512B, lf 18278B)
+  client/UI/GameUi.Views.cs                                    -> delivered1063  (disk 14710B, lf 14554B)
+  client/UI/GameUi.cs                                          -> stable785  (disk 8348B, lf 8233B)
+  client/World/ActorView.Training.cs                           -> main1961  (disk 1447B, lf 1421B)
+  client/World/SourceModelLoader.cs                            -> main1961  (disk 13275B, lf 13058B)
+  client/World/SourceRenderOrder.cs                            -> delivered1104  (disk 2676B, lf 2627B)
+  client/assets/ui/source/runtime-item-icons.json              -> delivered973  (disk 14961B, lf 14354B)
+  client/project.godot                                         -> stable785  (disk 795B, lf 769B)
+  server-business/ModernLua/PlayerGrowthLuaVm.cs               -> stable785  (disk 6680B, lf 6575B)
+  server-business/ModernLua/native/growth_lua.c                -> stable785  (disk 9371B, lf 9251B)
+  server-business/Online/Adventure/AdventureCreationService.cs -> main1961  (disk 11180B, lf 11056B)
+  server-business/Online/Adventure/AdventureInitialPolicy.cs   -> main1961  (disk 3716B, lf 3676B)
+  server-business/Online/Adventure/AdventureMovementService.cs -> main1961  (disk 17148B, lf 16867B)
+  server-business/Online/Adventure/AdventurePlayerState.cs     -> main1961  (disk 4855B, lf 4764B)
+  server-business/Online/BusinessEntry.cs                      -> main1961  (disk 12100B, lf 12013B)
+  server-business/Online/BusinessServer.Adventure.cs           -> main1961  (disk 8544B, lf 8420B)
+  server-business/Online/BusinessServer.Growth.cs              -> main1961  (disk 5209B, lf 5117B)
+  server-business/Online/BusinessServer.Lifecycle.cs           -> main1961  (disk 9681B, lf 9528B)
+  server-business/Online/BusinessServer.StarterStory.cs        -> main1961  (disk 18008B, lf 17757B)
+  server-business/Online/BusinessServer.cs                     -> main1961  (disk 38660B, lf 38245B)
+  server-business/Online/BusinessStore.Adventure.cs            -> main1961  (disk 3981B, lf 3932B)
+  server-business/Online/BusinessStore.cs                      -> main1961  (disk 13343B, lf 13188B)
+  server-business/Online/CityTour/CityTourCatalog.cs           -> main1961  (disk 10192B, lf 10057B)
+  server-business/Online/CityTour/CityTourContacts.cs          -> main1961  (disk 3105B, lf 3060B)
+  server-business/Online/CityTour/CityTourPolicy.cs            -> main1961  (disk 9490B, lf 9354B)
+  server-business/Online/Jianxia2.BusinessHost.csproj          -> main1961  (disk 917B, lf 909B)
+  server-business/Online/OnlineSnapshotCapacity.cs             -> main1961  (disk 6015B, lf 5927B)
+  server-business/Online/StarterStory/StarterStoryCatalog.cs   -> main1961  (disk 8486B, lf 8368B)
+  server-business/Online/StarterStory/StarterStoryModels.cs    -> main1961  (disk 3004B, lf 2965B)
+  server-business/Online/StarterStory/StarterStoryService.CityTour.cs -> main1961  (disk 3949B, lf 3892B)
+  server-business/Online/StarterStory/StarterStoryService.Validation.cs -> main1961  (disk 7480B, lf 7379B)
+  server-business/Online/StarterStory/StarterStoryService.cs   -> main1961  (disk 20801B, lf 20510B)
+  shared/AdventureProtocol.cs                                  -> main1961  (disk 3239B, lf 3187B)
+  shared/Protocol.cs                                           -> main1961  (disk 18266B, lf 18126B)
+  shared/StarterStoryProtocol.cs                               -> main1961  (disk 3617B, lf 3551B)
+  tests/AdventureClientWire/AdventureClientWire.Tests.csproj   -> stable785  (disk 584B, lf 580B)
+  tests/StarterStory/Program.cs                                -> delivered973  (disk 27748B, lf 27449B)
+  tests/StarterStory/StoryFixture.cs                           -> delivered973  (disk 9747B, lf 9606B)
+  tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj -> stable785  (disk 681B, lf 677B)
+
+== tscn deep dive: client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn ==
+  disk bytes=224 crlf=4 lf=0
+  disk lf-normalized sha1blob = e6f1d4b7171376bb51eca89977c12fba2b26d14c
+
+  main1961: {"exists": false}
+  stable785: {"exists": false}
+  delivered973: {"exists": true, "bytes": 212, "sha256": "f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757", "gitBlob": "6de205d2752f5198bc2fd9b62224726fd391d70c"}
+  delivered1063: {"exists": true, "bytes": 212, "sha256": "f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757", "gitBlob": "6de205d2752f5198bc2fd9b62224726fd391d70c"}
+  delivered1104: {"exists": true, "bytes": 212, "sha256": "f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757", "gitBlob": "6de205d2752f5198bc2fd9b62224726fd391d70c"}
+  final: bytes=212 sha=f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757 blob=6de205d2752f5198bc2fd9b62224726fd391d70c
+
+  expected delivered blob: 6de205d2752f5198bc2fd9b62224726fd391d70c
+  expected blob NOT in local odb (cannot diff locally)
+
+  payload copy: 212B sha1blob=6de205d2752f5198bc2fd9b62224726fd391d70c
+  payload == expected blob: True
+  ---- payload content ----
+  | [gd_scene load_steps=2 format=3]
+  | 
+  | [ext_resource type="Script" path="res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs" id="1"]
+  | 
+  | [node name="LuohanUnityVisualAcceptance" type="Node3D"]
+  | script = ExtResource("1")
+
+  ---- current disk (lf-normalized) content ----
+  | [gd_scene load_steps=2 format=3]
+  | [ext_resource type="Script" path="res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs" id="1_test"]
+  | [node name="LuohanUnityVisualAcceptance" type="Node3D"]
+  | script = ExtResource("1_test")
+
+  HEAD blob: e6f1d4b7171376bb51eca89977c12fba2b26d14c
+  git log --follow (last 5):
+    7a2758aa Add normal character creation and click-only Quanzhou travel

@@ -1,0 +1,222 @@
+{
+  "status": "FAIL",
+  "passed": 52,
+  "failed": 1,
+  "tests": [
+    {
+      "name": "no_null_authentication_bypass",
+      "passed": true
+    },
+    {
+      "name": "unbound_null_attack_rejected",
+      "passed": true
+    },
+    {
+      "name": "one_valid_attack_server_damage_only",
+      "passed": true
+    },
+    {
+      "name": "foreign_owner_binding_rejected",
+      "passed": true
+    },
+    {
+      "name": "foreign_handle_rejected",
+      "passed": true
+    },
+    {
+      "name": "rebinding_retires_old_handle",
+      "passed": true
+    },
+    {
+      "name": "owner_alive_required",
+      "passed": true
+    },
+    {
+      "name": "strict_world_revision",
+      "passed": true
+    },
+    {
+      "name": "wrong_epoch_rejected",
+      "passed": true
+    },
+    {
+      "name": "portal1087_collision_rejected",
+      "passed": true
+    },
+    {
+      "name": "npc_target_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_generation_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_target_revision_rejected",
+      "passed": true
+    },
+    {
+      "name": "range_boundary_admitted",
+      "passed": true
+    },
+    {
+      "name": "range_above_boundary_rejected",
+      "passed": true
+    },
+    {
+      "name": "nan_owner_rejected",
+      "passed": true
+    },
+    {
+      "name": "infinite_owner_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_owner_map_rejected",
+      "passed": true
+    },
+    {
+      "name": "cooldown_749_reject_750_accept",
+      "passed": true
+    },
+    {
+      "name": "same_sequence_never_double_damage",
+      "passed": true
+    },
+    {
+      "name": "stale_target_revision_after_damage",
+      "passed": true
+    },
+    {
+      "name": "negative_and_zero_sequence_rejected",
+      "passed": true
+    },
+    {
+      "name": "geometry_rejection_no_mutation",
+      "passed": true
+    },
+    {
+      "name": "geometry_exception_no_mutation",
+      "passed": true
+    },
+    {
+      "name": "geometry_reentrant_attack_rejected",
+      "passed": true
+    },
+    {
+      "name": "journal_reject_leaves_state_and_sequence",
+      "passed": true
+    },
+    {
+      "name": "journal_unknown_faults_no_success",
+      "passed": true
+    },
+    {
+      "name": "journal_throw_faults_no_retry",
+      "passed": true
+    },
+    {
+      "name": "journal_wrong_hash_faults",
+      "passed": true
+    },
+    {
+      "name": "journal_wrong_checkpoint_faults",
+      "passed": true
+    },
+    {
+      "name": "death_exact_zero_crossing_once",
+      "passed": true
+    },
+    {
+      "name": "foreign_core_receipt_rejected",
+      "passed": true
+    },
+    {
+      "name": "failed_death_commit_issues_no_receipt",
+      "passed": true
+    },
+    {
+      "name": "respawn_boundary_and_new_generation",
+      "passed": true
+    },
+    {
+      "name": "respawn_reject_atomic",
+      "passed": true
+    },
+    {
+      "name": "wrong_tick_epoch_no_write",
+      "passed": true
+    },
+    {
+      "name": "clock_rollback_rejected",
+      "passed": true
+    },
+    {
+      "name": "dispose_retires_authority",
+      "passed": true
+    },
+    {
+      "name": "instance_identity_unique",
+      "passed": true
+    },
+    {
+      "name": "roster_missing_target_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_duplicate_entity_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_portal_role_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_staticobject_table_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_canonical_hash_cannot_replace_binary",
+      "passed": true
+    },
+    {
+      "name": "roster_wrong_spawn_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_wrong_map_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_wrong_position_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_dead_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "roster_nonfresh_generation_rejected_before_genesis",
+      "passed": true
+    },
+    {
+      "name": "registry_byte_mutation_refused",
+      "passed": true
+    },
+    {
+      "name": "null_geometry_no_default_allow",
+      "passed": true
+    },
+    {
+      "name": "null_journal_no_inmemory_default",
+      "passed": true
+    },
+    {
+      "name": "unpaired_surrogate_character_id_refused",
+      "passed": false,
+      "error": "InvalidOperationException",
+      "detail": "non-scalar UTF16 reached serialized identity"
+    }
+  ],
+  "scope": "Independent in-process core tests using fake journal and fake geometry; not real persistence or native geometry"
+}

@@ -1,0 +1,44 @@
+﻿=== warehouse convert --check ===
+python.exe : Traceback (most recent call last):
+所在位置 行:445 字符: 149
++ ...  ==="; $w = & $venvPy "D:\xinWuLin\tools\convert_warehouse_ui.py" --s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\xinWuLin\tools\convert_warehouse_ui.py", line 174, in <module>
+    main()
+    ~~~~^^
+  File "D:\xinWuLin\tools\convert_warehouse_ui.py", line 164, in main
+    raise ValueError('Stale retained LegacyWarehouseForm.json')
+ValueError: Stale retained LegacyWarehouseForm.json
+
+exit=1
+
+=== dotnet sdk ===
+10.0.302 [C:\Program Files\dotnet\sdk]
+
+=== dotnet runtimes (8.x) ===
+
+=== server top-level ===
+CharacterLifecycle.cs
+Commands.cs
+Dungeons.cs
+Economy.cs
+GameServer.cs
+Jianxia2.Server.csproj
+NavigationSurface.cs
+Program.cs
+Progression.cs
+README.md
+Social.cs
+Storage.cs
+UnityCombat.cs
+UnityConfiguration.cs
+UnityNpcs.cs
+UnityQuests.cs
+UnityRuntime.cs
+World.cs
+WorldZones.cs
+

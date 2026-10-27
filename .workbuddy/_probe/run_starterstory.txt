@@ -1,0 +1,18 @@
+﻿dotnet.exe : Unhandled exception. System.IO.InvalidDataException: starter_sourc
+e_length
+所在位置 行:445 字符: 68
++ ... or"; $out = & dotnet run --project tests\StarterStory\StarterStory.Te ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...r_source_length 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at Jianxia2.BusinessHost.StarterStory.StarterStoryCatalog.ReadVerified(Strin
+g path, Int32 length, String sha256, String gitBlob) in D:\xinWuLin\server-busi
+ness\Online\StarterStory\StarterStoryCatalog.cs:line 135
+   at Jianxia2.BusinessHost.StarterStory.StarterStoryCatalog.Load(String resour
+ceRoot) in D:\xinWuLin\server-business\Online\StarterStory\StarterStoryCatalog.
+cs:line 71
+   at Program.<Main>$(String[] args) in D:\xinWuLin\tests\StarterStory\Program.
+cs:line 21
+EXIT=-532462766

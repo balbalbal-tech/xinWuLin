@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual_fresh_12hits_3deaths_200reward",
+      "passed": true
+    },
+    {
+      "name": "actual_reopen0commits_same_receipt_and_instance",
+      "passed": true
+    },
+    {
+      "name": "plaintext_capability_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_health_hash_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong13420_prototype_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_source_row_hash_rejected",
+      "passed": true
+    },
+    {
+      "name": "reward201_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_success_capability_replay_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_lastpage_nonce_alias_rejected",
+      "passed": true
+    },
+    {
+      "name": "health_missing_page_rejected",
+      "passed": true
+    },
+    {
+      "name": "fake_early_kill_credit_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_timing_evidence_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_target_request_correlated_rejection",
+      "passed": true
+    }
+  ]
+}

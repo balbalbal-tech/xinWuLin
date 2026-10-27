@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_COMPONENT_NOT_HOST_OR_ENGINE",
+  "recommendedProductionRoot": "server-business/WorldCombatQuestAggregate",
+  "files": [
+    {
+      "path": "README.md",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/README.md",
+      "targetPath": "server-business/WorldCombatQuestAggregate/README.md",
+      "bytes": 5311,
+      "sha256": "b121e6eeec77245983b4e216b21e5c3434b9da47cf1739da8a2b2227bcd5875e",
+      "gitBlob": "034798abfe52406b56b6ef30809a7eb15ec4fa0d",
+      "mode": "100644"
+    },
+    {
+      "path": "API.md",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/API.md",
+      "targetPath": "server-business/WorldCombatQuestAggregate/API.md",
+      "bytes": 3659,
+      "sha256": "2d9647ea8cefa26b9d533a0d6085f8f52eba453c23e0cb4798ccc79775729597",
+      "gitBlob": "2dbe94250ca898dfb1c90a30a3d1281f78734d6b",
+      "mode": "100644"
+    },
+    {
+      "path": "Directory.Build.props",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/Directory.Build.props",
+      "targetPath": "server-business/WorldCombatQuestAggregate/Directory.Build.props",
+      "bytes": 373,
+      "sha256": "c42c8a2b27ad7a4ce89665ca8fbb22f526b59b183dd3f7cdabb202d3e5dbc8b8",
+      "gitBlob": "1e074a4eaf2e93b1a98782d40feef8063098a5db",
+      "mode": "100644"
+    },
+    {
+      "path": "NuGet.Config",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/NuGet.Config",
+      "targetPath": "server-business/WorldCombatQuestAggregate/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a",
+      "gitBlob": "512d3d0baf121404b479e8a762d9a20cd68519fc",
+      "mode": "100644"
+    },
+    {
+      "path": "audit_source.py",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/audit_source.py",
+      "targetPath": "server-business/WorldCombatQuestAggregate/audit_source.py",
+      "bytes": 1820,
+      "sha256": "915c4285c05c4530767619456afb1297cf342c1497551c5b81177b794fe21a7f",
+      "gitBlob": "74f5b628c79951b4c68d3c6440ae4f509e5b5a84",
+      "mode": "100644"
+    },
+    {
+      "path": "verify.py",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/verify.py",
+      "targetPath": "server-business/WorldCombatQuestAggregate/verify.py",
+      "bytes": 826,
+      "sha256": "a26b0df07c25f943efd02f651a1da84311e09a6f8ba278e453c5001635987c0d",
+      "gitBlob": "4c45a911078fb5cdaf91acf24dc376f129e0ca0d",
+      "mode": "100644"
+    },
+    {
+      "path": "dependency-pins.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/dependency-pins.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate/dependency-pins.json",
+      "bytes": 2542,
+      "sha256": "4142c9db053fca5765c20a88b8b8f921e2509d7701a6f61cf4de2ec850599de0",
+      "gitBlob": "66b04bfa65eaad85bcd376b8e2d2e2496e97960f",
+      "mode": "100644"
+    },
+    {
+      "path": "config/quest1202-source-and-new-policy.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/config/quest1202-source-and-new-policy.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate/config/quest1202-source-and-new-policy.json",
+      "bytes": 4683,
+      "sha256": "da09d9618bd3131a77a1684be70fd9a55d36e03458089a0530614c1e6d90b9c6",
+      "gitBlob": "87eefa96fe2e6fee9ab67ac9fd1537add48de81e",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/tests/Program.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/tests/Program.cs",
+      "bytes": 25694,
+      "sha256": "6db6b53a2c7658f36c0f67ae3c8dfd16f80ed5a37e4088bd32a75685be7c3eba",
+      "gitBlob": "99b63219ef9c413bde6f693ac25a6e97d4324501",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/AggregateTests.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/tests/AggregateTests.csproj",
+      "targetPath": "server-business/WorldCombatQuestAggregate/tests/AggregateTests.csproj",
+      "bytes": 350,
+      "sha256": "901cfadd976f4eae05d6c856e0e63c7e5331cd17c7e5f003af8ccd18228571c3",
+      "gitBlob": "edbf2f642b4001e788871d2254914b58dbbceb39",
+      "mode": "100644"
+    },
+    {
+      "path": "results/test-build-final.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/results/test-build-final.log",
+      "targetPath": "server-business/WorldCombatQuestAggregate/results/test-build-final.log",
+      "bytes": 1799,
+      "sha256": "98782a34ea7c682d94cf8047228d5dd9933229b745638e26aae5956af5f4dd24",
+      "gitBlob": "f519145d8a2dc2740305f91d5363438953081ca0",
+      "mode": "100644"
+    },
+    {
+      "path": "results/tests-final.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/results/tests-final.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate/results/tests-final.json",
+      "bytes": 7399,
+      "sha256": "2609d8cd3a80ee4ff02dea440ac08e7a1d03da42b17b39a656543eb3f38c0a9e",
+      "gitBlob": "1c2050817c5da0d19b332e2332cb123ccdf8b5d0",
+      "mode": "100644"
+    },
+    {
+      "path": "results/final-source-pins.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/results/final-source-pins.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate/results/final-source-pins.json",
+      "bytes": 1277,
+      "sha256": "af3aa2101cb6e3761ce41b106e86300b35aca52c9acba62b1ea4ae180cdbf4bb",
+      "gitBlob": "c7ad888d242ace2576444daeb6958c3d14e772d2",
+      "mode": "100644"
+    },
+    {
+      "path": "results/source-audit.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/results/source-audit.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate/results/source-audit.json",
+      "bytes": 695,
+      "sha256": "21978bae9415ff70061925ac5d35ad4ffcbba77826a4e3f6f8b0991db2fc27e1",
+      "gitBlob": "7cc72bc97b4c0c4f3ea34f9a36bfd162c74cdc39",
+      "mode": "100644"
+    },
+    {
+      "path": "store/CombatQuestAggregate.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/CombatQuestAggregate.csproj",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+      "bytes": 1129,
+      "sha256": "052a0adec0c9cb2fba38505d8d6de8cc3eb329c569caaabbf30f088b085e44ef",
+      "gitBlob": "9aa10e4391a617a843521f61cbe8fe2cf451f9cb",
+      "mode": "100644"
+    },
+    {
+      "path": "store/CombatTransactions.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/CombatTransactions.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/CombatTransactions.cs",
+      "bytes": 14534,
+      "sha256": "9c85f3570b2e088473f69e4dd7668e3dc9864d50331d42bc6ac8e5947d907dd6",
+      "gitBlob": "2c6390a471b9d9d43303eee16da871047c32b3c9",
+      "mode": "100644"
+    },
+    {
+      "path": "store/Contracts.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/Contracts.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/Contracts.cs",
+      "bytes": 3951,
+      "sha256": "8844d3fc7aa8c603234319c229ac015db2609dce812e46378b895b2c66eeb8f8",
+      "gitBlob": "d95dcc961ce38ba11758c2d94281010488bf6d32",
+      "mode": "100644"
+    },
+    {
+      "path": "store/FreshCombatQuestStore.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/FreshCombatQuestStore.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/FreshCombatQuestStore.cs",
+      "bytes": 26224,
+      "sha256": "b38fb00b856fcccd595f18dfc780afd9c248c4228a763cad590b7b07a5a81dcb",
+      "gitBlob": "7c67f02cc27bc5e0fd110c90e9cfe71e9c73bf0c",
+      "mode": "100644"
+    },
+    {
+      "path": "store/Quest1201StoreView.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/Quest1201StoreView.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/Quest1201StoreView.cs",
+      "bytes": 1252,
+      "sha256": "0c1aec412dd61304c4dbdc73ec31c823e6a8f19095fe989d368c549bf62b0671",
+      "gitBlob": "2ecf1ee77fceadcde8e5bdecf30e03367b34b1e2",
+      "mode": "100644"
+    },
+    {
+      "path": "store/Quest1202Submit.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/Quest1202Submit.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate/store/Quest1202Submit.cs",
+      "bytes": 3315,
+      "sha256": "81b2e13c214b57f395d9c4cc4fbf401fb6b6c67dce4ff4eeca581fe54bf2f686",
+      "gitBlob": "c727f25b58ca07403b0c7b63de36c87e47971a41",
+      "mode": "100644"
+    }
+  ],
+  "fileCount": 20,
+  "totalBytes": 106945,
+  "storeTests": 73,
+  "windowsExecution": "NOT_RUN",
+  "engineExecution": "NOT_RUN",
+  "freshProfileOnly": true,
+  "sourceQuest1202Sha256": "3c348b913aeaed6515a4acb0a2e1e22351818414515c154c48ea239ad22575e6",
+  "reward200": "NEW fixed interpretation,one receipt,TotalExperience derived270 after1201+1202",
+  "coreDependency": "restore-v2"
+}

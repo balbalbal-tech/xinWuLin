@@ -1,0 +1,1110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Jianxia2.BusinessHost</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.BusinessScripts">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.dll</HintPath>
+    </Reference>
+    <Reference Include="Jianxia2.Shared">
+      <HintPath>/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" />
+    <InternalsVisibleTo Include="Jianxia2.Tools.EquipmentCandidates" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/Resources/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTraining/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTown/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <Reference Include="Admission1228">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Admission1228.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.Lifecycle">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeFreshReset">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCrafting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestMap/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="MobileWorldProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.MobileRegionSampling">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.WalkStep">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.MobileMetric">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.CheckerComposition">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.dll</HintPath>
+    </Reference>
+    <Reference Include="MobileAttributeProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.PlayerTaskStateBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.PlayerPreCheckerLeaves">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.WorldSetTime24">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Recovered.SystemTimeTask">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileMedicine/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.EquipmentAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt" LogicalName="MobileEquipmentCombat.OriginalFactionBounce" />
+    <Reference Include="GsFoundation.PlayerZeroAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseRecordSource">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.SourceLoop">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.MobileSourceMovementOrder">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/runtime-skill-sources/**/*" Link="config/runtime-skill-sources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="New.GsSourceSpawnCatalog">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment.v1.json" LogicalName="ConfiguredEquipment.Selection" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/full-source-tables.json" LogicalName="ConfiguredEquipment.SourceTables" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment-appearance-contract.json" LogicalName="ConfiguredEquipment.Appearance" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.SourceMapDefinitions">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/source-populations-v1/*.json" Link="config/source-populations-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/appearance-weapons.catalog.json" LogicalName="CombatTestItems.AppearanceSelection" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-consumables.v1.json" LogicalName="ConfiguredConsumables.Selection" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/type1-primary-parameters.v1.json" LogicalName="SourceType1Primary.Parameters" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/new-consumable-cooldown.v1.json" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/new-consumable-cooldown.v1.json" LogicalName="NewConsumableCooldown.Policy" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/type1-primary-execution.v1.json" LogicalName="Type1Primary.ExecutionRegistry" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/Resources/original/settings/item/other.txt" Link="SourceItems/Resources/original/settings/item/other.txt" TargetPath="SourceItems/Resources/original/settings/item/other.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment-directory.v1.json" LogicalName="ConfiguredEquipment.Directory" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment-definitions-1.v1.json" LogicalName="ConfiguredEquipment.Definitions.1" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment-definitions-2.v1.json" LogicalName="ConfiguredEquipment.Definitions.2" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/configured-equipment-definitions-3.v1.json" LogicalName="ConfiguredEquipment.Definitions.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/skill-configuration/all-source-skills.v1.json.gz" LogicalName="SourceSkills.ConfigurationCoverage" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/playable-stage-topology.v1.json" LogicalName="PlayableStages.Topology" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/config/combat-test/monster-field-policy.v1.json" LogicalName="CombatTestMonster.FieldPolicy" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/Resources/current-task-admission-policy.v1.json" LogicalName="StarterStory.CurrentAdmissionPolicy" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/Resources/combat-test-inventory-limits.v1.json" LogicalName="CombatTestItems.InventoryLimits" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/luohan-child-levels.v1.json" LogicalName="ConfiguredChildLevels.Luohan177178" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/existing-child-l1-levels.v1.json" LogicalName="ConfiguredChildLevels.ExistingL1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/fuhu-l1-row.v1.json" LogicalName="ConfiguredRootLevels.Fuhu46L1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/ordinary-l1-rows.v1.json" LogicalName="ConfiguredRootLevels.Ordinary1_2_3_6L1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Resources/daxumi-l1-row.v1.json" LogicalName="ConfiguredRootLevels.Daxumi41L1" />
+  </ItemGroup>
+  <ItemGroup>
+    </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GsFoundation.ActiveAiOwnership">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveEnemySearch">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.ActorCommands">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.ActorInitialization">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.ActorSubobjects">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.AllocationArithmetic">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.AttributePackets">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.CharacterConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerDrain">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerRouting">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.Ef8ManagedStorage">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.EventCenterStatistics">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.HeartbeatMaintenance">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.IndexedAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.InplaceAttributeCallers">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.IntrusiveLists">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.MovementOccupancy">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.MovementProbe">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NativeSkill701">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1240">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1388">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild14d8">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcConstructionPrerequisites">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcFreshConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.NpcLateChildren">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseAttributes">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerCallbackBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerLocalQueueConsumer">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerCallbacks">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskSetter">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.RegionReceivers">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.RegionTopology">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.RelationVectorBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.ScalarPairAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.SendBuffer">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.Slot0AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.Slot9AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.SourceFrameClock">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll</HintPath>
+    </Reference>
+    <Reference Include="GsFoundation.WalkDispatch">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Jianxia2.MobileWorldRegions">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsConfiguration">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsFiles">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsFiles.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsMaps">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsMaps.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsPak">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsPak.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsRegionGrid">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="Recovered.GsWorldSlotAllocation">
+      <HintPath>/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    </ItemGroup>
+  <ItemGroup>
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs" Link="ActiveSkills/ActiveSkillArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillModels.cs" Link="ActiveSkills/ActiveSkillModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.LuohanValidation.cs" Link="ActiveSkills/ActiveSkillService.LuohanValidation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs" Link="ActiveSkills/ActiveSkillService.LuohanWhole.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.MixedWhole.cs" Link="ActiveSkills/ActiveSkillService.MixedWhole.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.OrdinaryTraining.cs" Link="ActiveSkills/ActiveSkillService.OrdinaryTraining.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs" Link="ActiveSkills/ActiveSkillService.Persistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.RabbitBasic.cs" Link="ActiveSkills/ActiveSkillService.RabbitBasic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.RabbitTargets.cs" Link="ActiveSkills/ActiveSkillService.RabbitTargets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.SecondLessonValidation.cs" Link="ActiveSkills/ActiveSkillService.SecondLessonValidation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.Travel.cs" Link="ActiveSkills/ActiveSkillService.Travel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.WholeLifecycle.cs" Link="ActiveSkills/ActiveSkillService.WholeLifecycle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.WholeProposal.cs" Link="ActiveSkills/ActiveSkillService.WholeProposal.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ActiveSkillService.cs" Link="ActiveSkills/ActiveSkillService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/AggregatedQiExtensionOwner.cs" Link="ActiveSkills/AggregatedQiExtensionOwner.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/AggregatedQiOwner.cs" Link="ActiveSkills/AggregatedQiOwner.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/AggregatedQiRecoveryOwner.cs" Link="ActiveSkills/AggregatedQiRecoveryOwner.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BasicAttackMissileSource.cs" Link="ActiveSkills/BasicAttackMissileSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BasicAttackSource.cs" Link="ActiveSkills/BasicAttackSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BawangFiniteValuePolicy.cs" Link="ActiveSkills/BawangFiniteValuePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BawangRootCombatArithmetic.cs" Link="ActiveSkills/BawangRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BawangSource.cs" Link="ActiveSkills/BawangSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BawangSourceConfig.cs" Link="ActiveSkills/BawangSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BladeActionDefinitions.cs" Link="ActiveSkills/BladeActionDefinitions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BladeRootCombatArithmetic.cs" Link="ActiveSkills/BladeRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs" Link="ActiveSkills/BladeRootCombatDefinitions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BladeRootEnduranceDefinitions.cs" Link="ActiveSkills/BladeRootEnduranceDefinitions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/BladeRootFactor.cs" Link="ActiveSkills/BladeRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="ActiveSkills/BoundedOriginalManaReader.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredChildStageParameters.cs" Link="ActiveSkills/ConfiguredChildStageParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredDaxumiL1Parameters.cs" Link="ActiveSkills/ConfiguredDaxumiL1Parameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredExistingChildL1Parameters.cs" Link="ActiveSkills/ConfiguredExistingChildL1Parameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredFuhuL1Parameters.cs" Link="ActiveSkills/ConfiguredFuhuL1Parameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs" Link="ActiveSkills/ConfiguredLearningExperience.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredOrdinaryL1Parameters.cs" Link="ActiveSkills/ConfiguredOrdinaryL1Parameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredRootStageScalars.cs" Link="ActiveSkills/ConfiguredRootStageScalars.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs" Link="ActiveSkills/ConfiguredSkillResourceCost.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ConfiguredSkillTableParameters.cs" Link="ActiveSkills/ConfiguredSkillTableParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DachengPassiveSource.cs" Link="ActiveSkills/DachengPassiveSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DamoNextCombatArithmetic.cs" Link="ActiveSkills/DamoNextCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DamoRootCombatArithmetic.cs" Link="ActiveSkills/DamoRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DamoRootFactor.cs" Link="ActiveSkills/DamoRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DaxumiMissileSource.cs" Link="ActiveSkills/DaxumiMissileSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DaxumiRootCombatArithmetic.cs" Link="ActiveSkills/DaxumiRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/DaxumiSource.cs" Link="ActiveSkills/DaxumiSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/FengmoRootCombatArithmetic.cs" Link="ActiveSkills/FengmoRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/FengmoRootFactor.cs" Link="ActiveSkills/FengmoRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/FiniteNpcSubSkillArithmetic.cs" Link="ActiveSkills/FiniteNpcSubSkillArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/FuhuRootCombatArithmetic.cs" Link="ActiveSkills/FuhuRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/FuhuSource.cs" Link="ActiveSkills/FuhuSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs" Link="ActiveSkills/GunsaoRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/GunsaoSourceConfig.cs" Link="ActiveSkills/GunsaoSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs" Link="ActiveSkills/IndraRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/JiayeRootCombatArithmetic.cs" Link="ActiveSkills/JiayeRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/JingangCleanupPolicy.cs" Link="ActiveSkills/JingangCleanupPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/JingangRootCombatArithmetic.cs" Link="ActiveSkills/JingangRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/JingangSource.cs" Link="ActiveSkills/JingangSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs" Link="ActiveSkills/LegacyGs35OriginalParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LieyangRootCombatArithmetic.cs" Link="ActiveSkills/LieyangRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LieyangSource.cs" Link="ActiveSkills/LieyangSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LiuheFiniteValuePolicy.cs" Link="ActiveSkills/LiuheFiniteValuePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LiuheRootCombatArithmetic.cs" Link="ActiveSkills/LiuheRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LiuheSource.cs" Link="ActiveSkills/LiuheSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LiuheSourceConfig.cs" Link="ActiveSkills/LiuheSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LuohanRootCombatArithmetic.cs" Link="ActiveSkills/LuohanRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LuohanSource.cs" Link="ActiveSkills/LuohanSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LuohanSourceRow.cs" Link="ActiveSkills/LuohanSourceRow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LuohanSubSelection.cs" Link="ActiveSkills/LuohanSubSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/LuohanWholeModels.cs" Link="ActiveSkills/LuohanWholeModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/MeihuaRootCombatArithmetic.cs" Link="ActiveSkills/MeihuaRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/MeihuaSecondaryIntent.cs" Link="ActiveSkills/MeihuaSecondaryIntent.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/MeihuaSource.cs" Link="ActiveSkills/MeihuaSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/MingjingRootCombatArithmetic.cs" Link="ActiveSkills/MingjingRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/MingjingSourceConfig.cs" Link="ActiveSkills/MingjingSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/NativeLinearValue.cs" Link="ActiveSkills/NativeLinearValue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/NewDachengPassiveContributions.cs" Link="ActiveSkills/NewDachengPassiveContributions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs" Link="ActiveSkills/OrdinaryBladeRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs" Link="ActiveSkills/OrdinaryGloveRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/OrdinaryRootCombatArithmetic.cs" Link="ActiveSkills/OrdinaryRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/OrdinaryRootDefinitions.cs" Link="ActiveSkills/OrdinaryRootDefinitions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs" Link="ActiveSkills/OrdinaryStaffRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/PlayableSkillRegistry.cs" Link="ActiveSkills/PlayableSkillRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/PlayableStageConfiguration.cs" Link="ActiveSkills/PlayableStageConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/PlayerRootExtensionDefinitions.cs" Link="ActiveSkills/PlayerRootExtensionDefinitions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs" Link="ActiveSkills/QiongtuRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/QiongtuSourceConfig.cs" Link="ActiveSkills/QiongtuSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RanmuRootCombatArithmetic.cs" Link="ActiveSkills/RanmuRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RanmuRootFactor.cs" Link="ActiveSkills/RanmuRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs" Link="ActiveSkills/RootWeaponCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RootWeaponLiveCombatAdapter.cs" Link="ActiveSkills/RootWeaponLiveCombatAdapter.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs" Link="ActiveSkills/RootWeaponSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs" Link="ActiveSkills/RuntimeSkillCostSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/RuntimeSkillGasTable.cs" Link="ActiveSkills/RuntimeSkillGasTable.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceChildLevelSnapshot.cs" Link="ActiveSkills/SourceChildLevelSnapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceConfiguredSkillRowFactory.cs" Link="ActiveSkills/SourceConfiguredSkillRowFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceDamageLifeParameters.cs" Link="ActiveSkills/SourceDamageLifeParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceDamageMonsterParameters.cs" Link="ActiveSkills/SourceDamageMonsterParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceDaxumiL1Snapshot.cs" Link="ActiveSkills/SourceDaxumiL1Snapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceExistingChildL1Snapshot.cs" Link="ActiveSkills/SourceExistingChildL1Snapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceFuhuL1Snapshot.cs" Link="ActiveSkills/SourceFuhuL1Snapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceLearningExperienceParameters.cs" Link="ActiveSkills/SourceLearningExperienceParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceLevelScalarParameters.cs" Link="ActiveSkills/SourceLevelScalarParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceMagicVectorParameters.cs" Link="ActiveSkills/SourceMagicVectorParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceOrdinaryL1Snapshot.cs" Link="ActiveSkills/SourceOrdinaryL1Snapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceOrdinaryTableParameters.cs" Link="ActiveSkills/SourceOrdinaryTableParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceSingleXzDamageParameters.cs" Link="ActiveSkills/SourceSingleXzDamageParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceSkillConfiguration.cs" Link="ActiveSkills/SourceSkillConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceSkillLiteralReader.cs" Link="ActiveSkills/SourceSkillLiteralReader.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceSkillTableParameters.cs" Link="ActiveSkills/SourceSkillTableParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceTargetDefensePolicy.cs" Link="ActiveSkills/SourceTargetDefensePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SourceType1PrimaryParameters.cs" Link="ActiveSkills/SourceType1PrimaryParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs" Link="ActiveSkills/StationaryMissileLifecycle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/SubSkillSelection.cs" Link="ActiveSkills/SubSkillSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/TumoSourceConfig.cs" Link="ActiveSkills/TumoSourceConfig.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Type1PrimaryExecutionPlan.cs" Link="ActiveSkills/Type1PrimaryExecutionPlan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Type1PrimaryExecutionRegistry.cs" Link="ActiveSkills/Type1PrimaryExecutionRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/Type1PrimaryKernel.cs" Link="ActiveSkills/Type1PrimaryKernel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WeituoMissileSource.cs" Link="ActiveSkills/WeituoMissileSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WeituoRootCombatArithmetic.cs" Link="ActiveSkills/WeituoRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WeituoSource.cs" Link="ActiveSkills/WeituoSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WenshuRootCombatArithmetic.cs" Link="ActiveSkills/WenshuRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WenshuSource.cs" Link="ActiveSkills/WenshuSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuchangNextCombatArithmetic.cs" Link="ActiveSkills/WuchangNextCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuchangRootCombatArithmetic.cs" Link="ActiveSkills/WuchangRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuchangRootFactor.cs" Link="ActiveSkills/WuchangRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuyingRootCombatArithmetic.cs" Link="ActiveSkills/WuyingRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuyingSource.cs" Link="ActiveSkills/WuyingSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs" Link="ActiveSkills/WuyingThreeImpactCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs" Link="ActiveSkills/WuyingThreeImpactSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs" Link="ActiveSkills/WuyingThreeSchedulePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs" Link="ActiveSkills/YangyanRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ZhanmoRootCombatArithmetic.cs" Link="ActiveSkills/ZhanmoRootCombatArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ActiveSkills/ZhanmoRootFactor.cs" Link="ActiveSkills/ZhanmoRootFactor.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventureCreationService.cs" Link="Adventure/AdventureCreationService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventureInitialPolicy.cs" Link="Adventure/AdventureInitialPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventureMovementService.cs" Link="Adventure/AdventureMovementService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventureNavigation.cs" Link="Adventure/AdventureNavigation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventurePathHandler.cs" Link="Adventure/AdventurePathHandler.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Adventure/AdventurePlayerState.cs" Link="Adventure/AdventurePlayerState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessEntry.cs" Link="BusinessEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.ActiveSkills.cs" Link="BusinessServer.ActiveSkills.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Adventure.cs" Link="BusinessServer.Adventure.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.AdventurePath.cs" Link="BusinessServer.AdventurePath.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Combat.cs" Link="BusinessServer.Combat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatSkills.cs" Link="BusinessServer.CombatSkills.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatTest.cs" Link="BusinessServer.CombatTest.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatTestIntegration.cs" Link="BusinessServer.CombatTestIntegration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatTestRespawn.cs" Link="BusinessServer.CombatTestRespawn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatTestSkillSync.cs" Link="BusinessServer.CombatTestSkillSync.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.CombatTestWorldSync.cs" Link="BusinessServer.CombatTestWorldSync.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.ConfiguredEquipment.cs" Link="BusinessServer.ConfiguredEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.ConfiguredEquipmentCombat.cs" Link="BusinessServer.ConfiguredEquipmentCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.FactionTravel.cs" Link="BusinessServer.FactionTravel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Growth.cs" Link="BusinessServer.Growth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Lifecycle.cs" Link="BusinessServer.Lifecycle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.LiveRabbitCombat.cs" Link="BusinessServer.LiveRabbitCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileAttributeAdmission.cs" Link="BusinessServer.MobileAttributeAdmission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBasicAttack.cs" Link="BusinessServer.MobileBasicAttack.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBasicCast.cs" Link="BusinessServer.MobileBasicCast.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBasicTarget.cs" Link="BusinessServer.MobileBasicTarget.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBasicTick.cs" Link="BusinessServer.MobileBasicTick.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBitTaskMemory.cs" Link="BusinessServer.MobileBitTaskMemory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBladeGasSupply.cs" Link="BusinessServer.MobileBladeGasSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBladeObserver.cs" Link="BusinessServer.MobileBladeObserver.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBladeRootCombat.cs" Link="BusinessServer.MobileBladeRootCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBladeRootField.cs" Link="BusinessServer.MobileBladeRootField.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBladeRootRetirement.cs" Link="BusinessServer.MobileBladeRootRetirement.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileBootstrap.cs" Link="BusinessServer.MobileBootstrap.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileChatTask.cs" Link="BusinessServer.MobileChatTask.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileChatTaskWrite.cs" Link="BusinessServer.MobileChatTaskWrite.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatAutomaticRebuild.cs" Link="BusinessServer.MobileCombatAutomaticRebuild.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatCast.cs" Link="BusinessServer.MobileCombatCast.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatChase.cs" Link="BusinessServer.MobileCombatChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatDensityChase.cs" Link="BusinessServer.MobileCombatDensityChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatPractice.cs" Link="BusinessServer.MobileCombatPractice.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatRebuild.cs" Link="BusinessServer.MobileCombatRebuild.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileCombatWander.cs" Link="BusinessServer.MobileCombatWander.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileDaxumiChain.cs" Link="BusinessServer.MobileDaxumiChain.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileEquipmentPreview.cs" Link="BusinessServer.MobileEquipmentPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileFemaleEquipment.cs" Link="BusinessServer.MobileFemaleEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileFemaleProfile.cs" Link="BusinessServer.MobileFemaleProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileFuhuTiming.cs" Link="BusinessServer.MobileFuhuTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileGlobalTime24.cs" Link="BusinessServer.MobileGlobalTime24.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileGsNpcHealth.cs" Link="BusinessServer.MobileGsNpcHealth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileHpMedicineUse.cs" Link="BusinessServer.MobileHpMedicineUse.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileIdleTurn.cs" Link="BusinessServer.MobileIdleTurn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileInitialSnapshot.cs" Link="BusinessServer.MobileInitialSnapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileIronSpear.cs" Link="BusinessServer.MobileIronSpear.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileIsolateBitWrite.cs" Link="BusinessServer.MobileIsolateBitWrite.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileIsolatePlayerRead.cs" Link="BusinessServer.MobileIsolatePlayerRead.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileJiayeTiming.cs" Link="BusinessServer.MobileJiayeTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileJingang.cs" Link="BusinessServer.MobileJingang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLieyangSlow.cs" Link="BusinessServer.MobileLieyangSlow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLieyangTwo.cs" Link="BusinessServer.MobileLieyangTwo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLifeSkills.cs" Link="BusinessServer.MobileLifeSkills.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLoginHistory.cs" Link="BusinessServer.MobileLoginHistory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLuaTasks.cs" Link="BusinessServer.MobileLuaTasks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLuohanStop.cs" Link="BusinessServer.MobileLuohanStop.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileLuohanTiming.cs" Link="BusinessServer.MobileLuohanTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileManualGrowth.cs" Link="BusinessServer.MobileManualGrowth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileMedicine.cs" Link="BusinessServer.MobileMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileMedicineShortcut.cs" Link="BusinessServer.MobileMedicineShortcut.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileMedicineUse.cs" Link="BusinessServer.MobileMedicineUse.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileMetric.cs" Link="BusinessServer.MobileMetric.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcDialogue.cs" Link="BusinessServer.MobileNpcDialogue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcDialogueProof.cs" Link="BusinessServer.MobileNpcDialogueProof.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcLifeSkill.cs" Link="BusinessServer.MobileNpcLifeSkill.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcMission.cs" Link="BusinessServer.MobileNpcMission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcOriginalMenu.cs" Link="BusinessServer.MobileNpcOriginalMenu.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcPlayerWorldPosition.cs" Link="BusinessServer.MobileNpcPlayerWorldPosition.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcSubsystemSwitch.cs" Link="BusinessServer.MobileNpcSubsystemSwitch.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileNpcTalkPlayer.cs" Link="BusinessServer.MobileNpcTalkPlayer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOrdinaryDeath.cs" Link="BusinessServer.MobileOrdinaryDeath.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOrdinarySourcePoint.cs" Link="BusinessServer.MobileOrdinarySourcePoint.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOrdinaryWalk.cs" Link="BusinessServer.MobileOrdinaryWalk.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOriginalNpcChoice.cs" Link="BusinessServer.MobileOriginalNpcChoice.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOriginalNpcDialogue.cs" Link="BusinessServer.MobileOriginalNpcDialogue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOriginalNpcStartup.cs" Link="BusinessServer.MobileOriginalNpcStartup.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOriginalNpcText.cs" Link="BusinessServer.MobileOriginalNpcText.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOriginalTimeChain.cs" Link="BusinessServer.MobileOriginalTimeChain.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileOwnerResources.cs" Link="BusinessServer.MobileOwnerResources.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePathTimingDiagnostics.cs" Link="BusinessServer.MobilePathTimingDiagnostics.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePlayerBinding.cs" Link="BusinessServer.MobilePlayerBinding.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePlayerDeath.cs" Link="BusinessServer.MobilePlayerDeath.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePlayerTasks.cs" Link="BusinessServer.MobilePlayerTasks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePortalTravel.cs" Link="BusinessServer.MobilePortalTravel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePracticeMana.cs" Link="BusinessServer.MobilePracticeMana.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePracticeRetirement.cs" Link="BusinessServer.MobilePracticeRetirement.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePracticeStop.cs" Link="BusinessServer.MobilePracticeStop.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobilePreCheckerAdmission.cs" Link="BusinessServer.MobilePreCheckerAdmission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileReceivePhase.cs" Link="BusinessServer.MobileReceivePhase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRegionCoreStage.cs" Link="BusinessServer.MobileRegionCoreStage.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRegionPlayers.cs" Link="BusinessServer.MobileRegionPlayers.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRemoteCombat.cs" Link="BusinessServer.MobileRemoteCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRemoteLevel.cs" Link="BusinessServer.MobileRemoteLevel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRemotePlayerLife.cs" Link="BusinessServer.MobileRemotePlayerLife.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRetaliation.cs" Link="BusinessServer.MobileRetaliation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootBasicAttack.cs" Link="BusinessServer.MobileRootBasicAttack.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootEnemyChase.cs" Link="BusinessServer.MobileRootEnemyChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootEnemyCombat.cs" Link="BusinessServer.MobileRootEnemyCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootEnemyControl.cs" Link="BusinessServer.MobileRootEnemyControl.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootEnemyReturnHome.cs" Link="BusinessServer.MobileRootEnemyReturnHome.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootMedicine.cs" Link="BusinessServer.MobileRootMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootMedicineV2.cs" Link="BusinessServer.MobileRootMedicineV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootMedicineViewProof.cs" Link="BusinessServer.MobileRootMedicineViewProof.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootPublishedView.cs" Link="BusinessServer.MobileRootPublishedView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootWeaponIdleProof.cs" Link="BusinessServer.MobileRootWeaponIdleProof.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileRootWeaponSupply.cs" Link="BusinessServer.MobileRootWeaponSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileScheduledAnnouncements.cs" Link="BusinessServer.MobileScheduledAnnouncements.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileSelectionTakeover.cs" Link="BusinessServer.MobileSelectionTakeover.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileSelfSupport.cs" Link="BusinessServer.MobileSelfSupport.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileSourceLoop.cs" Link="BusinessServer.MobileSourceLoop.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileSourceMovementBuffer.cs" Link="BusinessServer.MobileSourceMovementBuffer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileStarter261.cs" Link="BusinessServer.MobileStarter261.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileStarter261Host.cs" Link="BusinessServer.MobileStarter261Host.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskConfiguration.cs" Link="BusinessServer.MobileTaskConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskEquipment.cs" Link="BusinessServer.MobileTaskEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskFlowV2.cs" Link="BusinessServer.MobileTaskFlowV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskInventorySession.cs" Link="BusinessServer.MobileTaskInventorySession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskNotifications.cs" Link="BusinessServer.MobileTaskNotifications.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTaskOverrides.cs" Link="BusinessServer.MobileTaskOverrides.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTumoDemo.cs" Link="BusinessServer.MobileTumoDemo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTwoPlayers.cs" Link="BusinessServer.MobileTwoPlayers.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileTypedRegions.cs" Link="BusinessServer.MobileTypedRegions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileWenshuCast.cs" Link="BusinessServer.MobileWenshuCast.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileWenshuPublication.cs" Link="BusinessServer.MobileWenshuPublication.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileWenshuWorld.cs" Link="BusinessServer.MobileWenshuWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.MobileWuyingThree.cs" Link="BusinessServer.MobileWuyingThree.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.NoviceHunting.cs" Link="BusinessServer.NoviceHunting.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.OrdinaryCombat.cs" Link="BusinessServer.OrdinaryCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.OrdinaryCrafting.cs" Link="BusinessServer.OrdinaryCrafting.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.OrdinaryGrowth.cs" Link="BusinessServer.OrdinaryGrowth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.OrdinaryStorage.cs" Link="BusinessServer.OrdinaryStorage.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Quest283.cs" Link="BusinessServer.Quest283.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Recovery.cs" Link="BusinessServer.Recovery.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.RegisteredSkillTargets.cs" Link="BusinessServer.RegisteredSkillTargets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SecondCombatLesson.cs" Link="BusinessServer.SecondCombatLesson.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SingleMap.cs" Link="BusinessServer.SingleMap.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SingleMapPlayer.cs" Link="BusinessServer.SingleMapPlayer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SkillCatalog.cs" Link="BusinessServer.SkillCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SkillCostConfiguration.cs" Link="BusinessServer.SkillCostConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceFixedShopPreview.cs" Link="BusinessServer.SourceFixedShopPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceFixedTasks.cs" Link="BusinessServer.SourceFixedTasks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceFixedTextPreview.cs" Link="BusinessServer.SourceFixedTextPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceFixedWorld.cs" Link="BusinessServer.SourceFixedWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceMovementDiagnostics.cs" Link="BusinessServer.SourceMovementDiagnostics.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceOwnerMotion.cs" Link="BusinessServer.SourceOwnerMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.SourceWorld.cs" Link="BusinessServer.SourceWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.StarterStory.cs" Link="BusinessServer.StarterStory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.StarterTraining.cs" Link="BusinessServer.StarterTraining.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.TaskNpcBindings.cs" Link="BusinessServer.TaskNpcBindings.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.UnpublishedRecovery.cs" Link="BusinessServer.UnpublishedRecovery.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.Warrant.cs" Link="BusinessServer.Warrant.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.WholeProposalContext.cs" Link="BusinessServer.WholeProposalContext.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessServer.cs" Link="BusinessServer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.Adventure.cs" Link="BusinessStore.Adventure.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.AggregatedQi.cs" Link="BusinessStore.AggregatedQi.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.AggregatedQiExtension.cs" Link="BusinessStore.AggregatedQiExtension.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.AggregatedQiRecovery.cs" Link="BusinessStore.AggregatedQiRecovery.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.Combat.cs" Link="BusinessStore.Combat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.CombatTest.cs" Link="BusinessStore.CombatTest.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.Experience.cs" Link="BusinessStore.Experience.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBasicAttack.cs" Link="BusinessStore.MobileBasicAttack.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBasicAttackModels.cs" Link="BusinessStore.MobileBasicAttackModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBawang.cs" Link="BusinessStore.MobileBawang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBitTask.cs" Link="BusinessStore.MobileBitTask.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBladeGasSupply.cs" Link="BusinessStore.MobileBladeGasSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileBladeRootCombat.cs" Link="BusinessStore.MobileBladeRootCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileDachengPassive.cs" Link="BusinessStore.MobileDachengPassive.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileEquipmentCombat.cs" Link="BusinessStore.MobileEquipmentCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileEquipmentPreview.cs" Link="BusinessStore.MobileEquipmentPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileFemaleEquipment.cs" Link="BusinessStore.MobileFemaleEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileFemaleProfile.cs" Link="BusinessStore.MobileFemaleProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileGrowthPolicy.cs" Link="BusinessStore.MobileGrowthPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileGunsao.cs" Link="BusinessStore.MobileGunsao.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileHpMedicine.cs" Link="BusinessStore.MobileHpMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileHpMedicineModels.cs" Link="BusinessStore.MobileHpMedicineModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileHpMedicinePolicy.cs" Link="BusinessStore.MobileHpMedicinePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileHpMedicineShortcut.cs" Link="BusinessStore.MobileHpMedicineShortcut.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileHpMedicineSource.cs" Link="BusinessStore.MobileHpMedicineSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileIronSpear.cs" Link="BusinessStore.MobileIronSpear.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileJingang.cs" Link="BusinessStore.MobileJingang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileLieyangSlow.cs" Link="BusinessStore.MobileLieyangSlow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileLieyangTwo.cs" Link="BusinessStore.MobileLieyangTwo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileLiuhe.cs" Link="BusinessStore.MobileLiuhe.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileLoginHistory.cs" Link="BusinessStore.MobileLoginHistory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicine.cs" Link="BusinessStore.MobileMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicineInventory.cs" Link="BusinessStore.MobileMedicineInventory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicineModels.cs" Link="BusinessStore.MobileMedicineModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicinePolicy.cs" Link="BusinessStore.MobileMedicinePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicineShortcut.cs" Link="BusinessStore.MobileMedicineShortcut.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicineShortcutView.cs" Link="BusinessStore.MobileMedicineShortcutView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMedicineSource.cs" Link="BusinessStore.MobileMedicineSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMeihua.cs" Link="BusinessStore.MobileMeihua.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMetric.cs" Link="BusinessStore.MobileMetric.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileMingjing.cs" Link="BusinessStore.MobileMingjing.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePlayerDeath.cs" Link="BusinessStore.MobilePlayerDeath.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePortalTravel.cs" Link="BusinessStore.MobilePortalTravel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeDaxumiChain.cs" Link="BusinessStore.MobilePracticeDaxumiChain.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeDaxumiLearning.cs" Link="BusinessStore.MobilePracticeDaxumiLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeFuhuLearning.cs" Link="BusinessStore.MobilePracticeFuhuLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeFuhuRoot.cs" Link="BusinessStore.MobilePracticeFuhuRoot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeHealth.cs" Link="BusinessStore.MobilePracticeHealth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeLessonPrefixes.cs" Link="BusinessStore.MobilePracticeLessonPrefixes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeMana.cs" Link="BusinessStore.MobilePracticeMana.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeSecondLearning.cs" Link="BusinessStore.MobilePracticeSecondLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeSkill.cs" Link="BusinessStore.MobilePracticeSkill.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeSupply.cs" Link="BusinessStore.MobilePracticeSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeWeituoLearning.cs" Link="BusinessStore.MobilePracticeWeituoLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs" Link="BusinessStore.MobilePracticeWenshuLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeWenshuLedger.cs" Link="BusinessStore.MobilePracticeWenshuLedger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeWenshuModels.cs" Link="BusinessStore.MobilePracticeWenshuModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobilePracticeWenshuStages.cs" Link="BusinessStore.MobilePracticeWenshuStages.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileQiongtu.cs" Link="BusinessStore.MobileQiongtu.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRetaliation.cs" Link="BusinessStore.MobileRetaliation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootEnemyCombat.cs" Link="BusinessStore.MobileRootEnemyCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootMedicine.cs" Link="BusinessStore.MobileRootMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootMedicineV2.cs" Link="BusinessStore.MobileRootMedicineV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootMedicineV3.cs" Link="BusinessStore.MobileRootMedicineV3.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootWeaponExtension.Integration.cs" Link="BusinessStore.MobileRootWeaponExtension.Integration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRootWeaponExtension.cs" Link="BusinessStore.MobileRootWeaponExtension.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileRuntime.cs" Link="BusinessStore.MobileRuntime.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileSelfSupport.cs" Link="BusinessStore.MobileSelfSupport.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileSubSkillProfile.cs" Link="BusinessStore.MobileSubSkillProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileTaskFlow.cs" Link="BusinessStore.MobileTaskFlow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileTaskOverrides.cs" Link="BusinessStore.MobileTaskOverrides.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileTumoDemo.cs" Link="BusinessStore.MobileTumoDemo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileTumoEquipment.cs" Link="BusinessStore.MobileTumoEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileWeaponInstance.cs" Link="BusinessStore.MobileWeaponInstance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileWeaponSupplies.cs" Link="BusinessStore.MobileWeaponSupplies.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.MobileWuyingThree.cs" Link="BusinessStore.MobileWuyingThree.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.NpcLifecyclePersistence.cs" Link="BusinessStore.NpcLifecyclePersistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.PlayerGrowth.cs" Link="BusinessStore.PlayerGrowth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.RegisteredSkillTargets.cs" Link="BusinessStore.RegisteredSkillTargets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.SecondCombatLesson.cs" Link="BusinessStore.SecondCombatLesson.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.StarterStory.cs" Link="BusinessStore.StarterStory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.Warrant.cs" Link="BusinessStore.Warrant.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.WholeProposal.cs" Link="BusinessStore.WholeProposal.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/BusinessStore.cs" Link="BusinessStore.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuan.cs" Link="ChanyuanRecovery/BusinessServer.MobileChanyuan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanContact.cs" Link="ChanyuanRecovery/BusinessServer.MobileChanyuanContact.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanIdleProof.cs" Link="ChanyuanRecovery/BusinessServer.MobileChanyuanIdleProof.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanLearning.cs" Link="ChanyuanRecovery/BusinessServer.MobileChanyuanLearning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessServer.MobileChanyuanNegotiation.cs" Link="ChanyuanRecovery/BusinessServer.MobileChanyuanNegotiation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/BusinessStore.MobileChanyuan.cs" Link="ChanyuanRecovery/BusinessStore.MobileChanyuan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/ChanyuanSnapshotProducer.cs" Link="ChanyuanRecovery/ChanyuanSnapshotProducer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ChanyuanRecovery/MobileChanyuanLedger.cs" Link="ChanyuanRecovery/MobileChanyuanLedger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/CityTourCatalog.cs" Link="CityTour/CityTourCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/CityTourContacts.cs" Link="CityTour/CityTourContacts.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/CityTourPolicy.cs" Link="CityTour/CityTourPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CityTour/FemaleStoryCatalog.cs" Link="CityTour/FemaleStoryCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatKnownJson.cs" Link="CombatSkills/CombatKnownJson.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatSharedFrames.cs" Link="CombatSkills/CombatSharedFrames.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatSkillModels.cs" Link="CombatSkills/CombatSkillModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatSkillProfiles.cs" Link="CombatSkills/CombatSkillProfiles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatSkillService.Persistence.cs" Link="CombatSkills/CombatSkillService.Persistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatSkillService.cs" Link="CombatSkills/CombatSkillService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatSkills/CombatTeacher1228.cs" Link="CombatSkills/CombatTeacher1228.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestApproachPolicy.cs" Link="CombatTest/CombatTestApproachPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCatalog.Generated.cs" Link="CombatTest/CombatTestCatalog.Generated.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCatalog.cs" Link="CombatTest/CombatTestCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatModels.cs" Link="CombatTest/CombatTestCombatModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatRules.cs" Link="CombatTest/CombatTestCombatRules.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.Approach.cs" Link="CombatTest/CombatTestCombatService.Approach.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.Area.cs" Link="CombatTest/CombatTestCombatService.Area.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs" Link="CombatTest/CombatTestCombatService.Ledger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.Population.cs" Link="CombatTest/CombatTestCombatService.Population.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.Respawn.cs" Link="CombatTest/CombatTestCombatService.Respawn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs" Link="CombatTest/CombatTestCombatService.SourcePrimary.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestCombatService.cs" Link="CombatTest/CombatTestCombatService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestModels.cs" Link="CombatTest/CombatTestModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestService.Capacity.cs" Link="CombatTest/CombatTestService.Capacity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestService.EquipmentDirectory.cs" Link="CombatTest/CombatTestService.EquipmentDirectory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestService.Respawn.cs" Link="CombatTest/CombatTestService.Respawn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestService.Validation.cs" Link="CombatTest/CombatTestService.Validation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestService.cs" Link="CombatTest/CombatTestService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestSkillStream.cs" Link="CombatTest/CombatTestSkillStream.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestSourcePrimaryModels.cs" Link="CombatTest/CombatTestSourcePrimaryModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestSourcePrimaryPolicy.cs" Link="CombatTest/CombatTestSourcePrimaryPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/CombatTestSourcePrimaryProducer.cs" Link="CombatTest/CombatTestSourcePrimaryProducer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTest/NewCombatTestMonsterFieldPolicy.cs" Link="CombatTest/NewCombatTestMonsterFieldPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestAppearanceWeaponCatalog.cs" Link="CombatTestItems/CombatTestAppearanceWeaponCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestInventoryLimits.cs" Link="CombatTestItems/CombatTestInventoryLimits.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestItemCatalog.cs" Link="CombatTestItems/CombatTestItemCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestItemModels.cs" Link="CombatTestItems/CombatTestItemModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestItemPins.cs" Link="CombatTestItems/CombatTestItemPins.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/CombatTestItemPolicy.cs" Link="CombatTestItems/CombatTestItemPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/ConfiguredCombatTestItemCatalog.cs" Link="CombatTestItems/ConfiguredCombatTestItemCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/ConfiguredConsumableCatalog.cs" Link="CombatTestItems/ConfiguredConsumableCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/ConfiguredEquipmentBodyPolicy.cs" Link="CombatTestItems/ConfiguredEquipmentBodyPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/ConfiguredEquipmentDirectory.cs" Link="CombatTestItems/ConfiguredEquipmentDirectory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/GsFullItemCatalog.cs" Link="CombatTestItems/GsFullItemCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/GsPinnedItemSourceVerifier.cs" Link="CombatTestItems/GsPinnedItemSourceVerifier.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestItems/NewConsumableCooldownPolicy.cs" Link="CombatTestItems/NewConsumableCooldownPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestMap/CombatTestMapCatalog.cs" Link="CombatTestMap/CombatTestMapCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestMap/CombatTestMapProfile.cs" Link="CombatTestMap/CombatTestMapProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestMap/CombatTestPositionBinding.cs" Link="CombatTestMap/CombatTestPositionBinding.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestMap/GsNpcTemplateCatalog.cs" Link="CombatTestMap/GsNpcTemplateCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/CombatTestPassive/SelectedPassive1228.cs" Link="CombatTestPassive/SelectedPassive1228.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponCatalog.cs" Link="ConfiguredEquipment/ConfiguredWeaponCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponCombatAdmission.cs" Link="ConfiguredEquipment/ConfiguredWeaponCombatAdmission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponCombatPolicy.cs" Link="ConfiguredEquipment/ConfiguredWeaponCombatPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponCombatSnapshot.cs" Link="ConfiguredEquipment/ConfiguredWeaponCombatSnapshot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponLedger.cs" Link="ConfiguredEquipment/ConfiguredWeaponLedger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponPolicy.cs" Link="ConfiguredEquipment/ConfiguredWeaponPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponProjection.cs" Link="ConfiguredEquipment/ConfiguredWeaponProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredEquipment/ConfiguredWeaponSourceRegistry.cs" Link="ConfiguredEquipment/ConfiguredWeaponSourceRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredMedicineCatalog.cs" Link="ConfiguredMedicineCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredMedicineSupplyCapacity.cs" Link="ConfiguredMedicineSupplyCapacity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredMedicineSupplyProfile.cs" Link="ConfiguredMedicineSupplyProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/ConfiguredOrdinaryPopulation.cs" Link="ConfiguredOrdinaryPopulation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/AdventureMapCatalog.cs" Link="FactionTravel/AdventureMapCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/FactionTravelModels.cs" Link="FactionTravel/FactionTravelModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/FactionTravelTransaction.cs" Link="FactionTravel/FactionTravelTransaction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/ShaolinTravelProfile.cs" Link="FactionTravel/ShaolinTravelProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/FactionTravel/XuanmingPresence.cs" Link="FactionTravel/XuanmingPresence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/GsWeaponSourceCatalog.cs" Link="GsWeaponSourceCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Headgear/HeadgearPolicy.cs" Link="Headgear/HeadgearPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MedicineConfigurationBytes.cs" Link="MedicineConfigurationBytes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MedicineConfigurationJson.cs" Link="MedicineConfigurationJson.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileBasicAttackPolicy.cs" Link="MobileBasicAttackPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileBootstrapLaunch.SourceWorld.cs" Link="MobileBootstrapLaunch.SourceWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileBootstrapLaunch.cs" Link="MobileBootstrapLaunch.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileImmediateMedicineCatalog.cs" Link="MobileImmediateMedicineCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileInitialNpcSnapshotQueue.cs" Link="MobileInitialNpcSnapshotQueue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileMedicineDefinitionRegistry.cs" Link="MobileMedicineDefinitionRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileNpc701OriginalParameters.cs" Link="MobileNpc701OriginalParameters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileNpc701PracticeSource.cs" Link="MobileNpc701PracticeSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileNpc701RootSource.cs" Link="MobileNpc701RootSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileOrdinaryMapEntry.cs" Link="MobileOrdinaryMapEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileOrdinaryRootCastPolicy.cs" Link="MobileOrdinaryRootCastPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePeerDiagnostics.cs" Link="MobilePeerDiagnostics.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePlayerRootBatch2Policy.cs" Link="MobilePlayerRootBatch2Policy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePlayerRootExtensionPolicy.cs" Link="MobilePlayerRootExtensionPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePlayerRootWeaponPolicy.cs" Link="MobilePlayerRootWeaponPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePracticeCreationRegistry.cs" Link="MobilePracticeCreationRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobilePracticeMissileSource.cs" Link="MobilePracticeMissileSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileRootSkillImpactPolicy.cs" Link="MobileRootSkillImpactPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileSelectionAdmission.cs" Link="MobileSelectionAdmission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileSelfSupportLedger.cs" Link="MobileSelfSupportLedger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileTaskEquipmentPolicy.cs" Link="MobileTaskEquipmentPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileTaskItemAvailabilityPolicy.cs" Link="MobileTaskItemAvailabilityPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileTaskSourceItemPolicy.cs" Link="MobileTaskSourceItemPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileWeaponSourceTemplates.Generated.cs" Link="MobileWeaponSourceTemplates.Generated.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MobileWenshuCollision.cs" Link="MobileWenshuCollision.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/MonsterConfiguration/WantedKillerCatalog.cs" Link="MonsterConfiguration/WantedKillerCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NewMobileChatControllerMemory.cs" Link="NewMobileChatControllerMemory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NewMobilePlayerEventSwitchBridge.cs" Link="NewMobilePlayerEventSwitchBridge.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.CombatHealth.cs" Link="New_CanonicalCreatureState.CombatHealth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.Configured.cs" Link="New_CanonicalCreatureState.Configured.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.DaxumiDefense.cs" Link="New_CanonicalCreatureState.DaxumiDefense.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.Fixed.cs" Link="New_CanonicalCreatureState.Fixed.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.LieyangSlow.cs" Link="New_CanonicalCreatureState.LieyangSlow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.LieyangSlowHost.cs" Link="New_CanonicalCreatureState.LieyangSlowHost.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.PracticeChase.cs" Link="New_CanonicalCreatureState.PracticeChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.PracticeRespawn.cs" Link="New_CanonicalCreatureState.PracticeRespawn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.PracticeWander.cs" Link="New_CanonicalCreatureState.PracticeWander.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.RootEnemyChase.cs" Link="New_CanonicalCreatureState.RootEnemyChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.Source.cs" Link="New_CanonicalCreatureState.Source.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_CanonicalCreatureState.cs" Link="New_CanonicalCreatureState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-configured-world-npc-interaction-20261026/overlay/server-business/Online/New_ConfiguredNpcReadSession.cs" Link="New_ConfiguredNpcReadSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_ConfiguredPopulationCatalog.cs" Link="New_ConfiguredPopulationCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_ConfiguredPopulationSession.cs" Link="New_ConfiguredPopulationSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldAssets.cs" Link="New_ConfiguredWorldAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/experimental-road170-profile-integration-20261026/overlay/server-business/Online/New_ConfiguredWorldCatalog.cs" Link="New_ConfiguredWorldCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredWorldEntry.cs" Link="New_ConfiguredWorldEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs" Link="New_ConfiguredWorldHost.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/experimental-road170-profile-integration-20261026/overlay/server-business/Online/New_ConfiguredWorldRoadCandidateAssets.cs" Link="New_ConfiguredWorldRoadCandidateAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_ConfiguredWorldSave.cs" Link="New_ConfiguredWorldSave.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/experimental-road170-profile-integration-20261026/overlay/server-business/Online/New_ConfiguredWorldTravel.cs" Link="New_ConfiguredWorldTravel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_FiniteNpcMissionOwner.cs" Link="New_FiniteNpcMissionOwner.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/New_SourceNpcScriptIdentity.cs" Link="New_SourceNpcScriptIdentity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/LiveRabbitPolicy.cs" Link="NoviceHunting/LiveRabbitPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/NoviceCatalog.cs" Link="NoviceHunting/NoviceCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/NoviceContacts.cs" Link="NoviceHunting/NoviceContacts.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/NovicePolicy.cs" Link="NoviceHunting/NovicePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/NoviceHunting/RabbitCombatPolicy.cs" Link="NoviceHunting/RabbitCombatPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OnlineSnapshotCapacity.cs" Link="OnlineSnapshotCapacity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCombat/OrdinaryCombatModels.cs" Link="OrdinaryCombat/OrdinaryCombatModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCombat/OrdinaryCombatTrainingPolicy.cs" Link="OrdinaryCombat/OrdinaryCombatTrainingPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.History.cs" Link="OrdinaryCombat/SecondCombatLessonPolicy.History.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.cs" Link="OrdinaryCombat/SecondCombatLessonPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs" Link="OrdinaryCrafting/OrdinaryCraftingCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs" Link="OrdinaryCrafting/OrdinaryCraftingModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs" Link="OrdinaryCrafting/OrdinaryCraftingService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGrowth/OrdinaryGrowthLua.cs" Link="OrdinaryGrowth/OrdinaryGrowthLua.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGrowth/OrdinaryGrowthModels.cs" Link="OrdinaryGrowth/OrdinaryGrowthModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGrowth/OrdinaryGrowthService.cs" Link="OrdinaryGrowth/OrdinaryGrowthService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGsHealthDomains.cs" Link="OrdinaryGsHealthDomains.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGsLifecycleDomains.cs" Link="OrdinaryGsLifecycleDomains.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryGsTemplateAdapters.cs" Link="OrdinaryGsTemplateAdapters.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs" Link="OrdinaryProgression/OrdinaryProgressionModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryProgression/OrdinaryProgressionService.cs" Link="OrdinaryProgression/OrdinaryProgressionService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs" Link="OrdinaryStorage/OrdinaryStoragePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/OrdinaryStorage/OrdinaryStorageService.cs" Link="OrdinaryStorage/OrdinaryStorageService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/PlayerGrowth/PlayerGrowthModels.cs" Link="PlayerGrowth/PlayerGrowthModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/PlayerGrowth/PlayerGrowthService.Persistence.cs" Link="PlayerGrowth/PlayerGrowthService.Persistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/PlayerGrowth/PlayerGrowthService.Source.cs" Link="PlayerGrowth/PlayerGrowthService.Source.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/PlayerGrowth/PlayerGrowthService.cs" Link="PlayerGrowth/PlayerGrowthService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Program.cs" Link="Program.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest283Transactions/Admission.cs" Link="Quest283Transactions/Admission.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest283Transactions/HostSource.cs" Link="Quest283Transactions/HostSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest283Transactions/Models.cs" Link="Quest283Transactions/Models.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest283Transactions/SkillCompatibility.cs" Link="Quest283Transactions/SkillCompatibility.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest283Transactions/Transaction.cs" Link="Quest283Transactions/Transaction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest293Planning/Quest293FlowPlan.cs" Link="Quest293Planning/Quest293FlowPlan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Quest293Planning/Quest293SourceCatalog.cs" Link="Quest293Planning/Quest293SourceCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Rewards/KillerDeathRewards.cs" Link="Rewards/KillerDeathRewards.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/RootDynamicInventoryPolicy.cs" Link="RootDynamicInventoryPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SelfShield/BusinessServer.MobileWuxiang.cs" Link="SelfShield/BusinessServer.MobileWuxiang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SelfShield/BusinessServer.MobileWuxiangObserver.cs" Link="SelfShield/BusinessServer.MobileWuxiangObserver.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SelfShield/BusinessStore.MobileWuxiang.cs" Link="SelfShield/BusinessStore.MobileWuxiang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SelfShield/MobileWuxiangLedger.cs" Link="SelfShield/MobileWuxiangLedger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SelfShield/WuxiangSnapshotProducer.cs" Link="SelfShield/WuxiangSnapshotProducer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SharedDynamicInventoryAllocator.cs" Link="SharedDynamicInventoryAllocator.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceBossSkillReferences.cs" Link="SourceBossSkillReferences.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceDropItemInitializerEvidence.cs" Link="SourceDropItemInitializerEvidence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedPopulationPlan.cs" Link="SourceFixedPopulationPlan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedRuntimeFactory.cs" Link="SourceFixedRuntimeFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedSharedRegionSession.cs" Link="SourceFixedSharedRegionSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedShopPreviewCatalog.cs" Link="SourceFixedShopPreviewCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedTaskContactCatalog.cs" Link="SourceFixedTaskContactCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceFixedTextPreviewCatalog.cs" Link="SourceFixedTextPreviewCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/CanonicalItemSourceBytes.cs" Link="SourceItems/CanonicalItemSourceBytes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/CanonicalItemSourceRowBytes.cs" Link="SourceItems/CanonicalItemSourceRowBytes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/OrdinaryWeaponRestrictionEvidence.cs" Link="SourceItems/OrdinaryWeaponRestrictionEvidence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceBookRestrictionEvidence.cs" Link="SourceItems/SourceBookRestrictionEvidence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceEquipmentCatalog.cs" Link="SourceItems/SourceEquipmentCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemCatalog.cs" Link="SourceItems/SourceItemCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemConfiguration.cs" Link="SourceItems/SourceItemConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemGrantPolicy.cs" Link="SourceItems/SourceItemGrantPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemInventoryHostAdapter.cs" Link="SourceItems/SourceItemInventoryHostAdapter.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemInventoryView.cs" Link="SourceItems/SourceItemInventoryView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemRestrictionConfiguration.cs" Link="SourceItems/SourceItemRestrictionConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceItemWireProjection.cs" Link="SourceItems/SourceItemWireProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemBaseScalarInitialWriteConfiguration.cs" Link="SourceItems/SourceNativeItemBaseScalarInitialWriteConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemGenre2ScriptInitialWriteConfiguration.cs" Link="SourceItems/SourceNativeItemGenre2ScriptInitialWriteConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemKeyPreludeV2.cs" Link="SourceItems/SourceNativeItemKeyPreludeV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs" Link="SourceItems/SourceNativeItemTemplateKeyConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceNativeItemUsableInitialWriteConfiguration.cs" Link="SourceItems/SourceNativeItemUsableInitialWriteConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/SourceRestrictionInteger.cs" Link="SourceItems/SourceRestrictionInteger.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceItems/TaskOnlySourceItemInventoryAdapter.cs" Link="SourceItems/TaskOnlySourceItemInventoryAdapter.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceJoinExclusionPolicy.cs" Link="SourceJoinExclusionPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceJoinExclusionPreparation.cs" Link="SourceJoinExclusionPreparation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMapConfigurationSelection.cs" Link="SourceMapConfigurationSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMapPortableWitnesses.cs" Link="SourceMapPortableWitnesses.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterBehaviorConfiguration.cs" Link="SourceMonsterBehaviorConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterCombatSeeds.cs" Link="SourceMonsterCombatSeeds.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterConfiguration.cs" Link="SourceMonsterConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropCountConfiguration.cs" Link="SourceMonsterDropCountConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropCountText.cs" Link="SourceMonsterDropCountText.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropIniConfiguration.cs" Link="SourceMonsterDropIniConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropItemReferences.cs" Link="SourceMonsterDropItemReferences.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropRepetition.cs" Link="SourceMonsterDropRepetition.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterDropSelection.cs" Link="SourceMonsterDropSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterLifecycleSeeds.cs" Link="SourceMonsterLifecycleSeeds.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterMotionSeeds.cs" Link="SourceMonsterMotionSeeds.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterReferencedContent.cs" Link="SourceMonsterReferencedContent.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterScriptInitialHash.cs" Link="SourceMonsterScriptInitialHash.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterSkillCallerConfiguration.cs" Link="SourceMonsterSkillCallerConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterSkillReferences.cs" Link="SourceMonsterSkillReferences.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterSkillSelectionPolicy.cs" Link="SourceMonsterSkillSelectionPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceMonsterTemplateSeeds.cs" Link="SourceMonsterTemplateSeeds.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceNativeItemInitializerKeyQuery.cs" Link="SourceNativeItemInitializerKeyQuery.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceNativeItemLookupProjection.cs" Link="SourceNativeItemLookupProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourcePopulationAudit.cs" Link="SourcePopulationAudit.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourcePopulationCatalog.cs" Link="SourcePopulationCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceRuntimeMapBindings.cs" Link="SourceRuntimeMapBindings.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceSingleMapPopulationPreparation.cs" Link="SourceSingleMapPopulationPreparation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceSingleMapStartup.cs" Link="SourceSingleMapStartup.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldContractPreparation.cs" Link="SourceWorldContractPreparation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldMapSourceOverlays.cs" Link="SourceWorldMapSourceOverlays.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPlanV2.cs" Link="SourceWorldPlanV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPlanning.cs" Link="SourceWorldPlanning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPopulation.Fixed.cs" Link="SourceWorldPopulation.Fixed.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPopulation.FixedInteraction.cs" Link="SourceWorldPopulation.FixedInteraction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPopulation.cs" Link="SourceWorldPopulation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldPopulationLimits.cs" Link="SourceWorldPopulationLimits.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldStartup.Fixed.cs" Link="SourceWorldStartup.Fixed.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldStartup.FixedTasks.cs" Link="SourceWorldStartup.FixedTasks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/SourceWorldStartup.cs" Link="SourceWorldStartup.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskBooleanExpression.cs" Link="StarterStory/GsTaskBooleanExpression.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskCompletionBitmap.cs" Link="StarterStory/GsTaskCompletionBitmap.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskExpressionSyntax.cs" Link="StarterStory/GsTaskExpressionSyntax.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskFinishConsumptionPlan.cs" Link="StarterStory/GsTaskFinishConsumptionPlan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskFinishItemSourceLinks.cs" Link="StarterStory/GsTaskFinishItemSourceLinks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskItemAvailability.cs" Link="StarterStory/GsTaskItemAvailability.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskItemHistoryAvailability.cs" Link="StarterStory/GsTaskItemHistoryAvailability.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskItemRoomAdapter.cs" Link="StarterStory/GsTaskItemRoomAdapter.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskPrizeTargetSourceIndex.cs" Link="StarterStory/GsTaskPrizeTargetSourceIndex.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskReferenceIndex.cs" Link="StarterStory/GsTaskReferenceIndex.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskScalarPrizeSourceIndex.cs" Link="StarterStory/GsTaskScalarPrizeSourceIndex.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskSnapshotDiagnostics.cs" Link="StarterStory/GsTaskSnapshotDiagnostics.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskSourceCatalog.cs" Link="StarterStory/GsTaskSourceCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/GsTaskVariableComparison.cs" Link="StarterStory/GsTaskVariableComparison.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/SourceTaskConfiguration.cs" Link="StarterStory/SourceTaskConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryActionRules.cs" Link="StarterStory/StarterStoryActionRules.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryCatalog.cs" Link="StarterStory/StarterStoryCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryConditionRules.cs" Link="StarterStory/StarterStoryConditionRules.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryDefinition.cs" Link="StarterStory/StarterStoryDefinition.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryMobileCapabilities.cs" Link="StarterStory/StarterStoryMobileCapabilities.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryMobileExperiencePolicy.cs" Link="StarterStory/StarterStoryMobileExperiencePolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryMobileV2Capabilities.cs" Link="StarterStory/StarterStoryMobileV2Capabilities.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryModels.cs" Link="StarterStory/StarterStoryModels.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Actions.cs" Link="StarterStory/StarterStoryService.Actions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.CityTour.cs" Link="StarterStory/StarterStoryService.CityTour.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.FixedContact.cs" Link="StarterStory/StarterStoryService.FixedContact.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Headgear.cs" Link="StarterStory/StarterStoryService.Headgear.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Journal.cs" Link="StarterStory/StarterStoryService.Journal.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.MobileEquipment.cs" Link="StarterStory/StarterStoryService.MobileEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.MobileV2.cs" Link="StarterStory/StarterStoryService.MobileV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Novice.cs" Link="StarterStory/StarterStoryService.Novice.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Town.cs" Link="StarterStory/StarterStoryService.Town.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Training.cs" Link="StarterStory/StarterStoryService.Training.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.Validation.cs" Link="StarterStory/StarterStoryService.Validation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterStory/StarterStoryService.cs" Link="StarterStory/StarterStoryService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTown/StarterTownCatalog.cs" Link="StarterTown/StarterTownCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTown/StarterTownContacts.cs" Link="StarterTown/StarterTownContacts.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTown/StarterTownPolicy.cs" Link="StarterTown/StarterTownPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTown/StarterTownState.cs" Link="StarterTown/StarterTownState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTraining/StarterTrainingCatalog.cs" Link="StarterTraining/StarterTrainingCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTraining/StarterTrainingPolicy.cs" Link="StarterTraining/StarterTrainingPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/StarterTraining/StarterTrainingState.cs" Link="StarterTraining/StarterTrainingState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Training/TrainingArithmetic.cs" Link="Training/TrainingArithmetic.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/Training/TrainingService.cs" Link="Training/TrainingService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/CombatProfiles.cs" Link="WantedCombat/CombatProfiles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/Experience/ExperienceAuthority.cs" Link="WantedCombat/Experience/ExperienceAuthority.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/Experience/OrdinaryExperienceCatalog.cs" Link="WantedCombat/Experience/OrdinaryExperienceCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/Experience/OrdinaryExperienceProjection.cs" Link="WantedCombat/Experience/OrdinaryExperienceProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/StoredWantedCombat.cs" Link="WantedCombat/StoredWantedCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/WantedDeathSource.cs" Link="WantedCombat/WantedDeathSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedCombat/WantedWorldService.cs" Link="WantedCombat/WantedWorldService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/StoredWantedAssignment.cs" Link="WantedQuest/StoredWantedAssignment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/StoredWantedLifecycle.cs" Link="WantedQuest/StoredWantedLifecycle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/StoredWantedTurnIn.cs" Link="WantedQuest/StoredWantedTurnIn.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/StoredWantedWarrant.cs" Link="WantedQuest/StoredWantedWarrant.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/TurnInInventory.cs" Link="WantedQuest/TurnInInventory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/TurnInItemCatalog.cs" Link="WantedQuest/TurnInItemCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedDialogueService.cs" Link="WantedQuest/WantedDialogueService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedLifecycleService.World.cs" Link="WantedQuest/WantedLifecycleService.World.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedLifecycleService.cs" Link="WantedQuest/WantedLifecycleService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedLifecycleSource.cs" Link="WantedQuest/WantedLifecycleSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedLifecycleWorlds.cs" Link="WantedQuest/WantedLifecycleWorlds.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedMapEntryPersistence.cs" Link="WantedQuest/WantedMapEntryPersistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedQuestContext.cs" Link="WantedQuest/WantedQuestContext.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedQuestSource.cs" Link="WantedQuest/WantedQuestSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedTaskAccess.cs" Link="WantedQuest/WantedTaskAccess.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedTurnInService.cs" Link="WantedQuest/WantedTurnInService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedTurnInSource.cs" Link="WantedQuest/WantedTurnInSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedWarrantService.Persistence.cs" Link="WantedQuest/WantedWarrantService.Persistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedWarrantService.cs" Link="WantedQuest/WantedWarrantService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedQuest/WantedWarrantSource.cs" Link="WantedQuest/WantedWarrantSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedRecovery/StoredWantedRecovery.cs" Link="WantedRecovery/StoredWantedRecovery.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedRecovery/WantedRecoveryPolicy.cs" Link="WantedRecovery/WantedRecoveryPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedRecovery/WantedRecoveryService.Persistence.cs" Link="WantedRecovery/WantedRecoveryService.Persistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/semantic-integration-20261025/src/server-business/Online/WantedRecovery/WantedRecoveryService.cs" Link="WantedRecovery/WantedRecoveryService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Save.cs" Link="New_ConfiguredQuest1201Save.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Session.cs" Link="New_ConfiguredQuest1201Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredWorldPersistence.cs" Link="New_ConfiguredWorldPersistence.cs" />
+    <ProjectReference Include="/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/authority/QuestAuthority.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredQuestPersistence.cs" Link="New_ConfiguredQuestPersistence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredCombatWorldSave.cs" Link="New_ConfiguredCombatWorldSave.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1202Session.cs" Link="New_ConfiguredQuest1202Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredCombatSession.cs" Link="New_ConfiguredCombatSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-combat-host-bridge-20261026/src/CombatHealthProjection.cs" Link="CombatBridge/CombatHealthProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-combat-host-bridge-20261026/src/ConfiguredCombatJournal.cs" Link="CombatBridge/ConfiguredCombatJournal.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-combat-host-bridge-20261026/src/ConfiguredWorldHitGeometry.cs" Link="CombatBridge/ConfiguredWorldHitGeometry.cs" />
+    <ProjectReference Include="/workspace/scratch/82170c2f696a/new-world-combat-health-replication-20261026/src/CombatHealthReplication.csproj" />
+    <ProjectReference Include="/workspace/scratch/82170c2f696a/new-world-combat-quest-aggregate-20261026/store/CombatQuestAggregate.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredGuideQuest1202Session.cs" Link="New_ConfiguredGuideQuest1202Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredGuide1203Session.cs" Link="New_ConfiguredGuide1203Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredGuideWorldSave.cs" Link="New_ConfiguredGuideWorldSave.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredGuideCombatSession.cs" Link="New_ConfiguredGuideCombatSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredGuideCombatJournal.cs" Link="New_ConfiguredGuideCombatJournal.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/overlay/server-business/Online/New_ConfiguredCombatSessionInterfaces.cs" Link="New_ConfiguredCombatSessionInterfaces.cs" />
+    <ProjectReference Include="/workspace/scratch/82170c2f696a/new-world-quest1203-authority-readonly-20261026/src/Adapter.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31CombatSession.cs" Link="New_ConfiguredAll31CombatSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredGuideSessionInterface.cs" Link="New_ConfiguredGuideSessionInterface.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31Quest1202Session.cs" Link="New_ConfiguredAll31Quest1202Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_All31Authority_GuideSession.cs" Link="New_All31Authority_GuideSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_All31Authority_Wire.cs" Link="New_All31Authority_Wire.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31Guide1203Session.cs" Link="New_ConfiguredAll31Guide1203Session.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/overlay/server-business/Online/New_ConfiguredAll31WorldSave.cs" Link="New_ConfiguredAll31WorldSave.cs" />
+    <ProjectReference Include="/workspace/scratch/82170c2f696a/new-world-all31-combat-aggregate-20261026/store/All31CombatAggregate.csproj" />
+  </ItemGroup>
+</Project>

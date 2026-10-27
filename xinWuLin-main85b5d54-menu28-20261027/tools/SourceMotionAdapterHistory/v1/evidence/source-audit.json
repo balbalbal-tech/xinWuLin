@@ -1,0 +1,394 @@
+{
+  "sourcePins": [
+    {
+      "path": "Assets/Resources/act_k1_m1.anim",
+      "gitBlob": "dcdd486c768f17b29bb9867cc4d79f8b9d748761",
+      "sha256": "3ab5cadd0cf3ee363ad4221257e38dbd9b7b315169c24b56ebe372b3a1b484e1",
+      "bytes": 357447,
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    {
+      "path": "Assets/Resources/hit_181.anim",
+      "gitBlob": "b909b349442bac6d564148cbc49272ebd0aa7c50",
+      "sha256": "b701dd5c87ef3b184e93edd9368e94bafb00a1c41fe808b5f8408ffd5fc22f5f",
+      "bytes": 222506,
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    {
+      "path": "Assets/Resources/die_267.anim",
+      "gitBlob": "574fdfbb350a8b0d11165035654855442dfee66a",
+      "sha256": "da5515b9ea68642106938710e9af288a2c4457da362d06378e1b4378226a32bf",
+      "bytes": 415683,
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    },
+    {
+      "path": "Assets/Resources/act_274.anim",
+      "gitBlob": "effaee2a2c99cb2b7c5f828b2eae82e9f3dad11f",
+      "sha256": "9faa70c32ef52af0c3f0aa5851e87b5e7f2a510d483a9645071264b652b6cd32",
+      "bytes": 407554,
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72"
+    }
+  ],
+  "unarmedTracks": 123,
+  "unarmedPaths": 41,
+  "unarmedAllPathsOnActualRig": true,
+  "unarmedIdleTemplateBijection123": true,
+  "unarmedBindingsExcludeSceneRoot": true,
+  "unarmedKeyExtent": 1.0666667,
+  "serializedStopTime": 1,
+  "gltfPoseChecks": [
+    {
+      "model": "player_unity_1011",
+      "alias": "attack",
+      "tracks": 123,
+      "boundNodes": 41,
+      "duration": 1.0,
+      "changingChannels": 32,
+      "maxChannelDelta": 0.7362263202667236,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.33264702558517456
+        },
+        {
+          "node": "$youshou",
+          "path": "rotation",
+          "maxDelta": 0.7362263202667236
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.4148623049259186
+        },
+        {
+          "node": "Bip001 Spine",
+          "path": "rotation",
+          "maxDelta": 0.24643617868423462
+        },
+        {
+          "node": "Bip001 Spine1",
+          "path": "rotation",
+          "maxDelta": 0.2038535475730896
+        },
+        {
+          "node": "Bip001 Neck",
+          "path": "rotation",
+          "maxDelta": 0.12073297798633575
+        },
+        {
+          "node": "Bip001 L Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.26576730608940125
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.533821165561676
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": true
+    },
+    {
+      "model": "player_unity_1011",
+      "alias": "hurt",
+      "tracks": 123,
+      "boundNodes": 41,
+      "duration": 1.0,
+      "changingChannels": 26,
+      "maxChannelDelta": 0.5799276828765869,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.06948339939117432
+        },
+        {
+          "node": "$youshou",
+          "path": "rotation",
+          "maxDelta": 0.5799276828765869
+        },
+        {
+          "node": "$zuoshou",
+          "path": "rotation",
+          "maxDelta": 0.22467312216758728
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.09513884782791138
+        },
+        {
+          "node": "Bip001 Spine",
+          "path": "rotation",
+          "maxDelta": 0.084442637860775
+        },
+        {
+          "node": "Bip001 Spine1",
+          "path": "rotation",
+          "maxDelta": 0.12762360274791718
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.1616087108850479
+        },
+        {
+          "node": "Bip001 L Forearm",
+          "path": "rotation",
+          "maxDelta": 0.25220370292663574
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": false
+    },
+    {
+      "model": "player_unity_1011",
+      "alias": "death",
+      "tracks": 123,
+      "boundNodes": 41,
+      "duration": 1.3333333730697632,
+      "changingChannels": 31,
+      "maxChannelDelta": 0.8224042654037476,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.7227435111999512
+        },
+        {
+          "node": "$youshou",
+          "path": "rotation",
+          "maxDelta": 0.2214910387992859
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.7467657923698425
+        },
+        {
+          "node": "Bip001 Spine",
+          "path": "rotation",
+          "maxDelta": 0.08441495895385742
+        },
+        {
+          "node": "Bip001 Spine1",
+          "path": "rotation",
+          "maxDelta": 0.19776757061481476
+        },
+        {
+          "node": "Bip001 Neck",
+          "path": "rotation",
+          "maxDelta": 0.2585376501083374
+        },
+        {
+          "node": "Bip001 L Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.19033604860305786
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.8224042654037476
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": false
+    },
+    {
+      "model": "monster_10019",
+      "alias": "attack",
+      "tracks": 99,
+      "boundNodes": 33,
+      "duration": 1.033333420753479,
+      "changingChannels": 28,
+      "maxChannelDelta": 1.1993274688720703,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.7402443885803223
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.9661400318145752
+        },
+        {
+          "node": "Bip001 Spine",
+          "path": "rotation",
+          "maxDelta": 0.11493725329637527
+        },
+        {
+          "node": "Bip001 Spine1",
+          "path": "rotation",
+          "maxDelta": 0.20735669136047363
+        },
+        {
+          "node": "Bip001 L Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.14710107445716858
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.5803929567337036
+        },
+        {
+          "node": "Bip001 L Forearm",
+          "path": "rotation",
+          "maxDelta": 0.5240958333015442
+        },
+        {
+          "node": "Bip001 R Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.1943008452653885
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": false
+    },
+    {
+      "model": "monster_10019",
+      "alias": "hurt",
+      "tracks": 99,
+      "boundNodes": 33,
+      "duration": 1.0,
+      "changingChannels": 21,
+      "maxChannelDelta": 0.6522790193557739,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.24136070907115936
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.3389239013195038
+        },
+        {
+          "node": "Bip001 Neck",
+          "path": "rotation",
+          "maxDelta": 0.2420484721660614
+        },
+        {
+          "node": "Bip001 L Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.17851892113685608
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.615717351436615
+        },
+        {
+          "node": "Bip001 L Forearm",
+          "path": "rotation",
+          "maxDelta": 0.5492450594902039
+        },
+        {
+          "node": "Bip001 R Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.16565997898578644
+        },
+        {
+          "node": "Bip001 R UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.2030162513256073
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": false
+    },
+    {
+      "model": "monster_10019",
+      "alias": "death",
+      "tracks": 99,
+      "boundNodes": 33,
+      "duration": 1.0,
+      "changingChannels": 24,
+      "maxChannelDelta": 0.9529493451118469,
+      "changingExamples": [
+        {
+          "node": "Bip001",
+          "path": "rotation",
+          "maxDelta": 0.6416229605674744
+        },
+        {
+          "node": "Bip001 Footsteps",
+          "path": "rotation",
+          "maxDelta": 0.464633971452713
+        },
+        {
+          "node": "Bip001 Spine",
+          "path": "rotation",
+          "maxDelta": 0.1870638132095337
+        },
+        {
+          "node": "Bip001 Spine1",
+          "path": "rotation",
+          "maxDelta": 0.2027500569820404
+        },
+        {
+          "node": "Bip001 L UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.6205558776855469
+        },
+        {
+          "node": "Bip001 L Forearm",
+          "path": "rotation",
+          "maxDelta": 0.5902181267738342
+        },
+        {
+          "node": "Bip001 R Clavicle",
+          "path": "rotation",
+          "maxDelta": 0.009780790656805038
+        },
+        {
+          "node": "Bip001 R UpperArm",
+          "path": "rotation",
+          "maxDelta": 0.6366407871246338
+        }
+      ],
+      "heroAttackAliasExcludedFromNewUnarmedPlayback": false
+    }
+  ],
+  "wulaiSourceTiming": {
+    "act_274.anim": {
+      "serializedStop": 1,
+      "lastKey": 1.0333334
+    },
+    "hit_181.anim": {
+      "serializedStop": 1,
+      "lastKey": 0.73333335
+    },
+    "die_267.anim": {
+      "serializedStop": 1,
+      "lastKey": 0.90000004
+    }
+  },
+  "wulaiUnmatchedSourcePaths": {
+    "act_274.anim": [],
+    "hit_181.anim": [
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub"
+    ],
+    "die_267.anim": [
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+      "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub"
+    ]
+  },
+  "notes": [
+    "No animation event drives damage/death.",
+    "Existing sword attack alias is NOT used as empty-hand attack.",
+    "Wulai hit/death omit7 Nub paths/21 tracks; retained99 realtracks only.",
+    "GLTF pose verification is offline channel/bone evidence, not engine playback."
+  ]
+}

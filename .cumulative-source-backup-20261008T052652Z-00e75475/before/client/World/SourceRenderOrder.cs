@@ -1,0 +1,49 @@
+using Godot;
+namespace Jianxia2.Client.World;
+
+/// <summary>Unity's discrete renderer keys, separate from actual mesh geometry.
+/// Actors use their feet/root Z for every mesh, including equipment and mounts.</summary>
+public partial class SourceRenderOrder : Node
+{
+    private sealed record Entry(MeshInstance3D Mesh,int Layer,int Order,int Queue,float WorldZ,Node3D? Feet,bool BoundsCenter,long Stable);
+    private static readonly Dictionary<ulong,Entry> Entries=new();
+    private static long _serial;
+    private readonly List<(Entry Item,int Order,float Z)> _sorted=new();
+    public static int DynamicOrder(float worldZ)=>-(int)(worldZ*10f);
+    public static void Track(MeshInstance3D mesh,int layer,int order,int queue,float worldZ,Node3D? feet=null,bool boundsCenter=false)
+    {
+        mesh.SortingUseAabbCenter=false;
+        Entries[mesh.GetInstanceId()]=new(mesh,layer,order,queue,worldZ,feet,boundsCenter,++_serial);
+    }
+    public static void Forget(MeshInstance3D mesh)=>Entries.Remove(mesh.GetInstanceId());
+    public override void _Ready()=>ProcessPriority=100; // after interpolated actor roots
+    private static float Z(Entry e)
+    {
+        if(e.Feet is { } root&&GodotObject.IsInstanceValid(root))return -root.GlobalPosition.Z;
+        if(e.BoundsCenter&&e.Mesh.Mesh is { } mesh){var bounds=mesh.GetAabb();return -(e.Mesh.GlobalTransform*(bounds.Position+bounds.Size*.5f)).Z;}
+        return e.WorldZ;
+    }
+    public override void _Process(double delta)
+    {
+        _sorted.Clear();
+        foreach(var pair in Entries.ToArray())
+        {
+            var mesh=pair.Value.Mesh;
+            if(!GodotObject.IsInstanceValid(mesh)||!mesh.IsInsideTree()){Entries.Remove(pair.Key);continue;}
+            var item=pair.Value;float z=Z(item);_sorted.Add((item,item.Feet is null?item.Order:DynamicOrder(z),z));
+        }
+        _sorted.Sort((a,b)=>
+        {
+            int c=a.Item.Layer.CompareTo(b.Item.Layer);if(c!=0)return c;
+            c=a.Order.CompareTo(b.Order);if(c!=0)return c;
+            c=a.Item.Queue.CompareTo(b.Item.Queue);if(c!=0)return c;
+            c=b.Z.CompareTo(a.Z);if(c!=0)return c;
+            return a.Item.Stable.CompareTo(b.Item.Stable);
+        });
+        // Godot SortingOffset changes transparent sorting only, not position,
+        // collision, culling bounds, camera framing or vertex height. A spacing
+        // larger than these maps' full world extent dominates their actual depth.
+        // Unlike Material.RenderPriority, this has no 256-value priority ceiling.
+        for(int i=0;i<_sorted.Count;i++)_sorted[i].Item.Mesh.SortingOffset=i*2048f;
+    }
+}

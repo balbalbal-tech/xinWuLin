@@ -1,0 +1,28 @@
+{
+  "status": "PASS_READ_ONLY_STATIC_REVIEW",
+  "windowsExecution": "NOT_RUN",
+  "powershellExecution": "NOT_RUN; pwsh unavailable in current shell",
+  "launcherSha256": "4e2b8fe8b4ac4b689b287e9ad915cec44331545db57bd1d4f0f6cdf738c2f92d",
+  "launcherBytes": 12460,
+  "rootManifestSha256": "2e095a192109e06bb75a2ebbafc076515255912f6c424f8f780decf313f2f982",
+  "checks": {
+    "all31OptionalDefaultFalse": true,
+    "all31RejectsNativeOldCombatGuideMotion": true,
+    "all31Implicit1201OnlyBeforeLegacyFlags": true,
+    "genuineMode": true,
+    "productionRegistryPath": true,
+    "separateSave": true,
+    "separateToken": true,
+    "newBudgetCorrect": true,
+    "oldBudgetPreserved": true,
+    "windowsNotRunExplicit": true,
+    "noDeletion": true,
+    "normalBusinessScene": true
+  },
+  "fixedFinding": "Root corrected All31 aggregate4096 wording to131072; per-map4096 retained and legacy profile text unchanged",
+  "remainingKnownBlockingFindings": [],
+  "limitations": [
+    "No Windows/PowerShell invocation performed",
+    "No actual normal-input all31 runtime proof from this review"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "rows": 796,
+  "reopened": false,
+  "acceptedHits": 1,
+  "uniqueDeaths": 0,
+  "healthSnapshots": 8,
+  "visitedMaps": [
+    1,
+    2,
+    36,
+    67,
+    168,
+    170
+  ],
+  "mapInstances": {
+    "1": "f341669ff2e74359856336055fc1b2e3",
+    "2": "9cc13d7415584f62a6ed0b67cf642471",
+    "36": "8e9d4d4c71cc4e1182f654e46a2c7270",
+    "67": "50f9c061ada24d7e949e747dc406f5f1",
+    "168": "5dfc28edb1e34fd4bddd5834080811fe",
+    "170": "1f35dc7c980d4164b26b59b89279f2f9"
+  },
+  "mapEntryCounts": {
+    "1": 2,
+    "2": 1,
+    "36": 1,
+    "67": 1,
+    "168": 1,
+    "170": 1
+  },
+  "mapFinalRevisions": {
+    "1": 2,
+    "2": 0,
+    "36": 0,
+    "67": 0,
+    "168": 0,
+    "170": 0
+  },
+  "mapFinalEpochs": {
+    "1": 8,
+    "2": 3,
+    "36": 4,
+    "67": 5,
+    "168": 6,
+    "170": 7
+  },
+  "travelContacts": [
+    {
+      "sourceMap": 1,
+      "targetMap": 2,
+      "distance": 1.688821060236651,
+      "sourceEpoch": 2
+    },
+    {
+      "sourceMap": 2,
+      "targetMap": 36,
+      "distance": 0.0,
+      "sourceEpoch": 3
+    },
+    {
+      "sourceMap": 36,
+      "targetMap": 67,
+      "distance": 0.0,
+      "sourceEpoch": 4
+    },
+    {
+      "sourceMap": 67,
+      "targetMap": 168,
+      "distance": 0.0,
+      "sourceEpoch": 5
+    },
+    {
+      "sourceMap": 168,
+      "targetMap": 170,
+      "distance": 0.0,
+      "sourceEpoch": 6
+    },
+    {
+      "sourceMap": 170,
+      "targetMap": 1,
+      "distance": 0.0,
+      "sourceEpoch": 7
+    }
+  ],
+  "uiApproachMargin": 1.8,
+  "productGuideContactRadius": 2.0,
+  "damagedTarget": {
+    "entityId": 100013304,
+    "generation": 1,
+    "lifeId": "f341669ff2e74359856336055fc1b2e3:100013304:1",
+    "targetRevision": 2,
+    "hp": 75,
+    "maxHp": 100
+  },
+  "respawns": [],
+  "rewardReceiptSha256": null,
+  "newRewardCommits": 0,
+  "totalExperience": 0,
+  "stage": "smoke",
+  "newCommits": 0,
+  "questInstance": null,
+  "explorationEvent": null,
+  "submissionEvent": null,
+  "guideReplay": {
+    "passed": true,
+    "rows": 796,
+    "reopened": false,
+    "rewardDelta": 0,
+    "newCommits": 0,
+    "totalExperience": 0,
+    "questInstance": null,
+    "explorationEvent": null,
+    "submissionEvent": null
+  },
+  "emptyMapCount": 4,
+  "sourceReadonlyEntities": 9,
+  "limits": "Offline wire proof; not engine pixels, original GS or cryptographic log signature."
+}

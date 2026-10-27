@@ -1,0 +1,12 @@
+# Required gates before any real Host execution
+
+1. Root reviews the exact pinned 1201 NEW policy and pure-model test results. No other quest becomes allowed because it shares TalkNPC fields.
+2. Introduce a separate **fresh quest-enabled save directory, profile and schema**. Existing configured-world saves remain unchanged. No automatic migration/import or writes of level/career/XP/journal into old saves. Current save-directory file allowlists must not be bypassed.
+3. The current NPC source-reading profile remains read-only. A separate explicit server capability must be negotiated before any Accept/Submit UI button is enabled. UI phase, source menu presence or caller-supplied flags are not eligibility authority.
+4. Authenticate the character; supply level/career/inventory from the trusted fresh profile, not the request. Bind all calls to current map, map epoch, entity identity, NPC generation, policy/source hash and server-observed distance. Current movement/roster checks cannot be assumed to grant quest mutation authority.
+5. Deliver the exact source dialogue and issue/consume a bounded, one-use completion capability for the correct quest/condition/group/current context. Normal dialog Close/Cancel, replay, stale map, wrong NPC or unrelated source preview must not count as TalkNPC completion. This adapter is not implemented by the pure model.
+6. Atomically persist XP, quest state and receipt with compare-and-swap over the previous trusted checkpoint/revision **and** current inventory snapshot hash/revision. A failed persistence attempt leaves original bytes and inventory unchanged and must not send a success/grant acknowledgment. A hash is not a signature; trusted checkpoint ownership is the future server adapter's responsibility.
+7. Check new and repeated requests, changed-payload operation-ID reuse, wrong quest/career/level, wrong target, distance boundary, malformed/unknown fields, full structural dictionary, stale epoch/generation, failed CAS, disconnect/reload and crash/replay. Verify final XP is 70 once, not merely that a label says so.
+8. Only after pure tests, real adapter persistence tests and actual client interaction pass may results be called NEW 1201 execution. It still is not proof of original-server semantics or all-NPC task readiness.
+
+No Host, Main, opcode, original-source hash, old publication manifest or active save is changed by this preparation directory.

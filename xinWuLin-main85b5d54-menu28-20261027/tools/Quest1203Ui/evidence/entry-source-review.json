@@ -1,0 +1,23 @@
+{
+  "finding": "OriginalQuestLog tooltip can dispatch PlayExplorer after Guide-area observation; originalQuestListForm is not that HUD executable button. ExplicitNEW entry implemented rather than claiming originalHUD recovery.",
+  "sources": [
+    {
+      "path": "new-world-quest1203-explorer-source-20261026/source/QuestLog.cs",
+      "sha256": "ae1cc6ec70d0f50a74a194faea9bcebbd047c5030f8dca3c789087a339d9e934",
+      "lines": "911-922",
+      "excerpt": "\t\tcase QuestConditionType.PlayExplorer:\n\t\t{\n\t\t\tif (QuestDef.IsGuideType((QuestObjType)objType))\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendPlayExplorer(ObjGUID.ObjGUID_NULL);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tLocatableController nearestLocatableController = AppGame.Instance.GetNearestLocatableController(objType, objID);\n\t\t\tif (nearestLocatableController != null)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendPlayExplorer(nearestLocatableController.Guid);\n\t\t\t}"
+    },
+    {
+      "path": "new-world-quest1203-explorer-source-20261026/source/QuestLog.cs",
+      "sha256": "ae1cc6ec70d0f50a74a194faea9bcebbd047c5030f8dca3c789087a339d9e934",
+      "lines": "1024-1033",
+      "excerpt": "\t\tcase QuestConditionType.PlayExplorer:\n\t\t\tif (QuestDef.IsGuideType((QuestObjType)questCondition.conditionArgs[0]))\n\t\t\t{\n\t\t\t\tuint inGuideArea = Hero.Instance.GetInGuideArea(questCondition.conditionIds);\n\t\t\t\tif (inGuideArea != 0)\n\t\t\t\t{\n\t\t\t\t\tobjType = questCondition.conditionArgs[0];\n\t\t\t\t\tobjID = inGuideArea;\n\t\t\t\t\treturn true;\n\t\t\t\t}"
+    },
+    {
+      "path": "new-world-quest-tracker-preparation-20261026/evidence/QuestListForm.cs",
+      "sha256": "63f8eeed8e37293b6813b6ba62661f932e02f149283c9fcfd6bef53fe1b8b5a8",
+      "lines": "282-310",
+      "excerpt": "\tpublic void OnClick_giveUpBtn()\n\t{\n\t\tif (m_curQuest != null)\n\t\t{\n\t\t\tMessageManager.Instance.PopMsgBoxWithConfirmCancel(TextMgr.Format(Text4UI.QuestListForm_GiveUpHint, m_curQuest.QuestName), delegate\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendCallScript(\"CancelQuest.lua\", m_curQuest.GetQuestTypeID().ToString());\n\t\t\t});\n\t\t}\n\t}\n\n\tpublic void OnClick_questStatus()\n\t{\n\t\tif (m_curQuest != null)\n\t\t{\n\t\t\tHero.Instance.GoToQuester(m_curQuest.GetQuestTypeID());\n\t\t}\n\t}\n\n\tpublic void OnClick_closeBtn()\n\t{\n\t\tSafeClose();\n\t}\n\n\tpublic void OnClick_backcloseBtn()\n\t{\n\t\tSafeClose();\n\t}\n}"
+    }
+  ]
+}

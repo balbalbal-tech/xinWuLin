@@ -1,0 +1,64 @@
+﻿python.exe : {"status": "FAILED_ROLLED_BACK", "backup": "E:\\Temp\\windows-chec
+kout-test-f4e1kop3\\target\\.cumulative-source-backup-20261008T053751Z-71d3c985
+", "rollback": {"wouldRestore": 1, "restored": 1, "conflicts": []}, "note": "Ke
+ep backup and journal. Source rollback is best-effort, not cross-file crash ato
+micity."}
+所在位置 行:445 字符: 41
++ ... ix"; $out = & "C:\Users\miao\.workbuddy\binaries\python\versions\3.13 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ({"status": "FAI...sh atomicity."} 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "passed": true,
+  "assertions": 45,
+  "checks": [
+    "known BOM-preserving CRLF and exact mixed/binary accepted",
+    "preflight no writes or transaction metadata",
+    "without flag, CRLF alternatives refused",
+    "backup exact BOM and CRLF bytes",
+    "updated file exact payload bytes",
+    "dependency CRLF untouched",
+    "binary and known mixed bytes untouched",
+    "post-install repeat no-op",
+    "rollback preview accepted",
+    "rollback restores exact original byte tree and absence",
+    "source/a.cs whitespace refused",
+    "source/a.cs whitespace entire batch unchanged",
+    "source/a.cs BOM refused",
+    "source/a.cs BOM entire batch unchanged",
+    "source/a.cs one byte refused",
+    "source/a.cs one byte entire batch unchanged",
+    "source/a.cs mixed line ending refused",
+    "source/a.cs mixed line ending entire batch unchanged",
+    "source/a.cs bare CR refused",
+    "source/a.cs bare CR entire batch unchanged",
+    "source/keep.txt whitespace refused",
+    "source/keep.txt whitespace entire batch unchanged",
+    "source/keep.txt BOM refused",
+    "source/keep.txt BOM entire batch unchanged",
+    "source/keep.txt one byte refused",
+    "source/keep.txt one byte entire batch unchanged",
+    "source/keep.txt mixed line ending refused",
+    "source/keep.txt mixed line ending entire batch unchanged",
+    "source/keep.txt bare CR refused",
+    "source/keep.txt bare CR entire batch unchanged",
+    "assets/exact.bin unenumerated newline conversion refused",
+    "source/exact-mixed.txt unenumerated newline conversion refused",
+    "missing dependency refused",
+    "missing metadata refused",
+    "wrong scope refused",
+    "wrong source refused",
+    "missing hash refused",
+    "duplicate state refused",
+    "wrong state refused",
+    "equivalent LF edit after preflight refuses stale plan without overwrite",
+    "partial-write fault rollback retains exact CRLF/BOM and absences",
+    "already-final CRLF preserved and no-op",
+    "direct-main-cumulative-source-overlay-v3 default still exact-only",
+    "direct-main-cumulative-source-overlay-v4 default still exact-only",
+    "direct-main-cumulative-source-overlay-v2 default still exact-only"
+  ]
+}
+EXIT=0

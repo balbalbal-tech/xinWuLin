@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "authority_outside_native",
+      "passed": true,
+      "exitCode": 1,
+      "errorCount": 1,
+      "errors": [
+        {
+          "type": "authoritative_double_outside",
+          "nextMap": 1,
+          "point": {
+            "x": 1000000000,
+            "z": -40.533334732055664
+          }
+        }
+      ]
+    },
+    {
+      "name": "render_outside_native",
+      "passed": true,
+      "exitCode": 1,
+      "errorCount": 2,
+      "errors": [
+        {
+          "type": "render_native_outside",
+          "id": 1,
+          "point": {
+            "x": 1000000000,
+            "z": -40.533332824707
+          }
+        },
+        {
+          "type": "render_native_chord_outside",
+          "id": 1,
+          "from": {
+            "x": 1000000000,
+            "z": -40.533332824707
+          },
+          "to": {
+            "x": 61.8666725158691,
+            "z": -40.533332824707
+          }
+        }
+      ]
+    }
+  ]
+}

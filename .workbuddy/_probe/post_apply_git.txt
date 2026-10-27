@@ -1,0 +1,154 @@
+﻿status total lines: 289
+modified: 68 | untracked: 221 | deleted: 0
+
+=== modified (all, first 100) ===
+ M README.md
+ M client/Business/AdventureCreationController.cs
+ M client/Business/AdventureEnvelope.cs
+ M client/Business/AdventureMovementController.cs
+ M client/Business/AdventureNpcAssets.cs
+ M client/Business/AdventureView.cs
+ M client/Business/AdventureWorldController.cs
+ M client/Business/BusinessMain.StarterStory.cs
+ M client/Business/BusinessMain.Training.cs
+ M client/Business/BusinessMain.cs
+ M client/Business/CityTourNpcAssets.cs
+ M client/Business/StarterStoryEnvelope.cs
+ M client/QA/CityTourControllerLiveAcceptance.cs
+ M client/QA/run_city_tour_live.py
+ M client/QA/run_source_ui_slice1_probe.sh
+ M client/SkillVisual/LuohanMeshImpact.cs
+ M client/SkillVisual/LuohanSourceData.cs
+ M client/SkillVisual/LuohanSourceHashes.cs
+ M client/SkillVisual/LuohanUnityVisuals.cs
+ M client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs
+ M client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn
+ M client/SkillVisual/README.md
+ M client/SkillVisual/Source/luohan-unity.json
+ M client/SkillVisual/Source/provenance.json
+ M client/UI/GameUi.Adventure.cs
+ M client/UI/GameUi.AdventureCreation.cs
+ M client/UI/GameUi.CharacterPresentation.cs
+ M client/UI/GameUi.Source.cs
+ M client/UI/GameUi.SourceCharacters.cs
+ M client/UI/GameUi.StarterStory.cs
+ M client/UI/GameUi.Views.cs
+ M client/UI/GameUi.cs
+ M client/World/ActorView.Training.cs
+ M client/World/SourceModelLoader.cs
+ M client/World/SourceRenderOrder.cs
+ M client/assets/ui/source/runtime-item-icons.json
+ M client/project.godot
+ M server-business/ModernLua/PlayerGrowthLuaVm.cs
+ M server-business/ModernLua/native/growth_lua.c
+ M server-business/Online/Adventure/AdventureCreationService.cs
+ M server-business/Online/Adventure/AdventureInitialPolicy.cs
+ M server-business/Online/Adventure/AdventureMovementService.cs
+ M server-business/Online/Adventure/AdventurePlayerState.cs
+ M server-business/Online/BusinessEntry.cs
+ M server-business/Online/BusinessServer.Adventure.cs
+ M server-business/Online/BusinessServer.Growth.cs
+ M server-business/Online/BusinessServer.Lifecycle.cs
+ M server-business/Online/BusinessServer.StarterStory.cs
+ M server-business/Online/BusinessServer.cs
+ M server-business/Online/BusinessStore.Adventure.cs
+ M server-business/Online/BusinessStore.cs
+ M server-business/Online/CityTour/CityTourCatalog.cs
+ M server-business/Online/CityTour/CityTourContacts.cs
+ M server-business/Online/CityTour/CityTourPolicy.cs
+ M server-business/Online/Jianxia2.BusinessHost.csproj
+ M server-business/Online/OnlineSnapshotCapacity.cs
+ M server-business/Online/StarterStory/StarterStoryCatalog.cs
+ M server-business/Online/StarterStory/StarterStoryModels.cs
+ M server-business/Online/StarterStory/StarterStoryService.CityTour.cs
+ M server-business/Online/StarterStory/StarterStoryService.Validation.cs
+ M server-business/Online/StarterStory/StarterStoryService.cs
+ M shared/AdventureProtocol.cs
+ M shared/Protocol.cs
+ M shared/StarterStoryProtocol.cs
+ M tests/AdventureClientWire/AdventureClientWire.Tests.csproj
+ M tests/StarterStory/Program.cs
+ M tests/StarterStory/StoryFixture.cs
+ M tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj
+
+=== untracked entries (first 80) ===
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/
+?? TRAINING_SKILLS_SOURCE_MANIFEST.json
+?? TRAINING_SKILLS_VALIDATION.json
+?? client/ActiveSkillMonsterSource/
+?? client/Business/ActiveSkillEnvelope.cs
+?? client/Business/ActiveSkillEventReceipts.cs
+?? client/Business/AdventureAvatarAssets.cs
+?? client/Business/AdventureView.ActiveSkill.cs
+?? client/Business/BusinessMain.ActiveSkills.cs
+?? client/Business/BusinessMain.CombatSkills.cs
+?? client/Business/BusinessMain.NoviceHunting.cs
+?? client/Business/BusinessMain.OrdinaryCrafting.cs
+?? client/Business/BusinessMain.OrdinaryGrowth.cs
+?? client/Business/BusinessMain.OrdinaryStorage.cs
+?? client/Business/BusinessMain.StarterTraining.cs
+?? client/Business/CombatSkillEnvelope.cs
+?? client/Business/NoviceHuntingAssets.cs
+?? client/Business/NoviceHuntingEnvelope.cs
+?? client/Business/NoviceHuntingView.cs
+?? client/Business/OrdinaryCraftingEnvelope.cs
+?? client/Business/OrdinaryGrowthEnvelope.cs
+?? client/Business/OrdinaryStorageEnvelope.cs
+?? client/Business/StarterTownNpcAssets.cs
+?? client/Business/StarterTrainingAssets.cs
+?? client/Business/StarterTrainingEnvelope.cs
+?? client/Business/StarterTrainingView.cs
+?? client/FemaleSource/
+?? client/QA/ActiveSkillEnvelopeChecks.cs
+?? client/QA/ActiveSkillLiveAcceptance.cs
+?? client/QA/ActiveSkillLiveAcceptance.tscn
+?? client/QA/BusinessMain.ActiveSkillLive.cs
+?? client/QA/BusinessMain.CombatSkillAcceptance.cs
+?? client/QA/BusinessMain.CombatSkillVisual.cs
+?? client/QA/BusinessMain.NoviceHuntingDiagnostic.cs
+?? client/QA/BusinessMain.OrdinaryCraftingLive.cs
+?? client/QA/BusinessMain.OrdinaryStorageLive.cs
+?? client/QA/CombatSkillEnvelopeAcceptance.cs
+?? client/QA/CombatSkillEnvelopeAcceptance.tscn
+?? client/QA/CombatSkillLiveAcceptance.cs
+?? client/QA/CombatSkillLiveAcceptance.tscn
+?? client/QA/FemaleCharacterUiProbe.cs
+?? client/QA/FemaleCharacterUiProbe.tscn
+?? client/QA/FemaleClientAcceptance.md
+?? client/QA/FemaleStoryControllerAcceptance.cs
+?? client/QA/FemaleStoryControllerProbe.cs
+?? client/QA/FemaleStoryControllerProbe.tscn
+?? client/QA/FemaleStoryLiveAcceptance.cs
+?? client/QA/FemaleStoryLiveAcceptance.tscn
+?? client/QA/NoviceHuntingDiagnostic.cs
+?? client/QA/NoviceHuntingDiagnostic.tscn
+?? client/QA/NoviceHuntingGestureProbe.cs
+?? client/QA/NoviceHuntingGestureProbe.tscn
+?? client/QA/NoviceRabbitAssetProbe.cs
+?? client/QA/NoviceRabbitAssetProbe.tscn
+?? client/QA/ORDINARY_CRAFTING_CLIENT.md
+?? client/QA/ORDINARY_STORAGE_CLIENT.md
+?? client/QA/OrdinaryCraftingBoundaryProbe.cs
+?? client/QA/OrdinaryCraftingBoundaryProbe.tscn
+?? client/QA/OrdinaryCraftingControllerAcceptance.cs
+?? client/QA/OrdinaryCraftingLayoutProbe.cs
+?? client/QA/OrdinaryCraftingLayoutProbe.tscn
+?? client/QA/OrdinaryCraftingLiveAcceptance.cs
+?? client/QA/OrdinaryCraftingLiveAcceptance.tscn
+?? client/QA/OrdinaryGrowthControllerLiveAcceptance.cs
+?? client/QA/OrdinaryGrowthLayoutProbe.cs
+?? client/QA/OrdinaryGrowthLayoutProbe.tscn
+?? client/QA/OrdinaryGrowthLiveAcceptance.cs
+?? client/QA/OrdinaryGrowthLiveAcceptance.tscn
+?? client/QA/OrdinaryStorageBoundaryProbe.cs
+?? client/QA/OrdinaryStorageBoundaryProbe.tscn
+?? client/QA/OrdinaryStorageControllerAcceptance.cs
+?? client/QA/OrdinaryStorageLayoutProbe.cs
+?? client/QA/OrdinaryStorageLayoutProbe.tscn
+?? client/QA/RoleBagPreviewAcceptance.cs
+?? client/QA/RoleBagPreviewAcceptance.tscn
+?? client/QA/RoleBagPreviewControllerLiveAcceptance.cs
+?? client/QA/RoleBagPreviewLiveAcceptance.cs
+?? client/QA/RoleBagPreviewLiveAcceptance.tscn
+?? client/QA/SourceRenderWorldIsolation.cs

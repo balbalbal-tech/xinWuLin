@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "status": "NAMESPACED_COMPONENT_AND_COEXISTENCE_PASS_NOT_HOST",
+  "namespace": "XinWuLin.NewWorldGuide1203.Aggregate",
+  "assembly": "CombatQuestAggregate1203",
+  "testsPassed": 126,
+  "fileCount": 29,
+  "files": [
+    {
+      "path": "Directory.Build.props",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/Directory.Build.props",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/Directory.Build.props",
+      "bytes": 373,
+      "sha256": "c42c8a2b27ad7a4ce89665ca8fbb22f526b59b183dd3f7cdabb202d3e5dbc8b8"
+    },
+    {
+      "path": "NuGet.Config",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/NuGet.Config",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "path": "README.md",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/README.md",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/README.md",
+      "bytes": 5968,
+      "sha256": "5cdce6acf52ed9ff1759d55b38ead6806b2eaacfb0a381ca3966bf5ad292dbec"
+    },
+    {
+      "path": "audit_source.py",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/audit_source.py",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/audit_source.py",
+      "bytes": 1526,
+      "sha256": "c19aa4524009b52f31b2b669b1d64bae3495ccbc648172ce01105f2d9c5cac83"
+    },
+    {
+      "path": "check_layout.py",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/check_layout.py",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/check_layout.py",
+      "bytes": 701,
+      "sha256": "20c159ae8ab6084e3c46ca1e57480551acaa3b022679becefc9e43fdb5d684a6"
+    },
+    {
+      "path": "coexist-proof/Coexist.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/coexist-proof/Coexist.csproj",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/coexist-proof/Coexist.csproj",
+      "bytes": 507,
+      "sha256": "5900a58fcd98b9eaa5f92e4ae632b21416675176b74ffc51f8c0411faf99a6f3"
+    },
+    {
+      "path": "coexist-proof/Program.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/coexist-proof/Program.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/coexist-proof/Program.cs",
+      "bytes": 545,
+      "sha256": "e85518c5d2d5d45a8422ce5e68f80df119cf5d5e27d06edb36ed8a3c5126331c"
+    },
+    {
+      "path": "config/quest1203.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/config/quest1203.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/config/quest1203.json",
+      "bytes": 7241,
+      "sha256": "c01adf3c7b9d7a233c4a40bad68c082d2c73e6f9bc04998ce6c164e2da49a8f8"
+    },
+    {
+      "path": "config/source-pins.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/config/source-pins.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/config/source-pins.json",
+      "bytes": 4052,
+      "sha256": "ba3cb04ba16c21d89324a895dddd51c2c639c6dcd7fec4d34f297ad9fd0f0cec"
+    },
+    {
+      "path": "config/verifier-source.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/config/verifier-source.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/config/verifier-source.json",
+      "bytes": 1067,
+      "sha256": "7eb1a9fed5b359f40384cd5104aa05f5ab83fe84b34ceff03bb62cc310e9d5dd"
+    },
+    {
+      "path": "dependency-pins.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/dependency-pins.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/dependency-pins.json",
+      "bytes": 634,
+      "sha256": "efb6e616063a10bf0e66e8f5967ac1f2057ef671627f804cde1c5042c78d389d"
+    },
+    {
+      "path": "results/build.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/build.log",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/build.log",
+      "bytes": 1927,
+      "sha256": "4935c590097d7915898e0c6c9aabfcba742789446917bde1930f7096333ea76c"
+    },
+    {
+      "path": "results/coexist-run.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/coexist-run.log",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/coexist-run.log",
+      "bytes": 78,
+      "sha256": "fb02f2646963f578b53f2ca85691001e535dc84844200e75f5c582a5818cc153"
+    },
+    {
+      "path": "results/namespace-only-proof.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/namespace-only-proof.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/namespace-only-proof.json",
+      "bytes": 1690,
+      "sha256": "27ddd4ebda20ac2c520f0dea6d78fdcde613d0f2e8d41ce69987ede1a7c3bae6"
+    },
+    {
+      "path": "results/production-coexist-build.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/production-coexist-build.log",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/production-coexist-build.log",
+      "bytes": 2950,
+      "sha256": "f0a0a1d98fa021670a0041002878f4f04e96eb3f0db19017e9bbb54c67d50623"
+    },
+    {
+      "path": "results/production-references.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/production-references.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/production-references.json",
+      "bytes": 12622,
+      "sha256": "bade594a0f323d7894ce6a609b327302b9a345a72a73edf2bb97b318e91b0c4b"
+    },
+    {
+      "path": "results/source-audit.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/source-audit.log",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/source-audit.log",
+      "bytes": 105,
+      "sha256": "1522d0edead23dd81267c780ac2a009f99754cbd1ddf2b000bfba7b3eb3b8110"
+    },
+    {
+      "path": "results/tests.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/results/tests.json",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/results/tests.json",
+      "bytes": 12785,
+      "sha256": "c8a560996ce4aba31411660492d2e612c4e061af401e5a7dc8ae93b1e6e4d21a"
+    },
+    {
+      "path": "store/CombatQuestAggregate1203.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/CombatQuestAggregate1203.csproj",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/CombatQuestAggregate1203.csproj",
+      "bytes": 1249,
+      "sha256": "20e8862f0976b881070c7c2a9ce50a2395baf1067ed7e4b247ee57083f9c1f17"
+    },
+    {
+      "path": "store/CombatTransactions.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/CombatTransactions.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/CombatTransactions.cs",
+      "bytes": 14559,
+      "sha256": "84e8267020003bd9246a69857e00f4a2af7ea1eb612f29a29ce8e36d215fcd16"
+    },
+    {
+      "path": "store/Contracts.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/Contracts.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/Contracts.cs",
+      "bytes": 4029,
+      "sha256": "f12a26267ce3d8433593440a6678eb891ab869bf0163da49cddf04cd083b3584"
+    },
+    {
+      "path": "store/FreshCombatQuestStore.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/FreshCombatQuestStore.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/FreshCombatQuestStore.cs",
+      "bytes": 26975,
+      "sha256": "f1c0dfd07f74e735a81935a53165380c9c95d4ac6d3884d3d4b244489f6acf3a"
+    },
+    {
+      "path": "store/Quest1201StoreView.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/Quest1201StoreView.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/Quest1201StoreView.cs",
+      "bytes": 1253,
+      "sha256": "eda0cc7e9bcd89e2400d6bac1471c6a05f447c8efa1febd1e4c7eafb09a2997e"
+    },
+    {
+      "path": "store/Quest1202Submit.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/Quest1202Submit.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/Quest1202Submit.cs",
+      "bytes": 3316,
+      "sha256": "8f7dfac869b0ac857b589abb6cdc93e556fe093471f2f1447d2ecea038fee39a"
+    },
+    {
+      "path": "store/Quest1203Contracts.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/Quest1203Contracts.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/Quest1203Contracts.cs",
+      "bytes": 2201,
+      "sha256": "f3b5c968dfee2c45ac0c61ecc8af2b955b372df671ff1f41980265264cd5ba4f"
+    },
+    {
+      "path": "store/Quest1203Transactions.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/store/Quest1203Transactions.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/store/Quest1203Transactions.cs",
+      "bytes": 6862,
+      "sha256": "1a2c4711dbae2d374a5b9465ed39ca1fe818b3cf067a095d6e243a503c092a3f"
+    },
+    {
+      "path": "tests/AggregateTests.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/tests/AggregateTests.csproj",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/tests/AggregateTests.csproj",
+      "bytes": 354,
+      "sha256": "6749c01a3ee18cf4221e59cb5823c128aff1f5948e34d79bd9bc2b05703a01f5"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/tests/Program.cs",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/tests/Program.cs",
+      "bytes": 31904,
+      "sha256": "4f83a09c0144b0e1044436c8a4f4f1315bd2f8393a3094c72a88de914864a2ac"
+    },
+    {
+      "path": "verify.py",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1203-aggregate-namespaced-20261026/verify.py",
+      "targetPath": "server-business/WorldCombatQuestAggregate1203/verify.py",
+      "bytes": 304,
+      "sha256": "790cab02873b2be276e19875c907ce2603d8634e838e8e5c01b2249f0464619d"
+    }
+  ],
+  "oldB083Unmodified": true,
+  "oldD916Unmodified": true,
+  "nativeWindows": "NOT_RUN",
+  "engine": "NOT_RUN"
+}

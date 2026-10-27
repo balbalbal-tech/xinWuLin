@@ -1,0 +1,291 @@
+using System.Text.Json;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CityTour;
+using Jianxia2.BusinessScripts;
+
+namespace Jianxia2.BusinessHost.StarterStory;
+
+// NEW transaction boundary: source-rule effects are applied in source success
+// order to one private full OnlineState. Nothing is published until the owning
+// store durably replaces that same full snapshot. This is not a claim about
+// original GS exception, rollback, equipment-lifecycle or filesystem semantics.
+internal sealed partial class StarterStoryService
+{
+    private readonly OnlineState state;
+    private readonly StarterStoryCatalog catalog;
+    private readonly AdventureNavigation navigation;
+    private readonly Func<StarterStoryCaller, string?> authorize;
+    private readonly Action<OnlineState, Action> commit;
+    private readonly Func<bool> isSaved;
+    private readonly Func<long, int, long> awardExperience;
+    private bool executing, commitContractFailed;
+
+    // authorize must check current authenticated selected owner plus all shared
+    // unsaved-operation gates, including movement. commit must write(proposal),
+    // then invoke the supplied preallocated no-throw publish exactly once, inline.
+    // It must not call user code between disk replacement and publication.
+    internal StarterStoryService(OnlineState state, StarterStoryCatalog catalog, AdventureNavigation navigation,
+        Func<StarterStoryCaller, string?> authorize, Action<OnlineState, Action> commit,
+        Func<bool> isSaved,
+        Func<long, int, long>? awardExperience = null)
+    {
+        this.state = state ?? throw new ArgumentNullException(nameof(state));
+        this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+        this.navigation = navigation ?? throw new ArgumentNullException(nameof(navigation));
+        this.authorize = authorize ?? throw new ArgumentNullException(nameof(authorize));
+        this.commit = commit ?? throw new ArgumentNullException(nameof(commit));
+        this.isSaved = isSaved ?? throw new ArgumentNullException(nameof(isSaved));
+        this.awardExperience = awardExperience ?? StarterStoryPolicy.AwardExperience;
+        Validate(state);
+        if (catalog.CityTour is null && state.AdventurePlayers.Values.Any(p => p.CityTour is not null))
+            throw new InvalidDataException("city_catalog_required_for_existing_state");
+        if (catalog.CityTour is not null) CityTourContacts.Validate(navigation);
+    }
+
+    internal IReadOnlyList<AdventureNavigationNpc> NpcBindings => catalog.CityTour is null ? AdventureNavigation.Npcs : CityTourContacts.AllNpcs;
+    internal bool CityTourEnabled => catalog.CityTour is not null;
+    internal bool OffersNpc(string key) => catalog.Definitions.Values.Any(d => d.FromKey == key || d.ToKey == key);
+    internal bool CanContact(AdventurePosition position, string key) => navigation.CanContact(position, key) ||
+        catalog.CityTour is not null && CityTourContacts.CanContact(navigation, position, key);
+
+    internal StarterStoryReply Accept(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
+        Execute(caller, expectedRevision, (player, actor) => AcceptCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>
+        {
+            if (taskId == 264 && player.CityTour is null)
+            {
+                CityTourPolicy.AdoptOn264(player);
+                effects.Add(new("city-adoption", 264, 1, 2, CityTourPolicy.AdoptionKind));
+            }
+            int slot = Enumerable.Range(2968, 10).First(slot => player.Tasks[slot] == 0);
+            long prior = player.Tasks[3016]; player.Tasks[3016] &= ~StarterStoryPolicy.CompletionMask(taskId);
+            effects.Add(new("completion-bit-clear", taskId, prior, player.Tasks[3016]));
+            player.Tasks[slot] = taskId; effects.Add(new("active-task", slot, 0, taskId));
+            prior = player.Tasks[3359]; player.Tasks[3359] = checked(prior + 1); effects.Add(new("task-variable-add", 241, prior, player.Tasks[3359], "3359"));
+            if (taskId == 263) Reset3378(player, effects);
+            if (taskId == 268) effects.Add(new("statistic", 965, 0, 1, "MainTask_New6B"));
+        });
+
+    internal StarterStoryReply Finish(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
+        Execute(caller, expectedRevision, (player, actor) => FinishCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>
+        {
+            int slot = ActiveSlot(player, taskId);
+            // No item-condition deletion in261..263: condition7000 only observes
+            // currently equipped identity, so the equipped reward remains owned.
+            for (int offset = 0; offset <= 30; offset += 10)
+            {
+                long before = player.Tasks[slot + offset]; player.Tasks[slot + offset] = 0;
+                effects.Add(new("active-task-clear", slot + offset, before, 0));
+            }
+            long prior = player.Tasks[3016]; player.Tasks[3016] |= StarterStoryPolicy.CompletionMask(taskId);
+            effects.Add(new("completion-bit-set", taskId, prior, player.Tasks[3016]));
+            if (CityTourPolicy.IsCityTask(taskId))
+            {
+                ApplyCityRewards(player, actor, taskId, effects);
+                return;
+            }
+            prior = player.Experience; player.Experience = awardExperience(prior, 10);
+            if (player.Experience < prior || player.Experience > Math.Min(StarterStoryPolicy.ExperienceCap, checked(prior + 10)))
+                throw new InvalidDataException("starter_experience_adapter_domain");
+            effects.Add(new("experience", 243, prior, player.Experience, StarterStoryPolicy.ExperiencePolicy));
+            if (taskId == 261)
+            {
+                // The exact finite metric is derived from the canonical finished
+                // bit in the same snapshot. No second writable counter or external
+                // telemetry send can drift/replay independently of that completion.
+                effects.Add(new("statistic", 964, 0, 1, "MainTask_New1B"));
+            }
+            if (taskId == 262) GrantWeapon(player, effects);
+            if (taskId == 263)
+            {
+                var economy = actor.Economy!;
+                prior = economy.Cash!.Value; economy.Cash = checked(prior + 50);
+                effects.Add(new("cash", 245, prior, economy.Cash.Value)); Reset3378(player, effects);
+            }
+        });
+
+    // Equipment is a NEW authoritative transfer of an existing singleton owned
+    // instance. It has no source NPC requirement. The client may identify only
+    // the selected owned instance/generation and exact source slot2; it supplies
+    // no item identity, stats, quantities, rewards, actor or currency values.
+    internal StarterStoryReply Equip(StarterStoryCaller caller, long instanceId, int itemGeneration, int equipmentSlot, long expectedRevision) =>
+        Execute(caller, expectedRevision, (player, actor) => EquipCode(player, actor, instanceId, itemGeneration, equipmentSlot),
+            (next, player, actor, effects) =>
+            {
+                int cell = player.Inventory.BagSlots.IndexOf(instanceId);
+                long old = player.Inventory.Equipment.GetValueOrDefault(equipmentSlot);
+                player.Inventory.BagSlots[cell] = old;
+                player.Inventory.Equipment[equipmentSlot] = instanceId;
+                effects.Add(new("equipment", equipmentSlot, old, instanceId, "NEW owned-instance bag/equipment swap"));
+            });
+
+    internal StarterStoryReply Unequip(StarterStoryCaller caller, long instanceId, int itemGeneration, int equipmentSlot, long expectedRevision) =>
+        Execute(caller, expectedRevision, (player, actor) => UnequipCode(player, instanceId, itemGeneration, equipmentSlot),
+            (next, player, actor, effects) =>
+            {
+                int cell = player.Inventory.BagSlots.IndexOf(0);
+                player.Inventory.Equipment.Remove(equipmentSlot); player.Inventory.BagSlots[cell] = instanceId;
+                effects.Add(new("unequip", equipmentSlot, instanceId, 0, "NEW owned-instance equipment/bag transfer"));
+            });
+
+    internal StarterStoryView? View(StarterStoryCaller caller, string npcKey = "") =>
+        TryContext(caller, out var player, out var actor, out _) ? Project(player, actor, npcKey) : null;
+
+    private StarterStoryReply Execute(StarterStoryCaller caller, long expectedRevision,
+        Func<StoredAdventurePlayer, LearningActor, string> canApply,
+        Action<OnlineState, StoredAdventurePlayer, LearningActor, List<StarterStoryEffect>> stage)
+    {
+        if (executing) return Rejected("starter_reentry");
+        if (commitContractFailed) return Rejected("starter_commit_contract_failed", false);
+        if (!TryContext(caller, out var heldPlayer, out var heldActor, out string code)) return Rejected(code);
+        if (expectedRevision != heldPlayer.Revision) return Rejected("starter_revision_stale");
+        if (heldPlayer.Revision >= AdventureInitialPolicy.MaximumRevision || heldActor.Revision == long.MaxValue)
+            return Rejected("starter_revision_exhausted");
+        code = canApply(heldPlayer, heldActor);
+        if (code.Length != 0) return Rejected(code);
+        executing = true; bool published = false;
+        try
+        {
+            BusinessStore.Validate(state); Validate(state);
+            var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json), BusinessStore.Json)!;
+            var player = next.AdventurePlayers[caller.CharacterId]; var actor = next.Gameplay.Actors[caller.CharacterId];
+            List<StarterStoryEffect> effects = [];
+            stage(next, player, actor, effects);
+            player.Revision = checked(player.Revision + 1); actor.Revision = checked(actor.Revision + 1);
+            BusinessStore.Validate(next); Validate(next);
+            if (!OnlineSnapshotCapacity.CanCommitStaged(next, OnlineSnapshotCapacity.ProtectedBytes(state)) || !OnlineSnapshotCapacity.CanAdmitActor(next, 0))
+                return Rejected("starter_snapshot_capacity");
+            // Complete allocations/projection before the write. Retain live
+            // OnlineState, Gameplay, actor, player and economy object identities.
+            var success = new StarterStoryReply(true, true, "", Project(player, actor, ""), effects.AsReadOnly());
+            Action publish = () =>
+            {
+                heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour;
+                heldPlayer.Experience = player.Experience; heldPlayer.Revision = player.Revision;
+                heldActor.Economy!.Cash = actor.Economy!.Cash; heldActor.Revision = actor.Revision;
+                published = true;
+            };
+            // Revalidate the server owner/save gate and current canonical contact
+            // immediately before the durable handoff. No await or external callback
+            // is permitted to release the host gate in this synchronous operation.
+            string? denied = authorize(caller);
+            if (denied is not null) return Rejected(denied);
+            if (!isSaved()) return Rejected("starter_existing_save_pending");
+            if (expectedRevision != heldPlayer.Revision) return Rejected("starter_revision_stale");
+            code = canApply(heldPlayer, heldActor);
+            if (code.Length != 0) return Rejected(code);
+            commit(next, publish);
+            if (!published) { commitContractFailed = true; return Rejected("starter_commit_contract_failed", false); }
+            return success;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            if (published) commitContractFailed = true;
+            return Rejected(published ? "starter_commit_contract_failed" : "starter_save_failed", false);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException or OverflowException or JsonException)
+        {
+            if (published) commitContractFailed = true;
+            return Rejected(published ? "starter_commit_contract_failed" : "starter_admission_failed", !published);
+        }
+        finally { executing = false; }
+    }
+
+    private bool TryContext(StarterStoryCaller caller, out StoredAdventurePlayer player, out LearningActor actor, out string code)
+    {
+        player = null!; actor = null!; code = "starter_owner_required";
+        if (caller is null || caller.OwnerToken <= 0 || !state.Characters.TryGetValue(caller.CharacterId, out var owned) || owned.Account != caller.Account ||
+            owned.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind || !state.AdventurePlayers.TryGetValue(caller.CharacterId, out var p) ||
+            !state.Gameplay.Actors.TryGetValue(caller.CharacterId, out var a) || caller.Generation != p.CharacterGeneration || caller.Generation != a.Generation) return false;
+        string? denied = authorize(caller); if (denied is not null) { code = denied; return false; }
+        if (!isSaved()) { code = "starter_existing_save_pending"; return false; }
+        if (p.CharacterId != caller.CharacterId || a.Id != caller.CharacterId || p.Position.Map != a.Map ||
+            p.Position.ScriptX != a.X || p.Position.ScriptY != a.Y || !navigation.Contains(p.Position) || p.Hp <= 0 ||
+            a.Travel is not { FightState: 0 } || a.Economy?.Cash is null)
+        { code = "starter_actor_unavailable"; return false; }
+        try { ValidatePlayer(p, a); }
+        catch (Exception error) when (error is InvalidDataException or OverflowException)
+        { code = "starter_state_invalid"; return false; }
+        if (p.CityTour is not null && catalog.CityTour is null) { code = "city_catalog_required_for_existing_state"; return false; }
+        player = p; actor = a; code = ""; return true;
+    }
+
+    private string AcceptCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
+    {
+        if (!catalog.Definitions.TryGetValue(taskId, out var task)) return "starter_task_unsupported";
+        string contact = ContactCode(player, npcKey, task.FromKey); if (contact.Length != 0) return contact;
+        if (Complete(player, taskId)) return "starter_task_completed";
+        if (ActiveSlot(player, taskId) != 0) return "starter_task_already_accepted";
+        if (!Enumerable.Range(2968, 10).Any(slot => player.Tasks[slot] == 0)) return "starter_task_slots_full";
+        if (!HasRoom(player)) return "starter_inventory_reserve";
+        if (taskId == 261 && (actor.Level < 1 || player.Tasks[3359] != 0 || StarterStoryPolicy.ValidRoute(player.Route))) return "starter_prerequisite";
+        if (CityTourPolicy.IsCityTask(taskId))
+        {
+            if (catalog.CityTour is null || player.Gender != "male" || !Complete(player, CityTourPolicy.PreviousTask(taskId))) return "starter_prerequisite";
+            if (taskId != 264 && player.CityTour is null) return "city_adoption_required";
+        }
+        else if (taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
+        if (player.Tasks[3359] == int.MaxValue) return "starter_task_counter_exhausted";
+        return "";
+    }
+    private string FinishCode(StoredAdventurePlayer player, LearningActor actor, string npcKey, int taskId)
+    {
+        if (!catalog.Definitions.TryGetValue(taskId, out var task)) return "starter_task_unsupported";
+        string contact = ContactCode(player, npcKey, task.ToKey); if (contact.Length != 0) return contact;
+        if (Complete(player, taskId)) return "starter_task_completed";
+        if (ActiveSlot(player, taskId) == 0) return "starter_task_not_accepted";
+        if (taskId == 263 && !ObjectiveMet(player, taskId)) return "starter_equipment_required";
+        if (!HasRoom(player)) return "starter_inventory_reserve";
+        if ((taskId is 262 or 264 or 266 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
+        if ((taskId is 263 or 269 or 270 or 271) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
+        return "";
+    }
+    private string ContactCode(StoredAdventurePlayer player, string actualKey, string expectedKey)
+    {
+        if (actualKey != expectedKey) return "starter_wrong_npc";
+        return CanContact(player.Position, actualKey) ? "" : "starter_npc_contact_required";
+    }
+    private static string EquipCode(StoredAdventurePlayer player, LearningActor actor, long id, int generation, int slot)
+    {
+        if (slot != StarterStoryCatalog.RewardEquipmentSlot) return "starter_equipment_slot_unsupported";
+        if (!player.Inventory.Items.TryGetValue(id, out var item) || item.Generation != generation) return "starter_item_not_owned";
+        if (!IsSourceWeapon(item) || item.EquipmentSlot != slot || item.RequiredLevel > actor.Level) return "starter_item_not_equippable";
+        if (player.Inventory.Equipment.GetValueOrDefault(slot) == id) return "starter_item_already_equipped";
+        if (!player.Inventory.BagSlots.Contains(id)) return "starter_item_not_in_bag";
+        return "";
+    }
+    private static string UnequipCode(StoredAdventurePlayer player, long id, int generation, int slot)
+    {
+        if (slot != StarterStoryCatalog.RewardEquipmentSlot) return "starter_equipment_slot_unsupported";
+        if (!player.Inventory.Items.TryGetValue(id, out var item) || item.Generation != generation) return "starter_item_not_owned";
+        if (player.Inventory.Equipment.GetValueOrDefault(slot) != id) return "starter_item_not_equipped";
+        return player.Inventory.FreeCells > 0 ? "" : "starter_inventory_full";
+    }
+    private static void Reset3378(StoredAdventurePlayer player, List<StarterStoryEffect> effects)
+    {
+        long before = player.Tasks[3378]; player.Tasks[3378] = 0; effects.Add(new("task-variable-set", 657, before, 0, "3378"));
+    }
+    private static void GrantWeapon(StoredAdventurePlayer player, List<StarterStoryEffect> effects)
+    {
+        long id = player.Inventory.NextInstanceId;
+        var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = StarterStoryCatalog.RewardGenre,
+            Detail = StarterStoryCatalog.RewardDetail, Particular = StarterStoryCatalog.RewardParticular, Name = StarterStoryCatalog.RewardName,
+            Quantity = 1, Weight = StarterStoryCatalog.RewardWeight, RequiredLevel = StarterStoryCatalog.RewardRequiredLevel,
+            EquipmentSlot = StarterStoryCatalog.RewardEquipmentSlot, SourceCatalogSha256 = StarterStoryCatalog.SourceSha256 };
+        int cell = player.Inventory.BagSlots.IndexOf(0);
+        player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
+        effects.Add(new("item-grant", 244, 0, id, "0,0,10015,1,1,-1,-1,-1,-1,-1,-1"));
+    }
+    private static bool HasRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells >= StarterStoryPolicy.RequiredFreeCells &&
+        p.Inventory.MaximumWeight - p.Inventory.CurrentWeight >= StarterStoryPolicy.RequiredWeight;
+    private static int ActiveSlot(StoredAdventurePlayer p, int taskId) => Enumerable.Range(2968, 10).FirstOrDefault(slot => p.Tasks[slot] == taskId);
+    private static bool Complete(StoredAdventurePlayer p, int taskId) => (p.Tasks[3016] & StarterStoryPolicy.CompletionMask(taskId)) != 0;
+    private static bool ObjectiveMet(StoredAdventurePlayer p, int taskId) => taskId != 263 ||
+        (p.Inventory.Equipment.TryGetValue(StarterStoryCatalog.RewardEquipmentSlot, out long id) &&
+        p.Inventory.Items.TryGetValue(id, out var item) && IsSourceWeapon(item));
+    private static bool IsSourceWeapon(StoredAdventureItem item) => item.Genre == StarterStoryCatalog.RewardGenre &&
+        item.Detail == StarterStoryCatalog.RewardDetail && item.Particular == StarterStoryCatalog.RewardParticular &&
+        item.Name == StarterStoryCatalog.RewardName && item.Weight == StarterStoryCatalog.RewardWeight && item.Quantity == 1 &&
+        item.RequiredLevel == StarterStoryCatalog.RewardRequiredLevel && item.EquipmentSlot == StarterStoryCatalog.RewardEquipmentSlot &&
+        item.SourceCatalogSha256 == StarterStoryCatalog.SourceSha256;
+    private StarterStoryReply Rejected(string code, bool? saved = null) => new(false, saved ?? isSaved(), code, null, Array.Empty<StarterStoryEffect>());
+}

@@ -1,0 +1,78 @@
+{
+  "verifierSha256": "41ef919e9487abbbacc77eff59e6edc2b4d348eae6a1a5babe4641a29efb3723",
+  "checks": [
+    {
+      "name": "genuine finish baseline",
+      "passed": true,
+      "accepted": true,
+      "expected": true,
+      "error": ""
+    },
+    {
+      "name": "reset no finish ''",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "reset no finish 'idle'",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "wrong life",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "finish after hidden",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "actual_finish_must_precede_observed_natural_hide"
+    },
+    {
+      "name": "already hidden at real finish",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "corpse_was_already_hidden_when_actual_animation_finished"
+    },
+    {
+      "name": "cancelled finish",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "wrong player",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "duplicate finish",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "exact_same_actor_life_request_finished_signal_required"
+    },
+    {
+      "name": "still playing at tail",
+      "passed": true,
+      "accepted": false,
+      "expected": false,
+      "error": "corpse_hidden_while_original_death_animation_still_playing"
+    }
+  ],
+  "passed": 10,
+  "failed": 0,
+  "scope": "Independent synthetic fixture; real observer signal still requires actual engine run"
+}

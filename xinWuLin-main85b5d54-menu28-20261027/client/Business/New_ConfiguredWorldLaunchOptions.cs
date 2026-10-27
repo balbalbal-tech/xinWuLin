@@ -1,0 +1,39 @@
+using System.Globalization;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public sealed record NewConfiguredWorldClientOptions(string Configuration,string Population,string TokenFile,int Port,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,bool CombatEnabled=false,string? CombatRegistry=null,bool GuideEnabled=false,bool SourceMotionEnabled=false,bool All31CombatEnabled=false,string? All31CombatRegistry=null,bool All31MotionEnabled=false,bool ManualLevelEnabled=false)
+{
+    public const string All31MotionOption="--configured-world-all31-source-motion";
+    public const string All31MotionMode="NEW-all31-receipt-source-finished-v1";
+    public const string SourceMotionOption="--configured-world-source-motion";
+    public const string SourceMotionMode="new-server-receipt-source-v1";
+    public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
+    public static NewConfiguredWorldClientOptions Parse(string[] args)
+    {
+        var allowed=new HashSet<string>(StringComparer.Ordinal){NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
+        var values=new Dictionary<string,string>(StringComparer.Ordinal);
+        for(int i=0;i<args.Length;i+=2)
+            if(!allowed.Contains(args[i])||i+1>=args.Length||string.IsNullOrWhiteSpace(args[i+1])||args[i+1].StartsWith("--",StringComparison.Ordinal)||!values.TryAdd(args[i],args[i+1]))throw new InvalidDataException("configured_world_client_option");
+        string Required(string key)=>values.GetValueOrDefault(key)??throw new InvalidDataException("configured_world_client_required:"+key);
+        if(Required("--configured-world-profile")!=NewConfiguredWorldContract.Profile)throw new InvalidDataException("configured_world_client_profile");
+        string config=Required("--configured-world-config"),population=Required("--configured-world-population"),token=Required("--configured-world-token-file");
+        if(!Path.IsPathFullyQualified(config)||!Path.IsPathFullyQualified(population)||!Path.IsPathFullyQualified(token))throw new InvalidDataException("configured_world_client_absolute");
+        if(!int.TryParse(values.GetValueOrDefault("--port","9007"),NumberStyles.None,CultureInfo.InvariantCulture,out int port)||port is <1024 or >65535)throw new InvalidDataException("configured_world_client_port");
+        bool execution=values.ContainsKey(NewConfiguredQuest1201Protocol.ModeOption)||values.ContainsKey(NewConfiguredQuest1201Protocol.PolicyOption);
+        string? policy=null;
+        if(execution){if(Required(NewConfiguredQuest1201Protocol.ModeOption)!=NewConfiguredQuest1201Protocol.Mode||!values.ContainsKey(NewConfiguredNpcReadProtocol.SourceOption))throw new InvalidDataException("quest1201_explicit_mode_source_required");policy=Required(NewConfiguredQuest1201Protocol.PolicyOption);if(!Path.IsPathFullyQualified(policy))throw new InvalidDataException("quest1201_policy_absolute");}
+        bool combat=values.ContainsKey(NewConfiguredCombatProtocol.ModeOption)||values.ContainsKey(NewConfiguredCombatProtocol.RegistryOption);
+        string? registry=null;
+        if(combat){if(Required(NewConfiguredCombatProtocol.ModeOption)!=NewConfiguredCombatProtocol.Mode||!execution)throw new InvalidDataException("combat_explicit_quest_mode_required");registry=Required(NewConfiguredCombatProtocol.RegistryOption);if(!Path.IsPathFullyQualified(registry))throw new InvalidDataException("combat_registry_absolute");}
+        bool all31=values.ContainsKey(NewConfiguredAll31CombatProtocol.ModeOption)||values.ContainsKey(NewConfiguredAll31CombatProtocol.RegistryOption);string? all31Registry=null;
+        if(all31){if(combat||values.ContainsKey(NewConfiguredGuide1203Protocol.ModeOption)||!execution||Required(NewConfiguredAll31CombatProtocol.ModeOption)!=NewConfiguredAll31CombatProtocol.Mode)throw new InvalidDataException("all31_explicit_isolated_profile_required");all31Registry=Required(NewConfiguredAll31CombatProtocol.RegistryOption);if(!Path.IsPathFullyQualified(all31Registry))throw new InvalidDataException("all31_registry_absolute");}
+        bool guide=values.ContainsKey(NewConfiguredGuide1203Protocol.ModeOption);if(guide&&(!combat||Required(NewConfiguredGuide1203Protocol.ModeOption)!=NewConfiguredGuide1203Protocol.Mode))throw new InvalidDataException("guide1203_explicit_new_test_mode_required");
+        bool sourceMotion=values.ContainsKey(SourceMotionOption);
+        if(sourceMotion&&(!combat||Required(SourceMotionOption)!=SourceMotionMode))throw new InvalidDataException("source_motion_explicit_combat_mode_required");
+        bool all31Motion=values.ContainsKey(All31MotionOption);
+        if(all31Motion&&(!all31||sourceMotion||Required(All31MotionOption)!=All31MotionMode))throw new InvalidDataException("all31_motion_explicit_isolated_mode_required");
+        bool manual=values.ContainsKey(NewConfiguredManualLevelProtocol.ModeOption);
+        if(manual&&(!all31||sourceMotion||Required(NewConfiguredManualLevelProtocol.ModeOption)!=NewConfiguredManualLevelProtocol.Mode))throw new InvalidDataException("manual_level_explicit_all31_schema5_mode_required");
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual);
+    }
+}

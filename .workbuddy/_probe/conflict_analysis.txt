@@ -1,0 +1,954 @@
+== SUMMARY ==
+status=CONFLICT payload=1133 required=1680 alreadyFinal=19 wouldWrite=1046
+conflicts total=670
+  unknown local value: 68
+  required baseline source/resource mismatch: 602
+
+HEAD tracked files: 55421
+
+rows: conflicts whose ACTUAL blob == HEAD blob: 0 / 670
+conflict paths NOT tracked in HEAD: 0
+
+== DETAIL (first 30) ==
+[U] README.md
+    actual : 9629B sha=33cddfb324 blob=73dac93844
+    HEAD   : blob=d3c9fea0b14c25cb975493434d2d2bb4682caeb9
+    final  : 11126B sha=842b299e2e blob=486a558d75
+    main1961     : 9491B sha=d912a7f705 blob=d3c9fea0b1  odb=blob
+    stable785    : 9491B sha=d912a7f705 blob=d3c9fea0b1  odb=blob
+    delivered973 : 9491B sha=d912a7f705 blob=d3c9fea0b1  odb=blob
+    delivered1063: 10872B sha=ffc5b1c2b2 blob=1b11a8d696  odb=missing
+    delivered1104: 11126B sha=842b299e2e blob=486a558d75  odb=missing
+[U] client/Business/AdventureCreationController.cs
+    actual : 6435B sha=dead2082ec blob=bacf0768a8
+    HEAD   : blob=cfecfc8124efb5fd0841db969f0621b0f734e599
+    final  : 6478B sha=84b7e45193 blob=359f2b9f4a
+    main1961     : NoneB sha= blob=cfecfc8124  odb=blob
+    stable785    : NoneB sha=84b7e45193 blob=359f2b9f4a  odb=missing
+    delivered973 : 6478B sha=84b7e45193 blob=359f2b9f4a  odb=missing
+    delivered1063: 6478B sha=84b7e45193 blob=359f2b9f4a  odb=missing
+    delivered1104: 6478B sha=84b7e45193 blob=359f2b9f4a  odb=missing
+[U] client/Business/AdventureEnvelope.cs
+    actual : 11566B sha=ce4b7dea71 blob=5311413aff
+    HEAD   : blob=498a3970409216d24dcda0c5c8839358490e963e
+    final  : 13308B sha=743fa3b20d blob=0778486197
+    main1961     : NoneB sha= blob=498a397040  odb=blob
+    stable785    : NoneB sha=a2b246d81e blob=50e0b121e5  odb=missing
+    delivered973 : 13308B sha=887fd6818d blob=077673051e  odb=missing
+    delivered1063: 13308B sha=743fa3b20d blob=0778486197  odb=missing
+    delivered1104: 13308B sha=743fa3b20d blob=0778486197  odb=missing
+[U] client/Business/AdventureMovementController.cs
+    actual : 9082B sha=4b157b6b9a blob=941598a997
+    HEAD   : blob=a3416c4d6fa21884dbbebcdbdba815cc061bbf8c
+    final  : 9290B sha=0ada13e09a blob=59a87b9350
+    main1961     : NoneB sha= blob=a3416c4d6f  odb=blob
+    stable785    : NoneB sha=16804f2930 blob=e05a56c6c8  odb=missing
+    delivered973 : 9207B sha=0462cf27be blob=1eef05a21f  odb=missing
+    delivered1063: 9290B sha=0ada13e09a blob=59a87b9350  odb=missing
+    delivered1104: 9290B sha=0ada13e09a blob=59a87b9350  odb=missing
+[U] client/Business/AdventureNpcAssets.cs
+    actual : 4226B sha=bdeed97016 blob=3977a36c4c
+    HEAD   : blob=137b397fe7fe4411f5d9911a1da163771911ecbf
+    final  : 4329B sha=0474298dbe blob=af09f09061
+    main1961     : NoneB sha=b15752a413 blob=137b397fe7  odb=blob
+    stable785    : NoneB sha=b15752a413 blob=137b397fe7  odb=blob
+    delivered973 : 4329B sha=0474298dbe blob=af09f09061  odb=missing
+    delivered1063: 4329B sha=0474298dbe blob=af09f09061  odb=missing
+    delivered1104: 4329B sha=0474298dbe blob=af09f09061  odb=missing
+[U] client/Business/AdventureView.cs
+    actual : 12510B sha=af45a9e0a9 blob=932c4dbfa9
+    HEAD   : blob=373e5332909f52d5d5603e8764f08e04ed399c85
+    final  : 13393B sha=a4c4a23e74 blob=0ce8838b8d
+    main1961     : NoneB sha= blob=373e533290  odb=blob
+    stable785    : NoneB sha=673c24d26b blob=8d6013c925  odb=missing
+    delivered973 : 13315B sha=49b4d94982 blob=3833ccc040  odb=missing
+    delivered1063: 13393B sha=a4c4a23e74 blob=0ce8838b8d  odb=missing
+    delivered1104: 13393B sha=a4c4a23e74 blob=0ce8838b8d  odb=missing
+[U] client/Business/AdventureWorldController.cs
+    actual : 5419B sha=23da3ce9e1 blob=f103d5e64c
+    HEAD   : blob=7c49887f3ed2bbf884d31c09afae43a10e256ab1
+    final  : 5476B sha=1fc3aecd3a blob=58fda1cc4c
+    main1961     : NoneB sha= blob=7c49887f3e  odb=blob
+    stable785    : NoneB sha=e27ad80d2d blob=ef8081bee9  odb=missing
+    delivered973 : 5443B sha=4f44d7382f blob=24baa257de  odb=missing
+    delivered1063: 5476B sha=1fc3aecd3a blob=58fda1cc4c  odb=missing
+    delivered1104: 5476B sha=1fc3aecd3a blob=58fda1cc4c  odb=missing
+[U] client/Business/BusinessMain.StarterStory.cs
+    actual : 14614B sha=7e2f7aff15 blob=5fc8f49221
+    HEAD   : blob=a3c2bea8351031c27d458726a889f5a6564eab91
+    final  : 17449B sha=ec458878bc blob=f7b7f53247
+    main1961     : NoneB sha= blob=a3c2bea835  odb=blob
+    stable785    : NoneB sha=29ac5a0144 blob=f941067e25  odb=missing
+    delivered973 : 17175B sha=7c99385b7e blob=420e1d6b3e  odb=missing
+    delivered1063: 17431B sha=b6e0e85b87 blob=e702b86607  odb=missing
+    delivered1104: 17449B sha=ec458878bc blob=f7b7f53247  odb=missing
+[U] client/Business/BusinessMain.Training.cs
+    actual : 7966B sha=21081c1bf3 blob=43d7cab933
+    HEAD   : blob=6118cd93e281b2374f5bd7c501b7d28b938dcdfa
+    final  : 8007B sha=b4ff4abe98 blob=a874d62757
+    main1961     : NoneB sha=7654aef620 blob=6118cd93e2  odb=blob
+    stable785    : NoneB sha=7654aef620 blob=6118cd93e2  odb=blob
+    delivered973 : 8007B sha=b4ff4abe98 blob=a874d62757  odb=missing
+    delivered1063: 8007B sha=b4ff4abe98 blob=a874d62757  odb=missing
+    delivered1104: 8007B sha=b4ff4abe98 blob=a874d62757  odb=missing
+[U] client/Business/BusinessMain.cs
+    actual : 22893B sha=e560230d6a blob=52460073e7
+    HEAD   : blob=c251342457480e29499168ce4ad4f5ebbdc1969e
+    final  : 26687B sha=4ff5da23e3 blob=a23d73b953
+    main1961     : NoneB sha= blob=c251342457  odb=blob
+    stable785    : NoneB sha=a9a7c7da94 blob=1ff34dc421  odb=missing
+    delivered973 : 25080B sha=c2d4639017 blob=f9d2ee9fc9  odb=missing
+    delivered1063: 26245B sha=6d0e5c09b4 blob=b0a2de1a65  odb=missing
+    delivered1104: 26687B sha=4ff5da23e3 blob=a23d73b953  odb=missing
+[U] client/Business/CityTourNpcAssets.cs
+    actual : 5889B sha=8243446f6a blob=3a48d83810
+    HEAD   : blob=ec6d81e627d7bb7579d7235b9a4928e73a03d2f2
+    final  : 6373B sha=7e5f05a44a blob=b075b478fd
+    main1961     : NoneB sha= blob=ec6d81e627  odb=blob
+    stable785    : NoneB sha=7e5f05a44a blob=b075b478fd  odb=missing
+    delivered973 : 6373B sha=7e5f05a44a blob=b075b478fd  odb=missing
+    delivered1063: 6373B sha=7e5f05a44a blob=b075b478fd  odb=missing
+    delivered1104: 6373B sha=7e5f05a44a blob=b075b478fd  odb=missing
+[U] client/Business/StarterStoryEnvelope.cs
+    actual : 10891B sha=b5cbc4e02d blob=48e19a5c4a
+    HEAD   : blob=e6c8da11720c7d38123389a178d8337b5aed4825
+    final  : 19221B sha=0b5197949a blob=2076cf11b6
+    main1961     : NoneB sha= blob=e6c8da1172  odb=blob
+    stable785    : NoneB sha=a5fa82dc83 blob=0f0c35c947  odb=missing
+    delivered973 : 17535B sha=90e9a46cb6 blob=7095690e4b  odb=missing
+    delivered1063: 19221B sha=0b5197949a blob=2076cf11b6  odb=missing
+    delivered1104: 19221B sha=0b5197949a blob=2076cf11b6  odb=missing
+[U] client/QA/CityTourControllerLiveAcceptance.cs
+    actual : 35469B sha=2d8e323cdb blob=4cc6342047
+    HEAD   : blob=0d5009f480e3867e38f77a89f954f4d401fcc0a7
+    final  : 49375B sha=fb85505216 blob=a6889a59c5
+    main1961     : NoneB sha= blob=0d5009f480  odb=blob
+    stable785    : NoneB sha=fb85505216 blob=a6889a59c5  odb=missing
+    delivered973 : 49375B sha=fb85505216 blob=a6889a59c5  odb=missing
+    delivered1063: 49375B sha=fb85505216 blob=a6889a59c5  odb=missing
+    delivered1104: 49375B sha=fb85505216 blob=a6889a59c5  odb=missing
+[U] client/QA/run_city_tour_live.py
+    actual : 14377B sha=4569ece8d4 blob=b3ef4562e6
+    HEAD   : blob=9cb09993d1de78de4e4c6c6fb0a576d98a712efb
+    final  : 14924B sha=7d31612ec7 blob=12edfbff7a
+    main1961     : NoneB sha= blob=9cb09993d1  odb=blob
+    stable785    : NoneB sha=7d31612ec7 blob=12edfbff7a  odb=missing
+    delivered973 : 14924B sha=7d31612ec7 blob=12edfbff7a  odb=missing
+    delivered1063: 14924B sha=7d31612ec7 blob=12edfbff7a  odb=missing
+    delivered1104: 14924B sha=7d31612ec7 blob=12edfbff7a  odb=missing
+[U] client/QA/run_source_ui_slice1_probe.sh
+    actual : 4507B sha=caec43ae04 blob=fda9eb3d97
+    HEAD   : blob=9f7549d77b442bf318225504c9f85224a030e146
+    final  : 4487B sha=d381fff40e blob=80c7f5f242
+    main1961     : NoneB sha= blob=9f7549d77b  odb=blob
+    stable785    : NoneB sha=d381fff40e blob=80c7f5f242  odb=missing
+    delivered973 : 4487B sha=d381fff40e blob=80c7f5f242  odb=missing
+    delivered1063: 4487B sha=d381fff40e blob=80c7f5f242  odb=missing
+    delivered1104: 4487B sha=d381fff40e blob=80c7f5f242  odb=missing
+[U] client/SkillVisual/LuohanMeshImpact.cs
+    actual : 6790B sha=735f4a9861 blob=074969a5e2
+    HEAD   : blob=1759fdf907f1f00e6a341f8c27fced5dddba6d9d
+    final  : 8699B sha=e85b9f76ba blob=ae4e8c1f4e
+    main1961     : NoneB sha= blob=1759fdf907  odb=blob
+    stable785    : NoneB sha=eeac7ec9cf blob=07b6c4e56d  odb=missing
+    delivered973 : 8699B sha=e85b9f76ba blob=ae4e8c1f4e  odb=missing
+    delivered1063: 8699B sha=e85b9f76ba blob=ae4e8c1f4e  odb=missing
+    delivered1104: 8699B sha=e85b9f76ba blob=ae4e8c1f4e  odb=missing
+[U] client/SkillVisual/LuohanSourceData.cs
+    actual : 6796B sha=b97d58eaf7 blob=6ad7b3f364
+    HEAD   : blob=e9badf913ee5385d57aa896f613ded5e05dffd7a
+    final  : 7235B sha=045892ff40 blob=bf7e4e6bfb
+    main1961     : NoneB sha= blob=e9badf913e  odb=blob
+    stable785    : NoneB sha=045892ff40 blob=bf7e4e6bfb  odb=missing
+    delivered973 : 7235B sha=045892ff40 blob=bf7e4e6bfb  odb=missing
+    delivered1063: 7235B sha=045892ff40 blob=bf7e4e6bfb  odb=missing
+    delivered1104: 7235B sha=045892ff40 blob=bf7e4e6bfb  odb=missing
+[U] client/SkillVisual/LuohanSourceHashes.cs
+    actual : 361B sha=8f862c1649 blob=22a66bb46f
+    HEAD   : blob=f75fa3b3fbde06da5c393145eab19111cc53c0e1
+    final  : 354B sha=3d1dab5e34 blob=de7b4a9851
+    main1961     : NoneB sha= blob=f75fa3b3fb  odb=blob
+    stable785    : NoneB sha=3d1dab5e34 blob=de7b4a9851  odb=missing
+    delivered973 : 354B sha=3d1dab5e34 blob=de7b4a9851  odb=missing
+    delivered1063: 354B sha=3d1dab5e34 blob=de7b4a9851  odb=missing
+    delivered1104: 354B sha=3d1dab5e34 blob=de7b4a9851  odb=missing
+[U] client/SkillVisual/LuohanUnityVisuals.cs
+    actual : 7171B sha=1d001f30f6 blob=3684acc4f5
+    HEAD   : blob=66fe9f9db6fd7fe69884174b878677eedaa305a0
+    final  : 7336B sha=d0d1d4f9a2 blob=90978fb0a3
+    main1961     : NoneB sha= blob=66fe9f9db6  odb=blob
+    stable785    : NoneB sha=19972830c2 blob=f6df3ff59e  odb=missing
+    delivered973 : 7336B sha=d0d1d4f9a2 blob=90978fb0a3  odb=missing
+    delivered1063: 7336B sha=d0d1d4f9a2 blob=90978fb0a3  odb=missing
+    delivered1104: 7336B sha=d0d1d4f9a2 blob=90978fb0a3  odb=missing
+[U] client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs
+    actual : 21147B sha=055adf099c blob=71260f9888
+    HEAD   : blob=bf193dbc5aa4702188264760377533f38625e4d9
+    final  : 21308B sha=801d78b930 blob=cd78e7b180
+    main1961     : NoneB sha= blob=bf193dbc5a  odb=blob
+    stable785    : NoneB sha=62da0a76a7 blob=6ba3927605  odb=missing
+    delivered973 : 21308B sha=801d78b930 blob=cd78e7b180  odb=missing
+    delivered1063: 21308B sha=801d78b930 blob=cd78e7b180  odb=missing
+    delivered1104: 21308B sha=801d78b930 blob=cd78e7b180  odb=missing
+[U] client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn
+    actual : 224B sha=f79dfd792a blob=f1a7711b66
+    HEAD   : blob=e6f1d4b7171376bb51eca89977c12fba2b26d14c
+    final  : 212B sha=f278893b21 blob=6de205d275
+    main1961     : absent  odb=?
+    stable785    : absent  odb=?
+    delivered973 : 212B sha=f278893b21 blob=6de205d275  odb=missing
+    delivered1063: 212B sha=f278893b21 blob=6de205d275  odb=missing
+    delivered1104: 212B sha=f278893b21 blob=6de205d275  odb=missing
+[U] client/SkillVisual/README.md
+    actual : 10401B sha=b70fabd987 blob=b0a4192093
+    HEAD   : blob=76bc08a1f1144e2bf049fc4c2c14d1eb15a38930
+    final  : 11957B sha=782312f293 blob=654f24ac9d
+    main1961     : NoneB sha= blob=76bc08a1f1  odb=blob
+    stable785    : NoneB sha=a1ef464865 blob=cdf8c9ca2a  odb=missing
+    delivered973 : 11957B sha=782312f293 blob=654f24ac9d  odb=missing
+    delivered1063: 11957B sha=782312f293 blob=654f24ac9d  odb=missing
+    delivered1104: 11957B sha=782312f293 blob=654f24ac9d  odb=missing
+[U] client/SkillVisual/Source/luohan-unity.json
+    actual : 108150B sha=4bb7a54f7c blob=30996d675d
+    HEAD   : blob=e98fd12b35526f23f1697e77ef5ff3b8250c25ab
+    final  : 122451B sha=b0ac4c3b1d blob=5cd09333f1
+    main1961     : NoneB sha= blob=e98fd12b35  odb=blob
+    stable785    : NoneB sha=b0ac4c3b1d blob=5cd09333f1  odb=missing
+    delivered973 : 122451B sha=b0ac4c3b1d blob=5cd09333f1  odb=missing
+    delivered1063: 122451B sha=b0ac4c3b1d blob=5cd09333f1  odb=missing
+    delivered1104: 122451B sha=b0ac4c3b1d blob=5cd09333f1  odb=missing
+[U] client/SkillVisual/Source/provenance.json
+    actual : 6568B sha=62aaf23947 blob=3aebcbc81d
+    HEAD   : blob=8c684c2fc2cd599f6f750f13d6a45a7eb4783da6
+    final  : 6431B sha=df52747d10 blob=4c846bb212
+    main1961     : NoneB sha= blob=8c684c2fc2  odb=blob
+    stable785    : NoneB sha=df52747d10 blob=4c846bb212  odb=missing
+    delivered973 : 6431B sha=df52747d10 blob=4c846bb212  odb=missing
+    delivered1063: 6431B sha=df52747d10 blob=4c846bb212  odb=missing
+    delivered1104: 6431B sha=df52747d10 blob=4c846bb212  odb=missing
+[U] client/UI/GameUi.Adventure.cs
+    actual : 5828B sha=72f82941c8 blob=50c33e13ba
+    HEAD   : blob=fd0d47fda3b12696dea5532e43e8ed2cf9a29630
+    final  : 8790B sha=17f437915d blob=21967459c3
+    main1961     : NoneB sha= blob=fd0d47fda3  odb=blob
+    stable785    : NoneB sha=2bb50dcd33 blob=2ec7234dca  odb=missing
+    delivered973 : 8682B sha=ff3331eec3 blob=f73666faf7  odb=missing
+    delivered1063: 8709B sha=58832a6b52 blob=4b46d17059  odb=missing
+    delivered1104: 8709B sha=58832a6b52 blob=4b46d17059  odb=missing
+[U] client/UI/GameUi.AdventureCreation.cs
+    actual : 5110B sha=1e1889a0a9 blob=191eeb0a15
+    HEAD   : blob=c6fe3c2ac36dc8f6afe781d41ef20b442ef6d55d
+    final  : 7707B sha=d1d2f7301b blob=c15fafdb66
+    main1961     : NoneB sha= blob=c6fe3c2ac3  odb=blob
+    stable785    : NoneB sha=d1d2f7301b blob=c15fafdb66  odb=missing
+    delivered973 : 7707B sha=d1d2f7301b blob=c15fafdb66  odb=missing
+    delivered1063: 7707B sha=d1d2f7301b blob=c15fafdb66  odb=missing
+    delivered1104: 7707B sha=d1d2f7301b blob=c15fafdb66  odb=missing
+[U] client/UI/GameUi.CharacterPresentation.cs
+    actual : 14554B sha=3c2ca77f7a blob=53860a6a3c
+    HEAD   : blob=4446df7cc35f5ee48bc155230e69a6408fa06ebf
+    final  : 15303B sha=3561e2f98c blob=8b78d490f3
+    main1961     : NoneB sha= blob=4446df7cc3  odb=blob
+    stable785    : NoneB sha=152a31c59c blob=026e84614d  odb=missing
+    delivered973 : 14635B sha=152a31c59c blob=026e84614d  odb=missing
+    delivered1063: 14635B sha=152a31c59c blob=026e84614d  odb=missing
+    delivered1104: 14635B sha=152a31c59c blob=026e84614d  odb=missing
+[U] client/UI/GameUi.Source.cs
+    actual : 11764B sha=478526acd7 blob=927db5eb46
+    HEAD   : blob=a7ddc481b7bc62ab3b6008c5d521f02a9ae6932c
+    final  : 11703B sha=61f62d77ea blob=46ce0a9084
+    main1961     : 11681B sha=a9a13fd708 blob=a7ddc481b7  odb=blob
+    stable785    : 11681B sha=a9a13fd708 blob=a7ddc481b7  odb=blob
+    delivered973 : 11681B sha=a9a13fd708 blob=a7ddc481b7  odb=blob
+    delivered1063: 11681B sha=a9a13fd708 blob=a7ddc481b7  odb=blob
+    delivered1104: 11681B sha=a9a13fd708 blob=a7ddc481b7  odb=blob
+[U] client/UI/GameUi.SourceCharacters.cs
+    actual : 12993B sha=635554b562 blob=dab73f83b9
+    HEAD   : blob=9a7ec55e776c7851c152550cf8726710c59419da
+    final  : 12905B sha=24a1c0849f blob=c00223e6f2
+    main1961     : 12883B sha=f0dfeb0759 blob=9a7ec55e77  odb=blob
+    stable785    : 12883B sha=f0dfeb0759 blob=9a7ec55e77  odb=blob
+    delivered973 : 12883B sha=f0dfeb0759 blob=9a7ec55e77  odb=blob
+    delivered1063: 12883B sha=f0dfeb0759 blob=9a7ec55e77  odb=blob
+    delivered1104: 12883B sha=f0dfeb0759 blob=9a7ec55e77  odb=blob
+[U] client/UI/GameUi.StarterStory.cs
+    actual : 18512B sha=916ab735d1 blob=ba3327c7ca
+    HEAD   : blob=c360c53b2241d5f9e87f233ae749dfa5af4030af
+    final  : 21137B sha=b8e7895347 blob=7c3b6d995f
+    main1961     : NoneB sha=803415c164 blob=c360c53b22  odb=blob
+    stable785    : NoneB sha=803415c164 blob=c360c53b22  odb=blob
+    delivered973 : 20212B sha=8f93240f2e blob=9d6a82c44a  odb=missing
+    delivered1063: 20941B sha=0af06a5924 blob=cf065e9cec  odb=missing
+    delivered1104: 21110B sha=e54167c6e1 blob=03833c5673  odb=missing
+
+== FULL LIST ==
+unknown local value | README.md
+unknown local value | client/Business/AdventureCreationController.cs
+unknown local value | client/Business/AdventureEnvelope.cs
+unknown local value | client/Business/AdventureMovementController.cs
+unknown local value | client/Business/AdventureNpcAssets.cs
+unknown local value | client/Business/AdventureView.cs
+unknown local value | client/Business/AdventureWorldController.cs
+unknown local value | client/Business/BusinessMain.StarterStory.cs
+unknown local value | client/Business/BusinessMain.Training.cs
+unknown local value | client/Business/BusinessMain.cs
+unknown local value | client/Business/CityTourNpcAssets.cs
+unknown local value | client/Business/StarterStoryEnvelope.cs
+unknown local value | client/QA/CityTourControllerLiveAcceptance.cs
+unknown local value | client/QA/run_city_tour_live.py
+unknown local value | client/QA/run_source_ui_slice1_probe.sh
+unknown local value | client/SkillVisual/LuohanMeshImpact.cs
+unknown local value | client/SkillVisual/LuohanSourceData.cs
+unknown local value | client/SkillVisual/LuohanSourceHashes.cs
+unknown local value | client/SkillVisual/LuohanUnityVisuals.cs
+unknown local value | client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs
+unknown local value | client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn
+unknown local value | client/SkillVisual/README.md
+unknown local value | client/SkillVisual/Source/luohan-unity.json
+unknown local value | client/SkillVisual/Source/provenance.json
+unknown local value | client/UI/GameUi.Adventure.cs
+unknown local value | client/UI/GameUi.AdventureCreation.cs
+unknown local value | client/UI/GameUi.CharacterPresentation.cs
+unknown local value | client/UI/GameUi.Source.cs
+unknown local value | client/UI/GameUi.SourceCharacters.cs
+unknown local value | client/UI/GameUi.StarterStory.cs
+unknown local value | client/UI/GameUi.Views.cs
+unknown local value | client/UI/GameUi.cs
+unknown local value | client/World/ActorView.Training.cs
+unknown local value | client/World/SourceModelLoader.cs
+unknown local value | client/World/SourceRenderOrder.cs
+unknown local value | client/assets/ui/source/runtime-item-icons.json
+unknown local value | client/project.godot
+unknown local value | server-business/ModernLua/PlayerGrowthLuaVm.cs
+unknown local value | server-business/ModernLua/native/growth_lua.c
+unknown local value | server-business/Online/Adventure/AdventureCreationService.cs
+unknown local value | server-business/Online/Adventure/AdventureInitialPolicy.cs
+unknown local value | server-business/Online/Adventure/AdventureMovementService.cs
+unknown local value | server-business/Online/Adventure/AdventurePlayerState.cs
+unknown local value | server-business/Online/BusinessEntry.cs
+unknown local value | server-business/Online/BusinessServer.Adventure.cs
+unknown local value | server-business/Online/BusinessServer.Growth.cs
+unknown local value | server-business/Online/BusinessServer.Lifecycle.cs
+unknown local value | server-business/Online/BusinessServer.StarterStory.cs
+unknown local value | server-business/Online/BusinessServer.cs
+unknown local value | server-business/Online/BusinessStore.Adventure.cs
+unknown local value | server-business/Online/BusinessStore.cs
+unknown local value | server-business/Online/CityTour/CityTourCatalog.cs
+unknown local value | server-business/Online/CityTour/CityTourContacts.cs
+unknown local value | server-business/Online/CityTour/CityTourPolicy.cs
+unknown local value | server-business/Online/Jianxia2.BusinessHost.csproj
+unknown local value | server-business/Online/OnlineSnapshotCapacity.cs
+unknown local value | server-business/Online/StarterStory/StarterStoryCatalog.cs
+unknown local value | server-business/Online/StarterStory/StarterStoryModels.cs
+unknown local value | server-business/Online/StarterStory/StarterStoryService.CityTour.cs
+unknown local value | server-business/Online/StarterStory/StarterStoryService.Validation.cs
+unknown local value | server-business/Online/StarterStory/StarterStoryService.cs
+unknown local value | shared/AdventureProtocol.cs
+unknown local value | shared/Protocol.cs
+unknown local value | shared/StarterStoryProtocol.cs
+unknown local value | tests/AdventureClientWire/AdventureClientWire.Tests.csproj
+unknown local value | tests/StarterStory/Program.cs
+unknown local value | tests/StarterStory/StoryFixture.cs
+unknown local value | tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj
+required baseline source/resource mismatch | client/Business/Business.tscn
+required baseline source/resource mismatch | client/Business/PlayerGrowthController.cs
+required baseline source/resource mismatch | client/Business/StarterStoryView.cs
+required baseline source/resource mismatch | client/Business/StationAssets.cs
+required baseline source/resource mismatch | client/Business/StationView.cs
+required baseline source/resource mismatch | client/Business/TrainingAssets.cs
+required baseline source/resource mismatch | client/Business/TrainingView.cs
+required baseline source/resource mismatch | client/Business/WantedCombatController.cs
+required baseline source/resource mismatch | client/Business/WantedCombatView.cs
+required baseline source/resource mismatch | client/Business/WantedController.cs
+required baseline source/resource mismatch | client/Business/WantedLifecycleController.cs
+required baseline source/resource mismatch | client/Business/WantedRecoveryController.cs
+required baseline source/resource mismatch | client/Business/WantedTurnInController.cs
+required baseline source/resource mismatch | client/Business/WantedWarrantController.cs
+required baseline source/resource mismatch | client/Business/presentation-station.json
+required baseline source/resource mismatch | client/Jianxia2.Client.csproj
+required baseline source/resource mismatch | client/Main.cs
+required baseline source/resource mismatch | client/Main.tscn
+required baseline source/resource mismatch | client/Networking/GameConnection.cs
+required baseline source/resource mismatch | client/QA/AdventureEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/AdventureEnvelopeControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/AdventureLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/AdventureLiveControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/AdventureLiveInputProbe.cs
+required baseline source/resource mismatch | client/QA/BusinessMain.Acceptance.cs
+required baseline source/resource mismatch | client/QA/BusinessMain.StationAcceptance.cs
+required baseline source/resource mismatch | client/QA/BusinessMain.TrainingAcceptance.cs
+required baseline source/resource mismatch | client/QA/BusinessMain.TrainingBoundaryAcceptance.cs
+required baseline source/resource mismatch | client/QA/BusinessMain.TrainingLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/BusinessUiAcceptance.cs
+required baseline source/resource mismatch | client/QA/CityTourLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/CityTourViewAcceptance.cs
+required baseline source/resource mismatch | client/QA/Main.Qa.MapTour.cs
+required baseline source/resource mismatch | client/QA/Main.Qa.Native.cs
+required baseline source/resource mismatch | client/QA/Main.Qa.Phase2.cs
+required baseline source/resource mismatch | client/QA/Main.Qa.cs
+required baseline source/resource mismatch | client/QA/OriginalPlayerUiProbe.cs
+required baseline source/resource mismatch | client/QA/PlayerGrowthControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/PlayerGrowthEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/PlayerGrowthEnvelopeControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/PlayerGrowthLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/QaEngineLogger.cs
+required baseline source/resource mismatch | client/QA/QuanzhouVisualAudit.cs
+required baseline source/resource mismatch | client/QA/SourceFontRawProbe.cs
+required baseline source/resource mismatch | client/QA/SourceGroundProbe.cs
+required baseline source/resource mismatch | client/QA/SourceRendererCapacityProbe.cs
+required baseline source/resource mismatch | client/QA/SourceRenderingProbe.cs
+required baseline source/resource mismatch | client/QA/SourceSamplerProbe.cs
+required baseline source/resource mismatch | client/QA/SourceUiConfigurationProbe.cs
+required baseline source/resource mismatch | client/QA/SourceUiScrollProbe.cs
+required baseline source/resource mismatch | client/QA/SourceUiSlice1Probe.cs
+required baseline source/resource mismatch | client/QA/SourceUiSlice2Probe.cs
+required baseline source/resource mismatch | client/QA/SourceUiSlice3Probe.cs
+required baseline source/resource mismatch | client/QA/StarterStoryControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/StarterStoryLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/StationPresentationAcceptance.cs
+required baseline source/resource mismatch | client/QA/TrainingAcceptance.cs
+required baseline source/resource mismatch | client/QA/TrainingLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatLiveHud.cs
+required baseline source/resource mismatch | client/QA/WantedCombatReplayAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedCombatViewAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedExperienceControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedExperienceControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedExperienceEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedExperienceLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedLifecycleControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedLifecycleControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedLifecycleEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedLifecycleLiveEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedLiveEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedOriginalUiPrerequisites.cs
+required baseline source/resource mismatch | client/QA/WantedPlayerAssetAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedRecoveryControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedRecoveryControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedRecoveryEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedRecoveryLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedTurnInControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedTurnInControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedTurnInEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedTurnInLiveEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantControllerAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantEnvelopeAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantExperienceControllerLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantExperienceLiveAcceptance.cs
+required baseline source/resource mismatch | client/QA/WantedWarrantLiveAcceptance.cs
+required baseline source/resource mismatch | client/SkillVisual/ActorView.SkillVisual.cs
+required baseline source/resource mismatch | client/SkillVisual/LuohanSourceAnimation.cs
+required baseline source/resource mismatch | client/SkillVisual/Source/unity11069-cast-evidence.json
+required baseline source/resource mismatch | client/SkillVisual/UnitySourceCurve.cs
+required baseline source/resource mismatch | client/UI/GameUi.Business.cs
+required baseline source/resource mismatch | client/UI/GameUi.Characters.cs
+required baseline source/resource mismatch | client/UI/GameUi.PlayerGrowth.cs
+required baseline source/resource mismatch | client/UI/GameUi.Progression.cs
+required baseline source/resource mismatch | client/UI/GameUi.Social.cs
+required baseline source/resource mismatch | client/UI/GameUi.SourceConfiguration.cs
+required baseline source/resource mismatch | client/UI/GameUi.SourcePanels.cs
+required baseline source/resource mismatch | client/UI/GameUi.SourceQuests.cs
+required baseline source/resource mismatch | client/UI/GameUi.Training.cs
+required baseline source/resource mismatch | client/UI/GameUi.Wanted.cs
+required baseline source/resource mismatch | client/UI/GameUi.WantedCombat.cs
+required baseline source/resource mismatch | client/UI/GameUi.WantedLifecycle.cs
+required baseline source/resource mismatch | client/UI/GameUi.WantedRecovery.cs
+required baseline source/resource mismatch | client/UI/GameUi.WantedTurnIn.cs
+required baseline source/resource mismatch | client/UI/GameUi.WantedWarrant.cs
+required baseline source/resource mismatch | client/UI/SourceFonts.cs
+required baseline source/resource mismatch | client/UI/SourceIcons.cs
+required baseline source/resource mismatch | client/UI/SourcePrefabView.Layout.cs
+required baseline source/resource mismatch | client/UI/SourcePrefabView.cs
+required baseline source/resource mismatch | client/UI/Ui.cs
+required baseline source/resource mismatch | client/World/ActorView.cs
+required baseline source/resource mismatch | client/World/CombatFx.cs
+required baseline source/resource mismatch | client/World/GameAudio.cs
+required baseline source/resource mismatch | client/World/MapAmbientAudio.cs
+required baseline source/resource mismatch | client/World/MapLoader.cs
+required baseline source/resource mismatch | client/World/SourceActorBindings.cs
+required baseline source/resource mismatch | client/World/SourceClickGesture.cs
+required baseline source/resource mismatch | client/World/SourceGroundSampler.cs
+required baseline source/resource mismatch | client/World/SourceMaterials.cs
+required baseline source/resource mismatch | client/World/SourceSpellEffects.cs
+required baseline source/resource mismatch | client/assets/characters/manifest.json
+required baseline source/resource mismatch | client/assets/maps/10025_quanzhou/map.json
+required baseline source/resource mismatch | client/assets/maps/catalog.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyDialogueForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyInputForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyItemTips.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyNpcMainWindow.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyPromptBubblingBox.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyRoleBagForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyRoleCreatorForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LegacyRoleSelectorForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LoadingForm.json
+required baseline source/resource mismatch | client/assets/ui/source/LoginForm.json
+required baseline source/resource mismatch | client/assets/ui/source/MainWindow.json
+required baseline source/resource mismatch | server-business/ModernLua/BoundedFile.cs
+required baseline source/resource mismatch | server-business/ModernLua/FishTaskService.cs
+required baseline source/resource mismatch | server-business/ModernLua/Jianxia2.BusinessScripts.csproj
+required baseline source/resource mismatch | server-business/ModernLua/LUA-LICENSE.txt
+required baseline source/resource mismatch | server-business/ModernLua/LuaVm.cs
+required baseline source/resource mismatch | server-business/ModernLua/NpcLearningService.cs
+required baseline source/resource mismatch | server-business/ModernLua/PlayerGrowthHostContract.cs
+required baseline source/resource mismatch | server-business/ModernLua/TransferWorldCatalog.cs
+required baseline source/resource mismatch | server-business/ModernLua/TravelState.cs
+required baseline source/resource mismatch | server-business/ModernLua/VerifiedEntry.cs
+required baseline source/resource mismatch | server-business/ModernLua/VerifiedLearningEntry.cs
+required baseline source/resource mismatch | server-business/ModernLua/VerifiedPlayerGrowthEntry.cs
+required baseline source/resource mismatch | server-business/ModernLua/WantedLuaVm.cs
+required baseline source/resource mismatch | server-business/ModernLua/data/fish-chief.ondeath.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/fish-chief.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/autoexec.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/functions.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/gather-skills.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/learning.module.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/learning.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/old-system.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/sources.json
+required baseline source/resource mismatch | server-business/ModernLua/data/npc-learning/switch.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/data/player-growth/manifest.json
+required baseline source/resource mismatch | server-business/ModernLua/data/player-growth/script/global/playerloginin.lua
+required baseline source/resource mismatch | server-business/ModernLua/data/sources.json
+required baseline source/resource mismatch | server-business/ModernLua/data/task-var-id.source.base64
+required baseline source/resource mismatch | server-business/ModernLua/native/business_lua.c
+required baseline source/resource mismatch | server-business/ModernLua/native/wanted_lua.c
+required baseline source/resource mismatch | server-business/Online/Adventure/AdventureNavigation.cs
+required baseline source/resource mismatch | server-business/Online/Adventure/Resources/quanzhou-navigation-provenance.json
+required baseline source/resource mismatch | server-business/Online/BusinessServer.Combat.cs
+required baseline source/resource mismatch | server-business/Online/BusinessServer.Recovery.cs
+required baseline source/resource mismatch | server-business/Online/BusinessServer.Warrant.cs
+required baseline source/resource mismatch | server-business/Online/BusinessStore.Combat.cs
+required baseline source/resource mismatch | server-business/Online/BusinessStore.Experience.cs
+required baseline source/resource mismatch | server-business/Online/BusinessStore.PlayerGrowth.cs
+required baseline source/resource mismatch | server-business/Online/BusinessStore.StarterStory.cs
+required baseline source/resource mismatch | server-business/Online/BusinessStore.Warrant.cs
+required baseline source/resource mismatch | server-business/Online/CityTour/Resources/city-source-contract.json
+required baseline source/resource mismatch | server-business/Online/CityTour/Resources/manifest.json
+required baseline source/resource mismatch | server-business/Online/CityTour/client-integration-manifest.json
+required baseline source/resource mismatch | server-business/Online/CityTour/host-integration-manifest.json
+required baseline source/resource mismatch | server-business/Online/MonsterConfiguration/WantedKillerCatalog.cs
+required baseline source/resource mismatch | server-business/Online/PlayerGrowth/PlayerGrowthModels.cs
+required baseline source/resource mismatch | server-business/Online/PlayerGrowth/PlayerGrowthService.Persistence.cs
+required baseline source/resource mismatch | server-business/Online/PlayerGrowth/PlayerGrowthService.Source.cs
+required baseline source/resource mismatch | server-business/Online/PlayerGrowth/PlayerGrowthService.cs
+required baseline source/resource mismatch | server-business/Online/Program.cs
+required baseline source/resource mismatch | server-business/Online/Rewards/KillerDeathRewards.cs
+required baseline source/resource mismatch | server-business/Online/StarterStory/Resources/first-slice-source-contract.json
+required baseline source/resource mismatch | server-business/Online/StarterStory/Resources/manifest.json
+required baseline source/resource mismatch | server-business/Online/Training/TrainingArithmetic.cs
+required baseline source/resource mismatch | server-business/Online/Training/TrainingService.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/CombatProfiles.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/DeathSources/manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedCombat/Experience/ExperienceAuthority.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/Experience/OrdinaryExperienceCatalog.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/Experience/OrdinaryExperienceProjection.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/ExperienceSources/manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedCombat/ExperienceSources/settings/uplevel.txt
+required baseline source/resource mismatch | server-business/Online/WantedCombat/StoredWantedCombat.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/WantedDeathSource.cs
+required baseline source/resource mismatch | server-business/Online/WantedCombat/WantedWorldService.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/ItemSources/reward-item-records.json
+required baseline source/resource mismatch | server-business/Online/WantedQuest/ItemSources/row-manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedQuest/ItemSources/warrant-record.json
+required baseline source/resource mismatch | server-business/Online/WantedQuest/LifecycleSources/manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedQuest/StoredWantedAssignment.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/StoredWantedLifecycle.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/StoredWantedTurnIn.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/StoredWantedWarrant.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/TurnInInventory.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/TurnInItemCatalog.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/TurnInSources/manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedQuest/TurnInSources/script/lib/playerfunlib.lua
+required baseline source/resource mismatch | server-business/Online/WantedQuest/TurnInSources/script/server_allaward.lua
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedDialogueService.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedLifecycleService.World.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedLifecycleService.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedLifecycleSource.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedLifecycleWorlds.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedMapEntryPersistence.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedQuestContext.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedQuestSource.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedTaskAccess.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedTurnInService.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedTurnInSource.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedWarrantService.Persistence.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedWarrantService.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WantedWarrantSource.cs
+required baseline source/resource mismatch | server-business/Online/WantedQuest/WarrantSources/manifest.json
+required baseline source/resource mismatch | server-business/Online/WantedRecovery/StoredWantedRecovery.cs
+required baseline source/resource mismatch | server-business/Online/WantedRecovery/WantedRecoveryPolicy.cs
+required baseline source/resource mismatch | server-business/Online/WantedRecovery/WantedRecoveryService.Persistence.cs
+required baseline source/resource mismatch | server-business/Online/WantedRecovery/WantedRecoveryService.cs
+required baseline source/resource mismatch | server/CharacterLifecycle.cs
+required baseline source/resource mismatch | server/Commands.cs
+required baseline source/resource mismatch | server/Dungeons.cs
+required baseline source/resource mismatch | server/Economy.cs
+required baseline source/resource mismatch | server/GS/ActorCommands/GsFoundation.ActorCommands.csproj
+required baseline source/resource mismatch | server/GS/ActorCommands/Recovered_RawNpcCommand.cs
+required baseline source/resource mismatch | server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs
+required baseline source/resource mismatch | server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj
+required baseline source/resource mismatch | server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs
+required baseline source/resource mismatch | server/GS/ActorPool/GsFoundation.ActorPool.csproj
+required baseline source/resource mismatch | server/GS/ActorPool/Recovered_ActorIdentity.cs
+required baseline source/resource mismatch | server/GS/ActorPool/Recovered_SegmentedActorIndexPool.cs
+required baseline source/resource mismatch | server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj
+required baseline source/resource mismatch | server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs
+required baseline source/resource mismatch | server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs
+required baseline source/resource mismatch | server/GS/Actors/Recovered.GsActors.csproj
+required baseline source/resource mismatch | server/GS/Actors/Recovered_ActorHeartbeatEntry.cs
+required baseline source/resource mismatch | server/GS/AllocationArithmetic/GsFoundation.AllocationArithmetic.csproj
+required baseline source/resource mismatch | server/GS/AllocationArithmetic/Recovered_BufferElementCount.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/GsFoundation.AsyncStream.csproj
+required baseline source/resource mismatch | server/GS/AsyncStream/KG_AsyncSocketStream.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_AsyncBatchField98.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_AsyncEventBorrow.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_AsyncResourceRelease.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_AsyncResourceSession.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_InstalledAsyncOwnership.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
+required baseline source/resource mismatch | server/GS/AsyncStream/Recovered_AsyncStreamArena.cs
+required baseline source/resource mismatch | server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj
+required baseline source/resource mismatch | server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs
+required baseline source/resource mismatch | server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs
+required baseline source/resource mismatch | server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj
+required baseline source/resource mismatch | server/GS/AttributeFreshReset/NpcFreshConstructionFriend.cs
+required baseline source/resource mismatch | server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered.GsBootstrap.csproj
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_ConfigBootstrap.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_GsPointInspection.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_LayoutInspection.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_MapInspection.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_NpcInspection.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_OwnedMemberInspection.cs
+required baseline source/resource mismatch | server/GS/Bootstrap/Recovered_ScriptInspection.cs
+required baseline source/resource mismatch | server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj
+required baseline source/resource mismatch | server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs
+required baseline source/resource mismatch | server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs
+required baseline source/resource mismatch | server/GS/ClockReference/Recovered.GsClockReference.csproj
+required baseline source/resource mismatch | server/GS/ClockReference/Recovered_LegacyClockReference.cs
+required baseline source/resource mismatch | server/GS/ConfigNpcPool/GsFoundation.ConfigNpcPool.csproj
+required baseline source/resource mismatch | server/GS/ConfigNpcPool/Recovered_ConfigNpcPool.cs
+required baseline source/resource mismatch | server/GS/Configuration/KIniFile.cs
+required baseline source/resource mismatch | server/GS/Configuration/KTabFile.cs
+required baseline source/resource mismatch | server/GS/Configuration/Recovered.GsConfiguration.csproj
+required baseline source/resource mismatch | server/GS/Configuration/Recovered_ByteContract.cs
+required baseline source/resource mismatch | server/GS/Configuration/Recovered_KIniResources.cs
+required baseline source/resource mismatch | server/GS/ConfigurationSelector/Recovered.GsConfigurationSelector.csproj
+required baseline source/resource mismatch | server/GS/ConfigurationSelector/Recovered_SelectorObservation.cs
+required baseline source/resource mismatch | server/GS/ConfigurationSelector/Recovered_TableSelector.cs
+required baseline source/resource mismatch | server/GS/Connections/GsFoundation.Connections.csproj
+required baseline source/resource mismatch | server/GS/Connections/Recovered_LinkEvidence.g.cs
+required baseline source/resource mismatch | server/GS/Connections/Recovered_LinkPool.cs
+required baseline source/resource mismatch | server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj
+required baseline source/resource mismatch | server/GS/Ef8ManagedStorage/Recovered_Ef8ManagedStorage.cs
+required baseline source/resource mismatch | server/GS/Ef8ManagedStorage/Recovered_Ef8OwnedArena.cs
+required baseline source/resource mismatch | server/GS/Ef8ManagedStorage/Recovered_Ef8StorageTypes.cs
+required baseline source/resource mismatch | server/GS/Files/Recovered.GsFiles.csproj
+required baseline source/resource mismatch | server/GS/Files/Recovered_GsFileSource.cs
+required baseline source/resource mismatch | server/GS/FixedNpcEntry/GsFoundation.FixedNpcEntry.csproj
+required baseline source/resource mismatch | server/GS/FixedNpcEntry/Recovered_FixedNpcEntry.cs
+required baseline source/resource mismatch | server/GS/IdentityRegistry/GsFoundation.IdentityRegistry.csproj
+required baseline source/resource mismatch | server/GS/IdentityRegistry/Recovered_IdentityRegistry.cs
+required baseline source/resource mismatch | server/GS/IdentityRegistryNodes/GsFoundation.IdentityRegistryNodes.csproj
+required baseline source/resource mismatch | server/GS/IdentityRegistryNodes/Recovered_IdentityRegistryNodes.cs
+required baseline source/resource mismatch | server/GS/Ingress/GsFoundation.RawIngress.csproj
+required baseline source/resource mismatch | server/GS/Ingress/Recovered_LoopbackIngressProfile.cs
+required baseline source/resource mismatch | server/GS/Ingress/Recovered_RawIngressOwner.cs
+required baseline source/resource mismatch | server/GS/IniFileLoad/New_IniFileLoad.cs
+required baseline source/resource mismatch | server/GS/IniFileLoad/Recovered.GsIniFileLoad.csproj
+required baseline source/resource mismatch | server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj
+required baseline source/resource mismatch | server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs
+required baseline source/resource mismatch | server/GS/Lifecycle/Entities.cs
+required baseline source/resource mismatch | server/GS/Lifecycle/GsFoundation.Lifecycle.csproj
+required baseline source/resource mismatch | server/GS/Lifecycle/Lifecycle.cs
+required baseline source/resource mismatch | server/GS/Lifecycle/WorldLoop.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_ColdStartup.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_ContextArrayOwner.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_InitialContextShared.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs
+required baseline source/resource mismatch | server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs
+required baseline source/resource mismatch | server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj
+required baseline source/resource mismatch | server/GS/LuaContextSelection/Recovered_ColdSelection.cs
+required baseline source/resource mismatch | server/GS/LuaContextSelection/Recovered_ContextProducerWords.cs
+required baseline source/resource mismatch | server/GS/LuaContextSelection/Recovered_ContextSelection.cs
+required baseline source/resource mismatch | server/GS/LuaContextSelection/Recovered_InitialContextWords.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj
+required baseline source/resource mismatch | server/GS/LuaFreshTable/New_TemporaryInputOwner.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_BaseClosure.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_BucketStorage.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_ColdStorage.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_FreshTable.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_HookSetters.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_HostLibraryClosure.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_InitialTableFields.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_KeyPlacement.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_KeywordInitialization.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_NodeChains.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_NodeRelocation.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_OutputUserdata.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_ScalarStack.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StackInspection.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StackStorage.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StackTablePush.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StartupClosure.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StdioUserdata.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StringReferences.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StringStorage.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_StringValue.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_TableRehash.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_TagTable.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_Userdata.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_UserdataClosure.cs
+required baseline source/resource mismatch | server/GS/LuaFreshTable/Recovered_UserdataValue.cs
+required baseline source/resource mismatch | server/GS/LuaStringHash/GsFoundation.LuaStringHash.csproj
+required baseline source/resource mismatch | server/GS/LuaStringHash/Recovered_StringHash.cs
+required baseline source/resource mismatch | server/GS/Maps/Recovered.GsMaps.csproj
+required baseline source/resource mismatch | server/GS/Maps/Recovered_MapInputs.cs
+required baseline source/resource mismatch | server/GS/MomentumGeneral/Recovered.GsMomentumGeneral.csproj
+required baseline source/resource mismatch | server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs
+required baseline source/resource mismatch | server/GS/MomentumSpecified/New_MomentumSpecified.cs
+required baseline source/resource mismatch | server/GS/MomentumSpecified/Recovered.GsMomentumSpecified.csproj
+required baseline source/resource mismatch | server/GS/Network/GsFoundation.Network.csproj
+required baseline source/resource mismatch | server/GS/Network/KProtocolProcess.cs
+required baseline source/resource mismatch | server/GS/Network/Recovered_ApplicationFrameValidator.cs
+required baseline source/resource mismatch | server/GS/Network/Recovered_ProtocolCatalog.g.cs
+required baseline source/resource mismatch | server/GS/NpcBlockMaterialization/GsFoundation.NpcBlockMaterialization.csproj
+required baseline source/resource mismatch | server/GS/NpcBlockMaterialization/New_ColdPoolBridge.cs
+required baseline source/resource mismatch | server/GS/NpcBlockMaterialization/New_CompactRuntimeProfile.cs
+required baseline source/resource mismatch | server/GS/NpcBlockMaterialization/New_OwnedNpcBlocks.cs
+required baseline source/resource mismatch | server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj
+required baseline source/resource mismatch | server/GS/NpcChild1240/Recovered_NpcChild1240.cs
+required baseline source/resource mismatch | server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj
+required baseline source/resource mismatch | server/GS/NpcChild1388/Recovered_NpcChild1388.cs
+required baseline source/resource mismatch | server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj
+required baseline source/resource mismatch | server/GS/NpcChild14d8/Recovered_NpcChild14d8.cs
+required baseline source/resource mismatch | server/GS/NpcChildEf8/GsFoundation.NpcChildEf8.csproj
+required baseline source/resource mismatch | server/GS/NpcChildEf8/Recovered_Ef8HeaderPrerequisite.cs
+required baseline source/resource mismatch | server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj
+required baseline source/resource mismatch | server/GS/NpcConstructionPrerequisites/Recovered_NpcChild1058.cs
+required baseline source/resource mismatch | server/GS/NpcCreationPrefix/GsFoundation.NpcCreationPrefix.csproj
+required baseline source/resource mismatch | server/GS/NpcCreationPrefix/New_StandaloneNpcCreationPrefixOwner.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs
+required baseline source/resource mismatch | server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs
+required baseline source/resource mismatch | server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj
+required baseline source/resource mismatch | server/GS/NpcLateChildren/Recovered_NpcChild1928.cs
+required baseline source/resource mismatch | server/GS/NpcPoolInitialization/GsFoundation.NpcPoolInitialization.csproj
+required baseline source/resource mismatch | server/GS/NpcPoolInitialization/Recovered_ColdNpcPool.cs
+required baseline source/resource mismatch | server/GS/NpcTemplateQuery/GsFoundation.NpcTemplateQuery.csproj
+required baseline source/resource mismatch | server/GS/NpcTemplateQuery/New_NpcTemplateQueryFragment.cs
+required baseline source/resource mismatch | server/GS/NpcTemplateQuery/Recovered_TemplatePairCopy.cs
+required baseline source/resource mismatch | server/GS/Npcs/Recovered.GsNpcs.csproj
+required baseline source/resource mismatch | server/GS/Npcs/Recovered_NpcDefinitions.cs
+required baseline source/resource mismatch | server/GS/OwnedByteString/GsFoundation.OwnedByteString.csproj
+required baseline source/resource mismatch | server/GS/OwnedByteString/New_ByteStringProfile.cs
+required baseline source/resource mismatch | server/GS/OwnedByteString/New_OwnedByteString.cs
+required baseline source/resource mismatch | server/GS/OwnedRegionMember/GsFoundation.OwnedRegionMember.csproj
+required baseline source/resource mismatch | server/GS/OwnedRegionMember/New_OwnedRegionMember.cs
+required baseline source/resource mismatch | server/GS/PackFileRelease/GsFoundation.PackFileRelease.csproj
+required baseline source/resource mismatch | server/GS/PackFileRelease/Recovered_PackFileRelease.cs
+required baseline source/resource mismatch | server/GS/PackageMemberCache/Recovered.GsPackageMemberCache.csproj
+required baseline source/resource mismatch | server/GS/PackageMemberCache/Recovered_PackageMemberCache.cs
+required baseline source/resource mismatch | server/GS/PackageMemberCache/Recovered_PackageMemberDescriptorBridge.cs
+required baseline source/resource mismatch | server/GS/Pak/Recovered.GsPak.csproj
+required baseline source/resource mismatch | server/GS/Pak/Recovered_KapkArchive.cs
+required baseline source/resource mismatch | server/GS/PathContext/GsFoundation.PathContext.csproj
+required baseline source/resource mismatch | server/GS/PathContext/Recovered_PathContext.cs
+required baseline source/resource mismatch | server/GS/PlayerChild1a0/GsFoundation.PlayerChild1a0.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild1a0/Recovered_CMemberTongInfoConstruction.cs
+required baseline source/resource mismatch | server/GS/PlayerChild268/GsFoundation.PlayerChild268.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild268/Recovered_PlayerChild268.cs
+required baseline source/resource mismatch | server/GS/PlayerChild2e0/GsFoundation.PlayerChild2e0.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild2e0/Recovered_PlayerChild2e0.cs
+required baseline source/resource mismatch | server/GS/PlayerChild3a8/GsFoundation.PlayerChild3a8.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild3a8/Recovered_PlayerChild3a8.cs
+required baseline source/resource mismatch | server/GS/PlayerChild50f8/GsFoundation.PlayerChild50f8.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild50f8/Recovered_PlayerChild50f8.cs
+required baseline source/resource mismatch | server/GS/PlayerChild52d8/GsFoundation.PlayerChild52d8.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild52d8/New_OwnedPlayer52d8.cs
+required baseline source/resource mismatch | server/GS/PlayerChild52d8/New_Player52d8Profile.cs
+required baseline source/resource mismatch | server/GS/PlayerChild52d8/Player52d8SourceFacts.cs
+required baseline source/resource mismatch | server/GS/PlayerChild872e8/GsFoundation.PlayerChild872e8.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild872e8/Player872e8Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerChild872e8/Recovered_PlayerChild872e8.cs
+required baseline source/resource mismatch | server/GS/PlayerChild910d0/GsFoundation.PlayerChild910d0.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild910d0/Recovered_PlayerChild910d0.cs
+required baseline source/resource mismatch | server/GS/PlayerChild91130/GsFoundation.PlayerChild91130.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs
+required baseline source/resource mismatch | server/GS/PlayerChild91158/GsFoundation.PlayerChild91158.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild91158/Recovered_PlayerChild91158.cs
+required baseline source/resource mismatch | server/GS/PlayerChild91168/GsFoundation.PlayerChild91168.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs
+required baseline source/resource mismatch | server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs
+required baseline source/resource mismatch | server/GS/PlayerChild92980/GsFoundation.PlayerChild92980.csproj
+required baseline source/resource mismatch | server/GS/PlayerChild92980/Recovered_PlayerChild92980.cs
+required baseline source/resource mismatch | server/GS/PlayerChildC0/GsFoundation.PlayerChildC0.csproj
+required baseline source/resource mismatch | server/GS/PlayerChildC0/Recovered_PlayerChildC0.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5148/GsFoundation.PlayerCohort5148.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort5148/Recovered_PlayerCohort5148.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5148/SourceFacts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5b20/GsFoundation.PlayerCohort5b20.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort5b20/Player5b20Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5b20/Recovered_Player5b20Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5f00/GsFoundation.PlayerCohort5f00.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort5f00/Player5f00Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5f00/Recovered_Player5f00Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort5fa0/Player5fa0Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort5fa0/Recovered_Player5fa0Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort6838/GsFoundation.PlayerCohort6838.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort6838/Player6838Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort6838/Recovered_Player6838Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort87328/GsFoundation.PlayerCohort87328.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort87328/New_OwnedPlayer87328Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort87328/Player87328Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort87328/Recovered_Player87328Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort875a8/GsFoundation.PlayerCohort875a8.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort875a8/New_OwnedPlayer875a8Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort875a8/Player875a8Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort875a8/Recovered_Player875a8Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort90ec8/New_OwnedPlayer90ec8Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort90ec8/Player90ec8Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort91048/GsFoundation.PlayerCohort91048.csproj
+required baseline source/resource mismatch | server/GS/PlayerCohort91048/New_OwnedPlayer91048Members.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort91048/Player91048Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerCohort91048/Recovered_Player91048Members.cs
+required baseline source/resource mismatch | server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs
+required baseline source/resource mismatch | server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs
+required baseline source/resource mismatch | server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj
+required baseline source/resource mismatch | server/GS/PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.csproj
+required baseline source/resource mismatch | server/GS/PlayerConstructionPrerequisites/Recovered_PlayerChild35c.cs
+required baseline source/resource mismatch | server/GS/PlayerIndependent87220/GsFoundation.PlayerIndependent87220.csproj
+required baseline source/resource mismatch | server/GS/PlayerIndependent87220/Player87220Facts.cs
+required baseline source/resource mismatch | server/GS/PlayerIndependent87220/Recovered_Player87220Members.cs
+required baseline source/resource mismatch | server/GS/PlayerMomentum/Recovered.GsPlayerMomentum.csproj
+required baseline source/resource mismatch | server/GS/PlayerMomentum/Recovered_PlayerMomentum.cs
+required baseline source/resource mismatch | server/GS/RegionArrayLayout/GsFoundation.RegionArrayLayout.csproj
+required baseline source/resource mismatch | server/GS/RegionArrayLayout/Recovered_RegionArrayLayout.cs
+required baseline source/resource mismatch | server/GS/RegionConstruction/GsFoundation.RegionConstruction.csproj
+required baseline source/resource mismatch | server/GS/RegionConstruction/Recovered_RegionConstruction.cs
+required baseline source/resource mismatch | server/GS/RegionGrid/Recovered.GsRegionGrid.csproj
+required baseline source/resource mismatch | server/GS/RegionGrid/Recovered_RegionGrid.cs
+required baseline source/resource mismatch | server/GS/RegionMemberLoading/GsFoundation.RegionMemberLoading.csproj
+required baseline source/resource mismatch | server/GS/RegionMemberLoading/Recovered_RegionMemberLoading.cs
+required baseline source/resource mismatch | server/GS/ScriptStartup/Recovered.GsScriptStartup.csproj
+required baseline source/resource mismatch | server/GS/ScriptStartup/Recovered_ScriptStartupCatalog.cs
+required baseline source/resource mismatch | server/GS/ScriptStartup/Recovered_TableObservation.cs
+required baseline source/resource mismatch | server/GS/SetupPayload/GsFoundation.SetupPayload.csproj
+required baseline source/resource mismatch | server/GS/SetupPayload/Recovered_Mode0SetupFields.cs
+required baseline source/resource mismatch | server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewLinuxSend44.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_EpollRegistration.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs
+required baseline source/resource mismatch | server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs
+required baseline source/resource mismatch | server/GS/SocketStartup/GsFoundation.SocketStartup.csproj
+required baseline source/resource mismatch | server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs
+required baseline source/resource mismatch | server/GS/Transport/GsFoundation.Transport.csproj
+required baseline source/resource mismatch | server/GS/Transport/Recovered_EnvelopeBuffer.cs
+required baseline source/resource mismatch | server/GS/Transport/Recovered_EnvelopeMode.cs
+required baseline source/resource mismatch | server/GS/Transport/Recovered_UnverifiedRawEnvelope.cs
+required baseline source/resource mismatch | server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj
+required baseline source/resource mismatch | server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs
+required baseline source/resource mismatch | server/GS/VfsPackOpen/New_ClosedGsVfs.cs
+required baseline source/resource mismatch | server/GS/VfsPackOpen/Recovered.GsVfsPackOpen.csproj
+required baseline source/resource mismatch | server/GS/WorldMap/Recovered.GsWorldMap.csproj
+required baseline source/resource mismatch | server/GS/WorldMap/Recovered_WorldMapQuery.cs
+required baseline source/resource mismatch | server/GameServer.cs
+required baseline source/resource mismatch | server/Jianxia2.Server.csproj
+required baseline source/resource mismatch | server/NavigationSurface.cs
+required baseline source/resource mismatch | server/Program.cs
+required baseline source/resource mismatch | server/Progression.cs
+required baseline source/resource mismatch | server/Social.cs
+required baseline source/resource mismatch | server/Storage.cs
+required baseline source/resource mismatch | server/UnityCombat.cs
+required baseline source/resource mismatch | server/UnityConfiguration.cs
+required baseline source/resource mismatch | server/UnityNpcs.cs
+required baseline source/resource mismatch | server/UnityQuests.cs
+required baseline source/resource mismatch | server/UnityRuntime.cs
+required baseline source/resource mismatch | server/World.cs
+required baseline source/resource mismatch | server/WorldZones.cs
+required baseline source/resource mismatch | server/config/gs-npc-capacity-2000/.gitattributes
+required baseline source/resource mismatch | server/config/gs-npc-capacity-2000/profile.json
+required baseline source/resource mismatch | server/config/items.csv
+required baseline source/resource mismatch | server/config/npcs.csv
+required baseline source/resource mismatch | server/config/quests.csv
+required baseline source/resource mismatch | server/config/skill_levels_reference.csv
+required baseline source/resource mismatch | server/config/skills.csv
+required baseline source/resource mismatch | server/config/sources.lock.json
+required baseline source/resource mismatch | server/config/spawns.csv
+required baseline source/resource mismatch | server/data/dungeon_rules.json
+required baseline source/resource mismatch | server/data/economy_rules.json
+required baseline source/resource mismatch | server/data/game_rules.json
+required baseline source/resource mismatch | server/data/native_combat_rules.json
+required baseline source/resource mismatch | server/data/unity_bootstrap_text.json
+required baseline source/resource mismatch | server/data/unity_item_icons.json
+required baseline source/resource mismatch | server/data/unity_items.json
+required baseline source/resource mismatch | server/data/unity_monsters.json
+required baseline source/resource mismatch | server/data/unity_npcs.json
+required baseline source/resource mismatch | server/data/unity_quests.json
+required baseline source/resource mismatch | server/data/unity_roles.json
+required baseline source/resource mismatch | server/data/unity_script_literals.json
+required baseline source/resource mismatch | server/data/world_rules.json
+required baseline source/resource mismatch | shared/AdventureMovementProtocol.cs
+required baseline source/resource mismatch | shared/BusinessProtocol.cs
+required baseline source/resource mismatch | shared/FrameCodec.cs
+required baseline source/resource mismatch | shared/Jianxia2.Shared.csproj
+required baseline source/resource mismatch | shared/LegacyCodec.cs
+required baseline source/resource mismatch | shared/NativeCombatProtocol.cs
+required baseline source/resource mismatch | shared/NavigationMesh.cs
+required baseline source/resource mismatch | shared/PasswordCredentials.cs
+required baseline source/resource mismatch | shared/PlayerGrowthProtocol.cs
+required baseline source/resource mismatch | shared/ProgressionProtocol.cs
+required baseline source/resource mismatch | shared/RuntimeConfigurationProtocol.cs
+required baseline source/resource mismatch | shared/SocialProtocol.cs
+required baseline source/resource mismatch | shared/TrainingProtocol.cs
+required baseline source/resource mismatch | shared/WantedCombatProtocol.cs
+required baseline source/resource mismatch | shared/WantedLifecycleProtocol.cs
+required baseline source/resource mismatch | shared/WantedProtocol.cs
+required baseline source/resource mismatch | shared/WantedRecoveryProtocol.cs
+required baseline source/resource mismatch | shared/WantedTurnInProtocol.cs
+required baseline source/resource mismatch | shared/WantedWarrantProtocol.cs
+required baseline source/resource mismatch | tools/convert_source_ui.py

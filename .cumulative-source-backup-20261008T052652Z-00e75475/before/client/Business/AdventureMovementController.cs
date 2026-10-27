@@ -1,0 +1,142 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private AdventureView _adventure = null!;
+    private readonly SourceClickGesture _adventureClick = new();
+    private AdventureMovementState? _adventureMovement;
+    private AdventureMovementPending? _pendingAdventureMovement;
+    private long _adventureEpoch, _adventureSequence;
+    private bool _inAdventure, _adventureStopQueued;
+    private sealed record AdventureMovementPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation, string Session);
+    private static bool IsAdventureMovementOpcode(ushort opcode) => opcode is AdventureMovementOp.StateRequest or AdventureMovementOp.Move or AdventureMovementOp.Stop;
+
+    private void InitializeAdventureMovement()
+    {
+        _adventure = new(); AddChild(_adventure); _adventure.Changed += AdventurePresentationChanged;
+        _ui.AdventureLeaveRequested += LeaveCharacter;
+        _ui.AdventureStopRequested += StopAdventureMovement;
+    }
+    private void RetireAdventureMovement()
+    {
+        RetireStarterStory();
+        _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
+        if (_pendingAdventureMovement is { } pending) _pending.Remove(pending.Id);
+        _pendingAdventureMovement = null; _adventureMovement = null; _adventureSequence = 0;
+        _adventureStopQueued = false;
+        _adventureClick.Cancel(); _adventure?.Clear(false); _ui?.ResetAdventureWorld();
+    }
+    private bool CanSendAdventureMovement(ushort opcode) => _authenticated && !_leaving && _selected != 0 &&
+        _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
+        (opcode == AdventureMovementOp.StateRequest || _inAdventure && _adventureMovement is { } movement &&
+            movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
+    private void TrackAdventureMovementRequest(string id, ushort opcode)
+    {
+        if (!IsAdventureMovementOpcode(opcode)) return;
+        if (opcode == AdventureMovementOp.Move) CloseStarterStory();
+        _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "");
+    }
+    private void RequestAdventureMovementState()
+    { if (CanSendAdventureMovement(AdventureMovementOp.StateRequest)) Send(AdventureMovementOp.StateRequest, new EmptyRequest()); }
+    internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
+    private void MoveAdventure(Vec3 destination)
+    {
+        if (!destination.IsFinite || !CanSendAdventureMovement(AdventureMovementOp.Move) || _adventureMovement is not { } state) return;
+        if (_adventureSequence >= long.MaxValue - 1) return;
+        var request = new AdventureMoveRequest
+        {
+            CharacterId = _selected, CharacterGeneration = state.CharacterGeneration, Session = state.Session,
+            PolicyId = state.PolicyId, PolicyVersion = state.PolicyVersion, Sequence = ++_adventureSequence,
+            TargetX = destination.X, TargetZ = destination.Z
+        };
+        Send(AdventureMovementOp.Move, request);
+        if (_pendingAdventureMovement is { Opcode: AdventureMovementOp.Move }) AdventureMoveRequestedForQa?.Invoke(request);
+    }
+    private void StopAdventureMovement()
+    {
+        if (!_inAdventure || _adventureMovement is null) return;
+        if (_pendingAdventureMovement is not null) { _adventureStopQueued = true; return; }
+        if (!CanSendAdventureMovement(AdventureMovementOp.Stop) || _adventureSequence >= long.MaxValue - 1) return;
+        _adventureStopQueued = false; var state = _adventureMovement;
+        Send(AdventureMovementOp.Stop, new AdventureStopRequest
+        {
+            CharacterId = _selected, CharacterGeneration = state.CharacterGeneration, Session = state.Session,
+            PolicyId = state.PolicyId, PolicyVersion = state.PolicyVersion, Sequence = ++_adventureSequence
+        });
+    }
+    private void HandleAdventureMovementPacket(Packet packet)
+    {
+        if (!AdventureEnvelope.TryMovement(packet, out var reply) || !_authenticated || _leaving || _selected == 0 ||
+            _cachedBusinessState is not { } actor || actor.CharacterId != _selected || !AdventureEnvelope.PlayerValid(actor.Adventure)) return;
+        bool changed = packet.Opcode == AdventureMovementOp.Changed;
+        if (changed)
+        {
+            if (!_inAdventure || reply.RequestId.Length != 0 || reply.RequestOpcode != AdventureMovementOp.Changed ||
+                _adventureMovement is null || reply.State is null || reply.State.Session != _adventureMovement.Session) return;
+        }
+        else
+        {
+            if (_pendingAdventureMovement is not { } pending || pending.Id != reply.RequestId || pending.Opcode != reply.RequestOpcode ||
+                pending.Epoch != _adventureEpoch || pending.Character != _selected || pending.Generation != actor.Generation ||
+                !Match(reply.RequestId, reply.RequestOpcode, out var owner) || owner.Character != _selected) return;
+            if (pending.Session.Length != 0 && reply.State is { } next && next.Session != pending.Session) return;
+        }
+        if (reply.State is { } state)
+        {
+            if (state.CharacterId != _selected || state.CharacterGeneration != actor.Generation) return;
+            if (_adventureMovement is { } prior && (state.Session != prior.Session || state.PositionRevision < prior.PositionRevision ||
+                state.LastSequence < prior.LastSequence || state.PositionRevision == prior.PositionRevision && state.Position != prior.Position)) return;
+        }
+        else if (reply.Accepted || changed) return;
+        if (!changed) { _pending.Remove(reply.RequestId); _pendingAdventureMovement = null; }
+        if (reply.State is null)
+        {
+            if (_inAdventure) _ui.SetAdventureNotice("行走状态未取得：" + reply.Code);
+            return;
+        }
+        _adventureMovement = reply.State; _adventureSequence = Math.Max(_adventureSequence, reply.State.LastSequence);
+        if (!_inAdventure)
+        {
+            RetireWanted(); RetireTraining(); _station.Clear(false); _stationClick.Cancel();
+            _inAdventure = true; _ui.ShowAdventureWorld(actor); RequestAdventureWorld();
+            RequestStarterStoryState();
+        }
+        _ui.UpdateAdventureWorld(actor, reply.State);
+        StarterStoryMovementObserved();
+        if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration);
+        if (!reply.Accepted) _ui.SetAdventureNotice("行走请求未完成：" + reply.Code);
+        else if (reply.State.Code.Length > 0) _ui.SetAdventureNotice("行走已停止：" + reply.State.Code);
+        if (_adventureStopQueued && _pendingAdventureMovement is null) StopAdventureMovement();
+    }
+    private void AdventureMovementActionFailure(ActionResult result)
+    {
+        if (_pendingAdventureMovement is not { } pending || pending.Id != result.RequestId || pending.Opcode != result.RequestOpcode ||
+            pending.Epoch != _adventureEpoch || pending.Generation != _cachedBusinessState?.Generation) return;
+        _pendingAdventureMovement = null;
+        if (_inAdventure) _ui.SetAdventureNotice("行走请求未完成：" + result.Error);
+    }
+    private void AdventurePresentationChanged(string phase, string message)
+    {
+        if (!_inAdventure || !_authenticated || _selected == 0 || _ui.Page != "adventure") return;
+        _ui.SetAdventureNotice(message);
+        if (phase != "ready") { _adventureClick.Cancel(); if (phase == "failed" && _adventureMovement?.Moving == true) StopAdventureMovement(); }
+    }
+    private bool AdventureInput(InputEvent e)
+    {
+        if (!_inAdventure || _ui.Page != "adventure") return false;
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
+        { LeaveCharacter(); GetViewport().SetInputAsHandled(); return true; }
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Space } && !_ui.TextFocused)
+        { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
+        if (e is not InputEventMouseButton mouse || mouse.ButtonIndex != MouseButton.Left) return false;
+        if (!_adventure.IsReady || _ui.ModalOpen || _ui.TextFocused || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
+        { _adventureClick.Cancel(); return false; }
+        if (mouse.Pressed) { _adventureClick.Begin(mouse, GetViewport().GetScreenTransform()); return true; }
+        if (_adventureClick.TryRelease(mouse) && _adventure.TryDestination(mouse.Position, out var destination))
+        { MoveAdventure(destination); GetViewport().SetInputAsHandled(); return true; }
+        return false;
+    }
+}

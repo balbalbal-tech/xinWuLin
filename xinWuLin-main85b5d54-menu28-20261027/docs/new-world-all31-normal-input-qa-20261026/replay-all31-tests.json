@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "smoke all six maps real-shaped zero XP",
+      "passed": true,
+      "expectedAccept": true,
+      "error": ""
+    },
+    {
+      "name": "smoke reopened same75",
+      "passed": true,
+      "expectedAccept": true,
+      "error": ""
+    },
+    {
+      "name": "smoke is never full acceptance",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "join_policy"
+    },
+    {
+      "name": "plaintext capability rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "unredacted_bearer_accessToken"
+    },
+    {
+      "name": "old epoch HP rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "health_old_map_epoch"
+    },
+    {
+      "name": "wrong registry rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "health_exact_registry_subset"
+    },
+    {
+      "name": "wrong map commit rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "committed_old_map_epoch"
+    },
+    {
+      "name": "missing maximum map rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "required_maps_and_return"
+    },
+    {
+      "name": "smoke reward cannot hide in guide",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "guide_readonly_tour_phase"
+    },
+    {
+      "name": "fake guide source rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "tour_guide_source"
+    },
+    {
+      "name": "portal typed as monster rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "roster_source_monster"
+    },
+    {
+      "name": "full synthetic13hits31maps920",
+      "passed": true,
+      "expectedAccept": true,
+      "error": ""
+    },
+    {
+      "name": "missing actual1201 nonce rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "prerequisite_ack_missing"
+    },
+    {
+      "name": "guide reward651 rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "current_receipt"
+    },
+    {
+      "name": "travel outside sourceguide contact rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "travel_without_source_guide_contact"
+    },
+    {
+      "name": "missing readonly monster rejected",
+      "passed": true,
+      "expectedAccept": false,
+      "error": "missing_source_or_readonly_monster_roster"
+    }
+  ],
+  "syntheticOnly": true,
+  "fullFixtureSeed": "actual All31 task packets modified explicitly; appended maps are generated, not runtime evidence"
+}

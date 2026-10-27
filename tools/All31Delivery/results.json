@@ -1,0 +1,29 @@
+{
+  "status": "PASS_INDEPENDENT_STATIC_ONLY",
+  "checks": [
+    {
+      "file": "scripts/Start-MobileTestMenu.ps1",
+      "baseGitBlobVerified": "9295ea79bf342882127f20315f67006cd22258bd",
+      "exactMainRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "originalNonDisplayLogicUnchangedAfterIsolating27": true,
+      "27ReturnsBeforeLegacyRecording": true,
+      "originalDefaultsReuseAndSelectionPreserved": true,
+      "26OnlyDisplayLabelChanges": true,
+      "targetSha256": "6b732ffcaccec2cb53f1a22968bc028437513b49f599ac40209a14db780d1d3a"
+    },
+    {
+      "file": "scripts/Start-MobileEquipmentCrossMapMenu.ps1",
+      "baseGitBlobVerified": "02efa14a7280e8a24a88347905698518584a11c8",
+      "exactMainRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "originalNonDisplayLogicUnchangedAfterIsolating27": true,
+      "27ReturnsBeforeLegacyRecording": true,
+      "originalDefaultsReuseAndSelectionPreserved": true,
+      "26OnlyDisplayLabelChanges": true,
+      "targetSha256": "7fb4c83734250f4fb03c1d28ceef315b8d442d5be9c66a8156be571c90ccee68"
+    }
+  ],
+  "windowsPowerShell": "NOT_RUN",
+  "oldHelpersExecuted": false,
+  "BATFilesInManifest": [],
+  "limits": "Verifies pinned base Git object bytes and full remaining code equality; no Windows execution. Main ref attribution is recorded by parent preimage receipt, no independent network fetch."
+}

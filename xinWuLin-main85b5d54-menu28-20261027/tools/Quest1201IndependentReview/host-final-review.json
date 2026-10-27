@@ -1,0 +1,70 @@
+{
+  "status": "PASS_PINNED_SOURCE_REVIEW_NOT_ENGINE_QA",
+  "hostManifestSha256": "e88b8a00fab3cc9f232008e02bc608eda8f2143641890654ce928cde936a2e94",
+  "allManifestFilesHashChecked": 19,
+  "mismatches": [],
+  "reviewedSources": [
+    {
+      "bytes": 11836,
+      "sha256": "ba9435bb860d957c195f92720beb40ef1fcd8355fa9f77fdca928b4051e000ea",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredQuest1201Client.cs",
+      "path": "client/Business/New_ConfiguredQuest1201Client.cs",
+      "operation": "add",
+      "baseSha256": null
+    },
+    {
+      "bytes": 24399,
+      "sha256": "e131727a516c67bdf3c20823e3b03fa4d8dd18e9ee4a87c25f94cdbb6414088d",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "operation": "update",
+      "baseSha256": "0de5b9086765b0e1901de42f912dec66a34d4c4492b46c4a6ba41fac786ba0f1",
+      "basePath": "new-configured-world-npc-interaction-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs"
+    },
+    {
+      "bytes": 6081,
+      "sha256": "c68e38e2e788aad43a4897edc891831f785de6d9b7a0fd9626011337831c5540",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Save.cs",
+      "path": "server-business/Online/New_ConfiguredQuest1201Save.cs",
+      "operation": "add",
+      "baseSha256": null
+    },
+    {
+      "bytes": 13492,
+      "sha256": "a6e2f5542707f25f0b47d5663c4f7dfe5906c294a05038f9dac79b1bb579d0ef",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Session.cs",
+      "path": "server-business/Online/New_ConfiguredQuest1201Session.cs",
+      "operation": "add",
+      "baseSha256": null
+    },
+    {
+      "bytes": 14309,
+      "sha256": "cc772fb32852287af120ad691644e0492dbc4ad7b2baa7b6a1566f32dc14b67a",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "operation": "update",
+      "baseSha256": "e8abb75fdc75b0a9934532d5afed593de6a55751d12aa1bd832c007ab817d9cf",
+      "basePath": "new-configured-world-npc-interaction-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs"
+    },
+    {
+      "bytes": 2670,
+      "sha256": "5266352323e7374381acb435358ae8048dba005a9f3cf00dec928cfbca646f7d",
+      "sourcePath": "new-world-quest1201-host-20261026/overlay/shared/New_ConfiguredQuest1201Protocol.cs",
+      "path": "shared/New_ConfiguredQuest1201Protocol.cs",
+      "operation": "add",
+      "baseSha256": null
+    }
+  ],
+  "findings": [
+    "Host serialized single-session loop synchronizes trusted live world into aggregate before Quest Handle and holds processing sequence through CAS.",
+    "Invalid Ack does not clear deliveryRequest tombstone; subsequent Cancel invalidates the authority delivery.",
+    "Snapshot pairs current state with current receipt, not historical replay receipt.",
+    "Client ResetSession is invoked only after accepted JoinResult and matching catalog/source/policy pins; normal close retains spent/retired capabilities.",
+    "Client rejects mismatched request IDs, world revisions, target scope, connection identity, result opcodes and stale monotonic deadlines.",
+    "Client does not award XP or transition authoritative task state.",
+    "Fresh quest envelope is separate from existing world saves and pins backend, policy, catalog, population and NPC source identities."
+  ],
+  "actualGodotQuestRun": "NOT_RUN_BY_REVIEWER",
+  "actualWindows": "NOT_RUN",
+  "knownLimit": "4096 append-only commits including world updates; no pruning/migration is implemented."
+}

@@ -1,0 +1,141 @@
+{
+  "status": "PASS_ACTUAL_HOST_LOOP_READ_CANCEL_DONT_STOP_MOVE",
+  "checks": [
+    {
+      "name": "fresh_entry_required",
+      "passed": true
+    },
+    {
+      "name": "Read_issued_during_real_inflight_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 3,
+        "x": 61.44662809621093,
+        "z": -40.270557784930446
+      }
+    },
+    {
+      "name": "Read_no_capability_no_receipt",
+      "passed": true
+    },
+    {
+      "name": "Read_same_move_arrives_without_second_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 3,
+        "x": 60.81611633300781,
+        "z": -39.87611389160156
+      },
+      "target": {
+        "x": 60.81611658732096,
+        "z": -39.876112620035805
+      }
+    },
+    {
+      "name": "Cancel_issued_during_real_inflight_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 4,
+        "x": 60.78152836461971,
+        "z": -39.85447582978651
+      }
+    },
+    {
+      "name": "Cancel_no_capability_no_receipt",
+      "passed": true
+    },
+    {
+      "name": "Cancel_same_move_arrives_without_second_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 4,
+        "x": 59.765560150146484,
+        "z": -39.21889114379883
+      },
+      "target": {
+        "x": 59.765560658772785,
+        "z": -39.21889050801595
+      }
+    },
+    {
+      "name": "Open_issued_during_real_inflight_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 5,
+        "x": 59.73614617362947,
+        "z": -39.20048990568735
+      }
+    },
+    {
+      "name": "Open_far_source_range_rejected_no_receipt",
+      "passed": true
+    },
+    {
+      "name": "Open_stopped_before_target_same_revision",
+      "passed": true
+    },
+    {
+      "name": "Open_explicit_interaction_stays_stopped_authoritative_scope",
+      "passed": true
+    },
+    {
+      "name": "Confirm_issued_during_real_inflight_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 6,
+        "x": 59.47571709143267,
+        "z": -39.03756676097466
+      }
+    },
+    {
+      "name": "Confirm_far_source_range_rejected_no_receipt",
+      "passed": true
+    },
+    {
+      "name": "Confirm_stopped_before_target_same_revision",
+      "passed": true
+    },
+    {
+      "name": "Confirm_explicit_interaction_stays_stopped_authoritative_scope",
+      "passed": true
+    },
+    {
+      "name": "normal_reconnect_retains_final_pose",
+      "passed": true
+    },
+    {
+      "name": "reconnected_read_no_quest_commit",
+      "passed": true
+    }
+  ],
+  "engineStarted": false,
+  "listenersStarted": false,
+  "questCommitsObserved": 0,
+  "finalPosition": {
+    "clientMapId": 1,
+    "runtimeMapId": 1000001,
+    "mapEpoch": 3,
+    "revision": 7,
+    "x": 59.47571709143267,
+    "z": -39.03756676097466
+  },
+  "serverConnectionGeneration": 2
+}

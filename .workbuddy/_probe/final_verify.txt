@@ -1,0 +1,39 @@
+== verification samples ==
+[README.md]
+  bytes=9629 crlf=138 lf=0  NUL=False
+  ls-files --eol: i/lf    w/crlf  attr/                 	README.md
+  check-ignore: (not ignored)
+  head32: 2320e696b0e6ada6e69e9720c2b720475320e99d99e68081e9878de5bbbae4b8
+
+[client/Business/BusinessMain.cs]
+  bytes=22893 crlf=358 lf=0  NUL=False
+  ls-files --eol: i/lf    w/crlf  attr/                 	client/Business/BusinessMain.cs
+  check-ignore: (not ignored)
+  head32: 7573696e6720476f646f743b0d0a7573696e67204a69616e786961322e436c69
+
+[server-business/ModernLua/data/player-growth/growth.module.lua]
+  bytes=4787 crlf=34 lf=151  NUL=False
+  ls-files --eol: i/mixed w/mixed attr/                 	server-business/ModernLua/data/player-growth/growth.module.lua
+  check-ignore: (not ignored)
+  head32: 2d2d204e45572066696e69746520736f75726365206d6f64756c652c2073616d
+
+[server-business/Online/CityTour/Resources/original/settings/gtask/gtask_dialog.txt]
+  bytes=846291 crlf=3759 lf=0  NUL=False
+  ls-files --eol: i/crlf  w/crlf  attr/                 	server-business/Online/CityTour/Resources/original/settings/gtask/gtask_dialog.txt
+  check-ignore: (not ignored)
+  head32: 5461736b5f4944096469616c6f675f64696666096469616c6f675f3109646961
+
+[client/assets/characters/npc_10076.gltf]
+  bytes=51298 crlf=0 lf=0  NUL=False
+  ls-files --eol: i/none  w/none  attr/                 	client/assets/characters/npc_10076.gltf
+  check-ignore: (not ignored)
+  head32: 7b226173736574223a7b2276657273696f6e223a22322e30222c2267656e6572
+
+[client/assets/characters/npc_10076.bin]
+  bytes=155628 crlf=0 lf=1409  NUL=True
+  ls-files --eol: i/-text w/-text attr/                 	client/assets/characters/npc_10076.bin
+  check-ignore: (not ignored)
+  head32: ed8b1834c941bd350100803f000000009f3bd43d289f7ebf1043ba3500000000
+
+new files list: 1046 -> planned_new_files.txt
+update/conflict list: 68 -> planned_update_or_conflict.txt

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "UI/NewQuest1201ViewModel.cs",
+    "onlyExactWordingReplacement": true,
+    "originalSha256": "395e70f3b059e4780b3ae92e3ba0bc34baed59acc5909650de8a8065455b574b",
+    "changedSha256": "40c22da3efce45e2fb6f780331f17a71e049a8286128bbba87b4ca364f62e39e",
+    "old": "Exp；当前 {receipt.ExperienceAfter}",
+    "new": "Exp；该凭证记载经验 {receipt.ExperienceAfter}"
+  },
+  {
+    "path": "Business/New_ConfiguredQuest1201Client.cs",
+    "onlyExactWordingReplacement": true,
+    "originalSha256": "ba9435bb860d957c195f92720beb40ef1fcd8355fa9f77fdca928b4051e000ea",
+    "changedSha256": "ddd25edd0b3cfdc0d29b4b96b8dadc2ccdea4b04d65e271bc66456274461226c",
+    "old": "已持久化经验 {snap.Experience}",
+    "new": "该1201任务凭证记载经验 {snap.Experience}"
+  }
+]

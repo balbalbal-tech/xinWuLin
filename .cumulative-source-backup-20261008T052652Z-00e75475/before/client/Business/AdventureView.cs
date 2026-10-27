@@ -1,0 +1,198 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+// A finite original-art view. Only server snapshots can move the avatar; input
+// coordinates are destination intents and never mutate its authoritative state.
+internal partial class AdventureView : Node3D
+{
+    internal event Action<string, string>? Changed;
+    internal Func<CancellationToken, Task>? BeforeBuild { get; set; }
+    internal Func<CancellationToken, Task>? BeforePublish { get; set; }
+    private sealed record Binding(long Authentication, uint Character, int Generation, string Session);
+    private Binding? _binding;
+    private AdventureMovementState? _latest;
+    private AdventureWorldState? _world;
+    private AdventurePlayerSummary? _self;
+    private readonly Dictionary<uint, (int Generation, ActorView Actor)> _others = [];
+    private readonly Dictionary<string, ActorView> _npcs = [];
+    private long _epoch;
+    private CancellationTokenSource? _loading;
+    private readonly SemaphoreSlim _serial = new(1, 1);
+    private bool _exiting;
+    private int _activeLoads;
+    private Node3D? _held;
+    private MapLoader? _map;
+    private ActorView? _player;
+    private Camera3D? _camera;
+    internal string Phase { get; private set; } = "hidden";
+    internal bool IsReady => !_exiting && Phase == "ready" && _held is { Visible: true };
+    internal uint Character => _binding?.Character ?? 0;
+    internal int ActiveLoads => _activeLoads;
+    internal int CreatedScenes { get; private set; }
+    internal int ReleasedScenes { get; private set; }
+    internal ActorView? Player => _player;
+    internal Vector2? PlayerScreenPoint => IsReady && _camera is not null && _player is not null ? _camera.UnprojectPosition(_player.GlobalPosition) : null;
+    internal MapLoader? Map => _map;
+
+    internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication)
+    {
+        if (_exiting) return;
+        var key = new Binding(authentication, actor.CharacterId, actor.Generation, state.Session);
+        if (_binding == key)
+        {
+            _latest = state; if (_world is null || actor.Adventure!.Revision >= _world.Self.Revision) _self = actor.Adventure; ApplyPosition(); return;
+        }
+        Clear(false); _binding = key; _latest = state; _self = actor.Adventure;
+        long epoch = _epoch;
+        var cancellation = new CancellationTokenSource(); _loading = cancellation;
+        Phase = "loading"; _activeLoads++;
+        string project = ProjectSettings.GlobalizePath("res://");
+        try { Changed?.Invoke(Phase, "正在载入泉州…可按 Esc 返回角色列表"); }
+        finally { _ = Load(key, epoch, actor.Name, project, cancellation); }
+    }
+    private bool Current(Binding key, long epoch) => !_exiting && _epoch == epoch && _binding == key;
+    private async Task Load(Binding key, long epoch, string name, string project, CancellationTokenSource cancellation)
+    {
+        Node3D? candidate = null; bool entered = false;
+        try
+        {
+            var stop = cancellation.Token;
+            await _serial.WaitAsync(stop); entered = true;
+            var assets = await Task.Run(() => { var map = StationAssets.Verify(project, stop); TrainingAssets.Verify(project, stop); AdventureNpcAssets.Verify(project, stop); return map; }, stop);
+            if (BeforeBuild is { } before) await before(stop);
+            stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
+            candidate = new Node3D { Name = "AdventureCandidate", Visible = false }; AddChild(candidate); CreatedScenes++;
+            candidate.AddChild(new WorldEnvironment { Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("203c3c"), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 1 } });
+            var map = new MapLoader(); candidate.AddChild(map); map.LoadMap(assets.MapPath);
+            if (map.MapId != 10025) throw new InvalidDataException("adventure_map_mismatch");
+            var player = new ActorView(); candidate.AddChild(player);
+            player.Initialize(key.Character, name, TrainingAssets.Model, Colors.White, nativePresentation: true);
+            AddName(player, name, Colors.White);
+            var camera = new Camera3D { Name = "AdventureCamera", Projection = Camera3D.ProjectionType.Orthogonal, Size = 7, Near = .001f, Far = 20.001f, RotationDegrees = new(-90, 0, 0), Current = false }; candidate.AddChild(camera);
+            if (BeforePublish is { } pending) await pending(stop);
+            stop.ThrowIfCancellationRequested(); if (!Current(key, epoch) || !IsInsideTree()) return;
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
+            _held = candidate; candidate = null; _map = map; _player = player; _camera = camera;
+            _held.Name = "AdventureQuanzhou"; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors();
+            Changed?.Invoke(Phase, "泉州 · 点击地面寻路行走；Esc 返回角色列表");
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception error)
+        {
+            if (Current(key, epoch))
+            {
+                DropHeld(); Phase = "failed";
+                Changed?.Invoke(Phase, "泉州原场景加载失败。按 Esc 返回角色列表后重试");
+                GD.Print("ADVENTURE_PRESENTATION_FAILED " + error.GetType().Name + " " + error.Message);
+            }
+        }
+        finally
+        {
+            if (candidate is not null) { ReleaseScene(candidate); ReleasedScenes++; }
+            if (entered) _serial.Release();
+            if (ReferenceEquals(_loading, cancellation)) _loading = null;
+            cancellation.Dispose(); _activeLoads--;
+            if (_exiting && _activeLoads == 0) _serial.Dispose();
+        }
+    }
+    private static void AddName(ActorView actor, string name, Color color) => actor.AddChild(new Label3D
+    { Text = name, Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font), FontSize = 36, PixelSize = .007f,
+        Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, Modulate = color, OutlineSize = 8, Position = new(0, .08f, -1.12f) });
+    private void ApplyPosition(bool snap = false)
+    {
+        if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
+        _player.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, _self?.Hp <= 0, snap);
+        if (state.Moving) _player.FacePoint(_map.RenderActorPosition(state.Destination));
+        if (snap) _camera.Position = new(_player.Position.X, _player.Position.Y + 14.001f, _player.Position.Z);
+    }
+    internal void ApplyWorld(AdventureWorldState world)
+    {
+        _world = world; _self = world.Self;
+        try { ApplyPosition(); SyncWorldActors(); }
+        catch (Exception error)
+        {
+            DropHeld(); Phase = "failed";
+            Changed?.Invoke(Phase, "原角色资源加载失败。按 Esc 返回角色列表后重试");
+            GD.Print("ADVENTURE_ACTOR_PRESENTATION_FAILED " + error.GetType().Name + " " + error.Message);
+        }
+    }
+    private void SyncWorldActors()
+    {
+        if (!IsReady || _world is not { } world || _held is null || _map is null) return;
+        var live = world.Players.Where(p => p.CharacterId != Character).Select(p => p.CharacterId).ToHashSet();
+        foreach (var id in _others.Keys.Where(id => !live.Contains(id)).ToArray())
+        { ReleaseScene(_others[id].Actor); _others.Remove(id); }
+        foreach (var state in world.Players.Where(p => p.CharacterId != Character))
+        {
+            if (_others.TryGetValue(state.CharacterId, out var old) && old.Generation != state.CharacterGeneration)
+            { ReleaseScene(old.Actor); _others.Remove(state.CharacterId); }
+            if (!_others.TryGetValue(state.CharacterId, out var shown))
+            {
+                var actor = new ActorView(); _held.AddChild(actor);
+                actor.Initialize(state.CharacterId, state.Name, TrainingAssets.Model, Colors.White, nativePresentation: true);
+                AddName(actor, state.Name, Colors.White); shown = (state.CharacterGeneration, actor); _others.Add(state.CharacterId, shown);
+            }
+            shown.Actor.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, state.Hp <= 0);
+            if (state.Moving) shown.Actor.FacePoint(_map.RenderActorPosition(state.Destination));
+        }
+        var npcKeys = world.Npcs.Select(n => n.Key).ToHashSet(StringComparer.Ordinal);
+        foreach (string key in _npcs.Keys.Where(k => !npcKeys.Contains(k)).ToArray()) { ReleaseScene(_npcs[key]); _npcs.Remove(key); }
+        foreach (var state in world.Npcs)
+        {
+            if (!_npcs.TryGetValue(state.Key, out var npc))
+            {
+                npc = new ActorView(); _held.AddChild(npc);
+                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
+                if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
+                if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });
+                AddName(npc, state.Name, Colors.LightGreen); _npcs.Add(state.Key, npc);
+            }
+            npc.UpdateState(_map.RenderActorPosition(state.Position), false, false, snap: true); npc.SetSourceHeading(state.HeadingDegrees);
+        }
+    }
+    public override void _Process(double delta)
+    {
+        if (!IsReady || _camera is null || _player is null) return;
+        _camera.Position = new(_player.Position.X, _player.Position.Y + 14.001f, _player.Position.Z);
+    }
+    internal Vector2? ScreenPoint(Vec3 position) => IsReady && _camera is not null && _map is not null ? _camera.UnprojectPosition(_map.RenderActorPosition(position)) : null;
+    internal bool TryDestination(Vector2 screen, out Vec3 destination)
+    {
+        destination = default;
+        if (!IsReady || _camera is null || _map is null) return false;
+        Vector3 from = _camera.ProjectRayOrigin(screen), direction = _camera.ProjectRayNormal(screen);
+        if (Math.Abs(direction.Y) < .000001f) return false;
+        float distance = -from.Y / direction.Y; if (!float.IsFinite(distance) || distance < 0) return false;
+        var hit = from + direction * distance;
+        destination = new(hit.X, 0, -hit.Z);
+        return float.IsFinite(hit.X) && float.IsFinite(hit.Z);
+    }
+    internal void Clear(bool notify = true)
+    {
+        _epoch++; _binding = null; _latest = null; _world = null; _self = null;
+        var cancellation = _loading; _loading = null; cancellation?.Cancel();
+        DropHeld(); Phase = "hidden";
+        if (notify && !_exiting) Changed?.Invoke(Phase, "");
+    }
+    private void DropHeld()
+    {
+        _player = null; _map = null; _camera = null; _others.Clear(); _npcs.Clear();
+        if (_held is not null) { ReleaseScene(_held); _held = null; ReleasedScenes++; }
+    }
+    private static void ForgetMeshes(Node node)
+    {
+        if (node is MeshInstance3D mesh) SourceRenderOrder.Forget(mesh);
+        foreach (Node child in node.GetChildren()) ForgetMeshes(child);
+    }
+    private static void ReleaseScene(Node3D node)
+    {
+        if (!GodotObject.IsInstanceValid(node)) return;
+        node.Visible = false; ForgetMeshes(node); node.GetParent()?.RemoveChild(node); node.QueueFree();
+    }
+    public override void _ExitTree()
+    { _exiting = true; ForgetMeshes(this); Clear(false); if (_activeLoads == 0) _serial.Dispose(); }
+}

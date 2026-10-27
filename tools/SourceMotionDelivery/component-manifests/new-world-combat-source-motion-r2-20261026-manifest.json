@@ -1,0 +1,62 @@
+{
+  "baseManifestSha256": "6257fb92f8a4b09367463cbe4c1bae0c327ff98fb0f3681916be1b9bd4a13b84",
+  "kind": "two-file strict imported clip correction; integration build pending",
+  "engineExecuted": false,
+  "entries": [
+    {
+      "path": "README.md",
+      "bytes": 1933,
+      "sha256": "10136112456e96aad6ab117e5fb90e0e1a2c510197339ba671df5020675f6164"
+    },
+    {
+      "path": "evidence/actual-import.json",
+      "bytes": 17642,
+      "sha256": "14a3a4bfc78961ae434d457c4315f1b1fb716cc44b23d2205dcdf58d1e02a99d"
+    },
+    {
+      "path": "evidence/omitted-source-vs-rest.json",
+      "bytes": 61572,
+      "sha256": "d9606a509cf13c9137dcdff97b8f066431f621c946c75ef917df6f5d6bc6030c"
+    },
+    {
+      "path": "evidence/pure-tests.log",
+      "bytes": 46,
+      "sha256": "d117a65146416d021264be50ac3f9a55ce83e57271c4b306d8ae6911ce7aaffe"
+    },
+    {
+      "path": "overlay/client/Business/NewWorldImportedMotionContract.cs",
+      "bytes": 4485,
+      "sha256": "92b78625551fdc068a66a4e06eee4c85801b07a1047daf9a78be6f39e512985d"
+    },
+    {
+      "path": "overlay/client/World/ActorView.NewWorldSourceMotion.cs",
+      "bytes": 7249,
+      "sha256": "8c6a47c0e70c2b05cd81b529f55f933d88276ff5f1941ced0bd2e990c68fc915"
+    },
+    {
+      "path": "scripts/audit_rest.py",
+      "bytes": 1914,
+      "sha256": "2320171e69ac14c7b85da0c8e44787ef02f61b38fcf44c67d642c0cc24c69e58"
+    },
+    {
+      "path": "scripts/generate_contract.py",
+      "bytes": 1496,
+      "sha256": "c94d9472fdd511307982521834ce4bf2f920d7d5e4f7105a835e02e2c0182ef3"
+    },
+    {
+      "path": "tests/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 1390,
+      "sha256": "930bddf4c08fb8628fc4be8da279ae35730ebfa7afd0f115250ab21e2adbc93d"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 314,
+      "sha256": "ba0d6eb977e1c15b7921df8b57f8f5ae0b79df93bb936024ff8c12347cb494a8"
+    }
+  ]
+}

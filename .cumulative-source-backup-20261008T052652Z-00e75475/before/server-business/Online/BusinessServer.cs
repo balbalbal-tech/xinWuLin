@@ -1,0 +1,415 @@
+using System.Net;
+using System.Runtime.ExceptionServices;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Channels;
+using Jianxia2.BusinessScripts;
+using Jianxia2.Shared;
+using Jianxia2.BusinessHost.Training;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.MonsterConfiguration;
+using Jianxia2.BusinessHost.WantedCombat;
+using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.WantedCombat.Experience;
+namespace Jianxia2.BusinessHost;
+
+public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
+    string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null);
+public sealed partial class BusinessServer:IAsyncDisposable
+{
+    private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
+    private readonly object _gate=new();private readonly BusinessStore _store;private readonly TransferWorldCatalog _worlds;private readonly NpcLearningService _npc;private readonly TimeProvider _time;
+    private readonly Dictionary<long,Peer> _peers=[];private readonly Dictionary<uint,long> _selected=[];private readonly Dictionary<string,Ticket> _tickets=[];private readonly List<Task> _tasks=[];
+    private readonly CancellationTokenSource _stop=new();private readonly TcpListener _listener;private Task? _accept;private bool _started,_disposed;private long _nextPeer;
+    private sealed record Ticket(string Account,long Expires);
+    public int Port=>_started?((IPEndPoint)_listener.LocalEndpoint).Port:0;
+    internal Action<Packet>? BeforeHandle{get;set;}
+    internal Action? AfterAccept{get;set;}
+    internal NpcLearningService Npc=>_npc;internal BusinessStore Store=>_store;
+    private readonly TrainingService _training;
+    internal TrainingService Training=>_training;
+    private readonly WantedDialogueService? _wanted;
+    internal WantedDialogueService? Wanted=>_wanted;
+    private readonly WantedTurnInService? _wantedTurnIn;
+    internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
+    private bool NonMovementBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true);
+    private bool AllBusinessSaved=>NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
+    private readonly OrdinaryExperienceCatalog? _experienceCatalog;
+    public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
+    {
+        if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
+        if(options.StarterStoryEnabled&&options.StarterStoryRoot is null)throw new InvalidDataException("starter_source_data_required");
+        if(options.StarterStoryRoot is not null&&options.AdventureNavigationPath is null)throw new InvalidDataException("starter_requires_adventure_navigation");
+        if(options.CityTourRoot is not null&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null))throw new InvalidDataException("city_requires_enabled_starter_sources");
+        _starterStoryEnabled=options.StarterStoryEnabled;
+        if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
+        _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.WantedLifecycleRoot is null?null:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot));
+        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet());}catch{_worlds.Dispose();throw;}
+        try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time,
+            entry=>OnlineSnapshotCapacity.NpcAdmission(_store.State,entry));}catch{_store.Dispose();_worlds.Dispose();throw;}
+        _training=new(_store,_npc);
+        try
+        {
+            if(options.CityTourRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.CityTour is not null))
+                throw new InvalidDataException("city_sources_required_for_loaded_state");
+            if(options.WantedSourceRoot is not null||options.WantedCatalogRoot is not null)
+            {
+                if(options.WantedSourceRoot is null||options.WantedCatalogRoot is null)throw new InvalidDataException("wanted_source_and_catalog_required");
+                _wanted=new(_store.State,WantedKillerCatalog.Load(options.WantedCatalogRoot),options.WantedSourceRoot,_store.Save,_time);
+            }
+            else if(_store.State.Wanted.Count!=0)throw new InvalidDataException("wanted_sources_required_for_loaded_assignments");
+            if(options.WantedTurnInRoot is not null)
+            {
+                if(_wanted is null)throw new InvalidDataException("wanted_dialogue_sources_required_for_turnin");
+                _wantedTurnIn=new(_store.State,options.WantedTurnInRoot,_store.Save,_time);
+            }
+            else if(_store.State.WantedTurnIns.Count!=0)throw new InvalidDataException("wanted_turnin_sources_required_for_loaded_profiles");
+            if(options.WantedCombatConfig is not null||options.WantedDeathSourceRoot is not null)
+            {
+                if(options.WantedCombatConfig is null||options.WantedDeathSourceRoot is null||options.WantedLifecycleRoot is null)
+                    throw new InvalidDataException("wanted_combat_sources_and_lifecycle_required");
+                WantedLuaVm.RequireDeathApi();
+                _experienceCatalog=options.WantedExperienceRoot is null?null:OrdinaryExperienceCatalog.Load(options.WantedExperienceRoot);
+                _wantedWorld=new(_store.State,WantedCombatProfiles.Load(options.WantedCombatConfig),_store.Save,_time,_experienceCatalog);
+            }
+            else if(_store.State.WantedCombat is not null)throw new InvalidDataException("wanted_combat_config_required_for_loaded_state");
+            else if(options.WantedExperienceRoot is not null)throw new InvalidDataException("wanted_experience_requires_world_combat");
+            if(options.WantedLifecycleRoot is not null)
+                _wantedLifecycle=new(_store.State,options.WantedLifecycleRoot,_store.Save,_time,world:_wantedWorld,deathSourceRoot:options.WantedDeathSourceRoot);
+            else if(_store.State.WantedLifecycles.Count!=0)throw new InvalidDataException("wanted_lifecycle_sources_required_for_loaded_profiles");
+            if(options.WantedWarrantRoot is not null)
+            {
+                if(_wantedLifecycle is null)throw new InvalidDataException("wanted_warrant_requires_lifecycle");
+                _wantedWarrant=new(_store.State,_npc,_wantedLifecycle,options.WantedWarrantRoot,ActorState,_time);
+            }
+            else if(_store.State.WantedWarrants.Count!=0)throw new InvalidDataException("wanted_warrant_sources_required_for_loaded_state");
+            if(options.WantedRecoveryEnabled)
+            {
+                if(_wantedLifecycle is null||_wantedWorld is null)throw new InvalidDataException("wanted_recovery_requires_lifecycle_and_combat");
+                _wantedRecovery=new(_store.State,_npc,_wantedLifecycle,_wantedWorld,ActorState);
+            }
+            else if(_store.State.WantedRecoveries.Count!=0)throw new InvalidDataException("wanted_recovery_required_for_loaded_state");
+            if(options.PlayerGrowthRoot is not null)
+            {
+                if(_wantedLifecycle is null||_wantedWorld is null||_experienceCatalog is null)
+                    throw new InvalidDataException("player_growth_requires_lifecycle_combat_and_experience");
+                _playerGrowth=new(_store.State,_npc,_wantedLifecycle,_wantedWorld,ActorState,options.PlayerGrowthRoot,_experienceCatalog,_time);
+            }
+            else if(_store.State.PlayerGrowth.Count!=0)throw new InvalidDataException("player_growth_required_for_loaded_state");
+            if(options.AdventureNavigationPath is not null)
+            {
+                _adventureNavigation=AdventureNavigation.Load(options.AdventureNavigationPath);
+                _adventureCreation=new(_store,_npc,_time,_adventureNavigation.Contains);
+                _adventureMovement=new(_store.State,_adventureNavigation,_store.Save,AdventureMovementAdmission,_time);
+            }
+            else if(_store.State.AdventurePlayers.Count!=0)throw new InvalidDataException("adventure_navigation_required_for_loaded_players");
+            if(options.StarterStoryRoot is not null)
+            {
+                var storyCatalog=StarterStory.StarterStoryCatalog.Load(options.StarterStoryRoot);
+                if(options.CityTourRoot is not null)storyCatalog=storyCatalog.WithCityTour(options.CityTourRoot);
+                _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,
+                    StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved);
+            }
+        }
+        catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
+        _listener=new TcpListener(IPAddress.Loopback,options.Port);
+    }
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null||_adventureMovement is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
+    private async Task AcceptLoop()
+    {
+        try
+        {
+            while(!_stop.IsCancellationRequested)
+            {
+                var client=await _listener.AcceptTcpClientAsync(_stop.Token);
+                try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
+                lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client);_peers.Add(peer.Id,peer);}}
+                if(peer is null){client.Dispose();continue;}
+                // An async method can execute synchronously up to its first
+                // incomplete await. Never enter a peer loop while holding gate.
+                Task task=Task.Run(()=>Run(peer));lock(_gate){_tasks.RemoveAll(t=>t.IsCompletedSuccessfully);_tasks.Add(task);}
+            }
+        }
+        catch(Exception e)when(e is OperationCanceledException or SocketException or ObjectDisposedException){if(!_stop.IsCancellationRequested)throw;}
+    }
+    private async Task Run(Peer p)
+    {
+        using var linked=CancellationTokenSource.CreateLinkedTokenSource(_stop.Token,p.Stop.Token);Task close=p.CloseLoop();Task writer=p.WriteLoop(linked.Token);
+        try
+        {
+            while(!linked.IsCancellationRequested)
+            {
+                using var timeout=CancellationTokenSource.CreateLinkedTokenSource(linked.Token);timeout.CancelAfter(TimeSpan.FromMinutes(5));
+                var packet=await FrameCodec.ReadAsync(p.Stream,timeout.Token);if(packet is null)break;
+                bool limited=false;ExceptionDispatchInfo? dispatchFault=null;
+                lock(_gate)
+                {
+                    if(Now-p.Window>=1000){p.Window=Now;p.Count=0;}
+                    limited=++p.Count>60;
+                    if(!limited)
+                    {
+                        try{BeforeHandle?.Invoke(packet);Handle(p,packet);}
+                        catch(Exception ex){dispatchFault=ExceptionDispatchInfo.Capture(ex);}
+                    }
+                }
+                // Retain and rethrow the original unexpected failure only after
+                // the mutex has exited normally; do not turn it into success.
+                dispatchFault?.Throw();
+                if(limited){p.Close();break;}
+            }
+        }
+        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException){}
+        finally
+        {
+            lock(_gate){Unselect(p);_peers.Remove(p.Id);}p.Close();
+            try{await close;}
+            finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.Client.Dispose();p.Stop.Dispose();}}
+        }
+    }
+    private static T Read<T>(Packet p)=>JsonSerializer.Deserialize<T>(p.Payload,Strict)??throw new InvalidDataException("null_request");
+    private static void CheckJson(JsonElement e)
+    {
+        if(e.ValueKind==JsonValueKind.Object){HashSet<string> keys=new(StringComparer.OrdinalIgnoreCase);foreach(var p in e.EnumerateObject()){if(!keys.Add(p.Name))throw new InvalidDataException("duplicate_json_key");CheckJson(p.Value);}}
+        else if(e.ValueKind==JsonValueKind.Array)foreach(var item in e.EnumerateArray())CheckJson(item);
+    }
+    private void Handle(Peer p,Packet packet)
+    {
+        string id="",hash=Convert.ToHexString(SHA256.HashData(packet.Payload));
+        try
+        {
+            using var doc=JsonDocument.Parse(packet.Payload,new(){MaxDepth=16});CheckJson(doc.RootElement);
+            if(doc.RootElement.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("unsupported_version");id=doc.RootElement.GetProperty("requestId").GetString()??"";
+            if(id.Length is <1 or >64||id.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not('_' or '-' or '.')))throw new InvalidDataException("invalid_request_id");
+            if(p.Account is not null&&(!(_tickets.TryGetValue(p.TokenHash??"",out var live)&&live.Account==p.Account&&live.Expires>Now)))
+            {
+                Unselect(p);p.Account=null;p.TokenHash=null;p.ClearReplies();
+                if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
+            }
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayStarterStory(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            p.Capture=[];
+            switch(packet.Opcode)
+            {
+                case Op.AuthRegister:case Op.AuthLogin:Authenticate(p,Read<AuthRequest>(packet),packet.Opcode==Op.AuthRegister,id);return;
+                case Op.AuthResume:Resume(p,Read<ResumeRequest>(packet),id);return;
+                case Op.Ping:Read<EmptyRequest>(packet);Send(p,Op.Pong,new ActionResult{RequestId=id,RequestOpcode=Op.Ping,Success=true});return;
+                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+            }
+            if(p.Account is null){Result(p,packet.Opcode,id,false,"authentication_required");return;}
+            switch(packet.Opcode)
+            {
+                case AdventureOp.CreationCatalogRequest:Read<EmptyRequest>(packet);AdventureCatalog(p,id);return;
+                case AdventureOp.Create:CreateAdventure(p,Read<AdventureCreateRequest>(packet),id);return;
+                case Op.CharacterList:Read<EmptyRequest>(packet);Send(p,Op.CharacterListResult,new CharacterListResult{RequestId=id,Characters=Characters(p.Account)});return;
+                case Op.CharacterCreate:Read<CharacterCreateRequest>(packet);Result(p,packet.Opcode,id,false,"trusted_character_import_required");return;
+                case Op.CharacterSelect:Select(p,Read<CharacterSelectRequest>(packet),id);return;
+                case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+            }
+            if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
+            // Story has its own synchronous read-only admission for every shared
+            // dirty producer and transition. It never checkpoints a denied request.
+            if(StarterStoryOpcode(packet.Opcode)){HandleStarterStory(p,packet,id);return;}
+            if(_adventureMovement is not null&&!_adventureMovement.IsSaved&&packet.Opcode is not (AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest))
+            {Result(p,packet.Opcode,id,false,"movement_save_failed");return;}
+            if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"business_source_save_failed");return;}
+            if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint()&&!RecoveryReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"wanted_recovery_save_failed");return;}
+            if(WantedRecoveryService.IsIsolated(_store.State,cid)&&!RecoveryReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"wanted_recovery_in_progress");return;}
+            if(_playerGrowth is not null&&!_playerGrowth.Checkpoint()&&!GrowthReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"player_growth_save_failed");return;}
+            if(PlayerGrowthService.IsIsolated(_store.State,cid)&&!GrowthReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"player_growth_in_progress");return;}
+            if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint()&&packet.Opcode is not (WantedWarrantOp.StateRequest or BusinessOp.StateRequest))
+            {Result(p,packet.Opcode,id,false,"wanted_warrant_save_failed");return;}
+            // A committed earlier kill is dispatched before a later command can
+            // cancel or replace its task. This also closes the restart window.
+            if(_wantedWorld is not null&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&
+                ((_wantedRecovery is null&&_playerGrowth is null&&_adventureMovement is null)||AllBusinessSaved))
+                foreach(uint changed in RequireLifecycle().DispatchPendingDeaths())
+                    if(changed!=cid)PublishCombatChanged(changed);
+            var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
+            switch(packet.Opcode)
+            {
+                case AdventureOp.WorldRequest:Read<EmptyRequest>(packet);AdventureWorld(p,id);break;
+                case AdventureMovementOp.StateRequest:case AdventureMovementOp.Move:case AdventureMovementOp.Stop:HandleAdventureMovement(p,cid,packet,id);break;
+                case PlayerGrowthOp.StateRequest:case PlayerGrowthOp.Upgrade:
+                    HandleGrowth(p,cid,packet,id);break;
+                case WantedRecoveryOp.StateRequest:case WantedRecoveryOp.Recover:
+                    HandleRecovery(p,cid,packet,id);break;
+                case WantedWarrantOp.StateRequest:case WantedWarrantOp.Use:case WantedWarrantOp.Choose:case WantedWarrantOp.Close:
+                    HandleWarrant(p,cid,packet,id);break;
+                case WantedCombatOp.StateRequest:case WantedCombatOp.OpenTarget:case WantedCombatOp.ChooseTarget:
+                case WantedCombatOp.Attack:case WantedCombatOp.CloseTarget:
+                    HandleCombat(p,cid,packet,id);break;
+                case WantedLifecycleOp.StateRequest:Read<WantedLifecycleStateRequest>(packet);LifecycleReply(p,packet.Opcode,id,RequireLifecycle().State(cid));break;
+                case WantedLifecycleOp.Open:LifecycleReply(p,packet.Opcode,id,RequireLifecycle().Open(cid,Read<WantedLifecycleOpenRequest>(packet)));break;
+                case WantedLifecycleOp.Choose:LifecycleReply(p,packet.Opcode,id,RequireLifecycle().Choose(cid,Read<WantedLifecycleChooseRequest>(packet)));State(p,"");break;
+                case WantedLifecycleOp.Close:var lifecycleClosed=RequireLifecycle().Close(cid,Read<WantedLifecycleCloseRequest>(packet));p.ClearReplies();LifecycleReply(p,packet.Opcode,id,lifecycleClosed);break;
+                case WantedTurnInOp.StateRequest:Read<EmptyRequest>(packet);TurnInReply(p,packet.Opcode,id,RequireTurnIn().State(cid));break;
+                case WantedTurnInOp.Finish:
+                    var turnIn=Read<WantedTurnInFinishRequest>(packet);
+                    if(turnIn.AssignmentId is not{Length:64}||turnIn.AssignmentRevision<1||turnIn.Revision<1)throw new InvalidDataException("malformed_payload");
+                    TurnInReply(p,packet.Opcode,id,RequireTurnIn().Finish(cid,turnIn));State(p,"");break;
+                case WantedOp.StateRequest:Read<EmptyRequest>(packet);WantedReply(p,packet.Opcode,id,RequireWanted().State(cid));break;
+                case WantedOp.Open:
+                    var wantedOpen=Read<WantedOpenRequest>(packet);
+                    if(wantedOpen.AssignmentId is not{Length:64}||wantedOpen.TargetGeneration<1||wantedOpen.Revision<1)throw new InvalidDataException("malformed_payload");
+                    WantedReply(p,packet.Opcode,id,RequireWanted().Open(cid,wantedOpen));break;
+                case WantedOp.Choose:
+                    var wantedChoose=Read<WantedChooseRequest>(packet);
+                    if(wantedChoose.AssignmentId is not{Length:64}||wantedChoose.Session is not{Length:64}||wantedChoose.Option is not{Length:64}||wantedChoose.DialogueRevision<1)throw new InvalidDataException("malformed_payload");
+                    WantedReply(p,packet.Opcode,id,RequireWanted().Choose(cid,wantedChoose));break;
+                case WantedOp.Close:Read<EmptyRequest>(packet);var wantedClosed=RequireWanted().Close(cid);p.ClearReplies();WantedReply(p,packet.Opcode,id,wantedClosed);break;
+                case TrainingOp.StateRequest:Read<EmptyRequest>(packet);Send(p,TrainingOp.Reply,_training.Read(cid,packet.Opcode,id));break;
+                case TrainingOp.Start:Send(p,TrainingOp.Reply,_training.Start(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
+                case TrainingOp.Strike:Send(p,TrainingOp.Reply,_training.Strike(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
+                case BusinessOp.StateRequest:Read<EmptyRequest>(packet);State(p,id);break;
+                case BusinessOp.EventsRequest:var events=Read<BusinessEventsRequest>(packet);Events(p,actor,events.After,id);break;
+                case BusinessOp.NpcOpen:
+                    var open=Read<BusinessOpenRequest>(packet);CheckNpc(open.Npc);var a=_npc.ActorSnapshot(actor);
+                    if(!HasContactGrant(cid)||a.Map!=100||a.X!=1607||a.Y!=2970){Result(p,packet.Opcode,id,false,"npc_contact_context_unverified");break;}
+                    BusinessReply(p,packet.Opcode,id,_npc.Open(actor,NpcLearningService.LiFengShou.Token));break;
+                case BusinessOp.NpcChoose:
+                    var choice=Read<BusinessChooseRequest>(packet);CheckNpc(choice.Npc);if(choice.Session is not{Length:32}||choice.Option is not{Length:32}||choice.Revision<1)throw new InvalidDataException("malformed_payload");
+                    BusinessReply(p,packet.Opcode,id,_npc.Choose(actor,NpcLearningService.LiFengShou.Token,choice.Session,choice.Revision,choice.Option));break;
+                case BusinessOp.NpcClose:Read<EmptyRequest>(packet);_npc.Detach(actor);p.ClearReplies();Result(p,packet.Opcode,id,true,"");break;
+                default:Result(p,packet.Opcode,id,false,"operation_unavailable_in_business_profile");break;
+            }
+        }
+        catch(Exception e)when(e is JsonException or InvalidDataException or ArgumentException or OverflowException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {Result(p,packet.Opcode,id,false,e is JsonException or KeyNotFoundException or FormatException?"malformed_payload":e.Message);}
+        finally{if(p.Capture is { } frames){p.Cache(id,packet.Opcode,hash,frames);p.Capture=null;}}
+    }
+    private static void CheckNpc(BusinessNpcIdentity? npc){if(npc is null||npc.Key!=NpcLearningService.LiFengShou.Token.Key||npc.Generation!=NpcLearningService.LiFengShou.Token.Generation)throw new InvalidOperationException("unknown_or_stale_npc");}
+    private WantedDialogueService RequireWanted()=>_wanted??throw new InvalidOperationException("wanted_source_profile_not_enabled");
+    private void WantedReply(Peer p,ushort op,string id,WantedReply reply)=>Send(p,WantedOp.Reply,reply with{RequestId=id,RequestOpcode=op,Saved=reply.Saved&&AllBusinessSaved});
+    private WantedTurnInService RequireTurnIn()=>_wantedTurnIn??throw new InvalidOperationException("wanted_turnin_profile_not_enabled");
+    private void TurnInReply(Peer p,ushort op,string id,WantedTurnInReply reply)=>Send(p,WantedTurnInOp.Reply,reply with{RequestId=id,RequestOpcode=op,Saved=reply.Saved&&AllBusinessSaved});
+    private void Authenticate(Peer p,AuthRequest request,bool register,string id)
+    {
+        if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
+        string user=BusinessStore.NormalizeAccount(request.Username??""),password=request.Password??"";
+        if(!BusinessStore.AccountNameValid(user)||password.Length is <8 or >128){AuthFailure(p,id,"invalid_credentials_format");return;}
+        foreach(var key in _tickets.Where(t=>t.Value.Expires<=Now).Select(t=>t.Key).ToArray())_tickets.Remove(key);
+        if(_tickets.Count>=256&&!(p.TokenHash is not null&&_tickets.ContainsKey(p.TokenHash))){AuthFailure(p,id,"session_capacity");return;}
+        bool exists=_store.State.Accounts.TryGetValue(user,out var account);
+        if(register){if(exists){AuthFailure(p,id,"account_exists");return;}if(_store.State.Accounts.Count>=1000||BusinessStore.MetadataBytes(_store.State)>BusinessStore.MetadataLimit-1024){AuthFailure(p,id,"account_capacity");return;}
+            if(!OnlineSnapshotCapacity.CanAdmit(_store.State,OnlineSnapshotCapacity.AccountGrowthBytes)){AuthFailure(p,id,"online_snapshot_budget");return;}
+            var created=PasswordCredentials.Create(password);account=new(){Username=user,Salt=created.Salt,PasswordHash=created.Hash};_store.State.Accounts.Add(user,account);
+            if(!_npc.Checkpoint()){_store.State.Accounts.Remove(user);AuthFailure(p,id,"registration_save_failed");return;}}
+        else if(!exists||!PasswordCredentials.Verify(password,account!.Salt,account.PasswordHash,account.Iterations)){AuthFailure(p,id,"invalid_credentials");return;}
+        Unselect(p);p.ClearReplies();if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);
+        string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string hash=TokenHash(token);_tickets.Add(hash,new(user,checked(Now+2*60*60*1000)));p.Account=user;p.TokenHash=hash;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=user,Token=token,Characters=Characters(user)});
+    }
+    private void Resume(Peer p,ResumeRequest request,string id)
+    {
+        if(request.Token is not{Length:>=20 and <=128}||!_tickets.TryGetValue(TokenHash(request.Token),out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
+        Unselect(p);p.ClearReplies();p.Account=ticket.Account;p.TokenHash=TokenHash(request.Token);Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+    }
+    private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Error=code});
+    private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+    private List<CharacterSummary> Characters(string user)=>_store.State.Characters.Values.Where(c=>c.Account==user).OrderBy(c=>c.Id).Select(c=>
+    {
+        _store.State.AdventurePlayers.TryGetValue(c.Id,out var player);
+        return new CharacterSummary{Id=c.Id,Name=c.Name,Level=_store.State.Gameplay.Actors[c.Id].Level,
+            MapId=checked((uint)_store.State.Gameplay.Actors[c.Id].Map),Archetype=player is null?"sword":"adventure",
+            AppearanceId=player?.AppearanceId??1011,Gender=player?.Gender??"male"};
+    }).ToList();
+    private void Select(Peer p,CharacterSelectRequest request,string id)
+    {
+        if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
+        Unselect(p);p.ClearReplies();
+        if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
+        p.Character=c.Id;_selected[c.Id]=p.Id;if(_store.State.AdventurePlayers.ContainsKey(c.Id))_adventureMovement!.Bind(c.Id,p.Id);Result(p,Op.CharacterSelect,id,true,"");State(p,"");PublishAdventureWorlds();
+    }
+    private void Unselect(Peer p)
+    {
+        InvalidateStarterSessions(p);
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_adventureMovement?.Unbind(id,p.Id);_selected.Remove(id);}p.Character=null;PublishAdventureWorlds();
+    }
+    private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
+    private void State(Peer p,string id)=>Send(p,BusinessOp.State,ActorState(p.Character!.Value) with{RequestId=id});
+    private BusinessActorState ActorState(uint cid)
+    {
+        var a=_npc.ActorSnapshot(new(cid,_store.State.Gameplay.Actors[cid].Generation));
+        bool canContact=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970;
+        return new BusinessActorState{Adventure=AdventureSummary(cid),PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact};
+    }
+    private void Events(Peer p,ActorToken actor,long after,string id)
+    {
+        var page=_npc.PlayerEvents(actor);if(after<0||after>page.Last){Result(p,BusinessOp.EventsRequest,id,false,"invalid_event_cursor");return;}
+        var entries=page.Events.Where(e=>e.Sequence>after).Take(16).ToArray();foreach(var e in entries)Send(p,BusinessOp.Event,new Jianxia2.Shared.BusinessEvent{CharacterId=checked((uint)actor.Id),Sequence=e.Sequence,ChoiceCount=e.ChoicesBase64.Count,Kind=e.Kind,Text=NpcLearningService.Decode(e.TextBase64),SourceTextBase64=e.TextBase64,SkillId=e.SkillId,Value=e.Value,X=e.PositionX,Y=e.PositionY});
+        bool more=entries.Length==16&&page.Events.Any(e=>e.Sequence>entries[^1].Sequence);long cursor=more?entries[^1].Sequence:page.Last;
+        Send(p,BusinessOp.EventsPage,new BusinessEventsPage{CharacterId=checked((uint)actor.Id),RequestId=id,Cursor=cursor,More=more,RetainedHistoryGap=after<page.First-1});
+    }
+    private void BusinessReply(Peer p,ushort op,string id,LearningResult result)
+    {
+        BusinessDialogue? d=result.Dialogue is not{ } view?null:new(view.Session,view.Revision,NpcLearningService.Decode(view.TitleBase64),view.Options.Select(o=>new BusinessOption(o.Token,NpcLearningService.Decode(o.LabelBase64),o.Available,o.UnavailableReason)).ToArray());
+        Send(p,BusinessOp.Result,new BusinessResult{CharacterId=p.Character!.Value,RequestId=id,RequestOpcode=op,ScriptSucceeded=result.ScriptSucceeded,Saved=result.Saved&&AllBusinessSaved,Code=result.Code,Dialogue=d});State(p,"");
+    }
+    private void Result(Peer p,ushort op,string id,bool success,string code)=>Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
+    private static void Send<T>(Peer p,ushort op,T value)where T:Versioned{byte[] frame=FrameCodec.EncodeJson(op,value);p.Enqueue(frame);p.Capture?.Add(frame);}
+    private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
+    private sealed class Peer(long id,TcpClient client)
+    {
+        internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();
+        private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly Channel<byte[]> _out=Channel.CreateBounded<byte[]>(64);private int _queuedBytes,_cachedBytes;
+        internal string? Account,TokenHash;internal uint? Character;internal long Window,AuthWindow;internal int Count,AuthAttempts;internal List<byte[]>? Capture;internal readonly Dictionary<string,Cached> Replies=[];
+        internal void ClearReplies(){Replies.Clear();_cachedBytes=0;}
+        internal void Cache(string id,ushort op,string hash,List<byte[]> frames){int bytes=frames.Sum(f=>f.Length);if(id.Length==0||bytes>2*1024*1024)return;while(Replies.Count>=128||_cachedBytes+bytes>2*1024*1024){var oldest=Replies.First();_cachedBytes-=oldest.Value.Bytes;Replies.Remove(oldest.Key);}Replies[id]=new(op,hash,frames.ToArray(),bytes);_cachedBytes+=bytes;}
+        internal void Enqueue(byte[] frame){if(Stop.IsCancellationRequested)return;if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(frame))Close();}
+        internal async Task WriteLoop(CancellationToken ct){await foreach(var frame in _out.Reader.ReadAllAsync(ct)){await Stream.WriteAsync(frame,ct);Interlocked.Add(ref _queuedBytes,-frame.Length);}}
+        // A capacity failure can be detected under the service mutex. Signal only;
+        // all cancellation callbacks and socket shutdown run outside that mutex.
+        internal void Close()=>_close.TrySetResult();
+        internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
+    }
+    public async ValueTask DisposeAsync()
+    {
+        Peer[] peers;lock(_gate){if(_disposed)return;_disposed=true;peers=_peers.Values.ToArray();}
+        List<ExceptionDispatchInfo> errors=[];
+        try
+        {
+            try{_stop.Cancel();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            try{_listener.Stop();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            foreach(var p in peers)p.Close();
+            // A failed accept loop does not excuse joining all active peers.
+            // Preserve accept errors first, then every peer fault in task order.
+            if(_accept is not null)try{await _accept;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            if(_lifecycleTick is not null)try{await _lifecycleTick;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            Task[] tasks;lock(_gate)tasks=_tasks.ToArray();Task joined=Task.WhenAll(tasks);
+            try{await joined;}catch(Exception ex)
+            {
+                if(joined.Exception is { } aggregate)foreach(var fault in aggregate.Flatten().InnerExceptions)errors.Add(ExceptionDispatchInfo.Capture(fault));
+                else errors.Add(ExceptionDispatchInfo.Capture(ex));
+            }
+        }
+        finally
+        {
+            lock(_gate)
+            {
+                try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wantedWarrant?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_stop.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            }
+        }
+        if(errors.Count==1)errors[0].Throw();
+        if(errors.Count>1)throw new AggregateException("business_shutdown_failures",errors.Select(e=>e.SourceException));
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "checks": {
+    "entire_base_restored_after_only_optional_additions": true,
+    "entire_server_branch_identical": true,
+    "client_block_after_server_exit": true,
+    "guide_implies_combat_before_guard": true,
+    "no_implicit_combat_enable_by_motion": true,
+    "client_arguments_empty_unless_switch": true,
+    "exact_client_argument_pair": true,
+    "unchanged_DefaultSave": true,
+    "unchanged_TokenName": true,
+    "unchanged_IntegratedMaps": true,
+    "unchanged_MapsRelative": true,
+    "unchanged_Navigation": true,
+    "explicit_non_original_notice": true
+  },
+  "windowsExecution": "NOT_RUN",
+  "powershellExecution": "NOT_RUN",
+  "baseSha256": "32295a4ab8ba1213fe40f4b3cad305a48fd9bda4ad3c57a45aab4cc33a69611e",
+  "reviewedLauncherSha256": "24b98b1cc1c6cc99d67999c71c88d5e575cf96c1e8440312c345c860a017a315",
+  "scope": "Read-only independent structural/diff checks. No production changes, no launch."
+}

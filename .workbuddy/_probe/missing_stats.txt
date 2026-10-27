@@ -1,0 +1,134 @@
+HEAD full hash: 1961fd433e99ada95a0215d9f5e63dc72e88d398
+README claims baseline: 1961fd433e99ada95a0215d9f5e63dc72e88d398
+
+non-conflict payload: existing on disk=19, missing on disk=1046
+
+== missing: top-level dir distribution ==
+    384  docs
+    230  client
+    227  tests
+     86  server-business
+     48  verification
+     28  validation
+     10  scripts
+     10  server
+      8  tools
+      7  shared
+      6  deliverables
+      1  TRAINING_SKILLS_SOURCE_MANIFEST.json
+      1  TRAINING_SKILLS_VALIDATION.json
+
+== missing: second-level distribution ==
+    198  docs/skill1228
+    118  docs/active-skill
+     87  client/FemaleSource
+     87  client/QA
+     86  server-business/Online
+     46  tests/MergedGameplayHost
+     28  verification/cumulative-r2
+     26  tests/CitySkillIntegration
+     22  client/Business
+     22  tests/FemaleCreationStory
+     21  docs/ordinary-growth-20261007
+     21  tests/FemaleClientWire
+     14  verification/cumulative-r1
+     12  client/StarterTrainingSource
+     12  docs/OrdinaryStorage
+     11  tests/ActiveSkillHost
+     11  tests/OrdinaryStorageHost
+     10  server/GS
+      9  client/SkillVisual
+      9  tests/OrdinaryGrowthHost
+      8  tests/LuohanWholeHost
+      8  validation/training-skills-regression-r2
+      7  tests/NoviceHuntingHost
+      7  tests/StarterTownHost
+      7  tests/StarterTrainingHost
+      7  tests/TrainingSkillsIntegrationHost
+      6  client/UI
+      6  client/assets
+      6  docs/OrdinaryCrafting
+      6  docs/next-stages
+      6  tests/StarterTownClient
+      6  validation/training-skills-joint-r1
+      5  docs/NoviceHunting
+      5  docs/character-preview
+      5  docs/training-skills-integration-20261007
+      5  validation/training-skills-client-r1
+      4  deliverables/luohan-whole-native-20261007
+      4  tests/CombatSkillHost
+      4  tests/CumulativeGameplayHost
+      4  tests/PassiveRegeneration1228
+      4  verification/cumulative-ui-r3
+      3  tests/OrdinaryCrafting
+      3  tests/OrdinaryCraftingHost
+      3  tests/OrdinaryGrowth
+      3  validation/training-skills-regression-r1
+      3  validation/training-skills-render-female-r1
+      3  validation/training-skills-render-male-r2
+      2  deliverables/filter-r3
+      2  docs/server-behavior
+      2  tests/CombatSkillClientWire
+
+== missing: first 40 samples ==
+  TRAINING_SKILLS_SOURCE_MANIFEST.json
+  TRAINING_SKILLS_VALIDATION.json
+  client/ActiveSkillMonsterSource/resource-closure.json
+  client/Business/ActiveSkillEnvelope.cs
+  client/Business/ActiveSkillEventReceipts.cs
+  client/Business/AdventureAvatarAssets.cs
+  client/Business/AdventureView.ActiveSkill.cs
+  client/Business/BusinessMain.ActiveSkills.cs
+  client/Business/BusinessMain.CombatSkills.cs
+  client/Business/BusinessMain.NoviceHunting.cs
+  client/Business/BusinessMain.OrdinaryCrafting.cs
+  client/Business/BusinessMain.OrdinaryGrowth.cs
+  client/Business/BusinessMain.OrdinaryStorage.cs
+  client/Business/BusinessMain.StarterTraining.cs
+  client/Business/CombatSkillEnvelope.cs
+  client/Business/NoviceHuntingAssets.cs
+  client/Business/NoviceHuntingEnvelope.cs
+  client/Business/NoviceHuntingView.cs
+  client/Business/OrdinaryCraftingEnvelope.cs
+  client/Business/OrdinaryGrowthEnvelope.cs
+  client/Business/OrdinaryStorageEnvelope.cs
+  client/Business/StarterTownNpcAssets.cs
+  client/Business/StarterTrainingAssets.cs
+  client/Business/StarterTrainingEnvelope.cs
+  client/Business/StarterTrainingView.cs
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_0.mat
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_0.mat.meta
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_1.mat
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_1.mat.meta
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_1_7.mat
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_1_7.mat.meta
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_2.mat
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_2.mat.meta
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_3.mat
+  client/FemaleSource/Original/Assets/Material/mod_w1_1010_3.mat.meta
+  client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_0.asset
+  client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_0.asset.meta
+  client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_1.asset
+  client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_1.asset.meta
+  client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_2.asset
+
+== existing: all (non-conflict) ==
+  client/assets/characters/monster_10025.bin
+  client/assets/characters/monster_10025.gltf
+  client/assets/characters/monster_10026.bin
+  client/assets/characters/monster_10026.gltf
+  client/assets/characters/npc_10076.bin
+  client/assets/characters/npc_10076.gltf
+  client/assets/characters/npc_10104.bin
+  client/assets/characters/npc_10104.gltf
+  client/assets/characters/npc_10115.bin
+  client/assets/characters/npc_10115.gltf
+  client/assets/characters/npc_10132.bin
+  client/assets/characters/npc_10132.gltf
+  client/assets/characters/textures/3391c4584a09842c.png
+  client/assets/characters/textures/5c86cf7486b2f528.png
+  client/assets/characters/textures/6440fd582250b7ea.png
+  client/assets/characters/textures/7b4121586c93018f.png
+  client/assets/characters/textures/95e50529e95a5bc4.png
+  client/assets/characters/textures/9e62509d28bf11aa.png
+  client/assets/characters/textures/b9d3af2a7a5a1293.png

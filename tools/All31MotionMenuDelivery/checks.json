@@ -1,0 +1,19 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "WindowsPowerShell": "NOT_RUN",
+  "productEngineAcceptedRun": "20261026T234636Z",
+  "checks": [
+    {
+      "path": "scripts/Start-MobileTestMenu.ps1",
+      "onlyExplicit27VisualFlagAndLabelsChanged": true,
+      "allPriorBytesRecoverExactly": true,
+      "saveProfileUnchanged": true
+    },
+    {
+      "path": "scripts/Start-MobileEquipmentCrossMapMenu.ps1",
+      "onlyExplicit27VisualFlagAndLabelsChanged": true,
+      "allPriorBytesRecoverExactly": true,
+      "saveProfileUnchanged": true
+    }
+  ]
+}

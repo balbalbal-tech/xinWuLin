@@ -1,0 +1,160 @@
+{
+  "projects": {
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/CombatHealthReplication/CombatHealthReplication.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "",
+        "CombatCoreProjectPath": ""
+      },
+      "Items": {
+        "ProjectReference": []
+      }
+    },
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "../../Quest1201/storage/QuestStore.csproj",
+        "CombatCoreProjectPath": "../../NewWorldCombatCore/core/WorldCombatCore.csproj"
+      },
+      "Items": {
+        "ProjectReference": [
+          {
+            "Identity": "../../Quest1201/storage/QuestStore.csproj",
+            "Targets": "",
+            "OutputItemType": "",
+            "ReferenceSourceTarget": "ProjectReference",
+            "FullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj",
+            "RootDir": "/",
+            "Filename": "QuestStore",
+            "Extension": ".csproj",
+            "RelativeDir": "../../Quest1201/storage/",
+            "Directory": "workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/",
+            "RecursiveDir": "",
+            "ModifiedTime": "",
+            "CreatedTime": "",
+            "AccessedTime": "",
+            "DefiningProjectFullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+            "DefiningProjectDirectory": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/",
+            "DefiningProjectName": "CombatQuestAggregate",
+            "DefiningProjectExtension": ".csproj"
+          },
+          {
+            "Identity": "../../NewWorldCombatCore/core/WorldCombatCore.csproj",
+            "Targets": "",
+            "OutputItemType": "",
+            "ReferenceSourceTarget": "ProjectReference",
+            "FullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/NewWorldCombatCore/core/WorldCombatCore.csproj",
+            "RootDir": "/",
+            "Filename": "WorldCombatCore",
+            "Extension": ".csproj",
+            "RelativeDir": "../../NewWorldCombatCore/core/",
+            "Directory": "workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/NewWorldCombatCore/core/",
+            "RecursiveDir": "",
+            "ModifiedTime": "",
+            "CreatedTime": "",
+            "AccessedTime": "",
+            "DefiningProjectFullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+            "DefiningProjectDirectory": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/",
+            "DefiningProjectName": "CombatQuestAggregate",
+            "DefiningProjectExtension": ".csproj"
+          }
+        ]
+      }
+    },
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/NewWorldCombatCore/core/WorldCombatCore.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "",
+        "CombatCoreProjectPath": ""
+      },
+      "Items": {
+        "ProjectReference": []
+      }
+    },
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "",
+        "CombatCoreProjectPath": ""
+      },
+      "Items": {
+        "ProjectReference": [
+          {
+            "Identity": "../model/Quest1201FrozenModel.csproj",
+            "Targets": "",
+            "OutputItemType": "",
+            "ReferenceSourceTarget": "ProjectReference",
+            "FullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/model/Quest1201FrozenModel.csproj",
+            "RootDir": "/",
+            "Filename": "Quest1201FrozenModel",
+            "Extension": ".csproj",
+            "RelativeDir": "../model/",
+            "Directory": "workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/model/",
+            "RecursiveDir": "",
+            "ModifiedTime": "",
+            "CreatedTime": "",
+            "AccessedTime": "",
+            "DefiningProjectFullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj",
+            "DefiningProjectDirectory": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/",
+            "DefiningProjectName": "QuestStore",
+            "DefiningProjectExtension": ".csproj"
+          },
+          {
+            "Identity": "../durability/QuestStoreDurability.csproj",
+            "Targets": "",
+            "OutputItemType": "",
+            "ReferenceSourceTarget": "ProjectReference",
+            "FullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/durability/QuestStoreDurability.csproj",
+            "RootDir": "/",
+            "Filename": "QuestStoreDurability",
+            "Extension": ".csproj",
+            "RelativeDir": "../durability/",
+            "Directory": "workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/durability/",
+            "RecursiveDir": "",
+            "ModifiedTime": "",
+            "CreatedTime": "",
+            "AccessedTime": "",
+            "DefiningProjectFullPath": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj",
+            "DefiningProjectDirectory": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/",
+            "DefiningProjectName": "QuestStore",
+            "DefiningProjectExtension": ".csproj"
+          }
+        ]
+      }
+    },
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/durability/QuestStoreDurability.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "",
+        "CombatCoreProjectPath": ""
+      },
+      "Items": {
+        "ProjectReference": []
+      }
+    },
+    "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/model/Quest1201FrozenModel.csproj": {
+      "Properties": {
+        "Quest1201StoreProjectPath": "",
+        "CombatCoreProjectPath": ""
+      },
+      "Items": {
+        "ProjectReference": []
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+      "to": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj"
+    },
+    {
+      "from": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+      "to": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/NewWorldCombatCore/core/WorldCombatCore.csproj"
+    },
+    {
+      "from": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj",
+      "to": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/model/Quest1201FrozenModel.csproj"
+    },
+    {
+      "from": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/storage/QuestStore.csproj",
+      "to": "/workspace/scratch/82170c2f696a/combat1202-production-layout-check-20261026/layout/server-business/Quest1201/durability/QuestStoreDurability.csproj"
+    }
+  ],
+  "allInsideLayout": true,
+  "fallbackSelected": false
+}

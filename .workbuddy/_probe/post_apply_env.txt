@@ -1,0 +1,191 @@
+﻿autocrlf = true
+=== git diff --shortstat (68 modified) ===
+git : warning: in the working copy of 'README.md', LF will be replaced by CRLF 
+the next time Git touches it
+所在位置 行:445 字符: 165
++ ... rtstat (68 modified) ==="; $out += (git diff --shortstat 2>&1 | Out-S ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'client/Business/AdventureCreationController.cs
+', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/AdventureEnvelope.cs', LF will
+ be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/AdventureMovementController.cs
+', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/AdventureNpcAssets.cs', LF wil
+l be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/AdventureView.cs', LF will be 
+replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/AdventureWorldController.cs', 
+LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/BusinessMain.StarterStory.cs',
+ LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/BusinessMain.Training.cs', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/BusinessMain.cs', LF will be r
+eplaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/CityTourNpcAssets.cs', LF will
+ be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/Business/StarterStoryEnvelope.cs', LF w
+ill be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/QA/CityTourControllerLiveAcceptance.cs'
+, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/QA/run_city_tour_live.py', LF will be r
+eplaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/QA/run_source_ui_slice1_probe.sh', LF w
+ill be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/LuohanMeshImpact.cs', LF wi
+ll be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/LuohanSourceData.cs', LF wi
+ll be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/LuohanSourceHashes.cs', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/LuohanUnityVisuals.cs', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/QA/LuohanUnityVisualAccepta
+nce.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/QA/LuohanUnityVisualAccepta
+nce.tscn', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/README.md', LF will be repl
+aced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/Source/luohan-unity.json', 
+LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/SkillVisual/Source/provenance.json', LF
+ will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.Adventure.cs', LF will be rep
+laced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.AdventureCreation.cs', LF wil
+l be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.CharacterPresentation.cs', LF
+ will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.Source.cs', LF will be replac
+ed by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.SourceCharacters.cs', LF will
+ be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.StarterStory.cs', LF will be 
+replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.Views.cs', LF will be replace
+d by CRLF the next time Git touches it
+warning: in the working copy of 'client/UI/GameUi.cs', LF will be replaced by C
+RLF the next time Git touches it
+warning: in the working copy of 'client/World/ActorView.Training.cs', LF will b
+e replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/World/SourceModelLoader.cs', LF will be
+ replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/World/SourceRenderOrder.cs', LF will be
+ replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/assets/ui/source/runtime-item-icons.jso
+n', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/project.godot', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'server-business/ModernLua/PlayerGrowthLuaVm.cs
+', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/ModernLua/native/growth_lua.c'
+, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/Adventure/AdventureCrea
+tionService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/Adventure/AdventureInit
+ialPolicy.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/Adventure/AdventureMove
+mentService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/Adventure/AdventurePlay
+erState.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessEntry.cs', LF w
+ill be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessServer.Adventur
+e.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessServer.Growth.c
+s', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessServer.Lifecycl
+e.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessServer.StarterS
+tory.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessServer.cs', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessStore.Adventure
+.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/BusinessStore.cs', LF w
+ill be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/CityTour/CityTourCatalo
+g.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/CityTour/CityTourContac
+ts.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/CityTour/CityTourPolicy
+.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/Jianxia2.BusinessHost.c
+sproj', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/OnlineSnapshotCapacity.
+cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/StarterStory/StarterSto
+ryCatalog.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/StarterStory/StarterSto
+ryModels.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server-business/Online/StarterStory/StarterSto
+ryService.CityTour.cs', LF will be replaced by CRLF the next time Git touches i
+t
+warning: in the working copy of 'server-business/Online/StarterStory/StarterSto
+ryService.Validation.cs', LF will be replaced by CRLF the next time Git touches
+ it
+warning: in the working copy of 'server-business/Online/StarterStory/StarterSto
+ryService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'shared/AdventureProtocol.cs', LF will be repla
+ced by CRLF the next time Git touches it
+warning: in the working copy of 'shared/Protocol.cs', LF will be replaced by CR
+LF the next time Git touches it
+warning: in the working copy of 'shared/StarterStoryProtocol.cs', LF will be re
+placed by CRLF the next time Git touches it
+warning: in the working copy of 'tests/AdventureClientWire/AdventureClientWire.
+Tests.csproj', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/StarterStory/Program.cs', LF will be rep
+laced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/StarterStory/StoryFixture.cs', LF will b
+e replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/StarterStoryClientWire/StarterStoryClien
+tWire.Tests.csproj', LF will be replaced by CRLF the next time Git touches it
+ 68 files changed, 1367 insertions(+), 321 deletions(-)
+
+=== tools present? ===
+tools\convert_warehouse_ui.py exists=True
+tools\verify_source.py exists=False
+=== source-audit in temp-fix ===
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\source
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\font-source-receipt.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\README.md
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\retained-conversion-verification.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\source-manifest.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\source-receipts.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\sprite-dependencies.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\verification.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\verify_audit.py
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\warehouse-node-index.json
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\FormBehaviour.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\FormManager.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\GameSession.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\GameSessionHandler.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\ItemSlotType.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\ItemStorage.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\ItemStorageFlag.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\excerpts\MainWindow.cs.excerpts.txt
+D:\temp-fix\source-audit\ordinary-storage-ui-20261008\source\Assets
+
+=== managed venv? ===
+envs/default exists=True
+yaml+PIL probe:
+python.exe : Traceback (most recent call last):
+所在位置 行:445 字符: 748
++ ... ); $probe = & "C:\Users\miao\.workbuddy\binaries\python\versions\3.13 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    import yaml, PIL; print('deps-ok')
+    ^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'yaml'
+

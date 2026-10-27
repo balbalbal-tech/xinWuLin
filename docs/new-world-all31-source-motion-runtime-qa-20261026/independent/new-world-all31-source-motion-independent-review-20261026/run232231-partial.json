@@ -1,0 +1,85 @@
+{
+  "status": "FAIL_PARTIAL_NUMERIC_PASS_NOT_ACCEPTANCE",
+  "failedCheck": {
+    "detail": {
+      "entity": 100013304,
+      "facingAfter": [
+        0.0,
+        1.43930530548096,
+        0.0
+      ],
+      "facingBefore": [
+        0.0,
+        1.32884180545807,
+        0.0
+      ],
+      "heroAfter": [
+        18.2711715698242,
+        0.28999999165535,
+        25.9765796661377
+      ],
+      "heroBefore": [
+        18.2750511169434,
+        0.28999999165535,
+        25.9775371551514
+      ],
+      "heroSamplerPresent": true,
+      "hit": 1,
+      "serverHp": {
+        "entityId": 100013304.0,
+        "generation": 1.0,
+        "hp": 75.0,
+        "lifeId": "3abe7df7905b417da9122010a897336f:100013304:1",
+        "maxHp": 100.0,
+        "targetRevision": 2.0
+      },
+      "targetAfter": [
+        17.6187992095947,
+        0.28999999165535,
+        25.8903007507324
+      ],
+      "targetBefore": [
+        17.6187992095947,
+        0.28999999165535,
+        25.8903007507324
+      ]
+    },
+    "name": "source_motion_no_logical_root_motion_or_local_HP",
+    "passed": false,
+    "phase": "map1_actual_mouse_original_native_route_to_publisher"
+  },
+  "beforeActualFrame": {
+    "frame": 759,
+    "hero": [
+      18.2750511169434,
+      0.28999999165535,
+      25.9775371551514
+    ],
+    "heroInstanceId": 269844755277,
+    "mapId": 1,
+    "phase": "map1_actual_mouse_original_native_route_to_publisher",
+    "server": {
+      "clientMapId": 1.0,
+      "mapEpoch": 2.0,
+      "revision": 40.0,
+      "runtimeMapId": 1000001.0,
+      "x": 18.2711715698242,
+      "z": -25.9765796661377
+    },
+    "t": 23117,
+    "wireSeq": 437.0
+  },
+  "serverEndpointMatchesAfter": true,
+  "logicalDeltaMagnitude": 0.003995956839285197,
+  "partialPoseSamples": 6,
+  "partialSourceChannelChecks": 666,
+  "maximumNumericError": 1.0437736500284436e-06,
+  "diagnosis": "before sample captured while original client navigation interpolation still approaching already acknowledged server endpoint; retain1e-5 root invariant and failure; settle before measuring next revision",
+  "allOwnedProcessesStopped": true,
+  "inputPins": {
+    "new-world-all31-source-motion-runtime-qa-20261026/runs/20261026T232231Z/fresh/pointer-result.json": "ada16769d621edec06e0e5c693dffc99f60680149c1f085427da1e51fec271aa",
+    "new-world-all31-source-motion-runtime-qa-20261026/runs/20261026T232231Z/fresh/wire.jsonl": "c3d988ba025bbedab2349e4898f13d66f349e173d5b81328f071ff64161c2612",
+    "new-world-all31-source-motion-runtime-qa-20261026/runs/20261026T232231Z/process-result.json": "2662f3bf15789f300a50c61a152f07af9017efee624025ce9d5f87022c093040",
+    "new-world-all31-source-motion-runtime-qa-20261026/motion-oracle-pins.json": "c716880af88b5421a8372cdb559b77f70d0351eaab3dbecfaed838b91e6cf3a3"
+  }
+}

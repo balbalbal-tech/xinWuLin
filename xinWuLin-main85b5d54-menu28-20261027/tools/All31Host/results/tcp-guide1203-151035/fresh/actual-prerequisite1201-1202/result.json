@@ -1,0 +1,263 @@
+{
+  "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+  "checks": [
+    {
+      "name": "exact_authenticated_combat_profile_join",
+      "passed": true
+    },
+    {
+      "name": "complete210_health_rows",
+      "passed": true
+    },
+    {
+      "name": "fresh_all_target_hp100",
+      "passed": true
+    },
+    {
+      "name": "1202_prerequisite_not_seeded",
+      "passed": true
+    },
+    {
+      "name": "1202_accept_before1201_rejected",
+      "passed": true,
+      "code": "Rejected:quest1202_capability_invalid_or_expired"
+    },
+    {
+      "name": "actual1201_initial_notaccepted",
+      "passed": true
+    },
+    {
+      "name": "actual1201_accepted",
+      "passed": true
+    },
+    {
+      "name": "actual1201_source_condition",
+      "passed": true
+    },
+    {
+      "name": "actual1201_ready",
+      "passed": true
+    },
+    {
+      "name": "actual1201_completed70",
+      "passed": true
+    },
+    {
+      "name": "1202_fresh_accept_capability",
+      "passed": true
+    },
+    {
+      "name": "1202_accept_durable_active0",
+      "passed": true
+    },
+    {
+      "name": "1202_accept_replay",
+      "passed": true,
+      "code": "Rejected:quest1202_request_replay"
+    },
+    {
+      "name": "far_target_no_damage_or_credit",
+      "passed": true,
+      "code": "Rejected:range"
+    },
+    {
+      "name": "wrong_generation_46423",
+      "passed": true,
+      "code": "Rejected:life_revision"
+    },
+    {
+      "name": "stale_world_epoch_no_damage",
+      "passed": true
+    },
+    {
+      "name": "staticobject1087_collision_not_combat_target",
+      "passed": true
+    },
+    {
+      "name": "actual_damage_46423_1",
+      "passed": true,
+      "hp": 75,
+      "code": "Committed"
+    },
+    {
+      "name": "attack_request_replay_no_damage",
+      "passed": true
+    },
+    {
+      "name": "cooldown_no_extra_damage",
+      "passed": true,
+      "code": "Rejected:cooldown"
+    },
+    {
+      "name": "actual_damage_46423_2",
+      "passed": true,
+      "hp": 50,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_46423_3",
+      "passed": true,
+      "hp": 25,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_46423_4",
+      "passed": true,
+      "hp": 0,
+      "code": "Committed"
+    },
+    {
+      "name": "committed_death_exact_progress_1",
+      "passed": true
+    },
+    {
+      "name": "dead_target_no_duplicate_credit_46423",
+      "passed": true
+    },
+    {
+      "name": "wrong_generation_13349",
+      "passed": true,
+      "code": "Rejected:life_revision"
+    },
+    {
+      "name": "actual_damage_13349_1",
+      "passed": true,
+      "hp": 75,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_13349_2",
+      "passed": true,
+      "hp": 50,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_13349_3",
+      "passed": true,
+      "hp": 25,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_13349_4",
+      "passed": true,
+      "hp": 0,
+      "code": "Committed"
+    },
+    {
+      "name": "committed_death_exact_progress_2",
+      "passed": true
+    },
+    {
+      "name": "dead_target_no_duplicate_credit_13349",
+      "passed": true
+    },
+    {
+      "name": "actual30s_respawn_new_generation_no_extra_credit",
+      "passed": true,
+      "generation": 2
+    },
+    {
+      "name": "wrong_generation_46417",
+      "passed": true,
+      "code": "Rejected:life_revision"
+    },
+    {
+      "name": "actual_damage_46417_1",
+      "passed": true,
+      "hp": 75,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_46417_2",
+      "passed": true,
+      "hp": 50,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_46417_3",
+      "passed": true,
+      "hp": 25,
+      "code": "Committed"
+    },
+    {
+      "name": "actual_damage_46417_4",
+      "passed": true,
+      "hp": 0,
+      "code": "Committed"
+    },
+    {
+      "name": "committed_death_exact_progress_3",
+      "passed": true
+    },
+    {
+      "name": "dead_target_no_duplicate_credit_46417",
+      "passed": true
+    },
+    {
+      "name": "ready3_no_reward_yet",
+      "passed": true
+    },
+    {
+      "name": "submit_once_durable200_total270",
+      "passed": true
+    },
+    {
+      "name": "submit_request_replay_rejected",
+      "passed": true,
+      "code": "Rejected:quest1202_request_replay"
+    },
+    {
+      "name": "completed_inspect_no_regrant",
+      "passed": true
+    },
+    {
+      "name": "forged_hp_damage_fields_strict_schema_disconnect",
+      "passed": true
+    },
+    {
+      "name": "normal_reconnect_after_malformed_packet",
+      "passed": true
+    },
+    {
+      "name": "malformed_packet_no_reward_or_health_write",
+      "passed": true
+    }
+  ],
+  "phase": "fresh",
+  "finalPhase": "Completed",
+  "finalExperience": 270,
+  "killCount": 3,
+  "rewardReceiptSha256": "4dfeb1b35fd50d92b790bc4c879a5e6ba86189ab8228bb67c448f343c509b222",
+  "combatInstanceId": "97b48d8c49ac4b01be063e3e9fc684ed",
+  "finalSelectedHealth": [
+    {
+      "entityId": 100046423,
+      "generation": 1,
+      "lifeId": 1,
+      "targetRevision": 5,
+      "hp": 0,
+      "maxHp": 100
+    },
+    {
+      "entityId": 100013349,
+      "generation": 2,
+      "lifeId": 2,
+      "targetRevision": 6,
+      "hp": 100,
+      "maxHp": 100
+    },
+    {
+      "entityId": 100046417,
+      "generation": 1,
+      "lifeId": 1,
+      "targetRevision": 5,
+      "hp": 0,
+      "maxHp": 100
+    }
+  ],
+  "requiresExternalHostRestartReceipt": false,
+  "elapsedSeconds": 64.456,
+  "hostStarted": false,
+  "engineStarted": false,
+  "bearersPersisted": false
+}

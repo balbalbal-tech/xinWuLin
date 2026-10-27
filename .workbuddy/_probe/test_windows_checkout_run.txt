@@ -1,0 +1,14 @@
+﻿python.exe : Traceback (most recent call last):
+所在位置 行:445 字符: 34
++ ... fix; $out = & "C:\Users\miao\.workbuddy\binaries\python\versions\3.13 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\temp-fix\test_windows_checkout.py", line 32, in <module>
+    check((backup/'before/source/a.cs').read_bytes()==before['source/a.cs'],'ba
+ckup exact BOM and CRLF bytes')
+                                                      ~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'source/a.cs'
+EXIT=1

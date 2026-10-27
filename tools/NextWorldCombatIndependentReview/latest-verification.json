@@ -1,0 +1,36 @@
+{
+  "path": "verification-runs/20261026T181513Z",
+  "receipt": {
+    "status": "PASS",
+    "runs": [
+      {
+        "name": "fixed",
+        "expectedFailures": [],
+        "actualFailures": [],
+        "tests": 56,
+        "exitCode": 0
+      },
+      {
+        "name": "deliberate-null-guard-removal",
+        "expectedFailures": [
+          "no_null_authentication_bypass"
+        ],
+        "actualFailures": [
+          "no_null_authentication_bypass"
+        ],
+        "tests": 56,
+        "exitCode": 1
+      },
+      {
+        "name": "fixed-restored",
+        "expectedFailures": [],
+        "actualFailures": [],
+        "tests": 56,
+        "exitCode": 0
+      }
+    ],
+    "mutationIsDeliberateNotHistoricalProduction": true,
+    "usesFakeJournalAndGeometry": true,
+    "realHostOrDurabilityVerified": false
+  }
+}

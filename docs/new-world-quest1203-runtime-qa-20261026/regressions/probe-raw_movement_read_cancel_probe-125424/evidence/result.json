@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "fresh_entry_required",
+      "passed": true
+    },
+    {
+      "name": "Read_issued_during_real_inflight_move",
+      "passed": true,
+      "position": {
+        "clientMapId": 1,
+        "runtimeMapId": 1000001,
+        "mapEpoch": 2,
+        "revision": 3,
+        "x": 61.443507619607956,
+        "z": -40.268605635879226
+      }
+    },
+    {
+      "name": "Read_no_capability_no_receipt",
+      "passed": true
+    }
+  ],
+  "errorType": "EOFError",
+  "error": "transport_or_arrival_timeout",
+  "engineStarted": false,
+  "listenersStarted": false
+}

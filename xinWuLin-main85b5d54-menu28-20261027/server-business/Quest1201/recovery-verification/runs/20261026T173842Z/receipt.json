@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "runUtc": "20261026T173842Z",
+  "checks": [
+    {
+      "name": "storage",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 54,
+      "failed": 0
+    },
+    {
+      "name": "authority",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 68,
+      "failed": 0
+    },
+    {
+      "name": "durability",
+      "exitCode": 0,
+      "status": "PASS",
+      "passed": 50,
+      "failed": 0
+    }
+  ],
+  "sourceUnchanged": true,
+  "sourcePins": [
+    {
+      "path": "authority/QuestAuthority.cs",
+      "bytes": 24741,
+      "sha256": "d4edb696acade6b95dbef0ebbd1fe023cd5ba67421373599dee9395c07ff04cf",
+      "gitBlob": "df2e70026244223097a68bfd0da4babc1a8f4540"
+    },
+    {
+      "path": "authority/QuestAuthority.csproj",
+      "bytes": 356,
+      "sha256": "172119ff9d4ae5f18866fbb8616f3a13a9d5df4d27f20ef8250f90317ac8a1bf",
+      "gitBlob": "c33e6a80a4abfe824ba9e8efb02b7618757ed214"
+    },
+    {
+      "path": "durability/QuestStoreDurability.cs",
+      "bytes": 10304,
+      "sha256": "7255e9a38dc41bfe34218d4bbe036595016725ae36acd58ddc072b94ed61c26e",
+      "gitBlob": "3cf8f90c28f76c8e70d576ecb3f479424ba17991"
+    },
+    {
+      "path": "durability/QuestStoreDurability.csproj",
+      "bytes": 356,
+      "sha256": "1729f3a611943023e2ec1bc6c1c3e98724daad685bab1179f9900ecb4a04e1cd",
+      "gitBlob": "ea6c2faf57adddfaf92614ac74a502527c5cc344"
+    },
+    {
+      "path": "model/Quest1201FrozenModel.csproj",
+      "bytes": 233,
+      "sha256": "2a762d7b6a4ac845283e55ac0c6be237b5aa9686834d3c3c9b23abb6fd9146d7",
+      "gitBlob": "a016018f6e56ebedf7509bae807ec14bc1d8f4e2"
+    },
+    {
+      "path": "model/QuestModel.cs",
+      "bytes": 21702,
+      "sha256": "a935a8cc6b5386713e564b63a14476d4296dbe9a9d4916112cae3caf854956e2",
+      "gitBlob": "5131618db45a25fd5ee5784e534e00d01bcb42b2"
+    },
+    {
+      "path": "storage/FreshQuestStateStore.cs",
+      "bytes": 24167,
+      "sha256": "3c00187c4a94a2478f7a04105cdb37bc6c0647fc97e7599606cf962a275adc97",
+      "gitBlob": "dff0972aad2359df7fa44dd96a78b4ed426c2f33"
+    },
+    {
+      "path": "storage/QuestStore.csproj",
+      "bytes": 402,
+      "sha256": "6bc77c5bec4203d72d0522c0761e988b9491a5cf57b1a9df9307ed4c1a07fc5d",
+      "gitBlob": "0e9231cf00173135e0fa6c16604692f1e2897247"
+    },
+    {
+      "path": "storage/QuestStoreContracts.cs",
+      "bytes": 1345,
+      "sha256": "68703e28de94b68ee5ddcacbaa3f4e14494816180864311437712e5fd686e333",
+      "gitBlob": "c98b2fbd957d70d604755f00b058bfe775b895ae"
+    }
+  ],
+  "policySha256": "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7",
+  "windowsNativeExecution": "NOT_RUN",
+  "engineExecution": "NOT_RUN",
+  "powerLossClaim": false
+}

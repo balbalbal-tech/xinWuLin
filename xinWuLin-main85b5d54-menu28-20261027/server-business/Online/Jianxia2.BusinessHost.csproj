@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ModernLua/Jianxia2.BusinessScripts.csproj" /><ProjectReference Include="../../shared/Jianxia2.Shared.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" /><InternalsVisibleTo Include="Jianxia2.Tools.EquipmentCandidates" /></ItemGroup>
+  <ItemGroup><Content Include="Adventure/Resources/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterStory/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="CityTour/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterTraining/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="NoviceHunting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterTown/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/PassiveAdmission1228/Admission1228.csproj" />
+    <ProjectReference Include="../../server/GS/Lifecycle/GsFoundation.Lifecycle.csproj" />
+    <ProjectReference Include="../../server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj" />
+    <Content Include="CombatSkills/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup><Content Include="OrdinaryCrafting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="FactionTravel/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="CombatTestMap/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /><Content Include="CombatTestItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <ProjectReference Include="../../server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/WalkStep/GsFoundation.WalkStep.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../runtime/MobileMetric/Jianxia2.MobileMetric.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj" /><ProjectReference Include="../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/PlayerPreCheckerLeaves/GsFoundation.PlayerPreCheckerLeaves.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/WorldSetTime24/GsFoundation.WorldSetTime24.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/SystemTimeTask/Recovered.SystemTimeTask.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="MobileMedicine/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/PlayerZeroAttackSource/GsFoundation.PlayerZeroAttackSource.csproj" />
+    <ProjectReference Include="../../server/GS/PlayerBaseRecordSource/GsFoundation.PlayerBaseRecordSource.csproj" />
+    <EmbeddedResource Include="../../server/GS/PlayerBaseAttributes/Resources/original/settings/player/faction_bounce.txt" LogicalName="MobileEquipmentCombat.OriginalFactionBounce" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/SourceLoop/GsFoundation.SourceLoop.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../runtime/MobileSourceMovementOrder/Jianxia2.MobileSourceMovementOrder.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="SourceItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tests/ExportSkillManaDefinitions/OriginalManaBatch.cs" Link="ActiveSkills/BoundedOriginalManaReader.cs" />
+    <Content Include="../../config/runtime-skill-sources/**/*" Link="config/runtime-skill-sources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment.v1.json" LogicalName="ConfiguredEquipment.Selection" />
+    <EmbeddedResource Include="CombatTestItems/Resources/full-source-tables.json" LogicalName="ConfiguredEquipment.SourceTables" />
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-appearance-contract.json" LogicalName="ConfiguredEquipment.Appearance" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/source-skill-catalog-v1.json" LogicalName="SourceSkills.MasterTable" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="../../config/source-populations-v1/*.json" Link="config/source-populations-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/catalog.json" LogicalName="CombatTestItems.LegacySelection" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/appearance-weapons.catalog.json" LogicalName="CombatTestItems.AppearanceSelection" /></ItemGroup>
+<ItemGroup><Content Update="CombatTestItems/Resources/configured-consumables.v1.json" CopyToPublishDirectory="PreserveNewest" /><EmbeddedResource Include="CombatTestItems/Resources/configured-consumables.v1.json" LogicalName="ConfiguredConsumables.Selection" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/type1-primary-parameters.v1.json" LogicalName="SourceType1Primary.Parameters" /></ItemGroup>
+  <ItemGroup><Content Update="CombatTestItems/Resources/new-consumable-cooldown.v1.json" CopyToPublishDirectory="PreserveNewest" /><EmbeddedResource Include="CombatTestItems/Resources/new-consumable-cooldown.v1.json" LogicalName="NewConsumableCooldown.Policy" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/type1-primary-execution.v1.json" LogicalName="Type1Primary.ExecutionRegistry" /></ItemGroup>
+  <!-- Reuse the existing pinned GS table; raw4 admission is grant-only, not item-use execution. -->
+  <ItemGroup><Content Include="CityTour/Resources/original/settings/item/other.txt" Link="SourceItems/Resources/original/settings/item/other.txt" TargetPath="SourceItems/Resources/original/settings/item/other.txt" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-directory.v1.json" LogicalName="ConfiguredEquipment.Directory" />
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-definitions-1.v1.json" LogicalName="ConfiguredEquipment.Definitions.1" />
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-definitions-2.v1.json" LogicalName="ConfiguredEquipment.Definitions.2" />
+    <EmbeddedResource Include="CombatTestItems/Resources/configured-equipment-definitions-3.v1.json" LogicalName="ConfiguredEquipment.Definitions.3" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../config/skill-configuration/all-source-skills.v1.json.gz" LogicalName="SourceSkills.ConfigurationCoverage" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../config/item-configuration/all-source-items.v1.parts.json" LogicalName="SourceItems.FullConfiguration.Manifest" />
+<EmbeddedResource Include="../../config/item-configuration/chunks/*.bin" LogicalName="SourceItems.FullConfiguration.%(Filename)" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/playable-stage-topology.v1.json" LogicalName="PlayableStages.Topology" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../config/combat-test/monster-field-policy.v1.json" LogicalName="CombatTestMonster.FieldPolicy" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="StarterStory/Resources/current-task-admission-policy.v1.json" LogicalName="StarterStory.CurrentAdmissionPolicy" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/combat-test-inventory-limits.v1.json" LogicalName="CombatTestItems.InventoryLimits" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/luohan-child-levels.v1.json" LogicalName="ConfiguredChildLevels.Luohan177178" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/existing-child-l1-levels.v1.json" LogicalName="ConfiguredChildLevels.ExistingL1" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/fuhu-l1-row.v1.json" LogicalName="ConfiguredRootLevels.Fuhu46L1" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/ordinary-l1-rows.v1.json" LogicalName="ConfiguredRootLevels.Ordinary1_2_3_6L1" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ActiveSkills/Resources/daxumi-l1-row.v1.json" LogicalName="ConfiguredRootLevels.Daxumi41L1" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Quest1201/authority/QuestAuthority.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj" /><ProjectReference Include="../CombatHealthReplication/CombatHealthReplication.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../WorldCombatQuestAggregate1203/store/CombatQuestAggregate1203.csproj" /><ProjectReference Include="../WorldGuide1203Authority/src/Adapter.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../All31MonsterRegistry/src/All31Registry.csproj" /><ProjectReference Include="../All31Combat/core/All31Combat.csproj" /><ProjectReference Include="../All31CombatAggregate/store/All31CombatAggregate.csproj" /></ItemGroup>
+  <!-- ManualLevelSessionOnline.cs is included once by the default SDK Compile glob.
+       Do not reference the test ManualLevelAuthority project: Shared owns the DTOs. -->
+  <ItemGroup>
+    <ProjectReference Include="../All31ManualLevelAggregate/store/All31CombatAggregate.csproj" />
+    <ProjectReference Include="../ManualLevelLedger/core/ManualLevelLedger.csproj" />
+    <ProjectReference Include="../GenericQuestCore/core/GenericQuestCore.csproj" />
+  </ItemGroup>
+</Project>
+

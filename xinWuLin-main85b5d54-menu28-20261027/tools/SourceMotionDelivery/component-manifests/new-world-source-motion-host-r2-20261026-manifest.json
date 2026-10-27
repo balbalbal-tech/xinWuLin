@@ -1,0 +1,418 @@
+{
+  "kind": "NEW-client-only-server-receipt-source-motion-v2-import-contract-fix",
+  "createdUtc": "2026-10-26T21:49:52.417967+00:00",
+  "state": "COMPILED_AND_STATIC_PURE_TESTED_READY_FOR_ROOT_ENGINE_QA",
+  "publication": "NOT_PUBLISHED_GIT_UPLOAD_PAUSED_USER_APPROVAL_PENDING",
+  "serverChanged": false,
+  "defaultProfilesChanged": false,
+  "oldBaseline": {
+    "path": "new-world-quest1203-host-20261026/manifest.json",
+    "bytes": 72016,
+    "sha256": "f1e0bf39df634e39991501f8e49d8240b32243af1bc6e7b0f22508ba98743e2a"
+  },
+  "adapterManifest": {
+    "path": "new-world-combat-source-motion-20261026/manifest.json",
+    "bytes": 5587,
+    "sha256": "6257fb92f8a4b09367463cbe4c1bae0c327ff98fb0f3681916be1b9bd4a13b84"
+  },
+  "adapterCorrectionManifest": {
+    "path": "new-world-combat-source-motion-r2-20261026/manifest.json",
+    "bytes": 2011,
+    "sha256": "2ddb16ca4e43d214f1bf5fa10c01bef8d5687e7301981c0ccc4fa1e336d8684f"
+  },
+  "previousCandidateManifest": {
+    "path": "new-world-source-motion-host-20261026/manifest.json",
+    "bytes": 16910,
+    "sha256": "2e2b223ba6e9a7bcee6a72ffc3cdd4406ea3712e02b7ab4c72e71c9aae9d9656"
+  },
+  "files": [
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.SourceMotion.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.SourceMotion.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.SourceMotion.cs",
+      "bytes": 713,
+      "sha256": "4651c4af602245b54c251ef2fbfb4042041459bbc5fe764cc73db79a562e0ca3",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/NewWorldCombatMotionState.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/NewWorldCombatMotionState.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/NewWorldCombatMotionState.cs",
+      "bytes": 4484,
+      "sha256": "2cc8bdc930d41d181b460035d6b87b231f3ab0dcbf352c73a16c6a7be89fac7f",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/NewWorldCorpseWindow.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/NewWorldCorpseWindow.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/NewWorldCorpseWindow.cs",
+      "bytes": 791,
+      "sha256": "47cf1165c03cdc1b4c29057e4938ab45d954ad257ab33a5106b2559be87687b6",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/NewWorldImportedMotionContract.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/NewWorldImportedMotionContract.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/NewWorldImportedMotionContract.cs",
+      "bytes": 4485,
+      "sha256": "92b78625551fdc068a66a4e06eee4c85801b07a1047daf9a78be6f39e512985d",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "bytes": 4579,
+      "sha256": "2b50149178cf7021e6b5347a69e701acee83cd2ad9aa455c2f031d26db586d86",
+      "baselineSha256": "51f2d7f522232362d6093648b7867d877871c9a2ebd8a8f96169d6af000e8670"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+      "bytes": 3007,
+      "sha256": "e039ccf80a10bfa79035632a2de0db0527856cab4081196937cc3e2fba573730",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 34553,
+      "sha256": "ed770652b5c853113fa5739628f5785d37ccbd318105167c99f80abd7690d93f",
+      "baselineSha256": "202d97cd45532faa5415fce55c4d44118919be39e102491fb97b04dcad92be0a"
+    },
+    {
+      "path": "client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/World/ActorView.NewWorldSourceMotion.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/World/ActorView.NewWorldSourceMotion.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/World/ActorView.NewWorldSourceMotion.cs",
+      "bytes": 7249,
+      "sha256": "8c6a47c0e70c2b05cd81b529f55f933d88276ff5f1941ced0bd2e990c68fc915",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/World/NewWorldSourceMotionAssets.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/World/NewWorldSourceMotionAssets.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/World/NewWorldSourceMotionAssets.cs",
+      "bytes": 1840,
+      "sha256": "40aebaf4944401e61bf94f0de6a34cb2e67fbbfc3ed75bb2366a333900ea50b3",
+      "baselineSha256": null
+    },
+    {
+      "path": "client/World/NewWorldSourceMotionPresentation.cs",
+      "sourcePath": "new-world-source-motion-host-r2-20261026/overlay/client/World/NewWorldSourceMotionPresentation.cs",
+      "physicalPath": "new-world-source-motion-host-r2-20261026/build/client/World/NewWorldSourceMotionPresentation.cs",
+      "bytes": 3603,
+      "sha256": "0742137e5ada475be44978bb12268f74288de6a5377998020c621072421b48d9",
+      "baselineSha256": null
+    }
+  ],
+  "physicalClientProject": {
+    "path": "new-world-source-motion-host-r2-20261026/build/client/Client.csproj",
+    "bytes": 80222,
+    "sha256": "99caeb05b8ddf6a1bb02af78bcb56a8f0059ecea4f87f96df00058244289f216"
+  },
+  "physicalSourceInputs": {
+    "path": "new-world-source-motion-host-r2-20261026/source-inputs.json",
+    "bytes": 375774,
+    "sha256": "7a103f953218f3a13555b15cf2011bb1d3eaace92c066f2695a142f4cb8a69d3"
+  },
+  "runtime": {
+    "client": {
+      "path": "new-world-source-motion-host-r2-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.dll",
+      "bytes": 13612544,
+      "sha256": "2203e347eb0db0c5d5ef90067641b685790d631ab567c36e93a7002129eb6e79"
+    },
+    "clientPdb": {
+      "path": "new-world-source-motion-host-r2-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.pdb",
+      "bytes": 3929548,
+      "sha256": "70188ce70ba60f5032df7fdb5c87fcefa43c363a1e375ef025df97cffe3bebee"
+    },
+    "unchangedHost": {
+      "path": "new-world-quest1203-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 15306752,
+      "sha256": "8a31a1986f2370909e7366e2c680f9659ff1f476bf7c49411c5bdf1853925c0f"
+    },
+    "unchangedHostPdb": {
+      "path": "new-world-quest1203-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+      "bytes": 1275668,
+      "sha256": "f3b7c12cfb3b41b64fbb9b22e94c5297b04c3d8a84c673b448f1bddf4e3d824d"
+    },
+    "shared": {
+      "path": "new-world-source-motion-host-r2-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Shared.dll",
+      "bytes": 2647552,
+      "sha256": "31cfce51483c2be0bf8cdf51582f93e83b704e01a119ae8d8ae7757b5cf11cf4"
+    }
+  },
+  "launch": {
+    "clientProject": "new-world-source-motion-host-r2-20261026/build/client",
+    "appendClientOnly": [
+      "--configured-world-source-motion",
+      "new-server-receipt-source-v1"
+    ],
+    "requiresExistingCombatMode": true,
+    "guideOptional": true,
+    "serverOptionAdded": false
+  },
+  "runtimeAssetDependencies": [
+    {
+      "resource": "res://assets/characters/player_unity_1011.gltf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/player_unity_1011.gltf",
+      "bytes": 736301,
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa"
+    },
+    {
+      "resource": "res://assets/characters/player_unity_1011.bin",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/player_unity_1011.bin",
+      "bytes": 1460480,
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9"
+    },
+    {
+      "resource": "res://assets/characters/textures/af1faf2ca7b9174e.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "bytes": 8323,
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce"
+    },
+    {
+      "resource": "res://assets/characters/textures/4f4ab5e83064641f.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/4f4ab5e83064641f.png",
+      "bytes": 10499,
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d"
+    },
+    {
+      "resource": "res://assets/characters/textures/4b84bbe1fba37b93.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "bytes": 34050,
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e"
+    },
+    {
+      "resource": "res://assets/characters/textures/3ed8a31e4e6956c4.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "bytes": 23511,
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95"
+    },
+    {
+      "resource": "res://assets/characters/monster_10019.gltf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/monster_10019.gltf",
+      "bytes": 190395,
+      "sha256": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac"
+    },
+    {
+      "resource": "res://assets/characters/monster_10019.bin",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/monster_10019.bin",
+      "bytes": 301512,
+      "sha256": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820"
+    },
+    {
+      "resource": "res://assets/characters/textures/8de1104bbce1fa20.png",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/textures/8de1104bbce1fa20.png",
+      "bytes": 17560,
+      "sha256": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8"
+    },
+    {
+      "resource": "res://assets/characters/manifest.json",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+    },
+    {
+      "resource": "res://assets/fonts/simhei.ttf",
+      "source": "new-world-quest1201-host-20261026/build/client/assets/fonts/simhei.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    },
+    {
+      "resource": "res://SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "source": "new-world-combat-source-motion-20261026/overlay/client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30"
+    },
+    {
+      "resource": "res://SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "source": "endurance-camp-host/checkout/client/SkillVisual/Unarmed/Source/unarmed-m1.json",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30"
+    }
+  ],
+  "checks": [
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/options-tests.log",
+      "bytes": 75,
+      "sha256": "5e2a5bcbcd740fd9241fe8370ca6fe8f8b802034fe00352f7afc611a81bc59eb"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/motion-tests.log",
+      "bytes": 256,
+      "sha256": "8909b8a34ccaf759ec35efa5ab5c51f10592ee8fd9182144c4173afc6de1ca76"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/static-boundaries.json",
+      "bytes": 1182,
+      "sha256": "29b292fba2e83a57500403a4ecefb368de3fefa1add574a942483bad941fddf4"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/complete-resource-closure.json",
+      "bytes": 7020737,
+      "sha256": "5166f5cd46fd79b7382065c03644b31ae9b5a86b4481a56c99c60ea5dcdc9114"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/client-build.log",
+      "bytes": 384,
+      "sha256": "0cc7192b1350f6876381a78da1abd19793a1c6a583306b4d605cdb63250f974f"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/client-pdb-proof.json",
+      "bytes": 1135634,
+      "sha256": "48de8df02827198e44729478c4f5975d47253fd48b419ce0b0e275f2e914d1c0"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/pdb-audit.log",
+      "bytes": 166,
+      "sha256": "5ef4d07175031d34c9b938c687c16a54b0ee49ca33d7a9ad7f6ac1bae853d844"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/script-path-proof.json",
+      "bytes": 16161,
+      "sha256": "84d9ae11e339cb46b296094ed00571b386e9d9654e651173547b10a050f2e5c9"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/debug-stage.json",
+      "bytes": 2718,
+      "sha256": "55cf7f662bac445d28f2911b0dbeba4f4251f6ef8db0e1515172df6067b45722"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/frozen-baselines-integrity.json",
+      "bytes": 773,
+      "sha256": "d1d119e020d554cdc4009bc38b895776ed6de13cb3575e6315f0f98cdfd1d3b8"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/baseline-pins.json",
+      "bytes": 7804378,
+      "sha256": "3713cad373284602ef2c3e4bf071a20f9ebd3927b9bc90ec0060e89e71b1295f"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/delta-files.json",
+      "bytes": 5467,
+      "sha256": "f451afd2194bf336e0341561e1e49a0af6f186edbb9daf29c1dfd02941246158"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/r1-history-integrity.json",
+      "bytes": 757,
+      "sha256": "bbb51c1ba0ea4aa5d7fbaa59b050f93453f2faecb3d8e3ce75b0ddbad68fdc94"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/import-contract-manifest.json",
+      "bytes": 553,
+      "sha256": "9dacc34a59640b13a3ce656a1c4bc92344d7b80106c31591bb0c8811c7803cd2"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/import-contract-tests.log",
+      "bytes": 152,
+      "sha256": "7998d2ebed043503d63c7444adb1e0432318dd59cc2e122ebd46fe3f7d9c1d26"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/import-contract/actual-import.json",
+      "bytes": 17642,
+      "sha256": "14a3a4bfc78961ae434d457c4315f1b1fb716cc44b23d2205dcdf58d1e02a99d"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/results/import-contract/omitted-source-vs-rest.json",
+      "bytes": 61572,
+      "sha256": "d9606a509cf13c9137dcdff97b8f066431f621c946c75ef917df6f5d6bc6030c"
+    }
+  ],
+  "documentation": {
+    "path": "new-world-source-motion-host-r2-20261026/README.md",
+    "bytes": 5820,
+    "sha256": "69aef32b89d98de183d6d9d43fa147d5604617182748155ee3e2b4db56033eea"
+  },
+  "buildScripts": [
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/build.sh",
+      "bytes": 570,
+      "sha256": "a48390884588a4e591bd8d11bfc83e0e8b639da94bd0d106baf8c473c8d2126f"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/finish_proofs.py",
+      "bytes": 3048,
+      "sha256": "fc30ad7c2074a202f14d59f65d6fff295ee2e9195b9c4ee4e7df67ea713cf802"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/freeze.py",
+      "bytes": 5225,
+      "sha256": "ce6f7e780c31ce01cdabc0aceb1642a1756932290f3443e7ac64dc1405b52d9f"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/integrate.py",
+      "bytes": 4036,
+      "sha256": "b7e8259f4f0d99646fb174c2edd1713d1d27e6b48af1e0a649168709c2816148"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/prepare.py",
+      "bytes": 2272,
+      "sha256": "95c32c64126e8a493d541747b5e28d6f10f16ba7928d74440004b5f1a706b5f7"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/stage_import_contract.py",
+      "bytes": 1400,
+      "sha256": "7fecafdf2319d1aa8dde53766ecd4a15ecf866001a9511ac30caac46e136f334"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/static_boundaries.py",
+      "bytes": 5152,
+      "sha256": "4b0a31d78bc32ef0e25b8a752f70d98fbc38b3e1d2e1ac745e4934a5b549de72"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/verify_closure.py",
+      "bytes": 3574,
+      "sha256": "67ac09675f9121c9ba2864436554871916463843b059012571f4428d585e5a80"
+    },
+    {
+      "path": "new-world-source-motion-host-r2-20261026/scripts/verify_history.py",
+      "bytes": 1401,
+      "sha256": "7fdc1c630f012787b2ceeb2aa0f70ce86dc916bfac45891a0f3e38c4c7b8aca9"
+    }
+  ],
+  "verification": {
+    "clientBuild": "PASS_ZERO_WARNINGS_ERRORS",
+    "pdbDocuments": 3347,
+    "explicitPhysicalInputs": 1159,
+    "scriptPaths": 353,
+    "optionTests": 15,
+    "pureMotionAssertions": 488,
+    "strictImportedTrackContractTests": 33,
+    "actualImportedFixtureTests": 2,
+    "staticIntegrationChecks": 26,
+    "baselineAssets": 20731,
+    "declaredMotionResources": 12,
+    "totalMotionResourcesWithOriginalExternalJson": 13,
+    "missingDependencyNegativeTests": 13,
+    "engine": "NOT_RUN_ROOT_ONLY",
+    "actualSkeletonMotion": "NOT_RUN_ROOT_ONLY",
+    "windowsGpu": "NOT_RUN"
+  },
+  "temporaryDifferences": [
+    "Starts source empty-hand attack and target hurt/death together only after accepted server receipt plus complete applied HP; not original timing",
+    "Wulai model is source placeholder for1087; seven Nub paths/21 channels absent;99 retained GLTF channels versus optimized actual hurt22/death25 Godot tracks; all99 source channels require independent runtime pose oracle",
+    "NEW clip-duration corpse visibility remains server Dead/non-pickable; respawn/cancel invalidates window",
+    "Preserves last navigation facing; target-facing not yet implemented",
+    "No gameplay damage prediction, no changes to HP, quest, rewards, protocol or authoritative Actor position",
+    "No claim original combat, complete skeleton or all scenes fully recovered"
+  ]
+}

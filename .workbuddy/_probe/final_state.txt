@@ -1,0 +1,21 @@
+﻿== git remote -v ==
+origin	https://github.com/balbalbal-tech/xinWuLin.git (fetch)
+origin	https://github.com/balbalbal-tech/xinWuLin.git (push)
+
+== status -sb ==
+## main...origin/main
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/
+
+== log --oneline -3 ==
+70327390 Apply cumulative source overlay to storage-preview final state
+1961fd43 Fix default server project compilation boundaries
+ee0b271a Add source-backed city story to click-only adventure
+
+== rev-parse origin/main ==
+70327390dc5e4071ee8296ab98157fa1f230eeb2
+== reflog origin/main (top3) ==
+70327390 refs/remotes/origin/main@{0}: 
+70327390 refs/remotes/origin/main@{1}: fetch origin main: fast-forward
+70327390 refs/remotes/origin/main@{2}: fetch https://github.com/balbalbal-tech/xinWuLin.git refs/heads/main:refs/remotes/origin/main: fast-forward
+

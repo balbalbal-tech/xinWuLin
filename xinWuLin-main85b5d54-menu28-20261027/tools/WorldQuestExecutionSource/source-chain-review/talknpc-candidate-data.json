@@ -1,0 +1,5458 @@
+{
+  "schemaVersion": 1,
+  "sourceTableRows": 844,
+  "sourceDialogueRows": 3194,
+  "inputPins": {
+    "population-task-acceptance-matrix-20261026/decoded-npc-quest-source.json": {
+      "bytes": 2710536,
+      "sha256": "bc43e12f9eae3b81ebd4da2c3fa177a67c1a15ac72df549c54f9eb6240a6dee0"
+    },
+    "population-task-acceptance-matrix-20261026/config/population-task-acceptance.v1.json": {
+      "bytes": 8299520,
+      "sha256": "ed5e1dc497bfea2848c703c54de245a3b5d476b60cb45ef0e441b7466b5f8fa3"
+    },
+    "population-task-acceptance-matrix-20261026/input-pins.json": {
+      "bytes": 13188,
+      "sha256": "1c7a8f7f03d622fe622d01795d65bbf6fd8c715e5858b717ee38087f971ca721"
+    },
+    "population-task-acceptance-matrix-20261026/evidence/npc-quest-table-decode-receipts.json": {
+      "bytes": 1179,
+      "sha256": "f0dbe0a5b6387b1b63aa26b3d1e7c45793ff2a55a5516ab6a56083db4e4b162b"
+    }
+  },
+  "singleTalkNpcRows": 229,
+  "classificationCounts": {
+    "NULL_CONDITION_IDS": 157,
+    "UNSUPPORTED_STATIC_OBJECT_TYPE": 44,
+    "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS": 28
+  },
+  "singleTalkNpcCandidates": [
+    {
+      "questId": 1,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 2,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 4,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 5,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 6,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 7,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 8,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 9,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 10,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 13,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 16,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 17,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 21,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 23,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 24,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 26,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 27,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 30,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 31,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 32,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 33,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 374,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          26154
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 26154,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 379,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1809
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1809,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 387,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24920
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24920,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 390,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18571
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18571,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 395,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 399,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24920
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24920,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 400,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          16745
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          400100
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 16745,
+          "matches": [
+            {
+              "entityId": 100016745,
+              "sourceSpawnId": 16745,
+              "prototypeId": 1802,
+              "clientMapId": 42,
+              "name": "剑童"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 405,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          19921
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 19921,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 411,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24920
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24920,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 421,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 430,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 434,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 435,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 440,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 447,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 457,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 459,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 463,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          19901
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 19901,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 468,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1807
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1807,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 487,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1188
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1188,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 490,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          14784
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 14784,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 493,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1203
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1203,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 502,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1142
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1142,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 518,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          13674
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 13674,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 529,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18906
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18906,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 531,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1252
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1252,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 537,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 540,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 549,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          15536
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 15536,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 550,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          13674
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 13674,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 553,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          14784
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 14784,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 560,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          13883
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 13883,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 562,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 567,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          14784
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 14784,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 569,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18082
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18082,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 571,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          20251
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 20251,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 573,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 577,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 580,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 604,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 607,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 611,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 613,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 614,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 621,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 623,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 626,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 628,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 630,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 633,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 634,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 638,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 642,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 643,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 644,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 650,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 655,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24836
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24836,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 659,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24859
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24859,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 665,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 668,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18091
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18091,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 672,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 677,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18079
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18079,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 682,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 686,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1789
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          686300
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1789,
+          "matches": [
+            {
+              "entityId": 100025760,
+              "sourceSpawnId": 25760,
+              "prototypeId": 1789,
+              "clientMapId": 26,
+              "name": "九头金凤"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 687,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 692,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          20622
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 20622,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 696,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18063
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          696400
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18063,
+          "matches": [
+            {
+              "entityId": 100018063,
+              "sourceSpawnId": 18063,
+              "prototypeId": 1385,
+              "clientMapId": 29,
+              "name": "夏侯莲"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 698,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 701,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 704,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 705,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 710,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 714,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 724,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 728,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 729,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 740,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 742,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 743,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 747,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 749,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1793
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1793,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 750,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18091
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18091,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 766,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18089
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18089,
+          "matches": [
+            {
+              "entityId": 100018089,
+              "sourceSpawnId": 18089,
+              "prototypeId": 1379,
+              "clientMapId": 29,
+              "name": "李进勇"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 769,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18061
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18061,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 774,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          21191
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 21191,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 775,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18089
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18089,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 777,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          21190
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 21190,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 779,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          21191
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 21191,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 781,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18082
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18082,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 783,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          20251
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 20251,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 785,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 789,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 792,
+      "classification": "UNSUPPORTED_STATIC_OBJECT_TYPE",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          18068
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 18068,
+          "matches": []
+        }
+      ]
+    },
+    {
+      "questId": 802,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 811,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 812,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 813,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 817,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 818,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 824,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 826,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 827,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 829,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 830,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 834,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          24914
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          834300
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 24914,
+          "matches": [
+            {
+              "entityId": 100024914,
+              "sourceSpawnId": 24914,
+              "prototypeId": 1717,
+              "clientMapId": 36,
+              "name": "莫秋风"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 836,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 837,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 847,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 858,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 862,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 867,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 873,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 877,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 885,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 889,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 896,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 898,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 901,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 906,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 916,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 919,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 922,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 925,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 926,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 932,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 933,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 934,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 938,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 939,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 942,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 943,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1047,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1049,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1051,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1052,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1055,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1056,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1057,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1058,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          35288
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          1058200
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 35288,
+          "matches": [
+            {
+              "entityId": 100035288,
+              "sourceSpawnId": 35288,
+              "prototypeId": 1911,
+              "clientMapId": 2,
+              "name": "武林盟长老百晓生"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1059,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1060,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1061,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1062,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1063,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1064,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1101,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1105,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1108,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1120,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1129,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1130,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1201,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1002
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1201200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1002,
+          "matches": [
+            {
+              "entityId": 100013420,
+              "sourceSpawnId": 13420,
+              "prototypeId": 1002,
+              "clientMapId": 1,
+              "name": "少林俗家首座玄悲"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1204,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1003
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1204200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1003,
+          "matches": [
+            {
+              "entityId": 100013421,
+              "sourceSpawnId": 13421,
+              "prototypeId": 1003,
+              "clientMapId": 1,
+              "name": "少林禅宗首座玄晦"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1207,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1004
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1207200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1004,
+          "matches": [
+            {
+              "entityId": 100013422,
+              "sourceSpawnId": 13422,
+              "prototypeId": 1004,
+              "clientMapId": 1,
+              "name": "少林武宗首座玄苦"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1210,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1005
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1210200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1005,
+          "matches": [
+            {
+              "entityId": 100013419,
+              "sourceSpawnId": 13419,
+              "prototypeId": 1005,
+              "clientMapId": 1,
+              "name": "峨眉佛家首座慧心"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1213,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1006
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1213200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1006,
+          "matches": [
+            {
+              "entityId": 100013418,
+              "sourceSpawnId": 13418,
+              "prototypeId": 1006,
+              "clientMapId": 1,
+              "name": "峨眉俗家首座慧音"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1216,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1013
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1216200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1013,
+          "matches": [
+            {
+              "entityId": 100013423,
+              "sourceSpawnId": 13423,
+              "prototypeId": 1013,
+              "clientMapId": 1,
+              "name": "唐门首座唐天啸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1219,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1011
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1219200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1011,
+          "matches": [
+            {
+              "entityId": 100013425,
+              "sourceSpawnId": 13425,
+              "prototypeId": 1011,
+              "clientMapId": 1,
+              "name": "唐门任侠首座唐晋"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1222,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1010
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1222200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1010,
+          "matches": [
+            {
+              "entityId": 100013426,
+              "sourceSpawnId": 13426,
+              "prototypeId": 1010,
+              "clientMapId": 1,
+              "name": "五毒邪侠首座吴言"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1225,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1008
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1225200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1008,
+          "matches": [
+            {
+              "entityId": 100013428,
+              "sourceSpawnId": 13428,
+              "prototypeId": 1008,
+              "clientMapId": 1,
+              "name": "五毒蛊师首座柳新竹"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1228,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1055
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1228200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1055,
+          "matches": [
+            {
+              "entityId": 100013445,
+              "sourceSpawnId": 13445,
+              "prototypeId": 1055,
+              "clientMapId": 1,
+              "name": "丐帮净衣首座马靖生"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1231,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1056
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1231200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1056,
+          "matches": [
+            {
+              "entityId": 100013444,
+              "sourceSpawnId": 13444,
+              "prototypeId": 1056,
+              "clientMapId": 1,
+              "name": "丐帮污衣首座宋元安"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1234,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1058
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1234200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1058,
+          "matches": [
+            {
+              "entityId": 100013443,
+              "sourceSpawnId": 13443,
+              "prototypeId": 1058,
+              "clientMapId": 1,
+              "name": "杨门枪骑首座杨宗保"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1237,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1059
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1237200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1059,
+          "matches": [
+            {
+              "entityId": 100013442,
+              "sourceSpawnId": 13442,
+              "prototypeId": 1059,
+              "clientMapId": 1,
+              "name": "杨门弓骑首座穆桂英"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1240,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1046
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1240200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1046,
+          "matches": [
+            {
+              "entityId": 100013446,
+              "sourceSpawnId": 13446,
+              "prototypeId": 1046,
+              "clientMapId": 1,
+              "name": "武当道家首座俞振生"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1243,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1047
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1243200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1047,
+          "matches": [
+            {
+              "entityId": 100013447,
+              "sourceSpawnId": 13447,
+              "prototypeId": 1047,
+              "clientMapId": 1,
+              "name": "武当俗家首座代剑州"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1246,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1044
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1246200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1044,
+          "matches": [
+            {
+              "entityId": 100013450,
+              "sourceSpawnId": 13450,
+              "prototypeId": 1044,
+              "clientMapId": 1,
+              "name": "昆仑天师首座秦不智"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1249,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1042
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1249200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1042,
+          "matches": [
+            {
+              "entityId": 100013452,
+              "sourceSpawnId": 13452,
+              "prototypeId": 1042,
+              "clientMapId": 1,
+              "name": "昆仑剑尊首座云望仙"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1252,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1024
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1252200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1024,
+          "matches": [
+            {
+              "entityId": 100013411,
+              "sourceSpawnId": 13411,
+              "prototypeId": 1024,
+              "clientMapId": 1,
+              "name": "明教圣战首座厉天闰"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1255,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1023
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1255200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1023,
+          "matches": [
+            {
+              "entityId": 100013410,
+              "sourceSpawnId": 13410,
+              "prototypeId": 1023,
+              "clientMapId": 1,
+              "name": "明教阵兵首座王寅"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1258,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1022
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1258200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 1022,
+          "matches": [
+            {
+              "entityId": 100013409,
+              "sourceSpawnId": 13409,
+              "prototypeId": 1022,
+              "clientMapId": 1,
+              "name": "明教血人首座司行方"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1261,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          13413
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          1261200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 13413,
+          "matches": [
+            {
+              "entityId": 100013413,
+              "sourceSpawnId": 13413,
+              "prototypeId": 1033,
+              "clientMapId": 1,
+              "name": "翠烟舞仙首座周子雯"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1264,
+      "classification": "EXPLICIT_NPC_IDENTITY_AND_DIALOGUE_ARGS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          13415
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          2,
+          1264200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": [
+        {
+          "objectId": 13415,
+          "matches": [
+            {
+              "entityId": 100013415,
+              "sourceSpawnId": 13415,
+              "prototypeId": 1034,
+              "clientMapId": 1,
+              "name": "翠烟灵女首座胡曼成"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questId": 1315,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1323,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1324,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1365,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": [
+          true,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 4,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1368,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1369,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1505,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1506,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1507,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1508,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1509,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1781,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1782,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1790,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1791,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1793,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1796,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1800,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1801,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1802,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1803,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1806,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1897,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1898,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1899,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1900,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1901,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1903,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1904,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1906,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1978,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1980,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1981,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1982,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    },
+    {
+      "questId": 1983,
+      "classification": "NULL_CONDITION_IDS",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": null,
+        "conditionNum": 1,
+        "conditionArgs": [
+          0,
+          0
+        ],
+        "conditionFlags": null,
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      },
+      "resolvedTargets": []
+    }
+  ],
+  "quest1201": {
+    "sourceFields": {
+      "questTypeID": 1201,
+      "questFlags": {
+        "isWatchStatus": true,
+        "isAutoAccept": false,
+        "isAutoSubmit": false,
+        "isStoryMode": false,
+        "isEnterSceneAeap": false,
+        "isLeaveSceneAeap": false,
+        "isCantArchive": false,
+        "isCantCancel": false,
+        "isPendReqQuest": false,
+        "isAnyReqQuest": false,
+        "isAnyCondition": false,
+        "isCancelFailed": false,
+        "isRemoveFailed": false,
+        "isDescForever": false,
+        "isShowSubmit": false,
+        "isHideTracker": false,
+        "isCantSfxHint": false,
+        "isNeedJoinGuild": false,
+        "isSkippable": false,
+        "isHeadless": false,
+        "isCheckOnlyActvtJoinable": false,
+        "isReferActvtWhenSubmit": false,
+        "isCantAcceptFullable": true,
+        "isCantSubmitFullable": true,
+        "isCantAcceptChequeFullable": false,
+        "isMapLimitHave": false,
+        "isCycleRemove": false,
+        "isPrivate": false
+      },
+      "questShow": 0,
+      "questClass": 2,
+      "questSubClass": 0,
+      "questPublisher": {
+        "objType": 2,
+        "objID": 13154
+      },
+      "questVerifier": {
+        "objType": 2,
+        "objID": 13420
+      },
+      "questGuider": {
+        "objType": 0,
+        "objID": 0
+      },
+      "questReferActvt": 0,
+      "questTimeMax": 0,
+      "questSameAsID": 0,
+      "questRepeatType": 0,
+      "questRepeatMax": 0,
+      "questLimitMapType": 0,
+      "questLimitMapID": 0,
+      "questReqMinLv": 1,
+      "questReqMaxLv": 0,
+      "questReqSect": 0,
+      "questReqCareer": 2,
+      "questReqGender": 0,
+      "questReqCamp": 0,
+      "questReqQuests": null,
+      "questReqCheques": null,
+      "questReqItems": null,
+      "questReqQuestion": {
+        "questionId": 0,
+        "optionId": 1
+      },
+      "questReqExtra": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questInitCheques": null,
+      "questInitItems": null,
+      "questInitExtra": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questRewardCheques": [
+        {
+          "chequeType": 1,
+          "chequeValue": 70,
+          "isExtra": false,
+          "chance": 0.0
+        }
+      ],
+      "questRewardItems": null,
+      "questRewardExtra": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questSubmitTest": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questSubmitRevise": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questWatchPlay": {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      "questConditions": [
+        {
+          "conditionType": 1,
+          "conditionIds": [
+            1002
+          ],
+          "conditionNum": 1,
+          "conditionArgs": [
+            4,
+            1201200
+          ],
+          "conditionFlags": [
+            false,
+            false
+          ],
+          "forNavInfo": {
+            "objType": 0,
+            "objID": 0
+          }
+        }
+      ],
+      "questScripts": [
+        {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        {
+          "scriptIDs": null,
+          "scriptArgs": null
+        }
+      ],
+      "questBeforeDialogues": [
+        1201100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "questAfterDialogues": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "questSkipCostID": 0,
+      "questSkipCost": 0,
+      "questCancelCostID": 0,
+      "questCancelCost": 10,
+      "questSortOrder": 0,
+      "questLeftId": 3
+    },
+    "exactNpcReferences": [
+      {
+        "role": "questPublisher",
+        "source": {
+          "objType": 2,
+          "objID": 13154
+        },
+        "matches": [
+          {
+            "entityId": 100013154,
+            "sourceSpawnId": 13154,
+            "prototypeId": 1001,
+            "clientMapId": 1,
+            "name": "少林方丈玄慈"
+          }
+        ]
+      },
+      {
+        "role": "questVerifier",
+        "source": {
+          "objType": 2,
+          "objID": 13420
+        },
+        "matches": [
+          {
+            "entityId": 100013420,
+            "sourceSpawnId": 13420,
+            "prototypeId": 1002,
+            "clientMapId": 1,
+            "name": "少林俗家首座玄悲"
+          }
+        ]
+      },
+      {
+        "role": "condition[0]",
+        "objectType": 4,
+        "objectId": 1002,
+        "matches": [
+          {
+            "entityId": 100013420,
+            "sourceSpawnId": 13420,
+            "prototypeId": 1002,
+            "clientMapId": 1,
+            "name": "少林俗家首座玄悲"
+          }
+        ]
+      }
+    ],
+    "dialogueRows": [
+      {
+        "dialogueId": 1201100,
+        "groupId": 1201100,
+        "title": "1",
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      },
+      {
+        "dialogueId": 1201101,
+        "groupId": 1201100,
+        "title": null,
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      },
+      {
+        "dialogueId": 1201102,
+        "groupId": 1201100,
+        "title": null,
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      },
+      {
+        "dialogueId": 1201103,
+        "groupId": 1201100,
+        "title": null,
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      },
+      {
+        "dialogueId": 1201200,
+        "groupId": 1201200,
+        "title": "1",
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      }
+    ],
+    "staticReferenceClosure": "PASS:exact publisher/verifier/condition target and dialogue groups",
+    "originalServerSemanticClosure": "NOT_PROVEN",
+    "newHostRuntimeImplemented": false,
+    "interactionTests": "NOT_RUN"
+  }
+}

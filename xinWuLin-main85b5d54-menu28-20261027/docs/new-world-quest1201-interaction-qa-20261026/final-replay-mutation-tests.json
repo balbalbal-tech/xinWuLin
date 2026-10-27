@@ -1,0 +1,76 @@
+{
+  "status": "PASS_PURE_REPLAY_MUTATION_TESTS",
+  "inputSha256": "01666a8c71c9344ff88c25f4b77424e0576b1e8f176dd236f5731334bee47a4e",
+  "checks": [
+    {
+      "name": "actual_redacted_tcp_baseline",
+      "passed": true
+    },
+    {
+      "name": "changed_policy",
+      "passed": true
+    },
+    {
+      "name": "invented_xp",
+      "passed": true
+    },
+    {
+      "name": "missing_persistence_ack",
+      "passed": true
+    },
+    {
+      "name": "mismatched_receipt_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "mismatched_revision",
+      "passed": true
+    },
+    {
+      "name": "wrong_reward_delta",
+      "passed": true
+    },
+    {
+      "name": "wrong_source_npc",
+      "passed": true
+    },
+    {
+      "name": "wrong_page_text",
+      "passed": true
+    },
+    {
+      "name": "wrong_source_group",
+      "passed": true
+    },
+    {
+      "name": "leaked_nonce",
+      "passed": true
+    },
+    {
+      "name": "forged_ack_nonce",
+      "passed": true
+    },
+    {
+      "name": "missing_actual_submit",
+      "passed": true
+    }
+  ],
+  "baseline": {
+    "status": "PASS_PORTABLE_WIRE_REPLAY",
+    "reopened": false,
+    "commits": [
+      "Accept",
+      "Talk",
+      "Submit"
+    ],
+    "rewardWrites": 1,
+    "pages": 4,
+    "cancelled": 6,
+    "snapshots": 10,
+    "finalPhase": "Completed",
+    "finalExperience": 70,
+    "renderingAndNavigationClaim": false
+  },
+  "engineStarted": false,
+  "listenersStarted": false
+}

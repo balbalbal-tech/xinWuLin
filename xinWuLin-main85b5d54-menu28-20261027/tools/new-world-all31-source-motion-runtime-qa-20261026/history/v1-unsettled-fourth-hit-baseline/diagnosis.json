@@ -1,0 +1,21 @@
+{
+  "run": "20261026T232231Z",
+  "status": "QA_UNSETTLED_NAVIGATION_BASELINE",
+  "serverTerminalSeq": 437,
+  "firstAttackSeq": 438,
+  "serverTerminal": [
+    18.27117156982422,
+    -25.976579666137695
+  ],
+  "heroBefore": [
+    18.2750511169434,
+    25.9775371551514
+  ],
+  "heroAfter": [
+    18.2711715698242,
+    25.9765796661377
+  ],
+  "targetUnchanged": true,
+  "rootThresholdRelaxed": false,
+  "fix": "Wait for actual hero/server/last normal Move endpoint equality and stable frames before capturing each before-pose; never alter movement state."
+}

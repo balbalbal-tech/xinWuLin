@@ -1,0 +1,24 @@
+﻿=== log -1 ===
+commit 70327390dc5e4071ee8296ab98157fa1f230eeb2
+Author: luoxia2 <17545042+luoxia2@user.noreply.gitee.com>
+Date:   Thu Oct 8 13:51:22 2026 +0800
+
+    Apply cumulative source overlay to storage-preview final state
+    
+    - Hash-pinned cumulative overlay applied: 1046 new + 68 updated files
+      (1133 payload files total; 19 already-final untouched).
+    - Post-apply verification: 1133/1133 files at final state, no conflicts.
+    - Server build: dotnet build server/Jianxia2.Server.csproj -> 0 warnings, 0 errors.
+
+=== status -sb ===
+## main...origin/main [ahead 1]
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/
+
+=== excluded check in commit tree ===
+commit file count: 1074
+excluded paths in commit: 0
+=== porcelain leftovers ===
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/
+

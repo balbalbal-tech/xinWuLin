@@ -1,0 +1,50 @@
+disk files under Resources: 12
+
+first-slice-source-contract.json                                       disk=  14035 crlf=711 lf=0 | payload=(absent)
+manifest.json                                                          disk=   3955 crlf=77 lf=0 | payload=(absent)
+original/script/lib/globalfunctions.lua                                disk= 123837 crlf=4090 lf=0 | payload=(absent)
+original/script/system_switch_config.lua                               disk=   6989 crlf=260 lf=0 | payload=(absent)
+original/script/task/global_task/gtask_data.lua                        disk=  14637 crlf=618 lf=0 | payload=(absent)
+original/script/task/global_task/gtask_head.lua                        disk=  56090 crlf=1954 lf=0 | payload=(absent)
+original/script/task/global_task/npc_talk.lua                          disk=   2238 crlf=61 lf=0 | payload=(absent)
+original/settings/gtask/gtask_condition.txt                            disk=  83139 crlf=1872 lf=0 | payload=(absent)
+original/settings/gtask/gtask_dialog.txt                               disk= 846291 crlf=3759 lf=0 | payload=(absent)
+original/settings/gtask/gtask_main.txt                                 disk=  98596 crlf=1275 lf=0 | payload=(absent)
+original/settings/gtask/gtask_prize.txt                                disk=  61985 crlf=1651 lf=0 | payload=(absent)
+original/settings/item/weapon.txt                                      disk= 671894 crlf=2773 lf=0 | payload=(absent)
+
+mismatches vs payload: 12
+  MISMATCH: first-slice-source-contract.json
+  MISMATCH: manifest.json
+  MISMATCH: original/script/lib/globalfunctions.lua
+  MISMATCH: original/script/system_switch_config.lua
+  MISMATCH: original/script/task/global_task/gtask_data.lua
+  MISMATCH: original/script/task/global_task/gtask_head.lua
+  MISMATCH: original/script/task/global_task/npc_talk.lua
+  MISMATCH: original/settings/gtask/gtask_condition.txt
+  MISMATCH: original/settings/gtask/gtask_dialog.txt
+  MISMATCH: original/settings/gtask/gtask_main.txt
+  MISMATCH: original/settings/gtask/gtask_prize.txt
+  MISMATCH: original/settings/item/weapon.txt
+
+manifest.json: disk=3955 expected=3878 match=False crlf=77 lf=0
+  sha256=3bc2b4190bbc5654ba79f460a18e2102fcdf885283da3e9e940cdf46e5a7814f
+
+first-slice-source-contract.json: disk=14035 expected=13324 match=False crlf=711 lf=0
+  sha256=11cd9b0e1485bc2286c0ad6d3bd168ec18116a5d5f11b51fdd8cb3d2d58f9918
+
+git status of Resources dir:
+(clean / tracked-no-change)
+tracked files in dir: 12
+  T: server-business/Online/StarterStory/Resources/first-slice-source-contract.json
+  T: server-business/Online/StarterStory/Resources/manifest.json
+  T: server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua
+  T: server-business/Online/StarterStory/Resources/original/script/system_switch_config.lua
+  T: server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua
+  T: server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua
+  T: server-business/Online/StarterStory/Resources/original/script/task/global_task/npc_talk.lua
+  T: server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_condition.txt
+  T: server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_dialog.txt
+  T: server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt
+  T: server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt
+  T: server-business/Online/StarterStory/Resources/original/settings/item/weapon.txt

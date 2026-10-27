@@ -1,0 +1,63 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;
+using XinWuLin.All31ManualLevel.Persistence;
+using XinWuLin.All31SourceMonsters;
+namespace Jianxia2.BusinessHost.ConfiguredWorld;
+public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession
+{
+ readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly Func<NewConfiguredWorldPosition> position;
+ readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;readonly MapJournal journal;long lastRequest;
+ public bool IsFaulted=>core.IsFaulted||save.IsFaulted;
+ public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
+ public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)
+ {
+  this.gate=gate;this.save=save;this.position=position;bool entering=true;
+  NewConfiguredWorldPosition Current()=>entering?entry:position();
+  var previous=save.Aggregate.Read();var scoped=CombatMapRegistry.ForMap(save.Registry,entry.ClientMapId);
+  var geometry=new Geometry(catalog,Current);
+  journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,previous,()=>new(previous.CharacterId,save.ConnectionGeneration,NewConfiguredQuest1201Save.Stored(Current()),true),geometry);
+  try{
+   if(previous.Maps.ContainsKey(entry.ClientMapId))core=WorldCombatCore.RestoreCommitted(scoped,previous.CharacterId,entry.MapEpoch,journal,geometry);
+   else{
+    var all=population.GetMap(entry.ClientMapId).ToDictionary(x=>x.EntityId);
+    var roster=scoped.Monsters.Values.Select(row=>{
+     if(!all.TryGetValue(row.EntityId,out var e)||!Matches(e,row))throw new InvalidDataException("all31_source_roster_mismatch");return new RuntimeMonsterObservation(row,1,true);
+    }).ToArray();
+    core=WorldCombatCore.CreateFresh(scoped,roster,entry.MapEpoch,previous.CharacterId,journal,geometry);
+   }
+   owner=core.BindAuthenticatedOwner(previous.CharacterId);if(!core.UpdateOwner(owner,entry.ClientMapId,entry.MapEpoch,entry.Revision,entry.X,entry.Z,true))throw new InvalidDataException("all31_initial_pose");
+   entering=false;
+  }catch{journal.Dispose();throw;}
+ }
+ static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
+ void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true))throw new InvalidOperationException("all31_owner_pose");}
+ public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
+ {
+  lock(gate){var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
+   if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
+   save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));return Result(outcome.Code);
+   NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
+  }
+ }
+ public bool Tick(){lock(gate){var p=position();return core.Tick(p.MapEpoch).Code=="Committed";}}
+ public NewConfiguredAll31HealthPage[] Health()
+ {
+  lock(gate){if(IsFaulted)throw new InvalidOperationException("all31_faulted_no_view");var s=core.Snapshot();var p=position();if(s.MapId!=p.ClientMapId||s.MapEpoch!=p.MapEpoch)throw new InvalidOperationException("all31_health_scope");
+   var rows=s.Targets.Select(t=>new NewConfiguredAll31HealthRow(t.Identity.EntityId,t.Generation,$"{s.InstanceId}:{t.Identity.EntityId}:{t.Generation}",t.Revision,t.Hp,100)).ToArray();
+   var whole=new NewConfiguredAll31HealthSnapshot(1,s.MapId,s.RuntimeMapId,s.MapEpoch,p.Revision,s.InstanceId,s.Revision,s.RegistrySha256,s.MapSubsetSha256,core.Checkpoint,rows);string sha=NewConfiguredAll31CombatProtocol.Hash(whole);int pages=Math.Max(1,(rows.Length+31)/32);
+   if(pages>30||rows.Length>save.Registry.Budgets[s.MapId].MaximumRuntimeTargets)throw new InvalidDataException("all31_health_budget");
+   return Enumerable.Range(0,pages).Select(i=>new NewConfiguredAll31HealthPage(1,s.MapId,s.RuntimeMapId,s.MapEpoch,p.Revision,s.InstanceId,s.Revision,s.RegistrySha256,s.MapSubsetSha256,core.Checkpoint,sha,i,pages,rows.Length,rows.Skip(i*32).Take(32).ToArray())).ToArray();
+  }
+ }
+ public NewConfiguredEntityState[] ProjectRoster(NewConfiguredEntityState[] source)
+ {
+  lock(gate){var s=core.Snapshot();var targets=s.Targets.ToDictionary(x=>x.Identity.EntityId);int seen=0;var result=source.Select(x=>{
+   if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("all31_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);
+  }).ToArray();if(seen!=targets.Count)throw new InvalidDataException("all31_roster_missing");return result;}
+ }
+ public void Dispose(){lock(gate){core.Dispose();journal.Dispose();}}
+ sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
+ {
+  public bool Admits(HitSegment s){var p=position();if(p.ClientMapId!=s.MapId||p.RuntimeMapId!=1_000_000+s.MapId||p.MapEpoch!=s.MapEpoch||p.X!=s.OwnerX||p.Z!=s.OwnerZ)return false;return catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}
+ }
+}

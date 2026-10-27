@@ -1,0 +1,201 @@
+{
+  "kind": "NEW-source-world-combat-client-and-quest1202-adapter",
+  "productionFiles": 10,
+  "files": [
+    {
+      "path": "overlay/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.Combat.cs",
+      "bytes": 3886,
+      "sha256": "dea86d28dbcb11b8680173c7fdd09cc608b96b584af989ba735fe8eb4d4a103c"
+    },
+    {
+      "path": "overlay/client/Business/New_ConfiguredCombatClientState.cs",
+      "bytes": 11474,
+      "sha256": "1b0e639a7c532eeae81691806ed06d8825c66605a3e109704e69cd93fb06569c"
+    },
+    {
+      "path": "overlay/client/Business/New_ConfiguredQuest1201Client.cs",
+      "bytes": 11849,
+      "sha256": "ddd25edd0b3cfdc0d29b4b96b8dadc2ccdea4b04d65e271bc66456274461226c"
+    },
+    {
+      "path": "overlay/client/Business/New_ConfiguredQuest1202Client.cs",
+      "bytes": 5650,
+      "sha256": "b4aa830180f0d439bfb1d50f10ae281c549fcb4e43cc1564cc5769d8c95e1ba6"
+    },
+    {
+      "path": "overlay/client/Business/New_ConfiguredQuest1202Projection.cs",
+      "bytes": 4522,
+      "sha256": "dd1aebc4ae361b5bea114e6462872fe27ee20796747dd5afe23944e44cacefff"
+    },
+    {
+      "path": "overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 30542,
+      "sha256": "b3276cc6d531ab77075a25cdcd0fb1cf62752b981226309bd261f6fe944c7014"
+    },
+    {
+      "path": "overlay/client/UI/NewConfiguredNpcReadModel.cs",
+      "bytes": 5301,
+      "sha256": "46147cbd3d69e03e8c9896f35442151b98b39ad1864653bc84588ad88f03ac6d"
+    },
+    {
+      "path": "overlay/client/UI/NewConfiguredNpcReadView.cs",
+      "bytes": 7560,
+      "sha256": "e88a65014d8295bf8021c55dc7e4d177c38435dd93dbc42e0fe2b640b23a206b"
+    },
+    {
+      "path": "overlay/client/UI/NewQuest1201ViewModel.cs",
+      "bytes": 12979,
+      "sha256": "40c22da3efce45e2fb6f780331f17a71e049a8286128bbba87b4ca364f62e39e"
+    },
+    {
+      "path": "overlay/client/World/ActorView.NewConfiguredCombat.cs",
+      "bytes": 1513,
+      "sha256": "487513fced5466831f118979fa04fefb36ede537b1fbecbf62d97d64220c447f"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 16861,
+      "sha256": "aa32d7929c27752699c8ec6d40fb539c1bc0359561222d0b3ca803b5d77dafb7"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 1164,
+      "sha256": "0ea505eeba64f3d656d8c6e6130e3312dd704063a96859a88bed58d6f225f7e6"
+    },
+    {
+      "path": "scripts/check_boundaries.py",
+      "bytes": 1772,
+      "sha256": "d4ff39e94027b349b4c4c295275977e8f9624a7a6085531c0d50c25260d4a4a7"
+    },
+    {
+      "path": "scripts/manifest.py",
+      "bytes": 2404,
+      "sha256": "f2eb0a826a762f3eb6c0d6934415cd87ef264d986c31dceb2844a94bf1e98a42"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5051,
+      "sha256": "d56afadbf65d240485d1fcca630122cf44b401c54995f4434f442e1cc6e134e5"
+    },
+    {
+      "path": "build/prepare.py",
+      "bytes": 3098,
+      "sha256": "1d5022d434a0fa28143a9671eb046710e3ab337af7896687b1cbba4d16d6c1c2"
+    },
+    {
+      "path": "evidence/pure-build.log",
+      "bytes": 265,
+      "sha256": "8ae880a4eefec1f45ec191d28474b8b062d7edf65da074b4ab8b653f6e380c3a"
+    },
+    {
+      "path": "evidence/pure-tests.log",
+      "bytes": 5801,
+      "sha256": "595dafdce53a365b3fcc9f81cc83570b6dc789551803a25a809f4afb1dec625b"
+    },
+    {
+      "path": "evidence/shared-build.log",
+      "bytes": 294,
+      "sha256": "af9c2a39c3a49cae1f4c40ee9218d2c43f0387a87ee0f1c05959b5b41a9f6b1f"
+    },
+    {
+      "path": "evidence/client-build.log",
+      "bytes": 295,
+      "sha256": "ac821c51e8c5f317ebb26a6db8ed338792d9d188aa673a3262ded64da9235651"
+    },
+    {
+      "path": "evidence/static-boundaries.log",
+      "bytes": 490,
+      "sha256": "ce8c141fa933fcef79e3a59edecda7cf191237729e0dde7f6eaf0263238130e1"
+    },
+    {
+      "path": "evidence/runtime-resource-pins.json",
+      "bytes": 1121,
+      "sha256": "4a4b53e8d1b194a17023c9dc96689c0a9ab51e48dde6d6ab10fa878e56fd7512"
+    },
+    {
+      "path": "evidence/quest1201-wording-only-proof.json",
+      "bytes": 795,
+      "sha256": "cd044cfca1430e51c36f06bd25e36c4991818284a9a8c347cbd06ec1d2f0f2d3"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "new-configured-world-npc-interaction-20261026/overlay/shared/New_ConfiguredNpcReadProtocol.cs",
+      "bytes": 1436,
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    },
+    {
+      "path": "new-world-quest1202-ui-20261026/manifest.json",
+      "bytes": 8716,
+      "sha256": "baee1dabed6b245fd6bb3cb1db42ac96d8368744af06eb8d5d424a2db37fc7df"
+    },
+    {
+      "path": "new-world-combat-host-20261026/overlay/shared/New_ConfiguredCombatProtocol.cs",
+      "bytes": 2560,
+      "sha256": "e9a8fbae96ff68f21ddc6ba03f09cffd261e202952a77786ce9da03fbf32d4c7"
+    },
+    {
+      "path": "new-world-combat-host-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+      "bytes": 4502,
+      "sha256": "776215759bc55f408a828ce9643b0a9d970d45be769a8fa3b7f646af7f110189"
+    },
+    {
+      "path": "new-world-combat-host-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "bytes": 3796,
+      "sha256": "adfa933b7dd37cf9cf14501d3ec64b2501082e9d520a08f655bea9b784d38159"
+    },
+    {
+      "path": "new-world-combat-host-20261026/overlay/client/Business/New_ConfiguredWorldClientInputs.cs",
+      "bytes": 3977,
+      "sha256": "31936eedd4dd61d9de9cc2ffd96649e4d7776ce357ea8d56455182618fc8198b"
+    },
+    {
+      "path": "new-world-authoritative-combat-core-20261026/config/monster1087-registry.v1.json",
+      "bytes": 100943,
+      "sha256": "9cce02369e903265a499a791a8ca6454b3f4058590aa92fea0a758788c1c8073"
+    },
+    {
+      "path": "new-world-combat-host-20261026/results/actual-genesis-health.json",
+      "bytes": 20763,
+      "sha256": "3b40e040fa5c83dc93421ad89324344108f6b8eadfb88f808acb14d6dc848b68"
+    },
+    {
+      "path": "new-world-combat-host-20261026/results/actual-genesis-roster.json",
+      "bytes": 216640,
+      "sha256": "a782034798a409614fc1e18d9862725ceaf4030b6a18d3bd4d7a433aab17e80b"
+    },
+    {
+      "path": "new-world-quest1202-ui-20261026/overlay/client/UI/NewQuest1202Assets.cs",
+      "bytes": 2102,
+      "sha256": "0734e8d4c2422fd5f6036539baddecf7b51523ee66130b33a5b9d4173a564ab8"
+    },
+    {
+      "path": "new-world-quest1202-ui-20261026/overlay/client/UI/NewQuest1202View.cs",
+      "bytes": 7048,
+      "sha256": "ad18e8b6c6ad79ec5afa0d84fc40ba91fb4e34b47e3e2c642ba081da92103fd3"
+    },
+    {
+      "path": "new-world-quest1202-ui-20261026/overlay/client/UI/NewQuest1202ViewModel.cs",
+      "bytes": 11922,
+      "sha256": "61879d4fda0554326301024e41674a8edd636f16708e61cd38626fb6887ff0b3"
+    }
+  ],
+  "compileSourceSnapshot": {
+    "path": "build/source-snapshot.json",
+    "sha256": "f66d086d6f366cbe11de5ecd7da8591b022318dcd3737ed3cf5bffbcac79a467"
+  },
+  "verification": {
+    "pureTests": 128,
+    "staticBoundaries": 11,
+    "actualGodotSharpClientCompile": "0 warnings, 0 errors",
+    "actualEngine": "not run; root QA required",
+    "windows": "not run"
+  },
+  "restrictions": [
+    "Root only Git/engine9007",
+    "Frozen1201 untouched",
+    "map1-only combat; ordinary31map mode unchanged",
+    "No predicted HP/death/kills/rewards",
+    "Wulai placeholder; no recovered original combat animation claim"
+  ]
+}

@@ -1,0 +1,37 @@
+generated: 573920 bytes sha=7618e6610009c8d01dc84ca977b12ef20d1dcb5fd1b51ebb7dfc097cac4309c9
+current  : 573906 bytes sha=83a325789110df86e22404492f675c22afde89837bcf4f6edcced9457543f0c8
+byte-equal: False
+payload  : 573906 bytes sha=83a325789110df86e22404492f675c22afde89837bcf4f6edcced9457543f0c8
+payload == current: True
+payload == generated: False
+
+first byte diff at offset 567377
+gen: b'f7db72/Assets/OtherAssets/Gui/WarehouseForm.prefab","atlases":[{"source":"Assets\\\\Resources\\\\UI_BG.prefab","blob":"e71ff7cf3ad0967377f7ab9f0dd1de15dc5d2cfb","sha256":"a9da0a61c543dbcec2d5f5ce18a46b47f0e5aa26d13c47b334e10c498142d8fe","guid":"f2227846de96faf4882a20eedb985b80","texture":"res://assets/ui/source/UI_BG_9edae'
+cur: b'f7db72/Assets/OtherAssets/Gui/WarehouseForm.prefab","atlases":[{"source":"Assets/Resources/UI_BG.prefab","blob":"e71ff7cf3ad0967377f7ab9f0dd1de15dc5d2cfb","sha256":"a9da0a61c543dbcec2d5f5ce18a46b47f0e5aa26d13c47b334e10c498142d8fe","guid":"f2227846de96faf4882a20eedb985b80","texture":"res://assets/ui/source/UI_BG_9edae7e'
+
+semantic equal: False
+semantic diffs: 7
+  /provenance/atlases[0]/source
+    gen: 'Assets\\Resources\\UI_BG.prefab'
+    cur: 'Assets/Resources/UI_BG.prefab'
+  /provenance/atlases[1]/source
+    gen: 'Assets\\Resources\\UI_BG_1.prefab'
+    cur: 'Assets/Resources/UI_BG_1.prefab'
+  /provenance/atlases[2]/source
+    gen: 'Assets\\Resources\\UI_BG_2.prefab'
+    cur: 'Assets/Resources/UI_BG_2.prefab'
+  /provenance/atlases[3]/source
+    gen: 'Assets\\Resources\\UI_Button.prefab'
+    cur: 'Assets/Resources/UI_Button.prefab'
+  /provenance/atlases[4]/source
+    gen: 'Assets\\Resources\\UI_Icon.prefab'
+    cur: 'Assets/Resources/UI_Icon.prefab'
+  /provenance/atlases[5]/source
+    gen: 'Assets\\Resources\\UI_Item.prefab'
+    cur: 'Assets/Resources/UI_Item.prefab'
+  /provenance/atlases[6]/source
+    gen: 'Assets\\Resources\\FaceExpression.prefab'
+    cur: 'Assets/Resources/FaceExpression.prefab'
+
+git status of json: ?? client/assets/ui/source/LegacyWarehouseForm.json
+git log:

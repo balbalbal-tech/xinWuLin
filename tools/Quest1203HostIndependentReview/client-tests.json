@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "passed": 20,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "unknown_authority_uncertain_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_commit_uncertain_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_cancel_uncertain_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_session_closed_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_source_changed_after_authority_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_host_mapping_uncertain_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_world_changed_after_authority_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_host_session_closed_resets_and_disallows_retry",
+      "passed": true
+    },
+    {
+      "name": "Open_does_not_confirm_guide_or_reward",
+      "passed": true
+    },
+    {
+      "name": "cancel_M_or_focus_retires_delayed_prompt",
+      "passed": true
+    },
+    {
+      "name": "world_revision_change_ignores_old_prompt",
+      "passed": true
+    },
+    {
+      "name": "prompt_timeout_-1",
+      "passed": true
+    },
+    {
+      "name": "prompt_timeout_10000",
+      "passed": true
+    },
+    {
+      "name": "prompt_reject_token_empty",
+      "passed": true
+    },
+    {
+      "name": "prompt_reject_source_hash",
+      "passed": true
+    },
+    {
+      "name": "prompt_reject_npc_domain",
+      "passed": true
+    },
+    {
+      "name": "prompt_reject_notice",
+      "passed": true
+    },
+    {
+      "name": "prompt_reject_too_long",
+      "passed": true
+    },
+    {
+      "name": "Read_cannot_relabel_historical650_as_current_reward",
+      "passed": true
+    },
+    {
+      "name": "explicit_intent_once_then_current_receipt_only",
+      "passed": true
+    }
+  ],
+  "scope": "Independent pure actual client state boundary; synthetic replies, no render or focus event injection"
+}

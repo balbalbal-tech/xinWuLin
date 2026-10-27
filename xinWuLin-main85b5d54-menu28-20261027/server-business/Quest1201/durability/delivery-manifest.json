@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "package": "new-world-quest1201-persistence-20261026/durability",
+  "status": "FROZEN_SOURCE_LINUX_TESTED_WINDOWS_NOT_RUN",
+  "apiNamespace": "XinWuLin.NewQuest1201.Persistence.Durability",
+  "contractIds": [
+    "Linux-dir-fsync-v1",
+    "Windows-NTFS-process-crash-v1"
+  ],
+  "windowsNativeExecution": "NOT_RUN",
+  "powerLossClaim": false,
+  "checks": {
+    "passed": 50,
+    "failed": 0,
+    "buildWarnings": 0,
+    "buildErrors": 0
+  },
+  "excluded": [
+    "build-artifacts",
+    "filesystem-fixtures",
+    "bin",
+    "obj",
+    "real saves",
+    "tokens"
+  ],
+  "fileCount": 9,
+  "totalBytes": 35686,
+  "files": [
+    {
+      "path": "durability/QuestStoreDurability.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/QuestStoreDurability.cs",
+      "sha256": "7255e9a38dc41bfe34218d4bbe036595016725ae36acd58ddc072b94ed61c26e",
+      "gitBlob": "3cf8f90c28f76c8e70d576ecb3f479424ba17991",
+      "mode": "100644",
+      "bytes": 10304
+    },
+    {
+      "path": "durability/QuestStoreDurability.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/QuestStoreDurability.csproj",
+      "sha256": "1729f3a611943023e2ec1bc6c1c3e98724daad685bab1179f9900ecb4a04e1cd",
+      "gitBlob": "ea6c2faf57adddfaf92614ac74a502527c5cc344",
+      "mode": "100644",
+      "bytes": 356
+    },
+    {
+      "path": "durability/tests/Program.cs",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/tests/Program.cs",
+      "sha256": "f61ce312602794eb629d80b32f8e34ba032b8e374f61cea7625186a0b51d44d7",
+      "gitBlob": "6b65e03b0fadaf9aad211ae641eb9ffc84e30778",
+      "mode": "100644",
+      "bytes": 7626
+    },
+    {
+      "path": "durability/tests/QuestStoreDurability.Tests.csproj",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/tests/QuestStoreDurability.Tests.csproj",
+      "sha256": "d4c6b7a7f4062b40e627e020a69a54c65cb42dfaa4f74e25420c0e333d2059a1",
+      "gitBlob": "a7249d45dcdf32506cf02eef8ab1377ef5011382",
+      "mode": "100644",
+      "bytes": 352
+    },
+    {
+      "path": "durability/run-tests.sh",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/run-tests.sh",
+      "sha256": "22e1daead221e9b11c3e5a5022a8f49e6a69ebd1fe66e9de8053e8dc94c961d1",
+      "gitBlob": "931a549f51ce925b9a1952ce9cc73fd935ed7466",
+      "mode": "100755",
+      "bytes": 886
+    },
+    {
+      "path": "durability/README.md",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/README.md",
+      "sha256": "bc87a980929b81e114d31444eb00365f7aee5ede8412fd19d4f3faf9864d1db1",
+      "gitBlob": "7dcd644f443f2e1bb6d723c97a95f5faaba8af04",
+      "mode": "100644",
+      "bytes": 8189
+    },
+    {
+      "path": "durability/evidence/microsoft-facts.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/evidence/microsoft-facts.json",
+      "sha256": "c7b757c3b7df86df8528678b3842d9de3def283330c4e85448010a316c9a54df",
+      "gitBlob": "dc80068c2f49686799ca80592cd394e7d3968c71",
+      "mode": "100644",
+      "bytes": 2470
+    },
+    {
+      "path": "durability/results/build.log",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/results/build.log",
+      "sha256": "4d26320afc8ff46d597334d07dab117ba29c6efe90a7ce1f53929c91a589b25d",
+      "gitBlob": "c86e09219833de0252eedb7e74ac3f29d339421b",
+      "mode": "100644",
+      "bytes": 530
+    },
+    {
+      "path": "durability/results/tests.json",
+      "sourcePath": "/workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/results/tests.json",
+      "sha256": "4fb762c87575202569a7745950af45e83c318f3d8c715437a17bb8f5f13cbee1",
+      "gitBlob": "eb1ce12bbc44361c4c40b83ac55709891219b919",
+      "mode": "100644",
+      "bytes": 4973
+    }
+  ]
+}

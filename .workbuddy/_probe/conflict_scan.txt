@@ -1,0 +1,29 @@
+== GIT EOL CONFIG ==
+  core.autocrlf = true
+  core.eol = (unset)
+  core.safecrlf = (unset)
+  core.quotepath = (unset)
+  .gitattributes exists: False
+
+== SCAN: payload files (n=1133) ==
+  conflicts: crlf=68 lf=0 bin=0 missing=0
+  matched  : crlf=0 lf=6 bin=13 missing=1046
+  lf-normalization test on conflicting text files: 67/68 matched a baseline blob
+  lfify FAILURES (raw-10 / lf-10 / expected-candidates):
+    client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn  f1a7711b66 / e6f1d4b717 / 6de205d275,6de205d275,6de205d275
+
+== SCAN: required baseline files (n=1680) ==
+  conflicts: crlf=602 lf=0 bin=0 missing=0
+  matched  : crlf=73 lf=17 bin=988 missing=0
+  lf-normalization test on conflicting text files: 602/602 matched expected blob (raw_ok=0)
+  sample of MATCHED but CRLF-on-disk files:
+    server-business/ModernLua/data/player-growth/growth.module.lua
+    server-business/ModernLua/data/player-growth/script/global/gm/creen_capture.lua
+    server-business/ModernLua/data/player-growth/script/global/player_level_up.lua
+    server-business/ModernLua/data/player-growth/script/lib/globalfunctions.lua
+    server-business/ModernLua/data/player-growth/script/online_activites/xinshouzhiyin/head.lua
+    server-business/ModernLua/data/player-growth/settings/static_script/lib/item_define.lua
+    server-business/ModernLua/data/player-growth/settings/trigger/time.txt
+    server-business/Online/CityTour/Resources/original/settings/gtask/gtask_condition.txt
+    server-business/Online/CityTour/Resources/original/settings/gtask/gtask_dialog.txt
+    server-business/Online/CityTour/Resources/original/settings/gtask/gtask_main.txt

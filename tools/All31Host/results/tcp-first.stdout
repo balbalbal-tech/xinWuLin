@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/build/run_tcp_all31.py", line 92, in <module>
+    c.travel(mapid)
+  File "/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/build/run_tcp_all31.py", line 61, in travel
+    old=self.p;self.send(63005,dict(mapEpoch=old['mapEpoch'],revision=old['revision'],portalKey=f'NEW-guide:{old["clientMapId"]}:{target}'));self.drain_entry();check('travel_'+str(target),self.p['clientMapId']==target and self.p['mapEpoch']>old['mapEpoch'] and len(self.rows)==scopes[target]['candidates'])
+                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/82170c2f696a/new-world-all31-combat-host-20261026/build/run_tcp_all31.py", line 10, in check
+    checks.append(dict(name=name,passed=bool(ok),**data));assert ok,name
+                                                                 ^^
+AssertionError: travel_2

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "total": 54,
+  "passed": 54,
+  "failed": 0,
+  "profile": "NEW-worlddb-quest1201-fresh-store-v1",
+  "durabilityContract": "Linux-dir-fsync-v1",
+  "windowsNativeExecution": "NOT_RUN",
+  "actualFilesystem": true,
+  "linuxFileAndDirectoryFsync": true,
+  "oldSavesImported": false,
+  "filesDeleted": false,
+  "hostIntegrated": false,
+  "engineStarted": false,
+  "crashCases": [
+    {
+      "point": "AfterSnapshotHalfWritten",
+      "exitCode": 86,
+      "publishedBeforeCrash": false,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "AfterSnapshotDurable",
+      "exitCode": 86,
+      "publishedBeforeCrash": false,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "AfterPendingCommitHalfWritten",
+      "exitCode": 86,
+      "publishedBeforeCrash": false,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "AfterPendingCommitDurable",
+      "exitCode": 86,
+      "publishedBeforeCrash": false,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "BeforeCommitPublish",
+      "exitCode": 86,
+      "publishedBeforeCrash": false,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "AfterCommitPublish",
+      "exitCode": 86,
+      "publishedBeforeCrash": true,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    },
+    {
+      "point": "AfterCommitDirectorySync",
+      "exitCode": 86,
+      "publishedBeforeCrash": true,
+      "recoveredFinalExperience": 70,
+      "actualSeparateProcess": true
+    }
+  ],
+  "tests": [
+    {
+      "name": "fresh_seed_single_aggregate_no_duplicate_XP_authority",
+      "status": "PASS"
+    },
+    {
+      "name": "create_nonempty_own_store_refuses_and_preserves",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_reject_untouched_new-configured-world.profile.json",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_reject_untouched_ordinary.profile.json",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_reject_untouched_blade.profile.json",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_reject_untouched_new-configured-world.character.json",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_schema_under_new_marker_refuses_before_lease_write",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_directory_open_does_not_create",
+      "status": "PASS"
+    },
+    {
+      "name": "relative_path_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "root_path_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "symlink_root_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "exclusive_lease_rejects_second_writer",
+      "status": "PASS"
+    },
+    {
+      "name": "complete_real_filesystem_reload_70xp_once",
+      "status": "PASS"
+    },
+    {
+      "name": "stale_store_CAS_preserves_current_exact_bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory_CAS_change_cannot_commit_old_reward_proposal",
+      "status": "PASS"
+    },
+    {
+      "name": "source_inventory_and_position_preserved_during_reward",
+      "status": "PASS"
+    },
+    {
+      "name": "forged_ApplyResult_cannot_install_arbitrary_XP",
+      "status": "PASS"
+    },
+    {
+      "name": "proposal_world_position_must_equal_current_saved_authority",
+      "status": "PASS"
+    },
+    {
+      "name": "world_update_cannot_regress_epoch",
+      "status": "PASS"
+    },
+    {
+      "name": "world_update_cannot_change_map_without_epoch",
+      "status": "PASS"
+    },
+    {
+      "name": "world_update_invalid_inventory_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "world_update_nan_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "full_structural_dictionary_blocks_submit_without_any_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "injected_IO_AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_process_crash_AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "latest_aggregate_tamper_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "commit_marker_chain_tamper_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "profile_policy_tamper_refuses_no_new_files",
+      "status": "PASS"
+    },
+    {
+      "name": "durability_contract_written_to_all_three_authority_layers",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign_backend_marker_refuses_before_lease_mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "backend_commit_mismatch_rejected_even_with_rehashed_genesis_anchor",
+      "status": "PASS"
+    },
+    {
+      "name": "backend_aggregate_mismatch_rejected_even_with_rehashed_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign_file_refused_without_deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "latest_snapshot_symlink_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "orphan_partial_pending_ignored_not_promoted_or_deleted",
+      "status": "PASS"
+    },
+    {
+      "name": "fully_rehashed_custom_fixture_cannot_be_imported_as_fresh_genesis",
+      "status": "PASS"
+    },
+    {
+      "name": "unicode_directory_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "old_history_damage_separately_detected_latest_authority_restores",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinal_inventory_roundtrip_culture_en-US",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinal_inventory_roundtrip_culture_invariant",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinal_inventory_roundtrip_culture_tr-TR",
+      "status": "PASS"
+    },
+    {
+      "name": "literal_duplicate_inventory_JSON_rejected_even_with_rehashed_commit",
+      "status": "PASS"
+    }
+  ]
+}

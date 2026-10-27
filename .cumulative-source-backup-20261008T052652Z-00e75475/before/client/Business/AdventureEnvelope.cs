@@ -1,0 +1,131 @@
+using System.Text.Json.Nodes;
+using System.Text.Json;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+internal static class AdventureEnvelope
+{
+    // Reject missing, unknown and duplicated fields before defaults could convert
+    // a malformed response into a valid position or unlock an in-flight command.
+    internal static bool Object(JsonElement value, params string[] names)
+    {
+        if (value.ValueKind != JsonValueKind.Object) return false;
+        var expected = names.ToHashSet(StringComparer.Ordinal);
+        foreach (var property in value.EnumerateObject()) if (!expected.Remove(property.Name)) return false;
+        return expected.Count == 0;
+    }
+    private static bool Vector(JsonElement value) => Object(value, "x", "y", "z") &&
+        value.EnumerateObject().All(p => p.Value.TryGetSingle(out float number) && float.IsFinite(number));
+    internal static bool TryMovement(Packet packet, out AdventureMovementReply reply)
+    {
+        reply = null!;
+        try
+        {
+            using var doc = JsonDocument.Parse(packet.Payload);
+            var root = doc.RootElement;
+            if (!Object(root, "version", "requestId", "requestOpcode", "accepted", "code", "state")) return false;
+            var state = root.GetProperty("state");
+            if (state.ValueKind != JsonValueKind.Null && (!Object(state,
+                "characterId", "characterGeneration", "positionRevision", "session", "lastSequence", "policyId", "policyVersion", "navigationSha256",
+                "gsMap", "clientMap", "xQ16", "yQ16", "position", "destination", "moving", "saved", "speed", "code") ||
+                !Vector(state.GetProperty("position")) || !Vector(state.GetProperty("destination")))) return false;
+            var parsed = packet.Json<AdventureMovementReply>();
+            if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.RequestOpcode is not
+                (AdventureMovementOp.StateRequest or AdventureMovementOp.Move or AdventureMovementOp.Stop or AdventureMovementOp.Changed)) return false;
+            if (parsed.State is { } s && !StateValid(s)) return false;
+            reply = parsed; return true;
+        }
+        catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    internal static bool TryCatalog(Packet packet, out AdventureCreationCatalog catalog)
+    {
+        catalog = null!;
+        try
+        {
+            using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
+            if (!Object(root, "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
+            var choices = root.GetProperty("choices");
+            if (choices.ValueKind != JsonValueKind.Array || choices.EnumerateArray().Any(c => !Object(c, "appearanceId", "gender", "name"))) return false;
+            var parsed = packet.Json<AdventureCreationCatalog>();
+            if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.Choices is null ||
+                parsed.MaximumCharacters != 4 || parsed.OwnedCharacters is < 0 or > 4 || parsed.CanCreate && (!parsed.Enabled || parsed.OwnedCharacters >= parsed.MaximumCharacters)) return false;
+            if (parsed.Enabled)
+            {
+                if (parsed.PolicyId != CreationPolicy || parsed.PolicyVersion != 1 || !Hash(parsed.PolicySha256) ||
+                    parsed.Choices.Count != 1 || parsed.Choices[0] is not { AppearanceId: 1011, Gender: "male" } || parsed.Choices[0].Name is null) return false;
+            }
+            else if (parsed.CanCreate || parsed.PolicyId != "" || parsed.PolicyVersion != 0 || parsed.PolicySha256 != "" || parsed.Choices.Count != 0) return false;
+            catalog = parsed; return true;
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    internal static bool TryCreate(Packet packet, out AdventureCreateResult result)
+    {
+        result = null!;
+        try
+        {
+            using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
+            if (!Object(root, "version", "requestId", "requestOpcode", "accepted", "saved", "code", "characterId", "wasReplay", "characters")) return false;
+            if (root.GetProperty("characters").ValueKind != JsonValueKind.Array) return false;
+            foreach (var c in root.GetProperty("characters").EnumerateArray())
+                if (!Object(c, "id", "name", "level", "appearanceId", "mapId", "archetype", "gender", "archived")) return false;
+            var parsed = packet.Json<AdventureCreateResult>();
+            if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.RequestOpcode != AdventureOp.Create || parsed.Characters is null ||
+                parsed.Characters.Count > 4 || parsed.Characters.Any(c => c is null || c.Id == 0 || c.Name is null || c.Gender is null || c.Archetype is null || c.Level <= 0 || c.Archived) ||
+                parsed.Characters.Select(c => c.Id).Distinct().Count() != parsed.Characters.Count) return false;
+            result = parsed; return true;
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    private static bool PlayerShape(JsonElement value) => Object(value, "characterId", "characterGeneration", "revision", "appearanceId", "gender", "sect", "route", "hp", "maxHp", "experience", "policyId", "policyVersion", "policySha256");
+    private static bool Hash(string? hash) => hash is { Length: 64 } && hash.All(c => char.IsAsciiHexDigit(c) && !char.IsAsciiLetterUpper(c));
+    internal const string CreationPolicy = "new-quanzhou-player-onboarding-v1";
+    internal static bool PlayerValid(AdventurePlayerSummary? player) => player is not null && player.CharacterId != 0 && player.CharacterGeneration > 0 &&
+        player.Revision is >= 1 and <= 1_000_000_000 && player.AppearanceId == 1011 && player.Gender == "male" && player.Sect >= 0 && player.Route >= 0 &&
+        player.Hp >= 0 && player.MaxHp > 0 && player.Hp <= player.MaxHp && player.Experience >= 0 && player.PolicyId == CreationPolicy && player.PolicyVersion == 1 && Hash(player.PolicySha256);
+    internal static bool TryWorld(Packet packet, out AdventureWorldState world)
+    {
+        world = null!;
+        try
+        {
+            using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
+            if (!Object(root, "version", "requestId", "characterId", "characterGeneration", "sequence", "policyId", "policyVersion", "navigationSha256", "gsMap", "clientMap", "mapName", "saved", "self", "movement", "players", "npcs") || !PlayerShape(root.GetProperty("self"))) return false;
+            if (root.GetProperty("players").ValueKind != JsonValueKind.Array || root.GetProperty("npcs").ValueKind != JsonValueKind.Array) return false;
+            foreach (var p in root.GetProperty("players").EnumerateArray())
+                if (!Object(p, "characterId", "characterGeneration", "name", "appearanceId", "gender", "level", "hp", "maxHp", "positionRevision", "position", "destination", "moving") || !Vector(p.GetProperty("position")) || !Vector(p.GetProperty("destination"))) return false;
+            foreach (var n in root.GetProperty("npcs").EnumerateArray())
+                if (!Object(n, "key", "name", "modelResource", "position", "headingDegrees", "canContact", "interactionImplemented") || !Vector(n.GetProperty("position"))) return false;
+            // Reuse the complete mandatory movement shape without accepting its
+            // ownership here; the live controller checks current session next.
+            var movementEnvelope = new JsonObject { ["version"] = 1, ["requestId"] = "", ["requestOpcode"] = AdventureMovementOp.StateRequest, ["accepted"] = true, ["code"] = "", ["state"] = System.Text.Json.Nodes.JsonNode.Parse(root.GetProperty("movement").GetRawText()) };
+            if (!TryMovement(new(AdventureMovementOp.Reply, System.Text.Encoding.UTF8.GetBytes(movementEnvelope.ToJsonString())), out var movement) || movement.State is null) return false;
+            var parsed = packet.Json<AdventureWorldState>();
+            if (parsed.Version != 1 || parsed.RequestId is null || parsed.CharacterId == 0 || parsed.CharacterGeneration <= 0 || parsed.Sequence < 1 ||
+                parsed.PolicyId != MovementPolicy || parsed.PolicyVersion != 1 || parsed.NavigationSha256 != NavigationHash || parsed.GsMap != 100 || parsed.ClientMap != 10025 ||
+                parsed.MapName is null || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
+                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 11 ||
+                parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || p.AppearanceId != 1011 || p.Gender != "male" || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
+                parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
+                parsed.Npcs.Any(n => n is null || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
+            world = parsed; return true;
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    internal const string MovementPolicy = "new-quanzhou-gs100-unity10025-v1";
+    internal const string NavigationHash = "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293";
+    internal static bool StateValid(AdventureMovementState state)
+    {
+        if (state.CharacterId == 0 || state.CharacterGeneration <= 0 || state.PositionRevision < 1 || state.PositionRevision > 1_000_000_000 ||
+            state.Session is not { Length: 32 } || !state.Session.All(char.IsAsciiHexDigit) || state.LastSequence < 0 || state.LastSequence == long.MaxValue ||
+            state.PolicyId != MovementPolicy || state.PolicyVersion != 1 || state.NavigationSha256 != NavigationHash ||
+            state.GsMap != 100 || state.ClientMap != 10025 || state.Code is null || !state.Position.IsFinite || !state.Destination.IsFinite ||
+            state.XQ16 is < 65536 or > 6553600000 || state.YQ16 is < 65536 or > 6553600000 ||
+            state.Speed != 4 || state.Moving && !state.Saved) return false;
+        // This explicit NEW projection is validated, never advertised as an
+        // original GS transform. Server fixed-point coordinates remain authority.
+        double x = 125.55599975585938 + .32 * (state.XQ16 / 65536d - 1607);
+        double z = 52.40060043334961 - .16 * (state.YQ16 / 65536d - 2970);
+        return Math.Abs(state.Position.X - x) < .0001 && Math.Abs(state.Position.Z - z) < .0001 && state.Position.Y == 0 &&
+            state.Destination.Y == 0 && (state.Moving || state.Destination == state.Position);
+    }
+}

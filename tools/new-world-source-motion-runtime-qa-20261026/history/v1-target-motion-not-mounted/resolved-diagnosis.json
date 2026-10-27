@@ -1,0 +1,14 @@
+{
+  "status": "CONFIRMED_PRODUCT_RUNTIME_TRACK_GATE_MISMATCH",
+  "sourceRetainedChannels": 99,
+  "actualGodotImportedTracks": {
+    "attack": 28,
+    "death": 25,
+    "hurt": 22,
+    "idle": 17,
+    "run": 26
+  },
+  "runtimeDiagnosticSha256": "14a3a4bfc78961ae434d457c4315f1b1fb716cc44b23d2205dcdf58d1e02a99d",
+  "productFault": "PlayNewWorldTargetReceipt requires runtime GetTrackCount==99; exact source loader import optimizes constant channels to22 hurt/25 death, so valid source target motion is rejected before any motion metadata",
+  "fixBoundary": "strict independent r2 imported path/type/key/duration contract; all99 source channels still independently numerically audited; source7Nub missing not restored"
+}

@@ -1,0 +1,191 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private StarterStoryReply? _starterStoryReply;
+    private StarterStoryPending? _pendingStarterStory;
+    private long _starterStoryEpoch;
+    private string _starterStoryView = "", _starterNpcIntent = "", _starterPressedNpc = "";
+    private readonly SourceClickGesture _starterNpcClick = new();
+    private sealed record StarterStoryPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation,
+        string MovementSession, long PositionRevision, long Revision, string Token, string NpcKey);
+    internal Action<StarterStoryReply>? StarterStoryObservedForQa { get; set; }
+    private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close;
+    private void InitializeStarterStory()
+    {
+        _ui.StarterStoryTalkRequested += TalkToNearestStarterNpc;
+        _ui.StarterStoryInventoryRequested += OpenStarterInventory;
+        _ui.StarterStoryCloseRequested += () => CloseStarterStory();
+        _ui.StarterStoryTaskRequested += CommitStarterTask;
+        _ui.StarterStoryEquipmentRequested += CommitStarterEquipment;
+    }
+    private void RetireStarterStory()
+    {
+        CloseStarterStory(false); _starterStoryReply = null; _ui?.ResetStarterStoryUi();
+    }
+    private void CloseStarterStory(bool notify = true)
+    {
+        string token = _starterStoryReply?.Menu?.Session ?? "";
+        _starterStoryEpoch++;
+        if (_pendingStarterStory is { } pending) _pending.Remove(pending.Id);
+        _pendingStarterStory = null; _starterStoryView = _starterNpcIntent = _starterPressedNpc = ""; _starterNpcClick.Cancel();
+        if (_starterStoryReply is { } held) _starterStoryReply = held with { Menu = null, InventoryContext = null };
+        _ui?.CloseStarterStoryLocally(); _ui?.SetStarterStoryBusy(false);
+        // Closing is deliberately untracked. Its reply can never acquire UI
+        // ownership or retire the newer request opened immediately afterward.
+        if (notify && token.Length > 0 && _authenticated && _selected != 0 && _connection.Connected)
+            _ = _connection.SendAsync(StarterStoryOp.Close, new StarterStoryCloseRequest { RequestId = Guid.NewGuid().ToString("N"), Session = token });
+    }
+    private bool CanSendStarterStory(ushort opcode) => _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
+        _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
+        movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingStarterStory is null;
+    private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
+    {
+        if (!IsStarterStoryOpcode(opcode)) return;
+        var movement = _adventureMovement!;
+        _pendingStarterStory = new(id, opcode, _starterStoryEpoch, _selected, _cachedBusinessState!.Generation, movement.Session,
+            movement.PositionRevision, request is StarterStoryCommand command ? command.ExpectedRevision : request is StarterStoryOpenRequest open ? open.ExpectedRevision : 0,
+            request is StarterStoryCommand commandToken ? commandToken.Session : "", request is StarterStoryOpenRequest npc ? npc.NpcKey : _starterStoryReply?.Menu?.NpcKey ?? "");
+        _ui.SetStarterStoryBusy(true);
+    }
+    private void RequestStarterStoryState() { if (CanSendStarterStory(StarterStoryOp.StateRequest)) Send(StarterStoryOp.StateRequest, new EmptyRequest()); }
+    private void TalkToNearestStarterNpc()
+    {
+        var npc = _adventureWorld?.Npcs.Where(n => n.CanContact && n.InteractionImplemented)
+            .OrderBy(n => Vec3.Distance(n.Position, _adventureMovement!.Position)).FirstOrDefault();
+        if (npc is null) { _ui.SetAdventureNotice("请先走到任务人物身旁，再按 E 交谈"); return; }
+        OpenStarterNpc(npc.Key);
+    }
+    private void OpenStarterNpc(string key)
+    {
+        if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再与附近的人交谈"); return; }
+        if (_adventureWorld?.Npcs.Any(n => n.Key == key && n.CanContact && n.InteractionImplemented) != true) { _ui.SetAdventureNotice("请先走到对方身旁"); return; }
+        CloseStarterStory(); _starterStoryView = "npc"; _starterNpcIntent = key; RequestStarterStoryState();
+    }
+    private void OpenStarterInventory()
+    {
+        if (_starterStoryView == "inventory") { CloseStarterStory(); return; }
+        if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再打开背包"); return; }
+        CloseStarterStory(); _starterStoryView = "inventory"; RequestStarterStoryState();
+    }
+    private void CommitStarterTask(StarterStoryMenu menu, StarterStoryTaskState task, bool finish)
+    {
+        ushort opcode = finish ? StarterStoryOp.Finish : StarterStoryOp.Accept;
+        if (!CanSendStarterStory(opcode) || _starterStoryView != "npc" || _starterStoryReply?.Menu is not { } current || current.Session != menu.Session || current.Revision != menu.Revision ||
+            current.CharacterId != menu.CharacterId || current.Generation != menu.Generation || current.Tasks.SingleOrDefault(t => t.TaskId == task.TaskId) is not { } offered ||
+            !(finish ? offered.CanFinish : offered.CanAccept) || menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
+        Send(opcode, new StarterStoryTaskRequest { Session = menu.Session, ExpectedRevision = menu.Revision, TaskId = task.TaskId });
+    }
+    private void CommitStarterEquipment(StarterStoryInventoryContext context, StarterStoryItemState item, bool equip)
+    {
+        if (item.Genre != 0 || item.Detail != 0 || item.Particular != 10015 || item.SourceCatalogSha256 != StarterStoryEnvelope.Catalog) return;
+        ushort opcode = equip ? StarterStoryOp.Equip : StarterStoryOp.Unequip;
+        if (!CanSendStarterStory(opcode) || _starterStoryView != "inventory" || !ReferenceEquals(context, _starterStoryReply?.InventoryContext) ||
+            _starterStoryReply?.State?.Items.Contains(item) != true || context.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
+        Send(opcode, new StarterStoryEquipmentRequest { Session = context.Session, ExpectedRevision = context.Revision,
+            InstanceId = item.InstanceId, ItemGeneration = item.Generation, EquipmentSlot = 2 });
+    }
+    private bool StarterStoryOwnerCurrent(StarterStoryPending pending) => pending.Epoch == _starterStoryEpoch && pending.Character == _selected &&
+        pending.Generation == _cachedBusinessState?.Generation && _adventureMovement is { Moving: false, Saved: true } movement &&
+        movement.Session == pending.MovementSession && movement.PositionRevision == pending.PositionRevision;
+    private void HandleStarterStoryPacket(Packet packet)
+    {
+        if (!StarterStoryEnvelope.TryReply(packet, out var reply) || !_inAdventure || !_authenticated || _leaving || _selected == 0 ||
+            _cachedBusinessState is not { } actor || _adventureMovement is not { } movement) return;
+        bool changed = packet.Opcode == StarterStoryOp.Changed;
+        StarterStoryPending? pending = null;
+        if (changed)
+        {
+            if (reply.RequestOpcode != StarterStoryOp.Changed || reply.RequestId.Length != 0 || reply.WasReplay || reply.Effects.Count != 0 || _starterStoryReply is null || _pendingStarterStory is not null) return;
+        }
+        else
+        {
+            pending = _pendingStarterStory;
+            if (pending is null || pending.Id != reply.RequestId || pending.Opcode != reply.RequestOpcode || !StarterStoryOwnerCurrent(pending) ||
+                !Match(reply.RequestId, reply.RequestOpcode, out var owner) || owner.Character != _selected) return;
+            if (pending.Token.Length > 0 && pending.Token != (reply.RequestOpcode is StarterStoryOp.Equip or StarterStoryOp.Unequip
+                ? _starterStoryReply?.InventoryContext?.Session : _starterStoryReply?.Menu?.Session)) return;
+        }
+        if (reply.State is { } state)
+        {
+            if (state.CharacterId != _selected || state.Generation != actor.Generation || state.Revision < (actor.Adventure?.Revision ?? 0) ||
+                state.Revision < (_starterStoryReply?.State?.Revision ?? 0) || state.Revision < (pending?.Revision ?? 0)) return;
+            if (_starterStoryReply?.State is { } previous && state.Revision == previous.Revision && !WireJson.Encode(state).SequenceEqual(WireJson.Encode(previous))) return;
+            if (pending is not null && reply.Accepted && !reply.WasReplay && pending.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip && state.Revision <= pending.Revision) return;
+        }
+        else if (reply.Accepted) return;
+        if (reply.Menu is { } menu)
+        {
+            if (movement.Moving || menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() || _adventureWorld?.Npcs.Any(n => n.Key == menu.NpcKey && n.CanContact && n.InteractionImplemented) != true) return;
+            if (!changed && pending?.Opcode == StarterStoryOp.Open && menu.NpcKey != pending.NpcKey) return;
+            if (changed && menu.Session != _starterStoryReply?.Menu?.Session) return;
+        }
+        if (!changed) { _pending.Remove(reply.RequestId); _pendingStarterStory = null; _ui.SetStarterStoryBusy(false); }
+        // An unsolicited update may revoke existing ownership, never create it.
+        if (changed && _starterStoryView == "" || movement.Moving)
+            reply = reply with { Menu = null, InventoryContext = null };
+        _starterStoryReply = reply; StarterStoryObservedForQa?.Invoke(reply);
+        if (!reply.Accepted || !reply.Saved)
+        {
+            CloseStarterStory(); if (!changed) _ui.SetAdventureNotice("操作尚未完成：" + reply.Code); return;
+        }
+        if (pending?.Opcode == StarterStoryOp.StateRequest && _starterStoryView == "npc" && _starterNpcIntent.Length > 0 && reply.State is { } current)
+        {
+            string key = _starterNpcIntent; _starterNpcIntent = "";
+            Send(StarterStoryOp.Open, new StarterStoryOpenRequest { NpcKey = key, ExpectedRevision = current.Revision }); return;
+        }
+        if (_starterStoryView == "npc")
+        {
+            if (reply.Menu is { } shown) _ui.ShowStarterStoryMenu(shown, actor.Name);
+            else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
+        }
+        else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
+            _ui.ShowStarterInventory(inventory, context);
+        if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip)
+        {
+            string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", _ => "装备已卸下" };
+            var gains = reply.Effects.Where(e => e.Kind is "experience" or "cash").Select(e => (e.Kind == "experience" ? "经验 +" : "银两 +") + (e.After - e.Before));
+            _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : ""));
+        }
+    }
+    private void StarterStoryMovementObserved()
+    {
+        if (_adventureMovement is not { } movement) return;
+        if (movement.Moving || _pendingStarterStory is { } p && !StarterStoryOwnerCurrent(p) ||
+            _starterStoryReply?.Menu is { } menu && _adventureWorld?.Npcs.Any(n => n.Key == menu.NpcKey && n.CanContact) == false)
+            CloseStarterStory(false);
+    }
+    private void ProcessStarterStory()
+    {
+        if (_starterStoryView == "") return;
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        if (_starterStoryReply?.Menu is { } menu && menu.ExpiresUnixMs <= now || _starterStoryView == "inventory" && _starterStoryReply?.InventoryContext is { } context && context.ExpiresUnixMs <= now)
+        { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开"); }
+    }
+    private bool StarterStoryActionMatches(ActionResult result) => _pendingStarterStory is { } pending && pending.Id == result.RequestId && pending.Opcode == result.RequestOpcode && StarterStoryOwnerCurrent(pending);
+    private void StarterStoryActionFailure(ActionResult result)
+    { if (IsStarterStoryOpcode(result.RequestOpcode) && StarterStoryActionMatches(result)) { CloseStarterStory(false); _ui.SetAdventureNotice("操作尚未完成：" + result.Error); } }
+    private bool StarterStoryInput(InputEvent input)
+    {
+        if (!_inAdventure || _ui.Page != "adventure") return false;
+        if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
+        {
+            if (key.Keycode == Key.Escape && (_starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
+            if (key.Keycode is Key.I or Key.F4 or Key.F3) { OpenStarterInventory(); GetViewport().SetInputAsHandled(); return true; }
+            if (key.Keycode == Key.E && !_ui.ModalOpen) { TalkToNearestStarterNpc(); GetViewport().SetInputAsHandled(); return true; }
+        }
+        if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position)) return false;
+        if (mouse.Pressed)
+        {
+            if (!_adventure.TryStarterNpc(mouse.Position, out string npc)) return false;
+            _starterPressedNpc = npc; _starterNpcClick.Begin(mouse, GetViewport().GetScreenTransform()); GetViewport().SetInputAsHandled(); return true;
+        }
+        if (_starterPressedNpc.Length == 0) return false;
+        string pressed = _starterPressedNpc; _starterPressedNpc = "";
+        if (_starterNpcClick.TryRelease(mouse) && _adventure.TryStarterNpc(mouse.Position, out string released) && released == pressed) OpenStarterNpc(pressed);
+        GetViewport().SetInputAsHandled(); return true;
+    }
+}

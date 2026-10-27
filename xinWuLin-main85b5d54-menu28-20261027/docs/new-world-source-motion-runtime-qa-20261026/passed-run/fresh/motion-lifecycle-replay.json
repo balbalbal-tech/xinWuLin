@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "naturalCorpseTransitions": [
+    {
+      "entity": 100046423,
+      "visibleSamples": 10,
+      "firstHiddenTime": 96024,
+      "firstHiddenOrder": 114,
+      "lastVisibleClipPosition": 0.921384333333334,
+      "finishedEvent": {
+        "actorEntity": 100046423,
+        "actorInstanceId": 532542410194,
+        "actorVisibleAtSignal": true,
+        "cancelled": false,
+        "clip": "death",
+        "currentAnimationAfterSignal": "",
+        "deadAtSignal": true,
+        "event": "animation_finished",
+        "frame": 3304,
+        "motionConnection": 1,
+        "motionLife": 1,
+        "motionMapEpoch": 2,
+        "observationOrder": 112,
+        "playerInstanceId": 532777291204,
+        "request": 5,
+        "runtimeTracks": 25,
+        "source": "die_267",
+        "sourceClipLength": 1.0,
+        "t": 95990,
+        "wireSeq": 1178.0
+      },
+      "hiddenAnimation": {
+        "channels": [],
+        "length": 0.0,
+        "name": "",
+        "playerInstanceId": 532777291204,
+        "playing": false,
+        "position": 0.0,
+        "tracks": 0
+      },
+      "wallDurationNotEquatedToAnimationDelta": true
+    },
+    {
+      "entity": 100013349,
+      "visibleSamples": 8,
+      "firstHiddenTime": 106890,
+      "firstHiddenOrder": 342,
+      "lastVisibleClipPosition": 0.992575,
+      "finishedEvent": {
+        "actorEntity": 100013349,
+        "actorInstanceId": 496840488746,
+        "actorVisibleAtSignal": true,
+        "cancelled": false,
+        "clip": "death",
+        "currentAnimationAfterSignal": "",
+        "deadAtSignal": true,
+        "event": "animation_finished",
+        "frame": 3449,
+        "motionConnection": 1,
+        "motionLife": 1,
+        "motionMapEpoch": 2,
+        "observationOrder": 339,
+        "playerInstanceId": 497075369756,
+        "request": 9,
+        "runtimeTracks": 25,
+        "source": "die_267",
+        "sourceClipLength": 1.0,
+        "t": 106805,
+        "wireSeq": 1307.0
+      },
+      "hiddenAnimation": {
+        "channels": [],
+        "length": 0.0,
+        "name": "",
+        "playerInstanceId": 497075369756,
+        "playing": false,
+        "position": 0.0,
+        "tracks": 0
+      },
+      "wallDurationNotEquatedToAnimationDelta": true
+    }
+  ],
+  "actualGodotFinishedSignalsRequired": true,
+  "emptyOrIdleWithoutFinishAccepted": false,
+  "earlyActiveClipHideAllowed": false,
+  "realPoseAuditSeparate": true
+}

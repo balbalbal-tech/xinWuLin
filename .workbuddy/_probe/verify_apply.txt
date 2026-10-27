@@ -1,0 +1,101 @@
+== tscn after apply ==
+  212B sha=f278893b21fc6d15 crlf=0 lf=6
+  | [gd_scene load_steps=2 format=3]
+  | 
+  | [ext_resource type="Script" path="res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs" id="1"]
+  | 
+  | [node name="LuohanUnityVisualAcceptance" type="Node3D"]
+  | script = ExtResource("1")
+
+== README.md ==
+  11126B sha=842b299e2ee98c8c crlf=0 lf=152  (final expected 11126B sha 842b299e2e)
+
+== samples vs payload ==
+  client/Business/ActiveSkillEnvelope.cs                                 10737B payload-equal=True crlf=0 lf=106
+  server-business/Online/StarterStory/StarterStoryService.cs             26324B payload-equal=True crlf=0 lf=346
+  docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳.lua       1319B payload-equal=True crlf=53 lf=0
+  deliverables/filter-r3/final-source-ssim.log                           2164B payload-equal=True crlf=0 lf=36
+  client/Business/BusinessMain.cs                                        26687B payload-equal=True crlf=0 lf=395
+
+== untouched required samples ==
+  client/Business/Business.tscn                      198B crlf=6 lf=0
+  client/Business/StationView.cs                     8904B crlf=142 lf=0
+
+== new files by extension (top 40) ==
+  .json        371
+  .cs          210
+  .asm         92
+  .bin         64
+  .md          61
+  .log         40
+  .py          38
+  .csproj      30
+  .txt         24
+  .lua         23
+  .tscn        22
+  .meta        15
+  .sh          14
+  .png         8
+  .prefab      6
+  .mat         5
+  .asset       4
+  .anim        3
+  .source      3
+  .diff        3
+  .jsonl       3
+  .gd          2
+  .gltf        2
+  .shader      1
+  .original    1
+  .utf8        1
+
+== sensitive-type new files: 48 ==
+  {".png": 8, ".log": 40}
+   client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_0.png
+   client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1.png
+   client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1_7.png
+   client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_2.png
+   client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_3.png
+   deliverables/filter-r3/final-source-ssim.log
+   docs/active-skill/client-build-production-r6.log
+   docs/active-skill/filter-build-r2.log
+   docs/active-skill/filter-build-r3.log
+   docs/active-skill/filter-evidence/demo-r3/engine.log
+   docs/active-skill/filter-evidence/fault-r1/engine.log
+   docs/active-skill/filter-evidence/normal-r1/engine.log
+   docs/ordinary-growth-20261007/final-public-evidence/female/ordinary-growth-03-level8-potential21-bag.png
+   docs/ordinary-growth-20261007/final-public-evidence/male/ordinary-growth-03-level8-potential21-bag.png
+   docs/skill1228/component-proofs/passive-regeneration/verification/command-1.log
+   docs/skill1228/component-proofs/passive-regeneration/verification/command-2.log
+   docs/skill1228/component-proofs/passive-regeneration/verification/command-3.log
+   tests/FemaleClientWire/results/adventure-wire-review-r1.log
+   tests/FemaleClientWire/results/client-build-review-r1.log
+   tests/FemaleClientWire/results/skill-wire-review-r1.log
+   validation/training-skills-client-r1/client-build.log
+   validation/training-skills-client-r1/training-controller.log
+   validation/training-skills-joint-r1/joint-run.log
+   validation/training-skills-regression-r2/AdventureClientWire-run.log
+   verification/cumulative-r1/client-build.log
+   verification/cumulative-r1/combined-host/build-r1.log
+   verification/cumulative-r1/combined-host/build-r2.log
+   verification/cumulative-r1/combined-host/build-r3.log
+   verification/cumulative-r1/combined-host/build-r4.log
+   verification/cumulative-r1/combined-host/run-r1.log
+   verification/cumulative-r1/combined-host/run-r2.log
+   verification/cumulative-r1/combined-host/run-r3.log
+   verification/cumulative-r1/host-build.log
+   verification/cumulative-r2/client-build.log
+   verification/cumulative-r2/combined-host/build-r1.log
+   verification/cumulative-r2/combined-host/run-r1.log
+   verification/cumulative-r2/host-build.log
+   verification/cumulative-r2/regressions/ActiveSkillHost-build.log
+   verification/cumulative-r2/regressions/ActiveSkillHost-run.log
+   verification/cumulative-r2/regressions/LuohanWholeHost-build.log
+   verification/cumulative-r2/regressions/LuohanWholeHost-run.log
+   verification/cumulative-r2/regressions/OrdinaryGrowth-build.log
+   verification/cumulative-r2/regressions/OrdinaryGrowth-run.log
+   verification/cumulative-r2/regressions/PlayerGrowthAuthority-build.log
+   verification/cumulative-r2/regressions/PlayerGrowthAuthority-run.log
+   verification/cumulative-r2/regressions/PlayerGrowthSource-build.log
+   verification/cumulative-r2/regressions/PlayerGrowthSource-run.log
+   verification/cumulative-ui-r3/layout-only/layout-only.png

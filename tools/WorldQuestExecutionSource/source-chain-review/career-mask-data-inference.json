@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "questId": 1201,
+      "questReqCareer": 2,
+      "verifier": {
+        "objType": 2,
+        "objID": 13420
+      },
+      "verifierName": "少林俗家首座玄悲",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1002
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1201200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      }
+    },
+    {
+      "questId": 1204,
+      "questReqCareer": 4,
+      "verifier": {
+        "objType": 2,
+        "objID": 13421
+      },
+      "verifierName": "少林禅宗首座玄晦",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1003
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1204200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      }
+    },
+    {
+      "questId": 1207,
+      "questReqCareer": 8,
+      "verifier": {
+        "objType": 2,
+        "objID": 13422
+      },
+      "verifierName": "少林武宗首座玄苦",
+      "condition": {
+        "conditionType": 1,
+        "conditionIds": [
+          1004
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1207200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      }
+    }
+  ],
+  "inference": "Sibling source-data pattern is consistent with 1<<PlayerCareer, not proof of original server predicate. questReqCareer=2 should not be treated as enum equality to shaolinchanzong=2.",
+  "implementationAuthorization": "No runtime policy installed by this review."
+}

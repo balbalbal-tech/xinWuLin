@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "explicit_NEW_originalTRACE_both_shown_without_earned650",
+      "passed": true
+    },
+    {
+      "name": "open_has_no_intent_until_explicit_click_and_only_once",
+      "passed": true
+    },
+    {
+      "name": "same_scope_replacement_retires_previous_token",
+      "passed": true
+    },
+    {
+      "name": "close_retires_capability_and_old_callback",
+      "passed": true
+    },
+    {
+      "name": "local_expiry_-1",
+      "passed": true
+    },
+    {
+      "name": "local_expiry_9999",
+      "passed": true
+    },
+    {
+      "name": "local_expiry_10000",
+      "passed": true
+    },
+    {
+      "name": "invalid_frequency_fails_closed",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_entity",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_spawn",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_prototype",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_generation",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_guide",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_hashdomain",
+      "passed": true
+    },
+    {
+      "name": "typedGuide_rejects_map",
+      "passed": true
+    },
+    {
+      "name": "readonly_and_missing_sink_no_action",
+      "passed": true
+    },
+    {
+      "name": "response_admission_rejects_cancel",
+      "passed": true
+    },
+    {
+      "name": "response_admission_rejects_scope",
+      "passed": true
+    },
+    {
+      "name": "response_admission_rejects_clockback",
+      "passed": true
+    },
+    {
+      "name": "response_admission_rejects_expiry",
+      "passed": true
+    },
+    {
+      "name": "entry_only_requests_open_not_confirm",
+      "passed": true
+    },
+    {
+      "name": "entry_not_visible_outsideActive_NotAccepted",
+      "passed": true
+    },
+    {
+      "name": "entry_not_visible_outsideActive_Ready",
+      "passed": true
+    },
+    {
+      "name": "entry_not_visible_outsideActive_Completed",
+      "passed": true
+    },
+    {
+      "name": "mismatched_reward_receipt_never_shown_as_earned",
+      "passed": true
+    }
+  ],
+  "scope": "Independent pure UI state/admission models; no Godot rendering, Host wiring or engine input proof"
+}

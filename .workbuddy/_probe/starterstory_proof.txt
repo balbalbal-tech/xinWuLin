@@ -1,0 +1,37 @@
+server-business/Online/StarterStory/Resources/first-slice-source-contract.json
+   required-baseline: YES  bytes=13324 sha=a75fd44be6a86cf0
+   registered CRLF alternates: state=required checkout bytes=14035
+server-business/Online/StarterStory/Resources/manifest.json
+   required-baseline: YES  bytes=3878 sha=bfb37d6cad40025f
+   registered CRLF alternates: state=required checkout bytes=3955
+server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua
+   required-baseline: YES  bytes=123837 sha=2bc3f7c1ab771747
+server-business/Online/StarterStory/Resources/original/script/system_switch_config.lua
+   required-baseline: YES  bytes=6989 sha=e8aba782e0b8e3df
+server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua
+   required-baseline: YES  bytes=14637 sha=5249a533167622ba
+server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua
+   required-baseline: YES  bytes=56090 sha=5a6eca0e91455cca
+server-business/Online/StarterStory/Resources/original/script/task/global_task/npc_talk.lua
+   required-baseline: YES  bytes=2238 sha=ead81f132e327080
+server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_condition.txt
+   required-baseline: YES  bytes=83139 sha=07142c8fc043276b
+server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_dialog.txt
+   required-baseline: YES  bytes=846291 sha=32bc47c3e363fb6b
+server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt
+   required-baseline: YES  bytes=98596 sha=7cdfe0a965c935fa
+server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt
+   required-baseline: YES  bytes=61985 sha=2d0886728481f1f2
+server-business/Online/StarterStory/Resources/original/settings/item/weapon.txt
+   required-baseline: YES  bytes=671894 sha=6938f4d9574da3e1
+
+in required list: 12 / 12
+
+manifest.json:
+   HEAD blob (LF canonical): 3878 bytes  == code expected 3878 : True
+   disk (CRLF checkout):     3955 bytes  (blob CRLF-ized: 3955)
+   disk == blob.replace(LF->CRLF): True
+first-slice-source-contract.json:
+   HEAD blob (LF canonical): 13324 bytes  == code expected 13324 : True
+   disk (CRLF checkout):     14035 bytes  (blob CRLF-ized: 14035)
+   disk == blob.replace(LF->CRLF): True

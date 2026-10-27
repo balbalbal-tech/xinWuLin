@@ -1,0 +1,340 @@
+{
+  "status": "PASS",
+  "passed": 82,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "fresh_no_seeded_prerequisite_or_reward",
+      "passed": true
+    },
+    {
+      "name": "1201_requires_real_page_ack_not_clientTalk",
+      "passed": true
+    },
+    {
+      "name": "1201_authority_flow_persists70_in_same_aggregate",
+      "passed": true
+    },
+    {
+      "name": "1202_before1201_denied_without_disk_mutation",
+      "passed": true
+    },
+    {
+      "name": "1202_exact_publisher_and_contact",
+      "passed": true
+    },
+    {
+      "name": "direct_null_aggregate_lease_denied",
+      "passed": true
+    },
+    {
+      "name": "retired_lease_cannot_read1201_view",
+      "passed": true
+    },
+    {
+      "name": "HP_zero_and_firstkill_are_one_store_commit",
+      "passed": true
+    },
+    {
+      "name": "before_activation_death_never_credits_retroactively",
+      "passed": true
+    },
+    {
+      "name": "three_distinct_lives_ready_no200XP",
+      "passed": true
+    },
+    {
+      "name": "duplicate_lethal_mutation_not_second_credit",
+      "passed": true
+    },
+    {
+      "name": "stale_store_CAS_after_movement_rejects",
+      "passed": true
+    },
+    {
+      "name": "actual_reopen_keeps_HP_receipts_progress_andXP",
+      "passed": true
+    },
+    {
+      "name": "ordinal_unicode_inventory_survives_combined_disk",
+      "passed": true
+    },
+    {
+      "name": "forged_portal_collision_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_hash_domain_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_fake_lethal_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_wrong_killer_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_two_targets_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_rewind_clock_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_new_instance_rehash_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_lethal_atomic_fault_AfterCommitDirectorySync",
+      "passed": true
+    },
+    {
+      "name": "reopen_restore_preserves_dead_life_then_exact_respawn",
+      "passed": true
+    },
+    {
+      "name": "reopen_restore_does_not_reset_cooldown_or_partialHP",
+      "passed": true
+    },
+    {
+      "name": "unrestorable_clock_proposal_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_resume_atomic_world_and_combat_AfterCommitDirectorySync",
+      "passed": true
+    },
+    {
+      "name": "logical_clock_cannot_rewind_after_respawn",
+      "passed": true
+    },
+    {
+      "name": "submit_ready_is_not_reward_until_opaque_source_contact",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_cancel",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_replace",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_expiry",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_movement",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_foreign",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_null",
+      "passed": true
+    },
+    {
+      "name": "submit_capability_rejects_retired_lease",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "disk_submit200_atomic_fault_AfterCommitDirectorySync",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_unauthenticated",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_foreign_character",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_retired_connection",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_dead",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_world_changed",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_disposed",
+      "passed": true
+    },
+    {
+      "name": "production_journal_adapter_valid",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "production_journal_lethal_unknown_no_ack_AfterCommitDirectorySync",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "real_core_adapter_disk_fault_never_emits_death_AfterCommitDirectorySync",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterSnapshotHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterSnapshotDurable",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterPendingCommitHalfWritten",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterPendingCommitDurable",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_BeforeCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterCommitPublish",
+      "passed": true
+    },
+    {
+      "name": "independent_child_process_submit_crash_AfterCommitDirectorySync",
+      "passed": true
+    }
+  ],
+  "actualDiskStore": true,
+  "source1201NonceAuthorityUsed": true,
+  "geometryIsExplicitFake": true,
+  "realHostOrEngine": false,
+  "windowsExecution": "NOT_RUN"
+}

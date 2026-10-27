@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "join",
+      "passed": true
+    },
+    {
+      "name": "join_instance_subset",
+      "passed": true
+    },
+    {
+      "name": "map1_210_not218",
+      "passed": true
+    },
+    {
+      "name": "wrong_map_reject",
+      "passed": true
+    },
+    {
+      "name": "old_epoch_reject",
+      "passed": true
+    },
+    {
+      "name": "read_only_reject",
+      "passed": true
+    },
+    {
+      "name": "actual_native_hit",
+      "passed": true
+    },
+    {
+      "name": "travel_2",
+      "passed": false
+    }
+  ],
+  "sessions": [
+    {
+      "phase": "fresh",
+      "pid": 96,
+      "exitCode": 0
+    }
+  ]
+}

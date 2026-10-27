@@ -1,0 +1,184 @@
+{
+  "status": "PURE_RELOCATED_SOURCE_AND_GODOTSHARP_PASS_NOT_ENGINE",
+  "productionFiles": 4,
+  "pureTests": 93,
+  "relocatedTests": 93,
+  "sourceChecks": 7,
+  "files": [
+    {
+      "path": "overlay/client/UI/NewQuest1203Assets.cs",
+      "bytes": 2102,
+      "sha256": "c17363f4b58d064f3534173f9160c02af7681fe8faa544f1fe29b9041dfe5a1e"
+    },
+    {
+      "path": "overlay/client/UI/NewQuest1203ExploreEntry.cs",
+      "bytes": 2056,
+      "sha256": "2cb2de6939f0f803233593fa52294889104ee98a0b4da94cac45830e8ec26151"
+    },
+    {
+      "path": "overlay/client/UI/NewQuest1203View.cs",
+      "bytes": 8940,
+      "sha256": "88872866f75fa3ae754b10a92673a841ef93ef67a46b7dd173455d5138cdd016"
+    },
+    {
+      "path": "overlay/client/UI/NewQuest1203ViewModel.cs",
+      "bytes": 16108,
+      "sha256": "154f9fea988779582fea3c542aeeb612341cd33e6c6bd1a33ffb1e7554b8735a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7147,
+      "sha256": "74fd8259e181989e5c25194b78f7e4c15e75be9f156d37d5f5aec8cfd3268055"
+    },
+    {
+      "path": "manifest.py",
+      "bytes": 1373,
+      "sha256": "35e53856fe1023465b44d6b0c00bd5ce184effcea2306544540cd1ec82503add"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 73,
+      "sha256": "e497501960554d323eef45860c14474958accd1ae7f3ae6f95b10e4c1d340401"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 11376,
+      "sha256": "8adb3a7b4d314a2bd966a48bdb4a6b8e8ab9664417a0e9f4bc46a1e72e09d74d"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 381,
+      "sha256": "8095cab77bbe8b62057acdaab646cc64dc2abd6f46ed2743d3076a292ed0a753"
+    },
+    {
+      "path": "tests/build.log",
+      "bytes": 264,
+      "sha256": "6d5c80e63c20e57f825ada8512ebd4b5294d246e4e111c4e3e87e567842375cb"
+    },
+    {
+      "path": "tests/relocated-build.log",
+      "bytes": 275,
+      "sha256": "5f613b092466d76045cd5446ce177858b9b5c46945ba3ff1c608bbfca8efc7f3"
+    },
+    {
+      "path": "tests/relocated-results.log",
+      "bytes": 3611,
+      "sha256": "834114bc59f2497867e234be17d3a1d63f4a70025dbb3ecb82e7886eb73291c8"
+    },
+    {
+      "path": "tests/results.log",
+      "bytes": 3611,
+      "sha256": "834114bc59f2497867e234be17d3a1d63f4a70025dbb3ecb82e7886eb73291c8"
+    },
+    {
+      "path": "compile/QuestViewCompile.csproj",
+      "bytes": 1272,
+      "sha256": "28286d11665f415ed8725d1dddbcc9d7500833b76ed39a914e3d321331a7f373"
+    },
+    {
+      "path": "compile/build.log",
+      "bytes": 288,
+      "sha256": "3a32fb9b1a475f62dc57dd82757b29cb8174952d0e9596bc449e359751991ca0"
+    },
+    {
+      "path": "evidence/check_source.py",
+      "bytes": 2682,
+      "sha256": "6b0d244e9f6d6a509c9cdbff8cbd1afcd2657b04fa1cc1c302686facf71fd917"
+    },
+    {
+      "path": "evidence/extract_source_texts.py",
+      "bytes": 1401,
+      "sha256": "353899f0da1d36b2ba34aecf7ac93f7be7a7286d8a614de7e8a591b8ae61f806"
+    },
+    {
+      "path": "evidence/asset-dependencies.json",
+      "bytes": 3109,
+      "sha256": "c50c1c8fcca206b46ae38514b349c9ba3cedf36e10aa21009db5d7f8a60d909c"
+    },
+    {
+      "path": "evidence/entry-source-review.json",
+      "bytes": 2426,
+      "sha256": "b9656b39f44dcd307dd8b9fdb82fc62ee333cc6ca96d2e7906f6cd698c2fbb06"
+    },
+    {
+      "path": "evidence/quest1203-source-texts.json",
+      "bytes": 1467,
+      "sha256": "6e44e618bcb47d747807d1c3457de56877248cbaa888a7168e271cc6e24db96f"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 5972,
+      "sha256": "dd54885193cd5ebb93cb26ba4483dff157a46000ed1fc6272ee7c3975b937e08"
+    },
+    {
+      "path": "evidence/source-checks.log",
+      "bytes": 124,
+      "sha256": "f3192b383568620b66585a203d31924c6f528e94c30e5c07fc362e4327939c84"
+    }
+  ],
+  "runtimeAssetDependencies": [
+    {
+      "path": "client/assets/ui/source/LegacyTaskForm.json",
+      "sourcePath": "new-world-npc-dialogue-ui-20261026/integration-review/task-ui-source/LegacyTaskForm.json",
+      "bytes": 77813,
+      "sha256": "5f9de0d814ba29b93001746efd3b60a35a0ef635ea13e39576651b90bd09e097",
+      "gitBlob": "eef3240dde90b72141a7ed406b823e4328f926ec",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "sourcePath": "new-world-npc-dialogue-ui-20261026/overlay/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "gitBlob": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+      "sourcePath": "endurance-camp-host/checkout/client/assets/ui/source/UI_Button_f88be553bf.png",
+      "bytes": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "gitBlob": "04364f62927807b2fc49a61f6bb00d537df924aa",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "sourcePath": "endurance-camp-host/checkout/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_63_04d2424978.ttf",
+      "sourcePath": "new-world-npc-dialogue-ui-20261026/overlay/client/assets/ui/source/UTM CAFETA_85_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    },
+    {
+      "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "sourcePath": "new-world-npc-dialogue-ui-20261026/overlay/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "gitBlob": "5bd4687e7212775e23bea569f08fdd1cd7395dc3",
+      "projectRef": "445022bcaef95735f706a373f5c6e4fe390af35f",
+      "materialization": "reuse-existing-exact-main-asset; normal copy only into isolated runtime build when needed"
+    }
+  ],
+  "policyId": "NEW-quest1203-guide2-explicit-confirm-v1",
+  "sourceQuestRowSha256": "eccd59896f8d0f3474ef558a38d2135609a0ce6507d53b1d3c0a08ee26efe5e0",
+  "authorityDependency": "new-world-quest1203-authority-adapter-20261026/src/Wire.cs (coordinator mapping, not directly linked)",
+  "unverified": [
+    "Actual Godot rendering and pointer interactions",
+    "Authenticated Host integration",
+    "Windows playability",
+    "Original剧情/战斗/过场 not restored"
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "profile": "NEW-all31-source-Monster-registry-v1",
+  "recommendedProductionRoot": "server-business/All31MonsterRegistry",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+  "sourceMonsters": 6097,
+  "fixedKillCandidates": 6088,
+  "mapCount": 31,
+  "csharpChecks": 127,
+  "pythonTests": 15,
+  "hostWired": false,
+  "combatPolicyBound": false,
+  "fileCount": 60,
+  "totalBytes": 10981956,
+  "files": [
+    {
+      "path": "Directory.Build.props",
+      "bytes": 432,
+      "sha256": "ac0ed87a487a153ec72eec9669e2fa5bcc004df273cbd542e8a53b4124542585"
+    },
+    {
+      "path": "MAP-BUDGETS.md",
+      "bytes": 759,
+      "sha256": "302caf4d2044a5249fe32b1ca510aa96d93e4a451f613eaa12826ab9ea9539b5"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7484,
+      "sha256": "d412f14093f343509a41b4cf5fffdd34a108ac80b40e2e406035739ae9333e56"
+    },
+    {
+      "path": "config/maps.source.json",
+      "bytes": 69033,
+      "sha256": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8"
+    },
+    {
+      "path": "config/registry.v1.json",
+      "bytes": 7512328,
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+    },
+    {
+      "path": "config/scope.json",
+      "bytes": 543,
+      "sha256": "1b5991579620d4e82ee26bdd85765b41c37bb97c2dc0f798738a5b05ce33f563"
+    },
+    {
+      "path": "config/source-support.json",
+      "bytes": 3198888,
+      "sha256": "c359fc123396fa373398e579c83aa2e5fd852885634144eda810c0709d55edb8"
+    },
+    {
+      "path": "evidence/MapRandSpawn.cs.fetch.json",
+      "bytes": 1569,
+      "sha256": "a2aea6e42d6d5fdf65933b17420228146b3ccbf5e39f55bd02d4a2cfccf0db77"
+    },
+    {
+      "path": "evidence/MapSpecial.cs.fetch.json",
+      "bytes": 7563,
+      "sha256": "27674781c4f20d576dd1eaa52e42bb6096a3fd5eb6f3f381e6aa5b1e15c7308d"
+    },
+    {
+      "path": "evidence/build.log",
+      "bytes": 648,
+      "sha256": "617abd8924a8a5fe1df2e37a1819476b8037ce0c06b0f50beefe85e5a280fe05"
+    },
+    {
+      "path": "evidence/coverage-and-policy-groups.json",
+      "bytes": 25415,
+      "sha256": "2e3011bc350eb8e6eb466757048e6a432e525115511725fbd33057308005cf30"
+    },
+    {
+      "path": "evidence/dynamic-schema-provenance.json",
+      "bytes": 329,
+      "sha256": "79c4195eb7ea856acd2f9d1644d213bfbe5ef9b221fdcab9e5f89a8538fae7fa"
+    },
+    {
+      "path": "evidence/generation-replay.json",
+      "bytes": 198,
+      "sha256": "1a6438278dcd96d8733411a12f2c7e1a42e41fff9cb50e41e04f8a09580aba5a"
+    },
+    {
+      "path": "evidence/input-pins.json",
+      "bytes": 1001,
+      "sha256": "409024adc869cafd295cacda5e887b634e822b2ccee509f2a1f64e1e672c1fc4"
+    },
+    {
+      "path": "evidence/relocation.json",
+      "bytes": 693,
+      "sha256": "67e06276be3b2bf5e435a6be93bfe3876a912be100e97598414352c29891e38b"
+    },
+    {
+      "path": "evidence/source-tests.log",
+      "bytes": 1060,
+      "sha256": "af031fccb785fc290b02bb886a0474b122a289bef83219b9eae07f51b5011004"
+    },
+    {
+      "path": "evidence/tests.json",
+      "bytes": 70,
+      "sha256": "d45d4a5dba2b728527a72014b063ea0a6e429e1bca85cbb9ac3a2d7f0fa57732"
+    },
+    {
+      "path": "src/All31Registry.csproj",
+      "bytes": 282,
+      "sha256": "1038862a0ac7def80d114d9be690631822274c42b58593df1b72eb2b641b1f6c"
+    },
+    {
+      "path": "src/Contracts.cs",
+      "bytes": 1341,
+      "sha256": "d3be32e0f73b212b86e58cf35e29bba2dbce40164b7c3804701d7408efb1073d"
+    },
+    {
+      "path": "src/Registry.cs",
+      "bytes": 6649,
+      "sha256": "7033c87f82ca73fe4dfc86a3460b91e240bd0a3f23976da8cb535814b787345e"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 3073,
+      "sha256": "70bc1b1328200f25f5d9385149ffc23a70960a56dfe92e46166e2b964116f841"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 341,
+      "sha256": "a7917e6f73988d411f4ecfc6624ae1c154a5d6483e79ab052b96ed787693cfa6"
+    },
+    {
+      "path": "tests/test_source.py",
+      "bytes": 3201,
+      "sha256": "49c4bef3522f8f957292728e2621e1c6e1066197735da52b9e64a3fb8c34bb21"
+    },
+    {
+      "path": "tools/generate.py",
+      "bytes": 9331,
+      "sha256": "a0318c55c5358bf4054a9f77fe66cc0d015e6a20521e7ebc2223fa8b0f389cb5"
+    },
+    {
+      "path": "tools/pinned_decoder.py",
+      "bytes": 19451,
+      "sha256": "e1b5e2d60ec96977abb032cb53bd9e3e2a8aace813fdde0d7418129f97d4faf5"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Core/GameTime.cs",
+      "bytes": 1614,
+      "sha256": "e1ecda485bdf658217c5eabbe9c412c4b99ef6a2f8dc77ba91a644d3a964afc5"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs",
+      "bytes": 10965,
+      "sha256": "c1a9bf0fe69791ec3ca53dc483d101e1695d36719f10b014b38c27462b80f823"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/CreatureSpawn.cs",
+      "bytes": 2717,
+      "sha256": "db22a9d9bfc94e4a11d6a2359a076e070c9fa5c085cb659bbb74edee5c9deb0a"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/DBMgr.cs",
+      "bytes": 25605,
+      "sha256": "d6fdb19840fbcb15db0d6a535ee0c86b584338ebe5c7a772c5b28f090787f3a7"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/MapInfo.cs",
+      "bytes": 5339,
+      "sha256": "32b1ed69b98821a74bacc4e00a71db7965b43ba871f33edbad5420903d78984e"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/MapRandSpawn.cs",
+      "bytes": 1095,
+      "sha256": "022e3b492ac6f220464dca7e52447bc3201e3738609b96bfc5add9fd60b21ac8"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/MapSpecial.cs",
+      "bytes": 6625,
+      "sha256": "e9c4fc846f021509f0091fb91554510d3362dca49f931e95070643c3d029c8c6"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/NpcDialogQuestList.cs",
+      "bytes": 350,
+      "sha256": "92cb301fef8d8255a746a27d5bd70f7dae6d8a8e4b002e304536f7641bc3a35b"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/NpcFunctionTools.cs",
+      "bytes": 3452,
+      "sha256": "0020d5b0c28c50753fd6a636391cee88d15852bffb89bfefee64813d3faccdae"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestCheque.cs",
+      "bytes": 461,
+      "sha256": "b40b918194910e093c2723b486b28c44105d915a77e1cc7408c51f2da0dcd3e5"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestChequeInit.cs",
+      "bytes": 375,
+      "sha256": "5b9c84b971f5a83cabc49c7c15dd7369ebcc2974571ce3bca0c8d9aa551ba1b8"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestChequeReq.cs",
+      "bytes": 491,
+      "sha256": "c7b8fc035443c0af5d6ee242ac1641ca9973e2ca911ab0b0af3e272f1c7052dd"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestChequeReward.cs",
+      "bytes": 492,
+      "sha256": "a1aa732dff0d6eba791b86371f29ea1b03a9d92a17f2f7c2bf6a719da95d78bd"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestCondition.cs",
+      "bytes": 1167,
+      "sha256": "6dc1abe5c1d57eb2a3d3eb0074acb2c69cab87a680e23c11a523cd43b4780c98"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestDef.cs",
+      "bytes": 808,
+      "sha256": "ed9b58e0d15114bd7877178ac1425d11fe7009c5729e692f7ef135160fc7bfeb"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestDialogue.cs",
+      "bytes": 1365,
+      "sha256": "db8b737119e8a64d9802349b62b6e31f9aac0e0c77b9be0e5f8d88e0304fae49"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestItem.cs",
+      "bytes": 716,
+      "sha256": "a46bd325b28adabecc9d6ce4f5954ea51832e51e3b51a2a69482bbbfe746c953"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestItemInit.cs",
+      "bytes": 503,
+      "sha256": "1d0a7b7a128fa29c6e9a292f3828656189750f9fb192bdaab74f52233274823f"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestItemReq.cs",
+      "bytes": 628,
+      "sha256": "b786fda2278c85954d5ae83b77379637a09c7268830f2871ac667be71649655d"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestItemReward.cs",
+      "bytes": 620,
+      "sha256": "c80d84f5b76de339308a964b89e576bd2937280c038181d43e8d57f5aea995bb"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestObjInst.cs",
+      "bytes": 434,
+      "sha256": "d3f1e6e21ea3129470d905a9ca8f9fcd2eb2480a5476d907e19e8d54e23ee3dd"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestObjType.cs",
+      "bytes": 91,
+      "sha256": "24d53fc4e38029daea16ac9f213f879df3d32589b734e2e94ee84721814ac580"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestPrototype.cs",
+      "bytes": 12280,
+      "sha256": "00bd29bea045eedecaefd9dc750e884adb92432cca003b2bc9c9be1c0067f34f"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestQuestionReq.cs",
+      "bytes": 456,
+      "sha256": "1b78585d5195d94904be445f93d8c22d639b7a17e60084ec3101e71b8dbaf647"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/QuestScript.cs",
+      "bytes": 537,
+      "sha256": "4bb0a02ff2bbcbd2654dbf54338d8738d9fe10cc6ef2d342ffc27b764f7945d4"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/SObjPrototype.cs",
+      "bytes": 7730,
+      "sha256": "2c6a36046ea0cbf00850f63fe1a31247bf455e2b9d9e8a80e5828e4713f48164"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/StaticObjectSpawn.cs",
+      "bytes": 2366,
+      "sha256": "8cb54f2c12951666bfbafdc91d20ac7463530836e0dc4ad85632d56adb410182"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/TeleportPoint.cs",
+      "bytes": 1565,
+      "sha256": "06e51bd69acd63a14ae3089087090a373fbaef01b3f494bc86fbd139b4a97258"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/jx_NpcFuncMgr.cs",
+      "bytes": 3340,
+      "sha256": "187b3018a44ce4bd3af47656061f0321a232a719f9f983cc36783e5acb339e79"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/npc_function.cs",
+      "bytes": 3188,
+      "sha256": "c1dc0dcc9b0e5eb3985ac23ccb2e8a80b48f588905b00b8dc8c945c60baf30a8"
+    },
+    {
+      "path": "tools/schema-root/Assets/Scripts/Assembly-CSharp/Data/string_text_list.cs",
+      "bytes": 952,
+      "sha256": "815334dffafdd50aeaa3c9b26f7c9e632336f9040f58ff223f32d0abadd48d79"
+    },
+    {
+      "path": "tools/source-pins.json",
+      "bytes": 8061,
+      "sha256": "8006934e558ecb31c1ee2b7f3b4e2e15fcdacc20ae430d2ccd99b83408fd5b24"
+    },
+    {
+      "path": "tools/validate_source.py",
+      "bytes": 3084,
+      "sha256": "bf23c029f8bf4810ca94ae04588b5b01b8c5ae9b5d3faf7633c511b28585d28c"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 728,
+      "sha256": "64429197b6d3630a59f1d20fd4966a7cf1599a1d936bad6cdb1a667090dec2dc"
+    }
+  ]
+}

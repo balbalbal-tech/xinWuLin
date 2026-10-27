@@ -1,0 +1,17 @@
+[
+  {
+    "name": "ChequeType.cs",
+    "gitBlob": "526930792174f356173b3e77107e4663c43375f3",
+    "content": "public enum ChequeType\r\n{\r\n\tNone = 0,\r\n\tExp = 1,\r\n\tVipExp = 2,\r\n\tLiveness = 3,\r\n\tExpModulus = 4,\r\n\tGoldModulus = 5,\r\n\tBindGoldModulus = 6,\r\n\tGold = 11,\r\n\tBindGold = 12,\r\n\tDiamond = 13,\r\n\tBindDiamond = 14,\r\n\tPotentialPoint = 15,\r\n\tSlaughterValue = 16,\r\n\tPrestige = 17,\r\n\tYouXiaValue = 18,\r\n\tXiaoYaoCoin = 19,\r\n\tXiaoYaoJade = 20,\r\n\tBattleExp = 21,\r\n\tTianMenValue = 22,\r\n\tZiGuanGgeValue = 23,\r\n\tGuildContrib = 24,\r\n\tJingLi = 25,\r\n\tQiLi = 26,\r\n\tBankGold = 27,\r\n\tSchoolContribution = 28,\r\n\txiuwei = 29,\r\n\tyueli = 30,\r\n\tStudyPoint = 31,\r\n\tExploit = 32,\r\n\tEnergy = 33,\r\n\tShuMiYuan = 34,\r\n\tLiuShanMen = 35,\r\n\tBiaoJuLianMeng = 36,\r\n\tShangHuiLianMeng = 37,\r\n\tWuLinMeng = 38,\r\n\tZheChongShe = 39,\r\n\tDaMingFu = 40,\r\n\tZiLuoShan = 41,\r\n\tWuXiangZong = 42,\r\n\tHuiNingFu = 43,\r\n\tQiLinZhai = 44,\r\n\tJianMeng = 45,\r\n\tBingBu = 46,\r\n\tDaLiSi = 47,\r\n\tShenXianFu = 48,\r\n\tGuYiHui = 49,\r\n\tHouShu = 50,\r\n\tZhanZhongYuan = 51,\r\n\tGuildProsperity = 52,\r\n\tPvpPoint = 53,\r\n\tMilitaryExploit = 54,\r\n\tOfficialCareerScore = 55,\r\n\tDouPoPoint = 56,\r\n\tTaiXuPoint = 57,\r\n\tMax = 58\r\n}\r\n"
+  },
+  {
+    "name": "QuestRepeatType.cs",
+    "gitBlob": "3ccc627fa68ba762cade3fc4aa3c1ee5095a3e2e",
+    "content": "public enum QuestRepeatType\r\n{\r\n\tNone,\r\n\tDaily,\r\n\tWeekly,\r\n\tMonthly,\r\n\tForever,\r\n\tCount\r\n}\r\n"
+  },
+  {
+    "name": "QuestStatusAddType.cs",
+    "gitBlob": "86b5ac33e4c27d2fdc549b51ce38e8fde0b51e66",
+    "content": "public struct QuestStatusAddType\r\n{\r\n\tpublic QuestConditionType questType;\r\n\r\n\tpublic QUEST_STATUS questStatus;\r\n}\r\n"
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "actualTcp": [
+    {
+      "name": "all31MapsAndRestart",
+      "path": "results/tcp-all31-150535/result.json",
+      "sha256": "d4741babf5e0514bd21549cc5f5f414bfa8b2dd28eaea121e37a5d3e2af57295",
+      "status": "PASS",
+      "checks": 76
+    },
+    {
+      "name": "all31Quest1201And1202",
+      "path": "results/tcp-all31-quests-150621/fresh/actual-prerequisite1201-1202/result.json",
+      "sha256": "22338176dd8aeacfa733d0e404285e7a46fe31fa2997989e7da7382c84cd8e0a",
+      "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+      "checks": 47
+    },
+    {
+      "name": "all31Guide1203",
+      "path": "results/tcp-all31-quests-150621/fresh/result.json",
+      "sha256": "f55c0234f95654a45ea7bdc345ce287aba925709d13bab9f41ad2cc012c40437",
+      "status": "PASS_RAW_TCP_GUIDE1203_FRESH_NOT_UI",
+      "checks": 29
+    },
+    {
+      "name": "all31GuideRestart",
+      "path": "results/tcp-all31-quests-150621/reopened/result.json",
+      "sha256": "ee7a5b0e1bcd39481e9d5a9e77039375ceb84ac88027294dc6e3ad6b6b47afbd",
+      "status": "PASS_RAW_TCP_GUIDE1203_REOPENED_NOT_UI",
+      "checks": 7
+    },
+    {
+      "name": "all31Movement",
+      "path": "results/tcp-all31-movement-151410/fresh/result.json",
+      "sha256": "7caf6a91f4afeae5a3f207453f166120ca811de43e32380b1aff99d3a1496cb5",
+      "status": "PASS_ACTUAL_HOST_LOOP_READ_CANCEL_DONT_STOP_MOVE",
+      "checks": 17
+    },
+    {
+      "name": "all31MovementRestart",
+      "path": "results/tcp-all31-movement-151410/reopened/result.json",
+      "sha256": "e8ee873a84b177959dbefb91b16be2a0d29a3d0c827f2146144ce36d8d27c1e2",
+      "status": "PASS_ACTUAL_HOST_RESTART_PRESERVED_MOVEMENT_POSE",
+      "checks": 2
+    },
+    {
+      "name": "all31ForegroundCapabilities",
+      "path": "results/tcp-all31-foreground-151422/fresh/result.json",
+      "sha256": "270be8aea1ce27e966159942d1ee3b293fceb1d6643ce648319bea3c2e955802",
+      "status": "PASS_ACTUAL_HOST_LOOP_BACKGROUND_PRESERVES_NPC_1201_1202_CAPABILITIES",
+      "checks": 21
+    },
+    {
+      "name": "old1202",
+      "path": "results/tcp-compat1202-151254/fresh/result.json",
+      "sha256": "011ba1d4c5eecd1eb67627794b6119825dc6a0bbd6058665e589764f98f67cba",
+      "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+      "checks": 47
+    },
+    {
+      "name": "old1202Restart",
+      "path": "results/tcp-compat1202-151254/reopened/result.json",
+      "sha256": "41e32c533fe6b10a57fa457062812a0db324b6db7e865ead7cb583d73c135d47",
+      "status": "PASS_RAW_TCP_COMBAT1202_REOPENED_NOT_UI",
+      "checks": 10
+    },
+    {
+      "name": "oldGuidePrerequisites",
+      "path": "results/tcp-guide1203-151035/fresh/actual-prerequisite1201-1202/result.json",
+      "sha256": "b1e872df7ecabcd1a14df9ca99ea72efae50f7cd1b3086614af7f548e8f613e3",
+      "status": "PASS_RAW_TCP_COMBAT1202_FRESH_NOT_UI",
+      "checks": 47
+    },
+    {
+      "name": "oldGuide1203",
+      "path": "results/tcp-guide1203-151035/fresh/result.json",
+      "sha256": "4836eb4f00a27ae2c87e9c7a37d637646baf019c229acb13e27df90947323586",
+      "status": "PASS_RAW_TCP_GUIDE1203_FRESH_NOT_UI",
+      "checks": 29
+    },
+    {
+      "name": "oldGuideRestart",
+      "path": "results/tcp-guide1203-151035/reopened/result.json",
+      "sha256": "353130d12a44ffb74ccead6151dd6f4ceefd4b4a34c2d5413608fec465a65151",
+      "status": "PASS_RAW_TCP_GUIDE1203_REOPENED_NOT_UI",
+      "checks": 7
+    },
+    {
+      "name": "profileStartupSmoke",
+      "path": "results/tcp-profile-smoke-151130/result.json",
+      "sha256": "650d1bacef67da014f9a6ad6e65d29985a823e1b7cd2b98f1f85b32ca29ff5ae",
+      "status": "PASS",
+      "checks": 4
+    }
+  ],
+  "travelFaults": {
+    "cases": 14,
+    "assertions": 98,
+    "actualHostServe": true,
+    "realDiskHooks": true,
+    "noAfterFrames": true,
+    "testOnlyReflection": true
+  },
+  "compiled": {
+    "warnings": 0,
+    "errors": 0,
+    "hostSha256": "9a6c8e46a91cc968b1aca852a09c28736b5bfe0506c87359b5849ce22763b1b2",
+    "sharedSha256": "7579c583d8efc473ec747e8a08689d5d8a610ec61bf36cbfb3ac67a540937285"
+  },
+  "sourceMonsterRows": 6097,
+  "candidates": 6088,
+  "readonlyEntities": 9,
+  "nonRespawningCandidates": 11,
+  "zeroCandidateMaps": 12,
+  "maximumHpRows": 930,
+  "maximumHealthPages": 30,
+  "sourceRuntimeSemantics": "NEW stationary one source row one entity, not original GS dynamic population",
+  "fullQuestExperience": 920,
+  "engineExecuted": false,
+  "port9007Used": false,
+  "windowsExecution": "NOT_RUN"
+}

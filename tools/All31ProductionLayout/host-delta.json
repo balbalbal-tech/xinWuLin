@@ -1,0 +1,43 @@
+{
+  "base": "/workspace/scratch/82170c2f696a/guide1203-main-integration-20261026/overlay/server-business/Online/Jianxia2.BusinessHost.csproj",
+  "baseSha256": "78db56d4cfe5f7fa3359e794d62867c305aee8d403ef9d73f64f5bdb52f96dee",
+  "afterSha256": "327642b6166228754638e550e1b01610eb953d0f6f056718c3be7760db5c9ee8",
+  "oldReferences": [
+    "../ModernLua/Jianxia2.BusinessScripts.csproj",
+    "../../shared/Jianxia2.Shared.csproj",
+    "../../server/GS/PassiveAdmission1228/Admission1228.csproj",
+    "../../server/GS/Lifecycle/GsFoundation.Lifecycle.csproj",
+    "../../server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+    "../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+    "../../server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj",
+    "../../server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+    "../../runtime/MobileMetric/Jianxia2.MobileMetric.csproj",
+    "../../server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+    "../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+    "../../server/GS/PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj",
+    "../../server/GS/PlayerPreCheckerLeaves/GsFoundation.PlayerPreCheckerLeaves.csproj",
+    "../../server/GS/WorldSetTime24/GsFoundation.WorldSetTime24.csproj",
+    "../../server/GS/SystemTimeTask/Recovered.SystemTimeTask.csproj",
+    "../../server/GS/EquipmentAttackSource/GsFoundation.EquipmentAttackSource.csproj",
+    "../../server/GS/PlayerZeroAttackSource/GsFoundation.PlayerZeroAttackSource.csproj",
+    "../../server/GS/PlayerBaseRecordSource/GsFoundation.PlayerBaseRecordSource.csproj",
+    "../../server/GS/SourceLoop/GsFoundation.SourceLoop.csproj",
+    "../../runtime/MobileSourceMovementOrder/Jianxia2.MobileSourceMovementOrder.csproj",
+    "../../server/GS/SourceSpawnCatalog/New.GsSourceSpawnCatalog.csproj",
+    "../../tools/source-map-definition-plan/production/Jianxia2.SourceMapDefinitions.csproj",
+    "../Quest1201/authority/QuestAuthority.csproj",
+    "../WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj",
+    "../CombatHealthReplication/CombatHealthReplication.csproj",
+    "../WorldCombatQuestAggregate1203/store/CombatQuestAggregate1203.csproj",
+    "../WorldGuide1203Authority/src/Adapter.csproj"
+  ],
+  "addReferences": [
+    "../All31MonsterRegistry/src/All31Registry.csproj",
+    "../All31Combat/core/All31Combat.csproj",
+    "../All31CombatAggregate/store/All31CombatAggregate.csproj"
+  ],
+  "oldCount": 27,
+  "newCount": 30,
+  "otherwiseByteIdentical": true,
+  "fullHostBuilt": false
+}

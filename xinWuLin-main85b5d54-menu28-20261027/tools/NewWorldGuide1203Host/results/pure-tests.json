@@ -1,0 +1,512 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Shared/authority46byte exact ReadAccept",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact OpenAccept",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact ConfirmAccept",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact CancelAccept",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact ReadExplore",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact OpenExplore",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact ConfirmExplore",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact CancelExplore",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact ReadSubmit",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact OpenSubmit",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact ConfirmSubmit",
+      "passed": true
+    },
+    {
+      "name": "Shared/authority46byte exact CancelSubmit",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied0",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied1",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied2",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied3",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied4",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied5",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied6",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied7",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied8",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied9",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied10",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied11",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied12",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied13",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied14",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied15",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied16",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied17",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied18",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied19",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied20",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied21",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied22",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied23",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied24",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied25",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied26",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied27",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied28",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied29",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied30",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied31",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied32",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied33",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied34",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied35",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied36",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied37",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied38",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied39",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied40",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied41",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied42",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied43",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied44",
+      "passed": true
+    },
+    {
+      "name": "truncated46bytes denied45",
+      "passed": true
+    },
+    {
+      "name": "trailingbyte denied",
+      "passed": true
+    },
+    {
+      "name": "auth aggregate",
+      "passed": true
+    },
+    {
+      "name": "far actual publisher rejected",
+      "passed": true
+    },
+    {
+      "name": "fresh inspect pinned publisher",
+      "passed": true
+    },
+    {
+      "name": "stationary inspect no persistence write",
+      "passed": true
+    },
+    {
+      "name": "spawn cannot stand for prototype",
+      "passed": true
+    },
+    {
+      "name": "foreign readonly shape token rejected",
+      "passed": true
+    },
+    {
+      "name": "bad token attempt consumes action lease",
+      "passed": true
+    },
+    {
+      "name": "action lease expires monotonic",
+      "passed": true
+    },
+    {
+      "name": "accept committed aggregate no reward",
+      "passed": true
+    },
+    {
+      "name": "accept packet replay denied",
+      "passed": true
+    },
+    {
+      "name": "server condition source group page issued",
+      "passed": true
+    },
+    {
+      "name": "wrong nonce denied",
+      "passed": true
+    },
+    {
+      "name": "cancel after bad nonce",
+      "passed": true
+    },
+    {
+      "name": "cancel invalidates original actual nonce",
+      "passed": true
+    },
+    {
+      "name": "cancellation not condition progress",
+      "passed": true
+    },
+    {
+      "name": "actual issued lastpage acknowledgement committed ready",
+      "passed": true
+    },
+    {
+      "name": "ack replay denied",
+      "passed": true
+    },
+    {
+      "name": "submit durable once70",
+      "passed": true
+    },
+    {
+      "name": "submit replay denied",
+      "passed": true
+    },
+    {
+      "name": "single aggregate exactly3 transitions inventory unchanged",
+      "passed": true
+    },
+    {
+      "name": "1202 cap accept after genuine1201",
+      "passed": true
+    },
+    {
+      "name": "1202 accept no reward",
+      "passed": true
+    },
+    {
+      "name": "initial210health7pages",
+      "passed": true
+    },
+    {
+      "name": "project initial210alive",
+      "passed": true
+    },
+    {
+      "name": "durable attack1",
+      "passed": true
+    },
+    {
+      "name": "durable attack2",
+      "passed": true
+    },
+    {
+      "name": "durable attack3",
+      "passed": true
+    },
+    {
+      "name": "durable attack4",
+      "passed": true
+    },
+    {
+      "name": "roster death projects committed HP",
+      "passed": true
+    },
+    {
+      "name": "durable attack5",
+      "passed": true
+    },
+    {
+      "name": "durable attack6",
+      "passed": true
+    },
+    {
+      "name": "durable attack7",
+      "passed": true
+    },
+    {
+      "name": "durable attack8",
+      "passed": true
+    },
+    {
+      "name": "roster death projects committed HP",
+      "passed": true
+    },
+    {
+      "name": "durable attack9",
+      "passed": true
+    },
+    {
+      "name": "durable attack10",
+      "passed": true
+    },
+    {
+      "name": "durable attack11",
+      "passed": true
+    },
+    {
+      "name": "durable attack12",
+      "passed": true
+    },
+    {
+      "name": "roster death projects committed HP",
+      "passed": true
+    },
+    {
+      "name": "three committed deaths progress only",
+      "passed": true
+    },
+    {
+      "name": "ready gives submit capability",
+      "passed": true
+    },
+    {
+      "name": "durable Submit200 total270",
+      "passed": true
+    },
+    {
+      "name": "Submit token cannot replay",
+      "passed": true
+    },
+    {
+      "name": "real aggregate committed respawn",
+      "passed": true
+    },
+    {
+      "name": "respawn projected generation2 not source generation1",
+      "passed": true
+    },
+    {
+      "name": "prototype portal collision denied",
+      "passed": true
+    },
+    {
+      "name": "guide Read no capability no receipt",
+      "passed": true
+    },
+    {
+      "name": "guide actualpublisher prompt10s",
+      "passed": true
+    },
+    {
+      "name": "guide accept actual sameaggregate",
+      "passed": true
+    },
+    {
+      "name": "guide confirmation consumed once",
+      "passed": true
+    },
+    {
+      "name": "guide native route frompublisher",
+      "passed": true
+    },
+    {
+      "name": "arrival and Read do not explore",
+      "passed": true
+    },
+    {
+      "name": "guide2 canonical source prompt notNPC",
+      "passed": true
+    },
+    {
+      "name": "Open doesnot completecondition",
+      "passed": true
+    },
+    {
+      "name": "explicit Explore currentstored event",
+      "passed": true
+    },
+    {
+      "name": "native route tosource13548",
+      "passed": true
+    },
+    {
+      "name": "mapping rechecks actualNpc afterauthority no stalecap",
+      "passed": true
+    },
+    {
+      "name": "mapping uncertain prompt never commitsquest",
+      "passed": true
+    },
+    {
+      "name": "mapping fault remains closed on direct reentry",
+      "passed": true
+    },
+    {
+      "name": "guide currentverifier source13548",
+      "passed": true
+    },
+    {
+      "name": "Guide submit650 sameaggregate total920",
+      "passed": true
+    },
+    {
+      "name": "Guide Submit replay no reward",
+      "passed": true
+    },
+    {
+      "name": "historicalCompleted Read notcurrentaward",
+      "passed": true
+    },
+    {
+      "name": "reopen owner",
+      "passed": true
+    },
+    {
+      "name": "reopen920 and1202completed",
+      "passed": true
+    },
+    {
+      "name": "restore persisted life2 no genesis",
+      "passed": true
+    },
+    {
+      "name": "simulated fault latch cleanup no reread or thrown cancellation",
+      "passed": true
+    }
+  ],
+  "store": "/workspace/scratch/82170c2f696a/new-world-quest1203-host-20261026/results/pure-store-2af37d0739da4a15a85c116dc87c0826",
+  "totalExperience": 920,
+  "engineExecuted": false
+}

@@ -1,0 +1,14 @@
+﻿=== push output ===
+git : To https://github.com/balbalbal-tech/xinWuLin.git
+所在位置 行:445 字符: 437
++ ... push_out = (git -c "credential.helper=" push origin main 2>&1 | Out-S ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...ch/xinWuLin.git 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   1961fd43..70327390  main -> main
+
+EXIT=0
+=== origin url restored ===
+https://github.com/balbalbal-tech/xinWuLin.git

@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "cases": 52,
+  "positive": 34,
+  "negative": 18,
+  "tests": [
+    {
+      "name": "31 exact synthetic scene observations (test fixture NOT actual runtime)",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 1",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 2",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 3",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 4",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 5",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 7",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 8",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 9",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 12",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 14",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 22",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 25",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 27",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 29",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 33",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 34",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 35",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 36",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 37",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 38",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 39",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 41",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 67",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 71",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 86",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 93",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 105",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 107",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 134",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 168",
+      "outcome": "PASS"
+    },
+    {
+      "name": "exact map 170",
+      "outcome": "PASS"
+    },
+    {
+      "name": "omit one map",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "observed_maps:set_mismatch:missing=[170]:extra=[]"
+    },
+    {
+      "name": "duplicate map",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "observed_maps:duplicate_ids"
+    },
+    {
+      "name": "delete source NPC but keep counts elsewhere",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map1:actorEntityIds:set_mismatch:missing=[100013154]:extra=[]"
+    },
+    {
+      "name": "omit all nine readonly monsters",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map1:actorEntityIds:set_mismatch:missing=[100013512, 100013514, 100013517, 100013557, 100013558, 100013565, 100013572, 100013579]:extra=[]"
+    },
+    {
+      "name": "map67 cannot masquerade as sourceMonster0",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map67:actorEntityIds:set_mismatch:missing=[100046351]:extra=[]"
+    },
+    {
+      "name": "readonly monster HP control forbidden",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map1:hpEntityIds:set_mismatch:missing=[]:extra=[100013512]"
+    },
+    {
+      "name": "map36 missing health row",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map36:healthEntityIds:set_mismatch:missing=[100030712]:extra=[]"
+    },
+    {
+      "name": "map36 not thirty pages",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "health_page_count"
+    },
+    {
+      "name": "eligible0 still one empty page",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "health_page_count"
+    },
+    {
+      "name": "duplicate actor node",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map1:actorEntityIds:duplicate_ids"
+    },
+    {
+      "name": "missing NEW guide actor",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map1:actorEntityIds:set_mismatch:missing=[3758096385]:extra=[]"
+    },
+    {
+      "name": "missing source portal carrier",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "map2:portalCarrierSpawnIds:set_mismatch:missing=[198]:extra=[]"
+    },
+    {
+      "name": "independent population registry recalculation",
+      "outcome": "PASS"
+    },
+    {
+      "name": "registry deleted map",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "registry_map_scope"
+    },
+    {
+      "name": "population deleted sourceNPC",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "coverage_count:1:Npc"
+    },
+    {
+      "name": "registry omitted readonly9",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "registry_population_complete_monster_set:1"
+    },
+    {
+      "name": "registry respawn mismatch population",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "registry_population_field:1:respawn"
+    },
+    {
+      "name": "actual physical dependency rehash",
+      "outcome": "PASS"
+    },
+    {
+      "name": "closure deleted map",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "closure_map_scope"
+    },
+    {
+      "name": "missing staged dependency is a staging failure",
+      "outcome": "REJECTED_AS_REQUIRED",
+      "reason": "staging_dependency_missing:res://assets/maps/10001_wulingmeng/ground.json.gz"
+    }
+  ],
+  "engineRun": false
+}

@@ -1,0 +1,356 @@
+{
+  "schema": "NEW-combat1202-evidence-v1",
+  "run": "20261026T191550Z",
+  "files": [
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/QA-PLAN.md",
+      "bytes": 7116,
+      "sha256": "df3a1ab00400f5cc1e08b25b7c745a9fd4bfcd3638160060158fb48747da07e6"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/runtime-pins.json",
+      "bytes": 4074849,
+      "sha256": "dbc398432ed810c03e2503a285c4a1390ddf4ebc54aaa6f677a5e3b4505b7681"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/protocol-secret-audit.json",
+      "bytes": 4773,
+      "sha256": "0303e3179b79498212cc2cb8416ca09d2956c6227db36121d12aedfc96f31d45"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/protocol-secret-negative-tests.json",
+      "bytes": 158,
+      "sha256": "200cc56178a36c57d3f8663430828d77b258b3cccec8371671db7d8b37b59ce1"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/secret-contract-tests.json",
+      "bytes": 1740,
+      "sha256": "d99e58246bb44e55e72ac783284daef54f91c530b066aef6fe4eb85cb4de9ff8"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/source1202-exact-expectations.json",
+      "bytes": 7699,
+      "sha256": "25b391cf9785708cf4ad27ed5027be5d4fc367739d234bc2e22658d14eb2f268"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/source-expectations-tests.json",
+      "bytes": 570,
+      "sha256": "52f5b057687a47098d089920afc3516303c8c57ea0b6316cfae33d7b69a432a4"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/observer-tests.json",
+      "bytes": 215,
+      "sha256": "0c1c2ef3c5c0d446105086fe7da1c61c159a1fbdd25f873b05a489ccb482eb99"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/health-evidence-tests.json",
+      "bytes": 1047,
+      "sha256": "6e74c830c33c25b7e504e7a8071a356916051029c5071071b03d0d5eaeda8326"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/health-oracle-result.json",
+      "bytes": 213,
+      "sha256": "4ba90a4e7f301f641ea9dbdfd5d25f7c6d97fdfdabef0ca20f15264491965270"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/independent-raw-replay.json",
+      "bytes": 1078,
+      "sha256": "fbb2004bdefadfd7693ba4e3408651ad8ea378e37e2108c4d75bf87cca4c2f40"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/independent-replay-negative-tests.json",
+      "bytes": 1177,
+      "sha256": "a28920f759d98c77dfb8873b40ccd054bdeecc92c7cbf562c11f4f866da5c79d"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/engine-route-failure-history.json",
+      "bytes": 1997,
+      "sha256": "b8c92b92467ae310c919ab4fab6fd4ef5528c877848cba18f4363f34069957da"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/replay_combat_wire.py",
+      "bytes": 15365,
+      "sha256": "4470210436f2d27b8857044fd0f0d644bb0e0ec2a2348ae64265a550fb1d6b5d"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/health_evidence.py",
+      "bytes": 2395,
+      "sha256": "ebdab8d463a7d9e282632397c00717199c4647a1474df8ba39403a3745ff95ac"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/capability_redaction.py",
+      "bytes": 2374,
+      "sha256": "9a9aa16d0a5b730940c34b967b5c8782ddaa538cee567be113f2b724af2da6c1"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/audit_protocol_secrets.py",
+      "bytes": 2497,
+      "sha256": "86be4d5591edfd9db56eece492d5bb7862f94f5855888e5af544180e5ad95559"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/wire_observer.py",
+      "bytes": 10254,
+      "sha256": "28a1903de3833389f078f158e8a30dddfa09cd972adade29deffb410e40169ff"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/raw_tcp_combat1202.py",
+      "bytes": 13251,
+      "sha256": "268907b989d3c69cc76a50dd5ee6eaeb56c90fabb7509485c253e2ded0a7aa66"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/quest1201_tcp_primitives.py",
+      "bytes": 6740,
+      "sha256": "3b5b9cd984490197446e333ae2e40285973735cb9c51c41c3f9254d11ee496ed"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/run_root_serial.py",
+      "bytes": 8468,
+      "sha256": "92ebee9243bffa740b1f795a969f3cfc2f84885b12211307be40514dbd607c55"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/freeze_qa.py",
+      "bytes": 3659,
+      "sha256": "d9b9f38559933445cfacd9038e062228ea2b469d5cd840b672ec9cd387a9619c"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/test_secret_contract.py",
+      "bytes": 1629,
+      "sha256": "ea45f316d59fef29dc1166fc751d92f3b4a6cb1af9786beaa29198bd62b9cf0e"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/test_health_evidence.py",
+      "bytes": 2448,
+      "sha256": "e78edd19942238e09549708e6af6381bcd4d03fd7e57e910f5910460887b9763"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/test_source_expectations.py",
+      "bytes": 1554,
+      "sha256": "aeda9003388b9234e2e09911fd28676180f6d15a5872bbb99059f07f7fc39da7"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/verify_recorded_run.py",
+      "bytes": 2875,
+      "sha256": "cd303345201e0598bf81b0a2d95286ab3ffb47d8244887eb87e6c625fa01d5c5"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/test_packet.py",
+      "bytes": 2927,
+      "sha256": "b7d26a2bbaabce6ec86ec159bd699dbd1a83a6148de2486a7fd887c2d6753eaf"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/packet-negative-tests.json",
+      "bytes": 799,
+      "sha256": "d7aef48d660ab3d6492830245bc5d1ff1a17640206de02c95d790cb60a8e5d6a"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/publication-verification.json",
+      "bytes": 1400,
+      "sha256": "c0cfc42242120b86e42a962a3137661dfd77e991c9ecb3cbb15b3318f1721912"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/qa/combat1202_acceptance.gd",
+      "bytes": 58650,
+      "sha256": "c0a1b0db27da99a1fe117346d22ae80d9ee6f507d97766435f695a5a9d89468e"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/qa/combat1202_acceptance.tscn",
+      "bytes": 248,
+      "sha256": "e3e1ea982310e7cae10e2789304d170dae2a8fbe82b323b81464e257842bdc11"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/qa/plan.json",
+      "bytes": 920280,
+      "sha256": "e28cc7b853d5f2c4ac8c91056ee44c3c7eeb8c7db8c39e4d77bcf3e35d8f698e"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/ground-route/Program.cs",
+      "bytes": 3544,
+      "sha256": "c4a8dc23ae65385e3efbbff0384129a742a1c46f3a5a093072d5733d60c20138"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/ground-route/Route.csproj",
+      "bytes": 724,
+      "sha256": "f01e9f2b2ff85e18e7d4c2d933c4a2e6475a769975bf30febc6943975eeeb74e"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/ground-route/result.json",
+      "bytes": 1675,
+      "sha256": "f2e8475ac5ca10d8a51e25060feee89dc5ad6f2eb7230df68c556a5f2903ffbe"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/native-source-audit/QuestRuntimeAudit.cs",
+      "bytes": 22319,
+      "sha256": "df0429252b1b72935af095cacdaeeb56a867595e14c795b4078ea4409109ee2d"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/native-source-audit/QuestRuntimeAudit.csproj",
+      "bytes": 734,
+      "sha256": "9e1fd4cfb80b99166c188ea1fec8f9b16a8816cece6fd7dee044952a6cdbaea0"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/native-source-audit/build.log",
+      "bytes": 407,
+      "sha256": "5a9feb7516d68eba5668ba28816330438d45013b45eacb4d3c86c6be38773f59"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/process-result.json",
+      "bytes": 2321,
+      "sha256": "b79aed25d46716de34eb45dd370811c90b3c310b8984483e141e90419baa1464"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/syntax-check.log",
+      "bytes": 78,
+      "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/pointer-result.json.gz",
+      "bytes": 163493,
+      "sha256": "c260269ba4a5ac84e0a30cec6338005c7049fcc5640ccea403fc002d578d468f"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/wire.jsonl.gz",
+      "bytes": 41191,
+      "sha256": "445a4a2ec8800f26fecef0619dfd73cd089d0c913a1df22c11f654a8044255b7"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/engine.log",
+      "bytes": 1403,
+      "sha256": "64b1d9d0e6786a2e426243e4efe3e72d222fa2448642be9de04dfc89117b611f"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/host.log",
+      "bytes": 457,
+      "sha256": "1e41424a3399c0e3449b877b35b0f7baf0fe3ae87173cb3eef2bb4af4122768f"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/portable-wire-replay.json",
+      "bytes": 548,
+      "sha256": "b474de37114547786e11ebdd4bb7c8a4ee90b86614858cec3eac4656bf1f3fa6"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/fresh/native-source-audit.json",
+      "bytes": 2868,
+      "sha256": "b0074840cf293a11f11d6067db1bc1d326f1e1bb5601aef0f42eabf153a2ffd3"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/pointer-result.json.gz",
+      "bytes": 5502,
+      "sha256": "18d3ba2946d7782acecd80e48d098bec86047a62ada7cc411af6abf32798e4f9"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/wire.jsonl.gz",
+      "bytes": 6131,
+      "sha256": "d01c9f4e55475bb4767a48064ef82090fe3ba24ead7891ff1fbf6243dba2bb55"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/engine.log",
+      "bytes": 469,
+      "sha256": "43f6349c9b5c28e843fa721c8c8448ee1f9f33105cd4ecedf20cdd917dd8a477"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/host.log",
+      "bytes": 457,
+      "sha256": "1e41424a3399c0e3449b877b35b0f7baf0fe3ae87173cb3eef2bb4af4122768f"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/observer.log",
+      "bytes": 23,
+      "sha256": "6b3c234893336a1dd1b19ac529e1b8abf3b2c705bbe56242b29cbc29128ab435"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/portable-wire-replay.json",
+      "bytes": 429,
+      "sha256": "2b60917060d1f69a6d8563bab4d8200ac6bf81b98306768adb5d34769234326d"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/passed-run/reopened/native-source-audit.json",
+      "bytes": 973,
+      "sha256": "655c5d76315a0991332caa356178716c888b568a4061d4e2ced9a26d4a11b263"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T185145Z/process-result.json",
+      "bytes": 726,
+      "sha256": "cdf1cbd7a49a8c210602059fd345a2c8714eee4820026cc7266396cb7b5d7891"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T185145Z/pointer-result.json.gz",
+      "bytes": 47472,
+      "sha256": "6351be1154acc2ea5a37dafd28533fe11a0d3255bcf1819510177adea6b135cb"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T185145Z/wire.jsonl.gz",
+      "bytes": 11725,
+      "sha256": "a70d3953ccb25f2cabb9358fcb36cb115dc075168b4c324cd1da9fdbe574df74"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T185145Z/engine.log",
+      "bytes": 457,
+      "sha256": "2307059b4228eb0d0519318ebbbfa593a2a293c44c955758ba49f627ea3b7b81"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/history/v1-monster-ground-collision/combat1202_acceptance.gd",
+      "bytes": 52475,
+      "sha256": "a11f746fd578a5fca60a78b720ba3e8987ad4eeb99e37cc091e9b3aa3c6cab46"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T190209Z/process-result.json",
+      "bytes": 726,
+      "sha256": "cdf1cbd7a49a8c210602059fd345a2c8714eee4820026cc7266396cb7b5d7891"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T190209Z/pointer-result.json.gz",
+      "bytes": 52112,
+      "sha256": "3f5c6a541e6229a9bd09a96614459b1c2576935e3f0822b107ae1a57b6ac3e6c"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T190209Z/wire.jsonl.gz",
+      "bytes": 11704,
+      "sha256": "a7905fb4bf2b1bc3228dcacfc10d9b777f4598ff60b99c3b86a640c524caaa43"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T190209Z/engine.log",
+      "bytes": 457,
+      "sha256": "10d48e6c99110bf3a135290258367bc0dee0103373768aa86e9b38ed1749bcfc"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/history/v2-bind-pose-ground-bounds/combat1202_acceptance.gd",
+      "bytes": 54738,
+      "sha256": "d18070ad44883519638759e5be0fc31d19908edfd913bfea077356dc8d45bcfd"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T191316Z/process-result.json",
+      "bytes": 726,
+      "sha256": "a0a93fb7e7e2066423d42ecc257a02b0069a3f7833be3e0b720732126e14733c"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T191316Z/pointer-result.json.gz",
+      "bytes": 91520,
+      "sha256": "9bed9bb4a291326167e51221bc16950d9fc1e8a9f0010b54c43d1ebede8e1553"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T191316Z/wire.jsonl.gz",
+      "bytes": 19732,
+      "sha256": "bc3676d597c2e6339d775c853b404584a9c5d65c95122f41ff78adf7d1b5723a"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/failed-runs/20261026T191316Z/engine.log",
+      "bytes": 478,
+      "sha256": "fb6b7085033e30eca252b6ce4babf6c1e1b3e59a89670f0c23205dd93b2be578"
+    },
+    {
+      "path": "tools/new-world-combat-runtime-qa-20261026/history/v3-old-menu-wording/combat1202_acceptance.gd",
+      "bytes": 58553,
+      "sha256": "3a2c80765472f5d8a26606a1156d3bd6dbcd5b8b360c7fc2b3581f45aeef1f26"
+    },
+    {
+      "path": "docs/new-world-combat-runtime-qa-20261026/README.md",
+      "bytes": 1550,
+      "sha256": "0455ed75b60c3e5ea666fbc89449bd0b404a7f13e799abc119d5acd42636d58c"
+    }
+  ]
+}

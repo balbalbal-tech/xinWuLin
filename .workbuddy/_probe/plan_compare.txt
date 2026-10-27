@@ -1,0 +1,117 @@
+plan total: 1133
+disposition counts:
+  apply-from-main1961                      735
+  apply-from-stable785                     168
+  apply-from-delivered973                  77
+  apply-from-main1961-known-crlf           51
+  apply-from-delivered1063                 40
+  apply-from-delivered1104                 26
+  already-final                            19
+  apply-from-stable785-known-crlf          9
+  apply-from-delivered973-known-crlf       4
+  apply-from-delivered1104-known-crlf      3
+  apply-from-delivered1063-known-crlf      1
+
+new (before missing): 1046
+updated (before exists): 87
+untracked project files now: 1006
+
+new files NOT present in untracked: 46
+  MISSING-UNTRACKED: deliverables/filter-r3/final-source-ssim.log
+  MISSING-UNTRACKED: docs/active-skill/client-build-production-r6.log
+  MISSING-UNTRACKED: docs/active-skill/filter-build-r2.log
+  MISSING-UNTRACKED: docs/active-skill/filter-build-r3.log
+  MISSING-UNTRACKED: docs/active-skill/filter-evidence/demo-r3/engine.log
+  MISSING-UNTRACKED: docs/active-skill/filter-evidence/fault-r1/engine.log
+  MISSING-UNTRACKED: docs/active-skill/filter-evidence/normal-r1/engine.log
+  MISSING-UNTRACKED: docs/active-skill/gs35-source/original/script/global/技能树操作.lua
+  MISSING-UNTRACKED: docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳(子).lua
+  MISSING-UNTRACKED: docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳(招).lua
+  MISSING-UNTRACKED: docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳.lua
+  MISSING-UNTRACKED: docs/active-skill/gs35-source/original/script/中原一区/少林/npc/玄苦.lua
+  MISSING-UNTRACKED: docs/skill1228/component-proofs/passive-regeneration/verification/command-1.log
+  MISSING-UNTRACKED: docs/skill1228/component-proofs/passive-regeneration/verification/command-2.log
+  MISSING-UNTRACKED: docs/skill1228/component-proofs/passive-regeneration/verification/command-3.log
+  MISSING-UNTRACKED: server-business/Online/StarterTown/Resources/original/script/江南区/泉州/npc/武师.lua
+  MISSING-UNTRACKED: tests/FemaleClientWire/results/adventure-wire-review-r1.log
+  MISSING-UNTRACKED: tests/FemaleClientWire/results/client-build-review-r1.log
+  MISSING-UNTRACKED: tests/FemaleClientWire/results/skill-wire-review-r1.log
+  MISSING-UNTRACKED: validation/training-skills-client-r1/client-build.log
+  MISSING-UNTRACKED: validation/training-skills-client-r1/training-controller.log
+  MISSING-UNTRACKED: validation/training-skills-joint-r1/joint-run.log
+  MISSING-UNTRACKED: validation/training-skills-regression-r2/AdventureClientWire-run.log
+  MISSING-UNTRACKED: verification/cumulative-r1/client-build.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/build-r1.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/build-r2.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/build-r3.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/build-r4.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/run-r1.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/run-r2.log
+  MISSING-UNTRACKED: verification/cumulative-r1/combined-host/run-r3.log
+  MISSING-UNTRACKED: verification/cumulative-r1/host-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/client-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/combined-host/build-r1.log
+  MISSING-UNTRACKED: verification/cumulative-r2/combined-host/run-r1.log
+  MISSING-UNTRACKED: verification/cumulative-r2/host-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/ActiveSkillHost-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/ActiveSkillHost-run.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/LuohanWholeHost-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/LuohanWholeHost-run.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/OrdinaryGrowth-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/OrdinaryGrowth-run.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/PlayerGrowthAuthority-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/PlayerGrowthAuthority-run.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/PlayerGrowthSource-build.log
+  MISSING-UNTRACKED: verification/cumulative-r2/regressions/PlayerGrowthSource-run.log
+
+untracked entries not in new list: 6 (first 60)
+  EXTRA: "docs/active-skill/gs35-source/original/script/\344\270\255\345\216\237\344\270\200\345\214\272/\345\260\221\346\236\227/npc/\347\216\204\350\213\246.lua"
+  EXTRA: "docs/active-skill/gs35-source/original/script/global/\346\212\200\350\203\275\346\240\221\346\223\215\344\275\234.lua"
+  EXTRA: "docs/active-skill/gs35-source/original/script/skill/\345\260\221\346\236\227\346\255\246\345\203\247/\347\275\227\346\261\211\346\213\263(\345\255\220).lua"
+  EXTRA: "docs/active-skill/gs35-source/original/script/skill/\345\260\221\346\236\227\346\255\246\345\203\247/\347\275\227\346\261\211\346\213\263(\346\213\233).lua"
+  EXTRA: "docs/active-skill/gs35-source/original/script/skill/\345\260\221\346\236\227\346\255\246\345\203\247/\347\275\227\346\261\211\346\213\263.lua"
+  EXTRA: "server-business/Online/StarterTown/Resources/original/script/\346\261\237\345\215\227\345\214\272/\346\263\211\345\267\236/npc/\346\255\246\345\270\210.lua"
+
+check-ignore results for missing:
+.gitignore:6:*.log	deliverables/filter-r3/final-source-ssim.log
+.gitignore:6:*.log	docs/active-skill/client-build-production-r6.log
+.gitignore:6:*.log	docs/active-skill/filter-build-r2.log
+.gitignore:6:*.log	docs/active-skill/filter-build-r3.log
+.gitignore:6:*.log	docs/active-skill/filter-evidence/demo-r3/engine.log
+.gitignore:6:*.log	docs/active-skill/filter-evidence/fault-r1/engine.log
+.gitignore:6:*.log	docs/active-skill/filter-evidence/normal-r1/engine.log
+.gitignore:6:*.log	docs/skill1228/component-proofs/passive-regeneration/verification/command-1.log
+.gitignore:6:*.log	docs/skill1228/component-proofs/passive-regeneration/verification/command-2.log
+.gitignore:6:*.log	docs/skill1228/component-proofs/passive-regeneration/verification/command-3.log
+.gitignore:6:*.log	tests/FemaleClientWire/results/adventure-wire-review-r1.log
+.gitignore:6:*.log	tests/FemaleClientWire/results/client-build-review-r1.log
+.gitignore:6:*.log	tests/FemaleClientWire/results/skill-wire-review-r1.log
+.gitignore:6:*.log	validation/training-skills-client-r1/client-build.log
+.gitignore:6:*.log	validation/training-skills-client-r1/training-controller.log
+.gitignore:6:*.log	validation/training-skills-joint-r1/joint-run.log
+.gitignore:6:*.log	validation/training-skills-regression-r2/AdventureClientWire-run.log
+.gitignore:6:*.log	verification/cumulative-r1/client-build.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/build-r1.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/build-r2.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/build-r3.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/build-r4.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/run-r1.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/run-r2.log
+.gitignore:6:*.log	verification/cumulative-r1/combined-host/run-r3.log
+.gitignore:6:*.log	verification/cumulative-r1/host-build.log
+.gitignore:6:*.log	verification/cumulative-r2/client-build.log
+.gitignore:6:*.log	verification/cumulative-r2/combined-host/build-r1.log
+.gitignore:6:*.log	verification/cumulative-r2/combined-host/run-r1.log
+.gitignore:6:*.log	verification/cumulative-r2/host-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/ActiveSkillHost-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/ActiveSkillHost-run.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/LuohanWholeHost-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/LuohanWholeHost-run.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/OrdinaryGrowth-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/OrdinaryGrowth-run.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/PlayerGrowthAuthority-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/PlayerGrowthAuthority-run.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/PlayerGrowthSource-build.log
+.gitignore:6:*.log	verification/cumulative-r2/regressions/PlayerGrowthSource-run.log
+
+(exit=0)

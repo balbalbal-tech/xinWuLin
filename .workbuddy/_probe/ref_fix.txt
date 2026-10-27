@@ -1,0 +1,43 @@
+﻿== .git item ==
+container=True
+== git rev-parse --git-dir / --git-common-dir ==
+.git
+.git
+== worktree list ==
+D:/xinWuLin 70327390 [main]
+
+== for-each-ref refs/remotes ==
+refs/remotes/origin/main 1961fd433e99ada95a0215d9f5e63dc72e88d398
+
+== join: show-ref origin ==
+
+1961fd433e99ada95a0215d9f5e63dc72e88d398 refs/remotes/origin/main
+
+
+
+== packed-refs origin lines ==
+
+.git\packed-refs:2:1961fd433e99ada95a0215d9f5e63dc72e88d398 refs/remotes/origin
+/main
+
+
+
+== packed-refs head ==
+# pack-refs with: peeled fully-peeled sorted 
+1961fd433e99ada95a0215d9f5e63dc72e88d398 refs/remotes/origin/main
+
+== loose refs listing ==
+
+== reflog origin/main ==
+70327390 refs/remotes/origin/main@{0}: fetch origin main: fast-forward
+70327390 refs/remotes/origin/main@{1}: fetch https://github.com/balbalbal-tech/xinWuLin.git refs/heads/main:refs/remotes/origin/main: fast-forward
+70327390 refs/remotes/origin/main@{2}: update by push
+
+== update-ref result ==
+ (rc=0)
+== after rev-parse origin/main ==
+1961fd433e99ada95a0215d9f5e63dc72e88d398
+== after status -sb ==
+## main...origin/main [ahead 1]
+?? .cumulative-source-backup-20261008T052652Z-00e75475/
+?? .workbuddy/

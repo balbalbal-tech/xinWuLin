@@ -1,0 +1,958 @@
+{
+  "passed": true,
+  "manifestSha256": "ee0acc2f26b4e2ab469eb4974d8899e9d74e5a6d8892b28730794aa271f825b7",
+  "checks": [
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredQuest1201Client.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredWorldClientInputs.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewConfiguredNpcReadModel.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewConfiguredNpcReadView.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201Assets.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201ConditionAssets.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201ConditionDialogueView.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201ConditionModel.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201View.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/client/UI/NewQuest1201ViewModel.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/config/new-configured-world/quest1201-host-activation.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/config/new-configured-world/quest1201-new-policy.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Save.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Session.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredWorldPersistence.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/shared/New_ConfiguredQuest1201Protocol.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Admission1228.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Admission1228.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorCommands.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorCommands.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorInitialization.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorInitialization.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ActorSubobjects.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AllocationArithmetic.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeConstruction.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributeFreshReset.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.AttributePackets.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CharacterConstruction.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerComposition.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerDrain.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.CheckerRouting.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.EventCenterStatistics.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Lifecycle.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Lifecycle.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MobileRegionSampling.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementOccupancy.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementProbe.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.MovementProbe.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NativeSkill701.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NativeSkill701.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1240.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1240.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1388.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild1388.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcChild14d8.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.NpcLateChildren.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionReceivers.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionReceivers.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionTopology.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RegionTopology.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.RelationVectorBinding.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SendBuffer.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SendBuffer.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceFrameClock.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceLoop.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.SourceLoop.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkDispatch.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkDispatch.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkStep.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WalkStep.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/GsFoundation.WorldSetTime24.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.deps.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessScripts.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.BusinessScripts.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileMetric.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileMetric.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.MobileWorldRegions.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.Shared.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/MobileAttributeProtocol.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/MobileWorldProtocol.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/NEW-single-percent-policy.v3.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/New.GsSourceSpawnCatalog.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Quest1201FrozenModel.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Quest1201FrozenModel.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestAuthority.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestAuthority.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestStore.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestStore.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestStoreDurability.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/QuestStoreDurability.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsConfiguration.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsConfiguration.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsFiles.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsFiles.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsMaps.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsMaps.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsPak.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsPak.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsRegionGrid.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsRegionGrid.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.SystemTimeTask.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/Recovered.SystemTimeTask.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/appearance-weapons.catalog.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/canonical-creature1116-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/canonical-creature1166-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/canonical-creature1183-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/canonical-creature1449-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/canonical-creature1797-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/catalog.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/city-source-contract.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/combat-test-inventory-limits.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-consumables.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment-appearance-contract.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-1.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-2.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment-definitions-3.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment-directory.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-equipment.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/configured-supply.v3.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/current-task-admission-policy.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/display-resource-closure.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/execution-profiles.v2.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/female-source-contract.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/female-visual-identity.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/first-slice-source-contract.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/full-source-tables.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/manifest.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/new-consumable-cooldown.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-health-domains-v2.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-lifecycle-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/ordinary-gs-template-adapters-v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/quanzhou-navigation-provenance.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/sect-guide-worlddb.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/semantic-anchor-projection.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/shaolin-npc-semantic-anchors.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/shaolin-worlddb.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/source-contract.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/source-item-capabilities.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/source-kill-trigger.v1.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/source-manifest.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/server/bin/Release/net8.0/task-runtime-bindings.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.deps.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/GodotSharp.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.deps.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Client.runtimeconfig.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Shared.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/Jianxia2.Shared.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/MobileAttributeProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/MobileAttributeProtocol.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/MobileWorldProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Release/MobileWorldProtocol.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/GodotSharp.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.deps.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.runtimeconfig.json",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.pdb",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "passed": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/client/.godot/mono/temp/bin/Debug/MobileWorldProtocol.pdb",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_PURE_HEALTH_EVIDENCE_NOT_COMBAT_AUTHORITY",
+  "checks": [
+    {
+      "name": "only_complete7pages210identities_publish",
+      "passed": true
+    },
+    {
+      "name": "foreign_instance",
+      "passed": true
+    },
+    {
+      "name": "wrong_epoch",
+      "passed": true
+    },
+    {
+      "name": "wrong_registry",
+      "passed": true
+    },
+    {
+      "name": "wrong_hp",
+      "passed": true
+    },
+    {
+      "name": "unregistered_identity",
+      "passed": true
+    },
+    {
+      "name": "duplicate_identity",
+      "passed": true
+    },
+    {
+      "name": "out_of_order_pages",
+      "passed": true
+    },
+    {
+      "name": "missing_page",
+      "passed": true
+    },
+    {
+      "name": "corrupt_snapshot_hash",
+      "passed": true
+    },
+    {
+      "name": "mixed_revision",
+      "passed": true
+    },
+    {
+      "name": "bad_successor_keeps_complete_view",
+      "passed": true
+    }
+  ],
+  "snapshotSha256": "15eab659183fbb225ccdc5cbbeb9f13cca7031ddb7567832bcf036e34a05883c",
+  "engineStarted": false
+}

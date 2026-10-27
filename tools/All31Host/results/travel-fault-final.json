@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "assertions": 98,
+  "tests": [
+    {
+      "entryKind": "Genesis",
+      "point": "AfterSnapshotHalfWritten",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 2,
+      "retainedPartitions": 1,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "AfterSnapshotDurable",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 2,
+      "retainedPartitions": 1,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "AfterPendingCommitHalfWritten",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 2,
+      "retainedPartitions": 1,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "AfterPendingCommitDurable",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 2,
+      "retainedPartitions": 1,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "BeforeCommitPublish",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 2,
+      "retainedPartitions": 1,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "AfterCommitPublish",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 2,
+      "actualRecoveredMapEpoch": 3,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Genesis",
+      "point": "AfterCommitDirectorySync",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 2,
+      "actualRecoveredMapEpoch": 3,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterSnapshotHalfWritten",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 4,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterSnapshotDurable",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 4,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterPendingCommitHalfWritten",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 4,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterPendingCommitDurable",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 4,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "BeforeCommitPublish",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 1,
+      "actualRecoveredMapEpoch": 4,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterCommitPublish",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 2,
+      "actualRecoveredMapEpoch": 5,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    },
+    {
+      "entryKind": "Resume",
+      "point": "AfterCommitDirectorySync",
+      "noTargetFrames": true,
+      "actualRecoveredMap": 2,
+      "actualRecoveredMapEpoch": 5,
+      "retainedPartitions": 2,
+      "receivedOpcodes": []
+    }
+  ],
+  "realHostServe": true,
+  "realDiskFaultHooks": true,
+  "testOnlyReflection": true,
+  "engine": false,
+  "port": 19189
+}

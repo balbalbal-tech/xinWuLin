@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "balbalbal-tech/jian2Code",
+  "sourceRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "reviewMode": "static-read-only",
+  "witnesses": [
+    {
+      "id": "watchStatus",
+      "source": "QuestStorage.cs",
+      "gitBlob": "e1058ad5284095747980ef5785423612db5bf356",
+      "lineStart": 368,
+      "lineEnd": 397,
+      "symbol": "public void HandleUpdateQuestWatchStatusPacket"
+    },
+    {
+      "id": "acceptRequest",
+      "source": "GameSession.cs",
+      "gitBlob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "lineStart": 494,
+      "lineEnd": 500,
+      "symbol": "public void SendAcceptQuest("
+    },
+    {
+      "id": "submitRequest",
+      "source": "GameSession.cs",
+      "gitBlob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "lineStart": 512,
+      "lineEnd": 518,
+      "symbol": "public void SendSubmitQuest("
+    },
+    {
+      "id": "talkFinishedRequest",
+      "source": "GameSession.cs",
+      "gitBlob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "lineStart": 535,
+      "lineEnd": 541,
+      "symbol": "public void SendQuestDialogueFinished("
+    },
+    {
+      "id": "talkExecution",
+      "source": "CreatureController.cs",
+      "gitBlob": "69ecdd898da7ca27065cd2ab31b180933487e3d6",
+      "lineStart": 252,
+      "lineEnd": 318,
+      "symbol": "public bool ExecuteQuest("
+    },
+    {
+      "id": "npcConditionIdentity",
+      "source": "QuestStorage.cs",
+      "gitBlob": "e1058ad5284095747980ef5785423612db5bf356",
+      "lineStart": 445,
+      "lineEnd": 468,
+      "symbol": "public static bool IsConditionRelationWithNpc("
+    },
+    {
+      "id": "finishedPredicate",
+      "source": "QuestLog.cs",
+      "gitBlob": "93bfbcbec5bedb7b4a2dd156d9c29757354ab027",
+      "lineStart": 251,
+      "lineEnd": 317,
+      "symbol": "public bool IsFinished()"
+    },
+    {
+      "id": "npcObjectIdentity",
+      "source": "Locatable.cs",
+      "gitBlob": "18478bd30a30904e594bb28b6b3617e08c233482",
+      "lineStart": 91,
+      "lineEnd": 120,
+      "symbol": "public uint GetQuestConditionId("
+    },
+    {
+      "id": "dialogueLookup",
+      "source": "DialogueForm.cs",
+      "gitBlob": "2a51108a6484d5983b3abf7096b8abf79f87c8fc",
+      "lineStart": 142,
+      "lineEnd": 164,
+      "symbol": "public static List<string> GetDialogueMsgStrs("
+    },
+    {
+      "id": "rewardDisplay",
+      "source": "TaskForm.cs",
+      "gitBlob": "0e8fe29124f5c670872390595089d4a1b88833b0",
+      "lineStart": 158,
+      "lineEnd": 201,
+      "symbol": "private void GetRewardCheques()"
+    },
+    {
+      "id": "rewardSerialization",
+      "source": "QuestChequeReward.cs",
+      "gitBlob": "7b24089ffeaeb5c76fc4af57fb254d4d7d2be2f5",
+      "lineStart": 1,
+      "lineEnd": 19,
+      "symbol": "public class QuestChequeReward"
+    },
+    {
+      "id": "questQuestionSerialization",
+      "source": "QuestQuestionReq.cs",
+      "gitBlob": "eafed0ef020eb1a4487765c34068b5f43b5f9de9",
+      "lineStart": 1,
+      "lineEnd": 18,
+      "symbol": "public class QuestQuestionReq"
+    },
+    {
+      "id": "privatePrototypePatch",
+      "source": "QuestStorage.cs",
+      "gitBlob": "e1058ad5284095747980ef5785423612db5bf356",
+      "lineStart": 129,
+      "lineEnd": 185,
+      "symbol": "private static QuestPrototype CreatePrototypeByPacket("
+    },
+    {
+      "id": "submitSync",
+      "source": "QuestStorage.cs",
+      "gitBlob": "e1058ad5284095747980ef5785423612db5bf356",
+      "lineStart": 239,
+      "lineEnd": 256,
+      "symbol": "public void HandleSubmitQuestPacket("
+    },
+    {
+      "id": "conditionStateLoad",
+      "source": "inst_quest_prop.cs",
+      "gitBlob": "ab3cbb00b7b511acbb338ac6959d54ebad666451",
+      "lineStart": 39,
+      "lineEnd": 81,
+      "symbol": "public void Load(NetBuffer"
+    }
+  ],
+  "outboundOpcodes": {
+    "acceptQuest": 124,
+    "submitQuest": 126,
+    "questDialogueFinished": 161,
+    "npcPanelReply": 240
+  },
+  "inboundOpcodes": {
+    "createQuest": 127,
+    "removeQuest": 128,
+    "updateQuest": 129,
+    "submitQuest": 130,
+    "questFinishEvent": 131,
+    "questFailed": 132,
+    "questHide": 133,
+    "updateQuestArgs": 134,
+    "updateQuestStrArgs": 135,
+    "updateQuestPrototype": 136,
+    "updateQuestWatchStatus": 137,
+    "updateQuestExpireTime": 138,
+    "changeQuestPrototype": 139,
+    "runAcceptQuestPanel": 251,
+    "runSubmitQuestPanel": 252
+  },
+  "watchStatuses": {
+    "invalid": -1,
+    "notAvailable": 0,
+    "lowLevel": 1,
+    "lackCheque": 2,
+    "lackItem": 3,
+    "available": 4,
+    "notFinished": 5,
+    "finished": 6
+  },
+  "instanceStatusBits": {
+    "finished": 1,
+    "failed": 2,
+    "hide": 4,
+    "privatePrototype": 65536,
+    "conditionsOverride": 131072,
+    "rewardsOverride": 262144,
+    "dialoguesOverride": 524288,
+    "subclassOverride": 1048576,
+    "verifierOverride": 2097152
+  },
+  "quest1201UnresolvedSemantics": [
+    {
+      "field": "questReqCareer=2",
+      "observed": "uint serialized; PlayerCareer enum shaolinsujia=1 and shaolinchanzong=2",
+      "unknown": "No pinned quest eligibility predicate located; cannot prove bitmask 1<<career versus enum equality.",
+      "required": "Original server eligibility implementation or explicitly versioned NEW compatibility policy and tests."
+    },
+    {
+      "field": "isCantAcceptFullable/isCantSubmitFullable=true",
+      "observed": "Flags serialized, not evaluated by reviewed TaskForm accept/submit paths.",
+      "unknown": "Capacity meaning/interaction with empty item rewards and quest list/cheque caps.",
+      "required": "Authoritative capacity checks or versioned NEW policy with boundary tests."
+    },
+    {
+      "field": "questReqQuestion={questionId:0,optionId:1}",
+      "observed": "Serialized uint + byte.",
+      "unknown": "Zero sentinel short-circuit not shown by reviewed client sources.",
+      "required": "Do not silently drop optionId=1; document NEW zero-question policy if implemented."
+    },
+    {
+      "field": "questRewardCheques[0]={Exp:70,isExtra:false,chance:0}",
+      "observed": "ChequeType.Exp=1; reward amount rendered; chance/isExtra merely serialized in reviewed path.",
+      "unknown": "chance=0 default guaranteed/zero probability, reward ordering/caps/overflow/atomicity/idempotency.",
+      "required": "Server source or explicit NEW deterministic base reward policy, tested at commit boundary."
+    },
+    {
+      "field": "questCancelCostID=0,questCancelCost=10",
+      "observed": "Source row retained unchanged.",
+      "unknown": "Meaning when zero cheque ID; cancellation policy not in reviewed sources.",
+      "required": "Fail closed or mark cancellation unsupported until policy is explicit."
+    }
+  ],
+  "singleTalkNpcRows": 229,
+  "staticExplicitNpcIdentityRows": 28,
+  "missingOrUnsupportedStaticIdentityRows": 201,
+  "allOriginalServerSemanticClosure": false,
+  "newHostRuntimeChanged": false,
+  "engineStarted": false,
+  "gitWritten": false,
+  "sourceSearchLimit": "Default-branch code-search returned zero results even for known present schema terms; retained results are not absence evidence."
+}

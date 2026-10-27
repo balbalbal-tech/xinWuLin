@@ -1,0 +1,81 @@
+{
+  "status": "PASS_NEW_GUIDE1203_UI_AND_ACTUAL_HOST_RESTART_TOTAL920_ONCE",
+  "preflight": {
+    "status": "READY_FROZEN_EXPLICIT",
+    "integrationManifestSha256": "f1e0bf39df634e39991501f8e49d8240b32243af1bc6e7b0f22508ba98743e2a",
+    "clientSha256": "45749a334eb66b5b53913fe1bff4ed79b2bb921a8c66ec1a62641800af87be7b",
+    "sharedSha256": "31cfce51483c2be0bf8cdf51582f93e83b704e01a119ae8d8ae7757b5cf11cf4",
+    "serverSha256": "8a31a1986f2370909e7366e2c680f9659ff1f476bf7c49411c5bdf1853925c0f",
+    "scriptPaths": 352,
+    "engineStarted": false,
+    "listenersStarted": false
+  },
+  "oldSavesAccessed": false,
+  "productBytesModified": false,
+  "phases": [
+    {
+      "phase": "fresh",
+      "engineExit": 0,
+      "checks": 6932,
+      "portableWireReplay": {
+        "passed": true,
+        "rows": 2033,
+        "reopened": false,
+        "commits": [
+          "Accept",
+          "Explore",
+          "Submit"
+        ],
+        "newCommits": 3,
+        "rewardDelta": 650,
+        "totalExperience": 920,
+        "questInstance": "099531fd-1323-42d3-8ba7-bb1922e888a9",
+        "explorationEvent": "5eec7529-7b77-40d8-a44b-b04debea0dbd",
+        "submissionEvent": "377f7b27-223f-4a98-8e10-6c865896bf67",
+        "promptCount": 6,
+        "readCount": 201,
+        "rejectionCodes": [],
+        "maxMapEpoch": 2,
+        "maxWorldRevision": 153,
+        "finalStoreRevision": 174,
+        "finalAggregateSha256": "cb78259b395d3e99fa788087bc279de378e1ee90752850bfa63f3898d55672b0",
+        "claim": "independent redacted-wire replay; not original story, signed log, or engine proof"
+      }
+    },
+    {
+      "phase": "reopened",
+      "engineExit": 0,
+      "checks": 5,
+      "portableWireReplay": {
+        "passed": true,
+        "rows": 41,
+        "reopened": true,
+        "commits": [],
+        "newCommits": 0,
+        "rewardDelta": 0,
+        "totalExperience": 920,
+        "questInstance": "099531fd-1323-42d3-8ba7-bb1922e888a9",
+        "explorationEvent": "5eec7529-7b77-40d8-a44b-b04debea0dbd",
+        "submissionEvent": "377f7b27-223f-4a98-8e10-6c865896bf67",
+        "promptCount": 0,
+        "readCount": 2,
+        "rejectionCodes": [],
+        "maxMapEpoch": 3,
+        "maxWorldRevision": 154,
+        "finalStoreRevision": 175,
+        "finalAggregateSha256": "b14cb72bae623bb9e5c640a8dbb127922d125be04315ff628ba46791f499e912",
+        "claim": "independent redacted-wire replay; not original story, signed log, or engine proof"
+      }
+    }
+  ],
+  "hostRestarts": [
+    {
+      "previousPid": 26,
+      "newPid": 106,
+      "samePrivateSaveDirectory": true,
+      "previousProcessExitedBeforeRestart": true
+    }
+  ],
+  "frozenInputsUnchanged": true,
+  "allOwnedProcessesStopped": true
+}

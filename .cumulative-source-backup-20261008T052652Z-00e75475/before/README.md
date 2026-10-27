@@ -1,0 +1,138 @@
+# 新武林 · GS 静态重建与 Godot 客户端
+
+## 当前方向（2026-10-05）
+
+当前目标是利用原 GS 配置、脚本和已确认逻辑，构建自有 C# 服务器，使玩家可见功能、数值和行为保持一致。全部功能进入覆盖清单，不把约90%相似理解成可以省略功能；不再要求旧类名、函数名、内存布局或旧 Lua 版本一致。采用官方 Lua 5.5.1 迁移业务脚本，未知规则明确待证，原 GS 程序仍不运行。
+
+- [现代 Lua 业务链：任务、背包、NPC学习与独立持久化](docs/server-behavior/README.md)
+- [迁移计划与原文证据](docs/server-behavior/MODERN_LUA_MIGRATION_PLAN.md)
+- [玩家可见功能覆盖矩阵](docs/server-behavior/FEATURE_COVERAGE.md)
+
+独立业务链已包括派生鱼怪OnDeath入口和来源绑定的李丰收学习桑耕对话；未声称该原任务已部署启用、完整NPC战斗或游戏客户端已接通。历史逐函数重建资料与已发布功能保留；既有两个平台暂停分支不因路线调整而解除。
+
+- [基础模块计划与边界](docs/gs-reconstruction/README.md)
+- [完整服务端启动尚缺哪些真实依赖](docs/gs-reconstruction/STARTUP_READINESS.md)
+- [已实现的 GS 基础代码、查询入口与逐项测试](docs/gs-foundation/README.md)
+- [已保存的 GS 静态分析报告、转写与测试](docs/gs-static-recovery/README.md)
+- [worlddb 依赖审计与来源纠正](docs/native-runtime/WORLDDB_DEPENDENCY_AUDIT.md)
+- [暂停工作的无执行副作用恢复资料](docs/recovery-history/2026-10-03-suspended-client-reference/README.md)
+
+`worlddb.bin` 及其导出 JSON/CSV/缓存关系不再作为服务器权威。此前 `unity-source` 的 NPC、1201/1202 任务与技能是历史客户端数据重建 fixture，尚未对齐 GS；原 Unity UI/美术可独立保留。旧功能与原始输入未删除，但其测试不能当成当前 GS 兼容证明，旧运行命令不是新静态主线的验收入口。
+
+## 当前可运行的 GS 配置入口
+
+`server/GS/` 是当前逐项恢复的独立 .NET 基础模块；`tools/GsConfigInspect/` 是可运行的原配置查询入口。它可读取显式提供的原 PAK/INI、泉州 region、NPC 定义及脚本启动表，显示来源、哈希与未恢复边界。修改显式 loose 配置会改变实际查询结果。
+
+`tools/GsNpcPoolInspect/` 另提供[实际池生命周期入口](docs/gs-foundation/npc-pool-cli/README.md)：显式读取 2000 槽部署配置，构造首块 199 个真实对象，或验证全部 1990 个可用槽及释放。模板首字段、Momentum General 和 Lua 栈/字符串/关键字等独立模块的完成范围见基础阶段索引。
+
+另有[实际回环连接入口探针](docs/gs-foundation/raw-ingress/README.md)，能打开自己的临时回环监听器并验证真实流、连接池和原始帧的生命周期；不会验证或解码应用消息。
+
+这些入口尚不启动登录、世界实体或 Lua 脚本，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 、[脚本配置查询](docs/gs-foundation/script-inspection/README.md) 和 [原坐标点查询](docs/gs-foundation/point-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
+
+## 历史 Godot 联机基线
+
+以下截图、玩法说明与测试数字描述此前 Godot 开发基线及其边界，不是新 GS 基础模块的当前完成度。新模块只按各阶段报告中的独立测试验收。
+
+从用户提供的 Unity 客户端迁移原始场景、人物、骨骼动作与界面素材，并配套独立 C# 服务端。缺失的服务端玩法采用新设计的规则；不是原始商业服务器的兼容替身。
+
+> 可玩的联机开发版本：29 张地图、3 种战斗流派、角色成长、经济、副本与多人社交。已在云端 Linux 实测，仍不是面向公网运营的商业成品。
+
+## 实机画面
+
+![泉州原生场景](docs/screenshots/quanzhou-world.png)
+
+![原生战斗与成长](docs/screenshots/world-combat.png)
+
+![行囊与装备](docs/screenshots/inventory.png)
+
+## 历史基线已验证
+
+- 29 图原生渲染巡检：585 条检查，全部地图实际截图并逐张目视复核
+- 真客户端界面/输入与真实 TCP：209 条检查，含重启存档、经济、副本、社交交易和封存恢复
+- 独立服务端：29 个快速场景、2,409 条断言；另有真实计时超时场景
+- 75 个原环境音源：694 条独立检查，原音频解码、距离音量、静音和资源释放
+- 干净 Git 检出、全新 Godot 导入及正式启动脚本：198 条游戏/重启存档检查通过，跟踪文件保持干净
+
+这些是本地开发验收，不是公网运营、万人容量、原服务器协议全兼容或移动端认证。可复现测试与已保存证据见 `docs/`、`tests/` 与 `client/QA/`。
+
+## 历史基线工程
+
+- `client/`：Godot 4.6.3 .NET 客户端，原始 2.5D 场景 + 骨骼角色
+- `server/`：独立 .NET 8 TCP 服务端，权威地图、战斗、库存与存档
+- `shared/`：双方共用的有界帧编解码与明确版本化协议
+- `tools/`：原 Unity 资源的可重现转换工具
+- `tests/ProtocolServerTests/`：独立真实 TCP 回归
+- `client/QA/`：可选引擎内界面/输入与真实服务端集成测试
+- `docs/`：玩法规则、协议、资源缺口及验收证据
+
+## 历史基线启动
+
+`server/Program.cs` 及下面的启动脚本运行的是历史演示（legacy demo）fixture。其 `ready:` 日志只表示该演示入口已启动，不表示当前 GS 静态重建达到 Ready；完整 GS 尚未就绪。帮助与运行日志均明确标注 legacy demo，原有参数、默认值和启动行为保持不变。
+
+需要 .NET 8 SDK 和 Godot 4.6.3 **.NET 版**。普通 Godot 编辑器不能运行此 C# 工程。首次扫描/导入数万个原始资源可能需要十几分钟，取决于磁盘与 CPU；之后启动会快得多。
+
+Linux（实际验收平台）：
+
+```bash
+export GODOT_BIN=/path/to/Godot_v4.6.3-stable_mono_linux.x86_64
+./scripts/run-local.sh
+```
+
+也可分开运行：
+
+```bash
+./scripts/run-server.sh
+./scripts/run-client.sh
+```
+
+Windows 的准备脚本：
+
+```powershell
+./scripts/Run-Server.ps1
+./scripts/Run-Client.ps1 -Godot 'C:\Godot\Godot_v4.6.3-stable_mono_win64.exe'
+```
+
+这些脚本不包含测试账号或密码。首次在客户端创建自己的本地测试账号，不要复用真实密码。正式用户存档在 `runtime/saves`，运行日志在 `runtime/logs`；均被 Git 忽略。
+
+当前交付可打开运行的工程源码与资源，实际验收环境是云端 Linux。Windows 脚本和其他平台不能等同于已运行验证；不附已验证的 Windows/手机安装包。
+
+## 历史基线已实现玩法
+
+- 账号注册/登录、四个活动角色名额、四种角色外观、可恢复的角色封存
+- 29 图传送、原场景动画、服务端寻路、骑乘、营地安全和死亡复活
+- 3 种流派与 3 个基础技能、等级/技能成长、掉落拾取、每图狩猎任务
+- 武器/护甲/饰品、NPC 买卖、材料与银两强化、背包与存档
+- 单人或小队的三波首领副本、断线/重启继续、每人奖励防重复
+- 世界/私聊/小队频道、好友、最多四人小队、双方确认的物品/银两交易
+
+公会、拍卖、摆摊等在源客户端也只有未完成的发送器/数据/界面片段，未包装成可用功能；详见 `docs/SOURCE_FEATURE_BASELINE.md`。
+
+## 操作
+
+- WASD / 方向键：移动；点击地面：自动寻路
+- 点击敌人或 Tab：选择目标；1 / 2 / 3：技能
+- 4：自动普攻；R：骑乘 / 下马；E：拾取；F：与最近 NPC 交谈
+- I：行囊；M：地图传送；J：任务；K：武学；O：侠友 / 小队 / 交易
+- Enter：聊天；Esc：关闭当前面板；鼠标滚轮：缩放
+- F12：把当前实际游戏画面保存到 Godot 用户目录的 `evidence/`
+
+## 内容与边界
+
+已转换 29 张依赖完整的地图及其活跃场景动画、道路三角形和中文目录。原始仓库另有 14 张地图缺失资源，不能计为完整可用地图。角色管线输出 1,530 个 glTF 资源，包括完整人物、怪物、NPC、坐骑、衣件与武器；这不等于 1,530 个完整独立角色。
+
+导航使用原道路三角形，尚未解码 Unity 原生 NavMesh 的完整障碍数据；某些装饰物的通行或遮挡可能与原版不同。泉州府北另保留 1 个原数据无纹理格子的明确警告，不用生成图案掩盖。
+
+具体缺口、来源与验证见：
+
+- `docs/FEATURE_MATRIX.md`
+- `docs/MAP_CONVERSION.md`
+- `client/assets/characters/README.md`
+- `client/assets/maps/failed-maps.json`
+- `client/assets/characters/manifest.json`
+- `docs/QA_NETWORK.md`、`docs/QA_CLIENT.md`
+
+默认服务端只监听回环地址，仅用于自己的开发测试。公网部署、真实付费账户、生产负载与 TLS 运维尚不在本次云端验证结论内。任何对外监听都应由运营者显式配置并先补齐安全部署措施。
+
+## 来源
+
+Unity 基线固定于 `balbalbal-tech/jianxia2` 提交 `10997606fbcb870f23762487239e6a5fa9f7db72`，原仓库保持不变。`balbalbal-tech/gs` 仅做静态资料参考，未运行其 Linux 可执行文件。此仓库不额外授予原始美术、字体、音频或第三方代码的开放许可；保留来源信息，供用户在其授权范围内使用。

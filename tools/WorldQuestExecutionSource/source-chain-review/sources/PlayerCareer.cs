@@ -1,0 +1,27 @@
+public enum PlayerCareer
+{
+	None,
+	shaolinsujia,
+	shaolinchanzong,
+	shaolinwuzong,
+	yangmenqiangqi,
+	yangmengongqi,
+	wudangdaojia,
+	wudangsujia,
+	wuduxiexia,
+	wudugushi,
+	emeifojia,
+	emeisujia,
+	kunluntianshi,
+	kunlunjianzun,
+	gaibangjingyi,
+	gaibangwuyi,
+	mingjiaoshengzhan,
+	mingjiaozhenbing,
+	mingjiaoxueren,
+	tangmen,
+	tangmenrenxia,
+	cuiyanwuxian,
+	cuiyanlingnv,
+	Max
+}

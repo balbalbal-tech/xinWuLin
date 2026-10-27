@@ -1,0 +1,49 @@
+{
+  "status": "PASS_PORTABLE_ACTUAL_INPUT_AND_WIRE_EVIDENCE",
+  "files": 67,
+  "actualRun": "20261026T191550Z",
+  "freshChecks": 6770,
+  "reopenedChecks": 70,
+  "replay": {
+    "fresh": {
+      "status": "PASS",
+      "reopened": false,
+      "rows": 1064,
+      "acceptedHits": 12,
+      "uniqueDeaths": 3,
+      "respawns": [
+        {
+          "entityId": 100013349,
+          "generation": 2,
+          "wireElapsedSeconds": 30.013486999999998
+        }
+      ],
+      "healthSnapshots": 14,
+      "rewardReceiptSha256": "60bd64532fffa5e0cb16f8267b347f99e8584f4287cb0015d88a576f43a8323b",
+      "combatInstanceId": "da8c8112818f48aebf3ac99005889698",
+      "newRewardCommits": 1,
+      "totalExperience": 270,
+      "redacted": true,
+      "wireTimingToleranceMilliseconds": 250,
+      "engineProof": false
+    },
+    "reopened": {
+      "status": "PASS",
+      "reopened": true,
+      "rows": 56,
+      "acceptedHits": 0,
+      "uniqueDeaths": 0,
+      "respawns": [],
+      "healthSnapshots": 1,
+      "rewardReceiptSha256": "60bd64532fffa5e0cb16f8267b347f99e8584f4287cb0015d88a576f43a8323b",
+      "combatInstanceId": "da8c8112818f48aebf3ac99005889698",
+      "newRewardCommits": 0,
+      "totalExperience": 270,
+      "redacted": true,
+      "wireTimingToleranceMilliseconds": 250,
+      "engineProof": false
+    }
+  },
+  "windowsOrGpuPixelsClaimed": false,
+  "gameOrServerStarted": false
+}

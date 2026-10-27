@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "relocated_baseline_pass",
+      "passed": true
+    },
+    {
+      "name": "plaintext_capability_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "reward651_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "forged_health_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_map_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_source_npc_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "readonly_wrong_id_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "readonly_has_health_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "readonly_empty_reason_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "transition_missed_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "restart_not_real_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "actual_pose_missing_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "facing_metadata_only_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "true_finish_missing_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "finish_hidden_at_signal_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "finish_wrong_life_rehashed_rejected",
+      "passed": true
+    },
+    {
+      "name": "cooldown_scope_error_is_not_cooldown",
+      "passed": true
+    },
+    {
+      "name": "cooldown_request_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "name": "cooldown_late_window_rejected",
+      "passed": true
+    },
+    {
+      "name": "unsettled_root_baseline_rejected",
+      "passed": true
+    },
+    {
+      "name": "native_geometry_error_rehashed_rejected",
+      "passed": true
+    }
+  ],
+  "gameOrServerStarted": false,
+  "syntheticSecretsPersistedInDeliverable": false
+}

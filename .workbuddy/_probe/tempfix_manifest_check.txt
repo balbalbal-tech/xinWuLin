@@ -1,0 +1,243 @@
+== windowsCheckoutCompatibility metadata ==
+  schema = known-windows-checkout-identities-v1
+  sourceArchiveSha256 = 917257c7df9d2dedb2c4a9358a9c8bb9fac4e1c27a4472bfd6cfe95e990697be
+  transform = pure-lf-to-crlf-byte-substitution
+  destinationPolicy = exact-payload-writes-preserve-already-final-and-dependencies
+  optInFlag = --known-windows-checkout
+  textEligibility = Allowlisted source-text suffix, strict UTF-8 or GB18030 decodable; no NUL, CR or disallowed controls; at least one LF. Only LF byte substitution; all other bytes including existing BOM unchanged. No runtime decoding or normalization.
+  alternateCounts = <dict>
+  strengthenedPartialBaselineIdentities = 853
+  correctedOriginalPreimages = <list>
+
+files: 819 entries with alternates; by state: {'main1961': 68, 'stable785': 547, 'delivered973': 680, 'delivered1063': 754, 'delivered1104': 794, 'final': 819}
+required: 602 entries with alternates; by state: {'required': 602}
+
+== [payload] README.md ==
+  final.bytes   = 11126
+  final.sha256  = 842b299e2ee98c8c5e264dc93e7ab027c3d9394462dd52a9a08ca7825a7baa6d
+  final.gitBlob = 486a558d754dfee106cb7ccd9232b01501100f14
+  delivered1104 = exists=True bytes=11126 sha=842b299e2ee9 blob=486a558d754d
+  delivered1063 = exists=True bytes=10872 sha=ffc5b1c2b240 blob=1b11a8d69620
+  delivered973  = exists=True bytes=9491 sha=d912a7f7050a blob=d3c9fea0b14c
+  stable785     = exists=True bytes=9491 sha=d912a7f7050a blob=d3c9fea0b14c
+  main1961      = exists=True bytes=9491 sha=d912a7f7050a blob=d3c9fea0b14c
+  alternates: 6
+  disk          bytes=9629 sha=33cddfb324c2 blob=73dac9384454
+  disk lfified  bytes=9491 sha=d912a7f7050a blob=d3c9fea0b14c
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[stable785]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[delivered973]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+== [payload] client/Business/BusinessMain.cs ==
+  final.bytes   = 26687
+  final.sha256  = 4ff5da23e3e4410eea3bec62bb935b5f2e39e88ef9b7984c699e46c601c84ac8
+  final.gitBlob = a23d73b953eead671cecea816f75b2c43d70ed86
+  delivered1104 = exists=True bytes=26687 sha=4ff5da23e3e4 blob=a23d73b953ee
+  delivered1063 = exists=True bytes=26245 sha=6d0e5c09b484 blob=b0a2de1a6526
+  delivered973  = exists=True bytes=25080 sha=c2d4639017b2 blob=f9d2ee9fc930
+  stable785     = exists=True bytes=24539 sha=a9a7c7da94fc blob=1ff34dc421c2
+  main1961      = exists=True bytes=22535 sha=0cbb360ece7b blob=c25134245748
+  alternates: 6
+  disk          bytes=22893 sha=e560230d6a81 blob=52460073e75e
+  disk lfified  bytes=22535 sha=0cbb360ece7b blob=c25134245748
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[stable785]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered973]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+== [payload] client/Business/AdventureCreationController.cs ==
+  final.bytes   = 6478
+  final.sha256  = 84b7e45193c471e0941a44ad7466a117d1acc90148bcb87c71d68beadb64fced
+  final.gitBlob = 359f2b9f4aab956024dcb389e1dbaf6169a4a832
+  delivered1104 = exists=True bytes=6478 sha=84b7e45193c4 blob=359f2b9f4aab
+  delivered1063 = exists=True bytes=6478 sha=84b7e45193c4 blob=359f2b9f4aab
+  delivered973  = exists=True bytes=6478 sha=84b7e45193c4 blob=359f2b9f4aab
+  stable785     = exists=True bytes=6478 sha=84b7e45193c4 blob=359f2b9f4aab
+  main1961      = exists=True bytes=6334 sha=835895033aa3 blob=cfecfc8124ef
+  alternates: 6
+  disk          bytes=6435 sha=dead2082ecd7 blob=bacf0768a8d1
+  disk lfified  bytes=6334 sha=835895033aa3 blob=cfecfc8124ef
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[stable785]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered973]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+== [payload] client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn ==
+  final.bytes   = 212
+  final.sha256  = f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757
+  final.gitBlob = 6de205d2752f5198bc2fd9b62224726fd391d70c
+  delivered1104 = exists=True bytes=212 sha=f278893b21fc blob=6de205d2752f
+  delivered1063 = exists=True bytes=212 sha=f278893b21fc blob=6de205d2752f
+  delivered973  = exists=True bytes=212 sha=f278893b21fc blob=6de205d2752f
+  stable785     = exists=False bytes=None sha= blob=
+  main1961      = exists=True bytes=220 sha=c455d5cb7b2e blob=e6f1d4b71713
+  alternates: 5
+  disk          bytes=224 sha=f79dfd792a7d blob=f1a7711b6606
+  disk lfified  bytes=220 sha=c455d5cb7b2e blob=e6f1d4b71713
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[delivered973]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+== [payload] server-business/Online/BusinessServer.cs ==
+  final.bytes   = 47649
+  final.sha256  = 1e60305ae0bf4a08e8e6427d1b9f07d992d05f7679110fef00486cc85a50c88b
+  final.gitBlob = e59c897128eff7a7fe73dca475517469e0751a7d
+  delivered1104 = exists=True bytes=47649 sha=1e60305ae0bf blob=e59c897128ef
+  delivered1063 = exists=True bytes=46834 sha=370501629e10 blob=3d07310a87e9
+  delivered973  = exists=True bytes=45257 sha=ad9fa9aa3eeb blob=bde6dca81012
+  stable785     = exists=True bytes=42179 sha=0ddb5059e63b blob=12953e39b3a5
+  main1961      = exists=True bytes=38245 sha=53fc4e9e1a6b blob=763a7244a600
+  alternates: 6
+  disk          bytes=38660 sha=90da06361a76 blob=3980304a3668
+  disk lfified  bytes=38245 sha=53fc4e9e1a6b blob=763a7244a600
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[stable785]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered973]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+== [payload] tests/StarterStory/Program.cs ==
+  final.bytes   = 28445
+  final.sha256  = 60da679932ddcedf54825ccb5e0b8d4495afbaa571fc6ad12118700b44d1938b
+  final.gitBlob = d572c3c3264c0d7fde547e51143223de04f611d9
+  delivered1104 = exists=True bytes=28445 sha=60da679932dd blob=d572c3c3264c
+  delivered1063 = exists=True bytes=28445 sha=60da679932dd blob=d572c3c3264c
+  delivered973  = exists=True bytes=27449 sha=7b174b70a92d blob=decde5975965
+  stable785     = exists=True bytes=27449 sha=7b174b70a92d blob=decde5975965
+  main1961      = exists=True bytes=27449 sha=7b174b70a92d blob=decde5975965
+  alternates: 6
+  disk          bytes=27748 sha=17facb5ce75b blob=220138ceadab
+  disk lfified  bytes=27449 sha=7b174b70a92d blob=decde5975965
+  alt[main1961]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[stable785]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[delivered973]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+  alt[delivered1063]: source!=lfified | checkout!=disk | transform mismatch
+  alt[delivered1104]: source!=lfified | checkout!=disk | transform mismatch
+  alt[final]: source!=lfified | checkout!=disk | transform mismatch
+
+required samples with alternates (first 8):
+== [required] client/Business/Business.tscn ==
+  final.bytes   = 192
+  final.sha256  = 46780b869313cb257a52658a773ee5f40efc6ce53e598d8d97ad840322a18f77
+  final.gitBlob = 8428b7265cab016dc6f76f66ff5b9f5a3842daf1
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=198 sha=d8ed358bc40e blob=a36553d9d8ba
+  disk lfified  bytes=192 sha=46780b869313 blob=8428b7265cab
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/PlayerGrowthController.cs ==
+  final.bytes   = 20628
+  final.sha256  = 7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a
+  final.gitBlob = dc169df7fe21e43b850d5f9003ac170c7254ff87
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=20881 sha=b4a67eb31ed2 blob=8f51cf68952f
+  disk lfified  bytes=20628 sha=7132140dc67a blob=dc169df7fe21
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/StarterStoryView.cs ==
+  final.bytes   = 824
+  final.sha256  = bf08d83e1c0196775806385abc3f5893668de4a9faff646511ac9a2fc904f83f
+  final.gitBlob = d626ec8c813a18e0783f99334806193efac8e414
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=843 sha=2c3418f12461 blob=8ea853b91007
+  disk lfified  bytes=824 sha=bf08d83e1c01 blob=d626ec8c813a
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/StationAssets.cs ==
+  final.bytes   = 6710
+  final.sha256  = 60c300bb59eae3212fb9739050f2ca7cef5fa23e78742386eb5dfda5848f6680
+  final.gitBlob = 2d0733df6de2df0921e16d0b03e8b2359926700d
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=6782 sha=867b0f1fa493 blob=395f210727d6
+  disk lfified  bytes=6710 sha=60c300bb59ea blob=2d0733df6de2
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/StationView.cs ==
+  final.bytes   = 8762
+  final.sha256  = 9e1ec1e940fac0a4e99a2fbb98b940256ae927a750ad619334e389d472cb2c7e
+  final.gitBlob = e5b9f5ec9b1a58d99894ac8ff04e701d77ea3430
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=8904 sha=90ed75092eb8 blob=f125288a86fd
+  disk lfified  bytes=8762 sha=9e1ec1e940fa blob=e5b9f5ec9b1a
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/TrainingAssets.cs ==
+  final.bytes   = 2471
+  final.sha256  = 85c8606a7315ca3a0e9acb12a3af5c3fcaaae63d9db616e4f6bec06d1028174a
+  final.gitBlob = 9e3345c1949719ae3460875070ae2368b7b12ca2
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=2508 sha=3a090bde99ea blob=eef94990cf4f
+  disk lfified  bytes=2471 sha=85c8606a7315 blob=9e3345c19497
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/TrainingView.cs ==
+  final.bytes   = 10148
+  final.sha256  = 2f954c81dde33d31163802570e58e7cbd87d4033ca8615796ae1763a3bb255a8
+  final.gitBlob = 1e7eaf4b7d01a457d2a3d6c73e83fffaee7f69e7
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=10316 sha=134ab739c8f1 blob=334a1bfaf13d
+  disk lfified  bytes=10148 sha=2f954c81dde3 blob=1e7eaf4b7d01
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+== [required] client/Business/WantedCombatController.cs ==
+  final.bytes   = 24888
+  final.sha256  = e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e
+  final.gitBlob = 2046e949eced36272bfd6fb3e2882206ebbd311a
+  delivered1104 = (absent field)
+  delivered1063 = (absent field)
+  delivered973  = (absent field)
+  stable785     = (absent field)
+  main1961      = (absent field)
+  alternates: 1
+  disk          bytes=25205 sha=591925e643a9 blob=00d9abe7cfd3
+  disk lfified  bytes=24888 sha=e2c68957d9b5 blob=2046e949eced
+  alt[required]: source==lfified | checkout==disk | lf->crlf(disk-lfified)==checkout
+
+
+old required conflicts: 602; of these WITHOUT new alternates: 0
+old payload conflicts: 68; of these WITHOUT new alternates: 0

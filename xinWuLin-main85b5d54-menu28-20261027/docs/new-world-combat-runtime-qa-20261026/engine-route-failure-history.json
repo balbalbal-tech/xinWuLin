@@ -1,0 +1,64 @@
+{
+  "status": "ACTUAL_FAILED_INPUT_ROUTES_PRESERVED",
+  "runs": [
+    {
+      "run": "20261026T185145Z",
+      "allOwnedProcessesStopped": true,
+      "failure": "pointer_arrival_timeout",
+      "intendedGround": {
+        "x": 17.8711713069194,
+        "z": -25.9765789959882
+      },
+      "actualAttack": {
+        "version": 1,
+        "requestSequence": 1,
+        "mapEpoch": 2,
+        "worldRevision": 39,
+        "entityId": 100013304,
+        "generation": 1,
+        "targetRevision": 1
+      },
+      "serverOutcome": {
+        "version": 1,
+        "requestSequence": 1,
+        "mapEpoch": 2,
+        "worldRevision": 39,
+        "code": "Rejected:range",
+        "combatRevision": 0,
+        "combatCheckpoint": "b63a82b96d6c7fb19d7c51f574f0c2ff5bac43b83291017f56cca78ad994696e"
+      },
+      "meshVersusLabelHitLayerEstablished": false,
+      "wireSha256": "9cec4631e39252f9cac456445a396cebcb42d029dafac45e7c04122d866f708e"
+    },
+    {
+      "run": "20261026T190209Z",
+      "allOwnedProcessesStopped": true,
+      "failure": "pointer_arrival_timeout",
+      "intendedGround": {
+        "x": 17.8711713069194,
+        "z": -25.9765789959882
+      },
+      "actualAttack": {
+        "version": 1,
+        "requestSequence": 1,
+        "mapEpoch": 2,
+        "worldRevision": 39,
+        "entityId": 100013304,
+        "generation": 1,
+        "targetRevision": 1
+      },
+      "serverOutcome": {
+        "version": 1,
+        "requestSequence": 1,
+        "mapEpoch": 2,
+        "worldRevision": 39,
+        "code": "Rejected:range",
+        "combatRevision": 0,
+        "combatCheckpoint": "f9a3a376377d79513ae0a8b26115e3700fc0d7f0bbefdd0a20e3c307d57814ca"
+      },
+      "meshVersusLabelHitLayerEstablished": false,
+      "wireSha256": "8be3577a4725b389aa25226d380fc7cd9bc8391366cd1576c9adbb245ba671dd"
+    }
+  ],
+  "v2QaDefect": "Projected undeformed Mesh.GetAabb does not match product current skinning bounds. Corrected in v3 read-only helper; no product defect claimed."
+}

@@ -1,0 +1,78 @@
+{
+  "verifierSha256": "230fb393b123e3585ba98f9d674541aae24c82284cd7edbf55d572f881be2298",
+  "checks": [
+    {
+      "name": "baseline",
+      "expectedAccept": true,
+      "accepted": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "cancelled hidden cannot replace natural",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": "natural_corpse_transition_not_observed_100046423"
+    },
+    {
+      "name": "metadata only no visible playback",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": "natural_corpse_transition_not_observed_100046423"
+    },
+    {
+      "name": "playing at end still reject",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": "corpse_hidden_while_original_death_animation_still_playing"
+    },
+    {
+      "name": "visible only after hidden reject",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": "natural_hide_before_visible_playback"
+    },
+    {
+      "name": "missing unrelated HP check",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "missing respawn retained check",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "known death stopped before end reject",
+      "expectedAccept": false,
+      "accepted": false,
+      "passed": true,
+      "error": "corpse_hidden_before_source_clip_end"
+    },
+    {
+      "name": "empty reset name before end MUST reject",
+      "expectedAccept": false,
+      "accepted": true,
+      "passed": false,
+      "error": ""
+    },
+    {
+      "name": "idle replacement before end MUST reject",
+      "expectedAccept": false,
+      "accepted": true,
+      "passed": false,
+      "error": ""
+    }
+  ],
+  "passed": 8,
+  "failed": 2,
+  "scope": "Independent synthetic mutation tests, not engine execution"
+}

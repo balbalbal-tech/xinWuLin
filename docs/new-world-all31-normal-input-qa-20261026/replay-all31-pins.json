@@ -1,0 +1,22 @@
+{
+  "status": "READY_FROZEN_PURE_TESTED_ACTUAL_PENDING",
+  "files": [
+    {
+      "path": "replay_all31_wire.py",
+      "bytes": 19773,
+      "sha256": "a7ecf4f103ad9e999bd3b11f31be9f1c0e2b4edc401de0ea369710ba217d85f9"
+    },
+    {
+      "path": "test_replay_all31_wire.py",
+      "bytes": 11310,
+      "sha256": "0f7af5d1e2b159a27f1c9d2867435b585fb83c723a67f967872c1827b397b7f9"
+    },
+    {
+      "path": "replay-all31-tests.json",
+      "bytes": 2597,
+      "sha256": "9625e1acab0fc0474e951630269e2ebe34a3d3a6e32999f9a13adb95ec1c3d79"
+    }
+  ],
+  "API": "replay(rows,reopened=False,workspace=None,stage=\"full\"), compare_reopen(fresh,reopened)",
+  "limitations": "Tests use synthetic smoke and explicitly modified actual task wire seed plus generated31 travel; not actual all31 client acceptance."
+}

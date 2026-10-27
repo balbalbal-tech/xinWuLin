@@ -1,0 +1,91 @@
+using System.Text.Json.Serialization;
+namespace Jianxia2.BusinessHost.Adventure;
+
+// NEW signed Q16.16 is the sole normal-player position authority. Actor integer
+// coordinates are checked derived views, never a second independently writable position.
+internal readonly record struct AdventurePosition(
+    [property: JsonRequired] int Map, [property: JsonRequired] long XQ16, [property: JsonRequired] long YQ16)
+{
+    internal const long Scale = 65536;
+    [JsonIgnore] public int ScriptX => ScriptCoordinate(XQ16);
+    [JsonIgnore] public int ScriptY => ScriptCoordinate(YQ16);
+    internal static int ScriptCoordinate(long value)
+    {
+        long result = value / Scale;
+        if (value < 0 && value % Scale != 0) result--;
+        return checked((int)result);
+    }
+}
+
+internal sealed class StoredAdventurePlayer
+{
+    [JsonRequired] public uint CharacterId { get; set; }
+    [JsonRequired] public int CharacterGeneration { get; set; }
+    [JsonRequired] public long Revision { get; set; } = 1;
+    [JsonRequired] public string PolicyId { get; set; } = "";
+    [JsonRequired] public int PolicyVersion { get; set; }
+    [JsonRequired] public string PolicySha256 { get; set; } = "";
+    [JsonRequired] public DateTimeOffset CreatedUtc { get; set; }
+    [JsonRequired] public uint AppearanceId { get; set; }
+    [JsonRequired] public string Gender { get; set; } = "";
+    [JsonRequired] public long Experience { get; set; }
+    [JsonRequired] public int Sect { get; set; }
+    [JsonRequired] public int Route { get; set; }
+    [JsonRequired] public int Hp { get; set; }
+    [JsonRequired] public int MaxHp { get; set; }
+    [JsonRequired] public AdventurePosition Position { get; set; }
+    [JsonRequired] public string MovementProfileId { get; set; } = "";
+    [JsonRequired] public int MovementProfileRevision { get; set; }
+    [JsonRequired] public StoredAdventureInventory Inventory { get; set; } = new();
+    [JsonRequired] public Dictionary<int, long> Tasks { get; set; } = [];
+    // Absent means a fully validated legacy starter profile, never unknown state.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.CityTour.StoredCityTourAdoption? CityTour { get; set; }
+}
+
+// Instances have one actual location: one bag cell or one equipment slot. Slots,
+// singleton storage and carrying capacity are NEW policy; source item metadata
+// must additionally be admitted by the source item/quest service before any grant.
+internal sealed class StoredAdventureInventory
+{
+    [JsonRequired] public int Version { get; set; } = 1;
+    [JsonRequired] public int Width { get; set; }
+    [JsonRequired] public int Height { get; set; }
+    [JsonRequired] public int MaximumWeight { get; set; }
+    [JsonRequired] public long NextInstanceId { get; set; } = 1;
+    [JsonRequired] public List<long> BagSlots { get; set; } = [];
+    [JsonRequired] public Dictionary<int, long> Equipment { get; set; } = [];
+    [JsonRequired] public Dictionary<long, StoredAdventureItem> Items { get; set; } = [];
+    [JsonIgnore] public int FreeCells => BagSlots.Count(id => id == 0);
+    [JsonIgnore] public long CurrentWeight => Items.Values.Sum(item => checked((long)item.Weight * item.Quantity));
+}
+internal sealed class StoredAdventureItem
+{
+    [JsonRequired] public long InstanceId { get; set; }
+    [JsonRequired] public int Generation { get; set; }
+    [JsonRequired] public int Genre { get; set; }
+    [JsonRequired] public int Detail { get; set; }
+    [JsonRequired] public int Particular { get; set; }
+    [JsonRequired] public string Name { get; set; } = "";
+    [JsonRequired] public int Quantity { get; set; }
+    [JsonRequired] public int Weight { get; set; }
+    [JsonRequired] public int RequiredLevel { get; set; }
+    [JsonRequired] public int EquipmentSlot { get; set; }
+    [JsonRequired] public string SourceCatalogSha256 { get; set; } = "";
+}
+
+internal sealed class StoredAdventureCreation
+{
+    [JsonRequired] public string Account { get; set; } = "";
+    [JsonRequired] public string NonceSha256 { get; set; } = "";
+    [JsonRequired] public string RequestSha256 { get; set; } = "";
+    [JsonRequired] public string Name { get; set; } = "";
+    [JsonRequired] public uint CharacterId { get; set; }
+    [JsonRequired] public int CharacterGeneration { get; set; }
+    [JsonRequired] public uint AppearanceId { get; set; }
+    [JsonRequired] public string Gender { get; set; } = "";
+    [JsonRequired] public string PolicyId { get; set; } = "";
+    [JsonRequired] public string PolicySha256 { get; set; } = "";
+    [JsonRequired] public DateTimeOffset CreatedUtc { get; set; }
+}
+internal sealed record AdventureCreationResult(bool Accepted, bool Saved, string Code, uint CharacterId = 0, bool WasReplay = false);

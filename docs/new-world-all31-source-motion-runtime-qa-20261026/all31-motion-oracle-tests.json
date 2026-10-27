@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "count": 17,
+  "checks": [
+    "synthetic_poses_real_all31_wire_positive",
+    "reject_motionLife",
+    "reject_motionGeneration",
+    "reject_motionMapId",
+    "reject_motionRuntimeMapId",
+    "reject_motionMapEpoch",
+    "reject_motionCombatInstanceId",
+    "reject_motionCheckpoint",
+    "reject_motionCombatRevision",
+    "reject_wireSeq",
+    "reject_request",
+    "cancel_tenth_late_receipt_no_owner",
+    "metadata_without_real_pose",
+    "forged_health",
+    "root_position_changed",
+    "missing_fourth_monster_pose",
+    "cancelled_target_cannot_hide_active_clip"
+  ],
+  "syntheticNotRuntimeEvidence": true
+}

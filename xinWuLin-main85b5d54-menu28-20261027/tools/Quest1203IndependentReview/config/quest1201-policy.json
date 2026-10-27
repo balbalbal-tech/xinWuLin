@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "profile": "NEW-worlddb-quest1201-pure-model-v1",
+  "source": {
+    "questId": 1201,
+    "questRowSha256": "b3cb3d9424203b2e4c184c5cd356d90418405e48b0b52c09bde8fe9850f80929",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "sourceRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "sourceContextCommit": "561a84f4f59c36fcabc4d3a54ef41080042a53d5",
+    "acceptanceMatrixGzipSha256": "4672be1e3ae007fc0204d841a3896c2204b6163bb1a203ebf10bc3aa089e0515",
+    "runtimeSourceGzipSha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10"
+  },
+  "sceneProfileCommit": "cbfb4bfba34a4481995b7c17e011d27d86aa5959",
+  "questName": "不平静的江湖",
+  "sourceQuest": {
+    "questTypeID": 1201,
+    "questFlags": {
+      "isWatchStatus": true,
+      "isAutoAccept": false,
+      "isAutoSubmit": false,
+      "isStoryMode": false,
+      "isEnterSceneAeap": false,
+      "isLeaveSceneAeap": false,
+      "isCantArchive": false,
+      "isCantCancel": false,
+      "isPendReqQuest": false,
+      "isAnyReqQuest": false,
+      "isAnyCondition": false,
+      "isCancelFailed": false,
+      "isRemoveFailed": false,
+      "isDescForever": false,
+      "isShowSubmit": false,
+      "isHideTracker": false,
+      "isCantSfxHint": false,
+      "isNeedJoinGuild": false,
+      "isSkippable": false,
+      "isHeadless": false,
+      "isCheckOnlyActvtJoinable": false,
+      "isReferActvtWhenSubmit": false,
+      "isCantAcceptFullable": true,
+      "isCantSubmitFullable": true,
+      "isCantAcceptChequeFullable": false,
+      "isMapLimitHave": false,
+      "isCycleRemove": false,
+      "isPrivate": false
+    },
+    "questShow": 0,
+    "questClass": 2,
+    "questSubClass": 0,
+    "questPublisher": {
+      "objType": 2,
+      "objID": 13154
+    },
+    "questVerifier": {
+      "objType": 2,
+      "objID": 13420
+    },
+    "questGuider": {
+      "objType": 0,
+      "objID": 0
+    },
+    "questReferActvt": 0,
+    "questTimeMax": 0,
+    "questSameAsID": 0,
+    "questRepeatType": 0,
+    "questRepeatMax": 0,
+    "questLimitMapType": 0,
+    "questLimitMapID": 0,
+    "questReqMinLv": 1,
+    "questReqMaxLv": 0,
+    "questReqSect": 0,
+    "questReqCareer": 2,
+    "questReqGender": 0,
+    "questReqCamp": 0,
+    "questReqQuests": null,
+    "questReqCheques": null,
+    "questReqItems": null,
+    "questReqQuestion": {
+      "questionId": 0,
+      "optionId": 1
+    },
+    "questReqExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questInitCheques": null,
+    "questInitItems": null,
+    "questInitExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questRewardCheques": [
+      {
+        "chequeType": 1,
+        "chequeValue": 70,
+        "isExtra": false,
+        "chance": 0.0
+      }
+    ],
+    "questRewardItems": null,
+    "questRewardExtra": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questSubmitTest": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questSubmitRevise": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questWatchPlay": {
+      "scriptIDs": null,
+      "scriptArgs": null
+    },
+    "questConditions": [
+      {
+        "conditionType": 1,
+        "conditionIds": [
+          1002
+        ],
+        "conditionNum": 1,
+        "conditionArgs": [
+          4,
+          1201200
+        ],
+        "conditionFlags": [
+          false,
+          false
+        ],
+        "forNavInfo": {
+          "objType": 0,
+          "objID": 0
+        }
+      }
+    ],
+    "questScripts": [
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      },
+      {
+        "scriptIDs": null,
+        "scriptArgs": null
+      }
+    ],
+    "questBeforeDialogues": [
+      1201100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "questAfterDialogues": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "questSkipCostID": 0,
+    "questSkipCost": 0,
+    "questCancelCostID": 0,
+    "questCancelCost": 10,
+    "questSortOrder": 0,
+    "questLeftId": 3
+  },
+  "publisher": {
+    "entityId": 100013154,
+    "spawnId": 13154,
+    "prototypeId": 1001,
+    "mapId": 1,
+    "name": "少林方丈玄慈",
+    "sourceRecordSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+    "sourcePosition": {
+      "x": -23.374500274658203,
+      "y": 0.0,
+      "z": -28.06679916381836,
+      "heading": 180.0
+    }
+  },
+  "verifier": {
+    "entityId": 100013420,
+    "spawnId": 13420,
+    "prototypeId": 1002,
+    "mapId": 1,
+    "name": "少林俗家首座玄悲",
+    "sourceRecordSha256": "4afaf8687a00c1e56a65e732041631b229408b7b9f2c679ef1b576b7122b2fa4",
+    "sourcePosition": {
+      "x": -26.689899444580078,
+      "y": 0.0,
+      "z": -26.454599380493164,
+      "heading": 180.0
+    }
+  },
+  "condition": {
+    "index": 0,
+    "type": 1,
+    "typeName": "TalkNPC",
+    "objectType": 4,
+    "objectIds": [
+      1002
+    ],
+    "requiredCount": 1,
+    "dialogueGroupId": 1201200,
+    "flags": [
+      false,
+      false
+    ]
+  },
+  "sourceDialogues": {
+    "accept": {
+      "groupId": 1201100,
+      "rows": [
+        {
+          "sourceFields": {
+            "dialogueId": 1201100,
+            "groupId": 1201100,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": "[00fc00]NpcName[-]：又来了一位生力军，我们现在正急需你这样的帮手。",
+          "textKey": "137440154572",
+          "textSha256": "a2290c25834d3e8790be28cb8a55b98c87fa401669c7ccbe70d5ab8129cbe427"
+        },
+        {
+          "sourceFields": {
+            "dialogueId": 1201101,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": "[00fc00]NpcName[-]：现在[ffff00]天阴教主欧阳红印[-]正在武林盟中作孽，你也赶紧行动起来，为中原武林出一份力吧。",
+          "textKey": "137440154573",
+          "textSha256": "42fcc5c238d258663b00b0260ecd331c2f508b9946f9b19b2854acae8ee77b45"
+        },
+        {
+          "sourceFields": {
+            "dialogueId": 1201102,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": "[00fc00]PlayerName[-]：我该怎么做呢？",
+          "textKey": "137440154574",
+          "textSha256": "90c0a1570e58e70857fbeeab06fdfb70c08b84b03090323ed2510b7cda9cb592"
+        },
+        {
+          "sourceFields": {
+            "dialogueId": 1201103,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": "[00fc00]NpcName[-]：现在形势紧急，你先全副武装，穿上背包里的武器和门派外装，做好战斗的准备吧！",
+          "textKey": "137440154575",
+          "textSha256": "5fa9f6f19d0b8f8e9d885d1c892892b61d713e108ee5523b16b096f2471a8a03"
+        }
+      ]
+    },
+    "talk": {
+      "groupId": 1201200,
+      "rows": [
+        {
+          "sourceFields": {
+            "dialogueId": 1201200,
+            "groupId": 1201200,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": "[00fc00]PlayerName[-]：师傅，我已准备妥当了。",
+          "textKey": "137440154672",
+          "textSha256": "9bd866c7a0789892dd5635aba2156b65c4305200498ccab0825627de32042ced"
+        }
+      ]
+    }
+  },
+  "newPolicy": {
+    "seedName": "新侠客",
+    "seedLevel": 1,
+    "seedCareerEnum": 1,
+    "seedSect": 0,
+    "seedExperience": 0,
+    "inventoryEntryCapacity": 4096,
+    "inventoryCapacityMeaning": "NEW count of distinct positive-quantity dictionary keys, borrowing only existing configured-save structural bound; not original slots or weight",
+    "careerRule": "NEW reqCareer bit mask uses (1 << PlayerCareer enum index); only quest1201 mask2 with career1 admitted",
+    "maxLevelZeroRule": "NEW 0 means no upper level bound for this candidate only",
+    "questionZeroRule": "NEW questionId0 disables question regardless of stored optionId1 for this candidate only",
+    "rewardRule": "NEW fixed 70 Exp once on successful Submit; chance0 and isExtra=false are pinned source fields, not recovered probability semantics",
+    "fullableRule": "NEW accept and submit reject when Inventory.Count>=4096 even though reward has no item",
+    "contactRangeXZ": 1.5,
+    "contactRangeProvenance": "Source client QuestDef constant1.5; server XZ enforcement is NEW",
+    "levelUpEnabled": false,
+    "cancelEnabled": false,
+    "repeatEnabled": false,
+    "scriptExecutionEnabled": false,
+    "inventoryMutationEnabled": false,
+    "originalServerSemanticsRecovered": false,
+    "hostIntegrationEnabled": false
+  },
+  "requiredHostAdapters": [
+    "trusted-character-profile-not-client-supplied",
+    "server-current-map-epoch-generation-and-contact-position",
+    "single-atomic-compare-and-swap-persistence-of-journal-XP-and-receipt",
+    "isolated-versioned-save-extension-no-silent-old-save-import"
+  ],
+  "runtimeExecutionEnabled": false
+}

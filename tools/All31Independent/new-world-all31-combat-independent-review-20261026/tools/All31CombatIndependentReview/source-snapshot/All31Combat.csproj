@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>All31Combat</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+<All31RegistryProjectPath Condition="'$(All31RegistryProjectPath)' == '' and Exists('../../All31MonsterRegistry/src/All31Registry.csproj')">../../All31MonsterRegistry/src/All31Registry.csproj</All31RegistryProjectPath>
+<All31RegistryProjectPath Condition="'$(All31RegistryProjectPath)' == ''">../../new-world-all31-combat-registry-20261026/src/All31Registry.csproj</All31RegistryProjectPath>
+</PropertyGroup><ItemGroup><ProjectReference Include="$(All31RegistryProjectPath)" /></ItemGroup></Project>

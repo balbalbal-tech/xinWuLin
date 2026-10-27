@@ -1,0 +1,42 @@
+using System.Text.Json;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+int count=0;void Check(bool ok,string label){if(!ok)throw new Exception(label);count++;Console.WriteLine("PASS "+label);}
+using var doc=JsonDocument.Parse(File.ReadAllText("new-world-quest1203-client-20261026/evidence/actual-host-guide-replies.json"));var json=new JsonSerializerOptions{PropertyNameCaseInsensitive=true};NewConfiguredGuide1203Reply F(string name)=>doc.RootElement.GetProperty("replies").GetProperty(name).Deserialize<NewConfiguredGuide1203Reply>(json)!;
+var read=F("Read");var acceptPrompt=F("AcceptPrompt");var acceptCommit=F("AcceptCommitted");var postMove=F("ExplorePrompt");
+var context=new NewConfiguredGuideClientContext(42,read.ServerConnectionGeneration,read.MapId,read.MapType,read.MapEpoch,read.WorldRevision);
+var state=new NewConfiguredGuide1203ClientState();state.Bind(context);var initial=state.Read(context);state.Receive(read,context,null);
+context=context with{WorldRevision=acceptPrompt.WorldRevision};var open=state.Open(context,NewConfiguredGuideAction.Accept,acceptPrompt.SourceNpc);var prompt=state.Receive(acceptPrompt,context,acceptPrompt.SourceNpc).Snapshot!;
+var acceptIntent=new NewQuest1203ViewIntent(1203,NewQuest1203ViewAction.Accept,prompt.PolicyId,prompt.Scope,prompt.Capability!.OpaqueToken);var accept=state.Confirm(context,acceptIntent)!;var committed=state.Receive(acceptCommit,context,acceptCommit.SourceNpc);
+Check(committed.Kind=="Committed"&&state.View?.Phase=="Active","actual Accept commit yields authoritative Active snapshot");
+var acceptedView=state.View!;state.Cancel(context);
+Check(state.View==acceptedView&&!state.Pending&&!state.HasPrompt,"closing TaskForm retains Active but retires every capability");
+Check(state.Confirm(context,acceptIntent) is null,"consumed Accept cannot be reused after close");
+// Main.Move calls CloseNpc -> coordinator.Cancel, then queues a move; coordinator refresh is gated until State clears commandRevision.
+state.Cancel(context);var moved=context with{WorldRevision=postMove.WorldRevision};
+Check(moved.WorldRevision>context.WorldRevision,"normal move changed authoritative world revision");
+Check(state.ScopeCurrent(moved)&&state.View==acceptedView,"retired scope does not strand Active after movement");
+var refresh=state.Read(moved);
+Check(refresh.Operation==NewConfiguredGuideOperation.Read&&refresh.WorldRevision==moved.WorldRevision&&refresh.Token==Guid.Empty,"postmove automatic request is current-fence readonly Read not Confirm");
+Check(state.Pending&&!state.HasPrompt,"refresh carries no stale capability");
+// Pure coordinator projection: postMove.View is the actual Host stored Active view AFTER movement. Read envelope is constructed for this request; no claim of a captured Read packet.
+var refreshed=postMove with{RequestId=refresh.RequestId,Code="state",Prompt=null,Receipt=null,SourceNpc=null};
+var delivery=state.Receive(refreshed,moved,null);
+Check(delivery.Kind=="State"&&delivery.Snapshot is null,"postmove Read never opens TaskForm or completes exploration");
+Check(state.View==postMove.View&&state.View!.Phase=="Active","fresh postmove stored Active snapshot adopted");
+var entryState=state.Entry(moved)!;var entry=new NewQuest1203ExploreEntryModel();entry.Bind(entryState);
+Check(entry.Visible&&entry.CanOpen,"independent Active exploration entry reappears after refresh");
+Check(entryState.GuideScope.WorldRevision==moved.WorldRevision&&entryState.GuideScope.StoreRevision==postMove.View!.StoreRevision,"entry uses current world/store scope");
+Check(entry.TryOpen(entry.Generation,out var opening)&&opening!.Scope.EntityId==0&&opening.Scope.GuideId==2,"entry requests original Guide2 landmark without NPC");
+var explore=state.Open(moved,NewConfiguredGuideAction.Explore,null);
+Check(explore.Operation==NewConfiguredGuideOperation.Open&&explore.WorldRevision==moved.WorldRevision&&explore.Token==Guid.Empty,"entry sends only current-fence Open for server range admission");
+var authorized=state.Receive(postMove with{RequestId=explore.RequestId},moved,null);
+Check(authorized.Kind=="Prompt"&&authorized.Snapshot!.Capability is not null&&state.View!.ExplorationEvent is null,"server fresh prompt is not completion");
+var oldExploreIntent=new NewQuest1203ViewIntent(1203,NewQuest1203ViewAction.Explore,authorized.Snapshot!.PolicyId,authorized.Snapshot.Scope,authorized.Snapshot.Capability!.OpaqueToken);
+var movedAgain=moved with{WorldRevision=moved.WorldRevision+1};var cancel=state.Cancel(movedAgain);
+Check(cancel?.Operation==NewConfiguredGuideOperation.Cancel&&cancel.Token==Guid.Empty,"moving with live prompt sends explicit Cancel not Confirm");
+Check(state.View!.Phase=="Active"&&!state.HasPrompt&&!state.Pending,"movement clears old prompt while retaining readonly Active");
+Check(state.Confirm(movedAgain,oldExploreIntent) is null,"old Guide2 capability cannot be retained merely to display entry");
+var again=state.Read(movedAgain);Check(again.WorldRevision==movedAgain.WorldRevision,"another safe refresh can target newest fence");
+Console.WriteLine($"RESULT {count} PASS; pure actual-Accept plus postmove-view projection, not engine or TCP movement proof");
