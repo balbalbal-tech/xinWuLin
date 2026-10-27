@@ -5,20 +5,57 @@ param(
     [uint32]$StartMap = 0,
     [string]$SaveDirectory = '',
     [switch]$NoBuild,
-    [switch]$NativeOnly
+    [switch]$NativeOnly,
+    [switch]$Quest1201,
+    [switch]$Combat1202,
+    [switch]$Guide1203,
+    [switch]$SourceMotion,
+    [switch]$All31Combat,
+    [switch]$All31SourceMotion
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
+if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
+if ($All31Combat) {
+    if ($NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-All31Combat is a separate profile; do not combine NativeOnly, Combat1202, Guide1203 or SourceMotion.' }
+    $Quest1201 = $true
+}
+if ($Guide1203) { $Combat1202 = $true }
+if ($Combat1202) {
+    if ($NativeOnly) { throw '-Combat1202 requires its separate map1 combat profile; NativeOnly cannot be combined.' }
+    if ($StartMap -notin @(0,1)) { throw '-Combat1202 supports only source map1; existing 31-map modes remain separate.' }
+    $Quest1201 = $true
+    $StartMap = 1
+}
+if ($SourceMotion -and -not $Combat1202) { throw '-SourceMotion requires explicit -Combat1202 or -Guide1203; it does not select or migrate gameplay saves.' }
+if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map profile; do not combine it with -NativeOnly.' }
 # Both ends select the same immutable catalog and navigation policy.
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
+$QuestArguments = @()
+if ($Quest1201) {
+    $QuestPolicy = Join-Path $Root 'config/new-configured-world/quest1201-new-policy.v1.json'
+    if (-not (Test-Path -LiteralPath $QuestPolicy -PathType Leaf)) { throw "Quest1201 policy missing: $QuestPolicy" }
+    $QuestArguments = @('--configured-world-quest-execution','NEW-worlddb-quest1201-execution-v1','--configured-world-quest-policy',$QuestPolicy)
+}
+if ($Combat1202) {
+    $CombatRegistry = Join-Path $Root 'config/new-configured-world/monster1087-registry.v1.json'
+    if (-not (Test-Path -LiteralPath $CombatRegistry -PathType Leaf)) { throw "Combat registry missing: $CombatRegistry" }
+    $QuestArguments += @('--configured-world-combat','NEW-worlddb-quest1201-combat1202-v1','--configured-world-combat-registry',$CombatRegistry)
+}
+if ($Guide1203) { $QuestArguments += @('--configured-world-guide','NEW-worlddb-quest1203-explicit-guide2-test-v1') }
+if ($All31Combat) {
+    $All31Registry = Join-Path $Root 'config/new-configured-world/all31-monster-registry.v1.json'
+    if (-not (Test-Path -LiteralPath $All31Registry -PathType Leaf)) { throw "All31 combat registry missing: $All31Registry" }
+    $QuestArguments += @('--configured-world-all31-combat','NEW-all31-source-gated-combat-quest1201-1203-v1','--configured-world-all31-registry',$All31Registry)
+}
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 if (-not (Test-Path -LiteralPath $Maps -PathType Leaf)) { throw "Configured world catalog missing: $Maps" }
@@ -29,9 +66,23 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
-Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.'
-if (-not $NativeOnly) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
-Write-Host 'Currently integrated: 29 maps. Configuration catalog: 189 entries (not the original game''s implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased.'
+if ($Quest1201) {
+    if ($All31Combat) {
+        Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.'
+        Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.'
+    } elseif ($Guide1203) {
+        Write-Host 'NEW TEST REPLACEMENT: source quest1203 original escort/combat story is NOT executed or recovered. Only explicit Guide2 location confirmation is implemented by temporary policy.'
+        Write-Host 'Fresh separate schema2, map1 only. Genuine1201/1202 prerequisites, then explicit1203 confirmation and one650XP submit; total920. Old31/1201/1202 profiles and saves remain separate.'
+    } elseif ($Combat1202) {
+        Write-Host 'NEW isolated MAP1 combat1202: original1201 prerequisite flow, NEW authoritative1087 monster combat and source1202 task. Fixed damage/HP/200XP policy, not original GS skill or balance recovery.'
+        Write-Host 'Only source map1 is playable in this opt-in. Worldmap/guide cannot travel to the other catalog maps. Default31-map entry is unchanged.'
+    } else { Write-Host 'NEW isolated quest1201 ONLY: source NPC Accept / condition dialogue / Submit, fixed 70 XP. Other quests remain read-only. Not original GS task recovery.' }
+    if ($All31Combat) { Write-Host 'NEW All31 append-only limits: aggregate commit bound131072; each map combat mutation bound4096; each aggregate/map payload cap24MiB; total save cap512MiB. Movement commits share aggregate budget. Writes deny at limits; no automatic pruning or migration.' } else { Write-Host 'Temporary append-only save limit: MaximumCommitCount=4096; world position saves consume the same budget. At exhaustion writes are denied; no automatic pruning or migration.' }
+    Write-Host 'Requires a separate fresh save. No migration/reset. Windows local fixed NTFS only; process-crash contract, no power-loss guarantee. Windows execution NOT_RUN in cloud validation.'
+} else { Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.' }
+if (-not $NativeOnly -and -not $Combat1202) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
+$IntegratedMaps = if ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
+Write-Host "Currently integrated: $IntegratedMaps maps. Configuration catalog: 189 entries (not the original game's implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased."
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'
     $dll = Join-Path $Root 'server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll'
@@ -39,11 +90,13 @@ if ($Target -eq 'Server') {
     if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { throw "Built server missing: $dll" }
     $arguments = @($dll,'--configured-world-profile','new-configured-world-v1','--configured-world-config',$Maps,
         '--configured-world-navigation',$Navigation,'--configured-world-npc-source',$NpcSource,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',"$Port")
+    $arguments += $QuestArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
 }
-$token = Join-Path $SaveDirectory 'new-configured-world.access-token'
+$TokenName = if ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
+$token = Join-Path $SaveDirectory $TokenName
 if (-not (Test-Path -LiteralPath $token -PathType Leaf)) { throw 'Start the matching NEW configured-world server first. Never point this at an old save.' }
 # Read only the existing Godot executable path. Never inherit old Maps,
 # NativeLibrary, SaveDirectory, profile or gameplay flags, and never rewrite JSON.
@@ -84,5 +137,14 @@ if (-not $NoBuild) {
 # NEW runtime consumers read source PNG/TTF/model bytes directly. Do not run a
 # full-library editor import on every launch or create duplicate import caches.
 if (-not (Test-Path -LiteralPath (Join-Path $ClientRoot '.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') -PathType Leaf)) { throw 'Built client missing. Run without -NoBuild after pulling changes.' }
-& $Godot --path $ClientRoot 'res://Business/Business.tscn' -- '--configured-world-profile' 'new-configured-world-v1' '--configured-world-config' $Maps '--configured-world-navigation' $Navigation '--configured-world-population' $Population '--configured-world-npc-source' $NpcSource '--configured-world-token-file' $token '--port' "$Port"
+$ClientPresentationArguments = @()
+if ($SourceMotion) {
+    $ClientPresentationArguments = @('--configured-world-source-motion','new-server-receipt-source-v1')
+    Write-Host 'NEW optional server-receipt source motion: empty-hand attack and Wulai placeholder hurt/death. Not original combat timing, full skeleton or target-facing recovery.'
+}
+if ($All31SourceMotion) {
+    $ClientPresentationArguments += @('--configured-world-all31-source-motion','NEW-all31-receipt-source-finished-v1')
+    Write-Host 'NEW All31 optional receipt-driven source motion with face-target presentation and actual animation-finished corpse retirement. Not original GS timing or full skeleton recovery.'
+}
+& $Godot --path $ClientRoot 'res://Business/Business.tscn' -- '--configured-world-profile' 'new-configured-world-v1' '--configured-world-config' $Maps '--configured-world-navigation' $Navigation '--configured-world-population' $Population '--configured-world-npc-source' $NpcSource '--configured-world-token-file' $token '--port' "$Port" @QuestArguments @ClientPresentationArguments
 exit $LASTEXITCODE

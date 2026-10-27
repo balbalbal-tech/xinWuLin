@@ -1,0 +1,29 @@
+
+Welcome to .NET 8.0!
+---------------------
+SDK Version: 8.0.415
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/durability/QuestStoreDurability.csproj (in 129 ms).
+  Restored /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/authority/QuestAuthority.csproj (in 139 ms).
+  Restored /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/model/Quest1201FrozenModel.csproj (in 130 ms).
+  Restored /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/authority/tests/QuestAuthority.Tests.csproj (in 139 ms).
+  Restored /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/storage/QuestStore.csproj (in 139 ms).
+  Quest1201FrozenModel -> /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/build-artifacts/bin/Quest1201FrozenModel/Debug/net8.0/Quest1201FrozenModel.dll
+  QuestStoreDurability -> /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/build-artifacts/bin/QuestStoreDurability/Debug/net8.0/QuestStoreDurability.dll
+  QuestStore -> /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/build-artifacts/bin/QuestStore/Debug/net8.0/QuestStore.dll
+  QuestAuthority -> /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/build-artifacts/bin/QuestAuthority/Debug/net8.0/QuestAuthority.dll
+  QuestAuthority.Tests -> /workspace/scratch/82170c2f696a/new-world-quest1201-persistence-20261026/build-artifacts/bin/QuestAuthority.Tests/Debug/net8.0/QuestAuthority.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.29

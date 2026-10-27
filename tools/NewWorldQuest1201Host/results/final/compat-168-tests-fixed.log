@@ -1,0 +1,61 @@
+PASS unchanged native29 and exact config hash
+PASS pending candidate is not playable
+PASS pending candidate cannot enter findpath or entry
+PASS explicit isolated opt-in admits exactly 168 plus original29
+PASS native29 queries stay native and same
+PASS candidate-only evaluation cannot self admit
+PASS default CLI is native-only
+PASS only exact NEW CLI accepted
+PASS runtime test cannot enable without selection
+PASS runtime test needs four sidecar pins
+PASS unknown enum refused
+PASS configuration unknown runtimeApproved flag rejected
+PASS configuration case duplicate rejected
+PASS configuration original profile refused
+PASS configuration Blade profile refused
+PASS selection cannot target native29
+PASS selection clientId169 refused
+PASS selection scene mismatch refused
+PASS selection resource mismatch refused
+PASS selection native replacement refused
+PASS selection false native kind refused
+PASS selection radius policy rename refused
+PASS selection altered entry refused
+PASS selection changed revision refused
+PASS selection changed candidate pin refused
+PASS missing candidate reader refused
+PASS candidate tamper refused
+PASS candidate empty and oversized refused
+PASS candidate snapshot caller buffer mutation harmless
+PASS positive radius and height explicitly rejected
+PASS outside/nonfinite refused without snapping
+PASS entry sourceY preserved
+PASS float target is revalidated
+PASS restrictions cannot add candidate while pending
+PASS restrictions can remove experimental map
+PASS client default rejects candidate roster
+PASS client exact test accepts candidate roster
+PASS client unknown/duplicate roster refused
+PASS native bundle validator not relaxed for NEW schema
+PASS four sidecar real98 textures integrity, not runtime acceptance
+PASS map bytes tamper refused
+PASS navigation bytes tamper refused
+PASS ground bytes tamper refused
+PASS rendering bytes tamper refused
+PASS texture bytes tamper refused
+PASS four sidecar missing pins refused
+PASS forged map scene despite rehash refused
+PASS forged map mesh despite rehash refused
+PASS texture traversal refused before callback
+PASS embedded fake native claim despite rehash refused
+PASS unified entry has nine real source-ground samples
+PASS all250 real triangles reachable with source-validated double movement
+PASS guide roundtrip168-to25-and-back retains namespace and fences
+PASS old native29 save retained byte-for-byte on config mismatch
+PASS new isolated save persists168 and roundtrip without reset
+PASS legacy ordinary or Blade directory never imported
+PASS NEW double60FPS presentation all252 boundaries no corner-chord or speed violation
+PASS NEW presentation rejects outside retarget and nonfinite frame
+PASS NEW per-frame presentation is isolated from original29 ActorView interpolation
+PASS production config unchanged after all tests
+{"Passed":true,"Checks":60,"Failures":[],"NativeMaps":29,"ExplicitTestMaps":30,"ProductionConfigSha256":"f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52","TestConfigSha256":"83683fdd4101eea514bc018b15be4e343a79fdb70a20d4a81eb2aa385bda47a2","RealTriangleRoutes":250,"AuthoritativeSteps":57021,"PresentationBoundaryTargets":252,"PresentationFrames":44595,"QuantizedBoundaryOutside":71,"OldGroundRayMisses":53,"GroundSamples":[{"X":17.727938801303523,"Z":7.996238035284761,"SourceGroundY":0},{"X":17.727938801303523,"Z":8.04623803528476,"SourceGroundY":0},{"X":17.727938801303523,"Z":8.096238035284761,"SourceGroundY":0},{"X":17.777938801303524,"Z":7.996238035284761,"SourceGroundY":0},{"X":17.777938801303524,"Z":8.04623803528476,"SourceGroundY":0},{"X":17.777938801303524,"Z":8.096238035284761,"SourceGroundY":0},{"X":17.827938801303524,"Z":7.996238035284761,"SourceGroundY":0},{"X":17.827938801303524,"Z":8.04623803528476,"SourceGroundY":0},{"X":17.827938801303524,"Z":8.096238035284761,"SourceGroundY":0}],"EngineExecuted":false,"LegacySaveMigration":false}

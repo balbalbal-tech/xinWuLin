@@ -1,0 +1,145 @@
+{
+  "profile": "NEW-quest1203-authority-readonly-movement-v1",
+  "recommendedProductionRoot": "server-business/WorldGuide1203Authority",
+  "assembly": "GuideAuthority1203",
+  "aggregateAssembly": "CombatQuestAggregate1203",
+  "actualDiskTests": 136,
+  "productionLayoutTests": 136,
+  "coexistTestsInherited": 10,
+  "hostWired": false,
+  "engineRun": false,
+  "fileCount": 26,
+  "totalBytes": 71330,
+  "files": [
+    {
+      "path": "Directory.Build.props",
+      "bytes": 432,
+      "sha256": "ac0ed87a487a153ec72eec9669e2fa5bcc004df273cbd542e8a53b4124542585"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9619,
+      "sha256": "0a96ff77a0881aac5052ba1e19de80b3b9d938c10b18836b5906e81cc2483ba6"
+    },
+    {
+      "path": "coexist/Coexist.csproj",
+      "bytes": 809,
+      "sha256": "483513e53e94825bf8d9bdc21031bb363cc8bf2613433ae3faf69daf71a31e44"
+    },
+    {
+      "path": "coexist/Program.cs",
+      "bytes": 2117,
+      "sha256": "fcbf5c94864ba71243dc549441dc233c6fb758a9f536a05e104b75046a04cd59"
+    },
+    {
+      "path": "evidence/build.log",
+      "bytes": 1331,
+      "sha256": "ae74ca6c2cf40f6e1e0cfee816af2de41b22ced441764c15874891027b7ef6bc"
+    },
+    {
+      "path": "evidence/coexist-build.log",
+      "bytes": 1501,
+      "sha256": "36d10323870b64a95ba13bf5c9269dbac851dc192c741b0d045b239535cce5ff"
+    },
+    {
+      "path": "evidence/coexist.json",
+      "bytes": 100,
+      "sha256": "a2a9f136738f14b9becf8498efe32c7ef0331e708b5e8f81075a2397511d038f"
+    },
+    {
+      "path": "evidence/dependency-pins.json",
+      "bytes": 577,
+      "sha256": "963f51804754287a8bab2144814a792fc74886b481b0cf3cffe48ec9f09be064"
+    },
+    {
+      "path": "evidence/initial-readonly-layout-proof.json",
+      "bytes": 2385,
+      "sha256": "42a819f41601e246263844925e84d409639bfd51614743c09a308fb63beefea9"
+    },
+    {
+      "path": "evidence/namespaced-dependency-pins.json",
+      "bytes": 776,
+      "sha256": "d9b38720d43e234ef213607ff68eb46fbad7f26ad0cf9e1460ebdcfc06e5cba3"
+    },
+    {
+      "path": "evidence/namespaced-production-layout-proof.json",
+      "bytes": 4375,
+      "sha256": "70abb22140771d9eccdd99814ae2cd3bdae3cf6e9a881a8b5518ce2c01ce4b11"
+    },
+    {
+      "path": "evidence/namespaced-structural-revision.json",
+      "bytes": 1383,
+      "sha256": "03a335ea5c302244be1d1efcb00edb826de4fb8bfa77a2ba08f465562ae17790"
+    },
+    {
+      "path": "evidence/previous-adapter-manifest.json",
+      "bytes": 2424,
+      "sha256": "94caabf38995575f58f1aa7bad019cf5af0137e397adc77fbd8863bcb7e242a5"
+    },
+    {
+      "path": "evidence/previous-dependency-pins.json",
+      "bytes": 761,
+      "sha256": "c3d8d8f9e5eb4cd7c4fc437183498d680ff619abb21cbfd6e5851fc3a7e070fd"
+    },
+    {
+      "path": "evidence/previous-namespaced-manifest.json",
+      "bytes": 3962,
+      "sha256": "5a51d296d5b63b6fe12f55745612577a946141fd66be1afefec93b8dd56e559e"
+    },
+    {
+      "path": "evidence/previous-production-layout-proof.json",
+      "bytes": 2770,
+      "sha256": "a7e11a6da6c06a4797d4e11fdbdeb318cfcfcee4d2668b7746ca1c8413d589cb"
+    },
+    {
+      "path": "evidence/production-layout-proof.json",
+      "bytes": 1553,
+      "sha256": "6ea5e434e0e0de9433d4470406b31d9cccf7736c5207a2813e12e2e3c158463e"
+    },
+    {
+      "path": "evidence/tests.log",
+      "bytes": 78,
+      "sha256": "babeb4b36c83822cc5eb8706b72c2e05ef7cdf092a273fedff30e269d3717c5d"
+    },
+    {
+      "path": "src/Adapter.csproj",
+      "bytes": 819,
+      "sha256": "0ef82b841fc40d8d99f8e4ddf238fee67cfcdb06839b9552a55fd88176984bae"
+    },
+    {
+      "path": "src/GuideSession.cs",
+      "bytes": 10875,
+      "sha256": "5f5cc493f0cae653d99a3b0ffc10505f22c56f7cca0028d897879969226426fa"
+    },
+    {
+      "path": "src/Wire.cs",
+      "bytes": 2899,
+      "sha256": "eaf8b89e26af97121a20c37ce8d8fbdaf9a688d84330aabc0f29e9563d00e7ad"
+    },
+    {
+      "path": "tests/Fixtures.cs",
+      "bytes": 4040,
+      "sha256": "68e798f60f28da465206d0ef9ea20f2d68f0df073a2bea2ae0cbf026115e4115"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 14581,
+      "sha256": "8d2626cd5c29439d7190913cccc239943a2434de9256046130d82843a200cd2c"
+    },
+    {
+      "path": "tests/Tests.csproj",
+      "bytes": 389,
+      "sha256": "2a2d6fddd5944d8b74d98d7b662e1a4e5cea790ac97fa53c02ae091d1bd51316"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 700,
+      "sha256": "973b69f98c37737107a41c65a329d8ff3a18c60a372788a4cc0848d64550971e"
+    }
+  ]
+}

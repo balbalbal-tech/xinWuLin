@@ -1,0 +1,90 @@
+PASS original single row hash
+PASS pending begin
+PASS no page cannot ack
+PASS matching verified authority page accepted
+PASS cannot ack before actual visible frame
+PASS old visible generation rejected
+PASS verified current page may be confirmed
+PASS old button rejected
+PASS exact typed ack no TalkCompleted
+PASS ack is pending, not completed state
+PASS double click rejected
+PASS pending reset never unspends nonce
+PASS close only cancel
+PASS closed/spent delivery cannot reopen
+PASS same nonce under different delivery still rejected
+PASS fresh delivery allowed
+PASS late page after close ignored
+PASS request id reuse throws
+PASS malformed/misbound page rejection 18
+PASS rejected response does not expose a page 19
+PASS malformed/misbound page rejection 20
+PASS rejected response does not expose a page 21
+PASS malformed/misbound page rejection 22
+PASS rejected response does not expose a page 23
+PASS malformed/misbound page rejection 24
+PASS rejected response does not expose a page 25
+PASS malformed/misbound page rejection 26
+PASS rejected response does not expose a page 27
+PASS malformed/misbound page rejection 28
+PASS rejected response does not expose a page 29
+PASS malformed/misbound page rejection 30
+PASS rejected response does not expose a page 31
+PASS malformed/misbound page rejection 32
+PASS rejected response does not expose a page 33
+PASS malformed/misbound page rejection 34
+PASS rejected response does not expose a page 35
+PASS malformed/misbound page rejection 36
+PASS rejected response does not expose a page 37
+PASS malformed/misbound page rejection 38
+PASS rejected response does not expose a page 39
+PASS malformed/misbound page rejection 40
+PASS rejected response does not expose a page 41
+PASS malformed/misbound page rejection 42
+PASS rejected response does not expose a page 43
+PASS malformed/misbound page rejection 44
+PASS rejected response does not expose a page 45
+PASS malformed/misbound page rejection 46
+PASS rejected response does not expose a page 47
+PASS malformed/misbound page rejection 48
+PASS rejected response does not expose a page 49
+PASS malformed/misbound page rejection 50
+PASS rejected response does not expose a page 51
+PASS malformed/misbound page rejection 52
+PASS rejected response does not expose a page 53
+PASS malformed/misbound page rejection 54
+PASS rejected response does not expose a page 55
+PASS malformed/misbound page rejection 56
+PASS rejected response does not expose a page 57
+PASS malformed/misbound page rejection 58
+PASS rejected response does not expose a page 59
+PASS malformed/misbound page rejection 60
+PASS rejected response does not expose a page 61
+PASS current world mismatch rejects page
+PASS source may display while disabled 63
+PASS mode/capability/state cannot self authorize 64
+PASS source may display while disabled 65
+PASS mode/capability/state cannot self authorize 66
+PASS source may display while disabled 67
+PASS mode/capability/state cannot self authorize 68
+PASS page no sink 69
+PASS both ack and cancellation sinks mandatory 70
+PASS page no sink 71
+PASS both ack and cancellation sinks mandatory 72
+PASS page no sink 73
+PASS both ack and cancellation sinks mandatory 74
+PASS late begin response expires monotonically
+PASS just inside expiry
+PASS exact expiry rejects
+PASS network delay cannot extend request lifetime
+PASS wallclock rewind cannot extend accepted page
+PASS invalid request throws 80
+PASS invalid request throws 81
+PASS invalid request throws 82
+PASS invalid request throws 83
+PASS invalid request throws 84
+PASS invalid request throws 85
+PASS pending blocks keyboard/repeated intent
+PASS explicit pending clear only before consumption
+PASS dismiss is idempotent cancellation
+PASS 89/89; pure client contracts only; no engine/transport/reward writes

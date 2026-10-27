@@ -1,0 +1,73 @@
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+
+int checks = 0;
+void Check(bool ok, string name) { checks++; if (!ok) throw new Exception(name); }
+void Reject(Action action, string name) { try { action(); } catch (InvalidDataException) { checks++; return; } throw new Exception(name); }
+NewConfiguredNpcReadResult Sample() => new(1, new string('a',64), 1, 4, 1, 170, 101, 55, 701, 1, "token", 30,
+    "原 NPC", new string('b',64), "Menu", "", "源任务目录", ["[00ff00]NpcName[-] 对 PlayerName 说：\\n原话", "[url=https://invalid]不作为链接[/url]"],
+    [new("publisher:1", "发布者：任务一", "PublisherQuest"), new("verifier:1", "验证者：任务一", "VerifierQuest"), new("function:7", "原功能资料", "Function")], 0, 2);
+var model = new NewConfiguredNpcReadModel();
+Check(!model.IsOpen && !model.Pending, "initial closed");
+var result = Sample(); model.Show(result); long first = model.Generation;
+Check(model.IsOpen && !model.Pending, "shown");
+Check(model.Body.Contains("NpcName") && model.Body.Contains("PlayerName"), "literal placeholders");
+Check(model.Body.Contains("说：\n原话"), "original escaped newline adapter");
+Check(model.Body.Contains("不是可接任务状态"), "read-only disclaimer");
+Check(model.Rows.Count(row => row.Name.StartsWith("NewNpcReadChoice_")) == 3, "source choices");
+Check(model.Rows.Any(row => row.Label.Contains("发布者")) && model.Rows.Any(row => row.Label.Contains("验证者")), "publisher verifier");
+Check(!model.Rows.Single(row => row.Name == "NewNpcReadExecutionDisabled").Enabled, "execution disabled");
+Check(!model.TryRead(first, "NewNpcReadExecutionDisabled", out _, out _), "cannot execute disabled");
+Check(!model.TryRead(first, "nonexistent", out _, out _), "cannot inject key");
+Check(!model.TryRead(first, "NewNpcReadClose", out _, out _), "close never network");
+Check(model.TryRead(first, "NewNpcReadChoice_1", out string key, out int page) && key == "verifier:1" && page == 0, "read exact key");
+Check(model.Pending && !model.TryRead(first, "NewNpcReadChoice_0", out _, out _), "pending prevents duplicate");
+Check(model.CanClose(first), "close while pending");
+model.SetPending(false);
+Check(model.TryRead(first, "NewNpcReadNext", out key, out page) && key == "" && page == 1, "menu pagination");
+model.Show(result with { Kind="SourcePreview", ChoiceKey="publisher:1", Page=1, Pages=3, Choices=[] });
+long second = model.Generation;
+Check(second != first && !model.Pending, "replace resets pending generation");
+Check(!model.TryRead(first, "NewNpcReadPrevious", out _, out _), "old button after rebuild");
+Check(!model.CanClose(first), "old close cannot close new view");
+Check(model.TryRead(second, "NewNpcReadPrevious", out key, out page) && key=="publisher:1" && page==0, "preview pagination preserves key");
+model.SetPending(false);
+Check(model.TryRead(second, "NewNpcReadBack", out key, out page) && key=="" && page==0, "back menu");
+Check(model.Close() && !model.Close(), "close idempotence for Closed event");
+Check(!model.IsOpen && !model.Pending && model.Body=="" && model.Rows.Count==0, "close clears source state");
+Check(!model.TryRead(second, "NewNpcReadNext", out _, out _), "late old button after close");
+model.Show(result with { MapEpoch=5, MenuToken="new" });
+Check(!model.TryRead(first,"NewNpcReadChoice_0",out _,out _), "old epoch generation invalidated");
+model.Show(result with { Lines=[] }); Check(model.Body.Contains("源正文缺失"), "missing source explicit");
+Reject(()=>model.Show(result with { ExecutionEnabled=true }), "reject server enabled");
+Reject(()=>model.Show(result with { ExecutionStatus="enabled" }), "reject false authority");
+Reject(()=>model.Show(result with { Version=2 }), "reject unknown version");
+Reject(()=>model.Show(result with { Kind="Accept" }), "reject execution result kind");
+Reject(()=>model.Show(result with { Pages=0 }), "invalid pages");
+Reject(()=>model.Show(result with { Page=2 }), "outside pages");
+Reject(()=>model.Show(result with { ChoiceKey="publisher:1" }), "menu wrong key");
+Reject(()=>model.Show(result with { Kind="SourcePreview" }), "preview no key");
+Reject(()=>model.Show(result with { MenuToken="" }), "no token");
+Reject(()=>model.Show(result with { Lines=[new string('x',1001)] }), "line cap");
+Reject(()=>model.Show(result with { Lines=Enumerable.Repeat("x",9).ToArray() }), "line count cap");
+Reject(()=>model.Show(result with { Choices=[new("x","x","x"),new("x","y","y")] }), "duplicate key");
+Reject(()=>model.Show(result with { Choices=[new("","x","x")] }), "empty key");
+Reject(()=>model.Show(result with { Choices=Enumerable.Range(0,25).Select(i=>new NewConfiguredNpcReadChoice(i.ToString(),"x","x")).ToArray() }), "choice cap");
+Console.WriteLine($"PASS {checks} NEW NPC read-only model checks; no engine, network, task execution or rewards.");
+
+var executable = Sample() with { Choices=[new("quest:1201:publisher","发布者1201","PublisherQuest"),new("quest:1201:verifier","核验者1201","VerifierQuest"),new("quest:1202:publisher","发布者1202","PublisherQuest"),new("function:7","功能7","Function")] };
+var defaultModel=new NewConfiguredNpcReadModel();defaultModel.Show(executable);
+var explicitFalse=new NewConfiguredNpcReadModel();explicitFalse.Show(executable,false);
+Check(defaultModel.Body==explicitFalse.Body&&defaultModel.Rows.SequenceEqual(explicitFalse.Rows),"default and explicit readonly byte-equivalent");
+Check(defaultModel.Rows.Where(x=>x.Name.StartsWith("NewNpcReadChoice_")).All(x=>x.Label.StartsWith("[只读] ")),"default all labels readonly");
+var enabled=new NewConfiguredNpcReadModel();enabled.Show(executable,true);
+Check(enabled.Rows[0].Label.StartsWith("[NEW1201 核验入口] ")&&enabled.Rows[1].Label.StartsWith("[NEW1201 核验入口] "),"only1201 source roles inspection entry");
+Check(enabled.Rows[2].Label.StartsWith("[只读] ")&&enabled.Rows[3].Label.StartsWith("[只读] "),"other tasks and functions remain readonly");
+Check(enabled.Body.Contains("不表示可接取/已完成")&&enabled.Body.Contains("其余任务和功能仍只读"),"optin notice denies implied eligibility");
+Check(enabled.Body.Contains("NpcName")&&enabled.Body.Contains("PlayerName"),"optin preserves literal placeholders");
+Check(!enabled.Rows.Single(x=>x.Name=="NewNpcReadExecutionDisabled").Enabled,"optin disabled execution row remains disabled");
+Check(enabled.Rows.Single(x=>x.Name=="NewNpcReadExecutionDisabled").Label.Contains("1201须另行核验"),"optin no contradictory1201 unimplemented blanket");
+Check(enabled.TryRead(enabled.Generation,"NewNpcReadChoice_0",out var selected,out var pg)&&selected=="quest:1201:publisher"&&pg==0,"inspection entry unchanged key callback only");
+Check(!enabled.TryRead(enabled.Generation,"NewNpcReadChoice_0",out _,out _),"inspection repeated click blocked");
+Reject(()=>enabled.Show(executable with {ExecutionEnabled=true},true),"optin context cannot enable readonly protocol");
+Console.WriteLine($"FINAL {checks} PASS; source presentation only");

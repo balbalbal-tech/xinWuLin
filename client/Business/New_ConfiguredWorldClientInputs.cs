@@ -23,6 +23,17 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         var population=NewConfiguredWorldPopulationInfo.Load(options.Population);
         var source=options.NpcSource is null?null:NewConfiguredNpcSourceCatalog.Load(options.NpcSource);
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
+        if(options.QuestPolicy is not null)
+        {
+            using var policy=File.OpenRead(options.QuestPolicy);if(policy.Length is <1 or >65536)throw new InvalidDataException("quest1201_policy_budget");byte[] raw=new byte[(int)policy.Length];policy.ReadExactly(raw);
+            if(policy.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant()!=NewConfiguredQuest1201Protocol.PolicySha256)throw new InvalidDataException("quest1201_policy_pin");
+        }
+        if(options.CombatEnabled)
+        {
+            using var registry=File.OpenRead(options.CombatRegistry!);if(registry.Length is <1 or >256*1024)throw new InvalidDataException("combat_registry_budget");byte[] raw=new byte[(int)registry.Length];registry.ReadExactly(raw);
+            if(registry.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant()!=NewConfiguredCombatProtocol.RegistrySha256)throw new InvalidDataException("combat_registry_pin");
+        }
+        if(options.All31CombatEnabled)_=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
         return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),source);
     }
     // Read/JSON/schema/resource-shape errors may be repaired before an explicit retry.

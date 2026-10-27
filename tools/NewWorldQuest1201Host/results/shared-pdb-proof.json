@@ -1,0 +1,1155 @@
+{
+  "status": "PASS",
+  "assembly": "Jianxia2.Shared",
+  "assemblySha256": "d9e9b1a94b71b136c83d474492dd8052992ccd5d585a25159e46f42fdc46fc32",
+  "pdbSha256": "a67770e743897d83abf1825747f2e187f9e6b8e532379e9be649ae3db09c8815",
+  "assemblyPdbIdentityMatches": true,
+  "explicitInputs": 187,
+  "verifiedPhysicalDocuments": 190,
+  "virtualGeneratedDocuments": 0,
+  "allNewOverlayDocumentsVerified": true,
+  "explicitInputsWithoutSequencePointDocument": [],
+  "sourceDocuments": [
+    {
+      "path": "semantic-integration-20261025/src/shared/ActiveSkillProtocol.cs",
+      "sha256": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/AdventureMovementProtocol.cs",
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/AdventureProtocol.cs",
+      "sha256": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/BusinessProtocol.cs",
+      "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatSkillProtocol.cs",
+      "sha256": "1ee7c2c1afca1c83f03f9af337213e923619f1c0b381c8ee0d4a64e85972a32b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestAreaPolicy.cs",
+      "sha256": "3604fc3e501320b53c99af6146fc75c3a4025d91bd45262fba379202c061f2b0",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestCombatProtocol.cs",
+      "sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestEquipmentDirectory.cs",
+      "sha256": "7e271353b7ea47a6e3b80d694c2daf8231bfa441b9108a424a9633be51e1f95e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestEquipmentDisplayFallbacks.cs",
+      "sha256": "c4b2e1a3183d95ec0c8fff7895cf7801c9cb2008b33a0ced64bad8f1ec289c05",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestEquipmentVisualAliases.cs",
+      "sha256": "4926f3c79c3849ec2c5049f4edfb578a83687ef41faee83bb53b8de38b167d3f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestItemProtocol.cs",
+      "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestProtocol.cs",
+      "sha256": "db2785c7799dea8b10e828b3ae8df25af4a827342b75cf96fe3fd504860a135e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestSkillSyncCodec.cs",
+      "sha256": "2905cda78c597b8c16a7a5255f7140c63487a5f0a76a6c9c9f78a470882a1250",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestSkillSyncProtocol.cs",
+      "sha256": "02013689ae7bc1ea947ea026e21a2bd30c9e0e64a663a33ad0a8365a685ef2e7",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/CombatTestWorldSyncProtocol.cs",
+      "sha256": "ccfb935b4f28def217c63fbf745dec27e52c0850d722d91d6e772d5f6cb8899e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredConsumableGrantAction.cs",
+      "sha256": "fbe0a17b6efb246a0ac76a4baa48f2b6798eea857845111418ae3b796efcfde2",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredEquipmentGrantAction.cs",
+      "sha256": "b34ebd7f03149b6b36cb1528a90ad00a9e8c5827befc86f85432a5a47d4dce83",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredEquipmentManifest.Generated.cs",
+      "sha256": "78e96859dad5863ca2f8b35f4e3ae9a736dc32f2bd87bad13e18098c8c774c88",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponAuthentication.cs",
+      "sha256": "f172bbc435fc97ebf30f9296e9f08ffbbc2c8d29476edcf9d023e28a23dc0e6a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponCombatContract.cs",
+      "sha256": "654d321a6a464d008bbc482ee3f9830e9187cc324c43c5d8001f92e77452ebac",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponCombatLaunch.cs",
+      "sha256": "d52cffaa63e449af01ff3e7dc11329f9d3e5cf5e51fe1b6d5e8a2f17c286dfd0",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponProtocol.cs",
+      "sha256": "fbf635fc32b7e1840ef54d0eaf3cb2baa9b38e788a0c32d387135eefb7b2d4bd",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponSelectionResult.cs",
+      "sha256": "a8fa093045e97853799bcb4f1ed6c2ce81e64f9c80d075a78e347dd67f156bf3",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponSourceOffer.cs",
+      "sha256": "0f1d83ab330a16ba4c0d8019652a3f52be2f6a2a1658522b58e1fe76e7e7f799",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ConfiguredWeaponViewValidation.cs",
+      "sha256": "cd4c6c544093873f9ce1aeb90046b6096a588e8e69c5ed458ee769117a78ab11",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/FactionTravelProtocol.cs",
+      "sha256": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/FrameCodec.cs",
+      "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/LegacyCodec.cs",
+      "sha256": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileAggregatedQiExtensionContract.cs",
+      "sha256": "17f7784f0aa487a977f3b49998ec181250d9d7b34e34f9c5f7dd8efa74b8c837",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileAggregatedQiRecoveryContract.cs",
+      "sha256": "98e28bc6899e4cd1a5713a833b81510fa5961c5a1711b561593a61f1f72eb45c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileAggregatedQiRecoveryWireContract.cs",
+      "sha256": "110d33e63b6316a356e84cfc0ceb1bec6b920ed5134c6ccbad5224dd4f642c31",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileAggregatedQiRootContract.cs",
+      "sha256": "a5f53eb74a610b343e3cc7cbce29d6b2233b9e0f7113acb01f281e20a50d9c7c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBawangRootContract.cs",
+      "sha256": "1be8e6ae8a0d4247a2f29045a1b1eae0573cbb860921ad75f97dd22f39296dda",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeActionProtocol.cs",
+      "sha256": "87b07a1f949569f2dfcb4dba04822604a92103666e48bb3aa3d0ce1cf86fe404",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeBasicAttackProtocol.cs",
+      "sha256": "45fb39933fc023d9ce07a2a16386e4ea19409b7d6f610b8331685e0a479bb595",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeBladeBasicAttackProtocol.cs",
+      "sha256": "b259d57619618011629fed0ddbc191e8a7eb96e71c38e1373c6e2f82af876d41",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeCooldownProtocol.cs",
+      "sha256": "9021630c304fc2bbb435f107d9b3c2301ad705f1fbb666ffc43a03ad171aa9ef",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeEnduranceCampContract.cs",
+      "sha256": "c6de9103f6e540b4014f1e883b8f74823cf7511709ed5df1b1765b44da4b1ff2",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeEnemyChaseContract.cs",
+      "sha256": "05607026f6c6fa6c2035ad4eb01a3098ac73f2343e09dc3bdbe7379d9f405142",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeEnemyCombatProtocol.cs",
+      "sha256": "7777f92950fa6e0bfadfe1e01961b2b13fffdef16a45940cdb419bb309fa92bb",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeEnemyReturnHomeContract.cs",
+      "sha256": "b3b8cbf9aed72a78fdcd115d42422b8ac7e7bcf38e6aeb49feae4d56d2e218c2",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeGasSupplyProtocol.cs",
+      "sha256": "d264f8e05ef3487dd13987d755dfdd831831fa72042c5f8dd87d488662e32410",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeGloveBasicAttackProtocol.cs",
+      "sha256": "c964d8436e7492a8d5a8dd745923b80c19d617ff3a347952d9dd86f9c2c496fa",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeManaV2.Generated.cs",
+      "sha256": "ba9e6f661b98f739ef097dbdcc4b246544ac97c4b810545c521a863b5d7870f2",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeManaV2Contract.cs",
+      "sha256": "ee2cc829695b1c1ebe80b72d5df7503becbccb45cbb46ebce104e3e9043bfbe5",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeObserverProtocol.cs",
+      "sha256": "ff4f2c840489ecbc153953a6fdb19d4d966b057eb63d41f3c8f4c5047ca98b50",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeRootAdmissionShapes.cs",
+      "sha256": "fa4b811309e08f7975fbd523f49b0d17039270566a80ddcb9a7ff97baeec41fd",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeRootCombatProtocol.cs",
+      "sha256": "20f92e9f359b8ca99f9cd9ba48745667a35ebafaf308cc4b858532e26beb8c4c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeRootEnduranceProtocol.cs",
+      "sha256": "bc9bd6308a61f93370697e8e73574a1a62c7d512bffa2468211f460f54d1f077",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeRootFieldProtocol.cs",
+      "sha256": "a4112935243c1c4c684a5a01108c9963fd8ff6b2434fbc0af564d9820cbe7b9b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileBladeStaffBasicAttackProtocol.cs",
+      "sha256": "6b1e29717a641d1fe5a997fedb8afb46a8960bfee551f32ad4b68e96904aed0a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileChanyuanContract.cs",
+      "sha256": "4abc9a9a9a57624bf76a3585b9897f4cb1afc8449a4076bad6ceee5b857d8c6d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileChanyuanLearningProtocol.cs",
+      "sha256": "f0b3deeb2f7d0e6e12c5d6dc878d049043e26090a5e8fabc1885a5609aa3dae4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileConfiguredSpawn.cs",
+      "sha256": "deccc6fe48da33501544181832dbb2e383b8868e61a5ba3b6a851653d02e039c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileDachengPassiveProtocol.cs",
+      "sha256": "85c2d0c589804ee3cc11ca6347e5f96224bd352732984d5dcefe9677dc73dd66",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileDamoControlContract.cs",
+      "sha256": "ec2864ed119acce63745ce351018d3e8b446ef7e5d981c995e3e9d114fc87104",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileDaxumiRootProtocol.cs",
+      "sha256": "f0c8386e95514a8f21dc4b75aa3d0b717fe8528bb89aee21622b6aa20b180b33",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileEquipmentInspection.cs",
+      "sha256": "088fe23e383b80ec0c3e5ac3b8c3c74986552ea58fba7413159255318131cf98",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileFemaleEquipmentProtocol.cs",
+      "sha256": "4ae80542f50f0238b3aff9f516bbfdd5168c1a09ea129a03297d7ec49085beb2",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileFuhuRootProtocol.cs",
+      "sha256": "6bc1a6cfadf97bb7cf19153d3b07bc8742ea8ec02e05ba7240fc510b289fe9da",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileGunsaoRootContract.cs",
+      "sha256": "db2cee549abf4f96f771cdb586007db1d1157c52b38783ff0e28324a9ba275e6",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileIronSpearProtocol.cs",
+      "sha256": "b87c92ec9610c2eb1788758a9c434865e663c858ad31dda47c45eacc3e0e455a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileJiayeRootProtocol.cs",
+      "sha256": "881aa2a6172c84b528de40cb01409171b802dcdd13c6ef341ddbfe2a57055634",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileLieyangSlowAuditContract.cs",
+      "sha256": "3d8ce11cdf5fb309904cbbbc5fe5969eb156969e366b123ae8662723dea91720",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileLieyangSlowContract.cs",
+      "sha256": "4f91431403f8b3c435102d3399579c01b87731558b85b1891fecd185d082295e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileLieyangSlowOwner.cs",
+      "sha256": "b8becf2aac0829397b6e0b8462f088ec826f0dec0fd3add28020d3e6e1d76b80",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileLiuheRootContract.cs",
+      "sha256": "0730b3ffd3f27b4edfe9e8182d04f5f1248b09b4ac42247f3d9291964980666f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileLuohanRootProtocol.cs",
+      "sha256": "1abb8a2662790b430bbbf1aac715c7f6bd9806dff97affe1931cd6e55ea8479a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileMapDefinitionConfiguration.cs",
+      "sha256": "7d8d29993ac9260f74a360342b191c75007480bcc7b504ff465db6014157bfd1",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileMedicineProtocol.cs",
+      "sha256": "7fe980502b92616f29d941bcf040e9722ac9de40f29469e09db725e5aa3e911e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileMeihuaRootContract.cs",
+      "sha256": "dbf2b787c5f84fa3e46ad4beceaca1cd1f18119f49c181ddd19a37fa34cb1550",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileMingjingRootContract.cs",
+      "sha256": "f6088f4a572f51b07f49b4cd0aa286a65fa9b4710808b6b4a42287c4b538320c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileNpcHealthDomainProtocol.cs",
+      "sha256": "53c786b3623fa7bfe2d6c6ea4e3dbf857c7307c0953af25a239b2f1a1416e8c9",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileNpcLifecycleDomain.cs",
+      "sha256": "fbb3a45599b64829c355890b3cc0731e14074d4e3651ee1e3a92cc29e461fd20",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePathTimingDiagnostics.cs",
+      "sha256": "f04b5e911814b83c4bcc7637127f5fde315ab988b249e37c76bd38f18e998b9f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePlayerRootBatch2Contract.cs",
+      "sha256": "ae5586071fa64bd1acdfbee3c3930eb097db2bb063dffd577cf58d40255d2783",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePlayerRootExtensionContract.cs",
+      "sha256": "5752705e03cb16b76f9d990b1c20b4e8997e338810041b4925f09bd96810388e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePlayerRootWeaponContract.Generated.cs",
+      "sha256": "751a8f4972c355483b23c8df0de4edda5e61a368c8075dd03d60fa49db6a824c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePlayerRootWeaponContract.cs",
+      "sha256": "827dbbecf4a54fc22f725b14b01d89d4b6ff7e1049c9a1175a80d2034da550f7",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobilePortalPolicyConfiguration.cs",
+      "sha256": "ed20a8b3b87b1d6c9560b6767db4afcd5131d1d21b11619d1f3d1e9d5a5ddc67",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileQiongtuRootContract.cs",
+      "sha256": "0302bc263fc06b43661ee906b37e36f1288af834f17ca8e1016f138ffd11b5e7",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileRootMedicineProtocol.cs",
+      "sha256": "583ed9f24f02bb7036efe780bc3b908ce7b011cda10f621b23d8d53dc6bf08a4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileRootMedicineV2Protocol.cs",
+      "sha256": "1117504f6bdb093b8ea5e17af28998f015cb1f36e8337d11a6b71414412f097a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileRootMedicineV3Protocol.cs",
+      "sha256": "adee9c472ab8df7a95bdbea3d08e8fd1bc3bed6243c9771e2a38132d3cff8966",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileRootWeaponInventoryCatalog.cs",
+      "sha256": "d49edd4c87ef608e585146edb0c5d6b03aea150b299441fdc0e739811f942674",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileRootWeaponSupplyProtocol.cs",
+      "sha256": "6d38d49b3411df68bd3ee0aacc8e8565ed49f0e33ba9b2a78a87068d0f8b5d82",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileSelfSupportProtocol.cs",
+      "sha256": "9eca4e8c48b74e18e6233a8b4aaaa6f43628b36fb5d66ef2080afdcd890c5cb0",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileSkillCostDomains.Generated.cs",
+      "sha256": "5a89c2352936892b5128a176ef7f04a7494b92b285a51a5f056b7e6cad0e7b33",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileSkillCostDomains.cs",
+      "sha256": "272849045450ad23268b8f44891d492a288c8fd609d290d119c4aa8d29e190f4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileSkillRuntimeConfiguration.cs",
+      "sha256": "1ff9bc2485e1afbb67f669c0edd22f62a4aecc1949d2382cf81cdf7f76f0f9be",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileTaskCashContract.cs",
+      "sha256": "ff0e9f28b4e60ef1e23cfce2a36d654d630690a0d95c869aa191bcc7e1915ccc",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileTaskEquipmentContract.cs",
+      "sha256": "833db7ea79bb15fe68787d10f5a1d1f5224e0f58a33289f0a3cb066e358eb340",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileTaskFlowContract.cs",
+      "sha256": "301a2453401686c9be033a3c36d360995fa01a465eb3493289dbe754f5e88ae1",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileTumoDemoProtocol.cs",
+      "sha256": "97c6403760b2b3e80ef87e8ca8b0d252684f5cdb2e72d43308cd1dee53d9090b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileTumoWeaponProtocol.cs",
+      "sha256": "64d3005dd300b4c5cee838bf0d59e711fbaa96763de1fb4e428f0d1426acd815",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWeaponSupplyCatalog.cs",
+      "sha256": "155913327eb1ec406080d0a1ebbc79b9cb2accf66ac5ff97844427562ad7ebc4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWeaponSupplyStatus.cs",
+      "sha256": "b685e23059b23eceec1caee34db5af78b11e9447b634ec143dc3bcd6f0b40a71",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWeituoRootProtocol.cs",
+      "sha256": "c98c140241161685bd3e43587485d2560a43db4cbfc60b95c7bb363a320b0c1a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWenshuRootProtocol.cs",
+      "sha256": "0687356a50aecdde3754da85ad5693ebc923df5ee8cd211dda395ad6cb406f29",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWuxiangContract.cs",
+      "sha256": "9b4c6b35101c14f089600fea4803edd600db396ea6f3baafa2828de50793f6b1",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWuxiangObserverProtocol.cs",
+      "sha256": "d80912b4b366ac41f0aeaddc80fece04734f47eadb9aa559e45811cf5c29c26c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/MobileWuxiangState.cs",
+      "sha256": "05881f8229cda4c27cc9b42a818d5482f2cf4ef7d53a55c5e69b70d59836ef4a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/NativeCombatProtocol.cs",
+      "sha256": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/NavigationMesh.cs",
+      "sha256": "b04d0e521ce52164c483ff118b10e1a1d87bd0cc48793fe63d71b3ea8012830a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/NavigationSemantics.cs",
+      "sha256": "cdedde3cbd4bdfee3d1a298dd464709fa0c68e3e978ae8fc9507e37fc1cf240a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/NewRegisteredRoadNavigation.cs",
+      "sha256": "d5c03827cc4e2558ec4d9c2530db9dfed98808c3266c8e6da71b796130dead6c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/NewSourceRoadNavigation.cs",
+      "sha256": "567cb422d7759ada487434936d05c35c93361ebe26755252cd702bfd02f4049b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/NewSourceSpawnDisplayProjection.cs",
+      "sha256": "cb9e40c57ea72a40d81c878a85876e8af523097cbc547131b6f0693eaae924cc",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "new-configured-world-npc-interaction-20261026/overlay/shared/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "new-configured-world-npc-interaction-20261026/overlay/shared/New_ConfiguredNpcSourceCatalog.cs",
+      "sha256": "abb96c8424bde29ed29329d098fe9935731091ea1a87d258b9fa94b34c57d727",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredPointRoadPresentationMotion.cs",
+      "sha256": "2e919bb53bb8de0048ebbc33fdbddafa6e43dad9346e2892c7ea9216025b2508",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_ConfiguredPopulationContract.cs",
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredRoadProfileRegistry.cs",
+      "sha256": "d9cd578132796e40ffd02b7d8b7a4b19fca1335d3bb7d1e84ad5ae8a4149c493",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_ConfiguredWorldAssetBudget.cs",
+      "sha256": "1c9e4a70b160b531a3c015fb958738737a8e91bd0fde1b9a8665a0dcb8d69c15",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/shared/New_ConfiguredWorldContract.cs",
+      "sha256": "ffb0973b4571fd09d189a43f47f1a641c1a71b97aac4852cb13d3c3b2113cb8d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_ConfiguredWorldEntryProtocol.cs",
+      "sha256": "6f844c72bbfd1b8ead5dad9d9fc8f4603ed52ebf32e44c9f5cb05fb295eefef1",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredWorldNavigationPolicy.cs",
+      "sha256": "5c5bee4e7847c651b3f23ba508dccabde4ec5522578f9f5f5c84753c0947e450",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredWorldNavigationUse.cs",
+      "sha256": "8e5c6fcb8e87b943320301622ef54a9b72e756d045bac61ba03904fc540d2a41",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredWorldRoadBundleContract.cs",
+      "sha256": "571aa721239e477e8bf1a4c64c8904f752ec92f568c0783b27cf827a85b1f409",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/New_ConfiguredWorldRoadNavigationAdapter.cs",
+      "sha256": "6337da0ce41eafba9d6c53fe1976536643e4a29975e1759934b70f3d497d2be5",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_MapBundleIdentityContract.cs",
+      "sha256": "fd848bf8c6c224804a381d49ae471a60f76f83257eace34e51f6fdea3ec30d91",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_MobileMapDefinition.cs",
+      "sha256": "d80952446c2a23d6d06a89d9d540aa17cddd4e57f090310bd9ff144b4cbe44a1",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/New_MobileOrdinaryDefinitions.cs",
+      "sha256": "ebf8bc53e7f1ae96aecb83ef4cc95f158eb0ce59a3234f83706518561931210f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/NoviceHuntingProtocol.cs",
+      "sha256": "c085bf73cc4df5fbcbacc1e835052d9f8e22743e254961464882c77f5a6ff82c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OrdinaryCombatProtocol.cs",
+      "sha256": "caa875e0fe185c4e81c179db96f395d0b06aa7a36cecd7eaf2078d3be23eef20",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OrdinaryCraftingProtocol.cs",
+      "sha256": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OrdinaryGrowthProtocol.cs",
+      "sha256": "fc0299ab4b9f60af0a66fa1fe0999ceeb75c3bf9f4d47e649b29e326416a5071",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OrdinaryStorageNpcIdentity.cs",
+      "sha256": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OrdinaryStorageProtocol.cs",
+      "sha256": "96cec8cb047ab11e4098ba595113911c1e51632982832c14c1dc94879fa66ba0",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/OriginalFragmentReceiver.cs",
+      "sha256": "5a16ccabd4656b1b6d70c9227b4f759e48a4f8425a3db08bfb1d28d2164940c9",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PasswordCredentials.cs",
+      "sha256": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PathMovementCodec.cs",
+      "sha256": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PathMovementProtocol.cs",
+      "sha256": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PathMovementSessionFence.cs",
+      "sha256": "7893fd4b23d31e9443a2a7a13280599512401fa7593d18e0f5d21a60afac59dc",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PlayerGrowthProtocol.cs",
+      "sha256": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PlayerSkillCatalog.Generated.cs",
+      "sha256": "815e37f44ab114a68d62568ee9011506978d021a30154673d4d89f676e4e7f16",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/PlayerSkillCatalog.cs",
+      "sha256": "8075ebf39b4e7ec610d2dc41a1596f2c4e937309f71ac139fd959e71d6c40534",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/ProgressionProtocol.cs",
+      "sha256": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/Protocol.cs",
+      "sha256": "78318d4ba8cdbd403bb2c18a2f75fb0a85bc54a16b0f542aa18cdd51511340c7",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/Quest283Protocol.cs",
+      "sha256": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/Quest283StoryBridge.cs",
+      "sha256": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/RegisteredSkillTargets.cs",
+      "sha256": "8474a24d4cb463d70a79f896e4d67e416ec38b56cdf8175d09b07ae2607e6cba",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/RuntimeConfigurationProtocol.cs",
+      "sha256": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SocialProtocol.cs",
+      "sha256": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceFixedTaskAdapterContract.cs",
+      "sha256": "9558a4e7d8c9e43b5284244db1e7d9815f9109a7e90b3fc6770b15eeb5214d8a",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceItemGrantContract.cs",
+      "sha256": "562c77833cfbc383a8c7c9f73f7e25b69334bcb43b350b1eab9cd75d03754b33",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceItemLocationContract.cs",
+      "sha256": "04ecf9e62be85ed5cbafe7f3529f7b4beb53d5a495d594809331ec15e79de99e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceNativeSpawnDescriptor.cs",
+      "sha256": "bf6ff781a4536ba777ef84cfc608dcd87b50b2f80d1fc673ea9b98d52e913183",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceNativeSpawnValidation.cs",
+      "sha256": "9c2573ae745ab417d6583ef9d3b4696d1a774188d5d516113b20ed4cf966b10c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceNpcDefenseInitialWrites.cs",
+      "sha256": "d980433d1a64231bbe5e56c7f328aa7f02f7a75b020854bb3f3bd414c38f5bfa",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceRecoveryRawDelta.cs",
+      "sha256": "c0f2ba01ff80b2e6992ca09b240e0c3f368e35ccccadde79f287cedf44ebe7ad",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "experimental-road170-profile-integration-20261026/overlay/shared/SourceRoadRegistry.cs",
+      "sha256": "79296760415d3e0340e6ad814cf01bf22db843ffd9c1ba5906d9f538d63f2e26",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceSkills/SkillConfigurationCoverage.cs",
+      "sha256": "44d83cf3f81996ec20ad25f34860be1e2046cac738e905ec165911a1e7b96ebb",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceSkills/SkillConfigurationParameters.cs",
+      "sha256": "aa2175308015d3e3ad44827c5207c0d434b15a428b894802be3fd943c3dd2224",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceSkills/SkillConfigurationRelations.cs",
+      "sha256": "a1d31af9cf2a5fd0222699cc7ea59c48c4a56c0d8291c395681d9aeb89b733be",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceStateDeadline.cs",
+      "sha256": "a053762a264f9b4c880007702a6c5bc6470013af1b9d4ffd4f80351a1da8285c",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceTargetDefense.cs",
+      "sha256": "6ac4c1993f5db1d7b93c9b6271772ee18ce33082473bf73c8266bfd22dfae88f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceVisuals/SourceDynamicPresentationCatalog.cs",
+      "sha256": "dd3527fdf5d4c836515563c73d68f0bf10c20c1f9e57cf5733c9ab8bc1161b58",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceVisuals/SourceFixedOriginVisualCatalog.cs",
+      "sha256": "7ec7d9b32b9c9e6f006a5b222d0734e70208cdeeb64d8948ee841d46161ccfd6",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceVisuals/SourceNpcPresentationConfiguration.cs",
+      "sha256": "4a51ac58689594ea87b2e0aab6b4d2cb8c0a8571cd84e57cf6f31e4a29d228ec",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceVisuals/SourceVisualCatalog.cs",
+      "sha256": "36482d529816fc170cbc42967e9e585fa4d9414249bcbf3abd93cb74ff5ee491",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceBoundTemplate.cs",
+      "sha256": "f63c5488a18581a64b220f23e3578b11059b113bbeece4d0d21498ff34416921",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceFixedRosterV1.cs",
+      "sha256": "e9ff98c6cfc76e22a67207a1ec21305f25e8ea8f365b6532a3e0c84e5dd88f30",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceFixedShopPreviewWire.cs",
+      "sha256": "3501aa199420720ffdb0c0a81c41e6880f8376195fd197989a5af138a85aab14",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceFixedTemplate.cs",
+      "sha256": "558054319dcee426ce5015891eb74db0ba97454a02cfbc12d870af06f6fa5465",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceFixedTextPreviewWire.cs",
+      "sha256": "78ca8c02388fe6a1c02f7ef31723ae930fabc6df793fee046b693cf2f3fc272d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceMovementDiagnostics.cs",
+      "sha256": "365f0598fac1bf4451a481b229cd7f746ef3699f16baf1bb55b0b4d46bbaabe0",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceOwnerMotionClient.cs",
+      "sha256": "07fd7e26b70d00e2455eb1d24397b0956524e9d627bd5ab40b382738d977bfa6",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceOwnerMotionContract.cs",
+      "sha256": "c64ce12001dcaea7cf34bbd93a07f683bee30bf7e0d6cb07e216327382ca5850",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceOwnerMotionLedger.cs",
+      "sha256": "3a9d99ab732e0dbf257dbac711fbe63bc48df4b6ecf434acfb20b8847007bbcb",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceSingleMapDisplayProfile.cs",
+      "sha256": "5ce93e15987fc02ea735208289afea7d3066b7d93b365373716a164158286575",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceSingleMapPlayerContract.cs",
+      "sha256": "9cd8362fa7d7adcc5d4bcd26b63bc002ed12041f7ba1bd474cff2a85d356e862",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceTypedFixedPlan.cs",
+      "sha256": "cd392888a2ab314a69763b5983e1bb2908b459fb4e0867db51e39c11fc5588fe",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceWorldPlan.cs",
+      "sha256": "bf2d41a2fdbb687ab1ce6745c9b1ac566d437c6fb7f9fed8ef1185e2a3176357",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/SourceWorld/SourceWorldWire.cs",
+      "sha256": "b97e18fa71ef20050f5641861128ee1b4287479d1492611c08974b183f7ff06b",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/StarterStoryProtocol.cs",
+      "sha256": "76d6d9b1edf6994c5de45be03c027c0aa38062a051be4b61f0b2a7472308e601",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/StarterTrainingProtocol.cs",
+      "sha256": "f25ebdff5116f81de8552b370deef2dfc9dc0b1355d872546ed447a15167ef66",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/TaskJournalProtocol.cs",
+      "sha256": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/TaskValueNotificationProtocol.cs",
+      "sha256": "34e2621088fe7d057defa179983e530d720fb38b3a586b4b140aa06259e8451e",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/TrainingProtocol.cs",
+      "sha256": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedCombatProtocol.cs",
+      "sha256": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedLifecycleProtocol.cs",
+      "sha256": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedProtocol.cs",
+      "sha256": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedRecoveryProtocol.cs",
+      "sha256": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedTurnInProtocol.cs",
+      "sha256": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "semantic-integration-20261025/src/shared/WantedWarrantProtocol.cs",
+      "sha256": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/overlay/shared/New_ConfiguredQuest1201Protocol.cs",
+      "sha256": "5266352323e7374381acb435358ae8048dba005a9f3cf00dec928cfbca646f7d",
+      "pdbMatches": true,
+      "explicitInput": true
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/obj/Release/net8.0/Jianxia2.Shared.GlobalUsings.g.cs",
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "pdbMatches": true,
+      "explicitInput": false
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "pdbMatches": true,
+      "explicitInput": false
+    },
+    {
+      "path": "new-world-quest1201-host-20261026/build/shared/obj/Release/net8.0/Jianxia2.Shared.AssemblyInfo.cs",
+      "sha256": "68c060eacbf84765a00784c14043b287bc5df2471b1a1100db34b8624e67ff87",
+      "pdbMatches": true,
+      "explicitInput": false
+    }
+  ],
+  "friendMetadata": []
+}

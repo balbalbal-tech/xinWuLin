@@ -1,0 +1,728 @@
+{
+  "status": "FAIL",
+  "passed": 70,
+  "failed": 1,
+  "assertions": 386,
+  "maxFixtureBytes": 13261582,
+  "maxSnapshotBytes": 13146,
+  "registryFileBytes": 7512328,
+  "sourceMonsterCount": 6097,
+  "full6097IdentityBytes": 5803009,
+  "fixtureBudgets": [
+    {
+      "name": "all31 partitions include12empty maps9readonlyexcluded and revisitidentity",
+      "bytesBeforeCleanup": 12867145,
+      "maxSnapshotBytes": 5702,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "damaged return preservesHP instance gen and rejects oldmap journal",
+      "bytesBeforeCleanup": 885100,
+      "maxSnapshotBytes": 1687,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "dead return pausedclock nooffline respawn thenlivegen2",
+      "bytesBeforeCleanup": 1769502,
+      "maxSnapshotBytes": 2401,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "all11 sourcefalse neverrespawn aftertravelandreopen",
+      "bytesBeforeCleanup": 13261582,
+      "maxSnapshotBytes": 9845,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "mapentry genesis cannotreplaceexisting partition",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "world changes cannot switchmap outsidepartitionCAS",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "samecommand pose interpolation persists exactfullpose",
+      "bytesBeforeCleanup": 224082,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "connectionaliveforeignlease retiredandstaleentry denied",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "reopen map floor HP noGenesis oldlease retired",
+      "bytesBeforeCleanup": 660413,
+      "maxSnapshotBytes": 1546,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 441564,
+      "maxSnapshotBytes": 1511,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 441159,
+      "maxSnapshotBytes": 1511,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 663984,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 663547,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterSnapshotDurable",
+      "bytesBeforeCleanup": 443515,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterSnapshotDurable",
+      "bytesBeforeCleanup": 443515,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterSnapshotDurable",
+      "bytesBeforeCleanup": 666036,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterSnapshotDurable",
+      "bytesBeforeCleanup": 666036,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 443851,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 443515,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 666372,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 666036,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw BeforeCommitPublish",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash BeforeCommitPublish",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw BeforeCommitPublish",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash BeforeCommitPublish",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterCommitPublish",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterCommitPublish",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterCommitPublish",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterCommitPublish",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis throw AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 444187,
+      "maxSnapshotBytes": 1545,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume throw AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 666708,
+      "maxSnapshotBytes": 1652,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "actual sameaggregate1201to1203 reward920 survives31travel",
+      "bytesBeforeCleanup": 9919440,
+      "maxSnapshotBytes": 13146,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "offmap death records but not quest1202credit",
+      "bytesBeforeCleanup": 2035228,
+      "maxSnapshotBytes": 7150,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 1252839,
+      "maxSnapshotBytes": 5827,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterSnapshotHalfWritten",
+      "bytesBeforeCleanup": 1252839,
+      "maxSnapshotBytes": 5827,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterSnapshotDurable",
+      "bytesBeforeCleanup": 1367798,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterSnapshotDurable",
+      "bytesBeforeCleanup": 1367798,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 1368134,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterPendingCommitHalfWritten",
+      "bytesBeforeCleanup": 1367798,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterPendingCommitDurable",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw BeforeCommitPublish",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash BeforeCommitPublish",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterCommitPublish",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterCommitPublish",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterCommitDirectorySync",
+      "bytesBeforeCleanup": 1368471,
+      "maxSnapshotBytes": 6399,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed damage99 noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed bad-source noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed fake-generation noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed clock-overflow noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed wrong-map noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed replay-tx noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed wrong-before noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed fake-death noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed wrong-registry noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed targetcount noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "journal malformed readonly-role noHPwrite",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "connection generation persistedandstrictlynewafterrebind",
+      "bytesBeforeCleanup": 444254,
+      "maxSnapshotBytes": 1617,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "missing referenced map payload failsclosed notGenesis",
+      "bytesBeforeCleanup": 4959,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "corrupt referenced map payload failsclosed",
+      "bytesBeforeCleanup": 221935,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "unpublished payload orphan ignored neverpromoted",
+      "bytesBeforeCleanup": 221936,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "world moves reuse immutable payload and compact manifest",
+      "bytesBeforeCleanup": 264895,
+      "maxSnapshotBytes": 1478,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "preexisting map payload matching reuse control",
+      "bytesBeforeCleanup": 221934,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    },
+    {
+      "name": "preexisting map payload mismatch cannotpublish",
+      "bytesBeforeCleanup": 4977,
+      "maxSnapshotBytes": 1476,
+      "onlyNewFixtureDirectoriesRemoved": 1
+    }
+  ],
+  "windows": "NOT_RUN",
+  "engine": "NOT_RUN",
+  "checks": [
+    {
+      "name": "all31 partitions include12empty maps9readonlyexcluded and revisitidentity",
+      "status": "PASS"
+    },
+    {
+      "name": "damaged return preservesHP instance gen and rejects oldmap journal",
+      "status": "PASS"
+    },
+    {
+      "name": "dead return pausedclock nooffline respawn thenlivegen2",
+      "status": "PASS"
+    },
+    {
+      "name": "all11 sourcefalse neverrespawn aftertravelandreopen",
+      "status": "PASS"
+    },
+    {
+      "name": "mapentry genesis cannotreplaceexisting partition",
+      "status": "PASS"
+    },
+    {
+      "name": "world changes cannot switchmap outsidepartitionCAS",
+      "status": "PASS"
+    },
+    {
+      "name": "samecommand pose interpolation persists exactfullpose",
+      "status": "PASS"
+    },
+    {
+      "name": "connectionaliveforeignlease retiredandstaleentry denied",
+      "status": "PASS"
+    },
+    {
+      "name": "reopen map floor HP noGenesis oldlease retired",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis throw AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Genesis processcrash AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume throw AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic travel Resume processcrash AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "actual sameaggregate1201to1203 reward920 survives31travel",
+      "status": "PASS"
+    },
+    {
+      "name": "offmap death records but not quest1202credit",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterSnapshotHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterSnapshotDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterPendingCommitHalfWritten",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterPendingCommitDurable",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash BeforeCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterCommitPublish",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress throw AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "atomic death\u002Bquestprogress childcrash AfterCommitDirectorySync",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed damage99 noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed bad-source noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed fake-generation noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed clock-overflow noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed wrong-map noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed replay-tx noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed wrong-before noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed fake-death noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed wrong-registry noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed targetcount noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "journal malformed readonly-role noHPwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "connection generation persistedandstrictlynewafterrebind",
+      "status": "PASS"
+    },
+    {
+      "name": "missing referenced map payload failsclosed notGenesis",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt referenced map payload failsclosed",
+      "status": "PASS"
+    },
+    {
+      "name": "unpublished payload orphan ignored neverpromoted",
+      "status": "PASS"
+    },
+    {
+      "name": "world moves reuse immutable payload and compact manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "preexisting map payload matching reuse control",
+      "status": "PASS"
+    },
+    {
+      "name": "preexisting map payload mismatch cannotpublish",
+      "status": "FAIL",
+      "reason": "System.Exception: assertion\n   at Program.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CMain\u003E$\u003Eg__Check|0(Boolean ok, String reason) in /workspace/scratch/82170c2f696a/new-world-all31-combat-aggregate-20261026/production-layout/server-business/All31CombatAggregate/tests/Program.cs:line 22\n   at Program.\u003C\u003Ec__DisplayClass0_14.\u003C\u003CMain\u003E$\u003Eb__48() in /workspace/scratch/82170c2f696a/new-world-all31-combat-aggregate-20261026/production-layout/server-business/All31CombatAggregate/tests/Program.cs:line 63\n   at Program.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CMain\u003E$\u003Eg__Test|5(String name, Action action) in /workspace/scratch/82170c2f696a/new-world-all31-combat-aggregate-20261026/production-layout/server-business/All31CombatAggregate/tests/Program.cs:line 31"
+    }
+  ]
+}

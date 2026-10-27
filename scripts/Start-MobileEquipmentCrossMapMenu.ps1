@@ -8,12 +8,14 @@ function Resolve-EquipmentCrossMapEntryChoice([string]$Text) {
         '' { return 'Legacy' }
         '1' { return 'Legacy' }
         '26' { return 'ConfiguredWorld' }
+        '27' { return 'All31Combat' }
+        'All31Combat' { return 'All31Combat' }
         'ConfiguredWorld' { return 'ConfiguredWorld' }
         'm' { return 'Menu' }
         'M' { return 'Menu' }
         'q' { return $null }
         'Q' { return $null }
-        default { throw '请输入1或回车保留旧装备跨图模式，26进入NEW配置世界，M打开完整旧菜单，Q退出。' }
+        default { throw '请输入1或回车保留旧装备跨图模式，26进入只读NEW世界，27进入NEW全31战斗，M打开完整旧菜单，Q退出。' }
     }
 }
 function Resolve-EquipmentCrossMapBuildChoice([string]$Text) {
@@ -27,6 +29,13 @@ function Resolve-EquipmentCrossMapBuildChoice([string]$Text) {
     }
 }
 function Invoke-EquipmentCrossMapEntry([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
+    if ($Key -ceq 'All31Combat') {
+        if ($ReuseClientBuild) { throw 'NEW全31战斗不接受旧客户端复用开关，请正常构建。' }
+        Write-Host '27：NEW全31地图战斗与源动作＋地图1任务1201/1202/1203；临时规则与服务器回执后源动作，不是原GS完整恢复。'
+        Write-Host '独立9007，runtime/saves-new-world-all31-combat-v1；必须两端都选27，不读取或迁移旧档。'
+        & (Join-Path $Root 'scripts/Start-ConfiguredWorld.ps1') -Target $Target -All31Combat -All31SourceMotion
+        return
+    }
     if ($Key -ceq 'ConfiguredWorld') {
         if ($ReuseClientBuild) { throw 'NEW配置世界不接受旧SkipClientBuild开关。' }
         # Do not enter legacy native/Lua/pak validation or mutate its saved choice.
@@ -49,7 +58,9 @@ try {
     $Root = Split-Path $PSScriptRoot -Parent
     Write-Host ('原装备跨图入口 | {0}' -f $Target) -ForegroundColor Cyan
     Write-Host '1 / 回车：保持原装备跨图25/8模式及原独立存档。'
-    Write-Host '26：NEW configured world / 29 maps；独立9007与new-configured-world-v1-save，不迁移旧档。'
+    Write-Host '26：NEW configured world / 31 maps；独立9007与new-configured-world-road168-170-v1-save，不迁移旧档。'
+    Write-Host '27：NEW全31地图战斗与源动作＋地图1任务1201/1202/1203；独立9007与saves-new-world-all31-combat-v1，不迁移旧档。'
+    Write-Host '27使用临时战斗/任务规则；1203为明确的地点确认替代，不执行原陪同战斗剧情。'
     Write-Host 'M：完整旧测试菜单（22/23/24/25保持原编号，26为NEW配置世界）；Q退出。'
     Write-Host '服务端与客户端必须明确选择同一模式。第26项只复用原Godot路径，不要求旧Lua/pak。'
     while ($true) {

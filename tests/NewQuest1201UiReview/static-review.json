@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Quest switch is opt-in",
+    "native-only incompatible before file access",
+    "default readonly save unchanged",
+    "native-only save unchanged",
+    "quest separate fresh save",
+    "same single quest argument array both ends",
+    "explicit pinned mode policy",
+    "quest token separate",
+    "both NPC source flags preserved",
+    "native29/default31 count accurate",
+    "no destructive operations",
+    "original Godot lookup/build unchanged",
+    "temporary commit bound explicit",
+    "Windows execution limit explicit",
+    "current snapshot receipt, not historical receipt",
+    "invalid Ack delivery tombstone retained",
+    "strict pending request correlation",
+    "pending invalidation before close",
+    "close sends bounded cancellation",
+    "stale readonly response cannot cancel quest",
+    "M world map invalidates quest",
+    "move and travel invalidate",
+    "authenticated join reset wired",
+    "reset preserves monotonic request sequence",
+    "reset closes without sending prior session cancel",
+    "receipt scope consistency checks",
+    "execution mode guarded"
+  ],
+  "count": 27,
+  "scope": "source-static only; pure-model tests separate; actual Godot and Windows NOT_RUN by this reviewer",
+  "sha256": {
+    "new-world-quest1201-ui-review-20261026/overlay/scripts/Start-ConfiguredWorld.ps1": "f707124c3eda78078a9b920fb251ec3195a4a437f8ed86a85097323c87f76e85",
+    "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredQuest1201Client.cs": "ba9435bb860d957c195f92720beb40ef1fcd8355fa9f77fdca928b4051e000ea",
+    "new-world-quest1201-host-20261026/overlay/client/Business/New_ConfiguredWorldMain.cs": "e131727a516c67bdf3c20823e3b03fa4d8dd18e9ee4a87c25f94cdbb6414088d",
+    "new-world-quest1201-host-20261026/overlay/server-business/Online/New_ConfiguredQuest1201Session.cs": "a6e2f5542707f25f0b47d5663c4f7dfe5906c294a05038f9dac79b1bb579d0ef"
+  }
+}

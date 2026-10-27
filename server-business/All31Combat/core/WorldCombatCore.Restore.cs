@@ -1,0 +1,77 @@
+namespace XinWuLin.All31Combat;
+
+public sealed partial class WorldCombatCore
+{
+    /// <summary>Reads ONLY the owned recovered journal, never a client DTO. Atomically Resume-CASes epoch before exposing a core.</summary>
+    public static WorldCombatCore RestoreCommitted(CombatMapRegistry registry,string authenticatedCharacterId,long currentMapEpoch,
+        ICombatJournalRecovery journal,IServerHitGeometry geometry,TimeProvider? time=null)
+    {
+        ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(authenticatedCharacterId);
+        ArgumentNullException.ThrowIfNull(journal);ArgumentNullException.ThrowIfNull(geometry);
+        CombatMutation committed=journal.ReadCurrent()??throw BadRestore("missing_current");
+        ValidateRecovered(registry,committed,authenticatedCharacterId,currentMapEpoch);
+        return new WorldCombatCore(committed,currentMapEpoch,journal,geometry,time??TimeProvider.System);
+    }
+    private WorldCombatCore(CombatMutation committed,long currentEpoch,ICombatJournalRecovery journal,IServerHitGeometry geometry,TimeProvider time)
+    {
+        this.journal=journal;this.geometry=geometry;this.time=time;started=time.GetTimestamp();
+        state=committed.After;checkpoint=committed.AfterCheckpoint;logicalTimeFloor=committed.ObservedAtMilliseconds;lastObserved=logicalTimeFloor;
+        var after=state with{Revision=checked(state.Revision+1),MapEpoch=currentEpoch};
+        var resume=Proposal("Resume",after,null,0,null,null,logicalTimeFloor);
+        if(!Publish(resume))throw BadRestore(faulted?"resume_outcome_unknown":"resume_cas_rejected");
+    }
+    private static void ValidateRecovered(CombatMapRegistry registry,CombatMutation receipt,string characterId,long currentEpoch)
+    {
+        if(!ValidIdentity(characterId)||receipt.After is null)throw BadRestore("owner");
+        var s=receipt.After;
+        if(s.CharacterId!=characterId||!ValidIdentity(s.CharacterId)||s.PolicyId!=NewCombatPolicy.Id||s.MapId!=registry.MapId||s.RuntimeMapId!=registry.RuntimeMapId||s.RegistrySha256!=All31Registry.FileSha256||s.MapSubsetSha256!=registry.SubsetSha256||s.MapEpoch<1||currentEpoch<=s.MapEpoch)
+            throw BadRestore("owner_profile_scope");
+        if(!Hex(s.InstanceId,32)||!Hex(receipt.TransactionId,32)||!Hex(receipt.AfterCheckpoint,64)||!Hex(receipt.MutationSha256,64)||
+            s.Revision<0||s.Revision>=NewCombatPolicy.MaximumMutations||receipt.ObservedAtMilliseconds is <0 or >NewCombatPolicy.MaximumLogicalMilliseconds)
+            throw BadRestore("identity_revision_clock");
+        if(receipt.AfterCheckpoint!=NewCombatPolicy.Hash(s)||receipt.MutationSha256!=NewCombatPolicy.Hash(receipt with{MutationSha256=""}))throw BadRestore("receipt_hash");
+        if(s.Targets.IsDefault||s.Targets.Length!=registry.Monsters.Count)throw BadRestore("target_count");
+        var canonical=registry.Monsters.Values.OrderBy(x=>x.EntityId).ToArray();long hits=0,maxRespawns=0;
+        for(int i=0;i<canonical.Length;i++)
+        {
+            var t=s.Targets[i];if(t is null||t.Identity!=canonical[i])throw BadRestore("source_identity_order");
+            if(t.Generation<1||t.Generation>s.Revision+1||t.Hp<0||t.Hp>NewCombatPolicy.MaximumHp||t.Hp%NewCombatPolicy.Damage!=0||t.Revision<1||t.Revision>s.Revision+1)
+                throw BadRestore("target_life_hp_revision");
+            long priorLives=t.Generation-1,currentHits=(NewCombatPolicy.MaximumHp-t.Hp)/NewCombatPolicy.Damage;
+            if(t.Revision!=1+priorLives*5+currentHits)throw BadRestore("target_history_shape");
+            if(t.Generation>1&&!t.Identity.Respawn)throw BadRestore("source_respawn_forbidden");
+            hits+=priorLives*4+currentHits;maxRespawns=Math.Max(maxRespawns,priorLives);
+            if(t.Hp==0)
+            {
+                if(t.DiedAtMilliseconds is not long died||died<0||died>receipt.ObservedAtMilliseconds||died>s.LastAcceptedAttackAtMilliseconds)throw BadRestore("dead_clock");
+            }
+            else if(t.DiedAtMilliseconds is not null)throw BadRestore("live_has_death");
+        }
+        if(hits+maxRespawns>s.Revision||s.LastAcceptedAttackAtMilliseconds< -1||s.LastAcceptedAttackAtMilliseconds>receipt.ObservedAtMilliseconds||
+            (hits==0)!=(s.LastAcceptedAttackAtMilliseconds== -1))throw BadRestore("global_history_clock");
+        if(receipt.Kind=="Genesis")
+        {
+            if(receipt.BeforeCheckpoint!=""||receipt.BeforeRevision!=0||s.Revision!=0||receipt.ObservedAtMilliseconds!=0||hits!=0)throw BadRestore("genesis_shape");
+        }
+        else if(receipt.Kind is "Damage" or "Respawn" or "Resume")
+        {
+            if(!Hex(receipt.BeforeCheckpoint,64)||receipt.BeforeRevision<0||receipt.BeforeRevision!=s.Revision-1)throw BadRestore("before_fence");
+        }
+        else throw BadRestore("mutation_kind");
+        if(receipt.Kind=="Damage")
+        {
+            if(receipt.EntityId is not uint id||!registry.Monsters.ContainsKey(id)||receipt.Damage!=NewCombatPolicy.Damage||s.LastAcceptedAttackAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("damage_shape");
+            var target=s.Targets.Single(x=>x.Identity.EntityId==id);
+            if(target.Hp>=NewCombatPolicy.MaximumHp)throw BadRestore("damage_hp");
+            if(target.Hp==0)
+            {
+                if(receipt.KillerCharacterId!=s.CharacterId||receipt.DeathId!=$"{s.InstanceId}:{id}:{target.Generation}"||target.DiedAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("death_identity");
+            }
+            else if(receipt.KillerCharacterId is not null||receipt.DeathId is not null)throw BadRestore("nonlethal_death");
+        }
+        else if(receipt.EntityId is not null||receipt.Damage!=0||receipt.KillerCharacterId is not null||receipt.DeathId is not null)throw BadRestore("nondamage_metadata");
+        if(receipt.Kind=="Respawn"&&!s.Targets.Any(t=>t.Generation>1&&t.Hp==NewCombatPolicy.MaximumHp))throw BadRestore("respawn_shape");
+    }
+    private static bool Hex(string? x,int length)=>x is not null&&x.Length==length&&x.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
+    private static InvalidDataException BadRestore(string reason)=>new("combat_restore_"+reason);
+}

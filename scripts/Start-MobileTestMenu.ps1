@@ -89,6 +89,7 @@ function Resolve-MobileTestChoice([string]$Text,[string]$DefaultKey) {
     if ($choice -eq '') { return $DefaultKey }
     # A separate launcher, not a legacy capability preset. Existing 1-25 stay fixed.
     if ($choice -ceq '26' -or $choice -ceq 'ConfiguredWorld') { return 'ConfiguredWorld' }
+    if ($choice -ceq '27' -or $choice -ceq 'All31Combat') { return 'All31Combat' }
     for ($i=0; $i -lt $definitions.Count; $i++) {
         if ($choice -ceq [string]($i+1) -or $choice -ceq $definitions[$i].Key) { return $definitions[$i].Key }
     }
@@ -105,10 +106,17 @@ function Resolve-MobileRemoteClientBuildChoice([string]$Text) {
     }
 }
 function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
+    if ($Key -ceq 'All31Combat') {
+        if ($ReuseClientBuild) { throw 'NEW全31战斗不接受旧客户端复用开关，请正常构建。' }
+        Write-Host '27：NEW全31地图战斗与源动作＋地图1任务1201/1202/1203；临时规则与服务器回执后源动作，不是原GS完整恢复。'
+        Write-Host '独立9007，runtime/saves-new-world-all31-combat-v1；必须两端都选27，不读取或迁移旧档。'
+        & (Join-Path $Root 'scripts/Start-ConfiguredWorld.ps1') -Target $Target -All31Combat -All31SourceMotion
+        return
+    }
     if ($Key -ceq 'ConfiguredWorld') {
         if ($ReuseClientBuild) { throw 'NEW配置世界不使用旧双人客户端复用开关；请正常构建后启动。' }
-        Write-Host ('选择：26 NEW 配置世界 / 29 maps | {0}' -f $Target) -ForegroundColor Cyan
-        Write-Host '独立端口9007与runtime/new-configured-world-v1-save；不迁移旧档，不改变旧菜单默认或上次选择。'
+        Write-Host ('选择：26 NEW 配置世界 / 31 maps | {0}' -f $Target) -ForegroundColor Cyan
+        Write-Host '独立端口9007与runtime/new-configured-world-road168-170-v1-save；不迁移旧档，不改变旧菜单默认或上次选择。'
         # Bypass Start-MobileRepeatedLocal and its native/Lua/pak requirements.
         # Only Target is forwarded; the NEW launcher reads the existing Godot path.
         & (Join-Path $Root 'scripts/Start-ConfiguredWorld.ps1') -Target $Target
@@ -139,7 +147,7 @@ try {
     $defaultKey = if ($null -ne $last) { $last } else { 'JiayeTiming' }
     $entries = @(Get-MobileTestPresets $Root $Target)
     Write-Host ("新版移动测试 | {0}" -f $Target) -ForegroundColor Cyan
-    Write-Host '先启动服务端再打开客户端，两端选择同一项。旧1-25使用9001；NEW第26项独立使用9007。'
+    Write-Host '先启动服务端再打开客户端，两端选择同一项。旧1-25使用9001；NEW第26/27项独立使用9007，二者不能同时占用该端口。'
     Write-Host '十三项试验技能请选择23–25，初次试打可选25；首次默认仍为8，请明确输入编号。22仅两项无伤害演示。'
     if ($null -ne $last) { Write-Host ("服务器上次明确选择：{0}（仅选择记录，不是运行状态）" -f $last) }
     Write-Host '快速定位：综合测试12；双人同步14–16；两图移动19；女角色装备20；双女互看21；屠魔＋无怖动作演示22；单主根试验战斗23；野外29人形怪单主根试验24；单个耐打目标25；专项1–11、13、17–18。旧编号和首次默认保持。'
@@ -152,10 +160,12 @@ try {
         Write-Host ("   save: {0}" -f $entry.Preset.SaveFolder)
     }
     Write-Host ''
-    Write-Host 'NEW 配置世界（26）' -ForegroundColor Cyan
-    Write-Host '26. NEW configured world / 29 maps [ConfiguredWorld]'
-    Write-Host '   已接入29图；配置目录189条（非实装总数）。未接入条目仅作当前资源集配置参考。独立9007端口和新档，不继承旧技能/存档。'
-    Write-Host '   save: runtime/new-configured-world-v1-save；只复用已有Godot路径，不要求旧Lua/pak。'
+    Write-Host 'NEW 配置世界（26；战斗试验27）' -ForegroundColor Cyan
+    Write-Host '26. NEW configured world / 31 maps [ConfiguredWorld]'
+    Write-Host '   已接入31图（29张原导航＋168/170 NEW点式道路）；配置目录189条（非实装总数）。未接入条目仅作当前资源集配置参考。独立9007端口和新档，不继承旧技能/存档。'
+    Write-Host '   save: runtime/new-configured-world-road168-170-v1-save；只复用已有Godot路径，不要求旧Lua/pak。'
+    Write-Host '27. NEW全31地图战斗与源动作＋地图1任务1201/1202/1203 [All31Combat]；独立9007与runtime/saves-new-world-all31-combat-v1。'
+    Write-Host '   6088源允许战斗候选，9源受保护实体仅显示；临时HP/伤害/复活规则。1203仅显式地点确认，不执行原陪同战斗剧情。'
     Write-Host '旧存档不迁移、不合并。旧1-25继续使用原预设三项资源路径；第26项不修改旧选择记录。'
     while ($true) {
         try { $key = Resolve-MobileTestChoice (Read-Host ("输入编号，回车选 {0}，Q退出" -f $defaultKey)) $defaultKey; break }

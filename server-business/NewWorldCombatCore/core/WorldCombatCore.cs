@@ -1,0 +1,141 @@
+using System.Collections.Immutable;
+using System.Text;
+using System.Buffers;
+namespace XinWuLin.NewWorldCombat;
+
+/// <summary>NEW server-only authority with explicit trusted-journal restore. Not an endpoint, AI, original formula or XP writer.</summary>
+public sealed partial class WorldCombatCore:IDisposable
+{
+    public sealed class OwnerHandle { internal OwnerHandle(){} }
+    public sealed class DeathReceipt
+    {
+        public string DeathId{get;} public string InstanceId{get;} public string CharacterId{get;}
+        public TargetState Target{get;} public string MutationSha256{get;} public string Checkpoint{get;}
+        public long CombatRevision{get;} public int HpBefore{get;} public int HpAfter=>0;
+        internal DeathReceipt(CombatMutation mutation,int hpBefore)
+        {DeathId=mutation.DeathId!;InstanceId=mutation.After.InstanceId;CharacterId=mutation.KillerCharacterId!;
+         Target=mutation.After.Targets.Single(x=>x.Identity.EntityId==mutation.EntityId);MutationSha256=mutation.MutationSha256;
+         Checkpoint=mutation.AfterCheckpoint;CombatRevision=mutation.After.Revision;HpBefore=hpBefore;}
+    }
+    private readonly object gate=new();private readonly ICombatJournal journal;private readonly IServerHitGeometry geometry;
+    private readonly TimeProvider time;private readonly long started;private readonly long logicalTimeFloor;private readonly Dictionary<string,DeathReceipt> issued=new(StringComparer.Ordinal);
+    private CombatSnapshot state;private string checkpoint;private OwnerHandle? owner;
+    private double ownerX,ownerZ;private bool ownerAlive;private long worldRevision,lastRequest,lastObserved;
+    private bool closed,faulted,inExternalCall;
+    public bool IsFaulted{get{lock(gate)return faulted;}}
+    public string Checkpoint{get{lock(gate)return checkpoint;}}
+    public CombatSnapshot Snapshot(){lock(gate){RequireReadable();return state;}}
+    private WorldCombatCore(VerifiedMonsterRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long epoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider time)
+    {
+        if(epoch<1||!ValidIdentity(characterId))throw new InvalidDataException("combat_owner_epoch");
+        this.journal=journal;this.geometry=geometry;this.time=time;started=time.GetTimestamp();logicalTimeFloor=0;
+        if(roster.Count!=registry.Monsters.Count)throw new InvalidDataException("combat_roster_count");
+        var observed=roster.ToDictionary(x=>x.EntityId);
+        foreach(var x in registry.Monsters.Values)
+        {
+            if(!observed.TryGetValue(x.EntityId,out var o)||o.SpawnId!=x.SpawnId||o.MapId!=1||o.PrototypeId!=1087||o.Role!="Monster"||o.SourceTable!="creature_spawn"||o.BinarySpawnRowSha256!=x.BinarySpawnRowSha256||o.X!=x.X||o.Y!=x.Y||o.Z!=x.Z||!o.Alive||o.Generation!=1)
+                throw new InvalidDataException("combat_roster_source_or_fresh_life");
+        }
+        state=new(NewCombatPolicy.Id,Guid.NewGuid().ToString("N"),1,NewCombatPolicy.RuntimeMapId,epoch,0,characterId,-1,
+            registry.Monsters.Values.OrderBy(x=>x.EntityId).Select(x=>new TargetState(x,1,1,NewCombatPolicy.MaximumHp,null)).ToImmutableArray());
+        checkpoint="";var initial=Proposal("Genesis",state,null,0,null,null,0);
+        if(!Publish(initial))throw new InvalidDataException(faulted?"combat_genesis_outcome_unknown":"combat_genesis_rejected");
+    }
+    public static WorldCombatCore CreateFresh(VerifiedMonsterRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> authoritativeRoster,
+        long mapEpoch,string authenticatedCharacterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider? time=null)
+    {ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(authoritativeRoster);ArgumentNullException.ThrowIfNull(authenticatedCharacterId);ArgumentNullException.ThrowIfNull(journal);ArgumentNullException.ThrowIfNull(geometry);return new(registry,authoritativeRoster,mapEpoch,authenticatedCharacterId,journal,geometry,time??TimeProvider.System);}
+    // Call ONLY after real Host authentication. No protocol is permitted to deserialize/construct a handle.
+    public OwnerHandle BindAuthenticatedOwner(string characterId)
+    {lock(gate){RequireWritable();if(characterId!=state.CharacterId)throw new InvalidDataException("combat_foreign_owner");owner=new();ownerAlive=false;worldRevision=0;lastRequest=0;return owner;}}
+    // Host supplies accepted movement state; the attack packet never supplies these coordinates/alive bit.
+    public bool UpdateOwner(OwnerHandle handle,uint map,long epoch,long revision,double x,double z,bool alive)
+    {lock(gate){if(!Writable||owner is null||handle is null||!ReferenceEquals(owner,handle)||map!=1||epoch!=state.MapEpoch||revision<1||revision<=worldRevision||!VerifiedMonsterRegistry.Finite(x)||!VerifiedMonsterRegistry.Finite(z))return false;ownerX=x;ownerZ=z;ownerAlive=alive;worldRevision=revision;return true;}}
+    // Same accepted movement command may have multiple server interpolation poses.
+    // ONLY the serialized Host pose loop may call this; it is not a client RPC or revision bypass.
+    public bool RefreshOwnerPose(OwnerHandle handle,uint map,long epoch,long revision,double x,double z,bool alive)
+    {lock(gate){if(!Writable||owner is null||handle is null||!ReferenceEquals(owner,handle)||map!=1||epoch!=state.MapEpoch||worldRevision<1||revision!=worldRevision||!VerifiedMonsterRegistry.Finite(x)||!VerifiedMonsterRegistry.Finite(z))return false;ownerX=x;ownerZ=z;ownerAlive=alive;return true;}}
+    public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)
+    {
+        lock(gate)
+        {
+            if(!Writable)return new(faulted?"CommitOutcomeUnknown":"Rejected:closed_or_reentrant");
+            if(owner is null||handle is null||!ReferenceEquals(owner,handle)||!ownerAlive||worldRevision<1)return new("Rejected:owner");
+            if(request is null||request.RequestSequence<=lastRequest||request.RequestSequence<=0)return new("Rejected:sequence");
+            if(request.MapEpoch!=state.MapEpoch||request.WorldRevision!=worldRevision)return new("Rejected:scope");
+            int index=-1;for(int i=0;i<state.Targets.Length;i++)if(state.Targets[i].Identity.EntityId==request.EntityId){index=i;break;}
+            if(index<0)return new("Rejected:source_target");var target=state.Targets[index];
+            if(target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return new("Rejected:life_revision");
+            if(target.Hp<=0)return new("Rejected:dead");
+            if(state.Revision>=NewCombatPolicy.MaximumMutations||target.Revision==long.MaxValue)return new("Rejected:budget");
+            if(!Clock(out long now))return new("Rejected:clock");
+            if(state.LastAcceptedAttackAtMilliseconds>=0&&now-state.LastAcceptedAttackAtMilliseconds<NewCombatPolicy.CooldownMilliseconds)return new("Rejected:cooldown");
+            double dx=ownerX-target.Identity.X,dz=ownerZ-target.Identity.Z;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new("Rejected:range");
+            bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(1,state.MapEpoch,ownerX,ownerZ,target.Identity.X,target.Identity.Z));}catch{admitted=false;}finally{inExternalCall=false;}
+            if(!admitted)return new("Rejected:geometry");
+            int damage=Math.Min(target.Hp,NewCombatPolicy.Damage),hp=target.Hp-damage;
+            var afterTarget=target with{Hp=hp,Revision=target.Revision+1,DiedAtMilliseconds=hp==0?now:null};
+            var after=state with{Revision=state.Revision+1,LastAcceptedAttackAtMilliseconds=now,Targets=state.Targets.SetItem(index,afterTarget)};
+            string? deathId=hp==0?$"{state.InstanceId}:{target.Identity.EntityId}:{target.Generation}":null;
+            var mutation=Proposal("Damage",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now);
+            // Allocate the candidate before persistence; it remains private until exact acknowledgement.
+            DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;
+            if(!Publish(mutation))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
+            lastRequest=request.RequestSequence;
+            if(receipt is not null)issued.Add(receipt.DeathId,receipt);
+            return new("Committed",damage,afterTarget,receipt);
+        }
+    }
+    public RespawnOutcome Tick(long epoch)
+    {
+        lock(gate)
+        {
+            if(!Writable)return new(faulted?"CommitOutcomeUnknown":"Rejected:closed_or_reentrant");
+            if(epoch!=state.MapEpoch)return new("Rejected:scope");if(!Clock(out long now))return new("Rejected:clock");
+            var targets=state.Targets;int count=0;
+            for(int i=0;i<targets.Length;i++)
+            {
+                var t=targets[i];if(t.Hp>0||!t.Identity.Respawn||t.DiedAtMilliseconds is not long at||now-at<NewCombatPolicy.RespawnMilliseconds)continue;
+                if(t.Generation==long.MaxValue||t.Revision==long.MaxValue)return new("Rejected:budget");
+                targets=targets.SetItem(i,t with{Hp=NewCombatPolicy.MaximumHp,Generation=t.Generation+1,Revision=t.Revision+1,DiedAtMilliseconds=null});count++;
+            }
+            if(count==0)return new("NoChange");if(state.Revision>=NewCombatPolicy.MaximumMutations)return new("Rejected:budget");
+            var after=state with{Revision=state.Revision+1,Targets=targets};var mutation=Proposal("Respawn",after,null,0,null,null,now);
+            return Publish(mutation)?new("Committed",count):new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
+        }
+    }
+    // In-process provenance only. A serialized receipt/DTO, matching string or foreign instance cannot pass.
+    // This is NOT a durable quest-consumption ledger and never awards XP.
+    public bool OwnsDeath(DeathReceipt? receipt)
+    {lock(gate)return !closed&&!faulted&&receipt is not null&&receipt.InstanceId==state.InstanceId&&issued.TryGetValue(receipt.DeathId,out var original)&&ReferenceEquals(receipt,original);}
+    private bool Clock(out long now)
+    {
+        now=0;double elapsed;try{elapsed=time.GetElapsedTime(started,time.GetTimestamp()).TotalMilliseconds;}catch{return false;}
+        if(!double.IsFinite(elapsed)||elapsed<0||elapsed>NewCombatPolicy.MaximumLogicalMilliseconds-logicalTimeFloor)return false;
+        now=checked(logicalTimeFloor+(long)elapsed);if(now<lastObserved)return false;lastObserved=now;return true;
+    }
+    private CombatMutation Proposal(string kind,CombatSnapshot after,uint? target,int damage,string? killer,string? death,long observedAt)
+    {
+        var p=new CombatMutation(kind,Guid.NewGuid().ToString("N"),checkpoint,state.Revision,NewCombatPolicy.Hash(after),after,target,damage,killer,death,observedAt,"");
+        return p with{MutationSha256=NewCombatPolicy.Hash(p)};
+    }
+    private bool Publish(CombatMutation p)
+    {
+        JournalAcknowledgement? ack=null;
+        try{inExternalCall=true;ack=journal.Commit(p);}catch{faulted=true;return false;}finally{inExternalCall=false;}
+        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}
+        if(ack.Status==JournalStatus.Rejected)return false;
+        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}
+        state=p.After;checkpoint=p.AfterCheckpoint;return true;
+    }
+    private static bool ValidIdentity(string value)
+    {
+        if(string.IsNullOrWhiteSpace(value)||value.Length>128||value.Any(char.IsControl))return false;
+        ReadOnlySpan<char> remaining=value.AsSpan();
+        while(!remaining.IsEmpty){if(Rune.DecodeFromUtf16(remaining,out _,out int used)!=OperationStatus.Done)return false;remaining=remaining[used..];}
+        return true;
+    }
+    private bool Writable=>!closed&&!faulted&&!inExternalCall;
+    private void RequireWritable(){if(!Writable)throw new InvalidOperationException("combat_closed_faulted_or_reentrant");}
+    private void RequireReadable(){if(closed)throw new ObjectDisposedException(nameof(WorldCombatCore));}
+    public void Dispose(){lock(gate){if(inExternalCall)throw new InvalidOperationException("combat_reentrant_dispose");closed=true;owner=null;issued.Clear();}}
+}

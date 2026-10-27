@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "profile": "NEW-worlddb-quest1201-execution-v1",
+  "onlyQuestId": 1201,
+  "requiresExplicitMode": true,
+  "policySha256": "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7",
+  "sourcePolicyRemainsFrozenPreparationArtifact": true,
+  "oldPolicyRuntimeEnabledFalseNotModified": true,
+  "npcReadonlySourceIsNotCapability": true,
+  "save": "fresh-only independent envelope plus one aggregate",
+  "legacySaveImport": false,
+  "contactRangeXZ": 1.5,
+  "authority": "current authenticated connection+character+mapEpoch+worldRevision+NPC entity/spawn/prototype/generation/source hash; action one-use capability; source condition1201200 single-page nonce; CAS journal+inventory+XP",
+  "reward": "NEW fixed70XP exactly once on source verifier Submit; no probability recovery, level up, inventory mutation or Lua",
+  "otherQuestExecution": "deny",
+  "supportedDurabilityContracts": [
+    "Linux-dir-fsync-v1",
+    "Windows-NTFS-process-crash-v1"
+  ],
+  "windowsNativeExecution": "NOT_RUN",
+  "windowsPowerLossGuarantee": false,
+  "engineAcceptance": "PENDING_ROOT",
+  "productionDefault": "UNCHANGED_PENDING_ROOT"
+}

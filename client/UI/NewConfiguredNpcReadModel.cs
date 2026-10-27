@@ -12,7 +12,7 @@ public sealed class NewConfiguredNpcReadModel
     public string Body { get; private set; } = "";
     public IReadOnlyList<Row> Rows { get; private set; } = Array.Empty<Row>();
 
-    public void Show(NewConfiguredNpcReadResult result)
+    public void Show(NewConfiguredNpcReadResult result, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false)
     {
         ArgumentNullException.ThrowIfNull(result);
         if (result.Version != NewConfiguredNpcReadProtocol.Version || result.ExecutionEnabled ||
@@ -32,16 +32,26 @@ public sealed class NewConfiguredNpcReadModel
         for (int i = 0; i < result.Choices.Length; i++)
         {
             var choice = result.Choices[i];
-            rows.Add(new("NewNpcReadChoice_" + i, "[只读] " + choice.Label, choice.Key, 0, true));
+            bool inspection1203 = quest1203InspectionEnabled && choice.Key is "quest:1203:publisher" or "quest:1203:verifier";
+            bool inspection1202 = quest1202InspectionEnabled && choice.Key is "quest:1202:publisher" or "quest:1202:verifier";
+            bool inspection = quest1201InspectionEnabled && choice.Key is "quest:1201:publisher" or "quest:1201:verifier";
+            rows.Add(new("NewNpcReadChoice_" + i, (inspection1203 ? "[NEW1203 测试核验] " : inspection1202 ? "[NEW1202 核验入口] " : inspection ? "[NEW1201 核验入口] " : "[只读] ") + choice.Label, choice.Key, 0, true));
         }
         if (result.Page > 0) rows.Add(new("NewNpcReadPrevious", "上一页（只读）", result.ChoiceKey, result.Page - 1, true));
         if (result.Page + 1 < result.Pages) rows.Add(new("NewNpcReadNext", "下一页（只读）", result.ChoiceKey, result.Page + 1, true));
         if (result.Kind == "SourcePreview") rows.Add(new("NewNpcReadBack", "返回 NPC 源资料菜单", "", 0, true));
-        rows.Add(new("NewNpcReadExecutionDisabled", "接取 / 提交 / 功能执行：未实现，已禁用", "", 0, false));
+        rows.Add(new("NewNpcReadExecutionDisabled", quest1203InspectionEnabled
+            ? "本菜单不执行；1201/1202/1203须另行核验，1203仅NEW地点替代"
+            : quest1202InspectionEnabled
+            ? "本菜单不执行；1201/1202须另行核验，其余任务/功能仍只读"
+            : quest1201InspectionEnabled
+            ? "本菜单不执行；1201须另行核验，其余任务/功能未实现"
+            : "接取 / 提交 / 功能执行：未实现，已禁用", "", 0, false));
         rows.Add(new("NewNpcReadClose", "关闭", "", 0, true, true));
         string body = result.Lines.Length == 0 ? "[源正文缺失；不生成替代对话]" : string.Join("\n", result.Lines);
         Body = result.NpcName + "\n" + result.Title + "\n" +
             $"NEW 只读源资料 · 第 {result.Page + 1}/{result.Pages} 页；不是可接任务状态\n" +
+            (quest1203InspectionEnabled ? "NEW1203测试替代：暂不执行原陪同/战斗剧情，仅确认Guide2地点。1201/1202/1203入口均只打开独立服务端核验，接取/确认/提交须另行显式点击且获服务器授权；其他仍只读。\n" : quest1202InspectionEnabled ? "NEW 1201/1202入口仅打开独立服务端核验界面；不表示可接取/已完成。接取或提交须在任务界面明确点击且获服务器授权；其余任务和功能仍只读。\n" : quest1201InspectionEnabled ? "NEW 1201入口仅打开独立核验界面；不表示可接取/已完成，其余任务和功能仍只读。\n" : "") +
             "原 NGUI 色码适配显示；NpcName / PlayerName 占位符原样保留。\n" + body.Replace("\\n", "\n");
         Rows = rows.AsReadOnly();
         Generation++;
