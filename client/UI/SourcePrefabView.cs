@@ -26,6 +26,9 @@ public partial class SourcePrefabView : Control
     public int SourceNodeCount=>_objects.Count;
     public static SourcePrefabView Create(Node parent,string form,bool exclusiveTextureLifetime=false)
     {var view=new SourcePrefabView{Name="Unity"+form,_exclusiveTextureLifetime=exclusiveTextureLifetime};parent.AddChild(view);Ui.Fill(view);view.Load(form);return view;}
+    // NPC-only retained text already bounded/parsed; existing generic Create ABI/behavior is unchanged.
+    internal static SourcePrefabView CreateFromJson(Node parent,string form,string json,bool exclusiveTextureLifetime=false)
+    {var view=new SourcePrefabView{Name="Unity"+form,_exclusiveTextureLifetime=exclusiveTextureLifetime};parent.AddChild(view);Ui.Fill(view);view.Load(form,json);return view;}
     public override void _Ready(){MouseFilter=MouseFilterEnum.Ignore;Resized+=ResizeCanvas;}
     public override void _ExitTree(){foreach(var button in HitButtons)if(GodotObject.IsInstanceValid(button))button.SourceView=null;HitButtons.Clear();_document?.Dispose();_document=null;ReleaseExclusiveTextureReferences();}
     public override void _Notification(int what)
@@ -53,9 +56,9 @@ public partial class SourcePrefabView : Control
     private static Vector2 V(JsonElement e)=>new(F(e,"x"),F(e,"y"));
     private static string Ref(JsonElement e)=>S(e,"fileID","0");
     private static Color ColorOf(JsonElement e)=>e.ValueKind==JsonValueKind.Array?new(e[0].GetSingle(),e[1].GetSingle(),e[2].GetSingle(),e[3].GetSingle()):e.ValueKind==JsonValueKind.Object?new(F(e,"r",1),F(e,"g",1),F(e,"b",1),F(e,"a",1)):Colors.White;
-    private void Load(string form)
+    private void Load(string form,string? suppliedJson=null)
     {
-        _document=JsonDocument.Parse(Godot.FileAccess.GetFileAsString("res://assets/ui/source/"+form+".json"));var root=_document.RootElement;_legacy=S(root,"runtime")!="UGUI";SourcePath=S(root,"source");
+        _document=JsonDocument.Parse(suppliedJson??Godot.FileAccess.GetFileAsString("res://assets/ui/source/"+form+".json"));var root=_document.RootElement;_legacy=S(root,"runtime")!="UGUI";SourcePath=S(root,"source");
         _canvas=new Control{Name="SourceCanvas",MouseFilter=MouseFilterEnum.Ignore};AddChild(_canvas);ResizeCanvas();
         foreach(var n in root.GetProperty("nodes").EnumerateArray())
         {

@@ -370,7 +370,13 @@ public partial class NewConfiguredWorldMain:Node
         if(!ready||position is null||npcSource is null)return;
         if(!npcClient.Accept(value,position,roster,npcSource))
         {if(npcClient.Pending is null&&npcClient.Menu is null)CloseReadOnlyNpc();return;}
-        worldMap.Close();npcView.Show(value,ReadNpc,position?.ClientMapId==1&&options?.QuestPolicy is not null,position?.ClientMapId==1&&AnyCombat,position?.ClientMapId==1&&options?.GuideEnabled==true);
+        worldMap.Close();
+        try{npcView.Show(value,ReadNpc,position?.ClientMapId==1&&options?.QuestPolicy is not null,position?.ClientMapId==1&&AnyCombat,position?.ClientMapId==1&&options?.GuideEnabled==true);}
+        catch(NewConfiguredNpcReadAssetException error)
+        {
+            // Local retained art failure is not a bad network packet. Retire only this NPC menu.
+            CloseReadOnlyNpc();status.Text="NPC界面资源未就绪（世界连接保留；修复资源后可重试）："+error.Message;return;
+        }
         status.Text=value.NpcName+(options?.All31CombatEnabled==true&&position?.ClientMapId!=1?" · 本图来源只读；1201/1202/1203仅源地图1执行":options?.GuideEnabled==true?" · 1201/1202/1203独立核验；1203仅NEW地点替代，未执行原剧情":options?.CombatEnabled==true?" · 来源菜单不执行；任务1201/1202可进入NEW服务端核验，其余任务/功能仍只读":options?.QuestPolicy is null?" · NEW 来源只读交互：任务条件/接取/完成/奖励未实现":" · 来源菜单只读；任务1201可进入NEW核验界面，其余任务/功能未实现");
     }
     private void ClearWorld()

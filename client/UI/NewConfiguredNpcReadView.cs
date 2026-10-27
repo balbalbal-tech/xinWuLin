@@ -20,12 +20,12 @@ public partial class NewConfiguredNpcReadView : Control
         // Rebuilding is not a user close: Main must keep its new menu token.
         ClearPanel();
         _model.Close();
-        NewConfiguredNpcReadAssets.Ensure();
+        string prefabJson=NewConfiguredNpcReadAssets.ReadPrefabJson();
         _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled);
         long generation = _model.Generation;
         try
         {
-            var panel = SourcePrefabView.Create(this, "LegacyNpcMainWindow", true);
+            var panel = SourcePrefabView.CreateFromJson(this, "LegacyNpcMainWindow", prefabJson, true);
             panel.Name = "NewNpcReadSourcePanel";
             panel.SetMeta("new_readonly_source_preview", true);
             panel.SetMeta("source_sha256", result.SourceSha256);
@@ -100,10 +100,14 @@ public partial class NewConfiguredNpcReadView : Control
             grid.GetParent().MoveChild(grid, -1);
             SetPending(false);
         }
-        catch
+        catch (Exception error)
         {
-            // Create may have attached a partial view before an asset failure.
-            ClearPanel(); _model.Close(); throw;
+            // Only local rendering is inside this try; source/protocol model admission remains outside.
+            ClearPanel(); _model.Close();
+            if(error is NewConfiguredNpcReadAssetException)throw;
+            if(error is System.Text.Json.JsonException or InvalidDataException or IOException or UnauthorizedAccessException or KeyNotFoundException or FormatException or ArgumentException)
+                throw new NewConfiguredNpcReadAssetException("NPC UI retained layout unavailable: "+error.Message,error);
+            throw;
         }
     }
 

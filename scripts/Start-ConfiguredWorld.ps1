@@ -19,7 +19,8 @@ $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
-if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 1 }
+# StartMap is used only for a new save; existing characters resume their stored position.
+if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }
 if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
 if ($All31Combat) {
     if ($NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-All31Combat is a separate profile; do not combine NativeOnly, Combat1202, Guide1203 or SourceMotion.' }
