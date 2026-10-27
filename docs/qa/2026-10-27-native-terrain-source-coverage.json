@@ -1,0 +1,271 @@
+{
+  "status": "COMPLETE_NATIVE23_BATCHES",
+  "baselineCSharpCommit": "60811ff1fa20641ab068d473035416667b6dc7cb",
+  "launcherDocSuccessor": "797fc30f5cda3b767f566ac1c3d3da37eaf38644",
+  "productionSourceChanged": false,
+  "latestMainAtReview": "0742a55bd6811445f365664bb756e22ca327e631",
+  "latestMainRuntimeRevalidated": false,
+  "batches": [
+    {
+      "batch": "A",
+      "maps": [
+        4,
+        7
+      ],
+      "expectedAssertions": 130,
+      "sampleBodies": 7,
+      "npc": 2,
+      "monster": 5,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 130,
+      "peakRssBytes": 1303470080,
+      "evidence": "admitted-native23-source-terrain-r7-20261027/evidence/final-result-A.json"
+    },
+    {
+      "batch": "B",
+      "maps": [
+        14,
+        9,
+        105
+      ],
+      "expectedAssertions": 149,
+      "sampleBodies": 7,
+      "npc": 3,
+      "monster": 4,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 149,
+      "peakRssBytes": 1392603136,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-B.json"
+    },
+    {
+      "batch": "C",
+      "maps": [
+        36,
+        71,
+        67
+      ],
+      "expectedAssertions": 125,
+      "sampleBodies": 5,
+      "npc": 3,
+      "monster": 2,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 125,
+      "peakRssBytes": 1298702336,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-C.json"
+    },
+    {
+      "batch": "D",
+      "maps": [
+        41,
+        86,
+        107
+      ],
+      "expectedAssertions": 125,
+      "sampleBodies": 5,
+      "npc": 3,
+      "monster": 2,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 125,
+      "peakRssBytes": 1301708800,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-D.json"
+    },
+    {
+      "batch": "E",
+      "maps": [
+        39,
+        93,
+        22
+      ],
+      "expectedAssertions": 137,
+      "sampleBodies": 6,
+      "npc": 3,
+      "monster": 3,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 137,
+      "peakRssBytes": 1288249344,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-E.json"
+    },
+    {
+      "batch": "F",
+      "maps": [
+        37,
+        8,
+        33
+      ],
+      "expectedAssertions": 137,
+      "sampleBodies": 6,
+      "npc": 4,
+      "monster": 2,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 137,
+      "peakRssBytes": 1338834944,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-F.json"
+    },
+    {
+      "batch": "G",
+      "maps": [
+        34,
+        27,
+        38
+      ],
+      "expectedAssertions": 125,
+      "sampleBodies": 5,
+      "npc": 3,
+      "monster": 2,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 125,
+      "peakRssBytes": 1045868544,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-G.json"
+    },
+    {
+      "batch": "H",
+      "maps": [
+        3,
+        1,
+        29
+      ],
+      "expectedAssertions": 137,
+      "sampleBodies": 6,
+      "npc": 3,
+      "monster": 3,
+      "status": "ACTUAL_PASS",
+      "actualAssertions": 137,
+      "peakRssBytes": 1121996800,
+      "evidence": "admitted-native23-monitor-r2-20261027/evidence/final-result-H.json"
+    }
+  ],
+  "priorSixNativeMaps": [
+    {
+      "maps": [
+        2
+      ],
+      "sampleBodies": 16,
+      "npc": 16,
+      "monster": 0,
+      "checks": 217,
+      "client": "92ebc9ebdbe2923b65da56f77970408ca51f73d5f13b12e96171b9b49ddd6dc3",
+      "shared": "a7d7425e80e36c90488f7d9293c15a50cd77589ca552ec5daf0a94f6781dc936",
+      "evidence": "admitted-map2-source-terrain-r7-review-20261027/independent-acceptance.json"
+    },
+    {
+      "maps": [
+        25,
+        134,
+        12
+      ],
+      "sampleBodies": 22,
+      "npc": 18,
+      "monster": 4,
+      "checks": 329,
+      "client": "92ebc9ebdbe2923b65da56f77970408ca51f73d5f13b12e96171b9b49ddd6dc3",
+      "shared": "a7d7425e80e36c90488f7d9293c15a50cd77589ca552ec5daf0a94f6781dc936",
+      "evidence": "admitted-serial-source-terrain-r7-review-20261027/independent-acceptance.json"
+    },
+    {
+      "maps": [
+        35
+      ],
+      "sampleBodies": 16,
+      "npc": 10,
+      "monster": 6,
+      "checks": 146,
+      "client": "932425affff49b3f8307a09d641381364cc89e6f8fc34acbfc8dc63cefc00808",
+      "shared": "9eb0d070cf85398770e859944a320915b4d04429ba0773a2c79b508d5356e2d7",
+      "evidence": "new-world-terrain-body-map35-runtime-map35-r3/evidence/facts.log"
+    },
+    {
+      "maps": [
+        5
+      ],
+      "sampleBodies": 12,
+      "npc": 2,
+      "monster": 10,
+      "checks": 126,
+      "client": "932425affff49b3f8307a09d641381364cc89e6f8fc34acbfc8dc63cefc00808",
+      "shared": "9eb0d070cf85398770e859944a320915b4d04429ba0773a2c79b508d5356e2d7",
+      "evidence": "new-world-terrain-body-map5-runtime-map5-r1/evidence/facts.log"
+    }
+  ],
+  "tested92ebNativeMaps": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    12,
+    14,
+    22,
+    25,
+    27,
+    29,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    41,
+    67,
+    71,
+    86,
+    93,
+    105,
+    107,
+    134
+  ],
+  "tested92ebSourceBodies": 85,
+  "tested92ebAssertions": 1611,
+  "pendingBatches": [],
+  "mixedVersionNativeMapCount": 29,
+  "mixedVersionSampleBodies": 113,
+  "excludedPointRoadMaps": [
+    168,
+    170
+  ],
+  "blockedSourceScenes": [
+    169,
+    171,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518
+  ],
+  "claimsExcluded": [
+    "all-source-body coverage",
+    "GPU art readability",
+    "OS input",
+    "all31 current-DLL verification",
+    "combat/network/playability",
+    "immediate RAM return"
+  ],
+  "evidenceHashes": {
+    "admitted-native23-source-terrain-r7-20261027/evidence/final-result-A.json": "4c57da82bdb46c89cd0e0f15c395882a83ff22be788c5652e2447dea5c83b942",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-B.json": "76bc375da3fb66e65aca15156fa909c5c1bf0921d665c533f4f539bf28c012c1",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-C.json": "462cc20bfcda9918bf76bc8bd9df8d4270b411263a5385d7b245b99e04c70ceb",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-D.json": "03c8461eb41a8aa081ab43da16cac0f87aa8f8cec4c41c16620001d85190bb19",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-E.json": "7b9d91c9944b24f502324f5ef77db5044adc4555fec39dd601aa410a826e1f25",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-F.json": "e180d8d4a74cbe8769f11382a913e84d964cb5b65879b5fd72ce30c44c9fb040",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-G.json": "da356f48a925e51984b69e57ea2246fd03e994f52068a903ba1d104a8fc0745d",
+    "admitted-native23-monitor-r2-20261027/evidence/final-result-H.json": "10e8aafa39dd17d0c901d48898a54419bfa228824bdaecca1824f6de58ba92a7",
+    "admitted-map2-source-terrain-r7-review-20261027/independent-acceptance.json": "754c72eb6c06c38c52b343dfeb75ccb051aa96e22fe28c9e0c668654a6ebafce",
+    "admitted-serial-source-terrain-r7-review-20261027/independent-acceptance.json": "c2ab3e1bd12b14c9e73c08ae2d1a73add7d34a22756a48dca424ac1a4691e67f",
+    "new-world-terrain-body-map35-runtime-map35-r3/evidence/facts.log": "36a229740013b81b812ccae3110832c25e875c6184a2e09db4dff246344c7d67",
+    "new-world-terrain-body-map5-runtime-map5-r1/evidence/facts.log": "3afae6801bc6f1fc1c1551f36c74e5eab2671aed3eb5f77889b9b69706d49dae",
+    "admitted-native23-monitor-r2-review-20261027/independent-B.json": "0d42eb6e86f2bec3e795fd7e293c009a180abfc30d4406ed174f0e23824c34aa",
+    "admitted-native23-monitor-r2-review-20261027/independent-C.json": "3a29eab078814b576c33acef409be817b2001a2791e5e5dabaa82b4a37d1741b",
+    "admitted-native23-monitor-r2-review-20261027/independent-D.json": "e7767c0e134f3babc1a1e1373f879132a0b83ce875af0ee09ff47b77bb880cff",
+    "admitted-native23-monitor-r2-review-20261027/independent-E.json": "d612c5303bbbeae6707af36a9b08da25eb26691f8acadeca5ecb92768f654904",
+    "admitted-native23-monitor-r2-review-20261027/independent-F.json": "f53ae2d0a4a7a268e0b9bf52ab33bb436c9047c87c7861a8c87a4a329ca18be0",
+    "admitted-native23-monitor-r2-review-20261027/independent-G.json": "a692e930a23682d63164063800cc81ab66b82783148f4103b0bd4b6fe452aedc",
+    "admitted-native23-monitor-r2-review-20261027/independent-H.json": "d904fef27511e8508b5bc78985d0a37e516b1201dd9696fe2671b3a721d4f783",
+    "legacy-resource12-main966-actual-pure-replay-20261027/publication.json": "2536bdba7d4b6a3a1c87e964dab14bd1538ea1aadcd5566a61fd60789b208654"
+  },
+  "followingUnretestedCommits": [
+    "9668219c3be05da7519467aca06b2c460ef1dbf8",
+    "0742a55bd6811445f365664bb756e22ca327e631"
+  ]
+}
