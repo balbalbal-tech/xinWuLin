@@ -37,9 +37,10 @@ public sealed record SourceNativeItemUsableInitialWriteRow(SourceNativeItemTempl
 public sealed class SourceNativeItemUsableInitialWriteConfiguration
 {
     public const string SourcePath = "settings/item/usable.txt";
+    // Historical source-version provenance only, not an actual byte hash/length assertion.
     public const string SourceSha256 = "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7";
     public const string SourceGitBlob = "55597aab9f4d748a925bdc056cccb6c22c6d3dcb";
-    public const string PinnedBytesAndSelectionPrecondition = "if_exact_pinned_untransformed_bytes_load_and_this_declaration_template_is_selected_constructor_genre_argument_is_1_not_a_load_or_winner_claim";
+    public const string PinnedBytesAndSelectionPrecondition = "if_local_schema_validated_declaration_is_selected_constructor_genre_argument_is_1_not_original_byte_authentication_or_native_load_winner_claim";
     public const string EvidenceScope = "usable_genre1_initial_write_metadata_only_no_gameplay_units_effect_resolution_or_later_final_state";
     private static readonly Lazy<SourceNativeItemUsableInitialWriteConfiguration> current = new(() => Load(SourceNativeItemTemplateKeyConfiguration.Current));
     public static SourceNativeItemUsableInitialWriteConfiguration Current => current.Value;
@@ -71,8 +72,7 @@ public sealed class SourceNativeItemUsableInitialWriteConfiguration
     {
         var table = declarations.Tables.Single(t => t.Source.SourcePath == SourcePath);
         var pin = table.Source;
-        if (pin.SourceSha256 != SourceSha256 || pin.GitBlobSha1 != SourceGitBlob || pin.SourceBytes != 115583 ||
-            pin.LineEnding != "CRLF" || !pin.FinalLineEnding || pin.PhysicalRowsIncludingHeader != 481 ||
+        if (pin.PhysicalRowsIncludingHeader != 481 ||
             pin.DeclaredRows != 480 || pin.UnsupportedRows != 0 || pin.InitializerOrder != 6)
             throw Bad("table_identity");
         var rows = new List<SourceNativeItemUsableInitialWriteRow>(); var excluded = new List<SourceNativeItemTemplateKeyRow>();

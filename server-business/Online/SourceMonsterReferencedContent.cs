@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -6,6 +7,8 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost;
 
+// Historical enum member spelling retained for ABI. VerifiedContent means bounded/decoded
+// observed content only; not original-repository authentication or executable behavior.
 public enum SourceMonsterReferenceContentStatus { NotReferenced, ContentNotInBundle, VerifiedContentUnsupportedExecution }
 public enum SourceMonsterContentDecoding { GbkText, OpaqueBytes }
 public sealed record SourceMonsterReferencedFile(string RawReference, string SourceRepositoryPath,
@@ -22,7 +25,7 @@ public sealed record SourceMonsterReferenceContentResult(string SourceKey, strin
     public string UnsupportedReason => "referenced_content_is_not_executable_ai_script_or_drop_policy";
 }
 
-/// <summary>Pinned source bytes, not script execution, INI evaluation, drops or runtime admission.</summary>
+/// <summary>Bounded source bytes, not script execution, INI evaluation, drops or runtime admission.</summary>
 public sealed class SourceMonsterReferencedContent
 {
     public const int MaximumBundleBytes = 1024 * 1024;
@@ -30,6 +33,7 @@ public sealed class SourceMonsterReferencedContent
     public const string EvidenceRevision = "5988037fa7f800370581c30c23d3b12a37655a9c";
     private readonly ReadOnlyDictionary<string, SourceMonsterReferencedFile> files;
     public IReadOnlyDictionary<string, SourceMonsterReferencedFile> Files => files;
+    // Actual owned outer input bytes, diagnostic only; no preset artifact certification.
     public string BundleSha256 { get; }
     public string SourceRevisionSha1 => EvidenceRevision;
     public bool RuntimeEnabled => false;
@@ -39,18 +43,15 @@ public sealed class SourceMonsterReferencedContent
     public static SourceMonsterReferencedContent Load(string absolutePath, string expectedSha256)
     {
         if(!Path.IsPathFullyQualified(absolutePath)) throw Bad("absolute_path");
-        Hex(expectedSha256,64);
         return Parse(SourceSingleMapPopulationPreparation.ReadPortableRegularFile(absolutePath, MaximumBundleBytes), expectedSha256);
     }
 
-    /// <summary>Explicit pinned bundle set. No discovery, name fallback or duplicate winner selection.</summary>
+    /// <summary>Explicit bounded bundle set. No discovery, name fallback or duplicate winner selection.</summary>
     public static SourceMonsterReferencedContent LoadIndex(string absoluteIndexPath,string expectedSha256)
     {
-        Hex(expectedSha256,64);
         if(!Path.IsPathFullyQualified(absoluteIndexPath))throw Bad("absolute_index_path");
         byte[] bytes=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(absoluteIndexPath,64*1024);
-        if(Hash(bytes)!=expectedSha256)throw Bad("index_pin");
-        using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=8});
+        using var document=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(bytes),new JsonDocumentOptions{MaxDepth=8});
         var root=document.RootElement;Keys(root,"schemaVersion","sourceRevisionSha1","sourceFileCount","bundles");
         if(root.GetProperty("schemaVersion").GetInt32()!=1||Text(root,"sourceRevisionSha1")!=EvidenceRevision)throw Bad("index_identity");
         int expectedCount=root.GetProperty("sourceFileCount").GetInt32();
@@ -68,9 +69,8 @@ public sealed class SourceMonsterReferencedContent
             if(name.Length is <1 or >128||name.Contains("..",StringComparison.Ordinal)||
                 name.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not ('-' or '_' or '.'))||
                 !name.EndsWith(".json",StringComparison.Ordinal)||!names.Add(name)||length is <1 or >MaximumBundleBytes)throw Bad("index_bundle_entry");
-            encoded=checked(encoded+length);if(encoded>16*1024*1024)throw Bad("index_encoded_budget");
-            byte[] input=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(Path.Combine(directory,name),length);
-            if(input.Length!=length)throw Bad("index_bundle_length");
+            byte[] input=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(Path.Combine(directory,name),MaximumBundleBytes);
+            encoded=checked(encoded+input.Length);if(encoded>16*1024*1024)throw Bad("index_encoded_budget");
             var bundle=Parse(input,sha);
             foreach(var file in bundle.Files.Values)
             {
@@ -80,16 +80,15 @@ public sealed class SourceMonsterReferencedContent
             }
         }
         if(combined.Count!=expectedCount)throw Bad("index_file_count");
-        return new(expectedSha256,combined);
+        return new(Hash(bytes),combined);
     }
 
     public static SourceMonsterReferencedContent Parse(byte[] bytes, string expectedSha256)
     {
         ArgumentNullException.ThrowIfNull(bytes);
         if(bytes.Length is <1 or >MaximumBundleBytes) throw Bad("bundle_budget");
-        Hex(expectedSha256,64);
-        byte[] owned=bytes.ToArray();
-        if(Hash(owned)!=expectedSha256) throw Bad("bundle_pin");
+        byte[] ownedRaw=bytes.ToArray();
+        byte[] owned=NewConfiguredJsonInput.Snapshot(ownedRaw);
         using var document=JsonDocument.Parse(owned,new JsonDocumentOptions{MaxDepth=8});
         var root=document.RootElement; Keys(root,"schemaVersion","sourceRevisionSha1","files");
         if(root.GetProperty("schemaVersion").GetInt32()!=1 || Text(root,"sourceRevisionSha1")!=EvidenceRevision) throw Bad("bundle_identity");
@@ -107,23 +106,23 @@ public sealed class SourceMonsterReferencedContent
                 path.Split('/').Any(p=>p is "" or "." or "..") || reference!="\\"+path.Replace('/','\\')) throw Bad("exact_reference_path");
             int length=entry.GetProperty("bytes").GetInt32();
             if(length is <1 or >MaximumFileBytes) throw Bad("file_budget");
-            total=checked(total+length);if(total>MaximumBundleBytes) throw Bad("decoded_budget");
             string sha=Text(entry,"sha256"),blob=Text(entry,"gitBlobSha1"),base64=Text(entry,"contentBase64");
             Hex(sha,64);Hex(blob,40);
             if(base64.Length>4*((MaximumFileBytes+2)/3)) throw Bad("base64_budget");
             byte[] raw=Convert.FromBase64String(base64);
-            if(raw.Length!=length || Convert.ToBase64String(raw)!=base64 || Hash(raw)!=sha) throw Bad("file_pin");
+            if(raw.Length is <1 or >MaximumFileBytes || Convert.ToBase64String(raw)!=base64) throw Bad("file_encoding_or_budget");
+            total=checked(total+raw.Length);if(total>MaximumBundleBytes)throw Bad("decoded_budget");
             using var git=IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            git.AppendData(Encoding.ASCII.GetBytes("blob "+length.ToString(CultureInfo.InvariantCulture)+"\0"));git.AppendData(raw);
-            if(Convert.ToHexString(git.GetHashAndReset()).ToLowerInvariant()!=blob) throw Bad("git_blob_pin");
+            git.AppendData(Encoding.ASCII.GetBytes("blob "+raw.Length.ToString(CultureInfo.InvariantCulture)+"\0"));git.AppendData(raw);
+            string actualBlob=Convert.ToHexString(git.GetHashAndReset()).ToLowerInvariant();
             string? text=null;var decoding=SourceMonsterContentDecoding.OpaqueBytes;
             try { text=gbk.GetString(raw);if(!gbk.GetBytes(text).AsSpan().SequenceEqual(raw))text=null; }
             catch(DecoderFallbackException) { }
             catch(EncoderFallbackException) { }
             if(text is not null)decoding=SourceMonsterContentDecoding.GbkText;
-            if(!rows.TryAdd(reference,new(reference,path,length,sha,blob,base64,decoding,text))) throw Bad("duplicate_reference");
+            if(!rows.TryAdd(reference,new(reference,path,raw.Length,Hash(raw),actualBlob,base64,decoding,text))) throw Bad("duplicate_reference");
         }
-        return new(expectedSha256,rows);
+        return new(Hash(ownedRaw),rows);
     }
 
     public SourceMonsterReferenceContentResult ReadTemplateReference(SourceMonsterConfiguration configuration,

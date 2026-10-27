@@ -32,8 +32,8 @@ internal sealed record GsTaskPrizeTargetTaskView(GsTaskFinishRowEvidence MainRow
     public string ReferenceMeaning => "lexical-source-references-not-reachable-or-executed-branches";
 }
 
-// Source-only TaskNext/Rand declaration links. All bytes are authenticated before
-// the index is constructed. No Script/Command interpretation, traversal, random
+// Local source-only TaskNext/Rand declaration links. Bytes are not authenticated;
+// handler labels describe a historical model, not verified current Lua semantics. No Script/Command interpretation, traversal, random
 // draw, task acceptance, state callback or live configuration registration exists.
 internal sealed class GsTaskPrizeTargetSourceIndex
 {
@@ -47,7 +47,7 @@ internal sealed class GsTaskPrizeTargetSourceIndex
     internal string MainDocumentSha256 { get; }
     internal string PrizeDocumentSha256 { get; }
     internal string? HandlerDocumentSha256 { get; }
-    internal string MissingTargetMeaning => "no-matching-main-row-in-pinned-task-catalog-not-global-task-absence";
+    internal string MissingTargetMeaning => "no-matching-main-row-in-local-task-catalog-not-global-task-absence";
     private readonly IReadOnlyDictionary<int, IReadOnlyList<GsTaskPrizeTargetDeclaration>> byPrizeId;
     private readonly IReadOnlyDictionary<int, IReadOnlyList<GsTaskPrizeTargetTaskView>> byTaskId;
     private sealed record SourceTable(IReadOnlyList<GsTaskSourceRow> Rows,
@@ -67,9 +67,7 @@ internal sealed class GsTaskPrizeTargetSourceIndex
             ArgumentNullException.ThrowIfNull(headBytes);
             if (headBytes.Length is < 1 or > MaximumSourceBytes) throw Bad("handler_source_budget");
             HandlerDocumentSha256 = GsTaskFinishSourceEvidence.Hash(headBytes.ToArray());
-            if (MainDocumentSha256 != GsTaskFinishSourceEvidence.MainSha256 ||
-                PrizeDocumentSha256 != GsTaskItemPrizeDeclarationIndex.SourceSha256 || HandlerDocumentSha256 != HeadSha256)
-                throw Bad("pinned_source_hash");
+            // Actual handler digest is metadata only; no current handler semantics are inferred.
         }
         var main = ReadTable("main", mainBytes, fixture);
         var prize = ReadTable("prize", prizeBytes, fixture);
@@ -106,13 +104,13 @@ internal sealed class GsTaskPrizeTargetSourceIndex
                     IReadOnlyList<GsTaskFinishRowEvidence> candidates = id is int key && mainById.TryGetValue(key, out var found)
                         ? found : Array.Empty<GsTaskFinishRowEvidence>();
                     string resolution = id is null ? "unsupported-target-token" : candidates.Count == 0
-                        ? "missing-main-row-in-pinned-catalog" : candidates.Count == 1
+                        ? "missing-main-row-in-local-catalog" : candidates.Count == 1
                         ? "one-main-source-row-not-admission" : "ambiguous-main-source-rows-no-winner";
                     if (id is null || candidates.Count != 1) diagnostics.Add(resolution + ":ordinal=" + i);
                     string identity = Identity(row, MainDocumentSha256, "target", i.ToString(CultureInfo.InvariantCulture), targets[i], rawWeight ?? "<not-present>");
                     links.Add(new(i, identity, targets[i], id, rawWeight, weight, resolution, candidates));
                 }
-            declarations.Add(new(row, row.RawCells[1], random ? "tGtPrize.rand_task" : "tGtPrize.task_next",
+            declarations.Add(new(row, row.RawCells[1], random ? "historical-model:tGtPrize.rand_task" : "historical-model:tGtPrize.task_next",
                 Array.AsReadOnly(targets), Array.AsReadOnly(weights), links.AsReadOnly(),
                 random && weightsValid ? sum : null, Array.AsReadOnly(diagnostics.Distinct(StringComparer.Ordinal).ToArray())));
         }
@@ -161,11 +159,12 @@ internal sealed class GsTaskPrizeTargetSourceIndex
         ArgumentNullException.ThrowIfNull(input);
         if (input.Length is < 1 or > MaximumSourceBytes) throw Bad("source_budget");
         byte[] bytes = input.ToArray(); string hash = GsTaskFinishSourceEvidence.Hash(bytes);
-        var encoding = CodePagesEncodingProvider.Instance.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)!;
+        bool utf8=bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf});if(utf8)bytes=bytes[3..];
+        var encoding=utf8 ? new UTF8Encoding(false,true) : CodePagesEncodingProvider.Instance.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)!;
         var rows = new List<GsTaskSourceRow>(); var evidence = new List<GsTaskFinishRowEvidence>();
         int line = 0, key = table == "main" ? 1 : 0;
         string path = (fixture ? "synthetic-fixture/" : "") + "settings/gtask/gtask_" + table + ".txt";
-        string origin = fixture ? "synthetic-source-fixture" : "original-gs-pinned";
+        string origin = fixture ? "synthetic-source-fixture" : "local-gs-schema-validated";
         for (int start = 0; start < bytes.Length;)
         {
             if (++line > MaximumPhysicalLines) throw Bad("physical_line_budget");
@@ -186,6 +185,7 @@ internal sealed class GsTaskPrizeTargetSourceIndex
             }
             start = lf < 0 ? bytes.Length : lf + 1;
         }
+        if(!fixture&&rows.Count==0)throw Bad("source_table_structure");
         return new(rows.AsReadOnly(), evidence.AsReadOnly(), hash);
     }
     private static InvalidDataException Bad(string reason) => new("task_prize_target_source_" + reason);

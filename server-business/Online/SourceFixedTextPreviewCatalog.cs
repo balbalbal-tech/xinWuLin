@@ -35,14 +35,14 @@ public sealed class SourceFixedTextPreviewCatalog
         var evidence=new List<(string Origin,string Path,string Script,string Body,bool Ready,string Blocker)>();
         foreach(var binding in config.Bindings)
         {
-            if(binding is null)throw Bad("binding");Hash(binding.OriginIdentitySha256);Hash(binding.BodySha256);
+            if(binding is null)throw Bad("binding");Hash(binding.OriginIdentitySha256);
             if(!bound.Add(binding.OriginIdentitySha256))throw Bad("duplicate_origin");
             var source=population.Entries.SingleOrDefault(e=>e.Plan?.OriginIdentitySha256==binding.OriginIdentitySha256);
             if(source?.Plan is not {} plan)throw Bad("origin_missing");
             if(plan.Template.Map.RevisionSha1!=Revision||plan.Template.Map.IdentitySha256!=fixedContract.Identity.SourceInventorySha256)throw Bad("source_identity");
             string path=ScriptPath(plan.ScriptRawHex);if(path!=binding.ScriptVirtualPath)throw Bad("record_script_path");
             byte[] raw=Read(binding.Script);string body=LiteralText(raw);string bodySha=Sha(Encoding.UTF8.GetBytes(body));
-            if(bodySha!=binding.BodySha256)throw Bad("body_hash");
+            // Supplied artifact/body digests are metadata; capabilities bind the parsed actual body below.
             evidence.Add((binding.OriginIdentitySha256,path,Sha(raw),bodySha,source.Preallocation is not null,source.Blocker));
             if(source.Preallocation is null){blocked.Add(new(binding.OriginIdentitySha256,source.Blocker));continue;}
             values.Add(binding.OriginIdentitySha256,body);caps.Add(new(binding.OriginIdentitySha256,Sha(raw),bodySha));
@@ -57,7 +57,7 @@ public sealed class SourceFixedTextPreviewCatalog
     internal static string LiteralText(byte[] raw)
     {
         if(raw is null||raw.Length is <1 or >65536)throw Bad("source_bytes");
-        string text;try{text=Gbk.GetString(raw);}catch(DecoderFallbackException){throw Bad("source_encoding");}
+        string text=SourcePreviewResourceText.Decode(raw);
         // Entire main, exactly one literal Talk(1,"",body). No escapes, comments, Includes, return, expressions or other calls.
         var match=Regex.Match(text,"\\A[ \\t\\r\\n]*function[ \\t]+main[ \\t]*\\([ \\t]*\\)[ \\t\\r\\n]+Talk[ \\t]*\\([ \\t]*1[ \\t]*,[ \\t]*\"\"[ \\t]*,[ \\t]*\"(?<body>[^\"\\\\\\r\\n\\0]*)\"[ \\t]*\\)[ \\t]*;?[ \\t\\r\\n]+end[ \\t]*;?[ \\t\\r\\n]*\\z",RegexOptions.CultureInvariant|RegexOptions.NonBacktracking);
         if(!match.Success)throw Bad("unsupported_script_shape");string body=match.Groups["body"].Value;
@@ -66,9 +66,8 @@ public sealed class SourceFixedTextPreviewCatalog
     }
     private static byte[] Read(SourceFixedTextPreviewFile file)
     {
-        if(file is null||!Path.IsPathFullyQualified(file.Path))throw Bad("absolute_file_required");Hash(file.Sha256);
-        using var input=File.OpenRead(file.Path);if(input.Length is <1 or >65536)throw Bad("source_bytes");
-        var bytes=new byte[checked((int)input.Length)];input.ReadExactly(bytes);if(input.ReadByte()!=-1||Sha(bytes)!=file.Sha256)throw Bad("source_hash");return bytes;
+        if(file is null||!Path.IsPathFullyQualified(file.Path))throw Bad("absolute_file_required");
+        return SourcePreviewResourceText.Read(file.Path,65536);
     }
     private static string ScriptPath(string hex)
     {

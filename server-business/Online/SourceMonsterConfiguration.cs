@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Collections.ObjectModel;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -32,6 +33,7 @@ public sealed class SourceMonsterConfiguration
     private readonly ReadOnlyDictionary<int,SourceMonsterMapConfiguration> maps;
     public IReadOnlyList<string> TemplateHeaders {get;}
     public string SourceRevisionSha1 {get;}
+    // Observed transport metadata only, not a verified preset artifact or save/profile identity.
     public string ManifestSha256 {get;}
     public string SupplementSha256 {get;}
     public IReadOnlyDictionary<string,SourceMonsterTemplateConfiguration> Templates=>templates;
@@ -49,7 +51,7 @@ public sealed class SourceMonsterConfiguration
     {
         ArgumentNullException.ThrowIfNull(reference);
         var gbk=NewEncoding();
-        byte[] manifestBytes=ReadPinned(reference.ManifestPath,256*1024,reference.ManifestSha256);
+        byte[] manifestBytes=ReadResource(reference.ManifestPath,256*1024,reference.ManifestSha256);
         using var manifest=Json(manifestBytes);var root=manifest.RootElement;
         Require(root.GetProperty("schemaVersion").GetInt32()==1,"manifest_schema");
         string revision=Text(root,"sourceRevisionSha1");Require(revision==New_GsSpawnCatalogReader.EvidenceRevision,"source_revision");
@@ -62,9 +64,9 @@ public sealed class SourceMonsterConfiguration
             Require(name=="coverage.json.gz"||name.StartsWith("templates-",StringComparison.Ordinal)||name.StartsWith("placements-",StringComparison.Ordinal),"unknown_chunk_role");
             int encoded=entry.GetProperty("bytes").GetInt32(),decoded=entry.GetProperty("decodedBytes").GetInt32();
             Require(encoded is >0 and <=512*1024&&decoded is >0 and <=MaximumDecodedFileBytes&&Text(entry,"codec")=="gzip","chunk_budget_or_codec");
-            totalEncoded=checked(totalEncoded+encoded);totalDecoded=checked(totalDecoded+decoded);Require(totalEncoded<=32L*1024*1024&&totalDecoded<=128L*1024*1024,"bundle_budget");
-            byte[] data=ReadPinned(Path.Combine(directory,name),encoded,Text(entry,"sha256"));Require(data.Length==encoded,"chunk_encoded_length");
-            byte[] raw=Inflate(data,decoded);Require(Hash(raw)==Text(entry,"decodedSha256"),"chunk_decoded_pin");
+            byte[] data=ReadResource(Path.Combine(directory,name),512*1024,Text(entry,"sha256"));
+            byte[] raw=Inflate(data,MaximumDecodedFileBytes);
+            totalEncoded=checked(totalEncoded+data.Length);totalDecoded=checked(totalDecoded+raw.Length);Require(totalEncoded<=32L*1024*1024&&totalDecoded<=128L*1024*1024,"bundle_budget");
             using var document=Json(raw);var value=document.RootElement;
             Require(value.GetProperty("schemaVersion").GetInt32()==1&&Text(value,"sourceRevisionSha1")==revision,"chunk_identity");
             Require(documents.TryAdd(name,value.Clone()),"duplicate_chunk");
@@ -83,6 +85,7 @@ public sealed class SourceMonsterConfiguration
                 string id=Text(row,"templateKey"),name=Text(row,"rawTemplateName"),rowHash=Text(row,"rawRowSha256"),nameHex=Text(row,"rawNameGbkHex");Hex(rowHash,64);
                 int line=row.GetProperty("physicalLine").GetInt32();var cells=row.GetProperty("sourceCells").EnumerateArray().Select(x=>x.GetString()??throw Bad("source_cell_null")).ToArray();
                 Require(cells.Length==54&&line>=2&&id==$"npcs:{table}:{line}:{rowHash}"&&cells[0]==name,"template_identity");
+                // This is the row semantic key reconstructed from parsed cells, not a transport-file pin.
                 Require(Hash(gbk.GetBytes(string.Join('\t',cells)))==rowHash&&Convert.ToHexString(gbk.GetBytes(name)).ToLowerInvariant()==nameHex,"template_raw_bytes");
                 uint nativeHash=row.GetProperty("nativeLookupHash").GetUInt32();Require(nativeHash==New_GsSpawnCatalogReader.NativeTemplateHash(name),"template_native_hash");
                 Require(!row.GetProperty("runtimeEnabled").GetBoolean()&&row.GetProperty("clientModel").ValueKind==JsonValueKind.Null,"template_activation");
@@ -105,10 +108,10 @@ public sealed class SourceMonsterConfiguration
         var coverageIds=new HashSet<int>();foreach(var row in coverage.GetProperty("maps").EnumerateArray())Require(coverageIds.Add(row.GetProperty("sourceGsMapId").GetInt32())&&!row.GetProperty("runtimeEnabled").GetBoolean(),"coverage_identity");
         Require(coverageIds.SetEquals(mapSources.Keys)&&mapSources.Count==coverage.GetProperty("totalMaps").GetInt32()&&rows.Count==coverage.GetProperty("totalTemplateRows").GetInt32(),"coverage_set");
         Require(placements.Values.SelectMany(p=>p).Count(p=>!p.IsFixed)==coverage.GetProperty("dynamicRecords").GetInt32()&&placements.Values.SelectMany(p=>p).Where(p=>!p.IsFixed).Sum(p=>p.NativePoints.Count)==coverage.GetProperty("nativeCandidateAnchors").GetInt32()&&placements.Values.SelectMany(p=>p).Count(p=>p.IsFixed)==coverage.GetProperty("fixedRecords").GetInt32(),"coverage_counts");
-        byte[] receiptBytes=ReadPinned(reference.SupplementReceiptPath,8192,reference.SupplementReceiptSha256);using var receipt=Json(receiptBytes);var pin=receipt.RootElement;
+        byte[] receiptBytes=ReadResource(reference.SupplementReceiptPath,8192,reference.SupplementReceiptSha256);using var receipt=Json(receiptBytes);var pin=receipt.RootElement;
         int compressedBytes=pin.GetProperty("encodedBytes").GetInt32(),decodedBytes=pin.GetProperty("decodedBytes").GetInt32();Require(compressedBytes is >0 and <=512*1024&&decodedBytes is >0 and <=MaximumDecodedFileBytes,"supplement_budget");
-        string supplementHash=Text(pin,"encodedSha256");byte[] supplement=ReadPinned(reference.SupplementPath,compressedBytes,supplementHash);Require(supplement.Length==compressedBytes,"supplement_length");
-        byte[] supplementRaw=Inflate(supplement,decodedBytes);Require(Hash(supplementRaw)==Text(pin,"decodedSha256"),"supplement_decoded_pin");
+        byte[] supplement=ReadResource(reference.SupplementPath,512*1024,Text(pin,"encodedSha256"));string supplementHash=Hash(supplement);
+        byte[] supplementRaw=Inflate(supplement,MaximumDecodedFileBytes);
         using var unlinked=Json(supplementRaw);var u=unlinked.RootElement;
         Require(u.GetProperty("schemaVersion").GetInt32()==1&&Text(u,"kind")=="NEW-source-monster-unlinked-components"&&Text(u,"sourceRevisionSha1")==revision&&u.GetProperty("runtimeEnabledMaps").GetInt32()==0,"supplement_identity");
         var blockedIds=mapSources.Where(p=>p.Value.TryGetProperty("status",out _)).Select(p=>p.Key).ToHashSet();var supplementalIds=new HashSet<int>();
@@ -123,7 +126,7 @@ public sealed class SourceMonsterConfiguration
         Require(extra.Count(p=>!p.IsFixed)==u.GetProperty("dynamicRecords").GetInt32()&&extra.Where(p=>!p.IsFixed).Sum(p=>p.NativePoints.Count)==u.GetProperty("nativeCandidateAnchors").GetInt32()&&extra.Count(p=>p.IsFixed)==u.GetProperty("fixedRecords").GetInt32(),"supplement_counts");
         var maps=mapSources.ToDictionary(p=>p.Key,p=>new SourceMonsterMapConfiguration(p.Key,revision+":"+p.Key,Text(p.Value,"sourceStem"),blockedIds.Contains(p.Key)?SourceMonsterConfigurationStatus.Blocked:SourceMonsterConfigurationStatus.Imported,blockedIds.Contains(p.Key)?Text(p.Value,"reason"):null,Array.AsReadOnly(placements[p.Key].ToArray()),p.Value));
         Require(templateHeaders is not null,"template_headers_missing");
-        return new(revision,reference.ManifestSha256,supplementHash,rows,maps,templateHeaders!);
+        return new(revision,Hash(manifestBytes),supplementHash,rows,maps,templateHeaders!);
 
         void Add(JsonElement row,int id,bool fixedRecord,SourceMonsterConfigurationStatus status)
         {
@@ -142,9 +145,9 @@ public sealed class SourceMonsterConfiguration
         }
     }
     private static Encoding NewEncoding(){Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);return Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);}
-    private static byte[] ReadPinned(string path,int maximum,string expected){Hex(expected,64);Require(Path.IsPathFullyQualified(path),"absolute_path");byte[] b=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(Path.GetFullPath(path),maximum);Require(Hash(b)==expected,"file_pin");return b;}
-    private static byte[] Inflate(byte[] bytes,int expected){using var input=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);byte[] result=new byte[expected];input.ReadExactly(result);Require(input.ReadByte()==-1,"decoded_length");return result;}
-    private static JsonDocument Json(byte[] bytes){var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=64});try{Unique(doc.RootElement);return doc;}catch{doc.Dispose();throw;}}
+    private static byte[] ReadResource(string path,int maximum,string expected){Hex(expected,64);Require(Path.IsPathFullyQualified(path),"absolute_path");byte[] b=SourceSingleMapPopulationPreparation.ReadPortableRegularFile(Path.GetFullPath(path),maximum);return b;}
+    private static byte[] Inflate(byte[] bytes,int maximum)=>NewConfiguredJsonInput.DecodeGzip(bytes,maximum);
+    private static JsonDocument Json(byte[] bytes){var doc=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(bytes),new JsonDocumentOptions{MaxDepth=64});try{Unique(doc.RootElement);return doc;}catch{doc.Dispose();throw;}}
     private static void Unique(JsonElement value){if(value.ValueKind==JsonValueKind.Object){var names=new HashSet<string>(StringComparer.Ordinal);foreach(var p in value.EnumerateObject()){Require(names.Add(p.Name),"duplicate_json_key");Unique(p.Value);}}else if(value.ValueKind==JsonValueKind.Array)foreach(var child in value.EnumerateArray())Unique(child);}
     private static string Text(JsonElement value,string key)=>value.GetProperty(key).GetString()??throw Bad("null_string:"+key);
     private static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();

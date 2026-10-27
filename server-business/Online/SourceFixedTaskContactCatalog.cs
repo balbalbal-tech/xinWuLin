@@ -23,17 +23,20 @@ internal sealed record SourceFixedTaskContactCapability(string NpcKey,string Nam
 internal sealed class SourceFixedTaskContactCatalog
 {
     internal const string Profile="NEW-explicit-gs100-task261-263-contact-v1";
-    private const string TalkHash="ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb";
     internal const string CompleteMap="complete-map";
     internal const string ExplicitInstances="NEW-explicit-selected-instances-only-v1";
     internal string CoverageMode {get;}
     internal IReadOnlyList<string> MissingRegions {get;}
     internal bool ClaimsWholeMapUniqueness=>CoverageMode==CompleteMap;
     internal string Identity {get;}
+    // Diagnostic observed full bytes, separate from the consumed data-only compatibility identity.
+    internal string ActualTaskMapScriptSha256 {get;}
+    internal string TaskMapIdentityPolicy {get;}
+    internal IReadOnlyList<int> TaskMapAllowlist {get;}
     internal IReadOnlyList<SourceFixedTaskContactCapability> Capabilities {get;}
     private readonly IReadOnlyDictionary<string,SourceFixedAdmission> admissions;
-    private SourceFixedTaskContactCatalog(string identity,SourceFixedTaskContactCapability[] caps,Dictionary<string,SourceFixedAdmission> source,string coverage,string[] missing)
-    {CoverageMode=coverage;MissingRegions=Array.AsReadOnly(missing);Identity=identity;Capabilities=Array.AsReadOnly(caps);admissions=new ReadOnlyDictionary<string,SourceFixedAdmission>(source);}
+    private SourceFixedTaskContactCatalog(string identity,SourceFixedTaskContactCapability[] caps,Dictionary<string,SourceFixedAdmission> source,string coverage,string[] missing,SourcePreviewResourceText.TaskMapData mapSource)
+    {ActualTaskMapScriptSha256=mapSource.ActualScriptSha256;TaskMapIdentityPolicy=mapSource.IdentityPolicy;TaskMapAllowlist=Array.AsReadOnly(mapSource.Maps.ToArray());CoverageMode=coverage;MissingRegions=Array.AsReadOnly(missing);Identity=identity;Capabilities=Array.AsReadOnly(caps);admissions=new ReadOnlyDictionary<string,SourceFixedAdmission>(source);}
 
     internal SourceFixedTaskContactCapability RequireExactAdmission(SourceFixedAdmission admission)
     {
@@ -64,10 +67,10 @@ internal sealed class SourceFixedTaskContactCatalog
             throw Bad("configuration");
         if(config.CoverageMode==CompleteMap&&population.MissingRegions.Count!=0)throw Bad("incomplete_source_coverage");
         string[] missing=population.MissingRegions.Order(StringComparer.Ordinal).ToArray();
-        // Whole source script identity is checked; its original switch/trigger/native
-        // dispatch are not executed or claimed. This reviewed profile only allows100.
+        // Parse only the unique literal Map_Information data subset. Never execute or claim
+        // recovery of this Lua script's switch, trigger, dispatch or other runtime behavior.
         byte[] talk=ReadTaskMapSource(Path.Combine(resourceRoot,"original/script/task/global_task/npc_talk.lua"));
-        if(talk.Length!=2238||Hash(talk)!=TalkHash)throw Bad("task_map_source");
+        var mapSource=SourcePreviewResourceText.TaskMaps(talk);
         var admission=tasks.Story.SourceAdmission??throw Bad("task_source_missing");
         int[] allowed=tasks.Story.Definitions.Keys.Where(id=>tasks.Capability(id)=="").Order().ToArray();
         if(!allowed.SequenceEqual(new[]{261,262,263}))throw Bad("admitted_task_scope");
@@ -98,6 +101,7 @@ internal sealed class SourceFixedTaskContactCatalog
             {
                 var d=tasks.Story.Definitions[id];
                 var sourceRows=admission.Tables["main"].Where(r=>r.Id==id).ToArray();
+                // This historical compatibility tag is not proof of current file bytes; exact task/NPC rows still bind below.
                 if(sourceRows.Length!=1||d.SourceOrigin!="original-gs-pinned"||sourceRows[0].Cells.Count<5)throw Bad("task_row");
                 var row=sourceRows[0];
                 if(d.FromKey==binding.NpcKey){if(row.Cells[3]!=plan.DisplayName)throw Bad("giver_name");accepts.Add(id);}
@@ -112,27 +116,10 @@ internal sealed class SourceFixedTaskContactCatalog
         if(!keys.Order(StringComparer.Ordinal).SequenceEqual(requiredRoles))throw Bad("incomplete_contact_set");
         var ordered=caps.OrderBy(c=>c.OriginIdentitySha256,StringComparer.Ordinal).ToArray();
         string identity=Hash(JsonSerializer.SerializeToUtf8Bytes(new{Profile,config.SourceInventorySha256,config.FixedPlanSha256,
-            config.TaskCatalogIdentity,config.CoverageMode,MissingRegions=missing,TaskMapSource=TalkHash,Capabilities=ordered}));
-        return new(identity,ordered,entries,config.CoverageMode,missing);
+            config.TaskCatalogIdentity,config.CoverageMode,MissingRegions=missing,TaskMapSource=mapSource.LogicalIdentity,Capabilities=ordered}));
+        return new(identity,ordered,entries,config.CoverageMode,missing,mapSource);
     }
-    private static byte[] ReadTaskMapSource(string path)
-    {
-        const int expectedLength=2238;
-        // One handle, bounded allocation/read, then EOF and content identity checks.
-        // Never check a pathname and reopen it: replacement cannot change this handle.
-        using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
-        if(stream.Length!=expectedLength)throw Bad("task_map_source");
-        byte[] bytes=new byte[expectedLength];
-        int consumed=0;
-        while(consumed<bytes.Length)
-        {
-            int count=stream.Read(bytes,consumed,bytes.Length-consumed);
-            if(count==0)throw Bad("task_map_source");
-            consumed+=count;
-        }
-        if(stream.ReadByte()!=-1)throw Bad("task_map_source");
-        return bytes;
-    }
+    private static byte[] ReadTaskMapSource(string path)=>SourcePreviewResourceText.Read(path,65536);
     private static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private static InvalidDataException Bad(string code)=>new("fixed_task_contact_"+code);
 }

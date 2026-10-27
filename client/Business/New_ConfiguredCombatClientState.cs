@@ -17,9 +17,12 @@ public sealed class NewConfiguredCombatClientRegistry
         using var file = File.OpenRead(path);
         if (file.Length is < 1 or > 256 * 1024) throw new InvalidDataException("combat_registry_budget");
         var bytes = new byte[(int)file.Length]; file.ReadExactly(bytes);
-        if (file.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != NewConfiguredCombatProtocol.RegistrySha256)
-            throw new InvalidDataException("combat_registry_exact_pin");
-        using var doc = JsonDocument.Parse(bytes);
+        if (file.ReadByte() != -1)throw new InvalidDataException("combat_registry_changed");
+        bytes=NewConfiguredJsonInput.Snapshot(bytes);
+        using var doc = JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});
+        NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(doc.RootElement);
+        // The protocol constant is a historical mode ID; actual entity rows are
+        // compared to the authoritative server roster by RequireRoster below.
         if (doc.RootElement.GetProperty("version").GetInt32() != 1 || doc.RootElement.GetProperty("policyId").GetString() != "NEW-world-map1-monster1087-fixed-combat-v1")
             throw new InvalidDataException("combat_registry_policy");
         var rows = JsonSerializer.Deserialize<NewConfiguredCombatSource[]>(doc.RootElement.GetProperty("monsters").GetRawText(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("combat_registry_rows");

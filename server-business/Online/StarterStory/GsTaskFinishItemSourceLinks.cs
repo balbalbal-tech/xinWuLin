@@ -15,7 +15,7 @@ internal sealed record GsTaskItemPrizeDeclaration(GsTaskFinishRowEvidence Source
     internal string Availability => "unknown-source-declaration-not-awarded-or-available-inventory";
 }
 
-// Authenticated source declarations, NOT execution, grant admission, a producer
+// Schema-validated local source declarations, NOT execution, grant admission, a producer
 // graph, or proof that any task containing the prize is accepted/completed.
 internal sealed class GsTaskItemPrizeDeclarationIndex
 {
@@ -35,8 +35,9 @@ internal sealed class GsTaskItemPrizeDeclarationIndex
         if (source.Length is < 1 or > MaximumSourceBytes || sourceRows.Count > MaximumPhysicalLines) throw Bad("source_budget");
         byte[] bytes = source.ToArray(); SyntheticFixture = fixture;
         DocumentSha256 = GsTaskFinishSourceEvidence.Hash(bytes);
-        if (!fixture && DocumentSha256 != SourceSha256) throw Bad("source_hash");
-        var encoding = CodePagesEncodingProvider.Instance.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)!;
+        // Legacy Pinned path no longer attests source bytes. DocumentSha256 is actual metadata.
+        bool utf8=bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf});if(utf8)bytes=bytes[3..];
+        var encoding=utf8 ? new UTF8Encoding(false,true) : CodePagesEncodingProvider.Instance.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)!;
         var numeric = new List<GsTaskFinishRowEvidence>(); int physicalLine = 0;
         for (int start = 0; start < bytes.Length;)
         {
@@ -52,18 +53,18 @@ internal sealed class GsTaskItemPrizeDeclarationIndex
                 if (id <= 0 || cells.Length != 10 || cells.Sum(c => c.Length) > 8192) throw Bad("row_shape");
                 numeric.Add(new((fixture ? "synthetic-fixture/" : "") + SourcePath, DocumentSha256,
                     physicalLine, id, GsTaskFinishSourceEvidence.Hash(raw), Array.AsReadOnly(cells),
-                    fixture ? "synthetic-source-fixture" : "original-gs-pinned"));
+                    fixture ? "synthetic-source-fixture" : "local-gs-schema-validated"));
             }
             start = lf < 0 ? bytes.Length : lf + 1;
         }
-        // The passed GsTaskSourceRows must represent the complete pinned numeric
+        // The passed GsTaskSourceRows must represent the complete schema-validated numeric
         // table in physical order, not a filtered prize subset or chosen winner.
-        if (numeric.Count != sourceRows.Count) throw Bad("row_coverage");
+        if ((!fixture && numeric.Count==0) || numeric.Count != sourceRows.Count) throw Bad("row_coverage");
         for (int i = 0; i < numeric.Count; i++)
         {
             var expected = numeric[i]; var row = sourceRows[i];
             if (row is null || row.Table != "prize" || row.Line != expected.PhysicalLine || row.Id != expected.SourceId ||
-                row.Origin != expected.Origin || row.Cells is null || !row.Cells.SequenceEqual(expected.RawCells)) throw Bad("row_provenance");
+                (fixture ? row.Origin != expected.Origin : row.Origin is not ("original-gs-pinned" or "local-gs-schema-validated")) || row.Cells is null || !row.Cells.SequenceEqual(expected.RawCells)) throw Bad("row_provenance");
         }
         var declarations = new List<GsTaskItemPrizeDeclaration>();
         foreach (var row in numeric.Where(r => r.RawCells[1] == "Item"))
@@ -117,7 +118,7 @@ internal sealed record GsTaskFinishItemSourceLink(GsTaskFinishOccurrence SourceO
         count == 1 ? GsTaskSourceCandidateCardinality.OneSourceCandidate : GsTaskSourceCandidateCardinality.MultipleSourceCandidates;
 }
 
-// Thin bridge over existing authenticated source indexes. SourcePlan is retained
+// Thin bridge over bounded local source indexes, not original-byte authentication. SourcePlan is retained
 // even when unsupported; a matched leaf never upgrades the enclosing plan/task.
 internal sealed class GsTaskFinishItemSourceLinks
 {

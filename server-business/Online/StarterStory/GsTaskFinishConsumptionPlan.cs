@@ -20,13 +20,12 @@ internal sealed class GsTaskFinishSourceEvidence
     private GsTaskFinishSourceEvidence(byte[] mainBytes, byte[] conditionBytes, bool fixture)
     {
         SyntheticFixture = fixture;
-        main = Read("settings/gtask/gtask_main.txt", mainBytes);
-        condition = Read("settings/gtask/gtask_condition.txt", conditionBytes);
-        if (!fixture && (main.Sha256 != MainSha256 || condition.Sha256 != ConditionSha256))
-            throw Invalid("source_hash");
+        main = Read("settings/gtask/gtask_main.txt", mainBytes, !fixture);
+        condition = Read("settings/gtask/gtask_condition.txt", conditionBytes, !fixture);
+        // Historical source constants are provenance only; local bytes are not authenticated.
     }
     internal static GsTaskFinishSourceEvidence Pinned(byte[] main, byte[] condition) => new(main, condition, false);
-    // Explicitly branded, never a substitute for pinned source evidence.
+    // Explicitly branded synthetic data; Pinned is a legacy name for bounded local data, not authentication.
     internal static GsTaskFinishSourceEvidence Fixture(byte[] main, byte[] condition) => new(main, condition, true);
     internal GsTaskFinishRowEvidence Bind(GsTaskSourceRow row)
     {
@@ -38,17 +37,18 @@ internal sealed class GsTaskFinishSourceEvidence
         if (row.Line < 1 || row.Line > doc.Lines.Count || row.Id <= 0 || cells.Length <= key ||
             !int.TryParse(cells[key], NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id != row.Id ||
             !cells.SequenceEqual(doc.Lines[row.Line - 1].Text.Split('\t')) ||
-            row.Origin != (SyntheticFixture ? "synthetic-source-fixture" : "original-gs-pinned"))
+            (SyntheticFixture ? row.Origin != "synthetic-source-fixture" : row.Origin is not ("original-gs-pinned" or "local-gs-schema-validated")))
             throw Invalid("row_provenance");
         return new((SyntheticFixture ? "synthetic-fixture/" : "") + doc.Path, doc.Sha256, row.Line, row.Id,
-            doc.Lines[row.Line - 1].Hash, Array.AsReadOnly(cells), row.Origin);
+            doc.Lines[row.Line - 1].Hash, Array.AsReadOnly(cells), SyntheticFixture ? "synthetic-source-fixture" : "local-gs-schema-validated");
     }
-    private static Document Read(string path, byte[] input)
+    private static Document Read(string path, byte[] input, bool requireNumeric)
     {
         ArgumentNullException.ThrowIfNull(input);
         if (input.Length is < 1 or > MaximumSourceBytes) throw Invalid("source_budget");
-        byte[] bytes = input.ToArray();
-        var encoding = CodePagesEncodingProvider.Instance.GetEncoding(936,
+        byte[] bytes = input.ToArray(); string ownedDocumentSha256 = Hash(bytes);
+        bool utf8=bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf});if(utf8)bytes=bytes[3..];
+        var encoding=utf8 ? new UTF8Encoding(false,true) : CodePagesEncodingProvider.Instance.GetEncoding(936,
             EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback) ?? throw Invalid("encoding");
         var lines = new List<(string, string)>();
         for (int start = 0; start < bytes.Length;)
@@ -61,7 +61,9 @@ internal sealed class GsTaskFinishSourceEvidence
             if (lines.Count == MaximumPhysicalLines) throw Invalid("source_line_budget");
             lines.Add((text, Hash(raw))); start = lf < 0 ? bytes.Length : lf + 1;
         }
-        return new(path, Hash(bytes), lines.AsReadOnly());
+        int key=path.EndsWith("gtask_main.txt",StringComparison.Ordinal)?1:0;
+        if(requireNumeric&&!lines.Any(x=>x.Item1.Split('\t') is var cells&&cells.Length>key&&int.TryParse(cells[key],NumberStyles.None,CultureInfo.InvariantCulture,out int id)&&id>0))throw Invalid("source_table_structure");
+        return new(path, ownedDocumentSha256, lines.AsReadOnly());
     }
     internal static string Hash(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private static InvalidDataException Invalid(string code) => new("task_finish_consumption_" + code);

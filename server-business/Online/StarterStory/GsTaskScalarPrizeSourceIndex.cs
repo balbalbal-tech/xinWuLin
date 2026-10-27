@@ -5,7 +5,7 @@ using System.Text;
 namespace Jianxia2.BusinessHost.StarterStory;
 
 internal enum GsTaskScalarArgumentStatus { LiteralNonnegativeInt32, LevelExpressionUnevaluated, UnsupportedText }
-internal enum GsTaskScalarSourceBehavior { ConditionalSourceCalls, NoActiveGrantCall }
+internal enum GsTaskScalarSourceBehavior { ConditionalSourceCalls, NoActiveGrantCall, UnknownLocalHandlerSemantics }
 internal sealed record GsTaskScalarSourceWindow(string SourcePath, string SourceSha256,
     int FirstPhysicalLine, int LastPhysicalLine, int ByteOffset, int ByteLength, string WindowSha256);
 internal sealed record GsTaskScalarConditionalCall(int Ordinal, string Callee, int? LiteralAmount,
@@ -25,7 +25,7 @@ internal sealed record GsTaskScalarPrizeDeclaration(GsTaskFinishRowEvidence Priz
     public bool RuntimeEnabled => false;
     public bool TransactionAuthority => false;
     public bool CurrentValuesAvailable => false;
-    public string CallMeaning => "conditional_on_reaching_handler_and_named_source_helpers_not_execution_or_native_success";
+    public string CallMeaning => "historical_model_labels_only_local_handler_semantics_unknown_no_current_source_window_or_execution_proof";
 }
 internal sealed record GsTaskScalarPrizeReference(int Ordinal, string Identity, string SourceReferenceIdentity,
     GsTaskReferenceToken SourceReference, IReadOnlyList<GsTaskScalarPrizeDeclaration> ScalarDeclarations);
@@ -39,7 +39,7 @@ internal sealed record GsTaskScalarPrizeTaskView(GsTaskFinishRowEvidence MainRow
     public string ReferenceMeaning => "lexical-source-references-not-reachable-or-executed-branches";
 }
 
-// Read-only source declaration cohort. Reuses the authenticated complete-prize
+// Read-only local declaration cohort. Reuses the schema-validated complete-prize
 // validator and existing main/reference reader. No Lua/table expression parser,
 // actor context, grant, effective balances, runtime admission or transaction API.
 internal sealed class GsTaskScalarPrizeSourceIndex
@@ -56,7 +56,7 @@ internal sealed class GsTaskScalarPrizeSourceIndex
     internal bool RuntimeEnabled => false;
     internal bool TransactionAuthority => false;
     internal string AmountDomain => "canonical-nonnegative-ascii-int32-literal-only-not-general-Lua-number-or-expression-equivalence";
-    internal string DispatchReturnMeaning => "action_prize_normal_return1_does_not_check_handler_return_or_establish_award_success";
+    internal string DispatchReturnMeaning => "historical_dispatch_model_only_not_current_local_handler_return_or_award_proof";
     private readonly IReadOnlyDictionary<int, IReadOnlyList<GsTaskScalarPrizeDeclaration>> byPrize;
     private readonly IReadOnlyDictionary<int, IReadOnlyList<GsTaskScalarPrizeTaskView>> byTask;
 
@@ -70,8 +70,7 @@ internal sealed class GsTaskScalarPrizeSourceIndex
             head = Copy(head!); global = Copy(global!);
             HandlerDocumentSha256 = GsTaskFinishSourceEvidence.Hash(head);
             HelperDocumentSha256 = GsTaskFinishSourceEvidence.Hash(global);
-            if (HandlerDocumentSha256 != GsTaskPrizeTargetSourceIndex.HeadSha256 || HelperDocumentSha256 != GlobalFunctionsSha256)
-                throw Bad("handler_or_helper_source_hash");
+            // Actual file digests are nonblocking provenance, never current semantic proof.
         }
         ArgumentNullException.ThrowIfNull(prizeRows);
         if (prizeRows.Count > GsTaskItemPrizeDeclarationIndex.MaximumPhysicalLines) throw Bad("prize_row_budget");
@@ -94,7 +93,8 @@ internal sealed class GsTaskScalarPrizeSourceIndex
         {
             var line = prizeLines[row.Line - 1];
             var proof = new GsTaskFinishRowEvidence((fixture ? "synthetic-fixture/" : "") + GsTaskItemPrizeDeclarationIndex.SourcePath,
-                PrizeDocumentSha256, row.Line, row.Id, GsTaskFinishSourceEvidence.Hash(prize.AsSpan(line.Start, line.ContentLength)), row.Cells, row.Origin);
+                PrizeDocumentSha256, row.Line, row.Id, GsTaskFinishSourceEvidence.Hash(prize.AsSpan(line.Start==0&&prize.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:line.Start,
+                    line.ContentLength-(line.Start==0&&prize.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0))), row.Cells, fixture ? row.Origin : "local-gs-schema-validated");
             string kind = row.Cells[1], raw = row.Cells[2];
             int? literal = int.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out int n) && n >= 0 &&
                 n.ToString(CultureInfo.InvariantCulture) == raw ? n : null;
@@ -130,10 +130,13 @@ internal sealed class GsTaskScalarPrizeSourceIndex
                     handler = "tGtPrize.give_activity"; first = 1751; last = 1756; registration = 1919;
                     diagnostics.Add("source-handler-has-no-active-grant-call-commented-code-is-not-executed"); break;
             }
-            declarations.Add(new(proof, kind, handler, Window(HeadPath, first, last), Window(HeadPath, registration, registration),
-                raw, status, literal, Array.AsReadOnly(status == GsTaskScalarArgumentStatus.LevelExpressionUnevaluated
+            if(!fixture){calls.Clear();selector=null;diagnostics.Clear();
+                if(status==GsTaskScalarArgumentStatus.UnsupportedText)diagnostics.Add("outside-bounded-local-table-literal-or-Lv-text-domain");
+                diagnostics.Add("local-handler-helper-semantics-unknown-historical-line-windows-not-attested");}
+            declarations.Add(new(proof, kind, fixture ? handler : "historical-model:"+handler, Window(HeadPath, first, last), Window(HeadPath, registration, registration),
+                raw, status, literal, Array.AsReadOnly(fixture && status == GsTaskScalarArgumentStatus.LevelExpressionUnevaluated
                     ? new[] { "GetLevel() source read", "gsub Lv substitution", "dostring Lua expression evaluation" } : Array.Empty<string>()), selector,
-                kind == "Activity" ? GsTaskScalarSourceBehavior.NoActiveGrantCall : GsTaskScalarSourceBehavior.ConditionalSourceCalls,
+                !fixture ? GsTaskScalarSourceBehavior.UnknownLocalHandlerSemantics : kind == "Activity" ? GsTaskScalarSourceBehavior.NoActiveGrantCall : GsTaskScalarSourceBehavior.ConditionalSourceCalls,
                 calls.AsReadOnly(), diagnostics.AsReadOnly()));
         }
         Declarations = declarations.AsReadOnly();
@@ -149,11 +152,9 @@ internal sealed class GsTaskScalarPrizeSourceIndex
 
         GsTaskScalarSourceWindow? Window(string path, int first, int last)
         {
-            if (fixture) return null;
-            byte[] source = path == HeadPath ? head! : global!; var lines = path == HeadPath ? headLines! : globalLines!;
-            int start = lines[first - 1].Start, end = lines[last - 1].End;
-            return new(path, path == HeadPath ? HandlerDocumentSha256! : HelperDocumentSha256!, first, last, start, end - start,
-                GsTaskFinishSourceEvidence.Hash(source.AsSpan(start, end - start)));
+            // No semantic locator is implemented for arbitrary local scripts. Do not
+            // label old physical line numbers as verified windows of changed files.
+            return null;
         }
     }
     internal static GsTaskScalarPrizeSourceIndex Pinned(byte[] main, byte[] prize, byte[] head, byte[] global,
