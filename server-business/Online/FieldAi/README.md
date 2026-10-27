@@ -25,7 +25,16 @@
 
 客户端在匹配的manual/all31基础参数上指定 `--configured-world-field-ai NEW-map3-wulai-presentation-v1`，并用 `--configured-world-token-file <该独立目录>/all31manuallevel.access-token`。服务端、客户端必须互相协商；旧客户端不能进入field profile。
 
-以上是底层Host／客户端参数，**不是当前PowerShell参数**；本提交不声称把它们直接追加到BAT即可启动。既有PowerShell入口的显式 `-FieldAi` 支持将独立小批接入，不增加其它BAT入口，默认仍普通模式。
+日常入口仍只有既有 `server.bat` / `client.bat`。普通双击不启用实验。先手工复制上述JSON到独立文件，仅明确修改 `enabled` 为布尔值 `true`；不要修改发布的默认关闭配置。然后使用现有入口的显式PowerShell选项（不要把底层双横线参数直接交给BAT）：
+
+```bat
+.\server.bat -FieldAi -FieldAiConfiguration "C:\your-project\runtime\field-contact.enabled.json"
+.\client.bat -FieldAi -FieldAiConfiguration "C:\your-project\runtime\field-contact.enabled.json"
+```
+
+两侧使用相同端口与存档目录；如需自定义，给两条命令追加同一 `-Port 9007 -SaveDirectory "C:\your-project\runtime\my-field-save"`。未指定目录时只在 `-FieldAi` 下选择独立的 `runtime/saves-new-world-map3-field-runtime-schema5-v1`，并只允许起始地图3；不会切换普通manual存档或删除已有文件。该实验禁止把普通默认manual目录当field目录；其它已有profile目录仍由Host严格marker拒绝。`-FieldAiConfiguration` 不得单独使用，默认关闭JSON、非布尔true、缺失/损坏配置会停止启动。
+
+此入口只增加现有PowerShell参数，不增加BAT/额外启动器。启动器只做便利预检，不修改配置，所有配置字段仍由Host严格类型解析；无固定资源长度/hash门槛。云端仅完成静态PowerShell参数/拼接合同检查，不宣称已在Windows执行。
 
 旧schema5与新field marker双向拒绝；不导入、重置或自动迁移旧存档。新profile保留现有聚合提交机制，重开/重连恢复怪物HP与代际，但运行坐标回原出生点、清仇恨与旧cue，这是NEW规则。没有独立inventory/pose双写sidecar。未新增外部head锚：离线删除最新commit尾部仍可能回滚，不能宣称防离线回滚或断电持久性。
 

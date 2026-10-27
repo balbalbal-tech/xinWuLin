@@ -12,13 +12,37 @@ param(
     [switch]$SourceMotion,
     [switch]$All31Combat,
     [switch]$All31SourceMotion,
-    [switch]$ManualLevel
+    [switch]$ManualLevel,
+    [switch]$FieldAi,
+    [string]$FieldAiConfiguration = ''
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
+# Field AI is an explicit NEW isolated profile, never implied by ordinary manual-level startup.
+$FieldAiServerArguments = @()
+$FieldAiClientArguments = @()
+if ($FieldAiConfiguration -and -not $FieldAi) { throw '-FieldAiConfiguration requires explicit -FieldAi.' }
+if ($FieldAi) {
+    if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-FieldAi requires -ManualLevel -All31Combat -All31SourceMotion; use server.bat/client.bat with explicit -FieldAi.' }
+    if ($StartMap -notin @(0,3)) { throw '-FieldAi supports only NEW map3. Other worldmap destinations are disabled.' }
+    if ([string]::IsNullOrWhiteSpace($FieldAiConfiguration)) { throw '-FieldAi requires -FieldAiConfiguration pointing to your separate explicitly enabled JSON copy. Published configuration stays disabled.' }
+    if (-not [IO.Path]::IsPathRooted($FieldAiConfiguration)) { $FieldAiConfiguration = Join-Path $Root $FieldAiConfiguration }
+    $FieldAiConfiguration = [IO.Path]::GetFullPath($FieldAiConfiguration)
+    if (-not (Test-Path -LiteralPath $FieldAiConfiguration -PathType Leaf)) { throw "Field AI configuration missing: $FieldAiConfiguration" }
+    $fieldFile = Get-Item -LiteralPath $FieldAiConfiguration
+    if (($fieldFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $fieldFile.Length -lt 1 -or $fieldFile.Length -gt 65536) { throw 'Field AI configuration must be a regular JSON file of at most64KiB.' }
+    # Convenience preflight only. Host's strict typed parser remains authoritative for every field.
+    $fieldConfig = [IO.File]::ReadAllText($FieldAiConfiguration) | ConvertFrom-Json
+    $enabled = $fieldConfig.PSObject.Properties['enabled']
+    $profile = $fieldConfig.PSObject.Properties['profile']
+    if ($null -eq $enabled -or $enabled.Value -isnot [bool] -or -not $enabled.Value -or $null -eq $profile -or $profile.Value -cne 'NEW-map3-prototype1183-contact-cue-v1') { throw 'Field AI requires the explicit NEW contact-cue configuration with boolean enabled=true. Nothing was modified.' }
+    $StartMap = 3
+    $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map3-field-runtime-hit-fresh-v1','--configured-world-field-ai','NEW-map3-wulai-presentation-v1','--configured-world-field-ai-config',$FieldAiConfiguration)
+    $FieldAiClientArguments = @('--configured-world-field-ai','NEW-map3-wulai-presentation-v1')
+}
 # StartMap is used only for a new save; existing characters resume their stored position.
 if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }
 if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
@@ -39,7 +63,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -63,6 +87,10 @@ if ($All31Combat) {
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
+if ($FieldAi) {
+    $ordinaryManualSave = [IO.Path]::GetFullPath((Join-Path $Root 'runtime/saves-new-world-all31-manual-motion-schema5-v1'))
+    if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$ordinaryManualSave.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field AI cannot use the ordinary default manual-level save directory. Select a separate field directory; no migration or reset is performed.' }
+}
 if (-not (Test-Path -LiteralPath $Maps -PathType Leaf)) { throw "Configured world catalog missing: $Maps" }
 if (-not (Test-Path -LiteralPath $Population -PathType Leaf)) { throw "Population configuration missing: $Population" }
 if (-not (Test-Path -LiteralPath $NpcSource -PathType Leaf)) { throw "NPC source catalog missing: $NpcSource" }
@@ -71,14 +99,19 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
+if ($FieldAi) {
+    Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.'
+    Write-Host 'Separate fresh-only field profile/token; old saves are never imported/reset/migrated. Reconnect keeps monster HP/life but resets runtime pose/aggro.11971/act is source presentation, not recovered GS skill level/formula.'
+    Write-Host "Explicit enabled field configuration (not modified): $FieldAiConfiguration"
+}
 if ($ManualLevel) {
-    Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.'
+    if (-not $FieldAi) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
     Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
 }
 if ($Quest1201) {
     if ($All31Combat) {
-        Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.'
-        Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.'
+        if (-not $FieldAi) { Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.' }
+        if (-not $FieldAi) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
     } elseif ($Guide1203) {
         Write-Host 'NEW TEST REPLACEMENT: source quest1203 original escort/combat story is NOT executed or recovered. Only explicit Guide2 location confirmation is implemented by temporary policy.'
         Write-Host 'Fresh separate schema2, map1 only. Genuine1201/1202 prerequisites, then explicit1203 confirmation and one650XP submit; total920. Old31/1201/1202 profiles and saves remain separate.'
@@ -90,7 +123,7 @@ if ($Quest1201) {
     Write-Host 'Requires a separate fresh save. No migration/reset. Windows local fixed NTFS only; process-crash contract, no power-loss guarantee. Windows execution NOT_RUN in cloud validation.'
 } else { Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.' }
 if (-not $NativeOnly -and -not $Combat1202) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
-$IntegratedMaps = if ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
+$IntegratedMaps = if ($FieldAi) { 1 } elseif ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
 Write-Host "Currently integrated: $IntegratedMaps maps. Configuration catalog: 189 entries (not the original game's implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased."
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'
@@ -100,6 +133,7 @@ if ($Target -eq 'Server') {
     $arguments = @($dll,'--configured-world-profile','new-configured-world-v1','--configured-world-config',$Maps,
         '--configured-world-navigation',$Navigation,'--configured-world-npc-source',$NpcSource,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',"$Port")
     $arguments += $QuestArguments
+    $arguments += $FieldAiServerArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
@@ -147,8 +181,9 @@ if (-not $NoBuild) {
 # full-library editor import on every launch or create duplicate import caches.
 if (-not (Test-Path -LiteralPath (Join-Path $ClientRoot '.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') -PathType Leaf)) { throw 'Built client missing. Run without -NoBuild after pulling changes.' }
 $ClientPresentationArguments = @()
+$ClientPresentationArguments += $FieldAiClientArguments
 if ($SourceMotion) {
-    $ClientPresentationArguments = @('--configured-world-source-motion','new-server-receipt-source-v1')
+    $ClientPresentationArguments += @('--configured-world-source-motion','new-server-receipt-source-v1')
     Write-Host 'NEW optional server-receipt source motion: empty-hand attack and Wulai placeholder hurt/death. Not original combat timing, full skeleton or target-facing recovery.'
 }
 if ($All31SourceMotion) {
