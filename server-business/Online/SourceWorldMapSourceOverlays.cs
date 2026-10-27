@@ -54,8 +54,9 @@ public sealed partial class SourceWorldStartup
             }
             total=checked(total+bytes.Length);
             if(bytes.Length==0||total>MaximumMapOverlayTotalBytes)throw new InvalidDataException("source_map_overlay_total_budget");
-            RequireHash(bytes,item.Sha256);
-            string id="verified-map-overlay/"+Convert.ToHexString(SHA256.HashData(virtualBytes)).ToLowerInvariant()+"/"+item.Sha256;
+            // Declared artifact hashes are metadata; the owned VFS snapshot is the evidence.
+            string actualSha256=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+            string id="observed-map-overlay/"+Convert.ToHexString(SHA256.HashData(virtualBytes)).ToLowerInvariant()+"/"+actualSha256;
             // The exact hashed snapshot is copied into the immutable VFS. No disk path is read again.
             loose.Add(new(virtualBytes,bytes,id));declared.Add(id,path);
         }

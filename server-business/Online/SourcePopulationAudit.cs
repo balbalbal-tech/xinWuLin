@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
@@ -22,11 +23,12 @@ public sealed partial class SourceWorldStartup
     {
         if(!Path.IsPathFullyQualified(inputPath))throw new InvalidDataException("population_audit_absolute_input");
         byte[] input=ReadBounded(inputPath,65536);
-        using(var doc=JsonDocument.Parse(input,new JsonDocumentOptions{MaxDepth=12}))RequireUnique(doc.RootElement);
+        byte[] jsonInput=NewConfiguredJsonInput.Snapshot(input);
+        using(var doc=JsonDocument.Parse(jsonInput,new JsonDocumentOptions{MaxDepth=12}))RequireUnique(doc.RootElement);
         var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=12,WriteIndented=true};
-        var c=JsonSerializer.Deserialize<SourcePopulationAuditInput>(input,json)??throw new InvalidDataException("population_audit_input");
+        var c=JsonSerializer.Deserialize<SourcePopulationAuditInput> (jsonInput,json)??throw new InvalidDataException("population_audit_input");
         if(c.Version!=1||c.Kind!=SourcePopulationAudit.Kind||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
-            !Path.IsPathFullyQualified(c.MapsPath)||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||
+            !Path.IsPathFullyQualified(c.MapsPath)||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null)||c.PopulationCatalog is null||
             c.MapOverlays is null||c.MapOverlays.Length>10000||c.MapOverlays.Any(x=>x is null||x.Files is null)||
             c.MapOverlays.Select(x=>x.SourceGsMapId).Distinct().Count()!=c.MapOverlays.Length)throw new InvalidDataException("population_audit_shape");
@@ -35,14 +37,16 @@ public sealed partial class SourceWorldStartup
         var population=SourcePopulationCatalog.Load(c.PopulationCatalog);
         if(c.MapOverlays.Any(x=>!population.SourceMapIds.Contains(x.SourceGsMapId)))throw new InvalidDataException("population_audit_unknown_overlay_map");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
-        byte[] pakBytes=ReadBounded(c.MapsPath,128*1024*1024);RequireHash(pakBytes,c.MapsPackageSha256);var pak=new Recovered_KapkArchive(pakBytes);
-        var baseFiles=new List<Recovered_LooseMemoryFile>();
+        byte[] pakBytes=ReadBounded(c.MapsPath,128*1024*1024);string actualPackageSha256=Convert.ToHexString(SHA256.HashData(pakBytes)).ToLowerInvariant();var pak=new Recovered_KapkArchive(pakBytes);
+        var baseFiles=new List<Recovered_LooseMemoryFile>();var baseSourceEvidence=new List<object>();
         foreach(var file in c.LooseFiles)
         {
             if(!Path.IsPathFullyQualified(file.Path))throw new InvalidDataException("population_audit_absolute_source");
             byte[] bytes=ReadBounded(file.Path,16*1024*1024);
             if(file.Gzip){using var stream=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);using var output=new MemoryStream();byte[] block=new byte[8192];int n;while((n=stream.Read(block))>0){if(output.Length+n>16*1024*1024)throw new InvalidDataException("population_audit_inflated_budget");output.Write(block,0,n);}bytes=output.ToArray();}
-            RequireHash(bytes,file.Sha256);baseFiles.Add(new(gbk.GetBytes(file.VirtualPath),bytes,"verified-source-file/"+file.Sha256));
+            string actualSourceSha256=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+            baseFiles.Add(new(gbk.GetBytes(file.VirtualPath),bytes,"observed-source-file/"+actualSourceSha256));
+            baseSourceEvidence.Add(new{file.VirtualPath,sha256=actualSourceSha256,declaredSha256=file.Sha256});
         }
         var rows=new List<object>();int failures=0;
         foreach(int mapId in population.SourceMapIds)
@@ -50,7 +54,7 @@ public sealed partial class SourceWorldStartup
             var configured=population.RequireMap(mapId);var loose=new List<Recovered_LooseMemoryFile>(baseFiles);
             var inputs=c.MapOverlays.SingleOrDefault(x=>x.SourceGsMapId==mapId)?.Files;
             var overlays=AddMapSourceOverlays(inputs is {Length:0}?null:inputs,true,loose);
-            var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
+            var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"observed-source/maps_s.pak",pak)],loose);
             // Input evidence is read from the same immutable VFS as the real reader, never inferred from the configured pin.
             var evidence=configured.Source.GetProperty("sources").EnumerateObject().Where(x=>x.Value.ValueKind!=JsonValueKind.Null).Select(x=>{
                 string path=x.Value.GetProperty("path").GetString()!;bool found=source.TryRead(gbk.GetBytes(path),out var read);
@@ -72,8 +76,8 @@ public sealed partial class SourceWorldStartup
                 configuredIniSorts=configured.DynamicDeclarations.Count,configuredDatRecords=configured.DynamicRecords.Count,configuredFixedRecords=configured.MaterializedFixedRecords,sourceInputs=evidence,
                 overlayConsumptionChecked=matched, runtimeReady=false});
         }
-        byte[] result=JsonSerializer.SerializeToUtf8Bytes(new {kind=SourcePopulationAudit.Kind,inputSha256=Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant(),c.SourceRevisionSha1,c.MapsPackageSha256,
-            populationConfigurationSha256=population.ConfigurationSha256,baseSourcePins=c.LooseFiles.Select(x=>new{x.VirtualPath,x.Sha256}),mapsChecked=rows.Count,readerMatched=rows.Count-failures,readerRejected=failures,maps=rows,
+        byte[] result=JsonSerializer.SerializeToUtf8Bytes(new {kind=SourcePopulationAudit.Kind,inputSha256=Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant(),c.SourceRevisionSha1,mapsPackageSha256=actualPackageSha256,digestMeaning="observed_snapshot_not_preset_artifact",declaredMapsPackageSha256=c.MapsPackageSha256,actualMapsPackageSha256=actualPackageSha256,
+            populationConfigurationSha256=population.ConfigurationSha256,baseSourcePins=baseSourceEvidence,baseSourceMetadata=c.LooseFiles.Select(x=>new{x.VirtualPath,declaredSha256=x.Sha256}),mapsChecked=rows.Count,readerMatched=rows.Count-failures,readerRejected=failures,maps=rows,
             productionEnabled=false,nativeRootsAllocated=false,listenerOpened=false,gameRun=false},json);
         if(result.Length>16*1024*1024)throw new InvalidDataException("population_audit_report_budget");return(result,failures);
     }

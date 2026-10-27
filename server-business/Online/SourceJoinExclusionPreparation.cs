@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
@@ -26,18 +27,19 @@ public sealed partial class SourceWorldStartup
     {
         if(!Path.IsPathFullyQualified(inputPath))throw new InvalidDataException("join_authoring_absolute_input");
         byte[] inputBytes=ReadBounded(inputPath,65536);
-        using(var doc=JsonDocument.Parse(inputBytes,new JsonDocumentOptions{MaxDepth=12}))RequireUnique(doc.RootElement);
+        byte[] jsonInput=NewConfiguredJsonInput.Snapshot(inputBytes);
+        using(var doc=JsonDocument.Parse(jsonInput,new JsonDocumentOptions{MaxDepth=12}))RequireUnique(doc.RootElement);
         var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=12,WriteIndented=true};
-        var c=JsonSerializer.Deserialize<SourceJoinAuthoringInput>(inputBytes,json)??throw new InvalidDataException("join_authoring_input");
+        var c=JsonSerializer.Deserialize<SourceJoinAuthoringInput> (jsonInput,json)??throw new InvalidDataException("join_authoring_input");
         if(c.Version!=1||c.Kind!=SourceJoinExclusionPreparation.Kind||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
-            !Path.IsPathFullyQualified(c.MapsPath)||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||
+            !Path.IsPathFullyQualified(c.MapsPath)||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null)||c.Maps is null||c.Maps.Length is <1 or >16||
             c.Maps.Any(x=>x is null)||c.Maps.Select(x=>x.SourceGsMapId).Distinct().Count()!=c.Maps.Length)
             throw new InvalidDataException("join_authoring_shape_or_source");
         string[] required=["\\maps\\map_list.ini","\\settings\\npcs.txt","\\settings\\npc\\npc_replace_name_old.txt","\\settings\\npc\\npc_replace_name_new.txt"];
         if(!c.LooseFiles.Select(x=>x.VirtualPath).Order(StringComparer.Ordinal).SequenceEqual(required.Order(StringComparer.Ordinal)))throw new InvalidDataException("join_authoring_base_files");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
-        byte[] pakBytes=ReadBounded(c.MapsPath,128*1024*1024);RequireHash(pakBytes,c.MapsPackageSha256);var pak=new Recovered_KapkArchive(pakBytes);
+        byte[] pakBytes=ReadBounded(c.MapsPath,128*1024*1024);string actualPackageSha256=Convert.ToHexString(SHA256.HashData(pakBytes)).ToLowerInvariant();var pak=new Recovered_KapkArchive(pakBytes);
         var baseFiles=new List<Recovered_LooseMemoryFile>();
         foreach(var file in c.LooseFiles)
         {
@@ -45,7 +47,7 @@ public sealed partial class SourceWorldStartup
             byte[] bytes=ReadBounded(file.Path,16*1024*1024);
             if(file.Gzip)
             {using var stream=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);using var output=new MemoryStream();byte[] block=new byte[8192];int n;while((n=stream.Read(block))>0){if(output.Length+n>16*1024*1024)throw new InvalidDataException("join_authoring_inflated_budget");output.Write(block,0,n);}bytes=output.ToArray();}
-            RequireHash(bytes,file.Sha256);baseFiles.Add(new(gbk.GetBytes(file.VirtualPath),bytes,"verified-source-file/"+file.Sha256));
+            baseFiles.Add(new(gbk.GetBytes(file.VirtualPath),bytes,"observed-source-file/"+Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()));
         }
         var outputs=new Dictionary<string,byte[]>(StringComparer.Ordinal);var receipts=new List<object>();
         foreach(var request in c.Maps.OrderBy(x=>x.SourceGsMapId))
@@ -55,15 +57,16 @@ public sealed partial class SourceWorldStartup
                 request.ExcludedIni.Any(x=>x is null)||request.ExcludedDat.Any(x=>x is null))throw new InvalidDataException("join_authoring_map_shape");
             _=SourceWorldPlanningIdentity.Hex(request.SourceInventorySha256);
             var loose=new List<Recovered_LooseMemoryFile>(baseFiles);var overlays=AddMapSourceOverlays(request.MapSourceOverlays.Length==0?null:request.MapSourceOverlays,true,loose);
-            var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
+            var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"observed-source/maps_s.pak",pak)],loose);
             var catalog=New_GsSpawnCatalogReader.Read(source,request.SourceGsMapId,c.SourceRevisionSha1);var consumed=new HashSet<string>(StringComparer.Ordinal);
             var files=catalog.Sources.Select(s=>{
                 if(!source.TryRead(gbk.GetBytes(s.VirtualPath),out var read))throw new InvalidDataException("join_authoring_source_disappeared");
                 if(read!.Origin.Kind==Recovered_FileOriginKind.LooseMemory&&overlays.ContainsKey(read.Origin.SourceId))consumed.Add(read.Origin.SourceId);
                 return SourceSpawnFileDigest.Capture(s.VirtualPath,read.Bytes,s.ContentSha256);
-            }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
+            }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,actualPackageSha256)).ToArray();
             if(consumed.Count!=overlays.Count)throw new InvalidDataException("join_authoring_unused_overlay");
             var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,catalog.MapId,catalog.MapStem,files);
+            // This binds the user-selected row indices to the exact observed inventory, not a preset resource artifact.
             if(map.IdentitySha256!=request.SourceInventorySha256)throw new InvalidDataException("join_authoring_inventory_pin");
             string prefix="\\maps\\"+catalog.MapStem;
             var ini=request.ExcludedIni.Select(x=>{var row=catalog.Sorts.SingleOrDefault(s=>s.IniIndex==x.Index)??throw new InvalidDataException("join_authoring_unknown_ini");return new SourceExcludedIniSort(row.IniIndex,row.IniNameLine,row.Name,x.Reason);}).ToArray();
@@ -85,7 +88,7 @@ public sealed partial class SourceWorldStartup
                 dat=catalog.DynamicRecords.OrderBy(d=>d.Index).Select(d=>new {index=d.Index,d.DisplayName,d.RecordSha256,excluded=policy.ExcludesDat(d.Index),
                     reason=policy.ExcludedDat.SingleOrDefault(x=>x.DatRecordIndex==d.Index)?.Reason??"retained: referenced by retained original INI sort"}),productionEnabled=false});
         }
-        outputs.Add("join-policy-preparation-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {kind=SourceJoinExclusionPreparation.Kind,inputSha256=Convert.ToHexString(SHA256.HashData(inputBytes)).ToLowerInvariant(),c.SourceRevisionSha1,c.MapsPackageSha256,maps=receipts,
+        outputs.Add("join-policy-preparation-receipt.json",JsonSerializer.SerializeToUtf8Bytes(new {kind=SourceJoinExclusionPreparation.Kind,inputSha256=Convert.ToHexString(SHA256.HashData(inputBytes)).ToLowerInvariant(),c.SourceRevisionSha1,mapsPackageSha256=actualPackageSha256,digestMeaning="observed_snapshot_not_preset_artifact",declaredMapsPackageSha256=c.MapsPackageSha256,actualMapsPackageSha256=actualPackageSha256,maps=receipts,
             originalGsEquivalent=false,productionEnabled=false,nativeRootsAllocated=false,listenerOpened=false,gameRun=false},json));
         if(outputs.Values.Any(b=>b.Length>1024*1024)||outputs.Values.Sum(b=>(long)b.Length)>4*1024*1024)throw new InvalidDataException("join_authoring_bundle_budget");
         return outputs;
