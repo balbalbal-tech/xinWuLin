@@ -24,6 +24,7 @@ public partial class NewConfiguredWorldMain:Node
     private Label status=null!;private string? pendingPortal;private bool travelSent;
     private (double X,double Z)? queuedMove;private long? commandRevision;private long commandEpoch;
     private double noStateSeconds;
+    private string headerTooltipText="";
     private NewConfiguredNpcSourceCatalog? npcSource;private NewConfiguredNpcReadView npcView=null!;
     private readonly NewConfiguredNpcReadClientState npcClient=new();
     private NewConfiguredQuest1201Client questClient=null!;
@@ -43,11 +44,16 @@ public partial class NewConfiguredWorldMain:Node
     public override void _Ready()
     {
         var canvas=new CanvasLayer{Name="ConfiguredWorldInterface"};AddChild(canvas);
-        var header=new HBoxContainer{Position=new Vector2(12,12),Theme=Ui.MakeTheme()};canvas.AddChild(header);
-        status=new Label{Text="NEW 独立测试世界 · 连接中…"};header.AddChild(status);
-        var mapButton=new Button{Text="世界地图 (M)"};header.AddChild(mapButton);mapButton.Pressed+=()=>{if(ready&&PlayerHealthAllowsAction){CloseNpc();worldMap.Toggle();}};
-        var reconnect=new Button{Text="重新连接"};header.AddChild(reconnect);reconnect.Pressed+=Connect;
-        var quit=new Button{Text="退出"};header.AddChild(quit);quit.Pressed+=()=>GetTree().Quit();
+        // Keep recovery controls reachable independently of an arbitrarily long diagnostic.
+        var header=new VBoxContainer{Theme=Ui.MakeTheme()};canvas.AddChild(header);
+        header.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopWide);header.OffsetLeft=12;header.OffsetRight=-12;header.OffsetTop=12;
+        var actions=new HFlowContainer{SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};header.AddChild(actions);
+        var mapButton=new Button{Text="世界地图 (M)"};actions.AddChild(mapButton);mapButton.Pressed+=()=>{if(ready&&PlayerHealthAllowsAction){CloseNpc();worldMap.Toggle();}};
+        var reconnect=new Button{Text="重新连接"};actions.AddChild(reconnect);reconnect.Pressed+=Connect;
+        var quit=new Button{Text="退出"};actions.AddChild(quit);quit.Pressed+=()=>GetTree().Quit();
+        status=new HeaderStatusLabel{Text="NEW 独立测试世界 · 连接中…",AutowrapMode=TextServer.AutowrapMode.WordSmart,
+            MaxLinesVisible=2,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,
+            SizeFlagsHorizontal=Control.SizeFlags.ExpandFill,MouseFilter=Control.MouseFilterEnum.Stop};header.AddChild(status);
         worldMap=new ConfiguredWorldMapView();canvas.AddChild(worldMap);worldMap.PortalWalkRequested+=SelectPortal;
         npcView=new NewConfiguredNpcReadView();canvas.AddChild(npcView);npcView.Closed+=()=>{npcClient.Cancel();CloseNpcStatus();};
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>connection.SendAsync(opcode,request),()=>position,message=>status.Text=message);
@@ -85,8 +91,26 @@ public partial class NewConfiguredWorldMain:Node
         finally{if(own==generation)connecting=false;}
     }
     private static T Decode<T>(Packet packet)=>JsonSerializer.Deserialize<T>(packet.Payload,NewConfiguredWorldContract.Json)??throw new InvalidDataException("configured_world_packet_null");
+    private partial class HeaderStatusLabel:Label
+    {
+        public override Control _MakeCustomTooltip(string forText)
+        {
+            // Godot owns and frees this fresh content with its PopupPanel.
+            // Keep the full diagnostic, including long unbroken resource paths.
+            float width=Math.Clamp(GetViewportRect().Size.X-40,80,640);
+            return new Label{Text=forText,CustomMinimumSize=new Vector2(width,0),
+                AutowrapMode=TextServer.AutowrapMode.WordSmart,MouseFilter=Control.MouseFilterEnum.Ignore};
+        }
+    }
+    private void RefreshHeaderTooltip()
+    {
+        // Preserve the complete current diagnostic without repeatedly assigning the tooltip.
+        if(status is null)return;
+        string text=status.Text;if(text!=headerTooltipText){headerTooltipText=text;status.TooltipText=text;}
+    }
     public override void _Process(double delta)
     {
+        RefreshHeaderTooltip();
         if(exiting||configuration is null)return;
         if(connection.Notices.TryDequeue(out var notice)){while(connection.Notices.TryDequeue(out _)){}Fail("连接已断开："+notice);return;}
         if(connection.Connected)
