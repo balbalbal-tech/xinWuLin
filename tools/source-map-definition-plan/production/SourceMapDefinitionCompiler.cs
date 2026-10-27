@@ -5,14 +5,20 @@ using System.Text.Json;
 namespace Jianxia2.SourceMapDefinitions;
 
 /// <summary>
-/// Fixed-evidence data planner. Three original GS files are independently decoded and cross-checked
-/// against one pinned derived directory. That directory does not authenticate unseen region payloads,
+/// Bounded data planner. Three caller-supplied GS files are independently decoded and cross-checked
+/// against one derived directory. That directory does not authenticate unseen region payloads,
 /// assign client identity/projection, or establish any live-map or all-region completeness claim.
 /// </summary>
 public static class SourceMapDefinitionCompiler
 {
     public const string SourceRevisionSha1 = "5988037fa7f800370581c30c23d3b12a37655a9c";
     public const string DerivedCatalogSha256 = "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25";
+    public const int MaximumIniBytes=2*1024*1024;
+    public const int MaximumServerConfigBytes=65536;
+    public const int MaximumCatalogBytes=16*1024*1024;
+    // Complete published 693-model semantics, not a required artifact digest. It selects
+    // the historical identity only; other schema-valid resources receive observed identities.
+    private const string PublishedModelSemantics="2a4dc61a9575483d24360058c744b56bb72b4a1b0b63aa7bdc3a2f8a40121b1f";
     private static readonly SourceMapInputWitness[] pins = [
         new("maps/map_list.ini", SourceMapInputKind.OriginalGsBytes, 44072,
             "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb", "b612c51096205c04cbd99cb9f3e9b87c0335b0cb"),
@@ -22,14 +28,16 @@ public static class SourceMapDefinitionCompiler
             "85273441da2d1a156de82d7869e1a054258ae4831d8163df25ba8c0c7850435d", "aa59b5ebd5c501ebdef643bef57364d8aabe4fed"),
         new("effective-map-catalog.json", SourceMapInputKind.DerivedOfflineCatalog, 1374099, DerivedCatalogSha256, null)
     ];
+    // Historical locator/provenance metadata, retained for existing callers. Not an admission allowlist.
     public static IReadOnlyList<SourceMapInputWitness> RequiredInputs => Array.AsReadOnly(pins);
     public static SourceMapDefinitionPlan Compile(SourceMapDefinitionInputs inputs)
     {
         ArgumentNullException.ThrowIfNull(inputs);
-        var mapBytes = Snapshot(inputs.MapList, pins[0]);
-        var serverBytes = Snapshot(inputs.ServerConfig, pins[1]);
-        var worldBytes = Snapshot(inputs.WorldSet, pins[2]);
-        var catalogBytes = Snapshot(inputs.EffectiveCatalog, pins[3]);
+        var mapBytes = Snapshot(inputs.MapList, MaximumIniBytes,pins[0].LogicalName);
+        var serverBytes = Snapshot(inputs.ServerConfig, MaximumServerConfigBytes,pins[1].LogicalName);
+        var worldBytes = Snapshot(inputs.WorldSet, MaximumIniBytes,pins[2].LogicalName);
+        var catalogBytes = Snapshot(inputs.EffectiveCatalog, MaximumCatalogBytes,pins[3].LogicalName);
+        var observed=new[]{Witness(mapBytes,pins[0]),Witness(serverBytes,pins[1]),Witness(worldBytes,pins[2]),Witness(catalogBytes,pins[3])};
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var encoding = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
         var mapIni = ParseOriginalIni(mapBytes, encoding);
@@ -37,12 +45,12 @@ public static class SourceMapDefinitionCompiler
         var worldIni = ParseOriginalIni(worldBytes, encoding);
         int serverCount = RequiredPrefix(serverIni, "Server", "ServerCount");
         int serverIndex = RequiredPrefix(serverIni, "Server", "ServerIndex");
-        // This evidence pin supplies one server/worldset. Future routing profiles need their own proof.
+        // This supported routing format supplies one server/worldset; no multi-server routing is inferred.
         Require(serverCount == 1 && serverIndex == 1, "unsupported_server_profile");
         var sourceMaps = mapIni.Where(p => p.Key.Section == "List" && IsAsciiDigits(p.Key.Key))
             .ToDictionary(p => ParseMapId(p.Key.Key), p => p.Value);
         Require(sourceMaps.Count is > 0 and <= 10000, "map_count_budget");
-        using var document = JsonDocument.Parse(catalogBytes, new JsonDocumentOptions { MaxDepth = 32 });
+        using var document = JsonDocument.Parse(JsonBytes(catalogBytes), new JsonDocumentOptions { MaxDepth = 32 });
         RequireUniqueJsonProperties(document.RootElement);
         Require(document.RootElement.ValueKind == JsonValueKind.Object, "catalog_root");
         var maps = document.RootElement.GetProperty("maps");
@@ -85,25 +93,46 @@ public static class SourceMapDefinitionCompiler
                 Nonnegative(row, "dynamicSortRecords"), Nonnegative(row, "dynamicCandidatePoints"), fixedRegions, diagnostics, DerivedCatalogSha256));
         }
         Require(seen.Count == sourceMaps.Count, "catalog_missing_map");
-        return new(definitions, pins);
+        bool compatible=ModelSemantics(definitions)==PublishedModelSemantics;
+        if(!compatible)
+            definitions=definitions.Select(m=>new SourceMapDefinition(m.SourceGsMapId,m.SourceStem,m.MapListSourceLine,m.MapListRawLine,
+                m.WorldsetSelection,m.Wor,m.Ini,m.DynamicDat,m.DeclaredNpcSorts,m.CatalogDecodedDynamicSorts,
+                m.CatalogDynamicCandidateAnchors,m.FixedRegions,m.CatalogDiagnostics,observed[3].Sha256)).ToList();
+        // Unrecognized inputs retain the old observed-raw identity default. No silent migration.
+        return new(definitions,observed,compatible?pins.Select(p=>p.Sha256):null);
     }
-    private static byte[] Snapshot(ReadOnlyMemory<byte> input, SourceMapInputWitness pin)
+    private static byte[] Snapshot(ReadOnlyMemory<byte> input,int maximum,string name)
     {
-        Require(input.Length == pin.ByteCount, "input_length:" + pin.LogicalName);
-        byte[] copy = input.ToArray();
-        Require(Convert.ToHexString(SHA256.HashData(copy)).ToLowerInvariant() == pin.Sha256, "input_sha256:" + pin.LogicalName);
-        if (pin.OriginalGitBlob is not null)
-        {
-            using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            sha.AppendData(Encoding.ASCII.GetBytes("blob " + copy.Length.ToString(CultureInfo.InvariantCulture) + "\0")); sha.AppendData(copy);
-            Require(Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant() == pin.OriginalGitBlob, "input_git_blob:" + pin.LogicalName);
-        }
-        return copy;
+        Require(input.Length is >0&&input.Length<=maximum,"input_budget:"+name);
+        return input.ToArray();
+    }
+    private static SourceMapInputWitness Witness(byte[] bytes,SourceMapInputWitness metadata)
+    {
+        string? blob=null;
+        if(metadata.OriginalGitBlob is not null){using var sha=IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
+            sha.AppendData(Encoding.ASCII.GetBytes("blob "+bytes.Length.ToString(CultureInfo.InvariantCulture)+"\0"));sha.AppendData(bytes);
+            blob=Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant();}
+        return new(metadata.LogicalName,metadata.Kind,bytes.Length,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),blob);
+    }
+    private static ReadOnlyMemory<byte> JsonBytes(byte[] bytes)=>bytes.AsSpan().StartsWith(new byte[]{239,187,191})?bytes.AsMemory(3):bytes;
+    private static string ModelSemantics(IEnumerable<SourceMapDefinition> definitions)
+    {
+        using var output=new MemoryStream();
+        using(var writer=new Utf8JsonWriter(output))WriteCanonical(writer,JsonSerializer.SerializeToElement(definitions.OrderBy(m=>m.SourceGsMapId)));
+        return Convert.ToHexString(SHA256.HashData(output.GetBuffer().AsSpan(0,checked((int)output.Length)))).ToLowerInvariant();
+    }
+    private static void WriteCanonical(Utf8JsonWriter writer,JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Object){writer.WriteStartObject();foreach(var p in value.EnumerateObject().OrderBy(p=>p.Name,StringComparer.Ordinal))
+            {writer.WritePropertyName(p.Name);WriteCanonical(writer,p.Value);}writer.WriteEndObject();}
+        else if(value.ValueKind==JsonValueKind.Array){writer.WriteStartArray();foreach(var item in value.EnumerateArray())WriteCanonical(writer,item);writer.WriteEndArray();}
+        else value.WriteTo(writer);
     }
     internal static Dictionary<(string Section, string Key), IniValue> ParseOriginalIni(byte[] bytes, Encoding encoding)
     {
         // Exact original worldset has UTF-8 comments among GBK active lines. Inspect comment markers
-        // as ASCII bytes before decoding; preserve input pins and physical line numbers. Never lossy decode.
+        // as ASCII bytes before decoding; preserve physical line numbers. Never lossy decode.
+        if(bytes.AsSpan().StartsWith(new byte[]{239,187,191}))bytes=bytes.AsSpan(3).ToArray();
         Require(!bytes.Contains((byte)0), "original_nul");
         var decoded = new StringBuilder(bytes.Length); int start = 0;
         for (int i = 0; i <= bytes.Length; i++)

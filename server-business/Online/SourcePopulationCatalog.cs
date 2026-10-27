@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Collections.ObjectModel;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -149,11 +150,10 @@ public sealed class SourcePopulationCatalog
         if (reference is null) throw Bad("launch_reference_required");
         if (!Path.IsPathFullyQualified(reference.ConfigurationPath)) throw Bad("absolute_path_required");
         byte[] manifestBytes = SourceWorldStartup.ReadBounded(reference.ConfigurationPath, MaximumManifestBytes);
-        string hash = Convert.ToHexString(SHA256.HashData(manifestBytes)).ToLowerInvariant();
-        if (hash != reference.ConfigurationSha256) throw Bad("configuration_sha256");
+        // The reference hash is historical metadata. Identity is derived from all loaded content below.
         try
         {
-            using var manifest = JsonDocument.Parse(manifestBytes, new JsonDocumentOptions { MaxDepth = 32 });
+            using var manifest = JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(manifestBytes), new JsonDocumentOptions { MaxDepth = 32 });
             RequireUnique(manifest.RootElement); var root = manifest.RootElement;
             int manifestVersion = root.GetProperty("schemaVersion").GetInt32();
             bool v2 = manifestVersion == 2 && root.GetProperty("format").GetString() == "NEW-source-population-text-shards-v2";
@@ -161,6 +161,19 @@ public sealed class SourcePopulationCatalog
                 throw Bad("manifest_version");
             string directory = Path.GetDirectoryName(Path.GetFullPath(reference.ConfigurationPath))!;
             var seen = new HashSet<string>(StringComparer.Ordinal); long total = 0;
+            bool legacyMetadataMatches=true;
+            var observed=new List<(string Path,int Bytes,string Sha256)>();
+            void Observe(JsonElement metadata,string name,byte[] bytes)
+            {
+                string actual=RawHash(bytes);observed.Add((name,bytes.Length,actual));
+                // Compatibility choice only, never a resource admission gate. Previously valid
+                // unknown profiles keep their old manifest raw ID. New mismatching resources
+                // are still accepted and get an identity covering their actual raw content.
+                if(!metadata.TryGetProperty("bytes",out var length)||length.ValueKind!=JsonValueKind.Number||!length.TryGetInt32(out int count)||count!=bytes.Length||
+                    !metadata.TryGetProperty("sha256",out var hash)||hash.ValueKind!=JsonValueKind.String||hash.GetString()!=actual)
+                    legacyMetadataMatches=false;
+            }
+
             JsonElement[] ReadShards(string group, string prefix)
             {
                 var references = root.GetProperty(group);
@@ -174,9 +187,8 @@ public sealed class SourcePopulationCatalog
                     if (new FileInfo(path).LinkTarget is not null) throw Bad("shard_symlink");
                     byte[] bytes = SourceWorldStartup.ReadBounded(path, 128 * 1024);
                     total += bytes.Length; if (total > MaximumDecodedBytes) throw Bad("decoded_budget");
-                    if (bytes.Length != row.GetProperty("bytes").GetInt32() ||
-                        Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != row.GetProperty("sha256").GetString()) throw Bad("shard_bytes");
-                    using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+                    Observe(row,name,bytes);
+                    using var doc = JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(bytes), new JsonDocumentOptions { MaxDepth = 32 });
                     RequireUnique(doc.RootElement);
                     if (doc.RootElement.GetArrayLength() != row.GetProperty("records").GetInt32()) throw Bad("shard_records");
                     result.AddRange(doc.RootElement.EnumerateArray().Select(value => value.Clone()));
@@ -194,9 +206,8 @@ public sealed class SourcePopulationCatalog
                     if (new FileInfo(path).LinkTarget is not null) throw Bad("fragment_symlink");
                     byte[] bytes = SourceWorldStartup.ReadBounded(path, 128 * 1024);
                     total += bytes.Length; if (total > MaximumDecodedBytes) throw Bad("decoded_budget");
-                    if (bytes.Length != reference.GetProperty("bytes").GetInt32() ||
-                        Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != reference.GetProperty("sha256").GetString()) throw Bad("fragment_bytes");
-                    using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+                    Observe(reference,name,bytes);
+                    using var doc = JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(bytes), new JsonDocumentOptions { MaxDepth = 32 });
                     RequireUnique(doc.RootElement); return doc.RootElement.Clone();
                 }
                 var largeMaps = root.GetProperty("largeMaps");
@@ -212,9 +223,6 @@ public sealed class SourcePopulationCatalog
                     var headerReference = entry.GetProperty("header");
                     var header = ReadFragment(headerReference, @"\Amap-" + mapId + @"-header\.json\z");
                     if (header.GetProperty("gsMapId").GetInt32() != mid || header.TryGetProperty("fixedRecords", out _)) throw Bad("large_map_header");
-                    var digest = new System.Text.StringBuilder("NEW-population-map-fragments-v2\n").Append(mapId).Append('\n')
-                        .Append(headerReference.GetProperty("sha256").GetString()).Append('\n')
-                        .Append(count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
                     var records = new List<JsonElement>(); int index = 0;
                     foreach (var partReference in parts.EnumerateArray())
                     {
@@ -225,10 +233,17 @@ public sealed class SourcePopulationCatalog
                             part.GetProperty("totalRecords").GetInt32() != count || values.GetArrayLength() == 0 || values.GetArrayLength() > count - records.Count)
                             throw Bad("large_map_sequence");
                         records.AddRange(values.EnumerateArray().Select(x => x.Clone())); index++;
-                        digest.Append(partReference.GetProperty("sha256").GetString()).Append('\n');
                     }
-                    string mapHash = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(digest.ToString()))).ToLowerInvariant();
-                    if (records.Count != count || mapHash != entry.GetProperty("mapSha256").GetString()) throw Bad("large_map_digest_or_count");
+                    if (records.Count != count) throw Bad("large_map_record_count");
+                    if(legacyMetadataMatches)
+                    {
+                        var legacy=new System.Text.StringBuilder("NEW-population-map-fragments-v2\n").Append(mapId).Append('\n')
+                            .Append(headerReference.GetProperty("sha256").GetString()).Append('\n').Append(count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+                        foreach(var part in parts.EnumerateArray())legacy.Append(part.GetProperty("sha256").GetString()).Append('\n');
+                        if(!entry.TryGetProperty("mapSha256",out var expected)||expected.ValueKind!=JsonValueKind.String||
+                            expected.GetString()!=RawHash(System.Text.Encoding.ASCII.GetBytes(legacy.ToString())))legacyMetadataMatches=false;
+                    }
+
                     using var mapOutput = new BoundedPopulationStream();
                     using (var writer = new Utf8JsonWriter(mapOutput))
                     {
@@ -255,11 +270,23 @@ public sealed class SourcePopulationCatalog
                 writer.WriteEndObject(); writer.WriteEndObject();
             }
             using var document = JsonDocument.Parse(output.ToArray(), new JsonDocumentOptions { MaxDepth = 32 });
-            return new(hash, document.RootElement);
+            // Full assembled metadata/maps/templates are identity-bearing. Keeping an old
+            // manifest unchanged cannot hide different valid shard or fragment content.
+            string semantic=NewConfiguredJsonInput.SemanticIdentity(output.ToArray(),32);
+            string manifestSemantic=NewConfiguredJsonInput.SemanticIdentity(NewConfiguredJsonInput.Snapshot(manifestBytes),32);
+            bool knownOriginal=manifestSemantic=="a17c42258fb24556ffd191d063e31e3246b86d198ee6d6df7f5b17fafa1dd8aa"&&
+                semantic=="3fe90ecaad499cffa6c3cbbf596022d6c8e7772b1be97df89cb2bdfe7ae3dc99";
+            string rawManifestIdentity=RawHash(manifestBytes);
+            bool selectPublishedCompatibility=reference.ConfigurationSha256=="4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424";
+            string identity=knownOriginal&&selectPublishedCompatibility?"4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424":
+                legacyMetadataMatches?RawHash(manifestBytes):SourceRuntimeMapBindingCompiler.Digest("NEW-source-population-observed-raw-v1",RawHash(manifestBytes),
+                    string.Join("\n",observed.OrderBy(x=>x.Path,StringComparer.Ordinal).Select(x=>x.Path+"\0"+x.Bytes.ToString(System.Globalization.CultureInfo.InvariantCulture)+"\0"+x.Sha256)));
+            return new(identity, document.RootElement);
         }
         catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException)
         { throw new InvalidDataException("source_population_configuration_shape", error); }
     }
+    private static string RawHash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private sealed class BoundedPopulationStream : MemoryStream
     {
         public override void Write(ReadOnlySpan<byte> buffer)

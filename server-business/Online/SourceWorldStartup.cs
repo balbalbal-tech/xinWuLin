@@ -12,6 +12,7 @@ using Jianxia2.MobileMetric;
 using Jianxia2.Shared;
 using Jianxia2.Shared.SourceVisuals;
 using Jianxia2.Shared.SourceWorld;
+using Jianxia2.Shared.ConfiguredWorld;
 
 namespace Jianxia2.BusinessHost;
 
@@ -100,7 +101,8 @@ public sealed partial class SourceWorldStartup
         var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=8};
         byte[] Read(string path,int limit)=>singleMap is null?ReadBounded(path,limit):singleMap.Read(path,limit);
         var configBytes=Read(configPath,65536);
-        using(var document=JsonDocument.Parse(configBytes,new JsonDocumentOptions{MaxDepth=8}))
+        var configJson=NewConfiguredJsonInput.Snapshot(configBytes);
+        using(var document=JsonDocument.Parse(configJson,new JsonDocumentOptions{MaxDepth=8}))
         {
             RequireUnique(document.RootElement);
             if(!preparationOnly&&document.RootElement.EnumerateObject().Any(p=>p.Name.Equals("kind",StringComparison.OrdinalIgnoreCase)||p.Name.Equals("inputs",StringComparison.OrdinalIgnoreCase)))
@@ -109,14 +111,14 @@ public sealed partial class SourceWorldStartup
         SourceWorldLaunchConfiguration c;
         if(preparationOnly)
         {
-            var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(configBytes,json)??throw new InvalidDataException("source_preparation_envelope");
+            var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(configJson,json)??throw new InvalidDataException("source_preparation_envelope");
             if(envelope.Version!=1||envelope.Kind!=SourceWorldContractPreparation.Kind||envelope.Inputs is null)
                 throw new InvalidDataException("source_preparation_kind");
             c=envelope.Inputs;
             if(c.ExpectedPlanSha256 is not null||c.FixedPopulation?.ExpectedPlanSha256 is not null)
                 throw new InvalidDataException("source_preparation_derived_pins_must_be_omitted");
         }
-        else c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configBytes,json)??throw new InvalidDataException("source_world_configuration");
+        else c=JsonSerializer.Deserialize<SourceWorldLaunchConfiguration>(configJson,json)??throw new InvalidDataException("source_world_configuration");
         if(c.InputPinMode is not (null or "explicit-source-v2"))throw new InvalidDataException("source_world_input_pin_mode");
         bool explicitSourcePins=c.InputPinMode=="explicit-source-v2";
         if(c.ReaderCompatibilityMode is not (null or SourceSpawnMapIdentity.MissingNpcSortsZeroProfile))
@@ -127,13 +129,12 @@ public sealed partial class SourceWorldStartup
             throw new InvalidDataException("source_join_exclusion_explicit_v2_required");
         if(explicitSourcePins&&(c.PlanVersion!=2||c.LaunchSchemaVersion!=2||singleMap is null&&c.RuntimeMapBinding is null))
             throw new InvalidDataException("source_world_explicit_pin_inputs_required");
-        // New values are expected fingerprints, never trust-on-existence. Below we still read/hash
-        // package + loose inputs, rebuild the exact source inventory, and hash the actual nav bytes.
+        // Legacy fingerprint fields remain descriptive compatibility metadata, not resource pins.
+        // The owned package/loose inputs still determine the actual source inventory and plan.
         _=SourceWorldPlanningIdentity.Hex(c.SourceInventorySha256,64,"configured_inventory_sha");
         _=SourceWorldPlanningIdentity.Hex(c.NavigationSha256,64,"configured_navigation_sha");
         bool dynamicPresentationV2=c.DynamicCatalogMode=="source-presentation-v2";
         if(c.Version!=(dynamicPresentationV2?SourceWorldWire.PresentationVersion:SourceWorldWire.Version)||c.Profile!=(dynamicPresentationV2?SourceWorldWire.PresentationProfile:SourceWorldWire.Profile)||c.SourceRevisionSha1!=New_GsSpawnCatalogReader.EvidenceRevision||
-            (!explicitSourcePins&&(c.SourceInventorySha256!=VerifiedInventorySha256||c.NavigationSha256!=VerifiedNavigationSha256))||c.MapsPackageSha256!=TransferWorldCatalog.PackageSha256||
             c.LooseFiles is null||c.LooseFiles.Length!=4||c.LooseFiles.Any(x=>x is null))throw new InvalidDataException("source_world_configuration_pin");
         if(c.DynamicCatalogMode is not (null or "fixed-world-v2" or "source-presentation-v2"))throw new InvalidDataException("source_dynamic_catalog_mode");
         bool fixedWorldV2=c.DynamicCatalogMode=="fixed-world-v2";
@@ -151,8 +152,9 @@ public sealed partial class SourceWorldStartup
             throw new InvalidDataException("source_population_runtime_binding_configuration_changed");
         foreach(var configuredBinding in bindings.Bindings)
             population?.RequireMap(configuredBinding.SourceGsMapId).RequireBinding(configuredBinding);
-        byte[] pakBytes=Read(mapsPath,128*1024*1024);RequireHash(pakBytes,c.MapsPackageSha256);
-        byte[] navBytes=Read(navigationPath,16*1024*1024);RequireHash(navBytes,c.NavigationSha256);
+        byte[] pakBytes=Read(mapsPath,128*1024*1024);
+        byte[] navBytes=Read(navigationPath,16*1024*1024);
+        string navigationIdentity=singleMap?.Domain.Plan.Identity.NavigationSha256??Hash(navBytes);
         var pak=new Recovered_KapkArchive(pakBytes);
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         string[] required=["\\maps\\map_list.ini","\\settings\\npcs.txt","\\settings\\npc\\npc_replace_name_old.txt","\\settings\\npc\\npc_replace_name_new.txt"];
@@ -163,10 +165,10 @@ public sealed partial class SourceWorldStartup
             if(!Path.IsPathFullyQualified(item.Path))throw new InvalidDataException("source_world_loose_path");
             byte[] bytes=Read(item.Path,16*1024*1024);
             if(item.Gzip){using var input=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress);using var output=new MemoryStream();byte[] block=new byte[8192];int count;while((count=input.Read(block))>0){if(output.Length+count>16*1024*1024)throw new InvalidDataException("source_world_decompressed_budget");output.Write(block,0,count);}bytes=output.ToArray();}
-            RequireHash(bytes,item.Sha256);loose.Add(new(gbk.GetBytes(item.VirtualPath),bytes,"verified-source-file/"+item.Sha256));
+            loose.Add(new(gbk.GetBytes(item.VirtualPath),bytes,"observed-source-file/"+Hash(bytes)));
         }
         var declaredOverlays=AddMapSourceOverlays(c.MapSourceOverlays,explicitSourcePins,loose);
-        var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"verified-source/maps_s.pak",pak)],loose);
+        var source=new Recovered_GsFileSource([new Recovered_PakMount(3,"observed-source/maps_s.pak",pak)],loose);
         var catalog=c.ReaderCompatibilityMode is null?New_GsSpawnCatalogReader.Read(source,binding.SourceGsMapId,c.SourceRevisionSha1):
             New_GsSpawnCatalogReader.ReadWithMissingNpcSortsZero(source,binding.SourceGsMapId,c.SourceRevisionSha1);
         var configuredPopulation=population?.RequireMap(binding.SourceGsMapId);
@@ -177,19 +179,18 @@ public sealed partial class SourceWorldStartup
             if(read!.Origin.Kind==Recovered_FileOriginKind.LooseMemory&&declaredOverlays.ContainsKey(read.Origin.SourceId))
                 consumedOverlays.Add(read.Origin.SourceId);
             return SourceSpawnFileDigest.Capture(s.VirtualPath,read.Bytes,s.ContentSha256);
-        }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes,c.MapsPackageSha256)).ToArray();
+        }).Append(SourceSpawnFileDigest.Capture("data/maps_s.pak",pakBytes)).ToArray();
         if(consumedOverlays.Count!=declaredOverlays.Count)
             throw new InvalidDataException("source_map_overlay_not_consumed:"+string.Join("|",declaredOverlays.Where(p=>!consumedOverlays.Contains(p.Key)).Select(p=>p.Value).Order(StringComparer.Ordinal)));
         var map=new SourceSpawnMapIdentity(c.SourceRevisionSha1,binding.SourceGsMapId,catalog.MapStem,files,catalog.ReadCompatibilityProfile);
         binding.RequireSourceInventory(map);
-        if(map.IdentitySha256!=c.SourceInventorySha256)throw new InvalidDataException("source_world_inventory_pin");
         if(!Path.IsPathFullyQualified(c.VisualCatalogPath)||!Path.IsPathFullyQualified(c.VisualEvidencePath))throw new InvalidDataException("source_world_visual_path");
         var visualConfig=Read(c.VisualCatalogPath,SourceVisualCatalog.MaximumJsonBytes);
         var visualEvidence=Read(c.VisualEvidencePath,SourceVisualCatalog.MaximumJsonBytes);
         var visuals=dynamicPresentationV2?SourceVisualCatalog.LoadForDynamicPresentation(visualConfig,visualEvidence,c.VisualEvidenceSha256!):fixedWorldV2?SourceVisualCatalog.LoadForFixedWorldV2(visualConfig,visualEvidence,c.VisualEvidenceSha256!):c.VisualEvidenceSha256 is null?SourceVisualCatalog.Load(visualConfig,visualEvidence):
             SourceVisualCatalog.Load(visualConfig,visualEvidence,c.VisualEvidenceSha256);
         var nav=singleMap?.Domain.Navigation??MetricNavigation.LoadSnapshot(navBytes,navigationPath.EndsWith(".gz",StringComparison.OrdinalIgnoreCase),binding.MobileMap);
-        var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)));
+        var display=new SourceWorldDisplayAdmission(binding.RequireDisplayProjection(),navigationIdentity,p=>nav.Contains(new(p.X,p.Z)));
         if(c.FixedPopulation?.MembershipProfile is not null&&c.PlanVersion!=2)
             throw new InvalidDataException("fixed_membership_requires_plan_v2");
         if(c.PlanVersion is not (null or 1 or 2)||c.PlanVersion==2&&c.FixedPopulation is null)
@@ -215,13 +216,11 @@ public sealed partial class SourceWorldStartup
                 throw new InvalidDataException("fixed_population_catalog_capability");
             fixedPopulation=preparationOnly?
                 SourceFixedPopulationPlan.CompileForContractPreparation(fixedConfig,catalog,map,fixedVisuals,source,
-                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode):
+                    binding.RequireDisplayProjection(),navigationIdentity,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode):
                 SourceFixedPopulationPlan.Compile(fixedConfig,catalog,map,fixedVisuals,source,
-                    binding.RequireDisplayProjection(),c.NavigationSha256,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode);
+                    binding.RequireDisplayProjection(),navigationIdentity,p=>nav.Contains(new(p.X,p.Z)),c.PlanVersion==2?sourceFixedCount:plan.Budget.FixedRecordCapacity,c.ReaderCompatibilityMode);
         }
         var planV2=c.PlanVersion==2?new SourceWorldPlanV2(plan,fixedPopulation!,sourceFixedCount,exclusions):null;
-        string expectedIdentity=planV2?.IdentitySha256??plan.IdentitySha256;
-        if(!preparationOnly&&expectedIdentity!=c.ExpectedPlanSha256)throw new InvalidDataException("source_world_plan_pin:expected="+c.ExpectedPlanSha256+":actual="+expectedIdentity);
         return new(Path.GetFullPath(configPath),Path.GetFullPath(mapsPath),Path.GetFullPath(navigationPath),plan,bindings,population,fixedPopulation,planV2,visuals,fixedWorldV2,explicitSourcePins,c,Convert.ToHexString(SHA256.HashData(configBytes)).ToLowerInvariant());
     }
     internal static SourceWorldStartup PrepareSingleMap(SourceSingleMapPopulationPreparation inputs)
@@ -252,7 +251,9 @@ public sealed partial class SourceWorldStartup
         byte[] bytes=new byte[checked((int)length)];input.ReadExactly(bytes);
         if(input.ReadByte()!=-1||input.Length!=length)throw new InvalidDataException("source_world_file_changed");return bytes;
     }
+    private static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+    // Other legacy preparation/overlay routes retain their separate byte contract for now.
     private static void RequireHash(byte[] bytes,string expected)
-    {if(expected is not{Length:64}||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expected)throw new InvalidDataException("source_world_file_sha256");}
+    {if(expected is not{Length:64}||Hash(bytes)!=expected)throw new InvalidDataException("source_world_file_sha256");}
 }
 

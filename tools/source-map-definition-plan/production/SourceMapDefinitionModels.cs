@@ -10,7 +10,7 @@ public enum SourceMapFileObservation { LocatedByPinnedDerivedCatalog, NotLocated
 public enum SourceMapDynamicRequirement { Unknown, NotRequiredByDeclaredZeroSorts, RequiredByPositiveSorts }
 public enum SourceMapKnowledge { Unknown }
 
-/// <summary>Caller bytes are not authority. Compile snapshots and authenticates all four fixed witnesses.</summary>
+/// <summary>Caller bytes are not authority. Compile snapshots, bounds and structurally cross-checks all four inputs.</summary>
 public sealed class SourceMapDefinitionInputs(ReadOnlyMemory<byte> mapList, ReadOnlyMemory<byte> serverConfig,
     ReadOnlyMemory<byte> worldSet, ReadOnlyMemory<byte> effectiveCatalog)
 {
@@ -29,7 +29,7 @@ public sealed class SourceMapInputWitness
     internal SourceMapInputWitness(string name, SourceMapInputKind kind, int count, string sha, string? blob)
     { LogicalName = name; Kind = kind; ByteCount = count; Sha256 = sha; OriginalGitBlob = blob; }
 }
-/// <summary>A location/hash from the pinned derived catalog is not an original payload read by this plan.</summary>
+/// <summary>A location/hash declared by the derived catalog is not an original payload read by this plan.</summary>
 public sealed class SourceMapFileBinding
 {
     public string Role { get; }
@@ -176,21 +176,27 @@ public sealed class SourceMapDefinitionPlan
     public IReadOnlyList<SourceMapDefinition> Maps { get; }
     public IReadOnlyList<SourceMapStemGroup> StemGroups { get; }
     public IReadOnlyList<SourceMapInputWitness> InputWitnesses { get; }
+    public string IdentityPolicy {get;}
     public int ServerSelectedCandidateCount { get; }
     public bool RuntimeActivation => false;
     public SourceMapKnowledge AllOriginalRegionsParsed => SourceMapKnowledge.Unknown;
     private readonly ReadOnlyDictionary<int, SourceMapDefinition> byId;
     public SourceMapDefinition? Find(int sourceGsMapId) => byId.GetValueOrDefault(sourceGsMapId);
-    internal SourceMapDefinitionPlan(IEnumerable<SourceMapDefinition> maps, IEnumerable<SourceMapInputWitness> witnesses)
+    internal SourceMapDefinitionPlan(IEnumerable<SourceMapDefinition> maps,IEnumerable<SourceMapInputWitness> witnesses)
+        :this(maps,witnesses,null) { }
+    internal SourceMapDefinitionPlan(IEnumerable<SourceMapDefinition> maps, IEnumerable<SourceMapInputWitness> witnesses,
+        IEnumerable<string>? historicalIdentityWitnesses)
     {
         var ordered = maps.OrderBy(m => m.SourceGsMapId).ToArray();
         Maps = Array.AsReadOnly(ordered); byId = new(ordered.ToDictionary(m => m.SourceGsMapId));
         InputWitnesses = Array.AsReadOnly(witnesses.ToArray());
+        var identityWitnesses=historicalIdentityWitnesses?.ToArray();
+        IdentityPolicy=identityWitnesses is null?"observed-input-bytes-v1":"known-published-model-compatibility-v1";
         StemGroups = Array.AsReadOnly(ordered.GroupBy(m => m.SourceStem, StringComparer.Ordinal)
             .OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(g => new SourceMapStemGroup(g.Key, g.First().SourceStemIdentitySha256, g.Select(m => m.SourceGsMapId))).ToArray());
         ServerSelectedCandidateCount = ordered.Count(m => m.WorldsetSelection.SelectedCandidate);
         IdentitySha256 = SourceMapDefinitionCompiler.Digest(new[] { ContractVersion, SourceRevisionSha1 }
-            .Concat(InputWitnesses.Select(w => w.Sha256)).Concat(ordered.Select(m => m.IdentitySha256)).ToArray());
+            .Concat(identityWitnesses??InputWitnesses.Select(w => w.Sha256)).Concat(ordered.Select(m => m.IdentitySha256)).ToArray());
     }
 }

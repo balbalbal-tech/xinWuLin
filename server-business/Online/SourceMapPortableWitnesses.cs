@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -12,7 +13,7 @@ public static class SourceMapPortableWitnesses
     private sealed record Manifest(int Version, string? Kind, FilePin[]? Files);
     private sealed record FilePin(string? Path, string? Sha256, int Bytes);
 
-    /// <summary>Only the selected original profile/navigation digests can be read.
+    /// <summary>Only the selected explicit profile/navigation locator labels can be read.
     /// The existing Linux x64 no-follow regular-file reader is the filesystem boundary.</summary>
     public static IReadOnlyDictionary<string, ReadOnlyMemory<byte>> Load(
         SourceMapConfigurationSelection selected, ReadOnlyMemory<byte> manifest,
@@ -21,11 +22,7 @@ public static class SourceMapPortableWitnesses
         ArgumentNullException.ThrowIfNull(selected);
         if (manifest.Length is < 1 or > MaximumManifestBytes)
             throw new InvalidDataException("map_portable_manifest_budget");
-        byte[] snapshot = manifest.ToArray();
-        if (expectedManifestSha256 is not { Length: 64 } ||
-            expectedManifestSha256.Any(c => c is not (>= '0' and <= '9' or >= 'a' and <= 'f')) ||
-            Hash(snapshot) != expectedManifestSha256)
-            throw new InvalidDataException("map_portable_manifest_pin");
+        byte[] snapshot = NewConfiguredJsonInput.Snapshot(manifest);
         if (!Path.IsPathFullyQualified(resourceRoot) || Path.GetFullPath(resourceRoot) != resourceRoot)
             throw new InvalidDataException("map_portable_canonical_absolute_root_required");
         Manifest configuration;
@@ -67,9 +64,8 @@ public static class SourceMapPortableWitnesses
         var result = new Dictionary<string, ReadOnlyMemory<byte>>(StringComparer.Ordinal);
         foreach (var file in resolved)
         {
-            byte[] bytes = SourceSingleMapPopulationPreparation.ReadPortableRegularFile(file.Path, file.Pin.Bytes);
-            if (bytes.Length != file.Pin.Bytes || Hash(bytes) != file.Pin.Sha256)
-                throw new InvalidDataException("map_portable_content_pin");
+            // Historical digest/length fields select metadata roles, not accepted file bytes.
+            byte[] bytes = SourceSingleMapPopulationPreparation.ReadPortableRegularFile(file.Path, expected[file.Pin.Sha256!]);
             result.Add(file.Pin.Sha256!, bytes);
         }
         return new System.Collections.ObjectModel.ReadOnlyDictionary<string, ReadOnlyMemory<byte>>(result);

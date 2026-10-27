@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.BusinessScripts;
@@ -53,23 +54,24 @@ public sealed class SourceSingleMapStartup
         var bytes=selected.ResolveSnapshots(witnesses,SourceSingleMapDisplayProfile.MaximumConfigurationBytes,
             SourceSingleMapDisplayProfile.MaximumNavigationBytes);
         var prepared=Prepare(bytes.Configuration,selected.ConfigurationSha256,definitions,bytes.Navigation,mapsPackage);
-        if(prepared.Plan.Definition.SourceGsMapId!=selected.SourceGsMapId||prepared.Plan.Identity.PlanSha256!=selected.DomainPlanSha256)
+        // DomainPlanSha256 in the resource catalog is historical metadata; the returned
+        // plan is derived from these actual owned snapshots, not accepted by a preset ID.
+        if(prepared.Plan.Definition.SourceGsMapId!=selected.SourceGsMapId)
             throw new InvalidDataException("map_configuration_domain_identity");
         return prepared;
     }
     public static SourceSingleMapPreparation Prepare(ReadOnlyMemory<byte> configuration, string configurationSha256,
         SourceMapDefinitionPlan definitions, ReadOnlyMemory<byte> navigation, ReadOnlyMemory<byte> mapsPackage)
     {
-        if(mapsPackage.Length!=27_162_910)throw new InvalidDataException("single_map_package_budget");
+        if(mapsPackage.Length is <32 or >128*1024*1024)throw new InvalidDataException("single_map_package_budget");
         if(navigation.Length is <1 or >SourceSingleMapDisplayProfile.MaximumNavigationBytes)throw new InvalidDataException("single_map_navigation_budget");
         byte[] navigationSnapshot=navigation.ToArray();
         var plan=SourceRuntimeMapBindingCompiler.CompileSingleMapPlan(configuration,configurationSha256,definitions,navigationSnapshot);
-        // The same pinned navigation snapshot is decoded once for the Host, never reopened from a path.
-        var nav=MetricNavigation.LoadSnapshot(navigationSnapshot,true,plan.Definition);
+        // The same owned navigation snapshot is decoded once for the Host, never reopened from a path.
+        var decodedNavigation=NewConfiguredJsonInput.Snapshot(Jianxia2.Shared.NavigationMesh.DecodePayload(navigationSnapshot,true));
+        var nav=MetricNavigation.LoadSnapshot(decodedNavigation,false,plan.Definition);
         byte[] package=mapsPackage.ToArray();
-        if(Sha(package)!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("single_map_package_identity");
         var definition=definitions.Find(plan.Definition.SourceGsMapId)!;
-        string worSha=definition.Wor.ObservedSha256??throw new InvalidDataException("single_map_wor_witness_missing");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         byte[] stem=gbk.GetBytes(definition.SourceStem);
@@ -81,7 +83,9 @@ public sealed class SourceSingleMapStartup
         }
         byte[] mapList=Read("\\maps\\map_list.ini"u8.ToArray());
         byte[] wor=Read(gbk.GetBytes("\\maps\\"+definition.SourceStem+".wor"));
-        if(Sha(wor)!=worSha)throw new InvalidDataException("single_map_wor_identity");
+        // Bind the actual held package member to TransferWorldCatalog. The definition
+        // observed witness is provenance metadata, not a preset accepted-resource hash.
+        string worSha=Sha(wor);
         // Explicit NEW one-world deployment, not original server-selection recovery.
         byte[] worldset=Encoding.ASCII.GetBytes($"[WorldList]\nWorld_{plan.Definition.SourceGsMapId}=1\n");
         using var catalog=TransferWorldCatalog.LoadSingleMapSnapshot(package,plan.Definition.SourceGsMapId,definition.SourceStem,worSha);

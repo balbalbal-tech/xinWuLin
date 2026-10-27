@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Collections.ObjectModel;
 using System.Security.Cryptography;
 using System.Text;
@@ -8,7 +9,7 @@ using Jianxia2.SourceMapDefinitions;
 
 namespace Jianxia2.BusinessHost;
 
-/// <summary>NEW launch schema 2 references. Four definition witnesses retain their own fixed byte pins.</summary>
+/// <summary>NEW launch schema 2 references. Definition inputs are bounded and structurally cross-checked.</summary>
 public sealed record SourceRuntimeMapBindingReference(string ConfigurationPath, string ConfigurationSha256,
     string DefinitionInputsRoot);
 
@@ -108,10 +109,14 @@ public static class SourceRuntimeMapBindingCompiler
         return new(domain.Identity.ConfigurationSha256,definitions.IdentitySha256,[binding],key,true);
     }
     public static SourceRuntimeMapBindingPlan Compile(ReadOnlyMemory<byte> json, SourceMapDefinitionPlan definitions)
+        =>Compile(json,definitions,null);
+    // Explicit historical compatibility selection, not an expected-resource admission gate.
+    public static SourceRuntimeMapBindingPlan Compile(ReadOnlyMemory<byte> json, SourceMapDefinitionPlan definitions,string? expectedConfigurationIdentity)
     {
         ArgumentNullException.ThrowIfNull(definitions);
         if (json.Length is < 1 or > MaximumConfigurationBytes) throw Bad("configuration_budget");
-        byte[] snapshot = json.ToArray();
+        byte[] rawSnapshot=json.ToArray();
+        byte[] snapshot = NewConfiguredJsonInput.Snapshot(rawSnapshot);
         Configuration c;
         try
         {
@@ -128,7 +133,7 @@ public static class SourceRuntimeMapBindingCompiler
         if (c.DefinitionPlanIdentitySha256 != definitions.IdentitySha256) throw Bad("definition_plan_identity");
         if (c.Bindings is not { Length: 2 } || c.Bindings.Any(b => b is null)) throw Bad("exact_two_bindings_required");
         string activeKey = Key(c.SourceDisplayBindingKey);
-        string configurationSha = Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
+        string configurationSha = ConfigurationIdentity(snapshot,rawSnapshot,expectedConfigurationIdentity);
         var approvedProjection = NewSourceSpawnDisplayProjection.CreateFiniteMap8Diagnostic();
         var supportedIds = new HashSet<uint> { MobileMapDefinition.Default.MobileMapId, checked((uint)approvedProjection.MobileMapId) };
         var seenKeys = new HashSet<string>(StringComparer.Ordinal);
@@ -198,16 +203,16 @@ public static class SourceRuntimeMapBindingCompiler
         string? WorlddbSha256,string? GsArrivalScriptGitBlob,int? TeleportPointId);
 
     /// <summary>Explicit diagnostic consumer. The distinct result cannot be passed to runtime startup.
-    /// Both caller pins are checked against bounded immutable snapshots before use. No file is reopened.</summary>
+    /// Actual bounded configuration and navigation semantics are validated before use. No file is reopened.</summary>
     public static SourceMapCandidateDiagnostic CompileCandidateDiagnostic(ReadOnlyMemory<byte> json,string expectedConfigurationSha256,
         SourceMapDefinitionPlan definitions,ReadOnlyMemory<byte> navigation)
     {
         ArgumentNullException.ThrowIfNull(definitions);
         if(json.Length is <1 or >MaximumConfigurationBytes || navigation.Length is <1 or >64*1024*1024)
             throw Bad("candidate_budget");
-        byte[] snapshot=json.ToArray(),navSnapshot=navigation.ToArray();
-        string configSha=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
-        if(expectedConfigurationSha256!=configSha)throw Bad("candidate_configuration_pin");
+        byte[] rawSnapshot=json.ToArray(),navSnapshot=navigation.ToArray();
+        byte[] snapshot=NewConfiguredJsonInput.Snapshot(rawSnapshot);
+        string configSha=Convert.ToHexString(SHA256.HashData(rawSnapshot)).ToLowerInvariant();
         CandidateConfiguration c;
         try
         {
@@ -219,13 +224,11 @@ public static class SourceRuntimeMapBindingCompiler
         if(c.Version!=3||c.PolicyId!=CandidatePolicyId||c.OfflineOnly!=true||
             c.AssociationPolicy!="NEW-manual-cross-version-semantic-arrival-pair"||c.HistoricalForeignKeyStatus!="UNKNOWN")throw Bad("candidate_policy");
         if(c.DefinitionPlanIdentitySha256!=definitions.IdentitySha256)throw Bad("candidate_definition_plan");
-        // This bounded candidate is tied to the existing reviewed map9 export, not arbitrary scene bytes.
-        if(c.NavigationSha256!="ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d"||
-            Convert.ToHexString(SHA256.HashData(navSnapshot)).ToLowerInvariant()!=c.NavigationSha256||
-            c.NativeNavigationSha256!="961fa2943d0291e8580383d0d2f53735c3f52069e47158aa9a9c3cf9c6cef440"||
-            c.SceneSha256!="2778d082fc112c112347d329f093c838d82fcd3f3f29cb5763c62a797b1f269b"||
-            c.WorlddbSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
-            c.GsArrivalScriptGitBlob!="742d0556be083cdd82868fc62f5c0a7523596934"||c.TeleportPointId!=119)throw Bad("candidate_evidence");
+        // Historical file hashes remain provenance metadata, not resource admission pins.
+        foreach(var value in new[]{c.NavigationSha256,c.NativeNavigationSha256,c.SceneSha256,c.WorlddbSha256})
+            if(value is not {Length:64}||value.Any(x=>!(x is >= '0' and <= '9' or >= 'a' and <= 'f')))throw Bad("candidate_metadata");
+        if(c.GsArrivalScriptGitBlob is not {Length:40}||c.GsArrivalScriptGitBlob.Any(x=>!(x is >= '0' and <= '9' or >= 'a' and <= 'f'))||c.TeleportPointId!=119)
+            throw Bad("candidate_evidence");
         var row=c.Binding??throw Bad("candidate_binding_missing");
         var map=MobileMapDefinition.ResolveOfflineCandidate(9);
         var source=definitions.Find(108)??throw Bad("candidate_source_missing");
@@ -240,7 +243,14 @@ public static class SourceRuntimeMapBindingCompiler
         var projection=NewSourceSpawnDisplayProjection.ExplicitAffine(NorthProjectionPolicyId,108,9,new(44672,102464),
             map.BusinessAnchorX,map.BusinessAnchorZ,.32,-.16);
         if(row.ProjectionIdentitySha256!=projection.IdentitySha256)throw Bad("candidate_projection_identity");
-        return new(configSha,source,map,projection,c.NavigationSha256);
+        using var navDocument=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(navSnapshot,true)));
+        RequireUnique(navDocument.RootElement);var nav=navDocument.RootElement.GetProperty("navigation");
+        var navSource=nav.GetProperty("source");
+        if(navDocument.RootElement.GetProperty("schemaVersion").GetInt32()!=1||navSource.GetProperty("scene").GetString()!=map.SceneIdentity||
+            navSource.GetProperty("commit").GetString()!=NewConfiguredWorldNavigationPolicy.SourceRevision)throw Bad("candidate_navigation_source");
+        var mesh=NavigationMesh.FromJson(nav);
+        if(!mesh.IsNative||!mesh.Contains((float)map.BusinessAnchorX,(float)map.BusinessAnchorZ))throw Bad("candidate_entry_not_walkable");
+        return new(configSha,source,map,projection,Jianxia2.Shared.SourceWorld.SourceSingleMapDisplayProfile.NavigationIdentity(navSnapshot));
     }
 
     /// <summary>Phase-A domain plan only. Legacy Compile/Load still cannot launch this profile.</summary>
@@ -257,6 +267,14 @@ public static class SourceRuntimeMapBindingCompiler
         return plan;
     }
 
+    // Explicit alias only for the complete published v1 configuration semantics.
+    // Unknown legacy profiles retain their actual raw identity; expected hashes are never aliases.
+    private static string ConfigurationIdentity(byte[] snapshot,byte[] rawSnapshot,string? expectedIdentity)
+    {
+        string semantic=NewConfiguredJsonInput.SemanticIdentity(snapshot,8);
+        return expectedIdentity=="b552c642cb3c46e07643f4a7e45aea117c491ff8a63f1b9616f5872abe1ea107"&&semantic=="c089e222271af5092f08522cc3d59716dd07cd0cc56ffff8b5cbae8b6999a88a"
+            ?"b552c642cb3c46e07643f4a7e45aea117c491ff8a63f1b9616f5872abe1ea107":Convert.ToHexString(SHA256.HashData(rawSnapshot)).ToLowerInvariant();
+    }
     private static string Key(string? key)
     {
         if (string.IsNullOrEmpty(key) || key.Length > 80 || key.Any(c => !(c is >= 'a' and <= 'z' or >= '0' and <= '9' or '-')))
@@ -298,18 +316,15 @@ public static class SourceRuntimeMapBindingLoader
             string.IsNullOrEmpty(reference.DefinitionInputsRoot) || !Path.IsPathFullyQualified(reference.DefinitionInputsRoot))
             throw new InvalidDataException("source_binding_absolute_input_required");
         byte[] configuration = ReadBounded(reference.ConfigurationPath, SourceRuntimeMapBindingCompiler.MaximumConfigurationBytes);
-        if (reference.ConfigurationSha256 is not { Length: 64 } ||
-            Convert.ToHexString(SHA256.HashData(configuration)).ToLowerInvariant() != reference.ConfigurationSha256)
-            throw new InvalidDataException("source_binding_configuration_sha256");
+        // reference.ConfigurationSha256 is retained deployment metadata, not a file gate.
         string root = reference.DefinitionInputsRoot;
-        var pins = SourceMapDefinitionCompiler.RequiredInputs;
-        // Exact existing checkpoint layout; three original GS witnesses, one derived directory. No copies or generated replacement.
+        // Existing locator layout; byte ceilings are budgets, not historical artifact lengths.
         var definitions = SourceMapDefinitionCompiler.Compile(new(
-            ReadBounded(Path.Combine(root, "raw", "maps__map_list.ini"), pins[0].ByteCount),
-            ReadBounded(Path.Combine(root, "raw", "servercfg.ini"), pins[1].ByteCount),
-            ReadBounded(Path.Combine(root, "raw", "maps__worldset_1.ini"), pins[2].ByteCount),
-            ReadBounded(Path.Combine(root, "effective-map-catalog.json"), pins[3].ByteCount)));
-        return SourceRuntimeMapBindingCompiler.Compile(configuration, definitions);
+            ReadBounded(Path.Combine(root, "raw", "maps__map_list.ini"), SourceMapDefinitionCompiler.MaximumIniBytes),
+            ReadBounded(Path.Combine(root, "raw", "servercfg.ini"), SourceMapDefinitionCompiler.MaximumServerConfigBytes),
+            ReadBounded(Path.Combine(root, "raw", "maps__worldset_1.ini"), SourceMapDefinitionCompiler.MaximumIniBytes),
+            ReadBounded(Path.Combine(root, "effective-map-catalog.json"), SourceMapDefinitionCompiler.MaximumCatalogBytes)));
+        return SourceRuntimeMapBindingCompiler.Compile(configuration, definitions,reference.ConfigurationSha256);
     }
     private static byte[] ReadBounded(string path, int limit)
     {

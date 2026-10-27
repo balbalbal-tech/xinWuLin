@@ -38,9 +38,10 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if (navigation.Length is < 1 or > SourceSingleMapDisplayProfile.MaximumNavigationBytes)
             throw new InvalidDataException("single_map_player_navigation_budget");
         byte[] bytes = navigation.ToArray();
-        string sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
-        if (sha != plan.Identity.NavigationSha256) throw new InvalidDataException("single_map_player_navigation_pin");
-        using var document = System.Text.Json.JsonDocument.Parse(NavigationMesh.DecodePayload(bytes, true));
+        string rawSha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
+        if (rawSha != plan.Identity.NavigationSha256 && SourceSingleMapDisplayProfile.NavigationIdentity(bytes) != plan.Identity.NavigationSha256)
+            throw new InvalidDataException("single_map_player_navigation_pin");
+        using var document = System.Text.Json.JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(bytes, true)));
         var mesh = NavigationMesh.FromJson(document.RootElement.GetProperty("navigation"));
         if (!mesh.IsNative || !mesh.Contains((float)plan.Definition.SpawnX, (float)plan.Definition.SpawnZ))
             throw new InvalidDataException("single_map_player_navigation_entry");

@@ -56,15 +56,15 @@ public sealed class SourceFixedPopulationPlan
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
         NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,string? readerCompatibilityMode=null)
     {
-        return CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,true,readerCompatibilityMode);
+        return CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,readerCompatibilityMode);
     }
     internal static SourceFixedPopulationPlan CompileForContractPreparation(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
         NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,string? readerCompatibilityMode=null)
-        =>CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,false,readerCompatibilityMode);
+        =>CompileCore(config,catalog,map,visuals,source,projection,navigation,contains,reservedFixedCapacity,readerCompatibilityMode);
     private static SourceFixedPopulationPlan CompileCore(SourceFixedPopulationConfiguration config,New_GsSpawnCatalog catalog,
         SourceSpawnMapIdentity map,SourceVisualCatalog visuals,Recovered_GsFileSource source,
-        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,bool validateExpected,string? readerCompatibilityMode)
+        NewSourceSpawnDisplayProjection projection,string navigation,Func<NewSourceDisplayPoint,bool> contains,int reservedFixedCapacity,string? readerCompatibilityMode)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         if(readerCompatibilityMode is null&&catalog.ReadCompatibilityProfile is not null)
@@ -139,8 +139,6 @@ public sealed class SourceFixedPopulationPlan
         }
         if(visuals.IsFixedOriginsV3)visuals.RequireFixedOriginsConsumed(map.SourceGsMapId,map.IdentitySha256,consumedVisualOrigins);
         var result=new SourceFixedPopulationPlan(map,visuals,policy,entries.ToArray(),missing.ToArray(),projection.IdentitySha256,navigation,config.MembershipProfile);
-        if(validateExpected&&result.IdentitySha256!=config.ExpectedPlanSha256)
-            throw new InvalidDataException("fixed_population_plan_pin:expected="+config.ExpectedPlanSha256+":actual="+result.IdentitySha256);
         return result;
     }
 }

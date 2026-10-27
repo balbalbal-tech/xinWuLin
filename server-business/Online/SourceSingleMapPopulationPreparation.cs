@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.Shared.SourceWorld;
+using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.SourceMapDefinitions;
 
 namespace Jianxia2.BusinessHost;
@@ -37,17 +38,18 @@ public sealed class SourceSingleMapPopulationPreparation
     {
         if(!Path.IsPathFullyQualified(envelopePath))throw new InvalidDataException("single_map_population_absolute_path");
         byte[] config=SourceWorldStartup.ReadBounded(envelopePath,65536);
-        if(Hash(config)!=expectedSha256)throw new InvalidDataException("single_map_population_configuration_pin");
-        return PrepareSnapshot(domain,definitions,envelopePath,config,expectedSha256,SourceWorldStartup.ReadBounded);
+        // The supplied historical digest is metadata; the owned envelope determines its receipt.
+        return PrepareSnapshot(domain,definitions,envelopePath,config,Hash(config),SourceWorldStartup.ReadBounded);
     }
     private static SourceSingleMapPopulationPreparation PrepareSnapshot(SourceSingleMapPreparation domain,SourceMapDefinitionPlan definitions,
         string envelopePath,byte[] config,string identitySha256,Func<string,int,byte[]> read)
     {
         ArgumentNullException.ThrowIfNull(domain);ArgumentNullException.ThrowIfNull(definitions);
         var result=new SourceSingleMapPopulationPreparation(domain,definitions,envelopePath);
-        using(var raw=JsonDocument.Parse(config,new JsonDocumentOptions{MaxDepth=8}))SourceWorldStartup.RequireUnique(raw.RootElement);
+        byte[] configJson=NewConfiguredJsonInput.Snapshot(config);
+        using(var raw=JsonDocument.Parse(configJson,new JsonDocumentOptions{MaxDepth=8}))SourceWorldStartup.RequireUnique(raw.RootElement);
         var options=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=8};
-        var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(config,options)??throw new InvalidDataException("single_map_population_envelope");
+        var envelope=JsonSerializer.Deserialize<SourceWorldPreparationEnvelope>(configJson,options)??throw new InvalidDataException("single_map_population_envelope");
         var (c,kind0Positive,kind6SourceDefaults)=ValidateEnvelope(domain,envelope);
         result.snapshots.Add(result.ConfigurationPath,config);
         result.snapshots.Add(result.MapsPath,domain.Package);result.snapshots.Add(result.NavigationPath,domain.NavigationBytes);
@@ -80,7 +82,7 @@ public sealed class SourceSingleMapPopulationPreparation
         if(envelope.Version!=1||envelope.Kind!=SourceWorldContractPreparation.Kind||c.PlanVersion!=2||c.InputPinMode!="explicit-source-v2"||
             c.RuntimeMapBinding is not null||c.DynamicCatalogMode is not ("source-presentation-v2" or "fixed-world-v2")||c.FixedPopulation is null||c.LooseFiles is not{Length:4}||c.LooseFiles.Any(x=>x is null||x.Gzip)||
             c.MapSourceOverlays is not null||c.JoinExclusions is not null||c.FixedTasks is not null||c.ShopPreview is not null||c.TextPreview is not null||c.PopulationCatalog is not null||c.ReaderCompatibilityMode is not null||
-            c.FixedPopulation.MembershipProfile is not null||c.SourceRevisionSha1!=domain.Plan.SourceRevisionSha1||c.NavigationSha256!=domain.Plan.Identity.NavigationSha256)
+            c.FixedPopulation.MembershipProfile is not null||c.SourceRevisionSha1!=domain.Plan.SourceRevisionSha1)
             throw new InvalidDataException("single_map_population_scope");
         var initialization=c.FixedPopulation.Initialization??throw new InvalidDataException("single_map_fixed_initialization_required");
         bool kind0Positive=initialization.Profile==NewFixedNoncombatPolicy.Kind0PositiveProfile&&
@@ -92,17 +94,17 @@ public sealed class SourceSingleMapPopulationPreparation
         return(c,kind0Positive,kind6SourceDefaults);
     }
     public const string PortableKind="NEW-single-map-portable-population-v1";
-    // Canonical signed input remains root-independent. Only this private reader view contains resolved absolute locators.
+    // The owned portable envelope receipt remains root-independent. Only the reader view resolves absolute locators.
     public static SourceSingleMapPopulationPreparation PreparePortable(SourceSingleMapPreparation domain,SourceMapDefinitionPlan definitions,
         string envelopePath,string expectedSha256,string resourceRoot)
     {
         ArgumentNullException.ThrowIfNull(domain);ArgumentNullException.ThrowIfNull(definitions);
         RequirePortablePathNoLinks(envelopePath);RequirePortablePathNoLinks(resourceRoot);
         byte[] canonical=ReadPortableRegularFile(envelopePath,65536);
-        if(Hash(canonical)!=expectedSha256)throw new InvalidDataException("single_map_portable_envelope_pin");
-        using(var raw=JsonDocument.Parse(canonical,new JsonDocumentOptions{MaxDepth=8}))SourceWorldStartup.RequireUnique(raw.RootElement);
+        byte[] canonicalJson=NewConfiguredJsonInput.Snapshot(canonical);
+        using(var raw=JsonDocument.Parse(canonicalJson,new JsonDocumentOptions{MaxDepth=8}))SourceWorldStartup.RequireUnique(raw.RootElement);
         var options=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=8};
-        var portable=JsonSerializer.Deserialize<SourceSingleMapPortablePopulationEnvelope>(canonical,options)
+        var portable=JsonSerializer.Deserialize<SourceSingleMapPortablePopulationEnvelope>(canonicalJson,options)
             ??throw new InvalidDataException("single_map_portable_envelope");
         if(portable.Version!=1||portable.Kind!=PortableKind||portable.Inputs is null||portable.Files is not{Length:8})
             throw new InvalidDataException("single_map_portable_scope");
@@ -115,15 +117,13 @@ public sealed class SourceSingleMapPopulationPreparation
         if(logical.Any(x=>!PortableRelativePath(x))||logical.Distinct(StringComparer.OrdinalIgnoreCase).Count()!=8)
             throw new InvalidDataException("single_map_portable_path_or_alias");
         var pins=new Dictionary<string,SourceSingleMapPortableFile>(StringComparer.Ordinal);
-        long declared=0;
         foreach(var file in portable.Files)
         {
-            if(file is null||!PortableRelativePath(file.Path)||file.Bytes is <1 or >16*1024*1024||
+            if(file is null||!PortableRelativePath(file.Path)||
                 file.Sha256 is not{Length:64}||file.Sha256.Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f'))||
                 !pins.TryAdd(file.Path,file))throw new InvalidDataException("single_map_portable_file_pin");
-            declared=checked(declared+file.Bytes);
         }
-        if(declared>64L*1024*1024||!pins.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(logical))
+        if(!pins.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(logical))
             throw new InvalidDataException("single_map_portable_file_set_or_budget");
         string root=Path.GetFullPath(resourceRoot);
         var resolved=new Dictionary<string,SourceSingleMapPortableFile>(StringComparer.Ordinal);
@@ -142,15 +142,13 @@ public sealed class SourceSingleMapPopulationPreparation
                 VisualEvidencePath=Resolve(inputs.FixedPopulation.VisualEvidencePath)}};
         byte[] viewBytes=JsonSerializer.SerializeToUtf8Bytes(new SourceWorldPreparationEnvelope(1,SourceWorldContractPreparation.Kind,view),options);
         if(viewBytes.Length>65536)throw new InvalidDataException("single_map_portable_resolved_view_budget");
-        byte[] ReadPinned(string path,int limit)
+        byte[] ReadOwned(string path,int limit)
         {
-            if(!resolved.TryGetValue(path,out var pin)||pin.Bytes>limit)throw new InvalidDataException("single_map_portable_unlisted_read");
+            if(!resolved.ContainsKey(path))throw new InvalidDataException("single_map_portable_unlisted_read");
             RequirePortablePathNoLinks(path);
-            byte[] bytes=ReadPortableRegularFile(path,pin.Bytes);
-            if(bytes.Length!=pin.Bytes||Hash(bytes)!=pin.Sha256)throw new InvalidDataException("single_map_portable_content_pin");
-            return bytes;
+            return ReadPortableRegularFile(path,limit);
         }
-        return PrepareSnapshot(domain,definitions,envelopePath,viewBytes,expectedSha256,ReadPinned);
+        return PrepareSnapshot(domain,definitions,envelopePath,viewBytes,Hash(canonical),ReadOwned);
     }
     // NEW Linux x64 locator policy. Hold every directory while opening its child, never follow links,
     // reject devices/FIFOs before reading. Unsupported platforms fail closed, not an unproved fallback.

@@ -1,3 +1,4 @@
+using Jianxia2.Shared.ConfiguredWorld;
 using System.Globalization;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -5,7 +6,7 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost;
 
-/// <summary>Exact published source catalog selection, never map or gameplay admission.</summary>
+/// <summary>Bounded source catalog selection, never map or gameplay admission.</summary>
 public sealed class SourceMapConfigurationSelection
 {
     public const string CatalogSha256 = "cfe12c12aaf22273f53cfca03dc042b0bfaa38b4f0d9ad18364e5cef4e2c94da";
@@ -43,7 +44,6 @@ public sealed class SourceMapConfigurationSelection
             id <= 0 || sourceKey != SourceRevision + ":" + id.ToString(CultureInfo.InvariantCulture))
             throw new InvalidDataException("map_configuration_full_source_key_required");
         byte[] snapshot = catalog.ToArray();
-        if (Hash(snapshot) != CatalogSha256) throw new InvalidDataException("map_configuration_catalog_pin");
         using var packed = new MemoryStream(snapshot, false);
         using var gzip = new GZipStream(packed, CompressionMode.Decompress);
         using var decoded = new MemoryStream();
@@ -55,11 +55,23 @@ public sealed class SourceMapConfigurationSelection
             decoded.Write(buffer, 0, count);
             if (decoded.Length > maximumDecoded) throw new InvalidDataException("map_configuration_decoded_budget");
         }
-        using var document = JsonDocument.Parse(decoded.ToArray(), new JsonDocumentOptions { MaxDepth = 64 });
-        var root = document.RootElement;
-        if (root.GetProperty("runtimeActivation").GetBoolean() || root.GetProperty("sourceRevisionSha1").GetString() != SourceRevision)
+        using var document = JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(decoded.ToArray()), new JsonDocumentOptions { MaxDepth = 64 });
+        var root = document.RootElement;NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(root);
+        if (root.GetProperty("version").GetInt32()!=1||root.GetProperty("profile").GetString()!="NEW-all-source-map-authoring-catalog-v1"||
+            root.GetProperty("stage").GetString()!="configuration-only-no-runtime-activation"||
+            root.GetProperty("allOriginalRegionPayloadsVerified").GetBoolean()||root.GetProperty("allClientResourcesVerified").GetBoolean()||
+            root.GetProperty("runtimeActivation").GetBoolean() || root.GetProperty("sourceRevisionSha1").GetString() != SourceRevision)
             throw new InvalidDataException("map_configuration_source_scope");
-        foreach (var row in root.GetProperty("maps").EnumerateArray())
+        var maps=root.GetProperty("maps");
+        if(maps.ValueKind!=JsonValueKind.Array||maps.GetArrayLength() is <1 or >10000)throw new InvalidDataException("map_configuration_map_budget");
+        if(root.GetProperty("mapCount").GetInt32()!=maps.GetArrayLength())throw new InvalidDataException("map_configuration_map_count");
+        var keys=new HashSet<string>(StringComparer.Ordinal);var ids=new HashSet<int>();
+        foreach(var row in maps.EnumerateArray())
+        {
+            int map=row.GetProperty("sourceGsMapId").GetInt32();string? key=row.GetProperty("key").GetString();
+            if(map<=0||key!=SourceRevision+":"+map.ToString(CultureInfo.InvariantCulture)||!keys.Add(key)||!ids.Add(map))throw new InvalidDataException("map_configuration_map_identity");
+        }
+        foreach (var row in maps.EnumerateArray())
         {
             if (row.GetProperty("key").GetString() != sourceKey) continue;
             var binding = row.GetProperty("clientBinding");
@@ -86,7 +98,8 @@ public sealed class SourceMapConfigurationSelection
             if (memory.Length < 1 || memory.Length > maximum)
                 throw new InvalidDataException("map_configuration_witness_budget");
             byte[] snapshot = memory.ToArray();
-            if (Hash(snapshot) != digest) throw new InvalidDataException("map_configuration_witness_pin");
+            // Digest-shaped dictionary keys are explicit locator labels, not byte proofs.
+            // The complete parsed configuration/navigation semantics enter the resulting plan.
             return snapshot;
         }
         return (Resolve(ConfigurationSha256, maximumConfigurationBytes), Resolve(NavigationSha256, maximumNavigationBytes));

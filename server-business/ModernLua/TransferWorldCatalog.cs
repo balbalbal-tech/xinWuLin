@@ -11,12 +11,13 @@ public sealed record TransferWorldInfo(int Map,string Stem,string WorSha256,int 
 /// Repeated identical optional INI assignments are counted; conflicting values are unavailable.</summary>
 public sealed record TransferWorldAvailability(int Map,string? Stem,string Status,int MapAssignments,int WorldsetAssignments,string? WorldsetValue,TransferWorldInfo? Resource);
 
-/// <summary>Four default held worlds, plus explicitly requested source-verified resources.
+/// <summary>Four default held worlds, plus explicitly requested bounded source resources.
 /// Not a terrain collision engine, original KSubWorld startup, NPC parser or ServerReady flag.</summary>
 public sealed class TransferWorldCatalog : IDisposable
 {
+    // Historical WorldProfile/save compatibility ID, not a digest attestation of loaded package bytes.
     public const string PackageSha256="97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585";
-    private const int PackageBytes=27_162_910;
+    private const int MaxPackageBytes=128*1024*1024;
     // Operational safety budgets, not recovered per-world engine limits.
     public const int MaxAdditionalWorlds=64;
     public const int MaxOptionalRectangleCells=2048;
@@ -35,13 +36,13 @@ public sealed class TransferWorldCatalog : IDisposable
     private TransferWorldCatalog(){}
 
     /// <summary>Default loading remains the original four worlds. Optional positive map IDs are
-    /// normalized to unique ascending IDs and read from this exact verified package only.
+    /// normalized to unique ascending IDs and read from the supplied bounded package only.
     /// Missing/disabled/conflicting optional assignments appear in SnapshotAvailability and
     /// never become active. Missing individual region members are counted, never synthesized.</summary>
     public static TransferWorldCatalog Load(string packagePath,IReadOnlyCollection<int>? additionalWorlds=null)
         => LoadCore(ReadPackage(packagePath), additionalWorlds, null);
 
-    // Same pinned original package; a single-map Host must not silently retain the four legacy worlds.
+    // Same bounded package snapshot; a single-map Host must not silently retain the four legacy worlds.
     public static TransferWorldCatalog LoadSingleMapSnapshot(ReadOnlyMemory<byte> package, int sourceMapId,
         string sourceStem, string expectedWorSha256)
     {
@@ -54,24 +55,26 @@ public sealed class TransferWorldCatalog : IDisposable
     }
     private static byte[] ReadPackage(string packagePath)
     {
-        byte[] bytes=new byte[PackageBytes];
-        // One handle supplies the length-checked and hashed bytes subsequently parsed.
-        using(var stream=new FileStream(packagePath,FileMode.Open,FileAccess.Read,FileShare.Read))
-        {
-            if(stream.Length!=PackageBytes)throw new InvalidDataException("map_package_size_mismatch");
-            stream.ReadExactly(bytes);
-            if(stream.ReadByte()!=-1)throw new InvalidDataException("map_package_size_mismatch");
-        }
+        using var stream=new FileStream(packagePath,FileMode.Open,FileAccess.Read,FileShare.Read);
+        return ReadPackageSnapshot(stream);
+    }
+    private static byte[] ReadPackageSnapshot(Stream stream)
+    {
+        // One handle, bounded before allocation; EOF checks reject growth/truncation.
+        long length=stream.Length;
+        if(length is <32 or >MaxPackageBytes)throw new InvalidDataException("map_package_budget");
+        byte[] bytes=new byte[(int)length];
+        stream.ReadExactly(bytes);
+        if(stream.ReadByte()!=-1)throw new InvalidDataException("map_package_changed_while_reading");
         return bytes;
     }
     private static TransferWorldCatalog LoadCore(ReadOnlyMemory<byte> package, IReadOnlyCollection<int>? additionalWorlds,
         (int Map, string Stem)? singleWorld)
     {
         int[] requested=NormalizeAdditionalWorlds(additionalWorlds);
-        if(package.Length!=PackageBytes)throw new InvalidDataException("map_package_size_mismatch");
-        byte[] bytes=package.ToArray();
-        if(Hash(bytes)!=PackageSha256)throw new InvalidDataException("map_package_hash_mismatch");
-        var archive=new Recovered_KapkArchive(bytes);
+        if(package.Length is <32 or >MaxPackageBytes)throw new InvalidDataException("map_package_budget");
+        // The parser owns one private snapshot and checks package structure/CRC/decode bounds.
+        var archive=new Recovered_KapkArchive(package.Span);
         var catalog=new TransferWorldCatalog();
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         Encoding gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
@@ -204,7 +207,9 @@ public sealed class TransferWorldCatalog : IDisposable
         string? current=null;
         List<byte[]> matches=[];
         // Match byte-preserving text first; unrelated source comments may not be valid GBK.
-        foreach(string raw in Encoding.Latin1.GetString(bytes).Split('\n'))
+        ReadOnlySpan<byte> text=bytes;
+        if(text.StartsWith(new byte[]{0xef,0xbb,0xbf}))text=text[3..];
+        foreach(string raw in Encoding.Latin1.GetString(text).Split('\n'))
         {
             string line=raw.Trim(' ','\t','\r');if(line.Length==0||line.StartsWith(';'))continue;
             if(line.StartsWith('[')&&line.EndsWith(']')){current=line[1..^1];continue;}
