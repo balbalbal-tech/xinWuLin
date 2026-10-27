@@ -93,6 +93,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
+        presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if(options?.All31CombatEnabled==true&&(all31Client.WaitingForHealth||all31Client.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW全图战斗响应超时；不自动重试，请显式重连");return;}
         if(options?.CombatEnabled==true&&(combatClient.WaitingForHealth||combatClient.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW战斗响应超时；不自动重试攻击，请显式重连核对状态");return;}
@@ -256,8 +257,9 @@ public partial class NewConfiguredWorldMain:Node
         CloseNpc();
         if(options?.CombatEnabled==true){status.Text="NEW战斗实验固定地图1；跨图请使用原31图只读模式";return;}
         if(!ready||travelSent||position is null||selection.OwnerEpoch!=mountedEpoch||selection.SourceMapId!=position.ClientMapId)return;
-        var portal=portals.FirstOrDefault(s=>s.Available&&s.Portal.Key==selection.Key&&s.Portal.SpawnId==selection.SpawnId);
+        var portal=portals.FirstOrDefault(s=>s.Portal.Key==selection.Key&&s.Portal.SpawnId==selection.SpawnId);
         if(portal is null)return;
+        if(!portal.Available){status.Text=NewConfiguredPortalFeedback.Blocked(portal.Code);return;}
         worldMap.Close();pendingPortal=portal.Portal.Key;travelSent=false;queuedMove=null;
         var p=portal.Portal;double dx=position.X-p.X,dz=position.Z-p.Z;
         if(dx*dx+dz*dz>1.8*1.8)Move(p.X,p.Z,preservePortal:true);
@@ -283,6 +285,8 @@ public partial class NewConfiguredWorldMain:Node
         if(npcView.IsOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){CloseNpc();GetViewport().SetInputAsHandled();}return;}
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.M}){CloseNpc();worldMap.Toggle();GetViewport().SetInputAsHandled();return;}
         if(worldMap.IsOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){worldMap.Close();GetViewport().SetInputAsHandled();}return;}
+        if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))
+        {pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text="已取消传送意图；已发送的步行仍由服务器处理，不会自动传送";GetViewport().SetInputAsHandled();return;}
         if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;
         if(presentation.TryPickPortal(camera,click.Position,out var key))
         {

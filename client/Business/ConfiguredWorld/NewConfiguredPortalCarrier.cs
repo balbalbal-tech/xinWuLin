@@ -10,12 +10,16 @@ public partial class NewConfiguredPortalCarrier : Node3D
 {
     private readonly List<MeshInstance3D> _rings = new();
     private double _time;
+    private NewConfiguredPortalPresentation? _row;
+    private Label3D? _destination;
+    public bool CanConfirm { get; private set; }
+    public string OriginalEffectBindingStatus => NewConfiguredPortalFeedback.OriginalEffectStatus;
     public string EffectClassification => NewConfiguredPresentationPolicy.PortalEffectClassification;
     public string OriginalEffectStatus => NewConfiguredPresentationPolicy.OriginalPortalEffectStatus;
-    public void Initialize(NewConfiguredPortalPresentation row, Vector3 position, Font font, bool multipleDestinations = false)
+    public void Initialize(NewConfiguredPortalPresentation row, Vector3 position, Font font, bool multipleDestinations = false, NewConfiguredPortalFeedbackView? initialFeedback = null)
     {
         if (_rings.Count != 0 || !position.IsFinite()) throw new InvalidDataException("configured_portal_carrier");
-        Position = position;
+        Position = position; _row = row;
         // An NPC interaction carrier with no mandatory human/body mesh.
         AddToGroup("ConfiguredPortalNpcPresentation");
         Color color = row.TravelAvailable ? new Color("72dfff") : new Color("e1b36b");
@@ -30,11 +34,23 @@ public partial class NewConfiguredPortalCarrier : Node3D
                     Transparency = BaseMaterial3D.TransparencyEnum.Alpha, NoDepthTest = false } };
             AddChild(ring); _rings.Add(ring);
         }
-        AddChild(new Label3D { Name = "PortalDestination", Text = row.Name + "\n" +
-            (row.TravelAvailable ? multipleDestinations ? "点击选择目的地" : "点击靠近传送点" : "目的地暂不可用"), Font = font,
+        _destination = new Label3D { Name = "PortalDestination", Font = font,
             FontSize = 26, PixelSize = .006f, Position = new Vector3(0, .08f, -.65f),
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
-            RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 3, Modulate = color });
+            RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 3, Modulate = color };
+        AddChild(_destination);
+        SetFeedback(true, initialFeedback ?? NewConfiguredPortalFeedback.Read(true, row.TravelAvailable, row.BlockedReason, false, false, multipleDestinations));
+    }
+    public void SetFeedback(bool current, NewConfiguredPortalFeedbackView feedback)
+    {
+        if (_row is null || _destination is null) return;
+        // Availability/reason belongs to the selected option or entire group,
+        // never the first row retained only for the original carrier name.
+        CanConfirm = current && feedback.CanConfirm;
+        string text = current ? _row.Name + "\n" + feedback.Text + "\n" + NewConfiguredPortalFeedback.PlaceholderCaption : "";
+        if (_destination.Text != text) _destination.Text = text;
+        _destination.Modulate = new Color(feedback.Color);
+        Visible = current;
     }
     public override void _Process(double delta)
     {

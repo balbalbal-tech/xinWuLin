@@ -88,7 +88,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 var carrier = new NewConfiguredPortalCarrier { Name = "PortalNpc_" + row.SpawnId };
                 AddChild(carrier);
                 carrier.Initialize(row with { TravelAvailable = group.Any(x => x.TravelAvailable) },
-                    map.RenderActorPosition(new Vec3((float)row.X, (float)row.Y, (float)row.Z)), font, group.Count() > 1);
+                    map.RenderActorPosition(new Vec3((float)row.X, (float)row.Y, (float)row.Z)), font, group.Count() > 1,
+                    NewConfiguredPortalFeedback.ReadGroup(true, group.Select(x => new NewConfiguredPortalFeedbackOption(x.Key, x.TravelAvailable, x.BlockedReason)), null, false));
                 // The supplementary guide is explicitly NEW, unlike source
                 // model0 portals. One named guide offers many explicit choices.
                 if (NewConfiguredPresentationPolicy.IsSyntheticGuide(row))
@@ -132,6 +133,12 @@ public partial class NewConfiguredWorldPresentation : Node3D
 
     private static bool IsAssetFailure(Exception e) => e is InvalidDataException or IOException or UnauthorizedAccessException or ArgumentException;
     public NewConfiguredEntityPresentation? CurrentEntity(uint id) => Current && _actors.TryGetValue(id, out var row) ? row.Row : null;
+    public void RefreshPortalFeedback(string? selected, bool sent)
+    {
+        foreach (var group in _portals.Values.GroupBy(x => x.Carrier))
+            group.Key.SetFeedback(Current, NewConfiguredPortalFeedback.ReadGroup(Current,
+                group.Select(x => new NewConfiguredPortalFeedbackOption(x.Row.Key, x.Row.TravelAvailable, x.Row.BlockedReason)), selected, sent));
+    }
     public NewConfiguredPortalPresentation? CurrentPortal(string key) => Current && _portals.TryGetValue(key, out var row) ? row.Row : null;
     public bool TryPickPortal(Camera3D camera, Vector2 screen, out string key)
     {
