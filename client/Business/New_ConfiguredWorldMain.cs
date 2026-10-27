@@ -212,7 +212,7 @@ public partial class NewConfiguredWorldMain:Node
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
             var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
-            var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,"新侠客",Colors.White);else avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,false,true);
+            var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,"新侠客",Colors.White);else avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,false,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
             long epoch=position.MapEpoch;
             view.Mount(loader,row.ClientMapId,epoch,
@@ -228,6 +228,16 @@ public partial class NewConfiguredWorldMain:Node
             status.Text=(options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · ":"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
         }
         catch{candidate.QueueFree();throw;}
+    }
+    // NEW native-map display buffering: only already-received server points are replayed.
+    // The two source-road maps retain their separate path/height presentation owner.
+    private static void ConfigureHeroMotion(ActorView avatar,bool usesSourceRoad)
+    {
+        if(usesSourceRoad)return;
+        avatar.ConfigureSnapshotMotion((float)NewConfiguredWorldContract.Speed);
+        // Consume the display buffer before Main follows the hero with the camera.
+        // Packets drained by Main become available on the following display frame.
+        avatar.ProcessPriority=-1;
     }
     private WorldMapCatalog BuildWorldMapCatalog()
     {

@@ -13,6 +13,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
     private readonly Dictionary<string, (NewConfiguredPortalPresentation Row, NewConfiguredPortalCarrier Carrier)> _portals = new(StringComparer.Ordinal);
     private Func<long, bool>? _ownerCurrent;
     private bool _active;
+    private bool _portalFeedbackKnown, _portalFeedbackCurrent, _portalFeedbackSent;
+    private string? _portalFeedbackSelection;
     public long Epoch { get; private set; }
     public int EntityCount => Current ? _actors.Count : 0;
     public int PortalCount => Current ? _portals.Values.Select(x => x.Carrier).Distinct().Count() : 0;
@@ -135,8 +137,15 @@ public partial class NewConfiguredWorldPresentation : Node3D
     public NewConfiguredEntityPresentation? CurrentEntity(uint id) => Current && _actors.TryGetValue(id, out var row) ? row.Row : null;
     public void RefreshPortalFeedback(string? selected, bool sent)
     {
+        bool current = Current;
+        // Portal rows are immutable for this mounted epoch. Unchanged display intent
+        // must not rebuild groups, options, feedback records and label strings each frame.
+        if (_portalFeedbackKnown && _portalFeedbackCurrent == current &&
+            _portalFeedbackSent == sent && _portalFeedbackSelection == selected) return;
+        _portalFeedbackKnown = true; _portalFeedbackCurrent = current;
+        _portalFeedbackSent = sent; _portalFeedbackSelection = selected;
         foreach (var group in _portals.Values.GroupBy(x => x.Carrier))
-            group.Key.SetFeedback(Current, NewConfiguredPortalFeedback.ReadGroup(Current,
+            group.Key.SetFeedback(current, NewConfiguredPortalFeedback.ReadGroup(current,
                 group.Select(x => new NewConfiguredPortalFeedbackOption(x.Row.Key, x.Row.TravelAvailable, x.Row.BlockedReason)), selected, sent));
     }
     public NewConfiguredPortalPresentation? CurrentPortal(string key) => Current && _portals.TryGetValue(key, out var row) ? row.Row : null;
@@ -180,6 +189,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
     {
         _active = false; _ownerCurrent = null; Epoch = 0; Visible = false;
         _actors.Clear(); _portals.Clear();
+        _portalFeedbackKnown = false; _portalFeedbackSelection = null;
         foreach (Node child in GetChildren()) Release(child);
     }
     private static void Release(Node node)
