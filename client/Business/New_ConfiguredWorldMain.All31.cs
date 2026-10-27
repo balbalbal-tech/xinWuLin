@@ -14,7 +14,7 @@ public partial class NewConfiguredWorldMain
  private void BindAll31Map()
  {
   if(position is null||all31Registry is null||presentation is null)throw new InvalidDataException("all31_mount_inputs");
-  all31MapRegistry=options?.FieldAiV2Enabled==true?CreateFieldAiV2CombatRegistry():options?.FieldAiEnabled==true?NewAll31ClientMapRegistry.ForFieldPilot(all31Registry,position.ClientMapId,NewConfiguredFieldAiProtocol.Mode):new(all31Registry,position.ClientMapId);
+  all31MapRegistry=options?.FieldAiV3Enabled==true?CreateFieldAiV3CombatRegistry():options?.FieldAiV2Enabled==true?CreateFieldAiV2CombatRegistry():options?.FieldAiEnabled==true?NewAll31ClientMapRegistry.ForFieldPilot(all31Registry,position.ClientMapId,NewConfiguredFieldAiProtocol.Mode):new(all31Registry,position.ClientMapId);
   var expected=all31MapRegistry.Candidates.Values.Concat(all31MapRegistry.ReadOnly.Values).ToArray();
   foreach(var source in expected)
   {

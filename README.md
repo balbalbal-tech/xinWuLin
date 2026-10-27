@@ -224,3 +224,22 @@ Unity 基线固定于 `balbalbal-tech/jianxia2` 提交 `10997606fbcb870f23762487
 This candidate extends the frozen cumulative baseline with ordinary story279–282, a finite ten-rabbit/five-tail NEW encounter, actual death→pickup→consumption receipts, original百晓生 contact resources and dialogue, and receipt-backed窝头 crafting integration. It preserves actual earned ordinary progression. Source283/faction travel, GS204 and302 remain disabled pending the original scene work. See `docs/NoviceHunting/POLICY.md` for source facts, explicit compatibility differences and the current validation record.
 
 Enable this slice alongside the existing261–278 options using `--novice-hunting-data server-business/Online/NoviceHunting/Resources`, `--ordinary-crafting-data server-business/Online/OrdinaryCrafting/Resources`, the existing ordinary-growth source options and the matching ordinary-growth native bridge. No player inventory, EXP or level is initialized for demonstration. The full earned endpoint is10/358EXP/28potential/900copper after actual manual upgrades, never an imported profile.
+
+## 显式 NEW map3 全164身份实验（Field V3，默认关闭）
+
+此项与 `-FieldAi`（v1）和 `-FieldAiV2` 互斥，不改变普通 `server.bat` / `client.bat` 默认入口，不新增 BAT。完整164来源/健康/姿态中，156采用明确 NEW 追击/反击规则，8个门派练功木桩静止、没有攻击绑定，仍可被玩家攻击。来源1186保留不重生标志。不是原版AI、技能等级、伤害公式或全31图玩法恢复。
+
+仅40个原型1183使用已验证原无赖模型；其余124个保留原名称、原型及模型身份，但显示明确无赖占位，**不是原模型恢复**。六片32/32/32/32/32/4齐全后才发布姿态，半帧不移动角色。
+
+复制 `config/new-configured-world/field-prototype-policy.new.v3.json` 到独立文件，只在副本将 `enabled` 改为 `true`；发布文件保持false。两端使用同一副本和相同语义配置：
+
+```powershell
+.\server.bat -ManualLevel -All31Combat -All31SourceMotion -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
+.\client.bat -ManualLevel -All31Combat -All31SourceMotion -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
+```
+
+默认使用独立 `runtime/saves-new-world-map3-full-roster-v3-schema5`；若再显式加 `-PlayerHealth -PlayerHealthConfiguration <enabled副本>`，默认目录另为 `runtime/saves-new-world-map3-full-roster-v3-player-health-schema5`。`-NpcStatus`也仍须独立选择。HP100/接触伤害10是会话 NEW 规则，死亡须完整入场ACK及有效复活证明后恢复输入，不是原版平衡；重连满血、不扣经验物品的边界不变。
+
+实际存档标识绑定 v3 domain 身份；旧v1/v2/普通存档或变更策略不迁移、不重置、不混用目录。`-SaveDirectory`自选时也必须使用对应策略的新目录。客户端/服务端严格解析仍是权威，PowerShell仅做便捷预检。
+
+已完成真实程序集组件与本地TCP受控验收：六片/完整164、木桩受击仍静止无攻击、动态怪死亡/真实30秒重生、HP死亡及明确复活、v1/v2/普通旧模式隔离。头less Actor57项与TCP41+24+30项各有独立范围；不代表Windows运行、GPU画面、原版AI、全地图地形或每个原型完整生命周期全部验收。启动脚本仅静态验证，尚无Windows执行声明。

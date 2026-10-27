@@ -3,7 +3,7 @@ namespace XinWuLin.All31Combat;
 
 // NEW explicitly configured field policy, not source GS AI or a client capability.
 public sealed record PrototypeRuntimeRule(uint PrototypeId,uint ModelId,double MaximumLeash);
-public sealed class PrototypeRuntimePolicy
+public sealed partial class PrototypeRuntimePolicy
 {
  public const string Family="NEW-map3-canonical-prototype-runtime-hit-v2";
  public const string ProfilePrefix="NEW-map3-canonical-prototype-field-fresh-v2:";
@@ -12,8 +12,8 @@ public sealed class PrototypeRuntimePolicy
  private readonly ImmutableDictionary<uint,MonsterRow> canonical;
  private readonly ImmutableDictionary<uint,(MonsterRow Source,double Leash)> allowed;
  public string IdentitySha256{get;}public string SourcePolicyIdentity{get;}
- public string PolicyId=>Family+":"+IdentitySha256;
- public string SaveProfile=>ProfilePrefix+IdentitySha256;
+ public string PolicyId=>(IsFullRosterV3?FullRosterFamily:Family)+":"+IdentitySha256;
+ public string SaveProfile=>(IsFullRosterV3?FullRosterProfilePrefix:ProfilePrefix)+IdentitySha256;
  public ImmutableArray<PrototypeRuntimeRule> Rules{get;}
  public ImmutableArray<MonsterRow> AllowedEntities=>allowed.Values.Select(x=>x.Source).OrderBy(x=>x.EntityId).ToImmutableArray();
  private PrototypeRuntimePolicy(All31Registry registry,string sourceIdentity,ImmutableArray<PrototypeRuntimeRule> rules,ImmutableDictionary<uint,(MonsterRow Source,double Leash)> allowed)
@@ -35,7 +35,7 @@ public sealed class PrototypeRuntimePolicy
  }
  public bool OwnsRegistry(All31Registry candidate)=>ReferenceEquals(registry,candidate);
  public bool Allows(MonsterRow row)=>row is not null&&allowed.TryGetValue(row.EntityId,out var x)&&x.Source==row;
- public static bool IsPolicyId(string? id)=>id is not null&&id.StartsWith(Family+":",StringComparison.Ordinal)&&Hex64(id[(Family.Length+1)..]);
+ public static bool IsPolicyId(string? id)=>IsFullRosterPolicyId(id)||id is not null&&id.StartsWith(Family+":",StringComparison.Ordinal)&&Hex64(id[(Family.Length+1)..]);
  private static bool Hex64(string? x)=>x is{Length:64}&&x.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  public bool PoseValid(RuntimeTargetPoseQuery q,RuntimeTargetPoseObservation? p)
  {

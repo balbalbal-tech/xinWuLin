@@ -77,6 +77,14 @@ public sealed class NewAll31ClientMapRegistry
   string identity=Hash(new{Version=2,Family,MapId=3u,SourcePolicyIdentity=sourcePolicyIdentity,Rules=owned.OrderBy(r=>r.PrototypeId).ToArray(),AllowedSourceRows=allowed.Values.OrderBy(r=>r.EntityId).ToArray()});string PolicyId=Family+":"+identity;
   string subset=Hash(new{RegistrySha256=All31Registry.FileSha256,PolicyId,MapId=mapId,SourceRows=registry.ForMap(mapId).OrderBy(x=>x.EntityId).ToArray()});return new(registry,mapId,subset){RuntimePrototypePolicyId=PolicyId};
  }
+ // Explicit full-roster-v3 display factory. The validated canonical classifier determines
+ // 156 dynamic / 8 static; the combat/health candidate set remains all original 164.
+ internal static NewAll31ClientMapRegistry ForFullRosterFieldV3(All31Registry registry,string mode,FieldAi.NewFieldV3PolicySet policy)
+ {
+  if(mode!=Jianxia2.Shared.ConfiguredWorld.NewConfiguredFieldPresentationV3.Mode)throw new InvalidDataException("field_v3_registry_explicit_mode");
+  var identity=FieldAi.NewFieldV3ClientMapIdentity.Create(registry,policy);
+  return new(registry,3,identity.SubsetSha256){RuntimePrototypePolicyId=identity.PolicyId};
+ }
  private NewAll31ClientMapRegistry(All31Registry registry,uint mapId,string fieldSubset):this(registry,mapId){SubsetSha256=fieldSubset;}
  public string ReadOnlyReason(uint id)=>ReadOnly.TryGetValue(id,out var row)?(row.SourceUndead?"来源标记不死：当前NEW模式只读，不生成HP或击杀":"来源标记不可参战：当前NEW模式只读，不生成HP或击杀"):"当前地图没有此可攻击来源实体";
 }

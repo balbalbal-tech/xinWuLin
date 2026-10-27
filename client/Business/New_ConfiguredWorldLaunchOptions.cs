@@ -5,6 +5,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
 {
     public bool FieldAiEnabled { get; init; }
     public bool FieldAiV2Enabled { get; init; }
+    public bool FieldAiV3Enabled { get; init; }
     public string? FieldAiPolicyFile { get; init; }
     public bool NpcStatusEnabled { get; init; }
     public bool PlayerHealthEnabled { get; init; }
@@ -43,11 +44,12 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         if(npcStatus&&(!manual||Required(NewNpcQuestStatusProtocol.Option)!=NewNpcQuestStatusProtocol.Profile))throw new InvalidDataException("npc_status_explicit_schema5_required");
         bool fieldAi=values.ContainsKey(NewConfiguredFieldAiProtocol.ModeOption);
         bool fieldV2=fieldAi&&Required(NewConfiguredFieldAiProtocol.ModeOption)==NewConfiguredFieldPresentationV2.Mode;
-        if(fieldAi&&(!manual||!all31||!fieldV2&&Required(NewConfiguredFieldAiProtocol.ModeOption)!=NewConfiguredFieldAiProtocol.Mode))throw new InvalidDataException("field_ai_explicit_manual_all31_mode_required");
+        bool fieldV3=fieldAi&&Required(NewConfiguredFieldAiProtocol.ModeOption)==NewConfiguredFieldPresentationV3.Mode;
+        if(fieldAi&&(!manual||!all31||!fieldV2&&!fieldV3&&Required(NewConfiguredFieldAiProtocol.ModeOption)!=NewConfiguredFieldAiProtocol.Mode))throw new InvalidDataException("field_ai_explicit_manual_all31_mode_required");
         string? fieldPolicy=values.GetValueOrDefault(NewConfiguredFieldPresentationV2.PolicyOption);
-        if(fieldV2?(fieldPolicy is null||!Path.IsPathFullyQualified(fieldPolicy)):fieldPolicy is not null)throw new InvalidDataException("field_v2_explicit_absolute_policy_only");
+        if((fieldV2||fieldV3)?(fieldPolicy is null||!Path.IsPathFullyQualified(fieldPolicy)):fieldPolicy is not null)throw new InvalidDataException("field_v2_explicit_absolute_policy_only");
         bool playerHealth=values.ContainsKey(NewConfiguredPlayerHealthProtocol.ModeOption);
         if(playerHealth&&(!fieldAi||Required(NewConfiguredPlayerHealthProtocol.ModeOption)!=NewConfiguredPlayerHealthProtocol.Mode))throw new InvalidDataException("player_health_explicit_field_mode_required");
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
     }
 }
