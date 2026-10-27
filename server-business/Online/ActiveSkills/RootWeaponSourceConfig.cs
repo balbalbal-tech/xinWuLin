@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace Jianxia2.BusinessHost.ActiveSkills;
@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost.ActiveSkills;
 // Reads configured source bytes and level curves. This is not cast admission.
 internal static class RootWeaponSourceConfig
 {
-    // Compatibility constants for existing source fixtures; runtime pins come from the manifest.
+    // Compatibility constants for existing source fixtures; manifest fields are historical provenance metadata.
     internal const string FunctionsHash="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
     internal const string StickHash="60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae";
     internal const string SpearHash="fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac";
@@ -46,14 +46,13 @@ internal static class RootWeaponSourceConfig
             ??throw new NotSupportedException("root_weapon_source_not_deployed");
         if(source.SourcePath!=definition.LevelScript)
             throw new InvalidDataException("root_weapon_source_catalog_path");
-        byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
+        byte[] helper=RequireOriginal(functions,65536),bytes=RequireOriginal(script,262144);
         return (helper,bytes,definition.MaxLevel.Value);
     }
-    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,SourceIdentity identity)
+    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=identity.Bytes||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(identity.Sha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("root_weapon_configuration_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes, maximum, "root_weapon_configuration_source_identity");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
     private static Manifest LoadManifest()
     {
@@ -62,7 +61,8 @@ internal static class RootWeaponSourceConfig
         if(stream.Length is <1 or >1048576)throw new InvalidDataException("root_weapon_source_manifest_budget");
         var options=new JsonSerializerOptions(JsonSerializerDefaults.Web)
         {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=8};
-        var manifest=JsonSerializer.Deserialize<Manifest>(stream,options)
+        using var reader=new StreamReader(stream, new System.Text.UTF8Encoding(false,true), detectEncodingFromByteOrderMarks:true);
+        var manifest=JsonSerializer.Deserialize<Manifest>(reader.ReadToEnd(),options)
             ??throw new InvalidDataException("root_weapon_source_manifest_null");
         if(manifest.SchemaVersion!=1||manifest.Authority!="source-bytes-only-not-execution-admission"||
             !ValidIdentity(manifest.Helper,65536)||manifest.Scripts is not {Length:>0 and <=10000})

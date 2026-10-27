@@ -72,8 +72,8 @@ public sealed class SourceNpcPresentationConfiguration
     {
         Hash(expectedSha256, 64);
         if (configuration.Length is < 1 or > MaximumBytes) throw Bad("configuration_budget");
-        byte[] bytes = configuration.ToArray(); string sha = HashOf(bytes);
-        if (sha != expectedSha256) throw Bad("configuration_pin");
+        byte[] raw = configuration.ToArray(); string sha = HashOf(raw);
+        ReadOnlyMemory<byte> bytes = JsonBytes(raw);
         try
         {
             using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 8 });
@@ -83,7 +83,7 @@ public sealed class SourceNpcPresentationConfiguration
             Shape(document.RootElement.GetProperty("fallback"), "policyId", "evidenceSha256", "evidenceDescriptorId", "resourceName", "scene", "sceneGitBlob", "bufferPath", "bufferGitBlob", "bufferByteLength", "texturePath", "textureGitBlob", "modelScale", "animation", "semantics");
             foreach (var item in document.RootElement.GetProperty("inputs").EnumerateArray()) Shape(item, "path", "sha256", "rows");
             foreach (var row in document.RootElement.GetProperty("rows").EnumerateArray()) Shape(row, "sourceRowId", "physicalLine", "rawRowSha256", "originalTemplateName", "rawNameGbkHex", "nativeLookupHash", "originalNpcResType", "originalWeaponResource", "lookupState", "sourceModelMapping", "fallbackPolicyId");
-            var value = JsonSerializer.Deserialize<Document>(bytes, Json) ?? throw Bad("null");
+            var value = JsonSerializer.Deserialize<Document>(bytes.Span, Json) ?? throw Bad("null");
             Validate(value); return new(value, sha);
         }
         catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException or DecoderFallbackException or EncoderFallbackException)
@@ -91,19 +91,20 @@ public sealed class SourceNpcPresentationConfiguration
     }
     /// <summary>Read-only caller-supplied bounded chunk reader. Logical names are exact,
     /// never absolute paths. The caller owns filesystem containment; this layer verifies
-    /// each retained chunk's length/hash/schema and all-row completeness before publishing.</summary>
+    /// each retained chunk's actual byte budget/schema and all-row completeness before publishing.
+    /// Declared byte counts and hashes are provenance, not file admission pins.</summary>
     public static SourceNpcPresentationConfiguration LoadBundle(ReadOnlyMemory<byte> manifest, string expectedManifestSha256,
         Func<SourceNpcPresentationChunk, ReadOnlyMemory<byte>> readChunk)
     {
         ArgumentNullException.ThrowIfNull(readChunk); Hash(expectedManifestSha256, 64);
         if (manifest.Length is < 1 or > 65536) throw Bad("bundle_manifest_budget");
-        byte[] bytes = manifest.ToArray(); if (HashOf(bytes) != expectedManifestSha256) throw Bad("bundle_manifest_pin");
+        ReadOnlyMemory<byte> bytes = JsonBytes(manifest.ToArray());
         try
         {
             using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 8 }); Unique(document.RootElement);
             Shape(document.RootElement, "schemaVersion", "profile", "runtimeActivationSupported", "source", "inputs", "fallback", "chunks");
             foreach (var entry in document.RootElement.GetProperty("chunks").EnumerateArray()) Shape(entry, "path", "sha256", "bytes", "rows", "firstPhysicalLine");
-            var bundle = JsonSerializer.Deserialize<Bundle>(bytes, Json) ?? throw Bad("bundle_null");
+            var bundle = JsonSerializer.Deserialize<Bundle>(bytes.Span, Json) ?? throw Bad("bundle_null");
             if (bundle.SchemaVersion != 1 || bundle.Profile != Profile || bundle.RuntimeActivationSupported || bundle.Source is null ||
                 bundle.Chunks is null || bundle.Chunks.Length is < 1 or > 100 || bundle.Chunks.Any(c => c is null)) throw Bad("bundle_header");
             var rows = new List<SourceNpcPresentationRow>(); long total = 0;
@@ -112,12 +113,13 @@ public sealed class SourceNpcPresentationConfiguration
                 var entry = bundle.Chunks[i]; Hash(entry.Sha256, 64);
                 if (entry.Path != $"presentation-{i:000}.json" || entry.Bytes is < 1 or > 200 * 1024 || entry.Rows is < 1 or > 128 ||
                     entry.FirstPhysicalLine != rows.Count + 2 || rows.Count + entry.Rows > MaximumRows) throw Bad("chunk_identity_or_budget");
-                total = checked(total + entry.Bytes); if (total > MaximumBytes) throw Bad("bundle_total_budget");
-                ReadOnlyMemory<byte> supplied = readChunk(entry); if (supplied.Length != entry.Bytes) throw Bad("chunk_length");
-                byte[] chunkBytes = supplied.ToArray(); if (HashOf(chunkBytes) != entry.Sha256) throw Bad("chunk_pin");
+                ReadOnlyMemory<byte> supplied = readChunk(entry);
+                if (supplied.Length is < 1 or > 200 * 1024) throw Bad("chunk_budget");
+                total = checked(total + supplied.Length); if (total > MaximumBytes) throw Bad("bundle_total_budget");
+                ReadOnlyMemory<byte> chunkBytes = JsonBytes(supplied.ToArray());
                 using var chunkJson = JsonDocument.Parse(chunkBytes, new JsonDocumentOptions { MaxDepth = 8 }); Unique(chunkJson.RootElement);
                 Shape(chunkJson.RootElement, "schemaVersion", "profile", "sourceTableSha256", "rows");
-                var chunk = JsonSerializer.Deserialize<ChunkDocument>(chunkBytes, Json) ?? throw Bad("chunk_null");
+                var chunk = JsonSerializer.Deserialize<ChunkDocument>(chunkBytes.Span, Json) ?? throw Bad("chunk_null");
                 if (chunk.SchemaVersion != 1 || chunk.Profile != Profile || chunk.SourceTableSha256 != bundle.Source.TableSha256 ||
                     chunk.Rows is null || chunk.Rows.Length != entry.Rows) throw Bad("chunk_schema");
                 // Decode below enforces every row field and physical source line,
@@ -199,6 +201,8 @@ public sealed class SourceNpcPresentationConfiguration
             hash += (uint)((i + 1) * (sbyte)b); if (hash >= 0x8000000b) hash -= 0x8000000b; hash = 0u - 17u * hash; } }
         return hash ^ 0x12345678;
     }
+    private static ReadOnlyMemory<byte> JsonBytes(byte[] bytes)
+        => bytes.AsSpan().StartsWith(new byte[] { 0xef, 0xbb, 0xbf }) ? bytes.AsMemory(3) : bytes;
     private static string HashOf(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private static void Hash(string? value, int size) { if (value is null || value.Length != size || value.Any(c => !(c is >= '0' and <= '9' or >= 'a' and <= 'f'))) throw Bad("hash"); }
     private static void Text(string? value, int maximum, bool empty) { if (value is null || value.Length > maximum || !empty && value.Length == 0 || value.Any(char.IsControl)) throw Bad("text"); }

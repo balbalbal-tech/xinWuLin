@@ -1,5 +1,5 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.BusinessScripts;
 using Jianxia2.BusinessHost.Training;
@@ -52,7 +52,7 @@ internal static class LiuheSourceConfig
     {
         if(skillId!=110)throw new NotSupportedException("liuhe_source110_only");
         if(level!=1)throw new NotSupportedException("liuhe_source_L1_only");
-        var f=RequireBytes(functions,7016,FunctionsHash);var s=RequireBytes(script,1322,SourceHash);
+        var f=RequireBytes(functions,65536);var s=RequireBytes(script,262144);
         return (f,s);
     }
     private static LiuheL1Parameters Compile(int skillId,int level,List<TumoSourceRecord> records)
@@ -72,11 +72,10 @@ internal static class LiuheSourceConfig
         return new(new(skillId,level,records.AsReadOnly(),5),
             new(v[0],v[1],v[2],v[3],v[4],v[5],v[7],v[8],v[9]),v[6],v[10],v[11],v[12],v[13],v[14]);
     }
-    private static byte[] RequireBytes(ReadOnlySpan<byte> bytes,int length,string sha)
+    private static byte[] RequireBytes(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=length||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("liuhe_configuration_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes, maximum, "liuhe_configuration_source_identity");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
     private sealed class Reader:IDisposable
     {

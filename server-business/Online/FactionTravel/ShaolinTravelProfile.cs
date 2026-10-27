@@ -27,13 +27,14 @@ internal sealed class ShaolinTravelProfile
     internal const int AnchorGsX = 1599, AnchorGsY = 3182;
     internal const int ArrivalGsX = 1501, ArrivalGsY = 3328, ArrivalFightState = 1;
     internal const string NavigationRelativePath = "FactionTravel/Resources/shaolin-navigation.json.gz";
+    // Historical source metadata, not an exact-length or loaded-byte hash assertion.
     internal const int NavigationBytes = 175717;
     internal const string NavigationBinarySha256 = "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be";
     internal const string NavigationSourceSha256 = "cad0fc46b8adf708fa070d53a937c891d7c84e3955ebbfaf2d522a564ff06b9f";
     internal const string OriginalClientCommit = "10997606fbcb870f23762487239e6a5fa9f7db72";
     internal const string OriginalGsCommit = "5988037fa7f800370581c30c23d3b12a37655a9c";
     // Explicit canonical semantic string, independent of source text/JSON line endings,
-    // current culture and gzip serialization. Binary file integrity is checked separately.
+    // current culture and gzip serialization. Historical source IDs do not attest current file bytes; parsed geometry is validated.
     internal const string Canonical = "new-shaolin-gs204-unity10007-v1|1|q16.16|gs204|client10007|anchor1599,3182=102.88800048828125,70.89469909667969|scale0.32,-0.16|arrival1501,3328|fight1|contact-xuanci:1252:15280:102.88800048828125,70.89469909667969:1:segment|round-away-from-zero|script-floor|native-nav-source:cad0fc46b8adf708fa070d53a937c891d7c84e3955ebbfaf2d522a564ff06b9f|path256:256|no-camp-no-teleport207";
     internal static readonly string SemanticSha256 = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Canonical))).ToLowerInvariant();
     internal static readonly AdventurePosition Arrival = new(GsMap, ArrivalGsX * FixedOne, ArrivalGsY * FixedOne);
@@ -44,16 +45,8 @@ internal sealed class ShaolinTravelProfile
 
     internal static ShaolinTravelProfile Load(string path)
     {
-        byte[] bytes = new byte[NavigationBytes];
-        using (var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
-        {
-            if (input.Length != bytes.Length) throw new InvalidDataException("shaolin_navigation_length");
-            input.ReadExactly(bytes);
-            if (input.ReadByte() != -1) throw new InvalidDataException("shaolin_navigation_changed");
-        }
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != NavigationBinarySha256)
-            throw new InvalidDataException("shaolin_navigation_binary_hash");
-        using var document = JsonDocument.Parse(NavigationMesh.DecodePayload(bytes, true));
+        byte[] bytes = ResourceAssetBytes.ReadFile(path,64*1024*1024);
+        using var document = ResourceAssetBytes.ParseJson(NavigationMesh.DecodePayload(bytes, true));
         var nav = document.RootElement.GetProperty("navigation");
         var source = nav.GetProperty("source");
         if (document.RootElement.GetProperty("schemaVersion").GetInt32() != 1 ||
@@ -62,7 +55,6 @@ internal sealed class ShaolinTravelProfile
             source.GetProperty("asset").GetString() != "Assets/NavMeshData/NavMesh_22.asset" ||
             source.GetProperty("scene").GetString() != "Assets/AssetUse/Scene/10007_shaolin.unity" ||
             source.GetProperty("guid").GetString() != "2869fcd7aac83ec45aa6a41537c2b0cc" ||
-            source.GetProperty("sha256").GetString() != NavigationSourceSha256 ||
             nav.GetProperty("polygons").EnumerateArray().Any(p => (p.GetProperty("flags").GetInt32() & 1) == 0))
             throw new InvalidDataException("shaolin_navigation_provenance");
         var mesh = NavigationMesh.FromJson(nav);

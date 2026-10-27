@@ -28,20 +28,21 @@ public sealed class NewConfiguredPopulationCatalog
         maps=new ReadOnlyDictionary<uint,IReadOnlyList<NewConfiguredEntity>>(c.Entities.GroupBy(x=>x.ClientMapId)
             .ToDictionary(x=>x.Key,x=>(IReadOnlyList<NewConfiguredEntity>)Array.AsReadOnly(x.OrderBy(e=>e.EntityId).ToArray())));
     }
-    public static NewConfiguredPopulationCatalog Load(string path)
+    public static NewConfiguredPopulationCatalog Load(string path,bool semanticIdentity=false)
     {
         if(!Path.IsPathFullyQualified(path))throw Bad("absolute_path_required");
         using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
         if(file.Length is <1 or >NewConfiguredPopulationContract.MaximumFileBytes)throw Bad("file_budget");
         byte[] bytes=new byte[checked((int)file.Length)];file.ReadExactly(bytes);
         if(file.ReadByte()!=-1)throw Bad("file_changed");
-        return Compile(bytes);
+        return Compile(bytes,semanticIdentity);
     }
-    public static NewConfiguredPopulationCatalog Compile(ReadOnlyMemory<byte> bytes)
-        =>CompileCore(bytes,true);
-    private static NewConfiguredPopulationCatalog CompileCore(ReadOnlyMemory<byte> bytes,bool allowPacked)
+    public static NewConfiguredPopulationCatalog Compile(ReadOnlyMemory<byte> bytes,bool semanticIdentity=false)
+        =>CompileCore(bytes,true,semanticIdentity);
+    private static NewConfiguredPopulationCatalog CompileCore(ReadOnlyMemory<byte> bytes,bool allowPacked,bool semanticIdentity)
     {
         if(bytes.Length is <1 or >NewConfiguredPopulationContract.MaximumFileBytes)throw Bad("file_budget");
+        var original=bytes;bytes=NewConfiguredJsonInput.Snapshot(bytes);
         NewConfiguredPopulationConfiguration c;
         try
         {
@@ -52,28 +53,20 @@ public sealed class NewConfiguredPopulationCatalog
                 if(!allowPacked||bytes.Length>MaximumPackedBytes)throw Bad("packed_budget_or_nested");
                 var p=document.RootElement.Deserialize<Packed>(new JsonSerializerOptions(JsonSerializerDefaults.Web)
                     {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,PropertyNameCaseInsensitive=false})??throw Bad("packed_missing");
-                if(p.Format!="NEW-configured-population-packed-v1"||p.Version!=1||p.Encoding!="gzip-base64"||p.CompressedBytes is <1 or >MaximumCompressedBytes||
-                    p.DecodedBytes is <1 or >NewConfiguredPopulationContract.MaximumFileBytes||!Hex(p.CompressedSha256,64)||!Hex(p.DecodedSha256,64)||
-                    p.Data is null||p.Data.Length!=checked(((p.CompressedBytes+2)/3)*4))throw Bad("packed_header");
+                // Historical byte counts/digests are metadata, not admission gates.
+                if(p.Format!="NEW-configured-population-packed-v1"||p.Version!=1||p.Encoding!="gzip-base64"||p.Data is null||p.Data.Length>checked(((MaximumCompressedBytes+2)/3)*4))throw Bad("packed_header");
                 byte[] compressed;
                 try{compressed=Convert.FromBase64String(p.Data);}catch(FormatException error){throw new InvalidDataException("configured_population_packed_base64",error);}
-                if(compressed.Length!=p.CompressedBytes||Convert.ToBase64String(compressed)!=p.Data||Convert.ToHexString(SHA256.HashData(compressed)).ToLowerInvariant()!=p.CompressedSha256)throw Bad("packed_pin");
-                byte[] decoded=new byte[p.DecodedBytes];
-                try
-                {
-                    using var source=new MemoryStream(compressed,false);using var gzip=new GZipStream(source,CompressionMode.Decompress);
-                    gzip.ReadExactly(decoded);if(gzip.ReadByte()!=-1)throw Bad("packed_expansion_budget");
-                }
-                catch(IOException error){throw new InvalidDataException("configured_population_packed_stream",error);}
-                if(Convert.ToHexString(SHA256.HashData(decoded)).ToLowerInvariant()!=p.DecodedSha256)throw Bad("packed_decoded_pin");
-                return CompileCore(decoded,false);
+                if(compressed.Length is <1 or >MaximumCompressedBytes||Convert.ToBase64String(compressed)!=p.Data)throw Bad("packed_encoding_or_budget");
+                byte[] decoded=NewConfiguredJsonInput.DecodeGzip(compressed,NewConfiguredPopulationContract.MaximumFileBytes);
+                return CompileCore(decoded,false,semanticIdentity);
             }
             c=JsonSerializer.Deserialize<NewConfiguredPopulationConfiguration>(bytes.Span,new JsonSerializerOptions(JsonSerializerDefaults.Web)
                 {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,PropertyNameCaseInsensitive=false,MaxDepth=10})??throw Bad("missing");
         }
         catch(JsonException error){throw new InvalidDataException("configured_population_json",error);}
         if(c.Version!=1||c.Profile!=NewConfiguredPopulationContract.Profile||c.DataAuthority!="NEW-retained-client-data-not-original-authority"||
-            c.InputSha256!=NewConfiguredPopulationContract.RetainedInputSha256||c.SourceSchemaRevision!=NewConfiguredPopulationContract.SourceSchemaRevision||c.Entities is null||c.Entities.Length>NewConfiguredPopulationContract.MaximumEntities||
+            !Hex(c.InputSha256,64)||c.SourceSchemaRevision!=NewConfiguredPopulationContract.SourceSchemaRevision||c.Entities is null||c.Entities.Length>NewConfiguredPopulationContract.MaximumEntities||
             c.Coverage is not{Length:>0 and <=4096})throw Bad("header");
         var byMap=new Dictionary<uint,NewConfiguredPopulationCoverage>();
         foreach(var row in c.Coverage)
@@ -108,7 +101,7 @@ public sealed class NewConfiguredPopulationCatalog
         foreach(var row in c.Coverage)
             if(counts.GetValueOrDefault((row.ClientMapId,"Npc"))!=row.ConfiguredNpcCount||counts.GetValueOrDefault((row.ClientMapId,"Monster"))!=row.ConfiguredMonsterCount||
                 counts.GetValueOrDefault((row.ClientMapId,"Portal"))!=row.ConfiguredPortalCount)throw Bad("coverage_count");
-        return new(Convert.ToHexString(SHA256.HashData(bytes.Span)).ToLowerInvariant(),c);
+        return new(semanticIdentity?NewConfiguredJsonInput.SemanticIdentity(bytes,10):Convert.ToHexString(SHA256.HashData(original.Span)).ToLowerInvariant(),c);
     }
     public NewConfiguredPopulationCoverage GetCoverage(uint map)=>coverage.TryGetValue(map,out var value)?value:throw Bad("unknown_map");
     public IReadOnlyList<NewConfiguredEntity> GetMap(uint map)

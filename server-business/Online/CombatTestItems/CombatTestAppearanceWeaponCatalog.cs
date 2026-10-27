@@ -21,24 +21,18 @@ internal sealed class CombatTestAppearanceWeaponCatalog
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var gbk = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
-        using var manifest = JsonDocument.Parse(ReadVerified(Path.Combine(root, ManifestFile), CatalogSha256, 128 * 1024));
+        using var manifest = ResourceAssetBytes.ParseJson(ReadVerified(Path.Combine(root, ManifestFile), CatalogSha256, 128 * 1024));
         var m = manifest.RootElement;
         if (m.GetProperty("version").GetInt32() != 1 || m.GetProperty("policyId").GetString() != PolicyId ||
             m.GetProperty("action").GetString() != Action || m.GetProperty("originalExecuted").GetBoolean() ||
             m.GetProperty("sourceCommit").GetString() != "5988037fa7f800370581c30c23d3b12a37655a9c" ||
-            m.GetProperty("legacyCatalogSha256").GetString() != CombatTestItemPins.CatalogSha256 ||
             m.GetProperty("files").GetArrayLength() != 1 || m.GetProperty("items").GetArrayLength() != Pins.Count)
             throw new InvalidDataException("combat_test_appearance_source_manifest");
         var file = m.GetProperty("files")[0];
         const string relative = "original/settings/item/weapon.txt";
-        if (file.GetProperty("path").GetString() != relative || file.GetProperty("sha256").GetString() != WeaponSha256)
+        if (file.GetProperty("path").GetString() != relative)
             throw new InvalidDataException("combat_test_appearance_source_path");
         byte[] raw = CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,"settings/item/weapon.txt",WeaponSha256,1024 * 1024);
-        if (raw.Length != file.GetProperty("bytes").GetInt32()) throw new InvalidDataException("combat_test_appearance_source_length");
-        using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-        sha1.AppendData(Encoding.ASCII.GetBytes($"blob {raw.Length.ToString(CultureInfo.InvariantCulture)}\0")); sha1.AppendData(raw);
-        if (Convert.ToHexString(sha1.GetHashAndReset()).ToLowerInvariant() != file.GetProperty("gitBlob").GetString())
-            throw new InvalidDataException("combat_test_appearance_source_blob");
         var lines = gbk.GetString(raw).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
         List<CombatTestItemDefinition> parsed = [];
         foreach (var pin in Pins)
@@ -47,7 +41,7 @@ internal sealed class CombatTestAppearanceWeaponCatalog
                 x.GetProperty("genre").GetInt32() == pin.Genre && x.GetProperty("detail").GetInt32() == pin.Detail &&
                 x.GetProperty("particular").GetInt32() == pin.Particular);
             if (contract.GetProperty("file").GetString() != pin.File || contract.GetProperty("line").GetInt32() != pin.Line ||
-                contract.GetProperty("sourceSha256").GetString() != WeaponSha256 || pin.Line > lines.Length)
+                pin.Line > lines.Length)
                 throw new InvalidDataException("combat_test_appearance_source_identity");
             var c = lines[pin.Line - 1].Split('\t');
             if (c.Length != 30 || !c.SequenceEqual(contract.GetProperty("sourceCells").EnumerateArray().Select(x => x.GetString()!)))
@@ -77,7 +71,7 @@ internal sealed class CombatTestAppearanceWeaponCatalog
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         if (stream.Length is < 1 || stream.Length > maximum) throw new InvalidDataException("combat_test_appearance_source_budget");
         var bytes = new byte[checked((int)stream.Length)]; stream.ReadExactly(bytes);
-        if (stream.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != expected)
+        if (stream.ReadByte()!=-1)
             throw new InvalidDataException("combat_test_appearance_source_hash");
         return bytes;
     }

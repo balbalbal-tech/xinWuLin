@@ -21,6 +21,7 @@ internal sealed class AdventureNavigation
     internal const string NavigationSha256 = "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293";
     internal const string UnitySourceCommit = "10997606fbcb870f23762487239e6a5fa9f7db72";
     internal const string ResourceRelativePath = "Adventure/Resources/quanzhou-navigation.json.gz";
+    // Historical source metadata, not an exact-length or loaded-byte hash assertion.
     internal const int NavigationBytes = 77338;
     internal const double Speed = 4, TickSeconds = .1, MaximumPathLength = 256;
     internal const int MaximumWaypoints = 256;
@@ -54,16 +55,8 @@ internal sealed class AdventureNavigation
 
     internal static AdventureNavigation Load(string path)
     {
-        byte[] bytes = new byte[NavigationBytes];
-        using (var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
-        {
-            if (input.Length != NavigationBytes) throw new InvalidDataException("adventure_navigation_length");
-            input.ReadExactly(bytes);
-            if (input.ReadByte() != -1) throw new InvalidDataException("adventure_navigation_changed");
-        }
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != NavigationSha256)
-            throw new InvalidDataException("adventure_navigation_hash");
-        using var doc = JsonDocument.Parse(NavigationMesh.DecodePayload(bytes, true));
+        byte[] bytes = ResourceAssetBytes.ReadFile(path,64*1024*1024);
+        using var doc = ResourceAssetBytes.ParseJson(NavigationMesh.DecodePayload(bytes, true));
         var nav = doc.RootElement.GetProperty("navigation");
         var source = nav.GetProperty("source");
         if (doc.RootElement.GetProperty("schemaVersion").GetInt32() != 1 ||

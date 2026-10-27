@@ -25,7 +25,7 @@ internal static class Quest283HostSource
             using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
             if(stream.Length is <1 or >1024*1024)throw new InvalidDataException("quest283_source_budget");
             byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
-            return gbk.GetString(bytes).Replace("\r\n","\n",StringComparison.Ordinal).Split('\n').Select(l=>l.Split('\t')).ToArray();
+            return ResourceAssetBytes.Text(bytes, gbk).Replace("\r\n","\n",StringComparison.Ordinal).Split('\n').Select(l=>l.Split('\t')).ToArray();
         }
         var task=Rows("gtask_main.txt").Single(r=>r.Length>1&&r[1]=="283");
         if(!task.SequenceEqual(new[]{"加入门派-少林","283","0","野叟","玄慈","(347|302)&822&805&304","","969&1098","251&783","3;50","3;50","0","-1",""}))

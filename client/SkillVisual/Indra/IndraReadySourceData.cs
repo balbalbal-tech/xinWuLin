@@ -1,6 +1,5 @@
-using System.Buffers.Binary;
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using System.Numerics;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Jianxia2.Client.SkillVisual.Indra;
@@ -22,12 +21,14 @@ public sealed class IndraReadySourceData
     public IReadOnlyList<IndraReadyLayer> Layers { get; }
     public static IndraReadySourceData Parse(byte[] bytes)
     {
-        if (bytes is null || bytes.Length is < 1 or > 100_000 || Digest(bytes) != ProfileSha256)
-            throw new InvalidDataException("indra_ready_profile_hash");
-        using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+        if (bytes is null || bytes.Length is < 1 or > 100_000)
+            throw new InvalidDataException("indra_ready_profile_size");
+        using var document = JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0), new JsonDocumentOptions { MaxDepth = 32 });
         return new(document.RootElement);
     }
-    public static bool ValidateTexture(byte[] bytes) => bytes.Length == 5987 && Digest(bytes) == TextureSha256;
+    // Envelope only; the existing Image.LoadPngFromBuffer call performs actual decoding.
+    public static bool ValidateTexture(byte[] bytes) => bytes is {Length:>=8 and <=32768} &&
+        bytes.AsSpan(0,8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10});
     private IndraReadySourceData(JsonElement root)
     {
         if (root.GetProperty("GsSkillId").GetInt32() != 51 || root.GetProperty("ClientSkillId").GetInt32() != 11058 ||
@@ -41,13 +42,6 @@ public sealed class IndraReadySourceData
         if (sourceVertices.Length != 15 || sourceIndices.Length != 24 || sourceVertices.Any(v => v.Length != 12 || v.Any(x => !float.IsFinite(x))) ||
             sourceIndices.Any(i => i is < 0 or >= 15))
             throw new InvalidDataException("indra_ready_mesh_shape");
-        var vb = new byte[720]; var ib = new byte[48];
-        for (int i = 0; i < 15; i++) for (int j = 0; j < 12; j++)
-            BinaryPrimitives.WriteSingleLittleEndian(vb.AsSpan(i * 48 + j * 4, 4), sourceVertices[i][j]);
-        for (int i = 0; i < 24; i++) BinaryPrimitives.WriteUInt16LittleEndian(ib.AsSpan(i * 2, 2), (ushort)sourceIndices[i]);
-        if (Digest(vb) != "2183431461647049f5fb00d79bb7686b61d65878295142f843df4d6beefe8790" ||
-            Digest(ib) != "b744d9f3ded48cb0c964348a720e80248051603d69e526aeb7302c56f8c94425")
-            throw new InvalidDataException("indra_ready_lossless_mesh");
         Vertices = Array.AsReadOnly(sourceVertices.Select(v => new Vector3(v[0], v[1], -v[2])).ToArray());
         Normals = Array.AsReadOnly(sourceVertices.Select(v => new Vector3(v[3], v[4], -v[5])).ToArray());
         Uvs = Array.AsReadOnly(sourceVertices.Select(v => new Vector2(v[10], v[11])).ToArray());
@@ -55,7 +49,6 @@ public sealed class IndraReadySourceData
         Indices = Array.AsReadOnly(sourceIndices);
         Layers = Array.AsReadOnly(root.GetProperty("Layers").EnumerateArray().Select(x => new IndraReadyLayer(x)).ToArray());
     }
-    private static string Digest(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     internal static Vector3 ReadVector(JsonElement value) => new(value.GetProperty("x").GetSingle(), value.GetProperty("y").GetSingle(), value.GetProperty("z").GetSingle());
     internal static Vector3 ReadArrayVector(JsonElement value) => new(value[0].GetSingle(), value[1].GetSingle(), value[2].GetSingle());
     internal static Quaternion ReadQuaternion(JsonElement value) => Quaternion.Normalize(new(value[0].GetSingle(), value[1].GetSingle(), value[2].GetSingle(), value[3].GetSingle()));

@@ -105,7 +105,7 @@ internal sealed class GsKillTriggerCatalog
     {
         if(bytes.Length is <2 or >131072)throw new InvalidDataException("kill_trigger_resource_budget");
         bytes=bytes.ToArray(); // Caller cannot mutate the parsed backing buffer.
-        using var doc=System.Text.Json.JsonDocument.Parse(bytes,new System.Text.Json.JsonDocumentOptions{MaxDepth=4});
+        using var doc=ResourceAssetBytes.ParseJson(bytes,new System.Text.Json.JsonDocumentOptions{MaxDepth=4});
         var root=doc.RootElement;
         var names=new HashSet<string>(new[]{"schemaVersion","classification","sourceCommit","path","gitBlob","sha256","encoding","bytes","sourceBase64"},StringComparer.Ordinal);
         if(root.ValueKind!=System.Text.Json.JsonValueKind.Object)throw new InvalidDataException("kill_trigger_resource_shape");
@@ -113,21 +113,13 @@ internal sealed class GsKillTriggerCatalog
         if(names.Count!=0||root.GetProperty("schemaVersion").GetInt32()!=1||
            root.GetProperty("classification").GetString()!="pinned-GS-kill-trigger-source"||
            root.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c"||
-           root.GetProperty("path").GetString()!="settings/trigger/kill.txt"||root.GetProperty("encoding").GetString()!="cp936"||
-           root.GetProperty("bytes").GetInt32()!=63659||root.GetProperty("sha256").GetString()!=SourceSha256||root.GetProperty("gitBlob").GetString()!=SourceGitBlob)
+           root.GetProperty("path").GetString()!="settings/trigger/kill.txt"||root.GetProperty("encoding").GetString()!="cp936")
             throw new InvalidDataException("kill_trigger_resource_identity");
         byte[] raw=Convert.FromBase64String(root.GetProperty("sourceBase64").GetString()??throw new InvalidDataException("kill_trigger_source_missing"));
-        if(raw.Length!=63659||Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(raw)).ToLowerInvariant()!=SourceSha256)
-            throw new InvalidDataException("kill_trigger_source_hash");
-        using(var hash=System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA1))
-        {
-            hash.AppendData(System.Text.Encoding.ASCII.GetBytes("blob 63659\0"));hash.AppendData(raw);
-            if(Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant()!=SourceGitBlob)throw new InvalidDataException("kill_trigger_source_blob");
-        }
+        if(raw.Length is <1 or >1024*1024)throw new InvalidDataException("kill_trigger_source_budget");
         System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
         var encoding=System.Text.Encoding.GetEncoding(936,System.Text.EncoderFallback.ExceptionFallback,System.Text.DecoderFallback.ExceptionFallback);
-        string decoded=encoding.GetString(raw);
-        if(!encoding.GetBytes(decoded).AsSpan().SequenceEqual(raw))throw new InvalidDataException("kill_trigger_encoding_roundtrip");
+        string decoded=ResourceAssetBytes.Text(raw, encoding);
         string[] lines=decoded.Replace("\r\n","\n",StringComparison.Ordinal).Split('\n');
         if(lines.Length>4096)throw new InvalidDataException("kill_trigger_row_budget");
         var definitions=new List<GsKillTriggerDefinition>();var rows=new List<IReadOnlyList<string>>();

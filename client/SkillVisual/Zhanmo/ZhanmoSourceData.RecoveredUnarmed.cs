@@ -1,25 +1,19 @@
-using System.Security.Cryptography;
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using System.Text.Json;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-// Recovered, pinned full source actions only. This parser cannot admit a root,
+// Recovered full source actions only. This parser cannot admit a root,
 // schedule damage, emit a missile, charge momentum or dispatch a control state.
 public sealed partial class ZhanmoSourceData
 {
     internal static ZhanmoSourceData ParseRecoveredUnarmed(byte[] bytes, int root)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        string hash = root switch
-        {
-            44 => "b25dcd54cff8be6b2d0b2b38e9d9ab945b353396f5d9909bf0b342d0b7167319",
-            107 => "927537e3fa2c5071e91469ff6abddb0f056e3ff278ea7e4402377223dfd2f0f2",
-            _ => throw new InvalidDataException("recovered_unarmed_unknown_root")
-        };
-        if (bytes.Length < 1 || bytes.Length > 2_000_000 ||
-            Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != hash)
-            throw new InvalidDataException("recovered_unarmed_pinned_source_bytes");
-        using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 24 });
+        if(root is not(44 or 107))throw new InvalidDataException("recovered_unarmed_unknown_root");
+        if (bytes.Length < 1 || bytes.Length > 2_000_000)
+            throw new InvalidDataException("recovered_unarmed_source_size");
+        using var doc = JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0), new JsonDocumentOptions { MaxDepth = 24 });
         RejectSourceSingleDuplicateProperties(doc.RootElement);
         return new ZhanmoSourceData(doc.RootElement, root, new RecoveredUnarmedTag());
     }

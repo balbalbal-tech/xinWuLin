@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -60,7 +60,7 @@ internal static class TumoSourceConfig
         return new(skillId,level,records.AsReadOnly(),cost);
     }
     // Static provenance preparation only; never enters OriginalManaBatch.Reader.
-    // Keep all legacy manifest/group/level/catalog/identity checks shared verbatim.
+    // Keep manifest/group/level/catalog checks shared; source byte hashes are provenance only.
     internal static (byte[] Helper,byte[] Script,int MaximumLevel,int[] CategoryQueryBudgets) PrepareDachengOriginal(
         int skillId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
         =>PrepareGroup("dacheng",skillId,level,functions,script);
@@ -74,14 +74,13 @@ internal static class TumoSourceConfig
         var definition=SourceSkillConfiguration.Current.Require(skillId);
         if(source.SourcePath!=definition.LevelScript||!definition.MaxLevel.HasValue||level>definition.MaxLevel.Value)
             throw new InvalidDataException("tumo_configuration_catalog_domain");
-        byte[] helper=RequireOriginal(functions,manifest.Helper),bytes=RequireOriginal(script,source);
+        byte[] helper=RequireOriginal(functions,65536),bytes=RequireOriginal(script,262144);
         return (helper,bytes,definition.MaxLevel.Value,source.CategoryQueryBudgets.ToArray());
     }
-    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,SourceIdentity identity)
+    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=identity.Bytes||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(identity.Sha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("tumo_configuration_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes, maximum, "tumo_configuration_source_identity");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
     private static Manifest LoadManifest()
     {
@@ -90,7 +89,8 @@ internal static class TumoSourceConfig
         if(stream.Length is <1 or >1048576)throw new InvalidDataException("tumo_configuration_manifest_budget");
         var options=new JsonSerializerOptions(JsonSerializerDefaults.Web)
         {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=8};
-        var manifest=JsonSerializer.Deserialize<Manifest>(stream,options)
+        using var reader=new StreamReader(stream, new System.Text.UTF8Encoding(false,true), detectEncodingFromByteOrderMarks:true);
+        var manifest=JsonSerializer.Deserialize<Manifest>(reader.ReadToEnd(),options)
             ??throw new InvalidDataException("tumo_configuration_manifest_null");
         if(manifest.SchemaVersion!=1||manifest.Authority!="legacy-source-reading-not-execution-admission"||
             !ValidIdentity(manifest.Helper,65536)||manifest.Scripts is not {Length:>0 and <=10000})

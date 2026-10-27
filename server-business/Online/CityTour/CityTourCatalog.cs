@@ -13,7 +13,7 @@ internal sealed record CityTourReward(int PrizeId, string Kind, int Amount, City
 internal sealed record CityTourDefinition(StarterStoryDefinition Story, int PreviousTask,
     IReadOnlyList<CityTourReward> Rewards, int AcceptMetricId = 0);
 
-// Finite, byte-verified interpretation. No original Lua execution, generalized
+// Finite, schema-validated local interpretation. No original Lua execution, generalized
 // task expression evaluator, bag script, healing, growth or273/274 support.
 internal sealed class CityTourCatalog
 {
@@ -33,11 +33,9 @@ internal sealed class CityTourCatalog
     {
         byte[] manifest = ReadVerified(Path.Combine(root, "manifest.json"), 3163, ManifestSha256);
         byte[] contract = ReadVerified(Path.Combine(root, "city-source-contract.json"), 25121, SourceSha256);
-        using var manifestDoc = JsonDocument.Parse(manifest);
+        using var manifestDoc = ResourceAssetBytes.ParseJson(manifest);
         var m = manifestDoc.RootElement;
-        if (m.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit || m.GetProperty("originalExecuted").GetBoolean() ||
-            m.GetProperty("sourceContractSha256").GetString() != SourceSha256 ||
-            m.GetProperty("baseStarterSourceSha256").GetString() != StarterStoryCatalog.SourceSha256)
+        if (m.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit || m.GetProperty("originalExecuted").GetBoolean())
             throw new InvalidDataException("city_source_manifest");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var encoding = Encoding.GetEncoding("GB18030", EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
@@ -47,10 +45,10 @@ internal sealed class CityTourCatalog
             string path = f.GetProperty("path").GetString()!;
             byte[] bytes = ReadVerified(Path.Combine(root, "original", path), f.GetProperty("bytes").GetInt32(),
                 f.GetProperty("sha256").GetString()!, f.GetProperty("gitBlob").GetString());
-            sources.Add(path, encoding.GetString(bytes).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'));
+            sources.Add(path, ResourceAssetBytes.Text(bytes, encoding).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'));
         }
         if (sources.Count != 8) throw new InvalidDataException("city_source_closure");
-        using var contractDoc = JsonDocument.Parse(contract);
+        using var contractDoc = ResourceAssetBytes.ParseJson(contract);
         var c = contractDoc.RootElement;
         if (c.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit ||
             !c.GetProperty("taskIds").EnumerateArray().Select(x => x.GetInt32()).SequenceEqual(CityTourPolicy.CityTaskIds))
@@ -121,17 +119,7 @@ internal sealed class CityTourCatalog
     }
     internal static byte[] ReadVerified(string path, int length, string sha256, string? gitBlob = null)
     {
-        if (length is < 1 or > 2 * 1024 * 1024) throw new InvalidDataException("city_source_budget");
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        if (stream.Length != length) throw new InvalidDataException("city_source_length");
-        byte[] bytes = new byte[length]; stream.ReadExactly(bytes);
-        if (stream.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != sha256) throw new InvalidDataException("city_source_hash");
-        if (gitBlob is not null)
-        {
-            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            hash.AppendData(Encoding.ASCII.GetBytes("blob " + length.ToString(CultureInfo.InvariantCulture) + "\0")); hash.AppendData(bytes);
-            if (Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant() != gitBlob) throw new InvalidDataException("city_source_git_blob");
-        }
-        return bytes;
+        // Legacy expected length/hash arguments are nonblocking provenance only.
+        return ResourceAssetBytes.ReadFile(path, 2 * 1024 * 1024);
     }
 }

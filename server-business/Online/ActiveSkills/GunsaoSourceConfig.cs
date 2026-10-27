@@ -1,9 +1,9 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Reconstructed source-only reader. Original bytes are strict pins; only bounded
+// Reconstructed source-only reader. Source files are bounded inputs; only finite
 // configuration reads are allowed. No original GS binary, actor or dispatch.
 internal static class GunsaoSourceConfig
 {
@@ -45,7 +45,7 @@ internal static class GunsaoSourceConfig
         ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
         if(sourceId!=SourceId||level!=1)throw new NotSupportedException("gunsao_source_L1_only");
-        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1354,SourceSha256);
+        byte[] f=Require(functions,65536),s=Require(script,262144);
         return (f,s);
     }
     private static TumoSourceConfiguration Complete(int sourceId,int level,List<TumoSourceRecord> records)
@@ -65,10 +65,10 @@ internal static class GunsaoSourceConfig
         if(value!=new Jianxia2.BusinessHost.Training.FactorStats(10,10,10,10,10))throw new NotSupportedException("gunsao_explicit_five10_source_fixture_only");
         return Jianxia2.BusinessHost.Training.TrainingArithmetic.Factor(new(value,new(162,162,162,162,162,0,0,0,0),0,0,1));
     }
-    private static byte[] Require(ReadOnlySpan<byte> value,int length,string hash)
+    private static byte[] Require(ReadOnlySpan<byte> value,int maximum)
     {
-        if(value.Length!=length||!Convert.ToHexString(SHA256.HashData(value)).Equals(hash,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("gunsao_original_source_identity");
-        return value.ToArray();
+        SourceAssetBytes.Require(value,maximum,"gunsaosourceconfig_source_size");
+        return SourceAssetBytes.WithoutBom(value).ToArray();
     }
     private sealed class PrivateReader : IDisposable
     {

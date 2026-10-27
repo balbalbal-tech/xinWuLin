@@ -1,10 +1,10 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Byte-pinned107 L1 configuration. Legacy Read retains the bounded VM API;
+// Bounded107 L1 configuration. Legacy Read retains the bounded VM API;
 // ReadOriginalLiteral serves the existing nonexecuting production parameter path.
 internal static class BawangSourceConfig
 {
@@ -45,8 +45,7 @@ internal static class BawangSourceConfig
     {
         if(level!=1)throw new NotSupportedException("bawang_source_L1_only");
         if(sourceId!=107)throw new NotSupportedException("bawang_only_source107");
-        const int length=1308; const string hash=SourceHash;
-        byte[] f=RequireOriginal(functions,7016,FunctionsHash),s=RequireOriginal(script,length,hash);
+        byte[] f=RequireOriginal(functions,65536),s=RequireOriginal(script,262144);
         return (f,s);
     }
     private static TumoSourceConfiguration Compile(int sourceId,int level,List<TumoSourceRecord> records)
@@ -64,10 +63,10 @@ internal static class BawangSourceConfig
         if (!records.SequenceEqual(expected)) throw new InvalidDataException("bawang_exact_L1_source_records");
         return new(sourceId,level,records.AsReadOnly(),4);
     }
-    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int length,string sha)
+    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=length||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("bawang_configuration_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes, maximum, "bawang_configuration_source_identity");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
     private sealed class PrivateReader : IDisposable
     {

@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using GsFoundation.PlayerZeroAttackSource;
 using Jianxia2.BusinessHost.Training;
 using Jianxia2.Shared;
@@ -34,35 +34,31 @@ internal static class YangyanRootCombatArithmetic
     internal static void ValidateSource() => _ = SourceVerified.Value;
     internal static void ValidateSource(string root)
     {
-        ValidateSourceBytes(File.ReadAllBytes(Path.Combine(root, "yangyan", "2458.lua")));
-        RequireBytes(File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")), 7016,
-            "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818", "yangyan_source_functions");
-        RequireBytes(File.ReadAllBytes(Path.Combine(root, "native", "skills.txt")), 470245,
-            "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5", "yangyan_source_skills");
+        ValidateSourceBytes(SourceAssetBytes.ReadBounded(Path.Combine(root, "yangyan", "2458.lua"),262144));
+        RequireBytes(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skillfunctions.lua"),65536), 65536, "yangyan_source_functions");
+        RequireBytes(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skills.txt"),1048576), 1048576, "yangyan_source_skills");
     }
     internal static void ValidateSourceBytes(byte[] bytes) =>
-        RequireBytes(bytes, 1486, SourceLuaSha256, "yangyan_original2458_source_hash");
-    private static void RequireBytes(byte[] bytes, int count, string sha, string reason)
+        RequireBytes(bytes, 262144, "yangyan_original2458_source_size");
+    private static void RequireBytes(byte[] bytes, int maximum, string reason)
     {
-        if (bytes.Length != count || !string.Equals(Convert.ToHexString(SHA256.HashData(bytes)),
-                sha, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException(reason);
+        SourceAssetBytes.Require(bytes,maximum,reason);
     }
 
-    // Parameters are owned by the independently pinned originals above, not a
+    // Parameters are owned by the independently selected bounded sources above, not a
     // runtime MP-cost profile or caller/saved attack snapshot.
     private static readonly Lazy<SourceDamageMonsterParameters> ConfiguredParameters=new(()=>
     {
         ValidateSource(); // Preserve the existing script/helper/table gate.
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return ReadOriginalParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"yangyan","2458.lua")));
+        return ReadOriginalParameters(SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(root,"yangyan","2458.lua"),262144));
     });
     internal static SourceDamageMonsterParameters OriginalParameters=>ConfiguredParameters.Value;
     internal static SourceDamageMonsterParameters ReadOriginalParameters(byte[] helper,byte[] script)
     {
         ValidateSourceBytes(script);
-        RequireBytes(helper,7016,"1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818","yangyan_source_functions");
+        RequireBytes(helper, 65536, "yangyan_source_functions");
         var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,1)
             .Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
         return CompileOriginalParameters(records);

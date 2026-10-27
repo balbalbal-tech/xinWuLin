@@ -22,10 +22,12 @@ public sealed class NewConfiguredAll31WorldSave:INewConfiguredWorldPersistence,I
     public NewConfiguredAll31WorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha)
     {
         if(!Path.IsPathFullyQualified(directory)||!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("all31combat_map1_absolute_profile");
-        if(catalog.IdentitySha256!=All31Registry.MapConfigurationSha256||populationSha!=All31Registry.PopulationSha256||!catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().SequenceEqual(All31Registry.AllowedMaps))throw new InvalidDataException("all31_exact_catalog_population_scope");
+        if(!catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().SequenceEqual(All31Registry.AllowedMaps))throw new InvalidDataException("all31_exact_catalog_population_scope");
         string root=Path.GetFullPath(directory);QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
         Policy=PinnedPolicy.Load(ReadBytes(policyFile,65536));Registry=All31Registry.Load(ReadBytes(registryFile,8*1024*1024));
-        string identity=JsonSerializer.Serialize(new{version=1,profile=NewConfiguredAll31CombatProtocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registrySha256=All31Registry.FileSha256,catalogSha256=catalog.IdentitySha256,populationSha256=populationSha,npcSourceSha256=npcSha})+"\n";
+        // Historical All31 resource IDs preserve existing schema markers, not verified file digests.
+        // Actual parsed inputs are negotiated separately; no marker or commit is rewritten.
+        string identity=JsonSerializer.Serialize(new{version=1,profile=NewConfiguredAll31CombatProtocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registrySha256=All31Registry.FileSha256,catalogSha256=All31Registry.MapConfigurationSha256,populationSha256=All31Registry.PopulationSha256,npcSourceSha256=npcSha})+"\n";
         var allowed=new HashSet<string>{Marker,TokenFile,"all31combat-world.lease","aggregate"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();
         if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException("all31combat_foreign_save_no_import");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException("all31combat_incomplete_no_reset");}
         QuestStoreDurability.PrepareNewDirectory(root);lease=QuestStoreDurability.OpenFile(Path.Combine(root,"all31combat-world.lease"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);

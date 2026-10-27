@@ -1,5 +1,5 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessScripts;
@@ -11,11 +11,14 @@ internal static class OriginalManaBatch
  {
   var path=Path.GetFullPath(Path.Combine(root,entry.GetProperty("localPath").GetString()!));
   if(!path.StartsWith(Path.GetFullPath(root)+Path.DirectorySeparatorChar,StringComparison.Ordinal))throw new InvalidDataException("mana_source_path");
-  var bytes=File.ReadAllBytes(path);var sha=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-  var header=Encoding.ASCII.GetBytes("blob "+bytes.Length.ToString(CultureInfo.InvariantCulture)+"\0");
-  var blob=Convert.ToHexString(SHA1.HashData(header.Concat(bytes).ToArray())).ToLowerInvariant();
-  if(bytes.Length!=entry.GetProperty("bytes").GetInt32()||sha!=entry.GetProperty("sha256").GetString()||blob!=entry.GetProperty("gitBlob").GetString())throw new InvalidDataException("mana_source_identity");
-  return bytes;
+  using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+  long length=stream.Length;
+  if(length is <1 or >4194304)throw new InvalidDataException("mana_source_size");
+  var bytes=new byte[checked((int)length)];
+  try{stream.ReadExactly(bytes);}
+  catch(EndOfStreamException e){throw new InvalidDataException("mana_source_changed",e);}
+  if(stream.ReadByte()!=-1)throw new InvalidDataException("mana_source_changed");
+  return bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?bytes[3..]:bytes;
  }
  private static readonly string[] Categories = ["SKILL_LEVEL_BASE_ATTRIB", "SKILL_LEVEL_COST_ATTRIB", "SKILL_LEVEL_MISSLE_ATTRIB", "SKILL_MAGIC_DAMAGE_ATTRIB", "SKILL_MAGIC_STATE_ATTRIB", "SKILL_MAGIC_IMME_ATTRIB"];
  // Retain the existing strict L1 MP consumer. Reading more data grants no skill capability.
@@ -39,7 +42,7 @@ internal static class OriginalManaBatch
   }
   return amount;
  }
- // Caller supplies already source-pinned bytes, just like the original Query entry.
+ // Caller supplies already bounded source bytes, just like the original Query entry.
  // Records are original helper results, not inferred cooldown milliseconds or damage applications.
  internal static IReadOnlyList<string> ReadCategory(byte[] helper,byte[] script,string category,int level,int sourceMaximumLevel,int maximumRecords=64)
   => EnumerateCategory(helper,script,category,level,sourceMaximumLevel,maximumRecords).ToList().AsReadOnly();

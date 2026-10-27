@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using System.Text.Json;
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
@@ -7,10 +7,9 @@ public sealed partial class ZhanmoSourceData
     internal static ZhanmoSourceData ParseLiuhe(byte[] bytes)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        if(bytes.Length!=195345||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=
-            "be15fd080cd54daca63877223be3376d1e3d205aaa1fd361c27d2343d64b8be6")
+        if(bytes.Length is <1 or >2_000_000)
             throw new InvalidDataException("liuhe_original_curve_bytes");
-        using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=24});
+        using var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0),new JsonDocumentOptions{MaxDepth=24});
         RejectSourceSingleDuplicateProperties(doc.RootElement);return new(doc.RootElement,new LiuheSourceTag());
     }
     private readonly struct LiuheSourceTag{}

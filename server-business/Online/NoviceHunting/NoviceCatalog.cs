@@ -9,9 +9,8 @@ internal sealed class NoviceCatalog
     private NoviceCatalog(Dictionary<int, StarterStoryDefinition> definitions) => Definitions = definitions;
     internal static NoviceCatalog Load(string root)
     {
-        byte[] bytes = File.ReadAllBytes(Path.Combine(root,"source-contract.json"));
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != Sha256) throw new InvalidDataException("novice_source_hash");
-        using var doc = JsonDocument.Parse(bytes); var source = doc.RootElement;
+        byte[] bytes = ResourceAssetBytes.ReadFile(Path.Combine(root,"source-contract.json"),1024*1024);
+        using var doc = ResourceAssetBytes.ParseJson(bytes); var source = doc.RootElement;
         if (source.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit || source.GetProperty("originalExecuted").GetBoolean()) throw new InvalidDataException("novice_source_identity");
         var result = new Dictionary<int,StarterStoryDefinition>();
         foreach (var row in source.GetProperty("main").EnumerateArray())

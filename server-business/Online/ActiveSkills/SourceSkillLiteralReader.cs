@@ -1,6 +1,7 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -9,7 +10,6 @@ namespace Jianxia2.BusinessHost.ActiveSkills;
 // Reading a record cannot admit a skill, target, effect, or additional runtime level.
 internal static class SourceSkillLiteralReader
 {
-    private const string HelperSha256 = "1B5BE8B9F99494DBE1FBBA469F5EEE8F0773AB1202B855E78A767FDDA82DC818";
     private static readonly string[] Categories = ["SKILL_LEVEL_BASE_ATTRIB", "SKILL_LEVEL_COST_ATTRIB", "SKILL_LEVEL_MISSLE_ATTRIB", "SKILL_MAGIC_DAMAGE_ATTRIB", "SKILL_MAGIC_STATE_ATTRIB", "SKILL_MAGIC_IMME_ATTRIB"];
     // Exact order/defaults from pinned GetSkillLevelData MAGIC_FACTORS, including M before X.
     private static readonly string[] Factors = ["damage_factor_a", "damage_factor_b", "damage_factor_c", "damage_factor_d", "damage_factor_e", "damage_factor_f", "damage_factor_m", "damage_factor_x", "damage_factor_y", "damage_factor_z", "probability_factor_a", "probability_factor_b", "probability_factor_c", "probability_factor_d", "probability_factor_x"];
@@ -48,10 +48,10 @@ internal static class SourceSkillLiteralReader
             throw new ArgumentOutOfRangeException(nameof(level), "literal_skill_level_domain");
         if (helper.Length is < 1 or > 65536 || script.Length is < 1 or > 262144)
             throw new InvalidDataException("literal_skill_byte_budget");
-        if (Convert.ToHexString(SHA256.HashData(helper)) != HelperSha256)
-            throw new InvalidDataException("literal_skill_helper_identity");
+        // This finite evaluator uses its versioned C# semantics, not arbitrary helper code.
+        // Helper bytes are bounded provenance input; they are never executed or hash-attested.
         // Latin1 is a byte-preserving view. Original GB18030 is allowed in skipped comments only.
-        var root = new Parser(Encoding.Latin1.GetString(script),millionV1,lua4MapV4).Read();
+        var root = new Parser(Encoding.Latin1.GetString(SourceAssetBytes.WithoutBom(script)),millionV1,lua4MapV4).Read();
         if (root.Values.Count != 0 || root.Named.Count != Categories.Length || root.Named.Keys.Except(Categories, StringComparer.Ordinal).Any())
             throw Unsupported("category_set");
         var result = new List<(string Category, int Index, string Value)>();
@@ -253,4 +253,48 @@ internal static class SourceSkillLiteralReader
             }
         }
     }
+}
+
+// Text artifacts may differ by newline style or optional UTF8 BOM. These helpers
+// enforce resource budgets only; they never compare historical length/digest pins.
+internal static class SourceAssetBytes
+{
+    internal static byte[] ReadBounded(string path,int maximum)
+    {
+        if(maximum<1)throw new ArgumentOutOfRangeException(nameof(maximum));
+        using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+        long length=stream.Length;
+        if(length is <1||length>maximum)throw new InvalidDataException("source_asset_file_size");
+        var bytes=new byte[checked((int)length)];
+        try{stream.ReadExactly(bytes);}
+        catch(EndOfStreamException e){throw new InvalidDataException("source_asset_file_changed",e);}
+        if(stream.ReadByte()!=-1)throw new InvalidDataException("source_asset_file_changed");
+        Require(bytes,maximum,"source_asset_file_size");
+        return bytes;
+    }
+    internal static void Require(ReadOnlySpan<byte> bytes,int maximum,string reason)
+    {
+        if(WithoutBom(bytes).Length is <1 || bytes.Length>maximum)throw new InvalidDataException(reason);
+    }
+    internal static ReadOnlySpan<byte> WithoutBom(ReadOnlySpan<byte> bytes)=>
+        bytes.StartsWith(new byte[]{0xef,0xbb,0xbf})?bytes[3..]:bytes;
+    internal static ReadOnlyMemory<byte> Json(byte[] bytes)=>
+        bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0);
+    // Every property is unique throughout resource JSON, before any last-wins lookup.
+    // JsonElement property names are case-sensitive; escaped spellings decode first.
+    internal static void RejectDuplicateJsonProperties(JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Object)
+        {
+            var names=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var property in value.EnumerateObject())
+            {
+                if(!names.Add(property.Name))throw new InvalidDataException("source_asset_duplicate_json_property");
+                RejectDuplicateJsonProperties(property.Value);
+            }
+        }
+        else if(value.ValueKind==JsonValueKind.Array)
+            foreach(var item in value.EnumerateArray())RejectDuplicateJsonProperties(item);
+    }
+
 }

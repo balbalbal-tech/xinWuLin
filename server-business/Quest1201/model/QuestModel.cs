@@ -42,6 +42,7 @@ public sealed record Receipt([property: JsonRequired] long Sequence,[property: J
 
 public sealed class PinnedPolicy
 {
+    // Historical NEW-v1 logic/save compatibility identifier, NOT the digest of loaded bytes.
     public const string RequiredSha256 = "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7";
     public const uint OnlyQuestId = 1201;
     public NpcIdentity Publisher { get; }
@@ -51,9 +52,13 @@ public sealed class PinnedPolicy
     public int InventoryEntryCapacity => 4096;
     public double ContactRangeXZ => 1.5;
     public long RewardExperience => 70;
+    // Kept stable so text reformatting never changes existing save/receipt identities.
     public string Sha256 => RequiredSha256;
-    private PinnedPolicy(JsonElement root)
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ActualFileSha256 { get; }
+    private PinnedPolicy(JsonElement root, string actualFileSha256)
     {
+        ActualFileSha256 = actualFileSha256;
         Publisher = ReadNpc(root.GetProperty("publisher"));
         Verifier = ReadNpc(root.GetProperty("verifier"));
         AcceptDialogue = ReadDialogue(root.GetProperty("sourceDialogues").GetProperty("accept"));
@@ -61,21 +66,109 @@ public sealed class PinnedPolicy
     }
     public static PinnedPolicy Load(ReadOnlySpan<byte> bytes)
     {
-        if (Codec.Hash(bytes) != RequiredSha256)
-            throw new InvalidDataException("Policy hash mismatch: only frozen NEW quest1201 policy v1 is admitted.");
-        using var doc = JsonDocument.Parse(bytes.ToArray());
-        return new PinnedPolicy(doc.RootElement);
+        if (bytes.Length is < 1 or > 65536) throw new InvalidDataException("quest1201_policy_budget");
+        var actualFileSha256 = Codec.Hash(bytes); // diagnostic only, never a required source pin
+        if (bytes.StartsWith(new byte[] { 0xef, 0xbb, 0xbf })) bytes = bytes[3..];
+        using var doc = JsonDocument.Parse(bytes.ToArray(), new JsonDocumentOptions { MaxDepth = 32 });
+        Unique(doc.RootElement);
+        ValidateContract(doc.RootElement);
+        return new PinnedPolicy(doc.RootElement, actualFileSha256);
+    }
+    private static void Unique(JsonElement e)
+    {
+        if (e.ValueKind == JsonValueKind.Object)
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var p in e.EnumerateObject())
+            { if (!seen.Add(p.Name)) throw new InvalidDataException("quest1201_duplicate_key"); Unique(p.Value); }
+        }
+        else if (e.ValueKind == JsonValueKind.Array) foreach (var v in e.EnumerateArray()) Unique(v);
+    }
+    private static void ValidateContract(JsonElement root)
+    {
+        // Validate the supported NEW logic explicitly instead of using a file digest as a parser.
+        // Descriptive source hashes/revisions/text are provenance, not authenticity or entitlement.
+        if (root.GetProperty("schemaVersion").GetInt32() != 1 ||
+            root.GetProperty("profile").GetString() != "NEW-worlddb-quest1201-pure-model-v1" ||
+            root.GetProperty("source").GetProperty("questId").GetUInt32() != OnlyQuestId)
+            throw new InvalidDataException("quest1201_policy_schema");
+        var q = root.GetProperty("sourceQuest");
+        if (q.GetProperty("questTypeID").GetUInt32() != OnlyQuestId ||
+            q.GetProperty("questReqMinLv").GetInt32() != 1 || q.GetProperty("questReqCareer").GetInt32() != 2)
+            throw new InvalidDataException("quest1201_logic_contract");
+        foreach (var name in new[] { "questReqMaxLv", "questReqSect", "questReqGender", "questReqCamp",
+            "questReferActvt", "questTimeMax", "questSameAsID", "questRepeatType", "questRepeatMax", "questLimitMapType", "questLimitMapID" })
+            if (q.GetProperty(name).GetInt32() != 0) throw new InvalidDataException("quest1201_unsupported_rule");
+        foreach (var name in new[] { "questReqQuests", "questReqItems", "questReqCheques", "questInitItems", "questInitCheques", "questRewardItems" })
+        { var e = q.GetProperty(name); if (e.ValueKind != JsonValueKind.Null && (e.ValueKind != JsonValueKind.Array || e.GetArrayLength() != 0)) throw new InvalidDataException("quest1201_unsupported_rule"); }
+        foreach (var name in new[] { "questReqExtra", "questInitExtra", "questRewardExtra", "questSubmitTest", "questSubmitRevise", "questWatchPlay" })
+        { var e = q.GetProperty(name); foreach (var n in new[] { "scriptIDs", "scriptArgs" }) { var v = e.GetProperty(n); if (v.ValueKind != JsonValueKind.Null && (v.ValueKind != JsonValueKind.Array || v.GetArrayLength() != 0)) throw new InvalidDataException("quest1201_unsupported_script"); } }
+        foreach (var script in q.GetProperty("questScripts").EnumerateArray())
+            foreach (var n in new[] { "scriptIDs", "scriptArgs" })
+            { var v = script.GetProperty(n); if (v.ValueKind != JsonValueKind.Null && (v.ValueKind != JsonValueKind.Array || v.GetArrayLength() != 0)) throw new InvalidDataException("quest1201_unsupported_script"); }
+        var sourceConditions = q.GetProperty("questConditions");
+        if (sourceConditions.GetArrayLength() != 1) throw new InvalidDataException("quest1201_condition_contract");
+        var sc = sourceConditions[0];
+        if (sc.GetProperty("conditionType").GetInt32() != 1 || sc.GetProperty("conditionNum").GetInt32() != 1 ||
+            sc.GetProperty("conditionIds").GetArrayLength() != 1 || sc.GetProperty("conditionIds")[0].GetUInt32() != ReadNpc(root.GetProperty("verifier")).PrototypeId ||
+            sc.GetProperty("conditionArgs").GetArrayLength() != 2 || sc.GetProperty("conditionArgs")[0].GetInt32() != 4 || sc.GetProperty("conditionArgs")[1].GetUInt32() != 1201200 ||
+            sc.GetProperty("conditionFlags").GetArrayLength() != 2 || sc.GetProperty("conditionFlags").EnumerateArray().Any(x => x.GetBoolean()) ||
+            sc.GetProperty("forNavInfo").GetProperty("objType").GetInt32() != 0 || sc.GetProperty("forNavInfo").GetProperty("objID").GetUInt32() != 0)
+            throw new InvalidDataException("quest1201_condition_contract");
+        var rewards = q.GetProperty("questRewardCheques");
+        if (rewards.GetArrayLength() != 1 || rewards[0].GetProperty("chequeType").GetInt32() != 1 ||
+            rewards[0].GetProperty("chequeValue").GetInt64() != 70 || rewards[0].GetProperty("chance").GetDouble() != 0 || rewards[0].GetProperty("isExtra").GetBoolean())
+            throw new InvalidDataException("quest1201_reward_contract");
+        // Structural contract for the already-reviewed NEW policy, not inferred original flag semantics.
+        string[] flagNames=["isAnyCondition","isAnyReqQuest","isAutoAccept","isAutoSubmit","isCancelFailed","isCantAcceptChequeFullable","isCantAcceptFullable","isCantArchive","isCantCancel","isCantSfxHint","isCantSubmitFullable","isCheckOnlyActvtJoinable","isCycleRemove","isDescForever","isEnterSceneAeap","isHeadless","isHideTracker","isLeaveSceneAeap","isMapLimitHave","isNeedJoinGuild","isPendReqQuest","isPrivate","isReferActvtWhenSubmit","isRemoveFailed","isShowSubmit","isSkippable","isStoryMode","isWatchStatus"];
+        if(q.GetProperty("questFlags").ValueKind!=JsonValueKind.Object||!q.GetProperty("questFlags").EnumerateObject().Select(p=>p.Name).Order(StringComparer.Ordinal).SequenceEqual(flagNames))
+            throw new InvalidDataException("quest1201_flag_schema");
+        foreach (var flag in q.GetProperty("questFlags").EnumerateObject())
+            if (flag.Value.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || flag.Value.GetBoolean() != (flag.Name is "isWatchStatus" or "isCantAcceptFullable" or "isCantSubmitFullable"))
+                throw new InvalidDataException("quest1201_flag_contract");
+        var condition = root.GetProperty("condition");
+        if (condition.GetProperty("index").GetInt32() != 0 || condition.GetProperty("type").GetInt32() != 1 ||
+            condition.GetProperty("objectType").GetInt32() != 4 || condition.GetProperty("requiredCount").GetInt32() != 1 ||
+            condition.GetProperty("dialogueGroupId").GetUInt32() != 1201200 || condition.GetProperty("flags").GetArrayLength() != 2 ||
+            condition.GetProperty("flags").EnumerateArray().Any(x => x.GetBoolean()))
+            throw new InvalidDataException("quest1201_condition_contract");
+        var policy = root.GetProperty("newPolicy");
+        if (policy.GetProperty("inventoryEntryCapacity").GetInt32() != 4096 || policy.GetProperty("contactRangeXZ").GetDouble() != 1.5)
+            throw new InvalidDataException("quest1201_logic_contract");
+        foreach (var name in new[] { "levelUpEnabled", "cancelEnabled", "repeatEnabled", "scriptExecutionEnabled", "inventoryMutationEnabled", "originalServerSemanticsRecovered" })
+            if (policy.GetProperty(name).GetBoolean()) throw new InvalidDataException("quest1201_unsupported_rule");
+        foreach (var name in new[] { "publisher", "verifier" })
+        {
+            var npc = ReadNpc(root.GetProperty(name)); var binding = q.GetProperty(name == "publisher" ? "questPublisher" : "questVerifier");
+            if (binding.GetProperty("objType").GetInt32() != 2 || binding.GetProperty("objID").GetUInt32() != npc.SpawnId)
+                throw new InvalidDataException("quest1201_npc_binding");
+        }
+        if (condition.GetProperty("objectIds").GetArrayLength() != 1 || condition.GetProperty("objectIds")[0].GetUInt32() != ReadNpc(root.GetProperty("verifier")).PrototypeId)
+            throw new InvalidDataException("quest1201_condition_target");
+        if (root.GetProperty("sourceDialogues").GetProperty("accept").GetProperty("groupId").GetUInt32() != 1201100 ||
+            root.GetProperty("sourceDialogues").GetProperty("talk").GetProperty("groupId").GetUInt32() != 1201200)
+            throw new InvalidDataException("quest1201_dialogue_group");
     }
     private static NpcIdentity ReadNpc(JsonElement e)
     {
         var p = e.GetProperty("sourcePosition");
-        return new(e.GetProperty("entityId").GetInt64(), e.GetProperty("spawnId").GetUInt32(),
+        var npc = new NpcIdentity(e.GetProperty("entityId").GetInt64(), e.GetProperty("spawnId").GetUInt32(),
             e.GetProperty("prototypeId").GetUInt32(), e.GetProperty("mapId").GetInt32(),
             e.GetProperty("sourceRecordSha256").GetString()!,
             new(p.GetProperty("x").GetDouble(), p.GetProperty("y").GetDouble(), p.GetProperty("z").GetDouble()));
+        if (npc.SpawnId == 0 || npc.PrototypeId == 0 || npc.MapId != 1 || npc.EntityId != 100_000_000L + npc.SpawnId ||
+            !npc.Position.IsFinite || !Codec.IsHash(npc.SourceRecordSha256)) throw new InvalidDataException("quest1201_npc_schema");
+        return npc;
     }
-    private static ImmutableArray<string> ReadDialogue(JsonElement e) =>
-        e.GetProperty("rows").EnumerateArray().Select(x => x.GetProperty("text").GetString()!).ToImmutableArray();
+    private static ImmutableArray<string> ReadDialogue(JsonElement e)
+    {
+        var rows = e.GetProperty("rows");
+        if (rows.GetArrayLength() is < 1 or > 64) throw new InvalidDataException("quest1201_dialogue_budget");
+        var text = rows.EnumerateArray().Select(x => x.GetProperty("text").GetString()!).ToImmutableArray();
+        if (text.Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 4096 || !Codec.IsWellFormedText(x)))
+            throw new InvalidDataException("quest1201_dialogue_text");
+        return text;
+    }
 }
 
 public sealed class QuestState

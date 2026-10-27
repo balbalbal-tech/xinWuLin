@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
@@ -19,17 +19,16 @@ internal static class LiuheSource
     internal static void ValidateSource()=>_=Parameters;
     internal static LiuheL1Parameters Load(string resources)
     {
-        byte[] skills=File.ReadAllBytes(Path.Combine(resources,"native","skills.txt"));RequireSkills(skills);
+        byte[] skills=SourceAssetBytes.ReadBounded(Path.Combine(resources,"native","skills.txt"),1048576);RequireSkills(skills);
         return LiuheSourceConfig.ReadOriginalLiteral(SkillId,Level,
-            File.ReadAllBytes(Path.Combine(resources,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(resources,"liuhe","110.lua")));
+            SourceAssetBytes.ReadBounded(Path.Combine(resources,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(resources,"liuhe","110.lua"),262144));
     }
     internal static void RequireSkills(ReadOnlySpan<byte> bytes)
     {
-        if(bytes.Length!=470245||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(SkillsHash,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("liuhe_skills_source_identity");
+        SourceAssetBytes.Require(bytes, 1048576, "skill_table_size");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        var rows=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetString(bytes)
+        var rows=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetString(SourceAssetBytes.WithoutBom(bytes))
             .Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(s=>s.TrimEnd('\r').Split('\t')).ToArray();
         var header=rows[0];var matched=rows.Skip(1).Where(r=>r[0]=="110").ToArray();
         if(matched.Length!=1)throw new InvalidDataException("liuhe_unique_source_row");

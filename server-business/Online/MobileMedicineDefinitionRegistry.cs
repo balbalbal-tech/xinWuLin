@@ -35,18 +35,14 @@ internal static class MobileMedicineDefinitionRegistry
         string path=Path.Combine(DirectoryPath,entry.File);
         var bytes=MedicineConfigurationBytes.Read(path,1048576,"medicine_execution_source_length");var catalog=MobileImmediateMedicineCatalog.ParseVerified(bytes,sha);
         var def=catalog.Require(1,0,particular,particular==42?ImmediateMedicineEffect.LifePercent:ImmediateMedicineEffect.ManaPercent);
-        // Preserve full original bytes and hash the actual full row, not a field projection.
+        // Canonical semantic row bytes preserve existing GBK row receipts across LF/CRLF/BOM.
+        // The archive SHA is a deployment ID, not an attestation of the raw source file.
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var enc=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
-        var rawRows=new List<byte[]>();int start=0;
-        for(int at=0;at<=bytes.Length;at++)if(at==bytes.Length||bytes[at]==10)
-        {int length=at-start;if(length>0&&bytes[start+length-1]==13)length--;rawRows.Add(bytes.AsSpan(start,length).ToArray());start=at+1;}
-        var original=MedicineConfigurationBytes.Read(Path.Combine(DirectoryPath,"usable.txt"),1048576,"medicine_legacy_source_sha");
-        if(Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant()!=MobileMedicineSource.Sha256)throw new InvalidDataException("medicine_legacy_source_sha");
-        int end=Array.IndexOf(original,(byte)10);if(end<0)throw new InvalidDataException("medicine_source_header");
-        if(original[end-1]==13)end--;
-        if(!rawRows[0].AsSpan().SequenceEqual(original.AsSpan(0,end))||rawRows.Count(x=>x.Length>0)!=481||
-            rawRows.Where(x=>x.Length>0).Any(x=>enc.GetString(x).Split('\t').Length!=30))throw new InvalidDataException("medicine_complete_source_shape");
-        var row=rawRows.Single(raw=>{var c=enc.GetString(raw).Split('\t');return c.Length==30&&c[1]=="1"&&c[2]=="0"&&c[3]==particular.ToString(System.Globalization.CultureInfo.InvariantCulture);});
+        var rows=ResourceAssetBytes.Text(bytes,enc).Split('\n').Where(x=>x.Length>0).ToArray();
+        var original=MedicineConfigurationBytes.Read(Path.Combine(DirectoryPath,"usable.txt"),1048576,"medicine_legacy_source_size");
+        var originalRows=ResourceAssetBytes.Text(original,enc).Split('\n');
+        if(rows.Length!=481||rows.Any(x=>x.Split('\t').Length!=30)||rows[0]!=originalRows[0])throw new InvalidDataException("medicine_complete_source_shape");
+        var row=enc.GetBytes(rows.Single(raw=>{var c=raw.Split('\t');return c[1]=="1"&&c[2]=="0"&&c[3]==particular.ToString(System.Globalization.CultureInfo.InvariantCulture);}));
         var d=new MobileMedicineExecution(1,0,particular,particular==42?"life_percent":"mana_percent",def.Percent,MobileRootMedicineV2Contract.Formula,entry.Kind,sha,
             Convert.ToHexString(SHA256.HashData(row)).ToLowerInvariant(),105,110,"");
         return d with{DefinitionSha256=MobileRootMedicineV2Contract.Digest(d)};

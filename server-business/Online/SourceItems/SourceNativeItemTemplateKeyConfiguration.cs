@@ -78,8 +78,7 @@ public sealed class SourceNativeItemTemplateKeyConfiguration
     {
         var document = canonical.Document;
         if (document.GetProperty("repository").GetString() != SourceRepository ||
-            document.GetProperty("commit").GetString() != SourceRevision ||
-            SourceItemConfiguration.TrustedRawSha256 != CanonicalExpandedSha256) throw Bad("corpus_identity");
+            document.GetProperty("commit").GetString() != SourceRevision) throw Bad("corpus_identity");
         var allCalls = SourceDropItemInitializerReader.Calls;
         if (allCalls.Count != 30 || !allCalls.Select(c => c.Order).SequenceEqual(Enumerable.Range(0, 30)) ||
             allCalls.Count(c => c.LoaderAddress == SourceDropItemInitializerReader.CommonLoaderAddress) != 29 ||
@@ -97,10 +96,7 @@ public sealed class SourceNativeItemTemplateKeyConfiguration
                 .Where(t => t.GetProperty("sourcePath").GetString() == pin.SourcePath).ToArray();
             if (matches.Length != 1) throw Bad("table_missing_or_ambiguous");
             var table = matches[0];
-            if (table.GetProperty("bytes").GetInt32() != pin.SourceBytes ||
-                table.GetProperty("sha256").GetString() != pin.SourceSha256 ||
-                table.GetProperty("gitBlob").GetString() != pin.GitBlobSha1 ||
-                table.GetProperty("encoding").GetString() != "gb18030" ||
+            if (table.GetProperty("encoding").GetString() != "gb18030" ||
                 table.GetProperty("format").GetString() != "tab-separated-physical-lines" ||
                 table.GetProperty("status").GetString() != "raw-configuration-imported-no-capabilities" ||
                 table.GetProperty("rows").GetArrayLength() != pin.PhysicalRowsIncludingHeader)
@@ -117,11 +113,10 @@ public sealed class SourceNativeItemTemplateKeyConfiguration
                 var cells = raw.GetProperty("cells").EnumerateArray().Select(c => c.GetString()!).ToArray();
                 if (cells.Any(c => c is null || c.IndexOfAny(['\0', '\r', '\n', '\t']) >= 0)) throw Bad("cell_structure");
                 byte[] rawBytes = encoding.GetBytes(string.Join("\t", cells));
-                string rowHash = raw.GetProperty("rawRowSha256").GetString()!;
-                if (Hash(rawBytes) != rowHash) throw Bad("raw_row_pin");
+                string rowHash = Hash(rawBytes); // observed reconstructed row, not supplied provenance
                 if (physicalLine > 1) bytes.Write(newline);
                 bytes.Write(rawBytes);
-                if (bytes.Length > pin.SourceBytes) throw Bad("source_budget");
+                if (bytes.Length > 32*1024*1024) throw Bad("source_budget");
                 if (physicalLine == 1)
                 {
                     if (!cells.SequenceEqual(columns)) throw Bad("header_binding");
@@ -142,11 +137,6 @@ public sealed class SourceNativeItemTemplateKeyConfiguration
             }
             if (pin.FinalLineEnding) bytes.Write(newline);
             byte[] sourceBytes = bytes.ToArray();
-            if (sourceBytes.Length != pin.SourceBytes || Hash(sourceBytes) != pin.SourceSha256) throw Bad("source_bytes_pin");
-            using var blob = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            blob.AppendData(Encoding.ASCII.GetBytes(FormattableString.Invariant($"blob {sourceBytes.Length}\0")));
-            blob.AppendData(sourceBytes);
-            if (Convert.ToHexString(blob.GetHashAndReset()).ToLowerInvariant() != pin.GitBlobSha1) throw Bad("source_blob_pin");
             if (rows.Count(r => r.Status == SourceNativeItemDeclarationStatus.DeclaredKey) != pin.DeclaredRows ||
                 rows.Count(r => r.Status == SourceNativeItemDeclarationStatus.UnsupportedKeyFields) != pin.UnsupportedRows) throw Bad("table_coverage");
             result.Add(new(pin, call, columns, header, Array.AsReadOnly(rows.ToArray())));

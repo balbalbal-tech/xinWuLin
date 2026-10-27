@@ -33,6 +33,7 @@ internal static class AssetFile
                 if (output.Length > bound) throw new InvalidDataException("asset_size_limit");
             }
             byte[] bytes = output.ToArray();
+            if ((Path.GetExtension(relative).ToLowerInvariant() is ".json" or ".gltf") && bytes.AsSpan().StartsWith(new byte[] {239,187,191})) bytes = bytes[3..];
             Validate(relative, bytes);
             return bytes;
         }

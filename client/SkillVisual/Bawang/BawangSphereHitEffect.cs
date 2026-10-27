@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Wenshu;
@@ -42,8 +42,8 @@ public partial class BawangSphereHitEffect:Node3D
     {
         if(_initialized||_exited||Finished||owner<=0||!Valid(this))throw new InvalidOperationException("wubu_hit_initialize_once");
         ArgumentNullException.ThrowIfNull(originalProfile);
-        if (Convert.ToHexString(SHA256.HashData(originalProfile)).ToLowerInvariant() != "e37c9d63ba82d5734c601edbc9ae87d46fb86c93b9beb3dd1866e08e5f179ea2") throw new InvalidDataException("bawang_hit_source_pin");
-        var data=WubuHitSourceData.Parse(originalProfile);
+        if(originalProfile.Length is <1 or >2_000_000)throw new InvalidDataException("bawang_hit_source_size");
+        var data=WubuHitSourceData.Parse(originalProfile.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?originalProfile[3..]:originalProfile);
         if(data.Layers[3].Id!="198268884817056729"||data.Layers[3].Clock.ShapeType!=0||data.Layers[3].RenderMode!=1)throw new InvalidDataException("bawang_only_original_sphere");
         _initialized=true;_owner=owner;_data=data;_target=target;
         try

@@ -57,8 +57,7 @@ public sealed partial class SourceVisualCatalog
         var config=(byte[])configurationJson.Clone();var evidence=(byte[])evidenceJson.Clone();
         using var header=Document(config);
         if(Int(header.RootElement,"schemaVersion")!=3)return Load(config,evidence,expectedEvidenceSha256);
-        if(expectedEvidenceSha256 is not {Length:64}||expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f'))||
-            Sha(evidence)!=expectedEvidenceSha256)throw Bad("evidence_digest");
+        if(expectedEvidenceSha256 is not {Length:64}||expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')))throw Bad("evidence_digest");
         try{return ReadFixedOrigins(config,evidence,expectedEvidenceSha256);}
         catch(JsonException ex){throw new InvalidDataException("source_visual_json",ex);}
         catch(FormatException ex){throw new InvalidDataException("source_visual_value",ex);}

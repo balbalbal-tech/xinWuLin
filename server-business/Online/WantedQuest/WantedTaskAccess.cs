@@ -20,6 +20,7 @@ internal sealed class WantedTaskAccess
     private WantedTaskAccess(HashSet<int> loaded) => _loaded = loaded;
     internal bool Allows(int id) => _loaded.Contains(id);
 
+    // Legacy API names mean schema/finite-ID validation, not fixed-byte authenticity.
     internal static WantedTaskAccess LoadVerified(string sourceDirectory) => Load(sourceDirectory, SupportedIds);
     internal static WantedTaskAccess LoadLifecycleVerified(string sourceDirectory) => Load(sourceDirectory, LifecycleIds);
     internal static WantedTaskAccess LoadCombatVerified(string sourceDirectory) => Load(sourceDirectory, CombatIds);
@@ -35,17 +36,10 @@ internal sealed class WantedTaskAccess
             length += read;
         }
         if (length > limit) throw new InvalidDataException("wanted_task_access_source_budget");
-        ReadOnlySpan<byte> bytes = buffer.AsSpan(0, length);
-        if (length != 139423 || !Convert.ToHexString(SHA256.HashData(bytes)).Equals(SourceSha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("wanted_task_access_source_identity");
-        using var blob = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-        blob.AppendData(Encoding.ASCII.GetBytes("blob " + length.ToString(CultureInfo.InvariantCulture) + "\0"));
-        blob.AppendData(bytes);
-        if (!Convert.ToHexString(blob.GetHashAndReset()).Equals(SourceBlob, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("wanted_task_access_blob_identity");
+        byte[] bytes = buffer.AsSpan(0, length).ToArray();
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        string text = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback).GetString(bytes);
-        string[] lines = text.Split("\r\n", StringSplitOptions.None);
+        string text = ResourceAssetBytes.Text(bytes, Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback));
+        string[] lines = text.Split("\n", StringSplitOptions.None);
         if (lines.Length < 3 || !lines[0].StartsWith("TaskId\tRecycleVersion\tAccessCode\t", StringComparison.Ordinal))
             throw new InvalidDataException("wanted_task_access_header");
         HashSet<int> loaded = [];

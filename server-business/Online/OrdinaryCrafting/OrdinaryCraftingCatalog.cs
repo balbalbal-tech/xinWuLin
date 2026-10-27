@@ -20,9 +20,8 @@ internal sealed class OrdinaryCraftingCatalog
     }
     private static Dictionary<string, string> Row(string root, string name, string expected, int line)
     {
-        byte[] bytes = File.ReadAllBytes(Path.Combine(root, name));
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != expected) throw new InvalidDataException("crafting_source_hash:" + name);
-        string[] rows = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback).GetString(bytes).Replace("\r", "").Split('\n');
+        byte[] bytes = ResourceAssetBytes.ReadFile(Path.Combine(root, name), 2*1024*1024);
+        string[] rows = ResourceAssetBytes.Text(bytes, Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)).Split('\n');
         var keys = rows[0].Split('\t'); var values = rows[line - 1].Split('\t');
         return keys.Select((key, index) => (key, value: index < values.Length ? values[index] : "")).ToDictionary(x => x.key, x => x.value);
     }

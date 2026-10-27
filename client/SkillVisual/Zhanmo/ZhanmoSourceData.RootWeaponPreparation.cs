@@ -1,6 +1,6 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
 using System.Text.Json;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
@@ -24,9 +24,9 @@ public sealed partial class ZhanmoSourceData
     internal static ZhanmoSourceData ParsePreparedWeapon(int gs,byte[] bytes)
     {
         var spec=PreparedWeapon(gs);
-        if(bytes.Length is <1 or >1_500_000 || !Convert.ToHexString(SHA256.HashData(bytes)).Equals(spec.Sha,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("root_weapon_preparation_profile_hash");
-        using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=24});
+        if(bytes.Length is <1 or >1_500_000)
+            throw new InvalidDataException("root_weapon_preparation_profile_size");
+        using var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0),new JsonDocumentOptions{MaxDepth=24});
         RejectSourceSingleDuplicateProperties(doc.RootElement);return new(doc.RootElement,spec);
     }
     private ZhanmoSourceData(JsonElement r,RootWeaponPreparationSpec s)

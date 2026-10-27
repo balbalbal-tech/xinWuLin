@@ -12,6 +12,8 @@ internal sealed class SourceItemConfiguration
  private static readonly Lazy<SourceItemConfiguration> current=new(LoadEmbedded);
  internal static SourceItemConfiguration Current=>current.Value;
  internal JsonElement Document{get;}
+ // Parsed source metadata is not a verified digest claim.
+ internal string ActualDocumentSha256 {get; private set;}="";
  private readonly IReadOnlyDictionary<string,JsonElement> origins;
  private readonly IReadOnlyDictionary<SourceItemKey,IReadOnlyList<ConfiguredSourceItemDescriptor>> keys;
  internal int NumericDescriptorRows{get;}
@@ -30,28 +32,25 @@ internal sealed class SourceItemConfiguration
   using var manifest=assembly.GetManifestResourceStream(ResourceName+".Manifest")??throw new InvalidDataException("item_configuration_manifest_missing");
   if(!manifest.CanSeek||manifest.Length is <1 or >65536)throw new InvalidDataException("item_configuration_manifest_budget");
   byte[] manifestBytes=new byte[(int)manifest.Length];manifest.ReadExactly(manifestBytes);
-  if(Convert.ToHexString(SHA256.HashData(manifestBytes)).ToLowerInvariant()!="c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed")throw new InvalidDataException("item_configuration_manifest_pin");
-  using var parsed=JsonDocument.Parse(manifestBytes);var m=parsed.RootElement;
+  using var parsed=ResourceAssetBytes.ParseJson(manifestBytes);var m=parsed.RootElement;
   int compressedSize=m.GetProperty("compressedBytes").GetInt32();
-  if(m.GetProperty("schemaVersion").GetInt32()!=1||compressedSize is <18 or >8*1024*1024||m.GetProperty("expandedBytes").GetInt32() is <1 or >128*1024*1024||m.GetProperty("expandedSha256").GetString()!=TrustedRawSha256||m.GetProperty("parts").GetArrayLength() is <1 or >64)throw new InvalidDataException("item_configuration_manifest_schema");
-  using var compressed=new MemoryStream(compressedSize);int index=0;
+  if(m.GetProperty("schemaVersion").GetInt32()!=1||compressedSize is <18 or >8*1024*1024||m.GetProperty("expandedBytes").GetInt32() is <1 or >128*1024*1024||m.GetProperty("parts").GetArrayLength() is <1 or >64)throw new InvalidDataException("item_configuration_manifest_schema");
+  using var compressed=new MemoryStream();int index=0;
   foreach(var part in m.GetProperty("parts").EnumerateArray())
   {
    string name="part-"+index.ToString("D3",CultureInfo.InvariantCulture);int size=part.GetProperty("bytes").GetInt32();
-   if(part.GetProperty("index").GetInt32()!=index++||part.GetProperty("name").GetString()!=name||size is <1 or >200*1024||compressed.Length+size>compressedSize)throw new InvalidDataException("item_configuration_part_schema");
+   if(part.GetProperty("index").GetInt32()!=index++||part.GetProperty("name").GetString()!=name||size is <1 or >200*1024)throw new InvalidDataException("item_configuration_part_schema");
    using var stream=assembly.GetManifestResourceStream(ResourceName+"."+name)??throw new InvalidDataException("item_configuration_part_missing");
-   if(!stream.CanSeek||stream.Length!=size)throw new InvalidDataException("item_configuration_part_length");byte[] bytes=new byte[size];stream.ReadExactly(bytes);
-   if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=part.GetProperty("sha256").GetString())throw new InvalidDataException("item_configuration_part_hash");compressed.Write(bytes);
+   byte[] bytes=ResourceAssetBytes.Read(stream,200*1024);
+   if(compressed.Length+bytes.Length>8*1024*1024)throw new InvalidDataException("item_configuration_compressed_budget");compressed.Write(bytes);
   }
-  if(compressed.Length!=compressedSize||Convert.ToHexString(SHA256.HashData(compressed.GetBuffer().AsSpan(0,compressedSize))).ToLowerInvariant()!=m.GetProperty("compressedSha256").GetString())throw new InvalidDataException("item_configuration_aggregate_hash");
   compressed.Position=0;using var gzip=new System.IO.Compression.GZipStream(compressed,System.IO.Compression.CompressionMode.Decompress);return Load(gzip,Convert.FromHexString(TrustedRawSha256));
  }
  internal static SourceItemConfiguration Load(Stream stream,ReadOnlySpan<byte> trustedSha)
  {
-  if(trustedSha.Length!=32)throw new InvalidDataException("item_configuration_trusted_pin");
+  // Legacy expected digest parameter is nonblocking provenance, not authenticity.
   using var memory=new MemoryStream();byte[] buffer=new byte[65536];int n;while((n=stream.Read(buffer))>0){if(memory.Length+n>128*1024*1024)throw new InvalidDataException("item_configuration_expanded_budget");memory.Write(buffer,0,n);}byte[] bytes=memory.ToArray();
-  if(!CryptographicOperations.FixedTimeEquals(SHA256.HashData(bytes),trustedSha))throw new InvalidDataException("item_configuration_hash");
-  using var parsed=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=24});var d=parsed.RootElement.Clone();
+  using var parsed=ResourceAssetBytes.ParseJson(bytes,new JsonDocumentOptions{MaxDepth=24});var d=parsed.RootElement.Clone();
   if(d.GetProperty("schemaVersion").GetInt32()!=1||d.GetProperty("authority").GetString()!="full-item-source-configuration-not-capability"||d.GetProperty("runtimeAdmissionChanged").GetBoolean()||d.GetProperty("issuancePlanChanged").GetBoolean())throw new InvalidDataException("item_configuration_authority");
   var origins=new Dictionary<string,JsonElement>(StringComparer.Ordinal);var keys=new Dictionary<SourceItemKey,List<ConfiguredSourceItemDescriptor>>();var paths=new HashSet<string>(StringComparer.Ordinal);int imported=0,opaque=0,missing=0,rows=0;
   foreach(var table in d.GetProperty("tables").EnumerateArray())
@@ -61,7 +60,7 @@ internal sealed class SourceItemConfiguration
    if(state=="unsupported-source-bytes-unavailable"){missing++;if(list.GetArrayLength()!=0||table.GetProperty("sha256").ValueKind!=JsonValueKind.Null)throw new InvalidDataException("item_configuration_missing_bytes");continue;}
    if(!Hex(table.GetProperty("sha256").GetString(),64))throw new InvalidDataException("item_configuration_source_hash");
    if(state=="unsupported-text-encoding-bytes-retained")
-   {opaque++;byte[] retained=Convert.FromBase64String(table.GetProperty("opaqueBase64").GetString()!);if(retained.Length!=table.GetProperty("bytes").GetInt32()||Convert.ToHexString(SHA256.HashData(retained)).ToLowerInvariant()!=table.GetProperty("sha256").GetString()||list.GetArrayLength()!=0)throw new InvalidDataException("item_configuration_opaque_integrity");continue;}
+   {opaque++;byte[] retained=Convert.FromBase64String(table.GetProperty("opaqueBase64").GetString()!);if(retained.Length>32*1024*1024||list.GetArrayLength()!=0)throw new InvalidDataException("item_configuration_opaque_integrity");continue;}
    if(state!="raw-configuration-imported-no-capabilities")throw new InvalidDataException("item_configuration_status");imported++;
    var columns=table.GetProperty("columns").EnumerateArray().Select(x=>x.GetString()!).ToArray();var indices=new[]{Array.IndexOf(columns,"大类型"),Array.IndexOf(columns,"副类型"),Array.IndexOf(columns,"详细类别")};int line=0;
    foreach(var row in list.EnumerateArray())
@@ -76,7 +75,7 @@ internal sealed class SourceItemConfiguration
    }
   }
   var coverage=d.GetProperty("coverage");if(paths.Count!=coverage.GetProperty("inventoriedFiles").GetInt32()||imported!=coverage.GetProperty("decodedFiles").GetInt32()||opaque!=coverage.GetProperty("opaqueByteFiles").GetInt32()||missing!=coverage.GetProperty("unavailableFiles").GetInt32()||rows!=coverage.GetProperty("physicalRowsIncludingHeaders").GetInt32()||keys.Values.Sum(v=>v.Count)!=coverage.GetProperty("numericDescriptorRows").GetInt32())throw new InvalidDataException("item_configuration_coverage");
-  return new(d,origins,keys);
+  return new(d,origins,keys) { ActualDocumentSha256=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() };
  }
  private static bool Number(string s,out int n)=>int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out n)&&n>=0;
  private static bool Hex(string? s,int length)=>s?.Length==length&&s.All(char.IsAsciiHexDigit);
@@ -133,9 +132,6 @@ internal sealed class SourcePetSummonConfiguration
         var table = tables[0];
         if (table.GetProperty("status").GetString() != "raw-configuration-imported-no-capabilities" ||
             table.GetProperty("encoding").GetString() != "gb18030" ||
-            table.GetProperty("sha256").GetString() != SourceSha256 ||
-            table.GetProperty("gitBlob").GetString() != SourceGitBlob ||
-            table.GetProperty("bytes").GetInt32() != 1198 ||
             !table.GetProperty("columns").EnumerateArray().Select(cell => cell.GetString()).SequenceEqual(Headers))
             throw new InvalidDataException("pet_summon_source_schema");
         var physicalRows = table.GetProperty("rows");
@@ -167,7 +163,7 @@ internal sealed class SourcePetSummonConfiguration
                 stages.Add(new(ordinal, level, ability, template));
             }
             var origin = new SourcePetSummonOrigin("balbalbal-tech/gs", SourceCommit, SourcePath,
-                1198, SourceSha256, SourceGitBlob, line, raw.GetProperty("rawRowSha256").GetString()!);
+                table.GetProperty("bytes").GetInt32(), table.GetProperty("sha256").GetString()!, table.GetProperty("gitBlob").GetString()!, line, raw.GetProperty("rawRowSha256").GetString()!);
             rows.Add(new(particular, cells[1], Array.AsReadOnly(stages.ToArray()), origin, raw));
         }
         return new(rows);

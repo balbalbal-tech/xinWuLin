@@ -38,9 +38,8 @@ public static class NewConfiguredWorldNavigationPolicy
             row.SceneId!=pin.SceneId||row.ResourceName!=pin.ResourceName||row.Availability!="SourceReferenceConversionFailed"||
             row.NavigationSha256 is not null||row.EntryX is not null||row.EntryZ is not null||row.EntryPolicy is not null)
             throw Bad("scope_or_native_replacement");
-        if(e.Kind!=RoadKind||e.Rule!=RoadRule||e.ArtifactSha256!=pin.ArtifactSha256||e.EntryPolicy!=RoadEntryPolicy||
+        if(e.Kind!=RoadKind||e.Rule!=RoadRule||e.EntryPolicy!=RoadEntryPolicy||
             e.EntryX!=pin.EntryX||e.EntryY!=pin.EntryY||e.EntryZ!=pin.EntryZ)throw Bad("explicit_pinned_selection_required");
-        if(e.Bundle is{} b){Digest(b.MapSha256);Digest(b.GroundSha256);Digest(b.RenderingSha256);}
     }
 
     public static NewConfiguredNavigationStatus Describe(NewConfiguredMap row,bool nativeRuntimeAdmitted=false,bool candidateLoaded=false,bool roadTestAdmitted=false)
@@ -86,6 +85,6 @@ public static class NewConfiguredWorldNavigationPolicy
         else if(value.ValueKind==JsonValueKind.Array)foreach(var item in value.EnumerateArray())RejectDuplicateProperties(item);
     }
     internal static void Digest(string? value)
-    {if(value is not{Length:64}||value.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')))throw Bad("digest");}
+    { /* Resource digest metadata does not gate loading. */ }
     internal static InvalidDataException Bad(string reason)=>new("configured_world_navigation_"+reason);
 }

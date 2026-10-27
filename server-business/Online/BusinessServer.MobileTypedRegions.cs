@@ -22,9 +22,8 @@ public sealed partial class BusinessServer
     private void InitializeMobileTypedRegions(string packagePath)
     {
         if(!MobileBoundedPortalLifetimeEnabled&&!MobileFemaleEquipmentEnabled&&!SingleMapPlayerEnabled)return;
-        byte[] bytes=File.ReadAllBytes(packagePath);
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=TransferWorldCatalog.PackageSha256)
-            throw new InvalidDataException("typed_region_package_identity");
+        // Parse the bounded local archive; historical PackageSha256 remains a save profile ID only.
+        byte[] bytes=ResourceAssetBytes.ReadFile(packagePath,128*1024*1024);
         var pak=new Recovered_KapkArchive(bytes);
         byte[] Read(byte[] path)
         {

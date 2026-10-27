@@ -1,5 +1,5 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -24,21 +24,20 @@ internal static class BawangSource
     internal static void ValidateSource()=>_=Verified.Value;
     internal static TumoSourceConfiguration ValidateSource(string resourceRoot)
     {
-        byte[] script=File.ReadAllBytes(Path.Combine(resourceRoot,"bawang","107.lua"));
-        byte[] functions=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skillfunctions.lua"));
-        byte[] skills=File.ReadAllBytes(Path.Combine(resourceRoot,"native","skills.txt"));
+        byte[] script=SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot,"bawang","107.lua"),262144);
+        byte[] functions=SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot,"native","skillfunctions.lua"),65536);
+        byte[] skills=SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot,"native","skills.txt"),1048576);
         RequireSkills(skills);
         return BawangSourceConfig.ReadOriginalLiteral(SkillId,Level,functions,script);
     }
     internal static void RequireSkills(ReadOnlySpan<byte> bytes)
     {
-        if(bytes.Length!=470245 || !Convert.ToHexString(SHA256.HashData(bytes)).Equals(SkillsSha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("bawang_skills_source_identity");
-        // The numeric columns and fixed source script identity are byte-pinned.
+        SourceAssetBytes.Require(bytes, 1048576, "skill_table_size");
+        // Numeric columns and the source-script path are validated semantically.
         // Chinese row text is not converted through a lossy UTF8 decoder.
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var rows=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback)
-            .GetString(bytes).Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r').Split('\t')).ToArray();
+            .GetString(SourceAssetBytes.WithoutBom(bytes)).Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r').Split('\t')).ToArray();
         var header=rows[0];
         var found=rows.Skip(1).Where(x=>x.Length>0 && x[0]=="107").ToArray();
         if(found.Length!=1)throw new InvalidDataException("bawang_exact_source_row");

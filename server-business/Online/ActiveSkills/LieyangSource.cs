@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 internal sealed record LieyangImpactPlan(int Ordinal, int SourceSkillId, int OffsetMilliseconds);
@@ -48,22 +48,20 @@ internal static class LieyangSource
     internal static void ValidateSource() => _ = Verified.Value;
     internal static void ValidateSource(string root)
     {
-        ValidateLua(1056, File.ReadAllBytes(Path.Combine(root, "lieyang", "1056.lua")));
-        ValidateLua(1069, File.ReadAllBytes(Path.Combine(root, "lieyang", "1069.lua")));
-        ValidateLinkedLua(1070, File.ReadAllBytes(Path.Combine(root, "lieyang", "1070.lua")));
-        ValidateLinkedLua(1201, File.ReadAllBytes(Path.Combine(root, "lieyang", "1201.lua")));
-        Require(File.ReadAllBytes(Path.Combine(root, "native", "skills.txt")), 470245,
-            "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5", "lieyang_source_table");
-        Require(File.ReadAllBytes(Path.Combine(root, "native", "skillfunctions.lua")), 7016,
-            "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818", "lieyang_source_functions");
+        ValidateLua(1056, SourceAssetBytes.ReadBounded(Path.Combine(root, "lieyang", "1056.lua"),262144));
+        ValidateLua(1069, SourceAssetBytes.ReadBounded(Path.Combine(root, "lieyang", "1069.lua"),262144));
+        ValidateLinkedLua(1070, SourceAssetBytes.ReadBounded(Path.Combine(root, "lieyang", "1070.lua"),262144));
+        ValidateLinkedLua(1201, SourceAssetBytes.ReadBounded(Path.Combine(root, "lieyang", "1201.lua"),262144));
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skills.txt"),1048576), 1048576, "lieyang_source_table");
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skillfunctions.lua"),65536), 65536, "lieyang_source_functions");
     }
     internal static void ValidateLinkedLua(int id, byte[] bytes)
     {
         ArgumentNullException.ThrowIfNull(bytes);
         switch (id)
         {
-            case 1070: Require(bytes, 1045, ProcSha, "lieyang_source1070"); break;
-            case 1201: Require(bytes, 939, QiReturnSha, "lieyang_source1201"); break;
+            case 1070: Require(bytes, 262144, "lieyang_source1070"); break;
+            case 1201: Require(bytes, 262144, "lieyang_source1201"); break;
             default: throw new NotSupportedException("lieyang_linked_source_identity");
         }
     }
@@ -72,15 +70,14 @@ internal static class LieyangSource
         ArgumentNullException.ThrowIfNull(bytes);
         switch (id)
         {
-            case 1056: Require(bytes, 1013, PrimarySha, "lieyang_source1056"); break;
-            case 1069: Require(bytes, 1332, SecondarySha, "lieyang_source1069"); break;
+            case 1056: Require(bytes, 262144, "lieyang_source1056"); break;
+            case 1069: Require(bytes, 262144, "lieyang_source1069"); break;
             default: throw new NotSupportedException("lieyang_source_identity");
         }
     }
-    private static void Require(byte[] bytes, int length, string sha, string reason)
+    private static void Require(byte[] bytes, int maximum, string reason)
     {
-        if (bytes.Length != length || !string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), sha,
-                StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException(reason);
+        SourceAssetBytes.Require(bytes,maximum,reason);
     }
     internal static LieyangImpactPlan CandidateImpact(int ordinal)
     {

@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.World;
@@ -65,8 +65,6 @@ internal partial class JinzhongReceiptPresentation:Node
     {
         StopSound();
         var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),JinzhongPresentationProfile.ChannelSoundPath,default,1_048_576);
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!="1f852d1e88d58655d226611a6414d8fe268a746fb628c20a5f442d63dfcc8a75")
-            throw new InvalidDataException("jinzhong_original_audio_hash");
         using var stream=AudioStreamOggVorbis.LoadFromBuffer(bytes)??throw new InvalidDataException("jinzhong_original_audio_decode");
         // NEW mix: existing client Master bus, unspatialized 0 dB. Original clip is
         // selected once for body-size1 at delay0, not four repeated sounds.

@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Bawang;
 namespace Jianxia2.Client.SkillVisual.Tumo;
@@ -38,8 +38,7 @@ internal partial class TumoDemoReceiptPresentation
         catch(Exception e){tail.Impact?.Retire(owner);tail.Impact=null;GD.PushWarning("bawang_original_Sphere_unavailable_once:"+e.Message);}
         try
         {
-            var audio=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),BawangPresentationProfile.DamageSoundPath,default,100_000);
-            if(Convert.ToHexString(SHA256.HashData(audio)).ToLowerInvariant()!="62c3a0ecc787b01e9216c5ef40c5d65798450c585bcffb77c0822e8d70410617")throw new InvalidDataException("bawang_bwqC_original_pin");
+            _=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),BawangPresentationProfile.DamageSoundPath,default,100_000);
             tail.Sound=PlaySound(BawangPresentationProfile.DamageSoundPath);BawangHitSoundCount++;shown=true;
         }
         catch(Exception e){GD.PushWarning("bawang_original_bwqC_unavailable_once:"+e.Message);}

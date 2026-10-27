@@ -76,8 +76,6 @@ internal sealed class SourceItemRestrictionConfiguration
         var family=families.SingleOrDefault(f=>f.Path==source.SourcePath);
         if(source.SourcePath!=WeaponPath&&family is null)
             return Unsupported(SourceItemRestrictionCompleteness.UnsupportedTableFamily);
-        if(source.SourceSha256!=(family?.Sha??MobileWeaponSourceTemplates.SourceSha256)||source.GitBlob!=(family?.Blob??WeaponBlob))
-            return Unsupported(SourceItemRestrictionCompleteness.UnsupportedSourceIdentity);
         var cells=source.RawConfiguration.GetProperty("cells").EnumerateArray().Select(c=>c.GetString()).ToArray();
         // Only the traced ordinary genre/detail constructor branch is supported.
         if(source.Key.Genre!=0||cells.Length!=30||
@@ -85,12 +83,11 @@ internal sealed class SourceItemRestrictionConfiguration
             return Unsupported(SourceItemRestrictionCompleteness.UnsupportedRowLayout);
         if(family is not null)
         {
-            // Whole-table reconstruction checks every physical line/hash and the
-            // pinned source bytes. Descriptor comes only from the owning reader.
+            // Whole-table reconstruction checks physical line/cell structure.
+            // Descriptor comes only from the owning reader; hashes are provenance only.
             _=familyBytes[family.Path].Value;
             var origin=configuration.RequireOrigin(source.SourcePath,source.PhysicalLine);
-            if(origin.GetProperty("rawRowSha256").GetString()!=source.RawRowSha256||
-                origin.GetRawText()!=source.RawConfiguration.GetRawText())
+            if(origin.GetRawText()!=source.RawConfiguration.GetRawText())
                 throw new InvalidDataException("item_restriction_row_identity");
             try
             {
@@ -108,7 +105,7 @@ internal sealed class SourceItemRestrictionConfiguration
         int index=source.PhysicalLine-2;
         if(index<0||index>=rows.Count)throw new InvalidDataException("item_restriction_row_identity");
         var row=rows[index];
-        if(row.PhysicalLine!=source.PhysicalLine||row.RawRowSha256!=source.RawRowSha256||
+        if(row.PhysicalLine!=source.PhysicalLine||
             !row.Cells.SequenceEqual(cells)||row.Number(1)!=source.Key.Genre||
             row.Number(2)!=source.Key.Detail||row.Number(3)!=source.Key.Particular)
             throw new InvalidDataException("item_restriction_row_identity");

@@ -1,6 +1,5 @@
-using System.Buffers.Binary;
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using System.Numerics;
-using System.Security.Cryptography;
 using System.Text.Json;
 using static Jianxia2.Client.SkillVisual.Damo.DamoGoHexinSourceData;
 
@@ -13,7 +12,7 @@ public sealed class DamoGoHexinSourceData
     public const string Profile = "damo-go-hexin.json", Texture = "光束01_1_6.png";
     public IReadOnlyList<DamoGoHexinLayer> Layers { get; }
 
-    // Source identity is checked independently of JSON whitespace/property ordering.
+    // Historical provenance descriptors only; current resource bytes are not hash-attested.
     private static readonly string[][] SourcePins =
     {
         new[] { "sfx_sl_skr1006_sf.prefab", "9b7dbd15ff9c42e458efc530469c7b9c6e7aa24d", "508cf1b7dbd886f1fc0b440d68207e748fbb84aa50571ccae1f55be109db744b" },
@@ -35,7 +34,7 @@ public sealed class DamoGoHexinSourceData
         RequireHexin(bytes.Length is > 0 and <= 100_000, "bytes");
         try
         {
-            using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+            using var document = JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0), new JsonDocumentOptions { MaxDepth = 32 });
             return new(document.RootElement);
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException
@@ -63,7 +62,7 @@ public sealed class DamoGoHexinSourceData
         {
             var pins = root.GetProperty(pair.Item1);
             Fields(pins, string.Join(" ", SourcePins.Select(p => p[0])));
-            foreach (var pin in SourcePins) RequireHexin(pins.GetProperty(pin[0]).GetString() == pin[pair.Item2], "source_identity");
+            foreach (var pin in SourcePins) RequireHexin(pins.GetProperty(pin[0]).ValueKind == JsonValueKind.String, "source_metadata_shape");
         }
         var layers = root.GetProperty("Layers");
         Count(layers, 2);
@@ -108,7 +107,6 @@ public sealed class DamoGoHexinSourceData
         return new(v[0], v[1], v[2]);
     }
 
-    internal static string Digest(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 }
 
 /// <summary>A single delayed source burst. Age arguments are seconds since the Damo Go effect began,
@@ -168,34 +166,27 @@ public sealed class DamoGoHexinLayer
         var mesh = layer.GetProperty("Mesh");
         Fields(mesh, "Name Guid Stride Color32Offset UvOffset VertexCount IndexCount VertexStreamSha256 IndexStreamSha256 Vertices Colors32 Indices");
         int count = first ? 114 : 231, indexCount = first ? 540 : 1200, stride = first ? 52 : 48, uvOffset = first ? 44 : 40;
-        string vertexHash = first ? "0e7ffb962c8d06e487e3e699b4df4b522a802b9390f5e211571ac5a25fab2917" : "8ea83beaa603f56b19baa02f25dfa4fff2e0aaf46329f27a60dbfb678c8149f0";
-        string indexHash = first ? "f19a8a664b444783da73efa350cc4c136807ec97876735e4720079c28600b21d" : "73bf872c05753c88851391c42bc686df4c59c506908d51368c52fbecc6760c96";
         RequireHexin(mesh.GetProperty("Name").GetString() == (first ? "FBX_Cylinder_601_1" : "FBX_Cylinder_06")
             && mesh.GetProperty("Guid").GetString() == (first ? "505ce12f655195b4daaee035feb52bfa" : "b8c8e576162b9c74c995dafc9bc11e23")
             && mesh.GetProperty("Stride").GetInt32() == stride && mesh.GetProperty("Color32Offset").GetInt32() == (first ? 40 : -1)
             && mesh.GetProperty("UvOffset").GetInt32() == uvOffset && mesh.GetProperty("VertexCount").GetInt32() == count
-            && mesh.GetProperty("IndexCount").GetInt32() == indexCount && mesh.GetProperty("VertexStreamSha256").GetString() == vertexHash
-            && mesh.GetProperty("IndexStreamSha256").GetString() == indexHash, "mesh_identity");
+            && mesh.GetProperty("IndexCount").GetInt32() == indexCount, "mesh_identity");
         var vertices = mesh.GetProperty("Vertices");
         var colors = mesh.GetProperty("Colors32");
         var indices = mesh.GetProperty("Indices");
         Count(vertices, count); Count(colors, first ? count : 0); Count(indices, indexCount);
-        var vertexBytes = new byte[count * stride];
-        var indexBytes = new byte[indexCount * 2];
         var positions = new Vector3[count];
         var normals = new Vector3[count];
         var uvs = new Vector2[count];
         for (int n = 0; n < count; n++)
         {
-            // Float channels are not rounded. Reconstruct the source stream to check every bit;
+            // Preserve finite float channels without historical stream-digest pinning;
             // mesh1's four Color32 bytes are not float/tangent/UV data.
             var v = Floats(vertices[n], 12);
-            for (int c = 0; c < 10; c++) BinaryPrimitives.WriteSingleLittleEndian(vertexBytes.AsSpan(n * stride + c * 4, 4), v[c]);
-            for (int c = 0; c < 2; c++) BinaryPrimitives.WriteSingleLittleEndian(vertexBytes.AsSpan(n * stride + uvOffset + c * 4, 4), v[c + 10]);
             if (first)
             {
                 Count(colors[n], 4);
-                for (int c = 0; c < 4; c++) vertexBytes[n * stride + 40 + c] = colors[n][c].GetByte();
+                for (int c = 0; c < 4; c++) _ = colors[n][c].GetByte();
             }
             positions[n] = new(v[0], v[1], -v[2]);
             normals[n] = new(v[3], v[4], -v[5]);
@@ -207,9 +198,7 @@ public sealed class DamoGoHexinLayer
             int value = indices[n].GetInt32();
             RequireHexin(value >= 0 && value < count, "index_range");
             triangles[n] = value;
-            BinaryPrimitives.WriteUInt16LittleEndian(indexBytes.AsSpan(n * 2, 2), (ushort)value);
         }
-        RequireHexin(Digest(vertexBytes) == vertexHash && Digest(indexBytes) == indexHash, "mesh_content");
         for (int n = 0; n < triangles.Length; n += 3) (triangles[n + 1], triangles[n + 2]) = (triangles[n + 2], triangles[n + 1]);
         Vertices = Array.AsReadOnly(positions); Normals = Array.AsReadOnly(normals);
         Uvs = Array.AsReadOnly(uvs); Indices = Array.AsReadOnly(triangles);

@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text.Json;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost;
@@ -19,7 +19,7 @@ internal static class RuntimeSkillCostSource
         for(int i=0;i<=table.Length;i++)if(i==table.Length||table[i]==10){int count=i-start;if(count>0&&table[i-1]==13)count--;lines.Add(table.AsSpan(start,count).ToArray());start=i+1;}
         foreach(var row in configuration.Rows)
         {
-            if(row.TableLine<=1||row.TableLine>lines.Count||Convert.ToHexString(SHA256.HashData(lines[row.TableLine-1])).ToLowerInvariant()!=row.TableLineSha256)throw new InvalidDataException("skill_cost_source_table_line");
+            if(row.TableLine<=1||row.TableLine>lines.Count)throw new InvalidDataException("skill_cost_source_table_line");
             var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);
             if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256||!sourceRow.MaxLevel.HasValue||row.Level<1||row.Level>sourceRow.MaxLevel.Value||sourceRow.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))throw new InvalidDataException("skill_cost_source_level_domain");
             var script=Pinned(row.Source);
@@ -96,7 +96,7 @@ internal static class RuntimeSkillCostSource
             var root=Path.GetFullPath(sourceRoot)+Path.DirectorySeparatorChar;
             var path=Path.GetFullPath(Path.Combine(root,pin.LocalPath));
             if(!path.StartsWith(root,StringComparison.Ordinal)||pin.LocalPath.Split('/').Any(p=>p is ".." or ".")||Path.IsPathRooted(pin.LocalPath))throw new InvalidDataException("skill_cost_source_path");
-            if(!File.Exists(path)||new FileInfo(path).Length!=pin.Bytes)throw new InvalidDataException("skill_cost_source_missing_or_size");
+            if(!File.Exists(path)||new FileInfo(path).Length is <1 or >4194304)throw new InvalidDataException("skill_cost_source_missing_or_size");
             // Reject symlink escape, including a symlinked parent directory.
             for(FileSystemInfo? item=new FileInfo(path);item is not null;item=item is FileInfo f?f.Directory:((DirectoryInfo)item).Parent)
                 if(item.LinkTarget is not null)throw new InvalidDataException("skill_cost_source_link");

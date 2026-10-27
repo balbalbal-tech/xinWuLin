@@ -29,20 +29,20 @@ public sealed class NewConfiguredWorldCatalog
         ExperimentalNavigationCandidates=Array.AsReadOnly(maps.Where(m=>road.ContainsKey(m.ClientMapId)).ToArray());
         rows=new ReadOnlyDictionary<uint,NewConfiguredMap>(maps.ToDictionary(m=>m.ClientMapId));navigation=new ReadOnlyDictionary<uint,NavigationMesh>(nav);
     }
-    public static NewConfiguredWorldCatalog Load(string configurationPath,string mapsDirectory,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly)
+    public static NewConfiguredWorldCatalog Load(string configurationPath,string mapsDirectory,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)
     {
         if(!Path.IsPathFullyQualified(configurationPath)||!Path.IsPathFullyQualified(mapsDirectory))throw Bad("absolute_paths_required");
         string root=Path.GetFullPath(mapsDirectory);
         return Compile(ReadBounded(configurationPath,MaximumConfigurationBytes),row=>ReadBounded(Path.Combine(root,row.ResourceName,"navigation.json.gz"),MaximumNavigationBytes),
-            row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile),2*1024*1024),use);
+            row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile),2*1024*1024),use,semanticIdentity);
     }
     /// <summary>Snapshot callback permits a verified local cache without copying large asset bundles.</summary>
-    public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly)
+    public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)
     {
         ArgumentNullException.ThrowIfNull(readNavigation);
         if(!Enum.IsDefined(use))throw Bad("navigation_use");
         if(configuration.Length is <1 or >MaximumConfigurationBytes)throw Bad("configuration_budget");
-        byte[] bytes=configuration.ToArray();NewConfiguredWorldConfiguration c;
+        byte[] bytes=NewConfiguredJsonInput.Snapshot(configuration);NewConfiguredWorldConfiguration c;
         try
         {
             using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});Unique(document.RootElement);
@@ -52,6 +52,7 @@ public sealed class NewConfiguredWorldCatalog
         if(c.Version!=1||c.Profile!=NewConfiguredWorldContract.Profile||c.OriginalGsPairingRecovered||c.MapIdentityPolicy!="NEW-client-resource-namespace-not-original-GS")throw Bad("profile");
         Hex(c.UnityRevision,40);Hex(c.WorlddbSha256,64);
         if(c.Maps is not{Length:>0 and <=NewConfiguredWorldContract.MaximumMaps}||c.Maps.Any(m=>m is null))throw Bad("maps_budget");
+        var navigationIdentities=new Dictionary<uint,string>();
         var ids=new HashSet<uint>();var runtime=new HashSet<int>();var nav=new Dictionary<uint,NavigationMesh>();var road=new Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>();var roadRuntime=new HashSet<uint>();
         foreach(var row in c.Maps)
         {
@@ -62,7 +63,9 @@ public sealed class NewConfiguredWorldCatalog
             {
                 if(readExperimentalNavigation is null)throw Bad("experimental_reader_required");
                 byte[] candidate=readExperimentalNavigation(row)??throw Bad("experimental_candidate_missing");
+                if(candidate.Length is <1 or >2*1024*1024)throw Bad("experimental_candidate_budget");candidate=(byte[])candidate.Clone();
                 road.Add(row.ClientMapId,NewConfiguredWorldRoadNavigationAdapter.Compile(row,c.Profile,c.UnityRevision,candidate));
+                if(semanticIdentity)navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(candidate,false));
                 if(NewConfiguredWorldNavigationUseParser.AllowsRoadMap(use,row.ClientMapId))
                 {NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,use);roadRuntime.Add(row.ClientMapId);}
             }
@@ -77,17 +80,18 @@ public sealed class NewConfiguredWorldCatalog
             byte[] supplied=readNavigation(row);
             if(supplied is null||supplied.Length is <1 or >MaximumNavigationBytes)throw Bad("navigation_budget");
             byte[] snapshot=(byte[])supplied.Clone();
-            if(snapshot is null||snapshot.Length is <1 or >MaximumNavigationBytes||Sha(snapshot)!=row.NavigationSha256)throw Bad("navigation_pin");
-            using var document=JsonDocument.Parse(NavigationMesh.DecodePayload(snapshot,true));var root=document.RootElement;Unique(root);
+            if(snapshot is null||snapshot.Length is <1 or >MaximumNavigationBytes)throw Bad("navigation_pin");
+            using var document=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(snapshot,true)));var root=document.RootElement;Unique(root);
             var n=root.GetProperty("navigation");var source=n.GetProperty("source");
             if(root.GetProperty("schemaVersion").GetInt32()!=1||n.GetProperty("kind").GetString()!="unity-native-navmesh-v16"||source.GetProperty("scene").GetString()!=row.SceneIdentity||source.GetProperty("commit").GetString()!=c.UnityRevision)throw Bad("navigation_identity");
             var mesh=NavigationMesh.FromJson(n);
             if(!mesh.IsNative||!mesh.Contains((float)x,(float)z))throw Bad("entry_not_walkable");
             nav.Add(row.ClientMapId,mesh);
+            if(semanticIdentity)navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(snapshot,true));
         }
         if(!roadRuntime.SetEquals(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(use)))throw Bad("road_test_requires_exact_explicit_selection");
         if(nav.Count==0)throw Bad("no_playable_maps");
-        return new(Sha(bytes),c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime);
+        return new(semanticIdentity?NewConfiguredJsonInput.CatalogIdentity(bytes,use,navigationIdentities):Sha(configuration.ToArray()),c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime);
     }
     /// <summary>Additional client bundle/texture closure can only restrict the explicitly selected navigation set, never add maps.</summary>
     public NewConfiguredWorldCatalog WithPlayableRestriction(IReadOnlySet<uint> allowed)

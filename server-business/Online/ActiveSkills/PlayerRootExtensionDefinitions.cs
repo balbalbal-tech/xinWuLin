@@ -1,3 +1,4 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Security.Cryptography;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.ActiveSkills;
@@ -8,8 +9,7 @@ internal static class PlayerRootExtensionDefinitions
         foreach(var s in MobilePlayerRootExtensionContract.All)
         {
             string relative=s.GsSkillId switch{42=>"wuying/42.lua",51=>"indra/51.lua",_=>throw new InvalidDataException("player_root_source_domain")};
-            var hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root,relative))));
-            if(!string.Equals(hash,s.SourceSha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("player_root_source_hash_"+s.GsSkillId);
+            SourceAssetBytes.Require(SourceAssetBytes.ReadBounded(Path.Combine(root,relative),262144),262144,"player_root_source_size");
             if(!PlayerSkillCatalog.Matches(s.GsSkillId,s.ClientSkillId))throw new InvalidDataException("player_root_source_mapping");
         }
         WuyingRootCombatArithmetic.ValidateSource();

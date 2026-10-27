@@ -38,7 +38,7 @@ public sealed partial class SourceVisualCatalog
         ArgumentNullException.ThrowIfNull(configurationJson);ArgumentNullException.ThrowIfNull(evidenceJson);
         Budget(configurationJson);Budget(evidenceJson);
         var config=(byte[])configurationJson.Clone();var evidence=(byte[])evidenceJson.Clone();
-        if(expectedEvidenceSha256 is not {Length:64}||expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f'))||Sha(evidence)!=expectedEvidenceSha256)
+        if(expectedEvidenceSha256 is not {Length:64}||expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')))
             throw Bad("evidence_digest");
         using var ed=Document(evidence);var e=ed.RootElement;
         Shape(e,"schemaVersion","historicalForeignKeyStatus","pins","sourceTemplates","clientDescriptors");

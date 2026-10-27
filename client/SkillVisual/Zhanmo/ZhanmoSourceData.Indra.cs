@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using System.Text.Json;
-using System.Security.Cryptography;
 using Jianxia2.Client.SkillVisual.Indra;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
@@ -11,10 +11,7 @@ public sealed partial class ZhanmoSourceData
     internal static ZhanmoSourceData ParseIndra(byte[] bytes)
     {
         if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("indra_profile_bytes");
-        if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), IndraPresentationProfile.ProfileSha256,
-                StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("indra_profile_source_hash");
-        using var doc = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 24 });
+        using var doc = JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0), new JsonDocumentOptions { MaxDepth = 24 });
         RejectSourceSingleDuplicateProperties(doc.RootElement);
         return new ZhanmoSourceData(doc.RootElement, new IndraPresentationProfile());
     }

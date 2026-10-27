@@ -1,6 +1,6 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
 using System.Text.Json;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
@@ -17,9 +17,9 @@ public sealed partial class ZhanmoSourceData
     }
     internal static ZhanmoSourceData ParseQiongtuCandidate(byte[] bytes)
     {
-        if(bytes.Length is <1 or >1_500_000 || !Convert.ToHexString(SHA256.HashData(bytes)).Equals(QiongtuProfileSha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("qiongtu_candidate_profile_hash");
-        using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=24});
+        if(bytes.Length is <1 or >1_500_000)
+            throw new InvalidDataException("qiongtu_candidate_profile_size");
+        using var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0),new JsonDocumentOptions{MaxDepth=24});
         RejectSourceSingleDuplicateProperties(doc.RootElement);return new(doc.RootElement,new QiongtuSourceIdentity());
     }
     private ZhanmoSourceData(JsonElement r,QiongtuSourceIdentity _)

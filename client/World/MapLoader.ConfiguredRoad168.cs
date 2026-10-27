@@ -12,7 +12,8 @@ public partial class MapLoader
     // Not called by LoadMap or native LoadConfiguredWorldMap. This path needs BOTH metadata and an explicit NEW test launch.
     public void LoadConfiguredWorldRoad168Map(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use)
     {if(row.ClientMapId!=168)throw new InvalidDataException("NEW_source_road_legacy_entry_scope");LoadConfiguredWorldRoadMap(row,profile,revision,use);}
-    public void LoadConfiguredWorldRoadMap(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use)
+    public void LoadConfiguredWorldRoadMap(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use)=>LoadConfiguredWorldRoadMap(row,profile,revision,use,null);
+    public void LoadConfiguredWorldRoadMap(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use,string? expectedNavigationIdentity)
     {
         var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);
         NewConfiguredWorldNavigationPolicy.ValidateSelection(row,profile,revision);
@@ -29,15 +30,16 @@ public partial class MapLoader
             ulong length=file.GetLength();if(length is 0 or >2*1024*1024)throw new InvalidDataException("NEW_source_road_navigation_budget");
             candidate=file.GetBuffer((long)length);if((ulong)candidate.Length!=length||file.GetLength()!=length)throw new InvalidDataException("NEW_source_road_navigation_changed");
         }
+        if(expectedNavigationIdentity is not null&&NewConfiguredJsonInput.NavigationIdentity(candidate,false)!=expectedNavigationIdentity)
+            throw new InvalidDataException("configured_world_navigation_identity_changed");
         var textureSnapshots=new Dictionary<string,byte[]>(StringComparer.Ordinal);
         _=NewConfiguredWorldRoadBundleContract.Verify(row,profile,revision,mapBytes,candidate,groundBytes,renderingBytes,
             path=>{byte[] bytes=ReadConfiguredWorldAsset(path);textureSnapshots.Add(path,bytes);return bytes;});
         var road=NewConfiguredWorldRoadNavigationAdapter.Compile(row,profile,revision,candidate);
-        // Verify already pinned the complete map content; JsonDocument itself does not accept a UTF-8 BOM.
-        using var mapDocument=JsonDocument.Parse(mapBytes.AsMemory(mapBytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0));
+        using var mapDocument=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(mapBytes));
         using var groundDocument=NewMapBundleIdentityContract.ParseSidecar(groundBytes);
         using var renderingDocument=NewMapBundleIdentityContract.ParseSidecar(renderingBytes);
-        using var roadDocument=JsonDocument.Parse(candidate);
+        using var roadDocument=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(candidate));
         var root=mapDocument.RootElement;var ground=SourceGroundSampler.FromJson(groundDocument.RootElement);
         var entry=road.EntryCandidate;
         // Real ground coverage is an additional presentation check, never a replacement authority or synthetic plane.

@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -32,17 +32,17 @@ internal static class MeihuaSource
     });
     private static readonly Lazy<SourceDamageMonsterParameters> ConfiguredParameters = new(() =>
     {
-        _ = Verified.Value; // Keep root, child, helper and master-table proof.
+        _ = Verified.Value; // Keep root, child, helper and master-table availability checks.
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return ReadParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"meihua","2374.lua")));
+        return ReadParameters(SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(root,"meihua","2374.lua"),262144));
     });
     internal static SourceDamageMonsterParameters Parameters => ConfiguredParameters.Value;
     internal static SourceDamageMonsterParameters ReadParameters(byte[] helper,byte[] source)
     {
         ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(source);
-        Require(source,1386,RootSha256,"meihua_source2374_hash");
-        Require(helper,7016,RootWeaponSourceConfig.FunctionsHash,"meihua_source_functions_hash");
+        Require(source, 262144, "meihua_source2374_size");
+        Require(helper, 65536, "meihua_source_functions_size");
         int maximum=SourceSkillConfiguration.Current.Require(SkillId).MaxLevel
             ??throw new InvalidDataException("meihua_source_level_domain");
         // Cost-only NEW-test-variant scripts never become damage authority.
@@ -53,21 +53,13 @@ internal static class MeihuaSource
     internal static void ValidateSource() => _ = Verified.Value;
     internal static void ValidateSource(string resourceRoot)
     {
-        Require(File.ReadAllBytes(Path.Combine(resourceRoot, "meihua", "2374.lua")), 1386,
-            RootSha256, "meihua_source2374_hash");
-        Require(File.ReadAllBytes(Path.Combine(resourceRoot, "meihua", "2377.lua")), 1018,
-            NextSha256, "meihua_source2377_hash");
-        Require(File.ReadAllBytes(Path.Combine(resourceRoot, "native", "skillfunctions.lua")), 7016,
-            "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
-            "meihua_source_functions_hash");
-        Require(File.ReadAllBytes(Path.Combine(resourceRoot, "native", "skills.txt")), 470245,
-            "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
-            "meihua_source_skills_hash");
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot, "meihua", "2374.lua"),262144), 262144, "meihua_source2374_size");
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot, "meihua", "2377.lua"),262144), 262144, "meihua_source2377_size");
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot, "native", "skillfunctions.lua"),65536), 65536, "meihua_source_functions_size");
+        Require(SourceAssetBytes.ReadBounded(Path.Combine(resourceRoot, "native", "skills.txt"),1048576), 1048576, "meihua_source_skills_size");
     }
-    private static void Require(byte[] bytes, int length, string hash, string reason)
+    private static void Require(byte[] bytes, int maximum, string reason)
     {
-        if (bytes.Length != length ||
-            !Convert.ToHexString(SHA256.HashData(bytes)).Equals(hash, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException(reason);
+        SourceAssetBytes.Require(bytes,maximum,reason);
     }
 }

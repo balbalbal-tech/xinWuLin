@@ -1,5 +1,5 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using GsFoundation.PlayerZeroAttackSource;
-using System.Security.Cryptography;
 using Jianxia2.BusinessHost.Training;
 using Jianxia2.Shared;
 using SourceAttack = GsFoundation.PlayerZeroAttackSource.PlayerZeroAttackSource;
@@ -31,19 +31,15 @@ internal static class IndraRootCombatArithmetic
     private static readonly Lazy<SourceDamageLifeParameters> ConfiguredParameters = new(() =>
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return ReadParameters(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"indra","51.lua")));
+        return ReadParameters(SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(root,"indra","51.lua"),262144));
     });
     internal static SourceDamageLifeParameters Parameters => ConfiguredParameters.Value;
     internal static SourceDamageLifeParameters ReadParameters(byte[] helper,byte[] source)
     {
         ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(source);
-        if (source.Length != 1246 || !string.Equals(Convert.ToHexString(SHA256.HashData(source)),
-                SourceLuaSha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("indra_original51_source_hash");
-        if(helper.Length!=7016||!Convert.ToHexString(SHA256.HashData(helper)).Equals(
-                RootWeaponSourceConfig.FunctionsHash,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("indra_original_helper_hash");
+        SourceAssetBytes.Require(source, 262144, "indra_source_size");
+        SourceAssetBytes.Require(helper, 65536, "indra_helper_size");
         int maximum=SourceSkillConfiguration.Current.Require(51).MaxLevel
             ??throw new InvalidDataException("indra_original51_level_domain");
         // Keep original damage bytes distinct from cost-only NEW-test-variant

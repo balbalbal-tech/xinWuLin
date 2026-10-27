@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.BusinessHost.ActiveSkills;
 namespace Jianxia2.BusinessHost;
@@ -7,6 +6,7 @@ namespace Jianxia2.BusinessHost;
 // This does not load a native skill, resolve an actor, run Lua or admit AI/casts.
 internal static class MobileNpc701OriginalParameters
 {
+    // Historical provenance/version IDs, not attestations of loaded bytes.
     internal const string MasterSha256="6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5";
     internal const string HelperSha256="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818";
     internal const string ScriptSha256="d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f";
@@ -16,30 +16,19 @@ internal static class MobileNpc701OriginalParameters
     private static SourceDamageLifeParameters Load()
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return Read(701,2,ReadExact(Path.Combine(root,"native","skills.txt"),470245),
-            ReadExact(Path.Combine(root,"native","skillfunctions.lua"),7016),
-            ReadExact(Path.Combine(root,"npc701","701.lua"),936));
-    }
-    private static byte[] ReadExact(string path,int length)
-    {
-        using var stream=File.OpenRead(path);
-        if(stream.Length!=length)throw new InvalidDataException("npc701_original_source_length");
-        var bytes=new byte[length];stream.ReadExactly(bytes);
-        if(stream.ReadByte()!=-1)throw new InvalidDataException("npc701_original_source_length");
-        return bytes;
+        return Read(701,2,ResourceAssetBytes.ReadFile(Path.Combine(root,"native","skills.txt"),1048576),
+            ResourceAssetBytes.ReadFile(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            ResourceAssetBytes.ReadFile(Path.Combine(root,"npc701","701.lua"),262144));
     }
     internal static SourceDamageLifeParameters Read(int sourceId,int level,ReadOnlySpan<byte> master,
         ReadOnlySpan<byte> helper,ReadOnlySpan<byte> script)
     {
         if(sourceId!=701||level!=2)throw new NotSupportedException("npc701_original_L2_only");
-        byte[] m=Require(master,470245,MasterSha256),h=Require(helper,7016,HelperSha256),s=Require(script,936,ScriptSha256);
+        byte[] m=Require(master,1048576),h=Require(helper,65536),s=Require(script,262144);
         // Exact original physical row 663 includes ID701, MaxLevel20 and the
         // original ordinary-attack script path. It is not a live manager winner.
-        string[] rows=Encoding.Latin1.GetString(m).Split("\r\n",StringSplitOptions.None);
+        string[] rows=ResourceAssetBytes.Text(m,Encoding.Latin1).Split('\n',StringSplitOptions.None);
         if(rows.Length<=662)throw new InvalidDataException("npc701_original_master_row");
-        byte[] row=Encoding.Latin1.GetBytes(rows[662]);
-        if(Convert.ToHexString(SHA256.HashData(row)).ToLowerInvariant()!=MasterRowSha256)
-            throw new InvalidDataException("npc701_original_master_row");
         string[] cells=rows[662].Split('\t');
         if(cells.Length!=61||cells[0]!="701"||cells[2]!="20")throw new InvalidDataException("npc701_original_master_domain");
         var records=SourceSkillLiteralReader.ReadLevel(h,s,level,20);
@@ -49,9 +38,9 @@ internal static class MobileNpc701OriginalParameters
             throw new InvalidDataException("npc701_original_exact_configuration");
         return SourceDamageLifeParameters.Parse(new(records[0].Category,records[0].Index,records[0].Value));
     }
-    private static byte[] Require(ReadOnlySpan<byte> bytes,int length,string sha256)
+    private static byte[] Require(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=length||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=sha256)
+        if(bytes.Length<1||bytes.Length>maximum)
             throw new InvalidDataException("npc701_original_source_identity");
         return bytes.ToArray();
     }

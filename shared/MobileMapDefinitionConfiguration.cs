@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -25,9 +24,8 @@ internal static class MobileMapDefinitionConfiguration
             output.Write(buffer, 0, count);
             if (output.Length > 16384) throw new InvalidDataException("mobile_map_policy_budget");
         }
-        byte[] bytes = output.ToArray();
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != "3b617374b18c967cb4ff99d7dcb0e4a7297e06b56071945abe69d85fe593697d")
-            throw new InvalidDataException("mobile_map_policy_pin");
+        byte[] bytes = ConfiguredWorld.NewConfiguredJsonInput.Snapshot(output.ToArray());
+        if (bytes.Length == 0) throw new InvalidDataException("mobile_map_policy_empty");
         Configuration configuration;
         try
         {

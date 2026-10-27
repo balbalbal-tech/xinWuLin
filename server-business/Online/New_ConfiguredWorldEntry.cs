@@ -37,7 +37,7 @@ public static class NewConfiguredWorldEntry
     {
         var options=Parse(args); // Entire new profile admitted before touching any legacy store or GS initializer.
         if(NewConfiguredWorldAssets.RequiredPresentation(options.Assets) is string missingPresentation)throw new InvalidDataException(missingPresentation);
-        var all=NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,"assets","maps"),options.NavigationUse);
+        var all=NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,"assets","maps"),options.NavigationUse,semanticIdentity:options.All31Registry is not null);
         var availability=all.PlayableMaps.ToDictionary(m=>m.ClientMapId,m=>m.ExperimentalNavigation is null?NewConfiguredWorldAssets.Missing(m,options.Assets):NewConfiguredWorldRoadCandidateAssets.Missing(m,all.UnityRevision,options.Assets));
         // Report asset exclusions before the exact All31 scope guard can reject startup.
         foreach(var missing in availability.Where(x=>x.Value is not null).OrderBy(x=>x.Key))Console.WriteLine($"MAP_UNAVAILABLE id={missing.Key} resourceName={all.Find(missing.Key)!.ResourceName} reason={missing.Value}");
@@ -46,7 +46,7 @@ public static class NewConfiguredWorldEntry
         if(options.CombatRegistry is not null)catalog=catalog.WithPlayableRestriction(new HashSet<uint>{1});
         uint start=options.StartMap??(catalog.PlayableMaps.Any(m=>m.ClientMapId==25)?25u:catalog.PlayableMaps[0].ClientMapId);
         _=catalog.RequirePlayable(start);
-        var population=NewConfiguredPopulationCatalog.Load(options.Population);
+        var population=NewConfiguredPopulationCatalog.Load(options.Population,semanticIdentity:options.All31Registry is not null);
         var npcSource=options.NpcSource is null?null:NewConfiguredNpcSourceCatalog.Load(options.NpcSource);
         if(npcSource is not null)foreach(var entity in population.AllEntities.Where(e=>e.IsNpc))npcSource.RequireEntity(entity);
         var originals=population.AllEntities.Where(e=>e.IsPortal)

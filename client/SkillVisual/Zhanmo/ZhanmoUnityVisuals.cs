@@ -1,3 +1,4 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
 using Jianxia2.Client.World;
 
@@ -84,8 +85,7 @@ internal partial class ZhanmoUnityVisuals : Node
             if (skillId is 24 or 25 or 41 or 2359 or 2329 or 2452) try
             {
                 string soundName = data.Presentation?.ChannelSoundKey ?? (skillId == 41 ? "dxmzA" : skillId == 25 ? Fengmo.FengmoPresentationProfile.ChannelSoundKey : skillId == 2329 ? "quan" : "zmdf");
-                byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/" + soundName + ".ogg", CancellationToken.None, data.Presentation?.ChannelSoundBytes ?? 32_768);
-                if (data.Presentation is { } descriptor && bytes.Length != descriptor.ChannelSoundBytes) throw new InvalidDataException("descriptor_audio_length");
+                byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/" + soundName + ".ogg", CancellationToken.None, 1_048_576);
                 var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException(soundName + "_decode");
                 _sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" }; AddChild(_sound);
                 var sound = _sound;

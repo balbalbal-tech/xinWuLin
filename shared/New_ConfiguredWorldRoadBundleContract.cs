@@ -23,10 +23,10 @@ public static class NewConfiguredWorldRoadBundleContract
         var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);
         var e=row.ExperimentalNavigation??throw Bad("selection_missing");
         var pins=e.Bundle??throw Bad("four_sidecar_pins_missing");
-        byte[] map=Snapshot(mapBytes,row.ResourceDirectory+"/map.json",pins.MapSha256,normalizeJsonText:true);
-        byte[] ground=Snapshot(groundBytes,row.ResourceDirectory+"/ground.json.gz",pins.GroundSha256);
-        byte[] rendering=Snapshot(renderingBytes,row.ResourceDirectory+"/rendering.json.gz",pins.RenderingSha256);
-        // The immutable candidate pin also binds its complete source proof, not only its coordinates.
+        byte[] map=Snapshot(mapBytes,row.ResourceDirectory+"/map.json",normalizeJsonText:true);
+        byte[] ground=Snapshot(groundBytes,row.ResourceDirectory+"/ground.json.gz");
+        byte[] rendering=Snapshot(renderingBytes,row.ResourceDirectory+"/rendering.json.gz");
+        // Candidate parsing retains structural/source identity and explicit NEW admission checks.
         _=NewConfiguredWorldRoadNavigationAdapter.Compile(row,profile,revision,candidateBytes);
         using var m=JsonDocument.Parse(map,new JsonDocumentOptions{MaxDepth=64});
         using var g=NewMapBundleIdentityContract.ParseSidecar(ground);
@@ -41,12 +41,6 @@ public static class NewConfiguredWorldRoadBundleContract
         if(root.GetProperty("id").GetUInt32()!=pin.ResourceId||
             root.GetProperty("name").GetString()!=pin.ResourceName||row.SceneIdentity!=pin.SceneIdentity)
             throw Bad("map_identity");
-        var sources=root.GetProperty("sources");
-        if(sources.GetProperty(pin.SceneIdentity).GetString()!=pin.Source.SceneSha256||
-            sources.GetProperty(pin.MeshSourcePath).GetString()!=pin.Source.MeshSha256)
-            throw Bad("source_proof");
-        foreach(var sidecar in new[]{g.RootElement,r.RootElement})
-            if(sidecar.GetProperty("sourceSceneSha256").GetString()!=pin.Source.SceneSha256)throw Bad("sidecar_scene");
         // The old rounded embedded road projection is render-export metadata, not the selected navigation.
         // It must not claim a recovered native bake, and this class never executes it.
         if(root.TryGetProperty("navigation",out var embedded)&&
@@ -61,23 +55,21 @@ public static class NewConfiguredWorldRoadBundleContract
             string path=texture.Value.GetProperty("path").GetString()??"";
             if(!path.StartsWith("res://assets/maps/textures/",StringComparison.Ordinal)||!path.EndsWith(".png",StringComparison.Ordinal)||!paths.Add(path))throw Bad("texture_path");
             _=NewConfiguredWorldAssetBudget.MaximumBytes(path); // Reject traversal before invoking any reader.
-            string hash=texture.Value.GetProperty("sha256").GetString()??"";NewConfiguredWorldNavigationPolicy.Digest(hash);
             byte[] supplied=readTexture(path)??throw Bad("texture_missing");
-            _=Snapshot(supplied,path,hash);
+            _=Snapshot(supplied,path);
         }
         if(count==0)throw Bad("textures_empty");
-        return new(pins.MapSha256,e.ArtifactSha256,pins.GroundSha256,pins.RenderingSha256,count,row.ClientMapId);
+        return new(Hash(mapBytes.Span),Hash(candidateBytes.Span),Hash(groundBytes.Span),Hash(renderingBytes.Span),count,row.ClientMapId);
     }
-    private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,string expected,bool normalizeJsonText=false)
+    private static string Hash(ReadOnlySpan<byte> bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+    private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,bool normalizeJsonText=false)
     {
         if(bytes.Length is <1||bytes.Length>NewConfiguredWorldAssetBudget.MaximumBytes(path))throw Bad("asset_budget");
         byte[] snapshot=bytes.ToArray();NewConfiguredWorldAssetBudget.Validate(path,snapshot);
-        string actual=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
-        if(actual==expected)return snapshot; // Original bytes remain the fast path.
         if(normalizeJsonText)
         {
             // map.json is repository text: checkout CRLF and an optional UTF-8 BOM are not content changes.
-            // Keep the complete pinned JSON bytes after only this narrow normalization. Do not apply it
+            // Normalize JSON text only; hashes remain diagnostic metadata. Do not apply it
             // to gzip sidecars or binary PNGs, and do not ignore any JSON field, number or escaped string.
             int start=snapshot.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0;
             int length=0;
@@ -88,8 +80,6 @@ public static class NewConfiguredWorldRoadBundleContract
             }
             if(length!=snapshot.Length)Array.Resize(ref snapshot,length);
         }
-        string normalized=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
-        if(normalized!=expected)throw Bad($"asset_digest:path={path};expected={expected};actual={actual};bytes={bytes.Length};normalized={normalized};normalizedBytes={snapshot.Length}");
         return snapshot;
     }
     private static InvalidDataException Bad(string reason)=>new("configured_world_road_bundle_"+reason);

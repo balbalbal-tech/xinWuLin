@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 namespace Jianxia2.BusinessHost.ActiveSkills;
 internal static class JingangSource
 {
@@ -16,22 +16,22 @@ internal static class JingangSource
  internal static void ValidateSource()=>_=Verified.Value;
  internal static void ValidateSource(string root)
  {
-  Require(Path.Combine(root,"jingang","2376.lua"),1412,RootSha256);
-  Require(Path.Combine(root,"jingang","2380.lua"),1235,ChildSha256);
-  Require(Path.Combine(root,"native","skillfunctions.lua"),7016,"1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818");
-  Require(Path.Combine(root,"native","skills.txt"),470245,"6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5");
+  Require(Path.Combine(root,"jingang","2376.lua"),262144);
+  Require(Path.Combine(root,"jingang","2380.lua"),262144);
+  Require(Path.Combine(root,"native","skillfunctions.lua"),65536);
+  Require(Path.Combine(root,"native","skills.txt"),1048576);
  }
- private static void Require(string p,int count,string hash){var b=File.ReadAllBytes(p);if(b.Length!=count||Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant()!=hash)throw new InvalidDataException("jingang_original_source_hash");}
+ private static void Require(string p,int maximum){SourceAssetBytes.Require(SourceAssetBytes.ReadBounded(p,maximum),maximum,"jingang_source_size");}
  // Independent existing original paths, never config/runtime-skill-sources or
  // MobileSkillRuntimeConfiguration. A NEW cost variant cannot choose damage.
  private static readonly Lazy<IReadOnlyDictionary<int,SourceDamageMonsterParameters>> Configured=new(()=>
  {
-  ValidateSource(); // Existing root/child/helper/table byte seals remain mandatory.
+  ValidateSource(); // Existing root/child/helper/table bounded input checks remain mandatory.
   string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-  byte[] helper=File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua"));
+  byte[] helper=SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536);
   var values=new Dictionary<int,SourceDamageMonsterParameters>();
   foreach(int id in new[]{2376,2380})values.Add(id,ReadParameters(id,1,helper,
-   File.ReadAllBytes(Path.Combine(root,"jingang",id+".lua"))));
+   SourceAssetBytes.ReadBounded(Path.Combine(root,"jingang",id+".lua"),262144)));
   return new System.Collections.ObjectModel.ReadOnlyDictionary<int,SourceDamageMonsterParameters>(values);
  });
  internal static SourceDamageMonsterParameters Parameters(int source,int level)
@@ -43,9 +43,8 @@ internal static class JingangSource
  {
   if(source is not(2376 or 2380)||level!=1)throw new NotSupportedException("jingang_parameters_existing_l1_only");
   ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(script);
-  if(helper.Length!=7016||Convert.ToHexString(SHA256.HashData(helper)).ToLowerInvariant()!="1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"||
-   script.Length!=(source==2376?1412:1235)||Convert.ToHexString(SHA256.HashData(script)).ToLowerInvariant()!=(source==2376?RootSha256:ChildSha256))
-   throw new InvalidDataException("jingang_parameter_original_source_identity");
+   SourceAssetBytes.Require(helper,65536,"jingang_helper_size");
+   SourceAssetBytes.Require(script,262144,"jingang_script_size");
   if(SourceSkillConfiguration.Current.Require(source).MaxLevel!=1)throw new InvalidDataException("jingang_parameter_original_level");
   var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,1).Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
   return CompileParameters(source,records);

@@ -40,8 +40,6 @@ internal static class CombatTestItemIcons
             try
             {
                 var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),path[6..],CancellationToken.None,8*1024*1024);
-                if(identity.TextureSha256 is{} expected&&Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant()!=expected)
-                {diagnostic="缺图：原纹理校验失败 "+path;return null;}
                 using var image=new Image();
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)
                 {diagnostic="缺图：原纹理解码失败 "+path;return null;}

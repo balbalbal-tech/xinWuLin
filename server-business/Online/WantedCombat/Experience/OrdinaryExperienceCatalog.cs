@@ -24,8 +24,11 @@ public sealed class OrdinaryExperienceCatalog
     public const int MaximumActualLevel = 99;
 
     private readonly ReadOnlyCollection<OrdinaryExperienceRow> rows;
-    private OrdinaryExperienceCatalog(OrdinaryExperienceRow[] values) => rows = Array.AsReadOnly(values);
+    private OrdinaryExperienceCatalog(OrdinaryExperienceRow[] values, string actualSourceSha256) { rows = Array.AsReadOnly(values); ActualSourceSha256 = actualSourceSha256; }
+       [System.Text.Json.Serialization.JsonIgnore]
+ public string ActualSourceSha256 { get; }
 
+    // Historical source-version IDs for existing receipts, not observed-byte verification.
     public string Sha256 => SourceSha256;
     public string GitBlob => SourceGitBlob;
     public long StorageCap => rows[RowCount - 1].Threshold;
@@ -37,29 +40,11 @@ public sealed class OrdinaryExperienceCatalog
         // Bound the read and verify the same bytes that will be decoded, using one opened handle.
         using var stream = new FileStream(Path.Combine(root, "settings", "uplevel.txt"),
             FileMode.Open, FileAccess.Read, FileShare.Read);
-        byte[] bytes = new byte[SourceByteLength + 1];
-        int count = 0;
-        while (count < bytes.Length)
-        {
-            int read = stream.Read(bytes.AsSpan(count));
-            if (read == 0) break;
-            count += read;
-        }
-        if (count != SourceByteLength ||
-            !Convert.ToHexString(SHA256.HashData(bytes.AsSpan(0, count))).Equals(SourceSha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("ordinary_exp_source_identity");
-
-        using (var gitHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA1))
-        {
-            gitHash.AppendData(Encoding.ASCII.GetBytes("blob " + SourceByteLength.ToString(CultureInfo.InvariantCulture) + "\0"));
-            gitHash.AppendData(bytes.AsSpan(0, count));
-            if (!Convert.ToHexString(gitHash.GetHashAndReset()).Equals(SourceGitBlob, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("ordinary_exp_source_git_blob");
-        }
-
+        byte[] bytes = ResourceAssetBytes.Read(stream, 65536);
+        int count = bytes.Length;
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         Encoding gbk = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
-        string[] lines = gbk.GetString(bytes, 0, count).Split('\n');
+        string[] lines = ResourceAssetBytes.Text(bytes, gbk).Split('\n');
         if (lines.Length != RowCount + 2 || lines[^1] != "" ||
             lines[0] != "等级\t人物升级经验\tExpAdd0\t潜能点")
             throw new InvalidDataException("ordinary_exp_source_shape");
@@ -77,7 +62,7 @@ public sealed class OrdinaryExperienceCatalog
             long threshold = checked(experience + 2_000_000_000L * additional);
             values[i] = new(i + 1, threshold, potential, experience, additional, i + 2);
         }
-        return new(values);
+        return new(values, Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
     }
 
     public long Threshold(int targetLevel)

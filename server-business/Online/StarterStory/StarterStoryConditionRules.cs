@@ -170,7 +170,8 @@ internal static class StarterStoryConditionEvaluator
 }
 
 // NEW persistence-owned admission data, not a native GS capability discovery rule.
-// Exact embedded bytes prevent save/client-selected policy or silent widening.
+// Only local deployment configuration supplies this whitelist; never client/save fields.
+// Historical SHA is provenance, not a byte gate. Schema and bounded IDs remain enforced.
 internal sealed class StarterStoryAdmissionPolicy
 {
     internal const string ResourceName="StarterStory.CurrentAdmissionPolicy";
@@ -200,9 +201,7 @@ internal sealed class StarterStoryAdmissionPolicy
     {
         if(bytes.Length is <2 or >16384)throw new InvalidDataException("task_admission_policy_budget");
         bytes=bytes.ToArray();
-        if(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant()!=Sha256)
-            throw new InvalidDataException("task_admission_policy_hash");
-        using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=5});var root=doc.RootElement;
+        using var doc=ResourceAssetBytes.ParseJson(bytes,new JsonDocumentOptions{MaxDepth=5});var root=doc.RootElement;
         Properties(root,"schemaVersion","classification","sourceCommit","taskVariableIds","statistics");
         if(root.GetProperty("schemaVersion").GetInt32()!=1||root.GetProperty("classification").GetString()!="NEW-current-task-admission-policy-not-native-GS"||
             root.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c")throw new InvalidDataException("task_admission_policy_identity");

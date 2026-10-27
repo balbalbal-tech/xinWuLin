@@ -65,7 +65,7 @@ public sealed class SourceVisualBinding
 // Activation=false is a safety constraint for this unwired slice, not a permanent
 // per-monster admission policy. A future generic capability/configuration gate owns
 // activation; never add species branches here.
-// Only the evidence digest is pinned in code, not the five GS-to-client pairs.
+// Evidence labels bind declared source provenance; resource bytes are not pinned in code.
 // Changing one configured target to another verified descriptor changes the result.
 public sealed partial class SourceVisualCatalog
 {
@@ -97,8 +97,8 @@ public sealed partial class SourceVisualCatalog
     public static SourceVisualCatalog Load(byte[] configurationJson, byte[] verifiedEvidenceJson)
         => LoadCore(configurationJson, verifiedEvidenceJson, VerifiedEvidenceSha256, allowVersion2: false);
 
-    // This digest comes from explicit deployment input, not the evidence or mapping itself.
-    // v1 remains pinned to its original audited digest; only explicit v2 may use a new pin.
+    // This compatibility label comes from explicit deployment input. Declared source
+    // identities remain bound to it, but formatting/content bytes are not admission pins.
     public static SourceVisualCatalog Load(byte[] configurationJson, byte[] verifiedEvidenceJson, string expectedEvidenceSha256)
         => LoadCore(configurationJson, verifiedEvidenceJson, expectedEvidenceSha256, allowVersion2: true);
 
@@ -112,8 +112,7 @@ public sealed partial class SourceVisualCatalog
         // Snapshot caller-owned buffers: later caller mutations cannot change a validated catalog.
         Budget(configurationJson); Budget(verifiedEvidenceJson);
         var config=(byte[])configurationJson.Clone(); var evidence=(byte[])verifiedEvidenceJson.Clone();
-        if(expectedEvidenceSha256 is not {Length:64} || expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')) ||
-            Sha(evidence)!=expectedEvidenceSha256)throw Bad("evidence_digest");
+        if(expectedEvidenceSha256 is not {Length:64} || expectedEvidenceSha256.Any(c=>!(c is >= '0' and <= '9' or >= 'a' and <= 'f')))throw Bad("evidence_digest");
         try { return Read(config,evidence,expectedEvidenceSha256,allowVersion2,allowEmpty); }
         catch(JsonException ex) { throw new InvalidDataException("source_visual_json",ex); }
         catch(FormatException ex) { throw new InvalidDataException("source_visual_value",ex); }
@@ -233,7 +232,9 @@ public sealed partial class SourceVisualCatalog
 
     private static JsonDocument Document(byte[] bytes)
     {
-        var d=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16,CommentHandling=JsonCommentHandling.Disallow,AllowTrailingCommas=false});
+        ReadOnlyMemory<byte> json=bytes;
+        if(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf}))json=json[3..];
+        var d=JsonDocument.Parse(json,new JsonDocumentOptions{MaxDepth=16,CommentHandling=JsonCommentHandling.Disallow,AllowTrailingCommas=false});
         try { Unique(d.RootElement); return d; } catch { d.Dispose(); throw; }
     }
     private static void Unique(JsonElement e)

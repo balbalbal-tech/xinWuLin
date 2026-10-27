@@ -19,11 +19,27 @@ public static class NewConfiguredNpcReadAssetPolicy
         {
             string text=new UTF8Encoding(false,true).GetString(bytes);
             using var doc=JsonDocument.Parse(text,new JsonDocumentOptions{MaxDepth=64});var root=doc.RootElement;
+            RejectDuplicateProperties(root);
             if(root.ValueKind!=JsonValueKind.Object||!root.TryGetProperty("nodes",out var nodes)||nodes.ValueKind!=JsonValueKind.Array||nodes.GetArrayLength() is <1 or >4096)
                 throw new NewConfiguredNpcReadAssetException("NPC UI JSON nodes structure invalid");
             return text; // Same validated bytes feed the local renderer; no second text read or platform byte pin.
         }
         catch(Exception e)when(e is JsonException or DecoderFallbackException){throw new NewConfiguredNpcReadAssetException("NPC UI JSON encoding/format invalid",e);}
+    }
+    private static void RejectDuplicateProperties(JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Object)
+        {
+            var names=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var property in value.EnumerateObject())
+            {
+                // JsonProperty.Name is decoded: escaped aliases are the same property.
+                if(!names.Add(property.Name))throw new NewConfiguredNpcReadAssetException("NPC UI JSON duplicate property: "+property.Name);
+                RejectDuplicateProperties(property.Value);
+            }
+        }
+        else if(value.ValueKind==JsonValueKind.Array)
+            foreach(var item in value.EnumerateArray())RejectDuplicateProperties(item);
     }
     public static void ValidateBinary(string path,ReadOnlySpan<byte> header,long totalBytes)
     {

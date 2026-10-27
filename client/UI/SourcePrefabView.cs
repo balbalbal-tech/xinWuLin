@@ -58,7 +58,7 @@ public partial class SourcePrefabView : Control
     private static Color ColorOf(JsonElement e)=>e.ValueKind==JsonValueKind.Array?new(e[0].GetSingle(),e[1].GetSingle(),e[2].GetSingle(),e[3].GetSingle()):e.ValueKind==JsonValueKind.Object?new(F(e,"r",1),F(e,"g",1),F(e,"b",1),F(e,"a",1)):Colors.White;
     private void Load(string form,string? suppliedJson=null)
     {
-        _document=JsonDocument.Parse(suppliedJson??Godot.FileAccess.GetFileAsString("res://assets/ui/source/"+form+".json"));var root=_document.RootElement;_legacy=S(root,"runtime")!="UGUI";SourcePath=S(root,"source");
+        _document=JsonDocument.Parse(suppliedJson??SourceUiResourceAssets.ReadJson("res://assets/ui/source/"+form+".json"));var root=_document.RootElement;_legacy=S(root,"runtime")!="UGUI";SourcePath=S(root,"source");
         _canvas=new Control{Name="SourceCanvas",MouseFilter=MouseFilterEnum.Ignore};AddChild(_canvas);ResizeCanvas();
         foreach(var n in root.GetProperty("nodes").EnumerateArray())
         {

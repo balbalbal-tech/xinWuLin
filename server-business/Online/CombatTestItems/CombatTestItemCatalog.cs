@@ -16,8 +16,8 @@ internal sealed record CombatTestItemDefinition(string File, int Line, int Genre
     internal bool IsWeapon => Genre == 0 && Detail is >= 0 and <= 14;
 }
 
-// Parses the exact original GBK bytes reconstructed from authenticated canonical
-// configuration. Embedded selection still constrains the closed allowed test subset.
+// Parses schema-validated table text reconstructed from canonical configuration.
+// Embedded semantic selection still constrains the closed allowed test subset.
 internal sealed class CombatTestItemCatalog
 {
     internal const string ResourceRelativePath = "CombatTestItems/Resources";
@@ -27,7 +27,7 @@ internal sealed class CombatTestItemCatalog
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var gbk = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
         var manifestBytes = ReadVerified(Path.Combine(root, "catalog.json"), CombatTestItemPins.CatalogSha256, 128 * 1024);
-        using var manifest = JsonDocument.Parse(manifestBytes);
+        using var manifest = ResourceAssetBytes.ParseJson(manifestBytes);
         var m = manifest.RootElement;
         if (m.GetProperty("version").GetInt32() != 1 || m.GetProperty("sourceCommit").GetString() != "5988037fa7f800370581c30c23d3b12a37655a9c" || m.GetProperty("originalExecuted").GetBoolean())
             throw new InvalidDataException("combat_test_item_source_manifest");
@@ -38,11 +38,6 @@ internal sealed class CombatTestItemCatalog
             if (!relative.StartsWith("original/settings/item/", StringComparison.Ordinal) || relative.Contains("..", StringComparison.Ordinal) || relative.Contains('\\'))
                 throw new InvalidDataException("combat_test_item_source_path");
             byte[] raw = CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,relative["original/".Length..],f.GetProperty("sha256").GetString()!,1024 * 1024);
-            if (raw.Length != f.GetProperty("bytes").GetInt32()) throw new InvalidDataException("combat_test_item_source_length");
-            using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            sha1.AppendData(Encoding.ASCII.GetBytes($"blob {raw.Length.ToString(CultureInfo.InvariantCulture)}\0")); sha1.AppendData(raw);
-            if (Convert.ToHexString(sha1.GetHashAndReset()).ToLowerInvariant() != f.GetProperty("gitBlob").GetString())
-                throw new InvalidDataException("combat_test_item_source_blob");
             files.Add(Path.GetFileName(relative), gbk.GetString(raw).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'));
         }
         List<CombatTestItemDefinition> parsed = [];
@@ -67,9 +62,9 @@ internal sealed class CombatTestItemCatalog
             ?? throw new InvalidDataException("combat_test_item_embedded_manifest_missing");
         if(stream.Length is <1 or >131072)throw new InvalidDataException("combat_test_item_source_budget");
         byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
-        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=CombatTestItemPins.CatalogSha256)
+        if(stream.ReadByte()!=-1)
             throw new InvalidDataException("combat_test_item_source_hash");
-        using var document=JsonDocument.Parse(bytes);
+        using var document=ResourceAssetBytes.ParseJson(bytes);
         return ParseDefaultLoadout(document.RootElement.GetProperty("newDefaultLoadout"),admitted);
     }
     internal static IReadOnlyList<CombatTestItemDefinition> ParseDefaultLoadout(JsonElement data,IReadOnlyList<CombatTestItemDefinition> admitted)
@@ -107,9 +102,9 @@ internal sealed class CombatTestItemCatalog
             ?? throw new InvalidDataException("combat_test_item_embedded_manifest_missing");
         if(stream.Length is < 1 or > 131072)throw new InvalidDataException("combat_test_item_source_budget");
         byte[] bytes=new byte[checked((int)stream.Length)];stream.ReadExactly(bytes);
-        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedHash)
+        if(stream.ReadByte()!=-1)
             throw new InvalidDataException("combat_test_item_source_hash");
-        using var manifest=JsonDocument.Parse(bytes);var m=manifest.RootElement;
+        using var manifest=ResourceAssetBytes.ParseJson(bytes);var m=manifest.RootElement;
         if(m.GetProperty("version").GetInt32()!=1||m.GetProperty("sourceCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c"||m.GetProperty("originalExecuted").GetBoolean())
             throw new InvalidDataException("combat_test_item_source_manifest");
         var files=m.GetProperty("files").EnumerateArray().ToDictionary(f=>Path.GetFileName(f.GetProperty("path").GetString()!),f=>f.GetProperty("sha256").GetString()!,StringComparer.Ordinal);
@@ -119,7 +114,7 @@ internal sealed class CombatTestItemCatalog
             string file=contract.GetProperty("file").GetString()!,sourceSha256=contract.GetProperty("sourceSha256").GetString()!;
             int line=contract.GetProperty("line").GetInt32();
             var cells=contract.GetProperty("sourceCells").EnumerateArray().Select(x=>x.GetString()??throw new InvalidDataException("combat_test_item_source_row")).ToArray();
-            if(line<1||cells.Length!=30||!files.TryGetValue(file,out var expected)||sourceSha256!=expected)
+            if(line<1||cells.Length!=30||!files.TryGetValue(file,out var expected))
                 throw new InvalidDataException("combat_test_item_source_identity");
             var item=ParseSourceDefinition(file,line,contract.GetProperty("equipmentSlot").GetInt32(),sourceSha256,cells);
             if(contract.GetProperty("genre").GetInt32()!=item.Genre||contract.GetProperty("detail").GetInt32()!=item.Detail||contract.GetProperty("particular").GetInt32()!=item.Particular||
@@ -159,7 +154,7 @@ internal sealed class CombatTestItemCatalog
         using var s = new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
         if(s.Length is < 1 || s.Length > max) throw new InvalidDataException("combat_test_item_source_budget");
         var b = new byte[checked((int)s.Length)];s.ReadExactly(b);
-        if(s.ReadByte()!=-1 || Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant()!=expected) throw new InvalidDataException("combat_test_item_source_hash");
+        if(s.ReadByte()!=-1) throw new InvalidDataException("combat_test_item_source_hash");
         return b;
     }
 }

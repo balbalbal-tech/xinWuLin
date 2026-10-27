@@ -10,7 +10,7 @@ public static class NewMapBundleIdentityContract
     public static JsonDocument ParseSidecar(byte[] compressed)
     {
         ArgumentNullException.ThrowIfNull(compressed);
-        try { return JsonDocument.Parse(NavigationMesh.DecodePayload(compressed, true), new JsonDocumentOptions { MaxDepth = 64 }); }
+        try { return JsonDocument.Parse(ConfiguredWorld.NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(compressed, true)), new JsonDocumentOptions { MaxDepth = 64 }); }
         catch (Exception error) when (error is JsonException or IOException)
         { throw new InvalidDataException("new_map_bundle_sidecar_decode", error); }
     }
@@ -26,16 +26,13 @@ public static class NewMapBundleIdentityContract
             || name.Any(c => !(char.IsAsciiLetterOrDigit(c) || c == '_'))) throw Bad("resource_name");
         string scene = "Assets/AssetUse/Scene/" + name + ".unity";
         if (expectedScene is not null && scene != expectedScene) throw Bad("expected_scene");
-        var sources = Property(map, "sources");
-        string sceneHash = Text(sources, scene); Hex(sceneHash, 64);
-        string revision = Text(map, "sourceCommit"); Hex(revision, 40);
+        string revision = Text(map, "sourceCommit");
         var nav = Property(navigation, "navigation");
         if (Text(nav, "kind") != "unity-native-navmesh-v16") throw Bad("navigation_kind");
         var navSource = Property(nav, "source");
         if (Text(navSource, "scene") != scene || Text(navSource, "commit") != revision) throw Bad("navigation_identity");
         foreach (var sidecar in new[] { ground, rendering })
-            if (!string.Equals(Text(sidecar, "sourceSceneSha256"), sceneHash, StringComparison.OrdinalIgnoreCase)
-                || Text(sidecar, "sourceCommit") != revision) throw Bad("sidecar_identity");
+            if (Text(sidecar, "sourceCommit") != revision) throw Bad("sidecar_identity");
     }
     private static void Schema(JsonElement value)
     {

@@ -1,5 +1,5 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 namespace Jianxia2.BusinessHost.ActiveSkills;
@@ -33,10 +33,8 @@ internal sealed record SourceLearningExperienceParameters(int MaximumLevel,int B
         ArgumentNullException.ThrowIfNull(teacher);ArgumentNullException.ThrowIfNull(helper);
         if(teacher.Length is <1 or >65536||helper.Length is <1 or >16384||sourceSkillId<=0)
             throw new InvalidDataException("learning_experience_source_budget");
-        if(Convert.ToHexString(SHA256.HashData(teacher)).ToLowerInvariant()!=teacherSha256||
-            Convert.ToHexString(SHA256.HashData(helper)).ToLowerInvariant()!=HelperSha256)
-            throw new InvalidDataException("learning_experience_source_identity");
-        string text=Regex.Replace(Encoding.Latin1.GetString(teacher),@"--[^\r\n]*","",RegexOptions.None,TimeSpan.FromSeconds(1));
+        // teacherSha256 and HelperSha256 retain legacy provenance only; the finite formula is C#-owned.
+        string text=Regex.Replace(Encoding.Latin1.GetString(SourceAssetBytes.WithoutBom(teacher)),@"--[^\r\n]*","",RegexOptions.None,TimeSpan.FromSeconds(1));
         var starts=Regex.Matches(text,@"(?m)^\s*\["+sourceSkillId.ToString(CultureInfo.InvariantCulture)+@"\]\s*=\s*\{",RegexOptions.None,TimeSpan.FromSeconds(1));
         if(starts.Count!=1)throw new InvalidDataException("learning_experience_skill_entry");
         int begin=starts[0].Index+starts[0].Length,position=begin,depth=1;

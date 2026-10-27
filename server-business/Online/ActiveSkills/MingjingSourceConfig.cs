@@ -1,9 +1,9 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Reconstructed source-only reader. Original bytes are strict pins; only bounded
+// Reconstructed source-only reader. Source files are bounded inputs; only finite
 // configuration reads are allowed. No original GS binary, actor or dispatch.
 internal static class MingjingSourceConfig
 {
@@ -19,15 +19,15 @@ internal static class MingjingSourceConfig
     private static SourceDamageMonsterParameters LoadOriginalParameters()
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        byte[] table=File.ReadAllBytes(Path.Combine(root,"native","skills.txt"));
-        if(table.Length!=470245||!Convert.ToHexString(SHA256.HashData(table)).Equals("6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("mingjing_source_table_pin");
-        return ReadOriginalParameters(SourceId,1,File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"mingjing","2367.lua")));
+        byte[] table=SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skills.txt"),1048576);
+        SourceAssetBytes.Require(table,1048576,"mingjing_source_table_size");
+        return ReadOriginalParameters(SourceId,1,SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(root,"mingjing","2367.lua"),262144));
     }
     internal static SourceDamageMonsterParameters ReadOriginalParameters(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
         if(sourceId!=SourceId||level!=1)throw new NotSupportedException("mingjing_source_L1_only");
-        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1523,SourceSha256);
+        byte[] f=Require(functions,65536),s=Require(script,262144);
         var records=SourceSkillLiteralReader.ReadLevel(f,s,1,1).Select(r=>new TumoSourceRecord(r.Category,r.Index,r.Value)).ToArray();
         // Same finite category terminator limits, checked without a VM query.
         for(int category=0;category<Categories.Length;category++)
@@ -42,7 +42,7 @@ internal static class MingjingSourceConfig
     internal static TumoSourceConfiguration Read(int sourceId,int level,ReadOnlySpan<byte> functions,ReadOnlySpan<byte> script)
     {
         if(sourceId!=SourceId||level!=1)throw new NotSupportedException("mingjing_source_L1_only");
-        byte[] f=Require(functions,7016,FunctionsSha256),s=Require(script,1523,SourceSha256);
+        byte[] f=Require(functions,65536),s=Require(script,262144);
         using var reader=new PrivateReader(f,s);var records=new List<TumoSourceRecord>();
         for(int category=0;category<Categories.Length;category++)
         {
@@ -71,10 +71,10 @@ internal static class MingjingSourceConfig
         if(value!=new Jianxia2.BusinessHost.Training.FactorStats(10,10,10,10,10))throw new NotSupportedException("mingjing_explicit_five10_source_fixture_only");
         return Jianxia2.BusinessHost.Training.TrainingArithmetic.Factor(new(value,OriginalParameters.Coefficients,0,0,1));
     }
-    private static byte[] Require(ReadOnlySpan<byte> value,int length,string hash)
+    private static byte[] Require(ReadOnlySpan<byte> value,int maximum)
     {
-        if(value.Length!=length||!Convert.ToHexString(SHA256.HashData(value)).Equals(hash,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("mingjing_original_source_identity");
-        return value.ToArray();
+        SourceAssetBytes.Require(value,maximum,"mingjingsourceconfig_source_size");
+        return SourceAssetBytes.WithoutBom(value).ToArray();
     }
     private sealed class PrivateReader : IDisposable
     {

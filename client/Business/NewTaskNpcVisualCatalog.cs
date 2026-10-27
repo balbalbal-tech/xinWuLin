@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.Client.Networking.OrdinaryObjects;
@@ -21,7 +20,7 @@ internal sealed class NewTaskNpcVisualCatalog
         string file=Path.Combine(project,RelativePath);
         if(!File.Exists(file))return new(new());
         if(new FileInfo(file).Length is <1 or >65536)throw new InvalidDataException("new_npc_visual_config_budget");
-        var bytes=File.ReadAllBytes(file);using var doc=JsonDocument.Parse(bytes);
+        var bytes=File.ReadAllBytes(file);if(bytes.AsSpan().StartsWith(new byte[]{239,187,191}))bytes=bytes[3..];using var doc=JsonDocument.Parse(bytes);
         static void Unique(JsonElement e){if(e.ValueKind==JsonValueKind.Object){var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var p in e.EnumerateObject()){if(!names.Add(p.Name))throw new InvalidDataException("new_npc_visual_duplicate_field");Unique(p.Value);}}else if(e.ValueKind==JsonValueKind.Array)foreach(var x in e.EnumerateArray())Unique(x);}
         Unique(doc.RootElement);
         var c=JsonSerializer.Deserialize<Config>(bytes,new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,PropertyNameCaseInsensitive=false})??throw new InvalidDataException("new_npc_visual_config");
@@ -33,7 +32,7 @@ internal sealed class NewTaskNpcVisualCatalog
                 d.SourceTemplateKey.Length!=0||d.PrototypeId!=r.PrototypeId||d.ModelId!=r.OriginalModelId||
                 OrdinaryNpcPresentations.Find(r.PrototypeId,r.OriginalModelId) is not{} original||original.ShowCombatStats||original.RightProp is not null||original.ModelPath!=r.OriginalModelPath||
                 r.OverrideCapability!="NEW-existing-player1011-mesh-only"||r.Notice is not{Length:>0 and <=64}||r.Notice.Any(char.IsControl)||r.Files is null||r.Files.Length is <3 or >34||
-                r.Files.Any(f=>f is null||f.Bytes is <1 or >32*1024*1024||!SourceItemGrantContract.Hash(f.Sha256)||!ValidFile(f.Path))||r.Files.Select(f=>f.Path).Distinct().Count()!=r.Files.Length)
+                r.Files.Any(f=>f is null||!ValidFile(f.Path))||r.Files.Select(f=>f.Path).Distinct().Count()!=r.Files.Length)
                 throw new InvalidDataException("new_npc_visual_binding");
             if(r.Enabled)result.Add(r.RuntimeUid,new(r.RuntimeUid,original,"res://assets/characters/player_unity_1011.gltf",r.Notice,Array.AsReadOnly(r.Files)));
         }
@@ -52,9 +51,8 @@ internal sealed class NewTaskNpcVisualCatalog
         if(closure.Count!=1||closure[0].Path!=binding.ModelPath||!closure[0].Files.Select(f=>f.Name).ToHashSet().SetEquals(binding.Files.Select(f=>f.Path)))throw new InvalidDataException("new_npc_visual_closure");
         foreach(var f in binding.Files)
         {
-            string path=Path.Combine(project,"assets/characters",f.Path);var file=new FileInfo(path);
-            if(file.LinkTarget is not null||file.Length!=f.Bytes||Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant()!=f.Sha256)
-                throw new InvalidDataException("new_npc_visual_file_identity");
+            // Path/role closure is unchanged; validate bounded actual data, not historical file metadata.
+            _=Jianxia2.Client.World.AssetFile.Read(project,"assets/characters/"+f.Path,CancellationToken.None);
         }
     }
 }

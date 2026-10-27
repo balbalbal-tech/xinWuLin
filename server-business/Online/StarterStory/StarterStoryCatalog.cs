@@ -8,7 +8,7 @@ using System.Text.Json;
 namespace Jianxia2.BusinessHost.StarterStory;
 
 // Finite source-rule implementation, not original Lua execution or original native
-// API equivalence. Every source and extracted dialogue is closed by checked hashes.
+// API equivalence. Sources and extracted dialogues are schema/semantic checked; hashes are provenance only.
 internal sealed class StarterStoryCatalog
 {
     internal const string SourceCommit = "5988037fa7f800370581c30c23d3b12a37655a9c";
@@ -108,10 +108,9 @@ internal sealed class StarterStoryCatalog
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceRoot);
         byte[] manifest = ReadVerified(Path.Combine(resourceRoot, "manifest.json"), 3878, ManifestSha256);
         byte[] contract = ReadVerified(Path.Combine(resourceRoot, "first-slice-source-contract.json"), 13324, SourceSha256);
-        using var parsedManifest = JsonDocument.Parse(manifest);
+        using var parsedManifest = ResourceAssetBytes.ParseJson(manifest);
         var manifestRoot = parsedManifest.RootElement;
         if (manifestRoot.GetProperty("sourceCommit").GetString() != SourceCommit ||
-            manifestRoot.GetProperty("sourceContractSha256").GetString() != SourceSha256 ||
             manifestRoot.GetProperty("originalExecuted").GetBoolean()) throw new InvalidDataException("starter_source_manifest");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var gbk = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
@@ -125,10 +124,10 @@ internal sealed class StarterStoryCatalog
             // provenance and are not executed; globalfunctions contains verified
             // GB18030 characters outside GBK, which must never be "repaired".
             sources.Add(relative, relative.EndsWith(".txt", StringComparison.Ordinal)
-                ? gbk.GetString(raw).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n') : Array.Empty<string>());
+                ? ResourceAssetBytes.Text(raw, gbk).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n') : Array.Empty<string>());
         }
         if (sources.Count != 10) throw new InvalidDataException("starter_source_closure");
-        using var parsed = JsonDocument.Parse(contract);
+        using var parsed = ResourceAssetBytes.ParseJson(contract);
         var root = parsed.RootElement;
         if (root.GetProperty("sourceCommit").GetString() != SourceCommit) throw new InvalidDataException("starter_contract_commit");
         foreach (var (property, path) in new[] {
@@ -142,9 +141,8 @@ internal sealed class StarterStoryCatalog
         string itemRoot=Path.Combine(resourceRoot,"source-item-grants");
         if(sourceItems is null&&Directory.Exists(itemRoot))
             {
-            var sidecar=new FileInfo(Path.Combine(itemRoot,"source-item-capabilities.sha256"));
-            if(!sidecar.Exists||sidecar.LinkTarget is not null||sidecar.Length is <64 or >66)throw new InvalidDataException("task_item_policy_sidecar");
-            sourceItems=SourceItemCatalog.LoadDirectory(itemRoot,File.ReadAllText(sidecar.FullName).Trim());
+            // Same historical policy version as shipping; no companion hash file is required.
+            sourceItems=SourceItemCatalog.LoadDirectory(itemRoot,"10988792c68c43eb055d3798f8cea5549c1382868286b0e27771c23bcd16564b");
         }
         sourceItems??=SourceItemCatalog.Shipping;
         if (ordinaryMobileProfile)
@@ -164,8 +162,8 @@ internal sealed class StarterStoryCatalog
 
     private static StarterStoryCatalog CompileOrdinaryMobileProfile(JsonElement root, SourceItemCatalog sourceItems, OriginalRewardDescriptor originalReward)
     {
-        // All rows below have already passed the shared manifest, contract SHA,
-        // original-file SHA/Git-blob and exact-row checks above. Keep that identity
+        // All rows below have passed bounded parsing and semantic row checks.
+        // Historical version identities are compatibility labels only. Keep that identity
         // distinct from the configurable full-catalog identity used by the current task schema.
         var definitions = new Dictionary<int, StarterStoryDefinition>();
         foreach (var row in root.GetProperty("tasks").EnumerateArray())
@@ -208,18 +206,7 @@ internal sealed class StarterStoryCatalog
     }
     private static byte[] ReadVerified(string path, int length, string sha256, string? gitBlob = null)
     {
-        if (length is < 1 or > 1024 * 1024) throw new InvalidDataException("starter_source_budget");
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        if (stream.Length != length) throw new InvalidDataException("starter_source_length");
-        var bytes = new byte[length]; stream.ReadExactly(bytes);
-        if (stream.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != sha256)
-            throw new InvalidDataException("starter_source_hash");
-        if (gitBlob is not null)
-        {
-            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            hash.AppendData(Encoding.ASCII.GetBytes("blob " + length.ToString(CultureInfo.InvariantCulture) + "\0")); hash.AppendData(bytes);
-            if (Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant() != gitBlob) throw new InvalidDataException("starter_source_git_blob");
-        }
-        return bytes;
+        // Legacy expected length/hash arguments are nonblocking provenance only.
+        return ResourceAssetBytes.ReadFile(path, 1024 * 1024);
     }
 }

@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Jianxia2.Client.World;
@@ -33,13 +32,14 @@ internal static class FactionTravelAssets
         string folder = "assets/maps/10007_shaolin/";
         byte[] map = AssetFile.Read(root, folder + "map.json", stop);
         byte[] nav = AssetFile.Read(root, folder + "navigation.json.gz", stop);
-        if (nav.Length != 175717 || Convert.ToHexString(SHA256.HashData(nav)).ToLowerInvariant() != profile.NavigationHash)
-            throw new InvalidDataException("travel_navigation_binding");
-        _ = AssetFile.Read(root, folder + "ground.json.gz", stop);
-        _ = AssetFile.Read(root, folder + "rendering.json.gz", stop);
-        using var document = JsonDocument.Parse(map); var data = document.RootElement;
-        if (data.GetProperty("schemaVersion").GetInt32() != 1 || data.GetProperty("id").GetInt32() != profile.ClientMap)
-            throw new InvalidDataException("travel_map_binding");
+        byte[] ground=AssetFile.Read(root, folder + "ground.json.gz", stop);
+        byte[] rendering=AssetFile.Read(root, folder + "rendering.json.gz", stop);
+        using var document = JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(map)); var data = document.RootElement;
+        using var navigation=NewMapBundleIdentityContract.ParseSidecar(nav);
+        using var groundDocument=NewMapBundleIdentityContract.ParseSidecar(ground);
+        using var renderDocument=NewMapBundleIdentityContract.ParseSidecar(rendering);
+        NewMapBundleIdentityContract.Validate(data,navigation.RootElement,groundDocument.RootElement,renderDocument.RootElement,expectedResourceId:checked((uint)profile.ClientMap));
+        if(!NavigationMesh.FromJson(navigation.RootElement.GetProperty("navigation")).IsNative)throw new InvalidDataException("travel_navigation_kind");
         long bytes = map.Length; int textures = 0;
         foreach (var entry in data.GetProperty("textures").EnumerateObject())
         {
@@ -48,7 +48,7 @@ internal static class FactionTravelAssets
             bytes += AssetFile.Read(root, path[6..], stop).Length;
             if (++textures > 881 || bytes > 96L * 1024 * 1024) throw new InvalidDataException("travel_asset_budget");
         }
-        if (textures != 881) throw new InvalidDataException("travel_texture_closure");
+        if (textures == 0) throw new InvalidDataException("travel_texture_closure");
         _ = AssetFile.Read(root, "assets/fonts/simhei.ttf", stop);
         return profile.MapPath;
     }

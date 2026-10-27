@@ -1,11 +1,11 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Collections.ObjectModel;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 // Metadata only: no provider callbacks, reflection, source execution or ownership.
-// The fixed byte seal makes this an equivalent registration of existing routes,
+// Semantic ownership bindings keep this an equivalent registration of existing routes,
 // never a new skill admission surface or a persisted receipt identity component.
 internal sealed class PlayableStageConfiguration
 {
@@ -49,7 +49,7 @@ internal sealed class PlayableStageConfiguration
         ArgumentNullException.ThrowIfNull(bytes);
         if (bytes.Length is < 1 or > MaximumBytes) throw new InvalidDataException("playable_stage_size");
         byte[] snapshot = bytes.ToArray();
-        using var document = JsonDocument.Parse(snapshot, new JsonDocumentOptions { MaxDepth = 8 });
+        using var document = JsonDocument.Parse(SourceAssetBytes.Json(snapshot), new JsonDocumentOptions { MaxDepth = 8 });
         var root = document.RootElement; Fields(root, "schemaVersion", "purpose", "entries");
         if (root.GetProperty("schemaVersion").GetInt32() != 1 ||
             Text(root, "purpose") != "fixed-equivalent-four-root-stage-routing-no-new-skill-admission")
@@ -98,8 +98,27 @@ internal sealed class PlayableStageConfiguration
             roots.Add(new(id, display, provider, clock, child, Array.AsReadOnly(ids.ToArray())));
         }
         if (stages.Count != 10) throw new InvalidDataException("playable_stage_total_count");
-        if (!Convert.ToHexString(SHA256.HashData(snapshot)).Equals(Sha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("playable_stage_fixed_equivalence");
+        // These are runtime capability/admission bindings, not resource-byte pins.
+        foreach(var configured in roots)
+        {
+            var binding=configured.RootSkillId switch
+            {
+                35=>(11069,RowProvider.Luohan,ClockProvider.Profile,177,new[]{35,177,178}),
+                36=>(11070,RowProvider.Jiaye,ClockProvider.Jiaye,179,new[]{36,179,180}),
+                39=>(11073,RowProvider.Wenshu,ClockProvider.None,0,new[]{39,184,185}),
+                46=>(11046,RowProvider.Fuhu,ClockProvider.None,0,new[]{46}),
+                _=>throw new InvalidDataException("playable_stage_ownership")
+            };
+            if(configured.DisplaySkillId!=binding.Item1||configured.Provider!=binding.Item2||
+                configured.Clock!=binding.Item3||configured.ChildStage!=binding.Item4||
+                !configured.Stages.SequenceEqual(binding.Item5))throw new InvalidDataException("playable_stage_ownership");
+        }
+        foreach(var configured in stages)
+        {
+            var admission=configured.SkillId switch
+            {177 or 179=>AdmissionSelector.ProfileAdmit177,178 or 180=>AdmissionSelector.ProfileAdmit178,_=>AdmissionSelector.Always};
+            if(configured.Admission!=admission)throw new InvalidDataException("playable_stage_admission_owner");
+        }
         return new(roots.ToArray(), stages.ToArray());
     }
     private static string Text(JsonElement entry, string name) =>

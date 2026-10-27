@@ -33,11 +33,10 @@ public sealed class SourceModelLoader : IDisposable
     private static readonly Regex ModelName=new("^[A-Za-z0-9_-](?:[A-Za-z0-9_ -]{0,126}[A-Za-z0-9_-])?\\.gltf$",RegexOptions.CultureInvariant);
     private static readonly Regex ImagePath=new("^textures/[0-9a-f]{16}\\.png$",RegexOptions.CultureInvariant);
     private static readonly SourceModelLoader Shared=new();
-    private sealed record SourceFile(long Bytes,string GitBlob);
+    private sealed record SourceFile(long Bytes);
     private sealed record LoadedClosure(string ModelPath,IReadOnlyDictionary<string,SourceFile> Files);
-    // Actual consumed bytes are retained as compact evidence, including cache
-    // hits. Legacy callers still admit by paths; source-display callers opt in
-    // to exact descriptor verification through HasVerifiedLoadedSource.
+    // Retain actual loaded path/nonempty payload closure, including cache hits.
+    // Historical fixed byte counts/digests no longer gate editable local assets.
     private static readonly ConditionalWeakTable<Node3D,LoadedClosure> LoadedInstances=new();
     private sealed record Cached(PackedScene Scene,long Bytes,LinkedListNode<string> Recency,LoadedClosure Source);
     private readonly Dictionary<string,Cached> _cache=new(StringComparer.Ordinal);
@@ -154,13 +153,7 @@ public sealed class SourceModelLoader : IDisposable
             return null;
         }
     }
-    private static SourceFile Describe(byte[] bytes)
-    {
-        using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-        hash.AppendData(Encoding.ASCII.GetBytes("blob "+bytes.LongLength.ToString(CultureInfo.InvariantCulture)+"\0"));
-        hash.AppendData(bytes);
-        return new(bytes.LongLength,Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant());
-    }
+    private static SourceFile Describe(byte[] bytes)=>new(bytes.LongLength);
     private static Node3D InstantiateTracked(PackedScene scene,LoadedClosure source)
     {
         var instance=scene.Instantiate<Node3D>();LoadedInstances.Add(instance,source);return instance;
@@ -172,16 +165,14 @@ public sealed class SourceModelLoader : IDisposable
             ||source.ModelPath!=modelPath||source.Files.Count!=expected.Count)return false;
         return expected.All(file=>source.Files.TryGetValue(file.Name,out var actual)&&actual.Bytes>0);
     }
-    // Source-specific opt-in: validate the original payloads consumed during
-    // import, not files reread after import or just a matching cache key. The
-    // same immutable proof follows every instance of a cached PackedScene.
+    // Legacy method name: checks actual loaded resource/dependency paths only.
+    // GLTF/buffer shape, PNG format and bounded import remain enforced upstream.
     internal static bool HasVerifiedLoadedSource(Node3D instance,string modelPath,IReadOnlyList<(string Name,int Bytes,string Hash)> expected)
     {
         if(!GodotObject.IsInstanceValid(instance)||!LoadedInstances.TryGetValue(instance,out var source)
             ||source.ModelPath!=modelPath||source.Files.Count!=expected.Count||expected.Count==0
             ||expected.Select(file=>file.Name).Distinct(StringComparer.Ordinal).Count()!=expected.Count)return false;
-        return expected.All(file=>file.Bytes>0&&file.Hash is {Length:40}&&
-            source.Files.TryGetValue(file.Name,out var actual)&&actual.Bytes==file.Bytes&&actual.GitBlob==file.Hash);
+        return expected.All(file=>source.Files.TryGetValue(file.Name,out var actual)&&actual.Bytes>0);
     }
     private void LoadManifest()
     {

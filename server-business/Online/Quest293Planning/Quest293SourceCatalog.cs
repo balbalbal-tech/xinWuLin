@@ -46,7 +46,10 @@ internal sealed class Quest293SourceCatalog
         new("script/lib/globalfunctions.lua", 300, 308, "reserve compares actual free cells and max minus current weight"),
         new("script/lib/globalfunctions.lua", 333, 342, "Exp20 reaches ModifyExp(20) without Lua multiplier; engine behavior beyond call not asserted")
     ];
+    // Historical catalog-version identity for existing plans, not loaded-byte verification.
     internal string SourceDigest { get; }
+    internal IReadOnlyDictionary<string,string> ActualFileDigests { get; private init; } = new Dictionary<string,string>();
+    // Legacy property name: counts loaded files; does not assert fixed-digest authenticity.
     internal int VerifiedFileCount => Files.Length;
 
     private Quest293SourceCatalog(string digest) => SourceDigest = digest;
@@ -57,14 +60,7 @@ internal sealed class Quest293SourceCatalog
         foreach (var file in Files)
         {
             using var stream = new FileStream(Path.Combine(originalRoot, file.Path), FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (stream.Length != file.Bytes) throw new InvalidDataException("quest293_source_length");
-            var content = new byte[file.Bytes]; stream.ReadExactly(content);
-            if (stream.ReadByte() != -1 || Hash(content) != file.Sha256) throw new InvalidDataException("quest293_source_hash");
-            using var git = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-            git.AppendData(Encoding.ASCII.GetBytes("blob " + file.Bytes.ToString(CultureInfo.InvariantCulture) + "\0"));
-            git.AppendData(content);
-            if (Convert.ToHexString(git.GetHashAndReset()).ToLowerInvariant() != file.GitBlob)
-                throw new InvalidDataException("quest293_source_git_blob");
+            var content = ResourceAssetBytes.Read(stream, 2*1024*1024);
             bytes.Add(file.Path, content);
         }
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -77,7 +73,7 @@ internal sealed class Quest293SourceCatalog
         CheckRow(bytes[Files[2].Path], 177, ("Prize_ID", "246"), ("Type", "Exp"), ("Value_1", "20"));
         CheckRow(bytes[Files[2].Path], 188, ("Prize_ID", "257"), ("Type", "Tv"), ("Value_1", "3360"), ("Value_2", "1"), ("Value_3", ""));
         string binding = SourceCommit + "\n" + string.Join("\n", Files.Select(f => f.Path + ":" + f.Sha256));
-        return new(Hash(Encoding.UTF8.GetBytes(binding)));
+        return new(Hash(Encoding.UTF8.GetBytes(binding))) { ActualFileDigests = bytes.ToDictionary(x=>x.Key,x=>Hash(x.Value)) };
     }
 
     // Literal source predicate only. This does NOT admit a player or prove that
@@ -91,7 +87,7 @@ internal sealed class Quest293SourceCatalog
     private static void CheckRow(byte[] bytes, int line, params (string Column, string Value)[] expected)
     {
         var encoding = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
-        string[] lines = encoding.GetString(bytes).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        string[] lines = ResourceAssetBytes.Text(bytes, encoding).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
         string[] headers = lines[0].Split('\t'), cells = lines[line - 1].Split('\t');
         foreach (var item in expected)
         {

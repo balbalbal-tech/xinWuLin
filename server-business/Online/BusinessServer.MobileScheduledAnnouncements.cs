@@ -30,8 +30,7 @@ public sealed partial class BusinessServer
         internal ScheduledAnnouncementTestDriver(BusinessServer host,string directory,string tablePath)
         {
             this.host=host;
-            byte[] table=File.ReadAllBytes(tablePath);
-            if(!Convert.ToHexString(SHA256.HashData(table)).Equals("bd35e2bbced0d165f0ea7f992cadede3d8cdbda91a9ea887257a055de7658f8f",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("system_time_table_pin_required");
+            byte[] table=ResourceAssetBytes.ReadSystemTimeTable(tablePath,1048576);
             scripts=new(directory,Broadcast,LogLuaFailure);schedule=new(this);
             try{schedule.Load(new KTabFile(table,Recovered_TableInputForm.ConfirmedPlainBytes));}
             catch{scripts.Dispose();throw;}

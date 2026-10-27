@@ -92,10 +92,8 @@ internal sealed class StarterStoryMobileV2Catalog
     internal static StarterStoryMobileV2Catalog Load(string root,int experienceRulesVersion=StarterStoryMobileExperiencePolicy.Legacy)
     {
         var story=StarterStoryCatalog.Load(root);
-        byte[] bytes=File.ReadAllBytes(Path.Combine(root,"first-slice-source-contract.json"));
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=StarterStoryCatalog.SourceSha256)
-            throw new InvalidDataException("mobile_task_v2_source_changed");
-        using var doc=JsonDocument.Parse(bytes);var s=doc.RootElement.GetProperty("storage");
+        byte[] bytes=ResourceAssetBytes.ReadFile(Path.Combine(root,"first-slice-source-contract.json"),1024*1024);
+        using var doc=ResourceAssetBytes.ParseJson(bytes);var s=doc.RootElement.GetProperty("storage");
         if(s.GetProperty("triggerCountOffset").GetInt32()!=10||s.GetProperty("triggerStateOffset").GetInt32()!=20||s.GetProperty("extraOffset").GetInt32()!=30)
             throw new InvalidDataException("mobile_task_v2_trigger_storage_unsupported");
         return new(story,story.SourceAdmission!.Identity,

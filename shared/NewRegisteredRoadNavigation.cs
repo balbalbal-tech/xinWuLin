@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Jianxia2.Experimental.SourceRoad;
@@ -60,30 +59,28 @@ public sealed class NewRegisteredRoadNavigation
     /// <summary>Budget then owned clone. Hash a caller-owned single read snapshot; do not mutate its buffer concurrently.</summary>
     public static NewRegisteredRoadNavigation LoadRegisteredCandidate(int expectedClientMapId,ReadOnlyMemory<byte> snapshot)
     {
-        var pin=SourceRoadRegistry.Require(expectedClientMapId);Require(snapshot.Length>0&&snapshot.Length<=2*1024*1024,"payload_budget");byte[] payload=snapshot.ToArray();
+        var pin=SourceRoadRegistry.Require(expectedClientMapId);Require(snapshot.Length>0&&snapshot.Length<=2*1024*1024,"payload_budget");byte[] payload=Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(snapshot);
         using var doc=JsonDocument.Parse(payload,new JsonDocumentOptions{MaxDepth=32});var root=doc.RootElement;RejectDuplicateProperties(root);
         Require(root.GetProperty("schemaVersion").GetInt32()==1&&root.GetProperty("artifactKind").GetString()==Kind,"schema_or_kind");
         Require(root.GetProperty("clientMapId").GetInt32()==pin.ClientMapId&&root.GetProperty("resourceName").GetString()==pin.ResourceName,"registered_map_identity");
         Require(!root.TryGetProperty("navigation",out _)&&!root.TryGetProperty("kind",out _),"native_schema_forbidden");
         var source=root.GetProperty("source");
-        Require(source.GetProperty("revision").GetString()==pin.Revision&&source.GetProperty("scene").GetProperty("sha256").GetString()==pin.SceneSha256,"scene_identity");
-        Require(source.GetProperty("mesh").GetProperty("sha256").GetString()==pin.MeshSha256&&source.GetProperty("meshMeta").GetProperty("sha256").GetString()==pin.MeshMetaSha256,"mesh_and_meta_identity");
+        Require(source.GetProperty("revision").GetString()==pin.Revision,"scene_identity");
         Require(source.GetProperty("meshGuid").GetString()==pin.MeshGuid&&source.GetProperty("colliderFileId").GetInt32()==pin.ColliderFileId&&source.GetProperty("gameObjectFileId").GetInt32()==pin.GameObjectFileId,"collider_identity");
         Require(source.GetProperty("layer").GetInt32()==28&&source.GetProperty("tag").GetString()=="RoadCol"&&source.GetProperty("enabled").GetBoolean()&&!source.GetProperty("trigger").GetBoolean()&&!source.GetProperty("convex").GetBoolean(),"explicit_road_state");
         var chain=source.GetProperty("activeParentChain").EnumerateArray().ToArray();
         Require(chain.Length>0&&chain.All(p=>p.GetProperty("activeSelf").GetBoolean())&&string.Join(",",chain.Select(p=>p.GetProperty("transformFileId").GetInt32()))==pin.AncestorTransformIds&&string.Join(",",chain.Select(p=>p.GetProperty("gameObjectFileId").GetInt32()))==pin.AncestorGameObjectIds,"exact_active_ancestry");
         Require(source.GetProperty("originalNativeNavMeshGuid").GetString()==pin.OriginalMissingNativeGuid&&!source.GetProperty("originalNativeNavMeshRecovered").GetBoolean()&&!source.GetProperty("sceneSettingsAreVerifiedBakeParameters").GetBoolean(),"native_source_claim_forbidden");
-        var matrix=source.GetProperty("worldMatrix3x4");Require(matrix.GetArrayLength()==12,"world_matrix_length");using(var bytes=new MemoryStream()){using(var w=new BinaryWriter(bytes,System.Text.Encoding.UTF8,true)){foreach(var item in matrix.EnumerateArray()){double x=item.GetDouble();Require(double.IsFinite(x),"world_matrix_finite");w.Write(x);}}Require(Convert.ToHexString(SHA256.HashData(bytes.ToArray())).ToLowerInvariant()==pin.WorldMatrixSha256,"world_matrix_identity");}
+        var matrix=source.GetProperty("worldMatrix3x4");Require(matrix.GetArrayLength()==12,"world_matrix_length");foreach(var item in matrix.EnumerateArray())Require(double.IsFinite(item.GetDouble()),"world_matrix_finite");
         var policy=root.GetProperty("policy");Require(policy.GetProperty("id").GetString()==Rule&&policy.GetProperty("agentRadius").GetDouble()==0&&!policy.GetProperty("heightClearanceVerified").GetBoolean()&&!policy.GetProperty("originalNativeEquivalent").GetBoolean(),"point_policy_required");
         Require(policy.GetProperty("maximumAcceptedHeightSpan").GetDouble()==MaximumHeightSpan&&policy.GetProperty("maximumAcceptedSlopeDegrees").GetDouble()==MaximumSlopeDegrees,"unsupported_geometry_policy");
         Require(policy.GetProperty("productionAdmission").GetString()=="pending-root-render-and-complete-server-client-validation","external_admission_gate_required");
         Require(root.GetProperty("obstacleEvidence").GetProperty("staticInventory").GetProperty("unknownObstacleRecords").GetArrayLength()==0,"unknown_static_obstacles");
-        var geometry=root.GetProperty("geometry");var vv=geometry.GetProperty("verticesUnityXYZ");var ii=geometry.GetProperty("triangleIndices");Require(vv.GetArrayLength()==pin.VertexCount*3&&ii.GetArrayLength()==pin.TriangleCount*3,"pinned_geometry_counts");
-        var vertices=new RoadPoint[pin.VertexCount];var indices=new int[pin.TriangleCount*3];using var buffer=new MemoryStream();using(var writer=new BinaryWriter(buffer,System.Text.Encoding.UTF8,true)){
+        var geometry=root.GetProperty("geometry");var vv=geometry.GetProperty("verticesUnityXYZ");var ii=geometry.GetProperty("triangleIndices");Require(vv.GetArrayLength()>=9&&vv.GetArrayLength()<=3000&&vv.GetArrayLength()%3==0&&ii.GetArrayLength()>0&&ii.GetArrayLength()<=3000&&ii.GetArrayLength()%3==0,"geometry_budget");
+        var vertices=new RoadPoint[vv.GetArrayLength()/3];var indices=new int[ii.GetArrayLength()];using var buffer=new MemoryStream();using(var writer=new BinaryWriter(buffer,System.Text.Encoding.UTF8,true)){
             for(int i=0;i<vertices.Length;i++){var p=new RoadPoint(vv[i*3].GetDouble(),vv[i*3+1].GetDouble(),vv[i*3+2].GetDouble());vertices[i]=p;writer.Write(p.X);writer.Write(p.Y);writer.Write(p.Z);}
             for(int i=0;i<indices.Length;i++){indices[i]=ii[i].GetInt32();writer.Write(indices[i]);}
         }
-        string hash=Convert.ToHexString(SHA256.HashData(buffer.ToArray())).ToLowerInvariant();Require(hash==pin.GeometrySha256&&geometry.GetProperty("sha256Float64LEThenInt32LE").GetString()==hash,"pinned_world_geometry_hash");
         var result=new NewRegisteredRoadNavigation(vertices,indices){Identity=pin};var entry=root.GetProperty("entryCandidate");Require(entry.GetProperty("classification").GetString()=="NEW-max-triangle-inradius-entry-v1-not-original-spawn"&&!entry.GetProperty("productionConfigured").GetBoolean(),"entry_is_NEW_only");
         var ep=entry.GetProperty("xyz");var point=new RoadPoint(ep[0].GetDouble(),ep[1].GetDouble(),ep[2].GetDouble());Require(result.TryGetHeight(point.X,point.Z,out double y)&&Math.Abs(point.Y-y)<=Epsilon,"entry_outside_source_surface");result.EntryCandidate=point;return result;
     }

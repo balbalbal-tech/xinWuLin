@@ -47,19 +47,11 @@ public sealed class TurnInItemCatalog
         {
             // Independent raw-source API retained for bounded source verification.
             using var stream = new FileStream(Path.Combine(sourceDirectory, pin.File), FileMode.Open, FileAccess.Read, FileShare.Read);
-            byte[] buffer = new byte[pin.Length + 1];
-            int count = 0;
-            while (count < buffer.Length)
-            {
-                int read = stream.Read(buffer.AsSpan(count));
-                if (read == 0) break;
-                count += read;
-            }
-            return buffer.AsSpan(0,count).ToArray();
+            return ResourceAssetBytes.Read(stream, 65536);
         });
     }
 
-    // Shipping selection stays the same six row pins, not every configured item.
+    // Shipping selection stays the same six semantic row identities, not every configured item.
     internal static TurnInItemCatalog LoadCanonical() => LoadCore(pin =>
         CanonicalItemSourceRowBytes.ReadCrLfSlice(SourceItemConfiguration.Current,pin.Path,pin.Line,pin.Length,pin.Sha256));
 
@@ -71,17 +63,16 @@ public sealed class TurnInItemCatalog
         foreach (Pin pin in Pins)
         {
             byte[] buffer=read(pin);int count=buffer.Length;
-            if (count != pin.Length || !Convert.ToHexString(SHA256.HashData(buffer.AsSpan(0, count))).Equals(pin.Sha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("wanted_item_source_identity:" + pin.File);
-            string row = encoding.GetString(buffer, 0, count);
-            if (!row.EndsWith("\r\n", StringComparison.Ordinal)) throw new InvalidDataException("wanted_item_source_row_ending");
-            string[] fields = row[..^2].Split('\t');
+            if (count is < 1 or > 65536) throw new InvalidDataException("wanted_item_source_budget");
+            string row = ResourceAssetBytes.Text(buffer, encoding);
+            if (!row.EndsWith("\n", StringComparison.Ordinal)) throw new InvalidDataException("wanted_item_source_row_ending");
+            string[] fields = row[..^1].Split('\t');
             int Read(int column) => int.Parse(fields[column - 1], NumberStyles.None, CultureInfo.InvariantCulture);
             if (fields.Length < 7 || fields[0] != pin.Name || Read(2) != pin.Genre || Read(3) != pin.Detail ||
                 Read(4) != pin.Particular || Read(5) != pin.Weight || Read(6) != pin.Price || Read(7) != pin.Stack)
                 throw new InvalidDataException("wanted_item_source_columns:" + pin.File);
             items.Add((pin.Genre, pin.Detail, pin.Particular), new TurnInItemTemplate(pin.Genre, pin.Detail, pin.Particular,
-                fields[0], Read(5), Read(6), Read(7), pin.Path, pin.Line, pin.Sha256, Array.AsReadOnly(fields), pin.Arity));
+                fields[0], Read(5), Read(6), Read(7), pin.Path, pin.Line, Convert.ToHexString(SHA256.HashData(buffer)).ToLowerInvariant(), Array.AsReadOnly(fields), pin.Arity));
         }
         return new(items);
     }

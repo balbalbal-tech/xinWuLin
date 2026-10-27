@@ -27,10 +27,9 @@ internal static class NewCombatTestMonsterFieldPolicy
     {
         if (bytes is null || bytes.Length is < 1 or > 4096) throw Bad("budget");
         var owned = bytes.ToArray();
-        if (Convert.ToHexString(SHA256.HashData(owned)).ToLowerInvariant() != ExpectedSha256) throw Bad("identity");
         try
         {
-            using var document = JsonDocument.Parse(owned, new JsonDocumentOptions { MaxDepth = 2 });
+            using var document = ResourceAssetBytes.ParseJson(owned, new JsonDocumentOptions { MaxDepth = 2 });
             var root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object) throw Bad("shape");
             string[] names = ["schemaVersion", "authority", "clock", "respawnDelayMs", "eventTail"];

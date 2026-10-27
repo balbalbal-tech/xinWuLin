@@ -7,12 +7,15 @@ namespace Jianxia2.Client.Business;
 public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOptions Options,
     NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256,NewConfiguredNpcSourceCatalog? NpcSource=null)
 {
-    public static NewConfiguredWorldClientInputs Load(string[] args)
+    // Per-resource identities captured for this connection, never preset artifact pins.
+    public IReadOnlyDictionary<uint,string> NavigationIdentities{get;init;}=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(new Dictionary<uint,string>());
+    public static NewConfiguredWorldClientInputs Load(string[] args,Func<NewConfiguredMap,string,byte[]>? readNavigation=null)
     {
         var options=NewConfiguredWorldClientOptions.Parse(args);
         using var file=File.OpenRead(options.Configuration);
         if(file.Length is <1 or >4*1024*1024)throw new InvalidDataException("configured_world_input_budget");
         var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("configured_world_input_changed");
+        byte[] original=bytes;bytes=NewConfiguredJsonInput.Snapshot(bytes);
         using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});
         NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(document.RootElement);
         var configuration=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(bytes,NewConfiguredWorldContract.Json)??throw new InvalidDataException("configured_world_catalog_empty");
@@ -20,21 +23,46 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
             configuration.Maps is not{Length:>0 and <=4096}||configuration.Maps.Any(m=>m is null)||
             configuration.Maps.Select(m=>m.ClientMapId).Distinct().Count()!=configuration.Maps.Length)throw new InvalidDataException("configured_world_catalog_identity");
         foreach(var row in configuration.Maps)NewConfiguredWorldNavigationPolicy.ValidateSelection(row,configuration.Profile,configuration.UnityRevision);
-        var population=NewConfiguredWorldPopulationInfo.Load(options.Population);
+        var population=NewConfiguredWorldPopulationInfo.Load(options.Population,semanticIdentity:options.All31CombatEnabled);
         var source=options.NpcSource is null?null:NewConfiguredNpcSourceCatalog.Load(options.NpcSource);
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
         if(options.QuestPolicy is not null)
         {
             using var policy=File.OpenRead(options.QuestPolicy);if(policy.Length is <1 or >65536)throw new InvalidDataException("quest1201_policy_budget");byte[] raw=new byte[(int)policy.Length];policy.ReadExactly(raw);
-            if(policy.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant()!=NewConfiguredQuest1201Protocol.PolicySha256)throw new InvalidDataException("quest1201_policy_pin");
+            if(policy.ReadByte()!=-1)throw new InvalidDataException("quest1201_policy_changed");NewConfiguredJsonInput.ValidateObject(NewConfiguredJsonInput.Snapshot(raw),32);
         }
         if(options.CombatEnabled)
         {
             using var registry=File.OpenRead(options.CombatRegistry!);if(registry.Length is <1 or >256*1024)throw new InvalidDataException("combat_registry_budget");byte[] raw=new byte[(int)registry.Length];registry.ReadExactly(raw);
-            if(registry.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant()!=NewConfiguredCombatProtocol.RegistrySha256)throw new InvalidDataException("combat_registry_pin");
+            if(registry.ReadByte()!=-1)throw new InvalidDataException("combat_registry_changed");NewConfiguredJsonInput.ValidateObject(NewConfiguredJsonInput.Snapshot(raw),32);
         }
         if(options.All31CombatEnabled)_=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
-        return new(options,configuration,population,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),source);
+        var navigationIdentities=new Dictionary<uint,string>();
+        if(options.All31CombatEnabled)
+        {
+            readNavigation??=ReadNavigationResource;
+            foreach(var row in configuration.Maps)
+            {
+                if(!NewConfiguredWorldContract.ResourceNameValid(row.ResourceName))throw new InvalidDataException("configured_world_resource_name");
+                bool road=row.ExperimentalNavigation is not null;
+                if(!road&&row.Availability!=NewConfiguredWorldContract.NavigationReady)continue;
+                string name=road?NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile:"navigation.json.gz";
+                navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(readNavigation(row,name),!road));
+            }
+        }
+        return new(options,configuration,population,options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
+        {NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
+    }
+    private static byte[] ReadNavigationResource(NewConfiguredMap row,string name)
+    {
+        string path=row.ResourceDirectory+"/"+name;
+        using var file=Godot.FileAccess.Open(path,Godot.FileAccess.ModeFlags.Read);
+        if(file is null)throw new FileNotFoundException("configured_world_navigation_missing",path);
+        ulong length=file.GetLength();int maximum=name=="navigation.json.gz"?64*1024*1024:2*1024*1024;
+        if(length==0||length>(ulong)maximum)throw new InvalidDataException("configured_world_navigation_budget");
+        byte[] bytes=file.GetBuffer((long)length);
+        if((ulong)bytes.Length!=length||file.GetLength()!=length)throw new InvalidDataException("configured_world_navigation_changed");
+        return bytes;
     }
     // Read/JSON/schema/resource-shape errors may be repaired before an explicit retry.
     // MapLoader uses GetProperty/GetInt32 and indexed JSON arrays: missing keys,

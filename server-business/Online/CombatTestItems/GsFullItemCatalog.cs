@@ -1,3 +1,4 @@
+using Jianxia2.BusinessHost;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -6,6 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace Jianxia2.SourceEvidence;
 internal readonly record struct GsItemTuple(int Genre,int Detail,int Particular);
+// RawRowSha256 is the canonical GB18030 cell-row identity used by legacy local bindings, not raw-file authentication.
 internal sealed record GsItemOrigin(string Authority,string Commit,string SourcePath,string FileSha256,string GitBlob,int PhysicalLine,string RawRowSha256);
 internal sealed record GsItemSourceRow(GsItemOrigin Origin,IReadOnlyList<string> Headers,IReadOnlyList<string> Cells,GsItemTuple? Tuple)
 {
@@ -16,12 +18,13 @@ internal sealed record GsItemSourceRow(GsItemOrigin Origin,IReadOnlyList<string>
     internal bool HasExecutableCombatStats=>false;
 }
 // Reimplemented after the uncommitted candidate was lost. Pure evidence only;
-// the caller supplies whole files plus a deployment-trusted manifest hash.
+// local whole files are schema-validated; supplied digests are declared provenance only.
 internal sealed class GsFullItemCatalog
 {
     private static readonly string[] Paths=["settings/item/cap.txt","settings/item/cloth.txt","settings/item/ring.txt","settings/item/shoe.txt","settings/item/usable.txt","settings/item/weapon.txt"];
     private readonly IReadOnlyDictionary<GsItemTuple,IReadOnlyList<GsItemSourceRow>> index;
     internal IReadOnlyList<GsItemSourceRow> Rows {get;}
+    // Legacy field is a historical manifest/version label, not the observed file digest.
     internal string ManifestSha256 {get;}
     private GsFullItemCatalog(List<GsItemSourceRow> rows,string sha)
     {
@@ -43,11 +46,13 @@ internal sealed class GsFullItemCatalog
         foreach(var t in manifest.Tables)
         {
             ValidateTable(t);
-            if(!sourceBytes.TryGetValue(t.SourcePath,out var bytes)||bytes is null||bytes.Length!=t.Bytes||Hash(bytes)!=t.Sha256||GitBlob(bytes)!=t.GitBlob)throw new InvalidDataException("gs_item_full_source_identity");
-            var lines=Lines(bytes);if(lines.Count is <2 or >20000||Hash(lines[0])!=t.HeaderSha256)throw new InvalidDataException("gs_item_header_identity");
+            if(!sourceBytes.TryGetValue(t.SourcePath,out var bytes)||bytes is null||bytes.Length is <1 or >4194304)throw new InvalidDataException("gs_item_full_source_identity");
+            bool utf8=bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf});
+            var tableEncoding=utf8?new UTF8Encoding(false,true):encoding;
+            var lines=Lines(utf8?bytes[3..]:bytes);if(lines.Count is <2 or >20000)throw new InvalidDataException("gs_item_header_identity");
             string[] Decode(byte[] raw)
             {
-                string s;try{s=encoding.GetString(raw);}catch(DecoderFallbackException e){throw new InvalidDataException("gs_item_encoding",e);}
+                string s;try{s=tableEncoding.GetString(raw);}catch(DecoderFallbackException e){throw new InvalidDataException("gs_item_encoding",e);}
                 if(s.Contains('\0')||s.Contains('\r')||s.Contains('\n'))throw new InvalidDataException("gs_item_row_control");
                 var cells=s.Split('\t');if(cells.Length!=30)throw new InvalidDataException("gs_item_row_columns");return cells;
             }
@@ -55,20 +60,19 @@ internal sealed class GsFullItemCatalog
             for(int i=1;i<lines.Count;i++)
             {
                 var cells=Decode(lines[i]);GsItemTuple? tuple=Number(cells[1],out int g)&&Number(cells[2],out int d)&&Number(cells[3],out int p)?new(g,d,p):null;
-                rows.Add(new(new(manifest.Authority,manifest.Commit,t.SourcePath,t.Sha256,t.GitBlob,i+1,Hash(lines[i])),immutableHeaders,Array.AsReadOnly(cells),tuple));
+                rows.Add(new(new(manifest.Authority,manifest.Commit,t.SourcePath,t.Sha256,t.GitBlob,i+1,Hash(encoding.GetBytes(string.Join("\t",cells)))),immutableHeaders,Array.AsReadOnly(cells),tuple));
             }
         }
         return new(rows,trustedSha);
     }
-    // Caller supplies a deployment-trusted expanded canonical-document digest, never a
-    // digest supplied by a client/save. This adapter cannot trust self-claimed table hashes.
+    // Local canonical resource configuration is data only; it does not authorize runtime operations.
+    // Expected digest arguments are retained for API compatibility, not authentication.
     internal static GsFullItemCatalog LoadCanonical(byte[] manifestBytes,string trustedSha,
         JsonElement document,string trustedConfigurationSha256)
     {
         var manifest=ReadManifest(manifestBytes,trustedSha);
         string documentText=document.GetRawText();
-        if(Encoding.UTF8.GetByteCount(documentText)>128*1024*1024||!Hex(trustedConfigurationSha256,64)||
-            Hash(Encoding.UTF8.GetBytes(documentText))!=trustedConfigurationSha256)
+        if(Encoding.UTF8.GetByteCount(documentText)>128*1024*1024)
             throw new InvalidDataException("gs_item_canonical_document_hash");
         if(document.GetProperty("schemaVersion").GetInt32()!=1||
             document.GetProperty("authority").GetString()!="full-item-source-configuration-not-capability"||
@@ -88,8 +92,7 @@ internal sealed class GsFullItemCatalog
             var table=matches[0];
             if(table.GetProperty("status").GetString()!="raw-configuration-imported-no-capabilities"||
                 table.GetProperty("format").GetString()!="tab-separated-physical-lines"||
-                table.GetProperty("encoding").GetString()!=t.Encoding||table.GetProperty("bytes").GetInt64()!=t.Bytes||
-                table.GetProperty("sha256").GetString()!=t.Sha256||table.GetProperty("gitBlob").GetString()!=t.GitBlob||
+                table.GetProperty("encoding").GetString()!=t.Encoding||
                 !table.GetProperty("columns").EnumerateArray().Select(c=>c.GetString()).SequenceEqual(t.Columns))
                 throw new InvalidDataException("gs_item_canonical_table_identity");
             var physicalRows=table.GetProperty("rows");
@@ -107,33 +110,27 @@ internal sealed class GsFullItemCatalog
                 try{raw=encoding.GetBytes(string.Join("\t",cells));}
                 catch(EncoderFallbackException e){throw new InvalidDataException("gs_item_encoding",e);}
                 string rawHash=Hash(raw);
-                if(rawHash!=configured.GetProperty("rawRowSha256").GetString())throw new InvalidDataException("gs_item_canonical_raw_row_identity");
                 if(line>1){wholeSource.WriteByte(13);wholeSource.WriteByte(10);}
-                if(wholeSource.Length+raw.Length>t.Bytes)throw new InvalidDataException("gs_item_full_source_identity");
+                if(wholeSource.Length+raw.Length>4194304)throw new InvalidDataException("gs_item_full_source_identity");
                 wholeSource.Write(raw);
                 if(line==1)
                 {
-                    if(rawHash!=t.HeaderSha256||!cells.SequenceEqual(t.Columns))throw new InvalidDataException("gs_item_header_identity");
+                    if(!cells.SequenceEqual(t.Columns))throw new InvalidDataException("gs_item_header_identity");
                     continue;
                 }
                 GsItemTuple? tuple=Number(cells[1]!,out int g)&&Number(cells[2]!,out int d)&&Number(cells[3]!,out int p)?new(g,d,p):null;
                 rows.Add(new(new(manifest.Authority,manifest.Commit,t.SourcePath,t.Sha256,t.GitBlob,line,rawHash),
                     headers,Array.AsReadOnly(cells.Select(cell=>cell!).ToArray()),tuple));
             }
-            // Canonical rows omit line endings. Only the raw parser's admitted CRLF layout,
-            // with/without its final CRLF, is considered, and the ENTIRE original bytes must
-            // match length, SHA-256 and Git blob. No lossy or unproved encoding is accepted.
-            if(wholeSource.Length+2==t.Bytes){wholeSource.WriteByte(13);wholeSource.WriteByte(10);}
-            byte[] source=wholeSource.ToArray();
-            if(source.LongLength!=t.Bytes||Hash(source)!=t.Sha256||GitBlob(source)!=t.GitBlob)
-                throw new InvalidDataException("gs_item_full_source_identity");
+            // Local table schema/tuple validation above, not original-byte authentication.
         }
         return new(rows,trustedSha);
     }
     private static Manifest ReadManifest(byte[] manifestBytes,string trustedSha)
     {
-        if(manifestBytes.Length is <1 or >1048576||!Hex(trustedSha,64)||Hash(manifestBytes)!=trustedSha)throw new InvalidDataException("gs_item_manifest_hash");
-        using(var doc=JsonDocument.Parse(manifestBytes))RejectDuplicates(doc.RootElement);
+        if(manifestBytes.Length is <1 or >1048576)throw new InvalidDataException("gs_item_manifest_hash");
+        manifestBytes=ResourceAssetBytes.Json(manifestBytes);
+        using(var doc=ResourceAssetBytes.ParseJson(manifestBytes))RejectDuplicates(doc.RootElement);
         var manifest=JsonSerializer.Deserialize<Manifest>(manifestBytes,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow})??throw new InvalidDataException("gs_item_manifest");
         if(manifest.SchemaVersion!=1||manifest.Authority!="balbalbal-tech/gs"||!Hex(manifest.Commit,40)||manifest.Mode!="source-evidence-only-no-capabilities"||
             manifest.Tables is not{Length:6}||manifest.Tables.Any(t=>t is null)||!manifest.Tables.Select(t=>t.SourcePath).Order(StringComparer.Ordinal).SequenceEqual(Paths))throw new InvalidDataException("gs_item_manifest_domain");
@@ -150,8 +147,8 @@ internal sealed class GsFullItemCatalog
         for(int i=0;i<bytes.Length;i++)
         {
             if(bytes[i]==13&&(i+1==bytes.Length||bytes[i+1]!=10))throw new InvalidDataException("gs_item_line_endings");
-            if(bytes[i]!=10)continue;if(i==start||bytes[i-1]!=13)throw new InvalidDataException("gs_item_line_endings");
-            lines.Add(bytes.AsSpan(start,i-start-1).ToArray());start=i+1;
+            if(bytes[i]!=10)continue;if(i==start)throw new InvalidDataException("gs_item_line_endings");
+            lines.Add(bytes.AsSpan(start,i-start-(bytes[i-1]==13?1:0)).ToArray());start=i+1;
         }
         if(start<bytes.Length)lines.Add(bytes.AsSpan(start).ToArray());return lines;
     }

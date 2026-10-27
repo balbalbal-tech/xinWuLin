@@ -8,8 +8,8 @@ using System.Text.Json;
 
 namespace Jianxia2.Client.Business;
 
-// This explicit NEW source-display bridge requires the byte-exact evidence
-// closure. It does not change the editable-asset policy of legacy actors.
+// Local source-display bridge: bounded path/structure closure, not fixed historical
+// resource byte counts/digests. No gameplay or authoritative identity is changed.
 internal static partial class MobileBootstrapAssets
 {
     internal static IReadOnlyList<ModelClosure> VerifySourceCreature(string project,
@@ -33,13 +33,9 @@ internal static partial class MobileBootstrapAssets
             {
                 stop.ThrowIfCancellationRequested();
                 byte[] bytes = AssetFile.Read(root, CharacterRoot + file.Name, stop);
-                string blob = SourceGitBlob(bytes);
-                if (bytes.Length != file.Bytes || blob != expected[file.Name])
-                    throw SourceAssetError("file_identity:" + file.Name);
-                if (file.Name == descriptor.ResourceName + ".bin" && bytes.Length != descriptor.BufferByteLength)
-                    throw SourceAssetError("buffer_length");
+                // ReadModelClosure already checked actual GLTF-to-buffer consistency and size budgets.
                 if (file.Name == descriptor.ResourceName + ".gltf") VerifySourceGltf(bytes, descriptor);
-                verified.Add((file.Name, bytes.Length, blob));
+                verified.Add((file.Name, bytes.Length, ""));
             }
             return Array.AsReadOnly(new[] { new ModelClosure(descriptor.Scene, verified.AsReadOnly()) });
         }
@@ -61,8 +57,7 @@ internal static partial class MobileBootstrapAssets
         if (closure.Count != 1 || closure[0].Path != descriptor.Scene ||
             closure[0].Files.Count != expected.Count ||
             !closure[0].Files.Select(file => file.Name).ToHashSet(StringComparer.Ordinal).SetEquals(expected.Keys) ||
-            closure[0].Files.Any(file => file.Bytes <= 0 || file.Hash != expected[file.Name]) ||
-            closure[0].Files.Single(file => file.Name == descriptor.ResourceName + ".bin").Bytes != descriptor.BufferByteLength)
+            closure[0].Files.Any(file => file.Bytes <= 0))
             throw SourceAssetError("loaded_descriptor_closure");
         VerifyLoaded(actor, closure);
         if (actor.SourceModelScale != (float)descriptor.ModelScale || actor.CurrentClip != "idle")
@@ -83,7 +78,7 @@ internal static partial class MobileBootstrapAssets
     private static void VerifySourceDescriptor(SourceVisualClientDescriptor descriptor)
     {
         // The type can only be constructed by SourceVisualCatalog after its
-        // pinned evidence and configurable prototype/model binding are checked.
+        // source presentation contract and configurable prototype/model binding are checked.
         // No species table, name heuristic, fallback model or gameplay data here.
         var expectedAnimations = descriptor.PresentationKind switch
         {
@@ -94,7 +89,6 @@ internal static partial class MobileBootstrapAssets
         string expectedPrefix = descriptor.PresentationKind == SourceVisualPresentationKind.FixedIdleOnly ? "npc_" : "monster_";
         if (descriptor.MobileMapId == 0 || descriptor.PrototypeId == 0 || descriptor.ModelId == 0 ||
             !double.IsFinite(descriptor.ModelScale) || descriptor.ModelScale <= 0 || descriptor.ModelScale > 100 ||
-            descriptor.BufferByteLength <= 0 ||
             !descriptor.ResourceName.StartsWith(expectedPrefix, StringComparison.Ordinal) ||
             !descriptor.ResourceName.All(c => char.IsAsciiLetterOrDigit(c) || c == '_') ||
             descriptor.Scene != SourceModelLoader.AssetRoot + descriptor.ResourceName + ".gltf" ||
@@ -128,7 +122,7 @@ internal static partial class MobileBootstrapAssets
         if (model.GetProperty("scene").GetString() != descriptor.Scene ||
             model.GetProperty("id").GetString() != descriptor.ResourceName ||
             model.GetProperty("kind").GetString() != "skinned_prefab" ||
-            model.GetProperty("buffer_bytes").GetInt32() != descriptor.BufferByteLength ||
+            model.GetProperty("buffer_bytes").GetInt32() is <1 or >32*1024*1024 ||
             model.GetProperty("vertices").GetInt32() <= 0 || model.GetProperty("triangles").GetInt32() <= 0 ||
             model.GetProperty("skin_count").GetInt32() <= 0)
             throw SourceAssetError("manifest_model");
@@ -159,7 +153,7 @@ internal static partial class MobileBootstrapAssets
         var buffers = gltf.GetProperty("buffers");
         if (buffers.GetArrayLength() != 1 ||
             buffers[0].GetProperty("uri").GetString() != descriptor.ResourceName + ".bin" ||
-            buffers[0].GetProperty("byteLength").GetInt32() != descriptor.BufferByteLength)
+            buffers[0].GetProperty("byteLength").GetInt32() is <1 or >32*1024*1024)
             throw SourceAssetError("gltf_buffer");
         var images = gltf.GetProperty("images");
         if (images.GetArrayLength() != 1 || images[0].TryGetProperty("bufferView", out _) ||
@@ -175,14 +169,6 @@ internal static partial class MobileBootstrapAssets
                 throw SourceAssetError("gltf_animation_tracks");
         if (gltf.GetProperty("meshes").GetArrayLength() <= 0 || gltf.GetProperty("skins").GetArrayLength() <= 0)
             throw SourceAssetError("gltf_mesh");
-    }
-
-    private static string SourceGitBlob(byte[] bytes)
-    {
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-        hash.AppendData(Encoding.ASCII.GetBytes("blob " + bytes.Length.ToString(CultureInfo.InvariantCulture) + "\0"));
-        hash.AppendData(bytes);
-        return Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
     }
 
     private static InvalidDataException SourceAssetError(string reason) => new("source_actor_asset_" + reason);

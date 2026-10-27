@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Jianxia2.MobileWorldProtocol;
@@ -37,6 +36,7 @@ public sealed class SourcePlayerPhysicsConfiguration
         Trigger=new(Number(trigger,"m_Height"),Number(trigger,"m_Radius"),Vector(trigger,"m_Center"),
             Integer(trigger,"m_Direction"),Boolean(trigger,"m_Enabled"),Boolean(trigger,"m_IsTrigger"));
         PlayerTag=Scalar(gameObject,"m_TagString");PrefabLayer=Integer(gameObject,"m_Layer");
+        if(Controller.Height<=0||Controller.Radius<=0||Controller.SlopeLimit is <0 or >90||Controller.StepOffset<0||Controller.SkinWidth<0||Controller.MinimumMoveDistance<0||Trigger.Height<=0||Trigger.Radius<=0||Trigger.Direction is <0 or >2||PrefabLayer is <0 or >31)throw new InvalidDataException("source_physics_shape");
         // Keep empty slots; compacting this list changes every named layer index.
         string layerSection=tags.Split("  layers:\n",StringSplitOptions.None)[1].Split("  m_SortingLayers:",StringSplitOptions.None)[0];
         string[] layers=layerSection.Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(line=>
@@ -59,17 +59,18 @@ public sealed class SourcePlayerPhysicsConfiguration
     public static SourcePlayerPhysicsConfiguration Load(string directory)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(directory);
-        return new(Read("characterController.prefab","14508cdef9296b861858402d2ffbf7af44ae11f81bb9b6ae193a02b49bc7ce30"),
-            Read("TagManager.asset","e42a5bfc038e91da6a5e72e3b3aa2b52a4bd4dca5845d7278b9f811a27307645"),
-            Read("DynamicsManager.asset","63d4baef3e25a3dc11bd1b5aac6278eaa714bcef13b1e73197c078f2c6acee73"));
-        string Read(string name,string hash)
+        return new(Read("characterController.prefab"),Read("TagManager.asset"),Read("DynamicsManager.asset"));
+        string Read(string name)
         {
-            byte[] bytes=File.ReadAllBytes(Path.Combine(directory,name));
-            if(!Convert.ToHexString(SHA256.HashData(bytes)).Equals(hash,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("source_physics_asset_identity");
-            return new UTF8Encoding(false,true).GetString(bytes);
+            using var input=new FileStream(Path.Combine(directory,name),FileMode.Open,FileAccess.Read,FileShare.Read);
+            long length=input.Length;if(length is <1 or >1048576)throw new InvalidDataException("source_physics_asset_budget");
+            byte[] bytes=new byte[(int)length];input.ReadExactly(bytes);if(input.ReadByte()!=-1)throw new InvalidDataException("source_physics_asset_changed");
+            // Resource text normalization only; does not affect packets or save/authentication data.
+            int start=bytes.AsSpan().StartsWith(new byte[]{239,187,191})?3:0;
+            return new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start).Replace("\r\n","\n");
         }
     }
+
     private static string Section(string text,string name)
     {
         string marker="\n"+name+":\n";int start=text.IndexOf(marker,StringComparison.Ordinal);
@@ -81,14 +82,14 @@ public sealed class SourcePlayerPhysicsConfiguration
         var match=Regex.Match(text,"^  "+Regex.Escape(key)+": ([^\\r\\n]*)$",RegexOptions.Multiline|RegexOptions.CultureInvariant);
         return match.Success?match.Groups[1].Value:throw new InvalidDataException("source_physics_field");
     }
-    private static float Number(string text,string key)=>float.Parse(Scalar(text,key),NumberStyles.Float,CultureInfo.InvariantCulture);
+    private static float Number(string text,string key){float value=float.Parse(Scalar(text,key),NumberStyles.Float,CultureInfo.InvariantCulture);return float.IsFinite(value)?value:throw new InvalidDataException("source_physics_nonfinite");}
     private static int Integer(string text,string key)=>int.Parse(Scalar(text,key),NumberStyles.Integer,CultureInfo.InvariantCulture);
     private static bool Boolean(string text,string key)=>Integer(text,key) switch{0=>false,1=>true,_=>throw new InvalidDataException("source_physics_bool")};
     private static Vector3f Vector(string text,string key)
     {
         var match=Regex.Match(Scalar(text,key),"^\\{x: ([^,]+), y: ([^,]+), z: ([^}]+)\\}$",RegexOptions.CultureInvariant);
         if(!match.Success)throw new InvalidDataException("source_physics_vector");
-        float F(int n)=>float.Parse(match.Groups[n].Value,NumberStyles.Float,CultureInfo.InvariantCulture);
+        float F(int n){float value=float.Parse(match.Groups[n].Value,NumberStyles.Float,CultureInfo.InvariantCulture);return float.IsFinite(value)?value:throw new InvalidDataException("source_physics_nonfinite");}
         return new(F(1),F(2),F(3));
     }
 }

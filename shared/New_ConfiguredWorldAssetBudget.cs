@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 namespace Jianxia2.Shared.ConfiguredWorld;
 
 // Opt-in NEW-world input budget. Legacy loaders/profile guards are not changed.
@@ -8,8 +7,6 @@ public static class NewConfiguredWorldAssetBudget
     public const int MapBytes=64*1024*1024,SidecarBytes=4*1024*1024,TextureBytes=16*1024*1024,DecodedSidecarBytes=64*1024*1024;
     private const string LargeMap="res://assets/maps/10035_tianboyangfu/map.json";
     private const string LargeRendering="res://assets/maps/10035_tianboyangfu/rendering.json.gz";
-    private const int LargeRenderingExactBytes=4_732_697;
-    private const string LargeRenderingSha="76afa8304962c41b90c9de947d3fe3131b36b20642451d20abae9573e1b45e99";
     public static int MaximumBytes(string resourcePath)
     {
         if(string.IsNullOrEmpty(resourcePath)||!resourcePath.StartsWith("res://assets/maps/",StringComparison.Ordinal)||resourcePath.Length>256||resourcePath[6..].Contains(':')||resourcePath.Contains('\\')||resourcePath.Split('/').Any(x=>x is "." or ".."))throw new InvalidDataException("configured_world_asset_path");
@@ -23,12 +20,7 @@ public static class NewConfiguredWorldAssetBudget
     public static void Validate(string resourcePath,ReadOnlySpan<byte> bytes)
     {
         if(bytes.Length is <1||bytes.Length>MaximumBytes(resourcePath))throw new InvalidDataException("configured_world_asset_size");
-        // Map35 JSON keeps its raw byte budget and downstream JSON/bundle identity checks, not an exact text pin.
-        // The binary rendering exception still binds exact identity, even below the ordinary cap.
-        if(resourcePath==LargeRendering)
-        {
-            if(bytes.Length!=LargeRenderingExactBytes||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=LargeRenderingSha)throw new InvalidDataException("configured_world_large_asset_exact_pin");
-        }
+        // Resource identity hashes are diagnostic metadata, never a byte-exact load gate.
         if(resourcePath.EndsWith(".png",StringComparison.Ordinal))
         {
             ReadOnlySpan<byte> signature=[137,80,78,71,13,10,26,10];

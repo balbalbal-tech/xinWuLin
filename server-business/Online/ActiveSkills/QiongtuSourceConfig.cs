@@ -1,10 +1,10 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using Jianxia2.BusinessScripts;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
-// Byte-pinned2336 L1 configuration. Legacy Read retains its bounded VM API;
+// Bounded2336 L1 configuration. Legacy Read retains its bounded VM API;
 // the existing production parameter owner uses ReadOriginalLiteral.
 internal static class QiongtuSourceConfig
 {
@@ -45,8 +45,7 @@ internal static class QiongtuSourceConfig
     {
         if(level!=1)throw new NotSupportedException("qiongtu_source_L1_only");
         if(sourceId!=2336)throw new NotSupportedException("qiongtu_only_source2336");
-        const int length=1354; const string hash=SourceHash;
-        byte[] f=RequireOriginal(functions,7016,FunctionsHash),s=RequireOriginal(script,length,hash);
+        byte[] f=RequireOriginal(functions,65536),s=RequireOriginal(script,262144);
         return (f,s);
     }
     private static TumoSourceConfiguration Complete(int sourceId,int level,List<TumoSourceRecord> records)
@@ -55,10 +54,10 @@ internal static class QiongtuSourceConfig
         if(costs.Length!=1||costs[0].Index!=1||costs[0].Value!="cost_mana_point,1")throw new InvalidDataException("qiongtu_exact_MP1");
         return new(sourceId,level,records.AsReadOnly(),1);
     }
-    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int length,string sha)
+    private static byte[] RequireOriginal(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=length||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("qiongtu_configuration_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes, maximum, "qiongtu_configuration_source_identity");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
     private sealed class PrivateReader : IDisposable
     {

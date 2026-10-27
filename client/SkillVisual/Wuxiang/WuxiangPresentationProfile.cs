@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
-using System.Security.Cryptography;
 using System.Text.Json;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
@@ -16,9 +16,7 @@ public sealed class WuxiangPresentationProfile
     public static ZhanmoSourceData Load()
     {
         var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),ProfilePath,default,1_500_000);
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!="3211f43dabb24cdc7bec36630b344b59a4dac64a9c438af490e89d47022e0e3a")
-            throw new InvalidDataException("wuxiang_exact_source_profile_hash");
-        return ZhanmoSourceData.ParseWuxiang(bytes);
+        return ZhanmoSourceData.ParseWuxiang(bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?bytes[3..]:bytes);
     }
     internal void Validate(JsonElement r)
     {

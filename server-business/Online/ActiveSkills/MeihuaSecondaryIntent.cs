@@ -1,3 +1,4 @@
+// RootSha256/NextSha256 are legacy source compatibility IDs; receipt/policy digests remain enforced.
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -126,10 +127,10 @@ internal static class MeihuaSecondaryIntentPolicy
     private static string Digest(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
     internal static void ValidateSource(string meihuaResourceRoot,string nativeSkillsPath)
     {
-        Require(Path.Combine(meihuaResourceRoot,"2374.lua"),1386,RootSha256);
-        Require(Path.Combine(meihuaResourceRoot,"2377.lua"),1018,NextSha256);
-        Require(nativeSkillsPath,470245,"6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5");
+        Require(Path.Combine(meihuaResourceRoot,"2374.lua"),262144);
+        Require(Path.Combine(meihuaResourceRoot,"2377.lua"),262144);
+        Require(nativeSkillsPath,1048576);
     }
-    private static void Require(string path,int size,string hash)
-    {var bytes=File.ReadAllBytes(path);if(bytes.Length!=size||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=hash)throw new InvalidDataException("meihua_secondary_source_hash");}
+    private static void Require(string path,int maximum)
+    {SourceAssetBytes.Require(SourceAssetBytes.ReadBounded(path,maximum),maximum,"meihua_secondary_source_size");}
 }

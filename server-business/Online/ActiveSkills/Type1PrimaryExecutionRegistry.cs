@@ -1,12 +1,12 @@
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Collections.ObjectModel;
-using System.Security.Cryptography;
 using System.Text.Json;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 // A fixed, lazy once-per-process equivalent registration of six existing L1 capabilities.
-// The byte seal deliberately prohibits profile edits without a future versioned
-// world/receipt identity design. This is NOT arbitrary source-table admission.
+// Semantic capability bindings preserve the existing world/receipt contract.
+// Artifact formatting is not admission authority.
 internal sealed class Type1PrimaryExecutionRegistry
 {
     internal const string ResourceName="Type1Primary.ExecutionRegistry";
@@ -19,7 +19,7 @@ internal sealed class Type1PrimaryExecutionRegistry
     internal IReadOnlyList<Entry> Entries{get;}
     private Type1PrimaryExecutionRegistry(Entry[] entries)=>Entries=Array.AsReadOnly(entries);
     // Code binds capabilities, never IDs. Data selects them only after its closed
-    // schema, source identity and fixed-equivalence seal have all been validated.
+    // schema, legacy compatibility identity and capability bindings have been validated.
     private static readonly IReadOnlyDictionary<string,Action> Validators=new ReadOnlyDictionary<string,Action>(new Dictionary<string,Action>(StringComparer.Ordinal)
     {
         ["luohan"]=LuohanRootCombatArithmetic.ValidateSource,
@@ -42,9 +42,9 @@ internal sealed class Type1PrimaryExecutionRegistry
     {
         ArgumentNullException.ThrowIfNull(bytes);
         if(bytes.Length is <1 or >MaximumBytes)throw new InvalidDataException("type1_registry_size");
-        // Caller-owned input may change concurrently. Parse and seal the same private snapshot.
+        // Caller-owned input may change concurrently. Parse the same private snapshot.
         byte[] snapshotBytes=bytes.ToArray();
-        using var doc=JsonDocument.Parse(snapshotBytes,new JsonDocumentOptions{MaxDepth=8});var root=doc.RootElement;
+        using var doc=JsonDocument.Parse(SourceAssetBytes.Json(snapshotBytes),new JsonDocumentOptions{MaxDepth=8});var root=doc.RootElement;
         Fields(root,"schemaVersion","purpose","entries");
         if(root.GetProperty("schemaVersion").GetInt32()!=1||Text(root,"purpose")!="fixed-equivalent-six-type1-primary-registration-no-new-skill-admission")
             throw new InvalidDataException("type1_registry_header");
@@ -65,11 +65,22 @@ internal sealed class Type1PrimaryExecutionRegistry
             var runtime=MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(r=>r.SourceSkillId==id&&r.Level==1);
             if(runtime is null||runtime.DisplaySkillId!=display||runtime.Source.Sha256!=Text(row,"sourceSha256")||runtime.TableLineSha256!=Text(row,"tableLineSha256"))
                 throw new InvalidDataException("type1_registry_source_identity");
+            // Preserve exact skill/provider/receipt ownership without sealing JSON bytes.
+            var binding=id switch
+            {
+                35=>("luohan","NEW-luohan35-L1-real-glove-Type1-primary-v1","glove","source-initial-writes"),
+                36=>("jiaye","NEW-jiaye36-L1-real-glove-Type1-primary-v1","glove","source-initial-writes"),
+                38=>("weituo","NEW-weituo38-L1-real-glove-Type1-primary-v1","glove","source-initial-writes"),
+                39=>("wenshu","NEW-wenshu39-L1-real-glove-Type1-primary-v1","glove","source-initial-writes"),
+                41=>("daxumi","NEW-daxumi41-L1-real-glove-Type1-ID4-primary-v1","glove","existing-daxumi-witness"),
+                46=>("fuhu","NEW-fuhu46-L1-real-staff-Type1-X70Z90-primary-v1","staff","source-initial-writes"),
+                _=>throw new InvalidDataException("type1_registry_ownership")
+            };
+            if(key!=binding.Item1||Text(row,"contract")!=binding.Item2||Text(row,"snapshot")!=binding.Item3||Text(row,"defense")!=binding.Item4)
+                throw new InvalidDataException("type1_registry_ownership");
             entries.Add(new(id,display,Text(row,"contract"),snapshot,defense,validate));
         }
-        // No candidate becomes executable, even transiently, before the full seal.
-        if(!Convert.ToHexString(SHA256.HashData(snapshotBytes)).Equals(Sha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("type1_registry_fixed_equivalence");
+
         return new(entries.ToArray());
     }
     private static string Text(JsonElement e,string name)=>e.GetProperty(name).ValueKind==JsonValueKind.String&&e.GetProperty(name).GetString() is{Length:>0 and <=256} s

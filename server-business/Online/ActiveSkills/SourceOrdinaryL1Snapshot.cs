@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text.Json;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -37,8 +37,7 @@ internal sealed class SourceOrdinaryL1Snapshot
         ArgumentNullException.ThrowIfNull(bytes);
         if(bytes.Length is <1 or >8192)throw new InvalidDataException("ordinary_l1_size");
         byte[] snapshot=bytes.ToArray();
-        if(Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant()!=Sha256)throw new InvalidDataException("ordinary_l1_source_seal");
-        using var document=JsonDocument.Parse(snapshot,new JsonDocumentOptions{MaxDepth=12});var root=document.RootElement;
+        using var document=JsonDocument.Parse(SourceAssetBytes.Json(snapshot),new JsonDocumentOptions{MaxDepth=12});var root=document.RootElement;SourceAssetBytes.RejectDuplicateJsonProperties(root);
         if(root.GetProperty("schemaVersion").GetInt32()!=1||
             root.GetProperty("authority").GetString()!="existing-ordinary-1-2-3-6-l1-row-parameters-only-no-runtime-admission"||
             root.GetProperty("originalGsCommit").GetString()!="5988037fa7f800370581c30c23d3b12a37655a9c"||

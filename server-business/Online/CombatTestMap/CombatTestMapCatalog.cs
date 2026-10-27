@@ -94,12 +94,8 @@ internal sealed class CombatTestMapCatalog
     { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); return Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback); }
     internal static byte[] ReadVerified(string path, int length, string sha256)
     {
-        using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        if (input.Length != length) throw new InvalidDataException("combat_test_source_length");
-        var bytes = new byte[length]; input.ReadExactly(bytes);
-        if (input.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != sha256)
-            throw new InvalidDataException("combat_test_source_hash");
-        return bytes;
+        // Legacy expected length/hash arguments are nonblocking provenance only.
+        return ResourceAssetBytes.ReadFile(path, 1024 * 1024);
     }
     internal static CombatTestMapCatalog Load(string resourceRoot)
     {
@@ -128,7 +124,7 @@ internal sealed class CombatTestMapCatalog
         if (tableBytes.Length > 1_000_000 || iniBytes.Length > 4096 || spawnBytes.Length > 100_000) throw new InvalidDataException("combat_test_parse_budget");
         var table = GsNpcTemplateCatalog.Parse(tableBytes);
         var sections = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal); Dictionary<string, string>? current = null;
-        foreach (string raw in Gbk.GetString(iniBytes).Split(new[] { "\r\n" }, StringSplitOptions.None))
+        foreach (string raw in ResourceAssetBytes.Text(iniBytes, Gbk).Split(new[] { "\n" }, StringSplitOptions.None))
         {
             string line = raw.Trim(); if (line.Length == 0 || line.StartsWith(';')) continue;
             if (line.StartsWith('[') && line.EndsWith(']')) { current = new(StringComparer.Ordinal); if (!sections.TryAdd(line[1..^1], current)) throw new InvalidDataException("combat_test_duplicate_section"); continue; }

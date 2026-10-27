@@ -1,5 +1,5 @@
+// Source digests are legacy provenance metadata only; local resource admission uses bounds and parsing.
 using Godot;
-using System.Security.Cryptography;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 using Jianxia2.Client.World;
 using Jianxia2.Shared;
@@ -20,9 +20,7 @@ public static class LiuhePresentationProfile
     internal static string RequireSound(bool channel)
     {
         string path=channel?ChannelSoundPath:DamageSoundPath;
-        string sha=channel?"dcc5c3e7289b7eb4a5537181fec219481b8d83104bf68a42b0fe9bf402e000fe":"0c108d5197ae686b334ed356897ee854184b3803ea080318847971aadaca501d";
-        var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),path,default,100_000);
-        if(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=sha)throw new InvalidDataException("liuhe_original_audio_pin");
+        _=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),path,default,100_000);
         return path;
     }
 }

@@ -11,9 +11,17 @@ internal sealed class GsWeaponSourceRow
 {
     internal int PhysicalLine { get; }
     internal IReadOnlyList<string> Cells { get; }
+    // Legacy receipt identity hashes canonical GBK cells, not current file serialization.
     internal string RawRowSha256 { get; }
+    [System.Text.Json.Serialization.JsonIgnore] internal string ActualRawRowSha256 {get;}
     internal GsWeaponSourceRow(int line,string[] cells,byte[] raw)
-    {PhysicalLine=line;Cells=Array.AsReadOnly((string[])cells.Clone());RawRowSha256=Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant();}
+    {
+        PhysicalLine=line;Cells=Array.AsReadOnly((string[])cells.Clone());
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var canonical=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetBytes(string.Join('\t',cells));
+        RawRowSha256=Convert.ToHexString(SHA256.HashData(canonical)).ToLowerInvariant();
+        ActualRawRowSha256=Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant();
+    }
     internal int Number(int column,int min=0,int max=int.MaxValue)
     {if(!int.TryParse(Cells[column],NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out int value)||value<min||value>max)throw new InvalidDataException("weapon_source_number");return value;}
     private int Pair(int column)
@@ -59,20 +67,23 @@ internal sealed class GsWeaponSourceCatalog
         using var stream=File.OpenRead(path);long length=stream.Length;
         if(length is <1 or >1_000_000)throw new InvalidDataException("weapon_source_budget");
         byte[] bytes=new byte[(int)length];stream.ReadExactly(bytes);
-        if(stream.ReadByte()!=-1||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedSha256)throw new InvalidDataException("weapon_source_sha");
+        if(stream.ReadByte()!=-1)throw new InvalidDataException("weapon_source_sha");
         return Parse(bytes);
     }
     internal static GsWeaponSourceCatalog Parse(byte[] bytes)
     {
         if(bytes.Length is <1 or >1_000_000)throw new InvalidDataException("weapon_source_budget");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);var gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        bool utf8=bytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf});
+        if(utf8)bytes=bytes[3..];
+        Encoding encoding=utf8?new UTF8Encoding(false,true):gbk;
         var rawRows=new List<byte[]>();int start=0;
-        for(int i=0;i<bytes.Length;i++)if(bytes[i]==10){if(i==start||bytes[i-1]!=13)throw new InvalidDataException("weapon_source_line");rawRows.Add(bytes.AsSpan(start,i-start-1).ToArray());start=i+1;}
+        for(int i=0;i<bytes.Length;i++)if(bytes[i]==10){if(i==start)throw new InvalidDataException("weapon_source_line");rawRows.Add(bytes.AsSpan(start,i-start-(bytes[i-1]==13?1:0)).ToArray());start=i+1;}
         if(start<bytes.Length)rawRows.Add(bytes.AsSpan(start).ToArray());
         if(rawRows.Count is <2 or >10000)throw new InvalidDataException("weapon_source_rows");
-        string[] Decode(byte[] row){try{var s=gbk.GetString(row);if(s.Contains('\r')||s.Contains('\n')||s.Contains('\0'))throw new InvalidDataException("weapon_source_line");var c=s.Split('\t');if(c.Length!=30)throw new InvalidDataException("weapon_source_columns");return c;}catch(DecoderFallbackException e){throw new InvalidDataException("weapon_source_encoding",e);}}
+        string[] Decode(byte[] row){try{var s=encoding.GetString(row);if(s.Contains('\r')||s.Contains('\n')||s.Contains('\0'))throw new InvalidDataException("weapon_source_line");var c=s.Split('\t');if(c.Length!=30)throw new InvalidDataException("weapon_source_columns");return c;}catch(DecoderFallbackException e){throw new InvalidDataException("weapon_source_encoding",e);}}
         var header=Decode(rawRows[0]);
-        if(Convert.ToHexString(SHA256.HashData(rawRows[0])).ToLowerInvariant()!=HeaderSha256)throw new InvalidDataException("weapon_source_header");
+        if(header[1]!="大类型"||header[2]!="副类型"||header[3]!="详细类别")throw new InvalidDataException("weapon_source_header");
         return new(header,rawRows.Skip(1).Select((b,i)=>new GsWeaponSourceRow(i+2,Decode(b),b)).ToArray());
     }
     private const string HeaderSha256="4d064f28117d5cd827ca1b75e55c47f48a2ba3f6890a704274f14c1154c7a940";

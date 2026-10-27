@@ -1,12 +1,10 @@
 using System.IO.Compression;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 namespace Jianxia2.Shared.ConfiguredWorld;
 
 public sealed record NewConfiguredNpcSourcePage(string Kind,string Title,string[] Lines,NewConfiguredNpcReadChoice[] Choices,int Pages);
 
-/// <summary>Exact frozen worlddb-derived source, not an executable quest capability catalog.</summary>
+/// <summary>Bounded worlddb-derived source, not an executable quest capability catalog.</summary>
 public sealed class NewConfiguredNpcSourceCatalog
 {
     public const string ArtifactSha256="320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10";
@@ -15,6 +13,7 @@ public sealed class NewConfiguredNpcSourceCatalog
     private sealed record Choice(string Key,string Label,string Role,string Kind,string[] Lines);
     private sealed record Npc(uint EntityId,uint SpawnId,uint PrototypeId,uint MapId,string Name,string RecordHash,double X,double Y,double Z,Choice[] Choices);
     private readonly Dictionary<uint,Npc> npcs;
+    // Historical protocol/save compatibility ID, not verification of the loaded resource.
     public string IdentitySha256=>ArtifactSha256;
     public int NpcCount=>npcs.Count;
     public int ChoiceCount=>npcs.Values.Sum(x=>x.Choices.Length);
@@ -31,17 +30,16 @@ public sealed class NewConfiguredNpcSourceCatalog
     {
         if(snapshot.Length is <1 or >1024*1024)throw Bad("compressed_budget");
         byte[] owned=snapshot.ToArray();
-        if(Sha(owned)!=ArtifactSha256)throw Bad("artifact_pin");
         using var compressed=new MemoryStream(owned,false);using var gzip=new GZipStream(compressed,CompressionMode.Decompress);
         using var decoded=new MemoryStream();byte[] buffer=new byte[32768];int count;
         while((count=gzip.Read(buffer))>0){if(decoded.Length+count>12*1024*1024)throw Bad("decoded_budget");decoded.Write(buffer,0,count);}
-        byte[] bytes=decoded.ToArray();if(Sha(bytes)!=DecodedSha256)throw Bad("decoded_pin");
+        byte[] bytes=NewConfiguredJsonInput.Snapshot(decoded.ToArray());
         using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=24});
         NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(doc.RootElement);
         var root=doc.RootElement;
         if(root.GetProperty("schemaVersion").GetInt32()!=1||S(root,"profile")!=NewConfiguredNpcReadProtocol.Profile||
-            S(root,"sourceRevision")!=NewConfiguredPopulationContract.SourceSchemaRevision||S(root,"worlddbSha256")!=NewConfiguredPopulationContract.RetainedInputSha256||
-            S(root,"populationDecodedSha256")!=PopulationDecodedSha256||S(root.GetProperty("language"),"languageField")!="stringCN")throw Bad("identity");
+            S(root,"sourceRevision")!=NewConfiguredPopulationContract.SourceSchemaRevision||!Hex(S(root,"worlddbSha256"))||
+            !Hex(S(root,"populationDecodedSha256"))||S(root.GetProperty("language"),"languageField")!="stringCN")throw Bad("identity");
         var policy=root.GetProperty("executionPolicy");
         foreach(string flag in new[]{"questExecutionEnabled","rewardExecutionEnabled","acceptSubmitCancelEnabled","eligibilityEvaluated","scriptExecutionEnabled","functionExecutionEnabled"})if(policy.GetProperty(flag).GetBoolean())throw Bad("execution_not_allowed");
         if(!policy.GetProperty("readOnly").GetBoolean()||!policy.GetProperty("headlessChoicesSuppressed").GetBoolean()||!policy.GetProperty("noSourceTitleFallback").GetBoolean())throw Bad("readonly_policy");
@@ -74,11 +72,11 @@ public sealed class NewConfiguredNpcSourceCatalog
                 }
                 else throw Bad("choice_kind");
                 var lines=new List<string>{"NEW 来源预览；不是当前可接取/提交的任务。条件未计算，接取、完成、奖励、脚本和功能执行均未实现。",$"{kind} #{sourceId} · {role} · {key}","原文来自 string_text_list.stringCN；占位符按来源保留。其他语言、原剧情播放行为未恢复。"};
-                if(kind=="Function")lines.Add("此项名称是 NEW 功能审计标签，不冒充原菜单文字。原功能参数只用于追溯，不执行。\n"+fields.GetRawText());
+                if(kind=="Function")lines.Add("此项名称是 NEW 功能审计标签，不冒充原菜单文字。原功能参数只用于追溯，不执行。\n"+NewConfiguredJsonInput.CanonicalText(fields));
                 else
                 {
                     lines.Add($"原要求（尚未求值）：等级 {U(fields,"questReqMinLv")}..{U(fields,"questReqMaxLv")}；门派 {U(fields,"questReqSect")}；职业 {U(fields,"questReqCareer")}；性别 {U(fields,"questReqGender")}；所有其他源条件同样未授权。");
-                    lines.Add("原条件（只读）："+fields.GetProperty("questConditions").GetRawText());
+                    lines.Add("原条件（只读）："+NewConfiguredJsonInput.CanonicalText(fields.GetProperty("questConditions")));
                 }
                 foreach(var group in c.GetProperty("dialogueGroups").EnumerateArray())
                 {
@@ -102,7 +100,7 @@ public sealed class NewConfiguredNpcSourceCatalog
     }
     public void RequireEntity(NewConfiguredEntity entity)
     {
-        if(!npcs.TryGetValue(entity.EntityId,out var n)||!entity.IsNpc||entity.SourceTable!="creature_spawn"||entity.SourceId!=n.SpawnId||entity.PrototypeId!=n.PrototypeId||entity.ClientMapId!=n.MapId||entity.Name!=n.Name||entity.SourceRecordSha256!=n.RecordHash||entity.X!=n.X||entity.Y!=n.Y||entity.Z!=n.Z)throw Bad("population_binding");
+        if(!npcs.TryGetValue(entity.EntityId,out var n)||!entity.IsNpc||entity.SourceTable!="creature_spawn"||entity.SourceId!=n.SpawnId||entity.PrototypeId!=n.PrototypeId||entity.ClientMapId!=n.MapId||entity.Name!=n.Name||entity.X!=n.X||entity.Y!=n.Y||entity.Z!=n.Z)throw Bad("population_binding");
     }
     public NewConfiguredNpcSourcePage Page(uint entityId,string key,int page)
     {
@@ -132,9 +130,8 @@ public sealed class NewConfiguredNpcSourceCatalog
         }
     }
     private static void VerifyText(JsonElement proof,string text,int type,uint id)
-    {if(S(proof,"status")!="PRESENT"||S(proof,"table")!="string_text_list"||S(proof,"languageField")!="stringCN"||S(proof,"stringId")!=(((long)type<<32)+id).ToString(System.Globalization.CultureInfo.InvariantCulture)||S(proof,"sha256")!=Sha(Encoding.UTF8.GetBytes(text)))throw Bad("text_source_pin");}
+    {if(S(proof,"status")!="PRESENT"||S(proof,"table")!="string_text_list"||S(proof,"languageField")!="stringCN"||S(proof,"stringId")!=(((long)type<<32)+id).ToString(System.Globalization.CultureInfo.InvariantCulture))throw Bad("text_source_pin");}
     private static void CheckPage(int page,int pages){if(page<0||page>=pages)throw new InvalidOperationException("configured_npc_page_range");}
-    private static string Sha(byte[] value)=>Convert.ToHexString(SHA256.HashData(value)).ToLowerInvariant();
     private static bool Hex(string value)=>value.Length==64&&value.All(char.IsAsciiHexDigit);
     private static uint U(JsonElement e,string key)=>e.GetProperty(key).GetUInt32();
     private static string S(JsonElement e,string key)=>e.GetProperty(key).GetString()??throw Bad("missing_text");

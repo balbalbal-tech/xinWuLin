@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 using System.Text;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
@@ -35,9 +35,9 @@ internal static class LegacyGs35OriginalParameters
         ReadOnlySpan<byte> helper,ReadOnlySpan<byte> script)
     {
         if(sourceId!=35||level!=1)throw new NotSupportedException("legacy_gs35_original_L1_only");
-        byte[] m=Require(master,470245,MasterSha256),h=Require(helper,7016,HelperSha256),s=Require(script,1319,ScriptSha256);
-        string[] rows=Encoding.Latin1.GetString(m).Split("\r\n",StringSplitOptions.None);
-        if(rows.Length<=34||Convert.ToHexString(SHA256.HashData(Encoding.Latin1.GetBytes(rows[34]))).ToLowerInvariant()!=MasterRowSha256)
+        byte[] m=Require(master,1048576),h=Require(helper,65536),s=Require(script,262144);
+        string[] rows=Encoding.Latin1.GetString(m).Split('\n').Select(row=>row.TrimEnd('\r')).ToArray();
+        if(rows.Length<=34)
             throw new InvalidDataException("legacy_gs35_original_master_row");
         string[] cells=rows[34].Split('\t');
         if(cells.Length!=61||cells[0]!="35"||cells[2]!="7"||cells[5]!="7"||cells[7]!="1")
@@ -62,10 +62,9 @@ internal static class LegacyGs35OriginalParameters
         // remain exactly the old domain. Z1/persist2 are witnesses, not new rules.
         return new(damage,fetter.Factors[14]);
     }
-    private static byte[] Require(ReadOnlySpan<byte> bytes,int length,string sha256)
+    private static byte[] Require(ReadOnlySpan<byte> bytes,int maximum)
     {
-        if(bytes.Length!=length||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=sha256)
-            throw new InvalidDataException("legacy_gs35_original_source_identity");
-        return bytes.ToArray();
+        SourceAssetBytes.Require(bytes,maximum,"legacy_gs35_source_size");
+        return SourceAssetBytes.WithoutBom(bytes).ToArray();
     }
 }

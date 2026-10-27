@@ -3,11 +3,12 @@ namespace Jianxia2.BusinessHost;
 
 // NEW typed medicine JSON schemas are case-sensitive and contain no dictionary fields.
 // Match ConfiguredWeaponSourceRegistry's recursive ordinal duplicate-property rule.
-// Do not normalize or reserialize: source policy pins still hash the original bytes.
+// Strip only a text BOM; preserve case-sensitive schema and recursive duplicate rejection.
 internal static class MedicineConfigurationJson
 {
     internal static byte[] RequireUniqueProperties(byte[] bytes,string error)
     {
+        bytes=ResourceAssetBytes.Json(bytes);
         using var document=JsonDocument.Parse(bytes);
         Visit(document.RootElement,error);
         return bytes;

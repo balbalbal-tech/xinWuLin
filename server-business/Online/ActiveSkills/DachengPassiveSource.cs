@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+// Historical source digests below are legacy compatibility/provenance IDs, not verified hashes of current file bytes.
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 // Configuration values only. The magic names establish neither recovered native
@@ -15,18 +15,14 @@ internal sealed class DachengPassiveSource
     private static DachengPassiveSource LoadOriginal()
     {
         string root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
-        return ReadOriginal(File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua")),
-            File.ReadAllBytes(Path.Combine(root,"dacheng","30.lua")));
+        return ReadOriginal(SourceAssetBytes.ReadBounded(Path.Combine(root,"native","skillfunctions.lua"),65536),
+            SourceAssetBytes.ReadBounded(Path.Combine(root,"dacheng","30.lua"),262144));
     }
-    // Fixed original paths/byte seals, never runtime-cost profile sources. Keep
+    // Fixed source paths/bounded inputs, never runtime-cost profile sources. Keep
     // the shared manifest/group/level/catalog/identity checks before static reading.
     internal static DachengPassiveSource ReadOriginal(ReadOnlySpan<byte> helper,ReadOnlySpan<byte> script)
     {
         var source=TumoSourceConfig.PrepareDachengOriginal(SkillId,Level,helper,script);
-        if(helper.Length!=7016||script.Length!=1127||
-            !Convert.ToHexString(SHA256.HashData(helper)).Equals("1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",StringComparison.OrdinalIgnoreCase)||
-            !Convert.ToHexString(SHA256.HashData(script)).Equals(ScriptSha256,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("tumo_configuration_source_identity");
         // Static literal parsing only. The legacy ReadDacheng API invokes a Lua
         // reader; do not route the new configuration consumer through it.
         var records=SourceSkillLiteralReader.ReadLevel(source.Helper,source.Script,Level,source.MaximumLevel)

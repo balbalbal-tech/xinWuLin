@@ -13,6 +13,7 @@ namespace Jianxia2.Client.Business;
 // This is a playable controller, not a QA scene: actual TCP, movement, saved travel, entities and world-map UI.
 public partial class NewConfiguredWorldMain:Node
 {
+    private IReadOnlyDictionary<uint,string> navigationIdentities=new Dictionary<uint,string>();
     private GameConnection connection=new();private NewConfiguredWorldClientOptions? options;
     private NewConfiguredWorldPopulationInfo? populationInfo;private NewConfiguredWorldConfiguration? configuration;private string catalogHash="";
     private NewConfiguredWorldPosition? position;private NewConfiguredPortalStatus[] portals=[];
@@ -69,7 +70,7 @@ public partial class NewConfiguredWorldMain:Node
             // Publish only a complete local input snapshot, never the partially loaded _Ready state.
             configuration=null;populationInfo=null;catalogHash="";combatRegistry=null;
             var inputs=NewConfiguredWorldClientInputs.Load(OS.GetCmdlineUserArgs());
-            options=inputs.Options;configuration=inputs.Configuration;populationInfo=inputs.Population;catalogHash=inputs.CatalogSha256;npcSource=inputs.NpcSource;npcClient.Reset();
+            options=inputs.Options;navigationIdentities=inputs.NavigationIdentities;configuration=inputs.Configuration;populationInfo=inputs.Population;catalogHash=inputs.CatalogSha256;npcSource=inputs.NpcSource;npcClient.Reset();
             if(options.All31CombatEnabled)all31Registry=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
             if(options.CombatEnabled)combatRegistry=NewConfiguredCombatClientRegistry.Load(options.CombatRegistry!);
             string token=System.Text.Encoding.ASCII.GetString(ReadBounded(options.TokenFile,128)).Trim();
@@ -210,7 +211,9 @@ public partial class NewConfiguredWorldMain:Node
         try
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
-            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json");
+            string? expectedNavigationIdentity=null;
+            if(options.All31CombatEnabled&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException("configured_world_navigation_identity_missing");
+            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
             var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,"新侠客",Colors.White);else avatar.Initialize(1,"新侠客",TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,false,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);

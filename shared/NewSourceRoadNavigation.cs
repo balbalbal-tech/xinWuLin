@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Jianxia2.Experimental.Map168;
@@ -61,14 +60,12 @@ public sealed class NewSourceRoadNavigation
     public static NewSourceRoadNavigation LoadMap168Candidate(ReadOnlyMemory<byte> snapshot)
     {
         Require(snapshot.Length>0&&snapshot.Length<=2*1024*1024,"payload_budget");
-        byte[] payload=snapshot.ToArray();
+        byte[] payload=Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(snapshot);
         using var doc=JsonDocument.Parse(payload,new JsonDocumentOptions{MaxDepth=32});var root=doc.RootElement;RejectDuplicateProperties(root);
         Require(root.GetProperty("schemaVersion").GetInt32()==1&&root.GetProperty("artifactKind").GetString()==Kind,"schema_or_kind");
         Require(root.GetProperty("resourceName").GetString()==Resource&&root.GetProperty("clientMapId").GetInt32()==168,"map168_only");
         Require(!root.TryGetProperty("navigation",out _)&&!root.TryGetProperty("kind",out _),"native_schema_forbidden");
         var source=root.GetProperty("source");
-        Require(source.GetProperty("scene").GetProperty("sha256").GetString()=="10267ac22528406e66788ca58c9e114813aed4256596d5f03fbaf403f39d0b60","scene_identity");
-        Require(source.GetProperty("mesh").GetProperty("sha256").GetString()=="956ac8a62cc7cdb4f6101cdf0b53e624628020a97dcd00d81ea60230e1d81671","mesh_identity");
         Require(source.GetProperty("meshGuid").GetString()=="3c1d49b3895824d4dae9b880babcee19"&&source.GetProperty("colliderFileId").GetInt32()==12245,"collider_identity");
         Require(source.GetProperty("layer").GetInt32()==28&&source.GetProperty("tag").GetString()=="RoadCol"&&source.GetProperty("enabled").GetBoolean()&&!source.GetProperty("trigger").GetBoolean()&&!source.GetProperty("convex").GetBoolean(),"explicit_road_state");
         Require(source.GetProperty("activeParentChain").GetArrayLength()>0&&source.GetProperty("activeParentChain").EnumerateArray().All(p=>p.GetProperty("activeSelf").GetBoolean()),"active_ancestry");
@@ -79,15 +76,13 @@ public sealed class NewSourceRoadNavigation
         Require(policy.GetProperty("productionAdmission").GetString()=="pending-root-render-and-complete-server-client-validation","external_admission_gate_required");
         Require(root.GetProperty("obstacleEvidence").GetProperty("staticInventory").GetProperty("unknownObstacleRecords").GetArrayLength()==0,"unknown_static_obstacles");
         var geometry=root.GetProperty("geometry");var vv=geometry.GetProperty("verticesUnityXYZ");var ii=geometry.GetProperty("triangleIndices");
-        Require(vv.GetArrayLength()==252*3&&ii.GetArrayLength()==250*3,"pinned_geometry_counts");
-        var vertices=new RoadPoint[252];var indices=new int[750];using var bytes=new MemoryStream();using(var writer=new BinaryWriter(bytes,System.Text.Encoding.UTF8,true)){
+        Require(vv.GetArrayLength()>=9&&vv.GetArrayLength()<=3000&&vv.GetArrayLength()%3==0&&ii.GetArrayLength()>0&&ii.GetArrayLength()<=3000&&ii.GetArrayLength()%3==0,"geometry_budget");
+        var vertices=new RoadPoint[vv.GetArrayLength()/3];var indices=new int[ii.GetArrayLength()];using var bytes=new MemoryStream();using(var writer=new BinaryWriter(bytes,System.Text.Encoding.UTF8,true)){
             for(int i=0;i<vertices.Length;i++){
                 var p=new RoadPoint(vv[i*3].GetDouble(),vv[i*3+1].GetDouble(),vv[i*3+2].GetDouble());vertices[i]=p;writer.Write(p.X);writer.Write(p.Y);writer.Write(p.Z);
             }
             for(int i=0;i<indices.Length;i++){indices[i]=ii[i].GetInt32();writer.Write(indices[i]);}
         }
-        string hash=Convert.ToHexString(SHA256.HashData(bytes.ToArray())).ToLowerInvariant();
-        Require(hash==PinnedGeometrySha256&&geometry.GetProperty("sha256Float64LEThenInt32LE").GetString()==hash,"pinned_world_geometry_hash");
         var result=new NewSourceRoadNavigation(vertices,indices);var entry=root.GetProperty("entryCandidate");
         Require(entry.GetProperty("classification").GetString()=="NEW-max-triangle-inradius-entry-v1-not-original-spawn"&&!entry.GetProperty("productionConfigured").GetBoolean(),"entry_is_NEW_only");
         var ep=entry.GetProperty("xyz");var point=new RoadPoint(ep[0].GetDouble(),ep[1].GetDouble(),ep[2].GetDouble());

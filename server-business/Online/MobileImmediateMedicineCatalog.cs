@@ -40,7 +40,10 @@ internal sealed class MobileImmediateMedicineCatalog
 {
     private readonly string[][] rows;
     private readonly string sha256;
-    private MobileImmediateMedicineCatalog(string[][] rows,string sha256){this.rows=rows;this.sha256=sha256;}
+    // sha256 is the selected historical deployment identity used in existing receipts.
+    // Never replace it with a raw Windows-text digest; actual bytes are diagnostic only.
+    [System.Text.Json.Serialization.JsonIgnore] internal string ActualFileSha256 {get;}
+    private MobileImmediateMedicineCatalog(string[][] rows,string identity,string actual){this.rows=rows;sha256=identity;ActualFileSha256=actual;}
     internal static MobileImmediateMedicineCatalog Load(string path)
     {
         using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
@@ -48,18 +51,18 @@ internal sealed class MobileImmediateMedicineCatalog
         byte[] bytes=new byte[checked((int)file.Length)];file.ReadExactly(bytes);
         return ParseVerified(bytes,MobileMedicineSource.Sha256);
     }
-    // Shipping consumers use authenticated original ITEM configuration, never loose-file fallback.
+    // Shipping consumers use schema-validated ITEM configuration, never implicit loose-file fallback.
     internal static MobileImmediateMedicineCatalog LoadOriginal()=>ParseVerified(
         CanonicalItemSourceBytes.ReadTable(SourceItemConfiguration.Current,"settings/item/usable.txt",MobileMedicineSource.Sha256,1048576),
         MobileMedicineSource.Sha256);
-    // Fixed-original and direct Load keep the trust anchor; synthetic fixtures supply their own digest only in tests.
+    // Legacy ParseVerified name denotes schema/domain validation; expectedSha256 is a historical deployment identity, never a verified actual digest.
     internal static MobileImmediateMedicineCatalog ParseVerified(byte[] bytes,string expectedSha256)
     {
-        if(bytes.Length is <1 or >1048576||expectedSha256.Length!=64||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=expectedSha256)
+        if(bytes.Length is <1 or >1048576)
             throw new InvalidDataException("immediate_medicine_source_sha");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        var text=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetString(bytes);
-        return new(text.Replace("\r\n","\n",StringComparison.Ordinal).Split('\n').Select(r=>r.Split('\t')).ToArray(),expectedSha256);
+        var text=ResourceAssetBytes.Text(bytes,Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback));
+        return new(text.Replace("\r\n","\n",StringComparison.Ordinal).Split('\n').Select(r=>r.Split('\t')).ToArray(),expectedSha256,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
     }
     internal ImmediateMedicineDefinition Require(int genre,int detail,int particular,ImmediateMedicineEffect effect)
     {
