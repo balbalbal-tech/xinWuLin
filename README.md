@@ -21,6 +21,26 @@ client.bat -NoBuild -Port 9007 -Godot "C:\Game Tools\Godot_v4.6.3-stable_mono_wi
 这两个 BAT 使用 `-ExecutionPolicy Bypass` 启动 PowerShell：本次会话及继承该设置的子会话不再受执行策略的拦截/警告（包括签名要求），并非只对某一个脚本放行，因此仅运行已审阅、可信的项目副本。不更改 `CurrentUser` / `LocalMachine` 的持久策略或注册表；组策略仍优先，受管设备若继续报策略错误，应交由管理员处理，不继续降低策略。存档和游戏参数不变。这是经用户明确许可的进程级启动调整，不代表 Windows 启动已经通过实测。参见 [微软执行策略说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)。
 
 
+### 可选 NEW 原型策略 v2（默认关闭，与旧 FieldAi v1 互斥）
+
+旧 `-FieldAi -FieldAiConfiguration ...` 仍是原来的 **40 个无赖 v1 实验**，不会自动升级。新入口仍用现有 `server.bat` / `client.bat`，不新增 BAT；只有明确 `-FieldAiV2` 才选择新模式，不能同时传 `-FieldAi` 或旧 `-FieldAiConfiguration`。
+
+先把 `config/new-configured-world/field-prototype-policy.new.v2.json` 复制到 `runtime/field-prototype.enabled.v2.json`，在自己的副本里只将 `enabled` 改为布尔 `true`，不要改发布的默认关闭文件。两端从项目根目录分别启动：
+
+```powershell
+.\server.bat -FieldAiV2 -FieldAiPolicy "runtime/field-prototype.enabled.v2.json"
+.\client.bat -FieldAiV2 -FieldAiPolicy "runtime/field-prototype.enabled.v2.json"
+```
+
+- 当前示例策略仅地图 **3**：40 个源原型 1183 + 47 个源原型 1184；完整 164 个源怪物/生命记录保持，不将展示分片当作新的权威实体。仅这些策略选中的怪物参加 NEW 追击/提示，不能称为原 GS 技能或 AI 恢复。
+- 原型 **1184 保留源 model4050 身份，但明确使用无赖占位展示**；并未恢复原 `monster_10011` 模型/动作。v2 展示按完整分片接收，缺片不移动实体；这不等于全图视觉或网络稳定性已经验收。
+- 两端使用同一份策略语义；客户端本地路径不是授权凭据，服务端自行读取并验证自己的策略。规则变更会改变策略/运行域身份；换新独立目录测试，不重用旧普通/v1 或另一策略的存档，不自动导入、重置、迁移。
+- 默认目录为 `runtime/saves-new-world-map3-prototype-field-v2-schema5`。若另外明确启用玩家受伤，则改用 `runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5`；这只是分隔测试目录，不宣称玩家 HP 已持久化或保存格式升级。服务端保存标记使用其自行计算的运行域身份，不用客户端提供的策略字符串代替。
+- **v2 不会自动开启玩家受伤或 NPC 状态。** 若要会话 HP100 / 接触伤害10，仍先另存并启用 `player-health.new.v1.json`，再在上面两条命令各追加 `-PlayerHealth -PlayerHealthConfiguration "runtime/player-health.enabled.json"`；若需要只读 NPC 状态，可各追加 `-NpcStatus`。玩家 HP 仍是下节说明的 NEW 临时规则。
+- 两端的端口、自定义保存目录和所选模式须一致。首次拉取本批变更不要加 `-NoBuild`。配置在存档开写之前由服务端完整校验；默认入口、仅 NPC、旧 v1 的行为不变。
+
+BAT / PowerShell 本段仅做静态参数检查，**未在 Windows 执行，不宣称真实窗口操作、GPU 像素或原版全图玩法已验证**。
+
 ### 可选 NEW 玩家受伤实验（默认关闭）
 
 **不加下列开关时，原来的 31 图入口、仅 `-FieldAi` 的无受伤实验、仅 `-NpcStatus` 的只读状态都不变。** 不增加 BAT；仍使用根目录 `server.bat` / `client.bat`。

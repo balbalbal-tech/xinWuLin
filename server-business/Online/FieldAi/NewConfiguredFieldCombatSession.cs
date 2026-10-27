@@ -7,7 +7,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // Constructed by Serve ONLY after actual access-token authorization, and only for explicit NEW save profile.
 // Session has no client-created authority fields. Roster completion is called after every real ACK.
-internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatSession
+internal sealed class NewConfiguredFieldCombatSession:INewConfiguredFieldRuntimeSession
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;
  readonly Func<NewConfiguredWorldPosition> position;readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;
@@ -184,4 +184,14 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
  public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();moving.Clear();published.Clear();playerContacts.Clear();playerHealth?.Dispose();ai?.Dispose();core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
  {public bool Admits(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&p.X==s.OwnerX&&p.Z==s.OwnerZ&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
+ bool INewConfiguredFieldRuntimeSession.RosterReady=>RosterReady;
+ bool INewConfiguredFieldRuntimeSession.PlayerAlive=>PlayerAlive;
+ void INewConfiguredFieldRuntimeSession.CompleteRosterAcknowledgement(NewConfiguredPopulationSession actors)=>CompleteRosterAcknowledgement(actors);
+ void INewConfiguredFieldRuntimeSession.EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence)=>EnablePlayerHealth(policy,lifeSequence);
+ NewPlayerHealthState? INewConfiguredFieldRuntimeSession.PlayerHealthSnapshot()=>PlayerHealthSnapshot();
+ NewFieldPlayerContact[] INewConfiguredFieldRuntimeSession.DrainPlayerContacts()=>DrainPlayerContacts();
+ bool INewConfiguredFieldRuntimeSession.TryBeginPlayerRevive(NewPlayerHealthReviveRequest request,out NewFieldPlayerReviveIntent? intent)=>TryBeginPlayerRevive(request,out intent);
+ void INewConfiguredFieldRuntimeSession.RetirePlayerAfterReviveEntry(NewFieldPlayerReviveIntent intent,INewConfiguredFieldRuntimeSession next)=>RetirePlayerAfterReviveEntry(intent,next as NewConfiguredFieldCombatSession??throw new InvalidOperationException("field_revive_runtime_variant_changed"));
+ void INewConfiguredFieldRuntimeSession.TickRuntime()=>TickRuntime();
+
 }

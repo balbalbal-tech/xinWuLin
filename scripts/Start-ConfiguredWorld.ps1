@@ -15,6 +15,8 @@ param(
     [switch]$ManualLevel,
     [switch]$NpcStatus,
     [switch]$FieldAi,
+    [switch]$FieldAiV2,
+    [string]$FieldAiPolicy = '',
     [string]$FieldAiConfiguration = '',
     [switch]$PlayerHealth,
     [string]$PlayerHealthConfiguration = ''
@@ -28,6 +30,8 @@ if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '
 # Field AI is an explicit NEW isolated profile, never implied by ordinary manual-level startup.
 $FieldAiServerArguments = @()
 $FieldAiClientArguments = @()
+if ($FieldAi -and $FieldAiV2) { throw '-FieldAi (v1) and -FieldAiV2 are mutually exclusive. No automatic conversion.' }
+if ($FieldAiPolicy -and -not $FieldAiV2) { throw '-FieldAiPolicy requires explicit -FieldAiV2; the v1 configuration is separate.' }
 if ($FieldAiConfiguration -and -not $FieldAi) { throw '-FieldAiConfiguration requires explicit -FieldAi.' }
 if ($FieldAi) {
     if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-FieldAi requires -ManualLevel -All31Combat -All31SourceMotion; use server.bat/client.bat with explicit -FieldAi.' }
@@ -47,12 +51,33 @@ if ($FieldAi) {
     $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map3-field-runtime-hit-fresh-v1','--configured-world-field-ai','NEW-map3-wulai-presentation-v1','--configured-world-field-ai-config',$FieldAiConfiguration)
     $FieldAiClientArguments = @('--configured-world-field-ai','NEW-map3-wulai-presentation-v1')
 }
+# v2 is a separate negotiated policy-bound fresh profile; never upgrades existing v1 saves.
+if ($FieldAiV2) {
+    if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-FieldAiV2 requires -ManualLevel -All31Combat -All31SourceMotion; use the existing server.bat/client.bat entry.' }
+    if ($StartMap -notin @(0,3)) { throw '-FieldAiV2 supports only NEW map3. Cross-map travel is disabled.' }
+    if ([string]::IsNullOrWhiteSpace($FieldAiPolicy)) { throw '-FieldAiV2 requires -FieldAiPolicy pointing to a separate explicitly enabled policy JSON copy; the published policy remains disabled.' }
+    if (-not [IO.Path]::IsPathRooted($FieldAiPolicy)) { $FieldAiPolicy = Join-Path $Root $FieldAiPolicy }
+    $FieldAiPolicy = [IO.Path]::GetFullPath($FieldAiPolicy)
+    if (-not (Test-Path -LiteralPath $FieldAiPolicy -PathType Leaf)) { throw "Field v2 policy missing: $FieldAiPolicy" }
+    $policyFile = Get-Item -LiteralPath $FieldAiPolicy
+    if (($policyFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $policyFile.Length -lt 1 -or $policyFile.Length -gt 65536) { throw 'Field v2 policy must be a regular JSON file of at most64KiB.' }
+    # Convenience preflight only: both actual typed parsers validate every policy rule and source binding.
+    $policyConfig = [IO.File]::ReadAllText($FieldAiPolicy) | ConvertFrom-Json
+    $policyEnabled = $policyConfig.PSObject.Properties['enabled']
+    $policyProfile = $policyConfig.PSObject.Properties['profile']
+    $policyVersion = $policyConfig.PSObject.Properties['version']
+    $policyMap = $policyConfig.PSObject.Properties['mapId']
+    if ($null -eq $policyEnabled -or $policyEnabled.Value -isnot [bool] -or -not $policyEnabled.Value -or $null -eq $policyProfile -or $policyProfile.Value -cne 'NEW-configured-field-prototype-policy-v2' -or $null -eq $policyVersion -or $policyVersion.Value -ne 2 -or $null -eq $policyMap -or $policyMap.Value -ne 3) { throw 'Field v2 requires explicit enabled=true, version2, map3, and the NEW prototype-policy profile. Nothing was modified.' }
+    $StartMap = 3
+    $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map3-canonical-prototype-field-fresh-v2','--configured-world-field-ai','NEW-configured-field-presentation-v2','--configured-world-field-ai-policy',$FieldAiPolicy)
+    $FieldAiClientArguments = @('--configured-world-field-ai','NEW-configured-field-presentation-v2','--configured-world-field-ai-policy',$FieldAiPolicy)
+}
 # Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
 $PlayerHealthServerArguments = @()
 $PlayerHealthClientArguments = @()
 if ($PlayerHealthConfiguration -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
 if ($PlayerHealth) {
-    if (-not $FieldAi) { throw '-PlayerHealth requires explicit -FieldAi and its enabled configuration. Default and field-only gameplay are unchanged.' }
+    if (-not $FieldAi -and -not $FieldAiV2) { throw '-PlayerHealth requires explicit -FieldAi or -FieldAiV2 and its enabled configuration. Default and field-only gameplay are unchanged.' }
     if ([string]::IsNullOrWhiteSpace($PlayerHealthConfiguration)) { throw '-PlayerHealth requires -PlayerHealthConfiguration pointing to your separate enabled JSON copy; the published default stays disabled.' }
     if (-not [IO.Path]::IsPathRooted($PlayerHealthConfiguration)) { $PlayerHealthConfiguration = Join-Path $Root $PlayerHealthConfiguration }
     $PlayerHealthConfiguration = [IO.Path]::GetFullPath($PlayerHealthConfiguration)
@@ -87,7 +112,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -112,6 +137,12 @@ if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
+if ($FieldAiV2) {
+    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1')) {
+        $oldSavePath = [IO.Path]::GetFullPath((Join-Path $Root $oldDefault))
+        if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$oldSavePath.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field v2 cannot use a prior ordinary/v1 default save. Select a new policy-bound directory; no migration or reset.' }
+    }
+}
 if ($FieldAi) {
     $ordinaryManualSave = [IO.Path]::GetFullPath((Join-Path $Root 'runtime/saves-new-world-all31-manual-motion-schema5-v1'))
     if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$ordinaryManualSave.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field AI cannot use the ordinary default manual-level save directory. Select a separate field directory; no migration or reset is performed.' }
@@ -129,19 +160,25 @@ if ($FieldAi) {
     Write-Host 'Separate fresh-only field profile/token; old saves are never imported/reset/migrated. Reconnect keeps monster HP/life but resets runtime pose/aggro.11971/act is source presentation, not recovered GS skill level/formula.'
     Write-Host "Explicit enabled field configuration (not modified): $FieldAiConfiguration"
 }
+if ($FieldAiV2) {
+    Write-Host 'NEW map3 FIELD V2: explicit prototype-policy test; bundled policy selects40 source1183 plus47 source1184. Full164 health/source rows remain; cross-map travel disabled. No original GS AI/skill/balance claim.'
+    Write-Host '1184 retains source model4050 but uses explicitly labeled Wulai placeholder; this is NOT restoration of monster_10011. Policy changes require a matching new directory, never old-save migration.'
+    if (-not $PlayerHealth) { Write-Host 'Player health remains OFF. Add explicit -PlayerHealth and its own enabled configuration only if desired.' }
+    Write-Host "Both ends must use the same policy semantics: $FieldAiPolicy"
+}
 if ($PlayerHealth) {
     Write-Host 'NEW explicit session-only HP100/contact10: immediate current-contact damage, NOT original GS balance or attack timing. Death blocks actions; explicit revive waits for authoritative map3 re-entry. Cross-map travel is disabled.'
     Write-Host 'Reconnect full HP / no XP or item loss is a temporary NEW rule. HP is not written to the character save. Ordinary and field-only launch remain unchanged; no save migration/reset.'
     Write-Host "Explicit enabled player-health configuration (not modified): $PlayerHealthConfiguration"
 }
 if ($ManualLevel) {
-    if (-not $FieldAi) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
+    if (-not $FieldAi -and -not $FieldAiV2) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
     Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
 }
 if ($Quest1201) {
     if ($All31Combat) {
-        if (-not $FieldAi) { Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.' }
-        if (-not $FieldAi) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
+        if (-not $FieldAi -and -not $FieldAiV2) { Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.' }
+        if (-not $FieldAi -and -not $FieldAiV2) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
     } elseif ($Guide1203) {
         Write-Host 'NEW TEST REPLACEMENT: source quest1203 original escort/combat story is NOT executed or recovered. Only explicit Guide2 location confirmation is implemented by temporary policy.'
         Write-Host 'Fresh separate schema2, map1 only. Genuine1201/1202 prerequisites, then explicit1203 confirmation and one650XP submit; total920. Old31/1201/1202 profiles and saves remain separate.'

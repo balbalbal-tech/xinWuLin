@@ -16,6 +16,10 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     public const string Profile="NEW-all31-content-addressed-manual-level-quest1201-1203-fresh-v1";
     public const string FieldProfile="NEW-map3-field-runtime-hit-fresh-v1";
     public bool IsRuntimeFieldProfile=>marker.Profile==FieldProfile;
+    private readonly PrototypeRuntimePolicy? prototypePolicy;
+    public PrototypeRuntimePolicy? RuntimePrototypePolicy=>prototypePolicy;
+    private bool HasRuntimeTargetPoses=>IsRuntimeFieldProfile||prototypePolicy is not null;
+    private static string PrototypeCombatPolicySha256(PrototypeRuntimePolicy p)=>NewCombatPolicy.Hash(new{Base=CombatPolicySha256,p.PolicyId,PrototypeRuntimePolicy.MaximumLeash,RuntimeReset="source-spawn-idle-on-new-session-v1"});
     public static string FieldCombatPolicySha256=>NewCombatPolicy.Hash(new{Base=CombatPolicySha256,FieldRuntimeCombatPolicy.Id,FieldRuntimeCombatPolicy.Leash,RuntimeReset="source-spawn-idle-on-new-session-v1"});
     public const string MarkerName="combat-quest.profile.json";
     public const int MaximumAggregateBytes=24*1024*1024;
@@ -48,14 +52,16 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     public string DurabilityContract=>marker.DurabilityContract;
 
     private FreshCombatQuestStore(string directory,PinnedPolicy policy,FileStream lease,Marker marker,
-        CombatQuestSnapshot current,string commitHash,byte[] bytes,IQuestStoreFaultInjector? faults,All31Registry registry,TimeProvider? clock=null)
-    {root=directory;this.policy=policy;this.lease=lease;this.marker=marker;this.current=current;this.commitHash=commitHash;currentBytes=bytes;currentMapHashes=Parse<Aggregate>(bytes).MapHashes;this.faults=faults;this.registry=registry;submitClock=clock??TimeProvider.System;}
+        CombatQuestSnapshot current,string commitHash,byte[] bytes,IQuestStoreFaultInjector? faults,All31Registry registry,TimeProvider? clock=null,PrototypeRuntimePolicy? prototypePolicy=null)
+    {this.prototypePolicy=prototypePolicy;root=directory;this.policy=policy;this.lease=lease;this.marker=marker;this.current=current;this.commitHash=commitHash;currentBytes=bytes;currentMapHashes=Parse<Aggregate>(bytes).MapHashes;this.faults=faults;this.registry=registry;submitClock=clock??TimeProvider.System;}
 
     public static FreshCombatQuestStore Create(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,false);
     public static FreshCombatQuestStore CreateRuntimeField(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,true);
-    private static FreshCombatQuestStore CreateInternal(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock,bool field)
+    public static FreshCombatQuestStore CreateRuntimePrototypeField(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,PrototypeRuntimePolicy prototypePolicy,TimeProvider? clock=null)
+    {ArgumentNullException.ThrowIfNull(prototypePolicy);if(!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return CreateInternal(directory,policy,position,registry,clock,true,prototypePolicy);}
+    private static FreshCombatQuestStore CreateInternal(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null)
     {
-        string profileName=field?FieldProfile:Profile;if(field&&position.MapId!=3)throw new InvalidDataException("field_profile_map3_only");
+        string profileName=prototypePolicy?.SaveProfile??(field?FieldProfile:Profile);if(field&&position.MapId!=3)throw new InvalidDataException("field_profile_map3_only");
         _=Levels.Value.At(1);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(policy);ValidatePosition(position);string root=CheckedRoot(directory);
         if(Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any())throw new InvalidDataException("quest_store_fresh_empty_directory_required_no_migration");
         QuestStoreDurability.PrepareNewDirectory(root);SyncDirectory(Path.GetDirectoryName(root)!);
@@ -67,19 +73,21 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
             var inventory=ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal);
             byte[] bytes=AggregateBytes(0,id,quest.Genesis.Name,position,inventory,quest,null,KillQuestProgress.Fresh,GuideQuestProgress.Fresh,ImmutableSortedDictionary<uint,CombatMutation>.Empty,0,profileName:profileName);
             string aggregateHash=Codec.Hash(bytes);var record=NewRecord(0,ZeroHash,aggregateHash,quest.CheckpointSha256,QuestModel.InventorySha256(inventory),profileName);
-            byte[] commitBytes=Bytes(record);var marker=new Marker{SchemaVersion=5,Profile=profileName,DurabilityContract=QuestStoreDurability.ContractId,PolicySha256=policy.Sha256,Quest1202SourceSha256=Quest1202SourceSha256,Quest1203SourceSha256=Quest1203SourceSha256,Quest1203PolicyId=Quest1203PolicyId,CombatPolicySha256=field?FieldCombatPolicySha256:CombatPolicySha256,RegistrySha256=All31Registry.FileSha256,LevelTableSha256=XinWuLin.NewManualLevel.LevelTable.SourceSha256,LevelPolicyVersion=XinWuLin.NewManualLevel.LevelTable.PolicyVersion,CharacterId=id,GenesisCommitSha256=Codec.Hash(commitBytes)};
+            byte[] commitBytes=Bytes(record);var marker=new Marker{SchemaVersion=5,Profile=profileName,DurabilityContract=QuestStoreDurability.ContractId,PolicySha256=policy.Sha256,Quest1202SourceSha256=Quest1202SourceSha256,Quest1203SourceSha256=Quest1203SourceSha256,Quest1203PolicyId=Quest1203PolicyId,CombatPolicySha256=prototypePolicy is null?(field?FieldCombatPolicySha256:CombatPolicySha256):PrototypeCombatPolicySha256(prototypePolicy),RegistrySha256=All31Registry.FileSha256,LevelTableSha256=XinWuLin.NewManualLevel.LevelTable.SourceSha256,LevelPolicyVersion=XinWuLin.NewManualLevel.LevelTable.PolicyVersion,CharacterId=id,GenesisCommitSha256=Codec.Hash(commitBytes)};
             WriteNew(root,MarkerName,Bytes(marker));WriteSnapshot(root,aggregateHash,bytes);PublishCommit(root,0,commitBytes,null);
             var snapshot=new CombatQuestSnapshot(0,aggregateHash,id,quest.Genesis.Name,position,inventory,quest,record.InventorySha256,null,KillQuestProgress.Fresh,GuideQuestProgress.Fresh,ImmutableSortedDictionary<uint,CombatMutation>.Empty,0);
-            return new(root,policy,lease,marker,snapshot,marker.GenesisCommitSha256,bytes,null,registry,clock);
+            return new(root,policy,lease,marker,snapshot,marker.GenesisCommitSha256,bytes,null,registry,clock,prototypePolicy);
         }
         catch{lease.Dispose();throw;}
     }
 
     public static FreshCombatQuestStore Open(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,false);
     public static FreshCombatQuestStore OpenRuntimeField(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,true);
-    private static FreshCombatQuestStore OpenInternal(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults,TimeProvider? clock,bool field)
+    public static FreshCombatQuestStore OpenRuntimePrototypeField(string directory,PinnedPolicy policy,All31Registry registry,PrototypeRuntimePolicy prototypePolicy,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
+    {ArgumentNullException.ThrowIfNull(prototypePolicy);if(!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return OpenInternal(directory,policy,registry,faults,clock,true,prototypePolicy);}
+    private static FreshCombatQuestStore OpenInternal(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null)
     {
-        string profileName=field?FieldProfile:Profile;string combatPolicy=field?FieldCombatPolicySha256:CombatPolicySha256;
+        string profileName=prototypePolicy?.SaveProfile??(field?FieldProfile:Profile);string combatPolicy=prototypePolicy is null?(field?FieldCombatPolicySha256:CombatPolicySha256):PrototypeCombatPolicySha256(prototypePolicy);
         _=Levels.Value.At(1);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(policy);string root=CheckedRoot(directory);
         if(!Directory.Exists(root))throw new InvalidDataException("quest_store_missing_not_auto_created");
         ValidateDirectory(root);byte[] preliminary=ReadFile(root,MarkerName,4096);var preMarker=Parse<Marker>(preliminary);
@@ -103,13 +111,13 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
             }
             byte[] bytes=ReadFile(root,last!.AggregateFile,MaximumAggregateBytes);
             if(Codec.Hash(bytes)!=last.AggregateSha256)throw new InvalidDataException("quest_store_aggregate_hash");
-            var snapshot=DecodeAggregate(bytes,marker,last,policy,registry,root);
-            ValidateLevelHistory(root,marker,policy,registry,snapshot);
+            var snapshot=DecodeAggregate(bytes,marker,last,policy,registry,root,prototypePolicy:prototypePolicy);
+            ValidateLevelHistory(root,marker,policy,registry,snapshot,prototypePolicy);
             // A process may have died after rename but before its directory sync. Make the surviving
             // canonical publication synced under the selected contract before exposing recovery.
             // Windows explicitly promises process-crash recovery only; directory sync is a no-op.
             SyncDirectory(root);
-            return new(root,policy,lease,marker,snapshot,previous,bytes,faults,registry,clock);
+            return new(root,policy,lease,marker,snapshot,previous,bytes,faults,registry,clock,prototypePolicy);
         }
         catch{lease.Dispose();throw;}
     }
@@ -165,7 +173,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         byte[] bytes=AggregateBytes(next,current.CharacterId,current.Name,position,inventory,quest,combat,killQuest,guideQuest,maps,connectionGeneration.Value,mapHashes,levelProgress,marker.Profile);string aggregateHash=Codec.Hash(bytes),inventoryHash=QuestModel.InventorySha256(inventory);
         var record=NewRecord(next,commitHash,aggregateHash,quest.CheckpointSha256,inventoryHash,marker.Profile);byte[] commitBytes=Bytes(record);
         // Verify every proposed complete aggregate can be decoded before any write becomes authoritative.
-        var nextState=DecodeAggregate(bytes,marker,record,policy,registry,root,maps,current.Maps,currentMapHashes);
+        var nextState=DecodeAggregate(bytes,marker,record,policy,registry,root,maps,current.Maps,currentMapHashes,prototypePolicy);
         var payloads=maps.Where(x=>!current.Maps.TryGetValue(x.Key,out var old)||!ReferenceEquals(old,x.Value)).Select(x=>Bytes(x.Value)).Select(b=>(Bytes:b,Hash:Codec.Hash(b))).ToArray();
         if(Directory.EnumerateFiles(root).Sum(f=>new FileInfo(f).Length)>MaximumStoreBytes-bytes.Length-commitBytes.Length-payloads.Where(p=>!File.Exists(Path.Combine(root,"map-"+p.Hash+".json"))).Sum(p=>(long)p.Bytes.Length))throw Conflict("aggregate_append_byte_budget");
         try
@@ -189,11 +197,11 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         byte[] bytes=Bytes(new Aggregate{SchemaVersion=5,Profile=profileName,DurabilityContract=QuestStoreDurability.ContractId,PolicySha256=PinnedPolicy.RequiredSha256,StoreRevision=revision,CharacterId=id,Name=name,Position=position,Inventory=inventory,QuestSnapshot=model.RootElement.Clone(),KillQuest=killQuest,GuideQuest=guideQuest,MapHashes=mapHashes??maps.ToImmutableSortedDictionary(x=>x.Key,x=>Codec.Hash(Bytes(x.Value))),ConnectionGeneration=connectionGeneration,RegistrySha256=All31Registry.FileSha256,LevelProgress=levelProgress??LevelProgress.Fresh});
         if(bytes.Length>MaximumAggregateBytes)throw new InvalidDataException("quest_store_aggregate_budget");return bytes;
     }
-    private static CombatQuestSnapshot DecodeAggregate(byte[] bytes,Marker marker,CommitRecord record,PinnedPolicy policy,All31Registry registry,string directory,ImmutableSortedDictionary<uint,CombatMutation>? suppliedMaps=null,ImmutableSortedDictionary<uint,CombatMutation>? previousMaps=null,ImmutableSortedDictionary<uint,string>? previousHashes=null)
+    private static CombatQuestSnapshot DecodeAggregate(byte[] bytes,Marker marker,CommitRecord record,PinnedPolicy policy,All31Registry registry,string directory,ImmutableSortedDictionary<uint,CombatMutation>? suppliedMaps=null,ImmutableSortedDictionary<uint,CombatMutation>? previousMaps=null,ImmutableSortedDictionary<uint,string>? previousHashes=null,PrototypeRuntimePolicy? prototypePolicy=null)
     {
         var a=Parse<Aggregate>(bytes);if(a.SchemaVersion!=5||a.Profile!=marker.Profile||a.DurabilityContract!=marker.DurabilityContract||a.PolicySha256!=policy.Sha256||a.StoreRevision!=record.Sequence||a.CharacterId!=marker.CharacterId||a.RegistrySha256!=All31Registry.FileSha256)throw new InvalidDataException("quest_store_aggregate_profile");
         var maps=LoadMaps(directory,a.MapHashes,suppliedMaps,previousMaps,previousHashes);var combat=maps.GetValueOrDefault((uint)a.Position.MapId)?.After;var killQuest=a.KillQuest with{LastCombatMutation=maps.GetValueOrDefault((uint)a.Position.MapId)};
-        ValidatePosition(a.Position);if(marker.Profile==FieldProfile&&a.Position.MapId!=3)throw Conflict("field_profile_map3_only");var inventory=CheckedInventory(a.Inventory);
+        ValidatePosition(a.Position);if((marker.Profile==FieldProfile||prototypePolicy is not null)&&a.Position.MapId!=3)throw Conflict("field_profile_map3_only");var inventory=CheckedInventory(a.Inventory);
         if(QuestModel.InventorySha256(inventory)!=record.InventorySha256)throw new InvalidDataException("quest_store_inventory_identity");
         var state=QuestModel.Restore(policy,System.Text.Encoding.UTF8.GetBytes(a.QuestSnapshot.GetRawText()),record.QuestCheckpointSha256);
         // The model exposes custom fixtures for tests; this store never admits them as a live profile
@@ -201,7 +209,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         var g=state.Genesis;
         if(g.Name!="新侠客"||g.Level!=1||g.CareerEnum!=1||g.Sect!=0||g.InitialExperience!=0||g.Inventory.Count!=0)throw new InvalidDataException("quest_store_fresh_genesis_seed_required_no_import");
         if(a.Name!=state.Genesis.Name)throw new InvalidDataException("quest_store_name_not_single_authority");
-        if(a.ConnectionGeneration<0||maps.Count>0&&a.ConnectionGeneration<1)throw Conflict("saved_connection_fence");ValidatePartitions(maps,combat,a.Position,registry,a.CharacterId,previousMaps,marker.Profile==FieldProfile);ValidateKillQuest(killQuest,combat,state,a.StoreRevision,policy,maps);
+        if(a.ConnectionGeneration<0||maps.Count>0&&a.ConnectionGeneration<1)throw Conflict("saved_connection_fence");ValidatePartitions(maps,combat,a.Position,registry,a.CharacterId,previousMaps,marker.Profile==FieldProfile,prototypePolicy);ValidateKillQuest(killQuest,combat,state,a.StoreRevision,policy,maps);
         ValidateGuideQuest(a.GuideQuest,killQuest,a.StoreRevision);
         ValidateLevelProgress(a.LevelProgress,state.Experience+(killQuest.RewardReceipt?.ExperienceDelta??0)+(a.GuideQuest.RewardReceipt?.ExperienceDelta??0),a.StoreRevision,a.CharacterId);
         return new(a.StoreRevision,Codec.Hash(bytes),a.CharacterId,a.Name,a.Position,inventory,state,record.InventorySha256,combat,killQuest,a.GuideQuest,maps,a.ConnectionGeneration){LevelProgress=a.LevelProgress};

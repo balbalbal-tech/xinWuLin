@@ -1,10 +1,12 @@
 using System.Collections.ObjectModel;
 using XinWuLin.All31SourceMonsters;
 namespace Jianxia2.Client.Business;
+public sealed record NewAll31ClientPrototypeRuntimeRule(uint PrototypeId,uint ModelId,double MaximumLeash);
 public sealed class NewAll31ClientMapRegistry
 {
  public uint MapId{get;}public uint RuntimeMapId=>1000000+MapId;
  public string SubsetSha256{get;}
+ public string? RuntimePrototypePolicyId{get;private set;}
  public IReadOnlyDictionary<uint,MonsterRow> Candidates{get;}
  public IReadOnlyDictionary<uint,MonsterRow> ReadOnly{get;}
  private static readonly Dictionary<uint,string> Subsets=new(){
@@ -56,6 +58,24 @@ public sealed class NewAll31ClientMapRegistry
   var semantic=new{RegistrySha256=All31Registry.FileSha256,PolicyId,MapId=mapId,SourceRows=registry.ForMap(mapId).OrderBy(x=>x.EntityId).ToArray()};
   string subset=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(semantic))).ToLowerInvariant();
   return new(registry,mapId,subset);
+ }
+ // Separate generic-v2 source/allow-set identity. Never downgrade to the v1 40-actor runtime policy.
+ // Shape/order mirrors actual Core PrototypeRuntimePolicy; acceptance must compare its real DLL in tests.
+ public static NewAll31ClientMapRegistry ForConfiguredField(All31Registry registry,uint mapId,string mode,string sourcePolicyIdentity,IReadOnlyCollection<NewAll31ClientPrototypeRuntimeRule> rules)
+ {
+  ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(rules);
+  if(mapId!=3||mode!=Jianxia2.Shared.ConfiguredWorld.NewConfiguredFieldPresentationV2.Mode||!Jianxia2.Shared.ConfiguredWorld.NewConfiguredFieldPresentationV2.Hex(sourcePolicyIdentity,64))throw new InvalidDataException("field_v2_registry_explicit_source_policy");
+  var owned=rules.ToArray();if(owned.Length is <1 or >16||owned.Any(r=>r is null)||owned.Select(r=>r.PrototypeId).Distinct().Count()!=owned.Length)throw new InvalidDataException("field_v2_registry_rules");var allowed=new Dictionary<uint,MonsterRow>();
+  foreach(var rule in owned)
+  {
+   if(rule.PrototypeId==0||rule.ModelId==0||!double.IsFinite(rule.MaximumLeash)||rule.MaximumLeash is <2 or >12)throw new InvalidDataException("field_v2_registry_rule_budget");
+   var rows=registry.ForMap(3).Where(x=>x.PrototypeId==rule.PrototypeId&&x.ModelId==rule.ModelId&&x.MapId==3&&x.RuntimeMapId==1000003&&x.SourceMapType==1&&x.Role=="Monster"&&x.SourceTable=="creature_spawn"&&x.SourceJoinCombat&&!x.SourceUndead&&!x.Placeholder).ToArray();if(rows.Length==0)throw new InvalidDataException("field_v2_registry_empty_rule");foreach(var row in rows)allowed.Add(row.EntityId,row);
+  }
+  if(allowed.Count is <1 or >96)throw new InvalidDataException("field_v2_registry_entity_budget");
+  static string Hash<T>(T value)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(value))).ToLowerInvariant();
+  const string Family="NEW-map3-canonical-prototype-runtime-hit-v2";
+  string identity=Hash(new{Version=2,Family,MapId=3u,SourcePolicyIdentity=sourcePolicyIdentity,Rules=owned.OrderBy(r=>r.PrototypeId).ToArray(),AllowedSourceRows=allowed.Values.OrderBy(r=>r.EntityId).ToArray()});string PolicyId=Family+":"+identity;
+  string subset=Hash(new{RegistrySha256=All31Registry.FileSha256,PolicyId,MapId=mapId,SourceRows=registry.ForMap(mapId).OrderBy(x=>x.EntityId).ToArray()});return new(registry,mapId,subset){RuntimePrototypePolicyId=PolicyId};
  }
  private NewAll31ClientMapRegistry(All31Registry registry,uint mapId,string fieldSubset):this(registry,mapId){SubsetSha256=fieldSubset;}
  public string ReadOnlyReason(uint id)=>ReadOnly.TryGetValue(id,out var row)?(row.SourceUndead?"来源标记不死：当前NEW模式只读，不生成HP或击杀":"来源标记不可参战：当前NEW模式只读，不生成HP或击杀"):"当前地图没有此可攻击来源实体";

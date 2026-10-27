@@ -18,18 +18,20 @@ public sealed partial class WorldCombatCore:IDisposable
          Checkpoint=mutation.AfterCheckpoint;CombatRevision=mutation.After.Revision;HpBefore=hpBefore;}
     }
     private readonly IServerRuntimeTargetPose? runtimePoses;
+    private readonly PrototypeRuntimePolicy? prototypePolicy;
     private readonly object gate=new();private readonly ICombatJournal journal;private readonly IServerHitGeometry geometry;
     private readonly TimeProvider time;private readonly long started;private readonly long logicalTimeFloor;private readonly Dictionary<string,DeathReceipt> issued=new(StringComparer.Ordinal);
     private CombatSnapshot state;private string checkpoint;private OwnerHandle? owner;
     private double ownerX,ownerZ;private bool ownerAlive;private long worldRevision,lastRequest,lastObserved;
     private bool closed,faulted,inExternalCall;
+    public PrototypeRuntimePolicy? RuntimePrototypePolicy=>prototypePolicy;
     public bool IsFaulted{get{lock(gate)return faulted;}}
     public string Checkpoint{get{lock(gate)return checkpoint;}}
     public CombatSnapshot Snapshot(){lock(gate){RequireReadable();return state;}}
     private WorldCombatCore(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long epoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,TimeProvider time,IServerRuntimeTargetPose? runtimePoses=null)
     {
         if(epoch<1||!ValidIdentity(characterId))throw new InvalidDataException("combat_owner_epoch");
-        this.journal=journal;this.geometry=geometry;this.time=time;this.runtimePoses=runtimePoses;
+        this.journal=journal;this.geometry=geometry;this.time=time;this.runtimePoses=runtimePoses;prototypePolicy=registry.PrototypePolicy;
         RequirePoseBinding(registry.PolicyId,journal,runtimePoses);started=time.GetTimestamp();logicalTimeFloor=0;
         if(roster.Count!=registry.Monsters.Count)throw new InvalidDataException("combat_roster_count");
         var observed=roster.ToDictionary(x=>x.Identity.EntityId);
@@ -49,6 +51,8 @@ public sealed partial class WorldCombatCore:IDisposable
     {ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(authoritativeRoster);ArgumentNullException.ThrowIfNull(authenticatedCharacterId);ArgumentNullException.ThrowIfNull(journal);ArgumentNullException.ThrowIfNull(geometry);return new(registry,authoritativeRoster,mapEpoch,authenticatedCharacterId,journal,geometry,time??TimeProvider.System);}
     public static WorldCombatCore CreateRuntimeField(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long mapEpoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,IServerRuntimeTargetPose poses,TimeProvider? time=null)
     {ArgumentNullException.ThrowIfNull(poses);if(registry.PolicyId!=FieldRuntimeCombatPolicy.Id)throw new InvalidDataException("field_registry_required");return new(registry,roster,mapEpoch,characterId,journal,geometry,time??TimeProvider.System,poses);}
+    public static WorldCombatCore CreateRuntimePrototypeField(CombatMapRegistry registry,IReadOnlyCollection<RuntimeMonsterObservation> roster,long mapEpoch,string characterId,ICombatJournal journal,IServerHitGeometry geometry,IServerRuntimeTargetPose poses,TimeProvider? time=null)
+    {ArgumentNullException.ThrowIfNull(poses);if(registry.PrototypePolicy is null||registry.PolicyId!=registry.PrototypePolicy.PolicyId)throw new InvalidDataException("prototype_registry_required");return new(registry,roster,mapEpoch,characterId,journal,geometry,time??TimeProvider.System,poses);}
     // Exact in-process source ownership only; strings or a deserialized query are not proof.
     public bool OwnsRuntimePoseSource(IServerRuntimeTargetPose source)
     {lock(gate)return !closed&&!faulted&&source is not null&&ReferenceEquals(runtimePoses,source);}
@@ -57,7 +61,7 @@ public sealed partial class WorldCombatCore:IDisposable
     private static void RequirePoseBinding(string policyId,ICombatJournal journal,IServerRuntimeTargetPose? poses)
     {
         if(policyId==NewCombatPolicy.Id){if(poses is not null)throw new InvalidDataException("legacy_pose_extension_forbidden");return;}
-        if(policyId!=FieldRuntimeCombatPolicy.Id||poses is null||journal is not IRuntimePoseCombatJournal owned||!ReferenceEquals(owned.RuntimePoseSource,poses))throw new InvalidDataException("field_owned_journal_pose_binding");
+        if((policyId!=FieldRuntimeCombatPolicy.Id&&!PrototypeRuntimePolicy.IsPolicyId(policyId))||poses is null||journal is not IRuntimePoseCombatJournal owned||!ReferenceEquals(owned.RuntimePoseSource,poses))throw new InvalidDataException("field_owned_journal_pose_binding");
     }
     // Call ONLY after real Host authentication. No protocol is permitted to deserialize/construct a handle.
     public OwnerHandle BindAuthenticatedOwner(string characterId)
@@ -92,8 +96,8 @@ public sealed partial class WorldCombatCore:IDisposable
             {
                 RuntimeTargetPoseObservation? pose=null;var query=new RuntimeTargetPoseQuery(this,state.InstanceId,state.MapId,state.MapEpoch,target);
                 try{inExternalCall=true;pose=runtimePoses.Capture(query);}catch{return new("Rejected:runtime_pose");}finally{inExternalCall=false;}
-                if(!FieldRuntimeCombatPolicy.PoseValid(query,pose)||pose!.PoseRevision!=expectedPoseRevision)return new("Rejected:runtime_pose");
-                targetX=pose.X;targetZ=pose.Z;runtimeHit=new(FieldRuntimeCombatPolicy.Id,worldRevision,ownerX,ownerZ,pose);
+                if(!(prototypePolicy?.PoseValid(query,pose)??FieldRuntimeCombatPolicy.PoseValid(query,pose))||pose!.PoseRevision!=expectedPoseRevision)return new("Rejected:runtime_pose");
+                targetX=pose.X;targetZ=pose.Z;runtimeHit=new(state.PolicyId,worldRevision,ownerX,ownerZ,pose);
             }
             double dx=ownerX-targetX,dz=ownerZ-targetZ;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new("Rejected:range");
             bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,targetX,targetZ));}catch{admitted=false;}finally{inExternalCall=false;}

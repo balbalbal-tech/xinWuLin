@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "profile": "NEW-configured-field-prototype-policy-v2",
+  "enabled": false,
+  "mapId": 3,
+  "rules": [
+    {
+      "prototypeId": 1183,
+      "sourceModelId": 4058,
+      "presentationKind": "SourceBoundOriginal",
+      "contactRange": 1.5,
+      "windupMilliseconds": 500,
+      "recoveryMilliseconds": 500,
+      "cooldownMilliseconds": 1000,
+      "movementSpeed": 2.4,
+      "leashRange": 12
+    },
+    {
+      "prototypeId": 1184,
+      "sourceModelId": 4050,
+      "presentationKind": "NEW-Wulai-placeholder",
+      "contactRange": 1.5,
+      "windupMilliseconds": 500,
+      "recoveryMilliseconds": 500,
+      "cooldownMilliseconds": 1500,
+      "movementSpeed": 2.4,
+      "leashRange": 12
+    }
+  ]
+}

@@ -22,12 +22,15 @@ public partial class NewConfiguredWorldMain
         bool enabled=options?.FieldAiEnabled==true;if(fieldAiNotice is not null)fieldAiNotice.Visible=enabled;
         if(fieldAiNotice is not null)fieldAiNotice.Text=PlayerHealthEnabled?"NEW map3实验 · 会话生命100 / 接触伤害10（非原版）\n死亡须显式复活；重连满血/不扣经验物品是NEW规则":FieldAiNotice;
         worldMap?.SetExperimentalMapLock(enabled?3u:null,enabled?FieldMapRestrictionNotice:"");
+        if(options?.FieldAiV2Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text=$"NEW map3多原型实验 · 配置{fieldAiV2Policy?.Actors.Count??0}个原身份\n1184使用无赖占位动作，非原版模型/技能；完整分页后才显示\n"+(PlayerHealthEnabled?"会话生命100 / 接触伤害10（非原版）；死亡须显式复活":"当前测试未启用受伤；怪物不扣玩家HP");
     }
     private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;
     private NewFieldAiClientScope? CurrentFieldAiScope=>options?.FieldAiEnabled==true&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==3&&all31Client.HasPublished&&all31Client.InstanceId.Length==32
         ?new(generation,fieldAiServerGeneration,3,1_000_003,position.MapEpoch,all31Client.InstanceId):null;
     private void AdmitFieldAiJoin(NewConfiguredWorldJoinResult value)
     {
+        if(options?.FieldAiV2Enabled==true){AdmitFieldAiV2Join(value);return;}
+        if(value.FieldAiPolicyIdentity is not null)throw new InvalidDataException("field_v1_unexpected_policy_identity");
         bool wanted=options?.FieldAiEnabled==true;
         if((value.FieldAiMode??"")!=(wanted?NewConfiguredFieldAiProtocol.Mode:"")||(wanted?value.FieldAiConnectionGeneration is null or <=0:value.FieldAiConnectionGeneration is not null))
             throw new InvalidDataException("field_ai_join_not_mutually_negotiated");
@@ -35,6 +38,7 @@ public partial class NewConfiguredWorldMain
     }
     private void ObserveFieldAiHealth()
     {
+        if(options?.FieldAiV2Enabled==true){ObserveFieldAiV2Health();return;}
         if(CurrentFieldAiScope is not{} scope||all31MapRegistry is null){ClearFieldAiMap();return;}
         if(fieldAiScope!=scope)
         {
@@ -53,6 +57,7 @@ public partial class NewConfiguredWorldMain
     }
     private void TickFieldAi()
     {
+        if(options?.FieldAiV2Enabled==true){TickFieldAiV2();return;}
         if(!PlayerHealthAllowsAction){if(fieldAiScope is not null)ClearFieldAiMap();return;}
         if(CurrentFieldAiScope is not{} scope||position is null){if(fieldAiScope is not null)ClearFieldAiMap();return;}
         if(fieldAiScope!=scope)ObserveFieldAiHealth();
@@ -88,12 +93,14 @@ public partial class NewConfiguredWorldMain
     private bool FieldAiAttackPose(uint entity,out long? poseRevision)
     {
         poseRevision=null;
+        if(options?.FieldAiV2Enabled==true)return FieldAiV2AttackPose(entity,out poseRevision);
         if(options?.FieldAiEnabled!=true||position?.ClientMapId!=3||all31MapRegistry is null||!all31MapRegistry.Candidates.TryGetValue(entity,out var source)||source.PrototypeId!=1183)return true;
         if(CurrentFieldAiScope is not{} scope||fieldAiScope!=scope||!all31Client.Published.TryGetValue(entity,out var life)||!fieldAi.TryCurrentPoseRevision(scope,entity,life.Generation,life.TargetRevision,FieldAiNow,out long revision))return false;
         poseRevision=revision;return true;
     }
     private void ClearFieldAiMap()
     {
+        ClearFieldAiV2Map();
         foreach(var actor in fieldAiActors.Values)if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.CancelNewFieldAiPresentation();
         fieldAiActors.Clear();fieldAi.Clear();fieldAiScope=null;fieldAiPollAt=-1;
     }
