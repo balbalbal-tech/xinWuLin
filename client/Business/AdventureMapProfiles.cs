@@ -20,8 +20,10 @@ internal static class AdventureMapProfiles
         "res://assets/maps/10008_quanzhoufuxi/combat-test-map.json", 43.047934, 50.666993, 1000, 1000);
     internal static AdventureMapProfile? Find(int gsMap, int clientMap) => (gsMap, clientMap) switch
     { (100, 10025) => Quanzhou, (204, 10007) => Shaolin, (105, 10008) => CombatTest, _ => null };
+    // Envelope shape only for105; AdventureView must verify its owned local snapshot before Ready.
     internal static bool Matches(int gsMap, int clientMap, string policy, int version, string navigation) =>
-        Find(gsMap, clientMap) is { } profile && profile.Policy == policy && profile.Version == version && profile.NavigationHash == navigation;
+        Find(gsMap, clientMap) is { } profile && profile.Policy == policy && profile.Version == version &&
+        (gsMap==105?LegacyCombatNavigationSnapshot.IsIdentity(navigation):profile.NavigationHash == navigation);
     internal static bool Same(AdventureMovementState a, AdventureMovementState b) => a.GsMap == b.GsMap && a.ClientMap == b.ClientMap &&
         a.PolicyId == b.PolicyId && a.PolicyVersion == b.PolicyVersion && a.NavigationSha256 == b.NavigationSha256;
     internal static bool Matches(AdventureWorldState world, AdventureMovementState movement) =>

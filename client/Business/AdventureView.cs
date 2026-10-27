@@ -83,17 +83,20 @@ internal partial class AdventureView : Node3D
             var profile = AdventureMapProfiles.Find(key.GsMap, key.ClientMap) ?? throw new InvalidDataException("adventure_unknown_map");
             if (!AdventureMapProfiles.Matches(key.GsMap, key.ClientMap, key.Policy, key.PolicyVersion, key.Navigation)) throw new InvalidDataException("adventure_profile_mismatch");
             var mapAssets = await Task.Run(() => {
-                string path = FactionTravelAssets.VerifyMap(project, profile, stop);
+                CombatTestMapSnapshot? combat=key.GsMap==105?CombatTestMapAssets.VerifyMapSnapshot(project,stop):null;
+                combat?.RequireNavigation(key.Navigation);
+                string path = combat?.MapPath??FactionTravelAssets.VerifyMap(project, profile, stop);
                 AdventureAvatarAssets.Verify(project,key.Appearance,key.Gender,stop); AdventureAvatarAssets.Verify(project,1011,"male",stop); AdventureAvatarAssets.Verify(project,10212,"female",stop);
                 if (key.GsMap == 100) AdventureNpcAssets.Verify(project, stop);
                 FactionTravelAssets.VerifyNpcs(project, key.GsMap, stop);
-                return (Path: path, Transfers: StaticTransferAssets.Load(project, key.GsMap, key.ClientMap, stop));
+                return (Path: path, Combat:combat, Transfers: StaticTransferAssets.Load(project, key.GsMap, key.ClientMap, stop));
             }, stop);
             if (BeforeBuild is { } before) await before(stop);
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             candidate = new Node3D { Name = "AdventureCandidate", Visible = false }; AddChild(candidate); CreatedScenes++;
             candidate.AddChild(new WorldEnvironment { Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("203c3c"), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 1 } });
-            var map = new MapLoader(); candidate.AddChild(map); map.LoadMap(mapAssets.Path);
+            var map = new MapLoader(); candidate.AddChild(map);
+            if(mapAssets.Combat is{} combatSnapshot)map.LoadCombatTestMap(mapAssets.Path,combatSnapshot);else map.LoadMap(mapAssets.Path);
             if (map.MapId != key.ClientMap) throw new InvalidDataException("adventure_map_mismatch");
             var player = new ActorView(); candidate.AddChild(player);
             player.Initialize(key.Character, name, AdventureAvatarAssets.Model(key.Appearance,key.Gender), Colors.White, nativePresentation: true);

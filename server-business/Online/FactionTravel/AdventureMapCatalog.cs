@@ -17,6 +17,11 @@ internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinT
     // The host supplies this profile only for an explicitly initialized isolated test world.
     internal static readonly AdventureMapDescriptor CombatTest = new(105, 10008, "泉州府西·战斗测试", CombatTestMapProfile.Id,
         CombatTestMapProfile.Revision, CombatTestMapProfile.SemanticSha256, CombatTestMapProfile.NavigationBinarySha256);
+    private AdventureMapDescriptor LoadedCombatTest => combatTest is null?throw new InvalidDataException("combat_test_navigation_profile_required"):
+        CombatTest with{SemanticSha256=combatTest.Snapshot.SemanticIdentity,NavigationSha256=combatTest.Snapshot.NavigationIdentity};
+    internal string CombatNavigationGeometryIdentity=>combatTest?.Snapshot.GeometryIdentity??throw new InvalidDataException("combat_test_navigation_profile_required");
+    internal void RequireCombatNavigationGeometry(string? saved)
+    {if(combatTest is null)throw new InvalidDataException("combat_test_navigation_profile_required");combatTest.Snapshot.RequireSavedGeometry(saved);}
     internal bool CombatTestLoaded => combatTest is not null;
     internal bool ShaolinLoaded => shaolin is not null;
     internal AdventureNavigation QuanzhouNavigation => quanzhou;
@@ -36,7 +41,7 @@ internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinT
     {
         100 => Quanzhou,
         204 when shaolin is not null => Shaolin,
-        105 when combatTest is not null => CombatTest,
+        105 when combatTest is not null => LoadedCombatTest,
         _ => throw new InvalidOperationException("travel_map_profile_unavailable")
     };
     internal bool BindingMatches(StoredAdventurePlayer p) => p.Position.Map switch

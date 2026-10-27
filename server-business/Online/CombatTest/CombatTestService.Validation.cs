@@ -27,6 +27,7 @@ internal sealed partial class CombatTestService
         if (state.CombatTestWorld is not { } w) return;
         if (w.PolicyId != CombatTestContract.Policy || !Token(w.WorldId) || w.CreatedUnixMs < 0 ||
             w.ApproachRulesSha256 is not null&&!AdventureInitialPolicy.HashValid(w.ApproachRulesSha256) ||
+            w.NavigationGeometryIdentity is not null&&!LegacyCombatNavigationSnapshot.IsIdentity(w.NavigationGeometryIdentity) ||
             w.Players is null || w.Players.Count > MaximumPlayers || state.Characters.Count != state.AdventurePlayers.Count ||
             state.Characters.Values.Any(c => c.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind))
             throw new InvalidDataException("combat_test_world_schema");

@@ -22,27 +22,10 @@ internal sealed class CombatTestMapProfile
     internal static readonly AdventurePosition Arrival = new(GsMap, AnchorGsX * AdventurePosition.Scale, AnchorGsY * AdventurePosition.Scale);
     internal static readonly AdventurePosition ReturnAnchor = AdventureNavigation.NewSpawn;
     private readonly NavigationMesh mesh;
-    private CombatTestMapProfile(NavigationMesh mesh) => this.mesh = mesh;
-
+    internal LegacyCombatNavigationSnapshot Snapshot {get;}
+    private CombatTestMapProfile(LegacyCombatNavigationSnapshot snapshot){Snapshot=snapshot;mesh=snapshot.Navigation;}
     internal static CombatTestMapProfile Load(string path)
-    {
-        byte[] data = CombatTestMapCatalog.ReadVerified(path, 48208, NavigationBinarySha256);
-        using var doc = JsonDocument.Parse(NavigationMesh.DecodePayload(data, true));
-        var nav = doc.RootElement.GetProperty("navigation"); var source = nav.GetProperty("source");
-        if (doc.RootElement.GetProperty("schemaVersion").GetInt32() != 1 ||
-            nav.GetProperty("kind").GetString() != "unity-native-navmesh-v16" ||
-            source.GetProperty("commit").GetString() != "10997606fbcb870f23762487239e6a5fa9f7db72" ||
-            source.GetProperty("scene").GetString() != "Assets/AssetUse/Scene/10008_quanzhoufuxi.unity" ||
-            source.GetProperty("asset").GetString() != "Assets/NavMeshData/NavMesh_21.asset" ||
-            source.GetProperty("sha256").GetString() != NavigationSourceSha256 ||
-            nav.GetProperty("polygons").EnumerateArray().Any(p => p.GetProperty("flags").GetInt32() != 1))
-            throw new InvalidDataException("combat_test_navigation_provenance");
-        var mesh = NavigationMesh.FromJson(nav);
-        var result = new CombatTestMapProfile(mesh);
-        if (!mesh.IsNative || mesh.PolygonCount != 1225 || !result.Contains(Arrival))
-            throw new InvalidDataException("combat_test_navigation_arrival");
-        return result;
-    }
+        =>new(LegacyCombatNavigationSnapshot.Capture(ResourceAssetBytes.ReadFile(path,LegacyCombatNavigationSnapshot.MaximumEncodedBytes)));
 
     internal static bool ValidFixed(AdventurePosition p) => p.Map == GsMap &&
         p.XQ16 is >= AdventurePosition.Scale and <= 100000 * AdventurePosition.Scale &&

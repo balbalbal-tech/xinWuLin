@@ -49,12 +49,22 @@ public partial class MapLoader : Node3D
         if((ulong)bytes.Length!=length||input.GetLength()!=length)throw new InvalidDataException("configured_world_asset_changed");
         Jianxia2.Shared.ConfiguredWorld.NewConfiguredWorldAssetBudget.Validate(resourcePath,bytes);return bytes;
     }
-    private void LoadMapCore(string mapPath,bool configuredWorld,string? expectedNavigationIdentity=null)
+    // Explicit legacy combat snapshot entry; no sidecar is reopened after admission.
+    internal void LoadCombatTestMap(string mapPath,Jianxia2.Client.Business.CombatTestMapSnapshot snapshot)
     {
-        if (!Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException("Converted map is missing", mapPath);
+        ArgumentNullException.ThrowIfNull(snapshot);
+        if(!string.Equals(mapPath,snapshot.MapPath,StringComparison.Ordinal))throw new InvalidDataException("combat_map_snapshot_path");
+        LoadMapOwnedCore(mapPath,false,null,snapshot);
+    }
+    private void LoadMapCore(string mapPath,bool configuredWorld,string? expectedNavigationIdentity=null)
+        =>LoadMapOwnedCore(mapPath,configuredWorld,expectedNavigationIdentity,null);
+
+    private void LoadMapOwnedCore(string mapPath,bool configuredWorld,string? expectedNavigationIdentity,Jianxia2.Client.Business.CombatTestMapSnapshot? combatSnapshot)
+    {
+        if (combatSnapshot is null && !Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException("Converted map is missing", mapPath);
         // Prepare CPU-only inputs before retiring this loader's existing map.
         // Caller scope retirement and GPU/resource failures remain caller-owned.
-        using var doc = configuredWorld ? JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(ReadConfiguredWorldAsset(mapPath))) : JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
+        using var doc = combatSnapshot is not null ? combatSnapshot.ParseMap() : configuredWorld ? JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(ReadConfiguredWorldAsset(mapPath))) : JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
         var root = doc.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1) throw new InvalidOperationException("Unsupported converted-map schema");
         int preparedMapId = root.GetProperty("id").GetInt32();
@@ -67,20 +77,21 @@ public partial class MapLoader : Node3D
         int preparedVisibleTileCellCount = statistics.TryGetProperty("visibleTileCells", out var visibleCells) ? visibleCells.GetInt32() : 0;
         int preparedTilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
         string nativePath = mapPath.GetBaseDir() + "/navigation.json.gz";
-        if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
+        if (combatSnapshot is null && !Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
         // Own one read snapshot: the negotiated identity covers the exact navigation consumed below.
-        byte[] nativeSnapshot=configuredWorld ? ReadConfiguredWorldAsset(nativePath) : Godot.FileAccess.GetFileAsBytes(nativePath);
+        byte[] nativeSnapshot=combatSnapshot is not null ? Array.Empty<byte>() : configuredWorld ? ReadConfiguredWorldAsset(nativePath) : Godot.FileAccess.GetFileAsBytes(nativePath);
         if(expectedNavigationIdentity is not null&&Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.NavigationIdentity(nativeSnapshot,true)!=expectedNavigationIdentity)
             throw new InvalidDataException("configured_world_navigation_identity_changed");
-        using var nativeDocument = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(nativeSnapshot);
+        using var nativeDocument = combatSnapshot is not null ? combatSnapshot.ParseNavigation() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(nativeSnapshot);
         var nav = nativeDocument.RootElement.GetProperty("navigation");
         string groundPath=mapPath.GetBaseDir()+"/ground.json.gz";
-        if(!Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException("Source ground colliders are missing",groundPath);
-        using var groundDocument=Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(groundPath) : Godot.FileAccess.GetFileAsBytes(groundPath));
+        if(combatSnapshot is null && !Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException("Source ground colliders are missing",groundPath);
+        using var groundDocument=combatSnapshot is not null ? combatSnapshot.ParseGround() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(groundPath) : Godot.FileAccess.GetFileAsBytes(groundPath));
         string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
-        if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
-        using var rendering = Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));
-        Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
+        if (combatSnapshot is null && !Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
+        using var rendering = combatSnapshot is not null ? combatSnapshot.ParseRendering() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));
+        if(combatSnapshot is not null)combatSnapshot.ValidateBundleIdentity(root,nativeDocument.RootElement,groundDocument.RootElement,rendering.RootElement);
+        else Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
         var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
         var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
         if (!preparedNavigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");

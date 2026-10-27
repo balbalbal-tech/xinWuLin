@@ -15,12 +15,14 @@ internal sealed partial class BusinessStore
         {
             if (State.CombatTestWorld.ApproachRulesSha256 != approachRulesSha256)
                 throw new InvalidDataException("combat_test_approach_fresh_history_required");
+            if(_travelMaps is null)throw new InvalidDataException("combat_test_navigation_profile_required");
+            _travelMaps.RequireCombatNavigationGeometry(State.CombatTestWorld.NavigationGeometryIdentity);
             CombatTestService.Validate(State); return;
         }
         if (State.Characters.Count != 0 || State.AdventurePlayers.Count != 0 || State.Gameplay.Actors.Count != 0)
             throw new InvalidDataException("combat_test_empty_save_required");
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
-        next.CombatTestWorld = new() { WorldId = Guid.NewGuid().ToString("N"), CreatedUnixMs = now, ApproachRulesSha256 = approachRulesSha256 };
+        next.CombatTestWorld = new() { WorldId = Guid.NewGuid().ToString("N"), CreatedUnixMs = now, ApproachRulesSha256 = approachRulesSha256, NavigationGeometryIdentity = _travelMaps?.CombatNavigationGeometryIdentity??throw new InvalidDataException("combat_test_navigation_profile_required") };
         Write(next); State.CombatTestWorld = next.CombatTestWorld;
     }
     internal void CommitCombatTest(OnlineState proposal, Action publish, Action validateContext)

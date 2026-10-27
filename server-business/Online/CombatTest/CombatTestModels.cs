@@ -9,6 +9,8 @@ internal sealed class StoredCombatTestWorld
     [JsonRequired] public long CreatedUnixMs { get; set; }
     // Creation-only identity: never added to an existing world.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ApproachRulesSha256 { get; set; }
+    // Fresh isolated-world identity. A missing legacy field is never auto-filled.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NavigationGeometryIdentity {get;set;}
     [JsonRequired] public Dictionary<uint, StoredCombatTestPlayer> Players { get; set; } = [];
 }
 internal sealed class StoredCombatTestPlayer

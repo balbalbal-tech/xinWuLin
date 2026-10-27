@@ -12,17 +12,17 @@ internal static class CombatTestMapAssets
     private const string Folder = "assets/maps/10008_quanzhoufuxi/";
     private static readonly Regex Texture = new("^[0-9a-f]{32}$", RegexOptions.CultureInvariant);
     internal static string VerifyMap(string project, CancellationToken stop)
+        =>VerifyMapSnapshot(project,stop).MapPath;
+    internal static CombatTestMapSnapshot VerifyMapSnapshot(string project,CancellationToken stop)
     {
         byte[] manifest = AssetFile.Read(project, Folder + "combat-test-map.json", stop, 128 * 1024);
-        byte[] nav = AssetFile.Read(project, Folder + "navigation.json.gz", stop, 48208);
-        if (nav.Length != 48208 || Digest(nav) != AdventureMapProfiles.CombatTest.NavigationHash) throw new InvalidDataException("combat_test_navigation_binding");
-        byte[] ground = AssetFile.Read(project, Folder + "ground.json.gz", stop, 62601);
+        byte[] nav = AssetFile.Read(project, Folder + "navigation.json.gz", stop, LegacyCombatNavigationSnapshot.MaximumEncodedBytes);
+        byte[] ground = AssetFile.Read(project, Folder + "ground.json.gz", stop, 4 * 1024 * 1024);
         // Rendering is local presentation. Keep a finite encoded-size bound, not a historical byte count.
         byte[] rendering = AssetFile.Read(project, Folder + "rendering.json.gz", stop, 4 * 1024 * 1024);
-        // Ground is also used for actor placement and source rays; retain its exact binding.
-        if (ground.Length != 62601 || Digest(ground) != "5d721eed48584d1caa9091158f8e6c69743ff34533c41f63c21e83c97d2ee07d")
-            throw new InvalidDataException("combat_test_sidecar_integrity");
-        using var doc = JsonDocument.Parse(manifest); var data = doc.RootElement;
+        // Parsed navigation is negotiated; local presentation ground is bound to the same owned snapshot.
+        var snapshot=CombatTestMapSnapshot.Capture(manifest,nav,ground,rendering);
+        using var doc = snapshot.ParseMap(); var data = doc.RootElement;
         if (data.GetProperty("schemaVersion").GetInt32() != 1 || data.GetProperty("id").GetInt32() != 10008 || !data.GetProperty("newTestManifest").GetBoolean())
             throw new InvalidDataException("combat_test_map_binding");
         var seen = new HashSet<string>(StringComparer.Ordinal); long total = manifest.Length + nav.Length + ground.Length + rendering.Length;
@@ -38,16 +38,16 @@ internal static class CombatTestMapAssets
         }
         if (seen.Count != 382) throw new InvalidDataException("combat_test_texture_closure");
         VerifyRendering(rendering, seen);
-        using var grounded = JsonDocument.Parse(NavigationMesh.DecodePayload(ground, true));
+        using var grounded = snapshot.ParseGround();
         _ = SourceGroundSampler.FromJson(grounded.RootElement);
         _ = AssetFile.Read(project, "assets/fonts/simhei.ttf", stop);
         VerifyMonsterModels(project, stop);
-        return AdventureMapProfiles.CombatTest.MapPath;
+        return snapshot;
     }
     // Only MeshInstance/material/animation data consumes this sidecar. Native collision uses navigation separately.
     internal static void VerifyRendering(byte[] rendering, IReadOnlySet<string> textures)
     {
-        using var rendered = JsonDocument.Parse(NavigationMesh.DecodePayload(rendering, true));
+        using var rendered = JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(rendering, true)));
         if (rendered.RootElement.GetProperty("schemaVersion").GetInt32() != 1)
             throw new InvalidDataException("combat_test_renderer_schema");
         if (!rendered.RootElement.GetProperty("meshes").EnumerateObject().Select(m => m.Value.GetProperty("texture").GetString()!).ToHashSet(StringComparer.Ordinal).SetEquals(textures))
@@ -83,5 +83,4 @@ internal static class CombatTestMapAssets
             }
         }
     }
-    private static string Digest(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 }

@@ -364,6 +364,9 @@ internal sealed partial class BusinessStore:IDisposable
     }
     private void ValidateHeldDomain(OnlineState state)
     {
+        if(state.CombatTestWorld is{} combatWorld)
+        {if(_travelMaps is null)throw new InvalidDataException("combat_test_navigation_profile_required");_travelMaps.RequireCombatNavigationGeometry(combatWorld.NavigationGeometryIdentity);}
+
         if(_singleMapPersistent&&(_freshMobileNavigation is null||!ReferenceEquals(_freshMobileNavigation.Map,_singleMapPlayerMap)||
             state.MobileMetricRecords.Values.Any(record=>!_freshMobileNavigation.Contains(MobileMetricStorePolicy.Point(record)))))
             throw new InvalidDataException("single_map_persistent_saved_navigation");
