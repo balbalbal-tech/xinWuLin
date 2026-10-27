@@ -33,7 +33,8 @@ public partial class MapLoader
         _=NewConfiguredWorldRoadBundleContract.Verify(row,profile,revision,mapBytes,candidate,groundBytes,renderingBytes,
             path=>{byte[] bytes=ReadConfiguredWorldAsset(path);textureSnapshots.Add(path,bytes);return bytes;});
         var road=NewConfiguredWorldRoadNavigationAdapter.Compile(row,profile,revision,candidate);
-        using var mapDocument=JsonDocument.Parse(mapBytes);
+        // Verify already pinned the complete map content; JsonDocument itself does not accept a UTF-8 BOM.
+        using var mapDocument=JsonDocument.Parse(mapBytes.AsMemory(mapBytes.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0));
         using var groundDocument=NewMapBundleIdentityContract.ParseSidecar(groundBytes);
         using var renderingDocument=NewMapBundleIdentityContract.ParseSidecar(renderingBytes);
         using var roadDocument=JsonDocument.Parse(candidate);

@@ -23,7 +23,7 @@ public static class NewConfiguredWorldRoadBundleContract
         var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);
         var e=row.ExperimentalNavigation??throw Bad("selection_missing");
         var pins=e.Bundle??throw Bad("four_sidecar_pins_missing");
-        byte[] map=Snapshot(mapBytes,row.ResourceDirectory+"/map.json",pins.MapSha256);
+        byte[] map=Snapshot(mapBytes,row.ResourceDirectory+"/map.json",pins.MapSha256,normalizeJsonText:true);
         byte[] ground=Snapshot(groundBytes,row.ResourceDirectory+"/ground.json.gz",pins.GroundSha256);
         byte[] rendering=Snapshot(renderingBytes,row.ResourceDirectory+"/rendering.json.gz",pins.RenderingSha256);
         // The immutable candidate pin also binds its complete source proof, not only its coordinates.
@@ -68,11 +68,28 @@ public static class NewConfiguredWorldRoadBundleContract
         if(count==0)throw Bad("textures_empty");
         return new(pins.MapSha256,e.ArtifactSha256,pins.GroundSha256,pins.RenderingSha256,count,row.ClientMapId);
     }
-    private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,string expected)
+    private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,string expected,bool normalizeJsonText=false)
     {
         if(bytes.Length is <1||bytes.Length>NewConfiguredWorldAssetBudget.MaximumBytes(path))throw Bad("asset_budget");
         byte[] snapshot=bytes.ToArray();NewConfiguredWorldAssetBudget.Validate(path,snapshot);
-        if(Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant()!=expected)throw Bad("asset_digest");
+        string actual=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
+        if(actual==expected)return snapshot; // Original bytes remain the fast path.
+        if(normalizeJsonText)
+        {
+            // map.json is repository text: checkout CRLF and an optional UTF-8 BOM are not content changes.
+            // Keep the complete pinned JSON bytes after only this narrow normalization. Do not apply it
+            // to gzip sidecars or binary PNGs, and do not ignore any JSON field, number or escaped string.
+            int start=snapshot.AsSpan().StartsWith(new byte[]{0xef,0xbb,0xbf})?3:0;
+            int length=0;
+            for(int i=start;i<snapshot.Length;i++)
+            {
+                if(snapshot[i]==(byte)'\r'&&i+1<snapshot.Length&&snapshot[i+1]==(byte)'\n')continue;
+                snapshot[length++]=snapshot[i];
+            }
+            if(length!=snapshot.Length)Array.Resize(ref snapshot,length);
+        }
+        string normalized=Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant();
+        if(normalized!=expected)throw Bad($"asset_digest:path={path};expected={expected};actual={actual};bytes={bytes.Length};normalized={normalized};normalizedBytes={snapshot.Length}");
         return snapshot;
     }
     private static InvalidDataException Bad(string reason)=>new("configured_world_road_bundle_"+reason);
