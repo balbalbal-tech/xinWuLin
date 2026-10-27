@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "profile": "NEW-map3-prototype1183-contact-cue-v1",
+  "enabled": false,
+  "authority": "NEW-server-permit-presentation-only-no-health-no-mp",
+  "rule": {
+    "mapId": 3,
+    "prototypeId": 1183,
+    "contactRange": 1.5,
+    "windupMilliseconds": 500,
+    "recoveryMilliseconds": 500,
+    "cooldownMilliseconds": 1000,
+    "source": {
+      "prototypeId": 1183,
+      "displaySpellId": 11971,
+      "levelRecordId": 11989,
+      "animation": "act",
+      "chantRaw": 0,
+      "channelRaw": 500,
+      "castRaw": 500,
+      "cleanupRaw": 0,
+      "sourceCastDistanceMin": 0,
+      "sourceCastDistanceMax": 1.5,
+      "sourceMpFlat": 0,
+      "sourceCooldownRaw": 500,
+      "effectRecordId": 1832,
+      "levelScript": "skills/NPC/NpcPuGong1.lua",
+      "originalSkillLevel": null
+    }
+  }
+}
