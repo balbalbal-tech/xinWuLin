@@ -15,7 +15,9 @@ param(
     [switch]$ManualLevel,
     [switch]$NpcStatus,
     [switch]$FieldAi,
-    [string]$FieldAiConfiguration = ''
+    [string]$FieldAiConfiguration = '',
+    [switch]$PlayerHealth,
+    [string]$PlayerHealthConfiguration = ''
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -45,6 +47,26 @@ if ($FieldAi) {
     $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map3-field-runtime-hit-fresh-v1','--configured-world-field-ai','NEW-map3-wulai-presentation-v1','--configured-world-field-ai-config',$FieldAiConfiguration)
     $FieldAiClientArguments = @('--configured-world-field-ai','NEW-map3-wulai-presentation-v1')
 }
+# Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
+$PlayerHealthServerArguments = @()
+$PlayerHealthClientArguments = @()
+if ($PlayerHealthConfiguration -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
+if ($PlayerHealth) {
+    if (-not $FieldAi) { throw '-PlayerHealth requires explicit -FieldAi and its enabled configuration. Default and field-only gameplay are unchanged.' }
+    if ([string]::IsNullOrWhiteSpace($PlayerHealthConfiguration)) { throw '-PlayerHealth requires -PlayerHealthConfiguration pointing to your separate enabled JSON copy; the published default stays disabled.' }
+    if (-not [IO.Path]::IsPathRooted($PlayerHealthConfiguration)) { $PlayerHealthConfiguration = Join-Path $Root $PlayerHealthConfiguration }
+    $PlayerHealthConfiguration = [IO.Path]::GetFullPath($PlayerHealthConfiguration)
+    if (-not (Test-Path -LiteralPath $PlayerHealthConfiguration -PathType Leaf)) { throw "Player health configuration missing: $PlayerHealthConfiguration" }
+    $healthFile = Get-Item -LiteralPath $PlayerHealthConfiguration
+    if (($healthFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $healthFile.Length -lt 1 -or $healthFile.Length -gt 4096) { throw 'Player health configuration must be a regular JSON file of at most4KiB.' }
+    # Convenience preflight only. Host validates the full exact policy before opening/creating any save.
+    $healthConfig = [IO.File]::ReadAllText($PlayerHealthConfiguration) | ConvertFrom-Json
+    $healthEnabled = $healthConfig.PSObject.Properties['enabled']
+    $healthProfile = $healthConfig.PSObject.Properties['profile']
+    if ($null -eq $healthEnabled -or $healthEnabled.Value -isnot [bool] -or -not $healthEnabled.Value -or $null -eq $healthProfile -or $healthProfile.Value -cne 'NEW-map3-session-hp100-contact10-v1') { throw 'Player health requires the explicit NEW HP100/contact10 configuration with boolean enabled=true. Nothing was modified.' }
+    $PlayerHealthServerArguments = @('--configured-world-player-health','NEW-map3-session-hp100-contact10-v1','--configured-world-player-health-config',$PlayerHealthConfiguration)
+    $PlayerHealthClientArguments = @('--configured-world-player-health','NEW-map3-session-hp100-contact10-v1')
+}
 # StartMap is used only for a new save; existing characters resume their stored position.
 if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }
 if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
@@ -65,7 +87,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -103,9 +125,14 @@ $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
 if ($FieldAi) {
-    Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.'
+    if (-not $PlayerHealth) { Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.' }
     Write-Host 'Separate fresh-only field profile/token; old saves are never imported/reset/migrated. Reconnect keeps monster HP/life but resets runtime pose/aggro.11971/act is source presentation, not recovered GS skill level/formula.'
     Write-Host "Explicit enabled field configuration (not modified): $FieldAiConfiguration"
+}
+if ($PlayerHealth) {
+    Write-Host 'NEW explicit session-only HP100/contact10: immediate current-contact damage, NOT original GS balance or attack timing. Death blocks actions; explicit revive waits for authoritative map3 re-entry. Cross-map travel is disabled.'
+    Write-Host 'Reconnect full HP / no XP or item loss is a temporary NEW rule. HP is not written to the character save. Ordinary and field-only launch remain unchanged; no save migration/reset.'
+    Write-Host "Explicit enabled player-health configuration (not modified): $PlayerHealthConfiguration"
 }
 if ($ManualLevel) {
     if (-not $FieldAi) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
@@ -137,6 +164,7 @@ if ($Target -eq 'Server') {
         '--configured-world-navigation',$Navigation,'--configured-world-npc-source',$NpcSource,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',"$Port")
     $arguments += $QuestArguments
     $arguments += $FieldAiServerArguments
+    $arguments += $PlayerHealthServerArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
@@ -185,6 +213,7 @@ if (-not $NoBuild) {
 if (-not (Test-Path -LiteralPath (Join-Path $ClientRoot '.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') -PathType Leaf)) { throw 'Built client missing. Run without -NoBuild after pulling changes.' }
 $ClientPresentationArguments = @()
 $ClientPresentationArguments += $FieldAiClientArguments
+$ClientPresentationArguments += $PlayerHealthClientArguments
 if ($SourceMotion) {
     $ClientPresentationArguments += @('--configured-world-source-motion','new-server-receipt-source-v1')
     Write-Host 'NEW optional server-receipt source motion: empty-hand attack and Wulai placeholder hurt/death. Not original combat timing, full skeleton or target-facing recovery.'

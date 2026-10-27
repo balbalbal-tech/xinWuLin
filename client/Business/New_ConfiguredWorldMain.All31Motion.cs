@@ -7,7 +7,7 @@ public partial class NewConfiguredWorldMain
 {
  private All31SourceMotionPresentation? all31Motion;
  private MotionScope? all31MotionScope;
- private MotionScope? CurrentAll31MotionScope=>options?.All31MotionEnabled==true&&ready&&combatJoined&&position is not null&&all31MapRegistry is not null&&all31Client.HasPublished&&all31Client.InstanceId.Length==32?new(generation,position.ClientMapId,all31MapRegistry.RuntimeMapId,position.MapEpoch,all31Client.InstanceId):null;
+ private MotionScope? CurrentAll31MotionScope=>options?.All31MotionEnabled==true&&PlayerHealthAllowsAction&&ready&&combatJoined&&position is not null&&all31MapRegistry is not null&&all31Client.HasPublished&&all31Client.InstanceId.Length==32?new(generation,position.ClientMapId,all31MapRegistry.RuntimeMapId,position.MapEpoch,all31Client.InstanceId):null;
  private void ObserveAll31MotionHealth(NewConfiguredAll31HealthSnapshot snapshot)
  {
   if(CurrentAll31MotionScope is not{} scope||hero is null||presentation is null||all31MapRegistry is null)return;

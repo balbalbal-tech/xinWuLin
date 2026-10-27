@@ -13,6 +13,7 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
  readonly Func<NewConfiguredWorldPosition> position;readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;
  readonly MapJournal journal;readonly AggregateLease lease;readonly long connection,epoch;readonly string character;
  readonly NewFieldRuntimePoseSource poseSource;readonly NewFieldMonsterSkillConfiguration configuration;readonly TimeProvider time;
+ NewFieldPlayerHealthAuthority? playerHealth;readonly Queue<NewFieldPlayerContact> playerContacts=new();
  NewConfiguredPopulationSession? acknowledgedRoster;NewFieldAiController? ai;NewFieldMonsterSkillDispatch? dispatch;
  readonly Dictionary<uint,(long Sequence,NewFieldMonsterSkillCue Cue)> cues=new();readonly HashSet<uint> moving=new();
  // Client observation is a recent-presentation fence, never the geometry used for damage.
@@ -20,7 +21,7 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
  sealed record PublishedPose(long Generation,long TargetRevision,long PoseRevision,long Timestamp);
  readonly Dictionary<uint,List<PublishedPose>> published=new();
  long lastRequest,lastPoll,frameSequence,cueSequence,lastPublicationTimestamp;bool disposed;
- public bool IsFaulted=>core.IsFaulted||save.IsFaulted||ai?.IsRetired==true;
+ public bool IsFaulted=>core.IsFaulted||save.IsFaulted||ai?.IsRetired==true||playerHealth?.IsRetired==true;
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  internal bool RosterReady=>acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&ai is not null&&!disposed;
  internal NewConfiguredFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,
@@ -51,7 +52,7 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
  NewFieldAiOwner OwnerFrame()
  {
   if(!Monitor.IsEntered(gate))throw new InvalidOperationException("field_provider_host_gate");var p=position();
-  return new(lease,connection,character,p,!disposed,CurrentOwner(),acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&acknowledgedRoster.ClientMapId==3&&acknowledgedRoster.MapEpoch==epoch,true);
+  return new(lease,connection,character,p,!disposed,CurrentOwner(),acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&acknowledgedRoster.ClientMapId==3&&acknowledgedRoster.MapEpoch==epoch,playerHealth?.IsAlive??true);
  }
  internal void CompleteRosterAcknowledgement(NewConfiguredPopulationSession actors)
  {
@@ -61,6 +62,23 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
    _=ProjectRoster(actors.Snapshot().Entities);acknowledgedRoster=actors;
    try{ai=new(gate,core,owner,catalog,lease,connection,OwnerFrame,new(),time);poseSource.Attach(ai);dispatch=new(ai,configuration);}
    catch{disposed=true;ai?.Dispose();core.Dispose();journal.Dispose();throw;}
+  }
+ }
+ internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)
+ {lock(gate){Ready();if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");playerHealth=new(gate,ai!,configuration,policy,lifeSequence);}}
+ internal NewPlayerHealthState? PlayerHealthSnapshot(){lock(gate){Ready();return playerHealth?.Snapshot();}}
+ internal bool PlayerAlive{get{lock(gate)return playerHealth?.IsAlive??true;}}
+ internal NewFieldPlayerContact[] DrainPlayerContacts(){lock(gate){Ready();var all=playerContacts.ToArray();playerContacts.Clear();return all;}}
+ internal bool TryBeginPlayerRevive(NewPlayerHealthReviveRequest request,out NewFieldPlayerReviveIntent? intent)
+ {lock(gate){intent=null;Ready();return playerHealth is not null&&playerHealth.TryBeginRevive(request,out intent);}}
+ internal void RetirePlayerAfterReviveEntry(NewFieldPlayerReviveIntent intent,NewConfiguredFieldCombatSession next)
+ {
+  lock(gate)
+  {
+   if(playerHealth is null||!playerHealth.OwnsPendingRevive(intent)||next is null||ReferenceEquals(next,this)||!ReferenceEquals(next.gate,gate)||!ReferenceEquals(next.save,save)||!ReferenceEquals(next.lease,lease)||next.connection!=connection||epoch==long.MaxValue||next.epoch!=epoch+1||!next.RosterReady||!next.CurrentOwner())throw new InvalidOperationException("player_health_real_revive_entry_required");
+   var p=next.position();var expected=catalog.Entry(3,next.epoch,checked(intent.Proof.PreviousWorldRevision+1));var hp=next.playerHealth?.Snapshot();
+   if(p!=expected||save.Position!=expected||hp is null||hp.Scope.MapEpoch!=next.epoch||hp.LifeSequence!=intent.NextLifeSequence||hp.HealthRevision!=1||hp.Hp!=100||hp.DeathNonce!="")throw new InvalidOperationException("player_health_revive_safe_entry_and_life");
+   playerHealth.RetireAfterReviveEntry(intent);
   }
  }
  void Ready()
@@ -73,6 +91,7 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
   {
    var p=position();NewConfiguredAll31AttackResult Result(string c)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,c,InstanceId,core.Snapshot().Revision,core.Checkpoint);
    if(!RosterReady||!CurrentOwner()||IsFaulted)return Result("Rejected:field_owner_ack");
+   if(!PlayerAlive)return Result("Rejected:player_dead");
    if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=3||r.MapEpoch!=epoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
    if(r.RuntimePoseRevision is null or <1)return Result("Rejected:runtime_pose_required");
@@ -91,7 +110,17 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
   {
    Ready();var before=ai!.Snapshot().ToDictionary(x=>x.EntityId);ai.Tick();if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
    var after=ai.Snapshot();moving.Clear();foreach(var pose in after)if(before.TryGetValue(pose.EntityId,out var old)&&(pose.X!=old.X||pose.Z!=old.Z))moving.Add(pose.EntityId);
-   foreach(var pose in after){var permit=ai.TryIssueStrike(pose.EntityId);if(permit is not null&&dispatch!.TryCreateCue(permit,out var cue))cues[pose.EntityId]=(checked(++cueSequence),cue!);}
+   foreach(var pose in after)
+   {
+    var permit=ai.TryIssueStrike(pose.EntityId);if(permit is null)continue;
+    if(playerHealth is null){if(dispatch!.TryCreateCue(permit,out var cue))cues[pose.EntityId]=(checked(++cueSequence),cue!);}
+    else if(playerHealth.TryContact(permit,out var contact))
+    {
+     if(playerContacts.Count>=16)throw new InvalidOperationException("player_health_event_budget");playerContacts.Enqueue(contact!);
+     if(contact!.Died){cues.Clear();published.Clear();moving.Clear();_ = ai.TryObserveHealthOwner(out _);break;}
+     cues[pose.EntityId]=(checked(++cueSequence),contact.Cue);
+    }
+   }
    Prune(after,position());
   }
  }
@@ -152,7 +181,7 @@ internal sealed class NewConfiguredFieldCombatSession:INewConfiguredAll31CombatS
  {
   lock(gate){var targets=core.Snapshot().Targets.ToDictionary(x=>x.Identity.EntityId);int seen=0;var result=source.Select(x=>{if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("field_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);}).ToArray();if(seen!=targets.Count)throw new InvalidDataException("field_roster_missing");return result;}
  }
- public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();moving.Clear();published.Clear();ai?.Dispose();core.Dispose();journal.Dispose();}}
+ public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();moving.Clear();published.Clear();playerContacts.Clear();playerHealth?.Dispose();ai?.Dispose();core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
  {public bool Admits(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&p.X==s.OwnerX&&p.Z==s.OwnerZ&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
 }

@@ -20,7 +20,8 @@ public partial class NewConfiguredWorldMain
     private void UpdateFieldAiNotice()
     {
         bool enabled=options?.FieldAiEnabled==true;if(fieldAiNotice is not null)fieldAiNotice.Visible=enabled;
-        worldMap?.SetExperimentalMapLock(enabled?3u:null,enabled?"NEW map3实验；当前测试未启用受伤；跨图已禁用":"");
+        if(fieldAiNotice is not null)fieldAiNotice.Text=PlayerHealthEnabled?"NEW map3实验 · 会话生命100 / 接触伤害10（非原版）\n死亡须显式复活；重连满血/不扣经验物品是NEW规则":FieldAiNotice;
+        worldMap?.SetExperimentalMapLock(enabled?3u:null,enabled?FieldMapRestrictionNotice:"");
     }
     private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;
     private NewFieldAiClientScope? CurrentFieldAiScope=>options?.FieldAiEnabled==true&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==3&&all31Client.HasPublished&&all31Client.InstanceId.Length==32
@@ -52,6 +53,7 @@ public partial class NewConfiguredWorldMain
     }
     private void TickFieldAi()
     {
+        if(!PlayerHealthAllowsAction){if(fieldAiScope is not null)ClearFieldAiMap();return;}
         if(CurrentFieldAiScope is not{} scope||position is null){if(fieldAiScope is not null)ClearFieldAiMap();return;}
         if(fieldAiScope!=scope)ObserveFieldAiHealth();
         if(fieldAiScope!=scope)return;
@@ -69,7 +71,7 @@ public partial class NewConfiguredWorldMain
     private void AcceptFieldAiFrame(NewFieldAiFrame frame)
     {
         if(options?.FieldAiEnabled!=true||fieldAiServerGeneration<1)throw new InvalidDataException("field_ai_frame_without_negotiation");
-        if(CurrentFieldAiScope is not{} scope||fieldAiScope!=scope||position is null||presentation is null||map is null)return;
+        if(!PlayerHealthAllowsAction||CurrentFieldAiScope is not{} scope||fieldAiScope!=scope||position is null||presentation is null||map is null)return;
         var batch=fieldAi.Accept(scope,position.Revision,frame,FieldAiNow);if(batch is null)return;
         foreach(var pose in batch.Poses)
         {

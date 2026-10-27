@@ -30,7 +30,7 @@ public partial class NewConfiguredWorldMain
  }
  private void AttackAll31Monster(uint entity)
  {
-  if(!ready||position is null||all31Scope is null||all31MapRegistry is null||presentation is null||travelSent||commandRevision is not null||queuedMove is not null)return;
+  if(!PlayerHealthAllowsAction||!ready||position is null||all31Scope is null||all31MapRegistry is null||presentation is null||travelSent||commandRevision is not null||queuedMove is not null)return;
   if(all31MapRegistry.ReadOnly.ContainsKey(entity)){CloseNpc();status.Text=all31MapRegistry.ReadOnlyReason(entity);return;}
   bool allowed=!worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen;
   if(!FieldAiAttackPose(entity,out long? runtimePose)){status.Text="NEW野外AI：等待当前生命的最新服务器位置；未发送攻击";return;}
@@ -45,7 +45,7 @@ public partial class NewConfiguredWorldMain
   if(!ready||all31Scope is null||presentation is null||value.MapId!=all31Scope.MapId||value.MapEpoch!=all31Scope.MapEpoch)return;
   if(!all31Client.WaitingForHealth&&!all31Client.AttackPending)combatPendingAt=combatClock.GetTimestamp();
   long previousCombatRevision=all31Client.PublishedRevision;
-  if(all31Client.AcceptHealth(all31Scope,value)){presentation.ApplyAll31CombatSnapshot(all31Scope.MapEpoch,all31Client.Published.Values.ToArray());ObserveFieldAiHealth();ObserveAll31MotionHealth(new(value.Version,value.MapId,value.RuntimeMapId,value.MapEpoch,value.WorldRevision,value.CombatInstanceId,value.CombatRevision,value.RegistrySha256,value.MapSubsetSha256,value.Checkpoint,all31Client.Published.Values.OrderBy(r=>r.EntityId).ToArray()));if(all31Client.PublishedRevision>previousCombatRevision){manualLevel?.Cancel(true);manualLevel?.RequestRefresh();}}
+  if(all31Client.AcceptHealth(all31Scope,value)){presentation.ApplyAll31CombatSnapshot(all31Scope.MapEpoch,all31Client.Published.Values.ToArray());ObservePlayerHealthWorld();ObserveFieldAiHealth();ObserveAll31MotionHealth(new(value.Version,value.MapId,value.RuntimeMapId,value.MapEpoch,value.WorldRevision,value.CombatInstanceId,value.CombatRevision,value.RegistrySha256,value.MapSubsetSha256,value.Checkpoint,all31Client.Published.Values.OrderBy(r=>r.EntityId).ToArray()));if(all31Client.PublishedRevision>previousCombatRevision){manualLevel?.Cancel(true);manualLevel?.RequestRefresh();}}
  }
  private void AcceptAll31Result(NewConfiguredAll31AttackResult value)
  {

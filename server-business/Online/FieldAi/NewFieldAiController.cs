@@ -21,6 +21,7 @@ internal sealed record NewFieldAiPolicy(double Speed=2.4,double Leash=12,double 
 // LeaseCurrent must come from its current authenticated owner, not a client-supplied flag.
 internal sealed record NewFieldAiOwner(object Lease,long ConnectionGeneration,string CharacterId,
     NewConfiguredWorldPosition Position,bool Authenticated,bool LeaseCurrent,bool RosterAcknowledged,bool Alive);
+internal sealed record NewFieldAiHealthBinding(long ConnectionGeneration,uint MapId,long MapEpoch,string InstanceId,string CharacterId);
 internal enum NewFieldAiMode { Idle, Chasing, Returning, Blocked, Dead, DisabledNoNavigation, Retired }
 internal sealed record NewFieldAiPose(uint EntityId,long Generation,long TargetRevision,long PoseRevision,
     double X,double Z,NewFieldAiMode Mode);
@@ -89,6 +90,10 @@ internal sealed class NewFieldAiController : IDisposable
     {lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant");return slots.Values.OrderBy(s=>s.Target.Identity.EntityId).Select(Pose).ToArray();}}
     private static NewFieldAiPose Pose(Slot s)=>new(s.Target.Identity.EntityId,s.Target.Generation,s.Target.Revision,s.PoseRevision,s.X,s.Z,s.Mode);
 
+    // Read-only binding identity, not a network credential or transferable permit.
+    internal NewFieldAiHealthBinding HealthBinding=>new(connectionGeneration,mapId,mapEpoch,instanceId,characterId);
+    internal bool TryObserveHealthOwner(out NewFieldAiOwner frame)
+    {lock(gate){frame=null!;return Clock(out _)&&TryOwner(false,out frame)&&Synchronize();}}
     internal bool OwnsHostGate(object candidate)=>ReferenceEquals(gate,candidate);
     internal bool OwnsRuntimePoseSource(IServerRuntimeTargetPose source)=>core.OwnsRuntimePoseSource(source);
     // Called only by the exact bound server pose source while the serialized Host gate is held.

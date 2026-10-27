@@ -20,6 +20,8 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     public bool IsRuntimeFieldProfile=>Aggregate.IsRuntimeFieldProfile;
     internal NewFieldMonsterSkillConfiguration? FieldConfiguration{get;private set;}
     internal void ConfigureField(NewFieldMonsterSkillConfiguration value){if(!IsRuntimeFieldProfile||!value.Enabled||FieldConfiguration is not null)throw new InvalidOperationException("field_explicit_enabled_configuration_once");FieldConfiguration=value;}
+    internal NewFieldPlayerHealthConfiguration? PlayerHealthConfiguration{get;private set;}
+    internal void ConfigurePlayerHealth(NewFieldPlayerHealthConfiguration value){if(!IsRuntimeFieldProfile||FieldConfiguration is null||!value.Enabled||PlayerHealthConfiguration is not null)throw new InvalidOperationException("player_health_explicit_enabled_field_once");PlayerHealthConfiguration=value;}
     public long ConnectionGeneration{get;private set;}
     public NewConfiguredWorldPosition Position=>NewConfiguredQuest1201Save.World(Aggregate.Read().Position);
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false){}

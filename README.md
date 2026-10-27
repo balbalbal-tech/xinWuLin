@@ -20,6 +20,32 @@ client.bat -NoBuild -Port 9007 -Godot "C:\Game Tools\Godot_v4.6.3-stable_mono_wi
 
 这两个 BAT 使用 `-ExecutionPolicy Bypass` 启动 PowerShell：本次会话及继承该设置的子会话不再受执行策略的拦截/警告（包括签名要求），并非只对某一个脚本放行，因此仅运行已审阅、可信的项目副本。不更改 `CurrentUser` / `LocalMachine` 的持久策略或注册表；组策略仍优先，受管设备若继续报策略错误，应交由管理员处理，不继续降低策略。存档和游戏参数不变。这是经用户明确许可的进程级启动调整，不代表 Windows 启动已经通过实测。参见 [微软执行策略说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)。
 
+
+### 可选 NEW 玩家受伤实验（默认关闭）
+
+**不加下列开关时，原来的 31 图入口、仅 `-FieldAi` 的无受伤实验、仅 `-NpcStatus` 的只读状态都不变。** 不增加 BAT；仍使用根目录 `server.bat` / `client.bat`。
+
+要单独测试玩家受伤，先把这两份发布配置复制到自己另存的文件，分别只把 `enabled` 改为布尔 `true`（不要修改原文件）：
+
+- `config/new-configured-world/monster-contact-cue.new.v1.json` → `runtime/field-contact.enabled.json`
+- `config/new-configured-world/player-health.new.v1.json` → `runtime/player-health.enabled.json`
+
+在项目根目录的 PowerShell 中，先运行服务端，监听成功后在另一窗口运行客户端；两端必须同时明确开启相同模式：
+
+```powershell
+.\server.bat -FieldAi -FieldAiConfiguration "runtime/field-contact.enabled.json" -PlayerHealth -PlayerHealthConfiguration "runtime/player-health.enabled.json"
+.\client.bat -FieldAi -FieldAiConfiguration "runtime/field-contact.enabled.json" -PlayerHealth -PlayerHealthConfiguration "runtime/player-health.enabled.json"
+```
+
+- 该实验限地图 **3**，禁止跨图。只有 `-PlayerHealth` 才额外启用玩家 **会话生命 100 / 每次有效当前接触伤害 10**；这是 NEW 临时玩法，不是原 GS 数值、攻击前摇或动画命中时刻恢复，也不从怪物展示提示自行推导伤害。
+- 死亡后不能移动、攻击或执行任务；点击明确的复活按钮后，仍须等服务器新地图/实体/生命状态及本地末页确认写入完成才恢复操作。失败或未确认不会当作已经复活，不自动重试复活。
+- 返回地图 3 的配置入口；重连满血、不扣经验/物品也是 **NEW 规则**。玩家 HP 不写入角色存档；怪物 HP/生命周期及原任务存档机制不改。未声称原版出生点或全图可玩。
+- 默认改用独立目录 `runtime/saves-new-world-map3-player-health-schema5-v1`；两端自定义 `-Port`、`-SaveDirectory` 时必须相同。首次请使用新目录，不指向普通默认存档；脚本不会导入、删除或迁移旧档。后续同模式存档可继续使用。
+- `-NpcStatus` 仍是另一个可选开关，不会被自动打开；如需只读任务状态，两端各追加它。状态文字不授予接取/提交权限。
+- 两份配置必须显式存在、启用且通过服务端完整结构/策略检查；服务端在打开或创建存档前校验。客户端只发送模式协商，配置路径不作为服务器授权凭据。不要用 `-NoBuild` 跳过更新后的首次构建。
+
+云端只验证了对应 C# 组件/受控引擎或网络边界；本段 BAT/PowerShell 参数仅做静态检查，**没有宣称 Windows 启动或实际窗口点击已验收**。
+
 ---
 
 # NEXT任务日志候选（独立于已验发布）
