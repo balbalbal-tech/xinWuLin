@@ -20,6 +20,18 @@ public static class NewConfiguredPresentationPolicy
     public const string WulaiResource = "monster_10019";
     public const string WulaiModelPath = "res://assets/characters/monster_10019.gltf";
     public const string PortalEffectClassification = "NEW-provisional-portal-pulse-v1";
+    // Current retained converted static body, joined through the original decoded
+    // map3 creature/model rows. No original animation/skill is inferred from it.
+    internal const string StaticWoodstakeResource = "monster_10013";
+    internal const string StaticWoodstakeModelPath = "res://assets/characters/monster_10013.gltf";
+    internal static bool IsConfiguredStaticWoodstake(NewConfiguredEntityPresentation row) =>
+        row.ClientMapId == 3 && row.Role == "Monster" && row.PrototypeId == 1182 &&
+        row.ModelId == 4052 && row.ModelBindingVerified &&
+        row.ResourceName == StaticWoodstakeResource &&
+        row.EntityId is (100013669 or 100013670 or 100013671 or 100013672 or
+            100013714 or 100013715 or 100013716 or 100013717) &&
+        row.SourceId == row.EntityId - 100_000_000u;
+
     public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
 
     // Exact pre-existing client presentation bindings. Additional models are
@@ -30,7 +42,8 @@ public static class NewConfiguredPresentationPolicy
         {
             [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
             [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
-            [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource
+            [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource,
+            [(1182, 4052)] = StaticWoodstakeResource
         };
 
     // Exposes only the immutable pre-existing pair join, never a packet-selected
@@ -47,6 +60,10 @@ public static class NewConfiguredPresentationPolicy
             return Fallback("unknown_original_binding:unmapped_prototype_model");
         if (!string.Equals(row.ResourceName, expected, StringComparison.Ordinal))
             return Fallback("wrong_or_missing_model_resource");
+        if (expected == StaticWoodstakeResource)
+            return IsConfiguredStaticWoodstake(row)
+                ? new(expected, StaticWoodstakeModelPath, false, "retained_converted_static_body:no_animation_binding")
+                : Fallback("static_original_body_outside_verified_source_scope");
         return new(expected, "res://assets/characters/" + expected + ".gltf", false, "verified_existing_binding");
     }
     public static NewConfiguredMeshChoice Fallback(string reason) =>

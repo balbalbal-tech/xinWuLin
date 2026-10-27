@@ -1,13 +1,36 @@
 using Godot;
+using Jianxia2.Client.Business.ConfiguredWorld;
+using Jianxia2.Client.Business;
 namespace Jianxia2.Client.World;
 
 public partial class ActorView
 {
     private long _newConfiguredCombatLife;
-    // Only the NEW map1 source-bound placeholder adapter calls this. Other actor systems are untouched.
+    private uint _configuredStaticWoodstakeEntity;
+    private Node3D? _configuredStaticWoodstakeBody;
+    // Only the configured renderer calls this after actual closure + native mesh
+    // validation. This is local display eligibility, never server combat authority.
+    internal void BindConfiguredStaticWoodstakeBody(NewConfiguredEntityPresentation source, IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
+    {
+        if (!NativePresentation || EntityId != source.EntityId ||
+            !NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(source) ||
+            ModelPath != NewConfiguredPresentationPolicy.StaticWoodstakeModelPath || SourceMeshCount <= 0 ||
+            _model is null || _anim is not null && _anim.GetAnimationList().Length != 0 ||
+            _sourceMeshes.Values.Any(mesh => mesh.Skin is not null))
+            throw new InvalidDataException("configured_static_health_body_binding");
+        MobileBootstrapAssets.VerifyLoaded(this, closure);
+        RequireConfiguredBodyStructure();
+        _configuredStaticWoodstakeBody = _model;
+        _configuredStaticWoodstakeEntity = source.EntityId;
+    }
+    // Authoritative configured-health display only; no local damage or life grant.
     internal bool ApplyNewConfiguredCombatHealth(long generation, long targetRevision, int hp, int maxHp)
     {
-        if (!NativePresentation || ModelPath != "res://assets/characters/monster_10019.gltf" || generation is <= 0 or > int.MaxValue || generation < _newConfiguredCombatLife || targetRevision < 1 || hp is < 0 or > 100 || maxHp != 100) return false;
+        if (!NativePresentation || (ModelPath != "res://assets/characters/monster_10019.gltf" &&
+            !(_configuredStaticWoodstakeEntity == EntityId && _configuredStaticWoodstakeEntity != 0 &&
+              _configuredStaticWoodstakeBody is not null && ReferenceEquals(_model, _configuredStaticWoodstakeBody) &&
+              GodotObject.IsInstanceValid(_configuredStaticWoodstakeBody) && !_configuredStaticWoodstakeBody.IsQueuedForDeletion() &&
+              ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)) || generation is <= 0 or > int.MaxValue || generation < _newConfiguredCombatLife || targetRevision < 1 || hp is < 0 or > 100 || maxHp != 100) return false;
         if (generation != _newConfiguredCombatLife)
         {
             // A bar binds one life permanently. Retire it before the server's new life is displayed.

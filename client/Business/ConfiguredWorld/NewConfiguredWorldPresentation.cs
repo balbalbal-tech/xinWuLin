@@ -63,10 +63,16 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 {
                     if (!checkedModels.TryGetValue(choice.ModelPath, out var closure))
                     {
-                        var known = OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId) ??
-                            throw new InvalidDataException("configured_model_binding_unavailable");
-                        closure = MobileBootstrapAssets.VerifyOrdinaryCreature(project,
-                            known.Asset, CancellationToken.None);
+                        if (NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row) &&
+                            choice.ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)
+                            closure = MobileBootstrapAssets.VerifyConfiguredStaticWoodstake(project, CancellationToken.None);
+                        else
+                        {
+                            var known = OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId) ??
+                                throw new InvalidDataException("configured_model_binding_unavailable");
+                            closure = MobileBootstrapAssets.VerifyOrdinaryCreature(project,
+                                known.Asset, CancellationToken.None);
+                        }
                         checkedModels.Add(choice.ModelPath, closure);
                     }
                     actor = CreateActor(row, choice, closure, font);
@@ -133,6 +139,14 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId)?.RightProp is { } prop)
                 actor.SetSourceProps(null, new NativeModelState { ModelId = prop.ModelId, ResourceName = prop.ResourceName, ModelPath = prop.ModelPath });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row))
+            {
+                // Local body provenance only, not a wire-policy/save identity or
+                // a claim that the original animation/strike implementation exists.
+                actor.BindConfiguredStaticWoodstakeBody(row, closure);
+                actor.SetMeta("configured_static_body", "retained-converted-monster_10013");
+                actor.SetMeta("configured_static_animation_binding", "none-original-cover-absent");
+            }
             if (ConfiguredIdleAnimationEnabled) actor.ConfigureConfiguredIdleAnimation(_idleAnimationBudget);
             return actor;
         }

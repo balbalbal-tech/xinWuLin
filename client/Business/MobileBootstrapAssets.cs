@@ -19,6 +19,7 @@ internal static partial class MobileBootstrapAssets
     internal const string WestNpcModel = "res://assets/characters/npc_10170.gltf";
     internal const string LearningNpcModel = "res://assets/characters/npc_10088.gltf";
     internal const string CombatHumanoidModel = "res://assets/characters/monster_10019.gltf";
+    private const string ConfiguredStaticWoodstakeModel = "res://assets/characters/monster_10013.gltf";
     internal const string SpearModel = "res://assets/characters/wea_npc_10040_spear.gltf";
     private const string CharacterRoot = "assets/characters/";
     private const int MapBudget = 80 * 1024 * 1024;
@@ -95,6 +96,13 @@ internal static partial class MobileBootstrapAssets
         if(visualOverride is not null)NewTaskNpcVisualCatalog.VerifyFiles(project,visualOverride,closure);
         return closure;
     }
+    internal static IReadOnlyList<ModelClosure> VerifyConfiguredStaticWoodstake(string project, CancellationToken stop)
+    {
+        try { return VerifyModels(Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar), [ConfiguredStaticWoodstakeModel], stop, false); }
+        catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException)
+        { throw new InvalidDataException("configured_static_model_format", error); }
+    }
+
     private static IReadOnlyList<ModelClosure> VerifyModels(string root, string[] models, CancellationToken stop, bool femaleHero)
     {
         using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + (femaleHero ? "female-characters-manifest.json" : "manifest.json"), stop, 16 * 1024 * 1024));
@@ -102,8 +110,18 @@ internal static partial class MobileBootstrapAssets
         if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 4096)
             throw new InvalidDataException("mobile_model_manifest_size");
         foreach (string model in models)
+        {
             if (!rows.EnumerateArray().Any(row => row.GetProperty("scene").GetString() == model))
                 throw new InvalidDataException("mobile_model_manifest_identity");
+            if (model != ConfiguredStaticWoodstakeModel) continue;
+            var matching = rows.EnumerateArray().Where(row => row.GetProperty("scene").GetString() == model).ToArray();
+            if (matching.Length != 1 || matching[0].GetProperty("id").GetString() != "monster_10013" ||
+                 matching[0].GetProperty("kind").GetString() != "static_prefab" ||
+                 matching[0].GetProperty("skin_count").GetInt32() != 0 ||
+                 matching[0].GetProperty("animations").ValueKind != JsonValueKind.Object ||
+                 matching[0].GetProperty("animations").EnumerateObject().Any())
+                throw new InvalidDataException("configured_static_model_manifest_identity");
+        }
         return Array.AsReadOnly(models.Select(model => ReadModelClosure(root, model, stop)).ToArray());
     }
 
@@ -111,13 +129,19 @@ internal static partial class MobileBootstrapAssets
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
         if (verifiedSource is not null && verifiedSource.Scene != model) throw new InvalidDataException("source_model_descriptor_path");
-        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
+        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);
         files.Add((name, json.Length, ""));
         using var gltf = JsonDocument.Parse(json);
         var source = gltf.RootElement;
+        if (model == ConfiguredStaticWoodstakeModel &&
+            (source.TryGetProperty("skins", out var skins) && (skins.ValueKind != JsonValueKind.Array || skins.GetArrayLength() != 0) ||
+             source.TryGetProperty("animations", out var animations) && (animations.ValueKind != JsonValueKind.Array || animations.GetArrayLength() != 0) ||
+             !source.TryGetProperty("nodes", out var nodes) || nodes.ValueKind != JsonValueKind.Array ||
+             nodes.EnumerateArray().Any(node => node.TryGetProperty("skin", out _))))
+            throw new InvalidDataException("configured_static_model_animation_or_skin");
         if (source.TryGetProperty("extensionsRequired", out var extensions) && extensions.GetArrayLength() > 0)
             throw new InvalidDataException("mobile_model_required_extension");
         var buffers = source.GetProperty("buffers");

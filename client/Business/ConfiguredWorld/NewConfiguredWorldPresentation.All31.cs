@@ -9,7 +9,9 @@ public partial class NewConfiguredWorldPresentation
  {
   if(!Current)throw new InvalidDataException("all31_view_not_current");
   foreach(var source in registry.Candidates.Values.Concat(registry.ReadOnly.Values))
-   if(!_actors.TryGetValue(source.EntityId,out var v)||v.Row.Role!="Monster"||v.Row.ClientMapId!=registry.MapId||v.Row.SourceId!=source.SpawnId||v.Row.PrototypeId!=source.PrototypeId||v.Row.ModelId!=source.ModelId||v.Actor.ModelPath!=NewConfiguredPresentationPolicy.WulaiModelPath)throw new InvalidDataException("all31_view_source_model");
+   if(!_actors.TryGetValue(source.EntityId,out var v)||v.Row.Role!="Monster"||v.Row.ClientMapId!=registry.MapId||v.Row.SourceId!=source.SpawnId||v.Row.PrototypeId!=source.PrototypeId||v.Row.ModelId!=source.ModelId||(v.Actor.ModelPath!=NewConfiguredPresentationPolicy.WulaiModelPath&&
+       !(NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(v.Row)&&!v.Mesh.IsFallback&&
+         v.Mesh.ModelPath==NewConfiguredPresentationPolicy.StaticWoodstakeModelPath&&v.Actor.ModelPath==v.Mesh.ModelPath)))throw new InvalidDataException("all31_view_source_model");
   all31Registry=registry;
   foreach(var id in registry.Candidates.Keys){var v=_actors[id];_actors[id]=(v.Row with{CombatEnabled=true},v.Actor,v.Mesh);}
   foreach(var id in registry.ReadOnly.Keys){var v=_actors[id];v.Actor.SetMeta("all31_readonly_reason",registry.ReadOnlyReason(id));}
