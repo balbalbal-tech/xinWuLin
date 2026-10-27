@@ -16,6 +16,10 @@ client.bat -NoBuild -Port 9007 -Godot "C:\Game Tools\Godot_v4.6.3-stable_mono_wi
 
 脚本以 BAT 所在项目目录为工作目录；含空格的路径须加双引号。双击启动失败时会保留窗口供阅读。脚本/非交互调用前设置 `set XINWULIN_NO_PAUSE=1`，失败就不暂停并原样返回非零退出码；从其他 BAT 调用时使用 `call server.bat ...` / `call client.bat ...`。不要重复传入已固定的模式参数；这是启动入口精简，不新增玩法、存档格式或 Windows 实机验收结论。
 
+### PowerShell 启动安全范围
+
+这两个 BAT 使用 `-ExecutionPolicy Bypass` 启动 PowerShell：本次会话及继承该设置的子会话不再受执行策略的拦截/警告（包括签名要求），并非只对某一个脚本放行，因此仅运行已审阅、可信的项目副本。不更改 `CurrentUser` / `LocalMachine` 的持久策略或注册表；组策略仍优先，受管设备若继续报策略错误，应交由管理员处理，不继续降低策略。存档和游戏参数不变。这是经用户明确许可的进程级启动调整，不代表 Windows 启动已经通过实测。参见 [微软执行策略说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)。
+
 ---
 
 # NEXT任务日志候选（独立于已验发布）

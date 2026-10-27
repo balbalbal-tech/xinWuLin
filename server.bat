@@ -15,7 +15,7 @@ if not exist "%~dp0scripts\Start-ConfiguredWorld.ps1" (
     echo Start-ConfiguredWorld.ps1 is missing. Restore the complete project.
     goto cleanup
 )
-"%PS%" -NoLogo -NoProfile -File "%~dp0scripts\Start-ConfiguredWorld.ps1" -Target Server -All31Combat -All31SourceMotion -ManualLevel %*
+"%PS%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\Start-ConfiguredWorld.ps1" -Target Server -All31Combat -All31SourceMotion -ManualLevel %*
 set "RESULT=%ERRORLEVEL%"
 :cleanup
 popd
