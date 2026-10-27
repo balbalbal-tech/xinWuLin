@@ -39,6 +39,8 @@ public static class NewConfiguredWorldEntry
         if(NewConfiguredWorldAssets.RequiredPresentation(options.Assets) is string missingPresentation)throw new InvalidDataException(missingPresentation);
         var all=NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,"assets","maps"),options.NavigationUse);
         var availability=all.PlayableMaps.ToDictionary(m=>m.ClientMapId,m=>m.ExperimentalNavigation is null?NewConfiguredWorldAssets.Missing(m,options.Assets):NewConfiguredWorldRoadCandidateAssets.Missing(m,all.UnityRevision,options.Assets));
+        // Report asset exclusions before the exact All31 scope guard can reject startup.
+        foreach(var missing in availability.Where(x=>x.Value is not null).OrderBy(x=>x.Key))Console.WriteLine($"MAP_UNAVAILABLE id={missing.Key} resourceName={all.Find(missing.Key)!.ResourceName} reason={missing.Value}");
         var catalog=all.WithPlayableRestriction(availability.Where(p=>p.Value is null).Select(p=>p.Key).ToHashSet());
         if(catalog.PlayableMaps.Count==0)throw new InvalidDataException("configured_world_no_complete_map_assets");
         if(options.CombatRegistry is not null)catalog=catalog.WithPlayableRestriction(new HashSet<uint>{1});
@@ -64,7 +66,6 @@ public static class NewConfiguredWorldEntry
         if(options.CombatRegistry is not null)Console.WriteLine("NEW COMBAT1202: map1 only, HP100 damage25 range1.5 cooldown750ms respawn30s; source1087 only; combined aggregate, fixed1201 XP70 +1202 XP200 once, no migration, not original balance.");
         if(options.QuestPolicy is not null&&options.CombatRegistry is null&&options.All31Registry is null)Console.WriteLine("NEW QUEST1201 EXECUTION: fresh-only single aggregate; XZ contact 1.5; fixed 70 XP once; NO original GS/Lua/probability/level-up; durability="+((NewConfiguredQuest1201Save)save).DurabilityContract+"; Windows is process-crash-only and Windows runtime NOT_RUN; no Windows power-loss claim.");
         Console.WriteLine($"NEW configured world: {all.Maps.Count} configured, {all.NativeNavigationCount} native-navigation, {catalog.PlayableMaps.Count} complete local asset bundles; start {save.Position.ClientMapId}. NOT original GS pairing. Old saves are never imported.");
-        foreach(var missing in availability.Where(x=>x.Value is not null))Console.WriteLine($"MAP_UNAVAILABLE id={missing.Key} reason={missing.Value}");
         await NewConfiguredWorldHost.RunAsync(options.Port,catalog,population,travel,save,stop.Token,npcSource);return save.IsFaulted ? 1 : 0;
     }
 }

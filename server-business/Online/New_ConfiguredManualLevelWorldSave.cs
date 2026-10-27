@@ -22,7 +22,9 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha)
     {
         if(!Path.IsPathFullyQualified(directory)||!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("all31manuallevel_map1_absolute_profile");
-        if(catalog.IdentitySha256!=All31Registry.MapConfigurationSha256||populationSha!=All31Registry.PopulationSha256||!catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().SequenceEqual(All31Registry.AllowedMaps))throw new InvalidDataException("all31_exact_catalog_population_scope");
+        var actualMaps=catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().ToArray();
+        if(catalog.IdentitySha256!=All31Registry.MapConfigurationSha256||populationSha!=All31Registry.PopulationSha256||!actualMaps.SequenceEqual(All31Registry.AllowedMaps))
+            throw new InvalidDataException($"all31_exact_catalog_population_scope:catalogExpected={All31Registry.MapConfigurationSha256};catalogActual={catalog.IdentitySha256};populationDecodedExpected={All31Registry.PopulationSha256};populationDecodedActual={populationSha};mapIdsExpected=[{string.Join(",",All31Registry.AllowedMaps)}];mapIdsActual=[{string.Join(",",actualMaps)}];missingMapIds=[{string.Join(",",All31Registry.AllowedMaps.Except(actualMaps))}];extraMapIds=[{string.Join(",",actualMaps.Except(All31Registry.AllowedMaps))}]");
         string root=Path.GetFullPath(directory);QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
         Policy=PinnedPolicy.Load(ReadBytes(policyFile,65536));Registry=All31Registry.Load(ReadBytes(registryFile,8*1024*1024));
         string identity=JsonSerializer.Serialize(new{version=1,profile=NewConfiguredManualLevelProtocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registrySha256=All31Registry.FileSha256,catalogSha256=catalog.IdentitySha256,populationSha256=populationSha,npcSourceSha256=npcSha})+"\n";

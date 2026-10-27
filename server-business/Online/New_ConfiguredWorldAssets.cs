@@ -34,29 +34,36 @@ public static class NewConfiguredWorldAssets
     {
         string root=Path.GetFullPath(projectRoot),map=Path.Combine(root,"assets","maps",row.ResourceName);
         foreach(string f in new[]{"map.json","navigation.json.gz","ground.json.gz","rendering.json.gz"})
-            if(!File.Exists(Path.Combine(map,f)))return "missing_"+f;
+            if(!File.Exists(Path.Combine(map,f)))return "missing_"+f+":path="+Diagnostic(Path.Combine(map,f));
+        string asset=Path.Combine(map,"map.json"),stage="map_json";
         try
         {
-            using var doc=JsonDocument.Parse(NewConfiguredWorldAssetBudget.Read(Path.Combine(map,"map.json"),row.ResourceDirectory+"/map.json"),new JsonDocumentOptions{MaxDepth=64});
-            if(doc.RootElement.GetProperty("name").GetString()!=row.ResourceName)return "map_identity";
-            byte[] Sidecar(string name)=>NewConfiguredWorldAssetBudget.Read(Path.Combine(map,name),row.ResourceDirectory+"/"+name);
+            using var doc=JsonDocument.Parse(NewConfiguredWorldAssetBudget.Read(asset,row.ResourceDirectory+"/map.json"),new JsonDocumentOptions{MaxDepth=64});
+            if(doc.RootElement.GetProperty("name").GetString()!=row.ResourceName)return "map_identity:path="+Diagnostic(asset)+";expected="+Diagnostic(row.ResourceName)+";actual="+Diagnostic(doc.RootElement.GetProperty("name").GetString()??"");
+            byte[] Sidecar(string name){asset=Path.Combine(map,name);stage="sidecar:"+name;return NewConfiguredWorldAssetBudget.Read(asset,row.ResourceDirectory+"/"+name);}
             using var navigation=NewMapBundleIdentityContract.ParseSidecar(Sidecar("navigation.json.gz"));
             using var ground=NewMapBundleIdentityContract.ParseSidecar(Sidecar("ground.json.gz"));
             using var rendering=NewMapBundleIdentityContract.ParseSidecar(Sidecar("rendering.json.gz"));
+            asset=map;stage="bundle_identity";
             NewMapBundleIdentityContract.Validate(doc.RootElement,navigation.RootElement,ground.RootElement,rendering.RootElement,row.SceneIdentity);
+            asset=Path.Combine(map,"map.json");stage="textures";
             foreach(var texture in doc.RootElement.GetProperty("textures").EnumerateObject())
             {
+                asset=Path.Combine(map,"map.json");stage="texture:"+texture.Name;
                 string path=texture.Value.GetProperty("path").GetString()??"";
-                if(!path.StartsWith("res://assets/maps/textures/",StringComparison.Ordinal)||path.Contains("..")||path.Contains('\\'))return "texture_path";
-                string relative=path[6..];if(relative.Contains(':'))return "texture_path";
+                if(!path.StartsWith("res://assets/maps/textures/",StringComparison.Ordinal)||path.Contains("..")||path.Contains('\\'))return "texture_path:texture="+Diagnostic(texture.Name)+";path="+Diagnostic(path);
+                string relative=path[6..];if(relative.Contains(':'))return "texture_path:texture="+Diagnostic(texture.Name)+";path="+Diagnostic(path);
                 string file=Path.Combine(root,relative.Replace('/',Path.DirectorySeparatorChar));
-                if(!File.Exists(file)||new FileInfo(file).Length==0)return "missing_texture:"+texture.Name;
+                asset=file;
+                if(!File.Exists(file)||new FileInfo(file).Length==0)return "missing_texture:"+texture.Name+";path="+Diagnostic(file);
                 var png=NewConfiguredWorldAssetBudget.Read(file,path);
                 string actual=Convert.ToHexString(SHA256.HashData(png)).ToLowerInvariant();
-                if(actual!=texture.Value.GetProperty("sha256").GetString())return "texture_digest:"+texture.Name;
+                if(actual!=texture.Value.GetProperty("sha256").GetString())return "texture_digest:"+texture.Name+";path="+Diagnostic(file)+";expected="+Diagnostic(texture.Value.GetProperty("sha256").GetString()??"")+";actual="+actual+";bytes="+png.Length;
             }
             return null;
         }
-        catch(Exception e)when(e is IOException or JsonException or InvalidOperationException or KeyNotFoundException or InvalidDataException){return "invalid_assets:"+e.GetType().Name;}
+        catch(Exception e)when(e is IOException or JsonException or InvalidOperationException or KeyNotFoundException or InvalidDataException){return "invalid_assets:"+e.GetType().Name+";stage="+Diagnostic(stage)+";path="+Diagnostic(asset)+";detail="+Diagnostic(e.Message)+(e.InnerException is null?"":";innerType="+e.InnerException.GetType().Name+";innerDetail="+Diagnostic(e.InnerException.Message));}
     }
+    // Diagnostics contain only bounded asset metadata, never auth tokens or save contents.
+    private static string Diagnostic(string value)=>JsonSerializer.Serialize(value.Length<=512?value:value[..512]);
 }
