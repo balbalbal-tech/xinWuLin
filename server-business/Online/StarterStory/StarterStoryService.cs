@@ -50,7 +50,7 @@ internal sealed partial class StarterStoryService
         if(mobileTaskFlow is not null&&state.AdventurePlayers.Values.Any(p=>p.MobileTaskFlow is not null&&MobileTaskSourceItemPolicy.CommittedTime(p)>this.time.GetUtcNow().ToUnixTimeMilliseconds()))throw new InvalidDataException("mobile_task_clock_rollback");
         if (catalog.CityTour is null && state.AdventurePlayers.Values.Any(p => p.CityTour is not null))
             throw new InvalidDataException("city_catalog_required_for_existing_state");
-        if (catalog.CityTour is not null) CityTourContacts.Validate(navigation);
+        if (catalog.CityTour is not null) { catalog.CityTour.RequireSavedProjections(state); CityTourContacts.Validate(navigation); }
         if (catalog.Town is null && state.AdventurePlayers.Values.Any(p => p.StarterTown is not null))
             throw new InvalidDataException("starter_town_catalog_required_for_existing_state");
         if (catalog.Town is not null) StarterTownContacts.Validate(navigation);
@@ -118,7 +118,7 @@ internal sealed partial class StarterStoryService
         {
             if (taskId == CityTourPolicy.FirstTask(player.Gender) && player.CityTour is null)
             {
-                CityTourPolicy.Adopt(player, taskId);
+                CityTourPolicy.Adopt(player, taskId, catalog.CityTour!.ConsumedIdentity(player.Gender));
                 effects.Add(new("city-adoption", taskId, 1, 2, player.CityTour!.Kind));
             }
             if(taskId == 279) NovicePolicy.Adopt(player);
@@ -272,7 +272,8 @@ internal sealed partial class StarterStoryService
             p.Position.ScriptX != a.X || p.Position.ScriptY != a.Y || !navigation.Contains(p.Position) || p.Hp <= 0 ||
             a.Travel is not { FightState: 0 } || a.Economy?.Cash is null)
         { code = "starter_actor_unavailable"; return false; }
-        try { ValidatePlayer(p, a, state.MobileMetricRecords.TryGetValue(caller.CharacterId,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric)); }
+        try { ValidatePlayer(p, a, state.MobileMetricRecords.TryGetValue(caller.CharacterId,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric));
+            if(p.CityTour is {} adoption) catalog.CityTour?.RequireSavedProjection(p.Gender,adoption.ConsumedProjectionIdentity); }
         catch (Exception error) when (error is InvalidDataException or OverflowException)
         { code = "starter_state_invalid"; return false; }
         if (p.CityTour is not null && catalog.CityTour is null) { code = "city_catalog_required_for_existing_state"; return false; }

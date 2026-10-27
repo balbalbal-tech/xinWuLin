@@ -17,6 +17,7 @@ internal sealed record CityTourDefinition(StarterStoryDefinition Story, int Prev
 // task expression evaluator, bag script, healing, growth or273/274 support.
 internal sealed class CityTourCatalog
 {
+    // Historical logical receipt/item compatibility label, not a verified hash of the currently loaded resource.
     internal const string SourceSha256 = "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085";
     internal const string ManifestSha256 = "f7e2bdc98c3af7daedfa0fcdf2f2919b40fd0067f5f7afe85c78e90226851a7d";
     internal const string ResourceRelativePath = "CityTour/Resources";
@@ -27,12 +28,32 @@ internal sealed class CityTourCatalog
     internal static readonly CityTourItemDefinition Medicine = new(255, 1, 0, 2, "金创散", 20, 0, 1, 0, 999, "1,0,2,20");
     internal static IReadOnlyList<CityTourItemDefinition> Items { get; } = Array.AsReadOnly(new[] { Bag, Jade, Medicine });
     internal IReadOnlyDictionary<int, CityTourDefinition> Definitions { get; }
-    private CityTourCatalog(Dictionary<int, CityTourDefinition> definitions) => Definitions = new ReadOnlyDictionary<int, CityTourDefinition>(definitions);
+    internal IReadOnlyDictionary<string,string> ObservedResourceSha256 { get; }
+    private readonly IReadOnlyDictionary<string,string> consumed;
+    private CityTourCatalog(Dictionary<int, CityTourDefinition> definitions, Dictionary<string,string> observed)
+    {
+        Definitions = new ReadOnlyDictionary<int, CityTourDefinition>(definitions);
+        ObservedResourceSha256 = new ReadOnlyDictionary<string,string>(new Dictionary<string,string>(observed,StringComparer.Ordinal));
+        var identities = new Dictionary<string,string>(StringComparer.Ordinal) { ["male"] = CityTourConsumedProjection.Identity(Definitions,"male") };
+        if(definitions.ContainsKey(265)) identities.Add("female",CityTourConsumedProjection.Identity(Definitions,"female"));
+        consumed = new ReadOnlyDictionary<string,string>(identities);
+    }
+    internal string ConsumedIdentity(string gender) => consumed.TryGetValue(gender,out var identity)
+        ? identity : throw new InvalidDataException("city_consumed_gender_scope");
+    internal void RequireSavedProjection(string gender,string? saved)
+        => CityTourConsumedProjection.RequireSaved(gender,ConsumedIdentity(gender),saved);
+    internal void RequireSavedProjections(OnlineState state)
+    { foreach(var player in state.AdventurePlayers.Values) if(player.CityTour is {} adoption)
+        RequireSavedProjection(player.Gender,adoption.ConsumedProjectionIdentity); }
+
 
     internal static CityTourCatalog Load(string root, bool includeFemale = false)
     {
+        var observed = new Dictionary<string,string>(StringComparer.Ordinal);
         byte[] manifest = ReadVerified(Path.Combine(root, "manifest.json"), 3163, ManifestSha256);
         byte[] contract = ReadVerified(Path.Combine(root, "city-source-contract.json"), 25121, SourceSha256);
+        observed.Add("manifest.json",Convert.ToHexString(SHA256.HashData(manifest)).ToLowerInvariant());
+        observed.Add("city-source-contract.json",Convert.ToHexString(SHA256.HashData(contract)).ToLowerInvariant());
         using var manifestDoc = ResourceAssetBytes.ParseJson(manifest);
         var m = manifestDoc.RootElement;
         if (m.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit || m.GetProperty("originalExecuted").GetBoolean())
@@ -45,6 +66,7 @@ internal sealed class CityTourCatalog
             string path = f.GetProperty("path").GetString()!;
             byte[] bytes = ReadVerified(Path.Combine(root, "original", path), f.GetProperty("bytes").GetInt32(),
                 f.GetProperty("sha256").GetString()!, f.GetProperty("gitBlob").GetString());
+            observed.Add("original/"+path,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
             sources.Add(path, ResourceAssetBytes.Text(bytes, encoding).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'));
         }
         if (sources.Count != 8) throw new InvalidDataException("city_source_closure");
@@ -100,8 +122,8 @@ internal sealed class CityTourCatalog
         }
         if (result.Count != 7) throw new InvalidDataException("city_source_task_count");
         if (includeFemale)
-            foreach (var task in FemaleStoryCatalog.Load(root, sources)) result.Add(task.Story.Id, task);
-        return new(result);
+            foreach (var task in FemaleStoryCatalog.Load(root, sources, observed)) result.Add(task.Story.Id, task);
+        return new(result,observed);
     }
 
     internal static IReadOnlyList<string> Dialogue(string[] cells) => Array.AsReadOnly(cells.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray());

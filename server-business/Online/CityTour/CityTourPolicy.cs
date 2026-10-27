@@ -10,6 +10,9 @@ internal sealed class StoredCityTourAdoption
     [JsonRequired] public int CharacterGeneration { get; set; }
     [JsonRequired] public string Kind { get; set; } = "";
     [JsonRequired] public string SourceCatalogSha256 { get; set; } = "";
+    // Optional for old saves; absence is accepted only against the known complete
+    // consumed baseline. Never auto-filled on load or ordinary save.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ConsumedProjectionIdentity { get; set; }
     [JsonRequired] public string OriginalCreationPolicySha256 { get; set; } = "";
     [JsonRequired] public long PreviousPlayerRevision { get; set; }
     [JsonRequired] public int PreviousInventoryVersion { get; set; }
@@ -47,6 +50,7 @@ internal static class CityTourPolicy
     internal static IReadOnlyList<int> FemaleFullTaskIds { get; } = Array.AsReadOnly(new[] { 261, 262, 263, 265, 267, 268, 269, 270, 271, 272 });
     internal static IReadOnlyList<int> CityTasks(string gender) => gender == "female" ? FemaleCityTaskIds : CityTaskIds;
     internal static IReadOnlyList<int> FullTasks(string gender) => gender == "female" ? FemaleFullTaskIds : FullTaskIds;
+    // Historical logical compatibility labels, not current resource-byte authentication.
     internal static string SourceFor(string gender) => gender == "female" ? FemaleStoryCatalog.SourceSha256 : CityTourCatalog.SourceSha256;
     internal static bool IsSource(string source) => source == CityTourCatalog.SourceSha256 || source == FemaleStoryCatalog.SourceSha256;
     internal static int FirstTask(string gender) => gender == "female" ? 265 : 264;
@@ -60,14 +64,17 @@ internal static class CityTourPolicy
     // Body, level, cash, EXP, position, inventory instance or creation fact is reset.
     internal static void AdoptOn264(StoredAdventurePlayer player)
     => Adopt(player, 264);
-    internal static void Adopt(StoredAdventurePlayer player, int task)
+    internal static void Adopt(StoredAdventurePlayer player, int task) => Adopt(player,task,null);
+    internal static void Adopt(StoredAdventurePlayer player, int task, string? consumedProjectionIdentity)
     {
         if (player.CityTour is not null || player.Inventory is null || player.Inventory.Version != 1 ||
             task != FirstTask(player.Gender) || !AdventureInitialPolicy.ProfileValid(player) || player.Revision < 1)
             throw new InvalidDataException("city_adoption_origin");
+        if(consumedProjectionIdentity is not null && !CityTourConsumedProjection.IsIdentity(consumedProjectionIdentity))
+            throw new InvalidDataException("city_consumed_identity_shape");
         player.CityTour = new() { Version = player.Gender == "female" ? 2 : 1, CharacterId = player.CharacterId, CharacterGeneration = player.CharacterGeneration,
             Kind = player.Gender == "female" ? FemaleAdoptionKind : AdoptionKind, SourceCatalogSha256 = SourceFor(player.Gender),
-            OriginalCreationPolicySha256 = player.PolicySha256, PreviousPlayerRevision = player.Revision,
+            ConsumedProjectionIdentity = consumedProjectionIdentity, OriginalCreationPolicySha256 = player.PolicySha256, PreviousPlayerRevision = player.Revision,
             PreviousInventoryVersion = 1, AcceptedTask = task };
         player.Inventory.Version = 2;
     }
@@ -79,6 +86,8 @@ internal static class CityTourPolicy
             if (player.Inventory.Version != 1) throw new InvalidDataException("city_inventory_without_adoption");
             return;
         }
+        if (a.ConsumedProjectionIdentity is not null && !CityTourConsumedProjection.IsIdentity(a.ConsumedProjectionIdentity))
+            throw new InvalidDataException("city_consumed_identity_shape");
         if (a.Version != (player.Gender == "female" ? 2 : 1) || a.CharacterId != player.CharacterId || a.CharacterGeneration != player.CharacterGeneration ||
             a.Kind != (player.Gender == "female" ? FemaleAdoptionKind : AdoptionKind) || a.SourceCatalogSha256 != SourceFor(player.Gender) ||
             a.OriginalCreationPolicySha256 != player.PolicySha256 || a.PreviousInventoryVersion != 1 || a.AcceptedTask != FirstTask(player.Gender) ||

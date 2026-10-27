@@ -4,23 +4,27 @@ using Jianxia2.BusinessHost.StarterStory;
 
 namespace Jianxia2.BusinessHost.CityTour;
 
-// A separate checked extension preserves the byte identity of all male v1
-// source receipts. Sources are the same fully verified original city tables.
+// Finite local source-row interpretation, not original Lua execution. Historical
+// source labels preserve existing receipts; actual loaded bytes are diagnostic only.
 internal static class FemaleStoryCatalog
 {
     internal const string VisualSha256 = "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc";
     internal const string SourceSha256 = "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941";
     internal static IReadOnlyList<CityTourDefinition> Load(string root, IReadOnlyDictionary<string, string[]> sources)
+        => Load(root,sources,null);
+    internal static IReadOnlyList<CityTourDefinition> Load(string root, IReadOnlyDictionary<string, string[]> sources, IDictionary<string,string>? observed)
     {
-        _ = CityTourCatalog.ReadVerified(Path.Combine(root, "female-visual-identity.json"), 4617, VisualSha256);
+        byte[] visual = CityTourCatalog.ReadVerified(Path.Combine(root, "female-visual-identity.json"), 4617, VisualSha256);
         byte[] bytes = CityTourCatalog.ReadVerified(Path.Combine(root, "female-source-contract.json"), 7177, SourceSha256);
-        using var parsed = JsonDocument.Parse(bytes);
+        observed?.Add("female-visual-identity.json",Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(visual)).ToLowerInvariant());
+        observed?.Add("female-source-contract.json",Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant());
+        using var parsed = ResourceAssetBytes.ParseJson(bytes);
         var c = parsed.RootElement;
         if (c.GetProperty("sourceCommit").GetString() != StarterStoryCatalog.SourceCommit ||
-            c.GetProperty("baseCitySourceSha256").GetString() != CityTourCatalog.SourceSha256 ||
-            c.GetProperty("baseStarterSourceSha256").GetString() != StarterStoryCatalog.SourceSha256 ||
             !c.GetProperty("taskIds").EnumerateArray().Select(v => v.GetInt32()).SequenceEqual(CityTourPolicy.FemaleCityTaskIds))
             throw new InvalidDataException("female_story_source_scope");
+        // base*SourceSha256 declarations are provenance, not fixed artifact admission.
+        // Actual selected rows still bind to the same owned source tables below.
         foreach (var (property, path) in new[] { ("tasks", "settings/gtask/gtask_main.txt"),
             ("conditions", "settings/gtask/gtask_condition.txt"), ("actionsAndRewards", "settings/gtask/gtask_prize.txt"),
             ("dialogs", "settings/gtask/gtask_dialog.txt") })

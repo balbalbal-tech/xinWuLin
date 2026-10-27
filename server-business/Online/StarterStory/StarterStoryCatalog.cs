@@ -69,9 +69,11 @@ internal sealed class StarterStoryCatalog
     private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, OriginalRewardDescriptor originalReward, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null, Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? training = null, Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? town = null)
     { OriginalReward = originalReward; definitions = new(values); CityTour = cityTour; Training = training; Town = town; }
     internal StarterStoryCatalog WithCityTour(string root)
+        => WithCityTour(Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root, includeFemale: true));
+    internal StarterStoryCatalog WithCityTour(Jianxia2.BusinessHost.CityTour.CityTourCatalog city)
     {
+        ArgumentNullException.ThrowIfNull(city);
         if (CityTour is not null) throw new InvalidOperationException("city_catalog_already_enabled");
-        var city = Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root, includeFemale: true);
         var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
         foreach (var task in city.Definitions.Values) combined.Add(task.Story.Id, task.Story);
         return new(combined, OriginalReward, city);
