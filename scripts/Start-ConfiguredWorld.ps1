@@ -11,12 +11,15 @@ param(
     [switch]$Guide1203,
     [switch]$SourceMotion,
     [switch]$All31Combat,
-    [switch]$All31SourceMotion
+    [switch]$All31SourceMotion,
+    [switch]$ManualLevel
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
+if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
+if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 1 }
 if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
 if ($All31Combat) {
     if ($NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-All31Combat is a separate profile; do not combine NativeOnly, Combat1202, Guide1203 or SourceMotion.' }
@@ -35,7 +38,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -56,6 +59,7 @@ if ($All31Combat) {
     if (-not (Test-Path -LiteralPath $All31Registry -PathType Leaf)) { throw "All31 combat registry missing: $All31Registry" }
     $QuestArguments += @('--configured-world-all31-combat','NEW-all31-source-gated-combat-quest1201-1203-v1','--configured-world-all31-registry',$All31Registry)
 }
+if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 if (-not (Test-Path -LiteralPath $Maps -PathType Leaf)) { throw "Configured world catalog missing: $Maps" }
@@ -66,6 +70,10 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
+if ($ManualLevel) {
+    Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.'
+    Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
+}
 if ($Quest1201) {
     if ($All31Combat) {
         Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.'
@@ -95,7 +103,7 @@ if ($Target -eq 'Server') {
     & $dotnet @arguments
     exit $LASTEXITCODE
 }
-$TokenName = if ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
+$TokenName = if ($ManualLevel) { 'all31manuallevel.access-token' } elseif ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
 $token = Join-Path $SaveDirectory $TokenName
 if (-not (Test-Path -LiteralPath $token -PathType Leaf)) { throw 'Start the matching NEW configured-world server first. Never point this at an old save.' }
 # Read only the existing Godot executable path. Never inherit old Maps,

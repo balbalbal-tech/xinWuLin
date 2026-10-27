@@ -3,7 +3,7 @@ using XinWuLin.All31Combat;
 using XinWuLin.All31Combat.Persistence;
 using XinWuLin.All31SourceMonsters;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
-public sealed class NewConfiguredAll31CombatSession:IDisposable
+public sealed class NewConfiguredAll31CombatSession:INewConfiguredAll31CombatSession
 {
  readonly object gate;readonly NewConfiguredAll31WorldSave save;readonly Func<NewConfiguredWorldPosition> position;
  readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;readonly MapJournal journal;long lastRequest;

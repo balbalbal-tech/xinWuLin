@@ -2,6 +2,8 @@
 setlocal DisableDelayedExpansion
 title EXPERIMENTAL BOUNDED idle-only two-player equipment cross-map25/8 - Server
 echo EXPERIMENTAL BOUNDED idle-only transfer. Original gameplay map events are deferred.
+echo This specialized launcher keeps the OLD 9001 profile; it is NOT the NEW 31-map mode.
+echo For NEW 31-map combat, open Start-MobileTest-Server.bat and explicitly choose 27.
 rem Use the BAT location, not the caller's working directory.
 set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 rem A 32-bit cmd must use Sysnative to launch 64-bit PowerShell.

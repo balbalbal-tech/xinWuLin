@@ -1,7 +1,0 @@
-{
-  "run": "20261026T233111Z",
-  "status": "FAIL",
-  "allOwnedProcessesStopped": true,
-  "cause": "QA negative mouse input was 925.884ms after prior attack, beyond server 750ms cooldown; Committed is correct. Do not change accepted-hit count or product.",
-  "fix": "Dispatch cooldown mouse immediately after real positive pose coverage and before three-frame health settle / fixed .18s wait. Require actual wire interval below750ms."
-}

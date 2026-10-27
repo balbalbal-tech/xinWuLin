@@ -1,1 +1,0 @@
-Health pages are actual server TCP JSON bodies. Quest1202 samples are actual secret-redacted wire log bodies; the redactor aliases even an empty capability, so these no-capability responses (expiresAfterSeconds=0, capabilityAction empty) restore capability to the original empty string. No active bearer or synthetic actionable token is included.

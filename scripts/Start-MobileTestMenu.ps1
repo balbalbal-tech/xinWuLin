@@ -90,6 +90,7 @@ function Resolve-MobileTestChoice([string]$Text,[string]$DefaultKey) {
     # A separate launcher, not a legacy capability preset. Existing 1-25 stay fixed.
     if ($choice -ceq '26' -or $choice -ceq 'ConfiguredWorld') { return 'ConfiguredWorld' }
     if ($choice -ceq '27' -or $choice -ceq 'All31Combat') { return 'All31Combat' }
+    if ($choice -ceq '28' -or $choice -ceq 'All31ManualMotion') { return 'All31ManualMotion' }
     for ($i=0; $i -lt $definitions.Count; $i++) {
         if ($choice -ceq [string]($i+1) -or $choice -ceq $definitions[$i].Key) { return $definitions[$i].Key }
     }
@@ -106,6 +107,14 @@ function Resolve-MobileRemoteClientBuildChoice([string]$Text) {
     }
 }
 function Invoke-MobileTestPreset([string]$Root,[ValidateSet('Server','Client')][string]$Target,[string]$Key,[switch]$ReuseClientBuild) {
+    if ($Key -ceq 'All31ManualMotion') {
+        if ($ReuseClientBuild) { throw 'NEW手动升级联合入口不接受旧客户端复用开关，请正常构建。' }
+        Write-Host '28：NEW战斗＋源动作＋手动逐级扣经验；本次联合实际验收仅地图1/2，不是全31新验收或原GS成长恢复。'
+        Write-Host '独立schema5新档runtime/saves-new-world-all31-manual-motion-schema5-v1及专用token；两端都选28，9007不能与26/27并行。旧档不导入、不迁移。'
+        Write-Host '派生等级不改变创建等级1、HP、属性、职业成长、技能或默认战斗平衡。'
+        & (Join-Path $Root 'scripts/Start-ConfiguredWorld.ps1') -Target $Target -All31Combat -All31SourceMotion -ManualLevel
+        return
+    }
     if ($Key -ceq 'All31Combat') {
         if ($ReuseClientBuild) { throw 'NEW全31战斗不接受旧客户端复用开关，请正常构建。' }
         Write-Host '27：NEW全31地图战斗与源动作＋地图1任务1201/1202/1203；临时规则与服务器回执后源动作，不是原GS完整恢复。'
@@ -166,6 +175,7 @@ try {
     Write-Host '   save: runtime/new-configured-world-road168-170-v1-save；只复用已有Godot路径，不要求旧Lua/pak。'
     Write-Host '27. NEW全31地图战斗与源动作＋地图1任务1201/1202/1203 [All31Combat]；独立9007与runtime/saves-new-world-all31-combat-v1。'
     Write-Host '   6088源允许战斗候选，9源受保护实体仅显示；临时HP/伤害/复活规则。1203仅显式地点确认，不执行原陪同战斗剧情。'
+    Write-Host '28：NEW战斗＋源动作＋手动升级 [All31ManualMotion]；独立schema5新档，联合实测仅图1/2；非原GS成长，HP/技能不变。'
     Write-Host '旧存档不迁移、不合并。旧1-25继续使用原预设三项资源路径；第26项不修改旧选择记录。'
     while ($true) {
         try { $key = Resolve-MobileTestChoice (Read-Host ("输入编号，回车选 {0}，Q退出" -f $defaultKey)) $defaultKey; break }

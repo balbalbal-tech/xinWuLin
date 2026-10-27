@@ -1,6 +1,0 @@
-{
-  "run": "20261026T220522Z",
-  "classification": "PARTIAL_PASS_LIFECYCLE_ORACLE_GAP_BLOCKS_FULL_ACCEPTANCE",
-  "facts": "186 actual pose samples /20862 source channels and920restart pass; two natural hide records have empty current animation, last visible .942/.949, no observed AnimationFinished",
-  "fix": "new actual AnimationPlayer.animation_finished listener and strict sameactor/life/request/scope completion before hide; no diagnostic/wallclock fallback"
-}

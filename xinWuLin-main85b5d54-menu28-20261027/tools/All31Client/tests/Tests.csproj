@@ -1,5 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><Compile Include="../overlay/client/Business/All31/*.cs"/><Reference Include="Jianxia2.Shared"><HintPath>../../new-world-all31-combat-host-20261026/build/shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath></Reference>
-<Compile Include="../overlay/client/Business/New_ConfiguredWorldLaunchOptions.cs"/>
-<Compile Include="../overlay/client/Business/New_ConfiguredQuest1202Projection.cs"/>
-<Compile Include="../overlay/client/UI/NewQuest1202ViewModel.cs"/>
-<Compile Include="../../new-world-source-motion-host-r2-20261026/build/client/Business/New_ConfiguredCombatClientState.cs"/></ItemGroup></Project>

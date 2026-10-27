@@ -81,5 +81,12 @@
   <ItemGroup><ProjectReference Include="../WorldCombatQuestAggregate/store/CombatQuestAggregate.csproj" /><ProjectReference Include="../CombatHealthReplication/CombatHealthReplication.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../WorldCombatQuestAggregate1203/store/CombatQuestAggregate1203.csproj" /><ProjectReference Include="../WorldGuide1203Authority/src/Adapter.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../All31MonsterRegistry/src/All31Registry.csproj" /><ProjectReference Include="../All31Combat/core/All31Combat.csproj" /><ProjectReference Include="../All31CombatAggregate/store/All31CombatAggregate.csproj" /></ItemGroup>
+  <!-- ManualLevelSessionOnline.cs is included once by the default SDK Compile glob.
+       Do not reference the test ManualLevelAuthority project: Shared owns the DTOs. -->
+  <ItemGroup>
+    <ProjectReference Include="../All31ManualLevelAggregate/store/All31CombatAggregate.csproj" />
+    <ProjectReference Include="../ManualLevelLedger/core/ManualLevelLedger.csproj" />
+    <ProjectReference Include="../GenericQuestCore/core/GenericQuestCore.csproj" />
+  </ItemGroup>
 </Project>
 

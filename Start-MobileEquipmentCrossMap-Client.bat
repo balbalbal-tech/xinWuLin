@@ -1,7 +1,9 @@
 @echo off
 setlocal DisableDelayedExpansion
 title Mobile world entry - Client
-echo Enter = original equipment cross-map mode; 26 = NEW configured world / 29 maps.
+echo Enter / 1 = OLD equipment cross-map mode on port 9001.
+echo Type 27 at the menu = NEW 31-map combat and source motion on port 9007.
+echo Type 26 = NEW read-only 31-map mode; old save profiles are NOT migrated.
 rem Use the BAT location, not the caller's working directory.
 set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 rem A 32-bit cmd must use Sysnative to launch 64-bit PowerShell.

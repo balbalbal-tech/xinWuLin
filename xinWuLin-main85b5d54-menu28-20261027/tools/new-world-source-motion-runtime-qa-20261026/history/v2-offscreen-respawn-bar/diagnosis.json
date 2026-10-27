@@ -1,7 +1,0 @@
-{
-  "run": "20261026T215124Z",
-  "cause": "near-target helper incorrectly required offscreen distant revived entity healthbar visible",
-  "actualEvidence": "recorded revived actor visible, Dead=false, generation2 HP100, idle playback; third corpse still visible with actual death positions .139 to .796",
-  "fix": "read actual revived actor and compare healthbar visibility to independently projected viewport bounds; preserve near-target bar checks; corpse window uses actual clip position not fixed wall time under headless frame clamping",
-  "productChanged": false
-}
