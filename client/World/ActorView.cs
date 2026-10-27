@@ -204,6 +204,7 @@ public partial class ActorView : Node3D
     }
     public override void _ExitTree()
     {
+        WakeConfiguredIdleAnimation(); _configuredIdleBudget = null; _configuredIdleEnvelope = null;
         foreach(var mesh in _sourceMeshes.Values)if(GodotObject.IsInstanceValid(mesh)){SourceRenderOrder.Forget(mesh);ClearOverrides(mesh);}
         foreach (var materials in _sourceMaterials.Values)foreach(var material in materials)material.Dispose();
         _sourceMaterials.Clear(); _sourceMeshes.Clear();
@@ -228,6 +229,7 @@ public partial class ActorView : Node3D
     public void FacePoint(Vector3 p){_npcFacingOwner=null;var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
     public override void _Process(double delta)
     {
+        TickConfiguredIdleAnimation(delta);
         if(_predictedMotion is not null)
         {
             var before=Position;var pose=_predictedMotion(delta,checked((long)Engine.GetProcessFrames()));
@@ -261,6 +263,7 @@ public partial class ActorView : Node3D
     }
     private void Play(string name)
     {
+        if (name != "idle") WakeConfiguredIdleAnimation();
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
         float speed=SourceAnimationSpeed(name);
         if(_anim is null||_playing==name&&_playingSpeed==speed)return;

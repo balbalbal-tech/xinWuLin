@@ -18,6 +18,7 @@ public partial class ActorView
         _trainingPlayback = false; _trainingPlaybackOwner = "";
         _actionTime = duration; _playing = "hurt"; _playingSpeed = 1;
         animation.LoopMode = Animation.LoopModeEnum.None;
+        WakeConfiguredIdleAnimation();
         _anim.Stop(); _anim.Play(actual, 0, 1); _anim.Advance(0);
         // Position, heading and life remain with their authoritative consumers.
     }

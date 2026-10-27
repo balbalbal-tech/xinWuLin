@@ -49,6 +49,7 @@ public partial class ActorView
         // No PlayTrainingClip: that helper writes Dead. Here Dead was already set solely by accepted server HP.
         _newWorldTargetClip=actual;_newWorldMotionLife=cue.TargetGeneration;_newWorldCorpse.Clear();if(death)_newWorldCorpse.Begin(cue.TargetGeneration,length);
         _trainingPlayback=false;_trainingPlaybackOwner="";_actionTime=death?999:length;_playing=clip;_playingSpeed=1;
+        WakeConfiguredIdleAnimation();
         animation.LoopMode=Animation.LoopModeEnum.None;_anim.Stop();_anim.Play(actual,0,1);_anim.Advance(0);
         RecordNewWorldMotion(cue,death?"die_267":"hit_181",animation.GetTrackCount());SetMeta("new_world_motion_source_channels",99);
         if(death)Visible=true; // NEW corpse display only; still Dead/non-targetable immediately from server HP0.

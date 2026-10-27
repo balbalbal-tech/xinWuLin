@@ -23,6 +23,7 @@ public partial class ActorView
     {
         string actual = TrainingClip(clip); _trainingPlayback = true; _trainingPlaybackOwner=owner; _actionTime = 0; _moving = false;
         Dead = clip == "death"; _playing = clip;
+        WakeConfiguredIdleAnimation();
         _anim!.GetAnimation(actual).LoopMode = clip == "idle" ? Animation.LoopModeEnum.Linear : Animation.LoopModeEnum.None;
         _anim.Stop(); _anim.Play(actual, 0); _anim.Advance(0); // repeated identical clip restarts at frame zero
     }

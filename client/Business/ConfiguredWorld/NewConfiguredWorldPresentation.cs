@@ -13,6 +13,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
     private readonly Dictionary<string, (NewConfiguredPortalPresentation Row, NewConfiguredPortalCarrier Carrier)> _portals = new(StringComparer.Ordinal);
     private Func<long, bool>? _ownerCurrent;
     private bool _active;
+    private readonly ConfiguredIdleAnimationBudget _idleAnimationBudget = new();
     private bool _portalFeedbackKnown, _portalFeedbackCurrent, _portalFeedbackSent;
     private string? _portalFeedbackSelection;
     public long Epoch { get; private set; }
@@ -128,6 +129,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId)?.RightProp is { } prop)
                 actor.SetSourceProps(null, new NativeModelState { ModelId = prop.ModelId, ResourceName = prop.ResourceName, ModelPath = prop.ModelPath });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            actor.ConfigureConfiguredIdleAnimation(_idleAnimationBudget);
             return actor;
         }
         catch { Release(actor); throw; }
@@ -187,6 +189,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
     }
     public void Clear()
     {
+        _idleAnimationBudget.Invalidate();
         _active = false; _ownerCurrent = null; Epoch = 0; Visible = false;
         _actors.Clear(); _portals.Clear();
         _portalFeedbackKnown = false; _portalFeedbackSelection = null;
@@ -198,6 +201,11 @@ public partial class NewConfiguredWorldPresentation : Node3D
         if (node is Node3D display) display.Visible = false;
         node.GetParent()?.RemoveChild(node); node.QueueFree();
     }
-    public override void _Process(double delta) { if (_active && !Current) Clear(); }
+    public override void _Process(double delta)
+    {
+        bool current = Current;
+        if (_active && !current) Clear();
+        _idleAnimationBudget.Refresh(current, current ? GetViewport().GetCamera3D() : null);
+    }
     public override void _ExitTree() => Clear();
 }

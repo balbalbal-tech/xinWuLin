@@ -41,6 +41,7 @@ public partial class ActorView
    };
    player.AnimationFinished+=_all31Finished;Visible=true;
   }
+  WakeConfiguredIdleAnimation();
   animation.LoopMode=Animation.LoopModeEnum.None;_anim.Stop();_anim.Play(actual,0,1);_anim.Advance(0);
   All31SourceMotionDiagnostic=cue.Death?"NEW_server_dead_original_die267_wait_actual_finished":"NEW_original_hit181_receipt_delayed";return true;
  }
