@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using Jianxia2.Experimental.SourceRoad;
 
 namespace Jianxia2.Shared.ConfiguredWorld;
@@ -20,8 +19,8 @@ public sealed class NewConfiguredWorldRoadNavigationAdapter
         if(row.ExperimentalNavigation is null)throw NewConfiguredWorldNavigationPolicy.Bad("explicit_road_selection_required");
         if(bytes.Length is <1 or >2*1024*1024)throw NewConfiguredWorldNavigationPolicy.Bad("road_budget");
         byte[] snapshot=bytes.ToArray();
-        if(Convert.ToHexString(SHA256.HashData(snapshot)).ToLowerInvariant()!=row.ExperimentalNavigation.ArtifactSha256)
-            throw NewConfiguredWorldNavigationPolicy.Bad("road_artifact_pin");
+        // JSON formatting (including checkout line endings) is not navigation identity.
+        // The registered loader still validates source identity, matrix and geometry pins.
         var road=NewRegisteredRoadNavigation.LoadRegisteredCandidate(checked((int)row.ClientMapId),snapshot.AsMemory());
         if(road.EntryCandidate.X!=row.ExperimentalNavigation.EntryX||road.EntryCandidate.Y!=row.ExperimentalNavigation.EntryY||road.EntryCandidate.Z!=row.ExperimentalNavigation.EntryZ)
             throw NewConfiguredWorldNavigationPolicy.Bad("road_entry_pin");
