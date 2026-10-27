@@ -41,9 +41,10 @@ public static class NewConfiguredPresentationPolicy
     public static NewConfiguredMeshChoice Resolve(NewConfiguredEntityPresentation row)
     {
         ArgumentNullException.ThrowIfNull(row);
-        if (!row.ModelBindingVerified) return Fallback("unverified_model_binding");
+        if (!IsConfiguredBodyRole(row.Role)) throw new InvalidDataException("configured_visual_role_not_admitted");
+        if (!row.ModelBindingVerified) return Fallback("unknown_original_binding:unverified_model_binding");
         if (!Known.TryGetValue((row.PrototypeId, row.ModelId), out var expected))
-            return Fallback("unmapped_prototype_model");
+            return Fallback("unknown_original_binding:unmapped_prototype_model");
         if (!string.Equals(row.ResourceName, expected, StringComparison.Ordinal))
             return Fallback("wrong_or_missing_model_resource");
         return new(expected, "res://assets/characters/" + expected + ".gltf", false, "verified_existing_binding");
@@ -57,10 +58,12 @@ public static class NewConfiguredPresentationPolicy
         row.SpawnId == 0xE0000000u + row.ClientMapId &&
         row.Key == $"NEW-guide:{row.ClientMapId}:{row.TargetClientMapId}";
 
+    private static bool IsConfiguredBodyRole(string? role) => role is "Npc" or "Monster" or "monster" or "CombatMonster";
+
     public static void Validate(NewConfiguredEntityPresentation row, uint map)
     {
         if (row is null || row.EntityId == 0 || row.Generation <= 0 || row.ClientMapId != map ||
-            !Text(row.Name, 256) || !Text(row.Role, 64) || string.Equals(row.Role, "Portal", StringComparison.OrdinalIgnoreCase) ||
+            !Text(row.Name, 256) || !Text(row.Role, 64) || !IsConfiguredBodyRole(row.Role) ||
             !Point(row.X, row.Y, row.Z, row.Heading))
             throw new InvalidDataException("configured_entity_presentation_identity");
     }

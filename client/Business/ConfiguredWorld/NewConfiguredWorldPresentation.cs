@@ -44,8 +44,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
             string project = ProjectSettings.GlobalizePath("res://");
             // Verify the exact established fallback closure once. A missing
             // fallback is a real asset failure, never a synthetic human capsule.
-            var fallbackClosure = MobileBootstrapAssets.VerifyActor(project, false,
-                CancellationToken.None, combatHumanoid: true);
+            var fallbackClosure = CanonicalFallbackClosure(project);
             var checkedModels = new Dictionary<string, IReadOnlyList<MobileBootstrapAssets.ModelClosure>>(StringComparer.Ordinal)
             { [NewConfiguredPresentationPolicy.WulaiModelPath] = fallbackClosure };
             foreach (var row in rows)
@@ -69,10 +68,11 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 {
                     // Destroy the failed candidate before constructing the fallback.
                     if (actor is not null) Release(actor);
-                    choice = NewConfiguredPresentationPolicy.Fallback("missing_or_invalid_model_asset");
+                    choice = AssetFailureChoice(error);
                     actor = CreateActor(row, choice, fallbackClosure, font);
                 }
                 actor.UpdateState(map.RenderActorPosition(new Vec3((float)row.X, (float)row.Y, (float)row.Z)), false, !row.Alive, true);
+                if (actor.ConfiguredBodyMissing) actor.Visible = row.Alive;
                 actor.SetSourceHeading((float)row.Heading);
                 _actors.Add(row.EntityId, (row, actor, choice));
             }
@@ -107,7 +107,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
         catch { Clear(); throw; }
     }
 
-    private ActorView CreateActor(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
+    private ActorView CreateActorWithSourceBody(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null)
     {
         var actor = new ActorView(); (parent ?? this).AddChild(actor);
@@ -115,6 +115,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
         {
             var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");
             actor.Initialize(row.EntityId, row.Name, choice.ModelPath, color, nativePresentation: true);
+            ValidateConfiguredBody(actor, choice);
             // Deliberately no health/target/combat changes from the fallback model.
             actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = row.Name,
                 Font = font, FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
