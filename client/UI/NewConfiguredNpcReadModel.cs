@@ -12,7 +12,7 @@ public sealed class NewConfiguredNpcReadModel
     public string Body { get; private set; } = "";
     public IReadOnlyList<Row> Rows { get; private set; } = Array.Empty<Row>();
 
-    public void Show(NewConfiguredNpcReadResult result, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false)
+    public void Show(NewConfiguredNpcReadResult result, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null)
     {
         ArgumentNullException.ThrowIfNull(result);
         if (result.Version != NewConfiguredNpcReadProtocol.Version || result.ExecutionEnabled ||
@@ -53,6 +53,7 @@ public sealed class NewConfiguredNpcReadModel
             $"NEW 只读源资料 · 第 {result.Page + 1}/{result.Pages} 页；不是可接任务状态\n" +
             (quest1203InspectionEnabled ? "NEW1203测试替代：暂不执行原陪同/战斗剧情，仅确认Guide2地点。1201/1202/1203入口均只打开独立服务端核验，接取/确认/提交须另行显式点击且获服务器授权；其他仍只读。\n" : quest1202InspectionEnabled ? "NEW 1201/1202入口仅打开独立服务端核验界面；不表示可接取/已完成。接取或提交须在任务界面明确点击且获服务器授权；其余任务和功能仍只读。\n" : quest1201InspectionEnabled ? "NEW 1201入口仅打开独立核验界面；不表示可接取/已完成，其余任务和功能仍只读。\n" : "") +
             "原 NGUI 色码适配显示；NpcName / PlayerName 占位符原样保留。\n" + body.Replace("\\n", "\n");
+        if (!string.IsNullOrEmpty(statusReasons)) Body += "\nNEW独立状态说明（不修改原资料，不产生任务权限）\n" + statusReasons;
         Rows = rows.AsReadOnly();
         Generation++;
         IsOpen = true;

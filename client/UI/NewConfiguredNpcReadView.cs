@@ -14,14 +14,14 @@ public partial class NewConfiguredNpcReadView : Control
     public override void _Ready() { Ui.Fill(this); MouseFilter = MouseFilterEnum.Ignore; }
     public override void _ExitTree() { _model.Close(); _buttons.Clear(); }
 
-    public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false)
+    public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null)
     {
         ArgumentNullException.ThrowIfNull(requestRead);
         // Rebuilding is not a user close: Main must keep its new menu token.
         ClearPanel();
         _model.Close();
         string prefabJson=NewConfiguredNpcReadAssets.ReadPrefabJson();
-        _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled);
+        _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled, statusReasons);
         long generation = _model.Generation;
         try
         {
@@ -97,6 +97,9 @@ public partial class NewConfiguredNpcReadView : Control
             foreach (var child in grid.GetChildren().OfType<Control>().Where(value => value.HasMeta("unity_file_id")).ToArray())
             { var position = child.Position; child.Reparent(content, false); child.Position = position; }
             panel.MakeScroll(grid, bounds, content, "NewNpcReadOptionsScroll").BindOptionButtonDrag();
+            // Godot GUI hit testing uses sibling order, not CanvasItem ZIndex.
+            // Keep both foreground text and choices above the retained backdrop buttons.
+            owner.GetParent().MoveChild(owner, -1);
             grid.GetParent().MoveChild(grid, -1);
             SetPending(false);
         }

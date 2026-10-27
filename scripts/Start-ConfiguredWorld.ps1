@@ -13,6 +13,7 @@ param(
     [switch]$All31Combat,
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
+    [switch]$NpcStatus,
     [switch]$FieldAi,
     [string]$FieldAiConfiguration = ''
 )
@@ -20,6 +21,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
+if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit schema5 -ManualLevel; no profile or save migration.' }
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
 # Field AI is an explicit NEW isolated profile, never implied by ordinary manual-level startup.
 $FieldAiServerArguments = @()
@@ -85,6 +87,7 @@ if ($All31Combat) {
     $QuestArguments += @('--configured-world-all31-combat','NEW-all31-source-gated-combat-quest1201-1203-v1','--configured-world-all31-registry',$All31Registry)
 }
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
+if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 if ($FieldAi) {

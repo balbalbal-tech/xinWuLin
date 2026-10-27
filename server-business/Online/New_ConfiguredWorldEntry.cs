@@ -3,7 +3,7 @@ using System.Text.Json;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
-public sealed record NewConfiguredWorldLaunch(string Configuration,string Assets,string Population,string Save,int Port,uint? StartMap,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,string? CombatRegistry=null,bool GuideEnabled=false,string? All31Registry=null,bool ManualLevelEnabled=false) { public string? FieldAiConfiguration{get;init;} }
+public sealed record NewConfiguredWorldLaunch(string Configuration,string Assets,string Population,string Save,int Port,uint? StartMap,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,string? CombatRegistry=null,bool GuideEnabled=false,string? All31Registry=null,bool ManualLevelEnabled=false) { public string? FieldAiConfiguration{get;init;} public bool NpcStatusEnabled{get;init;} }
 public static class NewConfiguredWorldEntry
 {
     public const string FieldSaveOption="--configured-world-field-save-profile",FieldConfigurationOption="--configured-world-field-ai-config";
@@ -11,7 +11,7 @@ public static class NewConfiguredWorldEntry
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
     public static NewConfiguredWorldLaunch Parse(string[] args)
     {
-        var allowed=new HashSet<string>(StringComparer.Ordinal){Flag,FieldSaveOption,FieldConfigurationOption,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-config","--configured-world-assets","--configured-world-population","--configured-world-start-map","--data-dir","--port"};
+        var allowed=new HashSet<string>(StringComparer.Ordinal){Flag,FieldSaveOption,FieldConfigurationOption,NewNpcQuestStatusProtocol.Option,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-config","--configured-world-assets","--configured-world-population","--configured-world-start-map","--data-dir","--port"};
         var options=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
         {
@@ -32,9 +32,11 @@ public static class NewConfiguredWorldEntry
         if(all31&&(!execution||combat||options.ContainsKey(NewConfiguredGuide1203Protocol.ModeOption)||Required(NewConfiguredAll31CombatProtocol.ModeOption)!=NewConfiguredAll31CombatProtocol.Mode))throw new ArgumentException("all31_explicit_isolated_mode");
         bool guide=options.ContainsKey(NewConfiguredGuide1203Protocol.ModeOption);
         if(guide&&(!combat||Required(NewConfiguredGuide1203Protocol.ModeOption)!=NewConfiguredGuide1203Protocol.Mode))throw new ArgumentException("guide1203_explicit_new_test_mode_required");
+        bool npcStatus=options.ContainsKey(NewNpcQuestStatusProtocol.Option);
+        if(npcStatus&&(!manual||Required(NewNpcQuestStatusProtocol.Option)!=NewNpcQuestStatusProtocol.Profile))throw new ArgumentException("npc_status_explicit_schema5_required");
         bool field=options.ContainsKey(FieldSaveOption)||options.ContainsKey(FieldConfigurationOption)||options.ContainsKey(NewConfiguredFieldAiProtocol.ModeOption);
         if(field&&(!manual||map!=3||Required(FieldSaveOption)!=XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.FieldProfile||Required(NewConfiguredFieldAiProtocol.ModeOption)!=NewConfiguredFieldAiProtocol.Mode))throw new ArgumentException("field_explicit_fresh_profile_manual_all31_map3_mode");
-        return new(Absolute("--configured-world-config"),Absolute("--configured-world-assets"),Absolute("--configured-world-population"),Absolute("--data-dir"),port,map,NewConfiguredWorldNavigationUseParser.Parse(options.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),options.ContainsKey(NewConfiguredNpcReadProtocol.SourceOption)?Absolute(NewConfiguredNpcReadProtocol.SourceOption):null,execution?Absolute(NewConfiguredQuest1201Protocol.PolicyOption):null,combat?Absolute(NewConfiguredCombatProtocol.RegistryOption):null,guide,all31?Absolute(NewConfiguredAll31CombatProtocol.RegistryOption):null,manual){FieldAiConfiguration=field?Absolute(FieldConfigurationOption):null};
+        return new(Absolute("--configured-world-config"),Absolute("--configured-world-assets"),Absolute("--configured-world-population"),Absolute("--data-dir"),port,map,NewConfiguredWorldNavigationUseParser.Parse(options.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),options.ContainsKey(NewConfiguredNpcReadProtocol.SourceOption)?Absolute(NewConfiguredNpcReadProtocol.SourceOption):null,execution?Absolute(NewConfiguredQuest1201Protocol.PolicyOption):null,combat?Absolute(NewConfiguredCombatProtocol.RegistryOption):null,guide,all31?Absolute(NewConfiguredAll31CombatProtocol.RegistryOption):null,manual){FieldAiConfiguration=field?Absolute(FieldConfigurationOption):null,NpcStatusEnabled=npcStatus};
     }
     public static async Task<int> RunAsync(string[] args)
     {
@@ -72,6 +74,6 @@ public static class NewConfiguredWorldEntry
         if(options.CombatRegistry is not null)Console.WriteLine("NEW COMBAT1202: map1 only, HP100 damage25 range1.5 cooldown750ms respawn30s; source1087 only; combined aggregate, fixed1201 XP70 +1202 XP200 once, no migration, not original balance.");
         if(options.QuestPolicy is not null&&options.CombatRegistry is null&&options.All31Registry is null)Console.WriteLine("NEW QUEST1201 EXECUTION: fresh-only single aggregate; XZ contact 1.5; fixed 70 XP once; NO original GS/Lua/probability/level-up; durability="+((NewConfiguredQuest1201Save)save).DurabilityContract+"; Windows is process-crash-only and Windows runtime NOT_RUN; no Windows power-loss claim.");
         Console.WriteLine($"NEW configured world: {all.Maps.Count} configured, {all.NativeNavigationCount} native-navigation, {catalog.PlayableMaps.Count} complete local asset bundles; start {save.Position.ClientMapId}. NOT original GS pairing. Old saves are never imported.");
-        await NewConfiguredWorldHost.RunAsync(options.Port,catalog,population,travel,save,stop.Token,npcSource);return save.IsFaulted ? 1 : 0;
+        await NewConfiguredWorldHost.RunAsync(options.Port,catalog,population,travel,save,stop.Token,npcSource,options.NpcStatusEnabled);return save.IsFaulted ? 1 : 0;
     }
 }

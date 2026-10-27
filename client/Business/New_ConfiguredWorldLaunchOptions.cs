@@ -4,6 +4,7 @@ namespace Jianxia2.Client.Business;
 public sealed record NewConfiguredWorldClientOptions(string Configuration,string Population,string TokenFile,int Port,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,bool CombatEnabled=false,string? CombatRegistry=null,bool GuideEnabled=false,bool SourceMotionEnabled=false,bool All31CombatEnabled=false,string? All31CombatRegistry=null,bool All31MotionEnabled=false,bool ManualLevelEnabled=false)
 {
     public bool FieldAiEnabled { get; init; }
+    public bool NpcStatusEnabled { get; init; }
     public const string All31MotionOption="--configured-world-all31-source-motion";
     public const string All31MotionMode="NEW-all31-receipt-source-finished-v1";
     public const string SourceMotionOption="--configured-world-source-motion";
@@ -11,7 +12,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
     public static NewConfiguredWorldClientOptions Parse(string[] args)
     {
-        var allowed=new HashSet<string>(StringComparer.Ordinal){NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
+        var allowed=new HashSet<string>(StringComparer.Ordinal){NewNpcQuestStatusProtocol.Option,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
             if(!allowed.Contains(args[i])||i+1>=args.Length||string.IsNullOrWhiteSpace(args[i+1])||args[i+1].StartsWith("--",StringComparison.Ordinal)||!values.TryAdd(args[i],args[i+1]))throw new InvalidDataException("configured_world_client_option");
@@ -35,8 +36,10 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         if(all31Motion&&(!all31||sourceMotion||Required(All31MotionOption)!=All31MotionMode))throw new InvalidDataException("all31_motion_explicit_isolated_mode_required");
         bool manual=values.ContainsKey(NewConfiguredManualLevelProtocol.ModeOption);
         if(manual&&(!all31||sourceMotion||Required(NewConfiguredManualLevelProtocol.ModeOption)!=NewConfiguredManualLevelProtocol.Mode))throw new InvalidDataException("manual_level_explicit_all31_schema5_mode_required");
+        bool npcStatus=values.ContainsKey(NewNpcQuestStatusProtocol.Option);
+        if(npcStatus&&(!manual||Required(NewNpcQuestStatusProtocol.Option)!=NewNpcQuestStatusProtocol.Profile))throw new InvalidDataException("npc_status_explicit_schema5_required");
         bool fieldAi=values.ContainsKey(NewConfiguredFieldAiProtocol.ModeOption);
         if(fieldAi&&(!manual||!all31||Required(NewConfiguredFieldAiProtocol.ModeOption)!=NewConfiguredFieldAiProtocol.Mode))throw new InvalidDataException("field_ai_explicit_manual_all31_mode_required");
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){FieldAiEnabled=fieldAi};
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){FieldAiEnabled=fieldAi,NpcStatusEnabled=npcStatus};
     }
 }
