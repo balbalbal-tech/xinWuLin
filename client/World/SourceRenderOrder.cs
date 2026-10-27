@@ -34,7 +34,8 @@ public partial class SourceRenderOrder : Node
             var mesh=pair.Value.Mesh;
             if(!GodotObject.IsInstanceValid(mesh)||!mesh.IsInsideTree()){Entries.Remove(pair.Key);continue;}
             if(mesh.GetWorld3D()!=renderingWorld)continue;
-            var item=pair.Value;float z=Z(item);_sorted.Add((item,item.Feet is null?item.Order:DynamicOrder(z),z));
+            // Authored order is a primary key. Feet only select the source-axis distance.
+            var item=pair.Value;float z=Z(item);_sorted.Add((item,item.Order,z));
         }
         _sorted.Sort((a,b)=>
         {

@@ -230,7 +230,7 @@ public partial class MapLoader : Node3D
             var basis=new Basis(new Vector3(m[0].GetSingle()*fx,m[4].GetSingle()*fx,-m[8].GetSingle()*fx),new Vector3(m[1].GetSingle()*fy,m[5].GetSingle()*fy,-m[9].GetSingle()*fy),new Vector3(-m[2].GetSingle(),-m[6].GetSingle(),m[10].GetSingle()));
             var instance=new MeshInstance3D{Name="Source_"+draw.GetProperty("id").GetInt64()+"_"+BatchCount,Mesh=MakeMesh(draw.GetProperty("mesh").GetString()!,materialId,rendererTint),Transform=new Transform3D(basis,new Vector3(m[3].GetSingle(),m[7].GetSingle(),-m[11].GetSingle())),CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
             AddChild(instance);
-            SourceRenderOrder.Track(instance,draw.GetProperty("layer").GetInt32(),draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
+            SourceRenderOrder.Track(instance,draw.GetProperty("layer").GetInt32(),draw.TryGetProperty("sourceOrder",out var authoredOrder)?authoredOrder.GetInt32():draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
             if(draw.TryGetProperty("animation",out var animation))
             {
                 var clip=root.GetProperty("animations").GetProperty(animation.GetString()!);var frames=clip.GetProperty("frames").EnumerateArray().ToArray();
