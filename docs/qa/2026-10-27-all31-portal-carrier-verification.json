@@ -1,0 +1,375 @@
+{
+  "status": "ACTUAL_MONO_PASS_WITH_EXPLICIT_SCOPE",
+  "date": "2026-10-27",
+  "testedPublication": "0059e078ebbdf4733e4f6e8d8af244d49fbfb1a5",
+  "assemblies": {
+    "Client": "3608990dfcd0b2b5d1bf78b76402109f1489ef9abb48686a1a5fa49d96c2ffe7",
+    "Shared": "394a1e863489869a9674454bb8ea4334ba81b863ea9b907d5c790958643a7e31",
+    "Host_catalog_only": "f2cb833be9cc69980b7cd41f50247586d432c983d8606ab30d5738567d625f06"
+  },
+  "actualNamedAssertions": 1411,
+  "allMapScopes": 31,
+  "logicalCarriers": 109,
+  "options": 1008,
+  "source": {
+    "carriers": 78,
+    "model0": 78,
+    "playScriptIds": [
+      16
+    ],
+    "available": 37,
+    "blockedKnownDestinationOutside31": 39,
+    "blockedMissingRetainedTeleportPoint": 2,
+    "originOnNav": 78,
+    "admittedDestinationOffNav": 0
+  },
+  "NEWguides": {
+    "carriers": 31,
+    "name": "四海传送使",
+    "options": 930,
+    "eachCarrierDestinations": 30,
+    "allAtSourceMapEntry": true,
+    "allTargetsAtDestinationMapEntry": true,
+    "allOriginsAndTargetsOnNav": true,
+    "notOriginalTravelRules": true
+  },
+  "actualChecks": [
+    "Production Presentation.Mount with all current Travel.ForMap rows",
+    "Source NPC identity, XYZ and heading metadata retained",
+    "No invented source model0 body; original Wulai body for NEW guides",
+    "Three explicit NEW pulse meshes and real process animation per carrier",
+    "Configured Chinese labels and actual Presentation label picking",
+    "Exact selected option / sent / reset feedback",
+    "Epoch retirement, no retired picking, clear, remount cache invalidation, disposal"
+  ],
+  "OriginalFxStatus": "UNBOUND_NOT_ABSENT",
+  "effectCaption": "NEW 占位光环（非原版特效）",
+  "excluded": [
+    "terrain",
+    "GPU pixel visibility/readability",
+    "original effect recovery",
+    "OS click/keyboard",
+    "Host startup or socket",
+    "network travel/durable commit",
+    "all ordinary NPC/monster gameplay"
+  ],
+  "limitsAndResults": {
+    "runtimeSeconds": 4.7787493969954085,
+    "rssPeakBytes": 307396608,
+    "privatePeakBytes": 21831680,
+    "rssSamples": 186,
+    "maxRssSampleGapSeconds": 0.031006136996438727,
+    "rssThresholdBytes": 2147483648,
+    "privateThresholdBytes": 67108864,
+    "observerExitConfirmed": true,
+    "observerRetired": true,
+    "postflightExit": 0,
+    "logsClean": true,
+    "independentAppDllCopies": 4,
+    "immutableOriginalAssetHardlinks": 5
+  },
+  "evidenceDigests": {
+    "factsSha256": "2ff3257fac9003444acc321744d6c15730b4344feb8580c827ec15bb68245316",
+    "engineLogSha256": "2ff3257fac9003444acc321744d6c15730b4344feb8580c827ec15bb68245316",
+    "preparedPinsSha256": "0a5949066940f3863d1ea625877b86f86f3fea68c903a70bfe8d1051daee0cb9",
+    "catalogResultSha256": "62353dad40cecf7f33e05ff0c5c89d2d6152a77aa3d06b77df72bd84d8ca3fd6",
+    "sourceBindingResultSha256": "fa456d0caac4b0afa56014082fdd1dea621ff69236d812f0777658844667fbab"
+  },
+  "productionChanges": false,
+  "perMap": [
+    {
+      "mapId": 1,
+      "carriers": 1,
+      "sourceOptions": 0,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {}
+    },
+    {
+      "mapId": 2,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 3,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 33,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 4,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 5,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 7,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {
+        "target_not_navigable": 3
+      }
+    },
+    {
+      "mapId": 8,
+      "carriers": 3,
+      "sourceOptions": 2,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {}
+    },
+    {
+      "mapId": 9,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 3
+      }
+    },
+    {
+      "mapId": 12,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 14,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 33,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 22,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 25,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 27,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 29,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 33,
+      "carriers": 2,
+      "sourceOptions": 1,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {}
+    },
+    {
+      "mapId": 34,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 35,
+      "carriers": 2,
+      "sourceOptions": 1,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {}
+    },
+    {
+      "mapId": 36,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 3
+      }
+    },
+    {
+      "mapId": 37,
+      "carriers": 3,
+      "sourceOptions": 2,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 38,
+      "carriers": 3,
+      "sourceOptions": 2,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 39,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 41,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 67,
+      "carriers": 3,
+      "sourceOptions": 2,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {}
+    },
+    {
+      "mapId": 71,
+      "carriers": 4,
+      "sourceOptions": 3,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 2
+      }
+    },
+    {
+      "mapId": 86,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 32,
+      "blocked": {
+        "target_not_navigable": 1,
+        "target_map_unknown": 1
+      }
+    },
+    {
+      "mapId": 93,
+      "carriers": 3,
+      "sourceOptions": 2,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {
+        "target_not_navigable": 1
+      }
+    },
+    {
+      "mapId": 105,
+      "carriers": 1,
+      "sourceOptions": 0,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {}
+    },
+    {
+      "mapId": 107,
+      "carriers": 5,
+      "sourceOptions": 4,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {
+        "target_not_navigable": 3,
+        "target_map_unknown": 1
+      }
+    },
+    {
+      "mapId": 134,
+      "carriers": 2,
+      "sourceOptions": 1,
+      "guideOptions": 30,
+      "availableOptions": 31,
+      "blocked": {}
+    },
+    {
+      "mapId": 168,
+      "carriers": 1,
+      "sourceOptions": 0,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {}
+    },
+    {
+      "mapId": 170,
+      "carriers": 1,
+      "sourceOptions": 0,
+      "guideOptions": 30,
+      "availableOptions": 30,
+      "blocked": {}
+    }
+  ]
+}
