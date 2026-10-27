@@ -234,7 +234,7 @@ public partial class NewConfiguredWorldMain:Node
     private static void ConfigureHeroMotion(ActorView avatar,bool usesSourceRoad)
     {
         if(usesSourceRoad)return;
-        avatar.ConfigureSnapshotMotion((float)NewConfiguredWorldContract.Speed);
+        avatar.ConfigureSnapshotMotion((float)NewConfiguredWorldContract.Speed, stopWhenCaughtUp:true);
         // Consume the display buffer before Main follows the hero with the camera.
         // Packets drained by Main become available on the following display frame.
         avatar.ProcessPriority=-1;

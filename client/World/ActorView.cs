@@ -28,6 +28,7 @@ public partial class ActorView : Node3D
     private Transform3D _originalModelTransform;
     private bool _moving,_initializedPosition;
     private BufferedActorMotion? _snapshotMotion;
+    private bool _snapshotLocomotionStopsWhenCaughtUp;
     private Func<double,long,PredictedActorPose>? _predictedMotion;
     internal readonly record struct PredictedActorPose(Vector3 Position,Vector3 Direction,bool Moving);
     internal void ConfigurePredictedMotion(Func<double,long,PredictedActorPose> step)
@@ -35,8 +36,8 @@ public partial class ActorView : Node3D
     internal void ClearPredictedMotion()
     { if(_predictedMotion is null)return;_predictedMotion=null;_snapshotMotion=null;_playing=""; }
     private bool UsesSourceLocomotion=>_snapshotMotion is not null||_predictedMotion is not null;
-    internal void ConfigureSnapshotMotion(float speed)
-    {if(_predictedMotion is not null)return;if(_snapshotMotion is null){_snapshotMotion=new(speed);_playing="";}else _snapshotMotion.SetSpeed(speed);}
+    internal void ConfigureSnapshotMotion(float speed, bool stopWhenCaughtUp = false)
+    {if(_predictedMotion is not null)return;_snapshotLocomotionStopsWhenCaughtUp=stopWhenCaughtUp;if(_snapshotMotion is null){_snapshotMotion=new(speed);_playing="";}else _snapshotMotion.SetSpeed(speed);}
     private readonly Dictionary<ulong,List<Material>> _sourceMaterials = new();
     private readonly Dictionary<ulong,MeshInstance3D> _sourceMeshes = new();
     private readonly Dictionary<string,Node3D> _sockets=new();
@@ -240,7 +241,12 @@ public partial class ActorView : Node3D
         {
             var before=Position;var point=_snapshotMotion.Step(delta);Position=new(point.X,point.Y,point.Z);
             var tangent=Position-before;tangent.Y=0;
-            _moving=_snapshotMotion.WantsLocomotion&&!Dead;
+            // NEW configured hero opt-in: replayed points own displayed motion.
+            // Once caught up, do not keep running in place on the last packet's
+            // inferred moving flag. Other buffered actor modes retain old policy.
+            _moving=(_snapshotLocomotionStopsWhenCaughtUp
+                ? _snapshotMotion.PendingPoints>0||_snapshotMotion.IsMoving
+                : _snapshotMotion.WantsLocomotion)&&!Dead;
             if(MovementMayFace&&tangent.LengthSquared()>1e-10f)
             {
                 // The reflected original forward axis is -Z. Follow the actual
