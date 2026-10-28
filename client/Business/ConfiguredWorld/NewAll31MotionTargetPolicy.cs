@@ -13,8 +13,12 @@ internal static class NewAll31MotionTargetPolicy
       row.PrototypeId != source.PrototypeId || row.ModelId != source.ModelId ||
       source.MapId != mapId || source.RuntimeMapId != 1_000_000UL + mapId ||
       source.EntityId != 100_000_000UL + source.SpawnId || source.Role != "Monster" ||
-      source.SourceTable != "creature_spawn" || !source.SourceJoinCombat || source.SourceUndead ||
-      actorModelPath != NewConfiguredPresentationPolicy.WulaiModelPath ||
+      source.SourceTable != "creature_spawn" || !source.SourceJoinCombat || source.SourceUndead) return false;
+  // Caller additionally requires the actual mounted body+prop owned witness.
+  if (NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row) && !mesh.IsFallback &&
+      actorModelPath == NewConfiguredPresentationPolicy.Retained1184ModelPath &&
+      mesh.ModelPath == actorModelPath && mesh.ResourceName == NewConfiguredPresentationPolicy.Retained1184Resource) return true;
+  if (actorModelPath != NewConfiguredPresentationPolicy.WulaiModelPath ||
       mesh.ModelPath != NewConfiguredPresentationPolicy.WulaiModelPath ||
       mesh.ResourceName != NewConfiguredPresentationPolicy.WulaiResource) return false;
   // Existing source-authorized substitution remains eligible. Native playback

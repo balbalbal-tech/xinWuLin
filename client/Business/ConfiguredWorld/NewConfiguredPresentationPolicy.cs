@@ -32,6 +32,17 @@ public static class NewConfiguredPresentationPolicy
             100013714 or 100013715 or 100013716 or 100013717) &&
         row.SourceId == row.EntityId - 100_000_000u;
 
+    // Independent retained body+prop presentation for the exact 47 source map3 rows.
+    // No skill, damage, network-policy or arbitrary equipment override is granted.
+    internal const string Retained1184Resource = "monster_10011";
+    internal const string Retained1184ModelPath = "res://assets/characters/monster_10011.gltf";
+    internal const string Retained1184RightProp = "res://assets/characters/wea_monster_10011_stick.gltf";
+    internal static bool IsConfiguredRetained1184(NewConfiguredEntityPresentation row) =>
+        row.ClientMapId == 3 && row.Role == "Monster" && row.PrototypeId == 1184 &&
+        row.ModelId == 4050 && row.ModelBindingVerified && row.ResourceName == Retained1184Resource &&
+        (row.EntityId is >= 100013595 and <= 100013603 or >= 100013676 and <= 100013713) &&
+        row.SourceId == row.EntityId - 100_000_000u;
+
     public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
 
     // Exact pre-existing client presentation bindings. Additional models are
@@ -43,7 +54,7 @@ public static class NewConfiguredPresentationPolicy
             [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
             [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
             [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource,
-            [(1182, 4052)] = StaticWoodstakeResource
+            [(1182, 4052)] = StaticWoodstakeResource, [(1184, 4050)] = Retained1184Resource
         };
 
     // Exposes only the immutable pre-existing pair join, never a packet-selected
@@ -60,6 +71,10 @@ public static class NewConfiguredPresentationPolicy
             return Fallback("unknown_original_binding:unmapped_prototype_model");
         if (!string.Equals(row.ResourceName, expected, StringComparison.Ordinal))
             return Fallback("wrong_or_missing_model_resource");
+        if (expected == Retained1184Resource)
+            return IsConfiguredRetained1184(row)
+                ? new(expected, Retained1184ModelPath, false, "retained_converted_body_and_default3027:NEW_motion_presentation")
+                : Fallback("retained1184_outside_verified_source_scope");
         if (expected == StaticWoodstakeResource)
             return IsConfiguredStaticWoodstake(row)
                 ? new(expected, StaticWoodstakeModelPath, false, "retained_converted_static_body:no_animation_binding")

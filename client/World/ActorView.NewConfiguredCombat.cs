@@ -27,7 +27,7 @@ public partial class ActorView
     internal bool ApplyNewConfiguredCombatHealth(long generation, long targetRevision, int hp, int maxHp)
     {
         if (!NativePresentation || (ModelPath != "res://assets/characters/monster_10019.gltf" &&
-            !(_configuredStaticWoodstakeEntity == EntityId && _configuredStaticWoodstakeEntity != 0 &&
+            !HasConfiguredRetained1184Body() && !(_configuredStaticWoodstakeEntity == EntityId && _configuredStaticWoodstakeEntity != 0 &&
               _configuredStaticWoodstakeBody is not null && ReferenceEquals(_model, _configuredStaticWoodstakeBody) &&
               GodotObject.IsInstanceValid(_configuredStaticWoodstakeBody) && !_configuredStaticWoodstakeBody.IsQueuedForDeletion() &&
               ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)) || generation is <= 0 or > int.MaxValue || generation < _newConfiguredCombatLife || targetRevision < 1 || hp is < 0 or > 100 || maxHp != 100) return false;

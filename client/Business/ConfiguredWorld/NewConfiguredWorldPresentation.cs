@@ -66,6 +66,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
                         if (NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredStaticWoodstake(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row) &&
+                            choice.ModelPath == NewConfiguredPresentationPolicy.Retained1184ModelPath)
+                            closure = MobileBootstrapAssets.VerifyConfiguredRetained1184(project, CancellationToken.None);
                         else
                         {
                             var known = OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId) ??
@@ -138,7 +141,12 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 Modulate = color, Position = ActorOverheadHealthBar.NameAnchor });
             if (!choice.IsFallback && OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId)?.RightProp is { } prop)
                 actor.SetSourceProps(null, new NativeModelState { ModelId = prop.ModelId, ResourceName = prop.ResourceName, ModelPath = prop.ModelPath });
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
+                actor.SetSourceProps(null, new NativeModelState { ModelId = 3027,
+                    ResourceName = "wea_monster_10011_stick", ModelPath = NewConfiguredPresentationPolicy.Retained1184RightProp });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
+                actor.BindConfiguredRetained1184Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row))
             {
                 // Local body provenance only, not a wire-policy/save identity or

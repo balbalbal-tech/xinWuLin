@@ -20,6 +20,8 @@ internal static partial class MobileBootstrapAssets
     internal const string LearningNpcModel = "res://assets/characters/npc_10088.gltf";
     internal const string CombatHumanoidModel = "res://assets/characters/monster_10019.gltf";
     private const string ConfiguredStaticWoodstakeModel = "res://assets/characters/monster_10013.gltf";
+    private const string Retained1184Model = "res://assets/characters/monster_10011.gltf";
+    private const string Retained1184Prop = "res://assets/characters/wea_monster_10011_stick.gltf";
     internal const string SpearModel = "res://assets/characters/wea_npc_10040_spear.gltf";
     private const string CharacterRoot = "assets/characters/";
     private const int MapBudget = 80 * 1024 * 1024;
@@ -103,6 +105,13 @@ internal static partial class MobileBootstrapAssets
         { throw new InvalidDataException("configured_static_model_format", error); }
     }
 
+    internal static IReadOnlyList<ModelClosure> VerifyConfiguredRetained1184(string project, CancellationToken stop)
+    {
+        try { return VerifyModels(Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar), [Retained1184Model, Retained1184Prop], stop, false); }
+        catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException)
+        { throw new InvalidDataException("configured_retained1184_model_format", error); }
+    }
+
     private static IReadOnlyList<ModelClosure> VerifyModels(string root, string[] models, CancellationToken stop, bool femaleHero)
     {
         using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + (femaleHero ? "female-characters-manifest.json" : "manifest.json"), stop, 16 * 1024 * 1024));
@@ -113,6 +122,27 @@ internal static partial class MobileBootstrapAssets
         {
             if (!rows.EnumerateArray().Any(row => row.GetProperty("scene").GetString() == model))
                 throw new InvalidDataException("mobile_model_manifest_identity");
+            if (model is Retained1184Model or Retained1184Prop)
+            {
+                var matchingRetained = rows.EnumerateArray().Where(row => row.GetProperty("scene").GetString() == model).ToArray();
+                bool body = model == Retained1184Model;
+                if (matchingRetained.Length != 1) throw new InvalidDataException("configured_retained1184_manifest_unique");
+                var retained = matchingRetained[0];
+                var clips = retained.GetProperty("animations");
+                if (retained.GetProperty("id").GetString() != (body ? "monster_10011" : "wea_monster_10011_stick") ||
+                    retained.GetProperty("kind").GetString() != (body ? "skinned_prefab" : "weapon") ||
+                    retained.GetProperty("skin_count").GetInt32() != (body ? 1 : 0) || clips.ValueKind != JsonValueKind.Object)
+                    throw new InvalidDataException("configured_retained1184_manifest_identity");
+                string[] roles = ["idle", "run", "attack", "hurt", "death"];
+                string[] originals = ["stand_522", "walk_327", "act_280", "hit_187", "die_274"];
+                if (!body && clips.EnumerateObject().Any()) throw new InvalidDataException("configured_retained1184_prop_animation");
+                if (body)
+                    for (int i = 0; i < roles.Length; i++)
+                        if (!clips.TryGetProperty(roles[i], out var clip) ||
+                            clip.GetProperty("source").GetString() != "Assets/Resources/" + originals[i] + ".anim")
+                            throw new InvalidDataException("configured_retained1184_role_identity");
+                continue; // Metadata duration/tracks and historical byte digests are not runtime locks.
+            }
             if (model != ConfiguredStaticWoodstakeModel) continue;
             var matching = rows.EnumerateArray().Where(row => row.GetProperty("scene").GetString() == model).ToArray();
             if (matching.Length != 1 || matching[0].GetProperty("id").GetString() != "monster_10013" ||
@@ -129,19 +159,28 @@ internal static partial class MobileBootstrapAssets
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
         if (verifiedSource is not null && verifiedSource.Scene != model) throw new InvalidDataException("source_model_descriptor_path");
-        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel)) throw new InvalidDataException("mobile_model_path");
+        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel or Retained1184Model or Retained1184Prop)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);
         files.Add((name, json.Length, ""));
         using var gltf = JsonDocument.Parse(json);
         var source = gltf.RootElement;
-        if (model == ConfiguredStaticWoodstakeModel &&
+        if (model is ConfiguredStaticWoodstakeModel or Retained1184Prop &&
             (source.TryGetProperty("skins", out var skins) && (skins.ValueKind != JsonValueKind.Array || skins.GetArrayLength() != 0) ||
              source.TryGetProperty("animations", out var animations) && (animations.ValueKind != JsonValueKind.Array || animations.GetArrayLength() != 0) ||
              !source.TryGetProperty("nodes", out var nodes) || nodes.ValueKind != JsonValueKind.Array ||
              nodes.EnumerateArray().Any(node => node.TryGetProperty("skin", out _))))
             throw new InvalidDataException("configured_static_model_animation_or_skin");
+        if (model == Retained1184Model)
+        {
+            if (!source.TryGetProperty("skins", out var bodySkins) || bodySkins.ValueKind != JsonValueKind.Array || bodySkins.GetArrayLength() != 1 ||
+                !source.TryGetProperty("animations", out var bodyAnimations) || bodyAnimations.ValueKind != JsonValueKind.Array)
+                throw new InvalidDataException("configured_retained1184_skin_and_roles");
+            foreach (string role in new[] { "idle", "run", "attack", "hurt", "death" })
+                if (bodyAnimations.EnumerateArray().Count(a => a.GetProperty("name").GetString() == role) != 1)
+                    throw new InvalidDataException("configured_retained1184_role_unique");
+        }
         if (source.TryGetProperty("extensionsRequired", out var extensions) && extensions.GetArrayLength() > 0)
             throw new InvalidDataException("mobile_model_required_extension");
         var buffers = source.GetProperty("buffers");
