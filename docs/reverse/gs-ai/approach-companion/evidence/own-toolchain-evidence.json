@@ -1,0 +1,147 @@
+{
+  "status": "OWN_NEW_TEST_CODE_ONLY",
+  "sdk": "8.0.415",
+  "refPack": "8.0.21",
+  "configuration": "Release, COMPlus_TieredCompilation=0, original GS never executed",
+  "sseMethods": [
+    {
+      "method": "GsAiStaticRecovery.Approach.SseApproachFloat32:Cvtsi2ss(int):GsAiStaticRecovery.Approach.Fp32Bits:this (FullOpts)",
+      "selectedOwnJitInstructions": [
+        "vcvtsi2ss xmm0, xmm0, rbx"
+      ],
+      "totalOwnCodeBytes": 26
+    },
+    {
+      "method": "GsAiStaticRecovery.Approach.SseApproachFloat32:UcomissAbove(GsAiStaticRecovery.Approach.Fp32Bits,GsAiStaticRecovery.Approach.Fp32Bits):bool:this (FullOpts)",
+      "selectedOwnJitInstructions": [
+        "vucomiss xmm0, xmm1",
+        "seta     al"
+      ],
+      "totalOwnCodeBytes": 45
+    },
+    {
+      "method": "GsAiStaticRecovery.Approach.SseApproachFloat32:Divss(GsAiStaticRecovery.Approach.Fp32Bits,GsAiStaticRecovery.Approach.Fp32Bits):GsAiStaticRecovery.Approach.Fp32Bits:this (FullOpts)",
+      "selectedOwnJitInstructions": [
+        "vdivss   xmm0, xmm0, xmm1"
+      ],
+      "totalOwnCodeBytes": 43
+    },
+    {
+      "method": "GsAiStaticRecovery.Approach.SseApproachFloat32:Addss(GsAiStaticRecovery.Approach.Fp32Bits,GsAiStaticRecovery.Approach.Fp32Bits):GsAiStaticRecovery.Approach.Fp32Bits:this (FullOpts)",
+      "selectedOwnJitInstructions": [
+        "vaddss   xmm0, xmm0, xmm1"
+      ],
+      "totalOwnCodeBytes": 43
+    },
+    {
+      "method": "GsAiStaticRecovery.Approach.SseApproachFloat32:Cvttss2si(GsAiStaticRecovery.Approach.Fp32Bits):int:this (FullOpts)",
+      "selectedOwnJitInstructions": [
+        "vcvttss2si  rax, xmm0"
+      ],
+      "totalOwnCodeBytes": 22
+    }
+  ],
+  "typedApiReference": {
+    "file": "System.Runtime.Intrinsics.xml",
+    "sha256": "c08af3cbd908fd03960f8779214af9f5817c35d5f4cd2d43a473e5eb92d97c2e",
+    "selectedMembers": [
+      {
+        "member": "<member name=\"M:System.Runtime.Intrinsics.X86.Sse.AddScalar(System.Runtime.Intrinsics.Vector128{System.Single},System.Runtime.Intrinsics.Vector128{System.Single})\">",
+        "line": 43037,
+        "instructionXml": [
+          "<para>ADDSS xmm, xmm/m32</para>"
+        ]
+      },
+      {
+        "member": "<member name=\"M:System.Runtime.Intrinsics.X86.Sse.ConvertScalarToVector128Single(System.Runtime.Intrinsics.Vector128{System.Single},System.Int32)\">",
+        "line": 43349,
+        "instructionXml": [
+          "<para>CVTSI2SS xmm, reg/m32</para>"
+        ]
+      },
+      {
+        "member": "<member name=\"M:System.Runtime.Intrinsics.X86.Sse.ConvertToInt32WithTruncation(System.Runtime.Intrinsics.Vector128{System.Single})\">",
+        "line": 43364,
+        "instructionXml": [
+          "<para>CVTTSS2SI r32, xmm/m32</para>"
+        ]
+      },
+      {
+        "member": "<member name=\"M:System.Runtime.Intrinsics.X86.Sse.DivideScalar(System.Runtime.Intrinsics.Vector128{System.Single},System.Runtime.Intrinsics.Vector128{System.Single})\">",
+        "line": 43379,
+        "instructionXml": [
+          "<para>DIVSS xmm, xmm/m32</para>"
+        ]
+      },
+      {
+        "member": "<member name=\"M:System.Runtime.Intrinsics.X86.Sse.CompareScalarUnorderedGreaterThan(System.Runtime.Intrinsics.Vector128{System.Single},System.Runtime.Intrinsics.Vector128{System.Single})\">",
+        "line": 43301,
+        "instructionXml": [
+          "<para>UCOMISS xmm, xmm/m32</para>"
+        ]
+      }
+    ]
+  },
+  "controlDefinitions": [
+    {
+      "file": "xmmintrin.h",
+      "sha256": "09165554406be92ee7636f45b26adb7c35aad0a3becb7579fd65487ebb549d70",
+      "selectedDefinitions": [
+        {
+          "line": 93,
+          "text": "#define _MM_MASK_MASK         0x1f80"
+        },
+        {
+          "line": 101,
+          "text": "#define _MM_ROUND_MASK        0x6000"
+        },
+        {
+          "line": 102,
+          "text": "#define _MM_ROUND_NEAREST     0x0000"
+        },
+        {
+          "line": 107,
+          "text": "#define _MM_FLUSH_ZERO_MASK   0x8000"
+        }
+      ]
+    },
+    {
+      "file": "pmmintrin.h",
+      "sha256": "16c640d5625f95513ddb9c03305a455b363719bb148255c2e3af5eba99b022f8",
+      "selectedDefinitions": [
+        {
+          "line": 41,
+          "text": "#define _MM_DENORMALS_ZERO_MASK\t\t0x0040"
+        }
+      ]
+    }
+  ],
+  "ownMxcsrProbe": {
+    "source": "tests/mxcsr_probe.c",
+    "sourceSha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0",
+    "compiler": "gcc14 -O2 -fPIC -shared -msse2",
+    "ownFunctionBytes": 10,
+    "instructions": [
+      {
+        "hex": "0fae5c24fc",
+        "instruction": "stmxcsr DWORD PTR [rsp-0x4]"
+      },
+      {
+        "hex": "8b4424fc",
+        "instruction": "mov    eax,DWORD PTR [rsp-0x4]"
+      },
+      {
+        "hex": "c3",
+        "instruction": "ret"
+      }
+    ],
+    "readsOnly": true,
+    "setsMxcsr": false,
+    "binaryPublished": false
+  },
+  "limitations": [
+    "JIT pretty-printer may show generic 64-bit register names for int32-typed conversion intrinsics; selected text is not a byte-level operand-width proof. Signed-input and beyond-int32 primitive tests validate the exercised API values.",
+    "VEX instructions are emitted by this SDK on this host; original instructions are legacy SSE. Only scoped scalar value/control projection is tested, not full register/status/payload equivalence.",
+    "No GS MXCSR, original host CPU, JIT or runtime claim."
+  ]
+}

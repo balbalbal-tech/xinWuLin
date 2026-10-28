@@ -1,0 +1,1028 @@
+{
+  "status": "PASS",
+  "cases": 28,
+  "checks": 1206,
+  "strictFpAndOutputOperations": 382,
+  "controlPolicyChecks": 15,
+  "controlCases": [
+    {
+      "bits": "00001f80",
+      "accepted": true
+    },
+    {
+      "bits": "00001f81",
+      "accepted": true
+    },
+    {
+      "bits": "00001fbf",
+      "accepted": true
+    },
+    {
+      "bits": "00001f00",
+      "accepted": false
+    },
+    {
+      "bits": "00001e80",
+      "accepted": false
+    },
+    {
+      "bits": "00001d80",
+      "accepted": false
+    },
+    {
+      "bits": "00001b80",
+      "accepted": false
+    },
+    {
+      "bits": "00001780",
+      "accepted": false
+    },
+    {
+      "bits": "00000f80",
+      "accepted": false
+    },
+    {
+      "bits": "00003f80",
+      "accepted": false
+    },
+    {
+      "bits": "00005f80",
+      "accepted": false
+    },
+    {
+      "bits": "00007f80",
+      "accepted": false
+    },
+    {
+      "bits": "00001fc0",
+      "accepted": false
+    },
+    {
+      "bits": "00009f80",
+      "accepted": false
+    },
+    {
+      "bits": "01001f80",
+      "accepted": false
+    }
+  ],
+  "primitiveCases": [
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTSI2SS",
+      "input": -1,
+      "result": "bf800000"
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTSI2SS",
+      "input": -2147483648,
+      "result": "cf000000"
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTSI2SS",
+      "input": 2147483647,
+      "result": "4f000000"
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTSI2SS",
+      "input": 16777217,
+      "result": "4b800000"
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTSI2SS",
+      "input": -16777217,
+      "result": "cb800000"
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "4effffff",
+      "result": 2147483520
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "4f000000",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "4f000001",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "4f400000",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "cf000000",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "cf000001",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "7f800000",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "ff800000",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "7fc00001",
+      "result": -2147483648
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "3ff33333",
+      "result": 1
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "bff33333",
+      "result": -1
+    },
+    {
+      "mode": "exact-rational-RN-projection",
+      "operation": "CVTTSS2SI",
+      "input": "80000000",
+      "result": 0
+    }
+  ],
+  "boundedComparisons": [
+    {
+      "mode": "exact-rational-RN-projection",
+      "count": 256,
+      "checks": 1024,
+      "operations": 3086,
+      "seed": "6d5a27b1",
+      "traceDigest": "413e4ea2",
+      "generator": "self-written test LCG; not original GS RNG",
+      "fullTracesPersisted": false,
+      "nanPayloadAndStatusFlagsCompared": false
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "normal-exact",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 100,
+        "BY": 50,
+        "Range": 30
+      },
+      "x": 80,
+      "y": 40,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:150=43160000",
+        "CVTSI2SS:30=41f00000",
+        "UCOMISS_SETA:41f00000:43160000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:30=41f00000",
+        "DIVSS:43160000:41f00000=40a00000",
+        "DIVSS:c2c80000:40a00000=c1a00000",
+        "CVTSI2SS:100=42c80000",
+        "ADDSS:42c80000:c1a00000=42a00000",
+        "CVTTSS2SI:42a00000=80",
+        "WRITE_X:80",
+        "CVTSI2SS:-50=c2480000",
+        "CVTSI2SS:30=41f00000",
+        "DIVSS:43160000:41f00000=40a00000",
+        "DIVSS:c2480000:40a00000=c1200000",
+        "CVTSI2SS:50=42480000",
+        "ADDSS:42480000:c1200000=42200000",
+        "CVTTSS2SI:42200000=40",
+        "WRITE_Y:40"
+      ]
+    },
+    {
+      "name": "two-rounded-divisions",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 100,
+        "BY": 50,
+        "Range": 40
+      },
+      "x": 73,
+      "y": 36,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:150=43160000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:43160000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:43160000:42200000=40700000",
+        "DIVSS:c2c80000:40700000=c1d55555",
+        "CVTSI2SS:100=42c80000",
+        "ADDSS:42c80000:c1d55555=4292aaab",
+        "CVTTSS2SI:4292aaab=73",
+        "WRITE_X:73",
+        "CVTSI2SS:-50=c2480000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:43160000:42200000=40700000",
+        "DIVSS:c2480000:40700000=c1555555",
+        "CVTSI2SS:50=42480000",
+        "ADDSS:42480000:c1555555=4212aaab",
+        "CVTTSS2SI:4212aaab=36",
+        "WRITE_Y:36"
+      ]
+    },
+    {
+      "name": "negative-truncation-not-floor",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": -100,
+        "AY": -50,
+        "BX": 0,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": -26,
+      "y": -13,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:150=43160000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:43160000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:43160000:42200000=40700000",
+        "DIVSS:c2c80000:40700000=c1d55555",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:c1d55555=c1d55555",
+        "CVTTSS2SI:c1d55555=-26",
+        "WRITE_X:-26",
+        "CVTSI2SS:-50=c2480000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:43160000:42200000=40700000",
+        "DIVSS:c2480000:40700000=c1555555",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:c1555555=c1555555",
+        "CVTTSS2SI:c1555555=-13",
+        "WRITE_Y:-13"
+      ]
+    },
+    {
+      "name": "default40-distance39",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 39,
+        "BY": 0,
+        "Range": 0
+      },
+      "x": 0,
+      "y": 0,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:39=421c0000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:421c0000=True",
+        "WRITE_X:0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "default40-distance40-equality",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 40,
+        "BY": 0,
+        "Range": 0
+      },
+      "x": 0,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:42200000=False",
+        "CVTSI2SS:-40=c2200000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:c2200000:3f800000=c2200000",
+        "CVTSI2SS:40=42200000",
+        "ADDSS:42200000:c2200000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_X:0",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:00000000:3f800000=00000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:00000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "strict41-over40",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 40,
+        "BY": 0,
+        "Range": 41
+      },
+      "x": 0,
+      "y": 0,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:41=42240000",
+        "UCOMISS_SETA:42240000:42200000=True",
+        "WRITE_X:0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "negative-range-not-clamped",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 100,
+        "BY": 0,
+        "Range": -10
+      },
+      "x": 110,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:100=42c80000",
+        "CVTSI2SS:-10=c1200000",
+        "UCOMISS_SETA:c1200000:42c80000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:-10=c1200000",
+        "DIVSS:42c80000:c1200000=c1200000",
+        "DIVSS:c2c80000:c1200000=41200000",
+        "CVTSI2SS:100=42c80000",
+        "ADDSS:42c80000:41200000=42dc0000",
+        "CVTTSS2SI:42dc0000=110",
+        "WRITE_X:110",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-10=c1200000",
+        "DIVSS:42c80000:c1200000=c1200000",
+        "DIVSS:00000000:c1200000=80000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:80000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "same-point-default",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 5,
+        "AY": -7,
+        "BX": 5,
+        "BY": -7,
+        "Range": 0
+      },
+      "x": 5,
+      "y": -7,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:00000000=True",
+        "WRITE_X:5",
+        "WRITE_Y:-7"
+      ]
+    },
+    {
+      "name": "same-point-negative-range-masked-invalid",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 5,
+        "AY": -7,
+        "BX": 5,
+        "BY": -7,
+        "Range": -1
+      },
+      "x": -2147483648,
+      "y": -2147483648,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-1=bf800000",
+        "UCOMISS_SETA:bf800000:00000000=False",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:00000000:bf800000=80000000",
+        "DIVSS:00000000:80000000=NaN",
+        "CVTSI2SS:5=40a00000",
+        "ADDSS:40a00000:NaN=NaN",
+        "CVTTSS2SI:NaN=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:00000000:bf800000=80000000",
+        "DIVSS:00000000:80000000=NaN",
+        "CVTSI2SS:-7=c0e00000",
+        "ADDSS:c0e00000:NaN=NaN",
+        "CVTTSS2SI:NaN=-2147483648",
+        "WRITE_Y:-2147483648"
+      ]
+    },
+    {
+      "name": "abs-intmin-wrap",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": -2147483648,
+        "AY": 0,
+        "BX": 0,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": -2147483648,
+      "y": 0,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:-2147483648=cf000000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:cf000000=True",
+        "WRITE_X:-2147483648",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "manhattan-add-wrap",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 2147483647,
+        "AY": 2147483647,
+        "BX": 0,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": 2147483647,
+      "y": 2147483647,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:-2=c0000000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:c0000000=True",
+        "WRITE_X:2147483647",
+        "WRITE_Y:2147483647"
+      ]
+    },
+    {
+      "name": "difference-wrap-before-abs",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 2147483647,
+        "AY": 0,
+        "BX": -1,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": 2147483647,
+      "y": 0,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:-2147483648=cf000000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:cf000000=True",
+        "WRITE_X:2147483647",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "float32-target-rounds-to-invalid-int",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 2147483647,
+        "AY": 0,
+        "BX": 2147483607,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": -2147483648,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:42200000=False",
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:42200000:3f800000=42200000",
+        "CVTSI2SS:2147483607=4f000000",
+        "ADDSS:4f000000:42200000=4f000000",
+        "CVTTSS2SI:4f000000=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:00000000:3f800000=00000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:00000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "float32-comparison-rounds-tie",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 16777216,
+        "BY": 0,
+        "Range": 16777217
+      },
+      "x": 0,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:16777216=4b800000",
+        "CVTSI2SS:16777217=4b800000",
+        "UCOMISS_SETA:4b800000:4b800000=False",
+        "CVTSI2SS:-16777216=cb800000",
+        "CVTSI2SS:16777217=4b800000",
+        "DIVSS:4b800000:4b800000=3f800000",
+        "DIVSS:cb800000:3f800000=cb800000",
+        "CVTSI2SS:16777216=4b800000",
+        "ADDSS:4b800000:cb800000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_X:0",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:16777217=4b800000",
+        "DIVSS:4b800000:4b800000=3f800000",
+        "DIVSS:00000000:3f800000=00000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:00000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "near-intmin-add-rounds-back",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": -2147483608,
+        "AY": 0,
+        "BX": -2147483648,
+        "BY": 0,
+        "Range": 40
+      },
+      "x": -2147483648,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:42200000=False",
+        "CVTSI2SS:40=42200000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:42200000:3f800000=42200000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "ADDSS:cf000000:42200000=cf000000",
+        "CVTTSS2SI:cf000000=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:40=42200000",
+        "DIVSS:42200000:42200000=3f800000",
+        "DIVSS:00000000:3f800000=00000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:00000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "range-intmin-masked-invalid",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 100,
+        "BY": 0,
+        "Range": -2147483648
+      },
+      "x": -2147483648,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:100=42c80000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "UCOMISS_SETA:cf000000:42c80000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "DIVSS:42c80000:cf000000=b3480000",
+        "DIVSS:c2c80000:b3480000=4f000000",
+        "CVTSI2SS:100=42c80000",
+        "ADDSS:42c80000:4f000000=4f000000",
+        "CVTTSS2SI:4f000000=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "DIVSS:42c80000:cf000000=b3480000",
+        "DIVSS:00000000:b3480000=80000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:80000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "zero-wrapped-distance-negative-range",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": -2147483648,
+        "AY": -2147483648,
+        "BX": 0,
+        "BY": 0,
+        "Range": -1
+      },
+      "x": -2147483648,
+      "y": -2147483648,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-1=bf800000",
+        "UCOMISS_SETA:bf800000:00000000=False",
+        "CVTSI2SS:-2147483648=cf000000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:00000000:bf800000=80000000",
+        "DIVSS:cf000000:80000000=7f800000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:7f800000=7f800000",
+        "CVTTSS2SI:7f800000=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:-2147483648=cf000000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:00000000:bf800000=80000000",
+        "DIVSS:cf000000:80000000=7f800000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:7f800000=7f800000",
+        "CVTTSS2SI:7f800000=-2147483648",
+        "WRITE_Y:-2147483648"
+      ]
+    },
+    {
+      "name": "zero-wrapped-distance-default",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": -2147483648,
+        "AY": -2147483648,
+        "BX": 0,
+        "BY": 0,
+        "Range": 0
+      },
+      "x": -2147483648,
+      "y": -2147483648,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:40=42200000",
+        "UCOMISS_SETA:42200000:00000000=True",
+        "WRITE_X:-2147483648",
+        "WRITE_Y:-2147483648"
+      ]
+    },
+    {
+      "name": "range-max-early",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 1,
+        "BY": 0,
+        "Range": 2147483647
+      },
+      "x": 0,
+      "y": 0,
+      "result": 1,
+      "operations": 5,
+      "trace": [
+        "CVTSI2SS:1=3f800000",
+        "CVTSI2SS:2147483647=4f000000",
+        "UCOMISS_SETA:4f000000:3f800000=True",
+        "WRITE_X:0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "mixed-quadrant-range1",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 100,
+        "AY": -100,
+        "BX": -200,
+        "BY": 300,
+        "Range": 1
+      },
+      "x": -199,
+      "y": 299,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:700=442f0000",
+        "CVTSI2SS:1=3f800000",
+        "UCOMISS_SETA:3f800000:442f0000=False",
+        "CVTSI2SS:300=43960000",
+        "CVTSI2SS:1=3f800000",
+        "DIVSS:442f0000:3f800000=442f0000",
+        "DIVSS:43960000:442f0000=3edb6db7",
+        "CVTSI2SS:-200=c3480000",
+        "ADDSS:c3480000:3edb6db7=c3479249",
+        "CVTTSS2SI:c3479249=-199",
+        "WRITE_X:-199",
+        "CVTSI2SS:-400=c3c80000",
+        "CVTSI2SS:1=3f800000",
+        "DIVSS:442f0000:3f800000=442f0000",
+        "DIVSS:c3c80000:442f0000=bf124925",
+        "CVTSI2SS:300=43960000",
+        "ADDSS:43960000:bf124925=4395b6db",
+        "CVTTSS2SI:4395b6db=299",
+        "WRITE_Y:299"
+      ]
+    },
+    {
+      "name": "large-nonexact-ratio",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 131071,
+        "AY": 0,
+        "BX": 0,
+        "BY": 0,
+        "Range": 65535
+      },
+      "x": 65535,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:131071=47ffff80",
+        "CVTSI2SS:65535=477fff00",
+        "UCOMISS_SETA:477fff00:47ffff80=False",
+        "CVTSI2SS:131071=47ffff80",
+        "CVTSI2SS:65535=477fff00",
+        "DIVSS:47ffff80:477fff00=40000040",
+        "DIVSS:47ffff80:40000040=477fff00",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:477fff00=477fff00",
+        "CVTTSS2SI:477fff00=65535",
+        "WRITE_X:65535",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:65535=477fff00",
+        "DIVSS:47ffff80:477fff00=40000040",
+        "DIVSS:00000000:40000040=00000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:00000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "large-two-axis-nonexact",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 123456789,
+        "AY": -34567890,
+        "BX": -23456789,
+        "BY": 76543210,
+        "Range": 12345
+      },
+      "x": -23449760,
+      "y": 76537888,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:258024678=4d76124e",
+        "CVTSI2SS:12345=4640e400",
+        "UCOMISS_SETA:4640e400:4d76124e=False",
+        "CVTSI2SS:146913578=4d0c1b93",
+        "CVTSI2SS:12345=4640e400",
+        "DIVSS:4d76124e:4640e400=46a34a4c",
+        "DIVSS:4d0c1b93:46a34a4c=45dba7c6",
+        "CVTSI2SS:-23456789=cbb2f60a",
+        "ADDSS:cbb2f60a:45dba7c6=cbb2e850",
+        "CVTTSS2SI:cbb2e850=-23449760",
+        "WRITE_X:-23449760",
+        "CVTSI2SS:-111111100=ccd3ed78",
+        "CVTSI2SS:12345=4640e400",
+        "DIVSS:4d76124e:4640e400=46a34a4c",
+        "DIVSS:ccd3ed78:46a34a4c=c5a6203b",
+        "CVTSI2SS:76543210=4c91fe9d",
+        "ADDSS:4c91fe9d:c5a6203b=4c91fc04",
+        "CVTTSS2SI:4c91fc04=76537888",
+        "WRITE_Y:76537888"
+      ]
+    },
+    {
+      "name": "negative-large-range",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 1000,
+        "AY": -2000,
+        "BX": 3000,
+        "BY": -4000,
+        "Range": -123456789
+      },
+      "x": 61731396,
+      "y": -61732396,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:4000=457a0000",
+        "CVTSI2SS:-123456789=cceb79a3",
+        "UCOMISS_SETA:cceb79a3:457a0000=False",
+        "CVTSI2SS:-2000=c4fa0000",
+        "CVTSI2SS:-123456789=cceb79a3",
+        "DIVSS:457a0000:cceb79a3=b807e53c",
+        "DIVSS:c4fa0000:b807e53c=4c6b79a3",
+        "CVTSI2SS:3000=453b8000",
+        "ADDSS:453b8000:4c6b79a3=4c6b7c91",
+        "CVTTSS2SI:4c6b7c91=61731396",
+        "WRITE_X:61731396",
+        "CVTSI2SS:2000=44fa0000",
+        "CVTSI2SS:-123456789=cceb79a3",
+        "DIVSS:457a0000:cceb79a3=b807e53c",
+        "DIVSS:44fa0000:b807e53c=cc6b79a3",
+        "CVTSI2SS:-4000=c57a0000",
+        "ADDSS:c57a0000:cc6b79a3=cc6b7d8b",
+        "CVTTSS2SI:cc6b7d8b=-61732396",
+        "WRITE_Y:-61732396"
+      ]
+    },
+    {
+      "name": "signed-zero-components",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 1,
+        "BY": 0,
+        "Range": -1
+      },
+      "x": 2,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:1=3f800000",
+        "CVTSI2SS:-1=bf800000",
+        "UCOMISS_SETA:bf800000:3f800000=False",
+        "CVTSI2SS:-1=bf800000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:3f800000:bf800000=bf800000",
+        "DIVSS:bf800000:bf800000=3f800000",
+        "CVTSI2SS:1=3f800000",
+        "ADDSS:3f800000:3f800000=40000000",
+        "CVTTSS2SI:40000000=2",
+        "WRITE_X:2",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-1=bf800000",
+        "DIVSS:3f800000:bf800000=bf800000",
+        "DIVSS:00000000:bf800000=80000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:80000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "float32-result-beyond-int32-not-int64-wrap",
+      "mode": "exact-rational-RN-projection",
+      "input": {
+        "AX": 0,
+        "AY": 0,
+        "BX": 1000,
+        "BY": 0,
+        "Range": -2147483648
+      },
+      "x": -2147483648,
+      "y": 0,
+      "result": 1,
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:1000=447a0000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "UCOMISS_SETA:cf000000:447a0000=False",
+        "CVTSI2SS:-1000=c47a0000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "DIVSS:447a0000:cf000000=b4fa0000",
+        "DIVSS:c47a0000:b4fa0000=4f000000",
+        "CVTSI2SS:1000=447a0000",
+        "ADDSS:447a0000:4f000000=4f000004",
+        "CVTTSS2SI:4f000004=-2147483648",
+        "WRITE_X:-2147483648",
+        "CVTSI2SS:0=00000000",
+        "CVTSI2SS:-2147483648=cf000000",
+        "DIVSS:447a0000:cf000000=b4fa0000",
+        "DIVSS:00000000:b4fa0000=80000000",
+        "CVTSI2SS:0=00000000",
+        "ADDSS:00000000:80000000=00000000",
+        "CVTTSS2SI:00000000=0",
+        "WRITE_Y:0"
+      ]
+    },
+    {
+      "name": "output-X-Y-alias",
+      "mode": "exact-rational-RN-projection",
+      "operations": 19,
+      "trace": [
+        "CVTSI2SS:150=43160000",
+        "CVTSI2SS:30=41f00000",
+        "UCOMISS_SETA:41f00000:43160000=False",
+        "CVTSI2SS:-100=c2c80000",
+        "CVTSI2SS:30=41f00000",
+        "DIVSS:43160000:41f00000=40a00000",
+        "DIVSS:c2c80000:40a00000=c1a00000",
+        "CVTSI2SS:100=42c80000",
+        "ADDSS:42c80000:c1a00000=42a00000",
+        "CVTTSS2SI:42a00000=80",
+        "WRITE_SHARED:80",
+        "CVTSI2SS:-50=c2480000",
+        "CVTSI2SS:30=41f00000",
+        "DIVSS:43160000:41f00000=40a00000",
+        "DIVSS:c2480000:40a00000=c1200000",
+        "CVTSI2SS:50=42480000",
+        "ADDSS:42480000:c1200000=42200000",
+        "CVTTSS2SI:42200000=40",
+        "WRITE_SHARED:40"
+      ]
+    },
+    {
+      "name": "countermodel-cache-ratio",
+      "mode": "test-only-trace-omission-not-recovered-code",
+      "expectedMismatch": true,
+      "requiredYPrefix": [
+        "CVTSI2SS:-50=c2480000",
+        "CVTSI2SS:30=41f00000",
+        "DIVSS:43160000:41f00000=40a00000"
+      ],
+      "omittedOperations": 2
+    },
+    {
+      "name": "countermodel-precompute-Y-before-X-store",
+      "mode": "test-only-order-mutation-not-recovered-code",
+      "expectedMismatch": true
+    }
+  ],
+  "hardware": {
+    "requested": false,
+    "executed": false,
+    "reason": "No explicit --mxcsr-probe path; library never invents an FP context."
+  },
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "originalFpEnvironmentVerified": false,
+  "scope": "source-ordered operation projection, exact rational RN value tests and optionally SSE values under measured test-thread controls; NaN payload/status/traps not equivalence-claimed"
+}

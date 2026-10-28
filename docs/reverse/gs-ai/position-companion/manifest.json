@@ -1,0 +1,157 @@
+{
+  "status": "FROZEN_POSITION_WRAPPER_COMPANION_PHASE19",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/position-companion",
+  "files": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "Position.Core.csproj",
+      "bytes": 1252,
+      "sha256": "c979e050bdff12cd3a0287c74388a1df923ae6b20a446a542e5cb94555ec6ee9",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11163,
+      "sha256": "d3675545d8502d7ada0a83c3d0da50d58665260e5394673e60ca3b30c5a938ef",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "evidence/5ffc8a.asm",
+      "bytes": 2143,
+      "sha256": "0c6390d65719c55601877a1e37d2f5f2d5d61c10cbf8c2173a2f6bcfec0b873e",
+      "sourceKind": "bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x5ffc8a",
+        "0x5ffd12"
+      ],
+      "originCodeSha256": "27a400349fcc3b45a3b2ae532c37f426bc2638e9a43f950ae888628176e24717"
+    },
+    {
+      "path": "evidence/6d99d0.asm",
+      "bytes": 3296,
+      "sha256": "e8d05592104c2a4a59cb0b440d9980efdc260731d4fd98187ee2df9969a7ab81",
+      "sourceKind": "bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x6d99d0",
+        "0x6d9a8b"
+      ],
+      "originCodeSha256": "2d3bbc2736ff08315274f536eb8614eda02389d778df2f907654a9b4d1bc6494"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 3295,
+      "sha256": "3c41a81ae583f5494ade6999f804421b7d4f28706ed4fbf38ca4db5edb3e3edf",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 499,
+      "sha256": "1fbd2049239da150876dd845d35d5a2ea83ace239d58c109adfc5783d0506d7d",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "native-boundary-map.json",
+      "bytes": 3863,
+      "sha256": "b36b1a8efd0f6a7c46a9b38a3709ecb6771e93d82942f390776083d25ae1cbc5",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "prior-inventory.json",
+      "bytes": 4956,
+      "sha256": "2d6beffc63016805fc96761824aee86fe1bd37a9f04e823faca051a39a177e2c",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "bytes": 2312,
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "sourceKind": "unchanged already-recovered scalar source, NOT new recovery",
+      "originPath": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+      "originSha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 11830,
+      "sha256": "1769292ae8b97efd8fb9c37b5bb32d05ac96836db98cc60401fa096b4b74895d",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "src/PositionBoundaries.cs",
+      "bytes": 984,
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "src/PositionCore.cs",
+      "bytes": 2574,
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+      "sourceKind": "new self-written instruction-backed position wrappers plus explicitly separate managed private-output marshaling; not original source",
+      "nativeSpans": [
+        "0x5ffc8a..0x5ffd12",
+        "0x6d99d0..0x6d9a8b"
+      ]
+    },
+    {
+      "path": "tests/PositionTraceCheck.csproj",
+      "bytes": 1190,
+      "sha256": "56ab3851b0fbaff1e472f1f6e490f48a40f543c31191917aa671e85aefdbab48",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 6607,
+      "sha256": "2cf42ba1e30b320ceb8ffc8aaade1544e70f67b90232038972cfc1654929a81a",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "tests/ScriptedPosition.cs",
+      "bytes": 2876,
+      "sha256": "20a10a94ce17abae97b10bafdeb4da1fb3d5eec26bd723b0e50cda31d1851fe5",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "tests/build-receipt.json",
+      "bytes": 2293,
+      "sha256": "9488c3c8a91ca4813af4780e7bca22b2d0488476a111e8a117dd8667f84de7b5",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "tests/trace-result.json",
+      "bytes": 9467,
+      "sha256": "b442bb5ccabd2e708e6b8f61cc2c29b664ce3713896c00cc5eb36b101d37c358",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 4914,
+      "sha256": "40387c204bf774b9d02b07e1ccb5ec15d6b374387c410294920f6b0fd934df0b",
+      "sourceKind": "new required storage interfaces, inventory, pure test, bounded evidence or documentation for Phase19"
+    }
+  ],
+  "listedFiles": 20,
+  "listedBytes": 75698,
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "2 new compiled FDEs323B;exact frozen scalar reuse;8 required storage/root/address/output signatures;Distance/Approach remain deferred",
+  "publicationRule": "Only listed files plus manifest;exclude bin/obj/cache/_isolation-probe and raw local logs",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "formalEquivalenceProven": false
+}

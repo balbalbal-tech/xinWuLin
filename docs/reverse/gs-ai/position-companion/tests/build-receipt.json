@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "scenarios": 25,
+  "resultAssertions": 47,
+  "strictBoundaryOperations": 196,
+  "scenarioDomains": {
+    "ordinary-valid-storage": 20,
+    "address-arithmetic-observation-only": 4,
+    "outside-domain-managed-fault-witness": 1
+  },
+  "exactCopiedSources": [
+    {
+      "path": "src/PositionBoundaries.cs",
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4"
+    },
+    {
+      "path": "src/PositionCore.cs",
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "tests/ScriptedPosition.cs",
+      "sha256": "20a10a94ce17abae97b10bafdeb4da1fb3d5eec26bd723b0e50cda31d1851fe5"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "2cf42ba1e30b320ceb8ffc8aaade1544e70f67b90232038972cfc1654929a81a"
+    },
+    {
+      "path": "Position.Core.csproj",
+      "sha256": "c979e050bdff12cd3a0287c74388a1df923ae6b20a446a542e5cb94555ec6ee9"
+    },
+    {
+      "path": "tests/PositionTraceCheck.csproj",
+      "sha256": "56ab3851b0fbaff1e472f1f6e490f48a40f543c31191917aa671e85aefdbab48"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    }
+  ],
+  "isolation": {
+    "ancestorImportGuardsTested": [
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Directory.Packages.props"
+    ],
+    "poison": "Each ancestor has a BeforeBuild target raising Error if imported",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildExitCode": 0,
+    "testExitCode": 0,
+    "traceMatchesOriginalBytes": true
+  },
+  "traceSha256": "b442bb5ccabd2e708e6b8f61cc2c29b664ce3713896c00cc5eb36b101d37c358",
+  "reusedScalarExactSha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

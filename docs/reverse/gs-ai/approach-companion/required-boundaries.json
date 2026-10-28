@@ -1,0 +1,97 @@
+{
+  "status": "EXPLICIT_REQUIRED_BOUNDARIES_NOT_DEFAULT_IMPLEMENTATIONS",
+  "requiredCoreOperationSignatures": 5,
+  "requiredCoreStorageSignatures": 1,
+  "additionalOptionalAdapterSignatures": 1,
+  "boundaries": [
+    {
+      "interface": "IApproachFloat32",
+      "method": "Cvtsi2ss",
+      "sourcePCs": [
+        "0x641fed",
+        "0x64200b",
+        "0x64203e",
+        "0x642042",
+        "0x642060",
+        "0x64207f",
+        "0x642083",
+        "0x6420a1"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Original runtime FP control/status/trap environment is unverified. Core requires an explicit operation provider; optional SSE adapter has narrower documented measured-control domain."
+    },
+    {
+      "interface": "IApproachFloat32",
+      "method": "UcomissAbove",
+      "sourcePCs": [
+        "0x642010"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Original runtime FP control/status/trap environment is unverified. Core requires an explicit operation provider; optional SSE adapter has narrower documented measured-control domain."
+    },
+    {
+      "interface": "IApproachFloat32",
+      "method": "Divss",
+      "sourcePCs": [
+        "0x64204f",
+        "0x642059",
+        "0x642090",
+        "0x64209a"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Original runtime FP control/status/trap environment is unverified. Core requires an explicit operation provider; optional SSE adapter has narrower documented measured-control domain."
+    },
+    {
+      "interface": "IApproachFloat32",
+      "method": "Addss",
+      "sourcePCs": [
+        "0x642065",
+        "0x6420a6"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Original runtime FP control/status/trap environment is unverified. Core requires an explicit operation provider; optional SSE adapter has narrower documented measured-control domain."
+    },
+    {
+      "interface": "IApproachFloat32",
+      "method": "Cvttss2si",
+      "sourcePCs": [
+        "0x642069",
+        "0x6420aa"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Original runtime FP control/status/trap environment is unverified. Core requires an explicit operation provider; optional SSE adapter has narrower documented measured-control domain."
+    },
+    {
+      "interface": "IApproachI32Output",
+      "method": "WriteI32",
+      "sourcePCs": [
+        "0x642022",
+        "0x64202b",
+        "0x642071",
+        "0x6420b2"
+      ],
+      "mandatory": true,
+      "defaultImplementation": false,
+      "unknown": "Actual native storage/validity/alias model; no production memory adapter. X store precedes Y arithmetic on full path."
+    },
+    {
+      "interface": "ICurrentThreadMxcsr",
+      "method": "ReadCurrentThreadMxcsr",
+      "sourcePCs": [],
+      "mandatoryFor": "Optional SseApproachFloat32 only",
+      "defaultImplementation": false,
+      "originalCallee": false,
+      "unknown": "New safety-domain observation boundary, not a recovered call. Must really read current thread controls; no hardcoded declaration."
+    }
+  ],
+  "libraryContainsTestFakes": false,
+  "originalFpEnvironmentVerified": false,
+  "originalRuntimeObjectsBound": false,
+  "oldCoreStillRequiresApproachPoint641FAA": true,
+  "productionAdapterProvided": false
+}

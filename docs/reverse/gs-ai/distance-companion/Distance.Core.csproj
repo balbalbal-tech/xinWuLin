@@ -1,0 +1,34 @@
+<Project>
+  <!-- These must precede Sdk.props, not appear after an implicit SDK import. -->
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/DistanceBoundaries.cs" />
+    <Compile Include="src/DistanceCore.cs" />
+    <Compile Include="src/SseDistanceConversions.cs" />
+    <Compile Include="reused/RecoveredAiScalarLeaves.cs" />
+    <Compile Include="reused/PredicateBoundaries.cs" />
+    <Compile Include="reused/RecursivePredicateCore.cs" />
+    <Compile Include="reused/PositionBoundaries.cs" />
+    <Compile Include="reused/PositionCore.cs" />
+    <Compile Include="reused/ApproachBoundaries.cs" />
+    <Compile Include="reused/SseApproachFloat32.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

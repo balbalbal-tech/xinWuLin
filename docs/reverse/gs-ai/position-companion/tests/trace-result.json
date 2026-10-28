@@ -1,0 +1,382 @@
+{
+  "status": "PASS",
+  "scenarios": 25,
+  "assertions": 47,
+  "strictBoundaryOperations": 196,
+  "cases": [
+    {
+      "name": "negative-region-no-world-read--1",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 2,
+      "exactTrace": [
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "negative-region-no-world-read--2147483648",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 2,
+      "exactTrace": [
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "region-bound-0-0",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 3,
+      "exactTrace": [
+        "World32:W:28",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "region-bound-1-1",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 3,
+      "exactTrace": [
+        "World32:W:28",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "region-bound-0--1",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 3,
+      "exactTrace": [
+        "World32:W:28",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "region-bound-2147483647-2147483647",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 3,
+      "exactTrace": [
+        "World32:W:28",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "convert-fraction-floor",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:1064",
+        "Write:OY:1903"
+      ]
+    },
+    {
+      "name": "convert-addition-wrap",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:-2147483616",
+        "Write:OY:2147483615"
+      ]
+    },
+    {
+      "name": "convert-shift-wrap",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:2097119",
+        "Write:OY:-2097152"
+      ]
+    },
+    {
+      "name": "convert-negative-fractions",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:-1",
+        "Write:OY:-2"
+      ]
+    },
+    {
+      "name": "convert-positive-fractions",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:0",
+        "Write:OY:1"
+      ]
+    },
+    {
+      "name": "convert-zero",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "same-region-base-still-read-twice",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:8072",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RX:8072",
+        "Region32:X:16c",
+        "Write:OX:132",
+        "Write:OY:263"
+      ]
+    },
+    {
+      "name": "changed-region-base-X-then-Y",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:8072",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:8072",
+        "Region32:Y:16c",
+        "Write:OX:100",
+        "Write:OY:900"
+      ]
+    },
+    {
+      "name": "region-address-signextend64-stride1F88",
+      "domain": "address-arithmetic-observation-only",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:17334487990512",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:17334487990512",
+        "Region32:Y:16c",
+        "Write:OX:10",
+        "Write:OY:20"
+      ]
+    },
+    {
+      "name": "wrapper-full-field-root-world-read-order",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 17,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:6368",
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:8072",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:8072",
+        "Region32:Y:16c",
+        "Write:OX:1064",
+        "Write:OY:1903"
+      ]
+    },
+    {
+      "name": "wrapper-world-address-before-negative-region--1",
+      "domain": "address-arithmetic-observation-only",
+      "strictOperations": 10,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:-3184",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "wrapper-world-address-before-negative-region-2147483647",
+      "domain": "address-arithmetic-observation-only",
+      "strictOperations": 10,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:6837587932048",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "wrapper-world-address-before-negative-region--2147483648",
+      "domain": "address-arithmetic-observation-only",
+      "strictOperations": 10,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:-6837587935232",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "wrapper-invalid-region-still-reads-all-actor-inputs",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 11,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:0",
+        "World32:W:28",
+        "Write:OX:0",
+        "Write:OY:0"
+      ]
+    },
+    {
+      "name": "output-X-Y-alias-final-Y",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:Shared:17",
+        "Write:Shared:29"
+      ]
+    },
+    {
+      "name": "all-input-reads-before-output-writes",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 9,
+      "exactTrace": [
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c",
+        "Write:OX:17",
+        "Write:OY:29"
+      ]
+    },
+    {
+      "name": "private-output-value-projection-False",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 15,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:0",
+        "World32:W:28",
+        "Regions18:W",
+        "RegionAddress:RX:0",
+        "Region32:X:168",
+        "Regions18:W",
+        "RegionAddress:RY:0",
+        "Region32:Y:16c"
+      ]
+    },
+    {
+      "name": "private-output-value-projection-True",
+      "domain": "ordinary-valid-storage",
+      "strictOperations": 8,
+      "exactTrace": [
+        "Actor32:A:90",
+        "Actor32:A:8c",
+        "Actor32:A:84",
+        "Actor32:A:80",
+        "Actor32:A:7c",
+        "WorldRoot",
+        "Actor32:A:74",
+        "WorldAddress:WT:0"
+      ]
+    },
+    {
+      "name": "outside-domain-null-world-managed-fault",
+      "domain": "outside-domain-managed-fault-witness",
+      "strictOperations": 0,
+      "exactTrace": []
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "scope": "two newly compiled position wrappers, exact reused scalar source, hypothetical ordered storage observations and labeled address/fault boundaries"
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "8 required storage/root/address/output signatures; no native-callee gap inside the two-function position path, but real map environment absent",
+  "members": [
+    {
+      "interfaceMember": "IPositionActorImage.ReadI32",
+      "originalAddressOrPc": "5ffca3/ae/b8/c2/cc;5ffcdd",
+      "observedContract": "Ordered signed DWORD reads90,8C,84,80,7C; then root/base read; then74. Inputs are captured before conversion/output stores.",
+      "requiredBackingOrDomain": "Original actor image and lifetime; no field snapshot or coordinate-unit interpretation.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionRoots.ReadWorldTable5FFCCF",
+      "originalAddressOrPc": "5ffccf..5ffcd6",
+      "observedContract": "Read GOT1E8DF68 resolving g_SubWorldSet, then QWORD root+00; both before actor+74 read.",
+      "requiredBackingOrDomain": "Actual root/world-array pointer and relocation backing; no table contents supplied.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionWorldTable.AtByteOffset",
+      "originalAddressOrPc": "5ffce0..5ffcea",
+      "observedContract": "Signextend actor+74 then multiply byC70 in64 bits and add to captured base. Pure address projection, no new read/validity guard.",
+      "requiredBackingOrDomain": "Valid backing when dereferenced; same base+offset preserves address identity. Native absolute pointer overflow/arbitrary aliases outside domain.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionWorldImage.ReadI32",
+      "originalAddressOrPc": "6d99f3",
+      "observedContract": "If region>=0 only, read signed DWORD world+28 and require count>region.",
+      "requiredBackingOrDomain": "Original signed bound; zero/negative/equal bounds reject. Negative region does not require world dereference.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionWorldImage.ReadRegions18",
+      "originalAddressOrPc": "6d9a15;6d9a36",
+      "observedContract": "Two separate QWORD world+18 reads, before X-origin and then Y-origin. Do not cache/coalesce.",
+      "requiredBackingOrDomain": "Actual potentially separately observed region-base backing; scripted differences are not proof of a live race.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionRegionTable.AtByteOffset",
+      "originalAddressOrPc": "6d9a1c..6d9a25;6d9a3d..6d9a46",
+      "observedContract": "Signextend region index and multiply by1F88, separately project from each captured region base.",
+      "requiredBackingOrDomain": "Pure address identity projection, not lookup policy or a new bounds check.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionRegionImage.ReadI32",
+      "originalAddressOrPc": "6d9a29;6d9a4a",
+      "observedContract": "Read DWORD+168 for X from first base, then DWORD+16C for Y from second base. Both captured before any output write.",
+      "requiredBackingOrDomain": "Original region-origin values; no map/Unity conversion or invented origins.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPositionI32Output.WriteI32",
+      "originalAddressOrPc": "6d99ff/6d9a09;6d9a7e/6d9a87",
+      "observedContract": "One DWORD store each, X first then Y; zero pair on invalid region, otherwise both coordinates computed from captured input.",
+      "requiredBackingOrDomain": "Actual output locations/lifetime. Output-output alias supported as two ordered writes; arbitrary callee stack/ABI aliasing and native fault behavior not represented. Adapter must be a store, not invented gameplay callback.",
+      "defaultImplementationProvided": false
+    }
+  ],
+  "originalExecuted": false,
+  "productionAdapterProvided": false
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "newCompiledFdes": 1,
+  "newCompiledSourceBytes": 274,
+  "conditionalBranches": 2,
+  "nativeCallSites": 0,
+  "criticalInstructions": 32,
+  "fpInstructionCounts": {
+    "cvtsi2ss": 8,
+    "ucomiss": 1,
+    "divss": 4,
+    "addss": 2,
+    "cvttss2si": 2
+  },
+  "callerSlices": 1,
+  "callerBytes": 58,
+  "reusedScalarBytes": 2312,
+  "reusedScalarExact": true,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "originalFpEnvironmentVerified": false,
+  "productionAdapterProvided": false
+}

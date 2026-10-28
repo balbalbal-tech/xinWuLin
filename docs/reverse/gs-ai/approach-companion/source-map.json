@@ -1,0 +1,419 @@
+{
+  "status": "STATIC_APPROACH_OPERATION_PROJECTION_PHASE20",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "start": "0x641faa",
+      "endExclusive": "0x6420bc",
+      "bytes": 274,
+      "fileOffset": "0x241faa",
+      "sha256": "6eee8bbb407f4e6fc605e7a3f6c02a40b977733ff1699fb49ad3414133d2bd60",
+      "method": "Approach641FAA",
+      "asmFile": "evidence/641faa.asm",
+      "asmSha256": "6adc94a65f6e3ac0addd70646132b847f5de55d1991d325f813107c1eb7c8f5a"
+    }
+  ],
+  "calls": [],
+  "branches": [
+    {
+      "pc": "0x641ffa",
+      "hex": "7408",
+      "instruction": "je     642004",
+      "fde": "0x641faa",
+      "meaning": "Only range zero selects40; negatives preserved"
+    },
+    {
+      "pc": "0x642019",
+      "hex": "7417",
+      "instruction": "je     642032",
+      "fde": "0x641faa",
+      "meaning": "If converted range is not strictly above distance, execute full FP path"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x641fca",
+      "hex": "29c2",
+      "instruction": "sub    edx,eax"
+    },
+    {
+      "pc": "0x641fd3",
+      "hex": "29c2",
+      "instruction": "sub    edx,eax"
+    },
+    {
+      "pc": "0x641fdd",
+      "hex": "29c3",
+      "instruction": "sub    ebx,eax"
+    },
+    {
+      "pc": "0x641fe8",
+      "hex": "29c8",
+      "instruction": "sub    eax,ecx"
+    },
+    {
+      "pc": "0x641fea",
+      "hex": "8d0402",
+      "instruction": "lea    eax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x641fed",
+      "hex": "f30f2ac0",
+      "instruction": "cvtsi2ss xmm0,eax"
+    },
+    {
+      "pc": "0x641ff6",
+      "hex": "837d1800",
+      "instruction": "cmp    DWORD PTR [rbp+0x18],0x0"
+    },
+    {
+      "pc": "0x642004",
+      "hex": "c745f428000000",
+      "instruction": "mov    DWORD PTR [rbp-0xc],0x28"
+    },
+    {
+      "pc": "0x64200b",
+      "hex": "f30f2a45f4",
+      "instruction": "cvtsi2ss xmm0,DWORD PTR [rbp-0xc]"
+    },
+    {
+      "pc": "0x642010",
+      "hex": "0f2e45f0",
+      "instruction": "ucomiss xmm0,DWORD PTR [rbp-0x10]"
+    },
+    {
+      "pc": "0x642014",
+      "hex": "0f97c0",
+      "instruction": "seta   al"
+    },
+    {
+      "pc": "0x642022",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    },
+    {
+      "pc": "0x64202b",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    },
+    {
+      "pc": "0x64203a",
+      "hex": "29c1",
+      "instruction": "sub    ecx,eax"
+    },
+    {
+      "pc": "0x64203e",
+      "hex": "f30f2ac0",
+      "instruction": "cvtsi2ss xmm0,eax"
+    },
+    {
+      "pc": "0x642042",
+      "hex": "f30f2a4df4",
+      "instruction": "cvtsi2ss xmm1,DWORD PTR [rbp-0xc]"
+    },
+    {
+      "pc": "0x64204f",
+      "hex": "f30f5ed9",
+      "instruction": "divss  xmm3,xmm1"
+    },
+    {
+      "pc": "0x642059",
+      "hex": "f30f5ed1",
+      "instruction": "divss  xmm2,xmm1"
+    },
+    {
+      "pc": "0x642060",
+      "hex": "f30f2a45d4",
+      "instruction": "cvtsi2ss xmm0,DWORD PTR [rbp-0x2c]"
+    },
+    {
+      "pc": "0x642065",
+      "hex": "f30f58c1",
+      "instruction": "addss  xmm0,xmm1"
+    },
+    {
+      "pc": "0x642069",
+      "hex": "f30f2cd0",
+      "instruction": "cvttss2si edx,xmm0"
+    },
+    {
+      "pc": "0x642071",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    },
+    {
+      "pc": "0x64207b",
+      "hex": "29c1",
+      "instruction": "sub    ecx,eax"
+    },
+    {
+      "pc": "0x64207f",
+      "hex": "f30f2ac0",
+      "instruction": "cvtsi2ss xmm0,eax"
+    },
+    {
+      "pc": "0x642083",
+      "hex": "f30f2a4df4",
+      "instruction": "cvtsi2ss xmm1,DWORD PTR [rbp-0xc]"
+    },
+    {
+      "pc": "0x642090",
+      "hex": "f30f5ed9",
+      "instruction": "divss  xmm3,xmm1"
+    },
+    {
+      "pc": "0x64209a",
+      "hex": "f30f5ed1",
+      "instruction": "divss  xmm2,xmm1"
+    },
+    {
+      "pc": "0x6420a1",
+      "hex": "f30f2a45d0",
+      "instruction": "cvtsi2ss xmm0,DWORD PTR [rbp-0x30]"
+    },
+    {
+      "pc": "0x6420a6",
+      "hex": "f30f58c1",
+      "instruction": "addss  xmm0,xmm1"
+    },
+    {
+      "pc": "0x6420aa",
+      "hex": "f30f2cd0",
+      "instruction": "cvttss2si edx,xmm0"
+    },
+    {
+      "pc": "0x6420b2",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    },
+    {
+      "pc": "0x6420b4",
+      "hex": "b801000000",
+      "instruction": "mov    eax,0x1"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0xe0b69e",
+      "endExclusive": "0xe0b6d8",
+      "bytes": 58,
+      "fileOffset": "0xa0b69e",
+      "sha256": "d7a1294e0dc321b5d53d7f3fcf8bdfd6d4918963379f82edbccc0dc6216f4b7d",
+      "containingFde": [
+        "0xe0b4d0",
+        "0xe0b727"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b69e",
+          "hex": "8b75d8",
+          "instruction": "mov    esi,DWORD PTR [rbp-0x28]"
+        },
+        {
+          "pc": "0xe0b6a1",
+          "hex": "8b4ddc",
+          "instruction": "mov    ecx,DWORD PTR [rbp-0x24]"
+        },
+        {
+          "pc": "0xe0b6a4",
+          "hex": "8b55d0",
+          "instruction": "mov    edx,DWORD PTR [rbp-0x30]"
+        },
+        {
+          "pc": "0xe0b6a7",
+          "hex": "8b45d4",
+          "instruction": "mov    eax,DWORD PTR [rbp-0x2c]"
+        },
+        {
+          "pc": "0xe0b6aa",
+          "hex": "488d7dcc",
+          "instruction": "lea    rdi,[rbp-0x34]"
+        },
+        {
+          "pc": "0xe0b6ae",
+          "hex": "8b5de4",
+          "instruction": "mov    ebx,DWORD PTR [rbp-0x1c]"
+        },
+        {
+          "pc": "0xe0b6b1",
+          "hex": "895c2408",
+          "instruction": "mov    DWORD PTR [rsp+0x8],ebx"
+        },
+        {
+          "pc": "0xe0b6b5",
+          "hex": "488d5dc8",
+          "instruction": "lea    rbx,[rbp-0x38]"
+        },
+        {
+          "pc": "0xe0b6b9",
+          "hex": "48891c24",
+          "instruction": "mov    QWORD PTR [rsp],rbx"
+        },
+        {
+          "pc": "0xe0b6bd",
+          "hex": "4989f9",
+          "instruction": "mov    r9,rdi"
+        },
+        {
+          "pc": "0xe0b6c0",
+          "hex": "4189f0",
+          "instruction": "mov    r8d,esi"
+        },
+        {
+          "pc": "0xe0b6c3",
+          "hex": "89c6",
+          "instruction": "mov    esi,eax"
+        },
+        {
+          "pc": "0xe0b6c5",
+          "hex": "488b051c130801",
+          "instruction": "mov    rax,QWORD PTR [rip+0x108131c]        # 1e8c9e8"
+        },
+        {
+          "pc": "0xe0b6cc",
+          "hex": "488db820340000",
+          "instruction": "lea    rdi,[rax+0x3420]"
+        },
+        {
+          "pc": "0xe0b6d3",
+          "hex": "e8d26883ff",
+          "instruction": "call   641faa"
+        }
+      ],
+      "meaning": "Ordinary ActiveAttack2 caller passes four by-value coordinates, two local output addresses and range. This slice alone is not a navigation acceptance proof."
+    }
+  ],
+  "reusedScalar": {
+    "path": "reused/RecoveredAiScalarLeaves.cs",
+    "bytes": 2312,
+    "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+    "originPath": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+    "originFrozenManifestSha256": "30b0287441baa0475537f9c69093d77522b198fcc7d09318bd1cd5d224cca20d",
+    "newlyRestored": false,
+    "methodUsed": "AbsWrap",
+    "unusedOtherMethods": "Exact small file copied unchanged; only AbsWrap used by this new wrapper."
+  },
+  "operationOrder": [
+    {
+      "pc": "0x641fed",
+      "operation": "CVTSI2SS",
+      "value": "wrap32(AbsWrap(wrap32(ax-bx))+AbsWrap(wrap32(ay-by)))"
+    },
+    {
+      "pc": "0x64200b",
+      "operation": "CVTSI2SS",
+      "value": "range!=0 ? range : 40"
+    },
+    {
+      "pc": "0x642010",
+      "operation": "UCOMISS + SETA",
+      "value": "convertedRange > capturedDistance; ordered strictly above"
+    },
+    {
+      "pc": "0x64203e",
+      "operation": "CVTSI2SS",
+      "value": "wrap32(ax-bx)"
+    },
+    {
+      "pc": "0x642042",
+      "operation": "CVTSI2SS",
+      "value": "selectedRange again"
+    },
+    {
+      "pc": "0x64204f",
+      "operation": "DIVSS",
+      "value": "capturedDistance / convertedRange"
+    },
+    {
+      "pc": "0x642059",
+      "operation": "DIVSS",
+      "value": "convertedDx / ratio"
+    },
+    {
+      "pc": "0x642060",
+      "operation": "CVTSI2SS",
+      "value": "targetX"
+    },
+    {
+      "pc": "0x642065",
+      "operation": "ADDSS",
+      "value": "convertedTargetX + xStep"
+    },
+    {
+      "pc": "0x642069",
+      "operation": "CVTTSS2SI",
+      "value": "truncate xValue to signed32, FP invalid behavior required"
+    },
+    {
+      "pc": "0x642071",
+      "operation": "WRITE_I32",
+      "value": "X before any Y FP operations"
+    },
+    {
+      "pc": "0x64207f",
+      "operation": "CVTSI2SS",
+      "value": "wrap32(ay-by)"
+    },
+    {
+      "pc": "0x642083",
+      "operation": "CVTSI2SS",
+      "value": "selectedRange a third time"
+    },
+    {
+      "pc": "0x642090",
+      "operation": "DIVSS",
+      "value": "capturedDistance / convertedRange again"
+    },
+    {
+      "pc": "0x64209a",
+      "operation": "DIVSS",
+      "value": "convertedDy / ratio"
+    },
+    {
+      "pc": "0x6420a1",
+      "operation": "CVTSI2SS",
+      "value": "targetY"
+    },
+    {
+      "pc": "0x6420a6",
+      "operation": "ADDSS",
+      "value": "convertedTargetY + yStep"
+    },
+    {
+      "pc": "0x6420aa",
+      "operation": "CVTTSS2SI",
+      "value": "truncate yValue to signed32, FP invalid behavior required"
+    },
+    {
+      "pc": "0x6420b2",
+      "operation": "WRITE_I32",
+      "value": "Y"
+    }
+  ],
+  "earlyWrites": [
+    {
+      "pc": "0x642022",
+      "value": "actorX"
+    },
+    {
+      "pc": "0x64202b",
+      "value": "actorY"
+    }
+  ],
+  "nativeAbi": {
+    "receiver": "RDI saved but never read; deliberately absent from scalar projection",
+    "actorX": "ESI",
+    "actorY": "EDX",
+    "targetX": "ECX",
+    "targetY": "R8D",
+    "xOutput": "R9",
+    "yOutput": "[RBP+0x10]",
+    "standOff": "[RBP+0x18]"
+  },
+  "normalReturn": "EAX=1 at6420b4 on either completing path; not navigation success",
+  "originalExecuted": false,
+  "originalFpEnvironmentVerified": false
+}

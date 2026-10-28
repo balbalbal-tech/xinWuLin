@@ -1,0 +1,120 @@
+{
+  "status": "FROZEN_CORE_BOUNDARY_INVENTORY_AND_MINIMAL_NEW_SUBSET",
+  "frozenCoreManifestSha256": "30b0287441baa0475537f9c69093d77522b198fcc7d09318bd1cd5d224cca20d",
+  "frozenInputFiles": [
+    {
+      "path": "gs-ai-compiled-active-attack2-20261028/src/NativeBoundaries.cs",
+      "bytes": 3676,
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b"
+    },
+    {
+      "path": "gs-ai-compiled-active-attack2-20261028/src/ActiveAttack2Core.cs",
+      "bytes": 10490,
+      "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf"
+    },
+    {
+      "path": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+      "bytes": 2312,
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "gs-ai-active-search-companion-20261028/src/SearchBoundaries.cs",
+      "bytes": 1965,
+      "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c"
+    }
+  ],
+  "interfaces": [
+    {
+      "method": "Position5FFC8A",
+      "frozenCoreStillRequired": true,
+      "frozenSearchStillRequired": true,
+      "previousCompiledWrapper": false,
+      "thisPackageNewCompiledWrapper": true,
+      "remaining": "Eight required storage/root/address/output signatures; old core/search not edited or connected."
+    },
+    {
+      "method": "Distance4CA0A4",
+      "frozenCoreStillRequired": true,
+      "previousCompiledWrapper": false,
+      "thisPackageNewCompiledWrapper": false,
+      "alreadyCompiledScalars": [
+        "SameRegionAxisDelta",
+        "SquaredDistanceBits",
+        "WorldAxis for cross-region positions"
+      ],
+      "remaining": "Fresh pool roots/lookups, world/region wrapper path, float32 rounding then double sqrt@GLIBC_2.2.5, native CVTTSD2SI/FP exception-domain effects. Null actors in source still reach dereference; no invented safe sentinel."
+    },
+    {
+      "method": "ApproachPoint641FAA",
+      "frozenCoreStillRequired": true,
+      "previousCompiledWrapper": false,
+      "thisPackageNewCompiledWrapper": false,
+      "alreadyCompiledScalars": [
+        "AbsWrap only"
+      ],
+      "remaining": "Full 274B body has no native callees but requires preserving repeated scalar float32 conversions/divisions/additions and CVTTSS2SI, zero-parameter default40, MXCSR/invalid conversion domain. No guessed steering/pathfinding/Math default supplied."
+    }
+  ],
+  "reusedScalar": {
+    "path": "reused/RecoveredAiScalarLeaves.cs",
+    "bytes": 2312,
+    "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+    "originPath": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+    "originFrozenManifestSha256": "30b0287441baa0475537f9c69093d77522b198fcc7d09318bd1cd5d224cca20d",
+    "newlyRestored": false,
+    "methodUsed": "WorldAxis",
+    "unusedOtherMethods": "Copied unchanged as part of the exact small source file; not counted as new recovery."
+  },
+  "deferredNativeSpans": [
+    {
+      "start": "0x4ca0a4",
+      "endExclusive": "0x4ca26c",
+      "bytes": 456,
+      "fileOffset": "0xca0a4",
+      "sha256": "cd8aae261add05fbc20359047f4244e6aba83af65d5b04616d9160d379e261f2",
+      "method": "Distance4CA0A4",
+      "newlyCompiled": false,
+      "alreadyFrozenAsmPath": "gs-ai-static-recovery-20261028-publish-phase1/evidence/4ca0a4.asm",
+      "alreadyFrozenAsmSha256": "883c178f01bf814fa50e2b9c29e51922ba8f4e42ac0faec992ebc2e82b84ed40"
+    },
+    {
+      "start": "0x641faa",
+      "endExclusive": "0x6420bc",
+      "bytes": 274,
+      "fileOffset": "0x241faa",
+      "sha256": "6eee8bbb407f4e6fc605e7a3f6c02a40b977733ff1699fb49ad3414133d2bd60",
+      "method": "ApproachPoint641FAA",
+      "newlyCompiled": false,
+      "alreadyFrozenAsmPath": "gs-ai-static-recovery-20261028-publish-phase1/evidence/641faa.asm",
+      "alreadyFrozenAsmSha256": "6adc94a65f6e3ac0addd70646132b847f5de55d1991d325f813107c1eb7c8f5a"
+    }
+  ],
+  "deferredSqrtPlt": {
+    "start": "0x44b538",
+    "endExclusive": "0x44b548",
+    "bytes": 16,
+    "fileOffset": "0x4b538",
+    "sha256": "37026e1b78e9262714c8ab2fcf84c6475ce4974af53889e5b968a7ac0d58325c",
+    "instructions": [
+      {
+        "pc": "0x44b538",
+        "hex": "ff250234a401",
+        "instruction": "jmp    QWORD PTR [rip+0x1a43402]        # 1e8e940"
+      },
+      {
+        "pc": "0x44b53e",
+        "hex": "6879000000",
+        "instruction": "push   0x79"
+      },
+      {
+        "pc": "0x44b543",
+        "hex": "e950f8ffff",
+        "instruction": "jmp    44ad98"
+      }
+    ]
+  },
+  "deferredSqrtRelocation": "0000000001e8e940  0000007e00000007 R_X86_64_JUMP_SLOT     0000000000000000 sqrt@GLIBC_2.2.5 + 0",
+  "importantNonEquivalence": "SameRegionAxisDelta(0,0,0,1)=-1, but WorldAxis(0,0,0)-WorldAxis(0,0,1)=0. Already frozen scalar tests cover this. Do not replace same-region distance with converted-position difference.",
+  "oldArtifactsChanged": false,
+  "originalExecuted": false
+}

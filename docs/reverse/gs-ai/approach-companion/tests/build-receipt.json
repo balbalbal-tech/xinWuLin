@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "target": "net8.0",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "explicitCompileWhitelist": true,
+  "emptyNuGetSources": true,
+  "noPackageDependencies": true,
+  "isolatedCopy": true,
+  "poisonAncestorFiles": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "poisonAncestorsImported": false,
+  "buildInputs": [
+    {
+      "path": "Approach.Core.csproj",
+      "sha256": "c019b2adf53e7673b3ef6137e91611f582e2619194456417bd7d55d2cc5a14ee"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/ApproachBoundaries.cs",
+      "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7"
+    },
+    {
+      "path": "src/ApproachCore.cs",
+      "sha256": "20cecb701ce98875b7c469cbb7073c4c36946761ef364316eaff467a11dcbec4"
+    },
+    {
+      "path": "src/SseApproachFloat32.cs",
+      "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "tests/ApproachCheck.csproj",
+      "sha256": "313c12aaeed9644ea1b8d4050ab4929543aeb09bd4ab48e2fac837e13b0eea23"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "ec75843e3a01a6a8304294d37a2b18e57f4fb3f98e95837a8c2450dd9b7badf4"
+    },
+    {
+      "path": "tests/ReferenceFp32.cs",
+      "sha256": "118d49b30d7e5d7ee01a96e7a595a9677b95f18a89b2495a0778c9215701bd9b"
+    },
+    {
+      "path": "tests/TraceFixture.cs",
+      "sha256": "9e7b4105d3dd2f1ba534def431a492e4398a4d1ccb17a19ea87843cbcab3be10"
+    },
+    {
+      "path": "tests/NativeMxcsrProbe.cs",
+      "sha256": "64c463e3b21edc8e1192cd640e0af19e90a55984e8982a0b81665e599191dafb"
+    },
+    {
+      "path": "tests/mxcsr_probe.c",
+      "sha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0"
+    }
+  ],
+  "results": [
+    {
+      "path": "tests/pure-result.json",
+      "sha256": "21d52fb0e4f44cc4d68c7f788b639141943958872687ddc0cf7d7afb609780bb",
+      "isolatedCopyExactlyEqual": true
+    },
+    {
+      "path": "tests/sse-result.json",
+      "sha256": "bf78313e5fb075c2cccbcf6e295f2d6e8fa2a8c82b9c48722a5712a089064294",
+      "isolatedCopyExactlyEqual": true
+    }
+  ],
+  "noTierSseResultExactlyEqual": true,
+  "ownNativeProbeCompiled": true,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "toolsInstalled": false,
+  "originalFpEnvironmentVerified": false
+}

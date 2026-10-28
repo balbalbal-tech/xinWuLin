@@ -1,0 +1,183 @@
+{
+  "status": "FROZEN_APPROACH_COMPANION_PHASE20",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/approach-companion",
+  "files": [
+    {
+      "path": "Approach.Core.csproj",
+      "bytes": 1304,
+      "sha256": "c019b2adf53e7673b3ef6137e91611f582e2619194456417bd7d55d2cc5a14ee",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone project configuration",
+      "originPath": "gs-ai-position-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10285,
+      "sha256": "ac5f1ebb60468b8fbd1b7ca9c49581939713780e4eca1d0ce8d4d1eb47222cb1",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "evidence/641faa.asm",
+      "bytes": 4880,
+      "sha256": "6adc94a65f6e3ac0addd70646132b847f5de55d1991d325f813107c1eb7c8f5a",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol annotation removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x641faa",
+      "nativeEndExclusive": "0x6420bc"
+    },
+    {
+      "path": "evidence/own-toolchain-evidence.json",
+      "bytes": 5392,
+      "sha256": "d5ff67ced85bd111d726e61626d7242b68b358d5f9f32276d222cd6d5cf702b7",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 3585,
+      "sha256": "db00a19abab4917639d1e87e82a6650168b2e667ab69a772fa3936e2278299e3",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 520,
+      "sha256": "b864be19d78484e430baacee2a0eb09056e78e5b2e7c30ed1f11e1108c8bdf5c",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone project configuration",
+      "originPath": "gs-ai-position-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 3423,
+      "sha256": "b0433c61b388a983351140babebad225f9b9bed052ec331b6382c866be2ddd6a",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "bytes": 2312,
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "sourceKind": "unchanged existing recovered scalar source",
+      "originPath": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+      "originSha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 10337,
+      "sha256": "241240087efaa91a6a40f24d03b15e389aed43e813885e55e097426be3110da7",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    },
+    {
+      "path": "src/ApproachBoundaries.cs",
+      "bytes": 746,
+      "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7",
+      "sourceKind": "new self-written source-ordered projection or explicitly required/guarded FP and output boundaries",
+      "originalFunction": "0x641faa..0x6420bc",
+      "sourceMap": "source-map.json",
+      "notOriginalSourceText": true
+    },
+    {
+      "path": "src/ApproachCore.cs",
+      "bytes": 2323,
+      "sha256": "20cecb701ce98875b7c469cbb7073c4c36946761ef364316eaff467a11dcbec4",
+      "sourceKind": "new self-written source-ordered projection or explicitly required/guarded FP and output boundaries",
+      "originalFunction": "0x641faa..0x6420bc",
+      "sourceMap": "source-map.json",
+      "notOriginalSourceText": true
+    },
+    {
+      "path": "src/SseApproachFloat32.cs",
+      "bytes": 2338,
+      "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05",
+      "sourceKind": "new self-written source-ordered projection or explicitly required/guarded FP and output boundaries",
+      "originalFunction": "0x641faa..0x6420bc",
+      "sourceMap": "source-map.json",
+      "notOriginalSourceText": true
+    },
+    {
+      "path": "tests/ApproachCheck.csproj",
+      "bytes": 1275,
+      "sha256": "313c12aaeed9644ea1b8d4050ab4929543aeb09bd4ab48e2fac837e13b0eea23",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/NativeMxcsrProbe.cs",
+      "bytes": 781,
+      "sha256": "64c463e3b21edc8e1192cd640e0af19e90a55984e8982a0b81665e599191dafb",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 9928,
+      "sha256": "ec75843e3a01a6a8304294d37a2b18e57f4fb3f98e95837a8c2450dd9b7badf4",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/ReferenceFp32.cs",
+      "bytes": 3339,
+      "sha256": "118d49b30d7e5d7ee01a96e7a595a9677b95f18a89b2495a0778c9215701bd9b",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/TraceFixture.cs",
+      "bytes": 2845,
+      "sha256": "9e7b4105d3dd2f1ba534def431a492e4398a4d1ccb17a19ea87843cbcab3be10",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/build-receipt.json",
+      "bytes": 2737,
+      "sha256": "8cb85162caba0026138c23c214166044e488f074c2257473e1533c31aec632a6",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/mxcsr_probe.c",
+      "bytes": 298,
+      "sha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/pure-result.json",
+      "bytes": 27141,
+      "sha256": "21d52fb0e4f44cc4d68c7f788b639141943958872687ddc0cf7d7afb609780bb",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "tests/sse-result.json",
+      "bytes": 51811,
+      "sha256": "bf78313e5fb075c2cccbcf6e295f2d6e8fa2a8c82b9c48722a5712a089064294",
+      "sourceKind": "new pure test/reference/trace source, test-only read-own-MXCSR source, or observed own-code test result; never original GS execution"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 4334,
+      "sha256": "0a9fcdfa0e2483e0fccd0946fd25c72c13850de85c023bbf3d1c226ab02163eb",
+      "sourceKind": "new bounded evidence, verifier, interface map or documentation; Phase20 only"
+    }
+  ],
+  "listedSourceBytes": 152118,
+  "unlisted": [
+    "manifest.json (self)",
+    "bin/obj and test compilation outputs",
+    "_probe/_isolation-probe and own test helper binaries",
+    "raw machine-path build logs and raw ASLR JIT text",
+    "redundant no-tier JSON (exact equality recorded in build-receipt.json)"
+  ],
+  "newCompiledFdes": 1,
+  "newCompiledSourceBytes": 274,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "originalFpEnvironmentVerified": false,
+  "productionAdapterProvided": false,
+  "wholeProgramEquivalenceClaimed": false
+}

@@ -1,0 +1,219 @@
+{
+  "status": "REQUIRED_DISTANCE_AND_REUSED_STORAGE_BOUNDARIES",
+  "newRequiredSignatures": 5,
+  "reusedRequiredStorageSignatures": 10,
+  "totalCoreRequiredSignatures": 15,
+  "additionalOptionalAdapterSignatures": [
+    {
+      "interface": "ICurrentThreadMxcsr",
+      "method": "ReadCurrentThreadMxcsr",
+      "originalCallee": false,
+      "unknown": "New actual-current-thread control observer; no constant/default implementation."
+    }
+  ],
+  "boundaries": [
+    {
+      "interface": "IDistanceRoots",
+      "method": "ReadActorPool",
+      "sourcePCs": [
+        "0x4ca0be",
+        "0x4ca0dd"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": true,
+      "unknown": "Fresh global root then pool pointer. Real storage implementation absent."
+    },
+    {
+      "interface": "IDistanceConversions",
+      "method": "Cvtsi2ss",
+      "sourcePCs": [
+        "0x4ca1cf",
+        "0x4ca24c"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": true,
+      "unknown": "Signed wrapped sum to binary32; original FP environment unverified. Optional guarded adapter reuses existing exact SseApproachFloat32 source."
+    },
+    {
+      "interface": "IDistanceConversions",
+      "method": "DuplicateLowAndCvtps2pd",
+      "sourcePCs": [
+        "0x4ca1d3",
+        "0x4ca1d6",
+        "0x4ca250",
+        "0x4ca253"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": true,
+      "unknown": "Low-lane UNPCKLPS/CVTPS2PD projection; no full register/status claim."
+    },
+    {
+      "interface": "IDistanceConversions",
+      "method": "Cvttsd2si",
+      "sourcePCs": [
+        "0x4ca1de",
+        "0x4ca25b"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": true,
+      "unknown": "Low double to signed32 truncation; masks/invalid behavior not silently assumed by core."
+    },
+    {
+      "interface": "IDistanceSqrt",
+      "method": "Sqrt44B538",
+      "sourcePCs": [
+        "0x4ca1d9",
+        "0x4ca256"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": true,
+      "unknown": "PLT44B538/GOT1E8E940 sqrt@GLIBC_2.2.5. Implementation, FP/errno/exception effects and original runtime remain unknown. Mandatory no Math/default fallback."
+    },
+    {
+      "interface": "IPredicateActorImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x4ca10e",
+        "0x4ca115",
+        "0x4ca12a",
+        "0x4ca131",
+        "0x4ca140",
+        "0x4ca14a",
+        "0x4ca160",
+        "0x4ca16a",
+        "0x4ca180",
+        "0x4ca18a",
+        "0x4ca1a0",
+        "0x4ca1aa",
+        "0x5ffca3",
+        "0x5ffcae",
+        "0x5ffcb8",
+        "0x5ffcc2",
+        "0x5ffccc",
+        "0x5ffcdd"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Actor storage/identity/lifetime; also forwards exact reused Position actor reads."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadCapacity08",
+      "sourcePCs": [
+        "0x4bb443"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Signed count; no guessed null-safe lookup."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadArray00",
+      "sourcePCs": [
+        "0x4bb44f"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Required pointer-array backing."
+    },
+    {
+      "interface": "IPredicatePointerArrayImage",
+      "method": "ReadActorAtByteOffset",
+      "sourcePCs": [
+        "0x4bb45f"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Original signed64 index-times8 address and pointer identity."
+    },
+    {
+      "interface": "IPositionRoots",
+      "method": "ReadWorldTable5FFCCF",
+      "sourcePCs": [
+        "0x5ffccf",
+        "0x5ffcd6"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Fresh original world root per Position invocation."
+    },
+    {
+      "interface": "IPositionWorldTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x5ffce0",
+        "0x5ffce3",
+        "0x5ffcea"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Required signed address projection, not Unity map."
+    },
+    {
+      "interface": "IPositionWorldImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x6d99f3"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Original world+28 signed region bound."
+    },
+    {
+      "interface": "IPositionWorldImage",
+      "method": "ReadRegions18",
+      "sourcePCs": [
+        "0x6d9a15",
+        "0x6d9a36"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Two fresh region backing observations."
+    },
+    {
+      "interface": "IPositionRegionTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x6d9a1c",
+        "0x6d9a1e",
+        "0x6d9a25",
+        "0x6d9a3d",
+        "0x6d9a3f",
+        "0x6d9a46"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Required signed region stride1F88 address projection."
+    },
+    {
+      "interface": "IPositionRegionImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x6d9a29",
+        "0x6d9a4a"
+      ],
+      "required": true,
+      "defaultImplementation": false,
+      "newSignature": false,
+      "unknown": "Original region origin storage."
+    }
+  ],
+  "internalPositionValueMarshalling": "Exact frozen PositionValue helper owns private managed X/Y captures; no external output adapter is needed for Distance ordinary-domain call sites.",
+  "nativeSqrtRecovered": false,
+  "productionAdapterProvided": false,
+  "unusedCopiedMembers": "The exact small files also contain IPredicateRoots, non-pool Predicate core methods and Approach FP methods other than Cvtsi2ss. No predicate execution or unrelated Approach FP operation is invoked by Distance; necessary type/interface declarations remain unchanged."
+}

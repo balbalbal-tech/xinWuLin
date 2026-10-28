@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "target": "net8.0",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "explicitCompileWhitelist": true,
+  "emptyNuGetSources": true,
+  "noPackageDependencies": true,
+  "isolatedCopy": true,
+  "poisonAncestorFiles": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "poisonAncestorsImported": false,
+  "buildInputs": [
+    {
+      "path": "Distance.Core.csproj",
+      "sha256": "443137ab8d0f1ba3e0e26bee94d979b9d8f5a11346c2242c52560307f8382062"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/DistanceBoundaries.cs",
+      "sha256": "d7006a547fea7dbec59ee4c4a65a526dc55b7061e3a3fe483a618253d311c0ed"
+    },
+    {
+      "path": "src/DistanceCore.cs",
+      "sha256": "942264f317ebee9ffa04fb3f28bf34d0ba717e4203aab4bb824b37bbe5f3f9e0"
+    },
+    {
+      "path": "src/SseDistanceConversions.cs",
+      "sha256": "24b0937ab0d5b2c8af8c55ac27540f3f0ebdcba3e6a4b1042d06605f87760d3f"
+    },
+    {
+      "path": "reused/ApproachBoundaries.cs",
+      "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7"
+    },
+    {
+      "path": "reused/PositionBoundaries.cs",
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4"
+    },
+    {
+      "path": "reused/PositionCore.cs",
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused/SseApproachFloat32.cs",
+      "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05"
+    },
+    {
+      "path": "tests/DistanceCheck.csproj",
+      "sha256": "98c1fc75a495a1cf051b75368dc78a2ea584c296d471bb56f37deb4586f39e76"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "32ee78dd6487e4dfb7f7ec83e3993b6362c2d6fec01457e29d4de3baa064eeca"
+    },
+    {
+      "path": "tests/DistanceTrace.cs",
+      "sha256": "04663ff2ccdff1eee8ab624995d3e337f05f218b2623a221dcdc7667275903ec"
+    },
+    {
+      "path": "tests/ReferenceFp32.cs",
+      "sha256": "118d49b30d7e5d7ee01a96e7a595a9677b95f18a89b2495a0778c9215701bd9b"
+    },
+    {
+      "path": "tests/ReferenceConversions.cs",
+      "sha256": "f7a982cc946bc0e60978dddad88498d461b4c78646e69957ad293b348065249d"
+    },
+    {
+      "path": "tests/NativeMxcsrProbe.cs",
+      "sha256": "64c463e3b21edc8e1192cd640e0af19e90a55984e8982a0b81665e599191dafb"
+    },
+    {
+      "path": "tests/mxcsr_probe.c",
+      "sha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0"
+    }
+  ],
+  "results": [
+    {
+      "path": "tests/pure-result.json",
+      "sha256": "ac2e37111279cbf4a30b98114dd7bab61eb0814fd1ed6d1d83e40538d0556f04",
+      "isolatedCopyExactlyEqual": true
+    },
+    {
+      "path": "tests/sse-result.json",
+      "sha256": "e75e574f7a914e26f8ff68aa9180a09ba86280f8dff3cff8611d3100ce8fb55c",
+      "isolatedCopyExactlyEqual": true
+    }
+  ],
+  "noTierSseResultExactlyEqual": true,
+  "ownNativeProbeCompiled": true,
+  "nativeSqrtExecuted": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "toolsInstalled": false,
+  "originalFpEnvironmentVerified": false
+}

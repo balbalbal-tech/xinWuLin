@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "newCompiledFdes": 1,
+  "newCompiledSourceBytes": 456,
+  "reusedNativeFdes": 3,
+  "reusedNativeBytes": 384,
+  "totalFdes": 4,
+  "totalSourceBytes": 840,
+  "conditionalBranches": 8,
+  "newFunctionConditionalBranches": 4,
+  "callSites": 7,
+  "newFunctionCallSites": 6,
+  "criticalInstructions": 45,
+  "fpInstructionCounts": {
+    "cvtsi2ss": 2,
+    "unpcklps": 2,
+    "cvtps2pd": 2,
+    "cvttsd2si": 2
+  },
+  "callerSlices": 2,
+  "callerBytes": 41,
+  "sqrtPltBytes": 16,
+  "rootAndSqrtRelocationsVerified": true,
+  "reusedSourceFiles": 7,
+  "reusedSourceBytes": 12378,
+  "nativeSqrtRecovered": false,
+  "nativeSqrtExecuted": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "originalFpEnvironmentVerified": false,
+  "productionAdapterProvided": false
+}

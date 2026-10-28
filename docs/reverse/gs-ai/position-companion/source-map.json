@@ -1,0 +1,449 @@
+{
+  "status": "STATIC_POSITION_WRAPPERS_PHASE19",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "start": "0x5ffc8a",
+      "endExclusive": "0x5ffd12",
+      "bytes": 136,
+      "fileOffset": "0x1ffc8a",
+      "sha256": "27a400349fcc3b45a3b2ae532c37f426bc2638e9a43f950ae888628176e24717",
+      "method": "Position5FFC8A",
+      "asmFile": "evidence/5ffc8a.asm",
+      "asmSha256": "0c6390d65719c55601877a1e37d2f5f2d5d61c10cbf8c2173a2f6bcfec0b873e"
+    },
+    {
+      "start": "0x6d99d0",
+      "endExclusive": "0x6d9a8b",
+      "bytes": 187,
+      "fileOffset": "0x2d99d0",
+      "sha256": "2d3bbc2736ff08315274f536eb8614eda02389d778df2f907654a9b4d1bc6494",
+      "method": "Convert6D99D0",
+      "asmFile": "evidence/6d99d0.asm",
+      "asmSha256": "e8d05592104c2a4a59cb0b440d9980efdc260731d4fd98187ee2df9969a7ab81"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x6d99ed",
+      "hex": "780c",
+      "instruction": "js     6d99fb",
+      "fde": "0x6d99d0",
+      "meaning": "Signed negative region writes0 toX thenY, skips world bound read",
+      "testReferences": [
+        "negative-region-no-world-read--1",
+        "negative-region-no-world-read--2147483648"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x6d99f9",
+      "hex": "7f16",
+      "instruction": "jg     6d9a11",
+      "fde": "0x6d99d0",
+      "meaning": "Only signed world+28>region enters coordinate path; equality/negative bound zero both outputs",
+      "testReferences": [
+        "region-bound-0-0",
+        "region-bound-1-1",
+        "region-bound-0--1",
+        "region-bound-2147483647-2147483647"
+      ],
+      "nativeExecuted": false
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x5ffd06",
+      "hex": "e8c59c0d00",
+      "instruction": "call   6d99d0",
+      "fde": "0x5ffc8a"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x5ffca3",
+      "hex": "448b8090000000",
+      "instruction": "mov    r8d,DWORD PTR [rax+0x90]"
+    },
+    {
+      "pc": "0x5ffcae",
+      "hex": "8bb08c000000",
+      "instruction": "mov    esi,DWORD PTR [rax+0x8c]"
+    },
+    {
+      "pc": "0x5ffcb8",
+      "hex": "8b8884000000",
+      "instruction": "mov    ecx,DWORD PTR [rax+0x84]"
+    },
+    {
+      "pc": "0x5ffcc2",
+      "hex": "8b9080000000",
+      "instruction": "mov    edx,DWORD PTR [rax+0x80]"
+    },
+    {
+      "pc": "0x5ffccc",
+      "hex": "8b407c",
+      "instruction": "mov    eax,DWORD PTR [rax+0x7c]"
+    },
+    {
+      "pc": "0x5ffccf",
+      "hex": "488b1d92e28801",
+      "instruction": "mov    rbx,QWORD PTR [rip+0x188e292]        # 1e8df68"
+    },
+    {
+      "pc": "0x5ffcd6",
+      "hex": "488b3b",
+      "instruction": "mov    rdi,QWORD PTR [rbx]"
+    },
+    {
+      "pc": "0x5ffcdd",
+      "hex": "8b5b74",
+      "instruction": "mov    ebx,DWORD PTR [rbx+0x74]"
+    },
+    {
+      "pc": "0x5ffce0",
+      "hex": "4863db",
+      "instruction": "movsxd rbx,ebx"
+    },
+    {
+      "pc": "0x5ffce3",
+      "hex": "4869db700c0000",
+      "instruction": "imul   rbx,rbx,0xc70"
+    },
+    {
+      "pc": "0x5ffcea",
+      "hex": "4801df",
+      "instruction": "add    rdi,rbx"
+    },
+    {
+      "pc": "0x5ffd04",
+      "hex": "89c6",
+      "instruction": "mov    esi,eax"
+    },
+    {
+      "pc": "0x5ffd06",
+      "hex": "e8c59c0d00",
+      "instruction": "call   6d99d0"
+    },
+    {
+      "pc": "0x6d99ed",
+      "hex": "780c",
+      "instruction": "js     6d99fb"
+    },
+    {
+      "pc": "0x6d99f3",
+      "hex": "8b4028",
+      "instruction": "mov    eax,DWORD PTR [rax+0x28]"
+    },
+    {
+      "pc": "0x6d99f6",
+      "hex": "3b45e4",
+      "instruction": "cmp    eax,DWORD PTR [rbp-0x1c]"
+    },
+    {
+      "pc": "0x6d99f9",
+      "hex": "7f16",
+      "instruction": "jg     6d9a11"
+    },
+    {
+      "pc": "0x6d99ff",
+      "hex": "c70000000000",
+      "instruction": "mov    DWORD PTR [rax],0x0"
+    },
+    {
+      "pc": "0x6d9a09",
+      "hex": "c70000000000",
+      "instruction": "mov    DWORD PTR [rax],0x0"
+    },
+    {
+      "pc": "0x6d9a15",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x6d9a1c",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x6d9a1e",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x6d9a29",
+      "hex": "8b8068010000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x168]"
+    },
+    {
+      "pc": "0x6d9a36",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x6d9a3d",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x6d9a3f",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x6d9a4a",
+      "hex": "8b806c010000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x16c]"
+    },
+    {
+      "pc": "0x6d9a56",
+      "hex": "c1e005",
+      "instruction": "shl    eax,0x5"
+    },
+    {
+      "pc": "0x6d9a59",
+      "hex": "0145f8",
+      "instruction": "add    DWORD PTR [rbp-0x8],eax"
+    },
+    {
+      "pc": "0x6d9a5f",
+      "hex": "c1e005",
+      "instruction": "shl    eax,0x5"
+    },
+    {
+      "pc": "0x6d9a62",
+      "hex": "0145fc",
+      "instruction": "add    DWORD PTR [rbp-0x4],eax"
+    },
+    {
+      "pc": "0x6d9a68",
+      "hex": "c1f80a",
+      "instruction": "sar    eax,0xa"
+    },
+    {
+      "pc": "0x6d9a6b",
+      "hex": "0145f8",
+      "instruction": "add    DWORD PTR [rbp-0x8],eax"
+    },
+    {
+      "pc": "0x6d9a71",
+      "hex": "c1f80a",
+      "instruction": "sar    eax,0xa"
+    },
+    {
+      "pc": "0x6d9a74",
+      "hex": "0145fc",
+      "instruction": "add    DWORD PTR [rbp-0x4],eax"
+    },
+    {
+      "pc": "0x6d9a7e",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    },
+    {
+      "pc": "0x6d9a87",
+      "hex": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0x642346",
+      "endExclusive": "0x64235d",
+      "bytes": 23,
+      "fileOffset": "0x242346",
+      "sha256": "ecd1f5263435455d1026a93db3cd6bc80076b6bc3ebddd01de095ecf2d842343",
+      "containingFde": [
+        "0x6422fe",
+        "0x64255e"
+      ],
+      "instructions": [
+        {
+          "pc": "0x642346",
+          "hex": "488b45a0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x60]"
+        },
+        {
+          "pc": "0x64234a",
+          "hex": "488d55c4",
+          "instruction": "lea    rdx,[rbp-0x3c]"
+        },
+        {
+          "pc": "0x64234e",
+          "hex": "488d4dc8",
+          "instruction": "lea    rcx,[rbp-0x38]"
+        },
+        {
+          "pc": "0x642352",
+          "hex": "4889ce",
+          "instruction": "mov    rsi,rcx"
+        },
+        {
+          "pc": "0x642355",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x642358",
+          "hex": "e82dd9fbff",
+          "instruction": "call   5ffc8a"
+        }
+      ],
+      "purpose": "Caller actor and two private stack-output addresses before Position call; no changed integration supplied."
+    },
+    {
+      "start": "0x6424b7",
+      "endExclusive": "0x6424ce",
+      "bytes": 23,
+      "fileOffset": "0x2424b7",
+      "sha256": "25c346726c221a5fd4c417953163ba3584f327d0c3a986ab494328cec3e0dc5f",
+      "containingFde": [
+        "0x6422fe",
+        "0x64255e"
+      ],
+      "instructions": [
+        {
+          "pc": "0x6424b7",
+          "hex": "488b45d8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x28]"
+        },
+        {
+          "pc": "0x6424bb",
+          "hex": "488d55bc",
+          "instruction": "lea    rdx,[rbp-0x44]"
+        },
+        {
+          "pc": "0x6424bf",
+          "hex": "488d4dc0",
+          "instruction": "lea    rcx,[rbp-0x40]"
+        },
+        {
+          "pc": "0x6424c3",
+          "hex": "4889ce",
+          "instruction": "mov    rsi,rcx"
+        },
+        {
+          "pc": "0x6424c6",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x6424c9",
+          "hex": "e8bcd7fbff",
+          "instruction": "call   5ffc8a"
+        }
+      ],
+      "purpose": "Caller actor and two private stack-output addresses before Position call; no changed integration supplied."
+    },
+    {
+      "start": "0xe0b502",
+      "endExclusive": "0xe0b519",
+      "bytes": 23,
+      "fileOffset": "0xa0b502",
+      "sha256": "381c91f3d58499299d341b2f19ac72f48b4633730ea7593540d57902cf367819",
+      "containingFde": [
+        "0xe0b4d0",
+        "0xe0b727"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b502",
+          "hex": "488b45b0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x50]"
+        },
+        {
+          "pc": "0xe0b506",
+          "hex": "488d55d0",
+          "instruction": "lea    rdx,[rbp-0x30]"
+        },
+        {
+          "pc": "0xe0b50a",
+          "hex": "488d4dd4",
+          "instruction": "lea    rcx,[rbp-0x2c]"
+        },
+        {
+          "pc": "0xe0b50e",
+          "hex": "4889ce",
+          "instruction": "mov    rsi,rcx"
+        },
+        {
+          "pc": "0xe0b511",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0b514",
+          "hex": "e871477fff",
+          "instruction": "call   5ffc8a"
+        }
+      ],
+      "purpose": "Caller actor and two private stack-output addresses before Position call; no changed integration supplied."
+    },
+    {
+      "start": "0xe0b519",
+      "endExclusive": "0xe0b530",
+      "bytes": 23,
+      "fileOffset": "0xa0b519",
+      "sha256": "95ce946bd736f8cdc34dc8c8e63e4c9272ea330ae66e892217ba1499d9e2541a",
+      "containingFde": [
+        "0xe0b4d0",
+        "0xe0b727"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b519",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0xe0b51d",
+          "hex": "488d55d8",
+          "instruction": "lea    rdx,[rbp-0x28]"
+        },
+        {
+          "pc": "0xe0b521",
+          "hex": "488d4ddc",
+          "instruction": "lea    rcx,[rbp-0x24]"
+        },
+        {
+          "pc": "0xe0b525",
+          "hex": "4889ce",
+          "instruction": "mov    rsi,rcx"
+        },
+        {
+          "pc": "0xe0b528",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0b52b",
+          "hex": "e85a477fff",
+          "instruction": "call   5ffc8a"
+        }
+      ],
+      "purpose": "Caller actor and two private stack-output addresses before Position call; no changed integration supplied."
+    }
+  ],
+  "worldRoot": {
+    "relocation": "0000000001e8df68  000002e100000006 R_X86_64_GLOB_DAT      000000000210e300 g_SubWorldSet + 0",
+    "symbol": "737: 000000000210e300 11648 OBJECT  GLOBAL DEFAULT   35 g_SubWorldSet",
+    "contentsIncluded": false
+  },
+  "reusedScalar": {
+    "path": "reused/RecoveredAiScalarLeaves.cs",
+    "bytes": 2312,
+    "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+    "originPath": "gs-ai-compiled-active-attack2-20261028/src/RecoveredAiScalarLeaves.cs",
+    "originFrozenManifestSha256": "30b0287441baa0475537f9c69093d77522b198fcc7d09318bd1cd5d224cca20d",
+    "newlyRestored": false,
+    "methodUsed": "WorldAxis",
+    "unusedOtherMethods": "Copied unchanged as part of the exact small source file; not counted as new recovery."
+  },
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "formalEquivalenceProven": false,
+  "productionAdapterProvided": false
+}
