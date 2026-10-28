@@ -224,7 +224,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         if(a.Name!=state.Genesis.Name)throw new InvalidDataException("quest_store_name_not_single_authority");
         if(a.ConnectionGeneration<0||maps.Count>0&&a.ConnectionGeneration<1)throw Conflict("saved_connection_fence");ValidatePartitions(maps,combat,a.Position,registry,a.CharacterId,previousMaps,marker.Profile==FieldProfile,prototypePolicy,mapPolicies);ValidateKillQuest(killQuest,combat,state,a.StoreRevision,policy,maps);
         ValidateGuideQuest(a.GuideQuest,killQuest,a.StoreRevision);
-        if(genericDeployment is not null)ValidateGenericSnapshot(a.GenericRoot,a.StoreRevision,a.CharacterId,genericDeployment);
+        if(genericDeployment is not null)ValidateGenericSnapshot(a.GenericRoot,a.StoreRevision,a.CharacterId,genericDeployment,ReadRootDeathHistory(directory,killQuest.Deaths,a.StoreRevision,a.CharacterId,registry,a.GenericRoot?.Transaction.After.Deaths.Select(d=>d.Evidence)??Enumerable.Empty<G.ConfirmedDeath>()));
         ValidateLevelProgress(a.LevelProgress,(a.GenericRoot?.Transaction.After.TotalEarned??0)+state.Experience+(killQuest.RewardReceipt?.ExperienceDelta??0)+(a.GuideQuest.RewardReceipt?.ExperienceDelta??0),a.StoreRevision,a.CharacterId,genericDeployment is not null);
         return new(a.StoreRevision,Codec.Hash(bytes),a.CharacterId,a.Name,a.Position,inventory,state,record.InventorySha256,combat,killQuest,a.GuideQuest,maps,a.ConnectionGeneration){LevelProgress=a.LevelProgress,GenericRoot=a.GenericRoot};
     }

@@ -124,8 +124,8 @@ public static class NewConfiguredWorldHost
         if(first?.Opcode!=NewConfiguredWorldContract.JoinRequest)throw new InvalidDataException("configured_world_join_required");
         var join=Read<NewConfiguredWorldJoinRequest>(first);
         var combatSave=save as NewConfiguredCombatWorldSave;var guideSave=save as NewConfiguredGuideWorldSave;var all31Save=save as NewConfiguredAll31WorldSave;var manualSave=save as NewConfiguredManualLevelWorldSave;bool all31Enabled=all31Save is not null||manualSave is not null;bool combatEnabled=combatSave is not null||guideSave is not null||all31Enabled;bool guideEnabled=guideSave is not null||all31Enabled;
-        var genericBinding=manualSave?.GenericTalkBinding;var familyBinding=manualSave?.TalkFamilyBinding;
-        string? genericMode=familyBinding is not null?NewConfiguredTalkFamily.Mode:genericBinding is not null?NewGenericTalk1204Protocol.Mode:null;string? genericIdentity=familyBinding?.Identity??genericBinding?.Identity;
+        var genericBinding=manualSave?.GenericTalkBinding;var familyBinding=manualSave?.TalkFamilyBinding;var composite=manualSave?.TalkKill;
+        string? genericMode=composite is not null?NewConfiguredKillTask.Mode:familyBinding is not null?NewConfiguredTalkFamily.Mode:genericBinding is not null?NewGenericTalk1204Protocol.Mode:null;string? genericIdentity=composite?.Input.Identity??familyBinding?.Identity??genericBinding?.Identity;
         bool mapScopedEnabled=manualSave?.IsRuntimeMapScopedProfile==true;var mapScopedConfiguration=manualSave?.MapScopedFieldConfiguration;
         uint fieldMap=mapScopedEnabled?save.Position.ClientMapId:3u; // Map-owned health follows the real current member, never a client-supplied map.
         bool fullRosterEnabled=manualSave?.IsRuntimeFullRosterProfile==true;var fullRosterConfiguration=manualSave?.FullRosterFieldConfiguration;
@@ -133,10 +133,10 @@ public static class NewConfiguredWorldHost
         bool fieldEnabled=manualSave?.IsRuntimeFieldProfile==true||prototypeEnabled||fullRosterEnabled||mapScopedEnabled;string? fieldMode=mapScopedEnabled?NewConfiguredMapScopedFieldPresentation.Mode:fullRosterEnabled?NewConfiguredFieldPresentationV3.Mode:prototypeEnabled?NewConfiguredFieldPresentationV2.Mode:fieldEnabled?NewConfiguredFieldAiProtocol.Mode:null;
         if(fieldEnabled&&(mapScopedEnabled?mapScopedConfiguration is null:fullRosterEnabled?fullRosterConfiguration is null:prototypeEnabled?prototypeConfiguration is null:manualSave!.FieldConfiguration is null))throw new InvalidOperationException("field_explicit_server_configuration_required");
         var playerHealthConfiguration=manualSave?.PlayerHealthConfiguration;bool playerHealthEnabled=playerHealthConfiguration is not null;
-        if(mapScopedEnabled&&(genericBinding is not null||familyBinding is not null))throw new InvalidOperationException("field_collection_generic_mutually_exclusive");
+        if(mapScopedEnabled&&(genericBinding is not null||familyBinding is not null||composite is not null))throw new InvalidOperationException("field_collection_generic_mutually_exclusive");
         bool playerHealthTransfer=mapScopedEnabled&&playerHealthEnabled;
         if(playerHealthTransfer){playerHealthConfiguration!.RequireBundle(mapScopedConfiguration!);_=mapScopedConfiguration!.RequireMap(save.Position.ClientMapId);}
-        if(familyBinding is not null&&(fieldEnabled||playerHealthEnabled||save.Position.ClientMapId!=1))throw new InvalidOperationException("talk_family_native_map1_nonfield_only");
+        if((familyBinding is not null||composite is not null)&&(fieldEnabled||playerHealthEnabled||save.Position.ClientMapId!=1))throw new InvalidOperationException("talk_family_native_map1_nonfield_only");
         if(playerHealthEnabled&&(!fieldEnabled||!playerHealthConfiguration!.Enabled||playerHealthConfiguration.IsMapOwned!=mapScopedEnabled))throw new InvalidOperationException("player_health_explicit_field_configuration_required");
         string playerHealthMode=mapScopedEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;int playerHealthVersion=mapScopedEnabled?2:1;
         string? combatMode=all31Enabled?NewConfiguredAll31CombatProtocol.Mode:combatEnabled?NewConfiguredCombatProtocol.Mode:null;string? registrySha=all31Enabled?NewConfiguredAll31CombatProtocol.RegistrySha256:combatEnabled?NewConfiguredCombatProtocol.RegistrySha256:null;
@@ -154,13 +154,14 @@ public static class NewConfiguredWorldHost
         {lock(hostGate)return manualSave is not null?fieldEnabled?mapScopedEnabled?new NewConfiguredMapScopedFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):fullRosterEnabled?new NewConfiguredFullRosterFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):prototypeEnabled?new NewConfiguredPrototypeFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredManualLevelCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):all31Save is null?null:new NewConfiguredAll31CombatSession(hostGate,all31Save,catalog,population,()=>current,entry); }
         INewConfiguredAll31CombatSession? all31=CreateAll31(current);
         var field=all31 as INewConfiguredFieldRuntimeSession;
-        using var manual=manualSave is null?null:new XinWuLin.All31ManualLevel.Authority.ManualLevelSession(hostGate,manualSave.Aggregate,manualSave.OwnerLease!,()=>new(manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,true,true,NewConfiguredQuest1201Save.Stored(current)),manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,genericBinding is not null,familyBinding is not null);
+        using var manual=manualSave is null?null:new XinWuLin.All31ManualLevel.Authority.ManualLevelSession(hostGate,manualSave.Aggregate,manualSave.OwnerLease!,()=>new(manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,true,true,NewConfiguredQuest1201Save.Stored(current)),manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,genericBinding is not null,familyBinding is not null||composite is not null);
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(stop);
         NewConfiguredPopulationSession? actors=null;
         using var npc=npcSource is null?null:new NewConfiguredNpcReadSession(npcSource);
         var genericOwner=manualSave?.OwnerLease;
         using var generic=genericBinding is null?null:new NewGenericTalk1204Session(hostGate,manualSave!.Aggregate,manualSave.OwnerLease!,manualSave.ConnectionGeneration,genericBinding,catalog,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("generic1204_roster_unavailable"),()=>sessionActive&&!manualSave.IsFaulted&&ReferenceEquals(genericOwner,manualSave.OwnerLease));
         using var family=familyBinding is null?null:new NewTalkFamilyHostSession(hostGate,manualSave!,familyBinding,catalog,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("talk_family_roster_unavailable"),()=>all31 is NewConfiguredManualLevelCombatSession ordinary?ordinary.TalkFamilyOwnedJournal:throw new InvalidOperationException("talk_family_ordinary_map_owner_required"),()=>sessionActive&&!manualSave!.IsFaulted&&ReferenceEquals(genericOwner,manualSave.OwnerLease));
+        using var talkKill=composite is null?null:new NewTalkKillHostSession(hostGate,manualSave!,composite,catalog,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("talk_family_roster_unavailable"),()=>all31 is NewConfiguredManualLevelCombatSession ordinary?ordinary.TalkFamilyOwnedJournal:throw new InvalidOperationException("talk_family_ordinary_map_owner_required"),()=>sessionActive&&!manualSave!.IsFaulted&&ReferenceEquals(genericOwner,manualSave.OwnerLease));
         var npcStatus=npcStatusNegotiated?new NewNpcQuestStatusSession(hostGate,manualSave!.Aggregate,manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,()=>current,()=>actors?.Snapshot()??throw new InvalidDataException("npc_status_roster_missing"),()=>sessionActive&&!manualSave.IsFaulted&&manualSave.OwnerLease is not null,npcSource!):null;
         NewConfiguredQuest1201Session? quest=save is INewConfiguredQuestPersistence questSave&&(!all31Enabled||current.ClientMapId==1)?new NewConfiguredQuest1201Session(questSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1201_roster_unavailable"),npcSource!):null;
         INewConfiguredKillQuestSession? killQuest=manualSave is not null?new NewConfiguredManualLevelQuest1202Session(manualSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):all31Save is not null?new NewConfiguredAll31Quest1202Session(all31Save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):guideSave is not null?new NewConfiguredGuideQuest1202Session(guideSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):combatSave is not null?new NewConfiguredQuest1202Session(combatSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):null;
@@ -170,8 +171,8 @@ public static class NewConfiguredWorldHost
         long playerLifeSequence=1,lastPlayerReviveRequest=0,playerTransferSequence=0;
         async Task Roster(bool playerRevive=false,NewConfiguredWorldPosition? retiredFieldPosition=null,NewMapScopedPlayerHealthAuthority.TransferTicket? healthTransfer=null)
         {
-            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.BeginRoster();family?.BeginRoster();actors?.Dispose();actors=NewConfiguredPopulationSession.Create(population,current.ClientMapId,current.MapEpoch);}
-            var entities=actors.Snapshot().Entities;if(combat is not null)entities=combat.ProjectRoster(entities);if(all31 is not null)entities=all31.ProjectRoster(entities);var portals=combat is not null||familyBinding is not null||playerHealthEnabled&&!playerHealthTransfer||fieldEnabled&&!mapScopedEnabled?[]:mapScopedEnabled?travel.ForMap(current.ClientMapId).Where(p=>mapScopedConfiguration!.Maps.ContainsKey(p.Portal.SourceClientMapId)&&mapScopedConfiguration.Maps.ContainsKey(p.Portal.TargetClientMapId)&&(!playerHealthTransfer||p.Portal.SourceClientMapId!=p.Portal.TargetClientMapId)).ToArray():travel.ForMap(current.ClientMapId).ToArray();
+            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.BeginRoster();family?.BeginRoster();talkKill?.BeginRoster();actors?.Dispose();actors=NewConfiguredPopulationSession.Create(population,current.ClientMapId,current.MapEpoch);}
+            var entities=actors.Snapshot().Entities;if(combat is not null)entities=combat.ProjectRoster(entities);if(all31 is not null)entities=all31.ProjectRoster(entities);var portals=combat is not null||familyBinding is not null||composite is not null||playerHealthEnabled&&!playerHealthTransfer||fieldEnabled&&!mapScopedEnabled?[]:mapScopedEnabled?travel.ForMap(current.ClientMapId).Where(p=>mapScopedConfiguration!.Maps.ContainsKey(p.Portal.SourceClientMapId)&&mapScopedConfiguration.Maps.ContainsKey(p.Portal.TargetClientMapId)&&(!playerHealthTransfer||p.Portal.SourceClientMapId!=p.Portal.TargetClientMapId)).ToArray():travel.ForMap(current.ClientMapId).ToArray();
             // Every page is acknowledged before the next, so a slow scene load cannot overflow GameConnection's bounded queue.
             int pages=Math.Max(1,(Math.Max(entities.Length,portals.Length)+NewConfiguredWorldEntryProtocol.EntitiesPerPage-1)/NewConfiguredWorldEntryProtocol.EntitiesPerPage);
             if(pages>NewConfiguredWorldEntryProtocol.MaximumRosterPages)throw new InvalidDataException("configured_world_roster_budget");
@@ -180,7 +181,7 @@ public static class NewConfiguredWorldHost
             {
                 var payload=new NewConfiguredWorldRosterPage(current.MapEpoch,page,pages,
                     entities.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),
-                    portals.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),page==0?(familyBinding is not null?[1u]:mapScopedEnabled?mapScopedConfiguration!.Maps.Keys.Order().ToArray():fieldEnabled?[fieldMap]:catalog.PlayableMaps.Select(m=>m.ClientMapId).ToArray()):[],page==0?population.IdentitySha256:"");
+                    portals.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),page==0?((familyBinding is not null||composite is not null)?[1u]:mapScopedEnabled?mapScopedConfiguration!.Maps.Keys.Order().ToArray():fieldEnabled?[fieldMap]:catalog.PlayableMaps.Select(m=>m.ClientMapId).ToArray()):[],page==0?population.IdentitySha256:"");
                 await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.Roster,payload,stop);
                 using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop);timeout.CancelAfter(TimeSpan.FromSeconds(120));
                 Packet? reply=null;
@@ -194,7 +195,8 @@ public static class NewConfiguredWorldHost
                         NewConfiguredWorldContract.TravelRequest=>Read<NewConfiguredWorldTravelRequest>(reply).MapEpoch,
                         NewNpcQuestStatusProtocol.Request when npcStatus is not null=>Read<NewNpcQuestStatusRequest>(reply).Epoch,
                         NewGenericTalk1204Protocol.Request when generic is not null=>Read<NewGenericTalk1204Request>(reply).MapEpoch,
-                        NewConfiguredTalkFamily.Request when family is not null=>NewConfiguredTalkFamily.DecodeRequest(reply.Payload).Scope.MapEpoch,
+                        NewConfiguredKillTaskTransport.Request when talkKill is not null=>NewConfiguredKillTask.DecodeRequest(reply.Payload).Scope.MapEpoch,
+                        NewConfiguredTalkFamily.Request when family is not null||talkKill is not null=>NewConfiguredTalkFamily.DecodeRequest(reply.Payload).Scope.MapEpoch,
                         NewConfiguredNpcReadProtocol.Open or NewConfiguredNpcReadProtocol.Read when npc is not null=>Read<NewConfiguredNpcReadRequest>(reply).MapEpoch,
                         >=NewConfiguredQuest1201Protocol.Inspect and <=NewConfiguredQuest1201Protocol.Cancel when quest is not null||all31Enabled=>Read<NewConfiguredQuest1201Request>(reply).MapEpoch,
                         NewConfiguredGuide1203Protocol.Action when guide is not null&&NewConfiguredGuide1203Protocol.TryDecode(reply.Payload,out var queued)=>queued!.MapEpoch,
@@ -214,6 +216,7 @@ public static class NewConfiguredWorldHost
             }
             if(generic is not null)lock(hostGate){generic.CompleteRosterAcknowledgement();}
             if(family is not null)lock(hostGate){family.CompleteRosterAcknowledgement();}
+            if(talkKill is not null)lock(hostGate){talkKill.CompleteRosterAcknowledgement();}
             // No runtime AI exists until the final real page ACK has been validated.
             if(field is not null)lock(hostGate){field.CompleteRosterAcknowledgement(actors!);if(playerHealthEnabled&&healthTransfer is null){if(playerHealthTransfer)((NewConfiguredMapScopedFieldCombatSession)field).EnablePlayerHealth(playerHealthConfiguration!,playerLifeSequence,playerTransferSequence);else field.EnablePlayerHealth(playerHealthConfiguration!,playerLifeSequence);}}
         }
@@ -255,7 +258,7 @@ public static class NewConfiguredWorldHost
                                 {
                                     lock(hostGate)
                                     {
-                                        path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();
+                                        path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();
                                         var entry=catalog.Entry(mapScopedEnabled?current.ClientMapId:fieldMap,checked(current.MapEpoch+1),checked(current.Revision+1));
                                         var next=(INewConfiguredFieldRuntimeSession)CreateAll31(entry)!;
                                         current=entry;all31=next;field=next;playerLifeSequence=intent!.NextLifeSequence;
@@ -273,11 +276,11 @@ public static class NewConfiguredWorldHost
                             var move=Read<NewConfiguredWorldMoveRequest>(packet);
                             if(move.MapEpoch!=current.MapEpoch||move.Revision!=current.Revision)throw new InvalidOperationException("configured_world_stale_scope");
                             var route=catalog.FindAuthoritativePath(current.ClientMapId,current.X,current.Z,move.TargetX,move.TargetZ)??throw new InvalidOperationException("configured_world_no_path");
-                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();path.Clear();foreach(var point in route)path.Enqueue(point);current=current with{Revision=checked(current.Revision+1)};}await State();
+                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();path.Clear();foreach(var point in route)path.Enqueue(point);current=current with{Revision=checked(current.Revision+1)};}await State();
                         }
                         else if(packet.Opcode==NewConfiguredWorldContract.TravelRequest)
                         {
-                            if(familyBinding is not null)throw new InvalidOperationException("talk_family_source_map1_travel_disabled");
+                            if(familyBinding is not null||composite is not null)throw new InvalidOperationException("talk_family_source_map1_travel_disabled");
                             if(playerHealthTransfer&&playerTransferSequence==long.MaxValue)throw new InvalidOperationException("player_health_transfer_sequence_exhausted");
                             if(playerHealthEnabled&&!playerHealthTransfer)throw new InvalidOperationException("player_health_all_travel_disabled");
                             if(fieldEnabled&&!mapScopedEnabled)throw new InvalidOperationException("NEW_map3_field_experiment_travel_disabled");
@@ -313,7 +316,7 @@ public static class NewConfiguredWorldHost
                             }
                             else
                             {
-                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();if(all31Enabled){
+                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();if(all31Enabled){
                                     save.Commit(current);var next=CreateAll31(proposal.After);var old=all31;current=proposal.After;all31=next;old?.Dispose();quest?.Dispose();quest=current.ClientMapId==1?new NewConfiguredQuest1201Session((INewConfiguredQuestPersistence)save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest_roster"),npcSource!):null;
                                 }else{save.Commit(proposal.After);current=proposal.After;}path.Clear();}
                             await State();await Roster();await Health();await Progress();await State();
@@ -324,8 +327,8 @@ public static class NewConfiguredWorldHost
                             var request=Read<NewManualLevelRequest>(packet);NewManualLevelReply result;
                             lock(hostGate){bool contact=request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm;
                                 // Wrong-scope requests cannot stop movement or commit a new pose.
-                                if(contact&&NewConfiguredManualLevelProtocol.Shape(request)&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();generic?.Invalidate();family?.Invalidate();save.Commit(current);}
-                                result=manual.Handle(request);
+                                if(contact&&NewConfiguredManualLevelProtocol.Shape(request)&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();save.Commit(current);}
+                                result=manual.Handle(request);if(composite is not null&&result.Prompt is{} prompt)result=result with{Prompt=prompt with{Notice=NewConfiguredKillTaskTransport.ManualLevelNotice}};
                             }
                             await FrameCodec.WriteJsonAsync(stream,request.Operation==NewManualLevelOperation.Read?NewConfiguredManualLevelProtocol.State:NewConfiguredManualLevelProtocol.Reply,result,stop);
                             if(manual.IsFaulted||save.IsFaulted)break;
@@ -339,7 +342,7 @@ public static class NewConfiguredWorldHost
                                 // or cancel unrelated1201/1202/source-NPC capabilities. Only contact actions persist live pose.
                                 bool contactAction=NewConfiguredGuide1203Protocol.TryDecode(packet.Payload,out var intent)&&intent!.Operation is NewConfiguredGuideOperation.Open or NewConfiguredGuideOperation.Confirm;
                                 if(contactAction&&all31Enabled&&current.ClientMapId!=1)throw new InvalidOperationException("all31_quest_map1_only");
-                                if(contactAction){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();save.Commit(current);}
+                                if(contactAction){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();save.Commit(current);}
                                 result=guide.Handle(packet.Payload);
                             }
                             await FrameCodec.WriteJsonAsync(stream,NewConfiguredGuide1203Protocol.Reply,result,stop);if(save.IsFaulted||guide.IsFaulted)break;await State();
@@ -374,33 +377,39 @@ public static class NewConfiguredWorldHost
                         else if(packet.Opcode==NewConfiguredAll31CombatProtocol.Attack&&all31 is not null)
                         {
                             var request=Read<NewConfiguredAll31Attack>(packet);NewConfiguredAll31AttackResult result;
-                            lock(hostGate){if(field is null&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}result=all31.Attack(request);if(field is not null&&result.Code=="Committed"){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}}
-                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.Result,result,stop);if(all31.IsFaulted)break;if(result.Code=="Committed"){await Health();await Progress();}await State();
+                            lock(hostGate){if(field is null&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}result=all31.Attack(request);if(field is not null&&result.Code=="Committed"){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}
+                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.Result,result,stop);if(all31.IsFaulted)break;if(result.Code=="Committed"){if(talkKill is not null)lock(hostGate){talkKill.ReconcileAfterAttackAcknowledged();}await Health();await Progress();}await State();
                         }
                         else if(packet.Opcode==NewConfiguredCombatProtocol.Attack&&combat is not null)
                         {
                             var request=Read<NewConfiguredCombatAttack>(packet);NewConfiguredCombatResult result;
-                            lock(hostGate){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();result=combat.Attack(request);}await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.Result,result,stop);
+                            lock(hostGate){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();result=combat.Attack(request);}await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.Result,result,stop);
                             if(combat.IsFaulted)break;if(result.Code=="Committed"){await Health();await Progress();}await State();
                         }
                         else if(packet.Opcode==NewConfiguredCombatProtocol.Quest1202Action&&killQuest is not null)
                         {
                             var request=Read<NewConfiguredQuest1202Action>(packet);NewConfiguredQuest1202Result result;
-                            lock(hostGate){if(all31Enabled&&request.Action=="Progress")result=killQuest.Progress();else{if(all31Enabled&&current.ClientMapId!=1)throw new InvalidOperationException("all31_quest_map1_only");path.Clear();save.Commit(current);npc?.Invalidate();quest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();result=killQuest.Handle(request);}}
+                            lock(hostGate){if(all31Enabled&&request.Action=="Progress")result=killQuest.Progress();else{if(all31Enabled&&current.ClientMapId!=1)throw new InvalidOperationException("all31_quest_map1_only");path.Clear();save.Commit(current);npc?.Invalidate();quest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();result=killQuest.Handle(request);}}
                             await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.Quest1202Result,result,stop);if(save.IsFaulted)break;await State();
                         }
                         else if(NewConfiguredQuest1201Protocol.IsRequest(packet.Opcode)&&quest is not null)
                         {
                             var request=Read<NewConfiguredQuest1201Request>(packet);
                             // Stop before synchronizing the trusted live position. No client supplies aggregate context.
-                            NewConfiguredQuest1201Result result;lock(hostGate){path.Clear();save.Commit(current);npc?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();result=quest.Handle(packet.Opcode,request);}
+                            NewConfiguredQuest1201Result result;lock(hostGate){path.Clear();save.Commit(current);npc?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();result=quest.Handle(packet.Opcode,request);}
                             await FrameCodec.WriteJsonAsync(stream,NewConfiguredQuest1201Protocol.Result,result,stop);
                             if(save.IsFaulted)break;await State();
                         }
-                        else if(packet.Opcode==NewConfiguredTalkFamily.Request&&family is not null)
+                        else if(packet.Opcode==NewConfiguredKillTaskTransport.Request&&talkKill is not null)
+                        {
+                            var request=NewConfiguredKillTask.DecodeRequest(packet.Payload);NewKillTaskReply reply;
+                            lock(hostGate){reply=talkKill.HandleKill(request);if(reply.Status!="Rejected"&&request.Operation!=NewKillTaskOperation.Cancel){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();}}
+                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredKillTaskTransport.Reply,reply,stop);if(save.IsFaulted)break;await State();
+                        }
+                        else if(packet.Opcode==NewConfiguredTalkFamily.Request&&(family is not null||talkKill is not null))
                         {
                             var request=NewConfiguredTalkFamily.DecodeRequest(packet.Payload);NewTalkFamilyReply reply;
-                            lock(hostGate){reply=family.Handle(request);if(reply.Status!="Rejected"&&request.Operation!=NewTalkFamilyOperation.Cancel){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();}}
+                            lock(hostGate){reply=family is not null?family.Handle(request):talkKill!.HandleTalk(request);if(reply.Status!="Rejected"&&request.Operation!=NewTalkFamilyOperation.Cancel){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();}}
                             await FrameCodec.WriteJsonAsync(stream,NewConfiguredTalkFamily.Reply,reply,stop);if(save.IsFaulted)break;await State();
                         }
                         else if(packet.Opcode==NewGenericTalk1204Protocol.Request&&generic is not null)
@@ -422,7 +431,7 @@ public static class NewConfiguredWorldHost
                         else if(packet.Opcode is NewConfiguredNpcReadProtocol.Open or NewConfiguredNpcReadProtocol.Read && npc is not null && actors is not null)
                         {
                             var request=Read<NewConfiguredNpcReadRequest>(packet);
-                            lock(hostGate){quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}
+                            lock(hostGate){quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}
                             try
                             {
                                 NewConfiguredNpcReadResult result;lock(hostGate){result=packet.Opcode==NewConfiguredNpcReadProtocol.Open?npc.Open(request,current,actors.Snapshot()):npc.Read(request,current,actors.Snapshot());path.Clear();}
@@ -451,24 +460,24 @@ public static class NewConfiguredWorldHost
                 if(changed&&path.Count==0)save.Commit(current);}
                 if(changed)await State();
                 // Never invoke source population lifecycle timers as a second combat authority.
-                if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
+                if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
                 if(field is not null)
                 {
                     NewFieldPlayerContact[] contacts=[];
                     lock(hostGate)
                     {
                         field.TickRuntime();if(playerHealthEnabled)contacts=field.DrainPlayerContacts();
-                        if(contacts.Any(c=>c.Died)){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}
+                        if(contacts.Any(c=>c.Died)){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}
                     }
                     if(field.IsFaulted)break;
                     foreach(var contact in contacts)await PlayerHealthMessage(new(playerHealthVersion,playerHealthMode,0,true,"ContactDamage",contact.After));
                 }
-                if(combat is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=combat.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();}}if(respawn){await Health();await Progress();}if(combat.IsFaulted)break;}
+                if(combat is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=combat.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}if(respawn){await Health();await Progress();}if(combat.IsFaulted)break;}
             }
         }
         finally
         {
-            lifetime.Cancel();lock(hostGate){family?.Dispose();generic?.Dispose();sessionActive=false;guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();killQuest?.Invalidate();actors?.Dispose();if(!fieldEntryUncertain&&!save.IsFaulted&&!(combat?.IsFaulted??false)&&!(all31?.IsFaulted??false))save.Commit(current);all31?.Dispose();quest?.Dispose();}
+            lifetime.Cancel();lock(hostGate){family?.Dispose();talkKill?.Dispose();generic?.Dispose();sessionActive=false;guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();killQuest?.Invalidate();actors?.Dispose();if(!fieldEntryUncertain&&!save.IsFaulted&&!(combat?.IsFaulted??false)&&!(all31?.IsFaulted??false))save.Commit(current);all31?.Dispose();quest?.Dispose();}
             if(pending is not null)try{await pending;}catch(Exception e)when(e is IOException or OperationCanceledException or ObjectDisposedException){}
         }
     }

@@ -16,6 +16,8 @@ param(
     [switch]$NpcStatus,
     [switch]$GenericTalk1204,
     [switch]$GenericTalkFamily,
+    [switch]$KillTask,
+    [string]$KillSource = '',
     [string]$GenericCreation = '',
     [string]$GenericDeployment = '',
     [string]$GenericDialogue = '',
@@ -37,9 +39,9 @@ if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '
 # Explicit source1204 fresh-character test, never selected by the ordinary two BAT defaults.
 $GenericArguments = @()
 $GenericServerArguments = @()
-if ($GenericTalk1204 -and $GenericTalkFamily) { throw '-GenericTalk1204 and -GenericTalkFamily are distinct mutually exclusive modes.' }
-if ($PSBoundParameters.ContainsKey('GenericCreation') -and (-not $GenericTalkFamily -or $Target -ne 'Server')) { throw '-GenericCreation is a server-only family configuration; it is never passed to Client.' }
-if (($PSBoundParameters.ContainsKey('GenericDeployment') -or $PSBoundParameters.ContainsKey('GenericDialogue')) -and -not $GenericTalk1204 -and -not $GenericTalkFamily) { throw '-GenericDeployment/-GenericDialogue require explicit -GenericTalk1204 or -GenericTalkFamily.' }
+if (($GenericTalk1204 -and $GenericTalkFamily) -or ($KillTask -and ($GenericTalk1204 -or $GenericTalkFamily))) { throw '-GenericTalk1204 and -GenericTalkFamily are distinct mutually exclusive modes.' }
+if ($PSBoundParameters.ContainsKey('GenericCreation') -and ((-not $GenericTalkFamily -and -not $KillTask) -or $Target -ne 'Server')) { throw '-GenericCreation is a server-only family configuration; it is never passed to Client.' }
+if (($PSBoundParameters.ContainsKey('GenericDeployment') -or $PSBoundParameters.ContainsKey('GenericDialogue')) -and -not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $KillTask) { throw '-GenericDeployment/-GenericDialogue require explicit -GenericTalk1204 or -GenericTalkFamily.' }
 if ($GenericTalk1204) {
     if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-GenericTalk1204 requires the existing server.bat/client.bat manual-level flags. Direct PowerShell callers must provide all three explicitly.' }
     if ($FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $NpcStatus -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-GenericTalk1204 is a separate explicit fresh-character test; do not combine other opt-in profiles.' }
@@ -81,6 +83,44 @@ if ($GenericTalkFamily) {
     $GenericArguments = @('--configured-world-generic-talk','NEW-configured-source-talk-family-fresh-v1','--configured-world-generic-deployment',$GenericDeployment,'--configured-world-generic-dialogue',$GenericDialogue)
     if ($Target -eq 'Server') {
         if ([string]::IsNullOrWhiteSpace($GenericCreation)) { throw 'Family Server requires -GenericCreation pointing to a separately enabled fresh Career2/3 JSON copy.' }
+        if (-not [IO.Path]::IsPathRooted($GenericCreation)) { $GenericCreation = Join-Path $Root $GenericCreation }
+        $GenericCreation = [IO.Path]::GetFullPath($GenericCreation)
+        if (-not (Test-Path -LiteralPath $GenericCreation -PathType Leaf)) { throw "Family creation configuration missing: $GenericCreation" }
+        $creationItem = Get-Item -LiteralPath $GenericCreation
+        if (($creationItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $creationItem.Length -lt 1 -or $creationItem.Length -gt 4096) { throw 'Family creation configuration must be a regular JSON file of at most4KiB.' }
+        # Convenience preflight only; Host validates exact fields, source deployment identity and eligibility before any save write.
+        $creation = [IO.File]::ReadAllText($GenericCreation) | ConvertFrom-Json
+        $creationEnabled = $creation.PSObject.Properties['enabled']
+        if ($null -eq $creationEnabled -or $creationEnabled.Value -isnot [bool] -or -not $creationEnabled.Value) { throw 'Family creation must explicitly have boolean enabled=true. Published examples remain disabled; nothing was modified.' }
+        $GenericServerArguments = @('--configured-world-generic-talk-creation',$GenericCreation)
+    }
+}
+if ($PSBoundParameters.ContainsKey('KillSource') -and -not $KillTask) { throw '-KillSource requires explicit -KillTask.' }
+# NEW ordinary map1 Talk prerequisite + server-only committed-death progression.
+if ($KillTask) {
+    if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-KillTask requires the existing two-BAT ManualLevel/All31 flags; direct PowerShell callers must provide them once.' }
+    if ($FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $NpcStatus -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-KillTask cannot combine field/health or other opt-in profiles.' }
+    if ($StartMap -notin @(0,1)) { throw '-KillTask admits only source map1; ordinary startup remains map25.' }
+    if ([string]::IsNullOrWhiteSpace($SaveDirectory)) { throw '-KillTask requires an explicit separate -SaveDirectory on both ends; no existing character is reset or converted.' }
+    if ([string]::IsNullOrWhiteSpace($GenericDeployment) -or [string]::IsNullOrWhiteSpace($GenericDialogue)) { throw '-KillTask requires both owned source -GenericDeployment and -GenericDialogue files.' }
+    if ([string]::IsNullOrWhiteSpace($KillSource)) { throw '-KillTask requires the owned -KillSource packet.' }
+    if (-not [IO.Path]::IsPathRooted($KillSource)) { $KillSource = Join-Path $Root $KillSource }
+    $KillSource = [IO.Path]::GetFullPath($KillSource)
+    $StartMap = 1
+    if (-not [IO.Path]::IsPathRooted($GenericDeployment)) { $GenericDeployment = Join-Path $Root $GenericDeployment }
+    if (-not [IO.Path]::IsPathRooted($GenericDialogue)) { $GenericDialogue = Join-Path $Root $GenericDialogue }
+    $GenericDeployment = [IO.Path]::GetFullPath($GenericDeployment)
+    $GenericDialogue = [IO.Path]::GetFullPath($GenericDialogue)
+    foreach ($inputSpec in @(@($GenericDeployment,262144),@($GenericDialogue,524288),@($KillSource,524288))) {
+        $sourceFile = [string]$inputSpec[0]
+        if (-not (Test-Path -LiteralPath $sourceFile -PathType Leaf)) { throw "Talk+Kill source input missing: $sourceFile" }
+        $sourceItem = Get-Item -LiteralPath $sourceFile
+        if (($sourceItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $sourceItem.Length -lt 1 -or $sourceItem.Length -gt [int]$inputSpec[1]) { throw 'Talk+Kill source inputs must be bounded regular files. No content was changed.' }
+    }
+    # Bounds are not historic raw-byte/hash pins. Both typed owned source binders decide semantics.
+    $GenericArguments = @('--configured-world-generic-talk','NEW-configured-source-kill-task-fresh-v1','--configured-world-generic-deployment',$GenericDeployment,'--configured-world-generic-dialogue',$GenericDialogue,'--configured-world-kill-source',$KillSource)
+    if ($Target -eq 'Server') {
+        if ([string]::IsNullOrWhiteSpace($GenericCreation)) { throw 'Talk+Kill Server requires -GenericCreation pointing to a separately enabled fresh Career2/3 JSON copy.' }
         if (-not [IO.Path]::IsPathRooted($GenericCreation)) { $GenericCreation = Join-Path $Root $GenericCreation }
         $GenericCreation = [IO.Path]::GetFullPath($GenericCreation)
         if (-not (Test-Path -LiteralPath $GenericCreation -PathType Leaf)) { throw "Family creation configuration missing: $GenericCreation" }
@@ -338,14 +378,20 @@ if ($GenericTalkFamily) {
     Write-Host "Family deployment: $GenericDeployment"
     Write-Host "Family source pages: $GenericDialogue"
 }
+if ($KillTask) {
+    Write-Host 'NEW Talk+Kill test: fresh Career2/3, map1 only; ordinary startup stays Quanzhou/map25 and all31 catalog.'
+    Write-Host 'Complete real Talk1204/1207 pages and explicit70 reward, then source1087 x3 and explicit200 once in the SAME root. Seven Kill before pages are preview, not completion ACK.'
+    Write-Host 'Ordinary stationary source monsters only; NOT FieldV4/moving runtime monsters or recovered GS AI. Creation JSON must bind canonical full4-task deployment, not raw bytes or Talk-only projection.'
+    Write-Host "Kill packet: $KillSource"
+}
 if ($ManualLevel) {
-    if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
+    if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $KillTask -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
     Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
 }
 if ($Quest1201) {
     if ($All31Combat) {
         if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.' }
-        if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
+        if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $KillTask -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
     } elseif ($Guide1203) {
         Write-Host 'NEW TEST REPLACEMENT: source quest1203 original escort/combat story is NOT executed or recovered. Only explicit Guide2 location confirmation is implemented by temporary policy.'
         Write-Host 'Fresh separate schema2, map1 only. Genuine1201/1202 prerequisites, then explicit1203 confirmation and one650XP submit; total920. Old31/1201/1202 profiles and saves remain separate.'
@@ -357,7 +403,7 @@ if ($Quest1201) {
     Write-Host 'Requires a separate fresh save. No migration/reset. Windows local fixed NTFS only; process-crash contract, no power-loss guarantee. Windows execution NOT_RUN in cloud validation.'
 } else { Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.' }
 if (-not $NativeOnly -and -not $Combat1202) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
-$IntegratedMaps = if ($GenericTalkFamily) { 1 } elseif ($FieldAiV4) { $FieldBundleMapIds.Count } elseif ($FieldAiV3) { 1 } elseif ($FieldAi) { 1 } elseif ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
+$IntegratedMaps = if ($GenericTalkFamily -or $KillTask) { 1 } elseif ($FieldAiV4) { $FieldBundleMapIds.Count } elseif ($FieldAiV3) { 1 } elseif ($FieldAi) { 1 } elseif ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
 Write-Host "Currently integrated: $IntegratedMaps maps. Configuration catalog: 189 entries (not the original game's implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased."
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'

@@ -7,6 +7,7 @@ namespace Jianxia2.Client.Business;
 public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOptions Options,
     NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256,NewConfiguredNpcSourceCatalog? NpcSource=null)
 {
+    public NewKillTaskBindingInput? KillTaskBinding{get;init;}
     public NewGenericTalk1204BindingInput? GenericTalkBinding{get;init;}
     public NewTalkFamilyBindingInput? TalkFamilyBinding{get;init;}
     // Per-resource identities captured for this connection, never preset artifact pins.
@@ -28,8 +29,9 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         var population=NewConfiguredWorldPopulationInfo.Load(options.Population,semanticIdentity:options.All31CombatEnabled);
         byte[]? npcBytes=options.NpcSource is null?null:ReadOwned(options.NpcSource,1024*1024);
         var source=npcBytes is null?null:NewConfiguredNpcSourceCatalog.Compile(npcBytes);
+        var killBinding=options.KillTaskEnabled?NewKillTaskBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("kill_task_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024),ReadOwned(options.KillSource!,512*1024)):null;
         var genericBinding=options.GenericTalkEnabled?NewGenericTalk1204BindingInput.Compile(ReadOwned(options.GenericDeployment!,32768),npcBytes??throw new InvalidDataException("generic1204_npc_source_required"),ReadOwned(options.GenericDialogue!,32768)):null;
-        var familyBinding=options.TalkFamilyEnabled?NewTalkFamilyBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("talk_family_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024)):null;
+        var familyBinding=killBinding?.TalkInput??(options.TalkFamilyEnabled?NewTalkFamilyBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("talk_family_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024)):null);
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
         if(options.QuestPolicy is not null)
         {
@@ -56,7 +58,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
             }
         }
         return new(options,configuration,population,options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
-        {GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
+        {KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
     }
     private static byte[] ReadOwned(string path,int maximum)
     {using var file=File.OpenRead(path);if(file.Length<1||file.Length>maximum)throw new InvalidDataException("configured_world_owned_input_budget");var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("configured_world_owned_input_changed");return bytes;}

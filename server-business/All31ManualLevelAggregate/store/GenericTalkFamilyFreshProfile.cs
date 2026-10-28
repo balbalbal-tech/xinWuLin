@@ -28,7 +28,7 @@ public sealed class GenericTalkFamilyFreshPolicy
   if(r.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("talk_family_creation_object");var keys=new HashSet<string>(StringComparer.Ordinal);
   foreach(var p in r.EnumerateObject())if(!keys.Add(p.Name)||p.Name is not("version" or "family" or "enabled" or "createdCareer" or "deploymentIdentity"))throw new InvalidDataException("talk_family_creation_unknown_or_duplicate");
   if(keys.Count!=5||r.GetProperty("version").GetInt32()!=1||r.GetProperty("family").GetString()!=Family||!r.GetProperty("enabled").GetBoolean()||r.GetProperty("deploymentIdentity").GetString()!=deployment.Sha256)throw new InvalidDataException("talk_family_creation_not_enabled_or_bound");
-  int career=r.GetProperty("createdCareer").GetInt32();if(career is not(2 or 3))throw new InvalidDataException("talk_family_creation_reviewed_career_only");G.RecoveryRules.RequireTalkDeployment(deployment);
+  int career=r.GetProperty("createdCareer").GetInt32();if(career is not(2 or 3))throw new InvalidDataException("talk_family_creation_reviewed_career_only");G.KillRootRecoveryRules.RequireDeployment(deployment);
   if(deployment.QuestIds.Any(id=>id is 1201 or 1202 or 1203)||!deployment.QuestIds.Any(id=>{var q=deployment.Get(id);return q.MinLevel<=1&&(q.MaxLevel==0||q.MaxLevel>=1)&&(q.CareerMask==0||(q.CareerMask&(1<<career))!=0)&&q.Sect==0&&q.Gender==0&&q.Camp==0&&q.Prerequisites.IsEmpty;}))throw new InvalidDataException("talk_family_creation_no_eligible_fresh_definition");
   return new(deployment,career);
  }

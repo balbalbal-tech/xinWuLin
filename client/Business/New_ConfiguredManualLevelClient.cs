@@ -22,6 +22,7 @@ public partial class NewConfiguredManualLevelClient:Control
  {context=current;issueAllowed=canIssue;send=sender;enabled=isEnabled;allowed=canOpen;closeOther=closePanels;status=message;fatal=failure;}
  public void Authenticate(NewManualClientContext c,bool genericTalk1204=false){Invalidate();talkFamily=false;this.genericTalk1204=genericTalk1204;domain.Text=genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice;state.Authenticate(c,genericTalk1204);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
  public void AuthenticateTalkFamily(NewManualClientContext c){Invalidate();genericTalk1204=false;talkFamily=true;domain.Text=NewConfiguredTalkFamily.ManualLevelNotice;state.AuthenticateTalkFamily(c);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
+ public void AuthenticateKillTask(NewManualClientContext c){Invalidate();genericTalk1204=false;talkFamily=true;domain.Text=NewConfiguredKillTaskTransport.ManualLevelNotice;state.AuthenticateKillTask(c);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
  public string? AuthenticatedCharacterId=>authenticated&&context?.Invoke() is{} c?state.AuthenticatedCharacterId(c):null;
  public void ReadAfterRoster(){if(authenticated){refresh=true;TryRead();}}
  public void RequestRefresh(){if(authenticated)refresh=true;}

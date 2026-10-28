@@ -35,7 +35,7 @@ public partial class NewConfiguredWorldMain
         var target=roster.SingleOrDefault(x=>x.Entity.EntityId==entityId&&x.Entity.IsNpc&&x.Alive);if(target is null)return;
         if(commandRevision is not null||queuedMove is not null)
         {status.Text="NEW NPC：上次行走请求尚未确认；已取消旧靠近意图，请稍后重新点击";return;}
-        double contactLimit=NewConfiguredTalkFamilyApproachContact.Limit(options?.TalkFamilyEnabled==true,talkFamilyBinding,target);
+        double contactLimit=NewKillTaskClientAdmission.ContactLimit(options?.KillTaskEnabled==true,killTaskInput?.Kill,target,NewConfiguredTalkFamilyApproachContact.Limit(SourceTalkFamilyEnabled,talkFamilyBinding,target));
         double dx=position.X-target.Entity.X,dz=position.Z-target.Entity.Z;
         if(dx*dx+dz*dz<=contactLimit*contactLimit)
         {OpenNpc(entityId);return;}

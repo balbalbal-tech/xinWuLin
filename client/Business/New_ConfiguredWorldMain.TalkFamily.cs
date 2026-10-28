@@ -11,20 +11,20 @@ public partial class NewConfiguredWorldMain
  private bool HasTalkFamilyRosterAck=>talkFamilyAck is{} a&&a.Generation==generation&&ReferenceEquals(a.Transport,connection)&&connection.IsReceiveGeneration(a.ReceiveGeneration)&&position?.MapEpoch==a.Epoch;
  // Mount/display ready is not an entry ACK. Only this family's world inputs wait for the
  // current written final ACK plus complete authoritative health (server-side entry observed).
- private bool TalkFamilyWorldAdmitted=>options?.TalkFamilyEnabled!=true||ready&&HasTalkFamilyRosterAck&&position is{} p&&all31Scope is{} scope&&scope.ConnectionGeneration==generation&&scope.MapId==p.ClientMapId&&scope.MapEpoch==p.MapEpoch&&all31Client.HasPublished&&all31Client.Ready;
+ private bool TalkFamilyWorldAdmitted=>!SourceTalkFamilyEnabled||ready&&HasTalkFamilyRosterAck&&position is{} p&&all31Scope is{} scope&&scope.ConnectionGeneration==generation&&scope.MapId==p.ClientMapId&&scope.MapEpoch==p.MapEpoch&&all31Client.HasPublished&&all31Client.Ready;
  private void ClearTalkFamilyEntry(){talkFamilyAck=null;talkFamilyView?.Invalidate(false);}
  private void CompleteTalkFamilyRosterAck(int own,GameConnection transport,long epoch,int receiveGeneration)
  {
-  if(options?.TalkFamilyEnabled==true&&own==generation&&ReferenceEquals(transport,connection)&&transport.Connected&&transport.IsReceiveGeneration(receiveGeneration)&&position?.MapEpoch==epoch)
+  if(SourceTalkFamilyEnabled&&own==generation&&ReferenceEquals(transport,connection)&&transport.Connected&&transport.IsReceiveGeneration(receiveGeneration)&&position?.MapEpoch==epoch)
    talkFamilyAck=(own,transport,epoch,receiveGeneration);
  }
  private NewTalkFamilyClientContext? TalkFamilyContext
  {
   get
   {
-   if(options?.TalkFamilyEnabled!=true||talkFamilyBinding is null||!connection.Connected||!combatJoined||guideServerGeneration<=0||position is not{} p||manualLevel.AuthenticatedCharacterId is not{} character)return null;
+   if(!SourceTalkFamilyEnabled||talkFamilyBinding is null||!connection.Connected||!combatJoined||guideServerGeneration<=0||position is not{} p||manualLevel.AuthenticatedCharacterId is not{} character)return null;
    bool admitted=TalkFamilyWorldAdmitted&&!travelSent&&p.ClientMapId==1;
-   bool canInteract=admitted&&PlayerHealthAllowsAction&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&genericTalk?.IsOpen!=true;
+   bool canInteract=admitted&&PlayerHealthAllowsAction&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&genericTalk?.IsOpen!=true&&killTaskView?.IsOpen!=true;
    var lease=connection.CaptureReceiveLease();
    return new(connection,lease.Generation,character,guideServerGeneration,p,canInteract&&lease.CanDrain);
   }
@@ -46,17 +46,17 @@ public partial class NewConfiguredWorldMain
  private void BindTalkFamily(NewTalkFamilyBindingInput? binding){ClearTalkFamilyEntry();talkFamilyBinding=binding;talkFamilyView.Bind(binding);}
  private void AdmitTalkFamilyJoin(NewConfiguredWorldJoinResult join)
  {
-  if(options?.TalkFamilyEnabled!=true||talkFamilyBinding is null||join.GenericTalkMode!=NewConfiguredTalkFamily.Mode||join.GenericTalkBindingIdentity!=talkFamilyBinding.Identity||join.Position?.ClientMapId!=1)
+  if(!SourceTalkFamilyEnabled||talkFamilyBinding is null||join.GenericTalkMode!=NewConfiguredTalkFamily.Mode||join.GenericTalkBindingIdentity!=talkFamilyBinding.Identity||join.Position?.ClientMapId!=1)
    throw new InvalidDataException("talk_family_join_source_binding");
  }
  private void ValidateTalkFamilyRoster(NewConfiguredWorldRosterPage page)
  {
-  if(options?.TalkFamilyEnabled!=true)return;
+  if(!SourceTalkFamilyEnabled)return;
   if(position?.ClientMapId!=1||page.Portals.Length!=0||page.Page==0&&(page.PlayableMapIds.Length!=1||page.PlayableMapIds[0]!=1))throw new InvalidDataException("talk_family_roster_map1_no_travel");
  }
  private bool TryOpenTalkFamilyChoice(string key)
  {
-  if(options?.TalkFamilyEnabled!=true||talkFamilyBinding is null||npcClient.Menu is not{} menu)return false;
+  if(!SourceTalkFamilyEnabled||talkFamilyBinding is null||npcClient.Menu is not{} menu)return false;
   foreach(var definition in talkFamilyBinding.Definitions)
   {
    bool publisher=key==$"quest:{definition.QuestId}:publisher";

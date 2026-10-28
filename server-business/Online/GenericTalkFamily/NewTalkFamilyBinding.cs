@@ -19,7 +19,7 @@ internal sealed class NewTalkFamilyBinding
  internal G.Deployment Deployment{get;}
  internal NewConfiguredNpcSourceCatalog NpcSource{get;}
  internal string Identity{get;}
- internal ImmutableArray<uint> QuestIds=>Deployment.QuestIds;
+ internal ImmutableArray<uint> QuestIds=>definitions.Keys.Order().ToImmutableArray();
  private readonly ImmutableDictionary<uint,NewTalkFamilyDefinition> definitions;
  private NewTalkFamilyBinding(G.Deployment d,NewConfiguredNpcSourceCatalog n,ImmutableDictionary<uint,NewTalkFamilyDefinition> entries,string identity){Deployment=d;NpcSource=n;definitions=entries;Identity=identity;}
  internal NewTalkFamilyDefinition Get(uint id)=>definitions.TryGetValue(id,out var d)?d:throw Bad("quest_not_configured");
@@ -70,6 +70,20 @@ internal sealed class NewTalkFamilyBinding
   var immutable=result.ToImmutable();string identity=input.Identity;
   if(core.Sha256!=input.DeploymentIdentity)throw Bad("shared_core_owned_deployment_identity");
   return new(core,input.NpcSource,immutable,identity);
+ }
+ internal static NewTalkFamilyBinding CompileComposite(NewKillTaskBindingInput input,G.Deployment fullDeployment)
+ {
+  if(fullDeployment.Sha256!=input.DeploymentIdentity||!fullDeployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1207,1208}))throw Bad("composite_full_deployment_identity");
+  G.KillRootRecoveryRules.RequireDeployment(fullDeployment);
+  var result=ImmutableDictionary.CreateBuilder<uint,NewTalkFamilyDefinition>();
+  foreach(var d in input.TalkInput.Definitions)
+  {
+   var q=fullDeployment.Get(d.QuestId);if(q.Primitive!="Talk"||q.SourceSha256!=d.SourceSha256||q.TargetCount!=1||q.Experience!=d.SourceExperience||q.Publishers.Length!=1||q.Verifiers.Length!=1||!q.TalkTargets.SequenceEqual(q.Verifiers))throw Bad("composite_talk_semantics");
+   NewTalkFamilyNpc Npc(NewTalkFamilyDisplayNpc n,G.NpcIdentity id){if(id!=new G.NpcIdentity(n.EntityId,n.SpawnId,n.PrototypeId,n.MapId,n.SourceSha256))throw Bad("composite_source_npc");return new(id,n.Name,n.X,n.Y,n.Z);}
+   result.Add(d.QuestId,new(q,Npc(d.Publisher,q.Publishers[0]),Npc(d.Verifier,q.Verifiers[0]),d.Pages.Select(p=>new NewTalkFamilySourcePage(p.QuestId,p.ConditionIndex,p.GroupId,p.DialogueId,p.Text,p.TextSha256)).ToImmutableArray()));
+  }
+  if(!result.Keys.Order().SequenceEqual(new uint[]{1204,1207}))throw Bad("composite_talk_projection");
+  return new(fullDeployment,input.NpcSource,result.ToImmutable(),input.TalkInput.Identity);
  }
  internal NewTalkFamilyNpc RequireSourceNpc(uint questId,G.NpcIdentity identity)
  {var d=Get(questId);return d.Publisher.Identity==identity?d.Publisher:d.Verifier.Identity==identity?d.Verifier:throw Bad("foreign_quest_npc");}
