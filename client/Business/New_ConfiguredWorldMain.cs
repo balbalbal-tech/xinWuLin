@@ -59,8 +59,8 @@ public partial class NewConfiguredWorldMain:Node
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>connection.SendAsync(opcode,request),()=>position,message=>status.Text=message);
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);
         guide1203=new();canvas.AddChild(guide1203);guide1203.Configure(()=>GuideContext,GuideNpc,q=>connection.SendPacketAsync(new Packet(NewConfiguredGuide1203Protocol.Action,NewConfiguredGuide1203Protocol.Encode(q))),GuideInteractionAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail);
-        manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail,()=>FieldManualEntryAllowsIssue&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck));
-        CreateGenericTalk1204(canvas);
+        manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail,()=>FieldManualEntryAllowsIssue&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck)&&(options?.TalkFamilyEnabled!=true||HasTalkFamilyRosterAck));
+        CreateGenericTalk1204(canvas);CreateTalkFamily(canvas);
         CreateFieldAiNotice(canvas,header.Theme);CreatePlayerHealthView(canvas,header.Theme);CreateBasicAttackBar(canvas,header.Theme);
         Connect();
     }
@@ -79,7 +79,7 @@ public partial class NewConfiguredWorldMain:Node
             // Publish only a complete local input snapshot, never the partially loaded _Ready state.
             configuration=null;populationInfo=null;catalogHash="";combatRegistry=null;
             var inputs=NewConfiguredWorldClientInputs.Load(OS.GetCmdlineUserArgs());
-            options=inputs.Options;UpdateFieldAiNotice();navigationIdentities=inputs.NavigationIdentities;configuration=inputs.Configuration;populationInfo=inputs.Population;catalogHash=inputs.CatalogSha256;npcSource=inputs.NpcSource;npcClient.Reset();BindGenericTalk1204(inputs.GenericTalkBinding);
+            options=inputs.Options;UpdateFieldAiNotice();navigationIdentities=inputs.NavigationIdentities;configuration=inputs.Configuration;populationInfo=inputs.Population;catalogHash=inputs.CatalogSha256;npcSource=inputs.NpcSource;npcClient.Reset();BindGenericTalk1204(inputs.GenericTalkBinding);BindTalkFamily(inputs.TalkFamilyBinding);
             if(options.All31CombatEnabled)all31Registry=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
             ConfigureFieldAiV2();ConfigureFieldAiV3();ConfigureFieldAiV4();UpdateFieldAiNotice();
             if(options.CombatEnabled)combatRegistry=NewConfiguredCombatClientRegistry.Load(options.CombatRegistry!);
@@ -87,7 +87,7 @@ public partial class NewConfiguredWorldMain:Node
             if(token.Length!=64||token.Any(c=>!char.IsAsciiHexDigit(c)))throw new InvalidDataException("configured_world_token_shape");
             if(!await transport.ConnectAsync("127.0.0.1",options.Port))throw new IOException("无法连接 NEW 世界服务器");
             if(exiting||own!=generation||!ReferenceEquals(transport,connection))return;
-            await transport.SendAsync(NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"local","新侠客",catalogHash,token,npcSource?.IdentitySha256,options.QuestPolicy is null?null:NewConfiguredQuest1201Protocol.PolicySha256,AnyCombat?ExpectedCombatMode:null,AnyCombat?ExpectedCombatRegistry:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.Mode:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.PolicyId:null,options.ManualLevelEnabled?NewConfiguredManualLevelProtocol.Mode:null){GenericTalkMode=options.GenericTalkEnabled?NewGenericTalk1204Protocol.Mode:null,GenericTalkBindingIdentity=genericTalkBinding?.Identity,PlayerHealthMode=options.PlayerHealthEnabled?ExpectedPlayerHealthMode:null,PlayerHealthTransferEnabled=PlayerHealthTransferRequested?true:null,NpcStatusMode=options.NpcStatusEnabled?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=options.FieldAiEnabled?(options.FieldAiV4Enabled?NewConfiguredMapScopedFieldPresentation.Mode:options.FieldAiV3Enabled?NewConfiguredFieldPresentationV3.Mode:options.FieldAiV2Enabled?NewConfiguredFieldPresentationV2.Mode:NewConfiguredFieldAiProtocol.Mode):null,FieldAiPolicyIdentity=options.FieldAiV4Enabled?fieldAiV4Bundle!.Identity:options.FieldAiV3Enabled?fieldAiV3Policy!.Identity:options.FieldAiV2Enabled?fieldAiV2Policy!.Identity:null});
+            await transport.SendAsync(NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"local","新侠客",catalogHash,token,npcSource?.IdentitySha256,options.QuestPolicy is null?null:NewConfiguredQuest1201Protocol.PolicySha256,AnyCombat?ExpectedCombatMode:null,AnyCombat?ExpectedCombatRegistry:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.Mode:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.PolicyId:null,options.ManualLevelEnabled?NewConfiguredManualLevelProtocol.Mode:null){GenericTalkMode=options.TalkFamilyEnabled?NewConfiguredTalkFamily.Mode:options.GenericTalkEnabled?NewGenericTalk1204Protocol.Mode:null,GenericTalkBindingIdentity=options.TalkFamilyEnabled?talkFamilyBinding?.Identity:genericTalkBinding?.Identity,PlayerHealthMode=options.PlayerHealthEnabled?ExpectedPlayerHealthMode:null,PlayerHealthTransferEnabled=PlayerHealthTransferRequested?true:null,NpcStatusMode=options.NpcStatusEnabled?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=options.FieldAiEnabled?(options.FieldAiV4Enabled?NewConfiguredMapScopedFieldPresentation.Mode:options.FieldAiV3Enabled?NewConfiguredFieldPresentationV3.Mode:options.FieldAiV2Enabled?NewConfiguredFieldPresentationV2.Mode:NewConfiguredFieldAiProtocol.Mode):null,FieldAiPolicyIdentity=options.FieldAiV4Enabled?fieldAiV4Bundle!.Identity:options.FieldAiV3Enabled?fieldAiV3Policy!.Identity:options.FieldAiV2Enabled?fieldAiV2Policy!.Identity:null});
         }
         catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){if(own==generation)Fail(e.Message);}
         finally{if(own==generation)connecting=false;}
@@ -162,7 +162,7 @@ public partial class NewConfiguredWorldMain:Node
                 npcStatusClient.Join(options?.NpcStatusEnabled==true,join.NpcStatusMode);
                 combatJoined=AnyCombat;questClient.ResetSession();quest1202.ResetSession();
                 if(options?.All31CombatEnabled==true){all31JoinInstance=join.All31CombatInstanceId??"";all31JoinSubset=join.All31MapSubsetSha256??"";all31JoinEpoch=join.Position.MapEpoch;if(all31JoinInstance.Length!=32||all31JoinSubset.Length!=64)throw new InvalidDataException("all31_join_identity_missing");guide1203.AuthenticateSession(generation,guideServerGeneration);}
-                AcceptPosition(join.Position);if(GuideContext is{} guideContext){if(options?.All31CombatEnabled==true)guide1203.ResumeAuthenticatedMap(guideContext);else guide1203.Authenticate(guideContext);}if(ManualContext is{} manualContext)manualLevel.Authenticate(manualContext,options?.GenericTalkEnabled==true);status.Text="已连接 NEW 世界 · 等待地图与实体…";break;
+                AcceptPosition(join.Position);if(GuideContext is{} guideContext){if(options?.All31CombatEnabled==true)guide1203.ResumeAuthenticatedMap(guideContext);else guide1203.Authenticate(guideContext);}if(ManualContext is{} manualContext){if(options?.TalkFamilyEnabled==true)manualLevel.AuthenticateTalkFamily(manualContext);else manualLevel.Authenticate(manualContext,options?.GenericTalkEnabled==true);}status.Text="已连接 NEW 世界 · 等待地图与实体…";break;
             case NewConfiguredManualLevelProtocol.Reply:
             case NewConfiguredManualLevelProtocol.State:
                 if(options?.ManualLevelEnabled!=true)throw new InvalidDataException("manual_level_reply_wrong_profile");manualLevel.Receive(packet.Opcode,Decode<NewManualLevelReply>(packet));break;
@@ -184,6 +184,8 @@ public partial class NewConfiguredWorldMain:Node
                 if(!combatJoined||!AnyCombat)throw new InvalidDataException("quest1202_not_admitted");var questResult=Decode<NewConfiguredQuest1202Result>(packet);if(position?.ClientMapId==1&&(options?.All31CombatEnabled!=true||questResult.MapEpoch==position.MapEpoch&&questResult.MapId==1))quest1202.Receive(questResult);if(GuideContext is not null)guide1203.RequestRefresh();manualLevel.RequestRefresh();break;
             case NewConfiguredQuest1201Protocol.Result:
                 if(options?.QuestPolicy is null)throw new InvalidDataException("quest1201_not_enabled");if(position?.ClientMapId==1)questClient.Receive(Decode<NewConfiguredQuest1201Result>(packet));if(GuideContext is not null)guide1203.RequestRefresh();manualLevel.RequestRefresh();break;
+            case NewConfiguredTalkFamily.Reply:
+                if(options?.TalkFamilyEnabled!=true)throw new InvalidDataException("talk_family_not_negotiated");talkFamilyView.Receive(NewConfiguredTalkFamily.DecodeReply(packet.Payload));manualLevel.RequestRefresh();break;
             case NewGenericTalk1204Protocol.Reply:
                 if(options?.GenericTalkEnabled!=true)throw new InvalidDataException("generic1204_not_negotiated");genericTalk.Receive(Decode<NewGenericTalk1204Reply>(packet));manualLevel.RequestRefresh();break;
             case NewNpcQuestStatusProtocol.Reply:
@@ -206,6 +208,7 @@ public partial class NewConfiguredWorldMain:Node
     private void AcceptPosition(NewConfiguredWorldPosition next)
     {
         NewConfiguredWorldContract.Validate(next);
+        if(options?.TalkFamilyEnabled==true&&next.ClientMapId!=1)throw new InvalidDataException("talk_family_source_map1_only");
         if(!FieldMapAllowed(next.ClientMapId))throw new InvalidDataException("field_position_not_owned_member");
         if(options?.CombatEnabled==true&&next.ClientMapId!=1)throw new InvalidDataException("combat_fixed_map1_only");
         var configuredRow=configuration!.Maps.SingleOrDefault(m=>m.ClientMapId==next.ClientMapId)??throw new InvalidDataException("configured_world_unknown_map");
@@ -220,6 +223,7 @@ public partial class NewConfiguredWorldMain:Node
         bool moving=position is{ } previous&&(Math.Abs(previous.X-next.X)+Math.Abs(previous.Z-next.Z)>.00001);
         bool npcStatusScopeChanged=position is not null&&(position.MapEpoch!=next.MapEpoch||position.Revision!=next.Revision||position.X!=next.X||position.Z!=next.Z);
         position=next;noStateSeconds=0;ObservePlayerHealthPosition(next);
+        if(npcStatusScopeChanged&&options?.TalkFamilyEnabled==true){talkFamilyView.Invalidate(false);manualLevel.RequestRefresh();}
         if(npcStatusScopeChanged){CloseNpcStatus();if(npcView.IsOpen&&npcClient.Pending is null&&npcClient.Menu is{} currentMenu)ShowNpcStatus(currentMenu,null);}
         if(changed){ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;roster.Clear();nextPage=pages=0;worldMap.Close();ClearWorld();BeginFieldManualEntry();BeginPlayerHealthRosterEntry();UpdateFieldAiNotice();}
         else ObserveFieldManualPosition();
@@ -231,7 +235,7 @@ public partial class NewConfiguredWorldMain:Node
     {
         if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||
             page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException("configured_world_roster_scope");
-        ValidateFieldRosterScope(page);
+        ValidateFieldRosterScope(page);ValidateTalkFamilyRoster(page);
         if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException("configured_world_population_server_identity");NewConfiguredWorldNavigationPolicy.ValidateRuntimeMapSet(configuration!,page.PlayableMapIds,options!.NavigationUse);pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}
         else if(page.Pages!=pages||page.PlayableMapIds.Length!=0||page.PopulationSha256.Length!=0)throw new InvalidDataException("configured_world_roster_sequence");
         if(page.Entities.Any(e=>e.Entity.ClientMapId!=position.ClientMapId||e.Entity.EntityId==0||e.Generation<1))throw new InvalidDataException("configured_world_roster_entity");
@@ -246,7 +250,7 @@ public partial class NewConfiguredWorldMain:Node
     private async Task AcknowledgeRoster(NewConfiguredWorldRosterPage page)
     {
         int own=generation;var transport=connection;
-        bool healthEntry=PlayerHealthEnabled;bool observedEntry=healthEntry||options?.FieldAiV4Enabled==true;
+        bool healthEntry=PlayerHealthEnabled;bool familyEntry=options?.TalkFamilyEnabled==true;bool observedEntry=healthEntry||options?.FieldAiV4Enabled==true||familyEntry;int writtenReceiveGeneration=-1;
         try
         {
             var ack=new NewConfiguredWorldRosterAck(page.MapEpoch,page.Page);
@@ -258,13 +262,14 @@ public partial class NewConfiguredWorldMain:Node
                 await transport.SendPacketObservedAsync(new Packet(NewConfiguredWorldEntryProtocol.RosterAck,WireJson.Encode(ack)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
                 if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)
                 {if(!exiting&&own==generation&&ReferenceEquals(transport,connection))Fail("NEW入场ACK本地写入未确认；未解锁当前范围，请显式重连");return;}
+                writtenReceiveGeneration=lease.Generation;
             }
             else await transport.SendAsync(NewConfiguredWorldEntryProtocol.RosterAck,ack);
         }
         catch(Exception e)when(observedEntry&&NewConfiguredWorldClientInputs.IsRecoverable(e))
         {if(!exiting&&own==generation&&ReferenceEquals(transport,connection))Fail("NEW入场ACK未确认；未解锁当前范围，请显式重连："+e.Message);return;}
         if(!exiting&&own==generation&&ReferenceEquals(transport,connection)&&page.Page==page.Pages-1&&nextPage==pages&&ready&&position?.MapEpoch==page.MapEpoch)
-        {AcknowledgeFieldManualEntry();CompletePlayerHealthRosterAck(own,transport,page.MapEpoch);if(GuideContext is not null)guide1203.ReadAfterRoster();if(ManualContext is not null)manualLevel.ReadAfterRoster();}
+        {if(familyEntry)CompleteTalkFamilyRosterAck(own,transport,page.MapEpoch,writtenReceiveGeneration);AcknowledgeFieldManualEntry();CompletePlayerHealthRosterAck(own,transport,page.MapEpoch);if(GuideContext is not null)guide1203.ReadAfterRoster();if(ManualContext is not null)manualLevel.ReadAfterRoster();}
     }
     private void Mount()
     {
@@ -292,7 +297,7 @@ public partial class NewConfiguredWorldMain:Node
             if(options.CombatEnabled){if(CombatContext is not { } context||combatRegistry is null)throw new InvalidDataException("combat_mount_inputs");combatClient.Bind(context,combatRegistry,roster);view.AdmitNewCombatTargets(combatRegistry.Rows.Keys.ToArray());combatPendingAt=combatClock.GetTimestamp();}
             var catalog=BuildWorldMapCatalog();
             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
-            status.Text=(options.GenericTalkEnabled?"NEW schema8职业2/源1204新建测试；同根经验与手动升级，不改HP/成长 · ":options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · ":"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
+            status.Text=(options.TalkFamilyEnabled?"NEW schema8来源对白任务族；职业由本次fresh配置选择；同根累计获得/可用经验分别显示 · ":options.GenericTalkEnabled?"NEW schema8职业2/源1204新建测试；同根经验与手动升级，不改HP/成长 · ":options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · ":"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
         }
         catch{candidate.QueueFree();throw;}
     }
@@ -325,7 +330,7 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available&&options?.CombatEnabled!=true,options?.CombatEnabled==true?"NEW战斗固定地图1；跨图请使用原只读模式":s.Code);}
         return new WorldMapCatalog(catalogHash,
-            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,options?.FieldAiEnabled==true?(FieldMapAllowed(m.ClientMapId)?ActiveFieldMapRestrictionNotice:"当前NEW野外配置未包含此图；仅配置参考"):options?.CombatEnabled==true&&m.ClientMapId!=1?"当前NEW战斗实验未接入；请用原31图只读模式":Allowed(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
+            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,options?.TalkFamilyEnabled==true?(m.ClientMapId==1?"NEW来源对白任务族：当前配置源地图1，跨图关闭":"本次任务族测试仅开放源地图1；其他已接入地图请使用普通模式，不代表资源缺失"):options?.FieldAiEnabled==true?(FieldMapAllowed(m.ClientMapId)?ActiveFieldMapRestrictionNotice:"当前NEW野外配置未包含此图；仅配置参考"):options?.CombatEnabled==true&&m.ClientMapId!=1?"当前NEW战斗实验未接入；请用原31图只读模式":Allowed(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
             populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位")));
     }
@@ -359,7 +364,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     public override void _UnhandledInput(InputEvent input)
     {
-        if(!PlayerHealthAllowsAction||!ready||position is null||camera is null||presentation is null)return;
+        if(!PlayerHealthAllowsAction||!TalkFamilyWorldAdmitted||!ready||position is null||camera is null||presentation is null)return;
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&npcClient.Pending is not null){CloseNpc();GetViewport().SetInputAsHandled();return;}
         if(questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.M}){CloseNpc();worldMap.Toggle();GetViewport().SetInputAsHandled();}else if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){CloseNpc();GetViewport().SetInputAsHandled();}return;}
         if(npcView.IsOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){CloseNpc();GetViewport().SetInputAsHandled();}return;}
@@ -415,19 +420,20 @@ public partial class NewConfiguredWorldMain:Node
         {ObserveSourceMotionResult(value);status.Text="NEW战斗服务器："+value.Code+"；不从结果包推算HP或任务击杀";}
     }
     private void CloseReadOnlyNpc(){CloseNpcStatus();npcClient.Cancel();npcView?.Close();}
-    private void CloseNpc(){CancelNpcApproach();genericTalk?.Invalidate();manualLevel?.Cancel(true);CancelSourceMotion();CloseReadOnlyNpc();questClient?.Invalidate();quest1202?.Invalidate();guide1203?.Cancel(true);}
+    private void CloseNpc(){CancelNpcApproach();genericTalk?.Invalidate();talkFamilyView?.Invalidate();manualLevel?.Cancel(true);CancelSourceMotion();CloseReadOnlyNpc();questClient?.Invalidate();quest1202?.Invalidate();guide1203?.Cancel(true);}
     private void OpenNpc(uint id)
     {
         if(!PlayerHealthAllowsAction||!ready||position is null||npcSource is null||travelSent||commandRevision is not null)return;
         var state=roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc&&x.Alive);if(state is null)return;
         CloseNpc();pendingPortal=null;queuedMove=null;
         _=connection.SendAsync(NewConfiguredNpcReadProtocol.Open,npcClient.Open(position,state));
-        status.Text=options?.All31CombatEnabled==true&&position.ClientMapId!=1?"本图NPC来源只读；任务1201/1202/1203仅在源地图1执行":options?.GuideEnabled==true?"NEW NPC：1201/1202/1203独立核验；1203仅NEW地点替代，未恢复原陪同/战斗剧情":options?.CombatEnabled==true?"NEW NPC：1201/1202为独立服务端核验入口，其余来源菜单只读":options?.QuestPolicy is null?"NEW NPC：正在核验来源身份与距离；只读资料，不接取/完成任务":"NEW NPC：正在核验来源身份与距离；仅任务1201可进入独立NEW核验界面，其余任务/功能只读";
+        status.Text=options?.TalkFamilyEnabled==true?"NEW来源对白任务族：核验真实NPC/角色/范围；既有1201/1202/1203独立核验保留，其余未知任务仍只读":options?.All31CombatEnabled==true&&position.ClientMapId!=1?"本图NPC来源只读；任务1201/1202/1203仅在源地图1执行":options?.GuideEnabled==true?"NEW NPC：1201/1202/1203独立核验；1203仅NEW地点替代，未恢复原陪同/战斗剧情":options?.CombatEnabled==true?"NEW NPC：1201/1202为独立服务端核验入口，其余来源菜单只读":options?.QuestPolicy is null?"NEW NPC：正在核验来源身份与距离；只读资料，不接取/完成任务":"NEW NPC：正在核验来源身份与距离；仅任务1201可进入独立NEW核验界面，其余任务/功能只读";
     }
     private void ReadNpc(string key,int page)
     {
         if(!PlayerHealthAllowsAction||!ready||position is null||npcClient.Pending is not null||npcClient.Menu is null)return;
         if(npcClient.Expire()){CloseNpc();return;}
+        if(TryOpenTalkFamilyChoice(key))return;
         if(options?.GenericTalkEnabled==true&&position.ClientMapId==1&&key is "quest:1204:publisher" or "quest:1204:verifier")
         {var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcClient.Menu.EntityId&&x.Alive&&x.Entity.IsNpc);if(target is null)return;CloseNpc();worldMap.Close();genericTalk.Activate(target);return;}
         if(options?.QuestPolicy is not null&&position.ClientMapId==1&&key is "quest:1201:publisher" or "quest:1201:verifier")
@@ -454,11 +460,11 @@ public partial class NewConfiguredWorldMain:Node
         if(!npcClient.Accept(value,position,roster,npcSource))
         {if(npcClient.Pending is null&&npcClient.Menu is null)CloseReadOnlyNpc();return;}
         worldMap.Close();if(!ShowNpcStatus(value,null))return;RequestNpcStatus(value);
-        status.Text=value.NpcName+(options?.All31CombatEnabled==true&&position?.ClientMapId!=1?" · 本图来源只读；1201/1202/1203仅源地图1执行":options?.GuideEnabled==true?" · 1201/1202/1203独立核验；1203仅NEW地点替代，未执行原剧情":options?.CombatEnabled==true?" · 来源菜单不执行；任务1201/1202可进入NEW服务端核验，其余任务/功能仍只读":options?.QuestPolicy is null?" · NEW 来源只读交互：任务条件/接取/完成/奖励未实现":" · 来源菜单只读；任务1201可进入NEW核验界面，其余任务/功能未实现");
+        status.Text=value.NpcName+(options?.TalkFamilyEnabled==true?" · 配置任务进入来源对白任务族核验；既有1201/1202/1203保留独立核验，其余未实现菜单只读":options?.All31CombatEnabled==true&&position?.ClientMapId!=1?" · 本图来源只读；1201/1202/1203仅源地图1执行":options?.GuideEnabled==true?" · 1201/1202/1203独立核验；1203仅NEW地点替代，未执行原剧情":options?.CombatEnabled==true?" · 来源菜单不执行；任务1201/1202可进入NEW服务端核验，其余任务/功能仍只读":options?.QuestPolicy is null?" · NEW 来源只读交互：任务条件/接取/完成/奖励未实现":" · 来源菜单只读；任务1201可进入NEW核验界面，其余任务/功能未实现");
     }
     private void ClearWorld()
     {
-        ClearFieldManualEntry();
+        ClearFieldManualEntry();ClearTalkFamilyEntry();
         playerHealthRosterAck.Clear();
         ClearSourceMotion();CloseNpc();combatClient.Reset();ClearAll31Map();
         presentation?.Clear();
@@ -468,5 +474,5 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Fail(string reason)
     {RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
-    public override void _ExitTree(){CancelNpcApproach();genericTalk?.Invalidate(false);playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
+    public override void _ExitTree(){CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
 }

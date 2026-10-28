@@ -5,7 +5,9 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
 {
     public string? GenericDeployment { get; init; }
     public string? GenericDialogue { get; init; }
-    public bool GenericTalkEnabled=>GenericDeployment is not null;
+    public string? GenericTalkMode { get; init; }
+    public bool TalkFamilyEnabled=>GenericDeployment is not null&&GenericTalkMode==NewConfiguredTalkFamily.Mode;
+    public bool GenericTalkEnabled=>GenericDeployment is not null&&!TalkFamilyEnabled;
     public bool FieldAiEnabled { get; init; }
     public bool FieldAiV2Enabled { get; init; }
     public bool FieldAiV3Enabled { get; init; }
@@ -55,8 +57,8 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         if((fieldV2||fieldV3||fieldV4)?(fieldPolicy is null||!Path.IsPathFullyQualified(fieldPolicy)):fieldPolicy is not null)throw new InvalidDataException("field_v2_explicit_absolute_policy_only");
         bool playerHealth=values.ContainsKey(NewConfiguredPlayerHealthProtocol.ModeOption);
         if(playerHealth&&(!fieldAi||Required(NewConfiguredPlayerHealthProtocol.ModeOption)!=(fieldV4?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode)))throw new InvalidDataException("player_health_explicit_field_mode_required");
-        bool generic=values.ContainsKey(NewGenericTalk1204Protocol.ModeOption)||values.ContainsKey(NewGenericTalk1204Protocol.DeploymentOption)||values.ContainsKey(NewGenericTalk1204Protocol.DialogueOption);string? genericDeployment=null,genericDialogue=null;
-        if(generic){if(!manual||fieldAi||playerHealth||Required(NewGenericTalk1204Protocol.ModeOption)!=NewGenericTalk1204Protocol.Mode)throw new InvalidDataException("generic1204_explicit_manual_nonfield_mode");genericDeployment=Required(NewGenericTalk1204Protocol.DeploymentOption);genericDialogue=Required(NewGenericTalk1204Protocol.DialogueOption);if(!Path.IsPathFullyQualified(genericDeployment)||!Path.IsPathFullyQualified(genericDialogue))throw new InvalidDataException("generic1204_absolute_inputs");}
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
+        bool generic=values.ContainsKey(NewGenericTalk1204Protocol.ModeOption)||values.ContainsKey(NewGenericTalk1204Protocol.DeploymentOption)||values.ContainsKey(NewGenericTalk1204Protocol.DialogueOption);string? genericDeployment=null,genericDialogue=null,genericMode=null;
+        if(generic){genericMode=Required(NewGenericTalk1204Protocol.ModeOption);if(!manual||fieldAi||playerHealth||genericMode is not (NewGenericTalk1204Protocol.Mode or NewConfiguredTalkFamily.Mode))throw new InvalidDataException("generic_explicit_manual_nonfield_mode");genericDeployment=Required(NewGenericTalk1204Protocol.DeploymentOption);genericDialogue=Required(NewGenericTalk1204Protocol.DialogueOption);if(!Path.IsPathFullyQualified(genericDeployment)||!Path.IsPathFullyQualified(genericDialogue))throw new InvalidDataException("generic1204_absolute_inputs");}
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
     }
 }

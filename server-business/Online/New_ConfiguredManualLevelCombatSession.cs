@@ -7,6 +7,9 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly Func<NewConfiguredWorldPosition> position;
  readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;readonly MapJournal journal;long lastRequest;
+ // Internal exact owned journal, not a client-supplied authorization DTO.
+ internal MapJournal TalkFamilyOwnedJournal
+ {get{lock(gate){var s=save.Aggregate.Read();if(save.OwnerLease is null||!save.Aggregate.IsCurrentMapOwner(save.OwnerLease,journal,s.CharacterId,save.ConnectionGeneration,(uint)s.Position.MapId,s.Position.MapEpoch))throw new InvalidOperationException("talk_family_actual_map_owner_required");return journal;}}}
  public bool IsFaulted=>core.IsFaulted||save.IsFaulted;
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)

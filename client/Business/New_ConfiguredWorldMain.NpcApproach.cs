@@ -35,12 +35,13 @@ public partial class NewConfiguredWorldMain
         var target=roster.SingleOrDefault(x=>x.Entity.EntityId==entityId&&x.Entity.IsNpc&&x.Alive);if(target is null)return;
         if(commandRevision is not null||queuedMove is not null)
         {status.Text="NEW NPC：上次行走请求尚未确认；已取消旧靠近意图，请稍后重新点击";return;}
+        double contactLimit=NewConfiguredTalkFamilyApproachContact.Limit(options?.TalkFamilyEnabled==true,talkFamilyBinding,target);
         double dx=position.X-target.Entity.X,dz=position.Z-target.Entity.Z;
-        if(dx*dx+dz*dz<=NewConfiguredNpcApproachPlan.LocalContactLimit*NewConfiguredNpcApproachPlan.LocalContactLimit)
+        if(dx*dx+dz*dz<=contactLimit*contactLimit)
         {OpenNpc(entityId);return;}
         // Close the old UI/capabilities BEFORE Begin. Self-issued movement must not call CloseNpc again.
         CloseNpc();pendingPortal=null;
-        if(!map.TryConfiguredNpcApproach(position,target,out var plan)||CurrentNpcApproachOwner() is not{} owner)
+        if(!map.TryConfiguredNpcApproachWithinContact(position,target,contactLimit,out var plan)||CurrentNpcApproachOwner() is not{} owner)
         {status.Text="NEW NPC：当前原导航没有可用的有界靠近路线，请点击地面走近后重试；未移动NPC或打开任务";return;}
         var issued=npcApproach.Begin(owner,position,target,plan);if(issued is null)return;npcApproachEntityId=target.Entity.EntityId;
         // Exactly the ordinary movement queue/handler. It still owns the network request and server path.
@@ -59,5 +60,25 @@ public partial class NewConfiguredWorldMain
             commandRevision is not null||queuedMove is not null,out var open)&&open is not null)
             OpenNpc(open.Target.Entity.EntityId); // Intent already retired. Existing server-authoritative Open remains unchanged.
         if(!npcApproach.HasPending)npcApproachEntityId=0;
+    }
+}
+
+// UX endpoint selection only, not career eligibility or a server task capability.
+// A source NPC can expose other choices: only explicit family mode plus this
+// owned family NPC identity narrows approach; no task is accepted automatically.
+internal static class NewConfiguredTalkFamilyApproachContact
+{
+    internal static double Limit(bool familyEnabled,NewTalkFamilyBindingInput? binding,NewConfiguredEntityState target)
+    {
+        if(!familyEnabled||binding is null||!target.Alive||target.Generation<=0||!target.Entity.IsNpc)return NewConfiguredNpcApproachPlan.LocalContactLimit;
+        foreach(var definition in binding.Definitions)
+            if(Matches(definition.Publisher,target)||Matches(definition.Verifier,target))return 1.5;
+        return NewConfiguredNpcApproachPlan.LocalContactLimit;
+    }
+    private static bool Matches(NewTalkFamilyDisplayNpc source,NewConfiguredEntityState target)
+    {
+        var e=target.Entity;return e.EntityId==source.EntityId&&e.SourceId==source.SpawnId&&e.PrototypeId==source.PrototypeId&&
+            e.ClientMapId==source.MapId&&e.SourceRecordSha256==source.SourceSha256&&e.Name==source.Name&&
+            e.X==source.X&&e.Y==source.Y&&e.Z==source.Z&&e.Heading==source.Heading;
     }
 }

@@ -11,16 +11,24 @@ internal sealed class NewConfiguredNpcApproachPlan
     internal NewConfiguredEntityState Target {get;}
     internal double FromX {get;} internal double FromZ {get;}
     internal double X {get;} internal double Z {get;}
-    internal double PathDistance {get;} internal int PathCorners {get;}
-    private NewConfiguredNpcApproachPlan(NavigationMesh navigation,NewConfiguredEntityState target,NewConfiguredWorldPosition from,Vec3 destination,double distance,int corners)
-    {this.navigation=navigation;Target=target;FromX=from.X;FromZ=from.Z;X=destination.X;Z=destination.Z;PathDistance=distance;PathCorners=corners;}
+    internal double PathDistance {get;} internal int PathCorners {get;} internal double ContactLimit {get;}
+    private NewConfiguredNpcApproachPlan(NavigationMesh navigation,NewConfiguredEntityState target,NewConfiguredWorldPosition from,Vec3 destination,double distance,int corners,double contactLimit)
+    {this.navigation=navigation;Target=target;FromX=from.X;FromZ=from.Z;X=destination.X;Z=destination.Z;PathDistance=distance;PathCorners=corners;ContactLimit=contactLimit;}
     internal static bool ValidTarget(NewConfiguredEntityState? target)=>target is{Alive:true,Generation:>0,Entity:{ } e}&&e.IsNpc&&e.EntityId>0&&e.SourceId>0&&e.PrototypeId>0&&e.ClientMapId>0&&double.IsFinite(e.X)&&double.IsFinite(e.Y)&&double.IsFinite(e.Z)&&e.SourceRecordSha256 is{Length:64} hash&&hash.All(char.IsAsciiHexDigit);
     internal static bool TryCreate(NavigationMesh? navigation,NewConfiguredWorldPosition position,NewConfiguredEntityState target,out NewConfiguredNpcApproachPlan? plan)
+        =>TryCreateWithinContact(navigation,position,target,LocalContactLimit,out plan);
+    internal static bool TryCreateWithinContact(NavigationMesh? navigation,NewConfiguredWorldPosition position,NewConfiguredEntityState target,double contactLimit,out NewConfiguredNpcApproachPlan? plan)
     {
         plan=null;
+        if(!double.IsFinite(contactLimit)||contactLimit<1.5||contactLimit>LocalContactLimit)return false;
         if(navigation is null||!navigation.IsNative||!ValidTarget(target)||position.ClientMapId!=target.Entity.ClientMapId||!double.IsFinite(position.X)||!double.IsFinite(position.Z))return false;
         var from=new Vec3((float)position.X,0,(float)position.Z);var npc=new Vec3((float)target.Entity.X,0,(float)target.Entity.Z);
-        if(!from.IsFinite||!npc.IsFinite||Distance(from,npc)<=LocalContactLimit||!navigation.Contains(from.X,from.Z)||!navigation.Contains(npc.X,npc.Z))return false;
+        // Preserve the ordinary 1.8 float-native classification. The stricter family
+        // path compares original doubles, exactly as Main and server contact do, so
+        // float rounding cannot recreate the just-outside-1.5 direct-Open gap.
+        double dxStart=position.X-target.Entity.X,dzStart=position.Z-target.Entity.Z;
+        bool alreadyContact=contactLimit==LocalContactLimit?Distance(from,npc)<=LocalContactLimit:dxStart*dxStart+dzStart*dzStart<=contactLimit*contactLimit;
+        if(!from.IsFinite||!npc.IsFinite||alreadyContact||!navigation.Contains(from.X,from.Z)||!navigation.Contains(npc.X,npc.Z))return false;
         var toNpc=navigation.FindPath(from,npc);if(toNpc is null||toNpc.Count is 0 or >MaximumCorners)return false;
         var previous=from;for(int i=toNpc.Count-1;i>=0;i--)if(Distance(toNpc[i],npc)>.00001){previous=toNpc[i];break;}
         double dx=(double)previous.X-npc.X,dz=(double)previous.Z-npc.Z,length=Math.Sqrt(dx*dx+dz*dz);if(!double.IsFinite(length)||length<=.00001)return false;
@@ -36,7 +44,7 @@ internal sealed class NewConfiguredNpcApproachPlan
             foreach(var corner in path)
             {if(!corner.IsFinite||!navigation.ContainsSegment(anchor,corner)){valid=false;break;}distance+=Distance(anchor,corner);if(!double.IsFinite(distance)||distance>MaximumPathDistance){valid=false;break;}anchor=corner;}
             if(!valid||Distance(anchor,point)>.0001)continue;
-            plan=new(navigation,target,position,point,distance,path.Count);return true;
+            plan=new(navigation,target,position,point,distance,path.Count,contactLimit);return true;
         }
         return false;
     }
@@ -44,7 +52,7 @@ internal sealed class NewConfiguredNpcApproachPlan
     internal bool HasNativeArrival(NewConfiguredWorldPosition position)
     {
         var at=new Vec3((float)position.X,0,(float)position.Z);var npc=new Vec3((float)Target.Entity.X,0,(float)Target.Entity.Z);
-        return at.IsFinite&&Distance(position.X,position.Z,X,Z)<=ArrivalTolerance&&Distance(at,npc)<=LocalContactLimit&&navigation.Contains(at.X,at.Z)&&navigation.ContainsSegment(at,npc);
+        return at.IsFinite&&Distance(position.X,position.Z,X,Z)<=ArrivalTolerance&&Distance(at,npc)<=ContactLimit&&navigation.Contains(at.X,at.Z)&&navigation.ContainsSegment(at,npc);
     }
     private static double Distance(Vec3 a,Vec3 b)=>Distance(a.X,a.Z,b.X,b.Z);
     private static double Distance(double ax,double az,double bx,double bz){double dx=ax-bx,dz=az-bz;return Math.Sqrt(dx*dx+dz*dz);}

@@ -1,3 +1,22 @@
+## 可选：配置驱动的来源对白任务族（NEW，新人物）
+
+普通 `server.bat` / `client.bat` 仍默认泉州25；原 `-GenericTalk1204` 独立入口保留。新 `-GenericTalkFamily` 只在地图1启用一个通用任务窗口，不与 FieldAI、玩家生命或旧1204模式混用，不新增 BAT。
+
+来源配置在 `config/new-configured-world/talk-family-source-deployment.v1.json` 与 `talk-family-source-dialogue.v1.json`。当前包含1204、1207，分别绑定各自真实发布/核验NPC和条件页；职业、等级、源页末ACK及一次奖励均由服务端核验。相同对白文字不能代替另一个 QuestId 的确认；打开或关闭窗口不完成任务。
+
+先将 `talk-family-fresh-career2.new.v1.json` **复制**为自己的 `runtime/talk-family-career2.enabled.json`，只在该副本把 `enabled` 改为 `true`；发布文件保持禁用。然后在项目根目录使用相同源配置与一个单独新人物目录：
+
+```bat
+server.bat -GenericTalkFamily -GenericCreation runtime/talk-family-career2.enabled.json -GenericDeployment config/new-configured-world/talk-family-source-deployment.v1.json -GenericDialogue config/new-configured-world/talk-family-source-dialogue.v1.json -SaveDirectory runtime/talk-family-career2-local
+client.bat -GenericTalkFamily -GenericDeployment config/new-configured-world/talk-family-source-deployment.v1.json -GenericDialogue config/new-configured-world/talk-family-source-dialogue.v1.json -SaveDirectory runtime/talk-family-career2-local
+```
+
+两 BAT 已固定 All31/ManualLevel/来源动作开关，不重复添加。`GenericCreation` 仅服务端使用，客户端不能自报职业或角色ID。若测试Career3，改用 `talk-family-fresh-career3.new.v1.json` 的已启用副本，并为两端选择另一个新目录；不要修改已有角色。这里的职业位掩码和fresh选择是明确NEW规则，非原GS职业恢复；当前Career2满足1204、Career3满足1207，不能借配置选择绕过其它任务条件。
+
+窗口分别显示**任务族累计获得经验**与**同一存档根的当前可用经验**，手动升级消费后两者可不同，不存在第二套经验账本。完整自身来源条件页需主动末页确认，再明确提交；所有权限/保存恢复/重复奖励仍由服务端同一根处理。当前 family 仅配置地图1、不开放跨图，这不代表其他已接入地图缺少资源。新任务窗口仅执行已配置且由服务端核验通过的任务；既有1201/1202/1203继续使用各自独立核验入口，其他未知或未实现的来源菜单不因此获得执行权限。
+
+本入口已通过完整Client/Host编译，以及最终组合服务端下两个新人物职业的真实Main/UI验证（每职业104项、另16项外层检查）；详见[本轮验证报告](docs/qa/NEW_SOURCE_TALK_FAMILY_TWO_CAREERS_20261028.md)。Windows BAT/PowerShell未在云端实际执行。不会自动重置、删除或迁移任何存档。
+
 ## 源任务1204：可选的新人物测试
 
 普通两 BAT 默认仍从泉州（地图25）进入。若明确测试 NEW Career2 / schema8 的源任务1204，依次运行 `server.bat -GenericTalk1204`、`client.bat -GenericTalk1204`，不重复添加 BAT 已固定的 All31/ManualLevel 开关。此入口使用独立新人物目录，不重置或迁移旧角色；真实玄慈→玄晦、完整条件对白末页确认后，明确提交仅奖励70经验一次。职业字段采用 NEW 位掩码约定，不冒称原 GS 语义。
