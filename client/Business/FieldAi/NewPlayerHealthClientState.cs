@@ -76,6 +76,15 @@ internal sealed class NewPlayerHealthClientState
    if(message.Accepted||pending is not{} request||message.RequestId!=request.RequestId||next.Scope!=request.Scope||!SameHealth(old,next))return null;
    pending=null;State=next;return new(next,false,false,true);
   }
+  // Map-owned variable damage is admitted only as an adjacent authoritative event.
+  // A Snapshot cannot skip missing damage, heal, or change health at a new revision.
+  // State remains unchanged on any failed relation; neither cues nor local timers calculate HP.
+  if(mapOwned&&next.HealthRevision>old.HealthRevision)
+  {
+   if(message.Code!="ContactDamage"||next.HealthRevision!=old.HealthRevision+1||old.Hp<=0||
+      next.Cause is not{} cause||cause.Damage>old.Hp||next.Hp!=old.Hp-cause.Damage)
+    throw new InvalidDataException("player_health_client_nonconsecutive_damage");
+  }
   bool newDamage=message.Code=="ContactDamage"&&next.HealthRevision>old.HealthRevision;
   if(message.Code=="ContactDamage"&&next.HealthRevision==old.HealthRevision)return null;
   State=next;return new(next,newDamage,false,false);

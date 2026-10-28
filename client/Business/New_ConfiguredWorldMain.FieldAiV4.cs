@@ -11,7 +11,7 @@ public partial class NewConfiguredWorldMain
  // Four exact map93 source associations; all remain explicit Wulai placeholders.
  // No original AI assignment or damage formula is inferred from cover metadata.
  private uint ActiveFieldMapId=>options?.FieldAiV4Enabled==true?93u:3u;
- private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW 会宁府 map93实验：会话生命100 / 接触伤害10；跨图已禁用":"NEW 会宁府 map93实验：跨图已禁用；当前测试未启用受伤"):FieldMapRestrictionNotice;
+ private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW 会宁府 map93实验：会话生命100 / 接触伤害由服务器按原型配置（默认10）；跨图已禁用":"NEW 会宁府 map93实验：跨图已禁用；当前测试未启用受伤"):FieldMapRestrictionNotice;
  private static NewFieldMapScopedActor MapScopedWireActor(NewMapScopedFieldActor source)
  {var a=source.Attack;return new(source.EntityId,source.PrototypeId,source.SourceModelId,source.SourceX,source.SourceZ,source.SourceRespawn,source.MotionKind,source.PresentationKind,a is null?null:new(a.DisplaySpellId,a.SourceLevelRecordId,a.AnimationKey,a.SourceAnimation));}
  private void ConfigureFieldAiV4()

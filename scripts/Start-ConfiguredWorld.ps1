@@ -135,7 +135,7 @@ if ($PlayerHealth) {
     $healthMode = if ($FieldAiV4) { 'NEW-map-owned-session-hp100-contact10-v2' } else { 'NEW-map3-session-hp100-contact10-v1' }
     $healthVersion = $healthConfig.PSObject.Properties['version']
     if ($FieldAiV4 -and ($null -eq $healthVersion -or $healthVersion.Value -ne 2)) { throw 'Map-owned player health requires configuration version2. Nothing was modified.' }
-    if ($null -eq $healthEnabled -or $healthEnabled.Value -isnot [bool] -or -not $healthEnabled.Value -or $null -eq $healthProfile -or $healthProfile.Value -cne $healthMode) { throw 'Player health requires the explicit NEW HP100/contact10 configuration with boolean enabled=true. Nothing was modified.' }
+    if ($null -eq $healthEnabled -or $healthEnabled.Value -isnot [bool] -or -not $healthEnabled.Value -or $null -eq $healthProfile -or $healthProfile.Value -cne $healthMode) { throw 'Player health requires its explicit NEW HP100 configuration with boolean enabled=true. Map93 damage comes only from the complete server prototype table (default10). Nothing was modified.' }
     $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
     $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
 }

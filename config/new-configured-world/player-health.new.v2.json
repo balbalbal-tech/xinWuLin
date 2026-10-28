@@ -3,8 +3,29 @@
   "profile": "NEW-map-owned-session-hp100-contact10-v2",
   "enabled": false,
   "maximumHp": 100,
-  "contactDamage": 10,
   "damageTiming": "NEW-instant-current-contact-not-original-windup",
   "reconnect": "NEW-full-health-no-XP-item-loss",
-  "revive": "NEW-explicit-current-death-owned-map-entry"
+  "revive": "NEW-explicit-current-death-owned-map-entry",
+  "prototypeDamageRules": [
+    {
+      "prototypeId": 2006,
+      "sourceModelId": 1536,
+      "damage": 10
+    },
+    {
+      "prototypeId": 2007,
+      "sourceModelId": 1537,
+      "damage": 10
+    },
+    {
+      "prototypeId": 2008,
+      "sourceModelId": 4177,
+      "damage": 10
+    },
+    {
+      "prototypeId": 2009,
+      "sourceModelId": 4343,
+      "damage": 10
+    }
+  ]
 }

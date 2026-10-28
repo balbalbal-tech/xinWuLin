@@ -77,18 +77,51 @@ public partial class NewConfiguredPortalCarrier : Node3D
         foreach (Node child in GetChildren())
         {
             if (child is Label3D label && label.IsVisibleInTree())
-                ScreenAnchor(label.GlobalPosition, new Vector2(100, 32));
+                ScreenLabel(label);
             if (child is ActorView guide && guide.IsVisibleInTree() && !guide.Dead)
             {
                 if (guide.TrySourceMeshHit(camera.ProjectRayOrigin(screen), camera.ProjectRayNormal(screen), float.MaxValue, out float hit))
                     meshDistance = Math.Min(meshDistance, hit);
                 foreach (Node actorChild in guide.GetChildren())
                     if (actorChild is Label3D name && name.IsVisibleInTree())
-                        ScreenAnchor(name.GlobalPosition, new Vector2(100, 32));
+                        ScreenLabel(name);
             }
         }
         screenDistance = nearestLabel;
         return float.IsFinite(screenDistance) || float.IsFinite(meshDistance);
+
+        void ScreenLabel(Label3D label)
+        {
+            // Label3D.GetAabb() is a billboard bounding cube, not its visible text quad.
+            // Use the current generated text geometry, with a disclosed NEW four-pixel
+            // pointer margin. No fixed 200x64 invisible name hotspot over nearby ground.
+            if (!label.IsVisibleInTree() || label.IsQueuedForDeletion() || string.IsNullOrEmpty(label.Text) ||
+                label.Modulate.A <= 0 || label.Transparency >= 1 || label.FixedSize ||
+                camera.IsPositionBehind(label.GlobalPosition)) return;
+            if (label.Billboard is not (BaseMaterial3D.BillboardModeEnum.Disabled or BaseMaterial3D.BillboardModeEnum.Enabled)) return;
+            using var geometry = label.GenerateTriangleMesh();
+            if (geometry is null) return;
+            var vertices = geometry.GetFaces();
+            if (vertices.Length == 0 || vertices.Length > 4096) return;
+            Vector2 lower = new(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 upper = new(float.NegativeInfinity, float.NegativeInfinity);
+            var scale = label.GlobalTransform.Basis.Scale;
+            foreach (Vector3 vertex in vertices)
+            {
+                if (!vertex.IsFinite()) return;
+                Vector3 world = label.Billboard == BaseMaterial3D.BillboardModeEnum.Enabled
+                    ? label.GlobalPosition + camera.GlobalBasis.X * (vertex.X * scale.X) +
+                        camera.GlobalBasis.Y * (vertex.Y * scale.Y) + camera.GlobalBasis.Z * (vertex.Z * scale.Z)
+                    : label.GlobalTransform * vertex;
+                if (!world.IsFinite() || camera.IsPositionBehind(world)) return;
+                Vector2 projected = camera.UnprojectPosition(world);
+                if (!projected.IsFinite()) return;
+                lower = lower.Min(projected); upper = upper.Max(projected);
+            }
+            var visibleBounds = new Rect2(lower, upper - lower).Grow(4).Intersection(GetViewport().GetVisibleRect());
+            if (visibleBounds.Size.X > 0 && visibleBounds.Size.Y > 0 && visibleBounds.HasPoint(screen))
+                nearestLabel = Math.Min(nearestLabel, screen.DistanceSquaredTo(camera.UnprojectPosition(label.GlobalPosition)));
+        }
 
         void ScreenAnchor(Vector3 point, Vector2 halfSize)
         {

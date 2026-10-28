@@ -270,6 +270,12 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 .\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json -PlayerHealth -PlayerHealthConfiguration .\runtime\player-health.v2.enabled.json
 ```
 
-两端明确协商 `NEW-map-owned-session-hp100-contact10-v2`，只按服务器实际map93 owner的接触事件扣血；100HP/每次10是NEW临时规则，不是原版技能数值。死亡停止行动/排队动作，只有明确复活且本图实际新入场、完整实体健康及末页ACK写入成功与服务器复活证明相符后才恢复输入；失败/超时不会假复活或自动重发。
+两端明确协商 `NEW-map-owned-session-hp100-contact10-v2`，只按服务器实际map93 owner的许可接触事件扣血。100HP与按原型接触伤害是NEW临时规则，不是原版技能数值；模式名称中的 `contact10` 仅保留其初始/默认命名，不是第二个伤害设置。
+
+健康配置中的 `prototypeDamageRules` 必须完整列出四个原型/来源模型组合：2006/1536、2007/1537、2008/4177、2009/4343。每行 `damage` 是1–100整数，发布默认值全部10。旧的全局 `contactDamage` 字段已删除：不要与新表同时填写，也不会被静默忽略。只由服务器读取此伤害表，客户端不传伤害数值。致死实际扣减为配置值与剩余生命的较小者，不扣到负数。
+
+接触范围与冷却仍只有一个来源：Field V4 策略中对应原型的 `attack.contactRange` 和 `attack.cooldownMilliseconds`，不在健康配置重复设置。仍需当前owner/末页ACK、同生命/姿态、距离与导航区域内线段检查；这不等于恢复原墙体碰撞/遮挡或GS伤害公式。当前生命每次实际接触必须相邻revision且前后HP与实际扣减相符，不能靠表现cue或Snapshot伪造受伤/回血。
+
+死亡停止行动/排队动作，只有明确复活且本图实际新入场、完整实体健康及末页ACK写入成功与服务器复活证明相符后才恢复输入；失败/超时不会假复活或自动重发。
 
 默认独立测试目录 `runtime/saves-new-world-map93-player-health-schema5-v2`，没有新存档profile或旧档迁移/兼容承诺；不要删除旧目录，测试时新建人物即可。HP是会话态，明确重连满血、不扣XP/物品是NEW规则；新存档自身保存/恢复与当前会话owner/防重安全仍必须验证。当前实现与实际验收状态以本次QA为准，脚本静态检查不等于Windows执行。

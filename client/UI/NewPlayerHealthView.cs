@@ -20,7 +20,7 @@ public partial class NewPlayerHealthView:VBoxContainer
   if(enabled==shownEnabled&&state==shownState&&worldAdmitted==shownWorld&&pending==shownPending&&unconfirmed==shownUnconfirmed)return;
   shownEnabled=enabled;shownState=state;shownWorld=worldAdmitted;shownPending=pending;shownUnconfirmed=unconfirmed;
   Visible=enabled;if(!enabled)return;
-  if(state is null){value.Text="NEW会话生命：等待服务器（尚不可行动）";bar.Value=0;notice.Text="100生命 / 每次接触10伤害是NEW测试规则，不是原版数值。";revive.Visible=false;return;}
+  if(state is null){value.Text="NEW会话生命：等待服务器（尚不可行动）";bar.Value=0;notice.Text="100生命 / 原型接触伤害由服务器配置（默认10），是NEW测试规则，不是原版数值。";revive.Visible=false;return;}
   value.Text=$"NEW会话生命：{state.Hp}/{state.MaxHp} · 生命代次 {state.LifeSequence}";bar.Value=state.Hp;
   notice.Text=state.Hp==0?(unconfirmed?"复活尚未确认；不自动重试，可显式重新连接核对。":pending?"等待服务器确认复活；尚未复活。":"已倒下；确认后回本图安全入口。不扣经验/物品；重连满血也是NEW规则。"):
    worldAdmitted?"NEW接触扣血；非原技能公式。死亡须显式复活，跨图禁用。":"复活/进入状态已收到，等待真实地图、实体与完整健康快照。";

@@ -6,13 +6,13 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
 {
  readonly object gate;readonly NewMapScopedFieldAiController controller;readonly NewMapScopedFieldPolicySet skill;
- readonly NewFieldAiHealthBinding binding;readonly NewPlayerHealthScope scope;NewPlayerHealthState state;
+ readonly NewFieldPlayerHealthConfiguration healthPolicy;readonly NewFieldAiHealthBinding binding;readonly NewPlayerHealthScope scope;NewPlayerHealthState state;
  NewFieldPlayerReviveIntent? pending;bool busy,retired;
  internal NewMapScopedPlayerHealthAuthority(object gate,NewMapScopedFieldAiController controller,NewMapScopedFieldPolicySet skill,NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)
  {
   ArgumentNullException.ThrowIfNull(gate);ArgumentNullException.ThrowIfNull(controller);ArgumentNullException.ThrowIfNull(skill);ArgumentNullException.ThrowIfNull(policy);
   if(!Monitor.IsEntered(gate)||!controller.OwnsHostGate(gate)||!policy.Enabled||!policy.IsMapOwned||!skill.Enabled||lifeSequence<1)throw new InvalidOperationException("player_health_explicit_bound_gate_required");
-  this.gate=gate;this.controller=controller;this.skill=skill;binding=controller.HealthBinding;
+  this.gate=gate;this.controller=controller;this.skill=skill;healthPolicy=policy;binding=controller.HealthBinding;
   if(binding.MapId!=skill.MapId||binding.MapId!=NewMapScopedFieldPolicySet.PilotMapId)throw new InvalidOperationException("player_health_owned_map_required");
   scope=new(binding.ConnectionGeneration,binding.MapId,checked((int)(1_000_000+binding.MapId)),binding.MapEpoch,binding.InstanceId);
   if(!controller.TryObserveHealthOwner(out var owner)||!owner.Alive||owner.CharacterId!=binding.CharacterId)throw new InvalidOperationException("player_health_live_owner_required");
@@ -44,8 +44,10 @@ internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
      if(context.ConsumedAtMilliseconds is null||context.ConnectionGeneration!=binding.ConnectionGeneration||context.MapId!=binding.MapId||context.MapEpoch!=binding.MapEpoch||context.InstanceId!=binding.InstanceId||context.CharacterId!=binding.CharacterId)throw new InvalidOperationException("player_health_consumption_scope");
      var rule=selected.Rule.Attack??throw new InvalidOperationException("player_health_map_owned_static_strike_forbidden");var source=selected.Source.Attack??throw new InvalidOperationException("player_health_map_owned_source_without_attack");if(!ReferenceEquals(selected.Identity,context.SourceIdentity)||context.SourceIdentity.EntityId!=context.EntityId||context.PrototypeId!=selected.Rule.PrototypeId||context.PolicyId!=skill.Identity)throw new InvalidOperationException("player_health_map_owned_exact_slot_policy");
      double dx=context.OwnerX-context.X,dz=context.OwnerZ-context.Z;if(dx*dx+dz*dz>rule.ContactRange*rule.ContactRange)return;
-     var before=state with{WorldRevision=context.WorldRevision,Cause=null};int hp=state.Hp-10;
-     var cause=new NewPlayerHealthDamageCause(10,context.EntityId,context.Generation,context.TargetRevision,context.PoseRevision);
+     // Actual applied damage is capped by remaining HP; no negative HP or arbitrary setter.
+     int damage=Math.Min(state.Hp,healthPolicy.MapOwnedDamage(context.SourceIdentity.PrototypeId,context.SourceIdentity.ModelId));
+     var before=state with{WorldRevision=context.WorldRevision,Cause=null};int hp=state.Hp-damage;
+     var cause=new NewPlayerHealthDamageCause(damage,context.EntityId,context.Generation,context.TargetRevision,context.PoseRevision);
      var after=state with{WorldRevision=context.WorldRevision,HealthRevision=checked(state.HealthRevision+1),Hp=hp,Phase=hp>0?"Alive":"Dead",DeathNonce=hp>0?"":Guid.NewGuid().ToString("N"),Cause=cause};NewConfiguredMapOwnedPlayerHealthProtocol.Validate(after);
      var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,rule.CooldownMilliseconds);
      result=new(before,after,cue);state=after;
