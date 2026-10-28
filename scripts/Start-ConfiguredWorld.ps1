@@ -34,7 +34,6 @@ $FieldAiServerArguments = @()
 $FieldAiClientArguments = @()
 if (($FieldAi -and $FieldAiV2) -or ($FieldAi -and $FieldAiV3) -or ($FieldAiV2 -and $FieldAiV3) -or ($FieldAiV4 -and ($FieldAi -or $FieldAiV2 -or $FieldAiV3))) { throw '-FieldAi, -FieldAiV2, -FieldAiV3 and -FieldAiV4 are mutually exclusive. No automatic conversion.' }
 if ($FieldAiPolicy -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { throw '-FieldAiPolicy requires explicit -FieldAiV2, -FieldAiV3 or -FieldAiV4; the v1 configuration is separate.' }
-if ($FieldAiV4 -and ($PlayerHealth -or $PSBoundParameters.ContainsKey('PlayerHealthConfiguration'))) { throw 'Field v4 is cue-only map93; player-health flags are forbidden, not implicitly ignored.' }
 if ($FieldAiConfiguration -and -not $FieldAi) { throw '-FieldAiConfiguration requires explicit -FieldAi.' }
 if ($FieldAi) {
     if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-FieldAi requires -ManualLevel -All31Combat -All31SourceMotion; use server.bat/client.bat with explicit -FieldAi.' }
@@ -120,9 +119,9 @@ if ($FieldAiV4) {
 # Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
 $PlayerHealthServerArguments = @()
 $PlayerHealthClientArguments = @()
-if ($PlayerHealthConfiguration -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
+if ($PSBoundParameters.ContainsKey('PlayerHealthConfiguration') -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
 if ($PlayerHealth) {
-    if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3) { throw '-PlayerHealth requires explicit -FieldAi, -FieldAiV2 or -FieldAiV3 and its enabled configuration. Default and field-only gameplay are unchanged.' }
+    if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { throw '-PlayerHealth requires an explicit field mode and its enabled configuration. Default and field-only gameplay are unchanged.' }
     if ([string]::IsNullOrWhiteSpace($PlayerHealthConfiguration)) { throw '-PlayerHealth requires -PlayerHealthConfiguration pointing to your separate enabled JSON copy; the published default stays disabled.' }
     if (-not [IO.Path]::IsPathRooted($PlayerHealthConfiguration)) { $PlayerHealthConfiguration = Join-Path $Root $PlayerHealthConfiguration }
     $PlayerHealthConfiguration = [IO.Path]::GetFullPath($PlayerHealthConfiguration)
@@ -133,9 +132,12 @@ if ($PlayerHealth) {
     $healthConfig = [IO.File]::ReadAllText($PlayerHealthConfiguration) | ConvertFrom-Json
     $healthEnabled = $healthConfig.PSObject.Properties['enabled']
     $healthProfile = $healthConfig.PSObject.Properties['profile']
-    if ($null -eq $healthEnabled -or $healthEnabled.Value -isnot [bool] -or -not $healthEnabled.Value -or $null -eq $healthProfile -or $healthProfile.Value -cne 'NEW-map3-session-hp100-contact10-v1') { throw 'Player health requires the explicit NEW HP100/contact10 configuration with boolean enabled=true. Nothing was modified.' }
-    $PlayerHealthServerArguments = @('--configured-world-player-health','NEW-map3-session-hp100-contact10-v1','--configured-world-player-health-config',$PlayerHealthConfiguration)
-    $PlayerHealthClientArguments = @('--configured-world-player-health','NEW-map3-session-hp100-contact10-v1')
+    $healthMode = if ($FieldAiV4) { 'NEW-map-owned-session-hp100-contact10-v2' } else { 'NEW-map3-session-hp100-contact10-v1' }
+    $healthVersion = $healthConfig.PSObject.Properties['version']
+    if ($FieldAiV4 -and ($null -eq $healthVersion -or $healthVersion.Value -ne 2)) { throw 'Map-owned player health requires configuration version2. Nothing was modified.' }
+    if ($null -eq $healthEnabled -or $healthEnabled.Value -isnot [bool] -or -not $healthEnabled.Value -or $null -eq $healthProfile -or $healthProfile.Value -cne $healthMode) { throw 'Player health requires the explicit NEW HP100/contact10 configuration with boolean enabled=true. Nothing was modified.' }
+    $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
+    $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
 }
 # StartMap is used only for a new save; existing characters resume their stored position.
 if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }
@@ -157,7 +159,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($FieldAiV4) { 'runtime/saves-new-world-map93-full-roster-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map93-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map93-full-roster-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -231,12 +233,13 @@ if ($FieldAiV3) {
     Write-Host "Both ends must use the same v3 policy semantics: $FieldAiPolicy"
 }
 if ($FieldAiV4) {
-    Write-Host 'NEW map93 CUE-ONLY:55 source monsters / four source prototypes; two complete pose parts; all use explicit Wulai placeholder art and act274, not recovered original AI/skills.'
-    Write-Host 'Other maps disabled. PlayerHealth is forbidden in v4; NpcStatus remains a separate explicit option. No save import, reset or migration.'
+    Write-Host 'NEW map93:55 source monsters / four source prototypes; two complete pose parts; all use explicit Wulai placeholder art and act274, not recovered original AI/skills.'
+    if (-not $PlayerHealth) { Write-Host 'Player health remains OFF unless explicitly selected with its version2 enabled configuration.' }
+    Write-Host 'Other maps disabled. NpcStatus remains a separate explicit option. Test with a fresh character; no save import, reset or migration.'
     Write-Host "Explicit enabled field-v4 policy (not modified): $FieldAiPolicy"
 }
 if ($PlayerHealth) {
-    Write-Host 'NEW explicit session-only HP100/contact10: immediate current-contact damage, NOT original GS balance or attack timing. Death blocks actions; explicit revive waits for authoritative map3 re-entry. Cross-map travel is disabled.'
+    Write-Host 'NEW explicit session-only HP100/contact10: immediate current-contact damage, NOT original GS balance or attack timing. Death blocks actions; explicit revive waits for authoritative same-map re-entry. Cross-map travel is disabled.'
     Write-Host 'Reconnect full HP / no XP or item loss is a temporary NEW rule. HP is not written to the character save. Ordinary and field-only launch remain unchanged; no save migration/reset.'
     Write-Host "Explicit enabled player-health configuration (not modified): $PlayerHealthConfiguration"
 }

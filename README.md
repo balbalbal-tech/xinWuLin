@@ -255,8 +255,21 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 .\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
 ```
 
-入口固定起始地图93，跨图关闭。V4当前测试**未启用玩家受伤**，拒绝 `-PlayerHealth` 和 `-PlayerHealthConfiguration`，不会静默接受或自动升级；`-NpcStatus`仍为独立选择。既有玩家普通攻击路线不换为假技能入口。
+入口固定起始地图93，跨图关闭。V4默认仍是无玩家受伤的表现模式；只有另加下面的map-owned健康开关与version2启用配置才启用玩家生命。不会隐式升级；`-NpcStatus`仍为独立选择。既有玩家普通攻击路线不换为假技能入口。
 
 默认独立目录 `runtime/saves-new-world-map93-full-roster-v4-schema5`。实际存档标识绑定 map-scoped v4 domain 身份；普通、旧v1/v2/v3或不同策略存档不迁移、不重置。显式 `-SaveDirectory` 也必须使用对应策略的新目录。PowerShell仅便捷预检，实际双端严格解析及服务端身份验证才是权威。
 
 脚本只做静态审查，未声明Windows执行或GPU画面验收。map93组件/网络验收应按随发布的具体QA范围阅读，不等于全地图地形、原版AI或所有原型完整生命周期验收。
+
+## NEW map93 玩家生命（map-owned V2，显式选择）
+
+先新建测试人物/使用新目录。复制 `config/new-configured-world/player-health.new.v2.json` 为独立文件，仅将副本 `enabled` 改为 `true`；仍需启用的Field V4策略副本。根BAT已固定三个基础开关，不要重复传。
+
+```powershell
+.\server.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json -PlayerHealth -PlayerHealthConfiguration .\runtime\player-health.v2.enabled.json
+.\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json -PlayerHealth -PlayerHealthConfiguration .\runtime\player-health.v2.enabled.json
+```
+
+两端明确协商 `NEW-map-owned-session-hp100-contact10-v2`，只按服务器实际map93 owner的接触事件扣血；100HP/每次10是NEW临时规则，不是原版技能数值。死亡停止行动/排队动作，只有明确复活且本图实际新入场、完整实体健康及末页ACK写入成功与服务器复活证明相符后才恢复输入；失败/超时不会假复活或自动重发。
+
+默认独立测试目录 `runtime/saves-new-world-map93-player-health-schema5-v2`，没有新存档profile或旧档迁移/兼容承诺；不要删除旧目录，测试时新建人物即可。HP是会话态，明确重连满血、不扣XP/物品是NEW规则；新存档自身保存/恢复与当前会话owner/防重安全仍必须验证。当前实现与实际验收状态以本次QA为准，脚本静态检查不等于Windows执行。

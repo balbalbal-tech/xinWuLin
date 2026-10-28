@@ -13,7 +13,7 @@ public partial class NewPlayerHealthView:VBoxContainer
   value=new Label{MouseFilter=MouseFilterEnum.Ignore};AddChild(value);
   bar=new ProgressBar{MinValue=0,MaxValue=100,Value=0,ShowPercentage=false,CustomMinimumSize=new(360,15),MouseFilter=MouseFilterEnum.Ignore};AddChild(bar);
   notice=new Label{MouseFilter=MouseFilterEnum.Ignore,AutowrapMode=TextServer.AutowrapMode.WordSmart};AddChild(notice);
-  revive=new Button{Text="确认复活：回地图3安全入口",Visible=false,Disabled=true};revive.Pressed+=()=>{if(!revive.Disabled&&revive.Visible)confirm();};AddChild(revive);Visible=false;
+  revive=new Button{Text="确认复活：回本图入口",Visible=false,Disabled=true};revive.Pressed+=()=>{if(!revive.Disabled&&revive.Visible)confirm();};AddChild(revive);Visible=false;
  }
  public void Present(bool enabled,NewPlayerHealthState? state,bool worldAdmitted,bool pending,bool unconfirmed)
  {
@@ -24,6 +24,6 @@ public partial class NewPlayerHealthView:VBoxContainer
   value.Text=$"NEW会话生命：{state.Hp}/{state.MaxHp} · 生命代次 {state.LifeSequence}";bar.Value=state.Hp;
   notice.Text=state.Hp==0?(unconfirmed?"复活尚未确认；不自动重试，可显式重新连接核对。":pending?"等待服务器确认复活；尚未复活。":"已倒下；确认后回本图安全入口。不扣经验/物品；重连满血也是NEW规则。"):
    worldAdmitted?"NEW接触扣血；非原技能公式。死亡须显式复活，跨图禁用。":"复活/进入状态已收到，等待真实地图、实体与完整健康快照。";
-  revive.Visible=state.Hp==0;revive.Disabled=pending||!worldAdmitted;
+  revive.Text=$"确认复活：回地图{state.Scope.MapId}入口";revive.Visible=state.Hp==0;revive.Disabled=pending||!worldAdmitted;
  }
 }

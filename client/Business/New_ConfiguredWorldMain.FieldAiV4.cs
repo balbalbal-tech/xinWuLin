@@ -11,7 +11,7 @@ public partial class NewConfiguredWorldMain
  // Four exact map93 source associations; all remain explicit Wulai placeholders.
  // No original AI assignment or damage formula is inferred from cover metadata.
  private uint ActiveFieldMapId=>options?.FieldAiV4Enabled==true?93u:3u;
- private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?"NEW 会宁府 map93实验：跨图已禁用；当前测试未启用受伤":FieldMapRestrictionNotice;
+ private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW 会宁府 map93实验：会话生命100 / 接触伤害10；跨图已禁用":"NEW 会宁府 map93实验：跨图已禁用；当前测试未启用受伤"):FieldMapRestrictionNotice;
  private static NewFieldMapScopedActor MapScopedWireActor(NewMapScopedFieldActor source)
  {var a=source.Attack;return new(source.EntityId,source.PrototypeId,source.SourceModelId,source.SourceX,source.SourceZ,source.SourceRespawn,source.MotionKind,source.PresentationKind,a is null?null:new(a.DisplaySpellId,a.SourceLevelRecordId,a.AnimationKey,a.SourceAnimation));}
  private void ConfigureFieldAiV4()
@@ -30,7 +30,7 @@ public partial class NewConfiguredWorldMain
  }
  private void AdmitFieldAiV4Join(NewConfiguredWorldJoinResult value)
  {
-  if(value.PlayerHealthMode is not null||fieldAiV4Policy is null||value.FieldAiMode!=NewConfiguredMapScopedFieldPresentation.Mode||value.FieldAiPolicyIdentity!=fieldAiV4Policy.Identity||value.FieldAiConnectionGeneration is null or <=0||value.Position?.ClientMapId!=fieldAiV4Policy.MapId)throw new InvalidDataException("field_map_scoped_join_policy_not_mutual");fieldAiServerGeneration=value.FieldAiConnectionGeneration.Value;
+  if((value.PlayerHealthMode??"")!=(PlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:"")||fieldAiV4Policy is null||value.FieldAiMode!=NewConfiguredMapScopedFieldPresentation.Mode||value.FieldAiPolicyIdentity!=fieldAiV4Policy.Identity||value.FieldAiConnectionGeneration is null or <=0||value.Position?.ClientMapId!=fieldAiV4Policy.MapId)throw new InvalidDataException("field_map_scoped_join_policy_not_mutual");fieldAiServerGeneration=value.FieldAiConnectionGeneration.Value;
  }
  private NewFieldMapScopedScope? CurrentFieldAiV4Scope=>options?.FieldAiV4Enabled==true&&fieldAiV4Policy is not null&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==fieldAiV4Policy.MapId&&all31Client.HasPublished&&all31Client.InstanceId.Length==32?new(fieldAiServerGeneration,position.ClientMapId,position.RuntimeMapId,position.MapEpoch,all31Client.InstanceId,fieldAiV4Policy.Identity):null;
  private void ObserveFieldAiV4Health()

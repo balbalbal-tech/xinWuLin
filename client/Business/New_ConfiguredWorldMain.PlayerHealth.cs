@@ -12,6 +12,8 @@ public partial class NewConfiguredWorldMain
  private void BeginPlayerHealthRosterEntry(){if(PlayerHealthEnabled&&playerHealth.Active&&position is{} p)playerHealthRosterAck.Bind(generation,connection,p.MapEpoch);}
  private void CompletePlayerHealthRosterAck(int own,object transport,long epoch){if(PlayerHealthEnabled&&playerHealthRosterAck.Complete(own,transport,epoch))ObservePlayerHealthWorld();}
  private bool PlayerHealthEnabled=>options?.PlayerHealthEnabled==true;
+ private bool MapOwnedPlayerHealthEnabled=>PlayerHealthEnabled&&options?.FieldAiV4Enabled==true;
+ private string ExpectedPlayerHealthMode=>MapOwnedPlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;
  private bool PlayerHealthAllowsAction=>!PlayerHealthEnabled||HasPlayerHealthRosterAck&&playerHealth.CanAct&&playerHealth.State is{} s&&position is{} p&&s.Scope.MapEpoch==p.MapEpoch&&s.Scope.MapId==p.ClientMapId&&s.WorldRevision<=p.Revision&&all31Scope?.MapEpoch==p.MapEpoch&&s.Scope.InstanceId==all31Client.InstanceId;
  private bool PlayerHealthHeroDead=>PlayerHealthEnabled&&(playerHealth.IsDead||playerHealthAwaitingReviveEntry);
  private string FieldMapRestrictionNotice=>PlayerHealthEnabled?"NEW map3实验：会话生命100 / 接触伤害10；跨图已禁用":"NEW map3实验：跨图已禁用；当前测试未启用受伤";
@@ -22,10 +24,10 @@ public partial class NewConfiguredWorldMain
  private void AdmitPlayerHealthJoin(NewConfiguredWorldJoinResult joined)
  {
   bool wanted=PlayerHealthEnabled;
-  if((joined.PlayerHealthMode??"")!=(wanted?NewConfiguredPlayerHealthProtocol.Mode:""))throw new InvalidDataException("player_health_join_not_mutually_negotiated");
+  if((joined.PlayerHealthMode??"")!=(wanted?ExpectedPlayerHealthMode:""))throw new InvalidDataException("player_health_join_not_mutually_negotiated");
   if(!wanted){playerHealth.Invalidate();playerHealthAwaitingReviveEntry=false;return;}
   if(options?.FieldAiEnabled!=true||joined.FieldAiConnectionGeneration is not >0||joined.Position is null||joined.All31CombatInstanceId is null)throw new InvalidDataException("player_health_join_requires_field_owner");
-  var p=joined.Position;playerHealth.Join(generation,new(joined.FieldAiConnectionGeneration.Value,p.ClientMapId,p.RuntimeMapId,p.MapEpoch,joined.All31CombatInstanceId),p.Revision);playerHealthJoinedAt=playerHealthEntryWaitAt=FieldAiNow;playerHealthAwaitingReviveEntry=false;
+  var p=joined.Position;playerHealth.Join(generation,new(joined.FieldAiConnectionGeneration.Value,p.ClientMapId,p.RuntimeMapId,p.MapEpoch,joined.All31CombatInstanceId),p.Revision,MapOwnedPlayerHealthEnabled);playerHealthJoinedAt=playerHealthEntryWaitAt=FieldAiNow;playerHealthAwaitingReviveEntry=false;
  }
  private void ObservePlayerHealthWorld()
  {
@@ -58,7 +60,7 @@ public partial class NewConfiguredWorldMain
   ObservePlayerHealthWorld();ApplyPlayerHealthVisual();
   // A genuine HP event can update the NEW UI; ordinary field cues never reach this path.
   if(update.ContactDamageObserved&&update.State.Hp>0&&hero is not null)
-  {CancelSourceMotion();try{hero.TryPlayNewPlayerHealthContact(generation,update.State);}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){SetMeta("new_player_health_visual_fallback",e.GetType().Name);}}
+  {CancelSourceMotion();try{if(MapOwnedPlayerHealthEnabled)hero.TryPlayNewMapOwnedPlayerHealthContact(generation,update.State);else hero.TryPlayNewPlayerHealthContact(generation,update.State);}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){SetMeta("new_player_health_visual_fallback",e.GetType().Name);}}
   RefreshPlayerHealthView();
  }
  private async void RequestPlayerRevive()

@@ -5,6 +5,9 @@ internal sealed record NewPlayerHealthClientUpdate(NewPlayerHealthState State,bo
 // Admission only. Never calculates authoritative HP from a cue, a timer or a local hit.
 internal sealed class NewPlayerHealthClientState
 {
+ private bool mapOwned;
+ private void ValidateScope(NewPlayerHealthScope value){if(mapOwned)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(value);else NewConfiguredPlayerHealthProtocol.Validate(value);}
+ private void ValidateMessage(NewPlayerHealthMessage value){if(mapOwned)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(value);else NewConfiguredPlayerHealthProtocol.Validate(value);}
  private long localConnection,lastLocalConnection,nextRequest,entryWorldRevision;
  private NewPlayerHealthScope? scope,observedWorld;
  private long observedWorldRevision;private bool completeWorld;
@@ -16,16 +19,17 @@ internal sealed class NewPlayerHealthClientState
  internal bool IsDead=>State is{Hp:0};
  internal bool RevivePending=>pending is not null;
  internal bool CanRequestRevive=>WorldAdmitted&&IsDead&&pending is null;
- internal void Join(long local,NewPlayerHealthScope initial,long worldRevision)
+ internal void Join(long local,NewPlayerHealthScope initial,long worldRevision,bool mapOwnedMode=false)
  {
-  NewConfiguredPlayerHealthProtocol.Validate(initial);
+  if(mapOwnedMode)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(initial);else NewConfiguredPlayerHealthProtocol.Validate(initial);
   if(local<1||local<=lastLocalConnection||worldRevision<1)throw new InvalidDataException("player_health_client_join_scope");
-  Invalidate();localConnection=lastLocalConnection=local;scope=initial;entryWorldRevision=worldRevision;
+  Invalidate();mapOwned=mapOwnedMode;localConnection=lastLocalConnection=local;scope=initial;entryWorldRevision=worldRevision;
  }
  internal void ObserveWorld(long local,NewPlayerHealthScope world,long worldRevision,bool rosterAndMonsterHealthComplete)
  {
-  if(scope is null||local!=localConnection)return;NewConfiguredPlayerHealthProtocol.Validate(world);
+  if(scope is null||local!=localConnection)return;ValidateScope(world);
   if(world.ConnectionGeneration!=scope.ConnectionGeneration||worldRevision<1)return;
+  if(world.MapId!=scope.MapId||world.RuntimeMapId!=scope.RuntimeMapId||world.InstanceId!=scope.InstanceId)throw new InvalidDataException("player_health_client_foreign_world_owner");
   if(observedWorld is{} previous&&(world.MapEpoch<previous.MapEpoch||world.MapEpoch==previous.MapEpoch&&worldRevision<observedWorldRevision))return;
   // A genuine State/roster entry may arrive before the positive revive proof. It cannot
   // authorize health or input on its own; the two scopes must meet in WorldAdmitted.
@@ -38,7 +42,7 @@ internal sealed class NewPlayerHealthClientState
  {
   if(scope is null||local!=localConnection||!Clock(now)||!CanRequestRevive||worldRevision!=observedWorldRevision)return null;
   if(nextRequest==long.MaxValue){Invalidate();return null;}
-  var s=State!;pending=new(1,NewConfiguredPlayerHealthProtocol.Mode,++nextRequest,s.Scope,worldRevision,s.LifeSequence,s.HealthRevision,s.DeathNonce);sentAt=now;return pending;
+  var s=State!;pending=new(mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Version:1,mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode,++nextRequest,s.Scope,worldRevision,s.LifeSequence,s.HealthRevision,s.DeathNonce);sentAt=now;return pending;
  }
  // Timeout never fabricates death/revival, clears the request, or retries a mutation.
  // A late positive reply is still checked against the original exact death request.
@@ -46,8 +50,8 @@ internal sealed class NewPlayerHealthClientState
  private static bool SameHealth(NewPlayerHealthState a,NewPlayerHealthState b)=>a.Scope==b.Scope&&a.LifeSequence==b.LifeSequence&&a.HealthRevision==b.HealthRevision&&a.Hp==b.Hp&&a.MaxHp==b.MaxHp&&a.Phase==b.Phase&&a.DeathNonce==b.DeathNonce;
  internal NewPlayerHealthClientUpdate? Accept(long local,NewPlayerHealthMessage message)
  {
-  if(scope is null||local!=localConnection||message.State?.Scope.ConnectionGeneration!=scope.ConnectionGeneration)return null;
-  NewConfiguredPlayerHealthProtocol.Validate(message);var next=message.State;
+  if(scope is null||local!=localConnection)return null;
+  ValidateMessage(message);if(message.State.Scope.ConnectionGeneration!=scope.ConnectionGeneration)return null;var next=message.State;
   if(message.Code=="Revived")
   {
    if(pending is not{} request||message.RequestId!=request.RequestId||State is not{Hp:0} dead)return null;

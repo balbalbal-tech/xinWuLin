@@ -43,7 +43,7 @@ public static class NewConfiguredWorldHost
     }
     // HP revival alone drains bounded, strictly old, well-formed readonly observations.
     // No task/capability/write intent or duplicate Revive is ever executed or silently accepted here.
-    private static long ReadPlayerReviveQueuedEpoch(Packet packet,NewConfiguredWorldPosition current,long connection,string instance,bool npcStatusAvailable,bool manualAvailable,string? prototypePolicyIdentity=null,bool fullRoster=false)
+    private static long ReadPlayerReviveQueuedEpoch(Packet packet,NewConfiguredWorldPosition current,long connection,string instance,bool npcStatusAvailable,bool manualAvailable,string? prototypePolicyIdentity=null,bool fullRoster=false,bool mapScoped=false)
     {
         long epoch,revision;uint map;
         if(packet.Opcode==NewNpcQuestStatusProtocol.Request&&npcStatusAvailable)
@@ -53,6 +53,12 @@ public static class NewConfiguredWorldHost
         }
         else if(packet.Opcode==NewConfiguredFieldAiProtocol.Poll)
         {
+            if(mapScoped)
+            {
+                var v4=NewConfiguredMapScopedFieldPresentation.DecodePoll(packet.Payload);var scope=v4.Scope;
+                if(scope.ConnectionGeneration!=connection||scope.RuntimeMapId!=current.RuntimeMapId||scope.InstanceId!=instance||scope.PolicyIdentity!=prototypePolicyIdentity||scope.MapId!=current.ClientMapId||scope.MapEpoch>=current.MapEpoch||v4.WorldRevision>=current.Revision)throw new InvalidDataException("player_revive_queued_v4_field_owner_or_epoch");
+                return scope.MapEpoch;
+            }
             if(fullRoster)
             {
                 var v3=NewConfiguredFieldPresentationV3.DecodePoll(packet.Payload);var scope=v3.Scope;
@@ -93,9 +99,10 @@ public static class NewConfiguredWorldHost
         bool fieldEnabled=manualSave?.IsRuntimeFieldProfile==true||prototypeEnabled||fullRosterEnabled||mapScopedEnabled;string? fieldMode=mapScopedEnabled?NewConfiguredMapScopedFieldPresentation.Mode:fullRosterEnabled?NewConfiguredFieldPresentationV3.Mode:prototypeEnabled?NewConfiguredFieldPresentationV2.Mode:fieldEnabled?NewConfiguredFieldAiProtocol.Mode:null;
         if(fieldEnabled&&(mapScopedEnabled?mapScopedConfiguration is null:fullRosterEnabled?fullRosterConfiguration is null:prototypeEnabled?prototypeConfiguration is null:manualSave!.FieldConfiguration is null))throw new InvalidOperationException("field_explicit_server_configuration_required");
         var playerHealthConfiguration=manualSave?.PlayerHealthConfiguration;bool playerHealthEnabled=playerHealthConfiguration is not null;
-        if(playerHealthEnabled&&(mapScopedEnabled||!fieldEnabled||!playerHealthConfiguration!.Enabled))throw new InvalidOperationException("player_health_explicit_field_configuration_required");
+        if(playerHealthEnabled&&(!fieldEnabled||!playerHealthConfiguration!.Enabled||playerHealthConfiguration.IsMapOwned!=mapScopedEnabled))throw new InvalidOperationException("player_health_explicit_field_configuration_required");
+        string playerHealthMode=mapScopedEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;int playerHealthVersion=mapScopedEnabled?2:1;
         string? combatMode=all31Enabled?NewConfiguredAll31CombatProtocol.Mode:combatEnabled?NewConfiguredCombatProtocol.Mode:null;string? registrySha=all31Enabled?NewConfiguredAll31CombatProtocol.RegistrySha256:combatEnabled?NewConfiguredCombatProtocol.RegistrySha256:null;
-        if((join.PlayerHealthMode??"")!=(playerHealthEnabled?NewConfiguredPlayerHealthProtocol.Mode:"")||(join.FieldAiMode??"")!=(fieldMode??"")||(join.FieldAiPolicyIdentity??"")!=(fieldPolicyIdentity??"")||(join.ManualLevelMode??"")!=(manualSave is null?"":NewConfiguredManualLevelProtocol.Mode)||(join.GuideMode??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.Mode)||(join.GuidePolicyId??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.PolicyId)||(join.CombatMode??"")!=(combatMode??"")||(join.CombatRegistrySha256??"")!=(registrySha??"")||join.Version!=1||join.Profile!=NewConfiguredWorldContract.Profile||join.CatalogSha256!=catalog.IdentitySha256||!save.Authorize(join.AccessToken)||(join.NpcSourceSha256??"")!=(npcSource?.IdentitySha256??"")||(join.QuestPolicySha256??"")!=((save as INewConfiguredQuestPersistence)?.Policy.Sha256??""))
+        if((join.PlayerHealthMode??"")!=(playerHealthEnabled?playerHealthMode:"")||(join.FieldAiMode??"")!=(fieldMode??"")||(join.FieldAiPolicyIdentity??"")!=(fieldPolicyIdentity??"")||(join.ManualLevelMode??"")!=(manualSave is null?"":NewConfiguredManualLevelProtocol.Mode)||(join.GuideMode??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.Mode)||(join.GuidePolicyId??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.PolicyId)||(join.CombatMode??"")!=(combatMode??"")||(join.CombatRegistrySha256??"")!=(registrySha??"")||join.Version!=1||join.Profile!=NewConfiguredWorldContract.Profile||join.CatalogSha256!=catalog.IdentitySha256||!save.Authorize(join.AccessToken)||(join.NpcSourceSha256??"")!=(npcSource?.IdentitySha256??"")||(join.QuestPolicySha256??"")!=((save as INewConfiguredQuestPersistence)?.Policy.Sha256??""))
         {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,"profile_or_access_rejected",catalog.IdentitySha256,null),stop);return;}
         if(join.NpcStatusMode is not null&&(!npcStatusEnabled||manualSave is null||npcSource is null||join.NpcStatusMode!=NewNpcQuestStatusProtocol.Profile))
         {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,"npc_status_not_supported",catalog.IdentitySha256,null),stop);return;}
@@ -139,7 +146,7 @@ public static class NewConfiguredWorldHost
                 {
                     reply=await FrameCodec.ReadAsync(stream,timeout.Token);
                     if(reply?.Opcode==NewConfiguredWorldEntryProtocol.RosterAck)break;
-                    long epoch=playerRevive?ReadPlayerReviveQueuedEpoch(reply??throw new InvalidDataException("player_revive_roster_closed"),current,manualSave!.ConnectionGeneration,field!.InstanceId,npcStatus is not null,manual is not null,fieldPolicyIdentity,fullRosterEnabled):reply?.Opcode switch
+                    long epoch=playerRevive?ReadPlayerReviveQueuedEpoch(reply??throw new InvalidDataException("player_revive_roster_closed"),current,manualSave!.ConnectionGeneration,field!.InstanceId,npcStatus is not null,manual is not null,fieldPolicyIdentity,fullRosterEnabled,mapScopedEnabled):reply?.Opcode switch
                     {
                         NewConfiguredWorldContract.MoveRequest=>Read<NewConfiguredWorldMoveRequest>(reply).MapEpoch,
                         NewConfiguredWorldContract.TravelRequest=>Read<NewConfiguredWorldTravelRequest>(reply).MapEpoch,
@@ -166,12 +173,12 @@ public static class NewConfiguredWorldHost
         async Task Health(){if(all31 is not null)foreach(var page in all31.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.HealthPage,page,stop);if(combat is not null)foreach(var page in combat.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.HealthPage,page,stop);}
         async Task Progress(){if(killQuest is not null)await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.Quest1202Result,killQuest.Progress(),stop);}
         async Task State()=>await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.State,new NewConfiguredWorldState(current),stop);
-        async Task PlayerHealthMessage(NewPlayerHealthMessage message){NewConfiguredPlayerHealthProtocol.Validate(message);await FrameCodec.WriteJsonAsync(stream,NewConfiguredPlayerHealthProtocol.StateReply,message,stop);}
-        async Task PlayerHealthSnapshot(){if(playerHealthEnabled){NewPlayerHealthState snapshot;lock(hostGate)snapshot=field!.PlayerHealthSnapshot()!;await PlayerHealthMessage(new(1,NewConfiguredPlayerHealthProtocol.Mode,0,true,"Snapshot",snapshot));}}
+        async Task PlayerHealthMessage(NewPlayerHealthMessage message){if(mapScopedEnabled)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(message);else NewConfiguredPlayerHealthProtocol.Validate(message);await FrameCodec.WriteJsonAsync(stream,NewConfiguredPlayerHealthProtocol.StateReply,message,stop);}
+        async Task PlayerHealthSnapshot(){if(playerHealthEnabled){NewPlayerHealthState snapshot;lock(hostGate)snapshot=field!.PlayerHealthSnapshot()!;await PlayerHealthMessage(new(playerHealthVersion,playerHealthMode,0,true,"Snapshot",snapshot));}}
         async Task Reject(string code)=>await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.Rejected,new NewConfiguredWorldRejected(code,current.MapEpoch,current.Revision),stop);
         try
         {
-            await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(true,"",catalog.IdentitySha256,current,npcSource?.IdentitySha256,(save as INewConfiguredQuestPersistence)?.Policy.Sha256,combatMode,registrySha,guide is null?null:NewConfiguredGuide1203Protocol.Mode,guide is null?null:NewConfiguredGuide1203Protocol.PolicyId,guide is null?null:manualSave?.ConnectionGeneration??all31Save?.ConnectionGeneration??current.MapEpoch,all31?.InstanceId,all31?.MapSubsetSha256,manualSave is null?null:NewConfiguredManualLevelProtocol.Mode){PlayerHealthMode=playerHealthEnabled?NewConfiguredPlayerHealthProtocol.Mode:null,NpcStatusMode=npcStatusNegotiated?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=fieldMode,FieldAiPolicyIdentity=fieldPolicyIdentity,FieldAiConnectionGeneration=fieldEnabled?manualSave!.ConnectionGeneration:null},stop);
+            await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(true,"",catalog.IdentitySha256,current,npcSource?.IdentitySha256,(save as INewConfiguredQuestPersistence)?.Policy.Sha256,combatMode,registrySha,guide is null?null:NewConfiguredGuide1203Protocol.Mode,guide is null?null:NewConfiguredGuide1203Protocol.PolicyId,guide is null?null:manualSave?.ConnectionGeneration??all31Save?.ConnectionGeneration??current.MapEpoch,all31?.InstanceId,all31?.MapSubsetSha256,manualSave is null?null:NewConfiguredManualLevelProtocol.Mode){PlayerHealthMode=playerHealthEnabled?playerHealthMode:null,NpcStatusMode=npcStatusNegotiated?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=fieldMode,FieldAiPolicyIdentity=fieldPolicyIdentity,FieldAiConnectionGeneration=fieldEnabled?manualSave!.ConnectionGeneration:null},stop);
             await Roster();await Health();await Progress();await State();await PlayerHealthSnapshot();pending=FrameCodec.ReadAsync(stream,lifetime.Token);
             while(!stop.IsCancellationRequested)
             {
@@ -189,10 +196,10 @@ public static class NewConfiguredWorldHost
                         if(playerHealthEnabled&&!field!.PlayerAlive&&!deadReadOnly&&packet.Opcode is not (NewConfiguredPlayerHealthProtocol.ReviveRequest or NewConfiguredFieldAiProtocol.Poll or NewNpcQuestStatusProtocol.Request))throw new InvalidOperationException("player_dead_actions_disabled");
                         if(packet.Opcode==NewConfiguredPlayerHealthProtocol.ReviveRequest&&playerHealthEnabled)
                         {
-                            var request=NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthReviveRequest>(packet.Payload);
+                            var request=mapScopedEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Decode<NewPlayerHealthReviveRequest>(packet.Payload):NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthReviveRequest>(packet.Payload);
                             NewFieldPlayerReviveIntent? intent=null;NewPlayerHealthState snapshot;bool accepted;
                             lock(hostGate){accepted=request.RequestId>lastPlayerReviveRequest&&field!.TryBeginPlayerRevive(request,out intent);lastPlayerReviveRequest=Math.Max(lastPlayerReviveRequest,request.RequestId);snapshot=field!.PlayerHealthSnapshot()!;}
-                            if(!accepted)await PlayerHealthMessage(new(1,NewConfiguredPlayerHealthProtocol.Mode,request.RequestId,false,"Rejected:death_scope_or_replay",snapshot));
+                            if(!accepted)await PlayerHealthMessage(new(playerHealthVersion,playerHealthMode,request.RequestId,false,"Rejected:death_scope_or_replay",snapshot));
                             else
                             {
                                 // Any partial entry/ACK failure closes the session; no positive proof or false heal.
@@ -202,13 +209,13 @@ public static class NewConfiguredWorldHost
                                     lock(hostGate)
                                     {
                                         path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();
-                                        var entry=catalog.Entry(3,checked(current.MapEpoch+1),checked(current.Revision+1));
+                                        var entry=catalog.Entry(fieldMap,checked(current.MapEpoch+1),checked(current.Revision+1));
                                         var next=(INewConfiguredFieldRuntimeSession)CreateAll31(entry)!;
                                         current=entry;all31=next;field=next;playerLifeSequence=intent!.NextLifeSequence;
                                     }
                                     await State();await Roster(playerRevive:true);await Health();await Progress();await State();
                                     NewPlayerHealthState revived;lock(hostGate){old.RetirePlayerAfterReviveEntry(intent!,field!);revived=field!.PlayerHealthSnapshot()!;}
-                                    await PlayerHealthMessage(new(1,NewConfiguredPlayerHealthProtocol.Mode,intent!.RequestId,true,"Revived",revived,intent.Proof));
+                                    await PlayerHealthMessage(new(playerHealthVersion,playerHealthMode,intent!.RequestId,true,"Revived",revived,intent.Proof));
                                 }
                                 catch(Exception e)when(e is InvalidOperationException or InvalidDataException or JsonException){throw new InvalidDataException("player_health_revive_entry_failed",e);}
                                 finally{old.Dispose();}
@@ -362,7 +369,7 @@ public static class NewConfiguredWorldHost
                         if(contacts.Any(c=>c.Died)){path.Clear();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();}
                     }
                     if(field.IsFaulted)break;
-                    foreach(var contact in contacts)await PlayerHealthMessage(new(1,NewConfiguredPlayerHealthProtocol.Mode,0,true,"ContactDamage",contact.After));
+                    foreach(var contact in contacts)await PlayerHealthMessage(new(playerHealthVersion,playerHealthMode,0,true,"ContactDamage",contact.After));
                 }
                 if(combat is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=combat.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();}}if(respawn){await Health();await Progress();}if(combat.IsFaulted)break;}
             }
