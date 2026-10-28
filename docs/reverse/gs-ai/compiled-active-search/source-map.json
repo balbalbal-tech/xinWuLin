@@ -1,0 +1,62 @@
+{
+  "status": "STATIC_SEARCH_COMPANION_PHASE14",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "method": "Search641C32",
+      "start": "0x641c32",
+      "endExclusive": "0x641c74",
+      "bytes": 66,
+      "fileOffset": "0x241c32",
+      "sha256": "32d0fcebb29ca966dce79b9300db6300d1ebc937d3a908b67658778a35cb6126",
+      "asmFile": "evidence/641c32.asm",
+      "asmSha256": "8931ff97421a0350c064f23cd3022a8ad6b00fcfa641ea4689b4a00efe91bb88",
+      "originPath": "gs-ai-static-recovery-20261028/evidence/641c32.asm",
+      "originPhase10ManifestSha256": "633f41ba25d5402cca4b8bec4879d93f2596ab3e43e51c57dfb4836346c19052"
+    },
+    {
+      "method": "SearchRegions641AB4",
+      "start": "0x641ab4",
+      "endExclusive": "0x641c31",
+      "bytes": 381,
+      "fileOffset": "0x241ab4",
+      "sha256": "ad6d23a2791fda5aae086366975c3551574aa4bfcda431d488eda3269df857e1",
+      "asmFile": "evidence/641ab4.asm",
+      "asmSha256": "bcac38f4d9ec080ba46bdf3fc3f698c2b79d31201fe492d09cd0280dc32ac706",
+      "originPath": "gs-ai-static-recovery-20261028/evidence/641ab4.asm",
+      "originPhase10ManifestSha256": "633f41ba25d5402cca4b8bec4879d93f2596ab3e43e51c57dfb4836346c19052"
+    },
+    {
+      "method": "SearchOneList6422FE",
+      "start": "0x6422fe",
+      "endExclusive": "0x64255e",
+      "bytes": 608,
+      "fileOffset": "0x2422fe",
+      "sha256": "f499e669aed9b478c48df59328bf0ce7c27e4a140c442947810fcbcfeb86202d",
+      "asmFile": "evidence/6422fe.asm",
+      "asmSha256": "2281c9bf50d3d6bb0905d5316c8e896e412cb09551e4e673fb0ef43c7f46d7de",
+      "originPath": "gs-ai-static-recovery-20261028/evidence/6422fe.asm",
+      "originPhase10ManifestSha256": "633f41ba25d5402cca4b8bec4879d93f2596ab3e43e51c57dfb4836346c19052"
+    },
+    {
+      "method": "ProactiveIndexE0A656",
+      "start": "0xe0a656",
+      "endExclusive": "0xe0a6d9",
+      "bytes": 131,
+      "fileOffset": "0xa0a656",
+      "sha256": "94285d9778879f1aacaac5341c81fe45a87652868e80154e74752aadbef62b88",
+      "asmFile": "evidence/e0a656.asm",
+      "asmSha256": "7ae5a081918a9614ac7c56aa2f328cf2eb7c4a31a77139073c17adb56f4e4949",
+      "originPath": "gs-ai-static-recovery-20261028/evidence/e0a656.asm",
+      "originPhase10ManifestSha256": "633f41ba25d5402cca4b8bec4879d93f2596ab3e43e51c57dfb4836346c19052"
+    }
+  ],
+  "sourceSpanBytes": 1186,
+  "newOriginalFdesAdded": 0,
+  "scope": "Four already-recovered FDEs compiled as an independent companion; no core modification or live adapter",
+  "originalExecuted": false,
+  "originalEmulated": false
+}

@@ -1,0 +1,296 @@
+{
+  "scope": "Mandatory observational ABI boundaries; not original C++ signatures or production adapters",
+  "methods": [
+    {
+      "interfaceMethod": "ReadGlobalI32",
+      "originalAddress": "GlobalVariable direct DWORD loads",
+      "operands": "offsets1c/126f88/126f90/126f94/126f98",
+      "evidenceGap": "Known operands; actual global image, config provenance and clock ownership not supplied.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Frame4D4A8A",
+      "originalAddress": "0x4d4a8a",
+      "operands": "receiver ignored, reads global+1c",
+      "evidenceGap": "Getter body recovered; real frame source and temporal evolution require adapter.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "DispatchAiVirtual10",
+      "originalAddress": "0x58b41b indirect",
+      "operands": "AI vtable+10",
+      "evidenceGap": "Registry3 resolves e09052; scheduler may dispatch other/currently switched AI. No generic AI dispatcher supplied.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "ActorVirtual10",
+      "originalAddress": "0xe0907c indirect",
+      "operands": "actor vtable+10",
+      "evidenceGap": "KNpc target5d74e8 returns1. Dynamic actor identity not assumed; no defaulttrue supplied.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "RestoreBaseline58B2A4",
+      "originalAddress": "0x58b2a4",
+      "operands": "actor+EF8 holder",
+      "evidenceGap": "Pointer-setting helpers recovered; actual shared AI objects/baseline ownership and callbacks require adapter.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "SwitchCurrent58B248",
+      "originalAddress": "0x58b248",
+      "operands": "actor+EF8 holder",
+      "evidenceGap": "Pointer-setting helpers recovered; actual shared AI objects/baseline ownership and callbacks require adapter.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "RegionUid64140A",
+      "originalAddress": "0x64140a",
+      "operands": "world,region,UID / global pool index",
+      "evidenceGap": "Identity and native collection/lifetime backing not supplied. Repeated pool calls preserved.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "PoolLookup4BB42E",
+      "originalAddress": "0x4bb42e",
+      "operands": "world,region,UID / global pool index",
+      "evidenceGap": "Identity and native collection/lifetime backing not supplied. Repeated pool calls preserved.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "ActionEquals4D4906",
+      "originalAddress": "0x4d4906",
+      "operands": "actor140/1448/138 getter checks",
+      "evidenceGap": "Small getter bodies recovered; exposed to preserve exact call order and changing image semantics.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Flags1448And4D48E2",
+      "originalAddress": "0x4d48e2",
+      "operands": "actor140/1448/138 getter checks",
+      "evidenceGap": "Small getter bodies recovered; exposed to preserve exact call order and changing image semantics.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Flags138And2004B9EEE",
+      "originalAddress": "0x4b9eee",
+      "operands": "actor140/1448/138 getter checks",
+      "evidenceGap": "Small getter bodies recovered; exposed to preserve exact call order and changing image semantics.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "RecursivePredicate5D0C1A",
+      "originalAddress": "0x5d0c1a",
+      "operands": "recursive attribute gate / actor+1C0 attribute ID",
+      "evidenceGap": "Attribute collection, recursion, modifier state and complete semantics not implemented here; no defaultpass.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Attribute4D483A",
+      "originalAddress": "0x4d483a",
+      "operands": "recursive attribute gate / actor+1C0 attribute ID",
+      "evidenceGap": "Attribute collection, recursion, modifier state and complete semantics not implemented here; no defaultpass.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Search641C32",
+      "originalAddress": "0x641c32",
+      "operands": "actor,vision; returns final winning actor pointer",
+      "evidenceGap": "Prior static chain641ab4/6422fe includes own+8neighbor lists, relationship4c8dc8/4c8f0a, gate5d0b00 and signed distance. Region/list/relationship adapter still mandatory; this module implements only outer winner rejection, not these inner scans.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Index4D48BC",
+      "originalAddress": "0x4d48bc",
+      "operands": "native actor getters",
+      "evidenceGap": "Known scalar getter bodies; no Unity IDs or scene lookup substitutions are provided.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Uid4B9ECA",
+      "originalAddress": "0x4b9eca",
+      "operands": "native actor getters",
+      "evidenceGap": "Known scalar getter bodies; no Unity IDs or scene lookup substitutions are provided.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "TemplateId4D48CE",
+      "originalAddress": "0x4d48ce",
+      "operands": "native actor getters",
+      "evidenceGap": "Known scalar getter bodies; no Unity IDs or scene lookup substitutions are provided.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Distance4CA0A4",
+      "originalAddress": "0x4ca0a4",
+      "operands": "indices / actor",
+      "evidenceGap": "Earlier coordinate math recovered; world/region state and FP invalid conversion/native lifetime domain remain adapter responsibility, not Unity units.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Position5FFC8A",
+      "originalAddress": "0x5ffc8a",
+      "operands": "indices / actor",
+      "evidenceGap": "Earlier coordinate math recovered; world/region state and FP invalid conversion/native lifetime domain remain adapter responsibility, not Unity units.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "ApproachPoint641FAA",
+      "originalAddress": "0x641faa",
+      "operands": "selfXY,targetXY,standOff",
+      "evidenceGap": "Original approach-point geometry/path-related callees are not implemented or replaced by guessed steering.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "CurrentSkillRange56D66A",
+      "originalAddress": "0x56d66a",
+      "operands": "actor current skill",
+      "evidenceGap": "Effective current-skill range is not raw chosen skill range; requires original-compatible owned skill/attribute state.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "LibcRand44BEE8",
+      "originalAddress": "0x44bee8",
+      "operands": "libc rand / unsigned bound LCG",
+      "evidenceGap": "Imported rand and recovered LCG have different state. No default seed, shared RNG or random provider supplied.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "LcgF628C6",
+      "originalAddress": "0xf628c6",
+      "operands": "libc rand / unsigned bound LCG",
+      "evidenceGap": "Imported rand and recovered LCG have different state. No default seed, shared RNG or random provider supplied.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Command5ACA52",
+      "originalAddress": "0x5aca52",
+      "operands": "actor, command and seven payload fields",
+      "evidenceGap": "Prior native checker/queue/drain recovered in bounded pieces, but actual command acceptance/move/skill execution not supplied. Void projection intentionally ignores native return.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "CurrentSkillId56D63C",
+      "originalAddress": "0x56d63c",
+      "operands": "signedWORD / signedBYTE current skill getters",
+      "evidenceGap": "Getter bodies known; original actor image not supplied. No level clamp or guessed level2.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "CurrentSkillLevel56D652",
+      "originalAddress": "0x56d652",
+      "operands": "signedWORD / signedBYTE current skill getters",
+      "evidenceGap": "Getter bodies known; original actor image not supplied. No level clamp or guessed level2.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "TrySetCurrent5C115E",
+      "originalAddress": "0x5c115e",
+      "operands": "actor,id,level",
+      "evidenceGap": "Validation and current skill mutation require original-compatible skill state; return is ignored just as at e0a0fb.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "SkillLookup6C0140",
+      "originalAddress": "0x6c0140",
+      "operands": "id,level,0,-1",
+      "evidenceGap": "Original manager object/cache/skill construction not implemented. Null result retained; no fabricated skill.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "SkillVirtual10",
+      "originalAddress": "0xe0a19d indirect",
+      "operands": "selected skill v10(4) / v18(1,level)",
+      "evidenceGap": "Dynamic skill class/property implementation not synthesized; filtering original values3/25/0 and validObject bit2 is compiled.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "SkillVirtual18",
+      "originalAddress": "0xe0a205 indirect",
+      "operands": "selected skill v10(4) / v18(1,level)",
+      "evidenceGap": "Dynamic skill class/property implementation not synthesized; filtering original values3/25/0 and validObject bit2 is compiled.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "BossOverride935066",
+      "originalAddress": "0x935066",
+      "operands": "template,ratio,actor1840,actor+F6C,refs id/level,text64",
+      "evidenceGap": "Original super-boss selection/state mutation and text writes unknown. Caller branch and call sequence compiled; callback required.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "Strlen44B3D8",
+      "originalAddress": "0x44b3d8",
+      "operands": "text64 / actor,7,text,length,0,0,0",
+      "evidenceGap": "strlen import verified; text effect implementation unknown. Safe analysis domain requires NUL-terminated callback text; native out-of-buffer reads not emulated.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "TextEffect5AB1B0",
+      "originalAddress": "0x5ab1b0",
+      "operands": "text64 / actor,7,text,length,0,0,0",
+      "evidenceGap": "strlen import verified; text effect implementation unknown. Safe analysis domain requires NUL-terminated callback text; native out-of-buffer reads not emulated.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "OwnedSkill56D5EE",
+      "originalAddress": "0x56d5ee",
+      "operands": "actor+14D8 skill collection; fixed selectors1/0",
+      "evidenceGap": "Skill ownership/value/registration require native-compatible backing. Return of registration is ignored; signatures are observed ABI projections, not recovered declarations.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "OwnedSkillValue4F24E6",
+      "originalAddress": "0x4f24e6",
+      "operands": "actor+14D8 skill collection; fixed selectors1/0",
+      "evidenceGap": "Skill ownership/value/registration require native-compatible backing. Return of registration is ignored; signatures are observed ABI projections, not recovered declarations.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMethod": "RegisterSkill6B2E4C",
+      "originalAddress": "0x6b2e4c",
+      "operands": "actor+14D8 skill collection; fixed selectors1/0",
+      "evidenceGap": "Skill ownership/value/registration require native-compatible backing. Return of registration is ignored; signatures are observed ABI projections, not recovered declarations.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    }
+  ],
+  "actorImage": "ReadI32/ReadI16/ReadU32/WriteI32/WriteU32/WriteU8 are offset memory operations, no native callee; no portable/DWARF layout claim",
+  "holderImage": "ReadU32(0/1c),WriteU32(0),ReadCurrentA8,ReadOwnerB8 preserve58b392 pointer read order",
+  "originalExecuted": false
+}

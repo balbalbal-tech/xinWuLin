@@ -1,0 +1,165 @@
+{
+  "scope": "13 required native/direct-root operations plus7 required storage/address member signatures; no implementation of native environment",
+  "members": [
+    {
+      "interfaceMember": "IActiveSearchNative.ReadWorldTable641AD3",
+      "originalAddressOrPc": "641ad3..641ada",
+      "observedContract": "Read pointer at1e8df68, then root+0.",
+      "missingEvidenceOrAdapter": "Actual root/world table backing and lifetime; perform both native pointer loads once.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchWorldTable.AtStrideC70",
+      "originalAddressOrPc": "641ae4..641aed",
+      "observedContract": "Signed actor+74 index *0xc70, added to captured base.",
+      "missingEvidenceOrAdapter": "Pure pointer-address projection, not a bounds-repair or world lookup policy.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchWorldImage.ReadRegions18",
+      "originalAddressOrPc": "641af9;641b56;641b88;641b90",
+      "observedContract": "Separate pointer reads at cached world+18.",
+      "missingEvidenceOrAdapter": "Mutable region table backing; cannot coalesce these reads.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchRegionTable.AtStride1F88",
+      "originalAddressOrPc": "641b04..641b0d;641b61..641b6a;641b9b..641ba4;641bb6..641bbf",
+      "observedContract": "Signed region index *0x1f88, added to the particular captured base.",
+      "missingEvidenceOrAdapter": "Pure address projection; no added second-neighbor sign or validity guard.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchRegionImage.ReadI32",
+      "originalAddressOrPc": "641b78;641bb2",
+      "observedContract": "Neighbor slots +128+4*i, first and second reads are separate.",
+      "missingEvidenceOrAdapter": "Actual changing neighbor storage and source-region identity.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchRegionImage.ListAddressAt08",
+      "originalAddressOrPc": "641b11;641bc3",
+      "observedContract": "Address region+8, not an extra native function.",
+      "missingEvidenceOrAdapter": "Valid original list object/address and lifetime, not a snapshot enumerable.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchActorImage.ReadI32",
+      "originalAddressOrPc": "641ae1;641b01/5e/98;6423be;e0a675",
+      "observedContract": "Actor offsets74(world),7c(region),15c(opaque selector==13),f10(vision).",
+      "missingEvidenceOrAdapter": "Original image signs/order/identity. No guessed C++ type or Unity template mapping.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "ISearchNodeImage.ReadI32",
+      "originalAddressOrPc": "642376",
+      "observedContract": "Node signed DWORD+18 before fresh pool lookup.",
+      "missingEvidenceOrAdapter": "Original node storage/lifetime; no synthetic list-index identity.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Position5FFC8A",
+      "originalAddressOrPc": "5ffc8a;calls642358/6424c9",
+      "observedContract": "Self position once for each list, candidate position after ordered gates.",
+      "missingEvidenceOrAdapter": "Original coordinate/domain conversion. Value projection assumes private distinct output locals.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.First4F23A8",
+      "originalAddressOrPc": "4f23a8;call642364",
+      "observedContract": "First node of the specific region list.",
+      "missingEvidenceOrAdapter": "Actual intrusive/native list structure; no invented traversal order.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Next4F230C",
+      "originalAddressOrPc": "4f230c;call64253a",
+      "observedContract": "Next fetched after every candidate callback/rejection.",
+      "missingEvidenceOrAdapter": "Actual possibly changing links and lifetime; finite valid chain premise.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.PoolLookup4BB42E",
+      "originalAddressOrPc": "4bb42e;call64238c",
+      "observedContract": "Fresh global+12a9e8 pool with node index.",
+      "missingEvidenceOrAdapter": "Authoritative pool backing, null result and lifetime; no Unity IDs.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Uid4B9ECA",
+      "originalAddressOrPc": "4b9eca;call6423a7",
+      "observedContract": "32-bit result compared for equality to excludedUid.",
+      "missingEvidenceOrAdapter": "Original getter backing and effects; exclude0 does not add an explicit self-identity test.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Index4D48BC",
+      "originalAddressOrPc": "4d48bc;calls6423d0/6423de/e0a6cc",
+      "observedContract": "Special relation reads candidate index before actor; outer winner index after final flag check.",
+      "missingEvidenceOrAdapter": "Original index backing and identity.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Relation4C8DC8",
+      "originalAddressOrPc": "4c8dc8;call642417",
+      "observedContract": "Manager at GlobalVariable+28, actor and candidate pointers.",
+      "missingEvidenceOrAdapter": "Complete relation semantics/state unresolved here; no same-faction or enemy guesses.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Relation4C8F0A",
+      "originalAddressOrPc": "4c8f0a;call6423f7",
+      "observedContract": "Actor index,candidate index,0 when actor+15c==13.",
+      "missingEvidenceOrAdapter": "Complete alternate relation semantics/state unresolved; 13 remains an opaque numeric branch.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.CandidateGate5D0B00",
+      "originalAddressOrPc": "5d0b00;call64243a",
+      "observedContract": "Called unless allowWithoutGate!=0; zero rejects.",
+      "missingEvidenceOrAdapter": "Prior flags/current-AI virtual20 analysis does not provide real actor/AI backing. Required boundary retained.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.ActionEquals4D4906",
+      "originalAddressOrPc": "4d4906;calls642463/642481",
+      "observedContract": "Ordered action5 then action6 equality checks.",
+      "missingEvidenceOrAdapter": "Original action image/effects and representation; no snapshot merge.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Attribute4D483A",
+      "originalAddressOrPc": "4d483a;call6424a5",
+      "observedContract": "Candidate+1c0 attributeC2; low bit1 rejects.",
+      "missingEvidenceOrAdapter": "Attribute collection/modifiers/side effects unresolved; no defaultzero.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IActiveSearchNative.Flags1448And4D48E2",
+      "originalAddressOrPc": "4d48e2;calle0a6ac",
+      "observedContract": "Only final winner mask80000 in separate outer wrapper.",
+      "missingEvidenceOrAdapter": "Original flag backing/effects. Do not prefilter candidates or retry runner-up.",
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    }
+  ]
+}

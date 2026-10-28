@@ -1,0 +1,194 @@
+{
+  "status": "SOURCE_ONLY_STANDALONE_PACKAGING_NO_SEMANTIC_CHANGE",
+  "basePhase10ManifestSha256": "633f41ba25d5402cca4b8bec4879d93f2596ab3e43e51c57dfb4836346c19052",
+  "phase5PublicationManifestSha256": "89606085ff77dae18527332bcf9b7bf95b646bbcb0c77f77c942359345dcbf75",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "filesCopiedUnchanged": [
+    {
+      "path": "src/ActiveAttack2Core.cs",
+      "bytes": 10490,
+      "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/ActiveAttack2Core.cs",
+      "originPhase10ManifestPath": "compiled-core/ActiveAttack2Core.cs",
+      "originSha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "src/NativeBoundaries.cs",
+      "bytes": 3676,
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/NativeBoundaries.cs",
+      "originPhase10ManifestPath": "compiled-core/NativeBoundaries.cs",
+      "originSha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "src/RecoveredAiScalarLeaves.cs",
+      "bytes": 2312,
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "originPath": "gs-ai-static-recovery-20261028/RecoveredAiScalarLeaves.cs",
+      "originPhase10ManifestPath": "RecoveredAiScalarLeaves.cs",
+      "originSha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "src/RecoveredAiCategoryLeaves.cs",
+      "bytes": 2190,
+      "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf",
+      "originPath": "gs-ai-static-recovery-20261028/RecoveredAiCategoryLeaves.cs",
+      "originPhase10ManifestPath": "RecoveredAiCategoryLeaves.cs",
+      "originSha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "native-boundary-map.json",
+      "bytes": 14063,
+      "sha256": "d783b09704e06097fee7582c751749c9c804f87a2fb09ac2f6870c9eb39a47a8",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/native-boundary-map.json",
+      "originPhase10ManifestPath": "compiled-core/native-boundary-map.json",
+      "originSha256": "d783b09704e06097fee7582c751749c9c804f87a2fb09ac2f6870c9eb39a47a8",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 16282,
+      "sha256": "4353f1ea8324a4a9e6110419cb51d58f075c226b0c9d519d81a06d68e8cca022",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/tests/Program.cs",
+      "originPhase10ManifestPath": "compiled-core/tests/Program.cs",
+      "originSha256": "4353f1ea8324a4a9e6110419cb51d58f075c226b0c9d519d81a06d68e8cca022",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "tests/ScriptedNative.cs",
+      "bytes": 6437,
+      "sha256": "2c3b8cbb41a5fb32bf04ea21d438d50d904be167538b5e6d9eabb4ac5c554802",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/tests/ScriptedNative.cs",
+      "originPhase10ManifestPath": "compiled-core/tests/ScriptedNative.cs",
+      "originSha256": "2c3b8cbb41a5fb32bf04ea21d438d50d904be167538b5e6d9eabb4ac5c554802",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "tests/expected-result.json",
+      "bytes": 2345,
+      "sha256": "d5867b1212ba8ab6dccea81dd49a4006bf75270db0b523b00b6f5a115f5ec798",
+      "originPath": "gs-ai-static-recovery-20261028/evidence/phase10-trace-test-result.json",
+      "originPhase10ManifestPath": "evidence/phase10-trace-test-result.json",
+      "originSha256": "d5867b1212ba8ab6dccea81dd49a4006bf75270db0b523b00b6f5a115f5ec798",
+      "transformation": "none; exact-byte copy"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "originPath": "gs-ai-static-recovery-20261028/compiled-core/NuGet.Config",
+      "originPhase10ManifestPath": "compiled-core/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "transformation": "none; exact-byte copy"
+    }
+  ],
+  "sourceSpans": [
+    {
+      "method": "Schedule58B392",
+      "start": "0x58b392",
+      "endExclusive": "0x58b442",
+      "bytes": 176,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8",
+      "asmFile": "evidence/58b392.asm"
+    },
+    {
+      "method": "TickE09052",
+      "start": "0xe09052",
+      "endExclusive": "0xe09b42",
+      "bytes": 2800,
+      "sha256": "f199ba785888bc86fd3f80bc48df9b975d7365fb3dd80a975fec385464190360",
+      "asmFile": "evidence/e09052.asm"
+    },
+    {
+      "method": "ResolveExistingTargetE0B0FA",
+      "start": "0xe0b0fa",
+      "endExclusive": "0xe0b1e7",
+      "bytes": 237,
+      "sha256": "aac244305535991cb8e4cb97e7505c8d16ba875e3dd3aa5b09ae5ca65d1c9f16",
+      "asmFile": "evidence/e0b0fa.asm"
+    },
+    {
+      "method": "ProactiveIndexE0A656",
+      "start": "0xe0a656",
+      "endExclusive": "0xe0a6d9",
+      "bytes": 131,
+      "sha256": "94285d9778879f1aacaac5341c81fe45a87652868e80154e74752aadbef62b88",
+      "asmFile": "evidence/e0a656.asm"
+    },
+    {
+      "method": "TryAttackThenApproachE0B1E8",
+      "start": "0xe0b1e8",
+      "endExclusive": "0xe0b279",
+      "bytes": 145,
+      "sha256": "41a6b7d4ae4e6c026b1975cae83dacffea2ea46b968f9fb1c7d57bba1fbec020",
+      "asmFile": "evidence/e0b1e8.asm"
+    },
+    {
+      "method": "SelectFourSlots58B442",
+      "start": "0x58b442",
+      "endExclusive": "0x58b5d1",
+      "bytes": 399,
+      "sha256": "e21cc63126f30e5c6b4a71b3c24e0b562a4d91bd7aa9353d44690607366067fa",
+      "asmFile": "evidence/58b442.asm"
+    },
+    {
+      "method": "SelectAndRequestE09E1C",
+      "start": "0xe09e1c",
+      "endExclusive": "0xe0a2dd",
+      "bytes": 1217,
+      "sha256": "16875c8ba320c6638faf13714d2aca4764143255ed3ae066a469b8c10be23b34",
+      "asmFile": "evidence/e09e1c.asm"
+    },
+    {
+      "method": "ApproachOrEscapeE0B4D0",
+      "start": "0xe0b4d0",
+      "endExclusive": "0xe0b727",
+      "bytes": 599,
+      "sha256": "8897a355b00b9e4ac1290be8d38180b469dd212324ec82dc15e43c73cf87f90c",
+      "asmFile": "evidence/e0b4d0.asm"
+    },
+    {
+      "method": "IdleWanderE0AA56",
+      "start": "0xe0aa56",
+      "endExclusive": "0xe0ab19",
+      "bytes": 195,
+      "sha256": "dac2f80663b3f4547866a6ab35d5cad4ed715252639a213040c18a69313b330a",
+      "asmFile": "evidence/e0aa56.asm"
+    },
+    {
+      "method": "RandomSquare6412B4",
+      "start": "0x6412b4",
+      "endExclusive": "0x641352",
+      "bytes": 158,
+      "sha256": "3cfbe080fc462ee18d03b106115d1fc3720e1f499bd90b1ccef26038cdce7ba1",
+      "asmFile": "evidence/6412b4.asm"
+    },
+    {
+      "method": null,
+      "start": "0xdfcec0",
+      "endExclusive": "0xdfcfac",
+      "bytes": 236,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633",
+      "asmFile": "evidence/dfcec0.asm"
+    },
+    {
+      "method": null,
+      "start": "0xe08b78",
+      "endExclusive": "0xe08be8",
+      "bytes": 112,
+      "sha256": "4ca3b8bc324fb3963a164c3df6b95750cdaa2b8011839130d2d2d6d6062c2c10",
+      "asmFile": "evidence/e08b78.asm"
+    }
+  ],
+  "sourceSpanNote": "Original asm evidence paths are provenance references to the Phase10 analysis tree, not required build inputs and not shipped here. No original ELF or runtime data is in this package.",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}
