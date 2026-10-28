@@ -1,0 +1,264 @@
+{
+  "status": "PASS",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseVerification": {
+    "status": "PASS",
+    "functions": 198,
+    "asmBytesCompared": 157301,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "newDirectEdges": [
+    {
+      "pc": "0x6a6f5d",
+      "target": "0x6a7396",
+      "bytes": "e834040000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6a73c2",
+      "target": "0x44b208",
+      "bytes": "e8413edaff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6a747c",
+      "target": "0x44bc18",
+      "bytes": "e89747daff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6a76cd",
+      "target": "0x44b298",
+      "bytes": "e8c63bdaff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6a7730",
+      "target": "0x44b298",
+      "bytes": "e8633bdaff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c5f3f",
+      "target": "0x5d6fac",
+      "bytes": "e868100100",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c5fd4",
+      "target": "0x5b5670",
+      "bytes": "e897f6feff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5ac5",
+      "target": "0xcc214e",
+      "bytes": "e884c67000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5b2f",
+      "target": "0xcc214e",
+      "bytes": "e81ac67000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5b78",
+      "target": "0x5d816b",
+      "bytes": "e8ee250200",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x68ed82",
+      "target": "0xf5a0d4",
+      "bytes": "e84db38c00",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x68eed1",
+      "target": "0x4f3770",
+      "bytes": "e89a48e6ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x69ba4a",
+      "target": "0x4f3770",
+      "bytes": "e8217de5ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0xcc217a",
+      "target": "0xcc2040",
+      "bytes": "e8c1feffff",
+      "decodedInstruction": true
+    }
+  ],
+  "slices": [
+    {
+      "file": "slices/5c5fd4.asm",
+      "focusPc": "0x5c5fd4",
+      "start": "0x5c5f28",
+      "endExclusive": "0x5c606f",
+      "bytes": 327,
+      "sha256": "22ad42491e9f38f7a9849ca6670b920cc2f124b791c05a116bf22b3529727f5d",
+      "sourceFde": [
+        "0x5c5d52",
+        "0x5cdbf8"
+      ],
+      "sourceFdeBytes": 32422,
+      "sourceFdeSha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    },
+    {
+      "file": "slices/5c6b1d.asm",
+      "focusPc": "0x5c6b1d",
+      "start": "0x5c6a6f",
+      "endExclusive": "0x5c6b74",
+      "bytes": 261,
+      "sha256": "8a89a37daa2cb3b19b32b6022798a9ece7335904cbc002337bb9d19ae3170e3b",
+      "sourceFde": [
+        "0x5c5d52",
+        "0x5cdbf8"
+      ],
+      "sourceFdeBytes": 32422,
+      "sourceFdeSha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    },
+    {
+      "file": "slices/5c636b.asm",
+      "focusPc": "0x5c636b",
+      "start": "0x5c62dd",
+      "endExclusive": "0x5c63b0",
+      "bytes": 211,
+      "sha256": "5561c41dbb41a70dd8a1ceac3806cc46a22b0a277d57a5469b8291cfcca06a49",
+      "sourceFde": [
+        "0x5c5d52",
+        "0x5cdbf8"
+      ],
+      "sourceFdeBytes": 32422,
+      "sourceFdeSha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    }
+  ],
+  "sliceBytesIncludingOverlap": 799,
+  "literals": [
+    {
+      "va": "0x13b5da0",
+      "text": "damage_life",
+      "bytes": "64616d6167655f6c69666500"
+    },
+    {
+      "va": "0x13b6020",
+      "text": "damage_add_enmity_p",
+      "bytes": "64616d6167655f6164645f656e6d6974795f7000"
+    },
+    {
+      "va": "0x13b49e0",
+      "text": "SKILL_MAGIC_DAMAGE_ATTRIB",
+      "bytes": "534b494c4c5f4d414749435f44414d4147455f41545452494200"
+    },
+    {
+      "va": "0x13b43fe",
+      "text": "GetSkillLevelData",
+      "bytes": "476574536b696c6c4c6576656c4461746100"
+    },
+    {
+      "va": "0x13b43fa",
+      "text": "sdd",
+      "bytes": "73646400"
+    },
+    {
+      "va": "0x13b43cc",
+      "text": ",",
+      "bytes": "2c00"
+    },
+    {
+      "va": "0x13b0f00",
+      "text": "\\settings\\skill\\missles.txt",
+      "bytes": "5c73657474696e67735c736b696c6c5c6d6973736c65732e74787400"
+    },
+    {
+      "va": "0x13b0f47",
+      "text": "ID",
+      "bytes": "494400"
+    },
+    {
+      "va": "0x13b0f50",
+      "text": "Type",
+      "bytes": "5479706500"
+    }
+  ],
+  "imports": [
+    {
+      "plt": "0x44b208",
+      "name": "strtok",
+      "relocation": "0000000001e8e7a8  0000004900000007 R_X86_64_JUMP_SLOT     0000000000000000 strtok@GLIBC_2.2.5 + 0",
+      "bytes": "ff259a35a401"
+    },
+    {
+      "plt": "0x44bc18",
+      "name": "strcmp",
+      "relocation": "0000000001e8ecb0  000000ef00000007 R_X86_64_JUMP_SLOT     0000000000000000 strcmp@GLIBC_2.2.5 + 0",
+      "bytes": "ff259230a401"
+    },
+    {
+      "plt": "0x44b298",
+      "name": "atoi",
+      "relocation": "0000000001e8e7f0  0000005200000007 R_X86_64_JUMP_SLOT     0000000000000000 atoi@GLIBC_2.2.5 + 0",
+      "bytes": "ff255235a401"
+    }
+  ],
+  "effectTypeCases": {
+    "10": "0x5c6b1d",
+    "30": "0x5cc5a5"
+  },
+  "doubleConstants": [
+    {
+      "va": "0x13939b8",
+      "double": 1.0,
+      "bytes": "000000000000f03f"
+    },
+    {
+      "va": "0x13939c0",
+      "double": 100.0,
+      "bytes": "0000000000005940"
+    }
+  ],
+  "instructions": {
+    "0x6a748c": "mov    DWORD PTR [rax+0x3c],edx",
+    "0x6a76e6": "mov    DWORD PTR [rax+rcx*4+0x4],edx",
+    "0x6a76df": "lea    rcx,[rdx+0x4]",
+    "0x6a76ee": "cmp    DWORD PTR [rbp-0x10],0x9",
+    "0x6a7745": "mov    DWORD PTR [rax+rdx*4],ecx",
+    "0x5b584f": "mov    eax,DWORD PTR [rax+0x30]",
+    "0x5b5854": "imul   ecx,DWORD PTR [rbp-0x68]",
+    "0x5b5858": "mov    edx,0x51eb851f",
+    "0x5b5861": "sar    edx,0x5",
+    "0x5b586b": "sub    ecx,eax",
+    "0x5b5a41": "cvttsd2si eax,xmm0",
+    "0x5b5a45": "mov    DWORD PTR [rbx+0x44],eax",
+    "0x5b5aca": "mov    DWORD PTR [rbx+0x44],eax",
+    "0x68eedd": "mov    DWORD PTR [rax],edx",
+    "0x68ef53": "lea    rcx,[rdx+0x20]",
+    "0x69ba53": "imul   rax,rax,0x5c",
+    "0xcc219e": "add    eax,0x64",
+    "0xcc21a3": "imul   ecx,DWORD PTR [rbp-0x38]",
+    "0xcc21be": "lea    eax,[rbx+rax*1]",
+    "0x5d8185": "jge    5d818d"
+  },
+  "factorXParsedOffset": "0x30",
+  "factorXScalarPrefix": "wrap32(X*sampledFirst)/100",
+  "nextNativeAdjustment": "cc214e arithmetic and cc2040 local flow recovered; native container implementations/data unknown",
+  "sameCommitConfigEvidence": "phase7-config-map.json",
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "liveLoadObserved": false,
+  "final701DamageKnown": false,
+  "unityIdJoinEstablished": false
+}

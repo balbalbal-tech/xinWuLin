@@ -1,0 +1,307 @@
+{
+  "status": "PASS_SOURCE_BYTES_AND_CONDITIONAL_ARITHMETIC_ONLY",
+  "repository": "balbalbal-tech/gs",
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourcePins": [
+    {
+      "repositoryPath": "script/skill/普通攻击/npc普通攻击.lua",
+      "bytes": 936,
+      "gitBlob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f"
+    },
+    {
+      "repositoryPath": "settings/skill/missles.txt",
+      "bytes": 23463,
+      "gitBlob": "d25c89285a1a86bfbe222ca75333d10b6f28d59d",
+      "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870"
+    },
+    {
+      "repositoryPath": "settings/skill/skills.txt",
+      "bytes": 470245,
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "repositoryPath": "script/skill/skillfunctions.lua",
+      "bytes": 7016,
+      "gitBlob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818"
+    },
+    {
+      "repositoryPath": "settings/npcs.txt",
+      "bytes": 699994,
+      "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    }
+  ],
+  "sourceLinePins": [
+    {
+      "path": "script/skill/普通攻击/npc普通攻击.lua",
+      "line": 31,
+      "sha256OfLineGbk": "eaef9f8a488242f1d6c7823c92523261ff4111b560c9519e92b53c5a90ee37d5",
+      "text": "{magic=\"damage_life\","
+    },
+    {
+      "path": "script/skill/普通攻击/npc普通攻击.lua",
+      "line": 32,
+      "sha256OfLineGbk": "3e80f2f8ee03f61a289979c077aad7e3a6e66811d682f2cdd696239c429ebd06",
+      "text": "damage_factor_x={{1,50},{20,1000}},"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 95,
+      "sha256OfLineGbk": "76148aee36e566d01dab733c7eb98e14d97c09a155ffdb8f963e2533922121d0",
+      "text": "function Line(x, x1, y1, x2, y2)"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 100,
+      "sha256OfLineGbk": "68cebcd0e044acec263a1fa2f31ad230cad9238b44354eaeb3a54e3341915f45",
+      "text": "return (y2 - y1) * (x - x1)/(x2 - x1) + y1"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 138,
+      "sha256OfLineGbk": "c39bb638613be632cd804e9af761f3aa21f3056f2e4b2ecbc1317e222ff46458",
+      "text": "points[i][3] = Line"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 213,
+      "sha256OfLineGbk": "280887e9153422321ceeb74bad0e2a1bb1f7cbbd81ca4dbdfc70112a69fd8d01",
+      "text": "{\"damage_factor_x\",\t\t\t0},"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 221,
+      "sha256OfLineGbk": "b6983d043b4fbb941c5c4e971a3b14339971f5795cff4a13aa5374268ec75d0d",
+      "text": "{\"probability_factor_d\",\t100},"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 222,
+      "sha256OfLineGbk": "6e0c627cd8d8214c8af581a61b7bd3e4955e936c11ef8e49748579d872322ef6",
+      "text": "{\"probability_factor_x\",\t100},"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "line": 231,
+      "sha256OfLineGbk": "436e259e3a6db2e3796f6ac85ed5dc907632d3b9198274009f75f4906328cd48",
+      "text": "value = floor(Link(nlevel,SKILL[sType][nIndex][MAGIC_FACTORS[i][1]]))"
+    }
+  ],
+  "skill701": {
+    "physicalLine": 663,
+    "rowSha256ExcludingNewline": "066755f52e03d328c9d2c387f9c74b2381b4715e79350eea465e7867e8a5a733",
+    "nonemptyFields": {
+      "ID": "701",
+      "Name": "NPC近外功攻击",
+      "MaxLevel": "20",
+      "Faction": "0",
+      "Route": "0",
+      "Series": "7",
+      "Type": "0",
+      "Style1": "0",
+      "Style2": "2",
+      "DamageType": "0",
+      "TargetType": "2",
+      "WeaponLimit": "-1",
+      "HorseLimit": "0",
+      "CastInCity": "0",
+      "CastInLeftKey": "0",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "MissleID": "199",
+      "MissleWaitTime": "6",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "ValidObject": "456",
+      "UseRange": "96",
+      "EffectRadius": "1",
+      "BurstTime": "17",
+      "BurstSpeed": "100",
+      "MissleNum": "1",
+      "LvlSetScript": "\\script\\skill\\普通攻击\\npc普通攻击.lua"
+    }
+  },
+  "missle199": {
+    "physicalLine": 164,
+    "rowSha256ExcludingNewline": "01db8f0641ab18875961050e7de46ba98b905ac01ce58c7e82518fea0b0d3f04",
+    "nonemptyFields": {
+      "ID": "199",
+      "Name": "NPC外功攻击",
+      "Type": "0",
+      "LifeTime": "2",
+      "Height": "1",
+      "Speed": "0",
+      "CollidRangeW": "1",
+      "CollidRangeH": "1",
+      "DamageRangeW": "1",
+      "DamageRangeH": "1",
+      "MoveKind": "0"
+    }
+  },
+  "factorOrderAndDefaults": [
+    [
+      "damage_factor_a",
+      "0"
+    ],
+    [
+      "damage_factor_b",
+      "0"
+    ],
+    [
+      "damage_factor_c",
+      "0"
+    ],
+    [
+      "damage_factor_d",
+      "0"
+    ],
+    [
+      "damage_factor_e",
+      "0"
+    ],
+    [
+      "damage_factor_f",
+      "0"
+    ],
+    [
+      "damage_factor_m",
+      "0"
+    ],
+    [
+      "damage_factor_x",
+      "0"
+    ],
+    [
+      "damage_factor_y",
+      "0"
+    ],
+    [
+      "damage_factor_z",
+      "0"
+    ],
+    [
+      "probability_factor_a",
+      "0"
+    ],
+    [
+      "probability_factor_b",
+      "0"
+    ],
+    [
+      "probability_factor_c",
+      "0"
+    ],
+    [
+      "probability_factor_d",
+      "100"
+    ],
+    [
+      "probability_factor_x",
+      "100"
+    ]
+  ],
+  "conditionalXByLevel": [
+    {
+      "level": 1,
+      "damage_factor_x": 50
+    },
+    {
+      "level": 2,
+      "damage_factor_x": 100
+    },
+    {
+      "level": 3,
+      "damage_factor_x": 150
+    },
+    {
+      "level": 4,
+      "damage_factor_x": 200
+    },
+    {
+      "level": 5,
+      "damage_factor_x": 250
+    },
+    {
+      "level": 6,
+      "damage_factor_x": 300
+    },
+    {
+      "level": 7,
+      "damage_factor_x": 350
+    },
+    {
+      "level": 8,
+      "damage_factor_x": 400
+    },
+    {
+      "level": 9,
+      "damage_factor_x": 450
+    },
+    {
+      "level": 10,
+      "damage_factor_x": 500
+    },
+    {
+      "level": 11,
+      "damage_factor_x": 550
+    },
+    {
+      "level": 12,
+      "damage_factor_x": 600
+    },
+    {
+      "level": 13,
+      "damage_factor_x": 650
+    },
+    {
+      "level": 14,
+      "damage_factor_x": 700
+    },
+    {
+      "level": 15,
+      "damage_factor_x": 750
+    },
+    {
+      "level": 16,
+      "damage_factor_x": 800
+    },
+    {
+      "level": 17,
+      "damage_factor_x": 850
+    },
+    {
+      "level": 18,
+      "damage_factor_x": 900
+    },
+    {
+      "level": 19,
+      "damage_factor_x": 950
+    },
+    {
+      "level": 20,
+      "damage_factor_x": 1000
+    }
+  ],
+  "conditionalLevel2Record": {
+    "type": 10,
+    "damageFactorXOffset": "0x30",
+    "damageFactorX": 100,
+    "otherDamageFactors": 0,
+    "probabilityFactors": [
+      0,
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "meaning": "same-commit bytes and static source deduction; not observed loading or final damage",
+  "luaExecuted": false,
+  "originalExecuted": false,
+  "originalTableCopiedToPublication": false,
+  "unityIdJoinEstablished": false
+}

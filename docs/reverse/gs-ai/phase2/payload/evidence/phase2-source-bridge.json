@@ -1,0 +1,63 @@
+{
+  "status": "ASSOCIATED_RESOURCE_NOT_AUTHENTICATED_AS_LOADED_BY_THIS_ELF",
+  "resource": {
+    "path": "item-usable-initial-write-20261025/build-src/server-business/Online/CombatSkills/Resources/native/skills.txt",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "bytes": 470245,
+    "encoding": "gb18030"
+  },
+  "skillRow": {
+    "physicalLine": 663,
+    "rowSha256ExcludingNewline": "066755f52e03d328c9d2c387f9c74b2381b4715e79350eea465e7867e8a5a733",
+    "nonemptyFields": {
+      "ID": "701",
+      "Name": "NPC近外功攻击",
+      "MaxLevel": "20",
+      "Faction": "0",
+      "Route": "0",
+      "Series": "7",
+      "Type": "0",
+      "Style1": "0",
+      "Style2": "2",
+      "DamageType": "0",
+      "TargetType": "2",
+      "WeaponLimit": "-1",
+      "HorseLimit": "0",
+      "CastInCity": "0",
+      "CastInLeftKey": "0",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "MissleID": "199",
+      "MissleWaitTime": "6",
+      "MisslesForm": "1",
+      "MissleReferenceFrame": "1",
+      "MissleGenerateOrder": "2",
+      "ValidObject": "456",
+      "UseRange": "96",
+      "EffectRadius": "1",
+      "BurstTime": "17",
+      "BurstSpeed": "100",
+      "MissleNum": "1",
+      "LvlSetScript": "\\script\\skill\\普通攻击\\npc普通攻击.lua"
+    }
+  },
+  "nativeEvidence": {
+    "runtimeConversion": "0x5bfcb6 scans attrs0x145..148 and0x149..14c; no live attribute values",
+    "commandPacking": "0x5af4fa..0x5af538 packs actor+0x1388/+0x138a, not the requested id necessarily",
+    "wire": "0x64935a copies packed p3 directly; does not remap IDs",
+    "template": "input key -> actor+0x1380 -> 0x4d48ce -> 0x649729 packet+0x13",
+    "resendException": "0x5af04e sends raw queued p1..p5, bypassing ordinary normalization",
+    "missleWire": "0x64ae3e opcode0x2b skill ID=low16 KSkill v10(0), proven getter+8",
+    "templateKey": "0x5f6eec hashes ASCII-normalized original name bytes via0x4b306a, NOT physical row"
+  },
+  "notEstablished": [
+    "native resource loaded by this binary revision",
+    "701 ->11971 runtime conversion",
+    "native template -> Unity2006..2009 identity mapping",
+    "external gateway or migration conversion presence/absence",
+    "GS/Unity build compatibility",
+    "associated source file loaded by this build or resulting native keys joined to Unity"
+  ],
+  "originalExecuted": false,
+  "tableOrLuaExecuted": false
+}

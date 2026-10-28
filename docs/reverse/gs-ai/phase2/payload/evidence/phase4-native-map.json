@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseVerification": {
+    "status": "PASS",
+    "functions": 185,
+    "asmBytesCompared": 149466,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "phase4Edges": [
+    {
+      "call": "0x7297f4",
+      "target": "0x4d483a",
+      "bytes": "e841b0daff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x729845",
+      "target": "0x60abe0",
+      "bytes": "e89613eeff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x7298a5",
+      "target": "0x64844a",
+      "bytes": "e8a0ebf1ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x72995f",
+      "target": "0x5e0a46",
+      "bytes": "e8e270ebff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x729979",
+      "target": "0x58ba7e",
+      "bytes": "e80021e6ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x71f75c",
+      "target": "0x60abe0",
+      "bytes": "e87fb4eeff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x727a80",
+      "target": "0x60abe0",
+      "bytes": "e85b31eeff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5c3161",
+      "target": "0x60abe0",
+      "bytes": "e87a7a0400",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5c3252",
+      "target": "0x5e0a46",
+      "bytes": "e8efd70100",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b6034",
+      "target": "0x5d6f4c",
+      "bytes": "e8130f0200",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b6083",
+      "target": "0x5c5d52",
+      "bytes": "e8cafc0000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b6097",
+      "target": "0x5d6f4c",
+      "bytes": "e8b00e0200",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b6115",
+      "target": "0x5d6f4c",
+      "bytes": "e8320e0200",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5e1eee",
+      "target": "0x4ca0a4",
+      "bytes": "e8b181eeff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x4ca1d9",
+      "target": "0x44b538",
+      "bytes": "e85a13f8ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x4ca256",
+      "target": "0x44b538",
+      "bytes": "e8dd12f8ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x60b004",
+      "target": "0x7edc15",
+      "bytes": "e80c2c1e00",
+      "instructionVerified": true
+    }
+  ],
+  "exactDynamicSymbols": [
+    {
+      "mangled": "_ZN17KSpecialAttribute18DamageLifeDirectlyEiP4KNpci",
+      "demangled": "KSpecialAttribute::DamageLifeDirectly(int, KNpc*, int)",
+      "va": "0x7297b4",
+      "bytes": 468,
+      "sha256": "0aad8d9d504384d13ca5e8839a556e1a0e21f30a4772abac7a5c0136404c7261"
+    },
+    {
+      "mangled": "_ZN17KSpecialAttribute28DamageLifePercentWhenDoSkillEiP4KNpci",
+      "demangled": "KSpecialAttribute::DamageLifePercentWhenDoSkill(int, KNpc*, int)",
+      "va": "0x71f6b2",
+      "bytes": 185,
+      "sha256": "2364d0a8ac40ca111008ef4d7036b54d14ae28d57f766f08f0340be139ca18fe"
+    },
+    {
+      "mangled": "_ZN17KSpecialAttribute26DamageLifePointWhenDoSkillEiP4KNpci",
+      "demangled": "KSpecialAttribute::DamageLifePointWhenDoSkill(int, KNpc*, int)",
+      "va": "0x7279d6",
+      "bytes": 185,
+      "sha256": "72ad000d176651cc83537faeb0b76d5043c0d1f2855414c6829e813feae282d4"
+    }
+  ],
+  "callbackLiterals": [
+    {
+      "va": "0x139ca00",
+      "bytes": "64646400",
+      "text": "ddd"
+    },
+    {
+      "va": "0x139ca04",
+      "bytes": "4f6e4875727400",
+      "text": "OnHurt"
+    }
+  ],
+  "scope": "direct-life handler, bounded scalar/postwrite excerpts, and valid-pointer distance; not complete ordinary damage formula",
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "productionBound": false,
+  "gs701ToUnity11971Established": false,
+  "notUniversalOrdering": "missile candidate notification precedes receiver; DamageLifeDirectly records then notifies AFTER attr write request"
+}

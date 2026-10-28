@@ -1,0 +1,47 @@
+{
+  "status": "REVIEWABLE_STATIC_RECOVERY_PHASE4_NOT_PRODUCTION",
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readOrder": [
+    "PHASE4.md",
+    "RECOVERED_ATTRIBUTE_FEEDBACK.pseudo.cpp",
+    "RecoveredAttributeLeaves.cs"
+  ],
+  "evidenceVerifier": "verify_phase4.py",
+  "nativeEvidence": "evidence/phase4-native-map.json",
+  "verified": {
+    "status": "PASS",
+    "functions": 185,
+    "asmBytesCompared": 149466,
+    "phase4Edges": 17,
+    "exactNamedFunctions": 3,
+    "originalExecuted": false
+  },
+  "pureTests": {
+    "status": "PASS",
+    "checks": 438206,
+    "generatedArithmeticVectors": 12000,
+    "signedByteQueueVectors": 65536,
+    "packetCommands": 256,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic/queue/packet/form/delay/hash/three-candidate feedback/attribute-prefix leaves only; hypothetical conversion is NOT data proof"
+  },
+  "completeLocalControlFlow": [
+    "0x7297b4",
+    "0x4ca0a4 valid-pointer path",
+    "0x5d6f4c"
+  ],
+  "boundedExcerpts": [
+    "0x60abe0..0x60acf7 attribute write prefix",
+    "0x60ade5..0x60aef2 attribute2 postwrite",
+    "0x5c3062..0x5c3139 raw request arithmetic"
+  ],
+  "ordinaryEffectBoundary": "0x5c5d52 remains unknown; not disassembled whole",
+  "actualFinalHpDeltaEstablished": false,
+  "gs701EffectValuesAuthenticated": false,
+  "unityBuildAndIdJoinEstablished": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "productionBound": false
+}

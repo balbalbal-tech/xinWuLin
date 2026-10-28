@@ -1,0 +1,61 @@
+{
+  "status": "REVIEWABLE_STATIC_RECOVERY_PHASE3_NOT_PRODUCTION",
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readOrder": [
+    "PHASE3.md",
+    "RECOVERED_HIT_FEEDBACK.pseudo.cpp",
+    "RecoveredHitFeedbackLeaves.cs"
+  ],
+  "evidenceVerifier": "verify_phase3.py",
+  "nativeEvidence": "evidence/phase3-native-map.json",
+  "verified": {
+    "status": "PASS",
+    "functions": 178,
+    "asmBytesCompared": 145941,
+    "phase3DirectEdges": 24,
+    "queryName": "GetWhoHitNpcMost",
+    "originalExecuted": false
+  },
+  "pureTests": {
+    "status": "PASS",
+    "checks": 414201,
+    "generatedArithmeticVectors": 12000,
+    "signedByteQueueVectors": 65536,
+    "packetCommands": 256,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic/queue/packet/form/delay/hash/three-candidate feedback leaves only; hypothetical conversion is NOT data proof"
+  },
+  "functionCompleteness": {
+    "completeLocalControlFlow": [
+      "0xe250ba",
+      "0xe27224",
+      "0xe275c4",
+      "0x58ba7e",
+      "0xe08d96",
+      "0xe09c58",
+      "0x5e1f5c",
+      "0x5e1db8"
+    ],
+    "boundedExcerptsOnly": [
+      "0xe26631 within 0xe25d96",
+      "0x5e15ca..0x5e172f within 0x5e0a46"
+    ],
+    "pinnedPartial": [
+      "0xe2494c",
+      "0xe2525c",
+      "0xe25d96",
+      "0xe26cbe",
+      "0x5b4484",
+      "0x5b5dfc"
+    ]
+  },
+  "queryName": "GetWhoHitNpcMost",
+  "nativeExecuted": false,
+  "luaExecuted": false,
+  "productionBound": false,
+  "damageFormulaRecovered": false,
+  "unityBuildAndIdJoinEstablished": false,
+  "frozenPhase1Unmodified": true
+}

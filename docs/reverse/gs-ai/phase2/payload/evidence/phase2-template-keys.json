@@ -1,0 +1,64 @@
+{
+  "status": "CONDITIONAL_NAME_BYTE_HASHES_NOT_UNITY_IDENTITIES",
+  "file": {
+    "path": "item-usable-initial-write-20261025/build-src/server-business/Online/CombatTestMap/Resources/npcs.original.txt",
+    "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+  },
+  "nativeLoader": "0x5f6eec",
+  "nameHash": "0x4b306a, lowerAscii via0xf64d1c",
+  "pairConstruction": "0x5f7ce4 ->0x5fe23c: key=nameHash,value+0=tableRow",
+  "unsignedComparator": "0x45d3a8 uses SETB",
+  "rows": [
+    {
+      "physicalLine": 3601,
+      "name": "辽国探子",
+      "rawNameHex": "c1c9b9faccbdd7d3",
+      "rawRowSha256": "c424d715d9c99d6a15ae2d0973005869b302d98bd0109b9423f39b47cff976e0",
+      "computedKeyU32": 212836017,
+      "computedKeyHex": "0x0caf9eb1",
+      "matchingKeyPhysicalLinesInAssociatedFile": [
+        3601
+      ],
+      "runtimeObserved": false
+    },
+    {
+      "physicalLine": 3602,
+      "name": "海东青",
+      "rawNameHex": "baa3b6abc7e0",
+      "rawRowSha256": "a7a40b2172374ec7f48514acf6a809bb0cb9f0696aada76ac710f2573c090f15",
+      "computedKeyU32": 2301052549,
+      "computedKeyHex": "0x89274685",
+      "matchingKeyPhysicalLinesInAssociatedFile": [
+        3602
+      ],
+      "runtimeObserved": false
+    },
+    {
+      "physicalLine": 3603,
+      "name": "巴图鲁",
+      "rawNameHex": "b0cdcdbcc2b3",
+      "rawRowSha256": "ef2dee5abb9033c45ddf09dfd50b1f61e69c67a53168bc7c6a0cbeb324e043be",
+      "computedKeyU32": 2547168941,
+      "computedKeyHex": "0x97d2b6ad",
+      "matchingKeyPhysicalLinesInAssociatedFile": [
+        3603
+      ],
+      "runtimeObserved": false
+    },
+    {
+      "physicalLine": 3605,
+      "name": "辽国捕鹰使者",
+      "rawNameHex": "c1c9b9fab2b6d3a5cab9d5df",
+      "rawRowSha256": "e81546a7bd213abb9feebb55c1e6db2263cff18fa8f68ac49bf8794cbfc73ded",
+      "computedKeyU32": 1753842229,
+      "computedKeyHex": "0x68898235",
+      "matchingKeyPhysicalLinesInAssociatedFile": [
+        3605
+      ],
+      "runtimeObserved": false
+    }
+  ],
+  "inputActuallyLoadedByPinnedElf": "UNESTABLISHED",
+  "unityBridge": "UNESTABLISHED",
+  "originalExecuted": false
+}

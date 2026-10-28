@@ -1,0 +1,248 @@
+{
+  "status": "PASS",
+  "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseVerification": {
+    "status": "PASS",
+    "functions": 190,
+    "asmBytesCompared": 152244,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "newFdePins": [
+    {
+      "start": "0x4b9edc",
+      "endExclusive": "0x4b9eed",
+      "bytes": 17,
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1",
+      "fileOffset": "0xb9edc",
+      "localPseudoComplete": true
+    },
+    {
+      "start": "0x4b9eee",
+      "endExclusive": "0x4b9f07",
+      "bytes": 25,
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "fileOffset": "0xb9eee",
+      "localPseudoComplete": true
+    },
+    {
+      "start": "0x4d4a00",
+      "endExclusive": "0x4d4a20",
+      "bytes": 32,
+      "sha256": "e984d08b6c867a672e94caf1f08ad7981f867e51d69900e6b8da8671ec5e5360",
+      "fileOffset": "0xd4a00",
+      "localPseudoComplete": true
+    },
+    {
+      "start": "0x5c372a",
+      "endExclusive": "0x5c3a54",
+      "bytes": 810,
+      "sha256": "599518a0d5d589e95735846c1771ddf60a49aece409997168daf45e37cd7c7d3",
+      "fileOffset": "0x1c372a",
+      "localPseudoComplete": true
+    },
+    {
+      "start": "0x6c2ae6",
+      "endExclusive": "0x6c3228",
+      "bytes": 1858,
+      "sha256": "2a88a9f3a567d4ba8ffe765fa18e44c1f6c513ab3f1b7cfb4fe811fb7e5802fd",
+      "fileOffset": "0x2c2ae6",
+      "localPseudoComplete": false
+    },
+    {
+      "start": "0xf628c6",
+      "endExclusive": "0xf62903",
+      "bytes": 61,
+      "sha256": "1ec613f3a46558ae519f0f67bcb5546e6346338bcab093abd2022e9cf8bd4c26",
+      "fileOffset": "0xb628c6",
+      "localPseudoComplete": true
+    }
+  ],
+  "newDirectEdges": [
+    {
+      "pc": "0x5b5e83",
+      "target": "0x4b9edc",
+      "bytes": "e85440f0ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5f23",
+      "target": "0x60abe0",
+      "bytes": "e8b84c0500",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5f5a",
+      "target": "0x60e794",
+      "bytes": "e835880500",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b5fd3",
+      "target": "0x5c372a",
+      "bytes": "e852d70000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b6101",
+      "target": "0x5c4904",
+      "bytes": "e8fee70000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b617f",
+      "target": "0x5c4008",
+      "bytes": "e884de0000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b61a2",
+      "target": "0x6c2ae6",
+      "bytes": "e83fc91000",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b6202",
+      "target": "0xb17e64",
+      "bytes": "e85d1c5600",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5b6262",
+      "target": "0xb17e64",
+      "bytes": "e8fd1b5600",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c383c",
+      "target": "0x44bee8",
+      "bytes": "e8a786e8ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c3894",
+      "target": "0x4d4a00",
+      "bytes": "e86711f1ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c38d1",
+      "target": "0x4d4a00",
+      "bytes": "e82a11f1ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c3941",
+      "target": "0x5ffb94",
+      "bytes": "e84ec20300",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c3967",
+      "target": "0x76997c",
+      "bytes": "e810601a00",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c398f",
+      "target": "0x4f3e80",
+      "bytes": "e8ec04f3ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x5c3a05",
+      "target": "0x44bee8",
+      "bytes": "e8de84e8ff",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x4d4a10",
+      "target": "0xf628c6",
+      "bytes": "e8b1dea800",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6c2f97",
+      "target": "0x710f22",
+      "bytes": "e886df0400",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6c3049",
+      "target": "0x70f3a4",
+      "bytes": "e856c30400",
+      "decodedInstruction": true
+    },
+    {
+      "pc": "0x6c30bc",
+      "target": "0x60b5cc",
+      "bytes": "e80b85f4ff",
+      "decodedInstruction": true
+    }
+  ],
+  "scalarInstructions": {
+    "0x5b5ead": "cmp    DWORD PTR [rbp-0x60],0x16e",
+    "0x5b5ff3": "and    eax,0x50aff",
+    "0x5b6267": "mov    eax,0x1",
+    "0x5b5f5f": "mov    eax,0x0",
+    "0x5b5ee9": "cmp    DWORD PTR [rbp-0x14],0x9",
+    "0x5b5eef": "cmp    DWORD PTR [rbp-0x14],0xb",
+    "0x5b5ef5": "cmp    DWORD PTR [rbp-0x14],0xd",
+    "0x5b5efb": "cmp    DWORD PTR [rbp-0x14],0x10",
+    "0x5b5f01": "cmp    DWORD PTR [rbp-0x14],0x12",
+    "0x5c384e": "idiv   ecx",
+    "0x5c3a17": "idiv   ecx",
+    "0x5c39be": "sar    eax,0x10",
+    "0x5c39cb": "and    eax,0xffff",
+    "0x4b9ee8": "mov    eax,DWORD PTR [rax+0xc]",
+    "0x4b9f00": "and    eax,0x200",
+    "0x4d4a18": "setl   al",
+    "0xf628d9": "imul   eax,eax,0xf25",
+    "0xf628df": "add    eax,0x7385",
+    "0xf628f5": "div    DWORD PTR [rbp-0x4]",
+    "0xf628d1": "je     f628fc"
+  },
+  "originalColumnLinks": [
+    {
+      "label": "Style1",
+      "stringVa": "0x13b4175",
+      "stringBytes": "5374796c653100",
+      "leaPc": "0x6a5b88",
+      "leaBytes": "488d15e6e5d000",
+      "destinationOffset": "0x20",
+      "destinationFormula": "skill+0x20",
+      "offsetInstructionPc": "0x6a5b6f",
+      "offsetInstruction": "add    rdx,0x20",
+      "tableVirtualCallPc": "0x6a5b92",
+      "tableVslot": "0x48",
+      "sourceFunction": "0x6a59b6",
+      "scope": "original table-column label and output-pointer expression; not a DWARF member declaration"
+    },
+    {
+      "label": "DamageType",
+      "stringVa": "0x13b4183",
+      "stringBytes": "44616d6167655479706500",
+      "leaPc": "0x6a5bf6",
+      "leaBytes": "488d1586e5d000",
+      "destinationOffset": "0x28",
+      "destinationFormula": "skill+0x28",
+      "offsetInstructionPc": "0x6a5bdd",
+      "offsetInstruction": "add    rdx,0x28",
+      "tableVirtualCallPc": "0x6a5c00",
+      "tableVslot": "0x48",
+      "sourceFunction": "0x6a59b6",
+      "scope": "original table-column label and output-pointer expression; not a DWARF member declaration"
+    }
+  ],
+  "lcgStateVa": "0x1e9cda0",
+  "liveSeedUnknown": true,
+  "effectDispatchPseudo": "complete local 5b5dfc control flow; native callee bodies remain explicit",
+  "ordinaryDamageFormulaRecovered": false,
+  "gs701RuntimeLevelDataKnown": false,
+  "originalExecuted": false,
+  "originalRngExecuted": false,
+  "luaExecuted": false,
+  "unityIdJoinEstablished": false
+}

@@ -1,0 +1,33 @@
+{
+  "status": "REVIEWABLE_STATIC_RECOVERY_PHASE6_NOT_PRODUCTION",
+  "readOrder": [
+    "PHASE6.md",
+    "RECOVERED_EFFECT_DISPATCH.pseudo.cpp",
+    "RecoveredEffectDispatchLeaves.cs"
+  ],
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "verificationAtPhase6Cut": {
+    "status": "PASS",
+    "functions": 190,
+    "asmBytesCompared": 152244,
+    "newFdePins": 6,
+    "newDirectEdges": 20,
+    "originalExecuted": false,
+    "originalRngExecuted": false
+  },
+  "pureTests": {
+    "status": "PASS",
+    "checks": 534254,
+    "generatedArithmeticVectors": 12000,
+    "signedByteQueueVectors": 65536,
+    "packetCommands": 256,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic/queue/packet/form/delay/hash/three-candidate feedback/attribute-prefix/effect-dispatch/injected-RNG leaves only; hypothetical conversion is NOT data proof"
+  },
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "productionBound": false,
+  "unityIdJoinEstablished": false
+}

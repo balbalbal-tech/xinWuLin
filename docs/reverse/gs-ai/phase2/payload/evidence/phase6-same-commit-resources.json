@@ -1,0 +1,97 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "requestedRevision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "rootSelected": [
+    {
+      "path": "SO2GameSvrD",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+      "size": 4940324,
+      "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/dc8bf07d56e203fba4999f2c08d2f87ad8c903cc"
+    },
+    {
+      "path": "script",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5319ec7381b0392c9d400caf8fd8d064961db646",
+      "url": "https://api.github.com/repos/balbalbal-tech/gs/git/trees/5319ec7381b0392c9d400caf8fd8d064961db646"
+    },
+    {
+      "path": "settings",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e812d8b278d1877bd6653133e1e1a97da4bcfc7d",
+      "url": "https://api.github.com/repos/balbalbal-tech/gs/git/trees/e812d8b278d1877bd6653133e1e1a97da4bcfc7d"
+    }
+  ],
+  "settingsTree": {
+    "sha": "e812d8b278d1877bd6653133e1e1a97da4bcfc7d",
+    "truncated": false,
+    "totalEntries": 1694,
+    "selected": [
+      {
+        "path": "npcs.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+        "size": 699994,
+        "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/5e5d855977571fe3d577b615a24ab88ab1d15c57"
+      },
+      {
+        "path": "skill/missles.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d25c89285a1a86bfbe222ca75333d10b6f28d59d",
+        "size": 23463,
+        "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/d25c89285a1a86bfbe222ca75333d10b6f28d59d"
+      },
+      {
+        "path": "skill/skills.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+        "size": 470245,
+        "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+      }
+    ]
+  },
+  "scriptTree": {
+    "sha": "5319ec7381b0392c9d400caf8fd8d064961db646",
+    "truncated": false,
+    "totalEntries": 9864,
+    "selected": [
+      {
+        "path": "skill/普通攻击/npc普通攻击.lua",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+        "size": 936,
+        "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/4960409a88bb3f69334567ae7d5e0c1b6547aec7"
+      },
+      {
+        "path": "skill/skillfunctions.lua",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2df0ce373692db6a3e2b807351070e50c304bce7",
+        "size": 7016,
+        "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/2df0ce373692db6a3e2b807351070e50c304bce7"
+      }
+    ]
+  },
+  "meaning": "same-commit tree co-presence only, not live deployment/load or Unity identity",
+  "blobTextReadBlocked": {
+    "action": "github_fetch GET /git/blobs/<sha>",
+    "sha": [
+      "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+      "d25c89285a1a86bfbe222ca75333d10b6f28d59d"
+    ],
+    "errorCode": "INVALID_ARGUMENT",
+    "reason": "GitHub Fetch only accepts UTF-8 text",
+    "bodyObtained": false,
+    "originalExecuted": false,
+    "resolvedBy": "github_fetch_file documented encoding=base64 on exact authorized repo/path/ref; returned UTF-8 transcoding reversed to GBK and exact Git blobs matched",
+    "currentBlocker": false
+  },
+  "rootApiResponseSha": "5988037fa7f800370581c30c23d3b12a37655a9c"
+}

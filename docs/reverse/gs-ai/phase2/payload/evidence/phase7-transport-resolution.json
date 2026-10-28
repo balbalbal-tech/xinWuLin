@@ -1,0 +1,24 @@
+{
+  "formatFailureOnly": true,
+  "permissionDenied": false,
+  "supportedRoute": "github_fetch_file encoding=base64 with exact path and fixed ref",
+  "returnedEncoding": "base64 of UTF-8 transcoded text; direct decoded bytes did NOT match",
+  "exactOriginalRecovery": "UTF-8 decode then GBK encode preserving CRLF; exact original Git blob matches",
+  "originalBytePins": [
+    {
+      "name": "npcLua",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+      "gitBlob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7"
+    },
+    {
+      "name": "missles",
+      "bytes": 23463,
+      "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870",
+      "gitBlob": "d25c89285a1a86bfbe222ca75333d10b6f28d59d"
+    }
+  ],
+  "originalInputsExcludedFromPublication": true,
+  "originalExecuted": false,
+  "luaExecuted": false
+}

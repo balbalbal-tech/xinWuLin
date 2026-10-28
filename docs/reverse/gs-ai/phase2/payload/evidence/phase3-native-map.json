@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseVerification": {
+    "status": "PASS",
+    "functions": 178,
+    "asmBytesCompared": 145941,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "phase3DirectEdges": [
+    {
+      "call": "0xe23a9a",
+      "target": "0xe2494c",
+      "bytes": "e8ad0e0000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24c5c",
+      "target": "0xe250ba",
+      "bytes": "e859040000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24dc2",
+      "target": "0xe250ba",
+      "bytes": "e8f3020000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24e69",
+      "target": "0xe250ba",
+      "bytes": "e84c020000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe25194",
+      "target": "0xe2525c",
+      "bytes": "e8c3000000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe2523c",
+      "target": "0xe26cbe",
+      "bytes": "e87d1a0000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24ccd",
+      "target": "0xe27224",
+      "bytes": "e852250000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24e26",
+      "target": "0xe27224",
+      "bytes": "e8f9230000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe24ecd",
+      "target": "0xe27224",
+      "bytes": "e852230000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe27274",
+      "target": "0xe25d96",
+      "bytes": "e81debffff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe265b4",
+      "target": "0x69e64c",
+      "bytes": "e8938087ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe2664c",
+      "target": "0x58ba7e",
+      "bytes": "e82d5476ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe267d4",
+      "target": "0x5b4484",
+      "bytes": "e8abdc78ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe26882",
+      "target": "0x5b4484",
+      "bytes": "e8fddb78ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe269b6",
+      "target": "0x5b4484",
+      "bytes": "e8c9da78ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe26a59",
+      "target": "0x5b4484",
+      "bytes": "e826da78ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b535f",
+      "target": "0x5b5dfc",
+      "bytes": "e8980a0000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5b53b1",
+      "target": "0x5b5dfc",
+      "bytes": "e8460a0000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe09c94",
+      "target": "0x5e1f5c",
+      "bytes": "e8c3827dff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe09d47",
+      "target": "0x4b9eca",
+      "bytes": "e87e016bff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe09d5d",
+      "target": "0x4d48bc",
+      "bytes": "e85aab6cff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x9de98b",
+      "target": "0x5e1f5c",
+      "bytes": "e8cc35c0ff",
+      "instructionVerified": true
+    },
+    {
+      "call": "0x5e17bb",
+      "target": "0x5e1db8",
+      "bytes": "e8f8050000",
+      "instructionVerified": true
+    },
+    {
+      "call": "0xe2761e",
+      "target": "0x6d85f4",
+      "bytes": "e8d10f8bff",
+      "instructionVerified": true
+    }
+  ],
+  "activeAiSlots": [
+    {
+      "va": "0x1c25ad8",
+      "target": "0xe08d96",
+      "bytes": "968de00000000000"
+    },
+    {
+      "va": "0x1c25b18",
+      "target": "0xe09c58",
+      "bytes": "589ce00000000000"
+    }
+  ],
+  "eventMember": {
+    "ctor": "0xdfcec0",
+    "tokenWrite": "0xdfceee",
+    "memberOffset": "0x20",
+    "token": "0x49",
+    "adjustor": 0,
+    "resolvedVslot": "0x48",
+    "resolvedTarget": "0xe09c58"
+  },
+  "originalQueryName": {
+    "pairVa": "0x1e97a00",
+    "pairBytes": "5676460100000000f2e89d0000000000",
+    "stringVa": "0x1467656",
+    "stringBytes": "47657457686f4869744e70634d6f737400",
+    "name": "GetWhoHitNpcMost",
+    "wrapperVa": "0x9de8f2",
+    "scope": "original static name/function pair and wrapper call verified; registration execution not observed"
+  },
+  "criticalInstructions": [
+    {
+      "pc": "0xe2724b",
+      "instruction": "mov    DWORD PTR [rax+0x8c],0x2"
+    },
+    {
+      "pc": "0xe2763d",
+      "instruction": "mov    DWORD PTR [rax+0x8c],0x3"
+    },
+    {
+      "pc": "0x58bc31",
+      "instruction": "cmp    DWORD PTR [rbp-0x1c],0x8"
+    },
+    {
+      "pc": "0xe08ed1",
+      "instruction": "mov    DWORD PTR [rax+0xf20],edx"
+    },
+    {
+      "pc": "0xe09d50",
+      "instruction": "mov    DWORD PTR [rdx+0xefc],eax"
+    },
+    {
+      "pc": "0xe09d66",
+      "instruction": "mov    DWORD PTR [rdx+0xf00],eax"
+    },
+    {
+      "pc": "0x5e1fa0",
+      "instruction": "cwde"
+    },
+    {
+      "pc": "0x5e1fa6",
+      "instruction": "imul   ecx,eax"
+    },
+    {
+      "pc": "0x5e1fdf",
+      "instruction": "jle    5e1fed"
+    },
+    {
+      "pc": "0x5e1ff1",
+      "instruction": "cmp    DWORD PTR [rbp-0x8],0x2"
+    },
+    {
+      "pc": "0x5e15f9",
+      "instruction": "mov    DWORD PTR [rbp-0x44],eax"
+    },
+    {
+      "pc": "0x5e166a",
+      "instruction": "cwde"
+    },
+    {
+      "pc": "0x5e1671",
+      "instruction": "jge    5e1691"
+    },
+    {
+      "pc": "0x5e168c",
+      "instruction": "mov    WORD PTR [rax+rcx*2+0xc],dx"
+    },
+    {
+      "pc": "0x5e1eaa",
+      "instruction": "cmp    eax,0x10e"
+    }
+  ],
+  "originalExecuted": false,
+  "nativeEmulated": false,
+  "luaExecuted": false,
+  "unityBuildOrIdJoinEstablished": false,
+  "damageFormulaRecovered": false,
+  "scope": "bounded control-flow and scalar translations; whole candidate traversal/effect execution not claimed"
+}

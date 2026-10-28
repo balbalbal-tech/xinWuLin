@@ -1,0 +1,39 @@
+{
+  "status": "REVIEWABLE_STATIC_RECOVERY_PHASE5_NOT_PRODUCTION",
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readOrder": [
+    "PHASE5.md",
+    "RECOVERED_EFFECT_TAIL.pseudo.cpp"
+  ],
+  "evidenceVerifier": "verify_phase5.py",
+  "sliceExtractor": "slice_recover.py",
+  "nativeEvidence": "evidence/phase5-native-map.json",
+  "verified": {
+    "status": "PASS",
+    "priorBoundedFunctions": 185,
+    "priorAsmBytes": 149466,
+    "slices": 10,
+    "sliceBytesIncludingOverlap": 2549,
+    "newDirectEdges": 8,
+    "originalExecuted": false
+  },
+  "pureTests": {
+    "status": "PASS",
+    "checks": 450209,
+    "generatedArithmeticVectors": 12000,
+    "signedByteQueueVectors": 65536,
+    "packetCommands": 256,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic/queue/packet/form/delay/hash/three-candidate feedback/attribute-prefix leaves only; hypothetical conversion is NOT data proof"
+  },
+  "completeness": "bounded excerpts only; no whole ordinary-effect function restoration",
+  "fullFunctionDumpRetained": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "productionBound": false,
+  "gs701ActualDamageKnown": false,
+  "unityIdJoinEstablished": false,
+  "frozenPhase1FileHashesRechecked": 97
+}

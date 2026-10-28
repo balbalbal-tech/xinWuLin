@@ -1,0 +1,56 @@
+{
+  "status": "REVIEWABLE_STATIC_RECOVERY_PHASE7_NOT_PRODUCTION",
+  "inputDerivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readOrder": [
+    "PHASE2.md",
+    "PHASE3.md",
+    "PHASE4.md",
+    "PHASE5.md",
+    "PHASE6.md",
+    "PHASE7.md"
+  ],
+  "currentFocus": [
+    "RECOVERED_CONFIG_BINDING.pseudo.cpp",
+    "RECOVERED_EFFECT_DISPATCH.pseudo.cpp"
+  ],
+  "nativeVerification": {
+    "status": "PASS",
+    "functions": 198,
+    "asmBytesCompared": 157301,
+    "additionalSlices": 3,
+    "additionalSliceBytesIncludingOverlap": 799,
+    "newDirectEdges": 14,
+    "originalExecuted": false,
+    "luaExecuted": false
+  },
+  "totalLargeFunctionSlices": 13,
+  "sliceBytesIncludingOverlap": 3348,
+  "pureTests": {
+    "status": "PASS",
+    "checks": 558258,
+    "generatedArithmeticVectors": 12000,
+    "signedByteQueueVectors": 65536,
+    "packetCommands": 256,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic/queue/packet/form/delay/hash/three-candidate feedback/attribute-prefix/effect-dispatch/injected-RNG leaves only; hypothetical conversion is NOT data proof"
+  },
+  "configVerification": {
+    "status": "PASS",
+    "exactOriginalByteFiles": 5,
+    "conditionalArithmeticLevels": 20,
+    "luaExecuted": false,
+    "originalExecuted": false,
+    "unityIdJoinEstablished": false
+  },
+  "sameCommitResourcesProven": true,
+  "liveLoadingProven": false,
+  "fullOrdinaryDamageRecovered": false,
+  "final701DamageKnown": false,
+  "unityIdJoinEstablished": false,
+  "productionBound": false,
+  "originalExecuted": false,
+  "luaExecuted": false,
+  "boundedStop": "cc214e arithmetic and cc2040 local lookup recovered; opaque native containers and later receiver mitigation stay explicit"
+}
