@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "newCompiledWrapperFdes": 4,
+  "totalSourceBytes": 290,
+  "conditionalBranches": 6,
+  "callSites": 4,
+  "criticalInstructions": 13,
+  "callerSlices": 3,
+  "callerBytes": 126,
+  "rootRelocationsVerified": 1,
+  "requiredBoundarySignatures": 10,
+  "storageRootAddressSignatures": 9,
+  "unexpandedDynamicCallbacks": 1,
+  "threeCurrentReadsPinned": true,
+  "callbackBeforeBothWritesPinned": true,
+  "callerBoundsNotInGetter": true,
+  "registryRootIsLeaNotPointerRead": true,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

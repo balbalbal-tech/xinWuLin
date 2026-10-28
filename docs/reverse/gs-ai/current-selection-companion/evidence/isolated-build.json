@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "runtime": "8.0.21",
+  "copiedBuild": true,
+  "poisonedAncestorImports": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "emptyNuGetSources": true,
+  "resultJsonExact": true,
+  "resultSha256": "83d2877a5e95781bfd63242d15219cd53ab43c8b05b7d5e3726a30cdde243377",
+  "scenarios": 100,
+  "checks": 266,
+  "strictBoundaryOperations": 305,
+  "sourceInputs": [
+    {
+      "path": "CurrentSelection.Core.csproj",
+      "sha256": "0a4925abdb1b5c51556dcc55b1a0bbca624035597b92c6b4dcce8f1cc85184de"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/CurrentSelectionCore.cs",
+      "sha256": "30d3fe2a03a3cc6748c21294aaf9c68b727dca2b928206e3f67800e638eb1d58"
+    },
+    {
+      "path": "src/SelectionBoundaries.cs",
+      "sha256": "61f71a939a99b47a9537446a6a3cb00e784337cb0d1ad06a9483328834895f58"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "b2a28bf23816000f08548ae6f3734cc85a8bdc95843ddc051a6c4f9a740abdbc"
+    },
+    {
+      "path": "tests/SelectionCheck.csproj",
+      "sha256": "36767982c0283176a72f3f589b4fe402def61e228e611c0c0ea454ba266d4e6d"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "sha256": "6aff856336b86c117991f22e5a8854d6ac518610463552e98b7e8ec634d8ac03"
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

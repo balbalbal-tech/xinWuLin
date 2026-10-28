@@ -1,0 +1,426 @@
+{
+  "status": "STATIC_CURRENT_BASELINE_OWNERSHIP_PHASE27",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBuildId": "89802bf6f9431c8a89b21b19955acd50bf4a07c7",
+  "sourceSpans": [
+    {
+      "start": "0x58b1bc",
+      "endExclusive": "0x58b22a",
+      "bytes": 110,
+      "fileOffset": "0x18b1bc",
+      "sha256": "1aa230a2cd97ae44e0f4202e53e388de0fe835598e40168a2a82fe62db475f0b",
+      "method": "SetCurrent58B1BC",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/58b1bc.asm",
+      "asmSha256": "c14b3747b8833ee690ba8aa99a221002129ba4f263ae57ee11c1c33c59cff4b8"
+    },
+    {
+      "start": "0x58b248",
+      "endExclusive": "0x58b2a4",
+      "bytes": 92,
+      "fileOffset": "0x18b248",
+      "sha256": "532ccf74cddb100f6390ec788cbfdc65b6dc905196c8fab7ed9809df78311bb1",
+      "method": "SwitchCurrent58B248",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/58b248.asm",
+      "asmSha256": "959716d404073ba329ad1b5076019cccd11ccc721296efc4b6d285b273cbc994"
+    },
+    {
+      "start": "0x58b2a4",
+      "endExclusive": "0x58b2d1",
+      "bytes": 45,
+      "fileOffset": "0x18b2a4",
+      "sha256": "383323ec7743244ace4b38e502cd119eb695af41d8ffe8a716a9977c726dca05",
+      "method": "RestoreBaseline58B2A4",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/58b2a4.asm",
+      "asmSha256": "4be4f4c9b0c7480163070b6d1b1c6a4b8e913a43ecc4e09401708bd4de0f1246"
+    },
+    {
+      "start": "0x4f2eee",
+      "endExclusive": "0x4f2f19",
+      "bytes": 43,
+      "fileOffset": "0xf2eee",
+      "sha256": "b23314f6c7539a5f8ee22c80ce61df1fd4e1e0cb252e4bf9041d304330b2bc7f",
+      "method": "RegistryGet4F2EEE",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/4f2eee.asm",
+      "asmSha256": "c8b09996a14c45c823d8ba61321a06912c561395bf5dfe9f99c4f3d81dd0e42a"
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x58b202",
+      "hex": "ffd0",
+      "instruction": "call   rax",
+      "fde": "0x58b1bc"
+    },
+    {
+      "pc": "0x58b286",
+      "hex": "e8637cf6ff",
+      "instruction": "call   4f2eee",
+      "fde": "0x58b248"
+    },
+    {
+      "pc": "0x58b29d",
+      "hex": "e81affffff",
+      "instruction": "call   58b1bc",
+      "fde": "0x58b248"
+    },
+    {
+      "pc": "0x58b2ca",
+      "hex": "e8edfeffff",
+      "instruction": "call   58b1bc",
+      "fde": "0x58b2a4"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x58b1dd",
+      "hex": "7425",
+      "instruction": "je     58b204",
+      "fde": "0x58b1bc"
+    },
+    {
+      "pc": "0x58b217",
+      "hex": "740f",
+      "instruction": "je     58b228",
+      "fde": "0x58b1bc"
+    },
+    {
+      "pc": "0x58b25b",
+      "hex": "7845",
+      "instruction": "js     58b2a2",
+      "fde": "0x58b248"
+    },
+    {
+      "pc": "0x58b261",
+      "hex": "7f3f",
+      "instruction": "jg     58b2a2",
+      "fde": "0x58b248"
+    },
+    {
+      "pc": "0x58b271",
+      "hex": "742f",
+      "instruction": "je     58b2a2",
+      "fde": "0x58b248"
+    },
+    {
+      "pc": "0x4f2f00",
+      "hex": "7410",
+      "instruction": "je     4f2f12",
+      "fde": "0x4f2eee"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x58b1d3",
+      "hex": "488b80a8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xa8]"
+    },
+    {
+      "pc": "0x58b1e3",
+      "hex": "488b80a8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xa8]"
+    },
+    {
+      "pc": "0x58b1ea",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x58b1f1",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x58b1f8",
+      "hex": "488b92a8000000",
+      "instruction": "mov    rdx,QWORD PTR [rdx+0xa8]"
+    },
+    {
+      "pc": "0x58b20c",
+      "hex": "488990a8000000",
+      "instruction": "mov    QWORD PTR [rax+0xa8],rdx"
+    },
+    {
+      "pc": "0x58b221",
+      "hex": "488990b0000000",
+      "instruction": "mov    QWORD PTR [rax+0xb0],rdx"
+    },
+    {
+      "pc": "0x58b267",
+      "hex": "488b80a8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xa8]"
+    },
+    {
+      "pc": "0x58b278",
+      "hex": "488b0549329001",
+      "instruction": "mov    rax,QWORD PTR [rip+0x1903249]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x58b27f",
+      "hex": "488db8e8081300",
+      "instruction": "lea    rdi,[rax+0x1308e8]"
+    },
+    {
+      "pc": "0x58b2b4",
+      "hex": "488b88b0000000",
+      "instruction": "mov    rcx,QWORD PTR [rax+0xb0]"
+    },
+    {
+      "pc": "0x4f2f09",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4f2f0c",
+      "hex": "488b04d0",
+      "instruction": "mov    rax,QWORD PTR [rax+rdx*8]"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0xe090de",
+      "endExclusive": "0xe090fe",
+      "bytes": 32,
+      "fileOffset": "0xa090de",
+      "sha256": "724ab595775392228f15630ca80f46a26a0f2943475171ad8e4cf7db5e1ef925",
+      "containingFde": [
+        "0xe09052",
+        "0xe09b42"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe090de",
+          "hex": "488b45b8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x48]"
+        },
+        {
+          "pc": "0xe090e2",
+          "hex": "4805f80e0000",
+          "instruction": "add    rax,0xef8"
+        },
+        {
+          "pc": "0xe090e8",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe090eb",
+          "hex": "e8b42178ff",
+          "instruction": "call   58b2a4"
+        },
+        {
+          "pc": "0xe090f0",
+          "hex": "488b45b8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x48]"
+        },
+        {
+          "pc": "0xe090f4",
+          "hex": "c780640f000000000000",
+          "instruction": "mov    DWORD PTR [rax+0xf64],0x0"
+        }
+      ],
+      "meaning": "Ordinary tick passes actor+EF8 to Restore, ignores any ABI return and next clears actor+F64. This wrapper does not restart or redirect the caller."
+    },
+    {
+      "start": "0xe0b61e",
+      "endExclusive": "0xe0b649",
+      "bytes": 43,
+      "fileOffset": "0xa0b61e",
+      "sha256": "ee193ecd344e1937351152ebfb3c5f64466b9964b989d6d3005861fc6e072cf3",
+      "containingFde": [
+        "0xe0b4d0",
+        "0xe0b727"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b61e",
+          "hex": "488b45b0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x50]"
+        },
+        {
+          "pc": "0xe0b622",
+          "hex": "4805f80e0000",
+          "instruction": "add    rax,0xef8"
+        },
+        {
+          "pc": "0xe0b628",
+          "hex": "be09000000",
+          "instruction": "mov    esi,0x9"
+        },
+        {
+          "pc": "0xe0b62d",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0b630",
+          "hex": "e813fc77ff",
+          "instruction": "call   58b248"
+        },
+        {
+          "pc": "0xe0b635",
+          "hex": "488b058c2e0801",
+          "instruction": "mov    rax,QWORD PTR [rip+0x1082e8c]        # 1e8e4c8"
+        },
+        {
+          "pc": "0xe0b63c",
+          "hex": "8b501c",
+          "instruction": "mov    edx,DWORD PTR [rax+0x1c]"
+        },
+        {
+          "pc": "0xe0b63f",
+          "hex": "488b45b0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x50]"
+        },
+        {
+          "pc": "0xe0b643",
+          "hex": "8990640f0000",
+          "instruction": "mov    DWORD PTR [rax+0xf64],edx"
+        }
+      ],
+      "meaning": "Ordinary approach/escape passes actor+EF8 and registry9 to Switch, then independently reads clock and writes actor+F64. Registry9 is not inferred as return-home."
+    },
+    {
+      "start": "0x5addbe",
+      "endExclusive": "0x5addf1",
+      "bytes": 51,
+      "fileOffset": "0x1addbe",
+      "sha256": "ac30be8afaeac2120815fd668876538f813e51b36da0dbce848e33b1a5637952",
+      "containingFde": [
+        "0x5ad3f6",
+        "0x5ae3ed"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5addbe",
+          "hex": "be01000000",
+          "instruction": "mov    esi,0x1"
+        },
+        {
+          "pc": "0x5addc3",
+          "hex": "488b05fe068e01",
+          "instruction": "mov    rax,QWORD PTR [rip+0x18e06fe]        # 1e8e4c8"
+        },
+        {
+          "pc": "0x5addca",
+          "hex": "488db8e8081300",
+          "instruction": "lea    rdi,[rax+0x1308e8]"
+        },
+        {
+          "pc": "0x5addd1",
+          "hex": "e81851f4ff",
+          "instruction": "call   4f2eee"
+        },
+        {
+          "pc": "0x5addd6",
+          "hex": "488b55b8",
+          "instruction": "mov    rdx,QWORD PTR [rbp-0x48]"
+        },
+        {
+          "pc": "0x5addda",
+          "hex": "488d8af80e0000",
+          "instruction": "lea    rcx,[rdx+0xef8]"
+        },
+        {
+          "pc": "0x5adde1",
+          "hex": "ba01000000",
+          "instruction": "mov    edx,0x1"
+        },
+        {
+          "pc": "0x5adde6",
+          "hex": "4889c6",
+          "instruction": "mov    rsi,rax"
+        },
+        {
+          "pc": "0x5adde9",
+          "hex": "4889cf",
+          "instruction": "mov    rdi,rcx"
+        },
+        {
+          "pc": "0x5addec",
+          "hex": "e8cbd3fdff",
+          "instruction": "call   58b1bc"
+        }
+      ],
+      "meaning": "One source initialization branch obtains registry1 then passes actor+EF8 and flag1 to SetCurrent. Does not establish every initialization path or current runtime strategy."
+    }
+  ],
+  "unexpandedRequiredFdes": [],
+  "unexpandedDynamicTargets": [
+    {
+      "callPC": "0x58b202",
+      "selection": "QWORD[QWORD[second observed current]+0x30]",
+      "receiver": "third observed current",
+      "targetAddress": "unknown; must be injected; no runtime class/vtable binding asserted",
+      "returnObservation": "caller does not consume a callback return value"
+    }
+  ],
+  "rootRelocations": [
+    "0000000001e8e4c8  0000074300000006 R_X86_64_GLOB_DAT      0000000001f67ea0 g_GlobalVariable + 0"
+  ],
+  "readWriteOrder": [
+    {
+      "kind": "three current reads: guard then vtable owner, slot resolved before separate callback receiver",
+      "pcs": [
+        "0x58b1d3",
+        "0x58b1e3",
+        "0x58b1ea",
+        "0x58b1f1",
+        "0x58b1f8",
+        "0x58b202"
+      ]
+    },
+    {
+      "kind": "callback returns before A8 write, signed or unsigned nonzero flag controls B0 write",
+      "pcs": [
+        "0x58b202",
+        "0x58b20c",
+        "0x58b213",
+        "0x58b217",
+        "0x58b221"
+      ]
+    },
+    {
+      "kind": "caller-only index bounds then separate current guard then root, LEA, getter, fresh SetCurrent",
+      "pcs": [
+        "0x58b257",
+        "0x58b25b",
+        "0x58b25d",
+        "0x58b261",
+        "0x58b267",
+        "0x58b271",
+        "0x58b278",
+        "0x58b27f",
+        "0x58b286",
+        "0x58b292",
+        "0x58b29d"
+      ]
+    },
+    {
+      "kind": "baseline captured before callee current reads, flag0",
+      "pcs": [
+        "0x58b2b4",
+        "0x58b2bf",
+        "0x58b2ca"
+      ]
+    },
+    {
+      "kind": "getter only null check then signed64 index scaling and one pointer read, no index bound",
+      "pcs": [
+        "0x4f2efd",
+        "0x4f2f00",
+        "0x4f2f09",
+        "0x4f2f0c"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

@@ -1,0 +1,274 @@
+{
+  "status": "STATIC_BRANCH_AND_PRESCRIBED_TRACE_AUDIT",
+  "scope": "Author audit, not independent root/native execution",
+  "conditionalBranches": [
+    {
+      "source": {
+        "pc": "0x5c118a",
+        "hex": "742f",
+        "instruction": "je     5c11bb",
+        "fde": "0x5c115e"
+      },
+      "condition": "owned==0 rejects",
+      "takenCase": "set-first-index0",
+      "fallthroughCase": "set-accept-min"
+    },
+    {
+      "source": {
+        "pc": "0x5c1190",
+        "hex": "7e29",
+        "instruction": "jle    5c11bb",
+        "fde": "0x5c115e"
+      },
+      "condition": "signed requested level<=0 rejects AFTER owned",
+      "takenCase": "set-owned-before-level0",
+      "fallthroughCase": "set-accept-min"
+    },
+    {
+      "source": {
+        "pc": "0x5c11b2",
+        "hex": "7c07",
+        "instruction": "jl     5c11bb",
+        "fde": "0x5c115e"
+      },
+      "condition": "signed available<requested level rejects",
+      "takenCase": "set-above-limit",
+      "fallthroughCase": "set-equal-limit"
+    },
+    {
+      "source": {
+        "pc": "0x5c11c2",
+        "hex": "7426",
+        "instruction": "je     5c11ea",
+        "fde": "0x5c115e"
+      },
+      "condition": "materialized false skips both writes; true falls through",
+      "takenCase": "set-second-index-zero",
+      "fallthroughCase": "set-accept-min"
+    },
+    {
+      "source": {
+        "pc": "0x56d602",
+        "hex": "7e0a",
+        "instruction": "jle    56d60e",
+        "fde": "0x56d5ee"
+      },
+      "condition": "signed id<=0 rejects before map",
+      "takenCase": "owned-id0-index1",
+      "fallthroughCase": "owned-id1-index1"
+    },
+    {
+      "source": {
+        "pc": "0x56d60c",
+        "hex": "7e07",
+        "instruction": "jle    56d615",
+        "fde": "0x56d5ee"
+      },
+      "condition": "signed id<=65535 enters map, greater rejects",
+      "takenCase": "owned-id65535-index1",
+      "fallthroughCase": "owned-id65536-index1"
+    },
+    {
+      "source": {
+        "pc": "0x4f24ff",
+        "hex": "7507",
+        "instruction": "jne    4f2508",
+        "fde": "0x4f24e6"
+      },
+      "condition": "id!=0 enters map; only zero rejects",
+      "takenCase": "value-nonzero-id-1",
+      "fallthroughCase": "value-id0-selector1"
+    },
+    {
+      "source": {
+        "pc": "0x4f252b",
+        "hex": "7f07",
+        "instruction": "jg     4f2534",
+        "fde": "0x4f24e6"
+      },
+      "condition": "signed returned index>0 enters value read",
+      "takenCase": "value-selector1",
+      "fallthroughCase": "value-index0"
+    },
+    {
+      "source": {
+        "pc": "0x4f2538",
+        "hex": "7418",
+        "instruction": "je     4f2552",
+        "fde": "0x4f24e6"
+      },
+      "condition": "selector low byte==0 chooses+8, nonzero+9",
+      "takenCase": "value-selector256",
+      "fallthroughCase": "value-selector257"
+    }
+  ],
+  "orderedCounterexamples": [
+    {
+      "case": "set-owned-before-level0",
+      "meaning": "Do not move level guard before first required lookup.",
+      "orderedExpectedSteps": [
+        "Actor.LEA(5336) => Container",
+        "Container.LEA(584) => Map",
+        "Lookup(Map,7) => cell=First;keyAfter=-1",
+        "First.R32 => 1"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "set-equal-limit",
+      "meaning": "Two independent ref-key lookups; both use original outer id despite key mutations; writes1390 then1392.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,7) => cell=First;keyAfter=-123",
+        "First.R32 => 1",
+        "Actor.LEA(5336) => Container",
+        "Lookup(Map,7) => cell=Second;keyAfter=65536",
+        "Second.R32 => 2",
+        "Container.R8(73) => 127",
+        "Actor.W16(1390,7) => null",
+        "Actor.W8(1392,127) => null"
+      ],
+      "verifiedTracePositions": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "set-level256-not-truncated-before-compare",
+      "meaning": "Both lookups occur;256 is not compared as byte0.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,7) => cell=First;keyAfter=-123",
+        "Lookup(Map,7) => cell=Second;keyAfter=65536",
+        "Container.R8(73) => 255"
+      ],
+      "verifiedTracePositions": [
+        2,
+        6,
+        8
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "value-nonzero-id-1",
+      "meaning": "Value helper accepts negative nonzero id into required lookup.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,-1) => cell=Cell;keyAfter=0",
+        "Cell.R32 => 1",
+        "Container.R8(65) => 255"
+      ],
+      "verifiedTracePositions": [
+        1,
+        2,
+        3
+      ],
+      "domain": "helper-input-and-required-lookup-projection-not-actual-owned-skill-proof"
+    },
+    {
+      "case": "value-selector256",
+      "meaning": "Low byte only;256 selects+8.",
+      "orderedExpectedSteps": [
+        "Container.R8(64) => 128"
+      ],
+      "verifiedTracePositions": [
+        3
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "value-selector257",
+      "meaning": "Low byte only;257 selects+9.",
+      "orderedExpectedSteps": [
+        "Container.R8(65) => 128"
+      ],
+      "verifiedTracePositions": [
+        3
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "value-intmax-index-selector1",
+      "meaning": "Long sign extension before index+6 and scale8; no int32 wrap.",
+      "orderedExpectedSteps": [
+        "Container.R8(17179869233) => 9"
+      ],
+      "verifiedTracePositions": [
+        3
+      ],
+      "domain": "address-projection-not-proof-of-backing-allocation-validity"
+    },
+    {
+      "case": "set-id65535-level255",
+      "meaning": "Accepted writes are original full outer id/level low bits, not mutated keys.",
+      "orderedExpectedSteps": [
+        "Actor.W16(1390,65535) => null",
+        "Actor.W8(1392,255) => null"
+      ],
+      "verifiedTracePositions": [
+        9,
+        10
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "first-lookup-mutation-then-reject",
+      "meaning": "Required callee effects survive owned rejection; no rollback added.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,7) => cell=First;keyAfter=7",
+        "First.R32 => 0"
+      ],
+      "verifiedTracePositions": [
+        2,
+        3
+      ],
+      "domain": "scripted-required-callee-effects-not-recovered-native-behavior"
+    },
+    {
+      "case": "second-lookup-mutation-then-accept",
+      "meaning": "Direct original-order writes follow the required callee effect.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,7) => cell=Second;keyAfter=7",
+        "Container.R8(73) => 1",
+        "Actor.W16(1390,7) => null",
+        "Actor.W8(1392,1) => null"
+      ],
+      "verifiedTracePositions": [
+        6,
+        8,
+        9,
+        10
+      ],
+      "domain": "scripted-required-callee-effects-not-recovered-native-behavior"
+    },
+    {
+      "case": "set-second-return-null",
+      "meaning": "Do not insert null result default after second query.",
+      "orderedExpectedSteps": [
+        "Lookup(Map,7) => cell=First;keyAfter=-1",
+        "First.R32 => 1",
+        "Lookup(Map,7) => cell=null;keyAfter=0"
+      ],
+      "verifiedTracePositions": [
+        2,
+        3,
+        6
+      ],
+      "domain": "outside-valid-pointer-domain-no-native-fault-or-return-claim"
+    }
+  ],
+  "sourceBooleanMaterialization": "Native setter materializes0/1 then testsAL; C# uses equivalent early exits with no intervening side effect/ABI flag exposure.",
+  "unknownLookupBodyNotRecovered": true,
+  "originalExecuted": false,
+  "originalEmulated": false
+}

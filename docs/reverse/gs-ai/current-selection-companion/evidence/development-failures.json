@@ -1,0 +1,11 @@
+{
+  "status": "CORRECTED_INVENTORY_GENERATOR_BEFORE_FREEZE",
+  "initialLibraryAndTestBuild": "PASS 0 warnings / 0 errors",
+  "inventoryPreparationFailure": {
+    "type": "KeyError: signature",
+    "cause": "Older boundary maps use interface/method keys, newer ownership map uses signature",
+    "correction": "Explicitly accept the actual two documented schemas when creating a NEW inventory; old maps unchanged"
+  },
+  "sourceOrLibrarySemanticChangeRequired": false,
+  "originalExecuted": false
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ALL_MUST_BE_IMPLEMENTED_NO_DEFAULTS",
+  "boundaries": [
+    {
+      "signature": "IInitializationHolder.WriteI32",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b054",
+        "0x58b05e",
+        "0x58b069",
+        "0x58b074",
+        "0x58b07f",
+        "0x58b08a",
+        "0x58b095",
+        "0x58b0a0",
+        "0x58b0ab",
+        "0x58b0b6",
+        "0x58b0c1",
+        "0x58b0cc",
+        "0x58b0d7",
+        "0x58b0e2",
+        "0x58b147",
+        "0x58b152"
+      ],
+      "contract": "One exact DWORD store; includes -1 at14; order is not sorted by offset."
+    },
+    {
+      "signature": "IInitializationHolder.WriteU8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b0ed",
+        "0x58b177"
+      ],
+      "contract": "One BYTE store at30=0 or8A=100;8A follows fill74..8F."
+    },
+    {
+      "signature": "IInitializationHolder.WriteNullPointer",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b129",
+        "0x58b138"
+      ],
+      "contract": "One QWORD zero atA8/B0. Not DWORD clear and not Phase27 SetCurrent/slot30 invocation."
+    },
+    {
+      "signature": "IInitializationHolder.WriteOwnerB8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b23e"
+      ],
+      "contract": "Store captured owner pointer atB8, no null/equality/type guard. In initialization this occurs only after required591C22 returns normally."
+    },
+    {
+      "signature": "IInitializationHolder.AddressAt",
+      "kind": "pure-address",
+      "sourcePCs": [
+        "0x58b0f5",
+        "0x58b10f",
+        "0x58b15d",
+        "0x58b182"
+      ],
+      "contract": "Form same-holder+offset, no pointer field load; preserve address identity."
+    },
+    {
+      "signature": "IInitializationNative.Memset44B268",
+      "kind": "identified-required-import",
+      "sourcePCs": [
+        "0x58b106",
+        "0x58b120",
+        "0x58b16e",
+        "0x58b195"
+      ],
+      "contract": "Identified memset@GLIBC_2.2.5; actual implementation/backing required, four calls not merged. Full int-1 passed first, count64; return ignored by caller."
+    },
+    {
+      "signature": "IInitializationNative.Unknown591C22",
+      "kind": "unknown-native",
+      "sourcePCs": [
+        "0x58b1a1"
+      ],
+      "contract": "Same holder only; no owner argument, no fabricated effect/default. May alter fields before captured owner B8 write; no rollback/final-state assumption."
+    }
+  ],
+  "requiredSignatureCount": 7,
+  "storageAddressCount": 5,
+  "identifiedRequiredImportCount": 1,
+  "unknownNativeCount": 1,
+  "actorEF8AdapterProvided": false,
+  "originalCppTypesRecovered": false
+}

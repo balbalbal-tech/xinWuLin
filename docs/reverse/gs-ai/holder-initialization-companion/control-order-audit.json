@@ -1,0 +1,339 @@
+{
+  "status": "STRAIGHT_LINE_CONTROL_AND_STRICT_TRACE_AUDIT",
+  "scope": "Author audit of source instructions and prescribed boundary tests; no independent/native execution claim",
+  "conditionalBranches": 0,
+  "sourceCallSites": [
+    {
+      "pc": "0x58b106",
+      "hex": "e85d01ecff",
+      "instruction": "call   44b268",
+      "fde": "0x58b040"
+    },
+    {
+      "pc": "0x58b120",
+      "hex": "e84301ecff",
+      "instruction": "call   44b268",
+      "fde": "0x58b040"
+    },
+    {
+      "pc": "0x58b16e",
+      "hex": "e8f500ecff",
+      "instruction": "call   44b268",
+      "fde": "0x58b040"
+    },
+    {
+      "pc": "0x58b195",
+      "hex": "e8ce00ecff",
+      "instruction": "call   44b268",
+      "fde": "0x58b040"
+    },
+    {
+      "pc": "0x58b1a1",
+      "hex": "e87c6a0000",
+      "instruction": "call   591c22",
+      "fde": "0x58b040"
+    },
+    {
+      "pc": "0x58b1b4",
+      "hex": "e871000000",
+      "instruction": "call   58b22a",
+      "fde": "0x58b040"
+    }
+  ],
+  "normalBoundaryOperations": [
+    {
+      "index": 0,
+      "source": {
+        "pc": "0x58b054",
+        "hex": "c70000000000",
+        "instruction": "mov    DWORD PTR [rax],0x0"
+      },
+      "expectedBoundary": "H.W32(0,0) => null"
+    },
+    {
+      "index": 1,
+      "source": {
+        "pc": "0x58b05e",
+        "hex": "c7400400000000",
+        "instruction": "mov    DWORD PTR [rax+0x4],0x0"
+      },
+      "expectedBoundary": "H.W32(4,0) => null"
+    },
+    {
+      "index": 2,
+      "source": {
+        "pc": "0x58b069",
+        "hex": "c7400800000000",
+        "instruction": "mov    DWORD PTR [rax+0x8],0x0"
+      },
+      "expectedBoundary": "H.W32(8,0) => null"
+    },
+    {
+      "index": 3,
+      "source": {
+        "pc": "0x58b074",
+        "hex": "c7400c00000000",
+        "instruction": "mov    DWORD PTR [rax+0xc],0x0"
+      },
+      "expectedBoundary": "H.W32(c,0) => null"
+    },
+    {
+      "index": 4,
+      "source": {
+        "pc": "0x58b07f",
+        "hex": "c7401000000000",
+        "instruction": "mov    DWORD PTR [rax+0x10],0x0"
+      },
+      "expectedBoundary": "H.W32(10,0) => null"
+    },
+    {
+      "index": 5,
+      "source": {
+        "pc": "0x58b08a",
+        "hex": "c74014ffffffff",
+        "instruction": "mov    DWORD PTR [rax+0x14],0xffffffff"
+      },
+      "expectedBoundary": "H.W32(14,-1) => null"
+    },
+    {
+      "index": 6,
+      "source": {
+        "pc": "0x58b095",
+        "hex": "c7401800000000",
+        "instruction": "mov    DWORD PTR [rax+0x18],0x0"
+      },
+      "expectedBoundary": "H.W32(18,0) => null"
+    },
+    {
+      "index": 7,
+      "source": {
+        "pc": "0x58b0a0",
+        "hex": "c7401c00000000",
+        "instruction": "mov    DWORD PTR [rax+0x1c],0x0"
+      },
+      "expectedBoundary": "H.W32(1c,0) => null"
+    },
+    {
+      "index": 8,
+      "source": {
+        "pc": "0x58b0ab",
+        "hex": "c7402c00000000",
+        "instruction": "mov    DWORD PTR [rax+0x2c],0x0"
+      },
+      "expectedBoundary": "H.W32(2c,0) => null"
+    },
+    {
+      "index": 9,
+      "source": {
+        "pc": "0x58b0b6",
+        "hex": "c7402000000000",
+        "instruction": "mov    DWORD PTR [rax+0x20],0x0"
+      },
+      "expectedBoundary": "H.W32(20,0) => null"
+    },
+    {
+      "index": 10,
+      "source": {
+        "pc": "0x58b0c1",
+        "hex": "c7402400000000",
+        "instruction": "mov    DWORD PTR [rax+0x24],0x0"
+      },
+      "expectedBoundary": "H.W32(24,0) => null"
+    },
+    {
+      "index": 11,
+      "source": {
+        "pc": "0x58b0cc",
+        "hex": "c7402800000000",
+        "instruction": "mov    DWORD PTR [rax+0x28],0x0"
+      },
+      "expectedBoundary": "H.W32(28,0) => null"
+    },
+    {
+      "index": 12,
+      "source": {
+        "pc": "0x58b0d7",
+        "hex": "c7406c00000000",
+        "instruction": "mov    DWORD PTR [rax+0x6c],0x0"
+      },
+      "expectedBoundary": "H.W32(6c,0) => null"
+    },
+    {
+      "index": 13,
+      "source": {
+        "pc": "0x58b0e2",
+        "hex": "c7406800000000",
+        "instruction": "mov    DWORD PTR [rax+0x68],0x0"
+      },
+      "expectedBoundary": "H.W32(68,0) => null"
+    },
+    {
+      "index": 14,
+      "source": {
+        "pc": "0x58b0ed",
+        "hex": "c6403000",
+        "instruction": "mov    BYTE PTR [rax+0x30],0x0"
+      },
+      "expectedBoundary": "H.W8(30,0) => null"
+    },
+    {
+      "index": 15,
+      "source": {
+        "pc": "0x58b0f5",
+        "hex": "4883c034",
+        "instruction": "add    rax,0x34"
+      },
+      "expectedBoundary": "H.LEA(52) => H+34"
+    },
+    {
+      "index": 16,
+      "source": {
+        "pc": "0x58b106",
+        "hex": "e85d01ecff",
+        "instruction": "call   44b268",
+        "fde": "0x58b040"
+      },
+      "expectedBoundary": "Memset(H+34,-1,16) => null"
+    },
+    {
+      "index": 17,
+      "source": {
+        "pc": "0x58b10f",
+        "hex": "4883c054",
+        "instruction": "add    rax,0x54"
+      },
+      "expectedBoundary": "H.LEA(84) => H+54"
+    },
+    {
+      "index": 18,
+      "source": {
+        "pc": "0x58b120",
+        "hex": "e84301ecff",
+        "instruction": "call   44b268",
+        "fde": "0x58b040"
+      },
+      "expectedBoundary": "Memset(H+54,0,16) => null"
+    },
+    {
+      "index": 19,
+      "source": {
+        "pc": "0x58b129",
+        "hex": "48c780a800000000000000",
+        "instruction": "mov    QWORD PTR [rax+0xa8],0x0"
+      },
+      "expectedBoundary": "H.WNull64(a8) => null"
+    },
+    {
+      "index": 20,
+      "source": {
+        "pc": "0x58b138",
+        "hex": "48c780b000000000000000",
+        "instruction": "mov    QWORD PTR [rax+0xb0],0x0"
+      },
+      "expectedBoundary": "H.WNull64(b0) => null"
+    },
+    {
+      "index": 21,
+      "source": {
+        "pc": "0x58b147",
+        "hex": "c7406400000000",
+        "instruction": "mov    DWORD PTR [rax+0x64],0x0"
+      },
+      "expectedBoundary": "H.W32(64,0) => null"
+    },
+    {
+      "index": 22,
+      "source": {
+        "pc": "0x58b152",
+        "hex": "c7407000000000",
+        "instruction": "mov    DWORD PTR [rax+0x70],0x0"
+      },
+      "expectedBoundary": "H.W32(70,0) => null"
+    },
+    {
+      "index": 23,
+      "source": {
+        "pc": "0x58b15d",
+        "hex": "4883c074",
+        "instruction": "add    rax,0x74"
+      },
+      "expectedBoundary": "H.LEA(116) => H+74"
+    },
+    {
+      "index": 24,
+      "source": {
+        "pc": "0x58b16e",
+        "hex": "e8f500ecff",
+        "instruction": "call   44b268",
+        "fde": "0x58b040"
+      },
+      "expectedBoundary": "Memset(H+74,0,28) => null"
+    },
+    {
+      "index": 25,
+      "source": {
+        "pc": "0x58b177",
+        "hex": "c6808a00000064",
+        "instruction": "mov    BYTE PTR [rax+0x8a],0x64"
+      },
+      "expectedBoundary": "H.W8(8a,100) => null"
+    },
+    {
+      "index": 26,
+      "source": {
+        "pc": "0x58b182",
+        "hex": "480590000000",
+        "instruction": "add    rax,0x90"
+      },
+      "expectedBoundary": "H.LEA(144) => H+90"
+    },
+    {
+      "index": 27,
+      "source": {
+        "pc": "0x58b195",
+        "hex": "e8ce00ecff",
+        "instruction": "call   44b268",
+        "fde": "0x58b040"
+      },
+      "expectedBoundary": "Memset(H+90,0,20) => null"
+    },
+    {
+      "index": 28,
+      "source": {
+        "pc": "0x58b1a1",
+        "hex": "e87c6a0000",
+        "instruction": "call   591c22",
+        "fde": "0x58b040"
+      },
+      "expectedBoundary": "Unknown591C22(H) => null"
+    },
+    {
+      "index": 29,
+      "source": {
+        "pc": "0x58b23e",
+        "hex": "488990b8000000",
+        "instruction": "mov    QWORD PTR [rax+0xb8],rdx"
+      },
+      "expectedBoundary": "H.WOwnerB8(NewOwner) => null"
+    }
+  ],
+  "comparisonCase": "initialize-pattern3-new",
+  "preservedCases": {
+    "nonSortedWrites": [
+      "0x2c before0x20/24/28",
+      "0x6c before0x68"
+    ],
+    "fullIntMemsetArgument": -1,
+    "qwordCurrentAndBaseline": true,
+    "fillBefore8A100": true,
+    "unknownCallBeforeCapturedOwner": true,
+    "explicitUnknownMutationCases": 3,
+    "managedStopPrefixCases": 30
+  },
+  "unknown591C22Implemented": false,
+  "memsetImplementationProvided": false,
+  "sourceHasNoSetCurrentOrVirtual30Call": true,
+  "schedulerReimplemented": false,
+  "originalExecuted": false,
+  "originalEmulated": false
+}

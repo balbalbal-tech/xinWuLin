@@ -1,0 +1,283 @@
+{
+  "status": "NEXT_CANDIDATE_ONLY_NOT_COMPILED_IN_PHASE28",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "priorSourceMap": "gs-ai-static-recovery-20261028-publish-phase1/evidence/verified-native-map.json",
+  "priorSourceMapSha256": "1d9d56029e7614cb80fc53f0ba931c663e2c90763fa95ba934c1470cce6dc540",
+  "nextNewWrapperFdes": 2,
+  "nextNewWrapperSourceBytes": 408,
+  "completeSourcePins": [
+    {
+      "start": "0x58b040",
+      "endExclusive": "0x58b1bb",
+      "bytes": 379,
+      "fileOffset": "0x18b040",
+      "sha256": "22742e280e44bcf4590699686929edcbf3c8909cc611beb31c5198fa79e51593",
+      "role": "Next candidate: holder initialization; uncompiled; full379B, not rounded through padding"
+    },
+    {
+      "start": "0x58b22a",
+      "endExclusive": "0x58b247",
+      "bytes": 29,
+      "fileOffset": "0x18b22a",
+      "sha256": "1251b58cacca88dd27d0c0b7ef03f628018e1afcf1003f2a56de2251e72f9318",
+      "role": "Next candidate: ownerB8 setter; uncompiled29B"
+    },
+    {
+      "start": "0x591c22",
+      "endExclusive": "0x591c60",
+      "bytes": 62,
+      "fileOffset": "0x191c22",
+      "sha256": "1d9ba8bd5fa08725130639f6ad59dc888f0221862bee407cdc40f1e8a09ccf15",
+      "role": "Required callee inside initializer,62B; body not expanded in this package"
+    },
+    {
+      "start": "0x58b392",
+      "endExclusive": "0x58b442",
+      "bytes": 176,
+      "fileOffset": "0x18b392",
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8",
+      "role": "Scheduler176B already compiled in frozen core; DO NOT duplicate as new recovery"
+    },
+    {
+      "start": "0x5d6ebe",
+      "endExclusive": "0x5d6eda",
+      "bytes": 28,
+      "fileOffset": "0x1d6ebe",
+      "sha256": "6b7f2092b6de3586f1a847e3c2f72f8d7b167f7758b9698cb025c9b735786ea4",
+      "role": "Potential immediate actor gate helper28B; not implemented here"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0x5a9094",
+      "endExclusive": "0x5a90ae",
+      "bytes": 26,
+      "fileOffset": "0x1a9094",
+      "sha256": "0c12651dc6b1f660ded550c59efa59e8e29a6ef502cfe6a31019b3c0af37b537",
+      "containingFde": [
+        "0x5a8f9c",
+        "0x5a91fb"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5a9094",
+          "hex": "488b45e8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x18]"
+        },
+        {
+          "pc": "0x5a9098",
+          "hex": "488d90f80e0000",
+          "instruction": "lea    rdx,[rax+0xef8]"
+        },
+        {
+          "pc": "0x5a909f",
+          "hex": "488b45e8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x18]"
+        },
+        {
+          "pc": "0x5a90a3",
+          "hex": "4889c6",
+          "instruction": "mov    rsi,rax"
+        },
+        {
+          "pc": "0x5a90a6",
+          "hex": "4889d7",
+          "instruction": "mov    rdi,rdx"
+        },
+        {
+          "pc": "0x5a90a9",
+          "hex": "e8921ffeff",
+          "instruction": "call   58b040"
+        }
+      ],
+      "meaning": "Constructor passes actor+EF8 and same actor to holder initializer"
+    },
+    {
+      "start": "0x5a98f3",
+      "endExclusive": "0x5a990d",
+      "bytes": 26,
+      "fileOffset": "0x1a98f3",
+      "sha256": "f0425c38042b7abc98d5b99871be7a687165c5a72e98b081d9391570607c2dd2",
+      "containingFde": [
+        "0x5a9844",
+        "0x5a998c"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5a98f3",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x5a98f7",
+          "hex": "488d90f80e0000",
+          "instruction": "lea    rdx,[rax+0xef8]"
+        },
+        {
+          "pc": "0x5a98fe",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x5a9902",
+          "hex": "4889c6",
+          "instruction": "mov    rsi,rax"
+        },
+        {
+          "pc": "0x5a9905",
+          "hex": "4889d7",
+          "instruction": "mov    rdi,rdx"
+        },
+        {
+          "pc": "0x5a9908",
+          "hex": "e83317feff",
+          "instruction": "call   58b040"
+        }
+      ],
+      "meaning": "Reset path passes actor+EF8 and same actor to same initializer"
+    },
+    {
+      "start": "0x5aaa37",
+      "endExclusive": "0x5aaa6f",
+      "bytes": 56,
+      "fileOffset": "0x1aaa37",
+      "sha256": "ce2598a92c3f50e667e00ac05b333c0e294981dfaa5fcd0824f6347d76fdfc9c",
+      "containingFde": [
+        "0x5aa094",
+        "0x5aaec5"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5aaa37",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa3b",
+          "hex": "be02000000",
+          "instruction": "mov    esi,0x2"
+        },
+        {
+          "pc": "0x5aaa40",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa43",
+          "hex": "e876c40200",
+          "instruction": "call   5d6ebe"
+        },
+        {
+          "pc": "0x5aaa48",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0x5aaa4a",
+          "hex": "0f94c0",
+          "instruction": "sete   al"
+        },
+        {
+          "pc": "0x5aaa4d",
+          "hex": "84c0",
+          "instruction": "test   al,al"
+        },
+        {
+          "pc": "0x5aaa4f",
+          "hex": "7412",
+          "instruction": "je     5aaa63"
+        },
+        {
+          "pc": "0x5aaa51",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa55",
+          "hex": "4805f80e0000",
+          "instruction": "add    rax,0xef8"
+        },
+        {
+          "pc": "0x5aaa5b",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa5e",
+          "hex": "e82f09feff",
+          "instruction": "call   58b392"
+        },
+        {
+          "pc": "0x5aaa63",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa67",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa6a",
+          "hex": "e85d490000",
+          "instruction": "call   5af3cc"
+        }
+      ],
+      "meaning": "Immediate flags138 bit2 gate before Schedule(actor+EF8); command consumer follows even if this gate skipped schedule"
+    }
+  ],
+  "directEdges": [
+    {
+      "call": "0x5a90a9",
+      "target": "0x58b040",
+      "hex": "e8921ffeff",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x5a9908",
+      "target": "0x58b040",
+      "hex": "e83317feff",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x58b1b4",
+      "target": "0x58b22a",
+      "hex": "e871000000",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x6ce992",
+      "target": "0x5aa094",
+      "hex": "e8fdb6edff",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x6ceaf0",
+      "target": "0x5aa094",
+      "hex": "e89fb5edff",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x6d9864",
+      "target": "0x5aa094",
+      "hex": "e82b08edff",
+      "verifiedInstruction": true
+    },
+    {
+      "call": "0x5aaa5e",
+      "target": "0x58b392",
+      "hex": "e82f09feff",
+      "verifiedInstruction": true
+    }
+  ],
+  "notes": [
+    "58B1B4 is CALL instruction inside379-byte58B040, NOT a separate function/FDE.",
+    "58B040 initializes fields, invokes four memset imports and required591C22, then calls owner setter58B22A. Do not infer no side effects or allocator/lifetime behavior.",
+    "58B392 already compiled: only missing real backing/dynamic dispatch/core identity adapter. Do not count it again.",
+    "5AA094 complete actor maintenance is3633B and is NOT recovered here; caller slice does not prove every actor reaches scheduling.",
+    "Global/region actor enumeration and live registry/current/owner identity remain required; no Unity actor adapter."
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

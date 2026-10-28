@@ -1,0 +1,378 @@
+{
+  "status": "READ_ONLY_ORDINARY_CHAIN_INVENTORY_AS_OF_PHASE27_NOT_RUNTIME_CLOSURE",
+  "coreBoundaryFile": "gs-ai-compiled-active-attack2-20261028/native-boundary-map.json",
+  "coreBoundaryFileSha256": "d783b09704e06097fee7582c751749c9c804f87a2fb09ac2f6870c9eb39a47a8",
+  "coreRequiredSignatures": 36,
+  "categories": {
+    "source-known-not-composed": 5,
+    "compiled-companion-not-composed": 20,
+    "unexpanded-native-or-dynamic-binding": 10,
+    "compiled-scalar-only": 1
+  },
+  "coreMethods": [
+    {
+      "interfaceMethod": "ReadGlobalI32",
+      "originalAddress": "GlobalVariable direct DWORD loads",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "source-known-not-composed",
+      "remaining": "Direct global reads already pinned in core; actual global image/config and fresh time remain required."
+    },
+    {
+      "interfaceMethod": "Frame4D4A8A",
+      "originalAddress": "0x4d4a8a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-command-producer-companion-20261028/src/CommandProducerCore.cs",
+      "implementationFileSha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "methodProjection": "Frame4D4A8A",
+      "remaining": "fresh global source still required"
+    },
+    {
+      "interfaceMethod": "DispatchAiVirtual10",
+      "originalAddress": "0x58b41b indirect",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "source-known-not-composed",
+      "remaining": "Registry3 ctor/vtable resolves E09052 conditionally. Current object can change; no generic dynamic dispatcher or identity adapter."
+    },
+    {
+      "interfaceMethod": "ActorVirtual10",
+      "originalAddress": "0xe0907c indirect",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "source-known-not-composed",
+      "remaining": "Pinned KNpc target5D74E8 returns1 only under that actual target binding. Unknown dynamic target must not defaulttrue."
+    },
+    {
+      "interfaceMethod": "RestoreBaseline58B2A4",
+      "originalAddress": "0x58b2a4",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Control now compiled; actor+EF8 identity adapter, holder/root/registry backing and dynamic slot30 callback still required. No current-tick redirection.",
+      "implementationPath": "gs-ai-ownership-companion-20261028/src/OwnershipCore.cs",
+      "implementationFileSha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378",
+      "methodProjection": "RestoreBaseline58B2A4"
+    },
+    {
+      "interfaceMethod": "SwitchCurrent58B248",
+      "originalAddress": "0x58b248",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Caller bounds0..23 and own current guard now compiled; registry getter lacks those bounds. Root+1308E8 is LEA. All storage/identity/callback and core actor adapter remain required.",
+      "implementationPath": "gs-ai-ownership-companion-20261028/src/OwnershipCore.cs",
+      "implementationFileSha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378",
+      "methodProjection": "SwitchCurrent58B248"
+    },
+    {
+      "interfaceMethod": "RegionUid64140A",
+      "originalAddress": "0x64140a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Full region/list/First/Next local control exists relative to14 storage/root/address signatures. Actual world/list/pool/UID identity and coherent core adapter remain required; not candidateSearch.",
+      "implementationPath": "gs-ai-region-uid-companion-20261028/src/RegionUidCore.cs",
+      "implementationFileSha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206",
+      "methodProjection": "RegionUid64140A"
+    },
+    {
+      "interfaceMethod": "PoolLookup4BB42E",
+      "originalAddress": "0x4bb42e",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "implementationFileSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "methodProjection": "PoolLookup4BB42E",
+      "remaining": "pool root, capacity, pointer array and actor identity/lifetime"
+    },
+    {
+      "interfaceMethod": "ActionEquals4D4906",
+      "originalAddress": "0x4d4906",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "implementationFileSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "methodProjection": "ActionEquals4D4906",
+      "remaining": "raw actor storage"
+    },
+    {
+      "interfaceMethod": "Flags1448And4D48E2",
+      "originalAddress": "0x4d48e2",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-candidate-gate-companion-20261028/src/CandidateGateCore.cs",
+      "implementationFileSha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+      "methodProjection": "Flags4D48E2",
+      "remaining": "raw actor storage"
+    },
+    {
+      "interfaceMethod": "Flags138And2004B9EEE",
+      "originalAddress": "0x4b9eee",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-command-producer-companion-20261028/src/CommandProducerCore.cs",
+      "implementationFileSha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "methodProjection": "Flags138And200_4B9EEE",
+      "remaining": "raw actor storage"
+    },
+    {
+      "interfaceMethod": "RecursivePredicate5D0C1A",
+      "originalAddress": "0x5d0c1a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "implementationFileSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "methodProjection": "Predicate5D0C1A",
+      "remaining": "roots/storage; finite recursion-chain domain, no cycle/depth repair"
+    },
+    {
+      "interfaceMethod": "Attribute4D483A",
+      "originalAddress": "0x4d483a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "implementationFileSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "methodProjection": "Attribute4D483A",
+      "remaining": "signed64 offset projection and actual actor storage"
+    },
+    {
+      "interfaceMethod": "Search641C32",
+      "originalAddress": "0x641c32",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-active-search-companion-20261028/src/ActiveSearchCore.cs",
+      "implementationFileSha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+      "methodProjection": "Search641C32",
+      "remaining": "Search control compiled; ordinary relation, candidate gate, recursive predicate and First/Next now separately compiled, not composed. Separate4C8F0A, region/backing/pool/identity and remaining required leaves stay mandatory. Final flagged winner rejected without retry."
+    },
+    {
+      "interfaceMethod": "Index4D48BC",
+      "originalAddress": "0x4d48bc",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "source-known-not-composed",
+      "remaining": "17-byte DWORD+C getter source exists; not yet compiled standalone. Do not replace with Unity scene/index."
+    },
+    {
+      "interfaceMethod": "Uid4B9ECA",
+      "originalAddress": "0x4b9eca",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "implementationFileSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "methodProjection": "Dword08_4B9ECA",
+      "remaining": "signed/unsigned bit-preserving adapter and original pointer identity"
+    },
+    {
+      "interfaceMethod": "TemplateId4D48CE",
+      "originalAddress": "0x4d48ce",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "DWORD+1380 getter now compiled. Requires actual storage; no client-prototype mapping.",
+      "implementationPath": "gs-ai-command-validation-companion-20261028/src/ValidationCore.cs",
+      "implementationFileSha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "methodProjection": "TemplateId4D48CE"
+    },
+    {
+      "interfaceMethod": "Distance4CA0A4",
+      "originalAddress": "0x4ca0a4",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-distance-companion-20261028/src/DistanceCore.cs",
+      "implementationFileSha256": "942264f317ebee9ffa04fb3f28bf34d0ba717e4203aab4bb824b37bbe5f3f9e0",
+      "methodProjection": "Distance4CA0A4",
+      "remaining": "pool/world/storage/FP operations and mandatory native sqrt; not Unity distance"
+    },
+    {
+      "interfaceMethod": "Position5FFC8A",
+      "originalAddress": "0x5ffc8a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-position-companion-20261028/src/PositionCore.cs",
+      "implementationFileSha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+      "methodProjection": "Position5FFC8A",
+      "remaining": "world/region/address/output storage; native fixed-point scale not Unity bridge"
+    },
+    {
+      "interfaceMethod": "ApproachPoint641FAA",
+      "originalAddress": "0x641faa",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-approach-companion-20261028/src/ApproachCore.cs",
+      "implementationFileSha256": "20cecb701ce98875b7c469cbb7073c4c36946761ef364316eaff467a11dcbec4",
+      "methodProjection": "Approach641FAA",
+      "remaining": "explicit FP/output operations and supported FP environment; no navigation validation"
+    },
+    {
+      "interfaceMethod": "CurrentSkillRange56D66A",
+      "originalAddress": "0x56d66a",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Full local range control compiled; fresh attribute reads, scalar wrap and conditional clamp retained. Required manager lookup, virtual20 selector3, roots/storage and real FP/gameplay units not inferred.",
+      "implementationPath": "gs-ai-current-range-companion-20261028/src/CurrentRangeCore.cs",
+      "implementationFileSha256": "80d32fe174efc785639f9982b394c92be897346eebcc0ded68353ef6bb46713f",
+      "methodProjection": "Range56D66A"
+    },
+    {
+      "interfaceMethod": "LibcRand44BEE8",
+      "originalAddress": "0x44bee8",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Imported rand and recovered LCG have different state. No default seed, shared RNG or random provider supplied."
+    },
+    {
+      "interfaceMethod": "LcgF628C6",
+      "originalAddress": "0xf628c6",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-scalar-only",
+      "implementationPath": "gs-ai-static-recovery-20261028-publish-phase2/payload/RecoveredEffectDispatchLeaves.cs",
+      "implementationFileSha256": "1b718caa8e143c26db04d275aedb571da463d3e796ae34f50b97a1e307dc3e1c",
+      "methodProjection": "StepLcg",
+      "remaining": "Complete arithmetic with caller-supplied state, but original DWORD1E9CDA0 state ownership/read/write/seed and scheduling are not provided. Distinct from libc rand."
+    },
+    {
+      "interfaceMethod": "Command5ACA52",
+      "originalAddress": "0x5aca52",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "implementationPath": "gs-ai-command-producer-companion-20261028/src/CommandProducerCore.cs",
+      "implementationFileSha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "methodProjection": "Request5ACA52",
+      "remaining": "Producer compiled; validationGate5ACCE2 now separate Phase24 control with35 required boundaries, not composed here. Downstream consumer Phase23 still requires dispatch/effect/network callees. All storage/identity, action23 effect and current skill dynamic operations remain required. Request != cast/damage."
+    },
+    {
+      "interfaceMethod": "CurrentSkillId56D63C",
+      "originalAddress": "0x56d63c",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Signed WORD1390 getter compiled. Not actual skill1388.",
+      "implementationPath": "gs-ai-current-range-companion-20261028/src/CurrentRangeCore.cs",
+      "implementationFileSha256": "80d32fe174efc785639f9982b394c92be897346eebcc0ded68353ef6bb46713f",
+      "methodProjection": "Id56D63C"
+    },
+    {
+      "interfaceMethod": "CurrentSkillLevel56D652",
+      "originalAddress": "0x56d652",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "compiled-companion-not-composed",
+      "remaining": "Signed BYTE1392 getter compiled. Not actual skill138A; no clamp.",
+      "implementationPath": "gs-ai-current-range-companion-20261028/src/CurrentRangeCore.cs",
+      "implementationFileSha256": "80d32fe174efc785639f9982b394c92be897346eebcc0ded68353ef6bb46713f",
+      "methodProjection": "Level56D652"
+    },
+    {
+      "interfaceMethod": "TrySetCurrent5C115E",
+      "originalAddress": "0x5c115e",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "As-of27 not compiled:147B bounded setter. Phase28 package is separate, NOT included in this historical status. Selection1390/1392, two owned queries; not actual1388/138A."
+    },
+    {
+      "interfaceMethod": "SkillLookup6C0140",
+      "originalAddress": "0x6c0140",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Original manager object/cache/skill construction not implemented. Null result retained; no fabricated skill."
+    },
+    {
+      "interfaceMethod": "SkillVirtual10",
+      "originalAddress": "0xe0a19d indirect",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Dynamic skill class/property implementation not synthesized; filtering original values3/25/0 and validObject bit2 is compiled."
+    },
+    {
+      "interfaceMethod": "SkillVirtual18",
+      "originalAddress": "0xe0a205 indirect",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Dynamic skill class/property implementation not synthesized; filtering original values3/25/0 and validObject bit2 is compiled."
+    },
+    {
+      "interfaceMethod": "BossOverride935066",
+      "originalAddress": "0x935066",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Original super-boss selection/state mutation and text writes unknown. Caller branch and call sequence compiled; callback required."
+    },
+    {
+      "interfaceMethod": "Strlen44B3D8",
+      "originalAddress": "0x44b3d8",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "strlen import verified; text effect implementation unknown. Safe analysis domain requires NUL-terminated callback text; native out-of-buffer reads not emulated."
+    },
+    {
+      "interfaceMethod": "TextEffect5AB1B0",
+      "originalAddress": "0x5ab1b0",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "strlen import verified; text effect implementation unknown. Safe analysis domain requires NUL-terminated callback text; native out-of-buffer reads not emulated."
+    },
+    {
+      "interfaceMethod": "OwnedSkill56D5EE",
+      "originalAddress": "0x56d5ee",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "source-known-not-composed",
+      "remaining": "77-byte wrapper source/evidence only; underlying collection operations remain required, not implemented as a set membership guess."
+    },
+    {
+      "interfaceMethod": "OwnedSkillValue4F24E6",
+      "originalAddress": "0x4f24e6",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Skill ownership/value/registration require native-compatible backing. Return of registration is ignored; signatures are observed ABI projections, not recovered declarations."
+    },
+    {
+      "interfaceMethod": "RegisterSkill6B2E4C",
+      "originalAddress": "0x6b2e4c",
+      "frozenCoreStillRequires": true,
+      "productionAdapterProvided": false,
+      "category": "unexpanded-native-or-dynamic-binding",
+      "remaining": "Skill ownership/value/registration require native-compatible backing. Return of registration is ignored; signatures are observed ABI projections, not recovered declarations."
+    }
+  ],
+  "countsAreNotRemainingRuntimeClosure": true,
+  "all36FrozenCoreSignaturesStillRequired": true,
+  "originalExecuted": false,
+  "productionAdapterProvided": false,
+  "predecessor": {
+    "path": "gs-ai-ordinary-chain-inventory-20261028/core-boundary-inventory.json",
+    "sha256": "76f13e581e1ccbd472924922eff43dceac8927349faff15e578fa57e68a39238"
+  },
+  "asOfPhase": 27,
+  "all36RemainMandatory": true,
+  "runtimeClosedCount": null,
+  "noSummedPercentage": true,
+  "phase28SelectionExcludedFromAsOfCounts": true
+}

@@ -1,0 +1,24 @@
+{
+  "status": "CORRECTED_BEFORE_FREEZE",
+  "initialTestBuild": {
+    "result": "FAILED",
+    "file": "tests/Program.cs",
+    "line": 16,
+    "diagnostics": [
+      "CS1003",
+      "CS1002"
+    ],
+    "cause": "One extra closing parenthesis in test trace-hash expression",
+    "correction": "Removed only the extra parenthesis before successful test runs",
+    "librarySourceChanged": false,
+    "nativeOrFrozenSourceChanged": false
+  },
+  "initialPreparationScript": {
+    "result": "Python syntax error before execution",
+    "cause": "Used reserved keyword return as dict keyword",
+    "correction": "Changed metadata key to returnObservation"
+  },
+  "subsequentBuild": "PASS 0 warnings / 0 errors",
+  "copiedBuild": "PASS exact JSON",
+  "originalExecuted": false
+}

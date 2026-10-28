@@ -1,0 +1,1589 @@
+{
+  "status": "PASS",
+  "source": "self-written-injected-tests-not-original-execution",
+  "scenarios": 100,
+  "checks": 266,
+  "strictBoundaryOperations": 305,
+  "requiredSignatures": 7,
+  "unknownNativeCallees": 1,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "directSetterWriteOffsets": [
+    "0x1390",
+    "0x1392"
+  ],
+  "nativeCalleeEffectsNotRecovered": true,
+  "productionAdapterProvided": false,
+  "cases": [
+    {
+      "name": "owned-id-2147483648-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-2147483648-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-2147483648-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-2147483648-index1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-2147483648-index2147483647",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-1-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-1-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-1-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-1-index1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id-1-index2147483647",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id0-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id0-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id0-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id0-index1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id0-index2147483647",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id1-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "ee7281f58b7f28c1be1ac1729ff3199744e2877a9751d1a2a074279ed658d71b",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E -2147483648"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id1-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "7062cc42bd75a953dc9f17528b3bcfa1b4a84cc30bd8ebc4431bab4670d77d51",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E -1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id1-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "0a7110f64881294aa5aa0b2524a202c25aa7e6d9ef570293c59d85cf6094baef",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id1-index1",
+      "group": "owned",
+      "value": 1,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "f8f9e704087da692b52aa0b2d1965bcb8b2a9caceea4784ef48797cf5309516e",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id1-index2147483647",
+      "group": "owned",
+      "value": 1,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "aba79a591d0685f7c864d5bbdef2bf051f226e21f8d1133db5e83205062f38c7",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 2147483647"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65535-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "493b5c5e70e18889ae938f9ff8f13f24bac7e5f386797e86fe488801db7eb83a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E -2147483648"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65535-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "b9c89a590ea6234f9a5f0d9cf60598e2f18154bc2bb8858dffbe1827d582cb62",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E -1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65535-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "cc5a798d12101fb98b62818e2fd947d95bfd32bd9eec17a2202de4fcc99c3c69",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65535-index1",
+      "group": "owned",
+      "value": 1,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "0f7bdceaa5ea8b7361c4f67b6c0c0de1e0a4f38aca8da9fcb5980650f699dd09",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65535-index2147483647",
+      "group": "owned",
+      "value": 1,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "bf2b52225877ffee7b05163ca4968f54c72a517d9b2babb3f27ee760f5438cdf",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=-123",
+        "Cell.R32 =\u003E 2147483647"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65536-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65536-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65536-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65536-index1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id65536-index2147483647",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id2147483647-index-2147483648",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id2147483647-index-1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id2147483647-index0",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id2147483647-index1",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "owned-id2147483647-index2147483647",
+      "group": "owned",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector0",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector1",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector2",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector255",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector256",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector257",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector-1",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector-256",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector-2147483648",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-id0-selector2147483647",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": [],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector0",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "33d94d5e5f6eaefcff674c930a0357d2ec9a4694da1aa642a897cd173ba26642",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector1",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector2",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector255",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector256",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "33d94d5e5f6eaefcff674c930a0357d2ec9a4694da1aa642a897cd173ba26642",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector257",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector-1",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector-256",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "33d94d5e5f6eaefcff674c930a0357d2ec9a4694da1aa642a897cd173ba26642",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector-2147483648",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "33d94d5e5f6eaefcff674c930a0357d2ec9a4694da1aa642a897cd173ba26642",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-selector2147483647",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "38ab6f7503682b733de606f62aaf0477d0117735dcc671950e2e506a89acfd05",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id-2147483648",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "a7b8e096fe3701c62f3cc59aab16aaab975d4134ea24f3fc6e2c0d16e861102a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,-2147483648) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "helper-input-and-required-lookup-projection-not-actual-owned-skill-proof",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id-1",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "07b5aad607242db1517cf7e5fc664fc0cd6629e7de3bc2b73edb63fffc676c5a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,-1) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "helper-input-and-required-lookup-projection-not-actual-owned-skill-proof",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id1",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "e32308887437a9d238b8d083fe9c234e0524f9fe27c6dbdb4c13a5df7a0fc01a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id65535",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "431c715fec4dc7dbd23264711a598f62f3629359b498e704ec8431e3eddbc17e",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id65536",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "63f7a89536317b636c58d1e5b335bf03bee9191465bb169bdd83588dbf357aa2",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65536) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "helper-input-and-required-lookup-projection-not-actual-owned-skill-proof",
+      "managedException": null
+    },
+    {
+      "name": "value-nonzero-id2147483647",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "00a2e4b559aee0bf1ecf1055d7c5d5152650b27d955a4682915c7a74fe4ba505",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,2147483647) =\u003E cell=Cell;keyAfter=0",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(65) =\u003E 255"
+      ],
+      "domain": "helper-input-and-required-lookup-projection-not-actual-owned-skill-proof",
+      "managedException": null
+    },
+    {
+      "name": "value-index-2147483648",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "9fa0b1f7c8290d6f73a25c48c5ae7b2cb7fb959d31a87687c65c89a22e985cc3",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E -2147483648"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-index-1",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "2706fbd8e5766a976e61788ac0358b2aa5b6dcbe556da9f8f56af46ba18acee6",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E -1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-index0",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 3,
+      "traceSha256": "acde1b4b98e9203662aaae4aeb3f806410769bcd3251e080e559b909988dfb84",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-byte0",
+      "group": "value",
+      "value": 0,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "ee8ebf85818503cfd4b870ceaa99290c78bd5693a84ce045c4eb79ca0291d3bb",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-byte1",
+      "group": "value",
+      "value": 1,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "6a547aa27cec8ea4999d114172e51ea655d92c2b21eaa22de6c0da313541c420",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-byte127",
+      "group": "value",
+      "value": 127,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "ec4ebafa04d32b3c07229b056db327006a6829d5a1e2a30ad9e91bd2f4ef4bba",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 127"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-byte128",
+      "group": "value",
+      "value": 128,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "f6a4a90bfe81a3bc44c559ebb5ed80027eb9b08cb508eff9309293ac2bc26b32",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 128"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-byte255",
+      "group": "value",
+      "value": 255,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "e8dd49e113053f8c3f4a722f40c3ff170a253cf171aa6449dd5962b3d6bbfa09",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 1",
+        "Container.R8(64) =\u003E 255"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "value-intmax-index-selector0",
+      "group": "value",
+      "value": 9,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "dc792995099264c8813ccd60aea7716e2d9c55af32e57a83868fb138a4c73d6b",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 2147483647",
+        "Container.R8(17179869232) =\u003E 9"
+      ],
+      "domain": "address-projection-not-proof-of-backing-allocation-validity",
+      "managedException": null
+    },
+    {
+      "name": "value-intmax-index-selector1",
+      "group": "value",
+      "value": 9,
+      "word1390": null,
+      "byte1392": null,
+      "operations": 4,
+      "traceSha256": "3159a287ad893ebcd29bf93ca1aab8f93d9eede2e486c30f8a7731a42b25042b",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Cell;keyAfter=7",
+        "Cell.R32 =\u003E 2147483647",
+        "Container.R8(17179869233) =\u003E 9"
+      ],
+      "domain": "address-projection-not-proof-of-backing-allocation-validity",
+      "managedException": null
+    },
+    {
+      "name": "set-invalid-id-2147483648",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 1,
+      "traceSha256": "3419ab95c330b973a1c8dda90b010675c44e66446f870736e5f85fe51376f593",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-invalid-id-1",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 1,
+      "traceSha256": "3419ab95c330b973a1c8dda90b010675c44e66446f870736e5f85fe51376f593",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-invalid-id0",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 1,
+      "traceSha256": "3419ab95c330b973a1c8dda90b010675c44e66446f870736e5f85fe51376f593",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-invalid-id65536",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 1,
+      "traceSha256": "3419ab95c330b973a1c8dda90b010675c44e66446f870736e5f85fe51376f593",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-invalid-id2147483647",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 1,
+      "traceSha256": "3419ab95c330b973a1c8dda90b010675c44e66446f870736e5f85fe51376f593",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-first-index-2147483648",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "b45cad1ca3809fec4cab9445fb43b273b766b589a41fb29eb222a45426bd573e",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=999",
+        "First.R32 =\u003E -2147483648"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-first-index-1",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "2763b7727c7820523fc2161e69ff145d66ff27aa382d1d7abf79b629105cd44c",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=999",
+        "First.R32 =\u003E -1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-first-index0",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "4c97ef93c39044d7e67f2b3f1ffe9f1bd8d6a0d72c0e95e45d64e09209fb8234",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=999",
+        "First.R32 =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-owned-before-level-2147483648",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "55de4afcfe666a7fa4718b43a8caad09ca106f3f555fe01e6c93f70817bb05f6",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-1",
+        "First.R32 =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-owned-before-level-1",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "55de4afcfe666a7fa4718b43a8caad09ca106f3f555fe01e6c93f70817bb05f6",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-1",
+        "First.R32 =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-owned-before-level0",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 4,
+      "traceSha256": "55de4afcfe666a7fa4718b43a8caad09ca106f3f555fe01e6c93f70817bb05f6",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-1",
+        "First.R32 =\u003E 1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-accept-min",
+      "group": "set",
+      "value": 1,
+      "word1390": 1,
+      "byte1392": 1,
+      "operations": 11,
+      "traceSha256": "d6f9ed937decd39af90dcbd311a9fa9ef10aaf53b5ea6d595a519374b62d5145",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,1) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 1",
+        "Actor.W16(1390,1) =\u003E null",
+        "Actor.W8(1392,1) =\u003E null"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-equal-limit",
+      "group": "set",
+      "value": 1,
+      "word1390": 7,
+      "byte1392": 127,
+      "operations": 11,
+      "traceSha256": "4cfb3aaf8776552f568fb62f545cde47d7196825759aabfe989a6cab0d7fc0f4",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 127",
+        "Actor.W16(1390,7) =\u003E null",
+        "Actor.W8(1392,127) =\u003E null"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-below-limit",
+      "group": "set",
+      "value": 1,
+      "word1390": 7,
+      "byte1392": 126,
+      "operations": 11,
+      "traceSha256": "5d98b9e214a30c436e4023f784bea4a87ae333f8043c3ae61a9d3b3b0680891f",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 127",
+        "Actor.W16(1390,7) =\u003E null",
+        "Actor.W8(1392,126) =\u003E null"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-above-limit",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 9,
+      "traceSha256": "8433ec769e0a6db139cf61e440dcf6641ba0f769790fbefda97c1bd7f8cd523d",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 127"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-zero-value",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 9,
+      "traceSha256": "9e852db84757e9c144d945fc61f235bc5692a8689a90b195503f0e2ffd5816c6",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-second-index-zero",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 8,
+      "traceSha256": "6674cac2a049dfc00d304e9e50466a8333dc64a028977a4a754b283c182e4b64",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 0"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-second-index-negative",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 8,
+      "traceSha256": "641a4788397621ec0bfb66b10906e413915592f65d2b8adb2897ba4fc799ce6e",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E -1"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-level256-not-truncated-before-compare",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 9,
+      "traceSha256": "4ff58434396b042af35a95495f68430373e92672253999998eccb66a69b85e2a",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 255"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-level-intmax",
+      "group": "set",
+      "value": 0,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 9,
+      "traceSha256": "4ff58434396b042af35a95495f68430373e92672253999998eccb66a69b85e2a",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 255"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-id32768-level128",
+      "group": "set",
+      "value": 1,
+      "word1390": 32768,
+      "byte1392": 128,
+      "operations": 11,
+      "traceSha256": "ae0aff9d3fb951be33309ada1cda84d77e8cc421b828d5d934b1b099f0733605",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,32768) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,32768) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 128",
+        "Actor.W16(1390,32768) =\u003E null",
+        "Actor.W8(1392,128) =\u003E null"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "set-id65535-level255",
+      "group": "set",
+      "value": 1,
+      "word1390": 65535,
+      "byte1392": 255,
+      "operations": 11,
+      "traceSha256": "a851e7bb0fdc083d458ab92e4176b45083934a419cde1ed3533d3fcddbabed46",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=First;keyAfter=-123",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,65535) =\u003E cell=Second;keyAfter=65536",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 255",
+        "Actor.W16(1390,65535) =\u003E null",
+        "Actor.W8(1392,255) =\u003E null"
+      ],
+      "domain": "valid-access-observation-projection",
+      "managedException": null
+    },
+    {
+      "name": "first-lookup-mutation-then-reject",
+      "group": "lookup-effects",
+      "value": 0,
+      "word1390": 99,
+      "byte1392": 33,
+      "operations": 4,
+      "traceSha256": "58892a40827bcbcff68b74019eade4d2f761c5a74554e53e6a3f4e17c3af2501",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=7",
+        "First.R32 =\u003E 0"
+      ],
+      "domain": "scripted-required-callee-effects-not-recovered-native-behavior",
+      "managedException": null
+    },
+    {
+      "name": "second-lookup-mutation-then-reject",
+      "group": "lookup-effects",
+      "value": 0,
+      "word1390": 99,
+      "byte1392": 33,
+      "operations": 9,
+      "traceSha256": "909cbc6365089860a00e0c39357e19e83ac7676afd5b513a02e1700a4f50836a",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=7",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=7",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 0"
+      ],
+      "domain": "scripted-required-callee-effects-not-recovered-native-behavior",
+      "managedException": null
+    },
+    {
+      "name": "second-lookup-mutation-then-accept",
+      "group": "lookup-effects",
+      "value": 1,
+      "word1390": 7,
+      "byte1392": 1,
+      "operations": 11,
+      "traceSha256": "5e16bae822140ca3445c32c84c8e405e0dfa5c2aae48dc5a83d6a818ffca45ae",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=7",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=Second;keyAfter=7",
+        "Second.R32 =\u003E 2",
+        "Container.R8(73) =\u003E 1",
+        "Actor.W16(1390,7) =\u003E null",
+        "Actor.W8(1392,1) =\u003E null"
+      ],
+      "domain": "scripted-required-callee-effects-not-recovered-native-behavior",
+      "managedException": null
+    },
+    {
+      "name": "owned-return-pointer-null",
+      "group": "negative-domain",
+      "value": null,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 2,
+      "traceSha256": "04129d84b7d675916e7764a0fe71c1eade51634f630b98c5bc682eb6c59eae9a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=null;keyAfter=0"
+      ],
+      "domain": "outside-valid-pointer-domain-no-native-fault-or-return-claim",
+      "managedException": "NullReferenceException"
+    },
+    {
+      "name": "value-return-pointer-null",
+      "group": "negative-domain",
+      "value": null,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 2,
+      "traceSha256": "04129d84b7d675916e7764a0fe71c1eade51634f630b98c5bc682eb6c59eae9a",
+      "trace": [
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=null;keyAfter=0"
+      ],
+      "domain": "outside-valid-pointer-domain-no-native-fault-or-return-claim",
+      "managedException": "NullReferenceException"
+    },
+    {
+      "name": "set-first-return-null",
+      "group": "negative-domain",
+      "value": null,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 3,
+      "traceSha256": "b0300d5bbe2980b4c10433a4797b4408f8db3d61a6e87f4b9cbf8d0076008c3d",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=null;keyAfter=0"
+      ],
+      "domain": "outside-valid-pointer-domain-no-native-fault-or-return-claim",
+      "managedException": "NullReferenceException"
+    },
+    {
+      "name": "set-second-return-null",
+      "group": "negative-domain",
+      "value": null,
+      "word1390": 4660,
+      "byte1392": 86,
+      "operations": 7,
+      "traceSha256": "dd3fd3fa72f595dbaae079cc3993118d444407a8ff756fe7966c6978363ae879",
+      "trace": [
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=First;keyAfter=-1",
+        "First.R32 =\u003E 1",
+        "Actor.LEA(5336) =\u003E Container",
+        "Container.LEA(584) =\u003E Map",
+        "Lookup(Map,7) =\u003E cell=null;keyAfter=0"
+      ],
+      "domain": "outside-valid-pointer-domain-no-native-fault-or-return-claim",
+      "managedException": "NullReferenceException"
+    }
+  ]
+}

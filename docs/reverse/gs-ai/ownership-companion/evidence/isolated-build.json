@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "runtime": "8.0.21",
+  "copiedBuild": true,
+  "poisonedAncestorImports": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "emptyNuGetSources": true,
+  "resultJsonExact": true,
+  "resultSha256": "7f96a677a7e5b3f969373e0c0c577787c44d36f1484c64f022b8580634c9ccb6",
+  "scenarios": 87,
+  "checks": 256,
+  "strictBoundaryOperations": 532,
+  "sourceInputs": [
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "Ownership.Core.csproj",
+      "sha256": "a66272583d2b39cec7264bef8ac4618d6314fdd17a6ae9caf2b3db1b56b9902a"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/OwnershipBoundaries.cs",
+      "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217"
+    },
+    {
+      "path": "src/OwnershipCore.cs",
+      "sha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378"
+    },
+    {
+      "path": "tests/OwnershipCheck.csproj",
+      "sha256": "8d5cbab4b3c9cc51923b9dab4e5500815c819e013fc96c1c5dbdd05f0bec4c73"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "12913d8f1efde85b1669248822c121e0f7f34d619ff0af962212a5c31e4f662f"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "sha256": "bd0745a2602d45078ee5d6688faf6da9a934b18dafb3826a5f73e87dd4913621"
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

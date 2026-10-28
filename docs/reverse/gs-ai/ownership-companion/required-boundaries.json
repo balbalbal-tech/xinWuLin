@@ -1,0 +1,94 @@
+{
+  "status": "ALL_MUST_BE_IMPLEMENTED_NO_DEFAULTS",
+  "boundaries": [
+    {
+      "signature": "IOwnershipHolder.ReadCurrentA8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b1d3",
+        "0x58b1e3",
+        "0x58b1f8",
+        "0x58b267"
+      ],
+      "contract": "One QWORD+0xA8 per invocation; no cached value or stability assumption."
+    },
+    {
+      "signature": "IOwnershipHolder.ReadBaselineB0",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b2b4"
+      ],
+      "contract": "One QWORD+0xB0 before SetCurrent."
+    },
+    {
+      "signature": "IOwnershipHolder.WriteCurrentA8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b20c"
+      ],
+      "contract": "QWORD+0xA8 after normal callback return, using captured replacement."
+    },
+    {
+      "signature": "IOwnershipHolder.WriteBaselineB0",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b221"
+      ],
+      "contract": "QWORD+0xB0 after A8 write, iff setBaseline !=0."
+    },
+    {
+      "signature": "IOwnershipStrategy.ReadVtable00",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b1ea"
+      ],
+      "contract": "Read vptr from SECOND observed current. No added null guard."
+    },
+    {
+      "signature": "IOwnershipVTable.ReadSlot30",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x58b1f1"
+      ],
+      "contract": "Read dynamic function pointer at vptr+0x30 BEFORE third current read."
+    },
+    {
+      "signature": "IOwnershipCallback.Invoke",
+      "kind": "unknown-dynamic-native",
+      "sourcePCs": [
+        "0x58b202"
+      ],
+      "contract": "Invoke captured target with THIRD observed current, including null if observed. Body, possible effects and normal return are required. Not named destructor/exit."
+    },
+    {
+      "signature": "IOwnershipRoots.ReadGlobal58B278",
+      "kind": "root",
+      "sourcePCs": [
+        "0x58b278"
+      ],
+      "contract": "Read global pointer from pinned GOT relocation. Must represent actual root address and identity; no runtime instance supplied."
+    },
+    {
+      "signature": "IOwnershipGlobalAddress.RegistryAddressAt",
+      "kind": "pure-address",
+      "sourcePCs": [
+        "0x58b27f"
+      ],
+      "contract": "LEA global+0x1308E8, NOT a pointer field read. Address identity must be preserved; no inserted root-null guard."
+    },
+    {
+      "signature": "IOwnershipRegistry.ReadStrategyAtByteOffset",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x4f2f0c"
+      ],
+      "contract": "One QWORD at captured registry address + signextend64(index)*8. No index bounds, type or non-null entry default."
+    }
+  ],
+  "requiredSignatureCount": 10,
+  "storageRootAddressCount": 9,
+  "unknownDynamicNativeCount": 1,
+  "actorPlusEF8AdapterProvided": false,
+  "rootAndRegistryBackingProvided": false,
+  "originalCppTypesRecovered": false
+}

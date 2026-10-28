@@ -1,0 +1,183 @@
+{
+  "status": "FROZEN_HOLDER_INITIALIZATION_COMPANION_PHASE29",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/holder-initialization-companion",
+  "files": [
+    {
+      "path": "HolderInitialization.Core.csproj",
+      "bytes": 1210,
+      "sha256": "8098118f9a95e3bed7e178cd6d2a8c7c25e9eeb17f9b42e17d03153b24db1cf4",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "byte-identical prior standalone configuration",
+      "originPath": "gs-ai-current-selection-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10744,
+      "sha256": "73bb6706c915c3add67fee0c08096c24f40266f12f8f523279a133e5ec49798b",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "actor-holder-alias-requirement.json",
+      "bytes": 1391,
+      "sha256": "402068099529796bc9e0e68038934ebd0e56b8a983c34d875c2d626471be1ae5",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "control-order-audit.json",
+      "bytes": 8285,
+      "sha256": "ae49a79a48c19ceb67d93d4be0a23410948698748437624b1cba8f6f9c3a9325",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/58b040.asm",
+      "bytes": 4657,
+      "sha256": "7a53ab0be0dd43b8f40e98a7ecf7d602f01bb822de9f7e6b01bb926bea5a4bc2",
+      "sourceKind": "bounded original static instruction text; nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x58b040",
+      "nativeEndExclusive": "0x58b1bb"
+    },
+    {
+      "path": "evidence/58b22a.asm",
+      "bytes": 590,
+      "sha256": "cdb495f09ea8d5f1a9a20d0b06bcdcc10fb2197bd9d4082e7b4c45ce4fe6a494",
+      "sourceKind": "bounded original static instruction text; nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x58b22a",
+      "nativeEndExclusive": "0x58b247"
+    },
+    {
+      "path": "evidence/isolated-build.json",
+      "bytes": 1718,
+      "sha256": "b625e504ee939535698f57afe1f1876d07fd1720965da9afa471944201babafe",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 5818,
+      "sha256": "9a7d3b5896d77862dd8fbe0d37f1d177db58e6c2af7249f9e818cfbde10ff711",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 882,
+      "sha256": "3d002e1b7bdc084678a7605f0c31a87d3722f8f7e47a37eb89085c5eb5b1de84",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "byte-identical prior standalone configuration",
+      "originPath": "gs-ai-current-selection-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 2637,
+      "sha256": "1e5f7eee38f822bb278bc681aeeeeddf55fe16b311b2da5f07f8e21688545c27",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 14405,
+      "sha256": "7a5ae4f1a8cda822d9cb080aea79513cffa418fe69691e6d13fc255dad739f9b",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "src/HolderInitializationCore.cs",
+      "bytes": 1884,
+      "sha256": "a5f00d05db4085431f314e822ea851ed506647beafff3e67cce9713ad413b2f3",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation",
+      "nativeSourceSpans": [
+        "0x58b040..0x58b1bb",
+        "0x58b22a..0x58b247"
+      ]
+    },
+    {
+      "path": "src/InitializationBoundaries.cs",
+      "bytes": 1066,
+      "sha256": "b5721ee99873d553ce617828100c9bb3d947660af4406621d0b467f9df56a2f6",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation",
+      "nativeSourceSpans": [
+        "0x58b040..0x58b1bb",
+        "0x58b22a..0x58b247"
+      ]
+    },
+    {
+      "path": "tests/InitializationCheck.csproj",
+      "bytes": 1191,
+      "sha256": "079e7aceeb0d950aa9a77f0dfc9de010d7d3ec1c3b721823ecb8c553cdbf59f4",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 9666,
+      "sha256": "fd2c57a125b813915fbeb23fd9d2f3027f7ef83621c084f30b69aac559a36510",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "bytes": 3407,
+      "sha256": "701569ca38e13a77208b311652088740d5b11dccd9a43f332b27a2752a0487e0",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "tests/result.json",
+      "bytes": 69593,
+      "sha256": "527857e6396b5cf89ce302facd55c90c06a380a62cef94f80a5c2a9914ee47d6",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 6943,
+      "sha256": "0a0a048764556e68e26889bc8f409bfd8a222143e5d6363f86842a365d6ecff8",
+      "sourceKind": "new self-written Phase29 initialization projection, mandatory boundaries, pure tests, byte verification, provenance or documentation"
+    }
+  ],
+  "listedFiles": 20,
+  "listedBytes": 146271,
+  "newCompiledFdes": 2,
+  "newCompiledSourceBytes": 408,
+  "conditionalBranches": 0,
+  "sourceCalls": 6,
+  "requiredSignatures": 7,
+  "storageAddressSignatures": 5,
+  "identifiedRequiredImports": 1,
+  "unknownNativeCallees": 1,
+  "unknownCallee": "0x591c22..0x591c60 (62B); mandatory, unexpanded, no default",
+  "tests": {
+    "scenarios": 54,
+    "checks": 275,
+    "strictBoundaryOperations": 1069,
+    "resultSha256": "527857e6396b5cf89ce302facd55c90c06a380a62cef94f80a5c2a9914ee47d6",
+    "normalPathBoundaryOperations": 30,
+    "newSelfWrittenCodeOnly": true
+  },
+  "derivedActorHolderAliasRows": 12,
+  "actualSharedBackingProvided": false,
+  "allPrior25Packages1453FileReferencesUnchanged": true,
+  "exclude": [
+    "original ELF",
+    "original whole tables",
+    "SDK",
+    "bin",
+    "obj",
+    "_probe",
+    "_isolation-probe",
+    "raw local logs",
+    "original runtime data"
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "schedulerReimplemented": false,
+  "wholeActorDriverRecovered": false,
+  "productionAdapterProvided": false,
+  "note": "Copy manifest-listed files plus manifest.json for isolated reproduction. Do not build in frozen package. Initializer prefix is not final state across unknown591C22 effects; captured owner is stored only after normal return."
+}

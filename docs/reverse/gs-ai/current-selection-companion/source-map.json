@@ -1,0 +1,445 @@
+{
+  "status": "STATIC_CURRENT_SELECTION_PHASE28",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBuildId": "89802bf6f9431c8a89b21b19955acd50bf4a07c7",
+  "sourceSpans": [
+    {
+      "start": "0x5c115e",
+      "endExclusive": "0x5c11f1",
+      "bytes": 147,
+      "fileOffset": "0x1c115e",
+      "sha256": "173da26ddc34ef63414a7982d29d702a2643a087a9dc599352a83ca5b93c3649",
+      "method": "TrySetCurrent5C115E",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/5c115e.asm",
+      "asmSha256": "9433022612ae04c770b1277636e396e734c2ba7703921c03cc7421ce11f991e0"
+    },
+    {
+      "start": "0x56d5ee",
+      "endExclusive": "0x56d63b",
+      "bytes": 77,
+      "fileOffset": "0x16d5ee",
+      "sha256": "8bafc6e55650feb03124c137a9392595ba76b626bdb66dcd64c25b502f5cb6cd",
+      "method": "OwnedSkill56D5EE",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/56d5ee.asm",
+      "asmSha256": "04140c12418a8560afc01f096819a3dc0bbdb172e20b1998f1071754a4649489"
+    },
+    {
+      "start": "0x4f24e6",
+      "endExclusive": "0x4f256a",
+      "bytes": 132,
+      "fileOffset": "0xf24e6",
+      "sha256": "ff4773eab66945bda9f82ca93d8bb1b61b0e126ea98aa630348f8db50783d1de",
+      "method": "OwnedSkillValue4F24E6",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/4f24e6.asm",
+      "asmSha256": "061bd873fcf4252faedd0e740b71379ccfe5253beb8b72a7d0c3e6ab48f11a91"
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x5c1183",
+      "hex": "e866c4faff",
+      "instruction": "call   56d5ee",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x5c11aa",
+      "hex": "e83713f3ff",
+      "instruction": "call   4f24e6",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x56d62a",
+      "hex": "e84161f8ff",
+      "instruction": "call   4f3770",
+      "fde": "0x56d5ee"
+    },
+    {
+      "pc": "0x4f251d",
+      "hex": "e84e120000",
+      "instruction": "call   4f3770",
+      "fde": "0x4f24e6"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x5c118a",
+      "hex": "742f",
+      "instruction": "je     5c11bb",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x5c1190",
+      "hex": "7e29",
+      "instruction": "jle    5c11bb",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x5c11b2",
+      "hex": "7c07",
+      "instruction": "jl     5c11bb",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x5c11c2",
+      "hex": "7426",
+      "instruction": "je     5c11ea",
+      "fde": "0x5c115e"
+    },
+    {
+      "pc": "0x56d602",
+      "hex": "7e0a",
+      "instruction": "jle    56d60e",
+      "fde": "0x56d5ee"
+    },
+    {
+      "pc": "0x56d60c",
+      "hex": "7e07",
+      "instruction": "jle    56d615",
+      "fde": "0x56d5ee"
+    },
+    {
+      "pc": "0x4f24ff",
+      "hex": "7507",
+      "instruction": "jne    4f2508",
+      "fde": "0x4f24e6"
+    },
+    {
+      "pc": "0x4f252b",
+      "hex": "7f07",
+      "instruction": "jg     4f2534",
+      "fde": "0x4f24e6"
+    },
+    {
+      "pc": "0x4f2538",
+      "hex": "7418",
+      "instruction": "je     4f2552",
+      "fde": "0x4f24e6"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x5c1174",
+      "hex": "488d90d8140000",
+      "instruction": "lea    rdx,[rax+0x14d8]"
+    },
+    {
+      "pc": "0x5c1196",
+      "hex": "488d88d8140000",
+      "instruction": "lea    rcx,[rax+0x14d8]"
+    },
+    {
+      "pc": "0x5c11cd",
+      "hex": "66899090130000",
+      "instruction": "mov    WORD PTR [rax+0x1390],dx"
+    },
+    {
+      "pc": "0x5c11dd",
+      "hex": "889092130000",
+      "instruction": "mov    BYTE PTR [rax+0x1392],dl"
+    },
+    {
+      "pc": "0x56d607",
+      "hex": "3dffff0000",
+      "instruction": "cmp    eax,0xffff"
+    },
+    {
+      "pc": "0x56d619",
+      "hex": "488d9048020000",
+      "instruction": "lea    rdx,[rax+0x248]"
+    },
+    {
+      "pc": "0x56d62f",
+      "hex": "8b00",
+      "instruction": "mov    eax,DWORD PTR [rax]"
+    },
+    {
+      "pc": "0x56d633",
+      "hex": "0f9fc0",
+      "instruction": "setg   al"
+    },
+    {
+      "pc": "0x56d636",
+      "hex": "0fb6c0",
+      "instruction": "movzx  eax,al"
+    },
+    {
+      "pc": "0x4f250c",
+      "hex": "488d9048020000",
+      "instruction": "lea    rdx,[rax+0x248]"
+    },
+    {
+      "pc": "0x4f2522",
+      "hex": "8b00",
+      "instruction": "mov    eax,DWORD PTR [rax]"
+    },
+    {
+      "pc": "0x4f2541",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4f2548",
+      "hex": "0fb644d009",
+      "instruction": "movzx  eax,BYTE PTR [rax+rdx*8+0x9]"
+    },
+    {
+      "pc": "0x4f254d",
+      "hex": "0fb6c0",
+      "instruction": "movzx  eax,al"
+    },
+    {
+      "pc": "0x4f2559",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4f2560",
+      "hex": "0fb644d008",
+      "instruction": "movzx  eax,BYTE PTR [rax+rdx*8+0x8]"
+    },
+    {
+      "pc": "0x4f2565",
+      "hex": "0fb6c0",
+      "instruction": "movzx  eax,al"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0xe0a011",
+      "endExclusive": "0xe0a057",
+      "bytes": 70,
+      "fileOffset": "0xa0a011",
+      "sha256": "3fc0e3ece1ec0d40a906798992dab30e834e640ca34f645c6a515cacbdce8384",
+      "containingFde": [
+        "0xe09e1c",
+        "0xe0a2dd"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0a011",
+          "hex": "8b45c0",
+          "instruction": "mov    eax,DWORD PTR [rbp-0x40]"
+        },
+        {
+          "pc": "0xe0a014",
+          "hex": "488b9560ffffff",
+          "instruction": "mov    rdx,QWORD PTR [rbp-0xa0]"
+        },
+        {
+          "pc": "0xe0a01b",
+          "hex": "4881c2d8140000",
+          "instruction": "add    rdx,0x14d8"
+        },
+        {
+          "pc": "0xe0a022",
+          "hex": "89c6",
+          "instruction": "mov    esi,eax"
+        },
+        {
+          "pc": "0xe0a024",
+          "hex": "4889d7",
+          "instruction": "mov    rdi,rdx"
+        },
+        {
+          "pc": "0xe0a027",
+          "hex": "e8c23576ff",
+          "instruction": "call   56d5ee"
+        },
+        {
+          "pc": "0xe0a02c",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0xe0a02e",
+          "hex": "7427",
+          "instruction": "je     e0a057"
+        },
+        {
+          "pc": "0xe0a030",
+          "hex": "8b45c0",
+          "instruction": "mov    eax,DWORD PTR [rbp-0x40]"
+        },
+        {
+          "pc": "0xe0a033",
+          "hex": "488b9560ffffff",
+          "instruction": "mov    rdx,QWORD PTR [rbp-0xa0]"
+        },
+        {
+          "pc": "0xe0a03a",
+          "hex": "488d8ad8140000",
+          "instruction": "lea    rcx,[rdx+0x14d8]"
+        },
+        {
+          "pc": "0xe0a041",
+          "hex": "ba01000000",
+          "instruction": "mov    edx,0x1"
+        },
+        {
+          "pc": "0xe0a046",
+          "hex": "89c6",
+          "instruction": "mov    esi,eax"
+        },
+        {
+          "pc": "0xe0a048",
+          "hex": "4889cf",
+          "instruction": "mov    rdi,rcx"
+        },
+        {
+          "pc": "0xe0a04b",
+          "hex": "e896846eff",
+          "instruction": "call   4f24e6"
+        },
+        {
+          "pc": "0xe0a050",
+          "hex": "8b55bc",
+          "instruction": "mov    edx,DWORD PTR [rbp-0x44]"
+        },
+        {
+          "pc": "0xe0a053",
+          "hex": "39d0",
+          "instruction": "cmp    eax,edx"
+        },
+        {
+          "pc": "0xe0a055",
+          "hex": "7407",
+          "instruction": "je     e0a05e"
+        }
+      ],
+      "meaning": "Ordinary selection calls owned helper then, if nonzero, freshly queries selector1 value; compares equality here, unlike setter >= requested level."
+    },
+    {
+      "start": "0xe0a0e9",
+      "endExclusive": "0xe0a107",
+      "bytes": 30,
+      "fileOffset": "0xa0a0e9",
+      "sha256": "cf56c3c8fbe04725a8bb37e7a7186d24b9bcdb1cd9bb09800fd91a7d078d22a1",
+      "containingFde": [
+        "0xe09e1c",
+        "0xe0a2dd"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0a0e9",
+          "hex": "8b55bc",
+          "instruction": "mov    edx,DWORD PTR [rbp-0x44]"
+        },
+        {
+          "pc": "0xe0a0ec",
+          "hex": "8b4dc0",
+          "instruction": "mov    ecx,DWORD PTR [rbp-0x40]"
+        },
+        {
+          "pc": "0xe0a0ef",
+          "hex": "488b8560ffffff",
+          "instruction": "mov    rax,QWORD PTR [rbp-0xa0]"
+        },
+        {
+          "pc": "0xe0a0f6",
+          "hex": "89ce",
+          "instruction": "mov    esi,ecx"
+        },
+        {
+          "pc": "0xe0a0f8",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0a0fb",
+          "hex": "e85e707bff",
+          "instruction": "call   5c115e"
+        },
+        {
+          "pc": "0xe0a100",
+          "hex": "488b8558ffffff",
+          "instruction": "mov    rax,QWORD PTR [rbp-0xa8]"
+        }
+      ],
+      "meaning": "Ordinary selection calls setter then overwrites RAX without testing setter result; rejection does not force caller return0 here."
+    }
+  ],
+  "unexpandedRequiredFdes": [
+    {
+      "start": "0x4f3770",
+      "endExclusive": "0x4f3857",
+      "bytes": 231,
+      "fileOffset": "0xf3770",
+      "sha256": "12de4ed838ea53b4453ac5bc6bed2d7d4536ed5bba3e79c9512bf2eb999e6185",
+      "reason": "Required unknown ref-key operation returning a pointer; do not assert pure lookup/map semantics or execute it."
+    }
+  ],
+  "readWriteOrder": [
+    {
+      "kind": "owned invocation before level guard, fresh second container address/value call, then compare",
+      "pcs": [
+        "0x5c1174",
+        "0x5c1183",
+        "0x5c118a",
+        "0x5c118c",
+        "0x5c1190",
+        "0x5c1196",
+        "0x5c11aa",
+        "0x5c11af",
+        "0x5c11b2"
+      ]
+    },
+    {
+      "kind": "captured outer id low16 written before level low8 only on accepted path",
+      "pcs": [
+        "0x5c11c4",
+        "0x5c11cd",
+        "0x5c11d4",
+        "0x5c11dd",
+        "0x5c11e3"
+      ]
+    },
+    {
+      "kind": "owned signed positive ID <=65535; address of own local key; required lookup then immediate DWORD dereference and signed>0",
+      "pcs": [
+        "0x56d602",
+        "0x56d607",
+        "0x56d60c",
+        "0x56d619",
+        "0x56d620",
+        "0x56d62a",
+        "0x56d62f",
+        "0x56d633"
+      ]
+    },
+    {
+      "kind": "value captures selector low8; only ID0 rejected; own local key; immediate DWORD dereference, signed positive slot",
+      "pcs": [
+        "0x4f24f7",
+        "0x4f24ff",
+        "0x4f250c",
+        "0x4f2513",
+        "0x4f251d",
+        "0x4f2522",
+        "0x4f252b"
+      ]
+    },
+    {
+      "kind": "selector low8 branch then signed64 slot+6 scale8 byte load from +9 or+8, zero-extended",
+      "pcs": [
+        "0x4f2534",
+        "0x4f2538",
+        "0x4f2541",
+        "0x4f2544",
+        "0x4f2548",
+        "0x4f2559",
+        "0x4f255c",
+        "0x4f2560"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "directWritesToActualSkill1388And138A": false,
+  "productionAdapterProvided": false
+}

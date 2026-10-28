@@ -1,0 +1,65 @@
+{
+  "status": "DERIVED_ADDRESS_IDENTITY_NOT_RUNTIME_ADAPTER",
+  "actorToHolderDelta": "0xef8",
+  "sourcePCs": [
+    "0x5a9098",
+    "0x5a98f7",
+    "0x5aaa55"
+  ],
+  "rows": [
+    {
+      "holderOffset": "0x0",
+      "actorOffset": "0xef8"
+    },
+    {
+      "holderOffset": "0x4",
+      "actorOffset": "0xefc"
+    },
+    {
+      "holderOffset": "0x8",
+      "actorOffset": "0xf00"
+    },
+    {
+      "holderOffset": "0x14",
+      "actorOffset": "0xf0c"
+    },
+    {
+      "holderOffset": "0x1c",
+      "actorOffset": "0xf14"
+    },
+    {
+      "holderOffset": "0x28",
+      "actorOffset": "0xf20"
+    },
+    {
+      "holderOffset": "0x2c",
+      "actorOffset": "0xf24"
+    },
+    {
+      "holderOffset": "0x68",
+      "actorOffset": "0xf60"
+    },
+    {
+      "holderOffset": "0x6c",
+      "actorOffset": "0xf64"
+    },
+    {
+      "holderOffset": "0xa8",
+      "actorOffset": "0xfa0"
+    },
+    {
+      "holderOffset": "0xb0",
+      "actorOffset": "0xfa8"
+    },
+    {
+      "holderOffset": "0xb8",
+      "actorOffset": "0xfb0"
+    }
+  ],
+  "meaning": "For these source caller addresses, actor and holder views overlap at exactly these offsets. A future identity-preserving adapter must not use independent storage copies.",
+  "arithmeticOnly": true,
+  "originalExecution": false,
+  "actualActorAllocationProvided": false,
+  "coreAdapterProvided": false,
+  "unityMappingProvided": false
+}

@@ -1,0 +1,72 @@
+{
+  "status": "ALL_MUST_BE_IMPLEMENTED_NO_DEFAULTS",
+  "boundaries": [
+    {
+      "signature": "ISelectionActor.SkillsAddressAt",
+      "kind": "pure-address",
+      "sourcePCs": [
+        "0x5c1174",
+        "0x5c1196"
+      ],
+      "contract": "Pure actor+14D8, recomputed before each helper. Must preserve same address/identity; not a pointer field read."
+    },
+    {
+      "signature": "ISelectionActor.WriteU16",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x5c11cd"
+      ],
+      "contract": "Write low16 bits of original setter id at1390, before level write."
+    },
+    {
+      "signature": "ISelectionActor.WriteU8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x5c11dd"
+      ],
+      "contract": "Write low8 bits of original setter level at1392 only AFTER signed full-level comparison succeeds."
+    },
+    {
+      "signature": "ISelectionContainer.MapAddressAt",
+      "kind": "pure-address",
+      "sourcePCs": [
+        "0x56d619",
+        "0x4f250c"
+      ],
+      "contract": "Pure container+248, no pointer field read; stable same base+offset identity required."
+    },
+    {
+      "signature": "ISelectionContainer.ReadU8",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x4f2548",
+        "0x4f2560"
+      ],
+      "contract": "Read unsigned byte at (signextend64(slot)+6)*8+9 or+8. No invented capacity check/default."
+    },
+    {
+      "signature": "ISelectionInt32Cell.ReadI32",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x56d62f",
+        "0x4f2522"
+      ],
+      "contract": "Immediate signed DWORD dereference of returned pointer; no original null guard."
+    },
+    {
+      "signature": "ISelectionNative.Lookup4F3770",
+      "kind": "unknown-native",
+      "sourcePCs": [
+        "0x56d62a",
+        "0x4f251d"
+      ],
+      "contract": "Required231-byte native callee; gets address of helper-local key copy and returns an address. Effects, key mutation, backing and return identity unknown. No read-only/pure-map/default guarantee."
+    }
+  ],
+  "requiredSignatureCount": 7,
+  "storageAddressCount": 6,
+  "unknownNativeCount": 1,
+  "realSkillContainerOrMapProvided": false,
+  "originalCppTypesRecovered": false,
+  "actualSkillSlots1388And138ABridgeProvided": false
+}

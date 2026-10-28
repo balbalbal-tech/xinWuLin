@@ -1,0 +1,273 @@
+{
+  "status": "STATIC_BRANCH_AND_PRESCRIBED_TRACE_AUDIT",
+  "scope": "Author audit of source instructions versus injected boundary cases; not independent root/native execution",
+  "conditionalBranches": [
+    {
+      "source": {
+        "pc": "0x58b1dd",
+        "hex": "7425",
+        "instruction": "je     58b204",
+        "fde": "0x58b1bc"
+      },
+      "condition": "first current==null skips callback",
+      "takenCase": "set-flag0-oldFalse-newTrue",
+      "fallthroughCase": "set-flag0-oldTrue-newTrue",
+      "coveredByPrescribedObservationTests": true
+    },
+    {
+      "source": {
+        "pc": "0x58b217",
+        "hex": "740f",
+        "instruction": "je     58b228",
+        "fde": "0x58b1bc"
+      },
+      "condition": "setBaseline==0 skips B0 write",
+      "takenCase": "set-flag0-oldFalse-newTrue",
+      "fallthroughCase": "set-flag-1-oldFalse-newTrue",
+      "coveredByPrescribedObservationTests": true
+    },
+    {
+      "source": {
+        "pc": "0x58b25b",
+        "hex": "7845",
+        "instruction": "js     58b2a2",
+        "fde": "0x58b248"
+      },
+      "condition": "signed index<0 exits before any holder/root read",
+      "takenCase": "switch-outside-index-1",
+      "fallthroughCase": "switch-valid-index0",
+      "coveredByPrescribedObservationTests": true
+    },
+    {
+      "source": {
+        "pc": "0x58b261",
+        "hex": "7f3f",
+        "instruction": "jg     58b2a2",
+        "fde": "0x58b248"
+      },
+      "condition": "signed index>23 exits before holder/root read",
+      "takenCase": "switch-outside-index24",
+      "fallthroughCase": "switch-valid-index23",
+      "coveredByPrescribedObservationTests": true
+    },
+    {
+      "source": {
+        "pc": "0x58b271",
+        "hex": "742f",
+        "instruction": "je     58b2a2",
+        "fde": "0x58b248"
+      },
+      "condition": "Switch own current null exits before root/registry",
+      "takenCase": "switch-current-null-index0",
+      "fallthroughCase": "switch-valid-index0",
+      "coveredByPrescribedObservationTests": true
+    },
+    {
+      "source": {
+        "pc": "0x4f2f00",
+        "hex": "7410",
+        "instruction": "je     4f2f12",
+        "fde": "0x4f2eee"
+      },
+      "condition": "supplied registry address null returns null without read",
+      "takenCase": "getter-null-table-index-1",
+      "fallthroughCase": "getter-signed-index-1",
+      "coveredByPrescribedObservationTests": true
+    }
+  ],
+  "readWriteOrderCounterexamples": [
+    {
+      "case": "three-distinct-current-objects",
+      "meaning": "Do not cache first/second current; owner B determines function, receiver C is separately loaded.",
+      "orderedExpectedSteps": [
+        "H.ReadA8 => A",
+        "H.ReadA8 => B",
+        "B.Vtable00 => VT",
+        "VT.Slot30 => Fn",
+        "H.ReadA8 => C",
+        "Fn.Invoke(C) => null",
+        "H.WriteA8(A) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "domain": "changing-pointer-observation-not-native-race-equivalence"
+    },
+    {
+      "case": "same-old-new-still-callback",
+      "meaning": "Equality does not suppress callback.",
+      "orderedExpectedSteps": [
+        "Fn.Invoke(A) => null",
+        "H.WriteA8(A) => null"
+      ],
+      "verifiedTracePositions": [
+        5,
+        6
+      ],
+      "domain": "valid-access-observation-projection"
+    },
+    {
+      "case": "third-null-forwarded-to-required-callback",
+      "meaning": "No added guard on third receiver.",
+      "orderedExpectedSteps": [
+        "H.ReadA8 => null",
+        "Fn.Invoke(null) => null"
+      ],
+      "verifiedTracePositions": [
+        4,
+        5
+      ],
+      "domain": "changing-pointer-observation-not-native-race-equivalence"
+    },
+    {
+      "case": "callback-mutation-flag0",
+      "meaning": "Callback runs before writes, mutated baseline retained with flag0.",
+      "orderedExpectedSteps": [
+        "Fn.Invoke(Old) => null",
+        "H.WriteA8(New) => null"
+      ],
+      "verifiedTracePositions": [
+        5,
+        6
+      ],
+      "domain": "required-callback-test-double-not-recovered-callback-body"
+    },
+    {
+      "case": "callback-mutation-flag1",
+      "meaning": "Both captured replacement writes occur after callback, A8 before B0.",
+      "orderedExpectedSteps": [
+        "Fn.Invoke(Old) => null",
+        "H.WriteA8(New) => null",
+        "H.WriteB0(New) => null"
+      ],
+      "verifiedTracePositions": [
+        5,
+        6,
+        7
+      ],
+      "domain": "required-callback-test-double-not-recovered-callback-body"
+    },
+    {
+      "case": "switch-all-four-current-observations-distinct",
+      "meaning": "Switch guard not reused as any of three Set current observations.",
+      "orderedExpectedSteps": [
+        "H.ReadA8 => A",
+        "Root.ReadGlobal => Global",
+        "Global.LEA(1247464) => Registry",
+        "Registry.ReadQword(72) => New",
+        "H.ReadA8 => B",
+        "H.ReadA8 => C",
+        "C.Vtable00 => VT",
+        "VT.Slot30 => Fn",
+        "H.ReadA8 => D",
+        "Fn.Invoke(D) => null",
+        "H.WriteA8(New) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "domain": "changing-pointer-observation-not-native-race-equivalence"
+    },
+    {
+      "case": "getter-entry-null-not-rejected",
+      "meaning": "Null registry entry is passed to Set; no fallback/skip.",
+      "orderedExpectedSteps": [
+        "Registry.ReadQword(72) => null",
+        "Fn.Invoke(A) => null",
+        "H.WriteA8(null) => null"
+      ],
+      "verifiedTracePositions": [
+        3,
+        9,
+        10
+      ],
+      "domain": "changing-pointer-observation-not-native-race-equivalence"
+    },
+    {
+      "case": "guard-not-reused-first-set-read-null",
+      "meaning": "Non-null Switch guard does not force callback after null first Set read.",
+      "orderedExpectedSteps": [
+        "Registry.ReadQword(72) => New",
+        "H.ReadA8 => null",
+        "H.WriteA8(New) => null"
+      ],
+      "verifiedTracePositions": [
+        3,
+        4,
+        5
+      ],
+      "domain": "changing-pointer-observation-not-native-race-equivalence"
+    },
+    {
+      "case": "restore-baseline-captured-before-callback",
+      "meaning": "Baseline captured once before callback mutation, no post-callback reread.",
+      "orderedExpectedSteps": [
+        "H.ReadB0 => Captured",
+        "Fn.Invoke(Old) => null",
+        "H.WriteA8(Captured) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        6,
+        7
+      ],
+      "domain": "required-callback-test-double-not-recovered-callback-body"
+    },
+    {
+      "case": "getter-signed-index-2147483648",
+      "meaning": "INT_MIN signextends before scale; no int32 multiply wrap.",
+      "orderedExpectedSteps": [
+        "Registry.ReadQword(-17179869184) => Value"
+      ],
+      "verifiedTracePositions": [
+        0
+      ],
+      "domain": "address-projection-not-proof-of-backing-allocation-validity"
+    },
+    {
+      "case": "getter-signed-index24",
+      "meaning": "Caller0..23 bound is not a getter precondition/branch.",
+      "orderedExpectedSteps": [
+        "Registry.ReadQword(192) => Value"
+      ],
+      "verifiedTracePositions": [
+        0
+      ],
+      "domain": "address-projection-not-proof-of-backing-allocation-validity"
+    },
+    {
+      "case": "callback-null",
+      "meaning": "Third current is read even when slot pointer is null; no invented early guard.",
+      "orderedExpectedSteps": [
+        "VT.Slot30 => null",
+        "H.ReadA8 => Old"
+      ],
+      "verifiedTracePositions": [
+        3,
+        4
+      ],
+      "domain": "outside-normal-return-domain-no-native-fault-or-return-claim"
+    }
+  ],
+  "voidProjectionNoNativeReturnClaim": true,
+  "requiredCallbackBodyNotRecovered": true,
+  "actualNativeMemoryOrConcurrencyNotTested": true,
+  "originalExecuted": false,
+  "originalEmulated": false
+}

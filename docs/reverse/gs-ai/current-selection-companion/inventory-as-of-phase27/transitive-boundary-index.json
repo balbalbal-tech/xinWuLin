@@ -1,0 +1,1511 @@
+{
+  "status": "AS_OF_PHASE27_EXACT_MAP_INDEX_NOT_SUMMABLE_RUNTIME_COUNT",
+  "companions": [
+    {
+      "companion": "active-search",
+      "mapPath": "gs-ai-active-search-companion-20261028/native-boundary-map.json",
+      "mapSha256": "2ee22bef03a31e55695dc87451c4f74e3702f7847d504fc61db9536511013ec2",
+      "requiredMemberRows": 20,
+      "members": [
+        {
+          "signature": "IActiveSearchNative.ReadWorldTable641AD3",
+          "source": "641ad3..641ada"
+        },
+        {
+          "signature": "ISearchWorldTable.AtStrideC70",
+          "source": "641ae4..641aed"
+        },
+        {
+          "signature": "ISearchWorldImage.ReadRegions18",
+          "source": "641af9;641b56;641b88;641b90"
+        },
+        {
+          "signature": "ISearchRegionTable.AtStride1F88",
+          "source": "641b04..641b0d;641b61..641b6a;641b9b..641ba4;641bb6..641bbf"
+        },
+        {
+          "signature": "ISearchRegionImage.ReadI32",
+          "source": "641b78;641bb2"
+        },
+        {
+          "signature": "ISearchRegionImage.ListAddressAt08",
+          "source": "641b11;641bc3"
+        },
+        {
+          "signature": "ISearchActorImage.ReadI32",
+          "source": "641ae1;641b01/5e/98;6423be;e0a675"
+        },
+        {
+          "signature": "ISearchNodeImage.ReadI32",
+          "source": "642376"
+        },
+        {
+          "signature": "IActiveSearchNative.Position5FFC8A",
+          "source": "5ffc8a;calls642358/6424c9"
+        },
+        {
+          "signature": "IActiveSearchNative.First4F23A8",
+          "source": "4f23a8;call642364"
+        },
+        {
+          "signature": "IActiveSearchNative.Next4F230C",
+          "source": "4f230c;call64253a"
+        },
+        {
+          "signature": "IActiveSearchNative.PoolLookup4BB42E",
+          "source": "4bb42e;call64238c"
+        },
+        {
+          "signature": "IActiveSearchNative.Uid4B9ECA",
+          "source": "4b9eca;call6423a7"
+        },
+        {
+          "signature": "IActiveSearchNative.Index4D48BC",
+          "source": "4d48bc;calls6423d0/6423de/e0a6cc"
+        },
+        {
+          "signature": "IActiveSearchNative.Relation4C8DC8",
+          "source": "4c8dc8;call642417"
+        },
+        {
+          "signature": "IActiveSearchNative.Relation4C8F0A",
+          "source": "4c8f0a;call6423f7"
+        },
+        {
+          "signature": "IActiveSearchNative.CandidateGate5D0B00",
+          "source": "5d0b00;call64243a"
+        },
+        {
+          "signature": "IActiveSearchNative.ActionEquals4D4906",
+          "source": "4d4906;calls642463/642481"
+        },
+        {
+          "signature": "IActiveSearchNative.Attribute4D483A",
+          "source": "4d483a;call6424a5"
+        },
+        {
+          "signature": "IActiveSearchNative.Flags1448And4D48E2",
+          "source": "4d48e2;calle0a6ac"
+        }
+      ]
+    },
+    {
+      "companion": "ordinary-relation",
+      "mapPath": "gs-ai-ordinary-relation-companion-20261028/native-boundary-map.json",
+      "mapSha256": "74361a2ceaa9a4ee1c19a03be848ae5762054bbde53db6fdefb6b9a43abe25a3",
+      "requiredMemberRows": 16,
+      "members": [
+        {
+          "signature": "IOrdinaryRelationNative.PoolLookup4BB42E",
+          "source": "4c8df5/4c8dfc/4c8e08;4c8e39/4c8e40/4c8e4c"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.ReadManager4C8EB3",
+          "source": "4c8eb3..4c8eba"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.ReadDefaultTable4C8EE8",
+          "source": "4c8ee8"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.ContextIndex4B9EDC",
+          "source": "4b9edc..4b9eed;calls96a701/96a710"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.Find9704E8",
+          "source": "96a3cb;9704e8..97050d;innercall970506->970658"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.End97050E",
+          "source": "96a3df;97050e..970528;innercall970521->97070e"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.IteratorEquals970528",
+          "source": "96a3f6;970528..97054a"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.Dereference97054A",
+          "source": "96a417/96a42c/96a458;97054a..97055f"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.Erase970560",
+          "source": "96a477;970560..970585;innercall97057e->97073a"
+        },
+        {
+          "signature": "IOrdinaryRelationNative.Fallback95D242",
+          "source": "96a406/96a483;95d242..95d253"
+        },
+        {
+          "signature": "IRelationActorImage.ReadI32",
+          "source": "4c8de0/4c8def/4c8e24/4c8e33/4c8ed8/4c8ee2"
+        },
+        {
+          "signature": "IRelationActorImage.ReadContextD8",
+          "source": "4c8e7e/4c8e8e/4c8e9e/4c8ea9"
+        },
+        {
+          "signature": "IRelationManagerImage.ReadI64",
+          "source": "96a439"
+        },
+        {
+          "signature": "IRelationEntryImage.ReadI64",
+          "source": "96a41c/96a431"
+        },
+        {
+          "signature": "IRelationEntryImage.ReadI32",
+          "source": "96a45d"
+        },
+        {
+          "signature": "IRelationTableImage.ReadI32",
+          "source": "4c8eef..4c8efd"
+        }
+      ]
+    },
+    {
+      "companion": "candidate-gate",
+      "mapPath": "gs-ai-candidate-gate-companion-20261028/native-boundary-map.json",
+      "mapSha256": "a4ce3933b7e9fcc09355fe309f7345e9a5e26fe15a8067ee83ecf5484a00a0e5",
+      "requiredMemberRows": 6,
+      "members": [
+        {
+          "signature": "IGateActorImage.ReadI32",
+          "source": "4d48f1"
+        },
+        {
+          "signature": "IGateActorImage.ReadCurrentStrategyFA0",
+          "source": "5d0b31/48;5d0b3a/51->5d6efc"
+        },
+        {
+          "signature": "IGateStrategyImage.ReadVTable00",
+          "source": "5d0b56"
+        },
+        {
+          "signature": "IGateVTableImage.ReadSlot20",
+          "source": "5d0b59..5d0b5d"
+        },
+        {
+          "signature": "IGateVirtual20.Invoke",
+          "source": "5d0b60..5d0b68"
+        },
+        {
+          "signature": "IGateStrategyImage.ReadI32",
+          "source": "e0b98d"
+        }
+      ]
+    },
+    {
+      "companion": "recursive-predicate",
+      "mapPath": "gs-ai-recursive-predicate-companion-20261028/native-boundary-map.json",
+      "mapSha256": "9731c71712d2d5d590528dc71506a57993fcb6a65b86a22d0e35e2e1651a8198",
+      "requiredMemberRows": 5,
+      "members": [
+        {
+          "signature": "IPredicateActorImage.ReadI32",
+          "source": "5d0c2a/63;4b9ed6;4d4915;4d484f"
+        },
+        {
+          "signature": "IPredicateRoots.ReadPool5D0C30",
+          "source": "5d0c30..5d0c37"
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadCapacity08",
+          "source": "4bb443"
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadArray00",
+          "source": "4bb44f"
+        },
+        {
+          "signature": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+          "source": "4bb455..4bb45f"
+        }
+      ]
+    },
+    {
+      "companion": "position",
+      "mapPath": "gs-ai-position-companion-20261028/native-boundary-map.json",
+      "mapSha256": "b36b1a8efd0f6a7c46a9b38a3709ecb6771e93d82942f390776083d25ae1cbc5",
+      "requiredMemberRows": 8,
+      "members": [
+        {
+          "signature": "IPositionActorImage.ReadI32",
+          "source": "5ffca3/ae/b8/c2/cc;5ffcdd"
+        },
+        {
+          "signature": "IPositionRoots.ReadWorldTable5FFCCF",
+          "source": "5ffccf..5ffcd6"
+        },
+        {
+          "signature": "IPositionWorldTable.AtByteOffset",
+          "source": "5ffce0..5ffcea"
+        },
+        {
+          "signature": "IPositionWorldImage.ReadI32",
+          "source": "6d99f3"
+        },
+        {
+          "signature": "IPositionWorldImage.ReadRegions18",
+          "source": "6d9a15;6d9a36"
+        },
+        {
+          "signature": "IPositionRegionTable.AtByteOffset",
+          "source": "6d9a1c..6d9a25;6d9a3d..6d9a46"
+        },
+        {
+          "signature": "IPositionRegionImage.ReadI32",
+          "source": "6d9a29;6d9a4a"
+        },
+        {
+          "signature": "IPositionI32Output.WriteI32",
+          "source": "6d99ff/6d9a09;6d9a7e/6d9a87"
+        }
+      ]
+    },
+    {
+      "companion": "approach",
+      "mapPath": "gs-ai-approach-companion-20261028/required-boundaries.json",
+      "mapSha256": "b0433c61b388a983351140babebad225f9b9bed052ec331b6382c866be2ddd6a",
+      "requiredMemberRows": 7,
+      "members": [
+        {
+          "signature": "IApproachFloat32.Cvtsi2ss",
+          "source": [
+            "0x641fed",
+            "0x64200b",
+            "0x64203e",
+            "0x642042",
+            "0x642060",
+            "0x64207f",
+            "0x642083",
+            "0x6420a1"
+          ]
+        },
+        {
+          "signature": "IApproachFloat32.UcomissAbove",
+          "source": [
+            "0x642010"
+          ]
+        },
+        {
+          "signature": "IApproachFloat32.Divss",
+          "source": [
+            "0x64204f",
+            "0x642059",
+            "0x642090",
+            "0x64209a"
+          ]
+        },
+        {
+          "signature": "IApproachFloat32.Addss",
+          "source": [
+            "0x642065",
+            "0x6420a6"
+          ]
+        },
+        {
+          "signature": "IApproachFloat32.Cvttss2si",
+          "source": [
+            "0x642069",
+            "0x6420aa"
+          ]
+        },
+        {
+          "signature": "IApproachI32Output.WriteI32",
+          "source": [
+            "0x642022",
+            "0x64202b",
+            "0x642071",
+            "0x6420b2"
+          ]
+        },
+        {
+          "signature": "ICurrentThreadMxcsr.ReadCurrentThreadMxcsr",
+          "source": null
+        }
+      ]
+    },
+    {
+      "companion": "distance",
+      "mapPath": "gs-ai-distance-companion-20261028/required-boundaries.json",
+      "mapSha256": "5932c48f81fd63f8ec184e71500760e88a009a0a8535fb65c0a59655a56fece8",
+      "requiredMemberRows": 15,
+      "members": [
+        {
+          "signature": "IDistanceRoots.ReadActorPool",
+          "source": [
+            "0x4ca0be",
+            "0x4ca0dd"
+          ]
+        },
+        {
+          "signature": "IDistanceConversions.Cvtsi2ss",
+          "source": [
+            "0x4ca1cf",
+            "0x4ca24c"
+          ]
+        },
+        {
+          "signature": "IDistanceConversions.DuplicateLowAndCvtps2pd",
+          "source": [
+            "0x4ca1d3",
+            "0x4ca1d6",
+            "0x4ca250",
+            "0x4ca253"
+          ]
+        },
+        {
+          "signature": "IDistanceConversions.Cvttsd2si",
+          "source": [
+            "0x4ca1de",
+            "0x4ca25b"
+          ]
+        },
+        {
+          "signature": "IDistanceSqrt.Sqrt44B538",
+          "source": [
+            "0x4ca1d9",
+            "0x4ca256"
+          ]
+        },
+        {
+          "signature": "IPredicateActorImage.ReadI32",
+          "source": [
+            "0x4ca10e",
+            "0x4ca115",
+            "0x4ca12a",
+            "0x4ca131",
+            "0x4ca140",
+            "0x4ca14a",
+            "0x4ca160",
+            "0x4ca16a",
+            "0x4ca180",
+            "0x4ca18a",
+            "0x4ca1a0",
+            "0x4ca1aa",
+            "0x5ffca3",
+            "0x5ffcae",
+            "0x5ffcb8",
+            "0x5ffcc2",
+            "0x5ffccc",
+            "0x5ffcdd"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadCapacity08",
+          "source": [
+            "0x4bb443"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadArray00",
+          "source": [
+            "0x4bb44f"
+          ]
+        },
+        {
+          "signature": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+          "source": [
+            "0x4bb45f"
+          ]
+        },
+        {
+          "signature": "IPositionRoots.ReadWorldTable5FFCCF",
+          "source": [
+            "0x5ffccf",
+            "0x5ffcd6"
+          ]
+        },
+        {
+          "signature": "IPositionWorldTable.AtByteOffset",
+          "source": [
+            "0x5ffce0",
+            "0x5ffce3",
+            "0x5ffcea"
+          ]
+        },
+        {
+          "signature": "IPositionWorldImage.ReadI32",
+          "source": [
+            "0x6d99f3"
+          ]
+        },
+        {
+          "signature": "IPositionWorldImage.ReadRegions18",
+          "source": [
+            "0x6d9a15",
+            "0x6d9a36"
+          ]
+        },
+        {
+          "signature": "IPositionRegionTable.AtByteOffset",
+          "source": [
+            "0x6d9a1c",
+            "0x6d9a1e",
+            "0x6d9a25",
+            "0x6d9a3d",
+            "0x6d9a3f",
+            "0x6d9a46"
+          ]
+        },
+        {
+          "signature": "IPositionRegionImage.ReadI32",
+          "source": [
+            "0x6d9a29",
+            "0x6d9a4a"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "command-producer",
+      "mapPath": "gs-ai-command-producer-companion-20261028/required-boundaries.json",
+      "mapSha256": "831e6c0f3efbedaa18cc77689b630d5e0ab6c660f8ae9c27a47d82cd2aa00d1b",
+      "requiredMemberRows": 25,
+      "members": [
+        {
+          "signature": "IPredicateActorImage (ICommandActorImage base).ReadI32",
+          "source": [
+            "0x5aca80",
+            "0x4b9f14",
+            "0x5acb37",
+            "0x5d7508",
+            "0x5d7517",
+            "0x5d7526",
+            "0x5d7535",
+            "0x5d7544",
+            "0x5acbc0",
+            "0x4d4915",
+            "0x4b9efa",
+            "0x5acc93",
+            "0x4d49c7"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI16",
+          "source": [
+            "0x5d7568"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI8",
+          "source": [
+            "0x5d755a",
+            "0x5acb90"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.WriteI32",
+          "source": [
+            "0x5acca5",
+            "0x5cdf78",
+            "0x5acccc"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.QueueAddress144C",
+          "source": [
+            "0x5acbd9",
+            "0x5acc22"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.ReadI8",
+          "source": [
+            "0x5daa18",
+            "0x5daa24",
+            "0x5daa2f",
+            "0x5daa5d"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.WriteI8",
+          "source": [
+            "0x5daa68",
+            "0x5dab36",
+            "0x5dab3e"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.SlotAddressAtByteOffset",
+          "source": [
+            "0x5daa6f",
+            "0x5daa74",
+            "0x5daa77",
+            "0x5daa7a",
+            "0x5daa7d",
+            "0x5daa81"
+          ]
+        },
+        {
+          "signature": "ICommandSlotImage.WriteI32",
+          "source": [
+            "0x5acc46",
+            "0x5acc4f",
+            "0x5acc59",
+            "0x5acc63",
+            "0x5acc6d",
+            "0x5acc77"
+          ]
+        },
+        {
+          "signature": "ICommandRoots.ReadGlobalVariable",
+          "source": [
+            "0x5acad1",
+            "0x5cdf6a",
+            "0x4d4a92"
+          ]
+        },
+        {
+          "signature": "ICommandRoots.ReadWorldSetRootAddress",
+          "source": [
+            "0x5accb7"
+          ]
+        },
+        {
+          "signature": "ICommandRoots.ReadSkillManager",
+          "source": [
+            "0x5d757d"
+          ]
+        },
+        {
+          "signature": "ICommandGlobalImage.ReadRelatedPool12A9E0",
+          "source": [
+            "0x5acad8"
+          ]
+        },
+        {
+          "signature": "ICommandGlobalImage.ReadI32",
+          "source": [
+            "0x5cdf71",
+            "0x4d4a99"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadCapacity08",
+          "source": [
+            "0x4d4f51",
+            "0x4bb443"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadArray00",
+          "source": [
+            "0x4d4f5d",
+            "0x4bb44f"
+          ]
+        },
+        {
+          "signature": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+          "source": [
+            "0x4d4f6d",
+            "0x4bb45f"
+          ]
+        },
+        {
+          "signature": "ICommandSkillManager.Lookup6C0140",
+          "source": [
+            "0x5d7587"
+          ]
+        },
+        {
+          "signature": "ICommandSkillImage.ReadVTable00",
+          "source": [
+            "0x5acb61",
+            "0x5acb82"
+          ]
+        },
+        {
+          "signature": "ICommandSkillVTable.ReadSlot10",
+          "source": [
+            "0x5acb68"
+          ]
+        },
+        {
+          "signature": "ICommandSkillVTable.ReadSlot18",
+          "source": [
+            "0x5acb89"
+          ]
+        },
+        {
+          "signature": "ICommandVirtual10.Invoke",
+          "source": [
+            "0x5acb77"
+          ]
+        },
+        {
+          "signature": "ICommandVirtual18.Invoke",
+          "source": [
+            "0x5acba6"
+          ]
+        },
+        {
+          "signature": "ICommandProducerNative.Gate5ACCE2",
+          "source": [
+            "0x5acab1"
+          ]
+        },
+        {
+          "signature": "ICommandProducerNative.Action23Effect5BB940",
+          "source": [
+            "0x5acc19"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "command-consumer",
+      "mapPath": "gs-ai-command-consumer-companion-20261028/required-boundaries.json",
+      "mapSha256": "3ade4e41b50c2f218a77f9fb6719903cc1002fe2c7b3e824ad58bd5eb4761bb4",
+      "requiredMemberRows": 34,
+      "members": [
+        {
+          "signature": "IPredicateActorImage (IConsumerActorImage inherited).ReadI32",
+          "source": [
+            "0x5af4dc",
+            "0x5af4eb",
+            "0x5af6ef",
+            "0x5af720",
+            "0x5af876",
+            "0x5af8a1",
+            "0x5af940",
+            "0x5af980",
+            "0x5af98f",
+            "0x5af99e",
+            "0x5afa17",
+            "0x5afa3a",
+            "0x5afa44",
+            "0x5afa4e",
+            "0x5afa59",
+            "0x5afa63",
+            "0x5afa6d",
+            "0x5afaa3",
+            "0x5afaad",
+            "0x5afab7",
+            "0x5afac2",
+            "0x5afacc",
+            "0x5afad6",
+            "0x4b9efa",
+            "0x4b9ed6",
+            "0x4d484f"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI16",
+          "source": [
+            "0x5af4fe",
+            "0x5af54a",
+            "0x5af568",
+            "0x5af5a4",
+            "0x5af8e0",
+            "0x5af8f0"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI8",
+          "source": [
+            "0x5af50d",
+            "0x5af525",
+            "0x5af55a",
+            "0x5af596",
+            "0x5af62c",
+            "0x5af691",
+            "0x5af6c2",
+            "0x5af6e1",
+            "0x5af712",
+            "0x5af79f",
+            "0x5af7b0",
+            "0x5af817",
+            "0x5af828",
+            "0x5af851",
+            "0x5af862",
+            "0x5af907"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.WriteI32",
+          "source": [
+            "0x5af538",
+            "0x5af808",
+            "0x5af842",
+            "0x5af8c8",
+            "0x5af8d2",
+            "0x5af91a",
+            "0x5af9d9"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.QueueAddress144C",
+          "source": [
+            "0x5af3dd",
+            "0x5af44d"
+          ]
+        },
+        {
+          "signature": "IConsumerActorImage.ReadU64",
+          "source": [
+            "0x5af463",
+            "0x5af471",
+            "0x5af47f",
+            "0x5af4ae",
+            "0x5af4bc",
+            "0x5af4ca"
+          ]
+        },
+        {
+          "signature": "IConsumerActorImage.WriteU64",
+          "source": [
+            "0x5af42c",
+            "0x5af437",
+            "0x5af442",
+            "0x5af46a",
+            "0x5af478",
+            "0x5af486",
+            "0x5af4b5",
+            "0x5af4c3",
+            "0x5af4d1"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.ReadI8",
+          "source": [
+            "0x5daa9a",
+            "0x5daaaa",
+            "0x5daadc",
+            "0x5daae8",
+            "0x5dab50",
+            "0x5dab62",
+            "0x5dab1a"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.WriteI8",
+          "source": [
+            "0x5dab5b",
+            "0x5dab8d",
+            "0x5dab25"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.SlotAddressAtByteOffset",
+          "source": [
+            "0x5daabf",
+            "0x5daaf3",
+            "0x5daaf6",
+            "0x5daaf9",
+            "0x5daafc",
+            "0x5daaff"
+          ]
+        },
+        {
+          "signature": "ICommandSlotImage.WriteI32",
+          "source": [
+            "0x5dab03"
+          ]
+        },
+        {
+          "signature": "IConsumerMemory.ReadSlotU64",
+          "source": [
+            "0x5af429",
+            "0x5af433",
+            "0x5af43e"
+          ]
+        },
+        {
+          "signature": "IConsumerMemory.ReadSlot20",
+          "source": [
+            "0x5af68a"
+          ]
+        },
+        {
+          "signature": "IConsumerRoots.ReadSkillManager",
+          "source": [
+            "0x5af57d",
+            "0x5af5b9",
+            "0x5af661"
+          ]
+        },
+        {
+          "signature": "IConsumerRoots.ReadPacketSender2950",
+          "source": [
+            "0x5afa8a",
+            "0x5afa91",
+            "0x5afaf3",
+            "0x5afafa"
+          ]
+        },
+        {
+          "signature": "ICommandSkillImage.ReadVTable00",
+          "source": [
+            "0x5af5d7",
+            "0x5af5f8",
+            "0x5af63a",
+            "0x5af683",
+            "0x5af6b4"
+          ]
+        },
+        {
+          "signature": "ICommandSkillVTable.ReadSlot10",
+          "source": [
+            "0x5af5de",
+            "0x5af5ff",
+            "0x5af641"
+          ]
+        },
+        {
+          "signature": "ICommandSkillVTable.ReadSlot18",
+          "source": [
+            "0x5af6bb"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.Gate5AE9EE",
+          "source": [
+            "0x5af404"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.Dispatch5AE43E",
+          "source": [
+            "0x5af494"
+          ]
+        },
+        {
+          "signature": "ICommandSkillManager.Lookup6C0140",
+          "source": [
+            "0x5af587",
+            "0x5af5c3",
+            "0x5af66b"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.Timing6AA83C",
+          "source": [
+            "0x5af706",
+            "0x5af737"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.AfterNormalization5D75D0",
+          "source": [
+            "0x5af927"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.ExtraCommand25_5CE15A",
+          "source": [
+            "0x5af967"
+          ]
+        },
+        {
+          "signature": "IConsumerNative.Resolve5FFB94",
+          "source": [
+            "0x5af9ff"
+          ]
+        },
+        {
+          "signature": "IConsumerPacketSender.Send64935A",
+          "source": [
+            "0x5afa98",
+            "0x5afb01"
+          ]
+        },
+        {
+          "signature": "ICommandVirtual10.Invoke",
+          "source": [
+            "0x5af5ed",
+            "0x5af60e",
+            "0x5af650"
+          ]
+        },
+        {
+          "signature": "ICommandVirtual18.Invoke",
+          "source": [
+            "0x5af6d8"
+          ]
+        },
+        {
+          "signature": "IConsumerVirtual20.Invoke",
+          "source": [
+            "0x5af6ab"
+          ]
+        },
+        {
+          "signature": "IConsumerFloat32.Cvtsi2ss",
+          "source": [
+            "0x5af745",
+            "0x5af74a",
+            "0x5af773",
+            "0x5af778"
+          ]
+        },
+        {
+          "signature": "IConsumerFloat32.Divss",
+          "source": [
+            "0x5af74f",
+            "0x5af77d"
+          ]
+        },
+        {
+          "signature": "IConsumerFloat32.Mulss",
+          "source": [
+            "0x5af75b",
+            "0x5af789"
+          ]
+        },
+        {
+          "signature": "IConsumerFloat32.Cvttss2si",
+          "source": [
+            "0x5af75f",
+            "0x5af78d"
+          ]
+        },
+        {
+          "signature": "IConsumerConstantImage.Read13939A8",
+          "source": [
+            "0x5af753",
+            "0x5af781"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "command-validation",
+      "mapPath": "gs-ai-command-validation-companion-20261028/required-boundaries.json",
+      "mapSha256": "5cf47fd70ee50df604ab8e8179f10b5df0e0dfb9893c33a09c4be3368c9015e6",
+      "requiredMemberRows": 35,
+      "members": [
+        {
+          "signature": "IPredicateActorImage.ReadI32",
+          "sourcePCs": [
+            "0x5acd07",
+            "0x5acd1c",
+            "0x5acfb3",
+            "0x5ad30a",
+            "0x5ad319",
+            "0x5ad328",
+            "0x5ad2cf",
+            "0x5ad39b",
+            "0x5ad0c4",
+            "0x5ad0cb",
+            "0x5ad3aa",
+            "0x5ad3c5",
+            "0x5ad252",
+            "0x5ad29c",
+            "0x4d48da",
+            "0x4b9efa",
+            "0x4d484f",
+            "0x4d49c7",
+            "0x4d4915",
+            "0x5ffca3",
+            "0x5ffcdd"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI16",
+          "sourcePCs": [
+            "0x5ad028",
+            "0x5ad2e8"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI8",
+          "sourcePCs": [
+            "0x5d0572"
+          ]
+        },
+        {
+          "signature": "IGateActorImage.ReadI32",
+          "sourcePCs": [
+            "0x4d48f1"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.QueueAddress144C",
+          "sourcePCs": [
+            "0x5acfc1"
+          ]
+        },
+        {
+          "signature": "ICommandQueueImage.ReadI8",
+          "sourcePCs": [
+            "0x5d6ee6"
+          ]
+        },
+        {
+          "signature": "IValidationMemory.ReadI8",
+          "sourcePCs": [
+            "0x5ad181",
+            "0x5ad1b5"
+          ]
+        },
+        {
+          "signature": "IValidationTemplateImage.ReadU8",
+          "sourcePCs": [
+            "0x5ad151"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadMessageAddressAE100",
+          "sourcePCs": [
+            "0x5acdac",
+            "0x5acdb3"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadSkillManager",
+          "sourcePCs": [
+            "0x5ad032",
+            "0x5ad066",
+            "0x5ad098",
+            "0x5ad21a",
+            "0x5ad2f2"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadRegionManager3420",
+          "sourcePCs": [
+            "0x5ad0d0",
+            "0x5ad0d7"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadActorPool12A9E8",
+          "sourcePCs": [
+            "0x5ad0ec",
+            "0x5ad0f3"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadTemplateManager",
+          "sourcePCs": [
+            "0x5ad13a"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadWorldTable5AD3B7",
+          "sourcePCs": [
+            "0x5ad3b7",
+            "0x5ad3be"
+          ]
+        },
+        {
+          "signature": "IValidationRoots.ReadSender2950",
+          "sourcePCs": [
+            "0x5ad2ae",
+            "0x5ad2b5"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadCapacity08",
+          "sourcePCs": [
+            "0x4bb443"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadArray00",
+          "sourcePCs": [
+            "0x4bb44f"
+          ]
+        },
+        {
+          "signature": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+          "sourcePCs": [
+            "0x4bb455",
+            "0x4bb45f"
+          ]
+        },
+        {
+          "signature": "IPositionRoots.ReadWorldTable5FFCCF",
+          "sourcePCs": [
+            "0x5ffccf",
+            "0x5ffcd6"
+          ]
+        },
+        {
+          "signature": "IPositionWorldTable.AtByteOffset",
+          "sourcePCs": [
+            "0x5ffce0",
+            "0x5ffcea",
+            "0x5ad3ca",
+            "0x5ad3d1"
+          ]
+        },
+        {
+          "signature": "IPositionWorldImage.ReadI32",
+          "sourcePCs": [
+            "0x6d99f3",
+            "0x5ad3d5"
+          ]
+        },
+        {
+          "signature": "IPositionWorldImage.ReadRegions18",
+          "sourcePCs": [
+            "0x6d9a15",
+            "0x6d9a36"
+          ]
+        },
+        {
+          "signature": "IPositionRegionTable.AtByteOffset",
+          "sourcePCs": [
+            "0x6d9a1c",
+            "0x6d9a25",
+            "0x6d9a3d",
+            "0x6d9a46"
+          ]
+        },
+        {
+          "signature": "IPositionRegionImage.ReadI32",
+          "sourcePCs": [
+            "0x6d9a29",
+            "0x6d9a4a"
+          ]
+        },
+        {
+          "signature": "IValidationNative.Resolve5FFB94",
+          "sourcePCs": [
+            "0x5acd9c",
+            "0x5acdf6",
+            "0x5ad23e"
+          ]
+        },
+        {
+          "signature": "IValidationNative.Notify4E7A20",
+          "sourcePCs": [
+            "0x5acdc9"
+          ]
+        },
+        {
+          "signature": "IValidationSkillManager.Query5D7250",
+          "sourcePCs": [
+            "0x5ad03c",
+            "0x5ad070",
+            "0x5ad0a2",
+            "0x5ad224",
+            "0x5ad2fc"
+          ]
+        },
+        {
+          "signature": "IValidationRegionManager.RegionUid64140A",
+          "sourcePCs": [
+            "0x5ad0de"
+          ]
+        },
+        {
+          "signature": "IValidationTemplateManager.Lookup5F816A",
+          "sourcePCs": [
+            "0x5ad144"
+          ]
+        },
+        {
+          "signature": "IValidationNative.Direction5D787E",
+          "sourcePCs": [
+            "0x5ad192"
+          ]
+        },
+        {
+          "signature": "IValidationNative.Direction5D7854",
+          "sourcePCs": [
+            "0x5ad1c6"
+          ]
+        },
+        {
+          "signature": "IValidationNative.Navigate5EA968",
+          "sourcePCs": [
+            "0x5ad1fd"
+          ]
+        },
+        {
+          "signature": "IValidationNative.DispatcherC8D948",
+          "sourcePCs": [
+            "0x5ad25c"
+          ]
+        },
+        {
+          "signature": "IValidationNative.InvokeC8DA2A",
+          "sourcePCs": [
+            "0x5ad284",
+            "0x5ad293"
+          ]
+        },
+        {
+          "signature": "IValidationSender.Send64F77A",
+          "sourcePCs": [
+            "0x5ad2bc"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "current-range",
+      "mapPath": "gs-ai-current-range-companion-20261028/required-boundaries.json",
+      "mapSha256": "9cf793cf76f0b0ed71ee8d10ead2c64c1b5d3257184208e6f541303592894226",
+      "requiredMemberRows": 8,
+      "members": [
+        {
+          "signature": "ICommandActorImage.ReadI16",
+          "sourcePCs": [
+            "0x56d648",
+            "0x56d689",
+            "0x56d77b"
+          ]
+        },
+        {
+          "signature": "ICommandActorImage.ReadI8",
+          "sourcePCs": [
+            "0x56d65e",
+            "0x56d67b",
+            "0x56d716",
+            "0x56d7d8"
+          ]
+        },
+        {
+          "signature": "IPredicateActorImage.ReadI32",
+          "sourcePCs": [
+            "0x56d6c0",
+            "0x56d6d2",
+            "0x4d484f"
+          ]
+        },
+        {
+          "signature": "ICurrentRangeRoots.ReadSkillManager",
+          "sourcePCs": [
+            "0x56d69e"
+          ]
+        },
+        {
+          "signature": "ICommandSkillImage.ReadVTable00",
+          "sourcePCs": [
+            "0x56d708",
+            "0x56d7ca"
+          ]
+        },
+        {
+          "signature": "ICurrentRangeMemory.ReadSlot20",
+          "sourcePCs": [
+            "0x56d70f",
+            "0x56d7d1"
+          ]
+        },
+        {
+          "signature": "ICommandSkillManager.Lookup6C0140",
+          "sourcePCs": [
+            "0x56d6a8"
+          ]
+        },
+        {
+          "signature": "ICurrentRangeVirtual20.Invoke",
+          "sourcePCs": [
+            "0x56d730",
+            "0x56d7f2"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "region-uid",
+      "mapPath": "gs-ai-region-uid-companion-20261028/required-boundaries.json",
+      "mapSha256": "a165e27a322017b6f9d8282adcf13dae5df3254fd3a352e653b6e5357856dccd",
+      "requiredMemberRows": 14,
+      "members": [
+        {
+          "signature": "IUidNodeImage.ReadNext08",
+          "sourcePCs": [
+            "0x4f2318",
+            "0x4f2325",
+            "0x4f2329",
+            "0x4f2336"
+          ]
+        },
+        {
+          "signature": "IUidNodeImage.ReadI32",
+          "sourcePCs": [
+            "0x641935",
+            "0x64196e",
+            "0x641999",
+            "0x6419d2"
+          ]
+        },
+        {
+          "signature": "IUidRoots.ReadWorldTable641436",
+          "sourcePCs": [
+            "0x641436",
+            "0x64143d"
+          ]
+        },
+        {
+          "signature": "IUidRoots.ReadActorPool641938",
+          "sourcePCs": [
+            "0x641938",
+            "0x64193f"
+          ]
+        },
+        {
+          "signature": "IUidRoots.ReadRelatedPool64199C",
+          "sourcePCs": [
+            "0x64199c",
+            "0x6419a3"
+          ]
+        },
+        {
+          "signature": "IUidWorldTable.AtByteOffset",
+          "sourcePCs": [
+            "0x641443",
+            "0x641445",
+            "0x64144c"
+          ]
+        },
+        {
+          "signature": "IUidWorldImage.ReadRegions18",
+          "sourcePCs": [
+            "0x641458",
+            "0x641494",
+            "0x6414e0",
+            "0x64150e",
+            "0x641516",
+            "0x64156d",
+            "0x641575"
+          ]
+        },
+        {
+          "signature": "IUidRegionTable.AtByteOffset",
+          "sourcePCs": [
+            "0x64145f",
+            "0x641461",
+            "0x641468",
+            "0x6414e7",
+            "0x6414e9",
+            "0x6414f0",
+            "0x641538",
+            "0x64153a",
+            "0x641541",
+            "0x641597",
+            "0x641599",
+            "0x6415a0"
+          ]
+        },
+        {
+          "signature": "IUidRegionImage.ReadI32",
+          "sourcePCs": [
+            "0x6414fe",
+            "0x641534",
+            "0x641593"
+          ]
+        },
+        {
+          "signature": "IUidRegionImage.ListAddressAt",
+          "sourcePCs": [
+            "0x64146c",
+            "0x6414a8",
+            "0x641545",
+            "0x6415a4"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadCapacity08",
+          "sourcePCs": [
+            "0x4bb443",
+            "0x4d4f51"
+          ]
+        },
+        {
+          "signature": "IPredicatePoolImage.ReadArray00",
+          "sourcePCs": [
+            "0x4bb44f",
+            "0x4d4f5d"
+          ]
+        },
+        {
+          "signature": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+          "sourcePCs": [
+            "0x4bb455",
+            "0x4bb45f",
+            "0x4d4f6d"
+          ]
+        },
+        {
+          "signature": "IPredicateActorImage.ReadI32",
+          "sourcePCs": [
+            "0x4b9ed6"
+          ]
+        }
+      ]
+    },
+    {
+      "companion": "ownership",
+      "mapPath": "gs-ai-ownership-companion-20261028/required-boundaries.json",
+      "mapSha256": "37df2362dc45cf2729169bd6fe9233b8e684f3192e7b16422c9feffaf4c17ffd",
+      "requiredMemberRows": 10,
+      "members": [
+        {
+          "signature": "IOwnershipHolder.ReadCurrentA8",
+          "sourcePCs": [
+            "0x58b1d3",
+            "0x58b1e3",
+            "0x58b1f8",
+            "0x58b267"
+          ]
+        },
+        {
+          "signature": "IOwnershipHolder.ReadBaselineB0",
+          "sourcePCs": [
+            "0x58b2b4"
+          ]
+        },
+        {
+          "signature": "IOwnershipHolder.WriteCurrentA8",
+          "sourcePCs": [
+            "0x58b20c"
+          ]
+        },
+        {
+          "signature": "IOwnershipHolder.WriteBaselineB0",
+          "sourcePCs": [
+            "0x58b221"
+          ]
+        },
+        {
+          "signature": "IOwnershipStrategy.ReadVtable00",
+          "sourcePCs": [
+            "0x58b1ea"
+          ]
+        },
+        {
+          "signature": "IOwnershipVTable.ReadSlot30",
+          "sourcePCs": [
+            "0x58b1f1"
+          ]
+        },
+        {
+          "signature": "IOwnershipCallback.Invoke",
+          "sourcePCs": [
+            "0x58b202"
+          ]
+        },
+        {
+          "signature": "IOwnershipRoots.ReadGlobal58B278",
+          "sourcePCs": [
+            "0x58b278"
+          ]
+        },
+        {
+          "signature": "IOwnershipGlobalAddress.RegistryAddressAt",
+          "sourcePCs": [
+            "0x58b27f"
+          ]
+        },
+        {
+          "signature": "IOwnershipRegistry.ReadStrategyAtByteOffset",
+          "sourcePCs": [
+            "0x4f2f0c"
+          ]
+        }
+      ]
+    }
+  ],
+  "doNotSumRowsIntoRemainingBoundaryCount": true,
+  "identityAndFreshReadAdaptersStillRequired": true,
+  "originalExecuted": false,
+  "asOfPhase": 27,
+  "phase28SelectionExcludedFromAsOfCounts": true,
+  "boundariesNotSummedOrDeduplicated": true
+}

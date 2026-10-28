@@ -1,0 +1,225 @@
+{
+  "status": "FROZEN_CURRENT_SELECTION_COMPANION_PHASE28",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/current-selection-companion",
+  "files": [
+    {
+      "path": "CurrentSelection.Core.csproj",
+      "bytes": 1201,
+      "sha256": "0a4925abdb1b5c51556dcc55b1a0bbca624035597b92c6b4dcce8f1cc85184de",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "byte-identical standalone configuration",
+      "originPath": "gs-ai-ownership-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10841,
+      "sha256": "d5b6f5f104d96dd801df01b9d77b653a25ca299bb47548f995c971ffb324cdc5",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "branch-audit.json",
+      "bytes": 7905,
+      "sha256": "a1ced9e964e51d7d0d2028b8091c6bbaf89bac5606884997aa3a1f1c5f6250ec",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/4f24e6.asm",
+      "bytes": 2269,
+      "sha256": "061bd873fcf4252faedd0e740b71379ccfe5253beb8b72a7d0c3e6ab48f11a91",
+      "sourceKind": "bounded original static instruction text; nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4f24e6",
+      "nativeEndExclusive": "0x4f256a"
+    },
+    {
+      "path": "evidence/56d5ee.asm",
+      "bytes": 1359,
+      "sha256": "04140c12418a8560afc01f096819a3dc0bbdb172e20b1998f1071754a4649489",
+      "sourceKind": "bounded original static instruction text; nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x56d5ee",
+      "nativeEndExclusive": "0x56d63b"
+    },
+    {
+      "path": "evidence/5c115e.asm",
+      "bytes": 2360,
+      "sha256": "9433022612ae04c770b1277636e396e734c2ba7703921c03cc7421ce11f991e0",
+      "sourceKind": "bounded original static instruction text; nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x5c115e",
+      "nativeEndExclusive": "0x5c11f1"
+    },
+    {
+      "path": "evidence/development-failures.json",
+      "bytes": 498,
+      "sha256": "57b6a84e0b3dcf1d6491b5054c95033d11498d80b21858717ceb6bc8f66e89e5",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/isolated-build.json",
+      "bytes": 1665,
+      "sha256": "71b2c6e3d60bd5707f575bbcac900278afd94ce2ad0ece76eee6aff127947c6a",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 5589,
+      "sha256": "6b21b51560ce59c7db7c43e3a42e571c77db77ce94ce2101a0bc27389dead611",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 835,
+      "sha256": "b6b6e8e29183d304cbc2751dbf446f17879191de63334669bd57b011c03950cd",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "byte-identical standalone configuration",
+      "originPath": "gs-ai-ownership-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "inventory-as-of-phase27/README.md",
+      "bytes": 3622,
+      "sha256": "81d30567ac95b67e3bcee0281e849ba6af2e24b59d1f77ed466d247d4616977b",
+      "sourceKind": "new read-only historical ledger as-of27; derived from pinned prior metadata without changing prior packages; actor-init candidate NOT implemented"
+    },
+    {
+      "path": "inventory-as-of-phase27/core-boundary-inventory.json",
+      "bytes": 19502,
+      "sha256": "929037c8b1922f9390fb3bc9065e869fa13f5fdb1223d7b7af86f05099f0f1cb",
+      "sourceKind": "new read-only historical ledger as-of27; derived from pinned prior metadata without changing prior packages; actor-init candidate NOT implemented",
+      "originPath": "gs-ai-ordinary-chain-inventory-20261028/core-boundary-inventory.json",
+      "originSha256": "76f13e581e1ccbd472924922eff43dceac8927349faff15e578fa57e68a39238",
+      "unchangedCopy": false
+    },
+    {
+      "path": "inventory-as-of-phase27/next-actor-holder-source.json",
+      "bytes": 8221,
+      "sha256": "2c005aede37630aaaa1372706b5943f5cf20d95ba8bc239175db00f514616057",
+      "sourceKind": "new read-only historical ledger as-of27; derived from pinned prior metadata without changing prior packages; actor-init candidate NOT implemented"
+    },
+    {
+      "path": "inventory-as-of-phase27/transitive-boundary-index.json",
+      "bytes": 38051,
+      "sha256": "8f5956ad7147dc898b0f75b3782d2dee08907168c391d74e104b478548695449",
+      "sourceKind": "new read-only historical ledger as-of27; derived from pinned prior metadata without changing prior packages; actor-init candidate NOT implemented",
+      "originPath": "gs-ai-ordinary-chain-inventory-20261028/transitive-boundary-index.json",
+      "originSha256": "79ae26e086a6d4a9a0f94c05c3c45120f110076b431aebebfbb049859aafeb24",
+      "unchangedCopy": false
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 2245,
+      "sha256": "fa5ed09287c72439c8a933a6216b7622c2d07a0b66623f8057417d2b90e1ce8a",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 11277,
+      "sha256": "5a506c13b647a27264725bda8450dc6f832160cbcfd61b7c00b113ef5c19ae8a",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "src/CurrentSelectionCore.cs",
+      "bytes": 2006,
+      "sha256": "30d3fe2a03a3cc6748c21294aaf9c68b727dca2b928206e3f67800e638eb1d58",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation",
+      "nativeSourceSpans": [
+        "0x5c115e..0x5c11f1",
+        "0x56d5ee..0x56d63b",
+        "0x4f24e6..0x4f256a"
+      ]
+    },
+    {
+      "path": "src/SelectionBoundaries.cs",
+      "bytes": 909,
+      "sha256": "61f71a939a99b47a9537446a6a3cb00e784337cb0d1ad06a9483328834895f58",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation",
+      "nativeSourceSpans": [
+        "0x5c115e..0x5c11f1",
+        "0x56d5ee..0x56d63b",
+        "0x4f24e6..0x4f256a"
+      ]
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 11888,
+      "sha256": "b2a28bf23816000f08548ae6f3734cc85a8bdc95843ddc051a6c4f9a740abdbc",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "tests/SelectionCheck.csproj",
+      "bytes": 1187,
+      "sha256": "36767982c0283176a72f3f589b4fe402def61e228e611c0c0ea454ba266d4e6d",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "bytes": 2291,
+      "sha256": "6aff856336b86c117991f22e5a8854d6ac518610463552e98b7e8ec634d8ac03",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "tests/result.json",
+      "bytes": 50554,
+      "sha256": "83d2877a5e95781bfd63242d15219cd53ab43c8b05b7d5e3726a30cdde243377",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 6571,
+      "sha256": "4cd80d3af7c0b12c67eb345cadc221154cb0862fff8d349f44cd2012ce306037",
+      "sourceKind": "new self-written Phase28 selection projection, explicit boundaries, tests, static verification, provenance or documentation"
+    }
+  ],
+  "listedFiles": 25,
+  "listedBytes": 193030,
+  "newCompiledFdes": 3,
+  "newCompiledSourceBytes": 356,
+  "requiredSignatures": 7,
+  "storageAddressSignatures": 6,
+  "unknownNativeCallees": 1,
+  "unknownCallee": "0x4f3770..0x4f3857 (231B); required ref-key/storage operation; no defaults",
+  "tests": {
+    "scenarios": 100,
+    "checks": 266,
+    "strictBoundaryOperations": 305,
+    "resultSha256": "83d2877a5e95781bfd63242d15219cd53ab43c8b05b7d5e3726a30cdde243377",
+    "newSelfWrittenCodeOnly": true
+  },
+  "historicalLedgerAsOfPhase": 27,
+  "historicalLedgerCategories": {
+    "compiledCompanionNotComposed": 20,
+    "compiledScalarOnly": 1,
+    "sourceKnownNotComposed": 5,
+    "unexpandedNativeOrDynamic": 10
+  },
+  "all36CoreSignaturesStillMandatory": true,
+  "phase28ExcludedFromHistoricalCounts": true,
+  "nextActorHolderCandidateImplemented": false,
+  "allPrior24Packages1428FileReferencesUnchanged": true,
+  "exclude": [
+    "original ELF",
+    "original whole tables",
+    "bin",
+    "obj",
+    "_probe",
+    "_isolation-probe",
+    "SDK",
+    "raw local logs"
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "note": "Copy listed files plus manifest.json for isolated reproduction. No build in frozen package. Unknown native side effects not constrained by direct-write offsets."
+}
