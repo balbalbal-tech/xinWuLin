@@ -79,13 +79,13 @@ public partial class NewConfiguredWorldMain:Node
             var inputs=NewConfiguredWorldClientInputs.Load(OS.GetCmdlineUserArgs());
             options=inputs.Options;UpdateFieldAiNotice();navigationIdentities=inputs.NavigationIdentities;configuration=inputs.Configuration;populationInfo=inputs.Population;catalogHash=inputs.CatalogSha256;npcSource=inputs.NpcSource;npcClient.Reset();
             if(options.All31CombatEnabled)all31Registry=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
-            ConfigureFieldAiV2();ConfigureFieldAiV3();UpdateFieldAiNotice();
+            ConfigureFieldAiV2();ConfigureFieldAiV3();ConfigureFieldAiV4();UpdateFieldAiNotice();
             if(options.CombatEnabled)combatRegistry=NewConfiguredCombatClientRegistry.Load(options.CombatRegistry!);
             string token=System.Text.Encoding.ASCII.GetString(ReadBounded(options.TokenFile,128)).Trim();
             if(token.Length!=64||token.Any(c=>!char.IsAsciiHexDigit(c)))throw new InvalidDataException("configured_world_token_shape");
             if(!await transport.ConnectAsync("127.0.0.1",options.Port))throw new IOException("无法连接 NEW 世界服务器");
             if(exiting||own!=generation||!ReferenceEquals(transport,connection))return;
-            await transport.SendAsync(NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"local","新侠客",catalogHash,token,npcSource?.IdentitySha256,options.QuestPolicy is null?null:NewConfiguredQuest1201Protocol.PolicySha256,AnyCombat?ExpectedCombatMode:null,AnyCombat?ExpectedCombatRegistry:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.Mode:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.PolicyId:null,options.ManualLevelEnabled?NewConfiguredManualLevelProtocol.Mode:null){PlayerHealthMode=options.PlayerHealthEnabled?NewConfiguredPlayerHealthProtocol.Mode:null,NpcStatusMode=options.NpcStatusEnabled?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=options.FieldAiEnabled?(options.FieldAiV3Enabled?NewConfiguredFieldPresentationV3.Mode:options.FieldAiV2Enabled?NewConfiguredFieldPresentationV2.Mode:NewConfiguredFieldAiProtocol.Mode):null,FieldAiPolicyIdentity=options.FieldAiV3Enabled?fieldAiV3Policy!.Identity:options.FieldAiV2Enabled?fieldAiV2Policy!.Identity:null});
+            await transport.SendAsync(NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"local","新侠客",catalogHash,token,npcSource?.IdentitySha256,options.QuestPolicy is null?null:NewConfiguredQuest1201Protocol.PolicySha256,AnyCombat?ExpectedCombatMode:null,AnyCombat?ExpectedCombatRegistry:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.Mode:null,options.GuideEnabled?NewConfiguredGuide1203Protocol.PolicyId:null,options.ManualLevelEnabled?NewConfiguredManualLevelProtocol.Mode:null){PlayerHealthMode=options.PlayerHealthEnabled?NewConfiguredPlayerHealthProtocol.Mode:null,NpcStatusMode=options.NpcStatusEnabled?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=options.FieldAiEnabled?(options.FieldAiV4Enabled?NewConfiguredMapScopedFieldPresentation.Mode:options.FieldAiV3Enabled?NewConfiguredFieldPresentationV3.Mode:options.FieldAiV2Enabled?NewConfiguredFieldPresentationV2.Mode:NewConfiguredFieldAiProtocol.Mode):null,FieldAiPolicyIdentity=options.FieldAiV4Enabled?fieldAiV4Policy!.Identity:options.FieldAiV3Enabled?fieldAiV3Policy!.Identity:options.FieldAiV2Enabled?fieldAiV2Policy!.Identity:null});
         }
         catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){if(own==generation)Fail(e.Message);}
         finally{if(own==generation)connecting=false;}
@@ -171,7 +171,7 @@ public partial class NewConfiguredWorldMain:Node
             case NewConfiguredGuide1203Protocol.Reply:
                 if(GuideContext is null){if(options?.All31CombatEnabled==true)break;throw new InvalidDataException("guide1203_reply_without_admitted_mode");}guide1203.Receive(Decode<NewConfiguredGuide1203Reply>(packet));manualLevel.RequestRefresh();break;
             case NewConfiguredPlayerHealthProtocol.StateReply:AcceptPlayerHealth(NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload));break;
-            case NewConfiguredFieldAiProtocol.Frame:if(options?.FieldAiV3Enabled==true)AcceptFieldAiV3Part(packet.Payload);else if(options?.FieldAiV2Enabled==true)AcceptFieldAiV2Part(NewConfiguredFieldPresentationV2.Decode(packet.Payload));else AcceptFieldAiFrame(NewConfiguredFieldAiProtocol.Decode<NewFieldAiFrame>(packet.Payload));break;
+            case NewConfiguredFieldAiProtocol.Frame:if(options?.FieldAiV4Enabled==true)AcceptFieldAiV4Part(packet.Payload);else if(options?.FieldAiV3Enabled==true)AcceptFieldAiV3Part(packet.Payload);else if(options?.FieldAiV2Enabled==true)AcceptFieldAiV2Part(NewConfiguredFieldPresentationV2.Decode(packet.Payload));else AcceptFieldAiFrame(NewConfiguredFieldAiProtocol.Decode<NewFieldAiFrame>(packet.Payload));break;
             case NewConfiguredAll31CombatProtocol.HealthPage:AcceptAll31Health(Decode<NewConfiguredAll31HealthPage>(packet));break;
             case NewConfiguredAll31CombatProtocol.Result:AcceptAll31Result(Decode<NewConfiguredAll31AttackResult>(packet));break;
             case NewConfiguredCombatProtocol.HealthPage:
@@ -199,7 +199,7 @@ public partial class NewConfiguredWorldMain:Node
     private void AcceptPosition(NewConfiguredWorldPosition next)
     {
         NewConfiguredWorldContract.Validate(next);
-        if(options?.FieldAiEnabled==true&&next.ClientMapId!=3)throw new InvalidDataException("field_ai_map3_only_position");
+        if(options?.FieldAiEnabled==true&&next.ClientMapId!=ActiveFieldMapId)throw new InvalidDataException("field_ai_map3_only_position");
         if(options?.CombatEnabled==true&&next.ClientMapId!=1)throw new InvalidDataException("combat_fixed_map1_only");
         var configuredRow=configuration!.Maps.SingleOrDefault(m=>m.ClientMapId==next.ClientMapId)??throw new InvalidDataException("configured_world_unknown_map");
         NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(configuredRow,options!.NavigationUse);
@@ -223,7 +223,7 @@ public partial class NewConfiguredWorldMain:Node
     {
         if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||
             page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException("configured_world_roster_scope");
-        if(options?.FieldAiEnabled==true&&(page.Portals.Length!=0||page.Page==0&&!page.PlayableMapIds.SequenceEqual(new uint[]{3})))throw new InvalidDataException("field_ai_map3_only_roster_no_travel");
+        if(options?.FieldAiEnabled==true&&(page.Portals.Length!=0||page.Page==0&&!page.PlayableMapIds.SequenceEqual(new uint[]{ActiveFieldMapId})))throw new InvalidDataException("field_ai_map3_only_roster_no_travel");
         if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException("configured_world_population_server_identity");NewConfiguredWorldNavigationPolicy.ValidateRuntimeMapSet(configuration!,page.PlayableMapIds,options!.NavigationUse);pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}
         else if(page.Pages!=pages||page.PlayableMapIds.Length!=0||page.PopulationSha256.Length!=0)throw new InvalidDataException("configured_world_roster_sequence");
         if(page.Entities.Any(e=>e.Entity.ClientMapId!=position.ClientMapId||e.Entity.EntityId==0||e.Generation<1))throw new InvalidDataException("configured_world_roster_entity");
@@ -300,7 +300,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private WorldMapCatalog BuildWorldMapCatalog()
     {
-        bool Allowed(uint id)=>playable.Contains(id)&&(options?.CombatEnabled!=true||id==1)&&(options?.FieldAiEnabled!=true||id==3);
+        bool Allowed(uint id)=>playable.Contains(id)&&(options?.CombatEnabled!=true||id==1)&&(options?.FieldAiEnabled!=true||id==ActiveFieldMapId);
         var ids=configuration!.Maps.Select(m=>m.ClientMapId).ToHashSet();
         var detail=new Dictionary<string,WorldMapCatalogPortal>(StringComparer.Ordinal);
         foreach(var e in populationInfo!.Configuration.Entities.Where(e=>e.IsPortal&&e.DestinationMapId is not null&&ids.Contains(e.DestinationMapId.Value)))
@@ -317,7 +317,7 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available&&options?.CombatEnabled!=true,options?.CombatEnabled==true?"NEW战斗固定地图1；跨图请使用原只读模式":s.Code);}
         return new WorldMapCatalog(catalogHash,
-            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,options?.FieldAiEnabled==true?(m.ClientMapId==3?FieldMapRestrictionNotice:"NEW map3实验期间禁用；仅配置参考"):options?.CombatEnabled==true&&m.ClientMapId!=1?"当前NEW战斗实验未接入；请用原31图只读模式":Allowed(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
+            configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,options?.FieldAiEnabled==true?(m.ClientMapId==ActiveFieldMapId?ActiveFieldMapRestrictionNotice:$"NEW map{ActiveFieldMapId}实验期间禁用；仅配置参考"):options?.CombatEnabled==true&&m.ClientMapId!=1?"当前NEW战斗实验未接入；请用原31图只读模式":Allowed(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
             populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位")));
     }
@@ -325,7 +325,7 @@ public partial class NewConfiguredWorldMain:Node
     {
         if(!PlayerHealthAllowsAction)return;
         CloseNpc();
-        if(options?.FieldAiEnabled==true){status.Text=FieldMapRestrictionNotice;return;}
+        if(options?.FieldAiEnabled==true){status.Text=ActiveFieldMapRestrictionNotice;return;}
         if(options?.CombatEnabled==true){status.Text="NEW战斗实验固定地图1；跨图请使用原31图只读模式";return;}
         if(!ready||travelSent||position is null||selection.OwnerEpoch!=mountedEpoch||selection.SourceMapId!=position.ClientMapId)return;
         var portal=portals.FirstOrDefault(s=>s.Portal.Key==selection.Key&&s.Portal.SpawnId==selection.SpawnId);

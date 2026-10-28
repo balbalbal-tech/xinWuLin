@@ -234,8 +234,8 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 复制 `config/new-configured-world/field-prototype-policy.new.v3.json` 到独立文件，只在副本将 `enabled` 改为 `true`；发布文件保持false。两端使用同一副本和相同语义配置：
 
 ```powershell
-.\server.bat -ManualLevel -All31Combat -All31SourceMotion -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
-.\client.bat -ManualLevel -All31Combat -All31SourceMotion -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
+.\server.bat -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
+.\client.bat -FieldAiV3 -FieldAiPolicy .\runtime\field-v3.enabled.json
 ```
 
 默认使用独立 `runtime/saves-new-world-map3-full-roster-v3-schema5`；若再显式加 `-PlayerHealth -PlayerHealthConfiguration <enabled副本>`，默认目录另为 `runtime/saves-new-world-map3-full-roster-v3-player-health-schema5`。`-NpcStatus`也仍须独立选择。HP100/接触伤害10是会话 NEW 规则，死亡须完整入场ACK及有效复活证明后恢复输入，不是原版平衡；重连满血、不扣经验物品的边界不变。
@@ -243,3 +243,20 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 实际存档标识绑定 v3 domain 身份；旧v1/v2/普通存档或变更策略不迁移、不重置、不混用目录。`-SaveDirectory`自选时也必须使用对应策略的新目录。客户端/服务端严格解析仍是权威，PowerShell仅做便捷预检。
 
 已完成真实程序集组件与本地TCP受控验收：六片/完整164、木桩受击仍静止无攻击、动态怪死亡/真实30秒重生、HP死亡及明确复活、v1/v2/普通旧模式隔离。头less Actor57项与TCP41+24+30项各有独立范围；不代表Windows运行、GPU画面、原版AI、全地图地形或每个原型完整生命周期全部验收。启动脚本仅静态验证，尚无Windows执行声明。
+
+## 显式 NEW 会宁府 map93 实验（Field V4，默认关闭）
+
+`-FieldAiV4` 与旧 `-FieldAi` / `-FieldAiV2` / `-FieldAiV3` 互斥；普通 BAT 默认行为不变，不新增 BAT。固定 map93 的55个原来源实体、四原型2006/2007/2008/2009采用明确 NEW 追击/反击表现；两片32+23完整后才显示姿态，半帧不移动。所有55个仍保留原身份，但显示无赖占位模型及 act274，来源 act123/122/244/183 仅为独立元数据，**不是原模型、原AI、技能等级或伤害公式恢复**。
+
+复制 `config/new-configured-world/field-prototype-policy.new.v4.json` 为独立副本，仅在副本设置 `enabled=true`，两端使用相同副本；发布文件始终默认false：
+
+```powershell
+.\server.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
+.\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
+```
+
+入口固定起始地图93，跨图关闭。V4当前测试**未启用玩家受伤**，拒绝 `-PlayerHealth` 和 `-PlayerHealthConfiguration`，不会静默接受或自动升级；`-NpcStatus`仍为独立选择。既有玩家普通攻击路线不换为假技能入口。
+
+默认独立目录 `runtime/saves-new-world-map93-full-roster-v4-schema5`。实际存档标识绑定 map-scoped v4 domain 身份；普通、旧v1/v2/v3或不同策略存档不迁移、不重置。显式 `-SaveDirectory` 也必须使用对应策略的新目录。PowerShell仅便捷预检，实际双端严格解析及服务端身份验证才是权威。
+
+脚本只做静态审查，未声明Windows执行或GPU画面验收。map93组件/网络验收应按随发布的具体QA范围阅读，不等于全地图地形、原版AI或所有原型完整生命周期验收。

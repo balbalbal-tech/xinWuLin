@@ -21,15 +21,18 @@ public partial class NewConfiguredWorldMain
     {
         bool enabled=options?.FieldAiEnabled==true;if(fieldAiNotice is not null)fieldAiNotice.Visible=enabled;
         if(fieldAiNotice is not null)fieldAiNotice.Text=PlayerHealthEnabled?"NEW map3实验 · 会话生命100 / 接触伤害10（非原版）\n死亡须显式复活；重连满血/不扣经验物品是NEW规则":FieldAiNotice;
-        worldMap?.SetExperimentalMapLock(enabled?3u:null,enabled?FieldMapRestrictionNotice:"");
+        worldMap?.SetExperimentalMapLock(enabled?ActiveFieldMapId:null,enabled?ActiveFieldMapRestrictionNotice:"");
         if(options?.FieldAiV2Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text=$"NEW map3多原型实验 · 配置{fieldAiV2Policy?.Actors.Count??0}个原身份\n1184使用无赖占位动作，非原版模型/技能；完整分页后才显示\n"+(PlayerHealthEnabled?"会话生命100 / 接触伤害10（非原版）；死亡须显式复活":"当前测试未启用受伤；怪物不扣玩家HP");
         if(options?.FieldAiV3Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text="NEW map3全身份实验 · 164来源 / 156可追击 / 8静态木桩\n除已验证无赖外使用明确占位模型；木桩无攻击，腐尸源配置不重生\n"+(PlayerHealthEnabled?"会话生命100 / 接触伤害10（非原版）；死亡须显式复活":"当前测试未启用受伤；怪物不扣玩家HP");
+        if(options?.FieldAiV4Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text="NEW 会宁府 map93实验 · 55来源 / 55可追击 / 两片完整发布\n全部使用明确无赖占位模型/动作，非原版AI/技能\n当前测试未启用受伤；怪物不扣玩家HP；跨图禁用";
+
     }
     private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;
     private NewFieldAiClientScope? CurrentFieldAiScope=>options?.FieldAiEnabled==true&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==3&&all31Client.HasPublished&&all31Client.InstanceId.Length==32
         ?new(generation,fieldAiServerGeneration,3,1_000_003,position.MapEpoch,all31Client.InstanceId):null;
     private void AdmitFieldAiJoin(NewConfiguredWorldJoinResult value)
     {
+        if(options?.FieldAiV4Enabled==true){AdmitFieldAiV4Join(value);return;}
         if(options?.FieldAiV3Enabled==true){AdmitFieldAiV3Join(value);return;}
         if(options?.FieldAiV2Enabled==true){AdmitFieldAiV2Join(value);return;}
         if(value.FieldAiPolicyIdentity is not null)throw new InvalidDataException("field_v1_unexpected_policy_identity");
@@ -40,6 +43,7 @@ public partial class NewConfiguredWorldMain
     }
     private void ObserveFieldAiHealth()
     {
+        if(options?.FieldAiV4Enabled==true){ObserveFieldAiV4Health();return;}
         if(options?.FieldAiV3Enabled==true){ObserveFieldAiV3Health();return;}
         if(options?.FieldAiV2Enabled==true){ObserveFieldAiV2Health();return;}
         if(CurrentFieldAiScope is not{} scope||all31MapRegistry is null){ClearFieldAiMap();return;}
@@ -60,6 +64,7 @@ public partial class NewConfiguredWorldMain
     }
     private void TickFieldAi()
     {
+        if(options?.FieldAiV4Enabled==true){TickFieldAiV4();return;}
         if(options?.FieldAiV3Enabled==true){TickFieldAiV3();return;}
         if(options?.FieldAiV2Enabled==true){TickFieldAiV2();return;}
         if(!PlayerHealthAllowsAction){if(fieldAiScope is not null)ClearFieldAiMap();return;}
@@ -97,6 +102,7 @@ public partial class NewConfiguredWorldMain
     private bool FieldAiAttackPose(uint entity,out long? poseRevision)
     {
         poseRevision=null;
+        if(options?.FieldAiV4Enabled==true)return FieldAiV4AttackPose(entity,out poseRevision);
         if(options?.FieldAiV3Enabled==true)return FieldAiV3AttackPose(entity,out poseRevision);
         if(options?.FieldAiV2Enabled==true)return FieldAiV2AttackPose(entity,out poseRevision);
         if(options?.FieldAiEnabled!=true||position?.ClientMapId!=3||all31MapRegistry is null||!all31MapRegistry.Candidates.TryGetValue(entity,out var source)||source.PrototypeId!=1183)return true;
@@ -105,7 +111,7 @@ public partial class NewConfiguredWorldMain
     }
     private void ClearFieldAiMap()
     {
-        ClearFieldAiV2Map();ClearFieldAiV3Map();
+        ClearFieldAiV2Map();ClearFieldAiV3Map();ClearFieldAiV4Map();
         foreach(var actor in fieldAiActors.Values)if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.CancelNewFieldAiPresentation();
         fieldAiActors.Clear();fieldAi.Clear();fieldAiScope=null;fieldAiPollAt=-1;
     }

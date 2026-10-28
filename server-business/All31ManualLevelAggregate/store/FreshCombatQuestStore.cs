@@ -74,7 +74,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     {ArgumentNullException.ThrowIfNull(prototypePolicy);if(!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return CreateInternal(directory,policy,position,registry,clock,true,prototypePolicy);}
     private static FreshCombatQuestStore CreateInternal(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? deployment=null)
     {
-        string profileName=SelectedProfile(field,prototypePolicy,deployment);if(field&&position.MapId!=3)throw new InvalidDataException("field_profile_map3_only");
+        string profileName=SelectedProfile(field,prototypePolicy,deployment);if(field&&position.MapId!=(prototypePolicy?.MapId??3u))throw new InvalidDataException(prototypePolicy?.IsMapScopedV4==true?"field_profile_owned_map_only":"field_profile_map3_only");
         _=Levels.Value.At(1);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(policy);ValidatePosition(position);string root=CheckedRoot(directory);
         if(Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any())throw new InvalidDataException("quest_store_fresh_empty_directory_required_no_migration");
         QuestStoreDurability.PrepareNewDirectory(root);SyncDirectory(Path.GetDirectoryName(root)!);
@@ -214,7 +214,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     {
         if(genericDeployment is null)RejectGenericFieldsOnLegacy(bytes,"genericRoot");var a=Parse<Aggregate>(bytes);if(a.SchemaVersion!=marker.SchemaVersion||a.Profile!=marker.Profile||a.DurabilityContract!=marker.DurabilityContract||a.PolicySha256!=policy.Sha256||a.StoreRevision!=record.Sequence||a.CharacterId!=marker.CharacterId||a.RegistrySha256!=All31Registry.FileSha256)throw new InvalidDataException("quest_store_aggregate_profile");
         var maps=LoadMaps(directory,a.MapHashes,suppliedMaps,previousMaps,previousHashes);var combat=maps.GetValueOrDefault((uint)a.Position.MapId)?.After;var killQuest=a.KillQuest with{LastCombatMutation=maps.GetValueOrDefault((uint)a.Position.MapId)};
-        ValidatePosition(a.Position);if((marker.Profile==FieldProfile||prototypePolicy is not null)&&a.Position.MapId!=3)throw Conflict("field_profile_map3_only");var inventory=CheckedInventory(a.Inventory);
+        ValidatePosition(a.Position);if((marker.Profile==FieldProfile||prototypePolicy is not null)&&a.Position.MapId!=(prototypePolicy?.MapId??3u))throw Conflict(prototypePolicy?.IsMapScopedV4==true?"field_profile_owned_map_only":"field_profile_map3_only");var inventory=CheckedInventory(a.Inventory);
         if(QuestModel.InventorySha256(inventory)!=record.InventorySha256)throw new InvalidDataException("quest_store_inventory_identity");
         var state=QuestModel.Restore(policy,System.Text.Encoding.UTF8.GetBytes(a.QuestSnapshot.GetRawText()),record.QuestCheckpointSha256);
         // The model exposes custom fixtures for tests; this store never admits them as a live profile

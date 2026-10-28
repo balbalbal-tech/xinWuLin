@@ -23,25 +23,29 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     internal NewFieldPrototypePolicySet? PrototypeFieldConfiguration{get;}
     public bool IsRuntimeFullRosterProfile=>Aggregate.RuntimePrototypePolicy?.IsFullRosterV3==true;
     internal NewFieldV3PolicySet? FullRosterFieldConfiguration{get;}
+    public bool IsRuntimeMapScopedProfile=>Aggregate.RuntimePrototypePolicy?.IsMapScopedV4==true;
+    internal NewMapScopedFieldPolicySet? MapScopedFieldConfiguration{get;}
     internal NewFieldMonsterSkillConfiguration? FieldConfiguration{get;private set;}
     internal void ConfigureField(NewFieldMonsterSkillConfiguration value){if(!IsRuntimeFieldProfile||!value.Enabled||FieldConfiguration is not null)throw new InvalidOperationException("field_explicit_enabled_configuration_once");FieldConfiguration=value;}
     internal NewFieldPlayerHealthConfiguration? PlayerHealthConfiguration{get;private set;}
-    internal void ConfigurePlayerHealth(NewFieldPlayerHealthConfiguration value){if((!IsRuntimeFieldProfile&&!IsRuntimePrototypeProfile)||(FieldConfiguration is null&&PrototypeFieldConfiguration is null&&FullRosterFieldConfiguration is null)||!value.Enabled||PlayerHealthConfiguration is not null)throw new InvalidOperationException("player_health_explicit_enabled_field_once");PlayerHealthConfiguration=value;}
+    internal void ConfigurePlayerHealth(NewFieldPlayerHealthConfiguration value){if(IsRuntimeMapScopedProfile||(!IsRuntimeFieldProfile&&!IsRuntimePrototypeProfile)||(FieldConfiguration is null&&PrototypeFieldConfiguration is null&&FullRosterFieldConfiguration is null)||!value.Enabled||PlayerHealthConfiguration is not null)throw new InvalidOperationException("player_health_explicit_enabled_field_once");PlayerHealthConfiguration=value;}
     public long ConnectionGeneration{get;private set;}
     public NewConfiguredWorldPosition Position=>NewConfiguredQuest1201Save.World(Aggregate.Read().Position);
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false){}
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,runtimeField,null,null){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldPrototypeStartup prototype):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,prototype,null){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldV3Startup fullRoster):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,fullRoster){}
-    private NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField,NewFieldPrototypeStartup? prototype,NewFieldV3Startup? fullRoster)
+    internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewMapScopedFieldStartup mapScoped):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,null,mapScoped){}
+    private NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField,NewFieldPrototypeStartup? prototype,NewFieldV3Startup? fullRoster,NewMapScopedFieldStartup? mapScoped=null)
     {
-        if(prototype is not null&&fullRoster is not null)throw new InvalidDataException("field_mode_mutually_exclusive");
-        if(runtimeField&&(start!=3||catalog.RequirePlayable(3).ExperimentalNavigation is not null))throw new InvalidDataException("field_profile_native_map3_only");
+        if((prototype is not null?1:0)+(fullRoster is not null?1:0)+(mapScoped is not null?1:0)>1)throw new InvalidDataException("field_mode_mutually_exclusive");
+        uint fieldMap=mapScoped is null?3u:NewMapScopedFieldPolicySet.PilotMapId;
+        if(runtimeField&&(start!=fieldMap||catalog.RequirePlayable(fieldMap).ExperimentalNavigation is not null||mapScoped is not null&&!catalog.RequirePlayable(fieldMap).IsWild))throw new InvalidDataException(mapScoped is null?"field_profile_native_map3_only":"field_profile_native_map93_only");
         if(!Path.IsPathFullyQualified(directory)||!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("all31manuallevel_map1_absolute_profile");
         var actualMaps=catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().ToArray();
         if(!actualMaps.SequenceEqual(All31Registry.AllowedMaps))
             throw new InvalidDataException($"all31_exact_catalog_population_scope:catalogHistoricalId={All31Registry.MapConfigurationSha256};catalogContentIdentity={catalog.IdentitySha256};populationHistoricalId={All31Registry.PopulationSha256};populationContentIdentity={populationSha};mapIdsExpected=[{string.Join(",",All31Registry.AllowedMaps)}];mapIdsActual=[{string.Join(",",actualMaps)}];missingMapIds=[{string.Join(",",All31Registry.AllowedMaps.Except(actualMaps))}];extraMapIds=[{string.Join(",",actualMaps.Except(All31Registry.AllowedMaps))}]");
-        string root=Path.GetFullPath(directory);if(prototype is null&&fullRoster is null)QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
+        string root=Path.GetFullPath(directory);if(prototype is null&&fullRoster is null&&mapScoped is null)QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
         Policy=PinnedPolicy.Load(ReadBytes(policyFile,65536));Registry=All31Registry.Load(ReadBytes(registryFile,8*1024*1024));
         PrototypeRuntimePolicy? domain=null;
         if(prototype is not null)
@@ -54,6 +58,12 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         {
             FullRosterFieldConfiguration=fullRoster.Bind(Registry);
             domain=PrototypeRuntimePolicy.CreateFullRosterV3(Registry,FullRosterFieldConfiguration.Identity,FullRosterFieldConfiguration.Actors.Values.Select(x=>new FullRosterRuntimeRule(x.Rule.PrototypeId,x.Rule.SourceModelId,x.Rule.MotionKind,x.Rule.Attack is not null,x.Rule.LeashRange)).Distinct().ToArray());
+            QuestStoreDurability.EnsureSupportedRoot(root);
+        }
+        if(mapScoped is not null)
+        {
+            MapScopedFieldConfiguration=mapScoped.Bind(Registry);
+            domain=PrototypeRuntimePolicy.CreateMapScopedV4(Registry,MapScopedFieldConfiguration.MapId,MapScopedFieldConfiguration.Identity,MapScopedFieldConfiguration.Actors.Values.Select(x=>new FullRosterRuntimeRule(x.Rule.PrototypeId,x.Rule.SourceModelId,x.Rule.MotionKind,x.Rule.Attack is not null,x.Rule.LeashRange)).Distinct().ToArray());
             QuestStoreDurability.EnsureSupportedRoot(root);
         }
         // Historical All31 resource IDs preserve existing schema markers, not verified file digests.

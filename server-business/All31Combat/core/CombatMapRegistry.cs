@@ -21,6 +21,6 @@ public sealed class CombatMapRegistry
  public static CombatMapRegistry ForRuntimeFieldMap(All31Registry source,uint mapId)
  {ArgumentNullException.ThrowIfNull(source);if(mapId!=3)throw new InvalidDataException("field_profile_map3_only");return new(source,mapId,FieldRuntimeCombatPolicy.Id);}
  public static CombatMapRegistry ForRuntimePrototypeFieldMap(All31Registry source,PrototypeRuntimePolicy policy)
- {ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(policy);if(!policy.OwnsRegistry(source))throw new InvalidDataException("prototype_registry_exact_owned_policy");return new(source,3,policy.PolicyId,policy);}
+ {ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(policy);if(!policy.OwnsRegistry(source))throw new InvalidDataException("prototype_registry_exact_owned_policy");return new(source,policy.MapId,policy.PolicyId,policy);}
  internal static bool Finite(double x)=>double.IsFinite(x)&&Math.Abs(x)<=1_000_000;
 }

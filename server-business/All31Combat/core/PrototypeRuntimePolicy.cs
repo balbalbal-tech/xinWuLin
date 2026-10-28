@@ -12,8 +12,9 @@ public sealed partial class PrototypeRuntimePolicy
  private readonly ImmutableDictionary<uint,MonsterRow> canonical;
  private readonly ImmutableDictionary<uint,(MonsterRow Source,double Leash)> allowed;
  public string IdentitySha256{get;}public string SourcePolicyIdentity{get;}
- public string PolicyId=>(IsFullRosterV3?FullRosterFamily:Family)+":"+IdentitySha256;
- public string SaveProfile=>(IsFullRosterV3?FullRosterProfilePrefix:ProfilePrefix)+IdentitySha256;
+ public uint MapId{get;}=3;
+ public string PolicyId=>(IsMapScopedV4?MapScopedFamily:IsFullRosterV3?FullRosterFamily:Family)+":"+IdentitySha256;
+ public string SaveProfile=>(IsMapScopedV4?MapScopedProfilePrefix:IsFullRosterV3?FullRosterProfilePrefix:ProfilePrefix)+IdentitySha256;
  public ImmutableArray<PrototypeRuntimeRule> Rules{get;}
  public ImmutableArray<MonsterRow> AllowedEntities=>allowed.Values.Select(x=>x.Source).OrderBy(x=>x.EntityId).ToImmutableArray();
  private PrototypeRuntimePolicy(All31Registry registry,string sourceIdentity,ImmutableArray<PrototypeRuntimeRule> rules,ImmutableDictionary<uint,(MonsterRow Source,double Leash)> allowed)
@@ -35,12 +36,12 @@ public sealed partial class PrototypeRuntimePolicy
  }
  public bool OwnsRegistry(All31Registry candidate)=>ReferenceEquals(registry,candidate);
  public bool Allows(MonsterRow row)=>row is not null&&allowed.TryGetValue(row.EntityId,out var x)&&x.Source==row;
- public static bool IsPolicyId(string? id)=>IsFullRosterPolicyId(id)||id is not null&&id.StartsWith(Family+":",StringComparison.Ordinal)&&Hex64(id[(Family.Length+1)..]);
+ public static bool IsPolicyId(string? id)=>IsMapScopedPolicyId(id)||IsFullRosterPolicyId(id)||id is not null&&id.StartsWith(Family+":",StringComparison.Ordinal)&&Hex64(id[(Family.Length+1)..]);
  private static bool Hex64(string? x)=>x is{Length:64}&&x.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  public bool PoseValid(RuntimeTargetPoseQuery q,RuntimeTargetPoseObservation? p)
  {
   var t=q.Target;var r=t.Identity;
-  if(!canonical.TryGetValue(r.EntityId,out var source)||r!=source||p is null||q.MapId!=3||p.InstanceId!=q.InstanceId||p.MapId!=q.MapId||p.MapEpoch!=q.MapEpoch||p.EntityId!=r.EntityId||p.Generation!=t.Generation||p.TargetRevision!=t.Revision||p.PoseRevision<1||!FieldRuntimeCombatPolicy.Finite(p.X)||!FieldRuntimeCombatPolicy.Finite(p.Z))return false;
+  if(!canonical.TryGetValue(r.EntityId,out var source)||r!=source||p is null||q.MapId!=MapId||p.InstanceId!=q.InstanceId||p.MapId!=q.MapId||p.MapEpoch!=q.MapEpoch||p.EntityId!=r.EntityId||p.Generation!=t.Generation||p.TargetRevision!=t.Revision||p.PoseRevision<1||!FieldRuntimeCombatPolicy.Finite(p.X)||!FieldRuntimeCombatPolicy.Finite(p.Z))return false;
   if(!allowed.TryGetValue(r.EntityId,out var binding))return p.X==r.X&&p.Z==r.Z;
   double dx=p.X-r.X,dz=p.Z-r.Z;return dx*dx+dz*dz<=binding.Leash*binding.Leash;
  }

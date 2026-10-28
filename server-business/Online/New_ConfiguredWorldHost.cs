@@ -86,12 +86,14 @@ public static class NewConfiguredWorldHost
         if(first?.Opcode!=NewConfiguredWorldContract.JoinRequest)throw new InvalidDataException("configured_world_join_required");
         var join=Read<NewConfiguredWorldJoinRequest>(first);
         var combatSave=save as NewConfiguredCombatWorldSave;var guideSave=save as NewConfiguredGuideWorldSave;var all31Save=save as NewConfiguredAll31WorldSave;var manualSave=save as NewConfiguredManualLevelWorldSave;bool all31Enabled=all31Save is not null||manualSave is not null;bool combatEnabled=combatSave is not null||guideSave is not null||all31Enabled;bool guideEnabled=guideSave is not null||all31Enabled;
+        bool mapScopedEnabled=manualSave?.IsRuntimeMapScopedProfile==true;var mapScopedConfiguration=manualSave?.MapScopedFieldConfiguration;
+        uint fieldMap=mapScopedEnabled?NewMapScopedFieldPolicySet.PilotMapId:3u;
         bool fullRosterEnabled=manualSave?.IsRuntimeFullRosterProfile==true;var fullRosterConfiguration=manualSave?.FullRosterFieldConfiguration;
-        bool prototypeEnabled=manualSave?.IsRuntimePrototypeProfile==true&&!fullRosterEnabled;var prototypeConfiguration=manualSave?.PrototypeFieldConfiguration;var fieldPolicyIdentity=fullRosterConfiguration?.Identity??prototypeConfiguration?.Identity;
-        bool fieldEnabled=manualSave?.IsRuntimeFieldProfile==true||prototypeEnabled||fullRosterEnabled;string? fieldMode=fullRosterEnabled?NewConfiguredFieldPresentationV3.Mode:prototypeEnabled?NewConfiguredFieldPresentationV2.Mode:fieldEnabled?NewConfiguredFieldAiProtocol.Mode:null;
-        if(fieldEnabled&&(fullRosterEnabled?fullRosterConfiguration is null:prototypeEnabled?prototypeConfiguration is null:manualSave!.FieldConfiguration is null))throw new InvalidOperationException("field_explicit_server_configuration_required");
+        bool prototypeEnabled=manualSave?.IsRuntimePrototypeProfile==true&&!fullRosterEnabled&&!mapScopedEnabled;var prototypeConfiguration=manualSave?.PrototypeFieldConfiguration;var fieldPolicyIdentity=mapScopedConfiguration?.Identity??fullRosterConfiguration?.Identity??prototypeConfiguration?.Identity;
+        bool fieldEnabled=manualSave?.IsRuntimeFieldProfile==true||prototypeEnabled||fullRosterEnabled||mapScopedEnabled;string? fieldMode=mapScopedEnabled?NewConfiguredMapScopedFieldPresentation.Mode:fullRosterEnabled?NewConfiguredFieldPresentationV3.Mode:prototypeEnabled?NewConfiguredFieldPresentationV2.Mode:fieldEnabled?NewConfiguredFieldAiProtocol.Mode:null;
+        if(fieldEnabled&&(mapScopedEnabled?mapScopedConfiguration is null:fullRosterEnabled?fullRosterConfiguration is null:prototypeEnabled?prototypeConfiguration is null:manualSave!.FieldConfiguration is null))throw new InvalidOperationException("field_explicit_server_configuration_required");
         var playerHealthConfiguration=manualSave?.PlayerHealthConfiguration;bool playerHealthEnabled=playerHealthConfiguration is not null;
-        if(playerHealthEnabled&&(!fieldEnabled||!playerHealthConfiguration!.Enabled))throw new InvalidOperationException("player_health_explicit_field_configuration_required");
+        if(playerHealthEnabled&&(mapScopedEnabled||!fieldEnabled||!playerHealthConfiguration!.Enabled))throw new InvalidOperationException("player_health_explicit_field_configuration_required");
         string? combatMode=all31Enabled?NewConfiguredAll31CombatProtocol.Mode:combatEnabled?NewConfiguredCombatProtocol.Mode:null;string? registrySha=all31Enabled?NewConfiguredAll31CombatProtocol.RegistrySha256:combatEnabled?NewConfiguredCombatProtocol.RegistrySha256:null;
         if((join.PlayerHealthMode??"")!=(playerHealthEnabled?NewConfiguredPlayerHealthProtocol.Mode:"")||(join.FieldAiMode??"")!=(fieldMode??"")||(join.FieldAiPolicyIdentity??"")!=(fieldPolicyIdentity??"")||(join.ManualLevelMode??"")!=(manualSave is null?"":NewConfiguredManualLevelProtocol.Mode)||(join.GuideMode??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.Mode)||(join.GuidePolicyId??"")!=(!guideEnabled?"":NewConfiguredGuide1203Protocol.PolicyId)||(join.CombatMode??"")!=(combatMode??"")||(join.CombatRegistrySha256??"")!=(registrySha??"")||join.Version!=1||join.Profile!=NewConfiguredWorldContract.Profile||join.CatalogSha256!=catalog.IdentitySha256||!save.Authorize(join.AccessToken)||(join.NpcSourceSha256??"")!=(npcSource?.IdentitySha256??"")||(join.QuestPolicySha256??"")!=((save as INewConfiguredQuestPersistence)?.Policy.Sha256??""))
         {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,"profile_or_access_rejected",catalog.IdentitySha256,null),stop);return;}
@@ -104,7 +106,7 @@ public static class NewConfiguredWorldHost
         var current=save.Position with{MapEpoch=checked(save.Position.MapEpoch+1),Revision=checked(save.Position.Revision+1)};if(!combatEnabled)save.Commit(current);
         using INewConfiguredCombatSession? combat=guideSave is not null?new NewConfiguredGuideCombatSession(guideSave,catalog,population,()=>current,serializedGate:hostGate):combatSave is not null?new NewConfiguredCombatSession(combatSave,catalog,population,()=>current,serializedGate:hostGate):null;
         INewConfiguredAll31CombatSession? CreateAll31(NewConfiguredWorldPosition entry)
-        {lock(hostGate)return manualSave is not null?fieldEnabled?fullRosterEnabled?new NewConfiguredFullRosterFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):prototypeEnabled?new NewConfiguredPrototypeFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredManualLevelCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):all31Save is null?null:new NewConfiguredAll31CombatSession(hostGate,all31Save,catalog,population,()=>current,entry); }
+        {lock(hostGate)return manualSave is not null?fieldEnabled?mapScopedEnabled?new NewConfiguredMapScopedFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):fullRosterEnabled?new NewConfiguredFullRosterFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):prototypeEnabled?new NewConfiguredPrototypeFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredFieldCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):new NewConfiguredManualLevelCombatSession(hostGate,manualSave,catalog,population,()=>current,entry):all31Save is null?null:new NewConfiguredAll31CombatSession(hostGate,all31Save,catalog,population,()=>current,entry); }
         INewConfiguredAll31CombatSession? all31=CreateAll31(current);
         var field=all31 as INewConfiguredFieldRuntimeSession;
         using var manual=manualSave is null?null:new XinWuLin.All31ManualLevel.Authority.ManualLevelSession(hostGate,manualSave.Aggregate,manualSave.OwnerLease!,()=>new(manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,true,true,NewConfiguredQuest1201Save.Stored(current)),manualSave.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration);
@@ -129,7 +131,7 @@ public static class NewConfiguredWorldHost
             {
                 var payload=new NewConfiguredWorldRosterPage(current.MapEpoch,page,pages,
                     entities.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),
-                    portals.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),page==0?(fieldEnabled?[3u]:catalog.PlayableMaps.Select(m=>m.ClientMapId).ToArray()):[],page==0?population.IdentitySha256:"");
+                    portals.Skip(page*NewConfiguredWorldEntryProtocol.EntitiesPerPage).Take(NewConfiguredWorldEntryProtocol.EntitiesPerPage).ToArray(),page==0?(fieldEnabled?[fieldMap]:catalog.PlayableMaps.Select(m=>m.ClientMapId).ToArray()):[],page==0?population.IdentitySha256:"");
                 await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.Roster,payload,stop);
                 using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop);timeout.CancelAfter(TimeSpan.FromSeconds(120));
                 Packet? reply=null;
@@ -146,7 +148,7 @@ public static class NewConfiguredWorldHost
                         >=NewConfiguredQuest1201Protocol.Inspect and <=NewConfiguredQuest1201Protocol.Cancel when quest is not null||all31Enabled=>Read<NewConfiguredQuest1201Request>(reply).MapEpoch,
                         NewConfiguredGuide1203Protocol.Action when guide is not null&&NewConfiguredGuide1203Protocol.TryDecode(reply.Payload,out var queued)=>queued!.MapEpoch,
                         NewConfiguredAll31CombatProtocol.Attack when all31 is not null=>Read<NewConfiguredAll31Attack>(reply).MapEpoch,
-                        NewConfiguredFieldAiProtocol.Poll when field is not null=>fullRosterEnabled?NewConfiguredFieldPresentationV3.DecodePoll(reply.Payload).Scope.MapEpoch:prototypeEnabled?NewConfiguredFieldPresentationV2.DecodePoll(reply.Payload).Scope.MapEpoch:NewConfiguredFieldAiProtocol.Decode<NewFieldAiPoll>(reply.Payload).MapEpoch,
+                        NewConfiguredFieldAiProtocol.Poll when field is not null=>mapScopedEnabled?NewConfiguredMapScopedFieldPresentation.DecodePoll(reply.Payload).Scope.MapEpoch:fullRosterEnabled?NewConfiguredFieldPresentationV3.DecodePoll(reply.Payload).Scope.MapEpoch:prototypeEnabled?NewConfiguredFieldPresentationV2.DecodePoll(reply.Payload).Scope.MapEpoch:NewConfiguredFieldAiProtocol.Decode<NewFieldAiPoll>(reply.Payload).MapEpoch,
                         NewConfiguredCombatProtocol.Attack when combat is not null=>Read<NewConfiguredCombatAttack>(reply).MapEpoch,
                         NewConfiguredCombatProtocol.Quest1202Action when killQuest is not null=>Read<NewConfiguredQuest1202Action>(reply).MapEpoch,
                         _=>throw new InvalidDataException("configured_world_roster_ack_required")
@@ -257,7 +259,13 @@ public static class NewConfiguredWorldHost
                         }
                         else if(packet.Opcode==NewConfiguredFieldAiProtocol.Poll&&field is not null)
                         {
-                            if(field is NewConfiguredFullRosterFieldCombatSession fullRosterSession)
+                            if(field is NewConfiguredMapScopedFieldCombatSession mapScopedSession)
+                            {
+                                var request=NewConfiguredMapScopedFieldPresentation.DecodePoll(packet.Payload);NewFieldMapScopedFramePart[] parts;
+                                lock(hostGate)parts=mapScopedSession.Poll(request);
+                                foreach(var part in parts)await FrameCodec.WriteJsonAsync(stream,NewConfiguredMapScopedFieldPresentation.FrameOpcode,part,stop);
+                            }
+                            else if(field is NewConfiguredFullRosterFieldCombatSession fullRosterSession)
                             {
                                 var request=NewConfiguredFieldPresentationV3.DecodePoll(packet.Payload);NewFieldV3FramePart[] parts;
                                 lock(hostGate)parts=fullRosterSession.Poll(request);
