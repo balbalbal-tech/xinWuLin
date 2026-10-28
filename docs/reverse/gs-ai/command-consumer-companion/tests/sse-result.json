@@ -1,0 +1,415 @@
+{
+  "status": "PASS",
+  "mode": "actual-SSE-conversions-with-scripted-native-boundaries",
+  "consumerScenarios": 37,
+  "queueScenarios": 4,
+  "checks": 988,
+  "strictNamedBoundaryOperations": 2311,
+  "pureArithmetic": {
+    "magicDiv10Checks": 275,
+    "generator": "self-written bounded test LCG seed73ac29d1; not GS RNG",
+    "stableAdvanceStates": 256,
+    "stableAdvanceChecks": 512,
+    "stablePeekStates": 49,
+    "stablePeekChecks": 147
+  },
+  "cases": [
+    {
+      "name": "empty-count0",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 2,
+      "traceSha256": "977e165e45bb2ba87c0d0fce8e0dd99f9b41bb41e30cab21bb8cf6b4a253e5f2",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "negative-count-no-head-or-gate",
+      "domain": "invalid-queue-state-arithmetic-projection",
+      "operations": 2,
+      "traceSha256": "e654d3db202f30e65f8bf22599047f7093e95a48787019f1a4a9911aaccd156e",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "gate-zero-no-caller-copy-pop-dispatch",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 5,
+      "traceSha256": "d830ffe99604f9affd5213fafaf07629fe8851008cebb85bfec68c5fb2362fdf",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "gate-negative-nonzero-proceeds",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "b1daf45b222666ad16bdfeb4aa076ac46fa1bf9cab106d18b2060729e5071180",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "dispatch-zero-already-popped-no-rollback",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 29,
+      "traceSha256": "72b48a9cd7cb9e9dcc7081bf35a72f3efb1741db943ec6748b3b10f83abfa543",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "gate-accepts-but-pop-observes-zero",
+      "domain": "scripted-callee-changing-metadata-not-reachability-proof",
+      "operations": 41,
+      "traceSha256": "e77b9c8f911073a72ad2dd4207ab4b60c822b96ae1e1e9d39ab804da23ff6dd7",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "ordinary-command2-attribute-rewrite",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "a225c7ff802e5e8808fab2775d43279dde064fb561884fa1e24a073105625bc2",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "ordinary-command18-three-fresh-command-tests",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 51,
+      "traceSha256": "2945294215f19ad9ca56366f19e300854be7d9ccaf571ebaa6d0cffcd6e097d7",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "ordinary-command24-last-match",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 52,
+      "traceSha256": "f8e9c77b3fa594db71eb47f035bf8575d23a466ad170b86f068424d20cb65ff5",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "unknown-command-packet-low-byte-only",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "f420ccff8909641904b75c6c647aac56b431f94ea0a6cb42325416108bc354ce",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "head4-wraps-to0",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "ae9a6e18eb06a49e03680ab6da4ecf6693c35261871896991b48b68f837736b3",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "head127-byte-wrap-before-modulo",
+      "domain": "corrupt-metadata-address-projection",
+      "operations": 50,
+      "traceSha256": "724af7c585506450f3514ee7786f95d01f366e02c90fd39bde6d1670070b31ce",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "negative-head-address-not-sanitized",
+      "domain": "corrupt-metadata-address-projection-no-raw-memory-alias-claim",
+      "operations": 50,
+      "traceSha256": "e286faff5eb2999e46a511ec57ddea5ceecba9d2e2086088b7520d8889fbe515",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "flagged-related-null-suppresses-packet",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 40,
+      "traceSha256": "897b4397577ad20a5d2017b967c520854329ab60f5268abc6807a553a8d70cb6",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "flagged-related-id-equal-suppresses-packet",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 42,
+      "traceSha256": "da41d78496f94a626631d8a4e5371c5fda60b057d9078c211e3bb0e831db8535",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "flagged-related-id-different-sends-boundary",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "e2747f6a068f15bffb30a78e850a0f5c6f6f15ff0f786daeb90088aaa8dddf27",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "skill-selected-null-default-pack",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "420492c26c95249ce3fc71ba0f654c84e2513ea0b5e34aeadad51b60d3d07a77",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "skill-type-not20-no-second-selector",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 70,
+      "traceSha256": "6b8ad3a23565bd78bc58e15102930b05d9ce7df7bcc616f9f1c1cb1238e3695a",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "skill-next-selector0-default-pack",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 73,
+      "traceSha256": "4fc404c2ef5807f460102f0f6e0e54aed0dde9764110f84ed8a6d60332daff13",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "third-selector-not-reused-replacement-null",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 77,
+      "traceSha256": "924a2cb5e3b76163368b29e33a309e1937c137b8138ab55b65c6a48b9da8e97c",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "replacement-two-ratios-and-fresh-levels",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 103,
+      "traceSha256": "29a7e843841eeff11e51ec917cb1c3b60336995be9058fc6839bf85866dabef7",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "first-denominator0-skips-only-first-FP",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 97,
+      "traceSha256": "a8174bc48790dc8e5eb0473bfea44a0512a4518a1d6c55e617984d20668e4bb1",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "second-denominator-negative-skips-second-FP",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 97,
+      "traceSha256": "4e55bfdd0afa951952f422b50e3a0af347626fdb232aa9f6b49612c80789d00c",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "both-denominators-nonpositive-no-constant-read",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 91,
+      "traceSha256": "86c901a36f0c9196fae9e56dffe48dd4df938a0eac66e6d2adaf89195eebfdbc",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "binary32-rounding-before-multiply",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 103,
+      "traceSha256": "d21d8e47e0542928b706e62f18347efa9ae3a1d71c21c7b3aa32bcf7d3e27055",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "masked-invalid-conversion-not-clamped",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 103,
+      "traceSha256": "5904411cefa142ab937ba5d49a8a8072523889f5c7378dc0ad4751ca31b00289",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "negative-ratios-and-truncating-div10",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 103,
+      "traceSha256": "33d55b7365bec5f33c8cdadbce6165e0f4e1fac13d9de6a3265c1131c3952a8a",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "default-timing-full-signed-boundaries",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "152ad61b97711325054b06d6634a49872551789507e7b97311a27d05ae95cd49",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "positive-aux-id-lookup-level-before-fresh-id",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 103,
+      "traceSha256": "62c09769eaaacd15f94187a9237b96ba26b8fa58f7f5ea04e3da856319955135",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "final-follow-id-and-unsigned-level-pack",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 70,
+      "traceSha256": "03acdb8c23d223017f9727682037f789efcd0dc160322a953589e66ad2aeff94",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "actual-id-level-truncated-to-original-width",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "476a23bb338c1dabcab8db80b3a26b6c77182c494bc967cf426eb838e22d8f7a",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "normalization-effect-makes-command25-extra-call",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 69,
+      "traceSha256": "700c03ead4db51de0920bcf81f4350e30140c4839b10aaa9d088839a0d3676a2",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "command25-independent-fresh-flags-and-related",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 70,
+      "traceSha256": "70f1c635fa0295b4996a5e24f43b9871eb45c1355db45b1292fb3761b50e893e",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "packet-fields-fresh-after-required-effect",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "bee7ade3f11ae358096ed934a357b192226f12b249a6878bc4adc8a02f9ac011",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "dispatch-changes-command2-to3",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "817ab6d51d67d0c729520f9d605e74be57674ab01f879b43a25c067ce0edc312",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "dispatch-changes-command3-to2",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 50,
+      "traceSha256": "816b2ec73bf43de03105c9b862427f198839e1193721c4300266eabb0cd66a99",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    },
+    {
+      "name": "dispatch-negative-nonzero-keeps-post-path",
+      "domain": "valid-storage-with-explicit-scripted-unknown-callees",
+      "operations": 67,
+      "traceSha256": "b72ba0c9af9160f67109bbd829d00242f698e2bcf7afe5d76d97d9cf5590fd54",
+      "trace": null,
+      "actualExecutionOrDeliveryAsserted": false
+    }
+  ],
+  "queueCases": [
+    {
+      "name": "direct-pop-0",
+      "domain": "metadata-observation-projection-not-concurrency-equivalence",
+      "operations": 1,
+      "traceSha256": "839387236b53ec92028d33b1e19edf02081981e020c4f29809d46f9d308e168f",
+      "trace": null
+    },
+    {
+      "name": "direct-pop--1",
+      "domain": "metadata-observation-projection-not-concurrency-equivalence",
+      "operations": 1,
+      "traceSha256": "077ee91dbd7ab36d207022d0d7b4493239d2321f4c19542617f5f3cdda67882c",
+      "trace": null
+    },
+    {
+      "name": "direct-pop-1",
+      "domain": "metadata-observation-projection-not-concurrency-equivalence",
+      "operations": 10,
+      "traceSha256": "52add97d12d3c2e975805ffb5a6e789f6ced09526f9cad36c32c22a82b62efc1",
+      "trace": null
+    },
+    {
+      "name": "direct-advance-changed-second-read",
+      "domain": "metadata-observation-projection-not-concurrency-equivalence",
+      "operations": 4,
+      "traceSha256": "e95057a8b1c212a35fa6d544428770b02205a429c9fde08ecdf102aba346dcfb",
+      "trace": null
+    }
+  ],
+  "primitiveCases": [
+    {
+      "operation": "REFERENCE_RATIO",
+      "A": 1,
+      "D": 3,
+      "result": 33
+    },
+    {
+      "operation": "REFERENCE_RATIO",
+      "A": -1,
+      "D": 3,
+      "result": -33
+    },
+    {
+      "operation": "REFERENCE_RATIO",
+      "A": 16777217,
+      "D": 1,
+      "result": 1677721600
+    },
+    {
+      "operation": "REFERENCE_RATIO",
+      "A": 2147483647,
+      "D": 1,
+      "result": -2147483648
+    },
+    {
+      "operation": "REFERENCE_RATIO",
+      "A": 5,
+      "D": 0,
+      "result": 0
+    },
+    {
+      "operation": "MULSS_100",
+      "input": "3f800000",
+      "product": "42c80000"
+    },
+    {
+      "operation": "MULSS_100",
+      "input": "bf800000",
+      "product": "c2c80000"
+    },
+    {
+      "operation": "MULSS_100",
+      "input": "00000000",
+      "product": "00000000"
+    },
+    {
+      "operation": "MULSS_100",
+      "input": "80000000",
+      "product": "80000000"
+    },
+    {
+      "operation": "MULSS_100",
+      "input": "4b800000",
+      "product": "4ec80000"
+    }
+  ],
+  "hardware": {
+    "requested": true,
+    "executed": true,
+    "verifiedControlBits": "00001f80",
+    "controlReadCount": 67
+  },
+  "fullTraceStringsPersisted": false,
+  "summaryHashIsNotTheSoleTest": "Every scripted step and FP result was strictly checked before hashing; hardware summary avoids duplicated trace payloads.",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "actualSkillExecutionOrDamageAsserted": false,
+  "packetDeliveryAsserted": false,
+  "originalFpEnvironmentVerified": false,
+  "productionAdapterProvided": false
+}

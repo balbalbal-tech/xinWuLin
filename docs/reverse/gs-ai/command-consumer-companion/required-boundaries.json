@@ -1,0 +1,494 @@
+{
+  "status": "REQUIRED_CONSUMER_NATIVE_STORAGE_AND_FP_BOUNDARIES",
+  "totalSignatures": 34,
+  "unexpandedNativeSignatures": 11,
+  "storageRootAddressSignatures": 18,
+  "fpInstructionSignatures": 4,
+  "constantReadSignatures": 1,
+  "additionalOptionalAdapterSignatures": [
+    "ICurrentThreadMxcsr.ReadCurrentThreadMxcsr (new actual-current-thread observer, not a native callee)"
+  ],
+  "boundaries": [
+    {
+      "interface": "IPredicateActorImage (IConsumerActorImage inherited)",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x5af4dc",
+        "0x5af4eb",
+        "0x5af6ef",
+        "0x5af720",
+        "0x5af876",
+        "0x5af8a1",
+        "0x5af940",
+        "0x5af980",
+        "0x5af98f",
+        "0x5af99e",
+        "0x5afa17",
+        "0x5afa3a",
+        "0x5afa44",
+        "0x5afa4e",
+        "0x5afa59",
+        "0x5afa63",
+        "0x5afa6d",
+        "0x5afaa3",
+        "0x5afaad",
+        "0x5afab7",
+        "0x5afac2",
+        "0x5afacc",
+        "0x5afad6",
+        "0x4b9efa",
+        "0x4b9ed6",
+        "0x4d484f"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual actor/related storage. Same raw reader contract, not a portable native C++ layout."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI16",
+      "sourcePCs": [
+        "0x5af4fe",
+        "0x5af54a",
+        "0x5af568",
+        "0x5af5a4",
+        "0x5af8e0",
+        "0x5af8f0"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed actor WORD observations; some later source masks preserve low16 bits."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x5af50d",
+        "0x5af525",
+        "0x5af55a",
+        "0x5af596",
+        "0x5af62c",
+        "0x5af691",
+        "0x5af6c2",
+        "0x5af6e1",
+        "0x5af712",
+        "0x5af79f",
+        "0x5af7b0",
+        "0x5af817",
+        "0x5af828",
+        "0x5af851",
+        "0x5af862",
+        "0x5af907"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actor byte observations; explicit unchecked byte projection preserves unsigned fields where source zero-extends."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "WriteI32",
+      "sourcePCs": [
+        "0x5af538",
+        "0x5af808",
+        "0x5af842",
+        "0x5af8c8",
+        "0x5af8d2",
+        "0x5af91a",
+        "0x5af9d9"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Normalization/attribute writes, not execution or damage proof."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "QueueAddress144C",
+      "sourcePCs": [
+        "0x5af3dd",
+        "0x5af44d"
+      ],
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Pure same actor+144C address; no implicit snapshot/metadata mutation."
+    },
+    {
+      "interface": "IConsumerActorImage",
+      "method": "ReadU64",
+      "sourcePCs": [
+        "0x5af463",
+        "0x5af471",
+        "0x5af47f",
+        "0x5af4ae",
+        "0x5af4bc",
+        "0x5af4ca"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh raw64 reads; interleave with each destination store."
+    },
+    {
+      "interface": "IConsumerActorImage",
+      "method": "WriteU64",
+      "sourcePCs": [
+        "0x5af42c",
+        "0x5af437",
+        "0x5af442",
+        "0x5af46a",
+        "0x5af478",
+        "0x5af486",
+        "0x5af4b5",
+        "0x5af4c3",
+        "0x5af4d1"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual current/raw/accepted snapshot stores, no atomic Read24 replacement."
+    },
+    {
+      "interface": "ICommandQueueImage",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x5daa9a",
+        "0x5daaaa",
+        "0x5daadc",
+        "0x5daae8",
+        "0x5dab50",
+        "0x5dab62",
+        "0x5dab1a"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Separate signed count/head observations including re-reads after writes."
+    },
+    {
+      "interface": "ICommandQueueImage",
+      "method": "WriteI8",
+      "sourcePCs": [
+        "0x5dab5b",
+        "0x5dab8d",
+        "0x5dab25"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Head byte-wrap store before second head read/remainder store; fresh count decrement last."
+    },
+    {
+      "interface": "ICommandQueueImage",
+      "method": "SlotAddressAtByteOffset",
+      "sourcePCs": [
+        "0x5daabf",
+        "0x5daaf3",
+        "0x5daaf6",
+        "0x5daaf9",
+        "0x5daafc",
+        "0x5daaff"
+      ],
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed head*24 pure address, no negative-state sanitization."
+    },
+    {
+      "interface": "ICommandSlotImage",
+      "method": "WriteI32",
+      "sourcePCs": [
+        "0x5dab03"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Zero ONLY command DWORD of then-observed queue head."
+    },
+    {
+      "interface": "IConsumerMemory",
+      "method": "ReadSlotU64",
+      "sourcePCs": [
+        "0x5af429",
+        "0x5af433",
+        "0x5af43e"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Captured pre-gate slot pointer remains the read source after gate; validity/identity required."
+    },
+    {
+      "interface": "IConsumerMemory",
+      "method": "ReadSlot20",
+      "sourcePCs": [
+        "0x5af68a"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Resolved virtual+20 target, after fresh vtable read and before signed level read."
+    },
+    {
+      "interface": "IConsumerRoots",
+      "method": "ReadSkillManager",
+      "sourcePCs": [
+        "0x5af57d",
+        "0x5af5b9",
+        "0x5af661"
+      ],
+      "kind": "root",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh original g_SkillManager root; no live manager supplied."
+    },
+    {
+      "interface": "IConsumerRoots",
+      "method": "ReadPacketSender2950",
+      "sourcePCs": [
+        "0x5afa8a",
+        "0x5afa91",
+        "0x5afaf3",
+        "0x5afafa"
+      ],
+      "kind": "root",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh g_GlobalFunction root and pure+2950 projection AFTER six parameter reads."
+    },
+    {
+      "interface": "ICommandSkillImage",
+      "method": "ReadVTable00",
+      "sourcePCs": [
+        "0x5af5d7",
+        "0x5af5f8",
+        "0x5af63a",
+        "0x5af683",
+        "0x5af6b4"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Preserve each new vtable observation, never auto-bind a guessed skill type."
+    },
+    {
+      "interface": "ICommandSkillVTable",
+      "method": "ReadSlot10",
+      "sourcePCs": [
+        "0x5af5de",
+        "0x5af5ff",
+        "0x5af641"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Three independently resolved virtual+10 calls with selectors4,18,18."
+    },
+    {
+      "interface": "ICommandSkillVTable",
+      "method": "ReadSlot18",
+      "sourcePCs": [
+        "0x5af6bb"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Resolved target before fresh signed level read."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "Gate5AE9EE",
+      "sourcePCs": [
+        "0x5af404"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Full2526B callee unexpanded; may have effects, zero means caller stops without its own copy/pop."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "Dispatch5AE43E",
+      "sourcePCs": [
+        "0x5af494"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Full1091B dispatcher unexpanded; zero still leaves caller-side pop already performed."
+    },
+    {
+      "interface": "ICommandSkillManager",
+      "method": "Lookup6C0140",
+      "sourcePCs": [
+        "0x5af587",
+        "0x5af5c3",
+        "0x5af66b"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Required actual lookup policy/state, nullable results. No level/ID defaults."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "Timing6AA83C",
+      "sourcePCs": [
+        "0x5af706",
+        "0x5af737"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Opaque denominator source with mode0/1; no original units/effects guessed."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "AfterNormalization5D75D0",
+      "sourcePCs": [
+        "0x5af927"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Unexpanded effect, return not interpreted as success."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "ExtraCommand25_5CE15A",
+      "sourcePCs": [
+        "0x5af967"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Unexpanded effect with literal0 argument; may alter later observed state."
+    },
+    {
+      "interface": "IConsumerNative",
+      "method": "Resolve5FFB94",
+      "sourcePCs": [
+        "0x5af9ff"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Unexpanded nullable related-object resolution; no ownership/Unity adapter supplied."
+    },
+    {
+      "interface": "IConsumerPacketSender",
+      "method": "Send64935A",
+      "sourcePCs": [
+        "0x5afa98",
+        "0x5afb01"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Packet boundary only. No network service, delivery or client display guarantee."
+    },
+    {
+      "interface": "ICommandVirtual10",
+      "method": "Invoke",
+      "sourcePCs": [
+        "0x5af5ed",
+        "0x5af60e",
+        "0x5af650"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual targets/effects unknown; third call may differ, level captured BEFORE its resolution."
+    },
+    {
+      "interface": "ICommandVirtual18",
+      "method": "Invoke",
+      "sourcePCs": [
+        "0x5af6d8"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual selector17 target/effects unknown, with fresh signed level."
+    },
+    {
+      "interface": "IConsumerVirtual20",
+      "method": "Invoke",
+      "sourcePCs": [
+        "0x5af6ab"
+      ],
+      "kind": "unexpanded-native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual selector16 target/effects unknown, fresh level and original actor receiver argument."
+    },
+    {
+      "interface": "IConsumerFloat32",
+      "method": "Cvtsi2ss",
+      "sourcePCs": [
+        "0x5af745",
+        "0x5af74a",
+        "0x5af773",
+        "0x5af778"
+      ],
+      "kind": "fp-instruction",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed32 to binary32, original FP controls unverified."
+    },
+    {
+      "interface": "IConsumerFloat32",
+      "method": "Divss",
+      "sourcePCs": [
+        "0x5af74f",
+        "0x5af77d"
+      ],
+      "kind": "fp-instruction",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Scalar binary32 division; no double or integer quotient substitution."
+    },
+    {
+      "interface": "IConsumerFloat32",
+      "method": "Mulss",
+      "sourcePCs": [
+        "0x5af75b",
+        "0x5af789"
+      ],
+      "kind": "fp-instruction",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Scalar binary32 multiply AFTER explicit constant observation."
+    },
+    {
+      "interface": "IConsumerFloat32",
+      "method": "Cvttss2si",
+      "sourcePCs": [
+        "0x5af75f",
+        "0x5af78d"
+      ],
+      "kind": "fp-instruction",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed32 truncating conversion with explicitly supplied FP semantics, not clamped."
+    },
+    {
+      "interface": "IConsumerConstantImage",
+      "method": "Read13939A8",
+      "sourcePCs": [
+        "0x5af753",
+        "0x5af781"
+      ],
+      "kind": "constant-read",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Static original .rodata bytes0000c842 identify100f. Actual read remains explicit; no original process-memory verification or damage/unit meaning."
+    }
+  ],
+  "originalFpEnvironmentVerified": false,
+  "packetDeliveryAsserted": false,
+  "actualSkillExecutionOrDamageAsserted": false
+}

@@ -1,0 +1,84 @@
+{
+  "status": "OWN_NEW_TEST_CODE_ONLY",
+  "sdk": "8.0.415",
+  "refPack": "8.0.21",
+  "method": "SseConsumerFloat32.Mulss",
+  "selectedOwnJitInstructions": [
+    "vmulss   xmm0, xmm0, xmm1"
+  ],
+  "ownJitCodeBytes": 307,
+  "typedApiReference": {
+    "file": "System.Runtime.Intrinsics.xml",
+    "sha256": "c08af3cbd908fd03960f8779214af9f5817c35d5f4cd2d43a473e5eb92d97c2e",
+    "member": "M:System.Runtime.Intrinsics.X86.Sse.MultiplyScalar(System.Runtime.Intrinsics.Vector128{System.Single},System.Runtime.Intrinsics.Vector128{System.Single})",
+    "line": 43495,
+    "instructionXml": [
+      "<para>__m128 _mm_mul_ss (__m128 a, __m128 b)</para>",
+      "<para>MULPS xmm, xmm/m32</para>"
+    ],
+    "caveat": "Installed SDK XML says MULPS despite MultiplyScalar/_mm_mul_ss. This textual discrepancy is preserved, not used to prove MULSS. Actual new-code selected JIT instruction vmulss is separately recorded."
+  },
+  "controlDefinitions": [
+    {
+      "file": "xmmintrin.h",
+      "sha256": "09165554406be92ee7636f45b26adb7c35aad0a3becb7579fd65487ebb549d70",
+      "selectedDefinitions": [
+        {
+          "line": 93,
+          "text": "#define _MM_MASK_MASK         0x1f80"
+        },
+        {
+          "line": 101,
+          "text": "#define _MM_ROUND_MASK        0x6000"
+        },
+        {
+          "line": 102,
+          "text": "#define _MM_ROUND_NEAREST     0x0000"
+        },
+        {
+          "line": 107,
+          "text": "#define _MM_FLUSH_ZERO_MASK   0x8000"
+        }
+      ]
+    },
+    {
+      "file": "pmmintrin.h",
+      "sha256": "16c640d5625f95513ddb9c03305a455b363719bb148255c2e3af5eba99b022f8",
+      "selectedDefinitions": [
+        {
+          "line": 41,
+          "text": "#define _MM_DENORMALS_ZERO_MASK\t\t0x0040"
+        }
+      ]
+    }
+  ],
+  "ownMxcsrProbe": {
+    "source": "tests/mxcsr_probe.c",
+    "sourceSha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0",
+    "compiler": "gcc14 -O2 -fPIC -shared -msse2",
+    "ownFunctionBytes": 10,
+    "instructions": [
+      {
+        "hex": "0fae5c24fc",
+        "instruction": "stmxcsr DWORD PTR [rsp-0x4]"
+      },
+      {
+        "hex": "8b4424fc",
+        "instruction": "mov    eax,DWORD PTR [rsp-0x4]"
+      },
+      {
+        "hex": "c3",
+        "instruction": "ret"
+      }
+    ],
+    "readsOnly": true,
+    "setsMxcsr": false,
+    "binaryPublished": false
+  },
+  "originalExecuted": false,
+  "limitations": [
+    "Original FP environment unknown; value/control projection only, no status/trap/payload/upper-register equivalence.",
+    "JIT shows own VEX instruction; original code is legacy scalar SSE.",
+    "Actual native gameplay/callee/packet implementation never executed."
+  ]
+}

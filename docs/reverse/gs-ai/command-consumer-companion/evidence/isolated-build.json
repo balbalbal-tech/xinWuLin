@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "dotnetRuntime": "8.0.21",
+  "isolatedCopy": true,
+  "ancestorDirectoryBuildPropsPoisoned": true,
+  "ancestorDirectoryBuildTargetsPoisoned": true,
+  "ancestorDirectoryPackagesPropsPoisoned": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "emptyNuGetSources": true,
+  "sourceInputs": [
+    {
+      "path": "CommandConsumer.Core.csproj",
+      "sha256": "d40c8fb421548fe6641906254e99c34a3c1c55c7d5f0609ccc528ea12d186655"
+    },
+    {
+      "path": "reused/ApproachBoundaries.cs",
+      "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7"
+    },
+    {
+      "path": "reused/CommandBoundaries.cs",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "path": "reused/CommandProducerCore.cs",
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f"
+    },
+    {
+      "path": "reused/CommandQueueCore.cs",
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredCommandLeaves.cs",
+      "sha256": "01ed186088acfc5d7d31ed7ccd5bf5cbdb723d3d16b7f13367f102948347c8d8"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused/SseApproachFloat32.cs",
+      "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05"
+    },
+    {
+      "path": "src/ConsumerBoundaries.cs",
+      "sha256": "e9cfc7b0203becfbfcad68447939f8266ee54230e488ce1db2f8b7bdf7e03e01"
+    },
+    {
+      "path": "src/ConsumerCore.cs",
+      "sha256": "3f6f0033285086c68a0deaa1312f4f3462624739a058e18d0017c0f629c3f891"
+    },
+    {
+      "path": "src/ConsumerQueueCore.cs",
+      "sha256": "a0b4fde334b54b342580b82c68fa1d4a81b39fd870a932450b9e9b10f06e10b1"
+    },
+    {
+      "path": "src/SseConsumerFloat32.cs",
+      "sha256": "b7935db2bf1426ef3e66fd11196b6311b560338db964d80fca1391743adda783"
+    },
+    {
+      "path": "tests/ConsumerCheck.csproj",
+      "sha256": "78310de8bac0fddc061f225678e072284ca7512a6d928c52fa9c7f1b4956c89a"
+    },
+    {
+      "path": "tests/ConsumerTrace.cs",
+      "sha256": "7692755bdc2cc86563d16706cd6699705b14f89c09d65c1a8ec55bed6e69c09d"
+    },
+    {
+      "path": "tests/NativeMxcsrProbe.cs",
+      "sha256": "64c463e3b21edc8e1192cd640e0af19e90a55984e8982a0b81665e599191dafb"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "95b4ff86be059eacc941ac9211e07eb3db09e5b9f28da85c9336154085464eb8"
+    },
+    {
+      "path": "tests/ReferenceConsumerFp.cs",
+      "sha256": "af2a5c91618ee0a2d90d431affdbd710b28750a3dae14861a3c912675f56b985"
+    },
+    {
+      "path": "tests/ReferenceFp32.cs",
+      "sha256": "118d49b30d7e5d7ee01a96e7a595a9677b95f18a89b2495a0778c9215701bd9b"
+    },
+    {
+      "path": "tests/mxcsr_probe.c",
+      "sha256": "5b7b11e4be353553315688107029a0a79a84bb009b4706abf4a9c4e1387c7ee0"
+    }
+  ],
+  "pureResultSha256": "574018294bc2b289862c810604de73776d18eb4cc2c5b4f7732d3cc32fbbc944",
+  "sseResultSha256": "d63e80dfd2ecadb20ff9c1f7c8897393f531db41c466b6c1da927a288d3c0570",
+  "pureIsolatedResultExact": true,
+  "sseIsolatedResultExact": true,
+  "sseTieredVsNoTieredJsonExact": true,
+  "all41CaseTraceHashesPureVsHardwareExact": true,
+  "stepAssertionsBeforeTraceHash": true,
+  "pureChecks": 987,
+  "hardwareChecks": 988,
+  "strictNamedBoundaryOperations": 2311,
+  "actualTestThreadMxcsrControl": "00001f80",
+  "actualMxcsrReads": 67,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "unknownNativeCalleesScripted": true,
+  "actualPacketDelivery": false,
+  "nativeHelperBuiltFromNewOwnSourceOnly": true,
+  "helperBinaryPublished": false
+}
