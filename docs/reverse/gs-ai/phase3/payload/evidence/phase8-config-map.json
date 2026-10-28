@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "repository": "balbalbal-tech/gs",
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "repositoryPath": "settings/npcs.txt",
+  "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+  "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "bytes": 699994,
+  "AIHeader": {
+    "zeroBasedColumn": 23,
+    "text": "AI类型"
+  },
+  "intervalHeader": {
+    "zeroBasedColumn": 24,
+    "text": "AI处理时间间隔(游戏祯数)"
+  },
+  "countMethod": "nonempty template-name rows with at least24 tab-separated fields; literal strings, not native parse results",
+  "literalAiCounts": {
+    "": 1507,
+    "2": 183,
+    "5": 3030,
+    "3": 18,
+    "4": 17,
+    "6": 22,
+    "1": 24,
+    "0": 37,
+    "32": 107
+  },
+  "firstExamplePerLiteral": {
+    "": {
+      "physicalLine": 9,
+      "name": "STR_G_MAN_STD",
+      "Npc类型": "5",
+      "AI类型": "",
+      "rowSha256ExcludingNewline": "f614febad197193cff8d43231a356303cf815768b6bc501e474590438b396061"
+    },
+    "2": {
+      "physicalLine": 13,
+      "name": "木人桩",
+      "Npc类型": "3",
+      "AI类型": "2",
+      "rowSha256ExcludingNewline": "41b53c3e5a7663c627069437252889ad76897caec96e5054bf4f4b565201eaa7"
+    },
+    "5": {
+      "physicalLine": 16,
+      "name": "毒蜂",
+      "Npc类型": "0",
+      "AI类型": "5",
+      "rowSha256ExcludingNewline": "fc375bc4efdb4010051ecee09816fc6fa7d4723d29d15116d13b35bc734350fe"
+    },
+    "3": {
+      "physicalLine": 34,
+      "name": "蝙蝠",
+      "Npc类型": "0",
+      "AI类型": "3",
+      "rowSha256ExcludingNewline": "263305f4d38327557ae5163e0b57674d21b84f1775a28194a3b155bdde9b0550"
+    },
+    "4": {
+      "physicalLine": 46,
+      "name": "流氓",
+      "Npc类型": "0",
+      "AI类型": "4",
+      "rowSha256ExcludingNewline": "8cf8202e940840e706dd75d01d57d2ef2557cadaaf3724f40c6b06a606397a26"
+    },
+    "6": {
+      "physicalLine": 50,
+      "name": "山贼",
+      "Npc类型": "0",
+      "AI类型": "6",
+      "rowSha256ExcludingNewline": "402e91f18d55be7ac781c7507007d7a52d4f1217bb4908a1a47653f5ef71953c"
+    },
+    "1": {
+      "physicalLine": 1218,
+      "name": "昆仑奴",
+      "Npc类型": "0",
+      "AI类型": "1",
+      "rowSha256ExcludingNewline": "da40abe1d4dbc4c00a6a6326bae157e058226ab603f920407ccf7d3d65522193"
+    },
+    "0": {
+      "physicalLine": 1314,
+      "name": "宋军箭塔",
+      "Npc类型": "3",
+      "AI类型": "0",
+      "rowSha256ExcludingNewline": "bc9ba6b23c2a2f3714fa5b6a0378162b28910376bd333b7d155f960ead64039e"
+    },
+    "32": {
+      "physicalLine": 4238,
+      "name": "青龙寨劫道山贼",
+      "Npc类型": "0",
+      "AI类型": "32",
+      "rowSha256ExcludingNewline": "16c09bf535ba80b189da8de2842f82cbd0c2ae1bf7d779efbfacc9f942ceefff"
+    }
+  },
+  "binaryMapping": "5f764f column24 -> WORD template7c; 5add8c signed switch; 32 is outside0..8 only in this conditional block",
+  "unobservedRuntimeLoading": true,
+  "originalTablePublished": false,
+  "noAi7Or8RowsInThisExactTable": true,
+  "unityJoinUnknown": true
+}

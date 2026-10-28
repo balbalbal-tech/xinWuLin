@@ -1,0 +1,6415 @@
+{
+  "status": "PASS",
+  "sourceSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseVerification": {
+    "status": "PASS",
+    "functions": 247,
+    "asmBytesCompared": 169626,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "registrySlots": 24,
+  "allocatedSlots": 23,
+  "unwrittenSlot": 16,
+  "initialRegistryClearBytes": 192,
+  "factory": "0x554718",
+  "registry": [
+    {
+      "slot": 0,
+      "constructor": "0x560c84",
+      "factoryCall": "0x55473c",
+      "slotWrite": "0x554769",
+      "pin": {
+        "start": "0x560c84",
+        "endExclusive": "0x560ce6",
+        "bytes": 98,
+        "sha256": "3f4ce15580ef92df0d600d5993756849b6436d009bc2840d1941f67f346b2e16",
+        "fileOffset": "0x160c84"
+      },
+      "vtableGot": "0x1e8a710",
+      "relocation": "0000000001e8a710  0000046800000006 R_X86_64_GLOB_DAT      0000000001c20fa0 _ZTV9KDialogAI + 0",
+      "vtableSymbol": "_ZTV9KDialogAI",
+      "vtable": "0x1c20fa0",
+      "addressPoint": "0x1c20fb0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KDialogAI",
+      "vtableBytes": 264,
+      "vtableSha256": "82a4a8e794945184a1612cbfa248249cdba5063291e1317194e7316522bc1158",
+      "vtableHex": "0000000000000000b010c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x560cb2",
+          "offset": "0x10",
+          "literal": "0x39"
+        },
+        {
+          "pc": "0x560cbe",
+          "offset": "0x18",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x560cca",
+          "offset": "0xb0",
+          "literal": "0xa9"
+        },
+        {
+          "pc": "0x560cd9",
+          "offset": "0xb8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa9",
+          "adjustor": 0,
+          "virtualSlot": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 1,
+      "constructor": "0xe02d1c",
+      "factoryCall": "0x55498b",
+      "slotWrite": "0x5549b8",
+      "pin": {
+        "start": "0xe02d1c",
+        "endExclusive": "0xe02e08",
+        "bytes": 236,
+        "sha256": "13b7bb9178e4dfb3ac4f8efaed8446bb8d4e3a92f9c7de4e54679f3e4a8b6028",
+        "fileOffset": "0xa02d1c"
+      },
+      "vtableGot": "0x1e8c210",
+      "relocation": "0000000001e8c210  000008d600000006 R_X86_64_GLOB_DAT      0000000001c25c00 _ZTV15KActiveAttackAI + 0",
+      "vtableSymbol": "_ZTV15KActiveAttackAI",
+      "vtable": "0x1c25c00",
+      "addressPoint": "0x1c25c10",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KActiveAttackAI",
+      "vtableBytes": 264,
+      "vtableSha256": "e0e775b8061c4537df0860fe5d434459acab6f38914f4db5e3ae5f7a91d9b31b",
+      "vtableHex": "0000000000000000105dc20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0xe02d4a",
+          "offset": "0x20",
+          "literal": "0x41"
+        },
+        {
+          "pc": "0xe02d56",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02d62",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0xe02d6e",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02d7a",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0xe02d86",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02d92",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0xe02da1",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02db0",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0xe02dbf",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02dce",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0xe02ddd",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xe02dec",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0xe02dfb",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 2,
+      "constructor": "0x55ade2",
+      "factoryCall": "0x5547a6",
+      "slotWrite": "0x5547b5",
+      "pin": {
+        "start": "0x55ade2",
+        "endExclusive": "0x55ae0e",
+        "bytes": 44,
+        "sha256": "352bd7c4810b677e9ab43d8dcaae23ea3632c24f440b4be657de94f46609a07c",
+        "fileOffset": "0x15ade2"
+      },
+      "vtableGot": "0x1e8c9a8",
+      "relocation": "0000000001e8c9a8  000009f200000006 R_X86_64_GLOB_DAT      0000000001c20f20 _ZTV9KClientAI + 0",
+      "vtableSymbol": "_ZTV9KClientAI",
+      "vtable": "0x1c20f20",
+      "addressPoint": "0x1c20f30",
+      "first5Slots": [
+        "0x55ae94",
+        "0x55aeb6",
+        "0x55aed8",
+        "0x560c5a",
+        "0x560c70"
+      ],
+      "className": "KClientAI",
+      "vtableBytes": 72,
+      "vtableSha256": "65c03f3a85be8dac85d73b872d0c1cdf32c0d07829bbd92674b5b51b8360c98c",
+      "vtableHex": "0000000000000000700fc2010000000094ae550000000000b6ae550000000000d8ae5500000000005a0c560000000000700c560000000000a6ad550000000000b6ad550000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0x55ae94"
+        },
+        {
+          "offset": "0x8",
+          "target": "0x55aeb6"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x55aed8"
+        },
+        {
+          "offset": "0x18",
+          "target": "0x560c5a"
+        },
+        {
+          "offset": "0x20",
+          "target": "0x560c70"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        }
+      ],
+      "allocatedBytes": 8,
+      "baseConstructor": "0x55adc6",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 3,
+      "constructor": "0xdfcec0",
+      "factoryCall": "0x55491e",
+      "slotWrite": "0x55494b",
+      "pin": {
+        "start": "0xdfcec0",
+        "endExclusive": "0xdfcfac",
+        "bytes": 236,
+        "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633",
+        "fileOffset": "0x9fcec0"
+      },
+      "vtableGot": "0x1e8c8c0",
+      "relocation": "0000000001e8c8c0  0000044e00000006 R_X86_64_GLOB_DAT      0000000001c25ac0 _ZTV16KActiveAttack2AI + 0",
+      "vtableSymbol": "_ZTV16KActiveAttack2AI",
+      "vtable": "0x1c25ac0",
+      "addressPoint": "0x1c25ad0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KActiveAttack2AI",
+      "vtableBytes": 264,
+      "vtableSha256": "1216852d9567074810582c682cdfb41ea2a12646fb46e8abef34eb0a840ccdb0",
+      "vtableHex": "0000000000000000d05bc20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0xdfceee",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0xdfcefa",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf06",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0xdfcf12",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf1e",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0xdfcf2a",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf36",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0xdfcf45",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf54",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0xdfcf63",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf72",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0xdfcf81",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0xdfcf90",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0xdfcf9f",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 4,
+      "constructor": "0x5850a4",
+      "factoryCall": "0x554a65",
+      "slotWrite": "0x554a92",
+      "pin": {
+        "start": "0x5850a4",
+        "endExclusive": "0x5851ae",
+        "bytes": 266,
+        "sha256": "ef06330c974f240495438fad8dc1e2a10b45227b8b9ea481498e24c03b261a9c",
+        "fileOffset": "0x1850a4"
+      },
+      "vtableGot": "0x1e8bb30",
+      "relocation": "0000000001e8bb30  000007ee00000006 R_X86_64_GLOB_DAT      0000000001c21ea0 _ZTV13KPickCorpseAI + 0",
+      "vtableSymbol": "_ZTV13KPickCorpseAI",
+      "vtable": "0x1c21ea0",
+      "addressPoint": "0x1c21eb0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KPickCorpseAI",
+      "vtableBytes": 264,
+      "vtableSha256": "b5b0726cdcc5ff2eb755e0acfe57fcbd6305cd4d9f95dcb6b2d4a828ea937fd9",
+      "vtableHex": "0000000000000000b01fc20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x5850d2",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x5850de",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5850ea",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x5850f6",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x585102",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x585111",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x585120",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x58512f",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x58513e",
+          "offset": "0x90",
+          "literal": "0xd9"
+        },
+        {
+          "pc": "0x58514d",
+          "offset": "0x98",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x58515c",
+          "offset": "0x60",
+          "literal": "0x89"
+        },
+        {
+          "pc": "0x585168",
+          "offset": "0x68",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x585174",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x585183",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x585192",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x5851a1",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x89",
+          "adjustor": 0,
+          "virtualSlot": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0xd9",
+          "adjustor": 0,
+          "virtualSlot": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 5,
+      "constructor": "0x57f260",
+      "factoryCall": "0x5548b1",
+      "slotWrite": "0x5548de",
+      "pin": {
+        "start": "0x57f260",
+        "endExclusive": "0x57f334",
+        "bytes": 212,
+        "sha256": "38888a94f00f3514263b2d61331f5febc248c5afacbd9b851ac0b34b24c25e4e",
+        "fileOffset": "0x17f260"
+      },
+      "vtableGot": "0x1e8df48",
+      "relocation": "0000000001e8df48  0000025600000006 R_X86_64_GLOB_DAT      0000000001c21d60 _ZTV18KPassivityAttackAI + 0",
+      "vtableSymbol": "_ZTV18KPassivityAttackAI",
+      "vtable": "0x1c21d60",
+      "addressPoint": "0x1c21d70",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KPassivityAttackAI",
+      "vtableBytes": 264,
+      "vtableSha256": "ba5040060d42b4673828a330bfe660543ed9bcf5f3977c76a2a508f3a68d881c",
+      "vtableHex": "0000000000000000701ec20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x57f28e",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x57f29a",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57f2a6",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x57f2b2",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57f2be",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x57f2cd",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57f2dc",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x57f2eb",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57f2fa",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x57f309",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57f318",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x57f327",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 6,
+      "constructor": "0x5735c0",
+      "factoryCall": "0x5549f8",
+      "slotWrite": "0x554a25",
+      "pin": {
+        "start": "0x5735c0",
+        "endExclusive": "0x573694",
+        "bytes": 212,
+        "sha256": "94476eb044851d70ba467142bd03d4a11bdbafa9e40ce7cef88dca01ce382ea6",
+        "fileOffset": "0x1735c0"
+      },
+      "vtableGot": "0x1e89b08",
+      "relocation": "0000000001e89b08  000001e300000006 R_X86_64_GLOB_DAT      0000000001c21ae0 _ZTV14KGroupAttackAI + 0",
+      "vtableSymbol": "_ZTV14KGroupAttackAI",
+      "vtable": "0x1c21ae0",
+      "addressPoint": "0x1c21af0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KGroupAttackAI",
+      "vtableBytes": 264,
+      "vtableSha256": "e9967d7785859fce0dd28a9105cd0f7820796a1aa7eb6be759ddb4a5462f322a",
+      "vtableHex": "0000000000000000f01bc20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x5735ee",
+          "offset": "0x20",
+          "literal": "0x51"
+        },
+        {
+          "pc": "0x5735fa",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x573606",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x573612",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57361e",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x57362d",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57363c",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x57364b",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57365a",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x573669",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x573678",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x573687",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x51",
+          "adjustor": 0,
+          "virtualSlot": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 7,
+      "constructor": "0x579404",
+      "factoryCall": "0x554ad2",
+      "slotWrite": "0x554aff",
+      "pin": {
+        "start": "0x579404",
+        "endExclusive": "0x5794f0",
+        "bytes": 236,
+        "sha256": "7b8a1d78a00b20ea7d8f16451f10fb0e18d0672392082f413851532e5fe68178",
+        "fileOffset": "0x179404"
+      },
+      "vtableGot": "0x1e8e2c8",
+      "relocation": "0000000001e8e2c8  000002c900000006 R_X86_64_GLOB_DAT      0000000001c21c20 _ZTV10KHostility + 0",
+      "vtableSymbol": "_ZTV10KHostility",
+      "vtable": "0x1c21c20",
+      "addressPoint": "0x1c21c30",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KHostility",
+      "vtableBytes": 264,
+      "vtableSha256": "f8e8d5df3260b37d93b14cb3b2343a15e55ede8d87f7f5a5db4e8c538b2ec710",
+      "vtableHex": "0000000000000000301dc20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x579432",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x57943e",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57944a",
+          "offset": "0x40",
+          "literal": "0x71"
+        },
+        {
+          "pc": "0x579456",
+          "offset": "0x48",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x579462",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x57946e",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x57947a",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x579489",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x579498",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x5794a7",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5794b6",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x5794c5",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5794d4",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x5794e3",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x71",
+          "adjustor": 0,
+          "virtualSlot": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 8,
+      "constructor": "0x56d804",
+      "factoryCall": "0x554b3f",
+      "slotWrite": "0x554b6c",
+      "pin": {
+        "start": "0x56d804",
+        "endExclusive": "0x56d84e",
+        "bytes": 74,
+        "sha256": "7a971626a693d55a82b9e1779d48a85a003fbe0aae4583a7ec3a81091608a68a",
+        "fileOffset": "0x16d804"
+      },
+      "vtableGot": "0x1e89a50",
+      "relocation": "0000000001e89a50  0000084f00000006 R_X86_64_GLOB_DAT      0000000001c219a0 _ZTV19KFollowerPassivitAI + 0",
+      "vtableSymbol": "_ZTV19KFollowerPassivitAI",
+      "vtable": "0x1c219a0",
+      "addressPoint": "0x1c219b0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KFollowerPassivitAI",
+      "vtableBytes": 264,
+      "vtableSha256": "1089ab796b40367a8450b9b72914a2244b843f39a66f612c6a99f11aa70cecac",
+      "vtableHex": "0000000000000000b01ac20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x56d832",
+          "offset": "0xb0",
+          "literal": "0xb9"
+        },
+        {
+          "pc": "0x56d841",
+          "offset": "0xb8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xb9",
+          "adjustor": 0,
+          "virtualSlot": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 9,
+      "constructor": "0x566a70",
+      "factoryCall": "0x554bac",
+      "slotWrite": "0x554bd9",
+      "pin": {
+        "start": "0x566a70",
+        "endExclusive": "0x566b3e",
+        "bytes": 206,
+        "sha256": "507b62688f69d2d00040c0927857cebe48d48c3ab145e6016219372721681ffe",
+        "fileOffset": "0x166a70"
+      },
+      "vtableGot": "0x1e8c390",
+      "relocation": "0000000001e8c390  0000084400000006 R_X86_64_GLOB_DAT      0000000001c217a0 _ZTV9KEscapeAI + 0",
+      "vtableSymbol": "_ZTV9KEscapeAI",
+      "vtable": "0x1c217a0",
+      "addressPoint": "0x1c217b0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KEscapeAI",
+      "vtableBytes": 264,
+      "vtableSha256": "3bd0278ee53a0ac60420b431bd2bd4b4b2fee4605c62c53c38118cea13a13f13",
+      "vtableHex": "00000000000000007019c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x566a9e",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x566aaa",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566ab6",
+          "offset": "0x30",
+          "literal": "0x69"
+        },
+        {
+          "pc": "0x566ac2",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566ace",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0x566ada",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566ae6",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x566af5",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566b04",
+          "offset": "0x80",
+          "literal": "0xd1"
+        },
+        {
+          "pc": "0x566b13",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566b22",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x566b31",
+          "offset": "0xb8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x69",
+          "adjustor": 0,
+          "virtualSlot": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xd1",
+          "adjustor": 0,
+          "virtualSlot": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 10,
+      "constructor": "0x822904",
+      "factoryCall": "0x554c19",
+      "slotWrite": "0x554c46",
+      "pin": {
+        "start": "0x822904",
+        "endExclusive": "0x8229f0",
+        "bytes": 236,
+        "sha256": "2e97e67e5e213c5835e8e94568421c32882e1c651a4b399431814eeb2b5db1ca",
+        "fileOffset": "0x422904"
+      },
+      "vtableGot": "0x1e8a588",
+      "relocation": "0000000001e8a588  0000070200000006 R_X86_64_GLOB_DAT      0000000001c22f80 _ZTV19KAreaActiveAttackAI + 0",
+      "vtableSymbol": "_ZTV19KAreaActiveAttackAI",
+      "vtable": "0x1c22f80",
+      "addressPoint": "0x1c22f90",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KAreaActiveAttackAI",
+      "vtableBytes": 264,
+      "vtableSha256": "99b76349f417625335f0bc0d3b7c0d10f473199038367d0760ad3b3341418d95",
+      "vtableHex": "00000000000000009030c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x822932",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x82293e",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x82294a",
+          "offset": "0x30",
+          "literal": "0x61"
+        },
+        {
+          "pc": "0x822956",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x822962",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0x82296e",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x82297a",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x822989",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x822998",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x8229a7",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x8229b6",
+          "offset": "0xb0",
+          "literal": "0xa9"
+        },
+        {
+          "pc": "0x8229c5",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x8229d4",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x8229e3",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x61",
+          "adjustor": 0,
+          "virtualSlot": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa9",
+          "adjustor": 0,
+          "virtualSlot": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 11,
+      "constructor": "0x85a438",
+      "factoryCall": "0x554844",
+      "slotWrite": "0x554871",
+      "pin": {
+        "start": "0x85a438",
+        "endExclusive": "0x85a576",
+        "bytes": 318,
+        "sha256": "9d396b21acb33316bc9aa483a396470adcf47be627ae8fb8ad9e8ec03f5ec7f6",
+        "fileOffset": "0x45a438"
+      },
+      "vtableGot": "0x1e8c9c8",
+      "relocation": "0000000001e8c9c8  000002c500000006 R_X86_64_GLOB_DAT      0000000001c231c0 _ZTV22KAIClientAutoFightEmei + 0",
+      "vtableSymbol": "_ZTV22KAIClientAutoFightEmei",
+      "vtable": "0x1c231c0",
+      "addressPoint": "0x1c231d0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0x85aa20",
+        "0xe0b96c"
+      ],
+      "className": "KAIClientAutoFightEmei",
+      "vtableBytes": 264,
+      "vtableSha256": "28112261193f6c50c468aa58483f40dfe9fd19f77627807e43b5d53b340ec9b9",
+      "vtableHex": "0000000000000000d032c20100000000048ce00000000000968de000000000005290e0000000000020aa8500000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de0000000000008a9850000000000dea2e00000000000c2a4e00000000000c6a5e0000000000082a8850000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000076a58500000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e000000000004aaa850000000000b6ab85000000000028b7e00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0x85aa20"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0x85a908"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0x85a882"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0x85a576"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0x85aa4a"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0x85abb6"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 224,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x85a482",
+          "offset": "0x20",
+          "literal": "0x41"
+        },
+        {
+          "pc": "0x85a48e",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a49a",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x85a4a6",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a4b2",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0x85a4be",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a4ca",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x85a4d9",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a4e8",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x85a4f7",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a506",
+          "offset": "0x90",
+          "literal": "0xd9"
+        },
+        {
+          "pc": "0x85a515",
+          "offset": "0x98",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a524",
+          "offset": "0x60",
+          "literal": "0x89"
+        },
+        {
+          "pc": "0x85a530",
+          "offset": "0x68",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a53c",
+          "offset": "0xb0",
+          "literal": "0xa1"
+        },
+        {
+          "pc": "0x85a54b",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x85a55a",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x85a569",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0x85a908"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0x85a882"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x89",
+          "adjustor": 0,
+          "virtualSlot": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0xd9",
+          "adjustor": 0,
+          "virtualSlot": "0xd8",
+          "target": "0x85aa4a"
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xa1",
+          "adjustor": 0,
+          "virtualSlot": "0xa0",
+          "target": "0x85a576"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0x85abb6"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 12,
+      "constructor": "0x55ae0e",
+      "factoryCall": "0x5547f5",
+      "slotWrite": "0x554804",
+      "pin": {
+        "start": "0x55ae0e",
+        "endExclusive": "0x55ae3a",
+        "bytes": 44,
+        "sha256": "7179edee6fa99a0313c91fd29321fbaf5421330da07a918f468088ef0e739d9e",
+        "fileOffset": "0x15ae0e"
+      },
+      "vtableGot": "0x1e89af8",
+      "relocation": "0000000001e89af8  0000091d00000006 R_X86_64_GLOB_DAT      0000000001c23400 _ZTV12KClientNpcAI + 0",
+      "vtableSymbol": "_ZTV12KClientNpcAI",
+      "vtable": "0x1c23400",
+      "addressPoint": "0x1c23410",
+      "first5Slots": [
+        "0x8cfd48",
+        "0x8cfd6a",
+        "0x8cfd8c",
+        "0x8d5b0e",
+        "0x8d5b24"
+      ],
+      "className": "KClientNpcAI",
+      "vtableBytes": 72,
+      "vtableSha256": "9f6d9a5deecdabc3924be26e899e00e342cd86cdabe31377aeb3269b7025fba5",
+      "vtableHex": "00000000000000005034c2010000000048fd8c00000000006afd8c00000000008cfd8c00000000000e5b8d0000000000245b8d0000000000a6ad550000000000b6ad550000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0x8cfd48"
+        },
+        {
+          "offset": "0x8",
+          "target": "0x8cfd6a"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x8cfd8c"
+        },
+        {
+          "offset": "0x18",
+          "target": "0x8d5b0e"
+        },
+        {
+          "offset": "0x20",
+          "target": "0x8d5b24"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        }
+      ],
+      "allocatedBytes": 8,
+      "baseConstructor": "0x55adc6",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 13,
+      "constructor": "0x55ae3a",
+      "factoryCall": "0x554c86",
+      "slotWrite": "0x554c95",
+      "pin": {
+        "start": "0x55ae3a",
+        "endExclusive": "0x55ae66",
+        "bytes": 44,
+        "sha256": "f402cea6bb68c045413701efde2a39c19bf0f4a3f1e907db167b445ab795518a",
+        "fileOffset": "0x15ae3a"
+      },
+      "vtableGot": "0x1e8bed8",
+      "relocation": "0000000001e8bed8  000003f100000006 R_X86_64_GLOB_DAT      0000000001c21fe0 _ZTV9KDeludeAI + 0",
+      "vtableSymbol": "_ZTV9KDeludeAI",
+      "vtable": "0x1c21fe0",
+      "addressPoint": "0x1c21ff0",
+      "first5Slots": [
+        "0x59b28c",
+        "0x59b2ae",
+        "0x594f70",
+        "0x59b2d0",
+        "0x59b2e6"
+      ],
+      "className": "KDeludeAI",
+      "vtableBytes": 72,
+      "vtableSha256": "a5f450b246101f5a7f7853f566946787878c4b4c51fee17fa77fd66b325a0d13",
+      "vtableHex": "00000000000000003020c201000000008cb2590000000000aeb2590000000000704f590000000000d0b2590000000000e6b2590000000000a6ad550000000000b6ad550000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0x59b28c"
+        },
+        {
+          "offset": "0x8",
+          "target": "0x59b2ae"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x594f70"
+        },
+        {
+          "offset": "0x18",
+          "target": "0x59b2d0"
+        },
+        {
+          "offset": "0x20",
+          "target": "0x59b2e6"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        }
+      ],
+      "allocatedBytes": 8,
+      "baseConstructor": "0x55adc6",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 14,
+      "constructor": "0x59b498",
+      "factoryCall": "0x554cac",
+      "slotWrite": "0x554cd9",
+      "pin": {
+        "start": "0x59b498",
+        "endExclusive": "0x59b505",
+        "bytes": 109,
+        "sha256": "ee013cdf8a8301777703877235f702a480b5dd67c42f28c636a3c5cf6fd82d69",
+        "fileOffset": "0x19b498"
+      },
+      "vtableGot": "0x1e8e0c8",
+      "relocation": "0000000001e8e0c8  000005e600000006 R_X86_64_GLOB_DAT      0000000001c22180 _ZTV23KCorpseRevivalPassiveAI + 0",
+      "vtableSymbol": "_ZTV23KCorpseRevivalPassiveAI",
+      "vtable": "0x1c22180",
+      "addressPoint": "0x1c22190",
+      "first5Slots": [
+        "0x5a1cea",
+        "0xe08d96",
+        "0x59b2f8",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KCorpseRevivalPassiveAI",
+      "vtableBytes": 288,
+      "vtableSha256": "c082e8ecffbc4751d310e5deb5d23004727712db8c89a052b747547d9f293932",
+      "vtableHex": "0000000000000000e023c20100000000ea1c5a0000000000968de00000000000f8b259000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a56000000000006b559000000000094b659000000000046b4590000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0x5a1cea"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x59b2f8"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x59b506"
+        },
+        {
+          "offset": "0x100",
+          "target": "0x59b694"
+        },
+        {
+          "offset": "0x108",
+          "target": "0x59b446"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x5a1d0c",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 15,
+      "constructor": "0x59b6d6",
+      "factoryCall": "0x554cf0",
+      "slotWrite": "0x554d1d",
+      "pin": {
+        "start": "0x59b6d6",
+        "endExclusive": "0x59b743",
+        "bytes": 109,
+        "sha256": "985cc15d41f90b9cb9c485b6dfe0896967ffdfb6d8ef3e75d564ffc4fbb02cee",
+        "fileOffset": "0x19b6d6"
+      },
+      "vtableGot": "0x1e8dd78",
+      "relocation": "0000000001e8dd78  000005b500000006 R_X86_64_GLOB_DAT      0000000001c22060 _ZTV23KCorpseRevivalBerserkAI + 0",
+      "vtableSymbol": "_ZTV23KCorpseRevivalBerserkAI",
+      "vtable": "0x1c22060",
+      "addressPoint": "0x1c22070",
+      "first5Slots": [
+        "0x5a1cea",
+        "0xe08d96",
+        "0x59b2f8",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KCorpseRevivalBerserkAI",
+      "vtableBytes": 288,
+      "vtableSha256": "a9791e7849c31caaee6038a9afeffe2fbaf8d74f16a9945a8324b1f083c29d58",
+      "vtableHex": "0000000000000000c023c20100000000ea1c5a0000000000968de00000000000f8b259000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a56000000000044b759000000000008bc5900000000001ebd590000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0x5a1cea"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x59b2f8"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x59b744"
+        },
+        {
+          "offset": "0x100",
+          "target": "0x59bc08"
+        },
+        {
+          "offset": "0x108",
+          "target": "0x59bd1e"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x5a1d0c",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 17,
+      "constructor": "0x566e06",
+      "factoryCall": "0x554d7b",
+      "slotWrite": "0x554da8",
+      "pin": {
+        "start": "0x566e06",
+        "endExclusive": "0x566e32",
+        "bytes": 44,
+        "sha256": "d4313327ce7ebc0405a7d1b5670dfcf5181081d6e2b1551437aac2cc958c81c2",
+        "fileOffset": "0x166e06"
+      },
+      "vtableGot": "0x1e8ca20",
+      "relocation": "0000000001e8ca20  00000af100000006 R_X86_64_GLOB_DAT      0000000001c21680 _ZTV11KSMAiAttack + 0",
+      "vtableSymbol": "_ZTV11KSMAiAttack",
+      "vtable": "0x1c21680",
+      "addressPoint": "0x1c21690",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KSMAiAttack",
+      "vtableBytes": 272,
+      "vtableSha256": "a106d0802425ecb8ac057ff7caa6877553e5d75d892025d0bae1ef6ea8e8c8c5",
+      "vtableHex": "00000000000000003019c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000426c560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x566c42"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x566b3e",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xf9",
+          "adjustor": 0,
+          "virtualSlot": "0xf8",
+          "target": "0x566c42"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 18,
+      "constructor": "0x566e32",
+      "factoryCall": "0x554df1",
+      "slotWrite": "0x554e1e",
+      "pin": {
+        "start": "0x566e32",
+        "endExclusive": "0x566eac",
+        "bytes": 122,
+        "sha256": "47db1ed661cd26269e8cf28d0a5ec0549c202c11fc03dd9519a0391a8639601a",
+        "fileOffset": "0x166e32"
+      },
+      "vtableGot": "0x1e8c450",
+      "relocation": "0000000001e8c450  0000022500000006 R_X86_64_GLOB_DAT      0000000001c21560 _ZTV9KSMAiMove + 0",
+      "vtableSymbol": "_ZTV9KSMAiMove",
+      "vtable": "0x1c21560",
+      "addressPoint": "0x1c21570",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KSMAiMove",
+      "vtableBytes": 272,
+      "vtableSha256": "430f509b1943bdb70a2c58188487956c1767ec2fc43d0ec06f1e8febbfe7153a",
+      "vtableHex": "00000000000000001019c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000426c560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x566c42"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x566b3e",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x566e60",
+          "offset": "0x20",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566e6c",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566e78",
+          "offset": "0x50",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566e84",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566e90",
+          "offset": "0xa0",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566e9f",
+          "offset": "0xa8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xf9",
+          "adjustor": 0,
+          "virtualSlot": "0xf8",
+          "target": "0x566c42"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 19,
+      "constructor": "0x566eac",
+      "factoryCall": "0x554e67",
+      "slotWrite": "0x554e94",
+      "pin": {
+        "start": "0x566eac",
+        "endExclusive": "0x566ed8",
+        "bytes": 44,
+        "sha256": "2328d7822eec370e3176a721e6fe507509ce0702a787fe6ca039da557898722e",
+        "fileOffset": "0x166eac"
+      },
+      "vtableGot": "0x1e8aa00",
+      "relocation": "0000000001e8aa00  0000053400000006 R_X86_64_GLOB_DAT      0000000001c21440 _ZTV11KSMAiPatrol + 0",
+      "vtableSymbol": "_ZTV11KSMAiPatrol",
+      "vtable": "0x1c21440",
+      "addressPoint": "0x1c21450",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KSMAiPatrol",
+      "vtableBytes": 272,
+      "vtableSha256": "c56b764cc2c7dcdb08f184fd2e36d902512734569fbb531f4201ec8e0ddee803",
+      "vtableHex": "0000000000000000f018c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000426c560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x566c42"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x566b3e",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xf9",
+          "adjustor": 0,
+          "virtualSlot": "0xf8",
+          "target": "0x566c42"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 20,
+      "constructor": "0x566ed8",
+      "factoryCall": "0x554edd",
+      "slotWrite": "0x554f0a",
+      "pin": {
+        "start": "0x566ed8",
+        "endExclusive": "0x566f22",
+        "bytes": 74,
+        "sha256": "4497dce19b6ebe96ea615382dbd1146791e669c95d516fc9100a785ecc2c944d",
+        "fileOffset": "0x166ed8"
+      },
+      "vtableGot": "0x1e8aac8",
+      "relocation": "0000000001e8aac8  000001bd00000006 R_X86_64_GLOB_DAT      0000000001c21320 _ZTV12KSMAiProtect + 0",
+      "vtableSymbol": "_ZTV12KSMAiProtect",
+      "vtable": "0x1c21320",
+      "addressPoint": "0x1c21330",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KSMAiProtect",
+      "vtableBytes": 272,
+      "vtableSha256": "cb1cd0844fba5589c5c3f9493db3a5b9492102664bda589d466f29538a4355c3",
+      "vtableHex": "0000000000000000d018c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e00000000000566a560000000000426c560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x566c42"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x566b3e",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x566f06",
+          "offset": "0xb0",
+          "literal": "0xb1"
+        },
+        {
+          "pc": "0x566f15",
+          "offset": "0xb8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xb1",
+          "adjustor": 0,
+          "virtualSlot": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 21,
+      "constructor": "0x55ae66",
+      "factoryCall": "0x554d34",
+      "slotWrite": "0x554d61",
+      "pin": {
+        "start": "0x55ae66",
+        "endExclusive": "0x55ae92",
+        "bytes": 44,
+        "sha256": "ac2d16a3b42d3fba8bc05fe5b8cf237e4536b65a97d6f4bc2fd984dd2b337d09",
+        "fileOffset": "0x15ae66"
+      },
+      "vtableGot": "0x1e89790",
+      "relocation": "0000000001e89790  0000017e00000006 R_X86_64_GLOB_DAT      0000000001c23e60 _ZTV12KPetAttackAI + 0",
+      "vtableSymbol": "_ZTV12KPetAttackAI",
+      "vtable": "0x1c23e60",
+      "addressPoint": "0x1c23e70",
+      "first5Slots": [
+        "0xb0fd2e",
+        "0xe08d96",
+        "0xb094f4",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KPetAttackAI",
+      "vtableBytes": 264,
+      "vtableSha256": "57a2ff2009497429c0133b50ad83f0eb23eab0c342a8808d7b88d49ee7154a5b",
+      "vtableHex": "0000000000000000703fc201000000002efdb00000000000968de00000000000f494b0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e00000000000089eb00000000000566a560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xb0fd2e"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xb094f4"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xb09e08"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 22,
+      "constructor": "0x5a1d64",
+      "factoryCall": "0x554f53",
+      "slotWrite": "0x554f80",
+      "pin": {
+        "start": "0x5a1d64",
+        "endExclusive": "0x5a1e5f",
+        "bytes": 251,
+        "sha256": "7c9fe36a831f097baf009b46bf7c648838e43a0dff712972cfbf7e38b820b6fc",
+        "fileOffset": "0x1a1d64"
+      },
+      "vtableGot": "0x1e8dc68",
+      "relocation": "0000000001e8dc68  0000020300000006 R_X86_64_GLOB_DAT      0000000001c22420 _ZTV13KPathPatrolAI + 0",
+      "vtableSymbol": "_ZTV13KPathPatrolAI",
+      "vtable": "0x1c22420",
+      "addressPoint": "0x1c22430",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0x5a1e60",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KPathPatrolAI",
+      "vtableBytes": 264,
+      "vtableSha256": "056ae46f8b35ccfc7f2e8226b7bb4be8a5981fe2e92896ce0e1e02a3828f6462",
+      "vtableHex": "00000000000000003025c20100000000048ce00000000000968de00000000000601e5a000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de000000000001c9ee00000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e8b1e000000000007ab2e00000000000c6b2e00000000000d0b4e0000000000028b7e000000000005e295a0000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x5a1e60"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0xe0b4d0"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x5a295e"
+        }
+      ],
+      "allocatedBytes": 216,
+      "baseConstructor": "0xe08b78",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x5a1d92",
+          "offset": "0xb0",
+          "literal": "0xf1"
+        },
+        {
+          "pc": "0x5a1da1",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1db0",
+          "offset": "0xa0",
+          "literal": "0xc1"
+        },
+        {
+          "pc": "0x5a1dbf",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1dce",
+          "offset": "0x20",
+          "literal": "0x49"
+        },
+        {
+          "pc": "0x5a1dda",
+          "offset": "0x28",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1de6",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x5a1df5",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1e04",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x5a1e10",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1e1c",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x5a1e2b",
+          "offset": "0xc8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1e3a",
+          "offset": "0x50",
+          "literal": "0x79"
+        },
+        {
+          "pc": "0x5a1e46",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x5a1e52",
+          "offset": "0xd0",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x49",
+          "adjustor": 0,
+          "virtualSlot": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0xe09e1c"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x79",
+          "adjustor": 0,
+          "virtualSlot": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0xe0b1e8"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0xc1",
+          "adjustor": 0,
+          "virtualSlot": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0xf1",
+          "adjustor": 0,
+          "virtualSlot": "0xf0",
+          "target": "0x5a295e"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0xe0b4d0"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    },
+    {
+      "slot": 23,
+      "constructor": "0x566f22",
+      "factoryCall": "0x554fc9",
+      "slotWrite": "0x554ff6",
+      "pin": {
+        "start": "0x566f22",
+        "endExclusive": "0x567014",
+        "bytes": 242,
+        "sha256": "b6720eafd27035f98ea138b80e7c50e57d83e64b48fab7bb3c4a83f7a6394b76",
+        "fileOffset": "0x166f22"
+      },
+      "vtableGot": "0x1e8cbc8",
+      "relocation": "0000000001e8cbc8  0000040d00000006 R_X86_64_GLOB_DAT      0000000001c210e0 _ZTV17KSMAiAttackTarget + 0",
+      "vtableSymbol": "_ZTV17KSMAiAttackTarget",
+      "vtable": "0x1c210e0",
+      "addressPoint": "0x1c210f0",
+      "first5Slots": [
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c"
+      ],
+      "className": "KSMAiAttackTarget",
+      "vtableBytes": 288,
+      "vtableSha256": "b292fbe80d1c97950c3c4674ab697946fb5018ac3f6cac55f0d0ac381f4f4cd3",
+      "vtableHex": "0000000000000000b018c20100000000048ce00000000000968de000000000005290e0000000000032b9e000000000006cb9e00000000000a6ad550000000000b6ad550000000000429be00000000000d49be00000000000589ce00000000000929de00000000000be73560000000000dea2e00000000000c2a4e00000000000c6a5e0000000000056a6e00000000000daa6e000000000007ea9e00000000000c6a9e000000000000eaae0000000000056aae000000000001aabe00000000000f4abe000000000002eafe00000000000fab0e00000000000e2705600000000007ab2e00000000000c6b2e00000000000667156000000000028b7e00000000000566a560000000000426c56000000000014705600000000007c70560000000000",
+      "virtualSlots": [
+        {
+          "offset": "0x0",
+          "target": "0xe08c04"
+        },
+        {
+          "offset": "0x8",
+          "target": "0xe08d96"
+        },
+        {
+          "offset": "0x10",
+          "target": "0xe09052"
+        },
+        {
+          "offset": "0x18",
+          "target": "0xe0b932"
+        },
+        {
+          "offset": "0x20",
+          "target": "0xe0b96c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x55ada6"
+        },
+        {
+          "offset": "0x30",
+          "target": "0x55adb6"
+        },
+        {
+          "offset": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "offset": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "offset": "0x48",
+          "target": "0xe09c58"
+        },
+        {
+          "offset": "0x50",
+          "target": "0xe09d92"
+        },
+        {
+          "offset": "0x58",
+          "target": "0x5673be"
+        },
+        {
+          "offset": "0x60",
+          "target": "0xe0a2de"
+        },
+        {
+          "offset": "0x68",
+          "target": "0xe0a4c2"
+        },
+        {
+          "offset": "0x70",
+          "target": "0xe0a5c6"
+        },
+        {
+          "offset": "0x78",
+          "target": "0xe0a656"
+        },
+        {
+          "offset": "0x80",
+          "target": "0xe0a6da"
+        },
+        {
+          "offset": "0x88",
+          "target": "0xe0a97e"
+        },
+        {
+          "offset": "0x90",
+          "target": "0xe0a9c6"
+        },
+        {
+          "offset": "0x98",
+          "target": "0xe0aa0e"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0xe0aa56"
+        },
+        {
+          "offset": "0xa8",
+          "target": "0xe0ab1a"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0xe0abf4"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0xe0af2e"
+        },
+        {
+          "offset": "0xc0",
+          "target": "0xe0b0fa"
+        },
+        {
+          "offset": "0xc8",
+          "target": "0x5670e2"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0xe0b27a"
+        },
+        {
+          "offset": "0xd8",
+          "target": "0xe0b2c6"
+        },
+        {
+          "offset": "0xe0",
+          "target": "0x567166"
+        },
+        {
+          "offset": "0xe8",
+          "target": "0xe0b728"
+        },
+        {
+          "offset": "0xf0",
+          "target": "0x566a56"
+        },
+        {
+          "offset": "0xf8",
+          "target": "0x566c42"
+        },
+        {
+          "offset": "0x100",
+          "target": "0x567014"
+        },
+        {
+          "offset": "0x108",
+          "target": "0x56707c"
+        }
+      ],
+      "allocatedBytes": 208,
+      "baseConstructor": "0x566e06",
+      "ownConstantStoresInOrder": [
+        {
+          "pc": "0x566f50",
+          "offset": "0xa0",
+          "literal": "0x101"
+        },
+        {
+          "pc": "0x566f5f",
+          "offset": "0xa8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566f6e",
+          "offset": "0xb0",
+          "literal": "0x109"
+        },
+        {
+          "pc": "0x566f7d",
+          "offset": "0xb8",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566f8c",
+          "offset": "0x80",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x566f9b",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566faa",
+          "offset": "0x50",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566fb6",
+          "offset": "0x58",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566fc2",
+          "offset": "0x30",
+          "literal": "0x59"
+        },
+        {
+          "pc": "0x566fce",
+          "offset": "0x38",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566fda",
+          "offset": "0x80",
+          "literal": "0xc9"
+        },
+        {
+          "pc": "0x566fe9",
+          "offset": "0x88",
+          "literal": "0x0"
+        },
+        {
+          "pc": "0x566ff8",
+          "offset": "0xc0",
+          "literal": "0xe1"
+        },
+        {
+          "pc": "0x567007",
+          "offset": "0xc8",
+          "literal": "0x0"
+        }
+      ],
+      "constructorMemberPairs": [
+        {
+          "memberOffset": "0x10",
+          "token": "0x39",
+          "adjustor": 0,
+          "virtualSlot": "0x38",
+          "target": "0xe09b42"
+        },
+        {
+          "memberOffset": "0x20",
+          "token": "0x41",
+          "adjustor": 0,
+          "virtualSlot": "0x40",
+          "target": "0xe09bd4"
+        },
+        {
+          "memberOffset": "0x30",
+          "token": "0x59",
+          "adjustor": 0,
+          "virtualSlot": "0x58",
+          "target": "0x5673be"
+        },
+        {
+          "memberOffset": "0x40",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x50",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x60",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x70",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0x80",
+          "token": "0xc9",
+          "adjustor": 0,
+          "virtualSlot": "0xc8",
+          "target": "0x5670e2"
+        },
+        {
+          "memberOffset": "0x90",
+          "token": "0x0",
+          "adjustor": 0,
+          "virtualSlot": null,
+          "target": null
+        },
+        {
+          "memberOffset": "0xa0",
+          "token": "0x101",
+          "adjustor": 0,
+          "virtualSlot": "0x100",
+          "target": "0x567014"
+        },
+        {
+          "memberOffset": "0xb0",
+          "token": "0x109",
+          "adjustor": 0,
+          "virtualSlot": "0x108",
+          "target": "0x56707c"
+        },
+        {
+          "memberOffset": "0xc0",
+          "token": "0xe1",
+          "adjustor": 0,
+          "virtualSlot": "0xe0",
+          "target": "0x567166"
+        }
+      ],
+      "interpretation": "static constant-store/base-link deduction, not native execution; runtime mutation unknown"
+    }
+  ],
+  "nullSlotEvidence": "554678 memset0xc0;554718 exact23stores excludes16; no claim about unobserved later writes",
+  "memsetRelocation": "0000000001e8e7d8  0000004f00000007 R_X86_64_JUMP_SLOT     0000000000000000 memset@GLIBC_2.2.5 + 0",
+  "directEdges": [
+    {
+      "pc": "0x55473c",
+      "target": "0x560c84",
+      "hex": "e843c50000"
+    },
+    {
+      "pc": "0x55498b",
+      "target": "0xe02d1c",
+      "hex": "e88ce38a00"
+    },
+    {
+      "pc": "0x5547a6",
+      "target": "0x55ade2",
+      "hex": "e837660000"
+    },
+    {
+      "pc": "0x55491e",
+      "target": "0xdfcec0",
+      "hex": "e89d858a00"
+    },
+    {
+      "pc": "0x554a65",
+      "target": "0x5850a4",
+      "hex": "e83a060300"
+    },
+    {
+      "pc": "0x5548b1",
+      "target": "0x57f260",
+      "hex": "e8aaa90200"
+    },
+    {
+      "pc": "0x5549f8",
+      "target": "0x5735c0",
+      "hex": "e8c3eb0100"
+    },
+    {
+      "pc": "0x554ad2",
+      "target": "0x579404",
+      "hex": "e82d490200"
+    },
+    {
+      "pc": "0x554b3f",
+      "target": "0x56d804",
+      "hex": "e8c08c0100"
+    },
+    {
+      "pc": "0x554bac",
+      "target": "0x566a70",
+      "hex": "e8bf1e0100"
+    },
+    {
+      "pc": "0x554c19",
+      "target": "0x822904",
+      "hex": "e8e6dc2c00"
+    },
+    {
+      "pc": "0x554844",
+      "target": "0x85a438",
+      "hex": "e8ef5b3000"
+    },
+    {
+      "pc": "0x5547f5",
+      "target": "0x55ae0e",
+      "hex": "e814660000"
+    },
+    {
+      "pc": "0x554c86",
+      "target": "0x55ae3a",
+      "hex": "e8af610000"
+    },
+    {
+      "pc": "0x554cac",
+      "target": "0x59b498",
+      "hex": "e8e7670400"
+    },
+    {
+      "pc": "0x554cf0",
+      "target": "0x59b6d6",
+      "hex": "e8e1690400"
+    },
+    {
+      "pc": "0x554d7b",
+      "target": "0x566e06",
+      "hex": "e886200100"
+    },
+    {
+      "pc": "0x554df1",
+      "target": "0x566e32",
+      "hex": "e83c200100"
+    },
+    {
+      "pc": "0x554e67",
+      "target": "0x566eac",
+      "hex": "e840200100"
+    },
+    {
+      "pc": "0x554edd",
+      "target": "0x566ed8",
+      "hex": "e8f61f0100"
+    },
+    {
+      "pc": "0x554d34",
+      "target": "0x55ae66",
+      "hex": "e82d610000"
+    },
+    {
+      "pc": "0x554f53",
+      "target": "0x5a1d64",
+      "hex": "e80cce0400"
+    },
+    {
+      "pc": "0x554fc9",
+      "target": "0x566f22",
+      "hex": "e8541f0100"
+    },
+    {
+      "pc": "0x4bf2b0",
+      "target": "0x554678",
+      "hex": "e8c3530900"
+    },
+    {
+      "pc": "0x4b0b30",
+      "target": "0x554718",
+      "hex": "e8e33b0a00"
+    },
+    {
+      "pc": "0x554695",
+      "target": "0x44b268",
+      "hex": "e8ce6befff"
+    },
+    {
+      "pc": "0xe08bb7",
+      "target": "0x44b268",
+      "hex": "e8ac2664ff"
+    },
+    {
+      "pc": "0xe0aa72",
+      "target": "0x44bee8",
+      "hex": "e8711464ff"
+    },
+    {
+      "pc": "0xe0aac5",
+      "target": "0x6412b4",
+      "hex": "e8ea6783ff"
+    },
+    {
+      "pc": "0xe0ab03",
+      "target": "0x5aca52",
+      "hex": "e84a1f7aff"
+    },
+    {
+      "pc": "0xe0ab36",
+      "target": "0x44bee8",
+      "hex": "e8ad1364ff"
+    },
+    {
+      "pc": "0xe0aba0",
+      "target": "0x6412b4",
+      "hex": "e80f6783ff"
+    },
+    {
+      "pc": "0xe0abde",
+      "target": "0x5aca52",
+      "hex": "e86f1e7aff"
+    },
+    {
+      "pc": "0x64130f",
+      "target": "0xf628c6",
+      "hex": "e8b2159200"
+    },
+    {
+      "pc": "0x641321",
+      "target": "0xf628c6",
+      "hex": "e8a0159200"
+    },
+    {
+      "pc": "0xe0a338",
+      "target": "0x506118",
+      "hex": "e8dbbd6fff"
+    },
+    {
+      "pc": "0xe0a397",
+      "target": "0x5aca52",
+      "hex": "e8b6267aff"
+    },
+    {
+      "pc": "0xe0a3ba",
+      "target": "0x58b442",
+      "hex": "e8831078ff"
+    },
+    {
+      "pc": "0xe0a412",
+      "target": "0x5c115e",
+      "hex": "e8476d7bff"
+    },
+    {
+      "pc": "0xe0a4ab",
+      "target": "0x5aca52",
+      "hex": "e8a2257aff"
+    },
+    {
+      "pc": "0x4ca8d2",
+      "target": "0x4cb242",
+      "hex": "e86b090000"
+    },
+    {
+      "pc": "0x5bf9d3",
+      "target": "0x6dc642",
+      "hex": "e86acc1100"
+    },
+    {
+      "pc": "0x5bfbd9",
+      "target": "0x6401f0",
+      "hex": "e812060800"
+    },
+    {
+      "pc": "0x5a1eb3",
+      "target": "0x5a8c18",
+      "hex": "e8606d0000"
+    },
+    {
+      "pc": "0x5a1efa",
+      "target": "0x640600",
+      "hex": "e801e70900"
+    },
+    {
+      "pc": "0x5a29c7",
+      "target": "0x506118",
+      "hex": "e84c37f6ff"
+    },
+    {
+      "pc": "0x5a2a30",
+      "target": "0x5aca52",
+      "hex": "e81da00000"
+    },
+    {
+      "pc": "0x58b2ca",
+      "target": "0x58b1bc",
+      "hex": "e8edfeffff"
+    },
+    {
+      "pc": "0x58b29d",
+      "target": "0x58b1bc",
+      "hex": "e81affffff"
+    },
+    {
+      "pc": "0xe090eb",
+      "target": "0x58b2a4",
+      "hex": "e8b42178ff"
+    },
+    {
+      "pc": "0xe0b630",
+      "target": "0x58b248",
+      "hex": "e813fc77ff"
+    },
+    {
+      "pc": "0x5b0a0b",
+      "target": "0x5e2022",
+      "hex": "e812160300"
+    },
+    {
+      "pc": "0x5b0b1f",
+      "target": "0x60abe0",
+      "hex": "e8bca00500"
+    },
+    {
+      "pc": "0x5b0b9a",
+      "target": "0x60abe0",
+      "hex": "e841a00500"
+    }
+  ],
+  "configAiSwitch": {
+    "tableVa": "0x13876f0",
+    "hex": "da6822ffce6622ff066722ff3e6722ff766722ffae6722ffe66722ff296822ff616822ff",
+    "targets": [
+      "0x5adfca",
+      "0x5addbe",
+      "0x5addf6",
+      "0x5ade2e",
+      "0x5ade66",
+      "0x5ade9e",
+      "0x5aded6",
+      "0x5adf19",
+      "0x5adf51"
+    ],
+    "map": [
+      null,
+      1,
+      5,
+      6,
+      4,
+      3,
+      7,
+      10,
+      22
+    ],
+    "gates": "actor1840<0; kind0..4; kind6->registry0; othersnull"
+  },
+  "slices": [
+    {
+      "file": "slices/5b0938.asm",
+      "focusPc": "0x5b0938",
+      "start": "0x5b0895",
+      "endExclusive": "0x5b098f",
+      "bytes": 250,
+      "sha256": "7af00dc8ab0294d5d8ff5bba516d0fa6fa2cdbb82a961bfdc58ed233407da31d",
+      "sourceFde": [
+        "0x5afb1a",
+        "0x5b4483"
+      ],
+      "sourceFdeBytes": 18793,
+      "sourceFdeSha256": "60be0a732073d5c8299bf7380bbc86f318616f2045e12d6ab52d639b5ed24bbf",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    },
+    {
+      "file": "slices/5b0a2d.asm",
+      "focusPc": "0x5b0a2d",
+      "start": "0x5b097e",
+      "endExclusive": "0x5b0a7e",
+      "bytes": 256,
+      "sha256": "6dfb7ba0dd398d989806a7b715e909613cd954fe59fe6ecbf9115f827a266f50",
+      "sourceFde": [
+        "0x5afb1a",
+        "0x5b4483"
+      ],
+      "sourceFdeBytes": 18793,
+      "sourceFdeSha256": "60be0a732073d5c8299bf7380bbc86f318616f2045e12d6ab52d639b5ed24bbf",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    },
+    {
+      "file": "slices/5b0a5b.asm",
+      "focusPc": "0x5b0a5b",
+      "start": "0x5b0a4d",
+      "endExclusive": "0x5b0bbf",
+      "bytes": 370,
+      "sha256": "20e0c800dae6768d764cd8fd88f54bd66f8305cc57979faef146c9228a27b712",
+      "sourceFde": [
+        "0x5afb1a",
+        "0x5b4483"
+      ],
+      "sourceFdeBytes": 18793,
+      "sourceFdeSha256": "60be0a732073d5c8299bf7380bbc86f318616f2045e12d6ab52d639b5ed24bbf",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    },
+    {
+      "file": "slices/4bf2b0.asm",
+      "focusPc": "0x4bf2b0",
+      "start": "0x4bf291",
+      "endExclusive": "0x4bf2c2",
+      "bytes": 49,
+      "sha256": "15d75a72727ea7873de7289d3d2ed0c4fb3f68ac6c2cdba8414c043c35f4a685",
+      "sourceFde": [
+        "0x4bf23c",
+        "0x4bf783"
+      ],
+      "sourceFdeBytes": 1351,
+      "sourceFdeSha256": "aa4aa55db1dfbb2a93cd6ddea4e12d6c934cf74d492f53c86734045e45035607",
+      "decodedFromFdeStart": true,
+      "originalExecuted": false
+    }
+  ],
+  "instructions": {
+    "0x5f764f": "mov    edx,0x18",
+    "0x5f765f": "mov    WORD PTR [rbp-0x544],ax",
+    "0x5f7691": "mov    edx,0x19",
+    "0x5f76a1": "mov    WORD PTR [rbp-0x542],ax",
+    "0x5add8c": "movzx  eax,WORD PTR [rax+0x7c]",
+    "0x5add90": "cwde",
+    "0xe092e2": "cmp    rax,0x41",
+    "0xe0b5c4": "cmp    rax,0x41",
+    "0xe09bef": "mov    rax,QWORD PTR [rbp-0x28]",
+    "0xe0a39c": "jmp    e0a4b7",
+    "0xe0a4b7": "mov    eax,DWORD PTR [rbp-0x18]",
+    "0xe0950c": "je     e0955d",
+    "0x4ca92d": "mov    DWORD PTR [rax+0x98],edx",
+    "0x4ca93e": "mov    DWORD PTR [rax+0x9c],edx",
+    "0x5b0982": "jne    5b0bb0",
+    "0x5b0b61": "je     5b0bb0"
+  },
+  "originalExecuted": false,
+  "originalCodeEmulated": false,
+  "runtimeMutationKnown": false,
+  "guaranteedReturnHomeProven": false,
+  "unityIdJoinEstablished": false,
+  "productionBound": false
+}

@@ -1,0 +1,577 @@
+[
+  {
+    "slot": 0,
+    "constructor": "0x560c84",
+    "factoryCall": "0x55473c",
+    "slotWrite": "0x554769",
+    "pin": {
+      "start": "0x560c84",
+      "endExclusive": "0x560ce6",
+      "bytes": 98,
+      "sha256": "3f4ce15580ef92df0d600d5993756849b6436d009bc2840d1941f67f346b2e16",
+      "fileOffset": "0x160c84"
+    },
+    "vtableGot": "0x1e8a710",
+    "relocation": "0000000001e8a710  0000046800000006 R_X86_64_GLOB_DAT      0000000001c20fa0 _ZTV9KDialogAI + 0",
+    "vtableSymbol": "_ZTV9KDialogAI",
+    "vtable": "0x1c20fa0",
+    "addressPoint": "0x1c20fb0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 1,
+    "constructor": "0xe02d1c",
+    "factoryCall": "0x55498b",
+    "slotWrite": "0x5549b8",
+    "pin": {
+      "start": "0xe02d1c",
+      "endExclusive": "0xe02e08",
+      "bytes": 236,
+      "sha256": "13b7bb9178e4dfb3ac4f8efaed8446bb8d4e3a92f9c7de4e54679f3e4a8b6028",
+      "fileOffset": "0xa02d1c"
+    },
+    "vtableGot": "0x1e8c210",
+    "relocation": "0000000001e8c210  000008d600000006 R_X86_64_GLOB_DAT      0000000001c25c00 _ZTV15KActiveAttackAI + 0",
+    "vtableSymbol": "_ZTV15KActiveAttackAI",
+    "vtable": "0x1c25c00",
+    "addressPoint": "0x1c25c10",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 2,
+    "constructor": "0x55ade2",
+    "factoryCall": "0x5547a6",
+    "slotWrite": "0x5547b5",
+    "pin": {
+      "start": "0x55ade2",
+      "endExclusive": "0x55ae0e",
+      "bytes": 44,
+      "sha256": "352bd7c4810b677e9ab43d8dcaae23ea3632c24f440b4be657de94f46609a07c",
+      "fileOffset": "0x15ade2"
+    },
+    "vtableGot": "0x1e8c9a8",
+    "relocation": "0000000001e8c9a8  000009f200000006 R_X86_64_GLOB_DAT      0000000001c20f20 _ZTV9KClientAI + 0",
+    "vtableSymbol": "_ZTV9KClientAI",
+    "vtable": "0x1c20f20",
+    "addressPoint": "0x1c20f30",
+    "first5Slots": [
+      "0x55ae94",
+      "0x55aeb6",
+      "0x55aed8",
+      "0x560c5a",
+      "0x560c70"
+    ]
+  },
+  {
+    "slot": 3,
+    "constructor": "0xdfcec0",
+    "factoryCall": "0x55491e",
+    "slotWrite": "0x55494b",
+    "pin": {
+      "start": "0xdfcec0",
+      "endExclusive": "0xdfcfac",
+      "bytes": 236,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633",
+      "fileOffset": "0x9fcec0"
+    },
+    "vtableGot": "0x1e8c8c0",
+    "relocation": "0000000001e8c8c0  0000044e00000006 R_X86_64_GLOB_DAT      0000000001c25ac0 _ZTV16KActiveAttack2AI + 0",
+    "vtableSymbol": "_ZTV16KActiveAttack2AI",
+    "vtable": "0x1c25ac0",
+    "addressPoint": "0x1c25ad0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 4,
+    "constructor": "0x5850a4",
+    "factoryCall": "0x554a65",
+    "slotWrite": "0x554a92",
+    "pin": {
+      "start": "0x5850a4",
+      "endExclusive": "0x5851ae",
+      "bytes": 266,
+      "sha256": "ef06330c974f240495438fad8dc1e2a10b45227b8b9ea481498e24c03b261a9c",
+      "fileOffset": "0x1850a4"
+    },
+    "vtableGot": "0x1e8bb30",
+    "relocation": "0000000001e8bb30  000007ee00000006 R_X86_64_GLOB_DAT      0000000001c21ea0 _ZTV13KPickCorpseAI + 0",
+    "vtableSymbol": "_ZTV13KPickCorpseAI",
+    "vtable": "0x1c21ea0",
+    "addressPoint": "0x1c21eb0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 5,
+    "constructor": "0x57f260",
+    "factoryCall": "0x5548b1",
+    "slotWrite": "0x5548de",
+    "pin": {
+      "start": "0x57f260",
+      "endExclusive": "0x57f334",
+      "bytes": 212,
+      "sha256": "38888a94f00f3514263b2d61331f5febc248c5afacbd9b851ac0b34b24c25e4e",
+      "fileOffset": "0x17f260"
+    },
+    "vtableGot": "0x1e8df48",
+    "relocation": "0000000001e8df48  0000025600000006 R_X86_64_GLOB_DAT      0000000001c21d60 _ZTV18KPassivityAttackAI + 0",
+    "vtableSymbol": "_ZTV18KPassivityAttackAI",
+    "vtable": "0x1c21d60",
+    "addressPoint": "0x1c21d70",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 6,
+    "constructor": "0x5735c0",
+    "factoryCall": "0x5549f8",
+    "slotWrite": "0x554a25",
+    "pin": {
+      "start": "0x5735c0",
+      "endExclusive": "0x573694",
+      "bytes": 212,
+      "sha256": "94476eb044851d70ba467142bd03d4a11bdbafa9e40ce7cef88dca01ce382ea6",
+      "fileOffset": "0x1735c0"
+    },
+    "vtableGot": "0x1e89b08",
+    "relocation": "0000000001e89b08  000001e300000006 R_X86_64_GLOB_DAT      0000000001c21ae0 _ZTV14KGroupAttackAI + 0",
+    "vtableSymbol": "_ZTV14KGroupAttackAI",
+    "vtable": "0x1c21ae0",
+    "addressPoint": "0x1c21af0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 7,
+    "constructor": "0x579404",
+    "factoryCall": "0x554ad2",
+    "slotWrite": "0x554aff",
+    "pin": {
+      "start": "0x579404",
+      "endExclusive": "0x5794f0",
+      "bytes": 236,
+      "sha256": "7b8a1d78a00b20ea7d8f16451f10fb0e18d0672392082f413851532e5fe68178",
+      "fileOffset": "0x179404"
+    },
+    "vtableGot": "0x1e8e2c8",
+    "relocation": "0000000001e8e2c8  000002c900000006 R_X86_64_GLOB_DAT      0000000001c21c20 _ZTV10KHostility + 0",
+    "vtableSymbol": "_ZTV10KHostility",
+    "vtable": "0x1c21c20",
+    "addressPoint": "0x1c21c30",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 8,
+    "constructor": "0x56d804",
+    "factoryCall": "0x554b3f",
+    "slotWrite": "0x554b6c",
+    "pin": {
+      "start": "0x56d804",
+      "endExclusive": "0x56d84e",
+      "bytes": 74,
+      "sha256": "7a971626a693d55a82b9e1779d48a85a003fbe0aae4583a7ec3a81091608a68a",
+      "fileOffset": "0x16d804"
+    },
+    "vtableGot": "0x1e89a50",
+    "relocation": "0000000001e89a50  0000084f00000006 R_X86_64_GLOB_DAT      0000000001c219a0 _ZTV19KFollowerPassivitAI + 0",
+    "vtableSymbol": "_ZTV19KFollowerPassivitAI",
+    "vtable": "0x1c219a0",
+    "addressPoint": "0x1c219b0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 9,
+    "constructor": "0x566a70",
+    "factoryCall": "0x554bac",
+    "slotWrite": "0x554bd9",
+    "pin": {
+      "start": "0x566a70",
+      "endExclusive": "0x566b3e",
+      "bytes": 206,
+      "sha256": "507b62688f69d2d00040c0927857cebe48d48c3ab145e6016219372721681ffe",
+      "fileOffset": "0x166a70"
+    },
+    "vtableGot": "0x1e8c390",
+    "relocation": "0000000001e8c390  0000084400000006 R_X86_64_GLOB_DAT      0000000001c217a0 _ZTV9KEscapeAI + 0",
+    "vtableSymbol": "_ZTV9KEscapeAI",
+    "vtable": "0x1c217a0",
+    "addressPoint": "0x1c217b0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 10,
+    "constructor": "0x822904",
+    "factoryCall": "0x554c19",
+    "slotWrite": "0x554c46",
+    "pin": {
+      "start": "0x822904",
+      "endExclusive": "0x8229f0",
+      "bytes": 236,
+      "sha256": "2e97e67e5e213c5835e8e94568421c32882e1c651a4b399431814eeb2b5db1ca",
+      "fileOffset": "0x422904"
+    },
+    "vtableGot": "0x1e8a588",
+    "relocation": "0000000001e8a588  0000070200000006 R_X86_64_GLOB_DAT      0000000001c22f80 _ZTV19KAreaActiveAttackAI + 0",
+    "vtableSymbol": "_ZTV19KAreaActiveAttackAI",
+    "vtable": "0x1c22f80",
+    "addressPoint": "0x1c22f90",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 11,
+    "constructor": "0x85a438",
+    "factoryCall": "0x554844",
+    "slotWrite": "0x554871",
+    "pin": {
+      "start": "0x85a438",
+      "endExclusive": "0x85a576",
+      "bytes": 318,
+      "sha256": "9d396b21acb33316bc9aa483a396470adcf47be627ae8fb8ad9e8ec03f5ec7f6",
+      "fileOffset": "0x45a438"
+    },
+    "vtableGot": "0x1e8c9c8",
+    "relocation": "0000000001e8c9c8  000002c500000006 R_X86_64_GLOB_DAT      0000000001c231c0 _ZTV22KAIClientAutoFightEmei + 0",
+    "vtableSymbol": "_ZTV22KAIClientAutoFightEmei",
+    "vtable": "0x1c231c0",
+    "addressPoint": "0x1c231d0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0x85aa20",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 12,
+    "constructor": "0x55ae0e",
+    "factoryCall": "0x5547f5",
+    "slotWrite": "0x554804",
+    "pin": {
+      "start": "0x55ae0e",
+      "endExclusive": "0x55ae3a",
+      "bytes": 44,
+      "sha256": "7179edee6fa99a0313c91fd29321fbaf5421330da07a918f468088ef0e739d9e",
+      "fileOffset": "0x15ae0e"
+    },
+    "vtableGot": "0x1e89af8",
+    "relocation": "0000000001e89af8  0000091d00000006 R_X86_64_GLOB_DAT      0000000001c23400 _ZTV12KClientNpcAI + 0",
+    "vtableSymbol": "_ZTV12KClientNpcAI",
+    "vtable": "0x1c23400",
+    "addressPoint": "0x1c23410",
+    "first5Slots": [
+      "0x8cfd48",
+      "0x8cfd6a",
+      "0x8cfd8c",
+      "0x8d5b0e",
+      "0x8d5b24"
+    ]
+  },
+  {
+    "slot": 13,
+    "constructor": "0x55ae3a",
+    "factoryCall": "0x554c86",
+    "slotWrite": "0x554c95",
+    "pin": {
+      "start": "0x55ae3a",
+      "endExclusive": "0x55ae66",
+      "bytes": 44,
+      "sha256": "f402cea6bb68c045413701efde2a39c19bf0f4a3f1e907db167b445ab795518a",
+      "fileOffset": "0x15ae3a"
+    },
+    "vtableGot": "0x1e8bed8",
+    "relocation": "0000000001e8bed8  000003f100000006 R_X86_64_GLOB_DAT      0000000001c21fe0 _ZTV9KDeludeAI + 0",
+    "vtableSymbol": "_ZTV9KDeludeAI",
+    "vtable": "0x1c21fe0",
+    "addressPoint": "0x1c21ff0",
+    "first5Slots": [
+      "0x59b28c",
+      "0x59b2ae",
+      "0x594f70",
+      "0x59b2d0",
+      "0x59b2e6"
+    ]
+  },
+  {
+    "slot": 14,
+    "constructor": "0x59b498",
+    "factoryCall": "0x554cac",
+    "slotWrite": "0x554cd9",
+    "pin": {
+      "start": "0x59b498",
+      "endExclusive": "0x59b505",
+      "bytes": 109,
+      "sha256": "ee013cdf8a8301777703877235f702a480b5dd67c42f28c636a3c5cf6fd82d69",
+      "fileOffset": "0x19b498"
+    },
+    "vtableGot": "0x1e8e0c8",
+    "relocation": "0000000001e8e0c8  000005e600000006 R_X86_64_GLOB_DAT      0000000001c22180 _ZTV23KCorpseRevivalPassiveAI + 0",
+    "vtableSymbol": "_ZTV23KCorpseRevivalPassiveAI",
+    "vtable": "0x1c22180",
+    "addressPoint": "0x1c22190",
+    "first5Slots": [
+      "0x5a1cea",
+      "0xe08d96",
+      "0x59b2f8",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 15,
+    "constructor": "0x59b6d6",
+    "factoryCall": "0x554cf0",
+    "slotWrite": "0x554d1d",
+    "pin": {
+      "start": "0x59b6d6",
+      "endExclusive": "0x59b743",
+      "bytes": 109,
+      "sha256": "985cc15d41f90b9cb9c485b6dfe0896967ffdfb6d8ef3e75d564ffc4fbb02cee",
+      "fileOffset": "0x19b6d6"
+    },
+    "vtableGot": "0x1e8dd78",
+    "relocation": "0000000001e8dd78  000005b500000006 R_X86_64_GLOB_DAT      0000000001c22060 _ZTV23KCorpseRevivalBerserkAI + 0",
+    "vtableSymbol": "_ZTV23KCorpseRevivalBerserkAI",
+    "vtable": "0x1c22060",
+    "addressPoint": "0x1c22070",
+    "first5Slots": [
+      "0x5a1cea",
+      "0xe08d96",
+      "0x59b2f8",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 17,
+    "constructor": "0x566e06",
+    "factoryCall": "0x554d7b",
+    "slotWrite": "0x554da8",
+    "pin": {
+      "start": "0x566e06",
+      "endExclusive": "0x566e32",
+      "bytes": 44,
+      "sha256": "d4313327ce7ebc0405a7d1b5670dfcf5181081d6e2b1551437aac2cc958c81c2",
+      "fileOffset": "0x166e06"
+    },
+    "vtableGot": "0x1e8ca20",
+    "relocation": "0000000001e8ca20  00000af100000006 R_X86_64_GLOB_DAT      0000000001c21680 _ZTV11KSMAiAttack + 0",
+    "vtableSymbol": "_ZTV11KSMAiAttack",
+    "vtable": "0x1c21680",
+    "addressPoint": "0x1c21690",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 18,
+    "constructor": "0x566e32",
+    "factoryCall": "0x554df1",
+    "slotWrite": "0x554e1e",
+    "pin": {
+      "start": "0x566e32",
+      "endExclusive": "0x566eac",
+      "bytes": 122,
+      "sha256": "47db1ed661cd26269e8cf28d0a5ec0549c202c11fc03dd9519a0391a8639601a",
+      "fileOffset": "0x166e32"
+    },
+    "vtableGot": "0x1e8c450",
+    "relocation": "0000000001e8c450  0000022500000006 R_X86_64_GLOB_DAT      0000000001c21560 _ZTV9KSMAiMove + 0",
+    "vtableSymbol": "_ZTV9KSMAiMove",
+    "vtable": "0x1c21560",
+    "addressPoint": "0x1c21570",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 19,
+    "constructor": "0x566eac",
+    "factoryCall": "0x554e67",
+    "slotWrite": "0x554e94",
+    "pin": {
+      "start": "0x566eac",
+      "endExclusive": "0x566ed8",
+      "bytes": 44,
+      "sha256": "2328d7822eec370e3176a721e6fe507509ce0702a787fe6ca039da557898722e",
+      "fileOffset": "0x166eac"
+    },
+    "vtableGot": "0x1e8aa00",
+    "relocation": "0000000001e8aa00  0000053400000006 R_X86_64_GLOB_DAT      0000000001c21440 _ZTV11KSMAiPatrol + 0",
+    "vtableSymbol": "_ZTV11KSMAiPatrol",
+    "vtable": "0x1c21440",
+    "addressPoint": "0x1c21450",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 20,
+    "constructor": "0x566ed8",
+    "factoryCall": "0x554edd",
+    "slotWrite": "0x554f0a",
+    "pin": {
+      "start": "0x566ed8",
+      "endExclusive": "0x566f22",
+      "bytes": 74,
+      "sha256": "4497dce19b6ebe96ea615382dbd1146791e669c95d516fc9100a785ecc2c944d",
+      "fileOffset": "0x166ed8"
+    },
+    "vtableGot": "0x1e8aac8",
+    "relocation": "0000000001e8aac8  000001bd00000006 R_X86_64_GLOB_DAT      0000000001c21320 _ZTV12KSMAiProtect + 0",
+    "vtableSymbol": "_ZTV12KSMAiProtect",
+    "vtable": "0x1c21320",
+    "addressPoint": "0x1c21330",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 21,
+    "constructor": "0x55ae66",
+    "factoryCall": "0x554d34",
+    "slotWrite": "0x554d61",
+    "pin": {
+      "start": "0x55ae66",
+      "endExclusive": "0x55ae92",
+      "bytes": 44,
+      "sha256": "ac2d16a3b42d3fba8bc05fe5b8cf237e4536b65a97d6f4bc2fd984dd2b337d09",
+      "fileOffset": "0x15ae66"
+    },
+    "vtableGot": "0x1e89790",
+    "relocation": "0000000001e89790  0000017e00000006 R_X86_64_GLOB_DAT      0000000001c23e60 _ZTV12KPetAttackAI + 0",
+    "vtableSymbol": "_ZTV12KPetAttackAI",
+    "vtable": "0x1c23e60",
+    "addressPoint": "0x1c23e70",
+    "first5Slots": [
+      "0xb0fd2e",
+      "0xe08d96",
+      "0xb094f4",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 22,
+    "constructor": "0x5a1d64",
+    "factoryCall": "0x554f53",
+    "slotWrite": "0x554f80",
+    "pin": {
+      "start": "0x5a1d64",
+      "endExclusive": "0x5a1e5f",
+      "bytes": 251,
+      "sha256": "7c9fe36a831f097baf009b46bf7c648838e43a0dff712972cfbf7e38b820b6fc",
+      "fileOffset": "0x1a1d64"
+    },
+    "vtableGot": "0x1e8dc68",
+    "relocation": "0000000001e8dc68  0000020300000006 R_X86_64_GLOB_DAT      0000000001c22420 _ZTV13KPathPatrolAI + 0",
+    "vtableSymbol": "_ZTV13KPathPatrolAI",
+    "vtable": "0x1c22420",
+    "addressPoint": "0x1c22430",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0x5a1e60",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  },
+  {
+    "slot": 23,
+    "constructor": "0x566f22",
+    "factoryCall": "0x554fc9",
+    "slotWrite": "0x554ff6",
+    "pin": {
+      "start": "0x566f22",
+      "endExclusive": "0x567014",
+      "bytes": 242,
+      "sha256": "b6720eafd27035f98ea138b80e7c50e57d83e64b48fab7bb3c4a83f7a6394b76",
+      "fileOffset": "0x166f22"
+    },
+    "vtableGot": "0x1e8cbc8",
+    "relocation": "0000000001e8cbc8  0000040d00000006 R_X86_64_GLOB_DAT      0000000001c210e0 _ZTV17KSMAiAttackTarget + 0",
+    "vtableSymbol": "_ZTV17KSMAiAttackTarget",
+    "vtable": "0x1c210e0",
+    "addressPoint": "0x1c210f0",
+    "first5Slots": [
+      "0xe08c04",
+      "0xe08d96",
+      "0xe09052",
+      "0xe0b932",
+      "0xe0b96c"
+    ]
+  }
+]
