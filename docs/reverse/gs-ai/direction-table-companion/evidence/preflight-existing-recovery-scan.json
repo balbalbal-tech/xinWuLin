@@ -1,0 +1,368 @@
+{
+  "scope": "all gs-ai-* C# excluding build/probe dirs; before direction stage",
+  "matches": [
+    {
+      "path": "gs-ai-command-validation-companion-20261028/src/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-command-validation-companion-20261028/src/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-command-validation-companion-20261028/tests/Trace.cs",
+      "sha256": "8138ce95882453c01dc7f16d0e8f56733199434b8cb493f6bdead826e6fcd73e",
+      "lines": [
+        [
+          63,
+          "{public IValidationTemplateImage Lookup5F816A(int id)=>s.Call<IValidationTemplateImage>($\"Template.Lookup({id})\");}"
+        ],
+        [
+          83,
+          "public int Direction5D787E(int d,int n)=>s.Call<int>($\"DirX({d},{n})\");"
+        ],
+        [
+          84,
+          "public int Direction5D7854(int d,int n)=>s.Call<int>($\"DirY({d},{n})\");"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-command-validation-root-review-20261028/src/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-command-validation-root-review-20261028/src/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-command-validation-root-review-20261028/tests/Trace.cs",
+      "sha256": "8138ce95882453c01dc7f16d0e8f56733199434b8cb493f6bdead826e6fcd73e",
+      "lines": [
+        [
+          63,
+          "{public IValidationTemplateImage Lookup5F816A(int id)=>s.Call<IValidationTemplateImage>($\"Template.Lookup({id})\");}"
+        ],
+        [
+          83,
+          "public int Direction5D787E(int d,int n)=>s.Call<int>($\"DirX({d},{n})\");"
+        ],
+        [
+          84,
+          "public int Direction5D7854(int d,int n)=>s.Call<int>($\"DirY({d},{n})\");"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-region-validation-composition-20261028/reused/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-region-validation-composition-20261028/reused/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-region-validation-composition-20261028/tests/Fixture.cs",
+      "sha256": "a5c64ba15939e34852cdddf7dd5ded7f7dd8a602c551699786ca4a319f8553b6",
+      "lines": [
+        [
+          59,
+          "public int Direction5D787E(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          60,
+          "public int Direction5D7854(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          66,
+          "sealed class Templates(Fixture f):IValidationTemplateManager {public IValidationTemplateImage Lookup5F816A(int id){f.M.Trace.Add(\"TemplateLookup\"+id);return f.TemplateLookup is null?throw new InvalidOperationException(\"required original template lookup\"):f.TemplateLookup(id);}}"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-composition-20261028/reused/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-composition-20261028/reused/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-composition-20261028/tests/Fixture.cs",
+      "sha256": "7adb0beb773895f4dceadc1efb29fbf639e85dbcd6e33df93e7cd26668735596",
+      "lines": [
+        [
+          49,
+          "public int Direction5D787E(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          50,
+          "public int Direction5D7854(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-independent-review-20261028/reused/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-independent-review-20261028/reused/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-related-validation-independent-review-20261028/tests/Fixture.cs",
+      "sha256": "7adb0beb773895f4dceadc1efb29fbf639e85dbcd6e33df93e7cd26668735596",
+      "lines": [
+        [
+          49,
+          "public int Direction5D787E(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          50,
+          "public int Direction5D7854(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-composition-20261028/reused/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-composition-20261028/reused/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-composition-20261028/tests/Fixture.cs",
+      "sha256": "bddce998278f4ff5aa00f850e410e7f004fb07f1a081d2893e7ee7c7e7f67934",
+      "lines": [
+        [
+          58,
+          "public int Direction5D787E(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          59,
+          "public int Direction5D7854(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-independent-review-20261028/reused/ValidationBoundaries.cs",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "lines": [
+        [
+          16,
+          "public interface IValidationTemplateManager { IValidationTemplateImage Lookup5F816A(int templateId); }"
+        ],
+        [
+          33,
+          "int Direction5D787E(int signedDirection,int sixtyFour);"
+        ],
+        [
+          34,
+          "int Direction5D7854(int signedDirection,int sixtyFour);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-independent-review-20261028/reused/ValidationCore.cs",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "lines": [
+        [
+          71,
+          "IValidationTemplateImage template=roots.ReadTemplateManager().Lookup5F816A(templateId);"
+        ],
+        [
+          74,
+          "int dx=n.Direction5D787E(memory.ReadI8(target,0x94),64);"
+        ],
+        [
+          76,
+          "int dy=n.Direction5D7854(memory.ReadI8(target,0x94),64);"
+        ]
+      ]
+    },
+    {
+      "path": "gs-ai-skill-validation-independent-review-20261028/tests/Fixture.cs",
+      "sha256": "bddce998278f4ff5aa00f850e410e7f004fb07f1a081d2893e7ee7c7e7f67934",
+      "lines": [
+        [
+          58,
+          "public int Direction5D787E(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ],
+        [
+          59,
+          "public int Direction5D7854(int d,int n)=>throw new InvalidOperationException(\"unknown direction\");"
+        ]
+      ]
+    }
+  ],
+  "conclusion": "5F816A and direction functions only interfaces/call sites/test fixtures before this stage; no recovered source body found"
+}
