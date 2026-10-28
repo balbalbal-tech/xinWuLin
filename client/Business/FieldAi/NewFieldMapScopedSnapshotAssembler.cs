@@ -29,7 +29,9 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
  private void RetirePending(){pending=null;parts.Clear();pendingBytes=0;}
  internal NewFieldMapScopedPoll? BeginPoll(long generation,NewFieldMapScopedScope value,long worldRevision,double now)
  {
-  if(generation!=local||scope!=value||!Clock(now)||worldRevision<1||actors.Count==0||lives.Count!=actors.Count)return null;if(pending is not null&&now-sentAt<=500)return null;if(nextRequest==long.MaxValue){Clear();return null;}RetirePending();pending=new(4,NewConfiguredMapScopedFieldPresentation.Mode,++nextRequest,value,worldRevision,lastCue);sentAt=now;return pending;
+  // The same owned Main scope may advance authority while an older poll is in flight.
+  // Retire only that superseded request/partial batch; keep accepted frame/cue floors.
+  if(generation!=local||scope!=value||!Clock(now)||worldRevision<1||actors.Count==0||lives.Count!=actors.Count)return null;if(pending is{} held&&worldRevision<=held.WorldRevision&&now-sentAt<=500)return null;if(nextRequest==long.MaxValue){Clear();return null;}RetirePending();pending=new(4,NewConfiguredMapScopedFieldPresentation.Mode,++nextRequest,value,worldRevision,lastCue);sentAt=now;return pending;
  }
  internal NewFieldMapScopedBatch? Accept(long generation,NewFieldMapScopedScope value,long worldRevision,ReadOnlyMemory<byte> raw,double now)
  {
