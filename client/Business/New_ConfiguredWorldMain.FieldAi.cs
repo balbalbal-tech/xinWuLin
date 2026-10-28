@@ -21,10 +21,10 @@ public partial class NewConfiguredWorldMain
     {
         bool enabled=options?.FieldAiEnabled==true;if(fieldAiNotice is not null)fieldAiNotice.Visible=enabled;
         if(fieldAiNotice is not null)fieldAiNotice.Text=PlayerHealthEnabled?"NEW map3实验 · 会话生命100 / 接触伤害10（非原版）\n死亡须显式复活；重连满血/不扣经验物品是NEW规则":FieldAiNotice;
-        worldMap?.SetExperimentalMapLock(enabled?ActiveFieldMapId:null,enabled?ActiveFieldMapRestrictionNotice:"");
+        if(options?.FieldAiV4Enabled==true)worldMap?.SetExperimentalMapScope(AllowedFieldMapIds,FieldPortalTravelAllowed,ActiveFieldMapRestrictionNotice);else worldMap?.SetExperimentalMapLock(enabled?ActiveFieldMapId:null,enabled?ActiveFieldMapRestrictionNotice:"");
         if(options?.FieldAiV2Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text=$"NEW map3多原型实验 · 配置{fieldAiV2Policy?.Actors.Count??0}个原身份\n1184使用无赖占位动作，非原版模型/技能；完整分页后才显示\n"+(PlayerHealthEnabled?"会话生命100 / 接触伤害10（非原版）；死亡须显式复活":"当前测试未启用受伤；怪物不扣玩家HP");
         if(options?.FieldAiV3Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text="NEW map3全身份实验 · 164来源 / 156可追击 / 8静态木桩\n除已验证无赖外使用明确占位模型；木桩无攻击，腐尸源配置不重生\n"+(PlayerHealthEnabled?"会话生命100 / 接触伤害10（非原版）；死亡须显式复活":"当前测试未启用受伤；怪物不扣玩家HP");
-        if(options?.FieldAiV4Enabled==true&&fieldAiNotice is not null)fieldAiNotice.Text="NEW 会宁府 map93实验 · 55来源 / 55可追击 / 两片完整发布\n全部使用明确无赖占位模型/动作，非原版AI/技能\n当前测试未启用受伤；怪物不扣玩家HP；跨图禁用";
+        if(options?.FieldAiV4Enabled==true&&fieldAiNotice is not null){var member=fieldAiV4Policy;fieldAiNotice.Text=(member is null?"NEW 配置野外实验 · 等待当前地图准入":$"NEW map{member.MapId} · {member.Actors.Count}来源 / {member.DynamicActors}可追击 / {member.StaticActors}静态 / {NewConfiguredMapScopedFieldPresentation.PartsFor(member.Actors.Count)}片完整发布")+"\n按已验证资源或明确占位展示；非原GS AI/技能\n"+ActiveFieldMapRestrictionNotice;}
 
     }
     private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;

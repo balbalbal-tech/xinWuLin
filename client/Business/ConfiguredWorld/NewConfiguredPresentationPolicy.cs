@@ -61,12 +61,24 @@ public static class NewConfiguredPresentationPolicy
         row.ModelId == 4343 && row.ModelBindingVerified && row.ResourceName == Retained2009Resource &&
         (row.EntityId is >= 100035653 and <= 100035663 or >= 100035678 and <= 100035688 or >= 100035699 and <= 100035706) &&
         row.SourceId == row.EntityId - 100_000_000u;
+    // Exact 11 map93 source rows. Left direct node under the Bip001 bone attachment;
+    // right skin-joint attachment. Neither prop grants equipment/skill authority.
+    internal const string Retained2008Resource = "monster_10051";
+    internal const string Retained2008ModelPath = "res://assets/characters/monster_10051.gltf";
+    internal const string Retained2008LeftProp = "res://assets/characters/wea_monster_10051_box.gltf";
+    internal const string Retained2008RightProp = "res://assets/characters/wea_monster_10051_knife.gltf";
+    internal static bool IsConfiguredRetained2008(NewConfiguredEntityPresentation row) =>
+        row.ClientMapId == 93 && row.Role == "Monster" && row.PrototypeId == 2008 &&
+        row.ModelId == 4177 && row.ModelBindingVerified && row.ResourceName == Retained2008Resource &&
+        (row.EntityId is 100035664 or >= 100035668 and <= 100035673 or >= 100035695 and <= 100035698) &&
+        row.SourceId == row.EntityId - 100_000_000u;
     internal static bool IsConfiguredRetainedBody(NewConfiguredEntityPresentation row) =>
-        IsConfiguredRetained1184(row) || IsConfiguredRetained1185(row) || IsConfiguredRetained2009(row);
+        IsConfiguredRetained1184(row) || IsConfiguredRetained1185(row) || IsConfiguredRetained2009(row) || IsConfiguredRetained2008(row);
     internal static string? ConfiguredRetainedBodyPath(NewConfiguredEntityPresentation row) =>
         IsConfiguredRetained1184(row) ? Retained1184ModelPath :
         IsConfiguredRetained1185(row) ? Retained1185ModelPath :
-        IsConfiguredRetained2009(row) ? Retained2009ModelPath : null;
+        IsConfiguredRetained2009(row) ? Retained2009ModelPath :
+        IsConfiguredRetained2008(row) ? Retained2008ModelPath : null;
     // Independent role source contracts; never borrow Wulai or another prototype's clip identity.
     internal static string? RetainedRoleSource(string modelPath, string role) => (modelPath, role) switch
     {
@@ -78,7 +90,10 @@ public static class NewConfiguredPresentationPolicy
         (Retained1185ModelPath, "death") => "die_265",
         (Retained2009ModelPath, "idle") => "stand_422", (Retained2009ModelPath, "run") => "walk_229",
         (Retained2009ModelPath, "attack") => "act_183", (Retained2009ModelPath, "hurt") => "hit_103",
-        (Retained2009ModelPath, "death") => "die_175", _ => null
+        (Retained2009ModelPath, "death") => "die_175",
+        (Retained2008ModelPath, "idle") => "stand_484", (Retained2008ModelPath, "run") => "walk_291",
+        (Retained2008ModelPath, "attack") => "act_244", (Retained2008ModelPath, "hurt") => "hit_156",
+        (Retained2008ModelPath, "death") => "die_236", _ => null
     };
 
     public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
@@ -92,7 +107,7 @@ public static class NewConfiguredPresentationPolicy
             [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
             [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
             [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource,
-            [(1182, 4052)] = StaticWoodstakeResource, [(1184, 4050)] = Retained1184Resource, [(1185, 4060)] = Retained1185Resource, [(2009, 4343)] = Retained2009Resource
+            [(1182, 4052)] = StaticWoodstakeResource, [(1184, 4050)] = Retained1184Resource, [(1185, 4060)] = Retained1185Resource, [(2009, 4343)] = Retained2009Resource, [(2008, 4177)] = Retained2008Resource
         };
 
     // Exposes only the immutable pre-existing pair join, never a packet-selected
@@ -121,6 +136,10 @@ public static class NewConfiguredPresentationPolicy
             return IsConfiguredRetained2009(row)
                 ? new(expected, Retained2009ModelPath, false, "retained_converted_body_and_default4369:NEW_motion_presentation")
                 : Fallback("retained2009_outside_verified_source_scope");
+        if (expected == Retained2008Resource)
+            return IsConfiguredRetained2008(row)
+                ? new(expected, Retained2008ModelPath, false, "retained_converted_body_and_default3083_3082:NEW_motion_presentation")
+                : Fallback("retained2008_outside_verified_source_scope");
         if (expected == StaticWoodstakeResource)
             return IsConfiguredStaticWoodstake(row)
                 ? new(expected, StaticWoodstakeModelPath, false, "retained_converted_static_body:no_animation_binding")

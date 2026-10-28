@@ -120,10 +120,11 @@ if ($FieldAiV3) {
     $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map3-full-roster-field-fresh-v3','--configured-world-field-ai','NEW-map3-full-roster-field-presentation-v3','--configured-world-field-ai-policy',$FieldAiPolicy)
     $FieldAiClientArguments = @('--configured-world-field-ai','NEW-map3-full-roster-field-presentation-v3','--configured-world-field-ai-policy',$FieldAiPolicy)
 }
-# v4 is separate map93/full55 cue-only; no player-health authority.
+# V4 keeps its existing mode/profile; explicit current config owns required93 and optional9/39.
+$FieldBundleMapIds = @()
 if ($FieldAiV4) {
     if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-FieldAiV4 requires -ManualLevel -All31Combat -All31SourceMotion; use the existing server.bat/client.bat entry.' }
-    if ($StartMap -notin @(0,93)) { throw '-FieldAiV4 supports only NEW map93. Cross-map travel is disabled.' }
+    if ($StartMap -notin @(0,9,39,93)) { throw '-FieldAiV4 startup must be a current configured member (93, optionally9/39).' }
     if ([string]::IsNullOrWhiteSpace($FieldAiPolicy)) { throw '-FieldAiV4 requires -FieldAiPolicy pointing to a separate explicitly enabled policy JSON copy; the published policy remains disabled.' }
     if (-not [IO.Path]::IsPathRooted($FieldAiPolicy)) { $FieldAiPolicy = Join-Path $Root $FieldAiPolicy }
     $FieldAiPolicy = [IO.Path]::GetFullPath($FieldAiPolicy)
@@ -135,9 +136,18 @@ if ($FieldAiV4) {
     $policyEnabled = $policyConfig.PSObject.Properties['enabled']
     $policyProfile = $policyConfig.PSObject.Properties['profile']
     $policyVersion = $policyConfig.PSObject.Properties['version']
-    $policyMap = $policyConfig.PSObject.Properties['mapId']
-    if ($null -eq $policyEnabled -or $policyEnabled.Value -isnot [bool] -or -not $policyEnabled.Value -or $null -eq $policyProfile -or $policyProfile.Value -cne 'NEW-map93-full-roster-field-policy-v4' -or $null -eq $policyVersion -or $policyVersion.Value -ne 4 -or $null -eq $policyMap -or $policyMap.Value -ne 93) { throw 'Field v4 requires explicit enabled=true, version4, map93, and the NEW prototype-policy profile. Nothing was modified.' }
-    $StartMap = 93
+    $policyMaps = $policyConfig.PSObject.Properties['maps']
+    if ($null -eq $policyEnabled -or $policyEnabled.Value -isnot [bool] -or -not $policyEnabled.Value -or $null -eq $policyProfile -or $policyProfile.Value -cne 'NEW-map93-full-roster-field-policy-v4' -or $null -eq $policyVersion -or $policyVersion.Value -ne 4 -or $null -eq $policyMaps -or $policyMaps.Value -isnot [System.Array]) { throw 'Field v4 requires enabled=true, version4, the existing NEW profile, and maps[]; no old-file conversion is performed.' }
+    foreach ($member in $policyMaps.Value) {
+        if ($null -eq $member) { throw 'Field v4 contains a null map member.' }
+        $memberMap = $member.PSObject.Properties['mapId']
+        if ($null -eq $memberMap -or ($memberMap.Value -isnot [int] -and $memberMap.Value -isnot [long] -and $memberMap.Value -isnot [uint32]) -or $memberMap.Value -notin @(9,39,93)) { throw 'Field v4 map members are required93 and optional9/39 only.' }
+        $FieldBundleMapIds += [uint32]$memberMap.Value
+    }
+    if ($FieldBundleMapIds.Count -lt 1 -or $FieldBundleMapIds.Count -gt 3 -or 93 -notin $FieldBundleMapIds -or @($FieldBundleMapIds | Select-Object -Unique).Count -ne $FieldBundleMapIds.Count) { throw 'Field v4 requires one unique map93 member and at most optional9/39.' }
+    if ($StartMap -eq 0) { $StartMap = 93 }
+    if ($StartMap -notin $FieldBundleMapIds) { throw 'Field v4 StartMap is absent from the explicitly configured bundle.' }
+    if ($PlayerHealth -and $StartMap -ne 93) { throw 'PlayerHealth remains map93-only; every Travel is disabled in that mode.' }
     $FieldAiServerArguments = @('--configured-world-field-save-profile','NEW-map-scoped-full-roster-field-fresh-v4','--configured-world-field-ai','NEW-map93-full-roster-field-presentation-v4','--configured-world-field-ai-policy',$FieldAiPolicy)
     $FieldAiClientArguments = @('--configured-world-field-ai','NEW-map93-full-roster-field-presentation-v4','--configured-world-field-ai-policy',$FieldAiPolicy)
 }
@@ -184,7 +194,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map93-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map93-full-roster-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map93-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map-bundle-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -259,9 +269,11 @@ if ($FieldAiV3) {
     Write-Host "Both ends must use the same v3 policy semantics: $FieldAiPolicy"
 }
 if ($FieldAiV4) {
-    Write-Host 'NEW map93:55 source monsters / four source prototypes; two complete pose parts; all use explicit Wulai placeholder art and act274, not recovered original AI/skills.'
+    Write-Host "NEW configured field members: $($FieldBundleMapIds -join ','). Source identities: map93=55, map9=181(4 static), map39=254(4 static); complete2/6/8-part frames only."
+    Write-Host 'Verified model bindings or explicit placeholders preserve source identity; NEW chase/contact is not original GS AI or skill damage.'
     if (-not $PlayerHealth) { Write-Host 'Player health remains OFF unless explicitly selected with its version2 enabled configuration.' }
-    Write-Host 'Other maps disabled. NpcStatus remains a separate explicit option. Test with a fresh character; no save import, reset or migration.'
+    if ($PlayerHealth) { Write-Host 'HP mode admits only map93 and disables ALL Travel, even same-map requests.' } else { Write-Host 'Cue-only mode permits server-validated source/NEW-guide travel only between configured members; no remote teleport.' }
+    Write-Host 'NpcStatus remains a separate explicit option. Use a fresh character directory; no import, deletion, reset or migration.'
     Write-Host "Explicit enabled field-v4 policy (not modified): $FieldAiPolicy"
 }
 if ($PlayerHealth) {
@@ -295,7 +307,7 @@ if ($Quest1201) {
     Write-Host 'Requires a separate fresh save. No migration/reset. Windows local fixed NTFS only; process-crash contract, no power-loss guarantee. Windows execution NOT_RUN in cloud validation.'
 } else { Write-Host 'NPC source menus/dialogue are read-only previews. Quest accept/complete/rewards are not enabled by this entry.' }
 if (-not $NativeOnly -and -not $Combat1202) { Write-Host 'Maps 168 and 170 use NEW point-agent road navigation, not recovered original NavMesh. Existing saves are never migrated or reset.' }
-$IntegratedMaps = if ($FieldAiV4) { 1 } elseif ($FieldAiV3) { 1 } elseif ($FieldAi) { 1 } elseif ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
+$IntegratedMaps = if ($FieldAiV4) { if ($PlayerHealth) { 1 } else { $FieldBundleMapIds.Count } } elseif ($FieldAiV3) { 1 } elseif ($FieldAi) { 1 } elseif ($Combat1202) { 1 } elseif ($NativeOnly) { 29 } else { 31 }
 Write-Host "Currently integrated: $IntegratedMaps maps. Configuration catalog: 189 entries (not the original game's implemented-map total). Unmatched entries are configuration references, not proof that original-game maps are missing or unreleased."
 if ($Target -eq 'Server') {
     $project = Join-Path $Root 'server-business/Online/Jianxia2.BusinessHost.csproj'

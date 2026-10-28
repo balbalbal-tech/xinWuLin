@@ -44,12 +44,13 @@ public partial class NewConfiguredWorldMain
     // receipt owner BEFORE any replacement GUI, NPC, movement or attack intent. It consumes nothing.
     public override void _Input(InputEvent input)
     {
+        ObserveNpcApproachInput(input);
         if(options?.SourceMotionEnabled!=true&&options?.All31MotionEnabled!=true)return;
         if(input is InputEventMouseButton{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false}||
             input is InputEventScreenTouch{Pressed:true})CancelSourceMotion();
     }
     public override void _Notification(int what)
     {
-        if(what==NotificationWMWindowFocusOut||what==NotificationWMCloseRequest)CancelSourceMotion();
+        if(what==NotificationWMWindowFocusOut||what==NotificationWMCloseRequest){CancelNpcApproach();CancelSourceMotion();}
     }
 }

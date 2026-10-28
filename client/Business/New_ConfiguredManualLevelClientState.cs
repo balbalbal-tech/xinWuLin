@@ -7,14 +7,25 @@ public sealed class NewConfiguredManualLevelClientState
 {
  private sealed record Issued(NewManualLevelRequest Request,NewManualClientContext Context,NewManualLevelState? Before,long At);
  private readonly TimeProvider clock;private readonly Dictionary<long,Issued> requests=new();private readonly HashSet<Guid> retired=new();
- private bool genericTalk1204;
+ private bool genericTalk1204;private bool strictEntryReplies;private const int MaximumRetiredReads=16;private readonly Dictionary<long,Issued> retiredReads=new();
  private long local,server,sequence,promptAt;private string character="";private bool visualWanted;private NewManualLevelPrompt? prompt;private NewManualLevelState? promptState;
  public NewManualLevelState? Last{get;private set;}public bool Faulted{get;private set;}public bool ForegroundPending=>requests.Values.Any(x=>x.Request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm);public bool ConfirmPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Confirm);public bool ReadPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Read);
  public NewConfiguredManualLevelClientState(TimeProvider? time=null){clock=time??TimeProvider.System;}
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private bool Current(NewManualClientContext c)=>!Faulted&&c.LocalConnection==local&&c.ServerConnection==server&&local>0&&server>0&&c.MapId>0&&c.MapEpoch>0&&c.WorldRevision>0;
  public void Authenticate(NewManualClientContext c,bool genericTalk1204=false){if(c.LocalConnection<=local||c.ServerConnection<=0)throw new InvalidDataException("manual_client_new_authenticated_join");Invalidate();this.genericTalk1204=genericTalk1204;local=c.LocalConnection;server=c.ServerConnection;Faulted=false;}
- public void Invalidate(){RetirePrompt();requests.Clear();Last=null;character="";visualWanted=false;}
+ // Entry changes retire only reads; written Open/Confirm outcomes retain normal reconciliation.
+ // The bounded association is scoped to this authenticated connection, not an arbitrary stale ID grant.
+ public void RetireBackgroundReads()
+ {
+  strictEntryReplies=true;
+  foreach(var pair in requests.Where(x=>x.Value.Request.Operation==NewManualLevelOperation.Read).ToArray())
+  {
+   if(retiredReads.Count>=MaximumRetiredReads)retiredReads.Remove(retiredReads.Keys.Min());
+   retiredReads.Add(pair.Key,pair.Value);requests.Remove(pair.Key);
+  }
+ }
+ public void Invalidate(){strictEntryReplies=false;retiredReads.Clear();RetirePrompt();requests.Clear();Last=null;character="";visualWanted=false;}
  private void RetirePrompt(){if(prompt is not null)retired.Add(prompt.Capability);prompt=null;promptState=null;}
  private NewManualLevelRequest? Issue(NewManualClientContext c,NewManualLevelOperation op,Guid token=default)
  {if(!Current(c)||requests.Count>=8)return null;var q=new NewManualLevelRequest(1,checked(++sequence),c.MapId,c.MapEpoch,c.WorldRevision,op,token);requests.Add(q.RequestId,new(q,c,Last,clock.GetTimestamp()));return q;}
@@ -43,7 +54,16 @@ public sealed class NewConfiguredManualLevelClientState
  {try{return ReceiveCore(opcode,reply,current);}catch{Faulted=true;Last=null;visualWanted=false;requests.Clear();RetirePrompt();throw;}}
  private NewManualClientDelivery ReceiveCore(ushort opcode,NewManualLevelReply reply,NewManualClientContext current)
  {
-  if(!Current(current)||!requests.TryGetValue(reply.RequestId,out var issued))return new("Ignored","retired_request_or_connection");
+  if(!Current(current))return new("Ignored","retired_request_or_connection");
+  if(retiredReads.TryGetValue(reply.RequestId,out var read))
+  {
+   if(opcode!=NewConfiguredManualLevelProtocol.State||reply.Prompt is not null||reply.Receipt is not null)throw new InvalidDataException("manual_retired_read_reply_shape");
+   if(reply.Accepted){if(reply.Code!="state"||reply.State is not{} value)throw new InvalidDataException("manual_retired_read_reply_kind");_=Validate(value,read);}
+   else if(reply.State is not null||reply.Code!="world_or_owner")throw new InvalidDataException("manual_retired_read_rejection_shape");
+   return new("Ignored","retired_entry_read");
+  }
+  if(!requests.TryGetValue(reply.RequestId,out var issued))
+  {if(strictEntryReplies)throw new InvalidDataException("manual_entry_unknown_reply");return new("Ignored","retired_request_or_connection");}
   if(opcode!=(issued.Request.Operation==NewManualLevelOperation.Read?NewConfiguredManualLevelProtocol.State:NewConfiguredManualLevelProtocol.Reply))throw new InvalidDataException("manual_client_reply_opcode");
   requests.Remove(reply.RequestId);
   if(!reply.Accepted)

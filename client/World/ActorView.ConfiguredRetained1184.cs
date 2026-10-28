@@ -216,22 +216,24 @@ public partial class ActorView
                 !mesh.Node.Transform.IsEqualApprox(mesh.Transform)) return false;
         return true;
     }
-    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body();
+    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body();
     private bool HasConfiguredRetainedBodyRole(string role)
     {
         var owner = HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
             HasConfiguredRetained1185Body() ? _configuredRetained1185 :
-            HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner : null;
+            HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner :
+            HasConfiguredRetained2008Body() ? _configuredRetained2008!.BodyOwner : null;
         if (owner is null) return false;
         foreach (var value in owner.Roles)
             if (value.Name == role) return RetainedRoleValid(owner.Body, owner.Root, value.Animation) &&
-                (_configuredRetained2009 is null || Retained2009SocketTracks(owner, value.Animation, _configuredRetained2009.Socket));
+                (_configuredRetained2009 is null || Retained2009SocketTracks(owner, value.Animation, _configuredRetained2009.Socket)) &&
+                (_configuredRetained2008 is null || Retained2008SocketTracks(_configuredRetained2008, value));
         return false;
     }
     // Keep the established wrapper and generated method surface for existing consumers.
     private bool HasConfiguredRetained1184Role(string role) => HasConfiguredRetained1184Body() && HasConfiguredRetainedBodyRole(role);
     private bool AllowsConfiguredWulaiFallback() => !_configuredRetainedBodyWasBound &&
-        _configuredRetained1184 is null && _configuredRetained1185 is null && _configuredRetained2009 is null && NativePresentation &&
+        _configuredRetained1184 is null && _configuredRetained1185 is null && _configuredRetained2009 is null && _configuredRetained2008 is null && NativePresentation &&
         ModelPath == NewWorldSourceMotionAssets.WulaiModel && RetainedLive(this) && RetainedLive(_model) && RetainedLive(_anim) &&
         IsAncestorOf(_model!) && _model!.IsAncestorOf(_anim!) && NewWorldSourceMotionAssets.ExactWulai(_model);
     private string ConfiguredRetainedRoleSource(string role) => HasConfiguredRetainedBody() ?
@@ -242,6 +244,16 @@ public partial class ActorView
         if (NewConfiguredPresentationPolicy.IsConfiguredRetainedBody(source) && wireKind == "NEW-Wulai-placeholder")
             return ModelPath == NewConfiguredPresentationPolicy.ConfiguredRetainedBodyPath(source) && HasConfiguredRetainedBody() ||
                 AllowsConfiguredWulaiFallback();
+        // This experimental wire tag names the presentation route, not the source identity.
+        // Exact original Wulai remains non-fallback; all current native body/player ownership
+        // checks (including never downgrading a previously retained owner) still apply.
+        if (wireKind == "NEW-Wulai-placeholder" && source.Role == "Monster" &&
+            source.PrototypeId == NewConfiguredPresentationPolicy.WulaiPrototypeId &&
+            source.ModelId == NewConfiguredPresentationPolicy.WulaiModelId &&
+            source.ModelBindingVerified && source.ResourceName == NewConfiguredPresentationPolicy.WulaiResource &&
+            !choice.IsFallback && choice.ResourceName == NewConfiguredPresentationPolicy.WulaiResource &&
+            choice.ModelPath == NewConfiguredPresentationPolicy.WulaiModelPath)
+            return ModelPath == NewConfiguredPresentationPolicy.WulaiModelPath && AllowsConfiguredWulaiFallback();
         return AllowsConfiguredWulaiFallback() && ModelPath == choice.ModelPath &&
             !(wireKind == "SourceBoundOriginal" && choice.IsFallback) &&
             !(wireKind == "NEW-Wulai-placeholder" && !choice.IsFallback);

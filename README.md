@@ -250,22 +250,22 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 
 已完成真实程序集组件与本地TCP受控验收：六片/完整164、木桩受击仍静止无攻击、动态怪死亡/真实30秒重生、HP死亡及明确复活、v1/v2/普通旧模式隔离。头less Actor57项与TCP41+24+30项各有独立范围；不代表Windows运行、GPU画面、原版AI、全地图地形或每个原型完整生命周期全部验收。启动脚本仅静态验证，尚无Windows执行声明。
 
-## 显式 NEW 会宁府 map93 实验（Field V4，默认关闭）
+## 显式 NEW 配置野外地图组（Field V4，默认关闭）
 
-`-FieldAiV4` 与旧 `-FieldAi` / `-FieldAiV2` / `-FieldAiV3` 互斥；普通 BAT 默认行为不变，不新增 BAT。固定 map93 的55个原来源实体、四原型2006/2007/2008/2009采用明确 NEW 追击/反击表现；两片32+23完整后才显示姿态，半帧不移动。所有55个仍保留原身份，但显示无赖占位模型及 act274，来源 act123/122/244/183 仅为独立元数据，**不是原模型、原AI、技能等级或伤害公式恢复**。
+仍用现有 `-FieldAiV4 -FieldAiPolicy`，与其他 Field 选项及 Generic1204 显式互斥；不新增模式版本或 BAT。配置改为 `maps[{mapId,rules}]`：必须保留地图93，可选择加入9/39。完整原来源数量分别为55、181、254；9与39各含4个静止且无攻击的来源木桩。客户端分别等待完整2/6/8片，不按接收数量猜完整名单。保留原身份；已验证模型绑定或明确占位均不代表恢复原GS AI/技能伤害。
 
-复制 `config/new-configured-world/field-prototype-policy.new.v4.json` 为独立副本，仅在副本设置 `enabled=true`，两端使用相同副本；发布文件始终默认false：
+复制 `config/new-configured-world/field-prototype-policy.new.v4.json` 到独立副本，只在副本设置 `enabled=true`，双端使用同一语义配置；发布文件默认false。普通两BAT仍出生泉州25，此显式测试默认出生93，可用 `-StartMap 9` 或39选择已配置成员：
 
 ```powershell
 .\server.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
 .\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
 ```
 
-入口固定起始地图93，跨图关闭。V4默认仍是无玩家受伤的表现模式；只有另加下面的map-owned健康开关与version2启用配置才启用玩家生命。不会隐式升级；`-NpcStatus`仍为独立选择。既有玩家普通攻击路线不换为假技能入口。
+无玩家受伤的cue-only模式，可通过本图真实传送NPC或明确NEW「四海传送使」，步行到1.8米内并等待服务器确认后在已配置成员之间移动。不是世界地图远程传送，不开放未配置地图；原GS传送规则尚未恢复。另加下节玩家生命选项后**仅允许93且禁全部Travel**，包括同图请求，防止切图重置会话HP。NPC状态仍为独立选项。
 
-默认独立目录 `runtime/saves-new-world-map93-full-roster-v4-schema5`。实际存档标识绑定 map-scoped v4 domain 身份；普通、旧v1/v2/v3或不同策略存档不迁移、不重置。显式 `-SaveDirectory` 也必须使用对应策略的新目录。PowerShell仅便捷预检，实际双端严格解析及服务端身份验证才是权威。
+cue-only默认新目录为 `runtime/saves-new-world-map-bundle-v4-schema5`。测试请新建人物，必要时两端传相同 `-SaveDirectory` 新路径；不会删除、导入、迁移或重置已有存档。当前版本自己的保存恢复、同root XP及owner/重放约束仍生效。保留历史V4协议/profile命名不代表旧配置兼容；不再接受旧单 `mapId` 文档。
 
-脚本只做静态审查，未声明Windows执行或GPU画面验收。map93组件/网络验收应按随发布的具体QA范围阅读，不等于全地图地形、原版AI或所有原型完整生命周期验收。
+PowerShell只是便捷预检，实际双端严格来源解析、bundle/member身份和服务端门禁才是权威。脚本未在Windows执行；组件或本地网络验收不等同GPU画面、全部NPC可达或各原型全生命周期验收，具体范围见本次QA。
 
 ## NEW map93 玩家生命（map-owned V2，显式选择）
 

@@ -1,15 +1,18 @@
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business.FieldAi;
 
-// Isolated cue-only map93 assembler. Main still enforces negotiated transport/entry scope; HP is forbidden.
+// Current owned-member assembler. Main enforces negotiated transport/entry scope and HP travel containment.
 // Complete source closure precedes current-life filtering; partial packets never move actors.
 internal sealed class NewFieldMapScopedSnapshotAssembler
 {
  private NewFieldMapScopedScope? scope,remembered;private long local,nextRequest,lastFrame,lastCue;private double lastTime=-1,sentAt;private int pendingBytes;private NewFieldMapScopedPoll? pending;
  private readonly Dictionary<uint,NewFieldMapScopedActor> actors=new();private readonly Dictionary<uint,NewFieldMapScopedLife> lives=new();private readonly Dictionary<uint,NewFieldMapScopedPose> current=new();private readonly Dictionary<uint,double> times=new();private readonly Dictionary<int,NewFieldMapScopedFramePart> parts=new();
- internal void Bind(long generation,NewFieldMapScopedScope value,IReadOnlyCollection<NewFieldMapScopedActor> sourceActors)
+ internal void Bind(long generation,NewFieldMapScopedScope value,NewMapScopedFieldPolicySet member)
  {
-  NewConfiguredMapScopedFieldPresentation.Validate(value);if(generation<1||sourceActors.Count!=55||sourceActors.Any(x=>x is null)||sourceActors.Select(x=>x.EntityId).Distinct().Count()!=55)throw new InvalidDataException("field_map_scoped_client_bind");foreach(var a in sourceActors)NewConfiguredMapScopedFieldPresentation.Validate(a);if(sourceActors.Count(x=>x.MotionKind=="Static")!=0||sourceActors.Count(x=>x.Attack is not null)!=55)throw new InvalidDataException("field_map_scoped_classification_closure");
+  ArgumentNullException.ThrowIfNull(member);NewConfiguredMapScopedFieldPresentation.Validate(value);
+  if(generation<1||!member.Enabled||member.MapId!=value.MapId||member.Identity!=value.PolicyIdentity||member.Actors.Count is <1 or >NewConfiguredMapScopedFieldPresentation.MaximumActors)throw new InvalidDataException("field_map_scoped_client_bind");
+  var sourceActors=member.Actors.Values.OrderBy(x=>x.Identity.EntityId).Select(x=>{var s=x.Presentation;var a=s.Attack;return new NewFieldMapScopedActor(s.EntityId,s.PrototypeId,s.SourceModelId,s.SourceX,s.SourceZ,s.SourceRespawn,s.MotionKind,s.PresentationKind,a is null?null:new(a.DisplaySpellId,a.SourceLevelRecordId,a.AnimationKey,a.SourceAnimation));}).ToArray();
+  if(sourceActors.Length!=member.Actors.Count||sourceActors.Select(x=>x.EntityId).Distinct().Count()!=sourceActors.Length||sourceActors.Count(x=>x.MotionKind=="Static")!=member.StaticActors||sourceActors.Count(x=>x.Attack is not null)!=member.DynamicActors)throw new InvalidDataException("field_map_scoped_classification_closure");foreach(var a in sourceActors)NewConfiguredMapScopedFieldPresentation.Validate(a);
   Clear();if(remembered!=value||local!=generation){lastFrame=lastCue=0;remembered=value;}local=generation;scope=value;foreach(var a in sourceActors)actors.Add(a.EntityId,a);
  }
  internal void ObserveHealth(long generation,NewFieldMapScopedScope value,IReadOnlyCollection<NewFieldMapScopedLife> admitted)
@@ -17,8 +20,8 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
   if(generation!=local||scope!=value)return;
   // Existing API consumes a full published health snapshot, not wire deltas. Own the batch and
   // validate all rows first: a late regression/foreign/duplicate must not update an earlier row.
-  ArgumentNullException.ThrowIfNull(admitted);if(admitted.Count!=55)throw new InvalidDataException("field_map_scoped_health_closure");var selected=admitted.ToArray();
-  if(selected.Length!=55||selected.Any(x=>x is null)||selected.Select(x=>x.EntityId).Distinct().Count()!=55||!actors.Keys.ToHashSet().SetEquals(selected.Select(x=>x.EntityId))||selected.Any(x=>x.Generation<1||x.TargetRevision<1))throw new InvalidDataException("field_map_scoped_health_closure");
+  ArgumentNullException.ThrowIfNull(admitted);if(admitted.Count!=actors.Count||actors.Count==0)throw new InvalidDataException("field_map_scoped_health_closure");var selected=admitted.ToArray();
+  if(selected.Length!=actors.Count||selected.Any(x=>x is null)||selected.Select(x=>x.EntityId).Distinct().Count()!=actors.Count||!actors.Keys.ToHashSet().SetEquals(selected.Select(x=>x.EntityId))||selected.Any(x=>x.Generation<1||x.TargetRevision<1))throw new InvalidDataException("field_map_scoped_health_closure");
   foreach(var row in selected)if(lives.TryGetValue(row.EntityId,out var old)&&(row.Generation<old.Generation||row.Generation==old.Generation&&row.TargetRevision<old.TargetRevision))throw new InvalidDataException("field_map_scoped_health_regression");
   foreach(var row in selected){lives.TryGetValue(row.EntityId,out var old);if(old!=row){current.Remove(row.EntityId);times.Remove(row.EntityId);}lives[row.EntityId]=row;}
  }
@@ -26,16 +29,17 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
  private void RetirePending(){pending=null;parts.Clear();pendingBytes=0;}
  internal NewFieldMapScopedPoll? BeginPoll(long generation,NewFieldMapScopedScope value,long worldRevision,double now)
  {
-  if(generation!=local||scope!=value||!Clock(now)||worldRevision<1||lives.Count!=55)return null;if(pending is not null&&now-sentAt<=500)return null;if(nextRequest==long.MaxValue){Clear();return null;}RetirePending();pending=new(4,NewConfiguredMapScopedFieldPresentation.Mode,++nextRequest,value,worldRevision,lastCue);sentAt=now;return pending;
+  if(generation!=local||scope!=value||!Clock(now)||worldRevision<1||actors.Count==0||lives.Count!=actors.Count)return null;if(pending is not null&&now-sentAt<=500)return null;if(nextRequest==long.MaxValue){Clear();return null;}RetirePending();pending=new(4,NewConfiguredMapScopedFieldPresentation.Mode,++nextRequest,value,worldRevision,lastCue);sentAt=now;return pending;
  }
  internal NewFieldMapScopedBatch? Accept(long generation,NewFieldMapScopedScope value,long worldRevision,ReadOnlyMemory<byte> raw,double now)
  {
   // Decode owns strings/arrays and enforces the actual raw length, not a caller supplied estimate.
   var part=NewConfiguredMapScopedFieldPresentation.Decode(raw);if(generation!=local||scope!=value||!Clock(now)||pending is not{} request)return null;if(part.RequestId!=request.RequestId||part.Scope!=value)return null;
   if(now-sentAt>500||part.WorldRevision!=worldRevision||part.WorldRevision!=request.WorldRevision||part.FrameSequence<=lastFrame){RetirePending();return null;}
+  if(part.TotalActors!=actors.Count||part.PartCount!=NewConfiguredMapScopedFieldPresentation.PartsFor(actors.Count))throw new InvalidDataException("field_map_scoped_member_count_not_wire_grant");
   if(parts.ContainsKey(part.PartIndex)||parts.Values.Any(x=>x.FrameSequence!=part.FrameSequence||x.PartCount!=part.PartCount||x.TotalActors!=part.TotalActors))throw new InvalidDataException("field_map_scoped_part_alias_or_duplicate");pendingBytes=checked(pendingBytes+raw.Length);if(pendingBytes>NewConfiguredMapScopedFieldPresentation.MaximumFrameBytes){RetirePending();throw new InvalidDataException("field_map_scoped_assembled_raw_budget");}
-  parts.Add(part.PartIndex,part);if(parts.Count!=2)return null;var all=parts.OrderBy(x=>x.Key).SelectMany(x=>x.Value.Poses).ToArray();var cues=parts.Values.SelectMany(x=>x.Cues).OrderBy(x=>x.Sequence).ToArray();RetirePending();
-  if(all.Length!=55||all.Select(x=>x.EntityId).Distinct().Count()!=55||!actors.Keys.ToHashSet().SetEquals(all.Select(x=>x.EntityId))||cues.Length>55||cues.Select(x=>x.Sequence).Distinct().Count()!=cues.Length)throw new InvalidDataException("field_map_scoped_complete_source_closure");
+  parts.Add(part.PartIndex,part);if(parts.Count!=NewConfiguredMapScopedFieldPresentation.PartsFor(actors.Count))return null;var all=parts.OrderBy(x=>x.Key).SelectMany(x=>x.Value.Poses).ToArray();var cues=parts.Values.SelectMany(x=>x.Cues).OrderBy(x=>x.Sequence).ToArray();RetirePending();
+  if(all.Length!=actors.Count||all.Select(x=>x.EntityId).Distinct().Count()!=actors.Count||!actors.Keys.Order().SequenceEqual(all.Select(x=>x.EntityId))||cues.Length>actors.Count||cues.Select(x=>x.Sequence).Distinct().Count()!=cues.Length)throw new InvalidDataException("field_map_scoped_complete_source_closure");
   var accepted=new Dictionary<uint,NewFieldMapScopedPose>();foreach(var p in all)
   {
    var source=actors[p.EntityId];if(p.PrototypeId!=source.PrototypeId||p.SourceModelId!=source.SourceModelId||p.MotionKind!=source.MotionKind||p.PresentationKind!=source.PresentationKind)throw new InvalidDataException("field_map_scoped_source_presentation_alias");

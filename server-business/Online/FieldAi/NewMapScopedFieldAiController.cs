@@ -47,7 +47,7 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
         ArgumentNullException.ThrowIfNull(owner);ArgumentNullException.ThrowIfNull(navigation);
         ArgumentNullException.ThrowIfNull(authenticatedOwnerLease);ArgumentNullException.ThrowIfNull(currentAuthenticatedOwner);
         ArgumentNullException.ThrowIfNull(policySet);policy.Validate();
-        if(!policySet.Enabled||policySet.MapId!=NewMapScopedFieldPolicySet.PilotMapId)throw new InvalidDataException("NEW_map_scoped_explicit_enabled_policy_required");
+        if(!policySet.Enabled)throw new InvalidDataException("NEW_map_scoped_explicit_enabled_policy_required");
         if(connectionGeneration<1)throw new InvalidDataException("NEW_field_ai_connection");
         gate=serializedHostGate;core=combat;this.owner=owner;this.navigation=navigation;lease=authenticatedOwnerLease;
         this.connectionGeneration=connectionGeneration;readOwner=currentAuthenticatedOwner;this.policySet=policySet;clock=time??TimeProvider.System;started=clock.GetTimestamp();lastTimestamp=started;
@@ -73,7 +73,7 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
             var selection=canonical with{Identity=target.Identity};
             slots.Add(target.Identity.EntityId,new(target,navigation.Contains(mapId,target.Identity.X,target.Identity.Z),selection,settings));
         }
-        if(slots.Count!=policySet.Actors.Count||slots.Count!=NewMapScopedFieldPolicySet.RequiredActors)throw new InvalidDataException("NEW_map_scoped_actor_budget");
+        if(slots.Count!=policySet.Actors.Count||slots.Count is <1 or >NewMapScopedFieldPolicySet.MaximumActors)throw new InvalidDataException("NEW_map_scoped_actor_budget");
         lock(gate){if(!TryOwner(false,out _))throw new InvalidDataException("NEW_field_ai_authenticated_owner_required");}
     }
     private bool Eligible(MonsterRow row)=>row.MapId==mapId&&row.RuntimeMapId==1_000_000+mapId&&

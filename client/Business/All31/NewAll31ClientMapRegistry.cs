@@ -89,7 +89,7 @@ public sealed class NewAll31ClientMapRegistry
  {
   if(mode!=Jianxia2.Shared.ConfiguredWorld.NewConfiguredMapScopedFieldPresentation.Mode)throw new InvalidDataException("field_map_scoped_registry_explicit_mode");
   var identity=FieldAi.NewFieldMapScopedClientMapIdentity.Create(registry,policy);
-  return new(registry,93,identity.SubsetSha256){RuntimePrototypePolicyId=identity.PolicyId};
+  return new(registry,policy.MapId,identity.SubsetSha256){RuntimePrototypePolicyId=identity.PolicyId};
  }
  private NewAll31ClientMapRegistry(All31Registry registry,uint mapId,string fieldSubset):this(registry,mapId){SubsetSha256=fieldSubset;}
  public string ReadOnlyReason(uint id)=>ReadOnly.TryGetValue(id,out var row)?(row.SourceUndead?"来源标记不死：当前NEW模式只读，不生成HP或击杀":"来源标记不可参战：当前NEW模式只读，不生成HP或击杀"):"当前地图没有此可攻击来源实体";

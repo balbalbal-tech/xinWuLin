@@ -50,7 +50,7 @@ internal sealed class NewFieldPlayerHealthConfiguration
   var rules=new Dictionary<uint,PrototypeDamage>();
   if(mapOwned)
   {
-   var expected=NewMapScopedFieldPolicySet.RetainedBindings().ToDictionary(x=>x.PrototypeId,x=>x.ModelId);
+   var expected=NewMapScopedFieldPolicyBundle.RetainedHealthMap93Bindings().ToDictionary(x=>x.PrototypeId,x=>x.ModelId);
    var rows=root.GetProperty("prototypeDamageRules");
    if(rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength()!=expected.Count)throw new InvalidDataException("player_health_damage_source_closure");
    foreach(var row in rows.EnumerateArray())

@@ -6,22 +6,59 @@ namespace Jianxia2.Client.Business;
 
 public partial class NewConfiguredWorldMain
 {
- private NewMapScopedFieldPolicySet? fieldAiV4Policy;private readonly NewFieldMapScopedSnapshotAssembler fieldAiV4=new();private NewFieldMapScopedScope? fieldAiV4Scope;private double fieldAiV4PollAt=-1;
+ private readonly NewConfiguredFieldManualEntryGate fieldManualEntry=new();
+ private NewConfiguredFieldManualEntryOwner? FieldManualOwner=>options?.FieldAiV4Enabled==true&&position is{} p&&guideServerGeneration>0?new(generation,connection,guideServerGeneration,p.ClientMapId,p.MapEpoch):null;
+ private bool FieldManualEntryAllowsIssue=>options?.FieldAiV4Enabled!=true||FieldManualOwner is{} owner&&ready&&!travelSent&&fieldManualEntry.CanIssue(owner);
+ private void BeginFieldManualEntry(){if(FieldManualOwner is{} owner)fieldManualEntry.Enter(owner);}
+ private void AcknowledgeFieldManualEntry(){if(FieldManualOwner is{} owner)fieldManualEntry.Acknowledge(owner);}
+ private void ClearFieldManualEntry(){fieldManualEntry.Clear();if(options?.FieldAiV4Enabled==true)manualLevel?.SuspendWorldEntryReads();}
+ private bool BeginFieldManualTravel()
+ {
+  if(options?.FieldAiV4Enabled!=true)return true;
+  if(FieldManualOwner is not{} owner||position is null||!manualLevel.CanEnterWorld||!fieldManualEntry.BeginTravel(owner,position.Revision))return false;
+  manualLevel.SuspendWorldEntryReads();return true;
+ }
+ private string FieldManualRecoveryNotice=>fieldManualEntry.RecoveryRequired?"；旅行结果未能归属，操作仍锁定；请显式重连读取权威位置":"";
+ private bool ObserveFieldManualRejection(NewConfiguredWorldRejected rejected)
+ {
+  if(options?.FieldAiV4Enabled!=true||!fieldManualEntry.Travelling)return true;
+  return FieldManualOwner is{} owner&&rejected.NpcRequestId is null&&rejected.MapEpoch==owner.MapEpoch&&fieldManualEntry.Reject(owner,rejected.Revision,rejected.Code);
+ }
+ private void ObserveFieldManualPosition()
+ {if(FieldManualOwner is{} owner&&position is{} p&&fieldManualEntry.ObserveState(owner,p.Revision))manualLevel.RequestRefresh();}
+ private NewMapScopedFieldPolicyBundle? fieldAiV4Bundle;
+ private NewMapScopedFieldPolicySet? fieldAiV4Policy=>position is{} p&&fieldAiV4Bundle is{} b&&b.Maps.TryGetValue(p.ClientMapId,out var member)?member:null;private readonly NewFieldMapScopedSnapshotAssembler fieldAiV4=new();private NewFieldMapScopedScope? fieldAiV4Scope;private double fieldAiV4PollAt=-1;
  private readonly Dictionary<uint,ActorView> fieldAiV4Actors=new();
- // Four exact map93 source associations; all remain explicit Wulai placeholders.
- // No original AI assignment or damage formula is inferred from cover metadata.
- private uint ActiveFieldMapId=>options?.FieldAiV4Enabled==true?93u:3u;
- private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW 会宁府 map93实验：会话生命100 / 接触伤害由服务器按原型配置（默认10）；跨图已禁用":"NEW 会宁府 map93实验：跨图已禁用；当前测试未启用受伤"):FieldMapRestrictionNotice;
+ // Bundle identity negotiates configuration; each active scope binds its exact local member.
+ private uint ActiveFieldMapId=>options?.FieldAiV4Enabled==true?position?.ClientMapId??93u:3u;
+ private bool FieldMapAllowed(uint id)=>options?.FieldAiEnabled!=true||(options.FieldAiV4Enabled?fieldAiV4Bundle?.Maps.ContainsKey(id)==true&&(!PlayerHealthEnabled||id==93):id==3);
+ private bool FieldPortalTravelAllowed=>options?.FieldAiEnabled!=true||options.FieldAiV4Enabled&&!PlayerHealthEnabled&&fieldAiV4Bundle?.Enabled==true;
+ private uint[] AllowedFieldMapIds=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?new uint[]{93}:fieldAiV4Bundle?.Maps.Keys.Order().ToArray()??new uint[]{93}):new uint[]{3};
+ private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW map93生命实验：会话生命100 / 接触伤害由服务器按原型配置；所有跨图操作禁用":"NEW 配置野外范围："+string.Join(" / ",AllowedFieldMapIds.Select(id=>"map"+id))+"；须到传送NPC并由服务器确认，未启用玩家受伤"):FieldMapRestrictionNotice;
+ private bool FieldPortalMemberAllowed(NewConfiguredPortal portal)=>FieldPortalTravelAllowed&&FieldMapAllowed(portal.SourceClientMapId)&&FieldMapAllowed(portal.TargetClientMapId);
+ private void ValidateFieldRosterScope(NewConfiguredWorldRosterPage page)
+ {
+  if(options?.FieldAiEnabled!=true)return;
+  if(page.Page==0&&!page.PlayableMapIds.SequenceEqual(AllowedFieldMapIds))throw new InvalidDataException("field_configured_playable_members_mismatch");
+  if(!FieldPortalTravelAllowed&&page.Portals.Length!=0||page.Portals.Any(p=>p is null||p.Portal is null||p.Portal.SourceClientMapId!=position?.ClientMapId||!FieldPortalMemberAllowed(p.Portal)))throw new InvalidDataException("field_configured_portal_members_mismatch");
+ }
  private static NewFieldMapScopedActor MapScopedWireActor(NewMapScopedFieldActor source)
  {var a=source.Attack;return new(source.EntityId,source.PrototypeId,source.SourceModelId,source.SourceX,source.SourceZ,source.SourceRespawn,source.MotionKind,source.PresentationKind,a is null?null:new(a.DisplaySpellId,a.SourceLevelRecordId,a.AnimationKey,a.SourceAnimation));}
  private void ConfigureFieldAiV4()
  {
-  ClearFieldAiV4Map();fieldAiV4Policy=null;if(options?.FieldAiV4Enabled!=true)return;
+  ClearFieldAiV4Map();fieldAiV4Bundle=null;if(options?.FieldAiV4Enabled!=true)return;
   if(all31Registry is null||options.FieldAiPolicyFile is not{} path||!Path.IsPathFullyQualified(path)||(System.IO.File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("field_map_scoped_policy_file");
-  using var f=new FileStream(path,FileMode.Open,System.IO.FileAccess.Read,FileShare.Read);if(f.Length is <1 or >NewMapScopedFieldPolicySet.MaximumBytes)throw new InvalidDataException("field_map_scoped_policy_budget");var bytes=new byte[(int)f.Length];f.ReadExactly(bytes);if(f.ReadByte()!=-1)throw new InvalidDataException("field_map_scoped_policy_changed");
-  var policy=NewMapScopedFieldPolicySet.Parse(bytes,all31Registry,NewMapScopedFieldPolicySet.RetainedBindings());
-  // Generic format supports additional retained scopes; current fresh runtime profile is map93 only.
-  if(!policy.Enabled||policy.MapId!=93)throw new InvalidDataException("field_map_scoped_explicit_enabled_current_map93_required");fieldAiV4Policy=policy;_=CreateFieldAiV4CombatRegistry();
+  using var f=new FileStream(path,FileMode.Open,System.IO.FileAccess.Read,FileShare.Read);if(f.Length is <1 or >NewMapScopedFieldPolicyBundle.MaximumBytes)throw new InvalidDataException("field_map_scoped_policy_budget");var bytes=new byte[(int)f.Length];f.ReadExactly(bytes);if(f.ReadByte()!=-1)throw new InvalidDataException("field_map_scoped_policy_changed");
+  var bundle=NewMapScopedFieldPolicyBundle.Parse(bytes,all31Registry);
+  if(!bundle.Enabled||options.GenericTalkEnabled||!bundle.OwnsRegistry(all31Registry))throw new InvalidDataException("field_bundle_explicit_enabled_non_generic_required");
+  foreach(var member in bundle.Maps.Values)
+  {
+   var row=configuration?.Maps.SingleOrDefault(x=>x.ClientMapId==member.MapId)??throw new InvalidDataException("field_bundle_member_not_local_catalog");
+   NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options.NavigationUse);
+   if(!navigationIdentities.ContainsKey(member.MapId))throw new InvalidDataException("field_bundle_member_navigation_missing");
+   _=NewAll31ClientMapRegistry.ForMapScopedFieldV4(all31Registry,NewConfiguredMapScopedFieldPresentation.Mode,member);
+  }
+  fieldAiV4Bundle=bundle;
  }
  private NewAll31ClientMapRegistry CreateFieldAiV4CombatRegistry()
  {
@@ -30,13 +67,13 @@ public partial class NewConfiguredWorldMain
  }
  private void AdmitFieldAiV4Join(NewConfiguredWorldJoinResult value)
  {
-  if((value.PlayerHealthMode??"")!=(PlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:"")||fieldAiV4Policy is null||value.FieldAiMode!=NewConfiguredMapScopedFieldPresentation.Mode||value.FieldAiPolicyIdentity!=fieldAiV4Policy.Identity||value.FieldAiConnectionGeneration is null or <=0||value.Position?.ClientMapId!=fieldAiV4Policy.MapId)throw new InvalidDataException("field_map_scoped_join_policy_not_mutual");fieldAiServerGeneration=value.FieldAiConnectionGeneration.Value;
+  if((value.PlayerHealthMode??"")!=(PlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:"")||fieldAiV4Bundle is null||value.FieldAiMode!=NewConfiguredMapScopedFieldPresentation.Mode||value.FieldAiPolicyIdentity!=fieldAiV4Bundle.Identity||value.FieldAiConnectionGeneration is null or <=0||value.Position is null||!FieldMapAllowed(value.Position.ClientMapId))throw new InvalidDataException("field_map_scoped_join_policy_not_mutual");fieldAiServerGeneration=value.FieldAiConnectionGeneration.Value;
  }
- private NewFieldMapScopedScope? CurrentFieldAiV4Scope=>options?.FieldAiV4Enabled==true&&fieldAiV4Policy is not null&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==fieldAiV4Policy.MapId&&all31Client.HasPublished&&all31Client.InstanceId.Length==32?new(fieldAiServerGeneration,position.ClientMapId,position.RuntimeMapId,position.MapEpoch,all31Client.InstanceId,fieldAiV4Policy.Identity):null;
+ private NewFieldMapScopedScope? CurrentFieldAiV4Scope=>options?.FieldAiV4Enabled==true&&fieldAiV4Policy is not null&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==fieldAiV4Policy.MapId&&all31Client.HasPublished&&all31Client.Ready&&all31Client.InstanceId.Length==32?new(fieldAiServerGeneration,position.ClientMapId,position.RuntimeMapId,position.MapEpoch,all31Client.InstanceId,fieldAiV4Policy.Identity):null;
  private void ObserveFieldAiV4Health()
  {
   if(CurrentFieldAiV4Scope is not{} scope||fieldAiV4Policy is null){ClearFieldAiV4Map();return;}
-  if(fieldAiV4Scope!=scope){ClearFieldAiV4Map();fieldAiV4.Bind(generation,scope,fieldAiV4Policy.Actors.Values.Select(x=>MapScopedWireActor(x.Presentation)).ToArray());fieldAiV4Scope=scope;}
+  if(fieldAiV4Scope!=scope){ClearFieldAiV4Map();fieldAiV4.Bind(generation,scope,fieldAiV4Policy);fieldAiV4Scope=scope;}
   fieldAiV4.ObserveHealth(generation,scope,all31Client.Published.Values.Select(x=>new NewFieldMapScopedLife(x.EntityId,x.Generation,x.TargetRevision,x.Hp>0)).ToArray());
   foreach(var pair in fieldAiV4Actors.ToArray()){if(!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiV4Actors.Remove(pair.Key);continue;}if(!all31Client.Published.TryGetValue(pair.Key,out var life)){pair.Value.CancelNewFieldAiV4Presentation();fieldAiV4Actors.Remove(pair.Key);continue;}pair.Value.ReconcileNewFieldAiV4Health(scope,life.Generation,life.TargetRevision,life.Hp>0);}
  }
@@ -51,7 +88,7 @@ public partial class NewConfiguredWorldMain
  {
   if(options?.FieldAiV4Enabled!=true||fieldAiServerGeneration<1||fieldAiV4Policy is null)throw new InvalidDataException("field_map_scoped_part_without_negotiation");
   if(!PlayerHealthAllowsAction||CurrentFieldAiV4Scope is not{} scope||fieldAiV4Scope!=scope||position is null||presentation is null||map is null){_=NewConfiguredMapScopedFieldPresentation.Decode(raw);return;} // stale/dead presentation is ignored, malformed wire is not
-  var batch=fieldAiV4.Accept(generation,scope,position.Revision,raw,FieldAiNow);if(batch is null)return; // no actor movement before both parts / 55 source identities close
+  var batch=fieldAiV4.Accept(generation,scope,position.Revision,raw,FieldAiNow);if(batch is null)return; // no actor movement before every owned-member part / full source identity closes
   foreach(var pose in batch.Poses)
   {
    var actor=presentation.ResolveAll31MotionTarget(scope.MapEpoch,pose.EntityId);var source=presentation.CurrentEntity(pose.EntityId);

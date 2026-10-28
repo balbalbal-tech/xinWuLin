@@ -6,8 +6,10 @@ public partial class NewConfiguredManualLevelClient:Control
 {
  private readonly NewConfiguredManualLevelClientState state=new();private NewManualLevelView view=null!;private Button entry=null!;private Label hud=null!,domain=null!;
  private Func<NewManualClientContext?>? context;private Func<NewManualLevelRequest,Task>? send;private Func<bool>? enabled,allowed;private Action? closeOther;private Action<string>? status,fatal;
- private bool genericTalk1204;
+ private bool genericTalk1204;private Func<bool>? issueAllowed;
  private bool authenticated,refresh,suppress,focused=true;private NewManualClientContext? shown;
+ public bool CanEnterWorld=>!state.ForegroundPending;
+ public void SuspendWorldEntryReads(){state.Cancel(null);state.RetireBackgroundReads();refresh=false;CloseVisual();if(entry is not null)entry.Disabled=true;}
  public bool IsOpen=>view?.IsOpen==true||state.ForegroundPending;
  public override void _Ready()
  {
@@ -16,27 +18,27 @@ public partial class NewConfiguredManualLevelClient:Control
   hud=new Label{Name="NewManualLevelHud",Text="当前等级/经验：等待服务端存档",Position=new Vector2(190,145),Theme=Ui.MakeTheme(),ZIndex=900,MouseFilter=MouseFilterEnum.Ignore};AddChild(hud);entry.Hide();hud.Hide();
   domain=new Label{Name="NewManualLevelStorageNotice",Text=NewConfiguredManualLevelProtocol.Notice,Theme=Ui.MakeTheme(),ZIndex=1250,MouseFilter=MouseFilterEnum.Ignore,AutowrapMode=TextServer.AutowrapMode.WordSmart};AddChild(domain);domain.SetAnchorsAndOffsetsPreset(LayoutPreset.TopWide);domain.OffsetLeft=14;domain.OffsetRight=-14;domain.OffsetTop=290;domain.OffsetBottom=365;domain.AddThemeFontSizeOverride("font_size",16);domain.Hide();
  }
- public void Configure(Func<NewManualClientContext?> current,Func<NewManualLevelRequest,Task> sender,Func<bool> isEnabled,Func<bool> canOpen,Action closePanels,Action<string> message,Action<string> failure)
- {context=current;send=sender;enabled=isEnabled;allowed=canOpen;closeOther=closePanels;status=message;fatal=failure;}
+ public void Configure(Func<NewManualClientContext?> current,Func<NewManualLevelRequest,Task> sender,Func<bool> isEnabled,Func<bool> canOpen,Action closePanels,Action<string> message,Action<string> failure,Func<bool>? canIssue=null)
+ {context=current;issueAllowed=canIssue;send=sender;enabled=isEnabled;allowed=canOpen;closeOther=closePanels;status=message;fatal=failure;}
  public void Authenticate(NewManualClientContext c,bool genericTalk1204=false){Invalidate();this.genericTalk1204=genericTalk1204;domain.Text=genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice;state.Authenticate(c,genericTalk1204);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
  public void ReadAfterRoster(){if(authenticated){refresh=true;TryRead();}}
  public void RequestRefresh(){if(authenticated)refresh=true;}
  public void Invalidate(){authenticated=false;refresh=false;state.Invalidate();CloseVisual();if(entry is not null)entry.Disabled=true;if(hud is not null){hud.Text="当前等级/经验：等待服务端存档";foreach(string key in new[]{"manual_derived_level","manual_creation_seed_level","manual_available","manual_store_revision","manual_aggregate_sha256"})if(hud.HasMeta(key))hud.RemoveMeta(key);}}
  private void CloseVisual(){shown=null;suppress=true;try{view?.Close();domain?.Hide();}finally{suppress=false;}}
- public void Cancel(bool notify){var packet=state.Cancel(context?.Invoke());CloseVisual();if(notify&&packet is not null)Send(packet);}
+ public void Cancel(bool notify){var packet=state.Cancel(issueAllowed?.Invoke()==false?null:context?.Invoke());CloseVisual();if(notify&&packet is not null)Send(packet);}
  private void Open()
  {
-  if(!authenticated||!focused||allowed?.Invoke()!=true||context?.Invoke() is not{} c)return;
+  if(!authenticated||!focused||issueAllowed?.Invoke()==false||allowed?.Invoke()!=true||context?.Invoke() is not{} c)return;
   closeOther?.Invoke();Cancel(true);var q=state.Open(c);if(q is null)return;refresh=false;Send(q);status?.Invoke("NEW手动升级：只请求服务器核验余额与10秒能力；尚未升级。");
  }
  private void Confirm(NewManualLevelIntent intent)
  {
-  if(!authenticated||context?.Invoke() is not{} c)return;var q=state.Confirm(c,intent);
+  if(!authenticated||issueAllowed?.Invoke()==false||context?.Invoke() is not{} c)return;var q=state.Confirm(c,intent);
   if(q is null){Cancel(true);status?.Invoke("NEW升级能力过期/范围变化；没有发送升级。");return;}
   Send(q);status?.Invoke("NEW手动升级：等待同一真实存档的持久化确认；本地不加级/扣经验。");
  }
  private async void Send(NewManualLevelRequest q){try{if(send is null)throw new InvalidOperationException("manual_sender_missing");await send(q);}catch(Exception e){Invalidate();fatal?.Invoke("手动升级连接失败；不重试未知提交："+e.GetType().Name);}}
- private void TryRead(){if(!authenticated||!focused||!refresh||view.IsOpen||state.ForegroundPending||context?.Invoke() is not{} c)return;var q=state.Read(c);if(q is not null){refresh=false;Send(q);}}
+ private void TryRead(){if(!authenticated||!focused||issueAllowed?.Invoke()==false||!refresh||view.IsOpen||state.ForegroundPending||context?.Invoke() is not{} c)return;var q=state.Read(c);if(q is not null){refresh=false;Send(q);}}
  public void Receive(ushort opcode,NewManualLevelReply reply)
  {
   if(!authenticated||context?.Invoke() is not{} c)return;var d=state.Receive(opcode,reply,c);
@@ -54,7 +56,7 @@ public partial class NewConfiguredManualLevelClient:Control
   if(state.TimedOut()){CloseVisual();authenticated=false;hud.Text="升级提交超时：结果未知，请重新连接读取";fatal?.Invoke("manual_confirm_timeout_no_retry");return;}
   var c=context?.Invoke();if(c is null)return;
   if(shown is{} old&&old!=c){Cancel(true);refresh=true;}
-  entry.Disabled=!focused||state.Last is null||state.ForegroundPending||view.IsOpen||allowed?.Invoke()!=true;TryRead();
+  entry.Disabled=!focused||issueAllowed?.Invoke()==false||state.Last is null||state.ForegroundPending||view.IsOpen||allowed?.Invoke()!=true;TryRead();
  }
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut){focused=false;Cancel(true);}else if(what==NotificationApplicationFocusIn){focused=true;refresh=authenticated;}}
  public override void _ExitTree(){state.Invalidate();}

@@ -45,7 +45,7 @@ public sealed partial class FreshCombatQuestStore
  private void ValidateDelta(CombatSnapshot? before,CombatMutation p,long priorObserved)
  {
   var a=p.After;
-  if(!(prototypePolicy?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile)))throw Conflict("runtime_hit_shape");
+  if(!(PolicyForMap(p.After.MapId)?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile)))throw Conflict("runtime_hit_shape");
   if(before is null)
   {
    if(p.Kind!="Genesis"||p.BeforeCheckpoint!=""||p.BeforeRevision!=0||a.Revision!=0||a.LastAcceptedAttackAtMilliseconds!=-1||p.Damage!=0||p.EntityId is not null||p.KillerCharacterId is not null||p.DeathId is not null||p.ObservedAtMilliseconds!=0||a.Targets.Any(t=>t.Generation!=1||t.Revision!=1||t.Hp!=100||t.DiedAtMilliseconds is not null))throw Conflict("combat_fresh_genesis_only");return;

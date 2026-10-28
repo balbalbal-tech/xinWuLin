@@ -13,7 +13,7 @@ internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
   ArgumentNullException.ThrowIfNull(gate);ArgumentNullException.ThrowIfNull(controller);ArgumentNullException.ThrowIfNull(skill);ArgumentNullException.ThrowIfNull(policy);
   if(!Monitor.IsEntered(gate)||!controller.OwnsHostGate(gate)||!policy.Enabled||!policy.IsMapOwned||!skill.Enabled||lifeSequence<1)throw new InvalidOperationException("player_health_explicit_bound_gate_required");
   this.gate=gate;this.controller=controller;this.skill=skill;healthPolicy=policy;binding=controller.HealthBinding;
-  if(binding.MapId!=skill.MapId||binding.MapId!=NewMapScopedFieldPolicySet.PilotMapId)throw new InvalidOperationException("player_health_owned_map_required");
+  if(binding.MapId!=skill.MapId||binding.MapId!=93u)throw new InvalidOperationException("player_health_owned_map_required");
   scope=new(binding.ConnectionGeneration,binding.MapId,checked((int)(1_000_000+binding.MapId)),binding.MapEpoch,binding.InstanceId);
   if(!controller.TryObserveHealthOwner(out var owner)||!owner.Alive||owner.CharacterId!=binding.CharacterId)throw new InvalidOperationException("player_health_live_owner_required");
   controller.BindPolicy(skill);

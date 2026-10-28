@@ -27,14 +27,14 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  internal NewConfiguredMapScopedFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,
   NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,TimeProvider? time=null)
  {
-  mapId=NewMapScopedFieldPolicySet.PilotMapId;
+  mapId=entry.ClientMapId;
   if(!Monitor.IsEntered(gate))throw new InvalidOperationException("field_session_shared_host_gate_required");
   if(!save.IsRuntimeMapScopedProfile||save.OwnerLease is null||save.ConnectionGeneration<1||entry.ClientMapId!=mapId||catalog.RequirePlayable(mapId).ExperimentalNavigation is not null)throw new InvalidOperationException("field_real_authorized_fresh_profile_required");
-  configuration=save.MapScopedFieldConfiguration??throw new InvalidOperationException("field_explicit_configuration_required");if(!configuration.Enabled)throw new InvalidOperationException("field_disabled");
+  configuration=save.MapScopedFieldConfiguration?.RequireMap(mapId)??throw new InvalidOperationException("field_explicit_configuration_required");if(!configuration.Enabled)throw new InvalidOperationException("field_disabled");
   this.gate=gate;this.save=save;this.catalog=catalog;this.position=position;this.time=time??TimeProvider.System;
   lease=save.OwnerLease;connection=save.ConnectionGeneration;epoch=entry.MapEpoch;var previous=save.Aggregate.Read();character=previous.CharacterId;
   bool entering=true;NewConfiguredWorldPosition Current()=>entering?entry:position();
-  var scoped=CombatMapRegistry.ForRuntimePrototypeFieldMap(save.Registry,save.Aggregate.RuntimePrototypePolicy!);var geometry=new Geometry(catalog,Current);poseSource=new(gate);
+  var scoped=CombatMapRegistry.ForRuntimePrototypeFieldMap(save.Registry,save.Aggregate.RuntimeMapPolicies!.RequireMap(mapId));var geometry=new Geometry(catalog,Current);poseSource=new(gate);
   journal=save.Aggregate.PrepareRuntimeFieldMapEntry(lease,previous,()=>new(character,connection,NewConfiguredQuest1201Save.Stored(Current()),!disposed),geometry,poseSource);
   try
   {
@@ -67,7 +67,7 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  }
  // Optional explicitly negotiated NEW map-owned session health; absence remains cue-only.
  internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)
- {lock(gate){Ready();if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");playerHealth=new(gate,ai!,configuration,policy,lifeSequence);}}
+ {lock(gate){Ready();if(mapId!=93)throw new InvalidOperationException("player_health_map93_only_no_transfer");if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");playerHealth=new(gate,ai!,configuration,policy,lifeSequence);}}
  internal NewPlayerHealthState? PlayerHealthSnapshot(){lock(gate){Ready();return playerHealth?.Snapshot();}}
  internal bool PlayerAlive{get{lock(gate)return playerHealth?.IsAlive??true;}}
  internal NewFieldPlayerContact[] DrainPlayerContacts(){lock(gate){Ready();var all=playerContacts.ToArray();playerContacts.Clear();return all;}}
@@ -87,6 +87,10 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  {
   var p=position();if(!RosterReady||!CurrentOwner()||IsFaulted||p.ClientMapId!=mapId||p.RuntimeMapId!=(1_000_000+mapId)||p.MapEpoch!=epoch)throw new InvalidOperationException("field_current_owner_ack_required");
  }
+ internal void RequireTravelOwner(NewConfiguredWorldPosition expected)
+ {lock(gate){Ready();if(position()!=expected||playerHealth is not null)throw new InvalidOperationException("field_travel_current_cue_only_owner_required");}}
+ internal void RequirePreparedTravelEntry(object expectedGate,NewConfiguredManualLevelWorldSave expectedSave,NewConfiguredWorldPosition entry)
+ {lock(gate){if(!ReferenceEquals(gate,expectedGate)||!ReferenceEquals(save,expectedSave)||disposed||RosterReady||IsFaulted||entry.ClientMapId!=mapId||entry.MapEpoch!=epoch||!CurrentOwner())throw new InvalidOperationException("field_travel_owned_unacknowledged_entry_required");}}
  public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
  {
   lock(gate)

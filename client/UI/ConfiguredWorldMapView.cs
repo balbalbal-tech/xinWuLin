@@ -33,15 +33,25 @@ public partial class ConfiguredWorldMapView : Control
     private const int NpcPageSize = 60;
     private const string WorldTexturePath = "res://assets/ui/source/worldmap/world.png";
 
-    private uint? _experimentalMapLock;
+    private HashSet<uint>? _experimentalMapSet;
+    private bool _experimentalPortalWalk=true;
     private string _experimentalMapReason="";
     public void SetExperimentalMapLock(uint? allowedMap,string reason)
     {
         if(allowedMap is not null&&allowedMap is not (3 or 93))throw new InvalidDataException("world_map_experimental_scope");
-        if(reason.Length>256||allowedMap is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
-        _experimentalMapLock=allowedMap;_experimentalMapReason=reason;
-        if(IsOpen){if(allowedMap is uint selected&&_state.SelectedMapId!=selected){_state.Select(selected);_detail=false;}BuildWindow();}
+        SetExperimentalMapScope(allowedMap is uint id?new uint[]{id}:null,false,reason);
     }
+    // Display restriction only. Main/server still validate current member and actual portal identity.
+    public void SetExperimentalMapScope(IReadOnlyCollection<uint>? allowedMaps,bool allowPortalWalk,string reason)
+    {
+        var owned=allowedMaps?.Take(32).ToArray();
+        if(owned is not null&&(owned.Length is <1 or >31||owned.Any(id=>id is <1 or >65535)||owned.Distinct().Count()!=owned.Length))throw new InvalidDataException("world_map_experimental_scope_set");
+        if(reason is null||reason.Length>256||owned is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
+        _experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
+        if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}BuildWindow();}
+    }
+    private bool ExperimentalMapAllowed(uint id)=>_experimentalMapSet is null||_experimentalMapSet.Contains(id);
+    private bool ExperimentalPortalAllowed(WorldMapCatalogPortal portal)=>_experimentalPortalWalk&&ExperimentalMapAllowed(portal.SourceMapId)&&ExperimentalMapAllowed(portal.TargetMapId);
     public override void _Ready()
     {
         Name = "ConfiguredWorldMap"; Ui.Fill(this); MouseFilter = MouseFilterEnum.Stop;
@@ -116,7 +126,7 @@ public partial class ConfiguredWorldMapView : Control
             var art = new TextureRect { Texture = titleTexture, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore }; titleBand.AddChild(art); Ui.Fill(art);
         }
-        var header = new HBoxContainer(); titleBand.AddChild(header); Ui.Fill(header); header.AddChild(Ui.Label(_experimentalMapLock is null?"世界地图":$"NEW map{_experimentalMapLock}实验 · 世界地图", 28, Ui.Gold));
+        var header = new HBoxContainer(); titleBand.AddChild(header); Ui.Fill(header); header.AddChild(Ui.Label(_experimentalMapSet is null?"世界地图":"NEW 配置野外范围 · 世界地图", 28, Ui.Gold));
         _location = Ui.Label("", 18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
         long generation = _state.ViewGeneration;
         header.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
@@ -131,7 +141,7 @@ public partial class ConfiguredWorldMapView : Control
         _search.TextChanged += _ => { if (Current(generation)) FillMapList(); }; FillMapList();
         _content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddChild(_content);
         if (_detail) BuildDetail(); else BuildWorld();
-        var note = Ui.Wrap(_experimentalMapLock is not null?_experimentalMapReason:"选择条目查看详情，不会直接传送。NEW：配置目录条数并非原游戏实装地图总数；未接入条目仅作配置参考。跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
+        var note = Ui.Wrap(_experimentalMapSet is not null?_experimentalMapReason:"选择条目查看详情，不会直接传送。NEW：配置目录条数并非原游戏实装地图总数；未接入条目仅作配置参考。跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
         column.AddChild(note); UpdateLocation();
     }
     private void FillMapList()
@@ -142,7 +152,7 @@ public partial class ConfiguredWorldMapView : Control
         {
             var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
                 () => { if (Current(generation)) Select(map.Id); }, new(214, 40));
-            button.Disabled=_experimentalMapLock is uint allowed&&map.Id!=allowed;
+            button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
             _mapRows.AddChild(button);
@@ -151,7 +161,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void Select(uint id)
     {
-        if(_experimentalMapLock is uint allowed&&id!=allowed)return;
+        if(!ExperimentalMapAllowed(id))return;
         if (!_state.Select(id)) return;
         _detail = true; _npcPage = 0; BuildWindow();
     }
@@ -174,7 +184,7 @@ public partial class ConfiguredWorldMapView : Control
             if (catalog.Find(region.MapId) is not { } map) continue;
             var position = new Vector2((float)(region.X * _zoom), (float)(region.Y * _zoom));
             var button = Ui.Button(map.Name, () => { if (Current(generation)) Select(map.Id); }, Vector2.Zero);
-            button.Disabled=_experimentalMapLock is uint allowed&&map.Id!=allowed;
+            button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldRegion_" + map.Id; button.Position = position - new Vector2(58, 15); button.Size = new(116, 30);
             button.ClipText = true; button.AddThemeFontSizeOverride("font_size", 16); button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " [" + map.Id + "]：查看地图详情";
             canvas.AddChild(button);
@@ -215,11 +225,11 @@ public partial class ConfiguredWorldMapView : Control
             row.AddChild(label);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
-                if(_experimentalMapLock is not null)return;
+                if(!ExperimentalPortalAllowed(portal))return;
                 if (_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation) is { } request)
                     PortalWalkRequested?.Invoke(request);
             });
-            action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = _experimentalMapLock is not null || selected.Id != _state.CurrentMapId || !portal.Available;
+            action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
             action.TooltipText = "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
         }
         var pages = Ui.Row(_content); int pageCount = Math.Max(1, (npcs.Length + NpcPageSize - 1) / NpcPageSize); _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);

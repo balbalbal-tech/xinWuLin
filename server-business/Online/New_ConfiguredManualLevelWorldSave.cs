@@ -20,16 +20,16 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     internal NewGenericTalk1204SourceBinding? GenericTalkBinding{get;}
     public bool IsFaulted=>Aggregate.IsFaulted;
     public bool IsRuntimeFieldProfile=>Aggregate.IsRuntimeFieldProfile;
-    public bool IsRuntimePrototypeProfile=>Aggregate.RuntimePrototypePolicy is not null;
+    public bool IsRuntimePrototypeProfile=>Aggregate.RuntimePrototypePolicy is not null||Aggregate.RuntimeMapPolicies is not null;
     internal NewFieldPrototypePolicySet? PrototypeFieldConfiguration{get;}
     public bool IsRuntimeFullRosterProfile=>Aggregate.RuntimePrototypePolicy?.IsFullRosterV3==true;
     internal NewFieldV3PolicySet? FullRosterFieldConfiguration{get;}
-    public bool IsRuntimeMapScopedProfile=>Aggregate.RuntimePrototypePolicy?.IsMapScopedV4==true;
-    internal NewMapScopedFieldPolicySet? MapScopedFieldConfiguration{get;}
+    public bool IsRuntimeMapScopedProfile=>Aggregate.RuntimeMapPolicies is not null;
+    internal NewMapScopedFieldPolicyBundle? MapScopedFieldConfiguration{get;}
     internal NewFieldMonsterSkillConfiguration? FieldConfiguration{get;private set;}
     internal void ConfigureField(NewFieldMonsterSkillConfiguration value){if(!IsRuntimeFieldProfile||!value.Enabled||FieldConfiguration is not null)throw new InvalidOperationException("field_explicit_enabled_configuration_once");FieldConfiguration=value;}
     internal NewFieldPlayerHealthConfiguration? PlayerHealthConfiguration{get;private set;}
-    internal void ConfigurePlayerHealth(NewFieldPlayerHealthConfiguration value){if(value.IsMapOwned!=IsRuntimeMapScopedProfile||(!IsRuntimeFieldProfile&&!IsRuntimePrototypeProfile)||(FieldConfiguration is null&&PrototypeFieldConfiguration is null&&FullRosterFieldConfiguration is null&&MapScopedFieldConfiguration is null)||!value.Enabled||PlayerHealthConfiguration is not null)throw new InvalidOperationException("player_health_explicit_enabled_field_once");PlayerHealthConfiguration=value;}
+    internal void ConfigurePlayerHealth(NewFieldPlayerHealthConfiguration value){if(value.IsMapOwned&&Position.ClientMapId!=93)throw new InvalidOperationException("player_health_map93_only_no_transfer");if(value.IsMapOwned!=IsRuntimeMapScopedProfile||(!IsRuntimeFieldProfile&&!IsRuntimePrototypeProfile)||(FieldConfiguration is null&&PrototypeFieldConfiguration is null&&FullRosterFieldConfiguration is null&&MapScopedFieldConfiguration is null)||!value.Enabled||PlayerHealthConfiguration is not null)throw new InvalidOperationException("player_health_explicit_enabled_field_once");PlayerHealthConfiguration=value;}
     public long ConnectionGeneration{get;private set;}
     public NewConfiguredWorldPosition Position=>NewConfiguredQuest1201Save.World(Aggregate.Read().Position);
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false){}
@@ -42,7 +42,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     {
         if((prototype is not null?1:0)+(fullRoster is not null?1:0)+(mapScoped is not null?1:0)>1)throw new InvalidDataException("field_mode_mutually_exclusive");
         if(generic is not null){if(runtimeField||start!=1||prototype is not null||fullRoster is not null||mapScoped is not null)throw new InvalidDataException("generic1204_explicit_fresh_map1_nonfield_only");GenericTalkBinding=generic.Binding;}
-        uint fieldMap=mapScoped is null?3u:NewMapScopedFieldPolicySet.PilotMapId;
+        uint fieldMap=mapScoped is null?3u:start;
         if(runtimeField&&(start!=fieldMap||catalog.RequirePlayable(fieldMap).ExperimentalNavigation is not null||mapScoped is not null&&!catalog.RequirePlayable(fieldMap).IsWild))throw new InvalidDataException(mapScoped is null?"field_profile_native_map3_only":"field_profile_native_map93_only");
         if(!Path.IsPathFullyQualified(directory)||!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("all31manuallevel_map1_absolute_profile");
         var actualMaps=catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().ToArray();
@@ -50,7 +50,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
             throw new InvalidDataException($"all31_exact_catalog_population_scope:catalogHistoricalId={All31Registry.MapConfigurationSha256};catalogContentIdentity={catalog.IdentitySha256};populationHistoricalId={All31Registry.PopulationSha256};populationContentIdentity={populationSha};mapIdsExpected=[{string.Join(",",All31Registry.AllowedMaps)}];mapIdsActual=[{string.Join(",",actualMaps)}];missingMapIds=[{string.Join(",",All31Registry.AllowedMaps.Except(actualMaps))}];extraMapIds=[{string.Join(",",actualMaps.Except(All31Registry.AllowedMaps))}]");
         string root=Path.GetFullPath(directory);if(prototype is null&&fullRoster is null&&mapScoped is null)QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
         Policy=PinnedPolicy.Load(ReadBytes(policyFile,65536));byte[] registryBytes=ReadBytes(registryFile,8*1024*1024);Registry=All31Registry.Load(registryBytes);
-        PrototypeRuntimePolicy? domain=null;
+        PrototypeRuntimePolicy? domain=null;MapScopedRuntimePolicySet? domainSet=null;
         if(prototype is not null)
         {
             PrototypeFieldConfiguration=prototype.Bind(Registry);
@@ -66,12 +66,15 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         if(mapScoped is not null)
         {
             MapScopedFieldConfiguration=mapScoped.Bind(Registry);
-            domain=PrototypeRuntimePolicy.CreateMapScopedV4(Registry,MapScopedFieldConfiguration.MapId,MapScopedFieldConfiguration.Identity,MapScopedFieldConfiguration.Actors.Values.Select(x=>new FullRosterRuntimeRule(x.Rule.PrototypeId,x.Rule.SourceModelId,x.Rule.MotionKind,x.Rule.Attack is not null,x.Rule.LeashRange)).Distinct().ToArray());
+            _=MapScopedFieldConfiguration.RequireMap(start);domainSet=MapScopedFieldConfiguration.Domain;
+            foreach(uint member in MapScopedFieldConfiguration.Maps.Keys)
+                if(catalog.RequirePlayable(member).ExperimentalNavigation is not null||!catalog.RequirePlayable(member).IsWild)
+                    throw new InvalidDataException("field_bundle_native_wild_members_required");
             QuestStoreDurability.EnsureSupportedRoot(root);
         }
         // Historical All31 resource IDs preserve existing schema markers, not verified file digests.
         // Actual parsed inputs are negotiated separately; no marker or commit is rewritten.
-        string identity=JsonSerializer.Serialize(new{version=1,profile=domain?.SaveProfile??(runtimeField?FreshCombatQuestStore.FieldProfile:NewConfiguredManualLevelProtocol.Mode),durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registrySha256=All31Registry.FileSha256,catalogSha256=All31Registry.MapConfigurationSha256,populationSha256=All31Registry.PopulationSha256,npcSourceSha256=npcSha})+"\n";
+        string identity=JsonSerializer.Serialize(new{version=1,profile=domainSet?.SaveProfile??domain?.SaveProfile??(runtimeField?FreshCombatQuestStore.FieldProfile:NewConfiguredManualLevelProtocol.Mode),durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registrySha256=All31Registry.FileSha256,catalogSha256=All31Registry.MapConfigurationSha256,populationSha256=All31Registry.PopulationSha256,npcSourceSha256=npcSha})+"\n";
         if(generic is not null)identity=JsonSerializer.Serialize(new{version=1,profile=NewGenericTalk1204Protocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,genericBindingIdentity=generic.Binding.Identity})+"\n";
         var allowed=new HashSet<string>{Marker,TokenFile,"all31manuallevel-world.lease","aggregate"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();
         if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException("all31manuallevel_foreign_save_no_import");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException("all31manuallevel_incomplete_no_reset");}
@@ -80,12 +83,12 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         {
             if(existing)
             {
-                if(Encoding.UTF8.GetString(ReadBytes(Path.Combine(root,Marker),4096))!=identity)throw new InvalidDataException("all31manuallevel_profile_pin");token=Encoding.ASCII.GetString(ReadBytes(Path.Combine(root,TokenFile),128)).Trim();if(token.Length!=64||token.Any(c=>!char.IsAsciiHexDigit(c)))throw new InvalidDataException("all31manuallevel_token_shape");Aggregate=generic is not null?FreshCombatQuestStore.OpenGenericTalk1204Career2Test(Path.Combine(root,"aggregate"),Policy,Registry,generic.Binding.Deployment):domain is not null?FreshCombatQuestStore.OpenRuntimePrototypeField(Path.Combine(root,"aggregate"),Policy,Registry,domain):runtimeField?FreshCombatQuestStore.OpenRuntimeField(Path.Combine(root,"aggregate"),Policy,Registry):FreshCombatQuestStore.Open(Path.Combine(root,"aggregate"),Policy,Registry);
+                if(Encoding.UTF8.GetString(ReadBytes(Path.Combine(root,Marker),4096))!=identity)throw new InvalidDataException("all31manuallevel_profile_pin");token=Encoding.ASCII.GetString(ReadBytes(Path.Combine(root,TokenFile),128)).Trim();if(token.Length!=64||token.Any(c=>!char.IsAsciiHexDigit(c)))throw new InvalidDataException("all31manuallevel_token_shape");Aggregate=generic is not null?FreshCombatQuestStore.OpenGenericTalk1204Career2Test(Path.Combine(root,"aggregate"),Policy,Registry,generic.Binding.Deployment):domainSet is not null?FreshCombatQuestStore.OpenRuntimeMapFields(Path.Combine(root,"aggregate"),Policy,Registry,domainSet):domain is not null?FreshCombatQuestStore.OpenRuntimePrototypeField(Path.Combine(root,"aggregate"),Policy,Registry,domain):runtimeField?FreshCombatQuestStore.OpenRuntimeField(Path.Combine(root,"aggregate"),Policy,Registry):FreshCombatQuestStore.Open(Path.Combine(root,"aggregate"),Policy,Registry);
             }
             else
             {
                 if(Directory.EnumerateFileSystemEntries(root).Any(p=>Path.GetFileName(p)!="all31manuallevel-world.lease"))throw new InvalidDataException("all31manuallevel_creation_race");token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
-                Aggregate=generic is not null?FreshCombatQuestStore.CreateGenericTalk1204Career2Test(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,generic.Binding.Deployment):domain is not null?FreshCombatQuestStore.CreateRuntimePrototypeField(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,domain):runtimeField?FreshCombatQuestStore.CreateRuntimeField(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry):FreshCombatQuestStore.Create(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry);Write(root,TokenFile,token+"\n");Write(root,Marker,identity);QuestStoreDurability.SyncDirectory(root);QuestStoreDurability.SyncDirectory(Path.GetDirectoryName(root)!);
+                Aggregate=generic is not null?FreshCombatQuestStore.CreateGenericTalk1204Career2Test(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,generic.Binding.Deployment):domainSet is not null?FreshCombatQuestStore.CreateRuntimeMapFields(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,domainSet):domain is not null?FreshCombatQuestStore.CreateRuntimePrototypeField(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,domain):runtimeField?FreshCombatQuestStore.CreateRuntimeField(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry):FreshCombatQuestStore.Create(Path.Combine(root,"aggregate"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry);Write(root,TokenFile,token+"\n");Write(root,Marker,identity);QuestStoreDurability.SyncDirectory(root);QuestStoreDurability.SyncDirectory(Path.GetDirectoryName(root)!);
             }
             if(!catalog.Contains(Position.ClientMapId,Position.X,Position.Z))throw new InvalidDataException("all31manuallevel_saved_map1_navigation");
         }

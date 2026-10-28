@@ -2,63 +2,272 @@
   "version": 4,
   "profile": "NEW-map93-full-roster-field-policy-v4",
   "enabled": false,
-  "mapId": 93,
-  "rules": [
+  "maps": [
     {
-      "prototypeId": 2006,
-      "sourceModelId": 1536,
-      "motionKind": "NEW-Chase",
-      "presentationKind": "NEW-Wulai-placeholder",
-      "movementSpeed": 5,
-      "leashRange": 12,
-      "attack": {
-        "contactRange": 1.5,
-        "windupMilliseconds": 500,
-        "recoveryMilliseconds": 500,
-        "cooldownMilliseconds": 1500
-      }
+      "mapId": 9,
+      "rules": [
+        {
+          "prototypeId": 1184,
+          "sourceModelId": 4050,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1185,
+          "sourceModelId": 4060,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1195,
+          "sourceModelId": 4054,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1214,
+          "sourceModelId": 4059,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1258,
+          "sourceModelId": 4052,
+          "motionKind": "Static",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 0,
+          "leashRange": 0,
+          "attack": null
+        },
+        {
+          "prototypeId": 2044,
+          "sourceModelId": 1536,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 2045,
+          "sourceModelId": 4359,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        }
+      ]
     },
     {
-      "prototypeId": 2007,
-      "sourceModelId": 1537,
-      "motionKind": "NEW-Chase",
-      "presentationKind": "NEW-Wulai-placeholder",
-      "movementSpeed": 5,
-      "leashRange": 12,
-      "attack": {
-        "contactRange": 1.5,
-        "windupMilliseconds": 500,
-        "recoveryMilliseconds": 500,
-        "cooldownMilliseconds": 1500
-      }
+      "mapId": 39,
+      "rules": [
+        {
+          "prototypeId": 1180,
+          "sourceModelId": 4099,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1181,
+          "sourceModelId": 4100,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1183,
+          "sourceModelId": 4058,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1184,
+          "sourceModelId": 4050,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1187,
+          "sourceModelId": 4101,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 1261,
+          "sourceModelId": 4052,
+          "motionKind": "Static",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 0,
+          "leashRange": 0,
+          "attack": null
+        },
+        {
+          "prototypeId": 1262,
+          "sourceModelId": 4084,
+          "motionKind": "Static",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 0,
+          "leashRange": 0,
+          "attack": null
+        },
+        {
+          "prototypeId": 2136,
+          "sourceModelId": 1537,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        }
+      ]
     },
     {
-      "prototypeId": 2008,
-      "sourceModelId": 4177,
-      "motionKind": "NEW-Chase",
-      "presentationKind": "NEW-Wulai-placeholder",
-      "movementSpeed": 5,
-      "leashRange": 12,
-      "attack": {
-        "contactRange": 1.5,
-        "windupMilliseconds": 500,
-        "recoveryMilliseconds": 500,
-        "cooldownMilliseconds": 1500
-      }
-    },
-    {
-      "prototypeId": 2009,
-      "sourceModelId": 4343,
-      "motionKind": "NEW-Chase",
-      "presentationKind": "NEW-Wulai-placeholder",
-      "movementSpeed": 5,
-      "leashRange": 12,
-      "attack": {
-        "contactRange": 1.5,
-        "windupMilliseconds": 500,
-        "recoveryMilliseconds": 500,
-        "cooldownMilliseconds": 1500
-      }
+      "mapId": 93,
+      "rules": [
+        {
+          "prototypeId": 2006,
+          "sourceModelId": 1536,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 2007,
+          "sourceModelId": 1537,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 2008,
+          "sourceModelId": 4177,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        },
+        {
+          "prototypeId": 2009,
+          "sourceModelId": 4343,
+          "motionKind": "NEW-Chase",
+          "presentationKind": "NEW-Wulai-placeholder",
+          "movementSpeed": 5,
+          "leashRange": 12,
+          "attack": {
+            "contactRange": 1.5,
+            "windupMilliseconds": 500,
+            "recoveryMilliseconds": 500,
+            "cooldownMilliseconds": 1500
+          }
+        }
+      ]
     }
   ]
 }

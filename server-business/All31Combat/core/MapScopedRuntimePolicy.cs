@@ -8,7 +8,7 @@ public sealed partial class PrototypeRuntimePolicy
 {
  public const string MapScopedFamily="NEW-map-scoped-full-roster-runtime-hit-v4";
  public const string MapScopedProfilePrefix="NEW-map-scoped-full-roster-field-fresh-v4:";
- public const int MapScopedMaximumEntities=64;
+ public const int MapScopedMaximumEntities=256;
  public bool IsMapScopedV4{get;}
  public static bool IsMapScopedPolicyId(string? id)=>id is not null&&id.StartsWith(MapScopedFamily+":",StringComparison.Ordinal)&&Hex64(id[(MapScopedFamily.Length+1)..]);
  private PrototypeRuntimePolicy(All31Registry source,uint mapId,string sourceIdentity,ImmutableArray<FullRosterRuntimeRule> rules,
