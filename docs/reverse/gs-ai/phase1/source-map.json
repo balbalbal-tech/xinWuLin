@@ -1,0 +1,110 @@
+{
+  "status": "FROZEN_PHASE1_REVIEWABLE_TRANSLATION_NOT_ORIGINAL_SOURCE",
+  "frozenUtcDate": "2026-10-28",
+  "suggestedRepositoryDestination": "docs/reverse/gs-ai/phase1",
+  "input": {
+    "repository": "balbalbal-tech/gs",
+    "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "SO2GameSvrD",
+    "packedSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "derivedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "gnuBuildId": "89802bf6f9431c8a89b21b19955acd50bf4a07c7"
+  },
+  "readableCode": [
+    {
+      "file": "RECOVERED_AI.pseudo.cpp",
+      "language": "deliberately non-compilable C++-like pseudocode",
+      "unknownCallees": "explicit native-address boundaries; not stub implementations"
+    },
+    {
+      "file": "RecoveredAiScalarLeaves.cs",
+      "language": "C# pure arithmetic only",
+      "productionBound": false
+    }
+  ],
+  "addressMap": [
+    {
+      "scope": "registry/constructor/actor ownership",
+      "addresses": [
+        "0x554718",
+        "0xdfcec0",
+        "0x58b040",
+        "0x58b1bc",
+        "0x5ad3f6"
+      ]
+    },
+    {
+      "scope": "frame/actor/AI schedule",
+      "addresses": [
+        "0x67b442",
+        "0x6e7f4e",
+        "0x6d9762",
+        "0x6ce6a4",
+        "0x5aa094",
+        "0x58b392"
+      ]
+    },
+    {
+      "scope": "common decision/target acquisition",
+      "addresses": [
+        "0xe09052",
+        "0xe0a656",
+        "0x641ab4",
+        "0x6422fe",
+        "0xe0b0fa",
+        "0x5d0b00"
+      ]
+    },
+    {
+      "scope": "chase/escape/selection/enqueue",
+      "addresses": [
+        "0xe0b4d0",
+        "0xe0a4c2",
+        "0x58b442",
+        "0xe09e1c",
+        "0x5aca52"
+      ]
+    }
+  ],
+  "evidence": "evidence/verified-native-map.json: exact FDE hashes, file offsets, direct-call bytes, vtable words, imports, and AI switch bytes",
+  "importantDifferences": [
+    "registry9 escapes away from other actor, not back to spawn",
+    "post-winner flags80000 rejection does not retry a runner-up",
+    "target acquisition does not attack on same AI decision tick",
+    "strict unsigned elapsed > interval; repeated reads and wrapped arithmetic preserved"
+  ],
+  "verifiedScope": "conditional original static control flow; not live reachability for every NPC",
+  "notEstablished": [
+    "same GS and Unity build",
+    "GS physical NPC rows to template keys or Unity prototypes2006..2009",
+    "GS701 to Unity11971",
+    "native command consumer/effects in this phase1 snapshot",
+    "current runtime values and damage/path success"
+  ],
+  "tests": {
+    "status": "PASS",
+    "checks": 120019,
+    "generatedVectors": 12000,
+    "originalBinaryExecuted": false,
+    "hostOrEngineRun": false,
+    "productionBound": false,
+    "scope": "pure recovered arithmetic leaves only"
+  },
+  "nativeVerification": {
+    "status": "PASS",
+    "functions": 66,
+    "asmBytesCompared": 40600,
+    "directEdges": 23,
+    "vtables": 3,
+    "freshReadelfFdesMatch": true,
+    "inMemoryUnpackReproduced": true
+  },
+  "excluded": [
+    "original ELF/packed executable",
+    "whole original tables",
+    "credentials",
+    "runtime dumps",
+    "compiled test outputs"
+  ],
+  "continuation": "Kept separately in gs-ai-static-recovery-20261028; this snapshot will not be edited."
+}
