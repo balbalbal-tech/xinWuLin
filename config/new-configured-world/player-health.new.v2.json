@@ -8,6 +8,46 @@
   "revive": "NEW-explicit-current-death-owned-map-entry",
   "prototypeDamageRules": [
     {
+      "prototypeId": 1180,
+      "sourceModelId": 4099,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1181,
+      "sourceModelId": 4100,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1183,
+      "sourceModelId": 4058,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1184,
+      "sourceModelId": 4050,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1185,
+      "sourceModelId": 4060,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1187,
+      "sourceModelId": 4101,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1195,
+      "sourceModelId": 4054,
+      "damage": 10
+    },
+    {
+      "prototypeId": 1214,
+      "sourceModelId": 4059,
+      "damage": 10
+    },
+    {
       "prototypeId": 2006,
       "sourceModelId": 1536,
       "damage": 10
@@ -26,6 +66,22 @@
       "prototypeId": 2009,
       "sourceModelId": 4343,
       "damage": 10
+    },
+    {
+      "prototypeId": 2044,
+      "sourceModelId": 1536,
+      "damage": 10
+    },
+    {
+      "prototypeId": 2045,
+      "sourceModelId": 4359,
+      "damage": 10
+    },
+    {
+      "prototypeId": 2136,
+      "sourceModelId": 1537,
+      "damage": 10
     }
-  ]
+  ],
+  "travel": "NEW-preserve-health-owned-map-transfer"
 }

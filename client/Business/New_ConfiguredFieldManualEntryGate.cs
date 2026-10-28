@@ -14,9 +14,9 @@ internal sealed class NewConfiguredFieldManualEntryGate
  {if(!CanIssue(value)||revision<1)return false;travelling=true;recoveryRequired=false;sentRevision=revision;rejectedRevision=null;return true;}
  internal bool Reject(NewConfiguredFieldManualEntryOwner value,long revision,string code)
  {
-  if(!Current(value)||!acknowledged||!travelling||revision<sentRevision)return false;
+  if(!Current(value)||!acknowledged||!travelling||revision<sentRevision||rejectedRevision is{} previous&&revision<previous)return false;
   // Exact errors produced only by current Host Travel.Prepare/ValidateCommit, never Move/Poll.
-  bool travelCode=code is "configured_world_travel_stale_scope" or "configured_world_travel_portal_unavailable" or "configured_world_travel_source_scope" or "configured_world_travel_portal_contact_required" or "configured_world_travel_target_not_navigable" or "configured_world_travel_commit_stale" or "configured_world_travel_commit_identity";
+  bool travelCode=code is "configured_world_travel_stale_scope" or "configured_world_travel_portal_unavailable" or "configured_world_travel_source_scope" or "configured_world_travel_portal_contact_required" or "configured_world_travel_target_not_navigable" or "configured_world_travel_commit_stale" or "configured_world_travel_commit_identity" or "configured_world_travel_player_dead";
   if(!travelCode){recoveryRequired=true;return false;}rejectedRevision=revision;recoveryRequired=false;return true;
  }
  internal bool ObserveState(NewConfiguredFieldManualEntryOwner value,long revision)

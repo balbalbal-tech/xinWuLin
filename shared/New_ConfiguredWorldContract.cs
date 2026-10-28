@@ -42,6 +42,7 @@ public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,st
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NpcStatusMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerHealthMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public bool? PlayerHealthTransferEnabled { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? GenericTalkMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? GenericTalkBindingIdentity { get; init; }
 }
@@ -51,6 +52,7 @@ public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,stri
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NpcStatusMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? PlayerHealthMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public bool? PlayerHealthTransferEnabled { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? GenericTalkMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? GenericTalkBindingIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? FieldAiConnectionGeneration { get; init; }

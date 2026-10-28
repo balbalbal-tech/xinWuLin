@@ -9,6 +9,19 @@ internal sealed class NewFieldPlayerHealthConfiguration
  internal const int MaximumBytes=4096;
  internal sealed record PrototypeDamage(uint PrototypeId,uint SourceModelId,int Damage);
  readonly IReadOnlyDictionary<uint,PrototypeDamage> damageRules;
+ NewMapScopedFieldPolicyBundle? ownedBundle;
+ internal bool TransferEnabled=>IsMapOwned;
+ internal void BindBundle(NewMapScopedFieldPolicyBundle bundle)
+ {
+  if(!Enabled||!IsMapOwned||!bundle.Enabled||ownedBundle is not null)throw new InvalidDataException("player_health_owned_bundle_bind_once");
+  var expected=bundle.Maps.Values.SelectMany(m=>m.Actors.Values).Where(a=>a.Rule.Attack is not null).Select(a=>(a.Identity.PrototypeId,a.Identity.ModelId)).Distinct().ToArray();
+  if(expected.Length!=damageRules.Count||expected.Any(x=>!damageRules.TryGetValue(x.PrototypeId,out var r)||r.SourceModelId!=x.ModelId))throw new InvalidDataException("player_health_damage_exact_bundle_closure");
+  ownedBundle=bundle;
+ }
+ internal void RequireBundle(NewMapScopedFieldPolicyBundle bundle)
+ {if(!ReferenceEquals(ownedBundle,bundle)||!Enabled||!bundle.Enabled)throw new InvalidOperationException("player_health_exact_owned_bundle_required");}
+ internal void RequireMember(NewMapScopedFieldPolicySet member)
+ {if(ownedBundle is null||!ReferenceEquals(ownedBundle.RequireMap(member.MapId),member)||!Enabled)throw new InvalidOperationException("player_health_exact_owned_member_required");}
  internal bool Enabled{get;}
  internal bool IsMapOwned{get;}
  internal string Mode=>IsMapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;
@@ -43,23 +56,24 @@ internal sealed class NewFieldPlayerHealthConfiguration
   if(root.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("player_health_config_object");
   bool mapOwned=root.TryGetProperty("profile",out var profile)&&profile.ValueKind==JsonValueKind.String&&profile.GetString()==NewConfiguredMapOwnedPlayerHealthProtocol.Mode;
   string[] common=["version","profile","enabled","maximumHp","contactDamage","damageTiming","reconnect","revive"];
-  Keys(root,mapOwned?[..common.Where(k=>k!="contactDamage"),"prototypeDamageRules"]:common);
+  Keys(root,mapOwned?[..common.Where(k=>k!="contactDamage"),"prototypeDamageRules","travel"]:common);
   // Map-owned damage has exactly one configuration source: the complete table.
   // The separate map3 policy retains its own currently fixed contactDamage field.
-  if(root.GetProperty("enabled").ValueKind is not (JsonValueKind.True or JsonValueKind.False)||root.GetProperty("version").GetInt32()!=(mapOwned?2:1)||root.GetProperty("profile").GetString()!=(mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode)||root.GetProperty("maximumHp").GetInt32()!=100||!mapOwned&&root.GetProperty("contactDamage").GetInt32()!=10||root.GetProperty("damageTiming").GetString()!="NEW-instant-current-contact-not-original-windup"||root.GetProperty("reconnect").GetString()!="NEW-full-health-no-XP-item-loss"||root.GetProperty("revive").GetString()!=(mapOwned?"NEW-explicit-current-death-owned-map-entry":"NEW-explicit-current-death-map3-entry"))throw new InvalidDataException("player_health_config_policy");
+  if(root.GetProperty("enabled").ValueKind is not (JsonValueKind.True or JsonValueKind.False)||root.GetProperty("version").GetInt32()!=(mapOwned?2:1)||root.GetProperty("profile").GetString()!=(mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode)||root.GetProperty("maximumHp").GetInt32()!=100||mapOwned&&root.GetProperty("travel").GetString()!="NEW-preserve-health-owned-map-transfer"||!mapOwned&&root.GetProperty("contactDamage").GetInt32()!=10||root.GetProperty("damageTiming").GetString()!="NEW-instant-current-contact-not-original-windup"||root.GetProperty("reconnect").GetString()!="NEW-full-health-no-XP-item-loss"||root.GetProperty("revive").GetString()!=(mapOwned?"NEW-explicit-current-death-owned-map-entry":"NEW-explicit-current-death-map3-entry"))throw new InvalidDataException("player_health_config_policy");
   var rules=new Dictionary<uint,PrototypeDamage>();
   if(mapOwned)
   {
-   var expected=NewMapScopedFieldPolicyBundle.RetainedHealthMap93Bindings().ToDictionary(x=>x.PrototypeId,x=>x.ModelId);
+   var expected=NewMapScopedFieldPolicyBundle.RetainedAttackBindings().ToDictionary(x=>x.PrototypeId,x=>x.ModelId);
    var rows=root.GetProperty("prototypeDamageRules");
-   if(rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength()!=expected.Count)throw new InvalidDataException("player_health_damage_source_closure");
+   if(rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength() is <1||rows.GetArrayLength()>expected.Count)throw new InvalidDataException("player_health_damage_source_closure");
    foreach(var row in rows.EnumerateArray())
    {
     Keys(row,["prototypeId","sourceModelId","damage"]);
     uint prototype=row.GetProperty("prototypeId").GetUInt32(),model=row.GetProperty("sourceModelId").GetUInt32();int damage=row.GetProperty("damage").GetInt32();
     if(!expected.TryGetValue(prototype,out var sourceModel)||sourceModel!=model||damage is <1 or >100||!rules.TryAdd(prototype,new(prototype,model,damage)))throw new InvalidDataException("player_health_damage_source_rule");
    }
-   if(!rules.Keys.ToHashSet().SetEquals(expected.Keys))throw new InvalidDataException("player_health_damage_source_closure");
+   // Exact selected-bundle closure is checked against the canonical registry-bound policy
+   // before creating a directory/lease/token. Parsing alone grants no map or damage authority.
   }
   return new(root.GetProperty("enabled").GetBoolean(),mapOwned,rules);
  }

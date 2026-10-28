@@ -31,11 +31,11 @@ public partial class NewConfiguredWorldMain
  private readonly Dictionary<uint,ActorView> fieldAiV4Actors=new();
  // Bundle identity negotiates configuration; each active scope binds its exact local member.
  private uint ActiveFieldMapId=>options?.FieldAiV4Enabled==true?position?.ClientMapId??93u:3u;
- private bool FieldMapAllowed(uint id)=>options?.FieldAiEnabled!=true||(options.FieldAiV4Enabled?fieldAiV4Bundle?.Maps.ContainsKey(id)==true&&(!PlayerHealthEnabled||id==93):id==3);
- private bool FieldPortalTravelAllowed=>options?.FieldAiEnabled!=true||options.FieldAiV4Enabled&&!PlayerHealthEnabled&&fieldAiV4Bundle?.Enabled==true;
- private uint[] AllowedFieldMapIds=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?new uint[]{93}:fieldAiV4Bundle?.Maps.Keys.Order().ToArray()??new uint[]{93}):new uint[]{3};
- private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW map93生命实验：会话生命100 / 接触伤害由服务器按原型配置；所有跨图操作禁用":"NEW 配置野外范围："+string.Join(" / ",AllowedFieldMapIds.Select(id=>"map"+id))+"；须到传送NPC并由服务器确认，未启用玩家受伤"):FieldMapRestrictionNotice;
- private bool FieldPortalMemberAllowed(NewConfiguredPortal portal)=>FieldPortalTravelAllowed&&FieldMapAllowed(portal.SourceClientMapId)&&FieldMapAllowed(portal.TargetClientMapId);
+ private bool FieldMapAllowed(uint id)=>options?.FieldAiEnabled!=true||(options.FieldAiV4Enabled?fieldAiV4Bundle?.Maps.ContainsKey(id)==true:id==3);
+ private bool FieldPortalTravelAllowed=>options?.FieldAiEnabled!=true||options.FieldAiV4Enabled&&(!PlayerHealthEnabled||PlayerHealthTransferEnabled)&&fieldAiV4Bundle?.Enabled==true;
+ private uint[] AllowedFieldMapIds=>options?.FieldAiV4Enabled==true?(fieldAiV4Bundle?.Maps.Keys.Order().ToArray()??new uint[]{93}):new uint[]{3};
+ private string ActiveFieldMapRestrictionNotice=>options?.FieldAiV4Enabled==true?(PlayerHealthEnabled?"NEW 配置野外生命实验：接触伤害按原型配置；传送保留当前生命，须完整目的入场后才解锁":"NEW 配置野外范围："+string.Join(" / ",AllowedFieldMapIds.Select(id=>"map"+id))+"；须到传送NPC并由服务器确认，未启用玩家受伤"):FieldMapRestrictionNotice;
+ private bool FieldPortalMemberAllowed(NewConfiguredPortal portal)=>FieldPortalTravelAllowed&&FieldMapAllowed(portal.SourceClientMapId)&&FieldMapAllowed(portal.TargetClientMapId)&&(!PlayerHealthTransferEnabled||portal.SourceClientMapId!=portal.TargetClientMapId);
  private void ValidateFieldRosterScope(NewConfiguredWorldRosterPage page)
  {
   if(options?.FieldAiEnabled!=true)return;

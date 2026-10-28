@@ -261,13 +261,13 @@ Enable this slice alongside the existing261–278 options using `--novice-huntin
 .\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json
 ```
 
-无玩家受伤的cue-only模式，可通过本图真实传送NPC或明确NEW「四海传送使」，步行到1.8米内并等待服务器确认后在已配置成员之间移动。不是世界地图远程传送，不开放未配置地图；原GS传送规则尚未恢复。另加下节玩家生命选项后**仅允许93且禁全部Travel**，包括同图请求，防止切图重置会话HP。NPC状态仍为独立选项。
+无玩家受伤的cue-only模式，可通过本图真实传送NPC或明确NEW「四海传送使」，步行到1.8米内并等待服务器确认后在已配置成员之间移动。不是世界地图远程传送，不开放未配置地图；原GS传送规则尚未恢复。另加下节玩家生命选项后，双端必须明确协商健康转图能力；仅在已配置地图间完成真实导游接触、目标完整入场确认与健康转图证明后换图，生命值不会因Travel回满。同图门户仍不开放。NPC状态仍为独立选项。
 
 cue-only默认新目录为 `runtime/saves-new-world-map-bundle-v4-schema5`。测试请新建人物，必要时两端传相同 `-SaveDirectory` 新路径；不会删除、导入、迁移或重置已有存档。当前版本自己的保存恢复、同root XP及owner/重放约束仍生效。保留历史V4协议/profile命名不代表旧配置兼容；不再接受旧单 `mapId` 文档。
 
 PowerShell只是便捷预检，实际双端严格来源解析、bundle/member身份和服务端门禁才是权威。脚本未在Windows执行；组件或本地网络验收不等同GPU画面、全部NPC可达或各原型全生命周期验收，具体范围见本次QA。
 
-## NEW map93 玩家生命（map-owned V2，显式选择）
+## NEW 配置地图玩家生命（map-owned V2，显式选择）
 
 先新建测试人物/使用新目录。复制 `config/new-configured-world/player-health.new.v2.json` 为独立文件，仅将副本 `enabled` 改为 `true`；仍需启用的Field V4策略副本。根BAT已固定三个基础开关，不要重复传。
 
@@ -276,12 +276,14 @@ PowerShell只是便捷预检，实际双端严格来源解析、bundle/member身
 .\client.bat -FieldAiV4 -FieldAiPolicy .\runtime\field-v4.enabled.json -PlayerHealth -PlayerHealthConfiguration .\runtime\player-health.v2.enabled.json
 ```
 
-两端明确协商 `NEW-map-owned-session-hp100-contact10-v2`，只按服务器实际map93 owner的许可接触事件扣血。100HP与按原型接触伤害是NEW临时规则，不是原版技能数值；模式名称中的 `contact10` 仅保留其初始/默认命名，不是第二个伤害设置。
+两端明确协商 `NEW-map-owned-session-hp100-contact10-v2`，只按服务器实际当前地图owner的许可接触事件扣血；V4同一连接转图另须双端 `PlayerHealthTransferEnabled=true`。100HP与按原型接触伤害是NEW临时规则，不是原版技能数值；模式名称中的 `contact10` 仅保留其初始/默认命名，不是第二个伤害设置。
 
-健康配置中的 `prototypeDamageRules` 必须完整列出四个原型/来源模型组合：2006/1536、2007/1537、2008/4177、2009/4343。每行 `damage` 是1–100整数，发布默认值全部10。旧的全局 `contactDamage` 字段已删除：不要与新表同时填写，也不会被静默忽略。只由服务器读取此伤害表，客户端不传伤害数值。致死实际扣减为配置值与剩余生命的较小者，不扣到负数。
+健康配置中的 `prototypeDamageRules` 必须精确覆盖当前Field bundle中所有可主动攻击的原型/来源模型组合；发布9/39/93三图示例共有15组，完整默认表已在配置中列出。静态无攻击木桩不应配置接触伤害；若主动删去成员地图，伤害表也须与所选实际来源集合一致，服务端在打开/创建存档前严格校验。每行 `damage` 是1–100整数，发布默认值全部10。旧的全局 `contactDamage` 字段已删除：不要与新表同时填写，也不会被静默忽略。只由服务器读取此伤害表，客户端不传伤害数值。致死实际扣减为配置值与剩余生命的较小者，不扣到负数。
 
 接触范围与冷却仍只有一个来源：Field V4 策略中对应原型的 `attack.contactRange` 和 `attack.cooldownMilliseconds`，不在健康配置重复设置。仍需当前owner/末页ACK、同生命/姿态、距离与导航区域内线段检查；这不等于恢复原墙体碰撞/遮挡或GS伤害公式。当前生命每次实际接触必须相邻revision且前后HP与实际扣减相符，不能靠表现cue或Snapshot伪造受伤/回血。
 
 死亡停止行动/排队动作，只有明确复活且本图实际新入场、完整实体健康及末页ACK写入成功与服务器复活证明相符后才恢复输入；失败/超时不会假复活或自动重发。
 
-默认独立测试目录 `runtime/saves-new-world-map93-player-health-schema5-v2`，没有新存档profile或旧档迁移/兼容承诺；不要删除旧目录，测试时新建人物即可。HP是会话态，明确重连满血、不扣XP/物品是NEW规则；新存档自身保存/恢复与当前会话owner/防重安全仍必须验证。当前实现与实际验收状态以本次QA为准，脚本静态检查不等于Windows执行。
+健康配置还必须声明 `travel: "NEW-preserve-health-owned-map-transfer"`。真实导游换图保留当前HP、life与健康revision，目标新scope只由一次性服务器转交及匹配proof授权；Snapshot不转图、不回血。只有明确死亡复活可以恢复100HP；旅途失败保持失败关闭，不偷偷复活。默认出生93，可在两端命令加入 `-StartMap 9` 或39选择已配置成员。
+
+默认独立测试目录 `runtime/saves-new-world-map-bundle-player-health-schema5-v2`，没有新存档profile或旧档迁移/兼容承诺；不要删除旧目录，测试时新建人物即可。HP是会话态，明确重连满血、不扣XP/物品是NEW规则；新存档自身保存/恢复与当前会话owner/防重安全仍必须验证。当前实现与实际验收状态以本次QA为准，脚本静态检查不等于Windows执行。

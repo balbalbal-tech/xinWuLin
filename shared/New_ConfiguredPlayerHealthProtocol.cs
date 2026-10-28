@@ -25,7 +25,7 @@ public static class NewConfiguredPlayerHealthProtocol
  }
  public static void Validate(NewPlayerHealthMessage m)
  {
-  if(m is null||m.Version!=Version||m.Mode!=Mode||m.RequestId<0||m.Code is not {Length:>0 and <=96})throw Bad("message");Validate(m.State);
+  if(m is null||m.Version!=Version||m.Mode!=Mode||m.RequestId<0||m.Code is not {Length:>0 and <=96}||m.TransferProof is not null)throw Bad("message");Validate(m.State);
   if(m.RequestId==0){if(!m.Accepted||m.Code is not ("Snapshot" or "ContactDamage")||m.ReviveProof is not null||m.Code=="ContactDamage"&&m.State.Cause is null)throw Bad("snapshot_shape");return;}
   if(!m.Accepted){if(!m.Code.StartsWith("Rejected:",StringComparison.Ordinal)||m.ReviveProof is not null)throw Bad("rejected_shape");return;}
   if(m.Code!="Revived"||m.ReviveProof is not{} p)throw Bad("revive_proof_missing");Validate(p.PreviousScope);
@@ -51,4 +51,6 @@ public sealed record NewPlayerHealthDamageCause(int Damage,uint EntityId,long Mo
 public sealed record NewPlayerHealthState(NewPlayerHealthScope Scope,long WorldRevision,long LifeSequence,long HealthRevision,int Hp,int MaxHp,string Phase,string DeathNonce,NewPlayerHealthDamageCause? Cause=null);
 public sealed record NewPlayerHealthReviveRequest(int Version,string Mode,long RequestId,NewPlayerHealthScope Scope,long WorldRevision,long LifeSequence,long HealthRevision,string DeathNonce);
 public sealed record NewPlayerHealthReviveProof(NewPlayerHealthScope PreviousScope,long PreviousWorldRevision,long PreviousLifeSequence,long PreviousHealthRevision,string DeathNonce);
-public sealed record NewPlayerHealthMessage(int Version,string Mode,long RequestId,bool Accepted,string Code,NewPlayerHealthState State,NewPlayerHealthReviveProof? ReviveProof=null);
+// A wire proof is only a claim until matched to the held source health and real destination entry.
+public sealed record NewPlayerHealthTransferProof(long Sequence,string BundleIdentity,string SourceMemberIdentity,string TargetMemberIdentity,string PortalKey,NewPlayerHealthScope PreviousScope,long PreviousWorldRevision,long LifeSequence,long HealthRevision,int Hp,int MaxHp,NewPlayerHealthScope DestinationScope,long DestinationWorldRevision);
+public sealed record NewPlayerHealthMessage(int Version,string Mode,long RequestId,bool Accepted,string Code,NewPlayerHealthState State,NewPlayerHealthReviveProof? ReviveProof=null,NewPlayerHealthTransferProof? TransferProof=null);

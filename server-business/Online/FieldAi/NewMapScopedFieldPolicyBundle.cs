@@ -10,7 +10,6 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 internal sealed class NewMapScopedFieldPolicyBundle
 {
  internal const int MaximumBytes=65536,ActorsPerPart=32,MaximumParts=8,MaximumPartBytes=32768,MaximumFrameBytes=MaximumParts*MaximumPartBytes;
- internal const uint HealthOnlyMapId=93;
  internal static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){PropertyNameCaseInsensitive=false,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=10};
  private sealed record Document([property:JsonRequired] int Version,[property:JsonRequired] string Profile,[property:JsonRequired] bool Enabled,[property:JsonRequired] MapDocument[] Maps);
  private sealed record MapDocument([property:JsonRequired] uint MapId,[property:JsonRequired] NewMapScopedFieldPrototypeRule[] Rules);
@@ -39,7 +38,7 @@ internal sealed class NewMapScopedFieldPolicyBundle
   new(93,2008,4177,11,false,"monster_10051",569,0,500,566,0,new(11971,11989,"act","act_244")),
   new(93,2009,4343,30,false,"monster_10122",570,0,433,566,0,new(11971,11989,"act","act_183")),
  ];
- internal static NewMapScopedFieldSourceBinding[] RetainedHealthMap93Bindings()=>Retained.Where(s=>s.Map==93).Select(s=>new NewMapScopedFieldSourceBinding(s.Prototype,s.Model,s.Resource,s.Ai,s.Chant,s.Channel,s.Cast,s.Cleanup,s.Attack,false)).ToArray();
+ internal static NewMapScopedFieldSourceBinding[] RetainedAttackBindings()=>Retained.Where(s=>s.Attack is not null).DistinctBy(s=>(s.Prototype,s.Model)).Select(s=>new NewMapScopedFieldSourceBinding(s.Prototype,s.Model,s.Resource,s.Ai,s.Chant,s.Channel,s.Cast,s.Cleanup,s.Attack,false)).ToArray();
  readonly All31Registry registry;
  internal bool Enabled{get;}internal string Identity{get;}
  internal IReadOnlyDictionary<uint,NewMapScopedFieldPolicySet> Maps{get;}

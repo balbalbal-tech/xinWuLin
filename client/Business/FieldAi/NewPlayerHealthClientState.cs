@@ -1,9 +1,9 @@
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business.FieldAi;
 
-internal sealed record NewPlayerHealthClientUpdate(NewPlayerHealthState State,bool ContactDamageObserved,bool Revived,bool ReviveRejected);
+internal sealed record NewPlayerHealthClientUpdate(NewPlayerHealthState State,bool ContactDamageObserved,bool Revived,bool ReviveRejected,bool Transferred=false);
 // Admission only. Never calculates authoritative HP from a cue, a timer or a local hit.
-internal sealed class NewPlayerHealthClientState
+internal sealed partial class NewPlayerHealthClientState
 {
  private bool mapOwned;
  private void ValidateScope(NewPlayerHealthScope value){if(mapOwned)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(value);else NewConfiguredPlayerHealthProtocol.Validate(value);}
@@ -14,21 +14,23 @@ internal sealed class NewPlayerHealthClientState
  private NewPlayerHealthReviveRequest? pending;private double sentAt,lastTime=-1;
  internal NewPlayerHealthState? State{get;private set;}
  internal bool Active=>scope is not null;
- internal bool WorldAdmitted=>State is{} s&&completeWorld&&observedWorld==s.Scope&&observedWorldRevision>=s.WorldRevision;
+ internal bool WorldAdmitted=>transferPending is null&&State is{} s&&completeWorld&&observedWorld==s.Scope&&observedWorldRevision>=s.WorldRevision;
  internal bool CanAct=>WorldAdmitted&&State!.Hp>0;
  internal bool IsDead=>State is{Hp:0};
  internal bool RevivePending=>pending is not null;
  internal bool CanRequestRevive=>WorldAdmitted&&IsDead&&pending is null;
- internal void Join(long local,NewPlayerHealthScope initial,long worldRevision,bool mapOwnedMode=false)
+ internal void Join(long local,NewPlayerHealthScope initial,long worldRevision,bool mapOwnedMode=false,NewMapScopedFieldPolicyBundle? bundle=null,object? transport=null)
  {
   if(mapOwnedMode)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(initial);else NewConfiguredPlayerHealthProtocol.Validate(initial);
   if(local<1||local<=lastLocalConnection||worldRevision<1)throw new InvalidDataException("player_health_client_join_scope");
-  Invalidate();mapOwned=mapOwnedMode;localConnection=lastLocalConnection=local;scope=initial;entryWorldRevision=worldRevision;
+  if(bundle is not null&&(!mapOwnedMode||!bundle.Enabled||transport is null||!bundle.Maps.ContainsKey(initial.MapId)))throw new InvalidDataException("player_health_transfer_join_owner");
+  Invalidate();transferBundle=bundle;transferTransport=transport;mapOwned=mapOwnedMode;localConnection=lastLocalConnection=local;scope=initial;entryWorldRevision=worldRevision;
  }
  internal void ObserveWorld(long local,NewPlayerHealthScope world,long worldRevision,bool rosterAndMonsterHealthComplete)
  {
   if(scope is null||local!=localConnection)return;ValidateScope(world);
   if(world.ConnectionGeneration!=scope.ConnectionGeneration||worldRevision<1)return;
+  if(ObserveTransferWorld(world,worldRevision,rosterAndMonsterHealthComplete))return;
   if(world.MapId!=scope.MapId||world.RuntimeMapId!=scope.RuntimeMapId||world.InstanceId!=scope.InstanceId)throw new InvalidDataException("player_health_client_foreign_world_owner");
   if(observedWorld is{} previous&&(world.MapEpoch<previous.MapEpoch||world.MapEpoch==previous.MapEpoch&&worldRevision<observedWorldRevision))return;
   // A genuine State/roster entry may arrive before the positive revive proof. It cannot
@@ -52,6 +54,7 @@ internal sealed class NewPlayerHealthClientState
  {
   if(scope is null||local!=localConnection)return null;
   ValidateMessage(message);if(message.State.Scope.ConnectionGeneration!=scope.ConnectionGeneration)return null;var next=message.State;
+  if(message.Code=="Transferred")return AcceptTransfer(message);
   if(message.Code=="Revived")
   {
    if(pending is not{} request||message.RequestId!=request.RequestId||State is not{Hp:0} dead)return null;
@@ -90,5 +93,5 @@ internal sealed class NewPlayerHealthClientState
   State=next;return new(next,newDamage,false,false);
  }
  internal void Invalidate()
- {scope=null;observedWorld=null;completeWorld=false;observedWorldRevision=entryWorldRevision=0;State=null;pending=null;sentAt=0;lastTime=-1;localConnection=0;}
+ {ResetTransfer();scope=null;observedWorld=null;completeWorld=false;observedWorldRevision=entryWorldRevision=0;State=null;pending=null;sentAt=0;lastTime=-1;localConnection=0;}
 }

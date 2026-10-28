@@ -66,10 +66,11 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
   }
  }
  // Optional explicitly negotiated NEW map-owned session health; absence remains cue-only.
- internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)
- {lock(gate){Ready();if(mapId!=93)throw new InvalidOperationException("player_health_map93_only_no_transfer");if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");playerHealth=new(gate,ai!,configuration,policy,lifeSequence);}}
+ internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)=>EnablePlayerHealth(policy,lifeSequence,0);
+ internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence,long transferSequence)
+ {lock(gate){Ready();if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");policy.RequireBundle(save.MapScopedFieldConfiguration!);playerHealth=new(gate,ai!,configuration,policy,lifeSequence,transferSequence);}}
  internal NewPlayerHealthState? PlayerHealthSnapshot(){lock(gate){Ready();return playerHealth?.Snapshot();}}
- internal bool PlayerAlive{get{lock(gate)return playerHealth?.IsAlive??true;}}
+ internal bool PlayerAlive{get{lock(gate)return playerHealth?.IsAlive??(save.PlayerHealthConfiguration is null);}}
  internal NewFieldPlayerContact[] DrainPlayerContacts(){lock(gate){Ready();var all=playerContacts.ToArray();playerContacts.Clear();return all;}}
  internal bool TryBeginPlayerRevive(NewPlayerHealthReviveRequest request,out NewFieldPlayerReviveIntent? intent)
  {lock(gate){intent=null;Ready();return playerHealth is not null&&playerHealth.TryBeginRevive(request,out intent);}}
@@ -87,8 +88,20 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  {
   var p=position();if(!RosterReady||!CurrentOwner()||IsFaulted||p.ClientMapId!=mapId||p.RuntimeMapId!=(1_000_000+mapId)||p.MapEpoch!=epoch)throw new InvalidOperationException("field_current_owner_ack_required");
  }
- internal void RequireTravelOwner(NewConfiguredWorldPosition expected)
- {lock(gate){Ready();if(position()!=expected||playerHealth is not null)throw new InvalidOperationException("field_travel_current_cue_only_owner_required");}}
+ internal void RequireTravelOwner(NewConfiguredWorldPosition expected,bool allowPlayerHealth=false)
+ {lock(gate){Ready();if(position()!=expected||playerHealth is not null&&(!allowPlayerHealth||!PlayerAlive)||allowPlayerHealth&&playerHealth is null)throw new InvalidOperationException("field_travel_current_pair_health_owner_required");}}
+ internal NewMapScopedPlayerHealthAuthority.TransferTicket BeginPlayerTransfer(NewConfiguredWorldTravelProposal proposal,long sequence)
+ {
+  lock(gate){Ready();if(playerHealth is null||playerContacts.Count!=0||position()!=proposal.Before)throw new InvalidOperationException("player_health_transfer_published_source_required");var bundle=save.MapScopedFieldConfiguration!;return playerHealth.BeginTransfer(bundle,bundle.RequireMap(proposal.After.ClientMapId),proposal,sequence);}
+ }
+ internal NewPlayerHealthMessage CompletePlayerTransfer(NewMapScopedPlayerHealthAuthority.TransferTicket ticket)
+ {
+  lock(gate)
+  {
+   Ready();if(playerHealth is not null||save.PlayerHealthConfiguration is not{} policy||!ReferenceEquals(ticket.Bundle,save.MapScopedFieldConfiguration)||!ReferenceEquals(ticket.Lease,lease)||position()!=ticket.Proposal.After||save.Position!=ticket.Proposal.After)throw new InvalidOperationException("player_health_transfer_real_committed_target_required");
+   playerHealth=NewMapScopedPlayerHealthAuthority.AdoptTransfer(gate,ai!,configuration,policy,ticket,out var message);return message;
+  }
+ }
  internal void RequirePreparedTravelEntry(object expectedGate,NewConfiguredManualLevelWorldSave expectedSave,NewConfiguredWorldPosition entry)
  {lock(gate){if(!ReferenceEquals(gate,expectedGate)||!ReferenceEquals(save,expectedSave)||disposed||RosterReady||IsFaulted||entry.ClientMapId!=mapId||entry.MapEpoch!=epoch||!CurrentOwner())throw new InvalidOperationException("field_travel_owned_unacknowledged_entry_required");}}
  public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
@@ -114,7 +127,7 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  {
   lock(gate)
   {
-   Ready();var before=ai!.Snapshot().ToDictionary(x=>x.EntityId);ai.Tick();if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
+   Ready();if(save.PlayerHealthConfiguration is not null&&playerHealth is null)return;var before=ai!.Snapshot().ToDictionary(x=>x.EntityId);ai.Tick();if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
    var after=ai.Snapshot();moving.Clear();foreach(var pose in after)if(before.TryGetValue(pose.EntityId,out var old)&&(pose.X!=old.X||pose.Z!=old.Z))moving.Add(pose.EntityId);
    foreach(var pose in after)
    {
