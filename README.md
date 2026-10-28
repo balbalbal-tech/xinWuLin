@@ -280,6 +280,8 @@ PowerShell只是便捷预检，实际双端严格来源解析、bundle/member身
 
 健康配置中的 `prototypeDamageRules` 必须精确覆盖当前Field bundle中所有可主动攻击的原型/来源模型组合；发布9/39/93三图示例共有15组，完整默认表已在配置中列出。静态无攻击木桩不应配置接触伤害；若主动删去成员地图，伤害表也须与所选实际来源集合一致，服务端在打开/创建存档前严格校验。每行 `damage` 是1–100整数，发布默认值全部10。旧的全局 `contactDamage` 字段已删除：不要与新表同时填写，也不会被静默忽略。只由服务器读取此伤害表，客户端不传伤害数值。致死实际扣减为配置值与剩余生命的较小者，不扣到负数。
 
+**伤害时序仍由服务器健康配置唯一选择。** 发布的 `player-health.new.v2.json` 保持默认 `damageTiming: "NEW-instant-current-contact-not-original-windup"`，没有自动开启延后命中。仅 V4 的 enabled 副本可显式改为 `"NEW-source-policy-windup-current-contact-impact"`：起手发一次展示 cue、不扣血；等待对应原型 Field 策略的 `attack.windupMilliseconds`，期间怪物暂时保持当前位置；到期重新检查当前 owner/生命/范围与导航线段，玩家离开当前接触范围可以躲开。到期超过250ms的未处理事件直接丢弃，不补多次攻击；这是NEW临时规则，不是原GS时点。原型伤害表、range/CD仍各只有原来的权威来源，冷却从起手计（落空也计），recovery仍是展示时序。相同配置在真实Join、Travel及显式Revive的新controller重新绑定；旧图/旧生命intent退休，转图不回血。map3旧模式不接受该时序选项。启动日志按实际选择显示即时或windup，客户端只展示服务器实际HP状态，不从cue推导扣血。无需新增模式/profile、BAT或开关，仍传原 `-PlayerHealthConfiguration <enabled副本>`。
+
 接触范围与冷却仍只有一个来源：Field V4 策略中对应原型的 `attack.contactRange` 和 `attack.cooldownMilliseconds`，不在健康配置重复设置。仍需当前owner/末页ACK、同生命/姿态、距离与导航区域内线段检查；这不等于恢复原墙体碰撞/遮挡或GS伤害公式。当前生命每次实际接触必须相邻revision且前后HP与实际扣减相符，不能靠表现cue或Snapshot伪造受伤/回血。
 
 死亡停止行动/排队动作，只有明确复活且本图实际新入场、完整实体健康及末页ACK写入成功与服务器复活证明相符后才恢复输入；失败/超时不会假复活或自动重发。

@@ -129,19 +129,39 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
   {
    Ready();if(save.PlayerHealthConfiguration is not null&&playerHealth is null)return;var before=ai!.Snapshot().ToDictionary(x=>x.EntityId);ai.Tick();if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
    var after=ai.Snapshot();moving.Clear();foreach(var pose in after)if(before.TryGetValue(pose.EntityId,out var old)&&(pose.X!=old.X||pose.Z!=old.Z))moving.Add(pose.EntityId);
+   bool windup=save.PlayerHealthConfiguration?.WindupImpactEnabled==true&&playerHealth is not null;
+   if(windup)
+   {
+    // Resolve due exact intents first. Pending start cues never produce fake health events.
+    foreach(var intent in ai.PendingWindupIntents())
+     if(playerHealth!.TryWindupImpact(intent,out var impact)&&EnqueuePlayerContact(impact!,false))break;
+   }
    foreach(var pose in after)
    {
+    if(playerHealth is not null&&!playerHealth.IsAlive)break;
     var permit=ai.TryIssueStrike(pose.EntityId);if(permit is null)continue;
     if(playerHealth is null){if(dispatch!.TryCreateCue(permit,out var cue))cues[pose.EntityId]=(checked(++cueSequence),cue!);}
-    else if(playerHealth.TryContact(permit,out var contact))
+    else if(windup)
     {
-     if(playerContacts.Count>=16)throw new InvalidOperationException("player_health_event_budget");playerContacts.Enqueue(contact!);
-     if(contact!.Died){cues.Clear();published.Clear();moving.Clear();_ = ai.TryObserveHealthOwner(out _);break;}
-     cues[pose.EntityId]=(checked(++cueSequence),contact.Cue);
+     if(playerHealth.TryBeginWindup(permit,out var intent,out var cue))
+     {
+      cues[pose.EntityId]=(checked(++cueSequence),cue!);
+      // A configured zero windup can resolve this tick; ordinary positive delay cannot.
+      if(playerHealth.TryWindupImpact(intent!,out var contact)&&EnqueuePlayerContact(contact!,false))break;
+     }
     }
+    else if(playerHealth.TryContact(permit,out var contact)&&EnqueuePlayerContact(contact!,true))break;
    }
    Prune(after,position());
   }
+ }
+ // Return true on lethal damage; exact Host drain sends only actual impact After states.
+ bool EnqueuePlayerContact(NewFieldPlayerContact contact,bool publishInstantCue)
+ {
+  if(playerContacts.Count>=16)throw new InvalidOperationException("player_health_event_budget");playerContacts.Enqueue(contact);
+  if(contact.Died){cues.Clear();published.Clear();moving.Clear();_=ai!.TryObserveHealthOwner(out _);return true;}
+  if(publishInstantCue)cues[contact.Cue.ServerObservation.EntityId]=(checked(++cueSequence),contact.Cue);
+  return false;
  }
  void Prune(NewFieldAiPose[] poses,NewConfiguredWorldPosition p)
  {

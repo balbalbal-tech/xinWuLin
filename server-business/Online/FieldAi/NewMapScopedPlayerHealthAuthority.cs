@@ -3,7 +3,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // Volatile health bound to the actual controller's existing authenticated owner/provider and gate.
 // No Apply(DTO), arbitrary damage setter, persistence writer, timer or client-configurable balance.
-internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
+internal sealed partial class NewMapScopedPlayerHealthAuthority:IDisposable
 {
  readonly object gate;readonly NewMapScopedFieldAiController controller;readonly NewMapScopedFieldPolicySet skill;
  readonly NewFieldPlayerHealthConfiguration healthPolicy;readonly NewFieldAiHealthBinding binding;readonly NewPlayerHealthScope scope;NewPlayerHealthState state;
@@ -20,6 +20,7 @@ internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
   if(!controller.TryObserveHealthOwner(out var owner)||!owner.Alive||owner.CharacterId!=binding.CharacterId)throw new InvalidOperationException("player_health_live_owner_required");
   controller.BindPolicy(skill);
   state=transferred is null?new(scope,owner.Position.Revision,lifeSequence,1,100,100,"Alive",""):transferred with{Scope=scope,WorldRevision=owner.Position.Revision,Cause=null};NewConfiguredMapOwnedPlayerHealthProtocol.Validate(state);
+  if(policy.WindupImpactEnabled)EnableWindupImpact(new(true));
  }
  // Used synchronously by the trusted Host owner provider; it must not recurse into the controller.
  internal bool IsAlive{get{lock(gate)return !retired&&transfer is null&&state.Hp>0;}}
@@ -36,7 +37,7 @@ internal sealed class NewMapScopedPlayerHealthAuthority:IDisposable
  {
   lock(gate)
   {
-   contact=null;if(retired||busy||pending is not null||transfer is not null||state.Hp<=0)return false;
+   contact=null;if(windupImpactEnabled||retired||busy||pending is not null||transfer is not null||state.Hp<=0)return false;
    NewFieldPlayerContact? result=null;
    try
    {

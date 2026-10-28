@@ -5,7 +5,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // NEW v4 map-owned complete-roster controller. No Host registration or HP writer here; published v1/v2/v3 classes stay untouched.
 // Runtime pose is deliberately NOT written into MonsterRow's immutable source spawn identity.
-internal sealed class NewMapScopedFieldAiController : IDisposable
+internal sealed partial class NewMapScopedFieldAiController : IDisposable
 {
     internal sealed class StrikePermit
     {
@@ -135,9 +135,10 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
         lock(gate)
         {
             if(!Clock(out long now)||!TryOwner(false,out var frame)||!Synchronize())return 0;
-            long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
+            ExpireWindups(now);long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
             foreach(var slot in slots.Values)
             {
+                if(windups.ContainsKey(slot.Target.Identity.EntityId))continue;
                 if(slot.Settings is not {} settings||slot.Mode is NewFieldAiMode.Dead or NewFieldAiMode.DisabledNoNavigation or NewFieldAiMode.Idle)continue;var before=Pose(slot);double homeX=slot.Target.Identity.X,homeZ=slot.Target.Identity.Z;
                 bool chase=frame.Alive&&slot.LastHit>=0&&now-slot.LastHit<settings.AggroMilliseconds&&
                     Distance(frame.Position.X,frame.Position.Z,homeX,homeZ)<=settings.Leash&&
@@ -208,6 +209,7 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
         ArgumentNullException.ThrowIfNull(dispatch);
         lock(gate)
         {
+            if(windupLife is not null&&!beginningWindup)return false;
             if(permit is null||!Clock(out long now)||!TryOwner(true,out var frame)||!Synchronize()||
                 !slots.TryGetValue(permit.Context.EntityId,out var slot)||!ReferenceEquals(slot.Pending,permit))return false;
             slot.Pending=null; // A stale/failed attempt retires this capability too.
@@ -222,8 +224,10 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
             finally{busy=false;}
         }
     }
-    private bool StrikeEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is {} settings&&slot.Mode==NewFieldAiMode.Chasing&&slot.Target.Hp>0&&
-        slot.LastHit>=0&&now-slot.LastHit<settings.AggroMilliseconds&&(slot.LastStrike<0||now-slot.LastStrike>=settings.StrikeCooldownMilliseconds)&&
+    private bool StrikeEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is not null&&!windups.ContainsKey(slot.Target.Identity.EntityId)&&
+        (slot.LastStrike<0||now-slot.LastStrike>=slot.Settings!.StrikeCooldownMilliseconds)&&ContactEligible(slot,frame,now);
+    private bool ContactEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is {} settings&&slot.Mode==NewFieldAiMode.Chasing&&slot.Target.Hp>0&&
+        slot.LastHit>=0&&now-slot.LastHit<settings.AggroMilliseconds&&
         Distance(slot.X,slot.Z,slot.Target.Identity.X,slot.Target.Identity.Z)<=settings.Leash&&
         Distance(frame.Position.X,frame.Position.Z,slot.Target.Identity.X,slot.Target.Identity.Z)<=settings.Leash&&
         Distance(slot.X,slot.Z,frame.Position.X,frame.Position.Z)<=settings.Range&&
@@ -244,7 +248,7 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
             if(!core.UpdateOwner(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)&&
                 !core.RefreshOwnerPose(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)){Retire();return false;}
             lastWorldRevision=p.Revision;
-            if(!frame.Alive){foreach(var s in slots.Values){s.Pending=null;s.LastHit=-1;if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
+            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;s.LastHit=-1;if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
             return true;
         }
         catch{Retire();return false;}
@@ -262,10 +266,10 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    slot.X=t.Identity.X;slot.Z=t.Identity.Z;slot.LastHit=-1;slot.LastStrike=-1;
+                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;slot.LastHit=-1;slot.LastStrike=-1;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
-                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){slot.LastHit=-1;SetMode(slot,NewFieldAiMode.Dead);}
+                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);slot.LastHit=-1;SetMode(slot,NewFieldAiMode.Dead);}
                 if(t.Revision!=slot.Target.Revision)slot.Pending=null;slot.Target=t;
             }
             return true;
@@ -301,6 +305,6 @@ internal sealed class NewMapScopedFieldAiController : IDisposable
     private static double Distance(double x,double z,double a,double b)=>Math.Sqrt((x-a)*(x-a)+(z-b)*(z-b));
     private static void Bump(Slot s){if(s.Settings is not null)s.PoseRevision=checked(s.PoseRevision+1);s.Pending=null;}
     private static void SetMode(Slot s,NewFieldAiMode mode){if(s.Mode!=mode){s.Mode=mode;Bump(s);}}
-    private void Retire(){retired=true;foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.LastHit=-1;}}
+    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.LastHit=-1;}}
     public void Dispose(){lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant_dispose");Retire();}}
 }
