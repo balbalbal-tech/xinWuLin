@@ -17,6 +17,7 @@ public partial class ActorView
         _name=new Label3D{Name="NewWorldMotionHeroName",Text=authenticatedTitle,Font=Jianxia2.Client.UI.SourceFonts.Load("res://assets/fonts/simhei.ttf"),FontSize=36,PixelSize=.007f,Modulate=nameColor,
             Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109,OutlineSize=8,Position=new Vector3(0,.08f,-1.12f)};
         AddChild(_name); // Same previous label geometry/material order; no additional HP bar or selection ring.
+        _configuredHeroArrivalModel=_model;_configuredHeroArrivalPlayer=_anim; // Capture only after explicit hero initialization succeeds.
     }
     internal int NewWorldSourceBoundTrackCount=>_newWorldUnarmed?.BoundTrackCount??0;
     internal double NewWorldSourceAge=>_newWorldUnarmed?.Age??0;

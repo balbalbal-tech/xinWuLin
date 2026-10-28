@@ -29,6 +29,25 @@ public partial class ActorView : Node3D
     private bool _moving,_initializedPosition;
     private BufferedActorMotion? _snapshotMotion;
     private bool _snapshotLocomotionStopsWhenCaughtUp;
+    // NEW local presentation policy, not an original-game timing claim. The
+    // successful explicit hero initializer captures ownership; NPCs cannot opt
+    // in merely by loading the same path. A replaced/reparented body fails closed.
+    private Node3D? _configuredHeroArrivalModel;
+    private AnimationPlayer? _configuredHeroArrivalPlayer;
+    private bool HasConfiguredHeroArrivalBlendOwner()
+    {
+        var model=_model;var player=_anim;
+        return NativePresentation&&ModelPath==Jianxia2.Client.SkillVisual.Unarmed.UnarmedSourceData.ModelPath
+            &&GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()
+            &&model is not null&&GodotObject.IsInstanceValid(model)&&!model.IsQueuedForDeletion()
+            &&player is not null&&GodotObject.IsInstanceValid(player)&&!player.IsQueuedForDeletion()
+            &&ReferenceEquals(model,_configuredHeroArrivalModel)&&ReferenceEquals(player,_configuredHeroArrivalPlayer)
+            &&IsAncestorOf(model)&&model.IsAncestorOf(player)&&NewWorldSourceMotionAssets.ExactHero(model);
+    }
+    private static double SelectConfiguredHeroArrivalBlend(string previous,string next,bool snapshotOptIn,
+        bool snapshotActive,bool predicted,bool mounted,bool dead,bool animationUnblocked,bool ownedHero)
+        =>previous==next?0:previous=="run"&&next=="idle"&&snapshotOptIn&&snapshotActive
+            &&!predicted&&!mounted&&!dead&&animationUnblocked&&ownedHero?.04:.12;
     private Func<double,long,PredictedActorPose>? _predictedMotion;
     internal readonly record struct PredictedActorPose(Vector3 Position,Vector3 Direction,bool Moving);
     internal void ConfigurePredictedMotion(Func<double,long,PredictedActorPose> step)
@@ -272,6 +291,11 @@ public partial class ActorView : Node3D
         // A changed rate resumes the same Godot track at its current position.
         // Unchanged rates do not call Play every frame. Per-play customSpeed
         // leaves direct training/skill Play calls at their existing default1.
-        if(actual is null)return;_anim.Play(actual,_playing==name?0:.12,speed);_playing=name;_playingSpeed=speed;
+        if(actual is null)return;
+        double blend=SelectConfiguredHeroArrivalBlend(_playing,name,_snapshotLocomotionStopsWhenCaughtUp,
+            _snapshotMotion is not null,_predictedMotion is not null,_mounted,Dead,
+            _actionTime<=0&&!_trainingPlayback&&!SourceSkillHoldsAnimation,
+            _playing=="run"&&name=="idle"&&HasConfiguredHeroArrivalBlendOwner());
+        _anim.Play(actual,blend,speed);_playing=name;_playingSpeed=speed;
     }
 }
