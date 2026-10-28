@@ -1,0 +1,2589 @@
+{
+  "status": "CONDITIONAL_STATIC_CLASS_SLOT_BINDINGS_ONLY",
+  "originRegistryMapPath": "gs-ai-static-recovery-20261028/evidence/phase8-registry-map.json",
+  "originRegistryMapSha256": "a88eb602690c6d49597434bee069d61129740bae37507ba6b28a77582c5d998a",
+  "originFrozenPhase3ManifestSha256": "1825174442fee82dc1473a605a4c672c4f9e012167cb9b1731e35e357ff1f60d",
+  "registrySlotLabels": "Inherited from previously pinned Phase8 factory/ownership recovery; selected factory call/store instructions reverified here, not a new complete factory execution proof.",
+  "classes": [
+    {
+      "registrySlot": 0,
+      "className": "KDialogAI",
+      "constructor": "0x560c84",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8a710",
+      "vtable": "0x1c20fa0",
+      "addressPoint": "0x1c20fb0",
+      "vtableSymbol": "_ZTV9KDialogAI",
+      "relocation": "0000000001e8a710  0000046800000006 R_X86_64_GLOB_DAT      0000000001c20fa0 _ZTV9KDialogAI + 0",
+      "symbol": "1128: 0000000001c20fa0   264 OBJECT  WEAK   DEFAULT   28 _ZTV9KDialogAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x560c9c",
+        "endExclusive": "0x560cae",
+        "bytes": 18,
+        "fileOffset": "0x160c9c",
+        "sha256": "9ca20e345ce0da6a263a10dd2d7c7114cd441b7cbee5019a676e9d73d5d9c9c7",
+        "hex": "488b45f8488b15699a9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x560c9c",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x560ca0",
+            "hex": "488b15699a9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1929a69]        # 1e8a710"
+          },
+          {
+            "pc": "0x560ca7",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x560cab",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x560c84",
+          "0x560ce6"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x560c8c",
+        "endExclusive": "0x560c90",
+        "bytes": 4,
+        "fileOffset": "0x160c8c",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x560c8c",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x560c84",
+          "0x560ce6"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x55473c",
+        "endExclusive": "0x554741",
+        "bytes": 5,
+        "fileOffset": "0x15473c",
+        "sha256": "3ee10f90230ec0c86e21d6502ada8e6ebcabb7433424f8b15930b62bcdd01b31",
+        "hex": "e843c50000",
+        "instructions": [
+          {
+            "pc": "0x55473c",
+            "hex": "e843c50000",
+            "instruction": "call   560c84"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554769",
+        "endExclusive": "0x55476c",
+        "bytes": 3,
+        "fileOffset": "0x154769",
+        "sha256": "8a187b9ec350ca3b1db656788e2baba41f0c34e8e59c03f22004afb5e025a400",
+        "hex": "488910",
+        "instructions": [
+          {
+            "pc": "0x554769",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c20fd0",
+        "endExclusive": "0x1c20fd8",
+        "bytes": 8,
+        "fileOffset": "0x1620fd0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 1,
+      "className": "KActiveAttackAI",
+      "constructor": "0xe02d1c",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c210",
+      "vtable": "0x1c25c00",
+      "addressPoint": "0x1c25c10",
+      "vtableSymbol": "_ZTV15KActiveAttackAI",
+      "relocation": "0000000001e8c210  000008d600000006 R_X86_64_GLOB_DAT      0000000001c25c00 _ZTV15KActiveAttackAI + 0",
+      "symbol": "2262: 0000000001c25c00   264 OBJECT  WEAK   DEFAULT   28 _ZTV15KActiveAttackAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0xe02d34",
+        "endExclusive": "0xe02d46",
+        "bytes": 18,
+        "fileOffset": "0xa02d34",
+        "sha256": "13ecb1ed7999b49335534f4bd09dec2e26c7186517510ce41fbbe9954eaa7221",
+        "hex": "488b45f8488b15d1940801488d5210488910",
+        "instructions": [
+          {
+            "pc": "0xe02d34",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0xe02d38",
+            "hex": "488b15d1940801",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x10894d1]        # 1e8c210"
+          },
+          {
+            "pc": "0xe02d3f",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0xe02d43",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0xe02d1c",
+          "0xe02e08"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0xe02d24",
+        "endExclusive": "0xe02d28",
+        "bytes": 4,
+        "fileOffset": "0xa02d24",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0xe02d24",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0xe02d1c",
+          "0xe02e08"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x55498b",
+        "endExclusive": "0x554990",
+        "bytes": 5,
+        "fileOffset": "0x15498b",
+        "sha256": "13b459e1768df3a35f7ee47a48164e5d71f2083b7e3173aa844d7334cbdeaa04",
+        "hex": "e88ce38a00",
+        "instructions": [
+          {
+            "pc": "0x55498b",
+            "hex": "e88ce38a00",
+            "instruction": "call   e02d1c"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x5549b8",
+        "endExclusive": "0x5549bc",
+        "bytes": 4,
+        "fileOffset": "0x1549b8",
+        "sha256": "da658bbd3e8258a35ef1632912a3a14c52ec840d058dc81e4029461f8c76c82b",
+        "hex": "48895008",
+        "instructions": [
+          {
+            "pc": "0x5549b8",
+            "hex": "48895008",
+            "instruction": "mov    QWORD PTR [rax+0x8],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c25c30",
+        "endExclusive": "0x1c25c38",
+        "bytes": 8,
+        "fileOffset": "0x1625c30",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 2,
+      "className": "KClientAI",
+      "constructor": "0x55ade2",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c9a8",
+      "vtable": "0x1c20f20",
+      "addressPoint": "0x1c20f30",
+      "vtableSymbol": "_ZTV9KClientAI",
+      "relocation": "0000000001e8c9a8  000009f200000006 R_X86_64_GLOB_DAT      0000000001c20f20 _ZTV9KClientAI + 0",
+      "symbol": "2546: 0000000001c20f20    72 OBJECT  WEAK   DEFAULT   28 _ZTV9KClientAI",
+      "target": "0x560c70",
+      "constructorVptrSlice": {
+        "start": "0x55adfa",
+        "endExclusive": "0x55ae0c",
+        "bytes": 18,
+        "fileOffset": "0x15adfa",
+        "sha256": "dc5a45ccd9f714d85a9a46dc78b48f23f259433ff5fe063ebf87d22c99705335",
+        "hex": "488b45f8488b15a31b9301488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x55adfa",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x55adfe",
+            "hex": "488b15a31b9301",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1931ba3]        # 1e8c9a8"
+          },
+          {
+            "pc": "0x55ae05",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x55ae09",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x55ade2",
+          "0x55ae0e"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x55adea",
+        "endExclusive": "0x55adee",
+        "bytes": 4,
+        "fileOffset": "0x15adea",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x55adea",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x55ade2",
+          "0x55ae0e"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x5547a6",
+        "endExclusive": "0x5547ab",
+        "bytes": 5,
+        "fileOffset": "0x1547a6",
+        "sha256": "fdafb4c6b2cd25d273a6d8c465297d29db14e55d1128e10cb14e3be7815ae82b",
+        "hex": "e837660000",
+        "instructions": [
+          {
+            "pc": "0x5547a6",
+            "hex": "e837660000",
+            "instruction": "call   55ade2"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x5547b5",
+        "endExclusive": "0x5547b9",
+        "bytes": 4,
+        "fileOffset": "0x1547b5",
+        "sha256": "7cb1ac67960d5bc24c89eeb37311461e0c96b082ec91b0030b72f82419390131",
+        "hex": "48895010",
+        "instructions": [
+          {
+            "pc": "0x5547b5",
+            "hex": "48895010",
+            "instruction": "mov    QWORD PTR [rax+0x10],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c20f50",
+        "endExclusive": "0x1c20f58",
+        "bytes": 8,
+        "fileOffset": "0x1620f50",
+        "sha256": "753c3b1df38e15d7769123a44e6cfc70de95c47b9a1938919acd2d70b5779d8b",
+        "hex": "700c560000000000"
+      }
+    },
+    {
+      "registrySlot": 3,
+      "className": "KActiveAttack2AI",
+      "constructor": "0xdfcec0",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c8c0",
+      "vtable": "0x1c25ac0",
+      "addressPoint": "0x1c25ad0",
+      "vtableSymbol": "_ZTV16KActiveAttack2AI",
+      "relocation": "0000000001e8c8c0  0000044e00000006 R_X86_64_GLOB_DAT      0000000001c25ac0 _ZTV16KActiveAttack2AI + 0",
+      "symbol": "1102: 0000000001c25ac0   264 OBJECT  WEAK   DEFAULT   28 _ZTV16KActiveAttack2AI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0xdfced8",
+        "endExclusive": "0xdfceea",
+        "bytes": 18,
+        "fileOffset": "0x9fced8",
+        "sha256": "9fc43fcb7853364f03c16355195dce5913177c9e8f4c3aee83b546f49cd873d9",
+        "hex": "488b45f8488b15ddf90801488d5210488910",
+        "instructions": [
+          {
+            "pc": "0xdfced8",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0xdfcedc",
+            "hex": "488b15ddf90801",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x108f9dd]        # 1e8c8c0"
+          },
+          {
+            "pc": "0xdfcee3",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0xdfcee7",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0xdfcec0",
+          "0xdfcfac"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0xdfcec8",
+        "endExclusive": "0xdfcecc",
+        "bytes": 4,
+        "fileOffset": "0x9fcec8",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0xdfcec8",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0xdfcec0",
+          "0xdfcfac"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x55491e",
+        "endExclusive": "0x554923",
+        "bytes": 5,
+        "fileOffset": "0x15491e",
+        "sha256": "e35853455340f15c665ebd16fbbf1a9107f4f8b06a07a2231fbf86f72b27fb04",
+        "hex": "e89d858a00",
+        "instructions": [
+          {
+            "pc": "0x55491e",
+            "hex": "e89d858a00",
+            "instruction": "call   dfcec0"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x55494b",
+        "endExclusive": "0x55494f",
+        "bytes": 4,
+        "fileOffset": "0x15494b",
+        "sha256": "32ad7e8e7aedd6f6ceeacee9e8bc8492e419ad4922cde9e928609d0ff4c4b3e8",
+        "hex": "48895018",
+        "instructions": [
+          {
+            "pc": "0x55494b",
+            "hex": "48895018",
+            "instruction": "mov    QWORD PTR [rax+0x18],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c25af0",
+        "endExclusive": "0x1c25af8",
+        "bytes": 8,
+        "fileOffset": "0x1625af0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 4,
+      "className": "KPickCorpseAI",
+      "constructor": "0x5850a4",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8bb30",
+      "vtable": "0x1c21ea0",
+      "addressPoint": "0x1c21eb0",
+      "vtableSymbol": "_ZTV13KPickCorpseAI",
+      "relocation": "0000000001e8bb30  000007ee00000006 R_X86_64_GLOB_DAT      0000000001c21ea0 _ZTV13KPickCorpseAI + 0",
+      "symbol": "2030: 0000000001c21ea0   264 OBJECT  WEAK   DEFAULT   28 _ZTV13KPickCorpseAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x5850bc",
+        "endExclusive": "0x5850ce",
+        "bytes": 18,
+        "fileOffset": "0x1850bc",
+        "sha256": "cf72990b2903855b6437380ca1d632a1efb3f4af0ca04499d14c9d2f05243988",
+        "hex": "488b45f8488b15696a9001488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x5850bc",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x5850c0",
+            "hex": "488b15696a9001",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1906a69]        # 1e8bb30"
+          },
+          {
+            "pc": "0x5850c7",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x5850cb",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x5850a4",
+          "0x5851ae"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x5850ac",
+        "endExclusive": "0x5850b0",
+        "bytes": 4,
+        "fileOffset": "0x1850ac",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x5850ac",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x5850a4",
+          "0x5851ae"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554a65",
+        "endExclusive": "0x554a6a",
+        "bytes": 5,
+        "fileOffset": "0x154a65",
+        "sha256": "3ea8ac9953481561003f998821dbeed40b28400db469df2852cc6ff211960216",
+        "hex": "e83a060300",
+        "instructions": [
+          {
+            "pc": "0x554a65",
+            "hex": "e83a060300",
+            "instruction": "call   5850a4"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554a92",
+        "endExclusive": "0x554a96",
+        "bytes": 4,
+        "fileOffset": "0x154a92",
+        "sha256": "08bdd1633a7a06135fd144f8af8591462fcde749c7163f688cfde02cc5f04bb0",
+        "hex": "48895020",
+        "instructions": [
+          {
+            "pc": "0x554a92",
+            "hex": "48895020",
+            "instruction": "mov    QWORD PTR [rax+0x20],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21ed0",
+        "endExclusive": "0x1c21ed8",
+        "bytes": 8,
+        "fileOffset": "0x1621ed0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 5,
+      "className": "KPassivityAttackAI",
+      "constructor": "0x57f260",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8df48",
+      "vtable": "0x1c21d60",
+      "addressPoint": "0x1c21d70",
+      "vtableSymbol": "_ZTV18KPassivityAttackAI",
+      "relocation": "0000000001e8df48  0000025600000006 R_X86_64_GLOB_DAT      0000000001c21d60 _ZTV18KPassivityAttackAI + 0",
+      "symbol": "598: 0000000001c21d60   264 OBJECT  WEAK   DEFAULT   28 _ZTV18KPassivityAttackAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x57f278",
+        "endExclusive": "0x57f28a",
+        "bytes": 18,
+        "fileOffset": "0x17f278",
+        "sha256": "34e26f63f3f0c333e905ea2ccbc1cbf8e38ca4c0bca49bd88540f8eb68b179d4",
+        "hex": "488b45f8488b15c5ec9001488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x57f278",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x57f27c",
+            "hex": "488b15c5ec9001",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x190ecc5]        # 1e8df48"
+          },
+          {
+            "pc": "0x57f283",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x57f287",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x57f260",
+          "0x57f334"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x57f268",
+        "endExclusive": "0x57f26c",
+        "bytes": 4,
+        "fileOffset": "0x17f268",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x57f268",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x57f260",
+          "0x57f334"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x5548b1",
+        "endExclusive": "0x5548b6",
+        "bytes": 5,
+        "fileOffset": "0x1548b1",
+        "sha256": "e6e6eac9e6d36a8261163e46181587d7c152fa59ad3d55d722f74883feff9f15",
+        "hex": "e8aaa90200",
+        "instructions": [
+          {
+            "pc": "0x5548b1",
+            "hex": "e8aaa90200",
+            "instruction": "call   57f260"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x5548de",
+        "endExclusive": "0x5548e2",
+        "bytes": 4,
+        "fileOffset": "0x1548de",
+        "sha256": "1b12f52241d77dd8b95c5e02f5154b8b3444b1b70d9482c5061af2c65c71ddff",
+        "hex": "48895028",
+        "instructions": [
+          {
+            "pc": "0x5548de",
+            "hex": "48895028",
+            "instruction": "mov    QWORD PTR [rax+0x28],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21d90",
+        "endExclusive": "0x1c21d98",
+        "bytes": 8,
+        "fileOffset": "0x1621d90",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 6,
+      "className": "KGroupAttackAI",
+      "constructor": "0x5735c0",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e89b08",
+      "vtable": "0x1c21ae0",
+      "addressPoint": "0x1c21af0",
+      "vtableSymbol": "_ZTV14KGroupAttackAI",
+      "relocation": "0000000001e89b08  000001e300000006 R_X86_64_GLOB_DAT      0000000001c21ae0 _ZTV14KGroupAttackAI + 0",
+      "symbol": "483: 0000000001c21ae0   264 OBJECT  WEAK   DEFAULT   28 _ZTV14KGroupAttackAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x5735d8",
+        "endExclusive": "0x5735ea",
+        "bytes": 18,
+        "fileOffset": "0x1735d8",
+        "sha256": "aa3e401de4b1bd5ac37a8e325af93b5764a3d7877b248e1e1f763543649048a7",
+        "hex": "488b45f8488b1525659101488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x5735d8",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x5735dc",
+            "hex": "488b1525659101",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1916525]        # 1e89b08"
+          },
+          {
+            "pc": "0x5735e3",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x5735e7",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x5735c0",
+          "0x573694"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x5735c8",
+        "endExclusive": "0x5735cc",
+        "bytes": 4,
+        "fileOffset": "0x1735c8",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x5735c8",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x5735c0",
+          "0x573694"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x5549f8",
+        "endExclusive": "0x5549fd",
+        "bytes": 5,
+        "fileOffset": "0x1549f8",
+        "sha256": "7c12826c4e3679219d8b19e9a89b9f187201cecd6a16b0da1d7e9bc8e18d7459",
+        "hex": "e8c3eb0100",
+        "instructions": [
+          {
+            "pc": "0x5549f8",
+            "hex": "e8c3eb0100",
+            "instruction": "call   5735c0"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554a25",
+        "endExclusive": "0x554a29",
+        "bytes": 4,
+        "fileOffset": "0x154a25",
+        "sha256": "878a7a6ed21e75d9228991c52d91a9cd3037cb4feafe76f8c136ce3ced7d4cc8",
+        "hex": "48895030",
+        "instructions": [
+          {
+            "pc": "0x554a25",
+            "hex": "48895030",
+            "instruction": "mov    QWORD PTR [rax+0x30],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21b10",
+        "endExclusive": "0x1c21b18",
+        "bytes": 8,
+        "fileOffset": "0x1621b10",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 7,
+      "className": "KHostility",
+      "constructor": "0x579404",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8e2c8",
+      "vtable": "0x1c21c20",
+      "addressPoint": "0x1c21c30",
+      "vtableSymbol": "_ZTV10KHostility",
+      "relocation": "0000000001e8e2c8  000002c900000006 R_X86_64_GLOB_DAT      0000000001c21c20 _ZTV10KHostility + 0",
+      "symbol": "713: 0000000001c21c20   264 OBJECT  WEAK   DEFAULT   28 _ZTV10KHostility",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x57941c",
+        "endExclusive": "0x57942e",
+        "bytes": 18,
+        "fileOffset": "0x17941c",
+        "sha256": "6ede79ab0ebc2f10a6b4023a44d117e06f9c605f3a238088dbca720904e5ef52",
+        "hex": "488b45f8488b15a14e9101488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x57941c",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x579420",
+            "hex": "488b15a14e9101",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1914ea1]        # 1e8e2c8"
+          },
+          {
+            "pc": "0x579427",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x57942b",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x579404",
+          "0x5794f0"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x57940c",
+        "endExclusive": "0x579410",
+        "bytes": 4,
+        "fileOffset": "0x17940c",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x57940c",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x579404",
+          "0x5794f0"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554ad2",
+        "endExclusive": "0x554ad7",
+        "bytes": 5,
+        "fileOffset": "0x154ad2",
+        "sha256": "254a57ae389272933b74b460c6c5f33d1fe1aef4439575671137a7e3ef112a9a",
+        "hex": "e82d490200",
+        "instructions": [
+          {
+            "pc": "0x554ad2",
+            "hex": "e82d490200",
+            "instruction": "call   579404"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554aff",
+        "endExclusive": "0x554b03",
+        "bytes": 4,
+        "fileOffset": "0x154aff",
+        "sha256": "3e9c12ee85601209494c0dc861ac96d877c710fd90f6f35419a6f386bdc5c7a9",
+        "hex": "48895038",
+        "instructions": [
+          {
+            "pc": "0x554aff",
+            "hex": "48895038",
+            "instruction": "mov    QWORD PTR [rax+0x38],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21c50",
+        "endExclusive": "0x1c21c58",
+        "bytes": 8,
+        "fileOffset": "0x1621c50",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 8,
+      "className": "KFollowerPassivitAI",
+      "constructor": "0x56d804",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e89a50",
+      "vtable": "0x1c219a0",
+      "addressPoint": "0x1c219b0",
+      "vtableSymbol": "_ZTV19KFollowerPassivitAI",
+      "relocation": "0000000001e89a50  0000084f00000006 R_X86_64_GLOB_DAT      0000000001c219a0 _ZTV19KFollowerPassivitAI + 0",
+      "symbol": "2127: 0000000001c219a0   264 OBJECT  WEAK   DEFAULT   28 _ZTV19KFollowerPassivitAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x56d81c",
+        "endExclusive": "0x56d82e",
+        "bytes": 18,
+        "fileOffset": "0x16d81c",
+        "sha256": "386ec5837dc76b71652ebe6e99e93a59c056c6653796c3b7aba789a1fb9b5643",
+        "hex": "488b45f8488b1529c29101488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x56d81c",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x56d820",
+            "hex": "488b1529c29101",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x191c229]        # 1e89a50"
+          },
+          {
+            "pc": "0x56d827",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x56d82b",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x56d804",
+          "0x56d84e"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x56d80c",
+        "endExclusive": "0x56d810",
+        "bytes": 4,
+        "fileOffset": "0x16d80c",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x56d80c",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x56d804",
+          "0x56d84e"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554b3f",
+        "endExclusive": "0x554b44",
+        "bytes": 5,
+        "fileOffset": "0x154b3f",
+        "sha256": "1ae2ae67020ffcfbc49bfeb18261517a517e2b9e1c107a2ba26c58b0841ee3f9",
+        "hex": "e8c08c0100",
+        "instructions": [
+          {
+            "pc": "0x554b3f",
+            "hex": "e8c08c0100",
+            "instruction": "call   56d804"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554b6c",
+        "endExclusive": "0x554b70",
+        "bytes": 4,
+        "fileOffset": "0x154b6c",
+        "sha256": "2e065009198e486d8262aa3c220979a5b124898a15da4f31f2c6a95e8394e437",
+        "hex": "48895040",
+        "instructions": [
+          {
+            "pc": "0x554b6c",
+            "hex": "48895040",
+            "instruction": "mov    QWORD PTR [rax+0x40],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c219d0",
+        "endExclusive": "0x1c219d8",
+        "bytes": 8,
+        "fileOffset": "0x16219d0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 9,
+      "className": "KEscapeAI",
+      "constructor": "0x566a70",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c390",
+      "vtable": "0x1c217a0",
+      "addressPoint": "0x1c217b0",
+      "vtableSymbol": "_ZTV9KEscapeAI",
+      "relocation": "0000000001e8c390  0000084400000006 R_X86_64_GLOB_DAT      0000000001c217a0 _ZTV9KEscapeAI + 0",
+      "symbol": "2116: 0000000001c217a0   264 OBJECT  WEAK   DEFAULT   28 _ZTV9KEscapeAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566a88",
+        "endExclusive": "0x566a9a",
+        "bytes": 18,
+        "fileOffset": "0x166a88",
+        "sha256": "f92e8867c591cfadbf0b3392ebd4ad0d3294b8cb15a619e380285383aabed5d9",
+        "hex": "488b45f8488b15fd589201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566a88",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566a8c",
+            "hex": "488b15fd589201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x19258fd]        # 1e8c390"
+          },
+          {
+            "pc": "0x566a93",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566a97",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566a70",
+          "0x566b3e"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566a78",
+        "endExclusive": "0x566a7c",
+        "bytes": 4,
+        "fileOffset": "0x166a78",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566a78",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566a70",
+          "0x566b3e"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554bac",
+        "endExclusive": "0x554bb1",
+        "bytes": 5,
+        "fileOffset": "0x154bac",
+        "sha256": "381a4258daf621cac1db92bbce9ecf715fe95ba6e46dc33b899c62a26aa4143e",
+        "hex": "e8bf1e0100",
+        "instructions": [
+          {
+            "pc": "0x554bac",
+            "hex": "e8bf1e0100",
+            "instruction": "call   566a70"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554bd9",
+        "endExclusive": "0x554bdd",
+        "bytes": 4,
+        "fileOffset": "0x154bd9",
+        "sha256": "10175f986f404096df029e3e3879c034b35556b23f7e522eefa87f8501dc8c79",
+        "hex": "48895048",
+        "instructions": [
+          {
+            "pc": "0x554bd9",
+            "hex": "48895048",
+            "instruction": "mov    QWORD PTR [rax+0x48],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c217d0",
+        "endExclusive": "0x1c217d8",
+        "bytes": 8,
+        "fileOffset": "0x16217d0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 10,
+      "className": "KAreaActiveAttackAI",
+      "constructor": "0x822904",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8a588",
+      "vtable": "0x1c22f80",
+      "addressPoint": "0x1c22f90",
+      "vtableSymbol": "_ZTV19KAreaActiveAttackAI",
+      "relocation": "0000000001e8a588  0000070200000006 R_X86_64_GLOB_DAT      0000000001c22f80 _ZTV19KAreaActiveAttackAI + 0",
+      "symbol": "1794: 0000000001c22f80   264 OBJECT  WEAK   DEFAULT   28 _ZTV19KAreaActiveAttackAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x82291c",
+        "endExclusive": "0x82292e",
+        "bytes": 18,
+        "fileOffset": "0x42291c",
+        "sha256": "f05c7058b0846640671cd03a817c444452c314994748146c5ffe63808f8bcac7",
+        "hex": "488b45f8488b15617c6601488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x82291c",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x822920",
+            "hex": "488b15617c6601",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1667c61]        # 1e8a588"
+          },
+          {
+            "pc": "0x822927",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x82292b",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x822904",
+          "0x8229f0"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x82290c",
+        "endExclusive": "0x822910",
+        "bytes": 4,
+        "fileOffset": "0x42290c",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x82290c",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x822904",
+          "0x8229f0"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554c19",
+        "endExclusive": "0x554c1e",
+        "bytes": 5,
+        "fileOffset": "0x154c19",
+        "sha256": "29539e7845f169a256f7a856b2b47a2561690e96f7c74cc1bdaac078bd9f053c",
+        "hex": "e8e6dc2c00",
+        "instructions": [
+          {
+            "pc": "0x554c19",
+            "hex": "e8e6dc2c00",
+            "instruction": "call   822904"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554c46",
+        "endExclusive": "0x554c4a",
+        "bytes": 4,
+        "fileOffset": "0x154c46",
+        "sha256": "239b32bc6ef7707bd87a4fdc239a027f6cd4ccc7d49873e0a016fefcefcf79b0",
+        "hex": "48895050",
+        "instructions": [
+          {
+            "pc": "0x554c46",
+            "hex": "48895050",
+            "instruction": "mov    QWORD PTR [rax+0x50],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c22fb0",
+        "endExclusive": "0x1c22fb8",
+        "bytes": 8,
+        "fileOffset": "0x1622fb0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 11,
+      "className": "KAIClientAutoFightEmei",
+      "constructor": "0x85a438",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c9c8",
+      "vtable": "0x1c231c0",
+      "addressPoint": "0x1c231d0",
+      "vtableSymbol": "_ZTV22KAIClientAutoFightEmei",
+      "relocation": "0000000001e8c9c8  000002c500000006 R_X86_64_GLOB_DAT      0000000001c231c0 _ZTV22KAIClientAutoFightEmei + 0",
+      "symbol": "709: 0000000001c231c0   264 OBJECT  WEAK   DEFAULT   28 _ZTV22KAIClientAutoFightEmei",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x85a450",
+        "endExclusive": "0x85a462",
+        "bytes": 18,
+        "fileOffset": "0x45a450",
+        "sha256": "14a5a5ab8a6989fbb3ea38f9de07b5236541c66ec95068389e4a317a62ae40d9",
+        "hex": "488b45f8488b156d256301488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x85a450",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x85a454",
+            "hex": "488b156d256301",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x163256d]        # 1e8c9c8"
+          },
+          {
+            "pc": "0x85a45b",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x85a45f",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x85a438",
+          "0x85a576"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x85a440",
+        "endExclusive": "0x85a444",
+        "bytes": 4,
+        "fileOffset": "0x45a440",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x85a440",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x85a438",
+          "0x85a576"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554844",
+        "endExclusive": "0x554849",
+        "bytes": 5,
+        "fileOffset": "0x154844",
+        "sha256": "bada6bc7cf733a14de2145751180b4385a10c82557da5c4b5300e0318346eeae",
+        "hex": "e8ef5b3000",
+        "instructions": [
+          {
+            "pc": "0x554844",
+            "hex": "e8ef5b3000",
+            "instruction": "call   85a438"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554871",
+        "endExclusive": "0x554875",
+        "bytes": 4,
+        "fileOffset": "0x154871",
+        "sha256": "1472d15f665e0a935d4441cba0400ba1317fd089a4e6beb63dd597bdaef4c6e7",
+        "hex": "48895058",
+        "instructions": [
+          {
+            "pc": "0x554871",
+            "hex": "48895058",
+            "instruction": "mov    QWORD PTR [rax+0x58],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c231f0",
+        "endExclusive": "0x1c231f8",
+        "bytes": 8,
+        "fileOffset": "0x16231f0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 12,
+      "className": "KClientNpcAI",
+      "constructor": "0x55ae0e",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e89af8",
+      "vtable": "0x1c23400",
+      "addressPoint": "0x1c23410",
+      "vtableSymbol": "_ZTV12KClientNpcAI",
+      "relocation": "0000000001e89af8  0000091d00000006 R_X86_64_GLOB_DAT      0000000001c23400 _ZTV12KClientNpcAI + 0",
+      "symbol": "2333: 0000000001c23400    72 OBJECT  WEAK   DEFAULT   28 _ZTV12KClientNpcAI",
+      "target": "0x8d5b24",
+      "constructorVptrSlice": {
+        "start": "0x55ae26",
+        "endExclusive": "0x55ae38",
+        "bytes": 18,
+        "fileOffset": "0x15ae26",
+        "sha256": "b166f4a86359d84ba44fa0dd01f868051b8a3dde20780a8e74895970f4d0c65c",
+        "hex": "488b45f8488b15c7ec9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x55ae26",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x55ae2a",
+            "hex": "488b15c7ec9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x192ecc7]        # 1e89af8"
+          },
+          {
+            "pc": "0x55ae31",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x55ae35",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x55ae0e",
+          "0x55ae3a"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x55ae16",
+        "endExclusive": "0x55ae1a",
+        "bytes": 4,
+        "fileOffset": "0x15ae16",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x55ae16",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x55ae0e",
+          "0x55ae3a"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x5547f5",
+        "endExclusive": "0x5547fa",
+        "bytes": 5,
+        "fileOffset": "0x1547f5",
+        "sha256": "95e2e0491d43a5e2b6f3e54abc3c4923471ad943cb67fff0aad7b84f3831a27f",
+        "hex": "e814660000",
+        "instructions": [
+          {
+            "pc": "0x5547f5",
+            "hex": "e814660000",
+            "instruction": "call   55ae0e"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554804",
+        "endExclusive": "0x554808",
+        "bytes": 4,
+        "fileOffset": "0x154804",
+        "sha256": "090944bf1626e74a77dcbe37ba60aa61530f2899c35abfcd64b6f4cb8d76e9bb",
+        "hex": "48895060",
+        "instructions": [
+          {
+            "pc": "0x554804",
+            "hex": "48895060",
+            "instruction": "mov    QWORD PTR [rax+0x60],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c23430",
+        "endExclusive": "0x1c23438",
+        "bytes": 8,
+        "fileOffset": "0x1623430",
+        "sha256": "29a389e939acf863d3ff16006b95ff45356cb7e3a540ff5e4f3056ac40f987df",
+        "hex": "245b8d0000000000"
+      }
+    },
+    {
+      "registrySlot": 13,
+      "className": "KDeludeAI",
+      "constructor": "0x55ae3a",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8bed8",
+      "vtable": "0x1c21fe0",
+      "addressPoint": "0x1c21ff0",
+      "vtableSymbol": "_ZTV9KDeludeAI",
+      "relocation": "0000000001e8bed8  000003f100000006 R_X86_64_GLOB_DAT      0000000001c21fe0 _ZTV9KDeludeAI + 0",
+      "symbol": "1009: 0000000001c21fe0    72 OBJECT  WEAK   DEFAULT   28 _ZTV9KDeludeAI",
+      "target": "0x59b2e6",
+      "constructorVptrSlice": {
+        "start": "0x55ae52",
+        "endExclusive": "0x55ae64",
+        "bytes": 18,
+        "fileOffset": "0x15ae52",
+        "sha256": "323e8383dd532a70c107f022b7902472820281432d221ae11309921b9c8c771c",
+        "hex": "488b45f8488b157b109301488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x55ae52",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x55ae56",
+            "hex": "488b157b109301",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x193107b]        # 1e8bed8"
+          },
+          {
+            "pc": "0x55ae5d",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x55ae61",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x55ae3a",
+          "0x55ae66"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x55ae42",
+        "endExclusive": "0x55ae46",
+        "bytes": 4,
+        "fileOffset": "0x15ae42",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x55ae42",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x55ae3a",
+          "0x55ae66"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554c86",
+        "endExclusive": "0x554c8b",
+        "bytes": 5,
+        "fileOffset": "0x154c86",
+        "sha256": "b6d3c5640a1499e542bdc42084e7feb78158900e216326501b1ea9120a959aac",
+        "hex": "e8af610000",
+        "instructions": [
+          {
+            "pc": "0x554c86",
+            "hex": "e8af610000",
+            "instruction": "call   55ae3a"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554c95",
+        "endExclusive": "0x554c99",
+        "bytes": 4,
+        "fileOffset": "0x154c95",
+        "sha256": "0a38a39cb006b79feffb73941040cbbfc03420ffd023fd46b30296ed47a5c60c",
+        "hex": "48895068",
+        "instructions": [
+          {
+            "pc": "0x554c95",
+            "hex": "48895068",
+            "instruction": "mov    QWORD PTR [rax+0x68],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c22010",
+        "endExclusive": "0x1c22018",
+        "bytes": 8,
+        "fileOffset": "0x1622010",
+        "sha256": "1afc5c833046492cccae32362595e517a2c88bd43aeb86a0baefa852fd75c1ba",
+        "hex": "e6b2590000000000"
+      }
+    },
+    {
+      "registrySlot": 14,
+      "className": "KCorpseRevivalPassiveAI",
+      "constructor": "0x59b498",
+      "receiverStackOffset": "0x18",
+      "vtableGot": "0x1e8e0c8",
+      "vtable": "0x1c22180",
+      "addressPoint": "0x1c22190",
+      "vtableSymbol": "_ZTV23KCorpseRevivalPassiveAI",
+      "relocation": "0000000001e8e0c8  000005e600000006 R_X86_64_GLOB_DAT      0000000001c22180 _ZTV23KCorpseRevivalPassiveAI + 0",
+      "symbol": "1510: 0000000001c22180   288 OBJECT  WEAK   DEFAULT   28 _ZTV23KCorpseRevivalPassiveAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x59b4b3",
+        "endExclusive": "0x59b4c5",
+        "bytes": 18,
+        "fileOffset": "0x19b4b3",
+        "sha256": "cccd091ea38f3a1d5da120dfeefecbfb3b9bb273df64f45277a642d9a0311d07",
+        "hex": "488b45e8488b150a2c8f01488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x59b4b3",
+            "hex": "488b45e8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x18]"
+          },
+          {
+            "pc": "0x59b4b7",
+            "hex": "488b150a2c8f01",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x18f2c0a]        # 1e8e0c8"
+          },
+          {
+            "pc": "0x59b4be",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x59b4c2",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x59b498",
+          "0x59b505"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x59b4a3",
+        "endExclusive": "0x59b4a7",
+        "bytes": 4,
+        "fileOffset": "0x19b4a3",
+        "sha256": "3044719ac2845d4f53df3906feac2b2c2c9ede71607625e9ef57cc2061516fd4",
+        "hex": "48897de8",
+        "instructions": [
+          {
+            "pc": "0x59b4a3",
+            "hex": "48897de8",
+            "instruction": "mov    QWORD PTR [rbp-0x18],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x59b498",
+          "0x59b505"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554cac",
+        "endExclusive": "0x554cb1",
+        "bytes": 5,
+        "fileOffset": "0x154cac",
+        "sha256": "012d11cfdb799f511972c7be95088556a61779bf8fdd3cb4c2cc855bd8436607",
+        "hex": "e8e7670400",
+        "instructions": [
+          {
+            "pc": "0x554cac",
+            "hex": "e8e7670400",
+            "instruction": "call   59b498"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554cd9",
+        "endExclusive": "0x554cdd",
+        "bytes": 4,
+        "fileOffset": "0x154cd9",
+        "sha256": "693bf87e181cd534f921da227ec8b2f8427cd1ac035150940b34b1d5e55fc714",
+        "hex": "48895070",
+        "instructions": [
+          {
+            "pc": "0x554cd9",
+            "hex": "48895070",
+            "instruction": "mov    QWORD PTR [rax+0x70],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c221b0",
+        "endExclusive": "0x1c221b8",
+        "bytes": 8,
+        "fileOffset": "0x16221b0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 15,
+      "className": "KCorpseRevivalBerserkAI",
+      "constructor": "0x59b6d6",
+      "receiverStackOffset": "0x18",
+      "vtableGot": "0x1e8dd78",
+      "vtable": "0x1c22060",
+      "addressPoint": "0x1c22070",
+      "vtableSymbol": "_ZTV23KCorpseRevivalBerserkAI",
+      "relocation": "0000000001e8dd78  000005b500000006 R_X86_64_GLOB_DAT      0000000001c22060 _ZTV23KCorpseRevivalBerserkAI + 0",
+      "symbol": "1461: 0000000001c22060   288 OBJECT  WEAK   DEFAULT   28 _ZTV23KCorpseRevivalBerserkAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x59b6f1",
+        "endExclusive": "0x59b703",
+        "bytes": 18,
+        "fileOffset": "0x19b6f1",
+        "sha256": "8e1bf28b4dff8a654f6e620b36708b3080f4e3ecf58077aaefc520c672cf2231",
+        "hex": "488b45e8488b157c268f01488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x59b6f1",
+            "hex": "488b45e8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x18]"
+          },
+          {
+            "pc": "0x59b6f5",
+            "hex": "488b157c268f01",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x18f267c]        # 1e8dd78"
+          },
+          {
+            "pc": "0x59b6fc",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x59b700",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x59b6d6",
+          "0x59b743"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x59b6e1",
+        "endExclusive": "0x59b6e5",
+        "bytes": 4,
+        "fileOffset": "0x19b6e1",
+        "sha256": "3044719ac2845d4f53df3906feac2b2c2c9ede71607625e9ef57cc2061516fd4",
+        "hex": "48897de8",
+        "instructions": [
+          {
+            "pc": "0x59b6e1",
+            "hex": "48897de8",
+            "instruction": "mov    QWORD PTR [rbp-0x18],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x59b6d6",
+          "0x59b743"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554cf0",
+        "endExclusive": "0x554cf5",
+        "bytes": 5,
+        "fileOffset": "0x154cf0",
+        "sha256": "c6e600ff16ebb7b7a30e05243c2e34cac9413110b19218d7c704e038c9b95bcc",
+        "hex": "e8e1690400",
+        "instructions": [
+          {
+            "pc": "0x554cf0",
+            "hex": "e8e1690400",
+            "instruction": "call   59b6d6"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554d1d",
+        "endExclusive": "0x554d21",
+        "bytes": 4,
+        "fileOffset": "0x154d1d",
+        "sha256": "2c404f0b0d8b8d00d7a3bd06bf9934730900fdb3787bb8c800923dacba16a70a",
+        "hex": "48895078",
+        "instructions": [
+          {
+            "pc": "0x554d1d",
+            "hex": "48895078",
+            "instruction": "mov    QWORD PTR [rax+0x78],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c22090",
+        "endExclusive": "0x1c22098",
+        "bytes": 8,
+        "fileOffset": "0x1622090",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 17,
+      "className": "KSMAiAttack",
+      "constructor": "0x566e06",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8ca20",
+      "vtable": "0x1c21680",
+      "addressPoint": "0x1c21690",
+      "vtableSymbol": "_ZTV11KSMAiAttack",
+      "relocation": "0000000001e8ca20  00000af100000006 R_X86_64_GLOB_DAT      0000000001c21680 _ZTV11KSMAiAttack + 0",
+      "symbol": "2801: 0000000001c21680   272 OBJECT  WEAK   DEFAULT   28 _ZTV11KSMAiAttack",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566e1e",
+        "endExclusive": "0x566e30",
+        "bytes": 18,
+        "fileOffset": "0x166e1e",
+        "sha256": "6742b9f95ef9cfbf78e797c2eb5d9c90baeb590ae7de3e8d44e7be340e91b9f2",
+        "hex": "488b45f8488b15f75b9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566e1e",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566e22",
+            "hex": "488b15f75b9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1925bf7]        # 1e8ca20"
+          },
+          {
+            "pc": "0x566e29",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566e2d",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566e06",
+          "0x566e32"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566e0e",
+        "endExclusive": "0x566e12",
+        "bytes": 4,
+        "fileOffset": "0x166e0e",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566e0e",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566e06",
+          "0x566e32"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554d7b",
+        "endExclusive": "0x554d80",
+        "bytes": 5,
+        "fileOffset": "0x154d7b",
+        "sha256": "e96f3e492632c5dfb8a655ecf60f72e75a9b8724ebe38580cec3421efe618328",
+        "hex": "e886200100",
+        "instructions": [
+          {
+            "pc": "0x554d7b",
+            "hex": "e886200100",
+            "instruction": "call   566e06"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554da8",
+        "endExclusive": "0x554daf",
+        "bytes": 7,
+        "fileOffset": "0x154da8",
+        "sha256": "919f38101398d4f3bad004e7c67136a0a827057ca79c63b3ec4af5f8e900aaf2",
+        "hex": "48899088000000",
+        "instructions": [
+          {
+            "pc": "0x554da8",
+            "hex": "48899088000000",
+            "instruction": "mov    QWORD PTR [rax+0x88],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c216b0",
+        "endExclusive": "0x1c216b8",
+        "bytes": 8,
+        "fileOffset": "0x16216b0",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 18,
+      "className": "KSMAiMove",
+      "constructor": "0x566e32",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8c450",
+      "vtable": "0x1c21560",
+      "addressPoint": "0x1c21570",
+      "vtableSymbol": "_ZTV9KSMAiMove",
+      "relocation": "0000000001e8c450  0000022500000006 R_X86_64_GLOB_DAT      0000000001c21560 _ZTV9KSMAiMove + 0",
+      "symbol": "549: 0000000001c21560   272 OBJECT  WEAK   DEFAULT   28 _ZTV9KSMAiMove",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566e4a",
+        "endExclusive": "0x566e5c",
+        "bytes": 18,
+        "fileOffset": "0x166e4a",
+        "sha256": "c185ffe85081a1e1651abb60a61e29c528eba1f7a20320f1a11adb36c39933e8",
+        "hex": "488b45f8488b15fb559201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566e4a",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566e4e",
+            "hex": "488b15fb559201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x19255fb]        # 1e8c450"
+          },
+          {
+            "pc": "0x566e55",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566e59",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566e32",
+          "0x566eac"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566e3a",
+        "endExclusive": "0x566e3e",
+        "bytes": 4,
+        "fileOffset": "0x166e3a",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566e3a",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566e32",
+          "0x566eac"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554df1",
+        "endExclusive": "0x554df6",
+        "bytes": 5,
+        "fileOffset": "0x154df1",
+        "sha256": "64cf4166f7c199a5327d4e479de94f3c89e419b96d49460aada8479436478a26",
+        "hex": "e83c200100",
+        "instructions": [
+          {
+            "pc": "0x554df1",
+            "hex": "e83c200100",
+            "instruction": "call   566e32"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554e1e",
+        "endExclusive": "0x554e25",
+        "bytes": 7,
+        "fileOffset": "0x154e1e",
+        "sha256": "1d38d035d7919b098a64f82818f2fc0b566304e244aebeffaf05c77ab771ac69",
+        "hex": "48899090000000",
+        "instructions": [
+          {
+            "pc": "0x554e1e",
+            "hex": "48899090000000",
+            "instruction": "mov    QWORD PTR [rax+0x90],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21590",
+        "endExclusive": "0x1c21598",
+        "bytes": 8,
+        "fileOffset": "0x1621590",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 19,
+      "className": "KSMAiPatrol",
+      "constructor": "0x566eac",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8aa00",
+      "vtable": "0x1c21440",
+      "addressPoint": "0x1c21450",
+      "vtableSymbol": "_ZTV11KSMAiPatrol",
+      "relocation": "0000000001e8aa00  0000053400000006 R_X86_64_GLOB_DAT      0000000001c21440 _ZTV11KSMAiPatrol + 0",
+      "symbol": "1332: 0000000001c21440   272 OBJECT  WEAK   DEFAULT   28 _ZTV11KSMAiPatrol",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566ec4",
+        "endExclusive": "0x566ed6",
+        "bytes": 18,
+        "fileOffset": "0x166ec4",
+        "sha256": "b0a64404be01e73085e5eacf90e44958770f8cb49d7294391454f36107ee5a9f",
+        "hex": "488b45f8488b15313b9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566ec4",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566ec8",
+            "hex": "488b15313b9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1923b31]        # 1e8aa00"
+          },
+          {
+            "pc": "0x566ecf",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566ed3",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566eac",
+          "0x566ed8"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566eb4",
+        "endExclusive": "0x566eb8",
+        "bytes": 4,
+        "fileOffset": "0x166eb4",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566eb4",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566eac",
+          "0x566ed8"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554e67",
+        "endExclusive": "0x554e6c",
+        "bytes": 5,
+        "fileOffset": "0x154e67",
+        "sha256": "b91a2bba1f1677bc8e34615006b9e4abbb40769583c32a98bc3d5c9ae6828af4",
+        "hex": "e840200100",
+        "instructions": [
+          {
+            "pc": "0x554e67",
+            "hex": "e840200100",
+            "instruction": "call   566eac"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554e94",
+        "endExclusive": "0x554e9b",
+        "bytes": 7,
+        "fileOffset": "0x154e94",
+        "sha256": "301a63a27a91205432ae0d03838eaca5ec5ce5014fbe3aa2fa23afc4b89fc368",
+        "hex": "48899098000000",
+        "instructions": [
+          {
+            "pc": "0x554e94",
+            "hex": "48899098000000",
+            "instruction": "mov    QWORD PTR [rax+0x98],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21470",
+        "endExclusive": "0x1c21478",
+        "bytes": 8,
+        "fileOffset": "0x1621470",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 20,
+      "className": "KSMAiProtect",
+      "constructor": "0x566ed8",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8aac8",
+      "vtable": "0x1c21320",
+      "addressPoint": "0x1c21330",
+      "vtableSymbol": "_ZTV12KSMAiProtect",
+      "relocation": "0000000001e8aac8  000001bd00000006 R_X86_64_GLOB_DAT      0000000001c21320 _ZTV12KSMAiProtect + 0",
+      "symbol": "445: 0000000001c21320   272 OBJECT  WEAK   DEFAULT   28 _ZTV12KSMAiProtect",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566ef0",
+        "endExclusive": "0x566f02",
+        "bytes": 18,
+        "fileOffset": "0x166ef0",
+        "sha256": "a05dd81118ef11a54cacbfd7f78e2789ac661f6a63e45481880d266b8ded0fd8",
+        "hex": "488b45f8488b15cd3b9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566ef0",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566ef4",
+            "hex": "488b15cd3b9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1923bcd]        # 1e8aac8"
+          },
+          {
+            "pc": "0x566efb",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566eff",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566ed8",
+          "0x566f22"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566ee0",
+        "endExclusive": "0x566ee4",
+        "bytes": 4,
+        "fileOffset": "0x166ee0",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566ee0",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566ed8",
+          "0x566f22"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554edd",
+        "endExclusive": "0x554ee2",
+        "bytes": 5,
+        "fileOffset": "0x154edd",
+        "sha256": "49787deb2b1d6484655dde0d5030cc7d57decf0baf3bbb6c0f55ce8a8b21d18b",
+        "hex": "e8f61f0100",
+        "instructions": [
+          {
+            "pc": "0x554edd",
+            "hex": "e8f61f0100",
+            "instruction": "call   566ed8"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554f0a",
+        "endExclusive": "0x554f11",
+        "bytes": 7,
+        "fileOffset": "0x154f0a",
+        "sha256": "16909b0738ee9c70a4bfa6b828df0e87ca990af85f8511e207120fead0715f68",
+        "hex": "488990a0000000",
+        "instructions": [
+          {
+            "pc": "0x554f0a",
+            "hex": "488990a0000000",
+            "instruction": "mov    QWORD PTR [rax+0xa0],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21350",
+        "endExclusive": "0x1c21358",
+        "bytes": 8,
+        "fileOffset": "0x1621350",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 21,
+      "className": "KPetAttackAI",
+      "constructor": "0x55ae66",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e89790",
+      "vtable": "0x1c23e60",
+      "addressPoint": "0x1c23e70",
+      "vtableSymbol": "_ZTV12KPetAttackAI",
+      "relocation": "0000000001e89790  0000017e00000006 R_X86_64_GLOB_DAT      0000000001c23e60 _ZTV12KPetAttackAI + 0",
+      "symbol": "382: 0000000001c23e60   264 OBJECT  WEAK   DEFAULT   28 _ZTV12KPetAttackAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x55ae7e",
+        "endExclusive": "0x55ae90",
+        "bytes": 18,
+        "fileOffset": "0x15ae7e",
+        "sha256": "dc33da8608313dd89723b5f81349e8b4b5be525cace0ecbb06c7c9958584302b",
+        "hex": "488b45f8488b1507e99201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x55ae7e",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x55ae82",
+            "hex": "488b1507e99201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x192e907]        # 1e89790"
+          },
+          {
+            "pc": "0x55ae89",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x55ae8d",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x55ae66",
+          "0x55ae92"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x55ae6e",
+        "endExclusive": "0x55ae72",
+        "bytes": 4,
+        "fileOffset": "0x15ae6e",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x55ae6e",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x55ae66",
+          "0x55ae92"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554d34",
+        "endExclusive": "0x554d39",
+        "bytes": 5,
+        "fileOffset": "0x154d34",
+        "sha256": "4739943f526e7ee0c5b77972750f2eda0bce01498c9e8f7abf46c9fa127dde24",
+        "hex": "e82d610000",
+        "instructions": [
+          {
+            "pc": "0x554d34",
+            "hex": "e82d610000",
+            "instruction": "call   55ae66"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554d61",
+        "endExclusive": "0x554d68",
+        "bytes": 7,
+        "fileOffset": "0x154d61",
+        "sha256": "3c1c54cda6ee580d382d9e5cd21580ecda1fb336f385c8114a3a74cff4edcace",
+        "hex": "488990a8000000",
+        "instructions": [
+          {
+            "pc": "0x554d61",
+            "hex": "488990a8000000",
+            "instruction": "mov    QWORD PTR [rax+0xa8],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c23e90",
+        "endExclusive": "0x1c23e98",
+        "bytes": 8,
+        "fileOffset": "0x1623e90",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 22,
+      "className": "KPathPatrolAI",
+      "constructor": "0x5a1d64",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8dc68",
+      "vtable": "0x1c22420",
+      "addressPoint": "0x1c22430",
+      "vtableSymbol": "_ZTV13KPathPatrolAI",
+      "relocation": "0000000001e8dc68  0000020300000006 R_X86_64_GLOB_DAT      0000000001c22420 _ZTV13KPathPatrolAI + 0",
+      "symbol": "515: 0000000001c22420   264 OBJECT  WEAK   DEFAULT   28 _ZTV13KPathPatrolAI",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x5a1d7c",
+        "endExclusive": "0x5a1d8e",
+        "bytes": 18,
+        "fileOffset": "0x1a1d7c",
+        "sha256": "0c1e2bcf8adf74571de1e7f211afbf54c259d84aaf33140327b164497a60b748",
+        "hex": "488b45f8488b15e1be8e01488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x5a1d7c",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x5a1d80",
+            "hex": "488b15e1be8e01",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x18ebee1]        # 1e8dc68"
+          },
+          {
+            "pc": "0x5a1d87",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x5a1d8b",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x5a1d64",
+          "0x5a1e5f"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x5a1d6c",
+        "endExclusive": "0x5a1d70",
+        "bytes": 4,
+        "fileOffset": "0x1a1d6c",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x5a1d6c",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x5a1d64",
+          "0x5a1e5f"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554f53",
+        "endExclusive": "0x554f58",
+        "bytes": 5,
+        "fileOffset": "0x154f53",
+        "sha256": "700fce50057dea62284fbeec5463b5b8776200ffca2b1455641b8a54cf391de9",
+        "hex": "e80cce0400",
+        "instructions": [
+          {
+            "pc": "0x554f53",
+            "hex": "e80cce0400",
+            "instruction": "call   5a1d64"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554f80",
+        "endExclusive": "0x554f87",
+        "bytes": 7,
+        "fileOffset": "0x154f80",
+        "sha256": "64338803ec439f833d10edc3bcf2237c02e803cf354f16c007cd638f6dcaa441",
+        "hex": "488990b0000000",
+        "instructions": [
+          {
+            "pc": "0x554f80",
+            "hex": "488990b0000000",
+            "instruction": "mov    QWORD PTR [rax+0xb0],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c22450",
+        "endExclusive": "0x1c22458",
+        "bytes": 8,
+        "fileOffset": "0x1622450",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    },
+    {
+      "registrySlot": 23,
+      "className": "KSMAiAttackTarget",
+      "constructor": "0x566f22",
+      "receiverStackOffset": "0x8",
+      "vtableGot": "0x1e8cbc8",
+      "vtable": "0x1c210e0",
+      "addressPoint": "0x1c210f0",
+      "vtableSymbol": "_ZTV17KSMAiAttackTarget",
+      "relocation": "0000000001e8cbc8  0000040d00000006 R_X86_64_GLOB_DAT      0000000001c210e0 _ZTV17KSMAiAttackTarget + 0",
+      "symbol": "1037: 0000000001c210e0   288 OBJECT  WEAK   DEFAULT   28 _ZTV17KSMAiAttackTarget",
+      "target": "0xe0b96c",
+      "constructorVptrSlice": {
+        "start": "0x566f3a",
+        "endExclusive": "0x566f4c",
+        "bytes": 18,
+        "fileOffset": "0x166f3a",
+        "sha256": "727e710d979eab92fc2300049888cd059d66afdcf253c52c6f673dc550436bbc",
+        "hex": "488b45f8488b15835c9201488d5210488910",
+        "instructions": [
+          {
+            "pc": "0x566f3a",
+            "hex": "488b45f8",
+            "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+          },
+          {
+            "pc": "0x566f3e",
+            "hex": "488b15835c9201",
+            "instruction": "mov    rdx,QWORD PTR [rip+0x1925c83]        # 1e8cbc8"
+          },
+          {
+            "pc": "0x566f45",
+            "hex": "488d5210",
+            "instruction": "lea    rdx,[rdx+0x10]"
+          },
+          {
+            "pc": "0x566f49",
+            "hex": "488910",
+            "instruction": "mov    QWORD PTR [rax],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x566f22",
+          "0x567014"
+        ]
+      },
+      "constructorReceiverStore": {
+        "start": "0x566f2a",
+        "endExclusive": "0x566f2e",
+        "bytes": 4,
+        "fileOffset": "0x166f2a",
+        "sha256": "9fd735f547df92d6fad7644bd03161f4c62ba581f4ae17f1c229a8a7162bc332",
+        "hex": "48897df8",
+        "instructions": [
+          {
+            "pc": "0x566f2a",
+            "hex": "48897df8",
+            "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+          }
+        ],
+        "containingFde": [
+          "0x566f22",
+          "0x567014"
+        ]
+      },
+      "factoryCall": {
+        "start": "0x554fc9",
+        "endExclusive": "0x554fce",
+        "bytes": 5,
+        "fileOffset": "0x154fc9",
+        "sha256": "bd03866885745c3f090b0d08dc4b1ec435df5de108a372995b971d978ecd3e02",
+        "hex": "e8541f0100",
+        "instructions": [
+          {
+            "pc": "0x554fc9",
+            "hex": "e8541f0100",
+            "instruction": "call   566f22"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "factorySlotStore": {
+        "start": "0x554ff6",
+        "endExclusive": "0x554ffd",
+        "bytes": 7,
+        "fileOffset": "0x154ff6",
+        "sha256": "1cebe047e7c76c6528340feaf980ac2a3ec17798a4cef6c260e8c25448b0e8e0",
+        "hex": "488990b8000000",
+        "instructions": [
+          {
+            "pc": "0x554ff6",
+            "hex": "488990b8000000",
+            "instruction": "mov    QWORD PTR [rax+0xb8],rdx"
+          }
+        ],
+        "containingFde": [
+          "0x554718",
+          "0x555037"
+        ]
+      },
+      "slot20": {
+        "start": "0x1c21110",
+        "endExclusive": "0x1c21118",
+        "bytes": 8,
+        "fileOffset": "0x1621110",
+        "sha256": "3a17f0d507a32d29ab13029ad64462310254ed35b51e557bd7bec7db3963e296",
+        "hex": "6cb9e00000000000"
+      }
+    }
+  ],
+  "unallocatedSlot16": "Prior Phase8 proves initialized zero/unwritten; no instantiated class added here.",
+  "scope": "Constructor writes this vtable; static slot20 points to listed leaf. Does NOT prove current object at a gate call has this vptr or belongs to this registry.",
+  "liveCurrentTypeProven": false,
+  "originalExecuted": false
+}

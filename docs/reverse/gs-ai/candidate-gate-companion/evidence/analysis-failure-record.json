@@ -1,0 +1,10 @@
+{
+  "status": "RESOLVED_ANALYSIS_SCRIPT_FAILURE_NOT_CORE_MISMATCH",
+  "action": "Generate bounded constructor binding-map, then verify source",
+  "target": "23 previously pinned registry constructors",
+  "firstFailure": "StopIteration: generator assumed receiver stack slot rbp-8 for every constructor; no binding-map was emitted. Dependent verifier then reported missing binding-map.json.",
+  "newEvidence": "Slots14/15 constructors59b498/59b6d6 store/load this at rbp-18; the other21 use rbp-8. Exact store/load instruction pairs were inspected.",
+  "resolution": "Generator derives and pins each constructor receiverStackOffset; verifier requires matching parameter store and later receiver load. Regenerated map and native source verifier PASS.",
+  "sourceCoreChanged": false,
+  "originalExecuted": false
+}

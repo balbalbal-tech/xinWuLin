@@ -1,0 +1,556 @@
+{
+  "status": "STATIC_RECURSIVE_PREDICATE_COMPANION_PHASE18",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "start": "0x5d0c1a",
+      "endExclusive": "0x5d0d24",
+      "bytes": 266,
+      "fileOffset": "0x1d0c1a",
+      "sha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939",
+      "method": "Predicate5D0C1A",
+      "asmFile": "evidence/5d0c1a.asm",
+      "asmSha256": "ecf48e9c631a494de7c1ec54c8067dc323272c82528ad0b8aa3e7ab15fc84978"
+    },
+    {
+      "start": "0x4bb42e",
+      "endExclusive": "0x4bb46b",
+      "bytes": 61,
+      "fileOffset": "0xbb42e",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "method": "PoolLookup4BB42E",
+      "asmFile": "evidence/4bb42e.asm",
+      "asmSha256": "5d98787147bcdde9ad1e6e7424e18e48153409c594500ee7f584f46df3c0710f"
+    },
+    {
+      "start": "0x4b9eca",
+      "endExclusive": "0x4b9edb",
+      "bytes": 17,
+      "fileOffset": "0xb9eca",
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "method": "Dword08_4B9ECA",
+      "asmFile": "evidence/4b9eca.asm",
+      "asmSha256": "423c09a1fc2c2bcd44da7e11b3711c0cf10982bbb62ed262fc1d6e2a6cab4d5d"
+    },
+    {
+      "start": "0x4d492a",
+      "endExclusive": "0x4d4971",
+      "bytes": 71,
+      "fileOffset": "0xd492a",
+      "sha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250",
+      "method": "Action5Or6_4D492A",
+      "asmFile": "evidence/4d492a.asm",
+      "asmSha256": "6f165b0686b7ab0cdcbc0247173e5aee80702af042c53aac3afa72d84e4f79f6"
+    },
+    {
+      "start": "0x4d4906",
+      "endExclusive": "0x4d492a",
+      "bytes": 36,
+      "fileOffset": "0xd4906",
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344",
+      "method": "ActionEquals4D4906",
+      "asmFile": "evidence/4d4906.asm",
+      "asmSha256": "6cbe3e56eedc46beaeab508f7f773e3ab2fcf0ee8b6d694563e978f5c984f069"
+    },
+    {
+      "start": "0x4d483a",
+      "endExclusive": "0x4d4854",
+      "bytes": 26,
+      "fileOffset": "0xd483a",
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "method": "Attribute4D483A",
+      "asmFile": "evidence/4d483a.asm",
+      "asmSha256": "c54c02118ab77192651744608d51bf52a9deea2fdaa78d394e44574fba1cc6c4"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x5d0c51",
+      "hex": "7421",
+      "instruction": "je     5d0c74",
+      "fde": "0x5d0c1a",
+      "meaning": "Null linked actor skips DWORD08 and original actorEC, proceeds local checks",
+      "testReferences": [
+        "predicate-null-slot"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0c6b",
+      "hex": "7507",
+      "instruction": "jne    5d0c74",
+      "fde": "0x5d0c1a",
+      "meaning": "Uninterpreted DWORD08!=actorEC breaks link and performs ORIGINAL actor local checks",
+      "testReferences": [
+        "predicate-link-identity-mismatch"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0c7b",
+      "hex": "7411",
+      "instruction": "je     5d0c8e",
+      "fde": "0x5d0c1a",
+      "meaning": "Materialized valid link recurses immediately; no local action/attribute reads at parent",
+      "testReferences": [
+        "predicate-link-identity-match-0",
+        "predicate-link-identity-match--1",
+        "predicate-link-identity-match--2147483648"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0ca1",
+      "hex": "7407",
+      "instruction": "je     5d0caa",
+      "fde": "0x5d0c1a",
+      "meaning": "Action5-or6 predicate nonzero returns0 before attributes",
+      "testReferences": [
+        "predicate-terminal-first5",
+        "predicate-terminal-second6",
+        "predicate-terminal-fresh6then5",
+        "predicate-terminal-bit2",
+        "predicate-terminal-masked4000",
+        "predicate-terminal-maskedC000",
+        "predicate-terminal-masked8000-c2one",
+        "predicate-terminal-masked4001",
+        "predicate-terminal-bit2precedence",
+        "predicate-terminal-negativeC1",
+        "predicate-terminal-highC1-negativeC2",
+        "predicate-terminal-c2bit2notbit1",
+        "predicate-terminal-c2high-only"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0cd3",
+      "hex": "7407",
+      "instruction": "je     5d0cdc",
+      "fde": "0x5d0c1a",
+      "meaning": "Captured C1 bit2 nonzero returns1 before C1 masked/C2 checks",
+      "testReferences": [
+        "predicate-terminal-bit2",
+        "predicate-terminal-bit2precedence"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0ce9",
+      "hex": "7507",
+      "instruction": "jne    5d0cf2",
+      "fde": "0x5d0c1a",
+      "meaning": "(Captured C1 & C000)==4000 returns1, otherwise read C2",
+      "testReferences": [
+        "predicate-terminal-masked4000",
+        "predicate-terminal-maskedC000",
+        "predicate-terminal-masked8000-c2one",
+        "predicate-terminal-masked4001"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0d14",
+      "hex": "7407",
+      "instruction": "je     5d0d1d",
+      "fde": "0x5d0c1a",
+      "meaning": "Only C2 bit0 determines final0/1",
+      "testReferences": [
+        "predicate-terminal-c2bit2notbit1",
+        "predicate-terminal-c2high-only"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4bb43d",
+      "hex": "7825",
+      "instruction": "js     4bb464",
+      "fde": "0x4bb42e",
+      "meaning": "Signed negative index returnsnull without capacity read",
+      "testReferences": [
+        "pool-negative-null--1",
+        "pool-negative-null--2147483648"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4bb449",
+      "hex": "7e19",
+      "instruction": "jle    4bb464",
+      "fde": "0x4bb42e",
+      "meaning": "Signed count<=index returnsnull, equality and negative count reject",
+      "testReferences": [
+        "pool-count-bound-0-0",
+        "pool-count-bound-0--1",
+        "pool-count-bound-1-1",
+        "pool-count-bound-2147483647-2147483647"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4d4949",
+      "hex": "7515",
+      "instruction": "jne    4d4960",
+      "fde": "0x4d492a",
+      "meaning": "First fresh action140==5 returns1 without second read",
+      "testReferences": [
+        "action-pair-5-0"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4d495e",
+      "hex": "7407",
+      "instruction": "je     4d4967",
+      "fde": "0x4d492a",
+      "meaning": "Second fresh action140==6 returns1, otherwise0",
+      "testReferences": [
+        "action-pair-5-0",
+        "action-pair-6-6",
+        "action-pair-0-6",
+        "action-pair-6-5",
+        "action-pair-0-5",
+        "action-pair-6-0",
+        "action-pair--1--1"
+      ],
+      "nativeExecuted": false
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x5d0c43",
+      "hex": "e8e6a7eeff",
+      "instruction": "call   4bb42e",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x5d0c5a",
+      "hex": "e86b92eeff",
+      "instruction": "call   4b9eca",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x5d0c84",
+      "hex": "e891ffffff",
+      "instruction": "call   5d0c1a",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x5d0c95",
+      "hex": "e8903cf0ff",
+      "instruction": "call   4d492a",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x5d0cc3",
+      "hex": "e8723bf0ff",
+      "instruction": "call   4d483a",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x5d0d04",
+      "hex": "e8313bf0ff",
+      "instruction": "call   4d483a",
+      "fde": "0x5d0c1a"
+    },
+    {
+      "pc": "0x4d4942",
+      "hex": "e8bfffffff",
+      "instruction": "call   4d4906",
+      "fde": "0x4d492a"
+    },
+    {
+      "pc": "0x4d4957",
+      "hex": "e8aaffffff",
+      "instruction": "call   4d4906",
+      "fde": "0x4d492a"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x5d0c2a",
+      "hex": "8b90e8000000",
+      "instruction": "mov    edx,DWORD PTR [rax+0xe8]"
+    },
+    {
+      "pc": "0x5d0c30",
+      "hex": "488b0591d88b01",
+      "instruction": "mov    rax,QWORD PTR [rip+0x18bd891]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x5d0c37",
+      "hex": "488b80e8a91200",
+      "instruction": "mov    rax,QWORD PTR [rax+0x12a9e8]"
+    },
+    {
+      "pc": "0x5d0c43",
+      "hex": "e8e6a7eeff",
+      "instruction": "call   4bb42e"
+    },
+    {
+      "pc": "0x5d0c5a",
+      "hex": "e86b92eeff",
+      "instruction": "call   4b9eca"
+    },
+    {
+      "pc": "0x5d0c63",
+      "hex": "8b92ec000000",
+      "instruction": "mov    edx,DWORD PTR [rdx+0xec]"
+    },
+    {
+      "pc": "0x5d0c69",
+      "hex": "39d0",
+      "instruction": "cmp    eax,edx"
+    },
+    {
+      "pc": "0x5d0c84",
+      "hex": "e891ffffff",
+      "instruction": "call   5d0c1a"
+    },
+    {
+      "pc": "0x5d0c89",
+      "hex": "e994000000",
+      "instruction": "jmp    5d0d22"
+    },
+    {
+      "pc": "0x5d0c95",
+      "hex": "e8903cf0ff",
+      "instruction": "call   4d492a"
+    },
+    {
+      "pc": "0x5d0cb5",
+      "hex": "4805c0010000",
+      "instruction": "add    rax,0x1c0"
+    },
+    {
+      "pc": "0x5d0cbb",
+      "hex": "bec1000000",
+      "instruction": "mov    esi,0xc1"
+    },
+    {
+      "pc": "0x5d0cc3",
+      "hex": "e8723bf0ff",
+      "instruction": "call   4d483a"
+    },
+    {
+      "pc": "0x5d0cce",
+      "hex": "83e002",
+      "instruction": "and    eax,0x2"
+    },
+    {
+      "pc": "0x5d0cdf",
+      "hex": "2500c00000",
+      "instruction": "and    eax,0xc000"
+    },
+    {
+      "pc": "0x5d0ce4",
+      "hex": "3d00400000",
+      "instruction": "cmp    eax,0x4000"
+    },
+    {
+      "pc": "0x5d0cf6",
+      "hex": "4805c0010000",
+      "instruction": "add    rax,0x1c0"
+    },
+    {
+      "pc": "0x5d0cfc",
+      "hex": "bec2000000",
+      "instruction": "mov    esi,0xc2"
+    },
+    {
+      "pc": "0x5d0d04",
+      "hex": "e8313bf0ff",
+      "instruction": "call   4d483a"
+    },
+    {
+      "pc": "0x5d0d0f",
+      "hex": "83e001",
+      "instruction": "and    eax,0x1"
+    },
+    {
+      "pc": "0x4bb43d",
+      "hex": "7825",
+      "instruction": "js     4bb464"
+    },
+    {
+      "pc": "0x4bb443",
+      "hex": "8b4008",
+      "instruction": "mov    eax,DWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x4bb446",
+      "hex": "3b45f4",
+      "instruction": "cmp    eax,DWORD PTR [rbp-0xc]"
+    },
+    {
+      "pc": "0x4bb449",
+      "hex": "7e19",
+      "instruction": "jle    4bb464"
+    },
+    {
+      "pc": "0x4bb44f",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x4bb455",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4bb458",
+      "hex": "48c1e203",
+      "instruction": "shl    rdx,0x3"
+    },
+    {
+      "pc": "0x4bb45f",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x4b9ed6",
+      "hex": "8b4008",
+      "instruction": "mov    eax,DWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x4d493a",
+      "hex": "be05000000",
+      "instruction": "mov    esi,0x5"
+    },
+    {
+      "pc": "0x4d4942",
+      "hex": "e8bfffffff",
+      "instruction": "call   4d4906"
+    },
+    {
+      "pc": "0x4d494f",
+      "hex": "be06000000",
+      "instruction": "mov    esi,0x6"
+    },
+    {
+      "pc": "0x4d4957",
+      "hex": "e8aaffffff",
+      "instruction": "call   4d4906"
+    },
+    {
+      "pc": "0x4d4915",
+      "hex": "8b8040010000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x140]"
+    },
+    {
+      "pc": "0x4d4920",
+      "hex": "39c2",
+      "instruction": "cmp    edx,eax"
+    },
+    {
+      "pc": "0x4d4922",
+      "hex": "0f94c0",
+      "instruction": "sete   al"
+    },
+    {
+      "pc": "0x4d4925",
+      "hex": "0fb6c0",
+      "instruction": "movzx  eax,al"
+    },
+    {
+      "pc": "0x4d484c",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4d484f",
+      "hex": "8b0490",
+      "instruction": "mov    eax,DWORD PTR [rax+rdx*4]"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0xe09283",
+      "endExclusive": "0xe09293",
+      "bytes": 16,
+      "fileOffset": "0xa09283",
+      "sha256": "badfa702f098bfd0329bba57ee78567216c2967dece8628bea97df1eeeea22fa",
+      "containingFde": [
+        "0xe09052",
+        "0xe09b42"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe09283",
+          "hex": "488b45b8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x48]"
+        },
+        {
+          "pc": "0xe09287",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0928a",
+          "hex": "e88b797cff",
+          "instruction": "call   5d0c1a"
+        },
+        {
+          "pc": "0xe0928f",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0xe09291",
+          "hex": "7576",
+          "instruction": "jne    e09309"
+        }
+      ]
+    },
+    {
+      "start": "0xe0b1bc",
+      "endExclusive": "0xe0b1cc",
+      "bytes": 16,
+      "fileOffset": "0xa0b1bc",
+      "sha256": "e8c2c7672af13b9bf9397ac7cae3bb9be8bb6598e328deb68e5b5e4ce0b05142",
+      "containingFde": [
+        "0xe0b0fa",
+        "0xe0b1e7"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b1bc",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0xe0b1c0",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0xe0b1c3",
+          "hex": "e8525a7cff",
+          "instruction": "call   5d0c1a"
+        },
+        {
+          "pc": "0xe0b1c8",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0xe0b1ca",
+          "hex": "7507",
+          "instruction": "jne    e0b1d3"
+        }
+      ]
+    }
+  ],
+  "globalRoot": {
+    "relocation": "0000000001e8e4c8  0000074300000006 R_X86_64_GLOB_DAT      0000000001f67ea0 g_GlobalVariable + 0",
+    "symbol": "1859: 0000000001f67ea0 0x1a3010 OBJECT  GLOBAL DEFAULT   35 g_GlobalVariable",
+    "contentsIncluded": false
+  },
+  "directCalleeClosure": "All direct-call targets in these6 FDEs belong to these6 FDEs, including one self-recursive call; actual memory/global backing remains required.",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "formalEquivalenceProven": false,
+  "arbitraryTerminationProven": false
+}

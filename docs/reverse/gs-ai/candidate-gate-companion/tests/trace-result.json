@@ -1,0 +1,481 @@
+{
+  "status": "PASS",
+  "scenarios": 50,
+  "assertions": 50,
+  "strictBoundaryOperations": 131,
+  "cases": [
+    {
+      "name": "flag-leaf-0-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf-8-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf--1-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf--2147483648-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf--2147483648--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf-1--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf--1-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "flag-leaf-16-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "gate-mask8-reject-8",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "gate-mask8-reject--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "gate-mask8-reject-4104",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Actor32:Actor:1448"
+      ]
+    },
+    {
+      "name": "gate-first-current-null-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 2,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor"
+      ]
+    },
+    {
+      "name": "gate-first-current-null-16",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 2,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor"
+      ]
+    },
+    {
+      "name": "gate-first-current-null--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 2,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor"
+      ]
+    },
+    {
+      "name": "gate-current-same-virtual-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:A",
+        "Vslot20:TB",
+        "Invoke:Target:A:0"
+      ]
+    },
+    {
+      "name": "gate-current-same-virtual-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:A",
+        "Vslot20:TB",
+        "Invoke:Target:A:0"
+      ]
+    },
+    {
+      "name": "gate-current-same-virtual--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:A",
+        "Vslot20:TB",
+        "Invoke:Target:A:0"
+      ]
+    },
+    {
+      "name": "gate-current-same-virtual--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:A",
+        "Vslot20:TB",
+        "Invoke:Target:A:0"
+      ]
+    },
+    {
+      "name": "gate-current-same-virtual-2147483647",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:A",
+        "Vslot20:TB",
+        "Invoke:Target:A:0"
+      ]
+    },
+    {
+      "name": "gate-current-changed-virtual-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "gate-current-changed-virtual-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "gate-current-changed-virtual--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "gate-current-changed-virtual--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "gate-current-changed-virtual-2147483647",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "outside-domain-second-current-null",
+      "supportedOrdinaryDomain": false,
+      "strictOperations": 3,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor"
+      ]
+    },
+    {
+      "name": "known-e0b96c-selector-outside-zero--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-e0b96c-selector-outside-zero--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-e0b96c-selector-outside-zero-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-e0b96c-selector-outside-zero-2147483647",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-e0b96c-selector-zero-value-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Strategy32:A:8"
+      ]
+    },
+    {
+      "name": "known-e0b96c-selector-zero-value-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Strategy32:A:8"
+      ]
+    },
+    {
+      "name": "known-e0b96c-selector-zero-value--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Strategy32:A:8"
+      ]
+    },
+    {
+      "name": "known-e0b96c-selector-zero-value--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Strategy32:A:8"
+      ]
+    },
+    {
+      "name": "known-e0b96c-selector-zero-value-2147483647",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 1,
+      "exactTrace": [
+        "Strategy32:A:8"
+      ]
+    },
+    {
+      "name": "conditional-e0b96c-gate-value-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0",
+        "Strategy32:B:8"
+      ]
+    },
+    {
+      "name": "conditional-e0b96c-gate-value-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0",
+        "Strategy32:B:8"
+      ]
+    },
+    {
+      "name": "conditional-e0b96c-gate-value--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0",
+        "Strategy32:B:8"
+      ]
+    },
+    {
+      "name": "conditional-e0b96c-gate-value--2147483648",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0",
+        "Strategy32:B:8"
+      ]
+    },
+    {
+      "name": "known-constant-560c70-selector--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-560c70-selector-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-560c70-selector-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "conditional-constant-gate-560c70",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "known-constant-8d5b24-selector--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-8d5b24-selector-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-8d5b24-selector-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "conditional-constant-gate-8d5b24",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    },
+    {
+      "name": "known-constant-59b2e6-selector--1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-59b2e6-selector-0",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "known-constant-59b2e6-selector-1",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "conditional-constant-gate-59b2e6",
+      "supportedOrdinaryDomain": true,
+      "strictOperations": 6,
+      "exactTrace": [
+        "Actor32:Actor:1448",
+        "CurrentFA0:Actor",
+        "CurrentFA0:Actor",
+        "Vptr00:B",
+        "Vslot20:TB",
+        "Invoke:Target:B:0"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "liveTypeBindingEstablished": false,
+  "scope": "instruction-backed gate and tiny leaves with injected storage/virtual dispatch; hypothetical pure traces, one explicitly outside-domain managed fault witness"
+}

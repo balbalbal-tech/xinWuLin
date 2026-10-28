@@ -1,0 +1,43 @@
+{
+  "scope": "5 required storage/global-root signatures, no unresolved native callees inside the six-function recovered call graph; real environment still absent",
+  "members": [
+    {
+      "interfaceMember": "IPredicateActorImage.ReadI32",
+      "originalAddressOrPc": "5d0c2a/63;4b9ed6;4d4915;4d484f",
+      "observedContract": "Read signed DWORD at relative byte offsets: E8 link index, EC comparison value,08 linked comparison DWORD,140 action equality; attribute projection1C0+signextend64(index)*4 gives4C4/4C8 for C1/C2. Preserve each observation and actor identity.",
+      "missingBacking": "Actual actor backing/lifetime/LE32 representation; no original field/enum type definitions or gameplay defaults supplied.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPredicateRoots.ReadPool5D0C30",
+      "originalAddressOrPc": "5d0c30..5d0c37",
+      "observedContract": "After capturing actor+E8, freshly load GOT1e8e4c8 -> g_GlobalVariable address, then QWORD root+12A9E8. Repeat on every recursive invocation, even when index is negative. May yield null; helper negative-index branch does not dereference pool.",
+      "missingBacking": "Actual relocated global and pool pointer/lifetime. Both source loads belong to this required projection, not an invented native callee.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPredicatePoolImage.ReadCapacity08",
+      "originalAddressOrPc": "4bb443",
+      "observedContract": "Only if index>=0, read signed DWORD pool+08 once; reject when bound<=index. Negative bound rejects every nonnegative index.",
+      "missingBacking": "Pool bound field backing; Capacity is a use-based label, not a recovered DWARF member name.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPredicatePoolImage.ReadArray00",
+      "originalAddressOrPc": "4bb44f",
+      "observedContract": "Only after signed index bound admission, load QWORD pointer-array base from pool+00. No extra null check in original.",
+      "missingBacking": "Actual array base/lifetime; invalid accessed pointers outside supported domain.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IPredicatePointerArrayImage.ReadActorAtByteOffset",
+      "originalAddressOrPc": "4bb455..4bb45f",
+      "observedContract": "Signextend32 index to64, shift left3, read QWORD actor pointer from captured base+offset; returned actor pointer may be null.",
+      "missingBacking": "Original array storage and actor pointer identity; no list-index repair, fabricated actor or additional range guard.",
+      "defaultImplementationProvided": false
+    }
+  ],
+  "originalExecuted": false,
+  "productionAdapterProvided": false,
+  "completeGameAiClaimed": false
+}

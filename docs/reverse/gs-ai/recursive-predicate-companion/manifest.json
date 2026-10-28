@@ -1,0 +1,195 @@
+{
+  "status": "FROZEN_RECURSIVE_PREDICATE_COMPANION_PHASE18",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/recursive-predicate-companion",
+  "files": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-candidate-gate-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10947,
+      "sha256": "8c605ff5a4dca3ea4248bcc109bcbef40aaf4b72aaf8b533cf7a1d4bab62009f",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "RecursivePredicate.Core.csproj",
+      "bytes": 1203,
+      "sha256": "c42ae10015376f019be64e1d0f35db04b9bfb9a9490679a292d48bd7b7649e5d",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "evidence/4b9eca.asm",
+      "bytes": 461,
+      "sha256": "423c09a1fc2c2bcd44da7e11b3711c0cf10982bbb62ed262fc1d6e2a6cab4d5d",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4b9eca",
+        "0x4b9edb"
+      ],
+      "originCodeSha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "path": "evidence/4bb42e.asm",
+      "bytes": 1220,
+      "sha256": "5d98787147bcdde9ad1e6e7424e18e48153409c594500ee7f584f46df3c0710f",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4bb42e",
+        "0x4bb46b"
+      ],
+      "originCodeSha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "path": "evidence/4d483a.asm",
+      "bytes": 636,
+      "sha256": "c54c02118ab77192651744608d51bf52a9deea2fdaa78d394e44574fba1cc6c4",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4d483a",
+        "0x4d4854"
+      ],
+      "originCodeSha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4"
+    },
+    {
+      "path": "evidence/4d4906.asm",
+      "bytes": 771,
+      "sha256": "6cbe3e56eedc46beaeab508f7f773e3ab2fcf0ee8b6d694563e978f5c984f069",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4d4906",
+        "0x4d492a"
+      ],
+      "originCodeSha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "path": "evidence/4d492a.asm",
+      "bytes": 1161,
+      "sha256": "6f165b0686b7ab0cdcbc0247173e5aee80702af042c53aac3afa72d84e4f79f6",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4d492a",
+        "0x4d4971"
+      ],
+      "originCodeSha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250"
+    },
+    {
+      "path": "evidence/5d0c1a.asm",
+      "bytes": 3858,
+      "sha256": "ecf48e9c631a494de7c1ec54c8067dc323272c82528ad0b8aa3e7ab15fc84978",
+      "sourceKind": "new bounded native instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x5d0c1a",
+        "0x5d0d24"
+      ],
+      "originCodeSha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 3064,
+      "sha256": "d56c7b14ef618e7261fdcb3f8a6da36215c2913778f161bf74de3b3cc144034b",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 405,
+      "sha256": "e22dd940ba9d5f19b820e9d3284a230135cec7bed5b5786a7487005bdb055f3d",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-candidate-gate-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "native-boundary-map.json",
+      "bytes": 2807,
+      "sha256": "9731c71712d2d5d590528dc71506a57993fcb6a65b86a22d0e35e2e1651a8198",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 14657,
+      "sha256": "dd16bf8386b81c7a7d51918e6f247e5fcb1e2bb81069b1479ffc521cd14381ce",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "src/PredicateBoundaries.cs",
+      "bytes": 675,
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "src/RecursivePredicateCore.cs",
+      "bytes": 2749,
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "sourceKind": "new self-written instruction-backed recursive predicate and complete small direct-call graph, not original source",
+      "nativeSpans": [
+        "0x5d0c1a..0x5d0d24",
+        "0x4bb42e..0x4bb46b",
+        "0x4b9eca..0x4b9edb",
+        "0x4d492a..0x4d4971",
+        "0x4d4906..0x4d492a",
+        "0x4d483a..0x4d4854"
+      ]
+    },
+    {
+      "path": "tests/PredicateTraceCheck.csproj",
+      "bytes": 1201,
+      "sha256": "1991348a00aeefec33d86d95079378be260bd5c874f03534965a27e56e97c5c7",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 8719,
+      "sha256": "8c08269be208a18ace671a0d958cc3d49d1e65dce177cf8d9477cd073630edcc",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "tests/ScriptedPredicate.cs",
+      "bytes": 1919,
+      "sha256": "d5f583e59af80ed916650ab99d4a9ee39cb2c0cd9675861e724ca7cf593c1d49",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "tests/build-receipt.json",
+      "bytes": 2179,
+      "sha256": "b8fe97f0e666e28b0aa6fad16a288624bbcee695bba54ef15b3c6affcf3a1f58",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "tests/trace-result.json",
+      "bytes": 44320,
+      "sha256": "e42fe7de6cdd368efe98b09c16a7f6e592a6c1e2d285d6a91f8247365ad2ef21",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 4478,
+      "sha256": "4ff81de3dbdbad78ae1d9fdcee6577d46721a3bf14f88dd16a5ddc191bc57304",
+      "sourceKind": "new required storage interfaces, pure test, bounded evidence or documentation for Phase18"
+    }
+  ],
+  "listedFiles": 22,
+  "listedBytes": 107614,
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "6 compiled FDEs477B with direct callee closure;5 required storage/root signatures;no cycle/depth guard or game environment",
+  "publicationRule": "Only listed files plus manifest;exclude bin/obj/cache/_isolation-probe and raw local logs",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "arbitraryTerminationProven": false,
+  "formalEquivalenceProven": false
+}

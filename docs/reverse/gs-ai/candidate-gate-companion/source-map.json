@@ -1,0 +1,396 @@
+{
+  "status": "STATIC_CANDIDATE_GATE_COMPANION_PHASE17",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "start": "0x5d0b00",
+      "endExclusive": "0x5d0b8c",
+      "bytes": 140,
+      "fileOffset": "0x1d0b00",
+      "sha256": "016aefb7242795c93dcbdcd4ebf7afb5a9adc912ee0209c636a5ad479b8c647a",
+      "containingFde": [
+        "0x5d0b00",
+        "0x5d0b8c"
+      ],
+      "method": "Gate5D0B00",
+      "asmFile": "evidence/5d0b00.asm",
+      "asmSha256": "a5e5e60c3de93b04eaead36bdfcff518dcf612c5d383eb3b074989930e3a128c"
+    },
+    {
+      "start": "0x4d48e2",
+      "endExclusive": "0x4d4906",
+      "bytes": 36,
+      "fileOffset": "0xd48e2",
+      "sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca",
+      "containingFde": [
+        "0x4d48e2",
+        "0x4d4906"
+      ],
+      "method": "Flags4D48E2",
+      "asmFile": "evidence/4d48e2.asm",
+      "asmSha256": "dbecceb714e5e9bb2beeef737f6ba994d649d8d482be25939d2d65b52bb306ff"
+    },
+    {
+      "start": "0x5d6ef0",
+      "endExclusive": "0x5d6f05",
+      "bytes": 21,
+      "fileOffset": "0x1d6ef0",
+      "sha256": "a0ecb88150090f93cbc5ea319f90b197496ab3fc33e6b96b9f21630b1f22b2d7",
+      "containingFde": [
+        "0x5d6ef0",
+        "0x5d6f05"
+      ],
+      "method": "Current5D6EF0",
+      "asmFile": "evidence/5d6ef0.asm",
+      "asmSha256": "6b0bcf1730155fac836bafcf7dda134532316cc483c9451eff5206a48790efd3"
+    },
+    {
+      "start": "0xe0b96c",
+      "endExclusive": "0xe0b99a",
+      "bytes": 46,
+      "fileOffset": "0xa0b96c",
+      "sha256": "0f8b96c65427471d289bdd66ac70d7d39442b1db418edb078c0cb673a6150597",
+      "containingFde": [
+        "0xe0b96c",
+        "0xe0b99a"
+      ],
+      "method": "SelectorE0B96C",
+      "asmFile": "evidence/e0b96c.asm",
+      "asmSha256": "158010f1ccd057ee59b8ecef57b2be72c38ae22579a512494861dfd5791ac06f"
+    },
+    {
+      "start": "0x560c70",
+      "endExclusive": "0x560c82",
+      "bytes": 18,
+      "fileOffset": "0x160c70",
+      "sha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a",
+      "containingFde": [
+        "0x560c70",
+        "0x560c82"
+      ],
+      "method": "Selector560C70",
+      "asmFile": "evidence/560c70.asm",
+      "asmSha256": "2881487f77722b7b2576600861a54ce2789d785a35b0d48e509e816c184d9f47"
+    },
+    {
+      "start": "0x8d5b24",
+      "endExclusive": "0x8d5b36",
+      "bytes": 18,
+      "fileOffset": "0x4d5b24",
+      "sha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a",
+      "containingFde": [
+        "0x8d5b24",
+        "0x8d5b36"
+      ],
+      "method": "Selector8D5B24",
+      "asmFile": "evidence/8d5b24.asm",
+      "asmSha256": "36bf984785d811bf8e9276defd8a92200669abcc5e352ab5cf2b30825ae47db8"
+    },
+    {
+      "start": "0x59b2e6",
+      "endExclusive": "0x59b2f8",
+      "bytes": 18,
+      "fileOffset": "0x19b2e6",
+      "sha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a",
+      "containingFde": [
+        "0x59b2e6",
+        "0x59b2f8"
+      ],
+      "method": "Selector59B2E6",
+      "asmFile": "evidence/59b2e6.asm",
+      "asmSha256": "325d09db20f41b931e56c8752fcb335d071116d325c4b283069522aa112a2007"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x5d0b24",
+      "hex": "7407",
+      "instruction": "je     5d0b2d",
+      "fde": "0x5d0b00",
+      "meaning": "flags1448 mask8 result0 enters current-pointer gate; nonzero returns0",
+      "testReferences": [
+        "gate-mask8-reject-8",
+        "gate-mask8-reject--1",
+        "gate-mask8-reject-4104"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0b42",
+      "hex": "7431",
+      "instruction": "je     5d0b75",
+      "fde": "0x5d0b00",
+      "meaning": "First current pointer null bypasses second getter/vcall and accepts1",
+      "testReferences": [
+        "gate-first-current-null-0",
+        "gate-first-current-null-16",
+        "gate-first-current-null--2147483648"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0b6c",
+      "hex": "7507",
+      "instruction": "jne    5d0b75",
+      "fde": "0x5d0b00",
+      "meaning": "Virtual return nonzero accepts; exactly0 rejects; signed negatives are nonzero",
+      "testReferences": [
+        "gate-current-same-virtual-0",
+        "gate-current-same-virtual-1",
+        "gate-current-same-virtual--1",
+        "gate-current-same-virtual--2147483648",
+        "gate-current-same-virtual-2147483647",
+        "gate-current-changed-virtual-0",
+        "gate-current-changed-virtual-1",
+        "gate-current-changed-virtual--1",
+        "gate-current-changed-virtual--2147483648",
+        "gate-current-changed-virtual-2147483647"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x5d0b7c",
+      "hex": "7407",
+      "instruction": "je     5d0b85",
+      "fde": "0x5d0b00",
+      "meaning": "Materialized rejection bool inverted to canonical0/1 gate result",
+      "testReferences": [
+        "conditional-e0b96c-gate-value-0",
+        "conditional-e0b96c-gate-value-1",
+        "conditional-e0b96c-gate-value--1",
+        "conditional-e0b96c-gate-value--2147483648",
+        "conditional-constant-gate-560c70",
+        "conditional-constant-gate-8d5b24",
+        "conditional-constant-gate-59b2e6"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0xe0b97b",
+      "hex": "7816",
+      "instruction": "js     e0b993",
+      "fde": "0xe0b96c",
+      "meaning": "Signed selector<0 returns-1 without storage read",
+      "testReferences": [
+        "known-e0b96c-selector-outside-zero--2147483648",
+        "known-e0b96c-selector-outside-zero--1",
+        "known-e0b96c-selector-outside-zero-1",
+        "known-e0b96c-selector-outside-zero-2147483647"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0xe0b981",
+      "hex": "7f10",
+      "instruction": "jg     e0b993",
+      "fde": "0xe0b96c",
+      "meaning": "Signed selector>0 returns-1; only0 reads DWORD strategy+8",
+      "testReferences": [
+        "known-e0b96c-selector-outside-zero--2147483648",
+        "known-e0b96c-selector-outside-zero--1",
+        "known-e0b96c-selector-outside-zero-1",
+        "known-e0b96c-selector-outside-zero-2147483647",
+        "known-e0b96c-selector-zero-value-0",
+        "known-e0b96c-selector-zero-value-1",
+        "known-e0b96c-selector-zero-value--1",
+        "known-e0b96c-selector-zero-value--2147483648",
+        "known-e0b96c-selector-zero-value-2147483647"
+      ],
+      "nativeExecuted": false
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x5d0b18",
+      "hex": "e8c53df0ff",
+      "instruction": "call   4d48e2",
+      "fde": "0x5d0b00"
+    },
+    {
+      "pc": "0x5d0b3a",
+      "hex": "e8b1630000",
+      "instruction": "call   5d6ef0",
+      "fde": "0x5d0b00"
+    },
+    {
+      "pc": "0x5d0b51",
+      "hex": "e89a630000",
+      "instruction": "call   5d6ef0",
+      "fde": "0x5d0b00"
+    },
+    {
+      "pc": "0x5d0b68",
+      "hex": "ffd2",
+      "instruction": "call   rdx",
+      "fde": "0x5d0b00"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x5d0b10",
+      "hex": "be08000000",
+      "instruction": "mov    esi,0x8"
+    },
+    {
+      "pc": "0x5d0b18",
+      "hex": "e8c53df0ff",
+      "instruction": "call   4d48e2"
+    },
+    {
+      "pc": "0x5d0b31",
+      "hex": "4805f80e0000",
+      "instruction": "add    rax,0xef8"
+    },
+    {
+      "pc": "0x5d0b3a",
+      "hex": "e8b1630000",
+      "instruction": "call   5d6ef0"
+    },
+    {
+      "pc": "0x5d0b42",
+      "hex": "7431",
+      "instruction": "je     5d0b75"
+    },
+    {
+      "pc": "0x5d0b48",
+      "hex": "4805f80e0000",
+      "instruction": "add    rax,0xef8"
+    },
+    {
+      "pc": "0x5d0b51",
+      "hex": "e89a630000",
+      "instruction": "call   5d6ef0"
+    },
+    {
+      "pc": "0x5d0b56",
+      "hex": "488b10",
+      "instruction": "mov    rdx,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x5d0b59",
+      "hex": "4883c220",
+      "instruction": "add    rdx,0x20"
+    },
+    {
+      "pc": "0x5d0b5d",
+      "hex": "488b12",
+      "instruction": "mov    rdx,QWORD PTR [rdx]"
+    },
+    {
+      "pc": "0x5d0b60",
+      "hex": "be00000000",
+      "instruction": "mov    esi,0x0"
+    },
+    {
+      "pc": "0x5d0b65",
+      "hex": "4889c7",
+      "instruction": "mov    rdi,rax"
+    },
+    {
+      "pc": "0x5d0b68",
+      "hex": "ffd2",
+      "instruction": "call   rdx"
+    },
+    {
+      "pc": "0x5d0b6a",
+      "hex": "85c0",
+      "instruction": "test   eax,eax"
+    },
+    {
+      "pc": "0x5d0b6c",
+      "hex": "7507",
+      "instruction": "jne    5d0b75"
+    },
+    {
+      "pc": "0x4d48f1",
+      "hex": "8b9048140000",
+      "instruction": "mov    edx,DWORD PTR [rax+0x1448]"
+    },
+    {
+      "pc": "0x4d48fa",
+      "hex": "21d0",
+      "instruction": "and    eax,edx"
+    },
+    {
+      "pc": "0x4d48fe",
+      "hex": "0f95c0",
+      "instruction": "setne  al"
+    },
+    {
+      "pc": "0x4d4901",
+      "hex": "0fb6c0",
+      "instruction": "movzx  eax,al"
+    },
+    {
+      "pc": "0x5d6efc",
+      "hex": "488b80a8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xa8]"
+    },
+    {
+      "pc": "0xe0b97b",
+      "hex": "7816",
+      "instruction": "js     e0b993"
+    },
+    {
+      "pc": "0xe0b981",
+      "hex": "7f10",
+      "instruction": "jg     e0b993"
+    },
+    {
+      "pc": "0xe0b98a",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0xe0b98d",
+      "hex": "8b449008",
+      "instruction": "mov    eax,DWORD PTR [rax+rdx*4+0x8]"
+    },
+    {
+      "pc": "0xe0b993",
+      "hex": "b8ffffffff",
+      "instruction": "mov    eax,0xffffffff"
+    },
+    {
+      "pc": "0x560c7b",
+      "hex": "b800000000",
+      "instruction": "mov    eax,0x0"
+    },
+    {
+      "pc": "0x8d5b2f",
+      "hex": "b800000000",
+      "instruction": "mov    eax,0x0"
+    },
+    {
+      "pc": "0x59b2f1",
+      "hex": "b800000000",
+      "instruction": "mov    eax,0x0"
+    }
+  ],
+  "searchCaller": {
+    "start": "0x64243a",
+    "endExclusive": "0x64243f",
+    "bytes": 5,
+    "fileOffset": "0x24243a",
+    "sha256": "b40981848976a16f4fc6953759ff0655899a63c7cc4d59a10869e68138cee4d8",
+    "hex": "e8c1e6f8ff",
+    "instructions": [
+      {
+        "pc": "0x64243a",
+        "hex": "e8c1e6f8ff",
+        "instruction": "call   5d0b00"
+      }
+    ],
+    "containingFde": [
+      "0x6422fe",
+      "0x64255e"
+    ]
+  },
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "liveCurrentTypeProven": false,
+  "formalEquivalenceProven": false
+}

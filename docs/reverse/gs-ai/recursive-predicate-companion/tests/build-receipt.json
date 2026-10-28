@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "scenarios": 65,
+  "resultAssertions": 65,
+  "strictBoundaryOperations": 1334,
+  "scenarioDomains": {
+    "finite-valid-storage": 54,
+    "address-arithmetic-observation-only": 5,
+    "nonterminating-observation-cycle-with-external-test-cutoff": 4,
+    "outside-domain-managed-fault-witness": 2
+  },
+  "exactCopiedSources": [
+    {
+      "path": "src/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "src/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "tests/ScriptedPredicate.cs",
+      "sha256": "d5f583e59af80ed916650ab99d4a9ee39cb2c0cd9675861e724ca7cf593c1d49"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "8c08269be208a18ace671a0d958cc3d49d1e65dce177cf8d9477cd073630edcc"
+    },
+    {
+      "path": "RecursivePredicate.Core.csproj",
+      "sha256": "c42ae10015376f019be64e1d0f35db04b9bfb9a9490679a292d48bd7b7649e5d"
+    },
+    {
+      "path": "tests/PredicateTraceCheck.csproj",
+      "sha256": "1991348a00aeefec33d86d95079378be260bd5c874f03534965a27e56e97c5c7"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    }
+  ],
+  "isolation": {
+    "ancestorImportGuardsTested": [
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Directory.Packages.props"
+    ],
+    "poison": "Each ancestor has a BeforeBuild target raising Error if imported",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildExitCode": 0,
+    "testExitCode": 0,
+    "traceMatchesOriginalBytes": true
+  },
+  "traceSha256": "e42fe7de6cdd368efe98b09c16a7f6e592a6c1e2d285d6a91f8247365ad2ef21",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "arbitraryTerminationProven": false
+}

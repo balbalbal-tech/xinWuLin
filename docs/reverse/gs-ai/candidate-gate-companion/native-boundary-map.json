@@ -1,0 +1,49 @@
+{
+  "scope": "5 storage signatures +1 required virtual dispatch signature; no defaults; tiny known leaves are compiled without inventing live type binding",
+  "members": [
+    {
+      "interfaceMember": "IGateActorImage.ReadI32",
+      "originalAddressOrPc": "4d48f1",
+      "observedContract": "Read DWORD actor+1448 once per Flags4D48E2 call. AND the supplied mask, SETNE/MOVZX gives0/1. Gate supplies8, not ActionEquals8.",
+      "requiredBackingOrUnknown": "Actual actor flags storage; no gameplay meaning/name beyond tested bits is asserted.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IGateActorImage.ReadCurrentStrategyFA0",
+      "originalAddressOrPc": "5d0b31/48;5d0b3a/51->5d6efc",
+      "observedContract": "Each helper receiver is actor+EF8; helper reads QWORD holder+A8 = actor+FA0. First observation only checks null. If nonnull, obtain a separate second observation.",
+      "requiredBackingOrUnknown": "Original actor/strategy pointer backing and lifetime. Different scripted observations do not prove a real race. No getter callback mutation is invented.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IGateStrategyImage.ReadVTable00",
+      "originalAddressOrPc": "5d0b56",
+      "observedContract": "Load QWORD vptr from SECOND current object, no second null guard.",
+      "requiredBackingOrUnknown": "Actual strategy identity/address/vptr and valid lifetime. Managed faults do not reproduce native fault ABI.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IGateVTableImage.ReadSlot20",
+      "originalAddressOrPc": "5d0b59..5d0b5d",
+      "observedContract": "Capture QWORD function pointer at loaded vtable address point+20.",
+      "requiredBackingOrUnknown": "Actual vtable and relocation binding; cannot use first object or assume a registry slot from name.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IGateVirtual20.Invoke",
+      "originalAddressOrPc": "5d0b60..5d0b68",
+      "observedContract": "Invoke exactly loaded pointer with SECOND object as this and selector0. Gate rejects exactly return0; any nonzero int32 accepts.",
+      "requiredBackingOrUnknown": "Required dispatch for unknown targets. Four separately proven leaf methods are available only when target binding is established; no automatic/default resolver provided.",
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IGateStrategyImage.ReadI32",
+      "originalAddressOrPc": "e0b98d",
+      "observedContract": "When resolved target is E0B96C and selector==0, read DWORD strategy+8 and return it uninterpreted. Invalid signed selector returns-1 without read.",
+      "requiredBackingOrUnknown": "Original strategy DWORD+8 backing; no default value/class/enum inference. Three other pinned constant leaves do not read it.",
+      "defaultImplementationProvided": false
+    }
+  ],
+  "originalExecuted": false,
+  "productionAdapterProvided": false
+}

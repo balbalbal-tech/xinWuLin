@@ -1,0 +1,220 @@
+{
+  "status": "FROZEN_CANDIDATE_GATE_COMPANION_PHASE17",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/candidate-gate-companion",
+  "files": [
+    {
+      "path": "CandidateGate.Core.csproj",
+      "bytes": 1193,
+      "sha256": "940f9ca9a7c9e55fcd3fc0a0b8324b665baf489373d7c4c34892bc1311f2f6ab",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-ordinary-relation-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9990,
+      "sha256": "4a15e35edf6b3866e41916fb7f50697f6ea049733db4280077a00a2220a88b8f",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "binding-map.json",
+      "bytes": 79246,
+      "sha256": "0d94860a97c0dc628861619c5fa4bb7bb8a35f9ba8cfbe7aa8d0614208362ae2",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "evidence/4d48e2.asm",
+      "bytes": 772,
+      "sha256": "dbecceb714e5e9bb2beeef737f6ba994d649d8d482be25939d2d65b52bb306ff",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x4d48e2",
+        "0x4d4906"
+      ],
+      "originCodeSha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca"
+    },
+    {
+      "path": "evidence/560c70.asm",
+      "bytes": 445,
+      "sha256": "2881487f77722b7b2576600861a54ce2789d785a35b0d48e509e816c184d9f47",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x560c70",
+        "0x560c82"
+      ],
+      "originCodeSha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a"
+    },
+    {
+      "path": "evidence/59b2e6.asm",
+      "bytes": 445,
+      "sha256": "325d09db20f41b931e56c8752fcb335d071116d325c4b283069522aa112a2007",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x59b2e6",
+        "0x59b2f8"
+      ],
+      "originCodeSha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a"
+    },
+    {
+      "path": "evidence/5d0b00.asm",
+      "bytes": 2129,
+      "sha256": "a5e5e60c3de93b04eaead36bdfcff518dcf612c5d383eb3b074989930e3a128c",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x5d0b00",
+        "0x5d0b8c"
+      ],
+      "originCodeSha256": "016aefb7242795c93dcbdcd4ebf7afb5a9adc912ee0209c636a5ad479b8c647a"
+    },
+    {
+      "path": "evidence/5d6ef0.asm",
+      "bytes": 462,
+      "sha256": "6b0bcf1730155fac836bafcf7dda134532316cc483c9451eff5206a48790efd3",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x5d6ef0",
+        "0x5d6f05"
+      ],
+      "originCodeSha256": "a0ecb88150090f93cbc5ea319f90b197496ab3fc33e6b96b9f21630b1f22b2d7"
+    },
+    {
+      "path": "evidence/8d5b24.asm",
+      "bytes": 445,
+      "sha256": "36bf984785d811bf8e9276defd8a92200669abcc5e352ab5cf2b30825ae47db8",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0x8d5b24",
+        "0x8d5b36"
+      ],
+      "originCodeSha256": "53b5b9c0e0897ea43d263c54a570da9400d5dbbc1f54830ad8fc693ab8d2641a"
+    },
+    {
+      "path": "evidence/analysis-failure-record.json",
+      "bytes": 811,
+      "sha256": "42914eae3df852fe0fcd3136fc79d06299b8785b1e21f9d93c144f70b0fa900d",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "evidence/e0b96c.asm",
+      "bytes": 958,
+      "sha256": "158010f1ccd057ee59b8ecef57b2be72c38ae22579a512494861dfd5791ac06f",
+      "sourceKind": "new bounded original instruction text, nearest-symbol annotations removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originSpan": [
+        "0xe0b96c",
+        "0xe0b99a"
+      ],
+      "originCodeSha256": "0f8b96c65427471d289bdd66ac70d7d39442b1db418edb078c0cb673a6150597"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 2838,
+      "sha256": "bedb07ba957c6254927290312af791b570ef4f1c596b40fd26dd226f3915a8e5",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 465,
+      "sha256": "c40c41038b4c8b74bd0184450155be77be11e2846702d0780bc0f82b117478e5",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone SDK/empty-source configuration",
+      "originPath": "gs-ai-ordinary-relation-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "native-boundary-map.json",
+      "bytes": 3039,
+      "sha256": "a4ce3933b7e9fcc09355fe309f7345e9a5e26fe15a8067ee83ecf5484a00a0e5",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 10698,
+      "sha256": "5363361c25264619b370fe8166a95964dca28b955296a2360d79d2a55a813293",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "src/CandidateGateCore.cs",
+      "bytes": 2101,
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+      "sourceKind": "new self-written instruction-backed gate and six tiny leaves; not original source",
+      "nativeSpans": [
+        "0x5d0b00..0x5d0b8c",
+        "0x4d48e2..0x4d4906",
+        "0x5d6ef0..0x5d6f05",
+        "0xe0b96c..0xe0b99a",
+        "0x560c70..0x560c82",
+        "0x8d5b24..0x8d5b36",
+        "0x59b2e6..0x59b2f8"
+      ]
+    },
+    {
+      "path": "src/GateBoundaries.cs",
+      "bytes": 747,
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "tests/GateTraceCheck.csproj",
+      "bytes": 1191,
+      "sha256": "bd88577a4a4065c70de4fd4318f5e8bb524e3f8ed6c3ed79b22182845f3092b6",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 4905,
+      "sha256": "df5724ff83ede974cb5a329e553dd20a93d168e6acd8119dbb3fcb640654dd96",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "tests/ScriptedGate.cs",
+      "bytes": 2065,
+      "sha256": "555be85c213097bedc723f0ac9be8fbb8e9b5512fc8bca8de5d9376b8ea668f6",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "tests/build-receipt.json",
+      "bytes": 1978,
+      "sha256": "33f9586c0c150f5455eddac08e4615cab6a71fca63927d05f180f49f17988ea2",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "tests/trace-result.json",
+      "bytes": 11757,
+      "sha256": "a70603164ad606dbfea440f06ecf689707267c99a93afb735f81f3e21ba5dd96",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 5618,
+      "sha256": "dac0fbe107f2670108f7195a2a2e16d80f02ef7df2f94cd61e14399925439865",
+      "sourceKind": "new required interfaces, pure test, bounded evidence or documentation for Phase17"
+    }
+  ],
+  "listedFiles": 25,
+  "listedBytes": 144482,
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "7 compiled FDEs297B;5 required storage+1 virtual-dispatch signatures;23 conditional type bindings, no live-current binding",
+  "publicationRule": "Only listed files plus manifest; exclude bin/obj/cache/_local/_isolation-probe and raw local logs",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "liveCurrentTypeProven": false,
+  "formalEquivalenceProven": false
+}

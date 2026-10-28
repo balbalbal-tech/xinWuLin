@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "scenarios": 50,
+  "resultAssertions": 50,
+  "strictBoundaryOperations": 131,
+  "outsideDomainManagedFaultWitnesses": 1,
+  "exactCopiedSources": [
+    {
+      "path": "src/GateBoundaries.cs",
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c"
+    },
+    {
+      "path": "src/CandidateGateCore.cs",
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda"
+    },
+    {
+      "path": "tests/ScriptedGate.cs",
+      "sha256": "555be85c213097bedc723f0ac9be8fbb8e9b5512fc8bca8de5d9376b8ea668f6"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "df5724ff83ede974cb5a329e553dd20a93d168e6acd8119dbb3fcb640654dd96"
+    },
+    {
+      "path": "CandidateGate.Core.csproj",
+      "sha256": "940f9ca9a7c9e55fcd3fc0a0b8324b665baf489373d7c4c34892bc1311f2f6ab"
+    },
+    {
+      "path": "tests/GateTraceCheck.csproj",
+      "sha256": "bd88577a4a4065c70de4fd4318f5e8bb524e3f8ed6c3ed79b22182845f3092b6"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    }
+  ],
+  "isolation": {
+    "ancestorImportGuardsTested": [
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Directory.Packages.props"
+    ],
+    "poison": "Each ancestor has a BeforeBuild target raising an Error if imported",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildExitCode": 0,
+    "testExitCode": 0,
+    "traceMatchesOriginalBytes": true
+  },
+  "traceSha256": "a70603164ad606dbfea440f06ecf689707267c99a93afb735f81f3e21ba5dd96",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "liveTypeBindingEstablished": false
+}
