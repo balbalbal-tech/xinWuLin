@@ -10,8 +10,8 @@ public partial class NewConfiguredWorldPresentation
   if(!Current)throw new InvalidDataException("all31_view_not_current");
   foreach(var source in registry.Candidates.Values.Concat(registry.ReadOnly.Values))
    if(!_actors.TryGetValue(source.EntityId,out var v)||v.Row.Role!="Monster"||v.Row.ClientMapId!=registry.MapId||v.Row.SourceId!=source.SpawnId||v.Row.PrototypeId!=source.PrototypeId||v.Row.ModelId!=source.ModelId||(v.Actor.ModelPath!=NewConfiguredPresentationPolicy.WulaiModelPath&&
-       !(NewConfiguredPresentationPolicy.IsConfiguredRetained1184(v.Row)&&!v.Mesh.IsFallback&&
-         v.Actor.HasConfiguredRetained1184Body())&&
+       !(NewConfiguredPresentationPolicy.IsConfiguredRetainedBody(v.Row)&&!v.Mesh.IsFallback&&
+         v.Actor.HasConfiguredRetainedBody())&&
        !(NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(v.Row)&&!v.Mesh.IsFallback&&
          v.Mesh.ModelPath==NewConfiguredPresentationPolicy.StaticWoodstakeModelPath&&v.Actor.ModelPath==v.Mesh.ModelPath)))throw new InvalidDataException("all31_view_source_model");
   all31Registry=registry;

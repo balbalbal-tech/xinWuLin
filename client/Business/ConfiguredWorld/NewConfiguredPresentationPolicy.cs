@@ -43,6 +43,30 @@ public static class NewConfiguredPresentationPolicy
         (row.EntityId is >= 100013595 and <= 100013603 or >= 100013676 and <= 100013713) &&
         row.SourceId == row.EntityId - 100_000_000u;
 
+    // Exact retained map3 small-wolf source rows; body-only, no inferred prop or skill.
+    internal const string Retained1185Resource = "monster_10021";
+    internal const string Retained1185ModelPath = "res://assets/characters/monster_10021.gltf";
+    internal static bool IsConfiguredRetained1185(NewConfiguredEntityPresentation row) =>
+        row.ClientMapId == 3 && row.Role == "Monster" && row.PrototypeId == 1185 &&
+        row.ModelId == 4060 && row.ModelBindingVerified && row.ResourceName == Retained1185Resource &&
+        row.EntityId is >= 100013645 and <= 100013668 &&
+        row.SourceId == row.EntityId - 100_000_000u;
+    internal static bool IsConfiguredRetainedBody(NewConfiguredEntityPresentation row) =>
+        IsConfiguredRetained1184(row) || IsConfiguredRetained1185(row);
+    internal static string? ConfiguredRetainedBodyPath(NewConfiguredEntityPresentation row) =>
+        IsConfiguredRetained1184(row) ? Retained1184ModelPath :
+        IsConfiguredRetained1185(row) ? Retained1185ModelPath : null;
+    // Independent role source contracts; never borrow Wulai or another prototype's clip identity.
+    internal static string? RetainedRoleSource(string modelPath, string role) => (modelPath, role) switch
+    {
+        (Retained1184ModelPath, "idle") => "stand_522", (Retained1184ModelPath, "run") => "walk_327",
+        (Retained1184ModelPath, "attack") => "act_280", (Retained1184ModelPath, "hurt") => "hit_187",
+        (Retained1184ModelPath, "death") => "die_274",
+        (Retained1185ModelPath, "idle") => "stand_513", (Retained1185ModelPath, "run") => "walk_319",
+        (Retained1185ModelPath, "attack") => "act_272", (Retained1185ModelPath, "hurt") => "hit_179",
+        (Retained1185ModelPath, "death") => "die_265", _ => null
+    };
+
     public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
 
     // Exact pre-existing client presentation bindings. Additional models are
@@ -54,7 +78,7 @@ public static class NewConfiguredPresentationPolicy
             [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
             [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
             [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource,
-            [(1182, 4052)] = StaticWoodstakeResource, [(1184, 4050)] = Retained1184Resource
+            [(1182, 4052)] = StaticWoodstakeResource, [(1184, 4050)] = Retained1184Resource, [(1185, 4060)] = Retained1185Resource
         };
 
     // Exposes only the immutable pre-existing pair join, never a packet-selected
@@ -75,6 +99,10 @@ public static class NewConfiguredPresentationPolicy
             return IsConfiguredRetained1184(row)
                 ? new(expected, Retained1184ModelPath, false, "retained_converted_body_and_default3027:NEW_motion_presentation")
                 : Fallback("retained1184_outside_verified_source_scope");
+        if (expected == Retained1185Resource)
+            return IsConfiguredRetained1185(row)
+                ? new(expected, Retained1185ModelPath, false, "retained_converted_body_no_prop:NEW_motion_presentation")
+                : Fallback("retained1185_outside_verified_source_scope");
         if (expected == StaticWoodstakeResource)
             return IsConfiguredStaticWoodstake(row)
                 ? new(expected, StaticWoodstakeModelPath, false, "retained_converted_static_body:no_animation_binding")
