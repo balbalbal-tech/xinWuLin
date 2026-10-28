@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "notSemanticEquivalence": true,
+  "unsignedComparatorPreventsSignedCoreReuse": true,
+  "comparisons": [
+    {
+      "templateFde": "0x5d8830",
+      "skillFde": "0x4f596a",
+      "bytes": 182,
+      "templateSha256": "1cbbc1aa82034b90db3c744cb80e3e06480f428104575cdb38028aefc13fcbf3",
+      "skillSha256": "66d386e0fcf9eebfdc70cd8640d941e5df9e5010ac479e421fd64cdc7bebd4a2",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d9382",
+      "skillFde": "0x4f93f8",
+      "bytes": 18,
+      "templateSha256": "41edccc45ecbb0ec6c536bc3d585a76fd7c52e0b2831266f006fb80bea4f32ea",
+      "skillSha256": "41edccc45ecbb0ec6c536bc3d585a76fd7c52e0b2831266f006fb80bea4f32ea",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x4d6c00",
+      "skillFde": "0x4f62ac",
+      "bytes": 18,
+      "templateSha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e",
+      "skillSha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d9394",
+      "skillFde": "0x4f940a",
+      "bytes": 146,
+      "templateSha256": "93a29ef87ee6960c1a3721b212b7f47c6042b2b64f5bd8b8599e243a7dd8ca2d",
+      "skillSha256": "23e0efd855fa542c3c1fca77a9a3220e06b1c91f795790accb0b6e0b76d8cc30",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d9452",
+      "skillFde": "0x4f3a04",
+      "bytes": 34,
+      "templateSha256": "3b5adda77ff3a4362d1b05cc9a75e202c01d379e7fdf7ac9f8eb8141cf1e9e59",
+      "skillSha256": "3b5adda77ff3a4362d1b05cc9a75e202c01d379e7fdf7ac9f8eb8141cf1e9e59",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d9426",
+      "skillFde": "0x4f949c",
+      "bytes": 44,
+      "templateSha256": "4880916cb21fbd6de52a32c7e8e83e843543a54b708fdc3d2d278b8093e47912",
+      "skillSha256": "434f9ce82ec8f4d24cee9b5d05da2bfc0e2771b6b278c322e9f84b5ff6005630",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x45d3a8",
+      "skillFde": "0x464aa0",
+      "bytes": 35,
+      "templateSha256": "38682aa472f463bee901b1e57028c9a3aa63061970ae05435756f452c23548b0",
+      "skillSha256": "317defe0d4bdcd11fd7cf9f7dc845862c97b88d34ec718f51e8bedae88f82e00",
+      "difference": "setb unsigned instead of setl signed"
+    },
+    {
+      "templateFde": "0x5da0b3",
+      "skillFde": "0x4fc983",
+      "bytes": 44,
+      "templateSha256": "cfe5a6cd4d8abf9e97830fc648dd339af2876c26095efa07e2b338933046ce82",
+      "skillSha256": "ac80df23a617ffeead6ab87b3b929a01b4990297a37d0ea375940f530bf94c86",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5da0df",
+      "skillFde": "0x4fc9af",
+      "bytes": 18,
+      "templateSha256": "114709badf785a833eaaa6feb0709f0a94c3f26db0271b267c0700a52c886c21",
+      "skillSha256": "114709badf785a833eaaa6feb0709f0a94c3f26db0271b267c0700a52c886c21",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5da0f2",
+      "skillFde": "0x4fc4e4",
+      "bytes": 18,
+      "templateSha256": "edd8cead24f93287c0f9ec77cb83cc5a52efd258d386c7c44cbd4e1ed1586d21",
+      "skillSha256": "edd8cead24f93287c0f9ec77cb83cc5a52efd258d386c7c44cbd4e1ed1586d21",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x4d7ce6",
+      "skillFde": "0x4f9a2c",
+      "bytes": 18,
+      "templateSha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e",
+      "skillSha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x4d7cf8",
+      "skillFde": "0x4f9a1a",
+      "bytes": 18,
+      "templateSha256": "84a296c6ef89c2dc2b69bbb4de0b1fcecf4e191a29ddfc796dcdea47a7673e72",
+      "skillSha256": "84a296c6ef89c2dc2b69bbb4de0b1fcecf4e191a29ddfc796dcdea47a7673e72",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5da56e",
+      "skillFde": "0x4fe7b1",
+      "bytes": 18,
+      "templateSha256": "114709badf785a833eaaa6feb0709f0a94c3f26db0271b267c0700a52c886c21",
+      "skillSha256": "114709badf785a833eaaa6feb0709f0a94c3f26db0271b267c0700a52c886c21",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d88e6",
+      "skillFde": "0x4f5a20",
+      "bytes": 44,
+      "templateSha256": "f56a535b481165c3599728eab716fc248ffa63705daeb1bb044014c89fbef316",
+      "skillSha256": "ecfa35ad4154198b2784a90f5cb103c985fec5c5501125247c096df15c262651",
+      "difference": "call target relocation/local branch normalization only"
+    },
+    {
+      "templateFde": "0x5d9474",
+      "skillFde": "0x4f94c8",
+      "bytes": 25,
+      "templateSha256": "fef52f10bf2f94ee0b07a423a9fa770b10bacd671f7d73312a8728baac0dd008",
+      "skillSha256": "fef52f10bf2f94ee0b07a423a9fa770b10bacd671f7d73312a8728baac0dd008",
+      "difference": "call target relocation/local branch normalization only"
+    }
+  ]
+}
