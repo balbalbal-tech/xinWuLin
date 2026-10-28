@@ -13,6 +13,9 @@ public partial class ActorView
         AnimationPlayer Player, Node Root, Retained1184Mesh[] BodyMeshes, Retained1184Role[] Roles);
     private sealed record Retained1184Owner(RetainedBodyOwner BodyOwner, Skeleton3D Skeleton,
         int RightBone, BoneAttachment3D Socket, Node3D Prop, Retained1184Mesh[] PropMeshes);
+    private sealed record Retained2009Owner(RetainedBodyOwner BodyOwner, Node3D Socket,
+        Node3D SocketParent, Node3D Prop, Retained1184Mesh[] PropMeshes);
+    private Retained2009Owner? _configuredRetained2009;
     private Retained1184Owner? _configuredRetained1184;
     private RetainedBodyOwner? _configuredRetained1185;
     // Once bound, a stale/replaced native body can never downgrade into Wulai on this actor.
@@ -82,6 +85,58 @@ public partial class ActorView
         SetMeta("configured_retained_motion", "NEW-presentation-not-original-skill-or-damage");
     }
 
+    internal void BindConfiguredRetained2009Body(NewConfiguredEntityPresentation source,
+        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
+    {
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+            !NewConfiguredPresentationPolicy.IsConfiguredRetained2009(source) ||
+            ModelPath != NewConfiguredPresentationPolicy.Retained2009ModelPath ||
+            !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
+            closure.Count != 2 || closure[0].Path != ModelPath ||
+            closure[1].Path != NewConfiguredPresentationPolicy.Retained2009RightProp)
+            throw new InvalidDataException("configured_retained2009_owner");
+        MobileBootstrapAssets.VerifyLoaded(this, closure);
+        RequireConfiguredBodyStructure();
+        if (_nativeProps.Count != 1 || !_nativeProps.TryGetValue("$youshou", out var prop) ||
+            prop.Path != NewConfiguredPresentationPolicy.Retained2009RightProp || !RetainedLive(prop.Node) ||
+            !_sockets.TryGetValue("$youshou", out var socket) || !RetainedLive(socket) ||
+            socket.GetClass() != "Node3D" || socket.Name.ToString() != "$youshou" ||
+            socket.GetParent() is not Node3D parent || parent.GetClass() != "Node3D" || parent.Name.ToString() != "Bip001" ||
+            !RetainedLive(parent) || !_model.IsAncestorOf(parent) ||
+            RetainedNodes(_model).Count(n => n.Name.ToString() == "$youshou") != 1 ||
+            DescendantSkeletons(_model).Any(s => s.FindBone("$youshou") >= 0) ||
+            prop.Node.GetParent() != socket || !prop.Node.Transform.IsEqualApprox(Transform3D.Identity) ||
+            !SourceModelLoader.HasExactLoadedSource(_model, closure[0].Path, closure[0].Files) ||
+            !SourceModelLoader.HasExactLoadedSource(prop.Node, closure[1].Path, closure[1].Files))
+            throw new InvalidDataException("configured_retained2009_owned_source_node_prop");
+        var propMeshes = RetainedNodes(prop.Node).OfType<MeshInstance3D>().ToArray();
+        if (propMeshes.Length == 0 || propMeshes.Any(m => m.Skin is not null) ||
+            RetainedNodes(prop.Node).OfType<AnimationPlayer>().Any(p => p.GetAnimationList().Length != 0))
+            throw new InvalidDataException("configured_retained2009_static_prop");
+        var owner = CaptureConfiguredRetainedBody(RetainedNodes(_model).OfType<MeshInstance3D>().Where(m => !prop.Node.IsAncestorOf(m)).ToArray());
+        if (owner.Roles.Any(role => !Retained2009SocketTracks(owner, role.Animation, socket)))
+            throw new InvalidDataException("configured_retained2009_authored_socket_tracks");
+        _configuredRetained2009 = new(owner, socket, parent, prop.Node, propMeshes.Select(CaptureRetainedMesh).ToArray());
+        _configuredRetainedBodyWasBound = true;
+        if (!HasConfiguredRetained2009Body()) throw new InvalidDataException("configured_retained2009_binding_changed");
+        SetMeta("configured_retained_body", "monster_10122+default4369:owned-converted-presentation");
+        SetMeta("configured_retained_socket", "exact-source-Node3D-not-skin-joint");
+        SetMeta("configured_retained_motion", "NEW-presentation-not-original-skill-or-damage");
+    }
+
+    private static bool Retained2009SocketTracks(RetainedBodyOwner owner, Animation animation, Node3D socket)
+    {
+        bool position = false, rotation = false;
+        for (int i = 0; i < animation.GetTrackCount(); i++)
+        {
+            var path = animation.TrackGetPath(i);
+            if (path.GetSubNameCount() != 0 || owner.Root.GetNodeOrNull<Node>(new NodePath(path.GetConcatenatedNames())) != socket) continue;
+            position |= animation.TrackGetType(i) == Animation.TrackType.Position3D;
+            rotation |= animation.TrackGetType(i) == Animation.TrackType.Rotation3D;
+        }
+        return position && rotation;
+    }
+
     private static Retained1184Mesh CaptureRetainedMesh(MeshInstance3D mesh) => new(mesh,
         mesh.Mesh ?? throw new InvalidDataException("configured_retained_mesh_missing"), mesh.Skin,
         mesh.Skin is null ? null : mesh.GetNodeOrNull<Skeleton3D>(mesh.Skeleton), mesh.Transform);
@@ -144,20 +199,39 @@ public partial class ActorView
     }
     internal bool HasConfiguredRetained1185Body() => _configuredRetained1185 is { } owner &&
         ModelPath == NewConfiguredPresentationPolicy.Retained1185ModelPath && _nativeProps.Count == 0 && RetainedBodyCurrent(owner);
-    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body();
+    internal bool HasConfiguredRetained2009Body()
+    {
+        if (_configuredRetained2009 is not { } owner || !RetainedBodyCurrent(owner.BodyOwner) ||
+            ModelPath != NewConfiguredPresentationPolicy.Retained2009ModelPath ||
+            !RetainedLive(owner.Socket) || !RetainedLive(owner.SocketParent) || !RetainedLive(owner.Prop) ||
+            owner.Socket.GetParent() != owner.SocketParent || !owner.BodyOwner.Body.IsAncestorOf(owner.SocketParent) ||
+            owner.Socket.Name.ToString() != "$youshou" || owner.SocketParent.Name.ToString() != "Bip001" ||
+            owner.Prop.GetParent() != owner.Socket || !owner.Prop.Transform.IsEqualApprox(Transform3D.Identity) ||
+            _nativeProps.Count != 1 || !_nativeProps.TryGetValue("$youshou", out var prop) || !ReferenceEquals(prop.Node, owner.Prop) ||
+            prop.Path != NewConfiguredPresentationPolicy.Retained2009RightProp ||
+            !_sockets.TryGetValue("$youshou", out var socket) || !ReferenceEquals(socket, owner.Socket)) return false;
+        foreach (var mesh in owner.PropMeshes)
+            if (!RetainedLive(mesh.Node) || !owner.Prop.IsAncestorOf(mesh.Node) ||
+                !ReferenceEquals(mesh.Node.Mesh, mesh.Mesh) || mesh.Node.Skin is not null ||
+                !mesh.Node.Transform.IsEqualApprox(mesh.Transform)) return false;
+        return true;
+    }
+    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body();
     private bool HasConfiguredRetainedBodyRole(string role)
     {
         var owner = HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
-            HasConfiguredRetained1185Body() ? _configuredRetained1185 : null;
+            HasConfiguredRetained1185Body() ? _configuredRetained1185 :
+            HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner : null;
         if (owner is null) return false;
         foreach (var value in owner.Roles)
-            if (value.Name == role) return RetainedRoleValid(owner.Body, owner.Root, value.Animation);
+            if (value.Name == role) return RetainedRoleValid(owner.Body, owner.Root, value.Animation) &&
+                (_configuredRetained2009 is null || Retained2009SocketTracks(owner, value.Animation, _configuredRetained2009.Socket));
         return false;
     }
     // Keep the established wrapper and generated method surface for existing consumers.
     private bool HasConfiguredRetained1184Role(string role) => HasConfiguredRetained1184Body() && HasConfiguredRetainedBodyRole(role);
     private bool AllowsConfiguredWulaiFallback() => !_configuredRetainedBodyWasBound &&
-        _configuredRetained1184 is null && _configuredRetained1185 is null && NativePresentation &&
+        _configuredRetained1184 is null && _configuredRetained1185 is null && _configuredRetained2009 is null && NativePresentation &&
         ModelPath == NewWorldSourceMotionAssets.WulaiModel && RetainedLive(this) && RetainedLive(_model) && RetainedLive(_anim) &&
         IsAncestorOf(_model!) && _model!.IsAncestorOf(_anim!) && NewWorldSourceMotionAssets.ExactWulai(_model);
     private string ConfiguredRetainedRoleSource(string role) => HasConfiguredRetainedBody() ?

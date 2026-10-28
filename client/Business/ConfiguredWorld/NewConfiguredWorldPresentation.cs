@@ -72,6 +72,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetained1185(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.Retained1185ModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredRetained1185(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredRetained2009(row) &&
+                            choice.ModelPath == NewConfiguredPresentationPolicy.Retained2009ModelPath)
+                            closure = MobileBootstrapAssets.VerifyConfiguredRetained2009(project, CancellationToken.None);
                         else
                         {
                             var known = OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId) ??
@@ -147,11 +150,16 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 3027,
                     ResourceName = "wea_monster_10011_stick", ModelPath = NewConfiguredPresentationPolicy.Retained1184RightProp });
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2009(row))
+                actor.SetSourceProps(null, new NativeModelState { ModelId = 4369,
+                    ResourceName = "wea_monster_10122_sword", ModelPath = NewConfiguredPresentationPolicy.Retained2009RightProp });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
                 actor.BindConfiguredRetained1184Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1185(row))
                 actor.BindConfiguredRetained1185Body(row, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2009(row))
+                actor.BindConfiguredRetained2009Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row))
             {
                 // Local body provenance only, not a wire-policy/save identity or
