@@ -1,0 +1,294 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "gitBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBuildId": "89802bf6f9431c8a89b21b19955acd50bf4a07c7",
+  "sourceSpans": [
+    {
+      "start": "0x5ffb94",
+      "endExclusive": "0x5ffbe0",
+      "bytes": 76,
+      "fileOffset": "0x1ffb94",
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29",
+      "asmFile": "evidence/5ffb94.asm",
+      "instructions": [
+        {
+          "pc": "0x5ffb94",
+          "hex": "55",
+          "instruction": "push   rbp"
+        },
+        {
+          "pc": "0x5ffb95",
+          "hex": "4889e5",
+          "instruction": "mov    rbp,rsp"
+        },
+        {
+          "pc": "0x5ffb98",
+          "hex": "4883ec10",
+          "instruction": "sub    rsp,0x10"
+        },
+        {
+          "pc": "0x5ffb9c",
+          "hex": "48897df8",
+          "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+        },
+        {
+          "pc": "0x5ffba0",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x5ffba4",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5ffba7",
+          "hex": "e842a3ebff",
+          "instruction": "call   4b9eee"
+        },
+        {
+          "pc": "0x5ffbac",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0x5ffbae",
+          "hex": "0f95c0",
+          "instruction": "setne  al"
+        },
+        {
+          "pc": "0x5ffbb1",
+          "hex": "84c0",
+          "instruction": "test   al,al"
+        },
+        {
+          "pc": "0x5ffbb3",
+          "hex": "7424",
+          "instruction": "je     5ffbd9"
+        },
+        {
+          "pc": "0x5ffbb5",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x5ffbb9",
+          "hex": "8b903c010000",
+          "instruction": "mov    edx,DWORD PTR [rax+0x13c]"
+        },
+        {
+          "pc": "0x5ffbbf",
+          "hex": "488b0502e98801",
+          "instruction": "mov    rax,QWORD PTR [rip+0x188e902]        # 1e8e4c8"
+        },
+        {
+          "pc": "0x5ffbc6",
+          "hex": "488b80e0a91200",
+          "instruction": "mov    rax,QWORD PTR [rax+0x12a9e0]"
+        },
+        {
+          "pc": "0x5ffbcd",
+          "hex": "89d6",
+          "instruction": "mov    esi,edx"
+        },
+        {
+          "pc": "0x5ffbcf",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5ffbd2",
+          "hex": "e86553edff",
+          "instruction": "call   4d4f3c"
+        },
+        {
+          "pc": "0x5ffbd7",
+          "hex": "eb05",
+          "instruction": "jmp    5ffbde"
+        },
+        {
+          "pc": "0x5ffbd9",
+          "hex": "b800000000",
+          "instruction": "mov    eax,0x0"
+        },
+        {
+          "pc": "0x5ffbde",
+          "hex": "c9",
+          "instruction": "leave"
+        },
+        {
+          "pc": "0x5ffbdf",
+          "hex": "c3",
+          "instruction": "ret"
+        }
+      ]
+    },
+    {
+      "start": "0x4d4f3c",
+      "endExclusive": "0x4d4f79",
+      "bytes": 61,
+      "fileOffset": "0xd4f3c",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asmFile": "evidence/4d4f3c.asm",
+      "instructions": [
+        {
+          "pc": "0x4d4f3c",
+          "hex": "55",
+          "instruction": "push   rbp"
+        },
+        {
+          "pc": "0x4d4f3d",
+          "hex": "4889e5",
+          "instruction": "mov    rbp,rsp"
+        },
+        {
+          "pc": "0x4d4f40",
+          "hex": "48897df8",
+          "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+        },
+        {
+          "pc": "0x4d4f44",
+          "hex": "8975f4",
+          "instruction": "mov    DWORD PTR [rbp-0xc],esi"
+        },
+        {
+          "pc": "0x4d4f47",
+          "hex": "837df400",
+          "instruction": "cmp    DWORD PTR [rbp-0xc],0x0"
+        },
+        {
+          "pc": "0x4d4f4b",
+          "hex": "7825",
+          "instruction": "js     4d4f72"
+        },
+        {
+          "pc": "0x4d4f4d",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x4d4f51",
+          "hex": "8b4008",
+          "instruction": "mov    eax,DWORD PTR [rax+0x8]"
+        },
+        {
+          "pc": "0x4d4f54",
+          "hex": "3b45f4",
+          "instruction": "cmp    eax,DWORD PTR [rbp-0xc]"
+        },
+        {
+          "pc": "0x4d4f57",
+          "hex": "7e19",
+          "instruction": "jle    4d4f72"
+        },
+        {
+          "pc": "0x4d4f59",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x4d4f5d",
+          "hex": "488b00",
+          "instruction": "mov    rax,QWORD PTR [rax]"
+        },
+        {
+          "pc": "0x4d4f60",
+          "hex": "8b55f4",
+          "instruction": "mov    edx,DWORD PTR [rbp-0xc]"
+        },
+        {
+          "pc": "0x4d4f63",
+          "hex": "4863d2",
+          "instruction": "movsxd rdx,edx"
+        },
+        {
+          "pc": "0x4d4f66",
+          "hex": "48c1e203",
+          "instruction": "shl    rdx,0x3"
+        },
+        {
+          "pc": "0x4d4f6a",
+          "hex": "4801d0",
+          "instruction": "add    rax,rdx"
+        },
+        {
+          "pc": "0x4d4f6d",
+          "hex": "488b00",
+          "instruction": "mov    rax,QWORD PTR [rax]"
+        },
+        {
+          "pc": "0x4d4f70",
+          "hex": "eb05",
+          "instruction": "jmp    4d4f77"
+        },
+        {
+          "pc": "0x4d4f72",
+          "hex": "b800000000",
+          "instruction": "mov    eax,0x0"
+        },
+        {
+          "pc": "0x4d4f77",
+          "hex": "c9",
+          "instruction": "leave"
+        },
+        {
+          "pc": "0x4d4f78",
+          "hex": "c3",
+          "instruction": "ret"
+        }
+      ]
+    },
+    {
+      "start": "0x4b9eee",
+      "endExclusive": "0x4b9f07",
+      "bytes": 25,
+      "fileOffset": "0xb9eee",
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "asmFile": "evidence/4b9eee.asm",
+      "instructions": [
+        {
+          "pc": "0x4b9eee",
+          "hex": "55",
+          "instruction": "push   rbp"
+        },
+        {
+          "pc": "0x4b9eef",
+          "hex": "4889e5",
+          "instruction": "mov    rbp,rsp"
+        },
+        {
+          "pc": "0x4b9ef2",
+          "hex": "48897df8",
+          "instruction": "mov    QWORD PTR [rbp-0x8],rdi"
+        },
+        {
+          "pc": "0x4b9ef6",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x4b9efa",
+          "hex": "8b8038010000",
+          "instruction": "mov    eax,DWORD PTR [rax+0x138]"
+        },
+        {
+          "pc": "0x4b9f00",
+          "hex": "2500020000",
+          "instruction": "and    eax,0x200"
+        },
+        {
+          "pc": "0x4b9f05",
+          "hex": "c9",
+          "instruction": "leave"
+        },
+        {
+          "pc": "0x4b9f06",
+          "hex": "c3",
+          "instruction": "ret"
+        }
+      ]
+    }
+  ]
+}
