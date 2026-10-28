@@ -1,0 +1,55 @@
+{
+  "status": "FOUR_LOCAL_REQUIREMENTS_NO_DEFAULTS",
+  "boundaries": [
+    {
+      "signature": "IC0Image.AddressAt",
+      "kind": "pure-address",
+      "sourcePCs": [
+        "0x591c34",
+        "0x591c46",
+        "0x591ef4",
+        "0x591efc"
+      ],
+      "contract": "Same base+offset image identity;C0 each test/body,+10 before+30 in measure. No hidden pointer-field load."
+    },
+    {
+      "signature": "IC0Image.ReadU64",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x591f1e",
+        "0x591f26",
+        "0x591f37",
+        "0x591f4e",
+        "0x5926d0",
+        "0x5926db",
+        "0x5926f8",
+        "0x592702",
+        "0x59272c",
+        "0x592737"
+      ],
+      "contract": "Fresh64-bit word/pointer bits in exact order; no cached current/size or invented container invariant."
+    },
+    {
+      "signature": "IC0Image.WriteU64",
+      "kind": "storage",
+      "sourcePCs": [
+        "0x591f5a"
+      ],
+      "contract": "Store freshly read+10 plus12 modulo2^64 at+10 on unequal branch only."
+    },
+    {
+      "signature": "IC0Native.Unknown59278C",
+      "kind": "unknown-native",
+      "sourcePCs": [
+        "0x591f67"
+      ],
+      "contract": "Same container argument, effects/normal return required; no default allocation, cleanup, count reduction or termination guarantee."
+    }
+  ],
+  "requiredSignatureCount": 4,
+  "storageAddressCount": 3,
+  "unknownNativeCount": 1,
+  "otherReusedInterfacesStillMandatory": true,
+  "originalContainerTypeRecovered": false,
+  "productionAdapterProvided": false
+}

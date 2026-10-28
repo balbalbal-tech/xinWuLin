@@ -1,0 +1,52 @@
+{
+  "status": "TEST_ONLY_MINIMAL_COMPOSITION_NOT_PRODUCTION_ADAPTER",
+  "calls": [
+    "exact Initialize58B040 prefix",
+    "explicit test adapter maps required591C22 to new Repeat591C22",
+    "exact SetCurrent58B1BC with supplied opaque strategy",
+    "exact Schedule58B392 with required clock/dispatch",
+    "optional exact RestoreBaseline58B2A4 after dispatch changes current"
+  ],
+  "sameBacking": {
+    "actorToHolderDelta": "0xef8",
+    "checkedAliases": [
+      [
+        "0x68",
+        "0xf60"
+      ],
+      [
+        "0x6c",
+        "0xf64"
+      ]
+    ],
+    "newLocalC0Offset": "0xc0",
+    "numericTokens": "unique stable artificial test tokens, not process addresses"
+  },
+  "requiredExternalEdges": [
+    "memset44B268 actual implementation/backing",
+    "unknown59278C",
+    "ownership vptr/slot30/callback",
+    "frame/global clock",
+    "AI virtual10 dispatch and real target identity"
+  ],
+  "coreNativeMethods": 36,
+  "scriptedForScheduleOnly": [
+    "Frame4D4A8A",
+    "DispatchAiVirtual10"
+  ],
+  "otherCoreMethodsThrow": 34,
+  "reusedSourceFiles": 8,
+  "reusedSourceCompiledInto": "tests only",
+  "nativeSchedulerOrderLimit": "Native vptr/slot10 is loaded before later owner/current observations. Frozen core keeps opaque dispatch; these tests do not close mutable-vtable/getter alias cases or expand ordinary fixed-vtable domain.",
+  "missing": [
+    "real C0 allocation/initialization/lifetime",
+    "real actor/holder/world/registry objects",
+    "actual Actor Tick execution",
+    "whole-driver reachability",
+    "production core adapter",
+    "Unity bridge"
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "schedulerReimplemented": false
+}

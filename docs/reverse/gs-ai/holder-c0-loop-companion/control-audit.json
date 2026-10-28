@@ -1,0 +1,166 @@
+{
+  "status": "STATIC_BRANCH_READ_ORDER_AND_MINIMAL_COMPOSITION_AUDIT",
+  "scope": "Author audit; no independent root/native execution claim",
+  "conditionalBranches": [
+    {
+      "source": {
+        "pc": "0x591c5c",
+        "hex": "75d2",
+        "instruction": "jne    591c30",
+        "fde": "0x591c22"
+      },
+      "meaning": "All64 measurement !=0 repeats, including negative bit pattern",
+      "takenCase": "loop-aux-then-zero-negativeTrue",
+      "fallthroughCase": "loop-local-increments0",
+      "aggregateFactorSubcases": null
+    },
+    {
+      "source": {
+        "pc": "0x591f31",
+        "hex": "742d",
+        "instruction": "je     591f60",
+        "fde": "0x591f0e"
+      },
+      "meaning": "current bits == wrap64(end-12) invokes auxiliary, no outer increment",
+      "takenCase": "step-equal-no-outer-increment-wrapFalse",
+      "fallthroughCase": "step-unequal-three-reads-wrapFalse",
+      "aggregateFactorSubcases": null
+    },
+    {
+      "source": {
+        "pc": "0x591c09",
+        "hex": "7710",
+        "instruction": "ja     591c1b",
+        "fde": "0x591bf9"
+      },
+      "meaning": "unsigned divisor>511 returns1; otherwise512/divisor",
+      "takenCase": "factor-positive-domain-and-constant12",
+      "fallthroughCase": "factor-positive-domain-and-constant12",
+      "aggregateFactorSubcases": "input512 and input12 explicitly asserted in same scalar case"
+    }
+  ],
+  "orderedCounterexamples": [
+    {
+      "case": "step-unequal-three-reads-wrapTrue",
+      "meaning": "Read+10 three times; pass second to proved leaf; write third+12 modulo64.",
+      "orderedExpectedSteps": [
+        "C.R64(10) => 20",
+        "C.R64(20) => 100",
+        "C.R64(10) => 44",
+        "C.R64(10) => 18446744073709551610",
+        "C.W64(10,6) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case": "step-equal-no-outer-increment-wrapTrue",
+      "meaning": "Unsigned end subtraction wraps; equality branch only auxiliary.",
+      "orderedExpectedSteps": [
+        "C.R64(10) => 18446744073709551609",
+        "C.R64(20) => 5",
+        "Unknown59278C(C) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "loop-local-increments1",
+      "meaning": "Condition addressC0 then +10 before+30; separateC0 for body.",
+      "orderedExpectedSteps": [
+        "H.LEA(c0) => C",
+        "C.LEA(10) => S",
+        "C.LEA(30) => F",
+        "F.R64(18) => 8192",
+        "S.R64(18) => 8192",
+        "F.R64(0) => 1012",
+        "F.R64(8) => 1000",
+        "S.R64(10) => 1504",
+        "S.R64(0) => 1000",
+        "H.LEA(c0) => C",
+        "C.W64(10,1012) => null"
+      ],
+      "verifiedTracePositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14
+      ]
+    },
+    {
+      "case": "composed-dispatch-changes-current-then-restore",
+      "meaning": "Captured old dispatch receiver; ownership switch inside callback; fresh second clock; later baseline restore.",
+      "orderedExpectedSteps": [
+        "Dispatch(S1,S1,A) => 73",
+        "S1Fn.Invoke(S1) => null",
+        "Own.WriteA8(S2) => null",
+        "Clock => 2",
+        "Schedule.W32(0,2) => null",
+        "Own.ReadB0 => S1",
+        "S2Fn.Invoke(S2) => null",
+        "Own.WriteA8(S1) => null"
+      ],
+      "verifiedTracePositions": [
+        52,
+        58,
+        59,
+        60,
+        61,
+        62,
+        68,
+        69
+      ]
+    },
+    {
+      "case": "composed-aux-stopFalse",
+      "meaning": "Final owner binding waits for auxiliary effect and subsequent zero measurement.",
+      "orderedExpectedSteps": [
+        "Init.Call591C22(H) => null",
+        "Aux(M@fb8) => null",
+        "M@fc8.R64(0) => 1504",
+        "Init.Owner(A) => null"
+      ],
+      "verifiedTracePositions": [
+        28,
+        41,
+        50,
+        51
+      ]
+    }
+  ],
+  "arithmeticCounterexamples": [
+    {
+      "case": "difference-vector2",
+      "resultHex": "aaaaaaaaaaaaaaab",
+      "notEquivalentToUnalignedIntegerDivision12": true
+    },
+    {
+      "case": "difference-vector4",
+      "resultHex": "ffffffffffffffd6",
+      "zeroBackingNotAnEmptyState": true
+    }
+  ],
+  "composedScenarios": 10,
+  "explicitRemainingDispatchDomain": "Opaque frozen-core dispatch does not independently restore native vptr/slot10 reads before later owner/current loads; stable supplied target domain only.",
+  "all36CoreNativeMembersStillMandatory": true,
+  "other34TestProviderMembersThrow": true,
+  "unknownAuxiliaryImplemented": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "schedulerReimplemented": false
+}

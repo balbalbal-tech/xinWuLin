@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "copiedBuild": true,
+  "poisonedAncestorImports": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "resultJsonExact": true,
+  "resultSha256": "27e0e0c9b672b2bf7ffb53187ca382f78e8a2c995e091b6a2ed78ceb6490b3e5",
+  "sourceInputs": [
+    {
+      "path": "BoundaryTransition.Core.csproj",
+      "sha256": "30583291a164fa2571382a6eafcf62ed0893062113099464911fc013d4bc79a9"
+    },
+    {
+      "path": "tests/TransitionCheck.csproj",
+      "sha256": "886e8ed526730c0139847e92c5a8af4de128a56bd570692e240586fcc05aea1c"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/BoundaryTransition.cs",
+      "sha256": "ae00624699d330da7e107be6e841c8e82b3d1422dfc3069ab78a91d7c0074f67"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "cdd6345bea954db652ce070f0cec51228aab1c1f3524b59e45e8ba07eb5b835e"
+    },
+    {
+      "path": "reused/HolderC0Core.cs",
+      "sha256": "1fd765471b19f89a165ce96dfe510e0974237e42f07480237ff986343159e0d8"
+    },
+    {
+      "path": "reused/C0Boundaries.cs",
+      "sha256": "3df9014dffbe71e5ddfd62bc95a1d32f819eb4a2c2e6db62fb5a6b9a4e7651ed"
+    }
+  ],
+  "originalExecuted": false
+}

@@ -1,0 +1,656 @@
+{
+  "status": "STATIC_HOLDER_C0_LOOP_PHASE30",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBuildId": "89802bf6f9431c8a89b21b19955acd50bf4a07c7",
+  "sourceSpans": [
+    {
+      "start": "0x591c22",
+      "endExclusive": "0x591c60",
+      "bytes": 62,
+      "fileOffset": "0x191c22",
+      "sha256": "1d9ba8bd5fa08725130639f6ad59dc888f0221862bee407cdc40f1e8a09ccf15",
+      "method": "Repeat591C22",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591c22.asm",
+      "asmSha256": "e9ec100ad72f1ea1de9ada8b5586cac104b2694a5c073930dc23666b8baf6840"
+    },
+    {
+      "start": "0x591c7a",
+      "endExclusive": "0x591c94",
+      "bytes": 26,
+      "fileOffset": "0x191c7a",
+      "sha256": "bcce4e0125960c39e9908b14952c0fd57b5e46747fd5004ed6c3ba483ee8c783",
+      "method": "Measure591C7A",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591c7a.asm",
+      "asmSha256": "8dbc410fee714ff5b49343f1d57ed6014af59f38131c27cc834f3cabfa1a6389"
+    },
+    {
+      "start": "0x591c94",
+      "endExclusive": "0x591cae",
+      "bytes": 26,
+      "fileOffset": "0x191c94",
+      "sha256": "8d9f9bafbe4c819020fad4e0c5c4ad6e54dbf491aadd7b6aaa007e410cf9d723",
+      "method": "Step591C94",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591c94.asm",
+      "asmSha256": "cd5bbd7d6f45083c256297ed042b884672058e9bdc948a8e47320b59c030ba30"
+    },
+    {
+      "start": "0x591ee4",
+      "endExclusive": "0x591f0d",
+      "bytes": 41,
+      "fileOffset": "0x191ee4",
+      "sha256": "0e014fc5aa45d94ec3c8a62537661bf8eb9fa4b412c32616960d527d2f711eee",
+      "method": "Measure591EE4",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591ee4.asm",
+      "asmSha256": "2a936fd2a195d4707655b42e2829ece5cc7cff15c6cbcb40142ed808e112db19"
+    },
+    {
+      "start": "0x591f0e",
+      "endExclusive": "0x591f6e",
+      "bytes": 96,
+      "fileOffset": "0x191f0e",
+      "sha256": "4c7d13a6b190b8c1b34bac90f347d023a1a79e54abb7bf41781ecca7dbeaffc1",
+      "method": "Step591F0E",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591f0e.asm",
+      "asmSha256": "df20768d1dd352e4fb2cd1d0bcadf95d5486a76c7f0dfeed0f704e2c37b41af3"
+    },
+    {
+      "start": "0x5926b3",
+      "endExclusive": "0x592763",
+      "bytes": 176,
+      "fileOffset": "0x1926b3",
+      "sha256": "13a12133991dc260ac0fcf27a014c6b348f0557f4a50d7e4f7068ab79e5b11f2",
+      "method": "DifferenceBits5926B3",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/5926b3.asm",
+      "asmSha256": "9ae628243aa2ce8a0a90361bac52d292cf6bdb72432756f94f68da8c9900cd09"
+    },
+    {
+      "start": "0x593385",
+      "endExclusive": "0x593395",
+      "bytes": 16,
+      "fileOffset": "0x193385",
+      "sha256": "3dadf33ada9e3afca63dad155ee10bcfaa3c291a4c814fc99810aad9a849f1cf",
+      "method": "Factor593385",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/593385.asm",
+      "asmSha256": "94f77bffb1792e024c56f1f2a09267e78b9189f6b7ae09bf54b8d1a8365be2ea"
+    },
+    {
+      "start": "0x591bf9",
+      "endExclusive": "0x591c22",
+      "bytes": 41,
+      "fileOffset": "0x191bf9",
+      "sha256": "d49d04a32e61033f0f15757d4b9a25f74f332e6696323feb48aa1409b93ce5b9",
+      "method": "Factor591BF9",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/591bf9.asm",
+      "asmSha256": "dfa542f490a3cdfdac8bf53d7e9d6b3f86d2782248d7c51d4bc17d930b06c2f8"
+    },
+    {
+      "start": "0x59276e",
+      "endExclusive": "0x59278c",
+      "bytes": 30,
+      "fileOffset": "0x19276e",
+      "sha256": "600310c253eba748284339e913229b99a2910fb965e14d8458473d8f079adadc",
+      "method": "ForwardNoEffect59276E",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/59276e.asm",
+      "asmSha256": "93e0c1880831f1bc3b964b19dac8a4e2842ce904a8261a7d9c41773d1d808e19"
+    },
+    {
+      "start": "0x592764",
+      "endExclusive": "0x59276e",
+      "bytes": 10,
+      "fileOffset": "0x192764",
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "method": "NoEffect592764",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/592764.asm",
+      "asmSha256": "60e450f884d13b24a5db05f76f3bf464f5f0ec096579997434cd8178171ab3ad"
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x591c3d",
+      "hex": "e852000000",
+      "instruction": "call   591c94",
+      "fde": "0x591c22"
+    },
+    {
+      "pc": "0x591c4f",
+      "hex": "e826000000",
+      "instruction": "call   591c7a",
+      "fde": "0x591c22"
+    },
+    {
+      "pc": "0x591c8d",
+      "hex": "e852020000",
+      "instruction": "call   591ee4",
+      "fde": "0x591c7a"
+    },
+    {
+      "pc": "0x591ca7",
+      "hex": "e862020000",
+      "instruction": "call   591f0e",
+      "fde": "0x591c94"
+    },
+    {
+      "pc": "0x591f06",
+      "hex": "e8a8070000",
+      "instruction": "call   5926b3",
+      "fde": "0x591ee4"
+    },
+    {
+      "pc": "0x591f45",
+      "hex": "e824080000",
+      "instruction": "call   59276e",
+      "fde": "0x591f0e"
+    },
+    {
+      "pc": "0x591f67",
+      "hex": "e820080000",
+      "instruction": "call   59278c",
+      "fde": "0x591f0e"
+    },
+    {
+      "pc": "0x5926c4",
+      "hex": "e8bc0c0000",
+      "instruction": "call   593385",
+      "fde": "0x5926b3"
+    },
+    {
+      "pc": "0x59338e",
+      "hex": "e866e8ffff",
+      "instruction": "call   591bf9",
+      "fde": "0x593385"
+    },
+    {
+      "pc": "0x592785",
+      "hex": "e8daffffff",
+      "instruction": "call   592764",
+      "fde": "0x59276e"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x591c5c",
+      "hex": "75d2",
+      "instruction": "jne    591c30",
+      "fde": "0x591c22"
+    },
+    {
+      "pc": "0x591f31",
+      "hex": "742d",
+      "instruction": "je     591f60",
+      "fde": "0x591f0e"
+    },
+    {
+      "pc": "0x591c09",
+      "hex": "7710",
+      "instruction": "ja     591c1b",
+      "fde": "0x591bf9"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x591c34",
+      "hex": "4805c0000000",
+      "instruction": "add    rax,0xc0"
+    },
+    {
+      "pc": "0x591c46",
+      "hex": "4805c0000000",
+      "instruction": "add    rax,0xc0"
+    },
+    {
+      "pc": "0x591c57",
+      "hex": "0f95c0",
+      "instruction": "setne  al"
+    },
+    {
+      "pc": "0x591ef4",
+      "hex": "488d5010",
+      "instruction": "lea    rdx,[rax+0x10]"
+    },
+    {
+      "pc": "0x591efc",
+      "hex": "4883c030",
+      "instruction": "add    rax,0x30"
+    },
+    {
+      "pc": "0x591f1e",
+      "hex": "488b5010",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x591f26",
+      "hex": "488b4020",
+      "instruction": "mov    rax,QWORD PTR [rax+0x20]"
+    },
+    {
+      "pc": "0x591f2a",
+      "hex": "4883e80c",
+      "instruction": "sub    rax,0xc"
+    },
+    {
+      "pc": "0x591f37",
+      "hex": "488b5010",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x591f4e",
+      "hex": "488b4010",
+      "instruction": "mov    rax,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x591f52",
+      "hex": "488d500c",
+      "instruction": "lea    rdx,[rax+0xc]"
+    },
+    {
+      "pc": "0x591f5a",
+      "hex": "48895010",
+      "instruction": "mov    QWORD PTR [rax+0x10],rdx"
+    },
+    {
+      "pc": "0x5926d0",
+      "hex": "488b4018",
+      "instruction": "mov    rax,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x5926db",
+      "hex": "488b4018",
+      "instruction": "mov    rax,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x5926e8",
+      "hex": "48c1f803",
+      "instruction": "sar    rax,0x3"
+    },
+    {
+      "pc": "0x5926ec",
+      "hex": "4883e801",
+      "instruction": "sub    rax,0x1"
+    },
+    {
+      "pc": "0x5926f0",
+      "hex": "480fafd0",
+      "instruction": "imul   rdx,rax"
+    },
+    {
+      "pc": "0x5926f8",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x592702",
+      "hex": "488b4008",
+      "instruction": "mov    rax,QWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x592712",
+      "hex": "48c1f902",
+      "instruction": "sar    rcx,0x2"
+    },
+    {
+      "pc": "0x592716",
+      "hex": "48b8abaaaaaaaaaaaaaa",
+      "instruction": "movabs rax,0xaaaaaaaaaaaaaaab"
+    },
+    {
+      "pc": "0x592720",
+      "hex": "480fafc1",
+      "instruction": "imul   rax,rcx"
+    },
+    {
+      "pc": "0x592724",
+      "hex": "488d0c02",
+      "instruction": "lea    rcx,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x59272c",
+      "hex": "488b4010",
+      "instruction": "mov    rax,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x592737",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x592746",
+      "hex": "48c1fa02",
+      "instruction": "sar    rdx,0x2"
+    },
+    {
+      "pc": "0x59274a",
+      "hex": "48b8abaaaaaaaaaaaaaa",
+      "instruction": "movabs rax,0xaaaaaaaaaaaaaaab"
+    },
+    {
+      "pc": "0x592754",
+      "hex": "480fafc2",
+      "instruction": "imul   rax,rdx"
+    },
+    {
+      "pc": "0x592758",
+      "hex": "488d0401",
+      "instruction": "lea    rax,[rcx+rax*1]"
+    },
+    {
+      "pc": "0x591c15",
+      "hex": "48f775f8",
+      "instruction": "div    QWORD PTR [rbp-0x8]"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0x58b19a",
+      "endExclusive": "0x58b1b9",
+      "bytes": 31,
+      "fileOffset": "0x18b19a",
+      "sha256": "c585c1d183f3b0f1b044a66c7aa04afd11b8f27f3ddc5d349eaddbd6b2bcbdaa",
+      "containingFde": [
+        "0x58b040",
+        "0x58b1bb"
+      ],
+      "instructions": [
+        {
+          "pc": "0x58b19a",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x58b19e",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x58b1a1",
+          "hex": "e87c6a0000",
+          "instruction": "call   591c22"
+        },
+        {
+          "pc": "0x58b1a6",
+          "hex": "488b55f0",
+          "instruction": "mov    rdx,QWORD PTR [rbp-0x10]"
+        },
+        {
+          "pc": "0x58b1aa",
+          "hex": "488b45f8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "pc": "0x58b1ae",
+          "hex": "4889d6",
+          "instruction": "mov    rsi,rdx"
+        },
+        {
+          "pc": "0x58b1b1",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x58b1b4",
+          "hex": "e871000000",
+          "instruction": "call   58b22a"
+        }
+      ],
+      "meaning": "Initializer passes same holder to591C22; only after normal return captured owner is passed to58B22A."
+    },
+    {
+      "start": "0x5aaa37",
+      "endExclusive": "0x5aaa6f",
+      "bytes": 56,
+      "fileOffset": "0x1aaa37",
+      "sha256": "ce2598a92c3f50e667e00ac05b333c0e294981dfaa5fcd0824f6347d76fdfc9c",
+      "containingFde": [
+        "0x5aa094",
+        "0x5aaec5"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5aaa37",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa3b",
+          "hex": "be02000000",
+          "instruction": "mov    esi,0x2"
+        },
+        {
+          "pc": "0x5aaa40",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa43",
+          "hex": "e876c40200",
+          "instruction": "call   5d6ebe"
+        },
+        {
+          "pc": "0x5aaa48",
+          "hex": "85c0",
+          "instruction": "test   eax,eax"
+        },
+        {
+          "pc": "0x5aaa4a",
+          "hex": "0f94c0",
+          "instruction": "sete   al"
+        },
+        {
+          "pc": "0x5aaa4d",
+          "hex": "84c0",
+          "instruction": "test   al,al"
+        },
+        {
+          "pc": "0x5aaa4f",
+          "hex": "7412",
+          "instruction": "je     5aaa63"
+        },
+        {
+          "pc": "0x5aaa51",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa55",
+          "hex": "4805f80e0000",
+          "instruction": "add    rax,0xef8"
+        },
+        {
+          "pc": "0x5aaa5b",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa5e",
+          "hex": "e82f09feff",
+          "instruction": "call   58b392"
+        },
+        {
+          "pc": "0x5aaa63",
+          "hex": "488b45a8",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x58]"
+        },
+        {
+          "pc": "0x5aaa67",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x5aaa6a",
+          "hex": "e85d490000",
+          "instruction": "call   5af3cc"
+        }
+      ],
+      "meaning": "Context only: immediate actor gate\u2192already compiled scheduler\u2192consumer. Not whole-driver reachability or production adapter."
+    }
+  ],
+  "unexpandedRequiredFdes": [
+    {
+      "start": "0x59278c",
+      "endExclusive": "0x5927f7",
+      "bytes": 107,
+      "fileOffset": "0x19278c",
+      "sha256": "cb53878ab2d67631f8dda9944f3c805d2e0e752cf9a172fc8d32d4cf624107bd",
+      "reason": "107B mandatory auxiliary native call; not expanded or named as deallocator/removal"
+    }
+  ],
+  "readWriteOrder": [
+    {
+      "kind": "each condition formsC0, raw64 nonzero test; each body formsC0 anew",
+      "pcs": [
+        "0x591c46",
+        "0x591c4f",
+        "0x591c54",
+        "0x591c5c",
+        "0x591c34",
+        "0x591c3d"
+      ]
+    },
+    {
+      "kind": "measurement argument2+10 address BEFORE argument1+30",
+      "pcs": [
+        "0x591ef4",
+        "0x591efc",
+        "0x591f06"
+      ]
+    },
+    {
+      "kind": "step first+10, +20, compare end-12; unequal second+10 forward leaf then third+10 add12 write",
+      "pcs": [
+        "0x591f1e",
+        "0x591f26",
+        "0x591f2a",
+        "0x591f31",
+        "0x591f37",
+        "0x591f45",
+        "0x591f4e",
+        "0x591f52",
+        "0x591f5a"
+      ]
+    },
+    {
+      "kind": "equal branch only required59278C, no outer increment",
+      "pcs": [
+        "0x591f67"
+      ]
+    },
+    {
+      "kind": "constant factor before six ordered word reads and wrap64 arithmetic",
+      "pcs": [
+        "0x5926c4",
+        "0x5926d0",
+        "0x5926db",
+        "0x5926e2",
+        "0x5926e8",
+        "0x5926ec",
+        "0x5926f0",
+        "0x5926f8",
+        "0x592702",
+        "0x592709",
+        "0x592712",
+        "0x592716",
+        "0x592720",
+        "0x592724",
+        "0x59272c",
+        "0x592737",
+        "0x59273d",
+        "0x592746",
+        "0x59274a",
+        "0x592754",
+        "0x592758"
+      ]
+    },
+    {
+      "kind": "factor12 caller and unsigned threshold/divisor helper",
+      "pcs": [
+        "0x593389",
+        "0x59338e",
+        "0x591c01",
+        "0x591c09",
+        "0x591c15"
+      ]
+    },
+    {
+      "kind": "30B forwarder to10B leaf only stores private argument and returns",
+      "pcs": [
+        "0x59277e",
+        "0x592785",
+        "0x592768"
+      ]
+    }
+  ],
+  "reusedContextFdes": [
+    {
+      "start": "0x58b040",
+      "endExclusive": "0x58b1bb",
+      "bytes": 379,
+      "fileOffset": "0x18b040",
+      "sha256": "22742e280e44bcf4590699686929edcbf3c8909cc611beb31c5198fa79e51593",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x58b22a",
+      "endExclusive": "0x58b247",
+      "bytes": 29,
+      "fileOffset": "0x18b22a",
+      "sha256": "1251b58cacca88dd27d0c0b7ef03f628018e1afcf1003f2a56de2251e72f9318",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x58b1bc",
+      "endExclusive": "0x58b22a",
+      "bytes": 110,
+      "fileOffset": "0x18b1bc",
+      "sha256": "1aa230a2cd97ae44e0f4202e53e388de0fe835598e40168a2a82fe62db475f0b",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x58b248",
+      "endExclusive": "0x58b2a4",
+      "bytes": 92,
+      "fileOffset": "0x18b248",
+      "sha256": "532ccf74cddb100f6390ec788cbfdc65b6dc905196c8fab7ed9809df78311bb1",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x58b2a4",
+      "endExclusive": "0x58b2d1",
+      "bytes": 45,
+      "fileOffset": "0x18b2a4",
+      "sha256": "383323ec7743244ace4b38e502cd119eb695af41d8ffe8a716a9977c726dca05",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x4f2eee",
+      "endExclusive": "0x4f2f19",
+      "bytes": 43,
+      "fileOffset": "0xf2eee",
+      "sha256": "b23314f6c7539a5f8ee22c80ce61df1fd4e1e0cb252e4bf9041d304330b2bc7f",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    },
+    {
+      "start": "0x58b392",
+      "endExclusive": "0x58b442",
+      "bytes": 176,
+      "fileOffset": "0x18b392",
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8",
+      "role": "exact existing compiled source reused ONLY by test assembly, not new recovered control"
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "schedulerReimplemented": false,
+  "productionAdapterProvided": false
+}

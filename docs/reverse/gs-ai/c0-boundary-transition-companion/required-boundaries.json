@@ -1,0 +1,52 @@
+{
+  "boundaries": [
+    {
+      "signature": "IC0Image.AddressAt",
+      "required": true,
+      "sourcePCs": [
+        "0x5927d6"
+      ]
+    },
+    {
+      "signature": "IC0Image.ReadU64",
+      "required": true,
+      "sourcePCs": [
+        "0x59279c",
+        "0x5927b3",
+        "0x5927ca",
+        "0x5933e9",
+        "0x5933f8",
+        "0x5927e9"
+      ]
+    },
+    {
+      "signature": "IC0Image.WriteU64",
+      "required": true,
+      "sourcePCs": [
+        "0x5933e1",
+        "0x5933f0",
+        "0x593419",
+        "0x5927f1"
+      ]
+    },
+    {
+      "signature": "ITransitionNative.Resolve",
+      "required": true,
+      "sourcePCs": [
+        "0x5933e9"
+      ],
+      "note": "Valid pointer identity/backing resolution; no invented allocation"
+    },
+    {
+      "signature": "ITransitionNative.DeleteArray13543C0",
+      "required": true,
+      "sourcePCs": [
+        "0x593bd5"
+      ],
+      "note": "Original312B allocator not implemented; pointer0 is forwarded"
+    }
+  ],
+  "allocatorProvided": false,
+  "realMemoryProvided": false,
+  "originalExecuted": false
+}

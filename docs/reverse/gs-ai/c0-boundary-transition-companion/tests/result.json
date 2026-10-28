@@ -1,0 +1,446 @@
+{
+  "status": "PASS",
+  "source": "new-managed-injected-tests-not-original-execution",
+  "scenarios": 40,
+  "checks": 107,
+  "operations": 193,
+  "cases": [
+    {
+      "name": "rebind-wrap-0",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=0",
+        "W(1008,0)",
+        "R(1008)=0",
+        "W(1010,1f8)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-1",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=1",
+        "W(1008,1)",
+        "R(1008)=1",
+        "W(1010,1f9)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-1f7",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=1f7",
+        "W(1008,1f7)",
+        "R(1008)=1f7",
+        "W(1010,3ef)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-1f8",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=1f8",
+        "W(1008,1f8)",
+        "R(1008)=1f8",
+        "W(1010,3f0)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-ffffffffffffffff",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=ffffffffffffffff",
+        "W(1008,ffffffffffffffff)",
+        "R(1008)=ffffffffffffffff",
+        "W(1010,1f7)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-fffffffffffffe08",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=fffffffffffffe08",
+        "W(1008,fffffffffffffe08)",
+        "R(1008)=fffffffffffffe08",
+        "W(1010,0)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-8000000000000000",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=8000000000000000",
+        "W(1008,8000000000000000)",
+        "R(1008)=8000000000000000",
+        "W(1010,80000000000001f8)"
+      ]
+    },
+    {
+      "name": "rebind-wrap-7fffffffffffffff",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=7fffffffffffffff",
+        "W(1008,7fffffffffffffff)",
+        "R(1008)=7fffffffffffffff",
+        "W(1010,80000000000001f7)"
+      ]
+    },
+    {
+      "name": "rebind-alias-write-before-dereference",
+      "operations": 6,
+      "trace": [
+        "W(1018,1018)",
+        "Resolve(1018)",
+        "R(1018)=1018",
+        "W(1008,1018)",
+        "R(1008)=1018",
+        "W(1010,1210)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-0",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=0",
+        "W(1010,1f8)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-1",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=1",
+        "W(1010,1f9)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-1f7",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=1f7",
+        "W(1010,3ef)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-1f8",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=1f8",
+        "W(1010,3f0)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-ffffffffffffffff",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=ffffffffffffffff",
+        "W(1010,1f7)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-fffffffffffffe08",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=fffffffffffffe08",
+        "W(1010,0)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-8000000000000000",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=8000000000000000",
+        "W(1010,80000000000001f8)"
+      ]
+    },
+    {
+      "name": "rebind-fresh-read-7fffffffffffffff",
+      "operations": 6,
+      "trace": [
+        "W(1018,2000)",
+        "Resolve(2000)",
+        "R(2000)=49",
+        "W(1008,49)",
+        "R(1008)=7fffffffffffffff",
+        "W(1010,80000000000001f7)"
+      ]
+    },
+    {
+      "name": "release-including-zero-0",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-including-zero-1",
+      "operations": 1,
+      "trace": [
+        "Delete(1)"
+      ]
+    },
+    {
+      "name": "release-including-zero-1f7",
+      "operations": 1,
+      "trace": [
+        "Delete(1f7)"
+      ]
+    },
+    {
+      "name": "release-including-zero-1f8",
+      "operations": 1,
+      "trace": [
+        "Delete(1f8)"
+      ]
+    },
+    {
+      "name": "release-including-zero-ffffffffffffffff",
+      "operations": 1,
+      "trace": [
+        "Delete(ffffffffffffffff)"
+      ]
+    },
+    {
+      "name": "release-including-zero-fffffffffffffe08",
+      "operations": 1,
+      "trace": [
+        "Delete(fffffffffffffe08)"
+      ]
+    },
+    {
+      "name": "release-including-zero-8000000000000000",
+      "operations": 1,
+      "trace": [
+        "Delete(8000000000000000)"
+      ]
+    },
+    {
+      "name": "release-including-zero-7fffffffffffffff",
+      "operations": 1,
+      "trace": [
+        "Delete(7fffffffffffffff)"
+      ]
+    },
+    {
+      "name": "aux-mutateFalse-wrapFalse",
+      "operations": 13,
+      "trace": [
+        "R(110)=123",
+        "R(118)=4000",
+        "Delete(4000)",
+        "R(128)=2000",
+        "LEA(100,10)=110",
+        "W(128,2008)",
+        "Resolve(2008)",
+        "R(2008)=8000",
+        "W(118,8000)",
+        "R(118)=8000",
+        "W(120,81f8)",
+        "R(118)=8000",
+        "W(110,8000)"
+      ]
+    },
+    {
+      "name": "aux-mutateFalse-wrapTrue",
+      "operations": 13,
+      "trace": [
+        "R(110)=123",
+        "R(118)=4000",
+        "Delete(4000)",
+        "R(128)=2000",
+        "LEA(100,10)=110",
+        "W(128,2008)",
+        "Resolve(2008)",
+        "R(2008)=8000",
+        "W(118,8000)",
+        "R(118)=8000",
+        "W(120,81f8)",
+        "R(118)=8000",
+        "W(110,8000)"
+      ]
+    },
+    {
+      "name": "aux-mutateTrue-wrapFalse",
+      "operations": 13,
+      "trace": [
+        "R(110)=123",
+        "R(118)=4000",
+        "Delete(4000)",
+        "R(128)=3000",
+        "LEA(100,10)=110",
+        "W(128,3008)",
+        "Resolve(3008)",
+        "R(3008)=8000",
+        "W(118,8000)",
+        "R(118)=8000",
+        "W(120,81f8)",
+        "R(118)=8000",
+        "W(110,8000)"
+      ]
+    },
+    {
+      "name": "aux-mutateTrue-wrapTrue",
+      "operations": 13,
+      "trace": [
+        "R(110)=123",
+        "R(118)=4000",
+        "Delete(4000)",
+        "R(128)=fffffffffffffff8",
+        "LEA(100,10)=110",
+        "W(128,0)",
+        "Resolve(0)",
+        "R(0)=8000",
+        "W(118,8000)",
+        "R(118)=8000",
+        "W(120,81f8)",
+        "R(118)=8000",
+        "W(110,8000)"
+      ]
+    },
+    {
+      "name": "aux-required-stop-no-later-read-or-write",
+      "operations": 3,
+      "trace": [
+        "R(110)=1",
+        "R(118)=0",
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-0",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-1",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-1f7",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-1f8",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-ffffffffffffffff",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-fffffffffffffe08",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-8000000000000000",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "release-direct-unused-count-7fffffffffffffff",
+      "operations": 1,
+      "trace": [
+        "Delete(0)"
+      ]
+    },
+    {
+      "name": "frozen-step-composed-equalFalse",
+      "operations": 5,
+      "trace": [
+        "R(110)=123",
+        "R(120)=130",
+        "R(110)=123",
+        "R(110)=123",
+        "W(110,12f)"
+      ]
+    },
+    {
+      "name": "frozen-step-composed-equalTrue",
+      "operations": 15,
+      "trace": [
+        "R(110)=123",
+        "R(120)=12f",
+        "R(110)=123",
+        "R(118)=4000",
+        "Delete(4000)",
+        "R(128)=2000",
+        "LEA(100,10)=110",
+        "W(128,2008)",
+        "Resolve(2008)",
+        "R(2008)=8000",
+        "W(118,8000)",
+        "R(118)=8000",
+        "W(120,81f8)",
+        "R(118)=8000",
+        "W(110,8000)"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "allocatorRecovered": false,
+  "productionAdapterProvided": false
+}
