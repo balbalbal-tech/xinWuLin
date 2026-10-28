@@ -1,0 +1,520 @@
+{
+  "status": "FOUR_STRONG_NAME_LEVEL_CANDIDATES_ZERO_PROVEN_CROSS_BUILD_IDENTITY_JOINS",
+  "rows": [
+    {
+      "unityPrototypeId": 2006,
+      "gsName": "巴图鲁",
+      "gsPhysicalLine": 3603,
+      "gsConditionalNameHash": "0x97d2b6ad",
+      "gsHashNotRuntimeObserved": true,
+      "gsSelectedFields": {
+        "模板名字": "巴图鲁",
+        "Npc类型": "0",
+        "生命": "300000",
+        "移动速度": "20",
+        "重生时间(游戏桢数)": "",
+        "NpcResType": "辽国武将",
+        "武器资源名称": "空手",
+        "视野": "10",
+        "AI类型": "5",
+        "AI处理时间间隔(游戏祯数)": "18",
+        "技能1编号": "701",
+        "技能1等级": "",
+        "技能1几率": "",
+        "技能2编号": "",
+        "技能2等级": "",
+        "技能2几率": "",
+        "等级": "92",
+        "是否boss": "1"
+      },
+      "gsResourceRows": {
+        "typesfile": [
+          {
+            "line": 411,
+            "row": "辽国武将\t普通npc\t\\image\\enemy\\064\t2\t160\t60\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+            "gbkLineSha256": "5243cb33b76309e928f278be7cb392fd45b69cd9f88fc32892c2e097f3b11cff"
+          }
+        ],
+        "resfile": [
+          {
+            "line": 407,
+            "row": "辽国武将\t064b.mesh\t064b.Mtl\t064b.Ani\t\tS_HR\t064_武器长锤\t\t\t\t",
+            "gbkLineSha256": "bcb709723e4dfa6dc47d97c736457a9f6026bcb73e5b45736b3032423e437ec5"
+          }
+        ],
+        "infofile": [
+          {
+            "line": 407,
+            "row": "辽国武将\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100",
+            "gbkLineSha256": "57d8d26b9d41b3cf0bb37c76dd2bb01c9e291494c9c92e00b265fa176f33e5ed"
+          }
+        ]
+      },
+      "gsResourceSharedByCount": 4,
+      "gsResourceSharedBy": [
+        {
+          "line": 423,
+          "name": "辽国武将",
+          "level": "70"
+        },
+        {
+          "line": 3394,
+          "name": "辽国先锋",
+          "level": "85"
+        },
+        {
+          "line": 3603,
+          "name": "巴图鲁",
+          "level": "92"
+        },
+        {
+          "line": 3909,
+          "name": "耶律只骨",
+          "level": "90"
+        }
+      ],
+      "unityLevel": 92,
+      "unityAiScriptId": 567,
+      "unitySourceModels": [
+        {
+          "Id": 1536,
+          "strFile": "monster_10189",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        {
+          "Id": 4410,
+          "strFile": "wea_npc_10202_hammer",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        }
+      ],
+      "unitySenseRadius": 6.0,
+      "unitySpeedRun": 1.0,
+      "unityRespawnMilliseconds": [
+        6000,
+        6000
+      ],
+      "unitySpawns": 1,
+      "unityCoverSpellIds": [
+        11971
+      ],
+      "sameNameAndLevel": true,
+      "resourceFileIdentityJoin": false,
+      "confirmedMapping": false
+    },
+    {
+      "unityPrototypeId": 2007,
+      "gsName": "海东青",
+      "gsPhysicalLine": 3602,
+      "gsConditionalNameHash": "0x89274685",
+      "gsHashNotRuntimeObserved": true,
+      "gsSelectedFields": {
+        "模板名字": "海东青",
+        "Npc类型": "0",
+        "生命": "24000",
+        "移动速度": "12",
+        "重生时间(游戏桢数)": "360",
+        "NpcResType": "突鹰",
+        "武器资源名称": "空手",
+        "视野": "600",
+        "AI类型": "5",
+        "AI处理时间间隔(游戏祯数)": "18",
+        "技能1编号": "701",
+        "技能1等级": "2",
+        "技能1几率": "50",
+        "技能2编号": "",
+        "技能2等级": "",
+        "技能2几率": "",
+        "等级": "95",
+        "是否boss": "0"
+      },
+      "gsResourceRows": {
+        "typesfile": [
+          {
+            "line": 33,
+            "row": "突鹰\t普通npc\t\\image\\enemy\\014\t2\t100\t60\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+            "gbkLineSha256": "04568384d4cc8dff71dc6e8c7982b24eb0932605e8de47083dd5cef572ef7cff"
+          }
+        ],
+        "resfile": [
+          {
+            "line": 29,
+            "row": "突鹰\t014.mesh\t014a.Mtl\t014a.Ani\t\t\t\t\t\t\t",
+            "gbkLineSha256": "55617cee3fb56d2ce7dcb2a096ace2fdb3025f2d0ee0897e990410e4ea59a010"
+          }
+        ],
+        "infofile": [
+          {
+            "line": 29,
+            "row": "突鹰\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100",
+            "gbkLineSha256": "5fa5519b8665c58ed285a97fa213abda8d222afbd3d6ddafeb53b293c94804c1"
+          }
+        ]
+      },
+      "gsResourceSharedByCount": 3,
+      "gsResourceSharedBy": [
+        {
+          "line": 40,
+          "name": "突鹰",
+          "level": "20"
+        },
+        {
+          "line": 2854,
+          "name": "苍鹰",
+          "level": "85"
+        },
+        {
+          "line": 3602,
+          "name": "海东青",
+          "level": "95"
+        }
+      ],
+      "unityLevel": 95,
+      "unityAiScriptId": 568,
+      "unitySourceModels": [
+        {
+          "Id": 1537,
+          "strFile": "monster_10190",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        }
+      ],
+      "unitySenseRadius": 6.0,
+      "unitySpeedRun": 1.0,
+      "unityRespawnMilliseconds": [
+        6000,
+        6000
+      ],
+      "unitySpawns": 13,
+      "unityCoverSpellIds": [
+        11971
+      ],
+      "sameNameAndLevel": true,
+      "resourceFileIdentityJoin": false,
+      "confirmedMapping": false
+    },
+    {
+      "unityPrototypeId": 2008,
+      "gsName": "辽国捕鹰使者",
+      "gsPhysicalLine": 3605,
+      "gsConditionalNameHash": "0x68898235",
+      "gsHashNotRuntimeObserved": true,
+      "gsSelectedFields": {
+        "模板名字": "辽国捕鹰使者",
+        "Npc类型": "0",
+        "生命": "80000",
+        "移动速度": "14",
+        "重生时间(游戏桢数)": "360",
+        "NpcResType": "辽勇士",
+        "武器资源名称": "空手",
+        "视野": "600",
+        "AI类型": "5",
+        "AI处理时间间隔(游戏祯数)": "18",
+        "技能1编号": "701",
+        "技能1等级": "2",
+        "技能1几率": "100",
+        "技能2编号": "",
+        "技能2等级": "",
+        "技能2几率": "",
+        "等级": "97",
+        "是否boss": "0"
+      },
+      "gsResourceRows": {
+        "typesfile": [
+          {
+            "line": 1276,
+            "row": "辽勇士\t普通npc\t\\image\\enemy\\038\t2\t130\t70\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+            "gbkLineSha256": "53c21381eb555b8fbd0e8e97c6813abd8f5d33c4b4563afa4645dc52f21c1114"
+          }
+        ],
+        "resfile": [
+          {
+            "line": 1272,
+            "row": "辽勇士\t038b.mesh\t038b.Mtl\t038b.Ani\t\t\t\t\t\t\t",
+            "gbkLineSha256": "8831e3371e76fd59caa2fc555755a3fa21a39bef58de7a6c653318eb4156a4e1"
+          }
+        ],
+        "infofile": [
+          {
+            "line": 1272,
+            "row": "辽勇士\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100",
+            "gbkLineSha256": "f45577d67bfdfa3eab400a1cbaea887f2473f81a944a4e42df46f695c76e6e28"
+          }
+        ]
+      },
+      "gsResourceSharedByCount": 7,
+      "gsResourceSharedBy": [
+        {
+          "line": 1292,
+          "name": "辽勇士",
+          "level": "60"
+        },
+        {
+          "line": 1858,
+          "name": "辽勇士(玉门关)",
+          "level": "60"
+        },
+        {
+          "line": 3035,
+          "name": "辽国高手",
+          "level": "80"
+        },
+        {
+          "line": 3399,
+          "name": "完颜洪图",
+          "level": ""
+        },
+        {
+          "line": 3605,
+          "name": "辽国捕鹰使者",
+          "level": "97"
+        },
+        {
+          "line": 3908,
+          "name": "耶律章奴",
+          "level": "90"
+        },
+        {
+          "line": 3965,
+          "name": "宝库窃贼8",
+          "level": "99"
+        }
+      ],
+      "unityLevel": 97,
+      "unityAiScriptId": 569,
+      "unitySourceModels": [
+        {
+          "Id": 4177,
+          "strFile": "monster_10051",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        {
+          "Id": 3083,
+          "strFile": "wea_monster_10051_box",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        {
+          "Id": 3082,
+          "strFile": "wea_monster_10051_knife",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        }
+      ],
+      "unitySenseRadius": 6.0,
+      "unitySpeedRun": 1.0,
+      "unityRespawnMilliseconds": [
+        6000,
+        6000
+      ],
+      "unitySpawns": 11,
+      "unityCoverSpellIds": [
+        11971
+      ],
+      "sameNameAndLevel": true,
+      "resourceFileIdentityJoin": false,
+      "confirmedMapping": false
+    },
+    {
+      "unityPrototypeId": 2009,
+      "gsName": "辽国探子",
+      "gsPhysicalLine": 3601,
+      "gsConditionalNameHash": "0x0caf9eb1",
+      "gsHashNotRuntimeObserved": true,
+      "gsSelectedFields": {
+        "模板名字": "辽国探子",
+        "Npc类型": "0",
+        "生命": "30000",
+        "移动速度": "12",
+        "重生时间(游戏桢数)": "360",
+        "NpcResType": "剑煞",
+        "武器资源名称": "空手",
+        "视野": "600",
+        "AI类型": "5",
+        "AI处理时间间隔(游戏祯数)": "18",
+        "技能1编号": "701",
+        "技能1等级": "2",
+        "技能1几率": "100",
+        "技能2编号": "",
+        "技能2等级": "",
+        "技能2几率": "",
+        "等级": "92",
+        "是否boss": "0"
+      },
+      "gsResourceRows": {
+        "typesfile": [
+          {
+            "line": 128,
+            "row": "剑煞\t普通npc\t\\image\\enemy\\042\t2\t145\t60\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+            "gbkLineSha256": "07f3b813f576456069e406b91702e50471111c38a45e33c6367bef9a97d75964"
+          }
+        ],
+        "resfile": [
+          {
+            "line": 124,
+            "row": "剑煞\t042.mesh\t042b.Mtl\t042b.Ani\t\t042b\t宝剑01\t\t\t\t",
+            "gbkLineSha256": "8f5a98dd313c1344c5ba5e176fe482a7774a4ae5916bdcc1b0e43660b8382e2a"
+          }
+        ],
+        "infofile": [
+          {
+            "line": 124,
+            "row": "剑煞\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100\t100",
+            "gbkLineSha256": "c616d80b8543f1f02daf14a8d286aaadce944221edb19ce6d65899dc0269cb17"
+          }
+        ]
+      },
+      "gsResourceSharedByCount": 13,
+      "gsResourceSharedBy": [
+        {
+          "line": 135,
+          "name": "剑煞",
+          "level": "36"
+        },
+        {
+          "line": 1988,
+          "name": "小遮拦穆春",
+          "level": "80"
+        },
+        {
+          "line": 1989,
+          "name": "打虎将李忠",
+          "level": "80"
+        },
+        {
+          "line": 2436,
+          "name": "澄义",
+          "level": "80"
+        },
+        {
+          "line": 2505,
+          "name": "澄义对话",
+          "level": ""
+        },
+        {
+          "line": 2713,
+          "name": "天阴死卫",
+          "level": "80"
+        },
+        {
+          "line": 2751,
+          "name": "剑僮叶量",
+          "level": "80"
+        },
+        {
+          "line": 2765,
+          "name": "魔剑传人叶量",
+          "level": "80"
+        },
+        {
+          "line": 3601,
+          "name": "辽国探子",
+          "level": "92"
+        },
+        {
+          "line": 3662,
+          "name": "太虚剑煞",
+          "level": "74"
+        },
+        {
+          "line": 3687,
+          "name": "升级版太虚剑煞",
+          "level": "99"
+        },
+        {
+          "line": 3712,
+          "name": "增强版太虚剑煞",
+          "level": "120"
+        },
+        {
+          "line": 3737,
+          "name": "终极版太虚剑煞",
+          "level": "120"
+        }
+      ],
+      "unityLevel": 92,
+      "unityAiScriptId": 570,
+      "unitySourceModels": [
+        {
+          "Id": 4343,
+          "strFile": "monster_10122",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        {
+          "Id": 4369,
+          "strFile": "wea_monster_10122_sword",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        }
+      ],
+      "unitySenseRadius": 6.0,
+      "unitySpeedRun": 1.0,
+      "unityRespawnMilliseconds": [
+        6000,
+        6000
+      ],
+      "unitySpawns": 30,
+      "unityCoverSpellIds": [
+        11971
+      ],
+      "sameNameAndLevel": true,
+      "resourceFileIdentityJoin": false,
+      "confirmedMapping": false
+    }
+  ],
+  "gsWholeTableSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "namesUniqueInInspectedGsTable": true,
+  "literalGsKeysIn3376UnityPrototypeIds": 0,
+  "gsMapId608VersusUnity93": true,
+  "gsRandomSettingsCounts": {
+    "海东青": 20,
+    "辽国捕鹰使者": 20,
+    "辽国探子": 21
+  },
+  "countsAreDifferentKindsOfRecordNotAloneProofOfDifferentGameplay": true,
+  "gsNpcResourceAndUnityPrefabFormatsDifferent": true,
+  "runtimeMappingEnabled": false
+}

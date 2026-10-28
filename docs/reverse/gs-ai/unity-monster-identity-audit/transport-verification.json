@@ -1,0 +1,42 @@
+{
+  "status": "FIVE_INPUTS_EXACT_INVERSE_GBK_VERIFIED",
+  "receipts": [
+    {
+      "localPath": "inputs/typesfile.utf8.txt",
+      "transportSha256": "0f328344275f278a9e4c24f07ff0132a7ed7a0b847d39bc775a9978c035b1c07",
+      "verifiedOriginalGbkBytes": 153401,
+      "originalSha256": "15429f41b2e8b95f8edb6dc28eead3aff56814abdc4d41f7d4c48439c5e12c31",
+      "gitBlob": "800fde17b6c43476d3934d9265b1506d6f49c158"
+    },
+    {
+      "localPath": "inputs/resfile.utf8.txt",
+      "transportSha256": "31cc92b109bf7cf7c9da7ee3d963508a55e3c6516b23b7ffebb410001d2812b4",
+      "verifiedOriginalGbkBytes": 128004,
+      "originalSha256": "79d0c7dd395821abbc19ff4cc85f947ef3c82cefcf3736d779171fc0e9ea3955",
+      "gitBlob": "6bd6fa09dd796c3f41d0581e84f0f3043545636a"
+    },
+    {
+      "localPath": "inputs/infofile.utf8.txt",
+      "transportSha256": "3ee76079f120aa7108e50c1012f22a55e8398adbb3e4ce4cb6ed263fa5b8e38a",
+      "verifiedOriginalGbkBytes": 183136,
+      "originalSha256": "53866a32f8e0944edd4bb9fdac47319d888c398e711d1fa95d7a657e677260ac",
+      "gitBlob": "71ce615a0dda9327fa1e86e63f0a557bea3f394a"
+    },
+    {
+      "localPath": "inputs/maplist.utf8.txt",
+      "transportSha256": "3f47f9eb5818299d35beba5356761f7210a80fabf991ef6d6087e27d78a3c93a",
+      "verifiedOriginalGbkBytes": 4690,
+      "originalSha256": "2f07da7b1e5025a245dcb038d840998aabc49a17e9249d382022a673a6ebeb7b",
+      "gitBlob": "fef0257847470ba1cb6e20aabe7a321e2b6c1f30"
+    },
+    {
+      "localPath": "inputs/huiningini.utf8.txt",
+      "transportSha256": "64686e3d9f88135ef9076d17f3988ee67c04f84a087ca9b1e8a75533d0ca3bdf",
+      "verifiedOriginalGbkBytes": 303,
+      "originalSha256": "a4cf0bd1f84f7b91c4768626a5c53bc7962b5ec59092ac477ca43a7b7dee06a2",
+      "gitBlob": "07195c546bfedabf82ab9c6d9f5a85a18bfe0b70"
+    }
+  ],
+  "excludedWorldset": "UTF8 transport contains U+0271 not GBK encodable; exact original bytes not established; do not use content as evidence.",
+  "shellFailures": "Initial oversized argv rejected before process start; then newline quoting failed before file write. Bounded correctly quoted transfer succeeded. These are local transport implementation failures, not Git denial."
+}

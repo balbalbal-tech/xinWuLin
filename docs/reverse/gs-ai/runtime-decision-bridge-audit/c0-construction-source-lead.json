@@ -1,0 +1,257 @@
+{
+  "status": "STATIC_LEAD_NOT_RECOVERED_CONSTRUCTOR",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fdeRows": [
+    {
+      "start": "0x58af20",
+      "endExclusive": "0x58b03f",
+      "bytes": 287,
+      "sha256": "aea7cf4edc39c6508773304d3319e0930b40feed574f63f6d1bfb73e087faa3c",
+      "directCalls": [
+        {
+          "pc": "0x58af3f",
+          "hex": "e86a6d0000",
+          "instruction": "call   591cae"
+        },
+        {
+          "pc": "0x58af5f",
+          "hex": "e8f86d0000",
+          "instruction": "call   591d5c"
+        },
+        {
+          "pc": "0x58af75",
+          "hex": "e84e6d0000",
+          "instruction": "call   591cc8"
+        },
+        {
+          "pc": "0x58af83",
+          "hex": "e8a008ecff",
+          "instruction": "call   44b828"
+        },
+        {
+          "pc": "0x58af92",
+          "hex": "e8316d0000",
+          "instruction": "call   591cc8"
+        },
+        {
+          "pc": "0x58af9e",
+          "hex": "e8df6d0000",
+          "instruction": "call   591d82"
+        },
+        {
+          "pc": "0x58afbb",
+          "hex": "e8706e0000",
+          "instruction": "call   591e30"
+        },
+        {
+          "pc": "0x58afce",
+          "hex": "e8c96d0000",
+          "instruction": "call   591d9c"
+        },
+        {
+          "pc": "0x58afe2",
+          "hex": "e8b56d0000",
+          "instruction": "call   591d9c"
+        },
+        {
+          "pc": "0x58b02c",
+          "hex": "e82f6c0000",
+          "instruction": "call   591c60"
+        },
+        {
+          "pc": "0x58b03a",
+          "hex": "e8e907ecff",
+          "instruction": "call   44b828"
+        }
+      ],
+      "compiledThisAudit": false
+    },
+    {
+      "start": "0x591cae",
+      "endExclusive": "0x591cc8",
+      "bytes": 26,
+      "sha256": "da2b24d5faf0dd724ad5a05c38db7505afc668bb12b9cbbbe9eb722c548d9e22",
+      "directCalls": [
+        {
+          "pc": "0x591cc1",
+          "hex": "e8c2020000",
+          "instruction": "call   591f88"
+        }
+      ],
+      "compiledThisAudit": false
+    },
+    {
+      "start": "0x591f88",
+      "endExclusive": "0x591fde",
+      "bytes": 86,
+      "sha256": "b5d173df191be6b94bab693644bb26165c8d252ca2d854192dd63cd6a7ccf4c0",
+      "directCalls": [
+        {
+          "pc": "0x591f9e",
+          "hex": "e867080000",
+          "instruction": "call   59280a"
+        },
+        {
+          "pc": "0x591faf",
+          "hex": "e8ec080000",
+          "instruction": "call   5928a0"
+        },
+        {
+          "pc": "0x591fc2",
+          "hex": "e8a7ffffff",
+          "instruction": "call   591f6e"
+        },
+        {
+          "pc": "0x591fd0",
+          "hex": "e85398ebff",
+          "instruction": "call   44b828"
+        }
+      ],
+      "compiledThisAudit": false
+    },
+    {
+      "start": "0x591d5c",
+      "endExclusive": "0x591d81",
+      "bytes": 37,
+      "sha256": "5eb07e8d6985ce48b2c2fd51ea7c6368fd3768919d6159591b8eab33d4411cbc",
+      "directCalls": [
+        {
+          "pc": "0x591d7a",
+          "hex": "e8c9030000",
+          "instruction": "call   592148"
+        }
+      ],
+      "compiledThisAudit": false
+    },
+    {
+      "start": "0x592148",
+      "endExclusive": "0x592267",
+      "bytes": 287,
+      "sha256": "59644ca7bf51e30b2ab47630bbbb20e4fabe19cc745421e663e74640228cf993",
+      "directCalls": [
+        {
+          "pc": "0x592165",
+          "hex": "e87afdffff",
+          "instruction": "call   591ee4"
+        },
+        {
+          "pc": "0x592174",
+          "hex": "e8a1090000",
+          "instruction": "call   592b1a"
+        },
+        {
+          "pc": "0x592189",
+          "hex": "e89a090000",
+          "instruction": "call   592b28"
+        },
+        {
+          "pc": "0x592195",
+          "hex": "e83effffff",
+          "instruction": "call   5920d8"
+        },
+        {
+          "pc": "0x5921af",
+          "hex": "e832ffffff",
+          "instruction": "call   5920e6"
+        },
+        {
+          "pc": "0x5921c2",
+          "hex": "e8f7090000",
+          "instruction": "call   592bbe"
+        },
+        {
+          "pc": "0x5921d5",
+          "hex": "e8b6090000",
+          "instruction": "call   592b90"
+        },
+        {
+          "pc": "0x592235",
+          "hex": "e8b1090000",
+          "instruction": "call   592beb"
+        },
+        {
+          "pc": "0x592248",
+          "hex": "e891fdffff",
+          "instruction": "call   591fde"
+        },
+        {
+          "pc": "0x592256",
+          "hex": "e8cd95ebff",
+          "instruction": "call   44b828"
+        }
+      ],
+      "compiledThisAudit": false
+    },
+    {
+      "start": "0x5928a0",
+      "endExclusive": "0x592a58",
+      "bytes": 440,
+      "sha256": "ade0e6bce7693e12573d383f22c058fe95571ab7cca34241d8b9cc1a77f6f381",
+      "directCalls": [
+        {
+          "pc": "0x5928b8",
+          "hex": "e83cf3ffff",
+          "instruction": "call   591bf9"
+        },
+        {
+          "pc": "0x5928f8",
+          "hex": "e85fa3f1ff",
+          "instruction": "call   4acc5c"
+        },
+        {
+          "pc": "0x59291a",
+          "hex": "e8930b0000",
+          "instruction": "call   5934b2"
+        },
+        {
+          "pc": "0x59296a",
+          "hex": "e8bb0b0000",
+          "instruction": "call   59352a"
+        },
+        {
+          "pc": "0x592974",
+          "hex": "e8df84ebff",
+          "instruction": "call   44ae58"
+        },
+        {
+          "pc": "0x592992",
+          "hex": "e80b010000",
+          "instruction": "call   592aa2"
+        },
+        {
+          "pc": "0x5929ae",
+          "hex": "e8d591ebff",
+          "instruction": "call   44bb88"
+        },
+        {
+          "pc": "0x5929b8",
+          "hex": "e8fb90ebff",
+          "instruction": "call   44bab8"
+        },
+        {
+          "pc": "0x5929c6",
+          "hex": "e85d8eebff",
+          "instruction": "call   44b828"
+        },
+        {
+          "pc": "0x5929dd",
+          "hex": "e8e6090000",
+          "instruction": "call   5933c8"
+        },
+        {
+          "pc": "0x5929f8",
+          "hex": "e8cb090000",
+          "instruction": "call   5933c8"
+        },
+        {
+          "pc": "0x592a1a",
+          "hex": "e8daf1ffff",
+          "instruction": "call   591bf9"
+        }
+      ],
+      "compiledThisAudit": false
+    }
+  ],
+  "exceptionUnwindRecovered": false,
+  "originalExecuted": false
+}

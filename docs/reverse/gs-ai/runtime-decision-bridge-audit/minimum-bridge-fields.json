@@ -1,0 +1,46 @@
+{
+  "fields": [
+    {
+      "name": "sourceIdentity",
+      "needed": "GS build/template row/AItype + Unity build/prototype/model/spawn; exact evidence not names"
+    },
+    {
+      "name": "actorIdentity",
+      "needed": "stable object, signed poolindex, UID, world/region; no user-supplied token"
+    },
+    {
+      "name": "actorSemantics",
+      "needed": "kind/action/flags/level/attributes/actual andselected skill state"
+    },
+    {
+      "name": "nativeCoordinates",
+      "needed": "signed position axes/scales, distance representation, per-map transform and proof"
+    },
+    {
+      "name": "candidateOrder",
+      "needed": "ownregion linked-list then8 orderedneighbors; tieorder stable andcallback freshness"
+    },
+    {
+      "name": "targetLegality",
+      "needed": "relationMask8, sourcegate/death/stateC2/80000 checks and dynamic dispatch binding"
+    },
+    {
+      "name": "clock",
+      "needed": "uint32 frame source, initialstamp/interval/global config, secondfreshread; no guessedms conversion"
+    },
+    {
+      "name": "strategy",
+      "needed": "registry/factory/current/baseline lifetime, holder alias and mandatorycallback"
+    },
+    {
+      "name": "skillAndRng",
+      "needed": "fourIDs/levels/weights, RNGstreams/state, range/type/validation/cast bridge"
+    },
+    {
+      "name": "authority",
+      "needed": "current lease/connection/mapepoch/life/pose revision/finalrosterACK at decision consume"
+    }
+  ],
+  "gsOriginalMissing": true,
+  "newExperimentMustExplicitlyLabelMappings": true
+}

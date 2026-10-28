@@ -1,0 +1,89 @@
+{
+  "status": "NO_DIRECT_PRODUCTION_REPLACEMENT_PROVEN",
+  "areas": [
+    {
+      "area": "identity and AI family",
+      "existing": "Source MonsterRow and owner lease identity validated; NEW v4 policy keyed by Unity prototype/model/map.",
+      "recovered": "TemplateRegistry maps tableAi5 to registry3 only under actor1840<0 and actor kind0..4. Names/levels supply candidates only.",
+      "required": [
+        "GS template\u2192Unity prototype evidence or explicit NEW mapping",
+        "actor kind and1840 state provenance",
+        "current strategy actual factory/registry binding"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "proactive target acquisition",
+      "existing": "Only Committed player attack sets LastHit and Chasing. Idle is skipped. No whole-world candidate scan.",
+      "recovered": "Registry3 no-target Tick invokes Search641C32; own region then8 neighbor slots, linked-list order, strict Manhattan<vision and<best; first tie wins. Outer flag80000 rejects winner without retry.",
+      "required": [
+        "real GS region/list ordering or explicitly NEW ordering",
+        "native integer position/vision conversion proof",
+        "all relation/flags/action/attribute/gate observations",
+        "stable UID/index/actor object mapping"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "retention and expiration",
+      "existing": "Monotonic milliseconds, LastHit age and spawn-centered Euclidean leash; return to source spawn.",
+      "recovered": "Repeated global frame comparisons, supplied config*18, targetUID resolution/flags/attributes; Escape9 is strategy switch, not proven return-home.",
+      "required": [
+        "actualframe ownership/cadence and config units",
+        "baseline/current strategy identity",
+        "UID/world/region freshness",
+        "source action/attribute values"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "skill choice and request",
+      "existing": "One NEW source-policy contact attack per configured prototype; explicit cooldown and one-use permit.",
+      "recovered": "Four slots, distinct rand draws per visited slot inclzero/negative; source weighted fallback; current1390/1392 distinct from actual1388/138A. Request\u2260acceptedcast\u2260damage.",
+      "required": [
+        "skill ID/level/weight source join",
+        "two RNG ownership/state models",
+        "real skill metadata and virtual bindings",
+        "command acceptance and actual cast consumer",
+        "once-only server authoritative damage adapter"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "movement",
+      "existing": "Road path <=256corners, Euclidean budget speed*elapsed/1000, validated segments and NEWleash.",
+      "recovered": "Source integer/FP32 approach calculation and command2 generation; original navigation/path execution not recovered.",
+      "required": [
+        "coordinate axes/scales and metric proof",
+        "FP provider domain",
+        "original command queue execution or explicit NEW translation",
+        "retain actual road collision guard"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "scheduling",
+      "existing": "Host invokes Tick; elapsed bounded by MaximumStepMilliseconds, no background catch-up burst.",
+      "recovered": "Schedule58B392 uses wrap32 firstframe/stamp/interval comparison, repeatedcurrent/owner, secondfreshframe stamp. Full actor-driver scheduling/reachability unresolved.",
+      "required": [
+        "tick/frame unit and wrap mapping",
+        "holder=actor+EF8 alias identity",
+        "real immutable dispatch binding or narrowly admitted specialization"
+      ],
+      "dropIn": false
+    },
+    {
+      "area": "windup and impact",
+      "existing": "Opt-inNEW500ms source-policy windup, current contact check, <=250ms late drop, defaultinstant preserved.",
+      "recovered": "GS command producer/consumer/validation recovered locally; no source-confirmed mapping of this500ms to original eventoffset or client cue.",
+      "required": [
+        "native action timeline and skill execution/damage provenance",
+        "correct original cue vsimpact ordering"
+      ],
+      "dropIn": false
+    }
+  ],
+  "fullOriginalAiReady": false,
+  "all36CoreSignaturesStillRequired": true,
+  "categoryCountsNotRuntimeClosure": true
+}
