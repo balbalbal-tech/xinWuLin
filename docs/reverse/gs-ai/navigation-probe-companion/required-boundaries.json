@@ -1,0 +1,10 @@
+{
+  "native": [
+    {"method":"Angle516D81","sourceStart":"0x516d81","sourceBytes":346,"status":"required-unimplemented","testOnly":"explicit callback; no Math.Atan2 or inferred native direction IDs"},
+    {"method":"WorldFlag6D9C9E","sourceStart":"0x6d9c9e","sourceBytes":394,"status":"required-unimplemented","testOnly":"explicit byte callback; not original world/grid contents"}
+  ],
+  "storage": ["ReadU64", "ReadI32", "RequirePositionActor canonical live original-address identity", "IPositionRoots/world/region projections", "original direction-table roots and entries"],
+  "productionAdapterProvided": false,
+  "originalExecuted": false,
+  "probeNonzeroMeansMovementSuccess": false
+}

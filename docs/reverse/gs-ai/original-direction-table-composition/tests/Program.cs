@@ -1,0 +1,22 @@
+using System.Text.Json;
+int checks=0;var rows=new List<object>();
+void Eq<T>(T a,T b){checks++;if(!EqualityComparer<T>.Default.Equals(a,b))throw new Exception($"{a}!={b}");}
+void Setup(Fixture f){f.FinalType=14;f.TargetUid=0xabcdef01;f.M.U(0x1e8df68,0x80000);f.M.U(0x80000,0x81000);f.M.U(0x81018,0x90000);f.M.U(0x90010,0);f.M.U(0x90040,0);for(int i=0;i<8;i++)f.M.I(0x90128+(ulong)i*4,-1);f.M.U(0x12d9e8,0xb0000);f.M.I(0xb0008,3);f.M.U(0xb0000,0xb1000);f.M.U(0xb1008,0x8000);f.M.U(0xb1010,0xa000);f.M.I(0x8008,unchecked((int)f.TargetUid));f.M.I(0xa008,unchecked((int)f.TargetUid));f.M.I(0x9380,99);f.M.I(0xb380,100);}
+void List(Fixture f,ulong header,ulong node,int index){f.M.U(header+8,node);f.M.U(node+8,0xa2000);f.M.U(0xa2008,0);f.M.I(node+0x18,index);}
+void ReadyTarget(Fixture f){Setup(f);List(f,0x90008,0xa1000,1);f.M.U(0x1e8cfb0,0x110000);f.M.U(0x110010,0x120000);f.M.U(0x120010,0);f.M.U(0x120018,0);f.M.I(0x120020,99);f.M.Put(0x120068,0,1);f.M.Put(0x1100a4,14,1);f.M.I(0x8074,0);f.M.I(0x807c,0);f.M.I(0x8080,2);f.M.I(0x8084,3);f.M.I(0x808c,1024);f.M.I(0x8090,-1024);f.M.Put(0x8094,0,1);f.M.I(0x81028,1);f.M.I(0x90168,1000);f.M.I(0x9016c,2000);f.M.U(0x1e8c050,0xd0000);f.M.U(0xd0000,0xd1000);f.M.I(0xd1000,1024);f.M.I(0xd1004,2048);f.M.U(0x1e8a8b0,0xe0000);f.M.U(0xe0000,0xe1000);f.M.I(0xe1000,-1024);f.M.I(0xe1004,-2048);}
+var initial=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"initial-tables.json"))).RootElement;
+var tableRows=initial.GetProperty("tables").EnumerateArray().ToArray();
+int[] sin=tableRows.Single(t=>t.GetProperty("name").GetString()=="Sin").GetProperty("values").EnumerateArray().Select(v=>v.GetInt32()).ToArray();
+int[] cos=tableRows.Single(t=>t.GetProperty("name").GetString()=="Cos").GetProperty("values").EnumerateArray().Select(v=>v.GetInt32()).ToArray();
+void LoadOriginal(Fixture f){foreach(var t in tableRows){ulong got=t.GetProperty("gotAddress").GetUInt64(),symbol=t.GetProperty("symbolAddress").GetUInt64(),array=t.GetProperty("tableAddress").GetUInt64();f.M.U(got,symbol);f.M.U(symbol,array);int i=0;foreach(var v in t.GetProperty("values").EnumerateArray())f.M.I(array+(ulong)i++*4,v.GetInt32());}}
+void Ready(Fixture f){ReadyTarget(f);f.M.I(0x1074,0);f.M.I(0x107c,0);f.M.I(0x1080,1);f.M.I(0x1084,0);f.M.I(0x108c,18*1024);f.M.I(0x1090,-1024);f.M.U(0x1118,0x1000);LoadOriginal(f);}
+void Test(string name,Action<Fixture> run){var f=new Fixture();Ready(f);try{run(f);}catch(Exception e){throw new Exception(name+" "+string.Join("|",f.M.Trace),e);}rows.Add(new{name,distanceCalls=f.Distances,flags=f.ProbeFlags,trace=f.M.Trace.ToArray()});}
+Test("all64-exact-original-initial-table-reads",f=>{Eq(sin.Length,64);Eq(cos.Length,64);for(int i=0;i<64;i++){Eq(f.Directions.Direction5D7854(i,64),sin[i]);Eq(f.Directions.Direction5D787E(i,64),cos[i]);}});
+Test("all64-angle-selector-against-source-table-vectors",f=>{f.DistanceRead=(x,y,tx,ty)=>1024;for(int i=0;i<64;i++)Eq(f.AngleCore.Angle516D81(0,0,cos[i],sin[i]),i);Eq(f.Distances,64);});
+Test("original-initial-data-whole-chain-explicit-boundaries",f=>{f.DistanceRead=(x,y,tx,ty)=>{Eq(x,1050);Eq(y,1999);Eq(tx,1065);Eq(ty,1999);return 15;};f.FlagRead=(w,x,y)=>{Eq(x,1081);Eq(y,1999);return 0;};Eq(f.Run(3),1);Eq(f.QueryCount,3);});
+Test("original-tables-world-flag-block",f=>{f.DistanceRead=(x,y,tx,ty)=>15;f.FlagRead=(w,x,y)=>1;Eq(f.Run(3),0);Eq(f.QueryCount,2);});
+Test("original-cardinal-table-orientation",f=>{Eq(sin[0],1024);Eq(cos[0],0);Eq(sin[16],0);Eq(cos[16],-1024);Eq(sin[32],-1024);Eq(cos[32],0);Eq(sin[48],0);Eq(cos[48],1024);});
+Test("initial-data-does-not-imply-immutable-runtime",f=>{f.M.I(0x1e94cc0+48*4,2048);f.DistanceRead=(x,y,tx,ty)=>15;f.FlagRead=(w,x,y)=>{Eq(x,1112);return 1;};Eq(f.Run(3),0);});
+Test("distance-remains-required-with-real-initial-table",f=>{bool t=false;try{f.Run(3);}catch(InvalidOperationException){t=true;}Eq(t,true);Eq(f.ProbeFlags,0);});
+Test("world-flag-remains-required-with-real-initial-table",f=>{f.DistanceRead=(x,y,tx,ty)=>15;bool t=false;try{f.Run(3);}catch(InvalidOperationException){t=true;}Eq(t,true);Eq(f.ProbeFlags,1);});
+Console.WriteLine(JsonSerializer.Serialize(new{status="PASS",scenarios=rows.Count,checks,originalElfInitialSinCosDataUsed=true,originalRuntimeTableStateClaimed=false,explicitDistanceAndWorldFlagFixturesStillRequired=true,originalExecuted=false,productionAdapterProvided=false,rows},new JsonSerializerOptions{WriteIndented=true}));
