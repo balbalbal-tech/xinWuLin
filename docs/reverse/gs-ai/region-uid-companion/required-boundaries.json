@@ -1,0 +1,203 @@
+{
+  "status": "REQUIRED_UID_STORAGE_POINTERS_ROOTS_ONLY",
+  "totalSignatures": 14,
+  "unexpandedNativeSignatures": 0,
+  "storageRootAddressSignatures": 14,
+  "boundaries": [
+    {
+      "interface": "IUidNodeImage",
+      "method": "ReadNext08",
+      "sourcePCs": [
+        "0x4f2318",
+        "0x4f2325",
+        "0x4f2329",
+        "0x4f2336"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual pointer QWORD+8; preserve three receiver reads and the second result next read. Same pointer image identity; no standard container/sentinel policy."
+    },
+    {
+      "interface": "IUidNodeImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x641935",
+        "0x64196e",
+        "0x641999",
+        "0x6419d2"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed node DWORD+18 before pool, fresh on UID match. Must not reuse the lookup index."
+    },
+    {
+      "interface": "IUidRoots",
+      "method": "ReadWorldTable641436",
+      "sourcePCs": [
+        "0x641436",
+        "0x64143d"
+      ],
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "GOT1E8DF68 then root+0 only after both negative input guards; one captured table base."
+    },
+    {
+      "interface": "IUidRoots",
+      "method": "ReadActorPool641938",
+      "sourcePCs": [
+        "0x641938",
+        "0x64193f"
+      ],
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh global root and pool+12A9E8 for every node when captured mode!=0, after node index; no premature index guard."
+    },
+    {
+      "interface": "IUidRoots",
+      "method": "ReadRelatedPool64199C",
+      "sourcePCs": [
+        "0x64199c",
+        "0x6419a3"
+      ],
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh global root and pool+12A9E0 for every node when mode0. Same61-byte lookup algorithm, not interchangeable root backing."
+    },
+    {
+      "interface": "IUidWorldTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x641443",
+        "0x641445",
+        "0x64144c"
+      ],
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed64 input world*C70. No bounds repair or Unity scene binding."
+    },
+    {
+      "interface": "IUidWorldImage",
+      "method": "ReadRegions18",
+      "sourcePCs": [
+        "0x641458",
+        "0x641494",
+        "0x6414e0",
+        "0x64150e",
+        "0x641516",
+        "0x64156d",
+        "0x641575"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh QWORD region base every original read; destination base captured before index base for each neighbor list."
+    },
+    {
+      "interface": "IUidRegionTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x64145f",
+        "0x641461",
+        "0x641468",
+        "0x6414e7",
+        "0x6414e9",
+        "0x6414f0",
+        "0x641538",
+        "0x64153a",
+        "0x641541",
+        "0x641597",
+        "0x641599",
+        "0x6415a0"
+      ],
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed64 index*1F88 address; original guard index and later address index can be separate observations. Same base/offset identity required."
+    },
+    {
+      "interface": "IUidRegionImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x6414fe",
+        "0x641534",
+        "0x641593"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Neighbor DWORD128+i*4, i0..7, separately for guard/08/38. No deduplication or second negative-index guard."
+    },
+    {
+      "interface": "IUidRegionImage",
+      "method": "ListAddressAt",
+      "sourcePCs": [
+        "0x64146c",
+        "0x6414a8",
+        "0x641545",
+        "0x6415a4"
+      ],
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Pure region+08/+38 header address. First delegates same pointer to Next, not IEnumerable traversal."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadCapacity08",
+      "sourcePCs": [
+        "0x4bb443",
+        "0x4d4f51"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed32 capacity. Negative index skips this read but root was already captured by caller."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadArray00",
+      "sourcePCs": [
+        "0x4bb44f",
+        "0x4d4f5d"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual pointer-array base after signed bounds. Null dereference domain is not repaired."
+    },
+    {
+      "interface": "IPredicatePointerArrayImage",
+      "method": "ReadActorAtByteOffset",
+      "sourcePCs": [
+        "0x4bb455",
+        "0x4bb45f",
+        "0x4d4f6d"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed index*8 and actual pointer. Null result is subsequently dereferenced by UID helper, unlike candidate search null-skip."
+    },
+    {
+      "interface": "IPredicateActorImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x4b9ed6"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "DWORD+8 UID bits; equality compares all32 bits, not a client UID/prototype mapping."
+    }
+  ],
+  "sourceClosedRelativeToStorage": true,
+  "actualBackingOrMapProvided": false,
+  "originalExecuted": false,
+  "productionAdapterProvided": false
+}

@@ -1,0 +1,482 @@
+{
+  "status": "REQUIRED_VALIDATION_STORAGE_ROOTS_AND_CALLEES",
+  "totalSignatures": 35,
+  "storageRootAddressSignatures": 24,
+  "unexpandedNativeSignatures": 11,
+  "boundaries": [
+    {
+      "interface": "IPredicateActorImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x5acd07",
+        "0x5acd1c",
+        "0x5acfb3",
+        "0x5ad30a",
+        "0x5ad319",
+        "0x5ad328",
+        "0x5ad2cf",
+        "0x5ad39b",
+        "0x5ad0c4",
+        "0x5ad0cb",
+        "0x5ad3aa",
+        "0x5ad3c5",
+        "0x5ad252",
+        "0x5ad29c",
+        "0x4d48da",
+        "0x4b9efa",
+        "0x4d484f",
+        "0x4d49c7",
+        "0x4d4915",
+        "0x5ffca3",
+        "0x5ffcdd"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Same actual actor/related/target image and identity. Long offset signature also receives flattened attribute offsets and Position adapter reads; never snapshot/cache."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI16",
+      "sourcePCs": [
+        "0x5ad028",
+        "0x5ad2e8"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed WORD1388, actual skill ID, not1390."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x5d0572"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Raw byte1360 interpreted nonzero; signed projection preserves all bits."
+    },
+    {
+      "interface": "IGateActorImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x4d48f1"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Must be same backing as IPredicateActorImage.ReadI32 for the actor; flags1448 getter exact frozen source."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "QueueAddress144C",
+      "sourcePCs": [
+        "0x5acfc1"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Pure address actor+144C; no count read or range repair hidden here."
+    },
+    {
+      "interface": "ICommandQueueImage",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x5d6ee6"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed queue byte+78; no positivity/count clamp."
+    },
+    {
+      "interface": "IValidationMemory",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x5ad181",
+        "0x5ad1b5"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Two separate signed direction-byte94 reads on target; do not cache."
+    },
+    {
+      "interface": "IValidationTemplateImage",
+      "method": "ReadU8",
+      "sourcePCs": [
+        "0x5ad151"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Template+44 byte. Required lookup result dereferenced without null guard; null is outside valid-access domain."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadMessageAddressAE100",
+      "sourcePCs": [
+        "0x5acdac",
+        "0x5acdb3"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "RootGOT1E8D1C0 then pure address+AE100, no message content invented."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadSkillManager",
+      "sourcePCs": [
+        "0x5ad032",
+        "0x5ad066",
+        "0x5ad098",
+        "0x5ad21a",
+        "0x5ad2f2"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh GOT1E8D920 each call, even same selected ID."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadRegionManager3420",
+      "sourcePCs": [
+        "0x5ad0d0",
+        "0x5ad0d7"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh global-function root then address+3420, after region/world captured."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadActorPool12A9E8",
+      "sourcePCs": [
+        "0x5ad0ec",
+        "0x5ad0f3"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh global root then QWORD pool+12A9E8; exact frozen pool helper performs signed bounds."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadTemplateManager",
+      "sourcePCs": [
+        "0x5ad13a"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh GOT1E8CFB0 after target template getter."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadWorldTable5AD3B7",
+      "sourcePCs": [
+        "0x5ad3b7",
+        "0x5ad3be"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Root and QWORDbase both before second actor74 read."
+    },
+    {
+      "interface": "IValidationRoots",
+      "method": "ReadSender2950",
+      "sourcePCs": [
+        "0x5ad2ae",
+        "0x5ad2b5"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh root+2950 after second related+2FC read."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadCapacity08",
+      "sourcePCs": [
+        "0x4bb443"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed32 pool capacity."
+    },
+    {
+      "interface": "IPredicatePoolImage",
+      "method": "ReadArray00",
+      "sourcePCs": [
+        "0x4bb44f"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Pointer-array base; no fabricated entries."
+    },
+    {
+      "interface": "IPredicatePointerArrayImage",
+      "method": "ReadActorAtByteOffset",
+      "sourcePCs": [
+        "0x4bb455",
+        "0x4bb45f"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Original index*8 address identity and actual pointer value."
+    },
+    {
+      "interface": "IPositionRoots",
+      "method": "ReadWorldTable5FFCCF",
+      "sourcePCs": [
+        "0x5ffccf",
+        "0x5ffcd6"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "root-storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Exact frozen Position root/base sequence; not interchangeable with gate root read at another time."
+    },
+    {
+      "interface": "IPositionWorldTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x5ffce0",
+        "0x5ffcea",
+        "0x5ad3ca",
+        "0x5ad3d1"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed64 worldIndex*C70; no new bounds or clamp. Same base+offset identity."
+    },
+    {
+      "interface": "IPositionWorldImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x6d99f3",
+        "0x5ad3d5"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "World+28 region count for Position or+10 comparison for command2."
+    },
+    {
+      "interface": "IPositionWorldImage",
+      "method": "ReadRegions18",
+      "sourcePCs": [
+        "0x6d9a15",
+        "0x6d9a36"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Two distinct base observations preserved."
+    },
+    {
+      "interface": "IPositionRegionTable",
+      "method": "AtByteOffset",
+      "sourcePCs": [
+        "0x6d9a1c",
+        "0x6d9a25",
+        "0x6d9a3d",
+        "0x6d9a46"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "address",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed region index*1F88; no map/Unity interpretation."
+    },
+    {
+      "interface": "IPositionRegionImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x6d9a29",
+        "0x6d9a4a"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Region origin168/16C. Internal Position output capture is private source-local storage, not an injected game default."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "Resolve5FFB94",
+      "sourcePCs": [
+        "0x5acd9c",
+        "0x5acdf6",
+        "0x5ad23e"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Original76B callee not expanded here; nullable native object/lifetime remains required."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "Notify4E7A20",
+      "sourcePCs": [
+        "0x5acdc9"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "456B target not expanded; original result ignored before forcedzero. Effects must occur even on reject path."
+    },
+    {
+      "interface": "IValidationSkillManager",
+      "method": "Query5D7250",
+      "sourcePCs": [
+        "0x5ad03c",
+        "0x5ad070",
+        "0x5ad0a2",
+        "0x5ad224",
+        "0x5ad2fc"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "94B query body not expanded; changing same-ID results preserved. No gameplay enum guessed."
+    },
+    {
+      "interface": "IValidationRegionManager",
+      "method": "RegionUid64140A",
+      "sourcePCs": [
+        "0x5ad0de"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "484B body differs from Search641C32; required despite known bounded source."
+    },
+    {
+      "interface": "IValidationTemplateManager",
+      "method": "Lookup5F816A",
+      "sourcePCs": [
+        "0x5ad144"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "117B template lookup remains required; no Unity prototype mapping or fabricated template."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "Direction5D787E",
+      "sourcePCs": [
+        "0x5ad192"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "42B direction helper and table backing not expanded. Input is signed byte converted to int, plus64."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "Direction5D7854",
+      "sourcePCs": [
+        "0x5ad1c6"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Separate42B helper call after fresh byte read; not Math sin/cos."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "Navigate5EA968",
+      "sourcePCs": [
+        "0x5ad1fd"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "344B original object+118 helper; zero rejects. No guessed pathfinder/always reachable default."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "DispatcherC8D948",
+      "sourcePCs": [
+        "0x5ad25c"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "162B root/dispatcher callee unexpanded; no original script execution."
+    },
+    {
+      "interface": "IValidationNative",
+      "method": "InvokeC8DA2A",
+      "sourcePCs": [
+        "0x5ad284",
+        "0x5ad293"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "3322B call unexpanded; fixed ELF VA1387660 opaque address token, not text or script executed. Followed by fresh related read."
+    },
+    {
+      "interface": "IValidationSender",
+      "method": "Send64F77A",
+      "sourcePCs": [
+        "0x5ad2bc"
+      ],
+      "pcListMeaning": "representative exact observations; complete instructions pinned in source-map",
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "100B sender call unexpanded; no delivery claim. Return unused and gate subsequently returns0."
+    }
+  ],
+  "unusedCopiedMembers": "Inherited write/current-AI methods, recursive predicate entry, producer body, unused position-output interface remain in exact copied sources but are not used by Gate5ACCE2; tests throw if invoked.",
+  "sharedActorStorageViewsMustMatch": true,
+  "knownNativeReturn0Or1": true,
+  "producerExecutionSuccessAsserted": false,
+  "originalExecuted": false
+}

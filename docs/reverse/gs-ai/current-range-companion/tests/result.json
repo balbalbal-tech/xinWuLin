@@ -1,0 +1,1009 @@
+{
+  "status": "PASS",
+  "rangeScenarios": 35,
+  "getterScenarios": 25,
+  "checks": 809,
+  "strictBoundaryOperations": 473,
+  "pureArithmetic": {
+    "divisionChecks": 275,
+    "modifierChecks": 389,
+    "generator": "self-written bounded test LCG seed8c49f012, not GS RNG"
+  },
+  "cases": [
+    {
+      "name": "lookup-null-no-guards",
+      "expected": 0,
+      "operations": 4,
+      "traceSha256": "ef4df465ce15ee1dab667d53b04783c2693a89659585e5e6fcb789aa62f0ae30",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E null"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "f00-zero-no-efc-read",
+      "expected": 0,
+      "operations": 5,
+      "traceSha256": "ed6cd7af9dc692b0c9b46d8ab7634e4af05e22690dad0e86887a660aa66932c8",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "f00-negative-no-efc-read",
+      "expected": 0,
+      "operations": 5,
+      "traceSha256": "c71346db4f56dd9e9238b8ef0e0f1d7262008cfb7f707d80ef62a234c93f3a8f",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "efc-zero-no-attribute",
+      "expected": 0,
+      "operations": 6,
+      "traceSha256": "7f8ea0417ae13dcc99b426c9add38f4d8ab1d9ee3a9ae9596694de5ad768bffb",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "efc-negative-is-nonzero",
+      "expected": 5,
+      "operations": 11,
+      "traceSha256": "6d3ebd493782e496bb2eb0eab6d0df429f664df71951f14b58c903ffb23b79f4",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E -1",
+        "A.R32\u002B778 =\u003E 0",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 5"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "zero-attribute-raw-negative-unclamped",
+      "expected": -1,
+      "operations": 11,
+      "traceSha256": "16eb573f35a2492a976a23160e3648e154bdbc528568a64ee82107f154834290",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 0",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "zero-attribute-intmin-unclamped",
+      "expected": -2147483648,
+      "operations": 11,
+      "traceSha256": "f69620042d6989afe75355016960ab50801566b74cd30bdedbd924a2b0e837d0",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 0",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -2147483648"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "zero-attribute-intmax-unclamped",
+      "expected": 2147483647,
+      "operations": 11,
+      "traceSha256": "4cc4880cdd801bed571ee771472210a8165c0d1b0515e6090d144a3ad9f5ff03",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 0",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 2147483647"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "nonzero-attribute-same-negative-clamped",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "daf0f28a9df835eb8112adbb358dc20dc4f918f4a2fc81e2c424c7b2f99ad5da",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -1",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "nonzero-attribute-no-modifier-negative-clamped",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "64f9aff96571d95c7e1946ac7603b075ba3f8bc926989ee287df989cbe6f0aa1",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -2147483648",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "normal-percent50",
+      "expected": 150,
+      "operations": 13,
+      "traceSha256": "f3779d1b70789e16fe8368925fe004c0a4cdefdef273f988e1f050c00b8bd760",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 50"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "signed-div100-truncates",
+      "expected": 102,
+      "operations": 13,
+      "traceSha256": "d724e09db9288d7c5ac5a2deb729a7c9dcc638a396e9d3eb8b76ee0e61eac984",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 101",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "small-truncation-not-rounding",
+      "expected": 99,
+      "operations": 13,
+      "traceSha256": "bf4ca36918e357be445f7b4f9985ef883f124b6325ddc2a5755323dfa961df29",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 99",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "negative-product-final-clamp",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "90539540a60367f70ea5e5cd06a6a68c75a1aefd149c55cabddc098be58c9df8",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -99",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "negative-raw-wraps-to-positive-before-clamp",
+      "expected": 2,
+      "operations": 13,
+      "traceSha256": "07b8b9f1fedc9806e592c25990dbb12c24a17d8da4df326677d6695c871e64b6",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -2147483647",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 100"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "positive-raw-wraps-negative-before-clamp",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "88c8ab836a3e1eaf53f419e75e3901b17be86b9ffc5925ae634342ff3b870ae6",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 2147483647",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 100"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "intmax-factor101-wrap-stays-positive",
+      "expected": 21474835,
+      "operations": 13,
+      "traceSha256": "ff0e64b9bc053b40f3439e0a7d9c4255f4074f9171d6820dd071834abd7a98cf",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 2147483647",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "low65535-not-signed-short",
+      "expected": 656,
+      "operations": 13,
+      "traceSha256": "db1ca20b0356dcb848e99d16fc2cbf4d2e310e53f029e8a826bc11c4184cfa95",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 1",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "low65535-negative-result-clamp",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "3ffe53349ee923288a508b52af8f58345aa6e80498127152a4d073a1aab11d0f",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E -1",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "zero-raw-stays-zero",
+      "expected": 0,
+      "operations": 13,
+      "traceSha256": "0524266e88dfad09c166b1c9b3d2fec2c16cb089e1361e928ace2d1989a804b5",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 0",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "lowzero-no-scaling",
+      "expected": 2147483647,
+      "operations": 13,
+      "traceSha256": "66bd5af129abe1701ca38711c70bdb6f644d792a72d61ed71d6a86c9a99dbc89",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 2147483647",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high-id-match-applies",
+      "expected": 150,
+      "operations": 14,
+      "traceSha256": "eeb82d890fc9158f4684734b792808b44f950c62a2336dedafe41856ce21c49a",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E 2"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high-id-mismatch-skips",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "bf9e89be5b24d314892e263ba49ce3498e3a6761c39acdc03411f5d6a0c51b42",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E 3"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "fresh-id-not-initial-lookup-id",
+      "expected": 150,
+      "operations": 14,
+      "traceSha256": "23fc23a7889309d517adab7a8f97caac92f5f20ef5162321878070d4dededfd4",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E 3",
+        "Root.Skill =\u003E Manager",
+        "Lookup(3,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E 2"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "initial-id-match-but-fresh-id-changed",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "1e3090dce24e99f16e01f9dda7eb14098e150980e377fb0e400d97a72e9483f5",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E 2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E 3"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high65535-not-signed-minus1",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "0b97caa88d2f6526929febd97a16258d8db8f1baec4b1b83d2ddf4b813ac6b88",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E -1",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E -1"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high32768-does-not-match-signed-id",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "e44b06685b2e9aeb7fdda0510b3a8e8f71da18b360cd568975f57a3f8949c9a9",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E -2147483648",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E -32768"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high32767-matches-signed-id",
+      "expected": 150,
+      "operations": 14,
+      "traceSha256": "6e498b1a23f0fe60c19b66f18640d5a9d2721d3db09c19f888fe1e6d52a9a3b0",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 2147418112",
+        "A.R32\u002B778 =\u003E 50",
+        "A.R16\u002B1390 =\u003E 32767"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high-nonzero-read-id-even-lowzero",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "9bee8778531d7c29c23583f9dc09fd8e75e4de0db794239365be451c99823061",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R16\u002B1390 =\u003E 2"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high-mismatch-lowzero-still-id-read",
+      "expected": 100,
+      "operations": 14,
+      "traceSha256": "58ef3b67bea51376e88e51a494c96cad40a1047f9b7f1c7034d2575926eed956",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R16\u002B1390 =\u003E 3"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "initial-negative-attribute-is-nonzero",
+      "expected": 150,
+      "operations": 13,
+      "traceSha256": "5d689e1203d005b8aa20d0c40c9b4bfcd18e86ac5bab1747ab4416a030ca2eac",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E -2147483648",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 50"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "high-and-low-from-different-observations",
+      "expected": 150,
+      "operations": 14,
+      "traceSha256": "895accb96956b5fe20dc8c86371401e2e3dd85a6bc068c7d459e69fa7c0ef3d1",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E -1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 131072",
+        "A.R32\u002B778 =\u003E -1412628430",
+        "A.R16\u002B1390 =\u003E 2"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "first-attribute-nonzero-later-both-zero",
+      "expected": 5,
+      "operations": 13,
+      "traceSha256": "0a00dc305950718477239bb1c632b06db2bd630fd40091e05d8de96621da4d40",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -3",
+        "A.R16\u002B1390 =\u003E -2",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-2,-3,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -4",
+        "Virtual(3,-4,actor) =\u003E 5",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 0"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "level-captured-before-id-and-fresh-after-slot",
+      "expected": 5,
+      "operations": 11,
+      "traceSha256": "673916b8a1f99e6366874cdab81fd1aad071b65b276dde5a2eb7344d9527ecb7",
+      "trace": [
+        "A.R8\u002B1392 =\u003E -128",
+        "A.R16\u002B1390 =\u003E -32768",
+        "Root.Skill =\u003E Manager",
+        "Lookup(-32768,-128,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 0",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E 127",
+        "Virtual(3,127,actor) =\u003E 5"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    },
+    {
+      "name": "modified-path-fresh-negative-level",
+      "expected": 150,
+      "operations": 13,
+      "traceSha256": "77675e9386ee0f191030fb7e0daa2df845651b33547715167915bd5f58c0b81b",
+      "trace": [
+        "A.R8\u002B1392 =\u003E 127",
+        "A.R16\u002B1390 =\u003E 7",
+        "Root.Skill =\u003E Manager",
+        "Lookup(7,127,0,-1) =\u003E Skill",
+        "A.R32\u002Bf00 =\u003E 1",
+        "A.R32\u002Befc =\u003E 1",
+        "A.R32\u002B778 =\u003E 1",
+        "Skill.VTable =\u003E VTable",
+        "VTable.Slot20 =\u003E Virtual",
+        "A.R8\u002B1392 =\u003E -128",
+        "Virtual(3,-128,actor) =\u003E 100",
+        "A.R32\u002B778 =\u003E 0",
+        "A.R32\u002B778 =\u003E 50"
+      ],
+      "domain": "valid-storage-with-scripted-native-lookup-and-virtual-results"
+    }
+  ],
+  "getterCases": [
+    {
+      "id": -32768,
+      "level": -128,
+      "operations": 2,
+      "traceSha256": "f5f9ad86ed7fffb1397f25852ef536c81b6560d6e867710676bbe08b7f516427",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -32768",
+        "A.R8\u002B1392 =\u003E -128"
+      ]
+    },
+    {
+      "id": -32768,
+      "level": -1,
+      "operations": 2,
+      "traceSha256": "0c21b42b0b0ee6deb3dc9351ca635cb4e6a33a3f57def0b06074be390cc3d0d9",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -32768",
+        "A.R8\u002B1392 =\u003E -1"
+      ]
+    },
+    {
+      "id": -32768,
+      "level": 0,
+      "operations": 2,
+      "traceSha256": "dcb4bcb40e3695bc09f20b1fea702b2d210e7911de0720b49caa19c8c1fe6423",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -32768",
+        "A.R8\u002B1392 =\u003E 0"
+      ]
+    },
+    {
+      "id": -32768,
+      "level": 1,
+      "operations": 2,
+      "traceSha256": "f4ceb9c43b8753c20a3bab488eb1e895b2e0eecda430e1b655f614ddd09d034a",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -32768",
+        "A.R8\u002B1392 =\u003E 1"
+      ]
+    },
+    {
+      "id": -32768,
+      "level": 127,
+      "operations": 2,
+      "traceSha256": "6f1985dcb5e84014894b387fb3f8f4b539a010523cbdc1e8d8808046e942a1ce",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -32768",
+        "A.R8\u002B1392 =\u003E 127"
+      ]
+    },
+    {
+      "id": -1,
+      "level": -128,
+      "operations": 2,
+      "traceSha256": "ff5c1925224233646aca24eabadd39f7514c31e5ca188ffb08f01b3241204195",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -1",
+        "A.R8\u002B1392 =\u003E -128"
+      ]
+    },
+    {
+      "id": -1,
+      "level": -1,
+      "operations": 2,
+      "traceSha256": "544841476752cee8c48b001366d8aa8dacb0d67ebc8c4c9cfc9c3a395d75eaba",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -1",
+        "A.R8\u002B1392 =\u003E -1"
+      ]
+    },
+    {
+      "id": -1,
+      "level": 0,
+      "operations": 2,
+      "traceSha256": "8adc932c9bde3b1c2ba2043e662ef6b4fcf6de617f074008265614eff124d20b",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -1",
+        "A.R8\u002B1392 =\u003E 0"
+      ]
+    },
+    {
+      "id": -1,
+      "level": 1,
+      "operations": 2,
+      "traceSha256": "bccfccb5632178582b6b6ec27c9c2c08b6bd31a7ca317f36d6256b6e9e2ae464",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -1",
+        "A.R8\u002B1392 =\u003E 1"
+      ]
+    },
+    {
+      "id": -1,
+      "level": 127,
+      "operations": 2,
+      "traceSha256": "68bf5ebe8aaba0caf88f543e59d83fbbdd554d31dea3cd27b8af9b4b1d8950e8",
+      "trace": [
+        "A.R16\u002B1390 =\u003E -1",
+        "A.R8\u002B1392 =\u003E 127"
+      ]
+    },
+    {
+      "id": 0,
+      "level": -128,
+      "operations": 2,
+      "traceSha256": "18fe4799dabad60d7c6258eb2a473da60ae07e70d42f2d3c4e269788ec30cc19",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 0",
+        "A.R8\u002B1392 =\u003E -128"
+      ]
+    },
+    {
+      "id": 0,
+      "level": -1,
+      "operations": 2,
+      "traceSha256": "85fe8b45610a761a10bb92d51c9f73e9df2814c0465e8d135ebb5cf9e4b9e703",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 0",
+        "A.R8\u002B1392 =\u003E -1"
+      ]
+    },
+    {
+      "id": 0,
+      "level": 0,
+      "operations": 2,
+      "traceSha256": "b9fe84d5c6e7607bf17a3d5d6d7bb4dbf35ec56f9cce194e8b3bb6622c6becec",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 0",
+        "A.R8\u002B1392 =\u003E 0"
+      ]
+    },
+    {
+      "id": 0,
+      "level": 1,
+      "operations": 2,
+      "traceSha256": "fee83d7bcc1749e2e79c487ce73794d5a3fb6415d24912c2a64fecefdb2b818e",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 0",
+        "A.R8\u002B1392 =\u003E 1"
+      ]
+    },
+    {
+      "id": 0,
+      "level": 127,
+      "operations": 2,
+      "traceSha256": "75e54010f39831a007c5ae2cad440451cc36dbc9a48afcc4760292f3fdc268cf",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 0",
+        "A.R8\u002B1392 =\u003E 127"
+      ]
+    },
+    {
+      "id": 1,
+      "level": -128,
+      "operations": 2,
+      "traceSha256": "9c2ad6d599b6d2bbe112d9ee1237dea8c4fd5381fdbe797d842917209dd35d02",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 1",
+        "A.R8\u002B1392 =\u003E -128"
+      ]
+    },
+    {
+      "id": 1,
+      "level": -1,
+      "operations": 2,
+      "traceSha256": "27c798eb1a5f72d1da6a55fdb979098aefea60830af09734f6104af497380d37",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 1",
+        "A.R8\u002B1392 =\u003E -1"
+      ]
+    },
+    {
+      "id": 1,
+      "level": 0,
+      "operations": 2,
+      "traceSha256": "cc7d7f62324f0d300a4fa0786104f989976656a119006b26d6ab53796a9facb9",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 1",
+        "A.R8\u002B1392 =\u003E 0"
+      ]
+    },
+    {
+      "id": 1,
+      "level": 1,
+      "operations": 2,
+      "traceSha256": "d232ed6e5537b770bd42b45ca2d204ea3514a7377717d968f4a788bf2d90fbfb",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 1",
+        "A.R8\u002B1392 =\u003E 1"
+      ]
+    },
+    {
+      "id": 1,
+      "level": 127,
+      "operations": 2,
+      "traceSha256": "d6c7794347a7c607459a6efc8bfe8be5d2362b1716b017c2da3b8b6ae596765d",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 1",
+        "A.R8\u002B1392 =\u003E 127"
+      ]
+    },
+    {
+      "id": 32767,
+      "level": -128,
+      "operations": 2,
+      "traceSha256": "cdbec83e53db5cf9fee8f04386d0e50f438478c33993af86fd050d9040d456e8",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 32767",
+        "A.R8\u002B1392 =\u003E -128"
+      ]
+    },
+    {
+      "id": 32767,
+      "level": -1,
+      "operations": 2,
+      "traceSha256": "35633f08499f8dd27215128fddbc511a1d0e8542ecffbd061ad7054a9059314e",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 32767",
+        "A.R8\u002B1392 =\u003E -1"
+      ]
+    },
+    {
+      "id": 32767,
+      "level": 0,
+      "operations": 2,
+      "traceSha256": "b45c325e1e3b5fb57c61b675dac1f648d09e5d1a882d8a52866eb1a583122af9",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 32767",
+        "A.R8\u002B1392 =\u003E 0"
+      ]
+    },
+    {
+      "id": 32767,
+      "level": 1,
+      "operations": 2,
+      "traceSha256": "c8087d0d80f7e1ca5bd40623eb2cbbf35e81efa9eddc1a1e31bff8b581e4209d",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 32767",
+        "A.R8\u002B1392 =\u003E 1"
+      ]
+    },
+    {
+      "id": 32767,
+      "level": 127,
+      "operations": 2,
+      "traceSha256": "96406631aa14da746deb7991fb5781c23b0ad90286514037e3ce59e8f9e46491",
+      "trace": [
+        "A.R16\u002B1390 =\u003E 32767",
+        "A.R8\u002B1392 =\u003E 127"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "unknownNativeCalleesScripted": true,
+  "actualRangeUnitsOrSkillExecutionAsserted": false,
+  "productionAdapterProvided": false
+}

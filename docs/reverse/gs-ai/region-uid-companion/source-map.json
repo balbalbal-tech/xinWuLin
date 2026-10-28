@@ -1,0 +1,823 @@
+{
+  "status": "STATIC_REGION_UID_AND_LIST_CONTROL_PHASE26",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "start": "0x64140a",
+      "endExclusive": "0x6415ee",
+      "bytes": 484,
+      "fileOffset": "0x24140a",
+      "sha256": "427235202ca60a0e9e8c1f11f1564d416ae105393c8aaa46c684fa987e4dfd8d",
+      "method": "RegionUid64140A",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/64140a.asm",
+      "asmSha256": "bf87e55d35f4d7caff6aa04750a4aaae45858785fd745b67a2796ebd6ec6011e"
+    },
+    {
+      "start": "0x6418f8",
+      "endExclusive": "0x6419fb",
+      "bytes": 259,
+      "fileOffset": "0x2418f8",
+      "sha256": "f6a789e650a743e4f5ac26a11c82e6c09309dff94c36f9e09e313e1d811e6fbb",
+      "method": "FindUid6418F8",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/6418f8.asm",
+      "asmSha256": "992ce9fa576cd826a20ca394aff5c835a1278f209fb249cebdd4ee826823773d"
+    },
+    {
+      "start": "0x4f23a8",
+      "endExclusive": "0x4f23c2",
+      "bytes": 26,
+      "fileOffset": "0xf23a8",
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "method": "First4F23A8",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/4f23a8.asm",
+      "asmSha256": "ee12176921c7dea59bb43dcfdbfdafd3d7049c255f52e4947ee65d9311a93a79"
+    },
+    {
+      "start": "0x4f230c",
+      "endExclusive": "0x4f2343",
+      "bytes": 55,
+      "fileOffset": "0xf230c",
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "method": "Next4F230C",
+      "newCompiledWrapper": true,
+      "asmFile": "evidence/4f230c.asm",
+      "asmSha256": "6bb0dfee88b46ae794b5987b586e9c9dcf5e118ff42d40952b0320376e1ec8d6"
+    },
+    {
+      "start": "0x4bb42e",
+      "endExclusive": "0x4bb46b",
+      "bytes": 61,
+      "fileOffset": "0xbb42e",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "method": "PoolLookup4BB42E",
+      "newCompiledWrapper": false,
+      "asmFile": "evidence/4bb42e.asm",
+      "asmSha256": "5d98787147bcdde9ad1e6e7424e18e48153409c594500ee7f584f46df3c0710f"
+    },
+    {
+      "start": "0x4b9eca",
+      "endExclusive": "0x4b9edb",
+      "bytes": 17,
+      "fileOffset": "0xb9eca",
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "method": "Dword08_4B9ECA",
+      "newCompiledWrapper": false,
+      "asmFile": "evidence/4b9eca.asm",
+      "asmSha256": "423c09a1fc2c2bcd44da7e11b3711c0cf10982bbb62ed262fc1d6e2a6cab4d5d"
+    },
+    {
+      "start": "0x4d4f3c",
+      "endExclusive": "0x4d4f79",
+      "bytes": 61,
+      "fileOffset": "0xd4f3c",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "method": "ByteIdenticalPoolAlias4D4F3C",
+      "newCompiledWrapper": false,
+      "asmFile": "evidence/4d4f3c.asm",
+      "asmSha256": "a8d73189f9f700622f54bc9b1c4903ffa8145c141c2e041091664b6883527545"
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x641482",
+      "hex": "e871040000",
+      "instruction": "call   6418f8",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x6414be",
+      "hex": "e835040000",
+      "instruction": "call   6418f8",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x64155b",
+      "hex": "e898030000",
+      "instruction": "call   6418f8",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x6415ba",
+      "hex": "e839030000",
+      "instruction": "call   6418f8",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x641915",
+      "hex": "e88e0aebff",
+      "instruction": "call   4f23a8",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x64194b",
+      "hex": "e8de9ae7ff",
+      "instruction": "call   4bb42e",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x64195b",
+      "hex": "e86a85e7ff",
+      "instruction": "call   4b9eca",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x64197e",
+      "hex": "e88909ebff",
+      "instruction": "call   4f230c",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x6419af",
+      "hex": "e88835e9ff",
+      "instruction": "call   4d4f3c",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x6419bf",
+      "hex": "e80685e7ff",
+      "instruction": "call   4b9eca",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x6419e1",
+      "hex": "e82609ebff",
+      "instruction": "call   4f230c",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x4f23bb",
+      "hex": "e84cffffff",
+      "instruction": "call   4f230c",
+      "fde": "0x4f23a8"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x641424",
+      "hex": "7806",
+      "instruction": "js     64142c",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x64142a",
+      "hex": "790a",
+      "instruction": "jns    641436",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x64148e",
+      "hex": "7f36",
+      "instruction": "jg     6414c6",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x6414ca",
+      "hex": "0f8f14010000",
+      "instruction": "jg     6415e4",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x641504",
+      "hex": "0f88c0000000",
+      "instruction": "js     6415ca",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x641567",
+      "hex": "7f77",
+      "instruction": "jg     6415e0",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x6415c6",
+      "hex": "7f1b",
+      "instruction": "jg     6415e3",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x6415d8",
+      "hex": "0f85fefeffff",
+      "instruction": "jne    6414dc",
+      "fde": "0x64140a"
+    },
+    {
+      "pc": "0x641929",
+      "hex": "0f84bb000000",
+      "instruction": "je     6419ea",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x641968",
+      "hex": "740d",
+      "instruction": "je     641977",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x641991",
+      "hex": "759e",
+      "instruction": "jne    641931",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x6419cc",
+      "hex": "740c",
+      "instruction": "je     6419da",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x6419f4",
+      "hex": "759f",
+      "instruction": "jne    641995",
+      "fde": "0x6418f8"
+    },
+    {
+      "pc": "0x4f231f",
+      "hex": "741b",
+      "instruction": "je     4f233c",
+      "fde": "0x4f230c"
+    },
+    {
+      "pc": "0x4f2330",
+      "hex": "740a",
+      "instruction": "je     4f233c",
+      "fde": "0x4f230c"
+    },
+    {
+      "pc": "0x4bb43d",
+      "hex": "7825",
+      "instruction": "js     4bb464",
+      "fde": "0x4bb42e"
+    },
+    {
+      "pc": "0x4bb449",
+      "hex": "7e19",
+      "instruction": "jle    4bb464",
+      "fde": "0x4bb42e"
+    },
+    {
+      "pc": "0x4d4f4b",
+      "hex": "7825",
+      "instruction": "js     4d4f72",
+      "fde": "0x4d4f3c"
+    },
+    {
+      "pc": "0x4d4f57",
+      "hex": "7e19",
+      "instruction": "jle    4d4f72",
+      "fde": "0x4d4f3c"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x641436",
+      "hex": "488b052bcb8401",
+      "instruction": "mov    rax,QWORD PTR [rip+0x184cb2b]        # 1e8df68"
+    },
+    {
+      "pc": "0x64143d",
+      "hex": "488b10",
+      "instruction": "mov    rdx,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x641443",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x641445",
+      "hex": "4869c0700c0000",
+      "instruction": "imul   rax,rax,0xc70"
+    },
+    {
+      "pc": "0x64144c",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x641458",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x64145f",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x641461",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x641468",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x64146c",
+      "hex": "488d5808",
+      "instruction": "lea    rbx,[rax+0x8]"
+    },
+    {
+      "pc": "0x641494",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x64149b",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x64149d",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x6414a4",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x6414a8",
+      "hex": "488d5838",
+      "instruction": "lea    rbx,[rax+0x38]"
+    },
+    {
+      "pc": "0x6414e0",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x6414e7",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x6414e9",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x6414f0",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x6414f7",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x6414fe",
+      "hex": "8b449008",
+      "instruction": "mov    eax,DWORD PTR [rax+rdx*4+0x8]"
+    },
+    {
+      "pc": "0x64150e",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x641516",
+      "hex": "488b4818",
+      "instruction": "mov    rcx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x64151d",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x64151f",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x641526",
+      "hex": "488d0401",
+      "instruction": "lea    rax,[rcx+rax*1]"
+    },
+    {
+      "pc": "0x64152d",
+      "hex": "4863c9",
+      "instruction": "movsxd rcx,ecx"
+    },
+    {
+      "pc": "0x641534",
+      "hex": "8b448808",
+      "instruction": "mov    eax,DWORD PTR [rax+rcx*4+0x8]"
+    },
+    {
+      "pc": "0x641538",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x64153a",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x641541",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x641545",
+      "hex": "488d5808",
+      "instruction": "lea    rbx,[rax+0x8]"
+    },
+    {
+      "pc": "0x64156d",
+      "hex": "488b5018",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x641575",
+      "hex": "488b4818",
+      "instruction": "mov    rcx,QWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x64157c",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x64157e",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x641585",
+      "hex": "488d0401",
+      "instruction": "lea    rax,[rcx+rax*1]"
+    },
+    {
+      "pc": "0x64158c",
+      "hex": "4863c9",
+      "instruction": "movsxd rcx,ecx"
+    },
+    {
+      "pc": "0x641593",
+      "hex": "8b448808",
+      "instruction": "mov    eax,DWORD PTR [rax+rcx*4+0x8]"
+    },
+    {
+      "pc": "0x641597",
+      "hex": "4898",
+      "instruction": "cdqe"
+    },
+    {
+      "pc": "0x641599",
+      "hex": "4869c0881f0000",
+      "instruction": "imul   rax,rax,0x1f88"
+    },
+    {
+      "pc": "0x6415a0",
+      "hex": "488d0402",
+      "instruction": "lea    rax,[rdx+rax*1]"
+    },
+    {
+      "pc": "0x6415a4",
+      "hex": "488d5838",
+      "instruction": "lea    rbx,[rax+0x38]"
+    },
+    {
+      "pc": "0x641935",
+      "hex": "8b5018",
+      "instruction": "mov    edx,DWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x641938",
+      "hex": "488b0589cb8401",
+      "instruction": "mov    rax,QWORD PTR [rip+0x184cb89]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x64193f",
+      "hex": "488b80e8a91200",
+      "instruction": "mov    rax,QWORD PTR [rax+0x12a9e8]"
+    },
+    {
+      "pc": "0x64196e",
+      "hex": "8b4018",
+      "instruction": "mov    eax,DWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x641999",
+      "hex": "8b5018",
+      "instruction": "mov    edx,DWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x64199c",
+      "hex": "488b0525cb8401",
+      "instruction": "mov    rax,QWORD PTR [rip+0x184cb25]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x6419a3",
+      "hex": "488b80e0a91200",
+      "instruction": "mov    rax,QWORD PTR [rax+0x12a9e0]"
+    },
+    {
+      "pc": "0x6419d2",
+      "hex": "8b4018",
+      "instruction": "mov    eax,DWORD PTR [rax+0x18]"
+    },
+    {
+      "pc": "0x4f2318",
+      "hex": "488b4008",
+      "instruction": "mov    rax,QWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x4f2325",
+      "hex": "488b4008",
+      "instruction": "mov    rax,QWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x4f2329",
+      "hex": "488b4008",
+      "instruction": "mov    rax,QWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x4f2336",
+      "hex": "488b4008",
+      "instruction": "mov    rax,QWORD PTR [rax+0x8]"
+    }
+  ],
+  "callerSlices": [
+    {
+      "start": "0xe0b127",
+      "endExclusive": "0xe0b154",
+      "bytes": 45,
+      "fileOffset": "0xa0b127",
+      "sha256": "dc09fa060888c9fd5f1e2c0c9a0e6972e6465580008919991171d3c97997d80f",
+      "containingFde": [
+        "0xe0b0fa",
+        "0xe0b1e7"
+      ],
+      "instructions": [
+        {
+          "pc": "0xe0b127",
+          "hex": "488b45e0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x20]"
+        },
+        {
+          "pc": "0xe0b12b",
+          "hex": "8b88fc0e0000",
+          "instruction": "mov    ecx,DWORD PTR [rax+0xefc]"
+        },
+        {
+          "pc": "0xe0b131",
+          "hex": "488b45e0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x20]"
+        },
+        {
+          "pc": "0xe0b135",
+          "hex": "8b507c",
+          "instruction": "mov    edx,DWORD PTR [rax+0x7c]"
+        },
+        {
+          "pc": "0xe0b138",
+          "hex": "488b45e0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x20]"
+        },
+        {
+          "pc": "0xe0b13c",
+          "hex": "8b4074",
+          "instruction": "mov    eax,DWORD PTR [rax+0x74]"
+        },
+        {
+          "pc": "0xe0b13f",
+          "hex": "89c6",
+          "instruction": "mov    esi,eax"
+        },
+        {
+          "pc": "0xe0b141",
+          "hex": "488b05a0180801",
+          "instruction": "mov    rax,QWORD PTR [rip+0x10818a0]        # 1e8c9e8"
+        },
+        {
+          "pc": "0xe0b148",
+          "hex": "488db820340000",
+          "instruction": "lea    rdi,[rax+0x3420]"
+        },
+        {
+          "pc": "0xe0b14f",
+          "hex": "e8b66283ff",
+          "instruction": "call   64140a"
+        }
+      ],
+      "meaning": "Ordinary existing-target resolver uses region UID lookup; subsequent pool lookup is separate and does NOT have an added index>0 guard here."
+    },
+    {
+      "start": "0x5ad0bd",
+      "endExclusive": "0x5ad0e3",
+      "bytes": 38,
+      "fileOffset": "0x1ad0bd",
+      "sha256": "910ad6e9b717da67fcc354402d941bedc238d0749fb439271712f25171026374",
+      "containingFde": [
+        "0x5acce2",
+        "0x5ad3f6"
+      ],
+      "instructions": [
+        {
+          "pc": "0x5ad0bd",
+          "hex": "8b4d8c",
+          "instruction": "mov    ecx,DWORD PTR [rbp-0x74]"
+        },
+        {
+          "pc": "0x5ad0c0",
+          "hex": "488b4598",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x68]"
+        },
+        {
+          "pc": "0x5ad0c4",
+          "hex": "8b507c",
+          "instruction": "mov    edx,DWORD PTR [rax+0x7c]"
+        },
+        {
+          "pc": "0x5ad0c7",
+          "hex": "488b4598",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x68]"
+        },
+        {
+          "pc": "0x5ad0cb",
+          "hex": "8b4074",
+          "instruction": "mov    eax,DWORD PTR [rax+0x74]"
+        },
+        {
+          "pc": "0x5ad0ce",
+          "hex": "89c6",
+          "instruction": "mov    esi,eax"
+        },
+        {
+          "pc": "0x5ad0d0",
+          "hex": "488b0511f98d01",
+          "instruction": "mov    rax,QWORD PTR [rip+0x18df911]        # 1e8c9e8"
+        },
+        {
+          "pc": "0x5ad0d7",
+          "hex": "488db820340000",
+          "instruction": "lea    rdi,[rax+0x3420]"
+        },
+        {
+          "pc": "0x5ad0de",
+          "hex": "e827430900",
+          "instruction": "call   64140a"
+        }
+      ],
+      "meaning": "Validation type14 target path captures region before subworld; this caller separately requires positive result."
+    },
+    {
+      "start": "0x64235d",
+      "endExclusive": "0x642369",
+      "bytes": 12,
+      "fileOffset": "0x24235d",
+      "sha256": "c0c09382146f6975337cd9f38c853d3fdb2e938cefcd429a0e0655aa6d22399f",
+      "containingFde": [
+        "0x6422fe",
+        "0x64255e"
+      ],
+      "instructions": [
+        {
+          "pc": "0x64235d",
+          "hex": "488b4590",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x70]"
+        },
+        {
+          "pc": "0x642361",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x642364",
+          "hex": "e83f00ebff",
+          "instruction": "call   4f23a8"
+        }
+      ],
+      "meaning": "Frozen candidate search calls this exact First leaf."
+    },
+    {
+      "start": "0x642533",
+      "endExclusive": "0x64253f",
+      "bytes": 12,
+      "fileOffset": "0x242533",
+      "sha256": "499f9e2e808f20cb9b17c2eb7e38a52421e2319143813289c5b212203147f145",
+      "containingFde": [
+        "0x6422fe",
+        "0x64255e"
+      ],
+      "instructions": [
+        {
+          "pc": "0x642533",
+          "hex": "488b45d0",
+          "instruction": "mov    rax,QWORD PTR [rbp-0x30]"
+        },
+        {
+          "pc": "0x642537",
+          "hex": "4889c7",
+          "instruction": "mov    rdi,rax"
+        },
+        {
+          "pc": "0x64253a",
+          "hex": "e8cdfdeaff",
+          "instruction": "call   4f230c"
+        }
+      ],
+      "meaning": "Frozen candidate search calls this exact Next leaf."
+    }
+  ],
+  "unexpandedRequiredFdes": [],
+  "rootRelocations": [
+    "0000000001e8df68  000002e100000006 R_X86_64_GLOB_DAT      000000000210e300 g_SubWorldSet + 0",
+    "0000000001e8e4c8  0000074300000006 R_X86_64_GLOB_DAT      0000000001f67ea0 g_GlobalVariable + 0"
+  ],
+  "readWriteOrder": [
+    {
+      "kind": "own08 then fresh own38 base; positive only",
+      "pcs": [
+        "0x641458",
+        "0x641482",
+        "0x64148e",
+        "0x641494",
+        "0x6414be",
+        "0x6414ca"
+      ]
+    },
+    {
+      "kind": "neighbor guard read then destination-base before index-base and fresh index for08",
+      "pcs": [
+        "0x6414e0",
+        "0x6414fe",
+        "0x641504",
+        "0x64150e",
+        "0x641516",
+        "0x641534",
+        "0x64155b"
+      ]
+    },
+    {
+      "kind": "independent destination/index bases and index for38",
+      "pcs": [
+        "0x64156d",
+        "0x641575",
+        "0x641593",
+        "0x6415ba"
+      ]
+    },
+    {
+      "kind": "actor mode node index before root, UID then fresh match index",
+      "pcs": [
+        "0x641935",
+        "0x641938",
+        "0x64193f",
+        "0x64194b",
+        "0x64195b",
+        "0x64196e"
+      ]
+    },
+    {
+      "kind": "related mode node index before root, alias pool, UID then fresh match index",
+      "pcs": [
+        "0x641999",
+        "0x64199c",
+        "0x6419a3",
+        "0x6419af",
+        "0x6419bf",
+        "0x6419d2"
+      ]
+    },
+    {
+      "kind": "Next three receiver-next loads, second-referent-next load between",
+      "pcs": [
+        "0x4f2318",
+        "0x4f2325",
+        "0x4f2329",
+        "0x4f2336"
+      ]
+    },
+    {
+      "kind": "last signed result loaded without zero repair",
+      "pcs": [
+        "0x6415e4"
+      ]
+    }
+  ],
+  "poolByteIdentity": {
+    "first": "0x4d4f3c..0x4d4f79",
+    "second": "0x4bb42e..0x4bb46b",
+    "bytes": 61,
+    "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+    "identical": true
+  },
+  "originalReceiverUnusedExceptForwardingToUnusedHelperReceiver": true,
+  "originalExecuted": false,
+  "actualMapOrUidMappingProvided": false,
+  "productionAdapterProvided": false
+}

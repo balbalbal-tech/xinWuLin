@@ -1,0 +1,188 @@
+{
+  "status": "FROZEN_CURRENT_RANGE_COMPANION_PHASE25",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/current-range-companion",
+  "files": [
+    {
+      "path": "CurrentRange.Core.csproj",
+      "bytes": 1428,
+      "sha256": "8fea256b6d9d744579824b8e789a6f0e32beebb1b64e2b03fe433e09c691a5a5",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-command-validation-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9840,
+      "sha256": "a4f7c86185d122033767a6ae25ae6484afee6acba452e3ba155005eb7020aff8",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "evidence/4d483a.asm",
+      "bytes": 636,
+      "sha256": "c54c02118ab77192651744608d51bf52a9deea2fdaa78d394e44574fba1cc6c4",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d483a",
+      "nativeEndExclusive": "0x4d4854"
+    },
+    {
+      "path": "evidence/56d63c.asm",
+      "bytes": 500,
+      "sha256": "24582dc1a96ec8cd407e1e451d741658bdad1b79a7c384571ee70e9ae6c77cc9",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x56d63c",
+      "nativeEndExclusive": "0x56d652"
+    },
+    {
+      "path": "evidence/56d652.asm",
+      "bytes": 509,
+      "sha256": "811c2cad470108f246a0d28bdf2c1d6986b37c9a0006754cfc5d9a094f82defb",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x56d652",
+      "nativeEndExclusive": "0x56d66a"
+    },
+    {
+      "path": "evidence/56d66a.asm",
+      "bytes": 5966,
+      "sha256": "606ef913a615eb7029b75629e6f44424f89ebed5f412e1ab741aea4ec9873c98",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x56d66a",
+      "nativeEndExclusive": "0x56d802"
+    },
+    {
+      "path": "evidence/isolated-build.json",
+      "bytes": 2050,
+      "sha256": "d86a71dcfb8066638b479bb041295ecc8031e02d33a4dab560d49011dc3b36bc",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 4936,
+      "sha256": "810fb9addb402bab803634aa7e5dbb8b5b359382f2453d613da5adf9253e8c2d",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 793,
+      "sha256": "facd1d4cdf8050c4b85a67b72a6e6d212a9f73ea087756e692cfc98cd3cf3187",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-command-validation-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 3387,
+      "sha256": "9cf793cf76f0b0ed71ee8d10ead2c64c1b5d3257184208e6f541303592894226",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "reused/CommandBoundaries.cs",
+      "bytes": 2012,
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-command-producer-companion-20261028/src/CommandBoundaries.cs",
+      "originSha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "bytes": 675,
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/PredicateBoundaries.cs",
+      "originSha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredEffectDispatchLeaves.cs",
+      "bytes": 2770,
+      "sha256": "1b718caa8e143c26db04d275aedb571da463d3e796ae34f50b97a1e307dc3e1c",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-static-recovery-20261028-publish-phase2/payload/RecoveredEffectDispatchLeaves.cs",
+      "originSha256": "1b718caa8e143c26db04d275aedb571da463d3e796ae34f50b97a1e307dc3e1c"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "bytes": 2749,
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "originSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused-sources.json",
+      "bytes": 1220,
+      "sha256": "3f695f5d380beb2f980431cf5a7176f008496bc50aa60eb4819295c06765062b",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 13761,
+      "sha256": "2c4fb4bfc198b05afe9ddc8935d57f3d91128080fddc3f072baea77d3b896297",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "src/CurrentRangeCore.cs",
+      "bytes": 2598,
+      "sha256": "80d32fe174efc785639f9982b394c92be897346eebcc0ded68353ef6bb46713f",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "src/RangeBoundaries.cs",
+      "bytes": 460,
+      "sha256": "c539b85039c1cf803fa235b446aaf4dca188cb2d4e39d7d43d98dfbef3ef8893",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 7410,
+      "sha256": "a900ba06bbf3c896645ca0d57168bffc09e4838716fc6cdae58d76edbb219f87",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "tests/RangeCheck.csproj",
+      "bytes": 1183,
+      "sha256": "84572f8ac242de3ca8d3eb53fc0f22d057806caa782de0097217e7d349a350c4",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "bytes": 2510,
+      "sha256": "f15db021aab3ad0390825e90209bbccb02fb981f77bb69d4fe1f466efc60d478",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "tests/result.json",
+      "bytes": 33962,
+      "sha256": "3b106793cfa1d34493aa84738ee8b55bed42d61d9c867bf4d07c13518a04f80a",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 5775,
+      "sha256": "d661209f40b9a23e9d1d46cd7c1fcc789405e98a568a236f0362c8b839fabac6",
+      "sourceKind": "new self-written bounded current-range control, tests, interfaces, source verifier or documentation; Phase25 only"
+    }
+  ],
+  "listedFiles": 25,
+  "listedBytes": 107314,
+  "lookupAndVirtualTargetStillRequired": true,
+  "containsOriginalExecutable": false,
+  "containsBuildOutputs": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

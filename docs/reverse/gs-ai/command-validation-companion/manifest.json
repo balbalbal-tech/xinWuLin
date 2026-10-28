@@ -1,0 +1,314 @@
+{
+  "status": "FROZEN_COMMAND_VALIDATION_COMPANION_PHASE24",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/command-validation-companion",
+  "files": [
+    {
+      "path": "CommandValidation.Core.csproj",
+      "bytes": 1743,
+      "sha256": "b5d366a232a9aad8ea9dd3b4ad97e5581e3fa4b1dbeb2fae6fffda009c4c827b",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-command-producer-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10505,
+      "sha256": "1b0ce47529c85f4daa763671fe176b87594a454d062996ce6b7728956e98641e",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "evidence/4b9eee.asm",
+      "bytes": 512,
+      "sha256": "adcd9fb9534db1e59c4118932afd614a5bce05f1f1784182fe558e4b0fc54122",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4b9eee",
+      "nativeEndExclusive": "0x4b9f07"
+    },
+    {
+      "path": "evidence/4bb42e.asm",
+      "bytes": 1220,
+      "sha256": "5d98787147bcdde9ad1e6e7424e18e48153409c594500ee7f584f46df3c0710f",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4bb42e",
+      "nativeEndExclusive": "0x4bb46b"
+    },
+    {
+      "path": "evidence/4d483a.asm",
+      "bytes": 636,
+      "sha256": "c54c02118ab77192651744608d51bf52a9deea2fdaa78d394e44574fba1cc6c4",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d483a",
+      "nativeEndExclusive": "0x4d4854"
+    },
+    {
+      "path": "evidence/4d48ce.asm",
+      "bytes": 464,
+      "sha256": "266bbaf0bb78b0b8c6cab38fe2e6a8f21ced90c460aefbc1b62224ab3ac8e31a",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d48ce",
+      "nativeEndExclusive": "0x4d48e2"
+    },
+    {
+      "path": "evidence/4d48e2.asm",
+      "bytes": 772,
+      "sha256": "dbecceb714e5e9bb2beeef737f6ba994d649d8d482be25939d2d65b52bb306ff",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d48e2",
+      "nativeEndExclusive": "0x4d4906"
+    },
+    {
+      "path": "evidence/4d4906.asm",
+      "bytes": 771,
+      "sha256": "6cbe3e56eedc46beaeab508f7f773e3ab2fcf0ee8b6d694563e978f5c984f069",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d4906",
+      "nativeEndExclusive": "0x4d492a"
+    },
+    {
+      "path": "evidence/4d49b8.asm",
+      "bytes": 773,
+      "sha256": "7a920cf73c3dc5ca2fa7595a07a25f6ebc43c790446f7ad710a9180e20ad30d1",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d49b8",
+      "nativeEndExclusive": "0x4d49dc"
+    },
+    {
+      "path": "evidence/5acce2.asm",
+      "bytes": 25745,
+      "sha256": "0e69d5ec29a0cc16d127566333e0198b2311a9cbc20e2eac56ca3e3f0efdfcf7",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x5acce2",
+      "nativeEndExclusive": "0x5ad3f6"
+    },
+    {
+      "path": "evidence/5d0566.asm",
+      "bytes": 596,
+      "sha256": "dda9b6d8ef35fbe267f24451e9d796c64f468fbb5092d02478d11a54d5621c33",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x5d0566",
+      "nativeEndExclusive": "0x5d0583"
+    },
+    {
+      "path": "evidence/5d6eda.asm",
+      "bytes": 507,
+      "sha256": "ab4beeb42a60fda87ec515818af257532ad845d864be9db287c931fe978a62c4",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x5d6eda",
+      "nativeEndExclusive": "0x5d6eef"
+    },
+    {
+      "path": "evidence/5ffc8a.asm",
+      "bytes": 2143,
+      "sha256": "0c6390d65719c55601877a1e37d2f5f2d5d61c10cbf8c2173a2f6bcfec0b873e",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x5ffc8a",
+      "nativeEndExclusive": "0x5ffd12"
+    },
+    {
+      "path": "evidence/6d99d0.asm",
+      "bytes": 3296,
+      "sha256": "e8d05592104c2a4a59cb0b440d9980efdc260731d4fd98187ee2df9969a7ab81",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x6d99d0",
+      "nativeEndExclusive": "0x6d9a8b"
+    },
+    {
+      "path": "evidence/isolated-build.json",
+      "bytes": 3042,
+      "sha256": "cd3eb82db92a76ac9084227524c19f913e1a47430954daec3669b5f49960affe",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 4706,
+      "sha256": "4bab47a74ee59a2eebd780c2c7c17a2c9b55e1a10f4f5f66803651e080be64c7",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 765,
+      "sha256": "af85c87635c4020cfec0cf4d2309d763e913ffde4c932eb7424a9e8c5fec960e",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-command-producer-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 16453,
+      "sha256": "5cf47fd70ee50df604ab8e8179f10b5df0e0dfb9893c33a09c4be3368c9015e6",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "reused/CandidateGateCore.cs",
+      "bytes": 2101,
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-candidate-gate-companion-20261028/src/CandidateGateCore.cs",
+      "originSha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda"
+    },
+    {
+      "path": "reused/CommandBoundaries.cs",
+      "bytes": 2012,
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-command-producer-companion-20261028/src/CommandBoundaries.cs",
+      "originSha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "path": "reused/CommandProducerCore.cs",
+      "bytes": 4562,
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-command-producer-companion-20261028/src/CommandProducerCore.cs",
+      "originSha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f"
+    },
+    {
+      "path": "reused/CommandQueueCore.cs",
+      "bytes": 902,
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-command-producer-companion-20261028/src/CommandQueueCore.cs",
+      "originSha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6"
+    },
+    {
+      "path": "reused/GateBoundaries.cs",
+      "bytes": 747,
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-candidate-gate-companion-20261028/src/GateBoundaries.cs",
+      "originSha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c"
+    },
+    {
+      "path": "reused/PositionBoundaries.cs",
+      "bytes": 984,
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-position-companion-20261028/src/PositionBoundaries.cs",
+      "originSha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4"
+    },
+    {
+      "path": "reused/PositionCore.cs",
+      "bytes": 2574,
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-position-companion-20261028/src/PositionCore.cs",
+      "originSha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "bytes": 675,
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/PredicateBoundaries.cs",
+      "originSha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredAiScalarLeaves.cs",
+      "bytes": 2312,
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-position-companion-20261028/reused/RecoveredAiScalarLeaves.cs",
+      "originSha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "bytes": 2749,
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "originSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused-sources.json",
+      "bytes": 2822,
+      "sha256": "661c7ab517c772d46600530f93b9d07ed3dd5b89e4e0a293bcb516ad3fdd5d0f",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 32514,
+      "sha256": "73bcca872121338d127b7265dc4448d36d316d313edcbbef95da65b193ddf8b9",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "src/ValidationBoundaries.cs",
+      "bytes": 2216,
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "src/ValidationCore.cs",
+      "bytes": 6788,
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "tests/Plan.cs",
+      "bytes": 5648,
+      "sha256": "2ca50f6cf91338016638d06d33054d0c9d4b633ea4d833b679d6472fe255a047",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 8561,
+      "sha256": "6273f86ab574e13b8ce8a1808be5c97166015d548fd061be455151b26d58a62a",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "bytes": 6009,
+      "sha256": "8138ce95882453c01dc7f16d0e8f56733199434b8cb493f6bdead826e6fcd73e",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "tests/ValidationCheck.csproj",
+      "bytes": 1222,
+      "sha256": "f75cbea2048d5d9ec1a8d61daf8a2557506d46a757a985fe076884ae6cb99612",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "tests/result.json",
+      "bytes": 65627,
+      "sha256": "d2760ddb4b605d31d60c223d2e0e0710af7d813cccf2b81748ee1b4f8e1e1d33",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 5715,
+      "sha256": "07732ca3eb9c00e460777a316df03c5bb10d60e168e44594a4585e6e793f6486",
+      "sourceKind": "new self-written bounded validation control, tests, interface map, source verifier or documentation; Phase24 only"
+    }
+  ],
+  "listedFiles": 40,
+  "listedBytes": 231573,
+  "unknownNativeCalleesStillRequired": true,
+  "containsOriginalExecutable": false,
+  "containsBuildOutputs": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

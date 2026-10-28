@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "runtime": "8.0.21",
+  "copiedBuild": true,
+  "poisonedAncestorImports": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "emptyNuGetSources": true,
+  "resultJsonExact": true,
+  "resultSha256": "bc9f24eba66180a39d77ae1ee345fb43c7e061a97765f233ef6ba02608e6168f",
+  "regionScenarios": 25,
+  "listScenarios": 14,
+  "nextScenarios": 4,
+  "negativeDomainScenarios": 4,
+  "checks": 94,
+  "strictBoundaryOperations": 1137,
+  "sourceInputs": [
+    {
+      "path": "RegionUid.Core.csproj",
+      "sha256": "31875541e4314f45a440a65e849691d4f9c4f1257d7d5338aad4ed51164f3672"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "src/RegionUidCore.cs",
+      "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206"
+    },
+    {
+      "path": "src/UidBoundaries.cs",
+      "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78"
+    },
+    {
+      "path": "tests/Plan.cs",
+      "sha256": "f7a6e094361e260d76aa45b113e65da4388a478437f1d8145b93a209f359e01c"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "7302348e790c445de5f7e1aac88af30e29ad133e603c0a5e9248e61809bc059c"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "sha256": "f7e25e99babedad0ef2942a9eb77c33f160a315191ef783334bae8f3b62aee7b"
+    },
+    {
+      "path": "tests/UidCheck.csproj",
+      "sha256": "4ad139060de94209100acc6e71264547b1be9ac32de2629f5cad9ca51fac73e7"
+    }
+  ],
+  "negativeCasesHaveNoNativeReturnValue": true,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "actualNativeFaultAsserted": false,
+  "actualMapProvided": false,
+  "productionAdapterProvided": false
+}

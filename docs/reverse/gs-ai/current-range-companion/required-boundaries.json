@@ -1,0 +1,111 @@
+{
+  "status": "REQUIRED_RANGE_STORAGE_AND_LOOKUP_VIRTUAL_BOUNDARIES",
+  "totalSignatures": 8,
+  "storageRootSignatures": 6,
+  "unexpandedNativeSignatures": 2,
+  "boundaries": [
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI16",
+      "sourcePCs": [
+        "0x56d648",
+        "0x56d689",
+        "0x56d77b"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed WORD1390, initial and conditional later fresh ID; NOT actual ID1388."
+    },
+    {
+      "interface": "ICommandActorImage",
+      "method": "ReadI8",
+      "sourcePCs": [
+        "0x56d65e",
+        "0x56d67b",
+        "0x56d716",
+        "0x56d7d8"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Signed BYTE1392, initial level before ID and fresh level after resolved virtual slot. NOT138A."
+    },
+    {
+      "interface": "IPredicateActorImage",
+      "method": "ReadI32",
+      "sourcePCs": [
+        "0x56d6c0",
+        "0x56d6d2",
+        "0x4d484f"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "F00 signed positive guard; EFC nonzero guard; Attribute16E actual byte offset778 three separate observations."
+    },
+    {
+      "interface": "ICurrentRangeRoots",
+      "method": "ReadSkillManager",
+      "sourcePCs": [
+        "0x56d69e"
+      ],
+      "kind": "root",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Fresh GOT1E8D920 after captured initial level and ID."
+    },
+    {
+      "interface": "ICommandSkillImage",
+      "method": "ReadVTable00",
+      "sourcePCs": [
+        "0x56d708",
+        "0x56d7ca"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual selected skill vtable, neither name nor current actor type supplies binding."
+    },
+    {
+      "interface": "ICurrentRangeMemory",
+      "method": "ReadSlot20",
+      "sourcePCs": [
+        "0x56d70f",
+        "0x56d7d1"
+      ],
+      "kind": "storage",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Actual vtable+20 target must be captured before fresh level read; no inferred target."
+    },
+    {
+      "interface": "ICommandSkillManager",
+      "method": "Lookup6C0140",
+      "sourcePCs": [
+        "0x56d6a8"
+      ],
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Required1350B native lookup(id,level,0,-1), nullable result; no fabricated skill or clamped level."
+    },
+    {
+      "interface": "ICurrentRangeVirtual20",
+      "method": "Invoke",
+      "sourcePCs": [
+        "0x56d730",
+        "0x56d7f2"
+      ],
+      "kind": "native",
+      "required": true,
+      "defaultImplementation": false,
+      "remaining": "Required loaded target(receiver,3,fresh signed level,actor); return and side effects opaque, preserved. No known skill class binding."
+    }
+  ],
+  "exactArithmeticReused": "RecoveredEffectDispatchLeaves.ApplyMatchedModifier(value,0,low16)",
+  "unusedCopiedMembers": "Actor writes/queue; skill v10/v18; recursive predicate entry and other scalar functions not invoked in this package.",
+  "originalExecuted": false,
+  "virtualTargetBound": false,
+  "productionAdapterProvided": false
+}

@@ -1,0 +1,206 @@
+{
+  "status": "FROZEN_REGION_UID_COMPANION_PHASE26",
+  "suggestedRepositoryPath": "docs/reverse/gs-ai/region-uid-companion",
+  "files": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-current-range-companion-20261028/NuGet.Config",
+      "originSha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10268,
+      "sha256": "e2dbce5c9684b22dc16e3fce9e3365a957dc69739e194e4f17f0751608a38249",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "RegionUid.Core.csproj",
+      "bytes": 1303,
+      "sha256": "31875541e4314f45a440a65e849691d4f9c4f1257d7d5338aad4ed51164f3672",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "evidence/4b9eca.asm",
+      "bytes": 461,
+      "sha256": "423c09a1fc2c2bcd44da7e11b3711c0cf10982bbb62ed262fc1d6e2a6cab4d5d",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4b9eca",
+      "nativeEndExclusive": "0x4b9edb"
+    },
+    {
+      "path": "evidence/4bb42e.asm",
+      "bytes": 1220,
+      "sha256": "5d98787147bcdde9ad1e6e7424e18e48153409c594500ee7f584f46df3c0710f",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4bb42e",
+      "nativeEndExclusive": "0x4bb46b"
+    },
+    {
+      "path": "evidence/4d4f3c.asm",
+      "bytes": 1220,
+      "sha256": "a8d73189f9f700622f54bc9b1c4903ffa8145c141c2e041091664b6883527545",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4d4f3c",
+      "nativeEndExclusive": "0x4d4f79"
+    },
+    {
+      "path": "evidence/4f230c.asm",
+      "bytes": 1055,
+      "sha256": "6bb0dfee88b46ae794b5987b586e9c9dcf5e118ff42d40952b0320376e1ec8d6",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4f230c",
+      "nativeEndExclusive": "0x4f2343"
+    },
+    {
+      "path": "evidence/4f23a8.asm",
+      "bytes": 539,
+      "sha256": "ee12176921c7dea59bb43dcfdbfdafd3d7049c255f52e4947ee65d9311a93a79",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x4f23a8",
+      "nativeEndExclusive": "0x4f23c2"
+    },
+    {
+      "path": "evidence/64140a.asm",
+      "bytes": 7307,
+      "sha256": "bf87e55d35f4d7caff6aa04750a4aaae45858785fd745b67a2796ebd6ec6011e",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x64140a",
+      "nativeEndExclusive": "0x6415ee"
+    },
+    {
+      "path": "evidence/6418f8.asm",
+      "bytes": 4151,
+      "sha256": "992ce9fa576cd826a20ca394aff5c835a1278f209fb249cebdd4ee826823773d",
+      "sourceKind": "bounded original instruction text; misleading nearest-symbol labels removed",
+      "originElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "nativeStart": "0x6418f8",
+      "nativeEndExclusive": "0x6419fb"
+    },
+    {
+      "path": "evidence/isolated-build.json",
+      "bytes": 2002,
+      "sha256": "0fbeb54ff4db6a986c2915e174de872087567749edfd0e82ecb3daf326e5dfc4",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "evidence/prior-freeze-integrity.json",
+      "bytes": 5161,
+      "sha256": "1da34b773dd87a4f8e21a5101c0be422e9637c9c6c818d5ff304f1f94a79330a",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "evidence/source-verification.json",
+      "bytes": 826,
+      "sha256": "952a1024244949d07e89123b31727c5bb0f81dc88c35feb6f4c3c066752def25",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "unchanged standalone configuration",
+      "originPath": "gs-ai-current-range-companion-20261028/global.json",
+      "originSha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "required-boundaries.json",
+      "bytes": 5947,
+      "sha256": "a165e27a322017b6f9d8282adcf13dae5df3254fd3a352e653b6e5357856dccd",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "bytes": 675,
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/PredicateBoundaries.cs",
+      "originSha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "bytes": 2749,
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "sourceKind": "unchanged frozen library source",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "originSha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused-sources.json",
+      "bytes": 634,
+      "sha256": "f3038ae61e14ddde77a497c3a96b8bff0e48522293195589b824f733f704b171",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 20347,
+      "sha256": "119a7284f05636f4de0767a39ae01dc5015df7af1c3015fe7aebd6b87694c6df",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "src/RegionUidCore.cs",
+      "bytes": 3716,
+      "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "src/UidBoundaries.cs",
+      "bytes": 927,
+      "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "tests/Plan.cs",
+      "bytes": 4248,
+      "sha256": "f7a6e094361e260d76aa45b113e65da4388a478437f1d8145b93a209f359e01c",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 7107,
+      "sha256": "7302348e790c445de5f7e1aac88af30e29ad133e603c0a5e9248e61809bc059c",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "bytes": 2547,
+      "sha256": "f7e25e99babedad0ef2942a9eb77c33f160a315191ef783334bae8f3b62aee7b",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "tests/UidCheck.csproj",
+      "bytes": 1214,
+      "sha256": "4ad139060de94209100acc6e71264547b1be9ac32de2629f5cad9ca51fac73e7",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "tests/result.json",
+      "bytes": 61681,
+      "sha256": "bc9f24eba66180a39d77ae1ee345fb43c7e061a97765f233ef6ba02608e6168f",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    },
+    {
+      "path": "verify_source.py",
+      "bytes": 5738,
+      "sha256": "33c753b4d270d1ec646094adc3459fa47c54627abba77af9c30be11137cc81fe",
+      "sourceKind": "new self-written bounded region UID/list control, tests, required storage map, verifier or documentation; Phase26 only"
+    }
+  ],
+  "listedFiles": 27,
+  "listedBytes": 153227,
+  "sourceClosedRelativeTo14RequiredStorageSignatures": true,
+  "actualMapProvided": false,
+  "containsOriginalExecutable": false,
+  "containsBuildOutputs": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

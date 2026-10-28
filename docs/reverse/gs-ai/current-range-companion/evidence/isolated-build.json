@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "runtime": "8.0.21",
+  "copiedBuild": true,
+  "poisonedAncestorImports": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "emptyNuGetSources": true,
+  "resultJsonExact": true,
+  "resultSha256": "3b106793cfa1d34493aa84738ee8b55bed42d61d9c867bf4d07c13518a04f80a",
+  "rangeScenarios": 35,
+  "getterScenarios": 25,
+  "checks": 809,
+  "strictBoundaryOperations": 473,
+  "sourceInputs": [
+    {
+      "path": "CurrentRange.Core.csproj",
+      "sha256": "8fea256b6d9d744579824b8e789a6f0e32beebb1b64e2b03fe433e09c691a5a5"
+    },
+    {
+      "path": "reused/CommandBoundaries.cs",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredEffectDispatchLeaves.cs",
+      "sha256": "1b718caa8e143c26db04d275aedb571da463d3e796ae34f50b97a1e307dc3e1c"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "src/CurrentRangeCore.cs",
+      "sha256": "80d32fe174efc785639f9982b394c92be897346eebcc0ded68353ef6bb46713f"
+    },
+    {
+      "path": "src/RangeBoundaries.cs",
+      "sha256": "c539b85039c1cf803fa235b446aaf4dca188cb2d4e39d7d43d98dfbef3ef8893"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "a900ba06bbf3c896645ca0d57168bffc09e4838716fc6cdae58d76edbb219f87"
+    },
+    {
+      "path": "tests/RangeCheck.csproj",
+      "sha256": "84572f8ac242de3ca8d3eb53fc0f22d057806caa782de0097217e7d349a350c4"
+    },
+    {
+      "path": "tests/Trace.cs",
+      "sha256": "f15db021aab3ad0390825e90209bbccb02fb981f77bb69d4fe1f466efc60d478"
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "unknownNativeCalleesScripted": true,
+  "productionAdapterProvided": false
+}
