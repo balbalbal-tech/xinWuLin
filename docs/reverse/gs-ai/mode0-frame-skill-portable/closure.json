@@ -1,0 +1,691 @@
+{
+  "status": "EXACT_BYTE_SOURCE_CLOSURE_PREPARED_NOT_PORTABLE_RUN_PASS",
+  "uniqueInputFiles": 51,
+  "uniqueInputBytes": 226831,
+  "projects": [
+    {
+      "name": "Mode0LookupCheck",
+      "project": "projects/Mode0LookupCheck/Mode0LookupCheck.csproj",
+      "upstreamProject": "gs-ai-skill-lookup-mode0-cold-r2-20261028/tests/Mode0LookupCheck.csproj",
+      "upstreamProjectSha256": "720198d1135ee8d3887826cffcc155cf625c54017fa2a4ff88153ef55987efca",
+      "portableStatus": "NOT_BUILT_OR_EXECUTED_YET",
+      "upstreamAuthorResult": "qa/Mode0LookupCheck-upstream-result.json",
+      "upstreamScenarios": 20,
+      "upstreamChecks": 34,
+      "inputs": [
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/src/Mode0Lookup.cs",
+          "destination": "sources/3acf143edd8657eb_Mode0Lookup.cs",
+          "bytes": 2313,
+          "sha256": "3acf143edd8657ebffa337d2a3044c4b47daec7f83334121373592f8ccc1f95f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r2-20261028/tests/Program.cs",
+          "destination": "sources/7990af9a5f144154_Program.cs",
+          "bytes": 4328,
+          "sha256": "7990af9a5f1441546e7c2ed10280cc5995c78718677919a9884e733fc99c5281",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillTypeQuery.cs",
+          "destination": "sources/44b2e23050b63d27_SkillTypeQuery.cs",
+          "bytes": 1613,
+          "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillMapFind.cs",
+          "destination": "sources/a5f3305317a6f65a_SkillMapFind.cs",
+          "bytes": 2378,
+          "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88",
+          "link": null
+        }
+      ]
+    },
+    {
+      "name": "FrameRetentionCheck",
+      "project": "projects/FrameRetentionCheck/FrameRetentionCheck.csproj",
+      "upstreamProject": "gs-ai-frame-retention-cold-r3-20261028/tests/FrameRetentionCheck.csproj",
+      "upstreamProjectSha256": "1934f58485509f2c474ce77566e0e4779e3b70025cb70321b6b49a8bade9fff7",
+      "portableStatus": "NOT_BUILT_OR_EXECUTED_YET",
+      "upstreamAuthorResult": "qa/FrameRetentionCheck-upstream-result.json",
+      "upstreamScenarios": 11,
+      "upstreamChecks": 44,
+      "inputs": [
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r1-20261028/reused/CommandBoundaries.cs",
+          "destination": "sources/a8c368ceae9f31c5_CommandBoundaries.cs",
+          "bytes": 2012,
+          "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r1-20261028/reused/CommandQueueCore.cs",
+          "destination": "sources/1193a9117c49e1cd_CommandQueueCore.cs",
+          "bytes": 902,
+          "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r1-20261028/reused/CommandProducerCore.cs",
+          "destination": "sources/ec5bdcf1d5bea4ff_CommandProducerCore.cs",
+          "bytes": 4562,
+          "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/ActiveSearchCore.cs",
+          "destination": "sources/c743e7a949883e99_ActiveSearchCore.cs",
+          "bytes": 4833,
+          "sha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/SearchIndexLeaf.cs",
+          "destination": "sources/61e5c727744a8e77_SearchIndexLeaf.cs",
+          "bytes": 188,
+          "sha256": "61e5c727744a8e77a5de86b388fdc7d6fe7d99d06ac04f8b1e3651c7e75d73ca",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RecursivePredicateCore.cs",
+          "destination": "sources/6b90ba87def2add3_RecursivePredicateCore.cs",
+          "bytes": 2749,
+          "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/ActiveAttack2Core.cs",
+          "destination": "sources/e710eef2024f6913_ActiveAttack2Core.cs",
+          "bytes": 10490,
+          "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/SearchBoundaries.cs",
+          "destination": "sources/5939696753dd9a3d_SearchBoundaries.cs",
+          "bytes": 1965,
+          "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/GateBoundaries.cs",
+          "destination": "sources/13964d6f017631ca_GateBoundaries.cs",
+          "bytes": 747,
+          "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RegionUidCore.cs",
+          "destination": "sources/32d69210239d45c0_RegionUidCore.cs",
+          "bytes": 3716,
+          "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/PositionBoundaries.cs",
+          "destination": "sources/9482eb7a5be86d57_PositionBoundaries.cs",
+          "bytes": 984,
+          "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RecoveredAiCategoryLeaves.cs",
+          "destination": "sources/aaac9373c29c073b_RecoveredAiCategoryLeaves.cs",
+          "bytes": 2190,
+          "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/PredicateBoundaries.cs",
+          "destination": "sources/4cf62717fa66f5b7_PredicateBoundaries.cs",
+          "bytes": 675,
+          "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/NativeBoundaries.cs",
+          "destination": "sources/6c96d9d3e5c04f12_NativeBoundaries.cs",
+          "bytes": 3676,
+          "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/ContextReadMap.cs",
+          "destination": "sources/849e068ba8264786_ContextReadMap.cs",
+          "bytes": 902,
+          "sha256": "849e068ba8264786acc109799f817ed6d61fcc8ba3fe1972f11781d590ca7cf3",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RelatedObjectCore.cs",
+          "destination": "sources/176644f478af8b5a_RelatedObjectCore.cs",
+          "bytes": 1124,
+          "sha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/PositionCore.cs",
+          "destination": "sources/124866d65a72df72_PositionCore.cs",
+          "bytes": 2574,
+          "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/CandidateGateCore.cs",
+          "destination": "sources/65cd5dfe46a6608c_CandidateGateCore.cs",
+          "bytes": 2101,
+          "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RelationBoundaries.cs",
+          "destination": "sources/5b2ff12baf17b320_RelationBoundaries.cs",
+          "bytes": 1681,
+          "sha256": "5b2ff12baf17b3202c92a1b135fc4a29bfeaba5dda45949d09993b081d82b76a",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/OrdinaryRelationCore.cs",
+          "destination": "sources/45405778a4be1876_OrdinaryRelationCore.cs",
+          "bytes": 3571,
+          "sha256": "45405778a4be1876ec5a84646b8ceb9d028d201d9350a1684dee7a5dac082461",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/RecoveredAiScalarLeaves.cs",
+          "destination": "sources/910e8e33562f3d34_RecoveredAiScalarLeaves.cs",
+          "bytes": 2312,
+          "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/UidBoundaries.cs",
+          "destination": "sources/663426f6c6eaaaa6_UidBoundaries.cs",
+          "bytes": 927,
+          "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/reused/TemplateLookup.cs",
+          "destination": "sources/c9d423a9dd0b9f1b_TemplateLookup.cs",
+          "bytes": 2989,
+          "sha256": "c9d423a9dd0b9f1be4a713ab7b2e7e3d0f8af43fe467ecb26dcd6eed5aa7ec56",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r3-20261028/tests/Program.cs",
+          "destination": "sources/617aa2d1a9fa26fa_Program.cs",
+          "bytes": 3482,
+          "sha256": "617aa2d1a9fa26fa9942c5cbfbc2f2d5ff84fdb8426f5f3e7dc8c7218c8b5f84",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r3-20261028/tests/TickBridge.cs",
+          "destination": "sources/3067011610800a58_TickBridge.cs",
+          "bytes": 5718,
+          "sha256": "3067011610800a588ffd9ed9bfdaf10b95807ce3352d64586639491c3dfb2441",
+          "link": null
+        },
+        {
+          "kind": "None",
+          "origin": "gs-ai-tick-retention-composition-20261028/binding-map.json",
+          "destination": "data/0d94860a97c0dc62_binding-map.json",
+          "bytes": 79246,
+          "sha256": "0d94860a97c0dc628861619c5fa4bb7bb8a35f9ba8cfbe7aa8d0614208362ae2",
+          "link": "binding-map.json"
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/tests/Fixture.cs",
+          "destination": "sources/16dcbab0b6e2c735_Fixture.cs",
+          "bytes": 9818,
+          "sha256": "16dcbab0b6e2c73528f75184a23801a82a65f342bd5cfb8c358681bf9264dee5",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-tick-retention-composition-20261028/tests/Storage.cs",
+          "destination": "sources/88fb8d10cb931c82_Storage.cs",
+          "bytes": 3486,
+          "sha256": "88fb8d10cb931c826c9efa4f177fb518733770e02102be404f68fabd04ac09f7",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-frame-retention-cold-r3-20261028/tests/FrameRoots.cs",
+          "destination": "sources/15b937158ac87c13_FrameRoots.cs",
+          "bytes": 1032,
+          "sha256": "15b937158ac87c1368ff3a9bf94ae593b3760c396a626be10493bc9411ab4c67",
+          "link": null
+        },
+        {
+          "kind": "None",
+          "origin": "gs-ai-tick-retention-composition-20261028/initial-table.json",
+          "destination": "data/12be55938d8ecde3_initial-table.json",
+          "bytes": 2249,
+          "sha256": "12be55938d8ecde3bce5d95857b985231ac0e265d0f1f75647836712af801ef0",
+          "link": "initial-table.json"
+        }
+      ]
+    },
+    {
+      "name": "KSkillFieldsCheck",
+      "project": "projects/KSkillFieldsCheck/KSkillFieldsCheck.csproj",
+      "upstreamProject": "gs-ai-kskill-field-leaves-cold-r1-20261028/tests/KSkillFieldsCheck.csproj",
+      "upstreamProjectSha256": "5004edc4690289c07f599d58f5cf822a271725805845276c4bd3bd0d81e3177c",
+      "portableStatus": "NOT_BUILT_OR_EXECUTED_YET",
+      "upstreamAuthorResult": "qa/KSkillFieldsCheck-upstream-result.json",
+      "upstreamScenarios": 22,
+      "upstreamChecks": 74,
+      "inputs": [
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/src/KSkillLeaves.cs",
+          "destination": "sources/7f12cbe9112ab8d7_KSkillLeaves.cs",
+          "bytes": 1333,
+          "sha256": "7f12cbe9112ab8d79b3555c1bcdfd16a7603015a40d3fe5ab69483b0a0301695",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/tests/Program.cs",
+          "destination": "sources/0049ba553d441317_Program.cs",
+          "bytes": 4836,
+          "sha256": "0049ba553d4413179943f11b9609209143665c057153ed80e220c536eabda4cf",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/tests/Fixture.cs",
+          "destination": "sources/bac0f9b315e649be_Fixture.cs",
+          "bytes": 2474,
+          "sha256": "bac0f9b315e649be44d229c3eba76d088a2d2b12f08f1615696755e04bbf0734",
+          "link": null
+        },
+        {
+          "kind": "None",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/evidence/source-scope.json",
+          "destination": "data/74513d092ebddca1_source-scope.json",
+          "bytes": 2917,
+          "sha256": "74513d092ebddca10650b353b4e1a3efd9cde69cf5a73cbfc96c28246a8683cb",
+          "link": "source-scope.json"
+        }
+      ]
+    },
+    {
+      "name": "Mode0ConsumerCheck",
+      "project": "projects/Mode0ConsumerCheck/Mode0ConsumerCheck.csproj",
+      "upstreamProject": "gs-ai-mode0-consumer-composition-cold-r1-20261028/tests/Mode0ConsumerCheck.csproj",
+      "upstreamProjectSha256": "29f0a36ee5848ce0e74530ede21b55aed7d9543a8bb695e3638ff95e8cc4c8be",
+      "portableStatus": "NOT_BUILT_OR_EXECUTED_YET",
+      "upstreamAuthorResult": "qa/Mode0ConsumerCheck-upstream-result.json",
+      "upstreamScenarios": 16,
+      "upstreamChecks": 66,
+      "inputs": [
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/RecursivePredicateCore.cs",
+          "destination": "sources/6b90ba87def2add3_RecursivePredicateCore.cs",
+          "bytes": 2749,
+          "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerCore.cs",
+          "destination": "sources/3f6f0033285086c6_ConsumerCore.cs",
+          "bytes": 7233,
+          "sha256": "3f6f0033285086c68a0deaa1312f4f3462624739a058e18d0017c0f629c3f891",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/SseConsumerFloat32.cs",
+          "destination": "sources/b7935db2bf1426ef_SseConsumerFloat32.cs",
+          "bytes": 1339,
+          "sha256": "b7935db2bf1426ef3e66fd11196b6311b560338db964d80fca1391743adda783",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/PredicateBoundaries.cs",
+          "destination": "sources/4cf62717fa66f5b7_PredicateBoundaries.cs",
+          "bytes": 675,
+          "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ApproachBoundaries.cs",
+          "destination": "sources/435db9436f6eb193_ApproachBoundaries.cs",
+          "bytes": 746,
+          "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandBoundaries.cs",
+          "destination": "sources/a8c368ceae9f31c5_CommandBoundaries.cs",
+          "bytes": 2012,
+          "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandQueueCore.cs",
+          "destination": "sources/1193a9117c49e1cd_CommandQueueCore.cs",
+          "bytes": 902,
+          "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/RecoveredCommandLeaves.cs",
+          "destination": "sources/01ed186088acfc5d_RecoveredCommandLeaves.cs",
+          "bytes": 3202,
+          "sha256": "01ed186088acfc5d7d31ed7ccd5bf5cbdb723d3d16b7f13367f102948347c8d8",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandProducerCore.cs",
+          "destination": "sources/ec5bdcf1d5bea4ff_CommandProducerCore.cs",
+          "bytes": 4562,
+          "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/AfterNormalization.cs",
+          "destination": "sources/39b12721e174354e_AfterNormalization.cs",
+          "bytes": 556,
+          "sha256": "39b12721e174354e1d6f925f3daa47d4813e720e7b026af466a8832a081f27e4",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerQueueCore.cs",
+          "destination": "sources/a0b4fde334b54b34_ConsumerQueueCore.cs",
+          "bytes": 1245,
+          "sha256": "a0b4fde334b54b342580b82c68fa1d4a81b39fd870a932450b9e9b10f06e10b1",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/SseApproachFloat32.cs",
+          "destination": "sources/ba8c5086ca8ee243_SseApproachFloat32.cs",
+          "bytes": 2338,
+          "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerBoundaries.cs",
+          "destination": "sources/e9cfc7b0203becfb_ConsumerBoundaries.cs",
+          "bytes": 1826,
+          "sha256": "e9cfc7b0203becfbfcad68447939f8266ee54230e488ce1db2f8b7bdf7e03e01",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-mode0-consumer-composition-cold-r1-20261028/tests/Program.cs",
+          "destination": "sources/8d9722087b0c216d_Program.cs",
+          "bytes": 5312,
+          "sha256": "8d9722087b0c216d29cab95071327463ce6ec945eb0597333824b4d15b2ad78b",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/tests/Fixture.cs",
+          "destination": "sources/dd6023425f9a9258_Fixture.cs",
+          "bytes": 4849,
+          "sha256": "dd6023425f9a92584b5d4bb9b0640fe49fef6357473158ea8afcb0c2219a8512",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-mode0-consumer-composition-cold-r1-20261028/tests/LookupBridge.cs",
+          "destination": "sources/a77ba62823161e5d_LookupBridge.cs",
+          "bytes": 3438,
+          "sha256": "a77ba62823161e5d12f993a6b5cb9c62470a51580eabdb20838517e3ad70c88e",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/src/Mode0Lookup.cs",
+          "destination": "sources/3acf143edd8657eb_Mode0Lookup.cs",
+          "bytes": 2313,
+          "sha256": "3acf143edd8657ebffa337d2a3044c4b47daec7f83334121373592f8ccc1f95f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillTypeQuery.cs",
+          "destination": "sources/44b2e23050b63d27_SkillTypeQuery.cs",
+          "bytes": 1613,
+          "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillMapFind.cs",
+          "destination": "sources/a5f3305317a6f65a_SkillMapFind.cs",
+          "bytes": 2378,
+          "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88",
+          "link": null
+        }
+      ]
+    },
+    {
+      "name": "KSkillConsumerCheck",
+      "project": "projects/KSkillConsumerCheck/KSkillConsumerCheck.csproj",
+      "upstreamProject": "gs-ai-kskill-consumer-composition-cold-r1-20261028/tests/KSkillConsumerCheck.csproj",
+      "upstreamProjectSha256": "ecc0cf9f7e23a5a6c8aa420a223d108a3293aec850e75cfa751481eb364c0f36",
+      "portableStatus": "NOT_BUILT_OR_EXECUTED_YET",
+      "upstreamAuthorResult": "qa/KSkillConsumerCheck-upstream-result.json",
+      "upstreamScenarios": 17,
+      "upstreamChecks": 65,
+      "inputs": [
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/RecursivePredicateCore.cs",
+          "destination": "sources/6b90ba87def2add3_RecursivePredicateCore.cs",
+          "bytes": 2749,
+          "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerCore.cs",
+          "destination": "sources/3f6f0033285086c6_ConsumerCore.cs",
+          "bytes": 7233,
+          "sha256": "3f6f0033285086c68a0deaa1312f4f3462624739a058e18d0017c0f629c3f891",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/SseConsumerFloat32.cs",
+          "destination": "sources/b7935db2bf1426ef_SseConsumerFloat32.cs",
+          "bytes": 1339,
+          "sha256": "b7935db2bf1426ef3e66fd11196b6311b560338db964d80fca1391743adda783",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/PredicateBoundaries.cs",
+          "destination": "sources/4cf62717fa66f5b7_PredicateBoundaries.cs",
+          "bytes": 675,
+          "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ApproachBoundaries.cs",
+          "destination": "sources/435db9436f6eb193_ApproachBoundaries.cs",
+          "bytes": 746,
+          "sha256": "435db9436f6eb1935f0580dd2b5ac55ed0d7d10290984464efea270f2eeac4b7",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandBoundaries.cs",
+          "destination": "sources/a8c368ceae9f31c5_CommandBoundaries.cs",
+          "bytes": 2012,
+          "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandQueueCore.cs",
+          "destination": "sources/1193a9117c49e1cd_CommandQueueCore.cs",
+          "bytes": 902,
+          "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/RecoveredCommandLeaves.cs",
+          "destination": "sources/01ed186088acfc5d_RecoveredCommandLeaves.cs",
+          "bytes": 3202,
+          "sha256": "01ed186088acfc5d7d31ed7ccd5bf5cbdb723d3d16b7f13367f102948347c8d8",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/CommandProducerCore.cs",
+          "destination": "sources/ec5bdcf1d5bea4ff_CommandProducerCore.cs",
+          "bytes": 4562,
+          "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/AfterNormalization.cs",
+          "destination": "sources/39b12721e174354e_AfterNormalization.cs",
+          "bytes": 556,
+          "sha256": "39b12721e174354e1d6f925f3daa47d4813e720e7b026af466a8832a081f27e4",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerQueueCore.cs",
+          "destination": "sources/a0b4fde334b54b34_ConsumerQueueCore.cs",
+          "bytes": 1245,
+          "sha256": "a0b4fde334b54b342580b82c68fa1d4a81b39fd870a932450b9e9b10f06e10b1",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/SseApproachFloat32.cs",
+          "destination": "sources/ba8c5086ca8ee243_SseApproachFloat32.cs",
+          "bytes": 2338,
+          "sha256": "ba8c5086ca8ee243ac37a6741ee7160340a0c68df7a25dae8a0165cdba57df05",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/reused/ConsumerBoundaries.cs",
+          "destination": "sources/e9cfc7b0203becfb_ConsumerBoundaries.cs",
+          "bytes": 1826,
+          "sha256": "e9cfc7b0203becfbfcad68447939f8266ee54230e488ce1db2f8b7bdf7e03e01",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-consumer-composition-cold-r1-20261028/tests/Program.cs",
+          "destination": "sources/5c5fc2db11a7bae1_Program.cs",
+          "bytes": 5666,
+          "sha256": "5c5fc2db11a7bae1cf6b52413dde36a877cc62ddfd9dcce118c1cabdcec2c7ea",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-after-normalization-consumer-composition-20261028/tests/Fixture.cs",
+          "destination": "sources/dd6023425f9a9258_Fixture.cs",
+          "bytes": 4849,
+          "sha256": "dd6023425f9a92584b5d4bb9b0640fe49fef6357473158ea8afcb0c2219a8512",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-consumer-composition-cold-r1-20261028/tests/KSkillLookupBridge.cs",
+          "destination": "sources/03970bb89c7351b2_KSkillLookupBridge.cs",
+          "bytes": 3988,
+          "sha256": "03970bb89c7351b2b0122065a7e2072efd40166c5cc87d9436920e0cb35dfe12",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/src/Mode0Lookup.cs",
+          "destination": "sources/3acf143edd8657eb_Mode0Lookup.cs",
+          "bytes": 2313,
+          "sha256": "3acf143edd8657ebffa337d2a3044c4b47daec7f83334121373592f8ccc1f95f",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillTypeQuery.cs",
+          "destination": "sources/44b2e23050b63d27_SkillTypeQuery.cs",
+          "bytes": 1613,
+          "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-skill-lookup-mode0-cold-r1-20261028/reused/SkillMapFind.cs",
+          "destination": "sources/a5f3305317a6f65a_SkillMapFind.cs",
+          "bytes": 2378,
+          "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88",
+          "link": null
+        },
+        {
+          "kind": "Compile",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/src/KSkillLeaves.cs",
+          "destination": "sources/7f12cbe9112ab8d7_KSkillLeaves.cs",
+          "bytes": 1333,
+          "sha256": "7f12cbe9112ab8d79b3555c1bcdfd16a7603015a40d3fe5ab69483b0a0301695",
+          "link": null
+        },
+        {
+          "kind": "None",
+          "origin": "gs-ai-kskill-field-leaves-cold-r1-20261028/evidence/source-scope.json",
+          "destination": "data/74513d092ebddca1_source-scope.json",
+          "bytes": 2917,
+          "sha256": "74513d092ebddca10650b353b4e1a3efd9cde69cf5a73cbfc96c28246a8683cb",
+          "link": "source-scope.json"
+        }
+      ]
+    }
+  ]
+}

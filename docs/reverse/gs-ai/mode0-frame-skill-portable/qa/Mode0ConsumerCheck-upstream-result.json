@@ -1,0 +1,108 @@
+{
+  "status": "PASS_PARTIAL_MODE0_CONSUMER_COMPOSITION",
+  "scenarios": 16,
+  "checks": 66,
+  "sameBacking": true,
+  "virtualSemanticsExplicitFixtures": true,
+  "gateDispatchExplicitFixtures": true,
+  "originalExecuted": false,
+  "productionAdapterProvided": false,
+  "rows": [
+    {
+      "name": "same-store-canonical-cache-hit-to-consumer-normalization",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "cache-virtual-zero-is-original-null-not-error",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "slot-map-miss-original-null",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "signed-level-negative-reject-original-null",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "cache-miss-remains-required-after-pop",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "unknown-manager-root-not-default-null",
+      "Lookups": 0,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "dead-skill-not-copy-or-null",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "missing-slot28-semantics-required",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "unknown-slot28-address-required",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "missing-consumer-virtual10-semantics-required",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "captured-cache-skill-not-replaced-by-callback-slot-change",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "lifetime-loss-during-slot28-requires-live-return-object",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "fresh-consumer-vtable-after-slot28-mutation",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "special-replacement-fresh-manager-root-stops-required-virtual20",
+      "Lookups": 2,
+      "Calls28": 2,
+      "Calls10": 3
+    },
+    {
+      "name": "special-replacement-unknown-new-manager-not-old-manager-reuse",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 3
+    },
+    {
+      "name": "missing-raw-cache-storage-is-not-cache-miss-null",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    }
+  ]
+}

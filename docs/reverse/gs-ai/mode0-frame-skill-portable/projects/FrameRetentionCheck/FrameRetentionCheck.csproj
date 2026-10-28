@@ -1,0 +1,54 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../../NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../sources/a8c368ceae9f31c5_CommandBoundaries.cs" />
+    <Compile Include="../../sources/1193a9117c49e1cd_CommandQueueCore.cs" />
+    <Compile Include="../../sources/ec5bdcf1d5bea4ff_CommandProducerCore.cs" />
+    <Compile Include="../../sources/c743e7a949883e99_ActiveSearchCore.cs" />
+    <Compile Include="../../sources/61e5c727744a8e77_SearchIndexLeaf.cs" />
+    <Compile Include="../../sources/6b90ba87def2add3_RecursivePredicateCore.cs" />
+    <Compile Include="../../sources/e710eef2024f6913_ActiveAttack2Core.cs" />
+    <Compile Include="../../sources/5939696753dd9a3d_SearchBoundaries.cs" />
+    <Compile Include="../../sources/13964d6f017631ca_GateBoundaries.cs" />
+    <Compile Include="../../sources/32d69210239d45c0_RegionUidCore.cs" />
+    <Compile Include="../../sources/9482eb7a5be86d57_PositionBoundaries.cs" />
+    <Compile Include="../../sources/aaac9373c29c073b_RecoveredAiCategoryLeaves.cs" />
+    <Compile Include="../../sources/4cf62717fa66f5b7_PredicateBoundaries.cs" />
+    <Compile Include="../../sources/6c96d9d3e5c04f12_NativeBoundaries.cs" />
+    <Compile Include="../../sources/849e068ba8264786_ContextReadMap.cs" />
+    <Compile Include="../../sources/176644f478af8b5a_RelatedObjectCore.cs" />
+    <Compile Include="../../sources/124866d65a72df72_PositionCore.cs" />
+    <Compile Include="../../sources/65cd5dfe46a6608c_CandidateGateCore.cs" />
+    <Compile Include="../../sources/5b2ff12baf17b320_RelationBoundaries.cs" />
+    <Compile Include="../../sources/45405778a4be1876_OrdinaryRelationCore.cs" />
+    <Compile Include="../../sources/910e8e33562f3d34_RecoveredAiScalarLeaves.cs" />
+    <Compile Include="../../sources/663426f6c6eaaaa6_UidBoundaries.cs" />
+    <Compile Include="../../sources/c9d423a9dd0b9f1b_TemplateLookup.cs" />
+    <Compile Include="../../sources/617aa2d1a9fa26fa_Program.cs" />
+    <Compile Include="../../sources/3067011610800a58_TickBridge.cs" />
+    <None Include="../../data/0d94860a97c0dc62_binding-map.json" Link="binding-map.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../sources/16dcbab0b6e2c735_Fixture.cs" />
+    <Compile Include="../../sources/88fb8d10cb931c82_Storage.cs" />
+    <Compile Include="../../sources/15b937158ac87c13_FrameRoots.cs" />
+    <None Include="../../data/12be55938d8ecde3_initial-table.json" Link="initial-table.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

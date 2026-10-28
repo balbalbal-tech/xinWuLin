@@ -1,0 +1,77 @@
+{
+  "status": "PASS_KSKILL_TWO_FULL_LEAVES_ONE_PARTIAL_BRANCH",
+  "scenarios": 22,
+  "checks": 74,
+  "fullNativeLeafBytes": 92,
+  "partialSourceFunctionBytes": 189,
+  "originalExecuted": false,
+  "productionAdapterProvided": false,
+  "rows": [
+    {
+      "name": "original-table-slot10-and-signed-return"
+    },
+    {
+      "name": "original-table-slot18-and-signed-return"
+    },
+    {
+      "name": "selector-sign-extension-edge-matrix"
+    },
+    {
+      "name": "level-selector-sign-extension-edge-matrix"
+    },
+    {
+      "name": "receiver-address-wrap64"
+    },
+    {
+      "name": "no-selector-bounds-added-negative-address-domain"
+    },
+    {
+      "name": "marker-nonzero-existing-nonzero-no-write"
+    },
+    {
+      "name": "negative-existing-is-nonzero"
+    },
+    {
+      "name": "new-object-path-required-before-marker-even-if-set"
+    },
+    {
+      "name": "marker-zero-required-and-not-set-to-one"
+    },
+    {
+      "name": "missing-marker-not-default-zero-or-success"
+    },
+    {
+      "name": "missing-leaf-field-not-default-zero"
+    },
+    {
+      "name": "dead-canonical-skill-required"
+    },
+    {
+      "name": "copy-same-address-not-canonical-object"
+    },
+    {
+      "name": "foreign-backing-rejected"
+    },
+    {
+      "name": "unknown-vptr-required-not-name-binding"
+    },
+    {
+      "name": "unknown-slot10-address-required"
+    },
+    {
+      "name": "unknown-slot18-address-required"
+    },
+    {
+      "name": "unknown-slot28-address-required"
+    },
+    {
+      "name": "captured-function-and-fresh-leaf-field"
+    },
+    {
+      "name": "leaf-reads-current-value-every-invocation"
+    },
+    {
+      "name": "marker-read-capture-does-not-reread"
+    }
+  ]
+}

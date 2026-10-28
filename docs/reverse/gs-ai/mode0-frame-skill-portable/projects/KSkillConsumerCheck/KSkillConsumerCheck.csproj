@@ -1,0 +1,45 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../../NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../sources/6b90ba87def2add3_RecursivePredicateCore.cs" />
+    <Compile Include="../../sources/3f6f0033285086c6_ConsumerCore.cs" />
+    <Compile Include="../../sources/b7935db2bf1426ef_SseConsumerFloat32.cs" />
+    <Compile Include="../../sources/4cf62717fa66f5b7_PredicateBoundaries.cs" />
+    <Compile Include="../../sources/435db9436f6eb193_ApproachBoundaries.cs" />
+    <Compile Include="../../sources/a8c368ceae9f31c5_CommandBoundaries.cs" />
+    <Compile Include="../../sources/1193a9117c49e1cd_CommandQueueCore.cs" />
+    <Compile Include="../../sources/01ed186088acfc5d_RecoveredCommandLeaves.cs" />
+    <Compile Include="../../sources/ec5bdcf1d5bea4ff_CommandProducerCore.cs" />
+    <Compile Include="../../sources/39b12721e174354e_AfterNormalization.cs" />
+    <Compile Include="../../sources/a0b4fde334b54b34_ConsumerQueueCore.cs" />
+    <Compile Include="../../sources/ba8c5086ca8ee243_SseApproachFloat32.cs" />
+    <Compile Include="../../sources/e9cfc7b0203becfb_ConsumerBoundaries.cs" />
+    <Compile Include="../../sources/5c5fc2db11a7bae1_Program.cs" />
+    <Compile Include="../../sources/dd6023425f9a9258_Fixture.cs" />
+    <Compile Include="../../sources/03970bb89c7351b2_KSkillLookupBridge.cs" />
+    <Compile Include="../../sources/3acf143edd8657eb_Mode0Lookup.cs" />
+    <Compile Include="../../sources/44b2e23050b63d27_SkillTypeQuery.cs" />
+    <Compile Include="../../sources/a5f3305317a6f65a_SkillMapFind.cs" />
+    <Compile Include="../../sources/7f12cbe9112ab8d7_KSkillLeaves.cs" />
+    <None Include="../../data/74513d092ebddca1_source-scope.json" Link="source-scope.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

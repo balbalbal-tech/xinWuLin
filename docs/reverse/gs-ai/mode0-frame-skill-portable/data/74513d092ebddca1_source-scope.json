@@ -1,0 +1,81 @@
+{
+  "originalElf": "cloudlane-task-native-inventory/derived.data",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "start": "0x69c01c",
+      "endExclusive": "0x69c17d",
+      "bytes": 353,
+      "sha256": "755f9fcd2ef527e34d756ef89e9b4b85e423c4c90f1124c444ec344ef638596b",
+      "calls": [
+        "69c032:\te8 63 56 01 00       \tcall   6b169a <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x78b8>",
+        "69c056:\te8 bf 56 01 00       \tcall   6b171a <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x7938>",
+        "69c070:\te8 f3 f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c08c:\te8 d7 f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c0a8:\te8 bb f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c0c4:\te8 9f f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c0e0:\te8 83 f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c0fc:\te8 67 f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c118:\te8 4b f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c134:\te8 2f f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c150:\te8 13 f1 da ff       \tcall   44b268 <memset@plt>",
+        "69c16a:\te8 19 52 01 00       \tcall   6b1388 <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x75a6>",
+        "69c178:\te8 ab f6 da ff       \tcall   44b828 <_Unwind_Resume@plt>"
+      ]
+    },
+    {
+      "start": "0x6b169a",
+      "endExclusive": "0x6b16b6",
+      "bytes": 28,
+      "sha256": "63f2cbd9c803b7ac65282e418dd4d8cf1cda017a794c83de1287caf541fe2b78",
+      "calls": []
+    },
+    {
+      "start": "0x6b13e4",
+      "endExclusive": "0x6b13ff",
+      "bytes": 27,
+      "sha256": "b65af05880f69808988f4e320a0c7a052665da1e2bc1f51a754b21ffc81126c6",
+      "calls": []
+    },
+    {
+      "start": "0x6b1400",
+      "endExclusive": "0x6b1441",
+      "bytes": 65,
+      "sha256": "e6d55cd685aa536519861e4ac64b6ff9d1edcdf1453a9ef0b7a59bca23dfbc92",
+      "calls": []
+    },
+    {
+      "start": "0x6aa77e",
+      "endExclusive": "0x6aa83b",
+      "bytes": 189,
+      "sha256": "c0a49cd6804ae96fa0fb5cd59199264cf075abaac26885bd97274444af59a13f",
+      "calls": [
+        "6aa7b3:\te8 fe b1 ff ff       \tcall   6a59b6 <_ZN10KMissleSetD1Ev@@Base+0x106c4>",
+        "6aa7fb:\te8 00 ba ff ff       \tcall   6a6200 <_ZN10KMissleSetD1Ev@@Base+0x10f0e>"
+      ]
+    }
+  ],
+  "table": {
+    "symbol": "_ZTV6KSkill",
+    "va": "0x1c228a0",
+    "fileOffset": "0x16228a0",
+    "length": 72,
+    "sha256": "8033c8d600c88bd38019d15fcc210cd2341272e72f1dbcd8466346564fa04ed1",
+    "words": [
+      "0x0",
+      "0x1c22950",
+      "0x69c17e",
+      "0x69c1fc",
+      "0x6b13e4",
+      "0x6b1400",
+      "0x6ab57e",
+      "0x6aa77e",
+      "0x6b1442"
+    ],
+    "addressPoint": "0x1c228b0",
+    "slot10": "0x6b13e4",
+    "slot18": "0x6b1400",
+    "slot28": "0x6aa77e",
+    "directRelocationsWithinTable": []
+  }
+}

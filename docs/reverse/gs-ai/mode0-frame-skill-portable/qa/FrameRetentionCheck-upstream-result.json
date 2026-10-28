@@ -1,0 +1,65 @@
+{
+  "status": "PASS_FRAME_RETENTION_PARTIAL_BOUNDARIES",
+  "scenarios": 11,
+  "checks": 44,
+  "actualFrameSourceReused": true,
+  "selectionAndMovementStillRequired": true,
+  "originalExecuted": false,
+  "rows": [
+    {
+      "name": "elapsed-equality-does-not-select",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "elapsed-above-threshold-enters-selection-required-rng",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "elapsed-below-threshold",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "fresh-second-f18-affects-threshold",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "threshold-multiply-wrap32",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "elapsed-subtract-wrap32",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "frame-reloads-global-root-each-invocation",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "frame-captures-root-before-mutating-GOT",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "missing-frame-memory-not-default-zero",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "caller-world-root-read-precedes-frame-global-root",
+      "Searches": 1,
+      "Distances": 1
+    },
+    {
+      "name": "missing-caller-root-is-not-skipped",
+      "Searches": 1,
+      "Distances": 1
+    }
+  ]
+}

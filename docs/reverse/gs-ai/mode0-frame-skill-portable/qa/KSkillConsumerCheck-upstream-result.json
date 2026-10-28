@@ -1,0 +1,115 @@
+{
+  "status": "PASS_KSKILL_LEAVES_MODE0_CONSUMER_PARTIAL",
+  "scenarios": 17,
+  "checks": 65,
+  "actualKSkillField10AndInitialized28": true,
+  "actualKSkillField18": true,
+  "sameBacking": true,
+  "gateDispatchExplicitFixtures": true,
+  "originalExecuted": false,
+  "productionAdapterProvided": false,
+  "rows": [
+    {
+      "name": "actual-initialized28-and-field10-consumer-normalizes",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "negative-marker-is-source-nonzero",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "uninitialized28-remains-required-not-marker-success",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "cache-miss-remains-required",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "unknown-real-table-pointer-rejected",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "unknown-slot28-not-default-success",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "unknown-slot10-not-default-type",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "dead-skill-is-not-recreated",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "signed-level-original-guard-null-no-leaf-called",
+      "Lookups": 1,
+      "Calls28": 0,
+      "Calls10": 0
+    },
+    {
+      "name": "missing-marker-fails-not-zero-default",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "captured-slot28-survives-pointer-mutation",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "captured-slot10-and-fresh-type-field",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "cache-change-after-marker-keeps-original-skill",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 1
+    },
+    {
+      "name": "lifetime-loss-after-marker-required",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    },
+    {
+      "name": "special-field18-id-reloads-manager-and-stops-slot20",
+      "Lookups": 2,
+      "Calls28": 2,
+      "Calls10": 3
+    },
+    {
+      "name": "replacement-uninitialized-does-not-fake-special-timing",
+      "Lookups": 2,
+      "Calls28": 2,
+      "Calls10": 3
+    },
+    {
+      "name": "actual-slot18-field-read-on-same-cached-skill",
+      "Lookups": 1,
+      "Calls28": 1,
+      "Calls10": 0
+    }
+  ]
+}

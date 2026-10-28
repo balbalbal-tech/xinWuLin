@@ -1,0 +1,38 @@
+{
+  "originalElf": "cloudlane-task-native-inventory/derived.data",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "start": "0x4d4a8a",
+      "endExclusive": "0x4d4a9e",
+      "bytes": 20,
+      "sha256": "9d43199a050ecc2733fc57538f7394b1f005d38e7fc5092e54876dec8c7db66c",
+      "calls": []
+    },
+    {
+      "start": "0x6c0140",
+      "endExclusive": "0x6c0686",
+      "bytes": 1350,
+      "sha256": "bdb6e6cc4f5f02f3f463c39db393c4fddda0177b5dffd6d513fc53edb0930323",
+      "calls": [
+        "6c01f4:\te8 07 4e c9 00       \tcall   1355000 <_Znam@@Base>",
+        "6c0202:\te8 b9 a3 00 00       \tcall   6ca5c0 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x2b6>",
+        "6c0267:\tff d0                \tcall   rax",
+        "6c02d9:\tff d0                \tcall   rax",
+        "6c0365:\te8 96 4c c9 00       \tcall   1355000 <_Znam@@Base>",
+        "6c0373:\te8 a8 a2 00 00       \tcall   6ca620 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x316>",
+        "6c03d8:\tff d0                \tcall   rax",
+        "6c044a:\tff d0                \tcall   rax",
+        "6c048b:\te8 e6 6f f1 ff       \tcall   5d7476 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa5ba8>",
+        "6c057b:\tff d3                \tcall   rbx",
+        "6c0599:\te8 62 4a c9 00       \tcall   1355000 <_Znam@@Base>",
+        "6c05a7:\te8 70 ba fd ff       \tcall   69c01c <_ZN10KMissleSetD1Ev@@Base+0x6d2a>",
+        "6c05b7:\te8 04 3e c9 00       \tcall   13543c0 <_ZdaPv@@Base>",
+        "6c05c5:\te8 5e b2 d8 ff       \tcall   44b828 <_Unwind_Resume@plt>",
+        "6c0625:\tff d3                \tcall   rbx",
+        "6c066e:\tff d0                \tcall   rax"
+      ]
+    }
+  ],
+  "staticOnly": true
+}
