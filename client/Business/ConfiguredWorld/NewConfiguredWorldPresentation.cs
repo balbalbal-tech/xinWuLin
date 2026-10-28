@@ -78,6 +78,12 @@ public partial class NewConfiguredWorldPresentation : Node3D
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetained2008(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.Retained2008ModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredRetained2008(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredRetained2006(row) &&
+                            choice.ModelPath == NewConfiguredPresentationPolicy.Retained2006ModelPath)
+                            closure = MobileBootstrapAssets.VerifyConfiguredRetained2006(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredRetained2007(row) &&
+                            choice.ModelPath == NewConfiguredPresentationPolicy.Retained2007ModelPath)
+                            closure = MobileBootstrapAssets.VerifyConfiguredRetained2007(project, CancellationToken.None);
                         else
                         {
                             var known = OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId) ??
@@ -161,6 +167,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
                     ResourceName = "wea_monster_10051_box", ModelPath = NewConfiguredPresentationPolicy.Retained2008LeftProp },
                     new NativeModelState { ModelId = 3082,
                     ResourceName = "wea_monster_10051_knife", ModelPath = NewConfiguredPresentationPolicy.Retained2008RightProp });
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2006(row))
+                actor.SetSourceProps(null, new NativeModelState { ModelId = 4410,
+                    ResourceName = "wea_npc_10202_hammer", ModelPath = NewConfiguredPresentationPolicy.Retained2006RightProp });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
                 actor.BindConfiguredRetained1184Body(row, closure);
@@ -170,6 +179,10 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 actor.BindConfiguredRetained2009Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2008(row))
                 actor.BindConfiguredRetained2008Body(row, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2006(row))
+                actor.BindConfiguredRetained2006Body(row, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2007(row))
+                actor.BindConfiguredRetained2007Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row))
             {
                 // Local body provenance only, not a wire-policy/save identity or

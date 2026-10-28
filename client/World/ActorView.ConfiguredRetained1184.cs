@@ -216,13 +216,15 @@ public partial class ActorView
                 !mesh.Node.Transform.IsEqualApprox(mesh.Transform)) return false;
         return true;
     }
-    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body();
+    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body() || HasConfiguredRetained2006Body() || HasConfiguredRetained2007Body();
     private bool HasConfiguredRetainedBodyRole(string role)
     {
         var owner = HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
             HasConfiguredRetained1185Body() ? _configuredRetained1185 :
             HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner :
-            HasConfiguredRetained2008Body() ? _configuredRetained2008!.BodyOwner : null;
+            HasConfiguredRetained2008Body() ? _configuredRetained2008!.BodyOwner :
+            HasConfiguredRetained2006Body() ? _configuredRetained2006!.BodyOwner :
+            HasConfiguredRetained2007Body() ? _configuredRetained2007 : null;
         if (owner is null) return false;
         foreach (var value in owner.Roles)
             if (value.Name == role) return RetainedRoleValid(owner.Body, owner.Root, value.Animation) &&
@@ -233,7 +235,7 @@ public partial class ActorView
     // Keep the established wrapper and generated method surface for existing consumers.
     private bool HasConfiguredRetained1184Role(string role) => HasConfiguredRetained1184Body() && HasConfiguredRetainedBodyRole(role);
     private bool AllowsConfiguredWulaiFallback() => !_configuredRetainedBodyWasBound &&
-        _configuredRetained1184 is null && _configuredRetained1185 is null && _configuredRetained2009 is null && _configuredRetained2008 is null && NativePresentation &&
+        _configuredRetained1184 is null && _configuredRetained1185 is null && _configuredRetained2009 is null && _configuredRetained2008 is null && _configuredRetained2006 is null && _configuredRetained2007 is null && NativePresentation &&
         ModelPath == NewWorldSourceMotionAssets.WulaiModel && RetainedLive(this) && RetainedLive(_model) && RetainedLive(_anim) &&
         IsAncestorOf(_model!) && _model!.IsAncestorOf(_anim!) && NewWorldSourceMotionAssets.ExactWulai(_model);
     private string ConfiguredRetainedRoleSource(string role) => HasConfiguredRetainedBody() ?
