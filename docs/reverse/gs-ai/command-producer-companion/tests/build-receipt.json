@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "target": "net8.0",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "explicitCompileWhitelist": true,
+  "emptyNuGetSources": true,
+  "noPackageDependencies": true,
+  "isolatedCopy": true,
+  "poisonAncestorFiles": [
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    "Directory.Packages.props"
+  ],
+  "poisonAncestorsImported": false,
+  "buildInputs": [
+    {
+      "path": "CommandProducer.Core.csproj",
+      "sha256": "80e5e5bddabe7ad74b912e078b3810832b47607c059cf63f9132ac679eeb324d"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    },
+    {
+      "path": "src/CommandBoundaries.cs",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "path": "src/CommandProducerCore.cs",
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f"
+    },
+    {
+      "path": "src/CommandQueueCore.cs",
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6"
+    },
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecoveredCommandLeaves.cs",
+      "sha256": "01ed186088acfc5d7d31ed7ccd5bf5cbdb723d3d16b7f13367f102948347c8d8"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "tests/CommandCheck.csproj",
+      "sha256": "b5743cbe91aa4ba5bb9ce9c3c99a8114360c8767f24e83b52953dd6dfb0141ec"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "c0eafa7d13ae64fd540f8985f3fad8ee6e17aad17dced6eb0909dc6d9e7a1b3d"
+    },
+    {
+      "path": "tests/CommandTrace.cs",
+      "sha256": "bc8b08a7f2c6b72bfcc58443ad91ac97fcbd490717949527ae072f5ff12a7215"
+    }
+  ],
+  "results": [
+    {
+      "path": "tests/pure-result.json",
+      "sha256": "4fd8816d2815a30111af9430a813159f261a3b19d99c1c72c9167c5c5be75a0a",
+      "isolatedCopyExactlyEqual": true
+    }
+  ],
+  "testFakeAndSnapshotScalarInLibrary": false,
+  "nativeHelpersUsed": false,
+  "nativeSuccessReturnAsserted": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "toolsInstalled": false,
+  "actualConsumptionOrSkillExecutionAsserted": false
+}

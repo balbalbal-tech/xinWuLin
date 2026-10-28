@@ -1,0 +1,27 @@
+{
+  "status": "EXACT_FROZEN_SOURCE_REUSE",
+  "files": [
+    {
+      "path": "reused/PredicateBoundaries.cs",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/PredicateBoundaries.cs",
+      "bytes": 675,
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "path": "reused/RecursivePredicateCore.cs",
+      "originPath": "gs-ai-recursive-predicate-companion-20261028/src/RecursivePredicateCore.cs",
+      "bytes": 2749,
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "path": "reused/RecoveredCommandLeaves.cs",
+      "originPath": "gs-ai-static-recovery-20261028-publish-phase2/payload/RecoveredCommandLeaves.cs",
+      "bytes": 3202,
+      "sha256": "01ed186088acfc5d7d31ed7ccd5bf5cbdb723d3d16b7f13367f102948347c8d8"
+    }
+  ],
+  "notes": [
+    "Pool4D4F3C has identical61 native bytes to4BB42E; same compiled pure lookup is reused under explicit matching layout interfaces.",
+    "AppendByteOffset stable snapshot scalar is reused only in tests; producer preserves three separate count reads so does not replace the wrapper with one snapshot."
+  ]
+}
