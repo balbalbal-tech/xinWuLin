@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "profile": "NEW-source1204-condition-binding-v1",
+  "questId": 1204,
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceTable": "quest_dialogue",
+  "stringTable": "string_text_list",
+  "languageField": "stringCN",
+  "conditionGroupId": 1204200,
+  "completeGroupCount": 1,
+  "lines": [
+    {
+      "dialogue": {
+        "dialogueId": 1204200,
+        "groupId": 1204200,
+        "title": "1",
+        "type": 0,
+        "who": 0,
+        "keep": 0,
+        "param": 0
+      },
+      "text": "[00fc00]PlayerName[-]：师傅，我已准备妥当了。",
+      "textSource": {
+        "table": "string_text_list",
+        "stringId": "137440157672",
+        "field": "stringCN",
+        "textSha256": "9bd866c7a0789892dd5635aba2156b65c4305200498ccab0825627de32042ced",
+        "canonicalRowSha256": "8b0fd46a7adbc31a973f3d70d71993578922a998a527f72d0b623195aaca28dd"
+      },
+      "sourceTitleNotUsedAsText": true
+    }
+  ],
+  "provenance": {
+    "decoderGitBlob": "55d4d00c5d26bab549cc598d2a311576e3bec233",
+    "tables": [
+      {
+        "table": "quest_dialogue",
+        "offset": 423379,
+        "storedSha256": "d1fb6da23e87209ba237219dae22e1bbe94851b03853c9fc5aa5765c10b402aa",
+        "compression": "deflate",
+        "decodedBytes": 424052,
+        "decodedSha256": "c84748d2c23284ddca3bc338315ba0f600ecf218e53a34923eeffc8352f32fac",
+        "declaredRows": 3194,
+        "decodedRows": 3194,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      {
+        "table": "string_text_list",
+        "offset": 912636,
+        "storedSha256": "2b8ec7a82304fbb67e681912b8dec00bd6bef89aba3498439d08dc8e7d7f94a8",
+        "compression": "deflate",
+        "decodedBytes": 11525512,
+        "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+        "declaredRows": 130767,
+        "decodedRows": 130767,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      }
+    ]
+  },
+  "executionPolicy": {
+    "originalScriptExecution": false,
+    "originalCareerSemanticsRecovered": false,
+    "NEWTestOnly": true
+  }
+}

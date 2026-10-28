@@ -14,14 +14,14 @@ public partial class NewConfiguredNpcReadView : Control
     public override void _Ready() { Ui.Fill(this); MouseFilter = MouseFilterEnum.Ignore; }
     public override void _ExitTree() { _model.Close(); _buttons.Clear(); }
 
-    public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null)
+    public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null, bool quest1204InspectionEnabled = false)
     {
         ArgumentNullException.ThrowIfNull(requestRead);
         // Rebuilding is not a user close: Main must keep its new menu token.
         ClearPanel();
         _model.Close();
         string prefabJson=NewConfiguredNpcReadAssets.ReadPrefabJson();
-        _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled, statusReasons);
+        _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled, statusReasons, quest1204InspectionEnabled);
         long generation = _model.Generation;
         try
         {

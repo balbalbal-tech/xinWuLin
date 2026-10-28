@@ -7,12 +7,13 @@ public sealed class NewConfiguredManualLevelClientState
 {
  private sealed record Issued(NewManualLevelRequest Request,NewManualClientContext Context,NewManualLevelState? Before,long At);
  private readonly TimeProvider clock;private readonly Dictionary<long,Issued> requests=new();private readonly HashSet<Guid> retired=new();
+ private bool genericTalk1204;
  private long local,server,sequence,promptAt;private string character="";private bool visualWanted;private NewManualLevelPrompt? prompt;private NewManualLevelState? promptState;
  public NewManualLevelState? Last{get;private set;}public bool Faulted{get;private set;}public bool ForegroundPending=>requests.Values.Any(x=>x.Request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm);public bool ConfirmPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Confirm);public bool ReadPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Read);
  public NewConfiguredManualLevelClientState(TimeProvider? time=null){clock=time??TimeProvider.System;}
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private bool Current(NewManualClientContext c)=>!Faulted&&c.LocalConnection==local&&c.ServerConnection==server&&local>0&&server>0&&c.MapId>0&&c.MapEpoch>0&&c.WorldRevision>0;
- public void Authenticate(NewManualClientContext c){if(c.LocalConnection<=local||c.ServerConnection<=0)throw new InvalidDataException("manual_client_new_authenticated_join");Invalidate();local=c.LocalConnection;server=c.ServerConnection;Faulted=false;}
+ public void Authenticate(NewManualClientContext c,bool genericTalk1204=false){if(c.LocalConnection<=local||c.ServerConnection<=0)throw new InvalidDataException("manual_client_new_authenticated_join");Invalidate();this.genericTalk1204=genericTalk1204;local=c.LocalConnection;server=c.ServerConnection;Faulted=false;}
  public void Invalidate(){RetirePrompt();requests.Clear();Last=null;character="";visualWanted=false;}
  private void RetirePrompt(){if(prompt is not null)retired.Add(prompt.Capability);prompt=null;promptState=null;}
  private NewManualLevelRequest? Issue(NewManualClientContext c,NewManualLevelOperation op,Guid token=default)
@@ -33,7 +34,7 @@ public sealed class NewConfiguredManualLevelClientState
  {
   var c=issued.Context;var q=issued.Request;
   if(s.Scope is null||s.Scope.CharacterId is null)throw new InvalidDataException("manual_client_scope_missing");
-  if(s.StorageSchemaVersion!=5||s.StorageProfile!=NewConfiguredManualLevelProtocol.StorageProfile||s.UiContractId!=NewConfiguredManualLevelProtocol.UiContractId||s.Policy!=NewConfiguredManualLevelProtocol.Policy||s.TableSha256!=NewConfiguredManualLevelProtocol.TableSha256||s.CreationSeedLevel!=1||s.DerivedLevel is <1 or >120||s.Earned<0||s.Spent<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.DerivedLevel==120&&s.NextCost is not null||s.DerivedLevel<120&&s.NextCost is not >0||s.Scope.CharacterId.Length is <1 or >128||character.Length>0&&s.Scope.CharacterId!=character||s.Scope.Connection!=server||s.Scope.MapId!=q.MapId||s.Scope.MapEpoch!=q.MapEpoch||s.Scope.WorldRevision!=q.WorldRevision||s.Scope.StoreRevision<0||!Hex(s.Scope.AggregateSha256))throw new InvalidDataException("manual_client_real_schema_owner_ledger_scope");
+  if(s.StorageSchemaVersion!=(genericTalk1204?8:5)||s.StorageProfile!=(genericTalk1204?NewGenericTalk1204Protocol.Mode:NewConfiguredManualLevelProtocol.StorageProfile)||s.UiContractId!=NewConfiguredManualLevelProtocol.UiContractId||s.Policy!=NewConfiguredManualLevelProtocol.Policy||s.TableSha256!=NewConfiguredManualLevelProtocol.TableSha256||s.CreationSeedLevel!=1||s.DerivedLevel is <1 or >120||s.Earned<0||s.Spent<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.DerivedLevel==120&&s.NextCost is not null||s.DerivedLevel<120&&s.NextCost is not >0||s.Scope.CharacterId.Length is <1 or >128||character.Length>0&&s.Scope.CharacterId!=character||s.Scope.Connection!=server||s.Scope.MapId!=q.MapId||s.Scope.MapEpoch!=q.MapEpoch||s.Scope.WorldRevision!=q.WorldRevision||s.Scope.StoreRevision<0||!Hex(s.Scope.AggregateSha256))throw new InvalidDataException("manual_client_real_schema_owner_ledger_scope");
   if(Last is{} old){if(s.Scope.StoreRevision<old.Scope.StoreRevision)return false;if(s.Scope.StoreRevision>old.Scope.StoreRevision&&(s.DerivedLevel<old.DerivedLevel||s.Spent<old.Spent||s.Earned<old.Earned||s.DerivedLevel==old.DerivedLevel&&s.Spent!=old.Spent||s.DerivedLevel>old.DerivedLevel&&s.Spent<=old.Spent))throw new InvalidDataException("manual_client_higher_revision_ledger_rollback");if(s.Scope.StoreRevision==old.Scope.StoreRevision&&(s.Scope.AggregateSha256!=old.Scope.AggregateSha256||s.DerivedLevel!=old.DerivedLevel||s.Earned!=old.Earned||s.Spent!=old.Spent||s.Available!=old.Available||s.NextCost!=old.NextCost))throw new InvalidDataException("manual_client_same_revision_equivocation");}
   return true;
  }
@@ -58,7 +59,7 @@ public sealed class NewConfiguredManualLevelClientState
   bool visible=visualWanted&&current.MapId==issued.Context.MapId&&current.MapEpoch==issued.Context.MapEpoch&&current.WorldRevision==issued.Context.WorldRevision;
   if(issued.Request.Operation==NewManualLevelOperation.Open)
   {
-   if(reply.Prompt is not{} p||p.Capability==Guid.Empty||retired.Contains(p.Capability)||p.ExpiresAfterMilliseconds is <=0 or >10000||p.Notice!=NewConfiguredManualLevelProtocol.Notice||state.DerivedLevel>=120)throw new InvalidDataException("manual_client_open_capability");
+   if(reply.Prompt is not{} p||p.Capability==Guid.Empty||retired.Contains(p.Capability)||p.ExpiresAfterMilliseconds is <=0 or >10000||p.Notice!=(genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice)||state.DerivedLevel>=120)throw new InvalidDataException("manual_client_open_capability");
    if(fresh&&visible){prompt=p;promptState=state;promptAt=clock.GetTimestamp();}
    else retired.Add(p.Capability);
   }

@@ -63,7 +63,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     {RequireGenericRootDeployment(deployment);if(prototypePolicy is not null&&!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return CreateInternal(directory,policy,position,registry,clock,prototypePolicy is not null,prototypePolicy,deployment);}
     public static FreshCombatQuestStore OpenGeneric(string directory,PinnedPolicy policy,All31Registry registry,G.Deployment deployment,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null,PrototypeRuntimePolicy? prototypePolicy=null)
     {RequireGenericRootDeployment(deployment);if(prototypePolicy is not null&&!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return OpenInternal(directory,policy,registry,faults,clock,prototypePolicy is not null,prototypePolicy,deployment);}
-    private static string SelectedProfile(bool field,PrototypeRuntimePolicy? p,G.Deployment? d)=>d is null?(p?.SaveProfile??(field?FieldProfile:Profile)):(p is null?GenericProfile:GenericProfile+"::"+p.SaveProfile);
+    private static string SelectedProfile(bool field,PrototypeRuntimePolicy? p,G.Deployment? d,bool career2Test=false)=>career2Test?GenericTalk1204Career2TestProfile:d is null?(p?.SaveProfile??(field?FieldProfile:Profile)):(p is null?GenericProfile:GenericProfile+"::"+p.SaveProfile);
     private static string SelectedLevelSource(bool generic)=>generic?Levels.Value.ActualSourceSha256:XinWuLin.NewManualLevel.LevelTable.SourceSha256;
     private static void RejectGenericFieldsOnLegacy(byte[] bytes,params string[] names)
     {using var doc=JsonDocument.Parse(bytes);foreach(var name in names)if(doc.RootElement.TryGetProperty(name,out _))throw new InvalidDataException("generic_fields_not_legacy_schema");}
@@ -72,9 +72,9 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     public static FreshCombatQuestStore CreateRuntimeField(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,true);
     public static FreshCombatQuestStore CreateRuntimePrototypeField(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,PrototypeRuntimePolicy prototypePolicy,TimeProvider? clock=null)
     {ArgumentNullException.ThrowIfNull(prototypePolicy);if(!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return CreateInternal(directory,policy,position,registry,clock,true,prototypePolicy);}
-    private static FreshCombatQuestStore CreateInternal(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? deployment=null)
+    private static FreshCombatQuestStore CreateInternal(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? deployment=null,bool career2Test=false)
     {
-        string profileName=SelectedProfile(field,prototypePolicy,deployment);if(field&&position.MapId!=(prototypePolicy?.MapId??3u))throw new InvalidDataException(prototypePolicy?.IsMapScopedV4==true?"field_profile_owned_map_only":"field_profile_map3_only");
+        string profileName=SelectedProfile(field,prototypePolicy,deployment,career2Test);if(field&&position.MapId!=(prototypePolicy?.MapId??3u))throw new InvalidDataException(prototypePolicy?.IsMapScopedV4==true?"field_profile_owned_map_only":"field_profile_map3_only");
         _=Levels.Value.At(1);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(policy);ValidatePosition(position);string root=CheckedRoot(directory);
         if(Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any())throw new InvalidDataException("quest_store_fresh_empty_directory_required_no_migration");
         QuestStoreDurability.PrepareNewDirectory(root);SyncDirectory(Path.GetDirectoryName(root)!);
@@ -82,7 +82,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         try
         {
             if(Directory.EnumerateFileSystemEntries(root).Any(p=>Path.GetFileName(p)!="combat-quest.lease"))throw new InvalidDataException("quest_store_creation_race");
-            var quest=QuestModel.CreateFreshSeed(policy);string id=Guid.NewGuid().ToString("N");
+            var quest=career2Test?CreateCareer2TestSeed(policy):QuestModel.CreateFreshSeed(policy);string id=Guid.NewGuid().ToString("N");
             var inventory=ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal);
             byte[] bytes=AggregateBytes(0,id,quest.Genesis.Name,position,inventory,quest,null,KillQuestProgress.Fresh,GuideQuestProgress.Fresh,ImmutableSortedDictionary<uint,CombatMutation>.Empty,0,profileName:profileName,genericDeployment:deployment);
             string aggregateHash=Codec.Hash(bytes);var record=NewRecord(0,ZeroHash,aggregateHash,quest.CheckpointSha256,QuestModel.InventorySha256(inventory),profileName,deployment is not null);
@@ -98,9 +98,9 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
     public static FreshCombatQuestStore OpenRuntimeField(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,true);
     public static FreshCombatQuestStore OpenRuntimePrototypeField(string directory,PinnedPolicy policy,All31Registry registry,PrototypeRuntimePolicy prototypePolicy,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
     {ArgumentNullException.ThrowIfNull(prototypePolicy);if(!prototypePolicy.OwnsRegistry(registry))throw new InvalidDataException("prototype_owned_policy_required");return OpenInternal(directory,policy,registry,faults,clock,true,prototypePolicy);}
-    private static FreshCombatQuestStore OpenInternal(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? deployment=null)
+    private static FreshCombatQuestStore OpenInternal(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults,TimeProvider? clock,bool field,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? deployment=null,bool career2Test=false)
     {
-        string profileName=SelectedProfile(field,prototypePolicy,deployment);string combatPolicy=prototypePolicy is null?(field?FieldCombatPolicySha256:CombatPolicySha256):PrototypeCombatPolicySha256(prototypePolicy);
+        string profileName=SelectedProfile(field,prototypePolicy,deployment,career2Test);string combatPolicy=prototypePolicy is null?(field?FieldCombatPolicySha256:CombatPolicySha256):PrototypeCombatPolicySha256(prototypePolicy);
         _=Levels.Value.At(1);ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(policy);string root=CheckedRoot(directory);
         if(!Directory.Exists(root))throw new InvalidDataException("quest_store_missing_not_auto_created");
         ValidateDirectory(root);byte[] preliminary=ReadFile(root,MarkerName,4096);if(deployment is null)RejectGenericFieldsOnLegacy(preliminary,"genericDeploymentSha256","genericPolicyVersion");var preMarker=Parse<Marker>(preliminary);
@@ -217,10 +217,10 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
         ValidatePosition(a.Position);if((marker.Profile==FieldProfile||prototypePolicy is not null)&&a.Position.MapId!=(prototypePolicy?.MapId??3u))throw Conflict(prototypePolicy?.IsMapScopedV4==true?"field_profile_owned_map_only":"field_profile_map3_only");var inventory=CheckedInventory(a.Inventory);
         if(QuestModel.InventorySha256(inventory)!=record.InventorySha256)throw new InvalidDataException("quest_store_inventory_identity");
         var state=QuestModel.Restore(policy,System.Text.Encoding.UTF8.GetBytes(a.QuestSnapshot.GetRawText()),record.QuestCheckpointSha256);
-        // The model exposes custom fixtures for tests; this store never admits them as a live profile
-        // or as a covert legacy XP/level/inventory import, even with internally consistent hashes.
+        // Only the explicitly selected fixed Career2 TEST profile differs from Career1 genesis.
+        // No arbitrary fixture or covert legacy XP/level/inventory import is admitted.
         var g=state.Genesis;
-        if(g.Name!="新侠客"||g.Level!=1||g.CareerEnum!=1||g.Sect!=0||g.InitialExperience!=0||g.Inventory.Count!=0)throw new InvalidDataException("quest_store_fresh_genesis_seed_required_no_import");
+        if(g.Name!="新侠客"||g.Level!=1||g.CareerEnum!=(marker.Profile==GenericTalk1204Career2TestProfile?2:1)||g.Sect!=0||g.InitialExperience!=0||g.Inventory.Count!=0)throw new InvalidDataException("quest_store_fresh_genesis_seed_required_no_import");
         if(a.Name!=state.Genesis.Name)throw new InvalidDataException("quest_store_name_not_single_authority");
         if(a.ConnectionGeneration<0||maps.Count>0&&a.ConnectionGeneration<1)throw Conflict("saved_connection_fence");ValidatePartitions(maps,combat,a.Position,registry,a.CharacterId,previousMaps,marker.Profile==FieldProfile,prototypePolicy);ValidateKillQuest(killQuest,combat,state,a.StoreRevision,policy,maps);
         ValidateGuideQuest(a.GuideQuest,killQuest,a.StoreRevision);

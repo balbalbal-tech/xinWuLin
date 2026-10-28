@@ -104,11 +104,14 @@ public partial class SourceScrollRegion : Control
     }
     public void RefreshBounds(){if(_content==null)return;Maximum=Math.Max(0,_origin.Y+SourcePrefabView.VisibleWidgetBounds(_content).End.Y-Size.Y);SetOffset(Offset);}
     public void SetOffset(float value){Offset=Math.Clamp(value,0,Maximum);if(_content!=null)_content.Position=_origin-new Vector2(0,Offset);Changed?.Invoke();}
+    // NEW wheel granularity: never jump across a small serialized viewport.
+    // Large regions retain the existing 90 local-unit notch; drag/factor handling is unchanged.
+    private static float WheelDistance(float viewportHeight)=>float.IsFinite(viewportHeight)&&viewportHeight>0?Math.Min(90f,viewportHeight*.5f):0f;
     public override void _GuiInput(InputEvent e)
     {
         if(e is InputEventMouseButton m)
         {
-            if(m.Pressed&&m.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp){RefreshBounds();SetOffset(Offset+(m.ButtonIndex==MouseButton.WheelDown?90:-90));AcceptEvent();}
+            if(m.Pressed&&m.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp){RefreshBounds();float step=WheelDistance(Size.Y);SetOffset(Offset+(m.ButtonIndex==MouseButton.WheelDown?step:-step));AcceptEvent();}
             if(m.ButtonIndex==MouseButton.Left){if(!m.Pressed&&_dragging&&Math.Abs(m.Position.Y-_dragStart)<6)Activated?.Invoke();_dragging=m.Pressed;if(m.Pressed){_dragStart=m.Position.Y;_offsetStart=Offset;}}
         }
         if(e is InputEventMouseMotion motion&&_dragging){SetOffset(_offsetStart+_dragStart-motion.Position.Y);AcceptEvent();}

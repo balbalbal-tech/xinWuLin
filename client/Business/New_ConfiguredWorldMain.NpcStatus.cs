@@ -21,7 +21,7 @@ public partial class NewConfiguredWorldMain
  }
  private bool ShowNpcStatus(NewConfiguredNpcReadResult menu,string? reasons)
  {
-  try{npcView.Show(menu,ReadNpc,position?.ClientMapId==1&&options?.QuestPolicy is not null,position?.ClientMapId==1&&AnyCombat,position?.ClientMapId==1&&options?.GuideEnabled==true,reasons);return true;}
+  try{npcView.Show(menu,ReadNpc,position?.ClientMapId==1&&options?.QuestPolicy is not null,position?.ClientMapId==1&&AnyCombat,position?.ClientMapId==1&&options?.GuideEnabled==true,reasons,position?.ClientMapId==1&&options?.GenericTalkEnabled==true);return true;}
   catch(Jianxia2.Client.UI.NewConfiguredNpcReadAssetException error)
   {
    // All three redraw paths retain the published local-art-failure boundary, never disconnect the world.

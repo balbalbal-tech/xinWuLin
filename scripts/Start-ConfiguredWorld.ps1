@@ -14,6 +14,9 @@ param(
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
     [switch]$NpcStatus,
+    [switch]$GenericTalk1204,
+    [string]$GenericDeployment = '',
+    [string]$GenericDialogue = '',
     [switch]$FieldAi,
     [switch]$FieldAiV2,
     [switch]$FieldAiV3,
@@ -29,6 +32,28 @@ $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
 if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit schema5 -ManualLevel; no profile or save migration.' }
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
+# Explicit source1204 fresh-character test, never selected by the ordinary two BAT defaults.
+$GenericArguments = @()
+if (($PSBoundParameters.ContainsKey('GenericDeployment') -or $PSBoundParameters.ContainsKey('GenericDialogue')) -and -not $GenericTalk1204) { throw '-GenericDeployment/-GenericDialogue require explicit -GenericTalk1204.' }
+if ($GenericTalk1204) {
+    if (-not $ManualLevel -or -not $All31Combat -or -not $All31SourceMotion) { throw '-GenericTalk1204 requires the existing server.bat/client.bat manual-level flags. Direct PowerShell callers must provide all three explicitly.' }
+    if ($FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $NpcStatus -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-GenericTalk1204 is a separate explicit fresh-character test; do not combine other opt-in profiles.' }
+    if ($StartMap -notin @(0,1)) { throw '-GenericTalk1204 creates its new character on source map1. Ordinary startup remains map25.' }
+    $StartMap = 1
+    if (-not $GenericDeployment) { $GenericDeployment = 'config/new-configured-world/quest1204-generic-fresh-deployment.v1.json' }
+    if (-not $GenericDialogue) { $GenericDialogue = 'config/new-configured-world/quest1204-source-condition-dialogue.v1.json' }
+    if (-not [IO.Path]::IsPathRooted($GenericDeployment)) { $GenericDeployment = Join-Path $Root $GenericDeployment }
+    if (-not [IO.Path]::IsPathRooted($GenericDialogue)) { $GenericDialogue = Join-Path $Root $GenericDialogue }
+    $GenericDeployment = [IO.Path]::GetFullPath($GenericDeployment)
+    $GenericDialogue = [IO.Path]::GetFullPath($GenericDialogue)
+    foreach ($sourceFile in @($GenericDeployment,$GenericDialogue)) {
+        if (-not (Test-Path -LiteralPath $sourceFile -PathType Leaf)) { throw "Source1204 binding input missing: $sourceFile" }
+        $sourceItem = Get-Item -LiteralPath $sourceFile
+        if (($sourceItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $sourceItem.Length -lt 1 -or $sourceItem.Length -gt 32768) { throw 'Source1204 inputs must be regular files of at most32KiB. Nothing was modified.' }
+    }
+    # Size is only a transport bound, not a fixed digest/format pin. Both typed source binders remain authoritative.
+    $GenericArguments = @('--configured-world-generic-talk','NEW-talk1204-career2-root-fresh-test-v1','--configured-world-generic-deployment',$GenericDeployment,'--configured-world-generic-dialogue',$GenericDialogue)
+}
 # Field AI is an explicit NEW isolated profile, never implied by ordinary manual-level startup.
 $FieldAiServerArguments = @()
 $FieldAiClientArguments = @()
@@ -159,7 +184,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map93-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map93-full-roster-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map93-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map93-full-roster-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-all31-manual-motion-schema5-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -181,6 +206,7 @@ if ($All31Combat) {
     $QuestArguments += @('--configured-world-all31-combat','NEW-all31-source-gated-combat-quest1201-1203-v1','--configured-world-all31-registry',$All31Registry)
 }
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
+$QuestArguments += $GenericArguments
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
@@ -243,14 +269,21 @@ if ($PlayerHealth) {
     Write-Host 'Reconnect full HP / no XP or item loss is a temporary NEW rule. HP is not written to the character save. Ordinary and field-only launch remain unchanged; no save migration/reset.'
     Write-Host "Explicit enabled player-health configuration (not modified): $PlayerHealthConfiguration"
 }
+if ($GenericTalk1204) {
+    Write-Host 'NEW source1204 test: independent fresh schema8 character, fixed Career2, level1 and map1. Ordinary two-BAT startup remains Quanzhou/map25. Existing saves are never reset.'
+    Write-Host 'Source career value4 is interpreted by an explicit NEW bitmask policy, not recovered original GS career semantics. Source NPC13154 -> NPC13421; full condition1204200 page ACK then explicit Submit awards70 XP once in the same root.'
+    Write-Host 'Opening, approaching or closing a dialogue does not complete it. Current-version reconnect resumes this separate test character; no old-save import is attempted.'
+    Write-Host "Source1204 deployment: $GenericDeployment"
+    Write-Host "Source1204 condition dialogue: $GenericDialogue"
+}
 if ($ManualLevel) {
-    if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
+    if (-not $GenericTalk1204 -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW manual-level + source-motion opt-in: independent fresh schema5 save/token; no old-save import or migration. Actual combined acceptance covers maps1/2 only, not a new all31 acceptance.' }
     Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
 }
 if ($Quest1201) {
     if ($All31Combat) {
         if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW separate31-map combat profile: source-gated6088 kill candidates;9 source-protected monsters remain read-only. Temporary HP100/damage25/cooldown750ms, source-permitted respawn30s; not original GS combat or balance.' }
-        if (-not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
+        if (-not $GenericTalk1204 -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'Same aggregate1201/1202/explicit Guide2 replacement1203 only on source map1. No original escort/battle story. Inactive-map combat clocks pause. Each map preserves HP/life across travel and restart.' }
     } elseif ($Guide1203) {
         Write-Host 'NEW TEST REPLACEMENT: source quest1203 original escort/combat story is NOT executed or recovered. Only explicit Guide2 location confirmation is implemented by temporary policy.'
         Write-Host 'Fresh separate schema2, map1 only. Genuine1201/1202 prerequisites, then explicit1203 confirmation and one650XP submit; total920. Old31/1201/1202 profiles and saves remain separate.'

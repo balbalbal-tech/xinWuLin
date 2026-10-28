@@ -1,9 +1,15 @@
+## 源任务1204：可选的新人物测试
+
+普通两 BAT 默认仍从泉州（地图25）进入。若明确测试 NEW Career2 / schema8 的源任务1204，依次运行 `server.bat -GenericTalk1204`、`client.bat -GenericTalk1204`，不重复添加 BAT 已固定的 All31/ManualLevel 开关。此入口使用独立新人物目录，不重置或迁移旧角色；真实玄慈→玄晦、完整条件对白末页确认后，明确提交仅奖励70经验一次。职业字段采用 NEW 位掩码约定，不冒称原 GS 语义。
+
+新目录、源配置、操作步骤及验证边界见 [source1204 新人物测试说明](docs/qa/generic1204-fresh-entry.md)。Windows BAT/PowerShell 实际运行未在云端验证。
+
 ## 当前 Windows 启动：只用 server / client（2026-10-27）
 
 项目根目录只保留 `server.bat` 和 `client.bat` 两个启动入口：先双击 `server.bat`，等待监听成功，再双击 `client.bat`。不再选择菜单；默认就是原菜单 **28** 的当前测试模式：31 图配置＋战斗＋源动作＋手动升级。仍需 Windows x64、.NET 8 SDK 和 Godot 4.6.3 **.NET 版**；首次启动会构建。
 
 - 两端直接调用原 `scripts/Start-ConfiguredWorld.ps1`，固定传入 `-All31Combat -All31SourceMotion -ManualLevel`；没有切到其他开发候选。
-- 仍用默认端口 **9007**、`runtime/saves-new-world-all31-manual-motion-schema5-v1` 和 `all31manuallevel.access-token`；已有同模式存档继续使用，不改名、不清空、不迁移其他旧档。首次角色默认从地图 1 开始。
+- 仍用默认端口 **9007**、`runtime/saves-new-world-all31-manual-motion-schema5-v1` 和 `all31manuallevel.access-token`；已有同模式存档继续使用，不改名、不清空、不迁移其他旧档。首次角色默认从泉州（地图 25）开始。
 - 31 图是当前配置范围，不是新增的全图联合验收：该组合此前的实际联合验收只覆盖地图 1/2；临时战斗/手动升级规则不是原 GS 成长与数值恢复。
 - 不要同时启动占用 9007 的旧模式。底层 PowerShell、内部构建/测试助手和历史资料保留；历史文档里已删除的 `Start-*.bat` 仅是旧入口说明，不再是当前启动指引。
 
