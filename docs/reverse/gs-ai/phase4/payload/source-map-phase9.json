@@ -1,0 +1,104 @@
+{
+  "phase": 9,
+  "status": "STATIC_RECOVERY_WITH_EXPLICIT_MISSING_SCRIPT_JOIN",
+  "sourceRevision": "balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "implementation": "RECOVERED_SCRIPT_AI.pseudo.cpp",
+  "pureScalarCode": "RecoveredScriptAiLeaves.cs",
+  "byteVerifier": "verify_phase9.py",
+  "sourceVerifier": "verify_phase9_config.py",
+  "byteEvidence": "evidence/phase9-native-map.json",
+  "configurationEvidence": "evidence/phase9-config-map.json",
+  "fixedScriptTreeAbsence": "evidence/phase9-script-tree.json",
+  "paths": [
+    {
+      "from": "npcs.txt one-based column53 行为树脚本",
+      "to": "template+154",
+      "status": "verified static field/hash path",
+      "addresses": [
+        "5f7c93",
+        "5f7cb2",
+        "5f7cb7"
+      ]
+    },
+    {
+      "from": "template+154 on reached creation tail",
+      "to": "OnCreate(actorIndex) via7edc15/f668a8",
+      "status": "verified static call path, success unobserved",
+      "addresses": [
+        "5ae395",
+        "5ae3aa",
+        "5ae3d8",
+        "7eddce",
+        "f672e0"
+      ]
+    },
+    {
+      "from": "AI32 107 rows",
+      "to": "brain script body",
+      "status": "unknown;101nonempty entries,75distinct paths absent from exact fixed subtree;6blank"
+    },
+    {
+      "from": "script initialization4b0a58",
+      "to": "export-table registration boundary",
+      "status": "verified static caller/table/function/name path",
+      "addresses": [
+        "4aff90",
+        "9918cc",
+        "991923",
+        "f68146",
+        "f68168"
+      ]
+    },
+    {
+      "from": "ChangeNpcToFight / AddUnitStates type7",
+      "to": "registry0..23 current pointer",
+      "status": "verified conditional installation; baseline unchanged",
+      "addresses": [
+        "e389ce",
+        "e389e9",
+        "e452df",
+        "e452fa",
+        "58b213"
+      ]
+    },
+    {
+      "from": "PushAiParam / ClearAiParam",
+      "to": "actor+1008 five-DWORD deque",
+      "status": "verified static wrapper and bounded deque operations",
+      "addresses": [
+        "9de05c",
+        "9de11a",
+        "58bd76",
+        "58be4c"
+      ]
+    },
+    {
+      "from": "SMAI17/18/19 queued idle",
+      "to": "command2 request near queued point",
+      "status": "verified static branch; native command execution separate priorPhase2",
+      "addresses": [
+        "566c42",
+        "566d40",
+        "566d52",
+        "566df7"
+      ]
+    },
+    {
+      "from": "missing OnCreate / runtime scripts",
+      "to": "specific SMAI/timers/graph/Unity scripts567..570",
+      "status": "unknown, no inference from names or type32"
+    }
+  ],
+  "tests": {
+    "pureAssertions": 713639,
+    "addedAssertions": 28899,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "originalExecuted": false
+  },
+  "productionBound": false,
+  "originalLuaExecuted": false,
+  "originalGraphRegistrationProven": false,
+  "frozenPhases1To3Unchanged": true
+}

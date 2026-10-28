@@ -1,0 +1,896 @@
+{
+  "status": "PASS",
+  "repository": "balbalbal-tech/gs",
+  "revision": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "repositoryPath": "settings/npcs.txt",
+  "gitBlob": "5e5d855977571fe3d577b615a24ab88ab1d15c57",
+  "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "bytes": 699994,
+  "columnsZeroBased": {
+    "AI类型": 23,
+    "行为树脚本": 52
+  },
+  "ai32Rows": [
+    {
+      "physicalLine": 4238,
+      "name": "青龙寨劫道山贼",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "16c09bf535ba80b189da8de2842f82cbd0c2ae1bf7d779efbfacc9f942ceefff"
+    },
+    {
+      "physicalLine": 4239,
+      "name": "青龙寨劫道小头目",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "801e283a25c088f0529baa25b8fd6c5b4a11a20c588e37a5fba920146d6e41fe"
+    },
+    {
+      "physicalLine": 4240,
+      "name": "镖车护卫",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "27c4695138acf13618f4269013e8b474e5f1def076c3c1d68b0ab5f07d31693a"
+    },
+    {
+      "physicalLine": 4241,
+      "name": "镖车护卫队长",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "cdfbf88fb756a8e3d4b9a9a9db552474ab66bd253f95e009f43e3139a160c9ed"
+    },
+    {
+      "physicalLine": 4242,
+      "name": "被护送的镖车",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "480acc491cafbe4464cf4ef02039973f23bd6c81d22c98b0e4e4b22269374636"
+    },
+    {
+      "physicalLine": 4265,
+      "name": "家丁",
+      "kindLiteral": "6",
+      "aiLiteral": "32",
+      "scriptPath": "",
+      "rowSha256ExcludingNewline": "2bf6793938546ce1c504517a35ac59a4422378920d6b552c16c6eb9560696e94"
+    },
+    {
+      "physicalLine": 4277,
+      "name": "骷髅王(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "728712dc0af906eb5c9c0646b4084529f9061b0fd9b90c5c405ea8dc33fb235c"
+    },
+    {
+      "physicalLine": 4278,
+      "name": "血魔人(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "3cf31f378df18f4d46cea4c28ab75c441b6f6d5828d0ab66a8b70f0dd174608f"
+    },
+    {
+      "physicalLine": 4281,
+      "name": "冷香菱(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "754cb799bc1854f5df2a3329e04fac692195bf7ced89db897de9c7ce8e5f1c68"
+    },
+    {
+      "physicalLine": 4282,
+      "name": "孽魂(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "9fbf45e72a026beacff7282b7440a2ef3df532631533f831b3d5eac9df5498a1"
+    },
+    {
+      "physicalLine": 4284,
+      "name": "天然呆(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "73f173da3a0974c02fbbfebfd89fcad40423657f05d09abd67e8e1104dbafae0"
+    },
+    {
+      "physicalLine": 4285,
+      "name": "憎恶(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "a83b30fd3e257e055d2d061a5169e8e13250649a185313dcacdf5c20bac5bbcc"
+    },
+    {
+      "physicalLine": 4287,
+      "name": "鬼将军(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "0b3f09afd4d587224f4b9712e0726703d8de65d7ad7d7bffe57dc4d5ddfff784"
+    },
+    {
+      "physicalLine": 4288,
+      "name": "风魂(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "84be5ce71f40c928b32760262f9bc1620668d2489c6303be57168b05829df95e"
+    },
+    {
+      "physicalLine": 4290,
+      "name": "冰原幻象(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "e81ca3a950bc901ffe08ad126fe16689a8665d6695213db1a9b19b7bd75affdf"
+    },
+    {
+      "physicalLine": 4291,
+      "name": "冰女(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss1_brain.lua",
+      "rowSha256ExcludingNewline": "62a78a630678a69cb780ade7deb9ec27ab635a51ec59cead10c19dbbcb4d0caf"
+    },
+    {
+      "physicalLine": 4294,
+      "name": "血爪(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinboss_brain.lua",
+      "rowSha256ExcludingNewline": "f5e85afd5c6b481a58465f6cf5d1854c3343af7ef5a84114fb2561e125db17aa"
+    },
+    {
+      "physicalLine": 4295,
+      "name": "怨鬼(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinxiaoboss_brain.lua",
+      "rowSha256ExcludingNewline": "cebbac738c312543655a4113ebc222b39ef4a7a0cd1d31e529d802fea21fc9c5"
+    },
+    {
+      "physicalLine": 4297,
+      "name": "牛头(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuboss1_brain.lua",
+      "rowSha256ExcludingNewline": "acb78c22c637eb1b47a3094916243f7650e2e4ebae2b4dd331e1d6aa8914129f"
+    },
+    {
+      "physicalLine": 4298,
+      "name": "马面(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuxiaoboss1_brain.lua",
+      "rowSha256ExcludingNewline": "36828d67829434fa0a9c2eb5f34fa73b97b473c2b11141865dded7e594a4f295"
+    },
+    {
+      "physicalLine": 4301,
+      "name": "镇墓将军(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "42f985bc93e2928e5a964d9e50a874a00707ba0d50604c8c2b77b7b3f59e0370"
+    },
+    {
+      "physicalLine": 4302,
+      "name": "镇墓统领(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "4c1e37d7bed05d75b78dc9da63f1d3cb2d15d16fd80d93a6e9ca2bfbb380fe4b"
+    },
+    {
+      "physicalLine": 4305,
+      "name": "幻武弓者金(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "ed1b2d03f4e0b0bd80eb348a94867b07b0c083c9ffebe8dc671c730c5c194f69"
+    },
+    {
+      "physicalLine": 4306,
+      "name": "幻武弓者蓝(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "23d68d872beda76773980ece44d3c40c9183e13854ba2481f9a9c776b79a3826"
+    },
+    {
+      "physicalLine": 4308,
+      "name": "天赤蝎(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "9c172ca26aa41061441c8a84c4b9e80e119ec58cab60cbdc2bdd452245f54fcc"
+    },
+    {
+      "physicalLine": 4309,
+      "name": "海蓝蝎(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "227b249f30ee5d829db0a5d7ba467bcf3a7e13d2e4db8813c2d1d8e772d1b53f"
+    },
+    {
+      "physicalLine": 4311,
+      "name": "兵马俑将军(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "1bac380860a7704a76dce7cb1f3936603e08985442582489f640c18f2d8eaf8b"
+    },
+    {
+      "physicalLine": 4312,
+      "name": "兵马俑统领(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "e3410963d0a0b80f890129f537b1e86a0dd55f30de0733d89ef2508081897088"
+    },
+    {
+      "physicalLine": 4314,
+      "name": "持弓兵马俑金(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "4a4e4f70bb99697e192f9314cb3db604cd9e832d4258bd01b944f919b5f6b16d"
+    },
+    {
+      "physicalLine": 4315,
+      "name": "持弓兵马俑蓝(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss2_brain.lua",
+      "rowSha256ExcludingNewline": "2c72a94ed1227ba239f9f8296580e16d89209ff6df48410cb1cc5910ff626c10"
+    },
+    {
+      "physicalLine": 4318,
+      "name": "古阳兽金(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinboss_brain.lua",
+      "rowSha256ExcludingNewline": "aa434b223aa5bed99e4166c21728a3b772530fc0440fa46394f1dc38aa02c9ef"
+    },
+    {
+      "physicalLine": 4319,
+      "name": "古阳兽蓝(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinxiaoboss_brain.lua",
+      "rowSha256ExcludingNewline": "f9555b181790a4b915da26466c617839e70a89c3c3264d12bea65d3bb326cde3"
+    },
+    {
+      "physicalLine": 4321,
+      "name": "镇墓兽金(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuboss2_brain.lua",
+      "rowSha256ExcludingNewline": "22450bcdd69174ba9a90281c7de9c04b97b9ec12257c0e9c9ac5c5758033a386"
+    },
+    {
+      "physicalLine": 4322,
+      "name": "镇墓兽蓝(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuxiaoboss2_brain.lua",
+      "rowSha256ExcludingNewline": "7b2eb8dc5bc34eb5c67886ddace09678ec268c9fe86399dbfb32e102f2176632"
+    },
+    {
+      "physicalLine": 4325,
+      "name": "智侠百晓生(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "19865de4c101467726b4ea54b95c5a762396f8a5a391724652021523e5212ae3"
+    },
+    {
+      "physicalLine": 4326,
+      "name": "九霞散人(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "1ab277e2382c2f449ed7e2e95a9c8f3a739442942125b2faccc954864b671b88"
+    },
+    {
+      "physicalLine": 4329,
+      "name": "义侠耿云飞(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "7b12798b99692489b169a3c872b614d031dced1735780d8a197b6f2287deafc7"
+    },
+    {
+      "physicalLine": 4330,
+      "name": "刀客(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "ab6d24da0f6b8d2b7e7eaf39ca04d4de3003197dc8e5fa006e89ce4bad140b8d"
+    },
+    {
+      "physicalLine": 4332,
+      "name": "信侠梁尚玉(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "43c48ed3525fd4ee65682149b2e9abd4892d84ca2be3046202ebeb0380c75e4f"
+    },
+    {
+      "physicalLine": 4333,
+      "name": "七色童子(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "eb249403cb0718f58dd038bfa2bc517514d8a68600121d782386ea8b2f6af6d9"
+    },
+    {
+      "physicalLine": 4335,
+      "name": "礼侠辛清冉(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "b36362514eef59f8880729feb45a9ad21fdfa64666bacafbbe4d6f4d3f675938"
+    },
+    {
+      "physicalLine": 4336,
+      "name": "大灰兔风(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "420bb7fef4a057913094a281d6e75955df75427dd43be3933e856088a56452f1"
+    },
+    {
+      "physicalLine": 4338,
+      "name": "仁侠韩世猛(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "753ed823b0cacab7d59b49fb6a63aabe1d27c947f7ab3d2b6b0dcf379f719b8c"
+    },
+    {
+      "physicalLine": 4339,
+      "name": "剑侠(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss3_brain.lua",
+      "rowSha256ExcludingNewline": "915d913897e6718fc4becd5b0ea9e0b18a376df1e204d4199be46e85d1a540ad"
+    },
+    {
+      "physicalLine": 4342,
+      "name": "白兔王(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinboss_brain.lua",
+      "rowSha256ExcludingNewline": "74dbdaf9fdc46c0349788a59466ff47812d8abf78cb6f5e7a5b0b15d7887e2db"
+    },
+    {
+      "physicalLine": 4343,
+      "name": "大白兔蓝(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinxiaoboss_brain.lua",
+      "rowSha256ExcludingNewline": "9caefe92eb0e88fc260cd6ee3b7957a9e5443313b3960662a3999f5d6b4570c2"
+    },
+    {
+      "physicalLine": 4345,
+      "name": "黑兔王(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuboss3_brain.lua",
+      "rowSha256ExcludingNewline": "37bb624857ed1fe9f1e2de7472712a72ce1288fbb51ec8a3381c823a4e843cc0"
+    },
+    {
+      "physicalLine": 4346,
+      "name": "大黑兔(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuxiaoboss3_brain.lua",
+      "rowSha256ExcludingNewline": "45333c7e4512dd986bffb722a62ba4e4bdc605882d58db2aa8d88f4a554cabbb"
+    },
+    {
+      "physicalLine": 4349,
+      "name": "雷神(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss_brain.lua",
+      "rowSha256ExcludingNewline": "19a4e3ed1b9e1b8a42dcf32b73c1bc153774783607a2e3bd93c6d12441e1fdc2"
+    },
+    {
+      "physicalLine": 4350,
+      "name": "天兵(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\leixiboss_brain.lua",
+      "rowSha256ExcludingNewline": "9dff1625d806c40e46e0b2aa402c67100397479e0e01e88b8cb21ed69c4d6134"
+    },
+    {
+      "physicalLine": 4353,
+      "name": "蚩火使者(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "801abd77ed738a56588369186857ac6fdd5441fefb554f5e9b4362a0137da2ad"
+    },
+    {
+      "physicalLine": 4354,
+      "name": "蚩火护法(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\huoxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "983a83a52a7bd293a6a29181d49e6e6d2c89ce4d1baa42935f99d28630a6f59e"
+    },
+    {
+      "physicalLine": 4356,
+      "name": "蛇妖(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "4312f57544b6064152b688fec9b7057d6a7e0095b616d2d95b0bfec6ffda94c4"
+    },
+    {
+      "physicalLine": 4357,
+      "name": "血鳞毒蟒(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\duxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "c31ec3a2483b49676260905931baaeea361671c4c8722c0dd7bda5b7ee06d297"
+    },
+    {
+      "physicalLine": 4359,
+      "name": "李逵(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "09df7e415290a0d2bf9306d80ae11242e171475aa1a0e6b41dc8bf43a16c8a0c"
+    },
+    {
+      "physicalLine": 4360,
+      "name": "大黑熊(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fengxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "cb2d0efc70ee7b82a4840f730f406a85eb5bb8738906341ee2d1e314a32ffe84"
+    },
+    {
+      "physicalLine": 4362,
+      "name": "琵琶仙(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "6b2a95a1347f44a6947acb942ef7d65a337de88f51cb876d2741e1b50fe0a288"
+    },
+    {
+      "physicalLine": 4363,
+      "name": "女琴仙(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\bingxiboss_brain.lua",
+      "rowSha256ExcludingNewline": "5bf78a421f13712c5ece496f9eacf189319a5d2563b2f463b252591a02de0377"
+    },
+    {
+      "physicalLine": 4366,
+      "name": "狼王(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinboss_brain.lua",
+      "rowSha256ExcludingNewline": "86ba78d7b209b58dcc09b3b9dd4f57f608ebe29b617d95a4f523e5a31d27c846"
+    },
+    {
+      "physicalLine": 4367,
+      "name": "苍狼(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\tujinxiaoboss_brain.lua",
+      "rowSha256ExcludingNewline": "824cbbc250c5737599f32815093cfe236146e02fd256a3a7d7be3c12f02229d4"
+    },
+    {
+      "physicalLine": 4369,
+      "name": "黄虎王(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuboss_brain.lua",
+      "rowSha256ExcludingNewline": "e3cbb0a290b8ca5b8424620bbefd7592334a7c3eb211fd6ea125cdc224cf8cb7"
+    },
+    {
+      "physicalLine": 4370,
+      "name": "橙虎(召唤)",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\jingjitaixu\\fangyuxiaoboss_brain.lua",
+      "rowSha256ExcludingNewline": "7779ff13682f97f80d057c7fc6682e6bbffa7354a26e5434950bb5ec4c9f45bf"
+    },
+    {
+      "physicalLine": 4397,
+      "name": "琉羽",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\liuyu_brain.lua",
+      "rowSha256ExcludingNewline": "a58a7ca9ec52c1f2646f69210668268386a8730779ac59d0791d7d153a3c21bc"
+    },
+    {
+      "physicalLine": 4398,
+      "name": "苏璃",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\suli_brain.lua",
+      "rowSha256ExcludingNewline": "00b29343f9f4c9722d17cdf37f3bc34d5e1bd8b6be8fa256e0984bebe33712b9"
+    },
+    {
+      "physicalLine": 4399,
+      "name": "谢霜云",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\xieshuangyun_brain.lua",
+      "rowSha256ExcludingNewline": "b44b817a719af605c3d9b4b04351c72147760c579b833ecc2c54c1fc22441080"
+    },
+    {
+      "physicalLine": 4400,
+      "name": "萧清",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\xiaoqing_brain.lua",
+      "rowSha256ExcludingNewline": "1944b3ce47d691e823b02fdb03981ab6393b95d8e699f81c8a8472a54e796199"
+    },
+    {
+      "physicalLine": 4401,
+      "name": "冷焱",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\lengyan_brain.lua",
+      "rowSha256ExcludingNewline": "19222bae4164cf24e5fa4b552cf7c61333b5917b9079a09946e9ad65ed5ac82e"
+    },
+    {
+      "physicalLine": 4402,
+      "name": "顾清泠",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\guqingling_brain.lua",
+      "rowSha256ExcludingNewline": "79c865e24f4b6e488494a067eadec58d2c43c3ffda7763037d42dd8e06b8d7bd"
+    },
+    {
+      "physicalLine": 4403,
+      "name": "白诡",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\baigui_brain.lua",
+      "rowSha256ExcludingNewline": "2e5df7f10a0e0491f10367c83c9e56b380004dabc6891f05f8adb926c012c2e6"
+    },
+    {
+      "physicalLine": 4404,
+      "name": "白逸",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\baiyi_brain.lua",
+      "rowSha256ExcludingNewline": "6aba78f6e4b9cd32f0dfd4b7733f72e5587158be44e934ed03b8a949bd2ca5b0"
+    },
+    {
+      "physicalLine": 4405,
+      "name": "渡厄",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\due_brain.lua",
+      "rowSha256ExcludingNewline": "3ce073d9cc8e919f427e6be0f82467783482f859bde1d6ccf1258753ce3fb292"
+    },
+    {
+      "physicalLine": 4406,
+      "name": "渡苦",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\duku_brain.lua",
+      "rowSha256ExcludingNewline": "187b8242a17ac73acfe8cb55a26ea89bbd677e1c678a0fff33be0f4e5def65d1"
+    },
+    {
+      "physicalLine": 4407,
+      "name": "沈朔风",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\shenshuofeng_brain.lua",
+      "rowSha256ExcludingNewline": "a3340a9ead5281e5c16aa0ad3cb006b48015ae675478a76711e631cf95f20107"
+    },
+    {
+      "physicalLine": 4408,
+      "name": "顾雁回",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\guyanhui_brain.lua",
+      "rowSha256ExcludingNewline": "4bab90ef1aa645969eadf11d263ee170777bed2570255929b2a1e27ef1b6eed2"
+    },
+    {
+      "physicalLine": 4409,
+      "name": "杨铠",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\yangkai_brain.lua",
+      "rowSha256ExcludingNewline": "142196981f6c375e1511c5e50ae023a4a7292288e2b8b2af09dbcbd08b82bdc3"
+    },
+    {
+      "physicalLine": 4410,
+      "name": "杨乐心",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\yanglexin_brain.lua",
+      "rowSha256ExcludingNewline": "cd60cb520daa9f17598f4b9c78e0f4f9c661cce5418b59212e66005359da15c3"
+    },
+    {
+      "physicalLine": 4411,
+      "name": "穆子衿",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\muzijin_brain.lua",
+      "rowSha256ExcludingNewline": "6847074582e9327b74e24b78d31a670e29c3e101e1c7a1e36a7be94560417c70"
+    },
+    {
+      "physicalLine": 4412,
+      "name": "宜修",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\yixiu_brain.lua",
+      "rowSha256ExcludingNewline": "df8b79e6761363fe8a836dc1e786e628c08953182f08a2f64d8688d25753e16e"
+    },
+    {
+      "physicalLine": 4413,
+      "name": "宜平",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\yiping_brain.lua",
+      "rowSha256ExcludingNewline": "ed23a3523408dd0c8839642d99ad437159b3c0c22f75c038576999fda8864b5b"
+    },
+    {
+      "physicalLine": 4414,
+      "name": "龙半云",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\longbanyun_brain.lua",
+      "rowSha256ExcludingNewline": "2a4db272d7181b3da33eaed921193b4a4dafdd1f0004e799b5a498fd8b72973b"
+    },
+    {
+      "physicalLine": 4415,
+      "name": "龙修远",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\longxiuyuan_brain.lua",
+      "rowSha256ExcludingNewline": "29c6004510ef47c64fe047882dba2e2a2ab6c251a29a961cc4977a38b7b16521"
+    },
+    {
+      "physicalLine": 4416,
+      "name": "江源",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\jiangyuan_brain.lua",
+      "rowSha256ExcludingNewline": "e233aa36b9c1aa70439533d56035ddf21a45f88c34a02ecfa3be055940ca2104"
+    },
+    {
+      "physicalLine": 4417,
+      "name": "叶聿尘",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\yeyuchen_brain.lua",
+      "rowSha256ExcludingNewline": "9a26f2fc2c5dad1542fec674b9162587cb6c9fe4fa07ee79119d451fef2bf80f"
+    },
+    {
+      "physicalLine": 4431,
+      "name": "鬼王",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\guiwang_brain.lua",
+      "rowSha256ExcludingNewline": "baa27a631e51064abe2b0f7fcedb0ab490fceb0da5279b77f98efee510dd171e"
+    },
+    {
+      "physicalLine": 4456,
+      "name": "同心阵-秋若水",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\qiuruoshui_brain.lua",
+      "rowSha256ExcludingNewline": "6d7270611b638aeddcb9763f9e54e87c2b499ddb2ea6ca18935242b8aec5fb0d"
+    },
+    {
+      "physicalLine": 4463,
+      "name": "嗜血罗刹",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\juqing\\shixueluosha_brain.lua",
+      "rowSha256ExcludingNewline": "75dc92269ca07286d813659ec26447de4f70beb8f663ffa891e516738070e27d"
+    },
+    {
+      "physicalLine": 4478,
+      "name": "单人琉羽",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\liuyu_brain.lua",
+      "rowSha256ExcludingNewline": "547c1d6e9ddf5cdf359aed8740c5e48cffb4174dcf666be5bd0ef1a376ab13ab"
+    },
+    {
+      "physicalLine": 4479,
+      "name": "单人苏璃",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\suli_brain.lua",
+      "rowSha256ExcludingNewline": "dc006adcafbb1973ef73d4de483e54153f61abd06c4d2c64de7c52ca25b942de"
+    },
+    {
+      "physicalLine": 4480,
+      "name": "单人谢霜云",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\xieshuangyun_brain.lua",
+      "rowSha256ExcludingNewline": "29a2f8354737bfffa3fd04716504e8ed580fc5b64fb587d7e741a19044eeb567"
+    },
+    {
+      "physicalLine": 4481,
+      "name": "单人萧清",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\xiaoqing_brain.lua",
+      "rowSha256ExcludingNewline": "40ce41070f4b576c7e81414b44285a2f24ce75ef91456fa33f1f7a4084eade09"
+    },
+    {
+      "physicalLine": 4482,
+      "name": "单人冷焱",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\lengyan_brain.lua",
+      "rowSha256ExcludingNewline": "11985fcfff087ca67bffb38c5dc8312c6d687eb0f708b05e74eb7df05879218b"
+    },
+    {
+      "physicalLine": 4483,
+      "name": "单人顾清泠",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\guqingling_brain.lua",
+      "rowSha256ExcludingNewline": "965693fc5dd25ad82c0b4fbb0576e58c591873b114918ce876cb511c6a9155fc"
+    },
+    {
+      "physicalLine": 4484,
+      "name": "单人白诡",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\baigui_brain.lua",
+      "rowSha256ExcludingNewline": "3d4473ed8edcc498c8ff38fe87dfc8a1f7d9d55b6f1da7ae8c35bf66253427f5"
+    },
+    {
+      "physicalLine": 4485,
+      "name": "单人白逸",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\baiyi_brain.lua",
+      "rowSha256ExcludingNewline": "17ec2d02f22eca7ea556a760e2d49dfaef367ec64274f697d8df59c973fa248a"
+    },
+    {
+      "physicalLine": 4486,
+      "name": "单人渡厄",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\due_brain.lua",
+      "rowSha256ExcludingNewline": "762aab80c4bba011eea37da47cf4a7c136f6e144a73fa149148611d0a5b46fc9"
+    },
+    {
+      "physicalLine": 4487,
+      "name": "单人渡苦",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\duku_brain.lua",
+      "rowSha256ExcludingNewline": "462fcccb33f3ca170b3199c1e6fd54d25025f06958ceab1ba4467dcac370d2df"
+    },
+    {
+      "physicalLine": 4488,
+      "name": "单人沈朔风",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\shenshuofeng_brain.lua",
+      "rowSha256ExcludingNewline": "c432b40c6c83348ab9acc9b6ca68a8a5ff6a3f9e29cf740a725a3b55c544398a"
+    },
+    {
+      "physicalLine": 4489,
+      "name": "单人顾雁回",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\guyanhui_brain.lua",
+      "rowSha256ExcludingNewline": "5cd542a2fdb437793d5c69dbaa33ba4185d451674ac684a7dc94c1ab43d8b65b"
+    },
+    {
+      "physicalLine": 4490,
+      "name": "单人杨铠",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\yangkai_brain.lua",
+      "rowSha256ExcludingNewline": "28481becf8c07a23e2410ac9c0dc443ebc1bc21f9ec3ee19e5a6ae0d6d3b3de5"
+    },
+    {
+      "physicalLine": 4491,
+      "name": "单人杨乐心",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\yanglexin_brain.lua",
+      "rowSha256ExcludingNewline": "8fa5d3372526a2a58c7acb4de7ea8a83fec5d1af4c93b92491008b3f100ad87d"
+    },
+    {
+      "physicalLine": 4492,
+      "name": "单人穆子衿",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\muzijin_brain.lua",
+      "rowSha256ExcludingNewline": "a5a8c4aa159ad644a06f67f0338bfedbac5aba477feced662910a4d7ac6a70db"
+    },
+    {
+      "physicalLine": 4493,
+      "name": "单人宜修",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\yixiu_brain.lua",
+      "rowSha256ExcludingNewline": "714172b8c0d1ea9fec7518253e1f5f866ee801da887aa27b081c1a1f5b27866f"
+    },
+    {
+      "physicalLine": 4494,
+      "name": "单人宜平",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\yiping_brain.lua",
+      "rowSha256ExcludingNewline": "27f471d84963b18d7cf310decb30256ca748944461dcf2d42dc10c270647b78c"
+    },
+    {
+      "physicalLine": 4495,
+      "name": "单人龙半云",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\longbanyun_brain.lua",
+      "rowSha256ExcludingNewline": "2bd853cbac561060ded8189228898b9fec97863a412bf62b75d0092842c9b639"
+    },
+    {
+      "physicalLine": 4496,
+      "name": "单人龙修远",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\longxiuyuan_brain.lua",
+      "rowSha256ExcludingNewline": "8593db533cb874510acedc43ea47f510dbfa14dd278eeda99c105de42e4a5ae7"
+    },
+    {
+      "physicalLine": 4497,
+      "name": "单人江源",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\jiangyuan_brain.lua",
+      "rowSha256ExcludingNewline": "a41daffd25deb04846e7238f4c4f7f1eb3352e1d6754face2d45efe0da407042"
+    },
+    {
+      "physicalLine": 4499,
+      "name": "单人鬼王",
+      "kindLiteral": "0",
+      "aiLiteral": "32",
+      "scriptPath": "\\script\\ai\\brain\\danrentongxin\\guiwang_brain.lua",
+      "rowSha256ExcludingNewline": "fad6b5079fe45f66693d7a2c0187f541dcb12bc1af8fb76a5a59123093e778e1"
+    }
+  ],
+  "otherAiRowsWithScript": [
+    {
+      "physicalLine": 4396,
+      "name": "蝶衣",
+      "kindLiteral": "6",
+      "aiLiteral": "2",
+      "scriptPath": "\\script\\ai\\brain\\tongxin\\dieyi_brain.lua",
+      "rowSha256ExcludingNewline": "68a40d9d7568a8914e107b57e9d0b57d89101243e86fbc370d9a0b1d4a5bff52"
+    }
+  ],
+  "counts": {
+    "ai32": 107,
+    "ai32ScriptNonempty": 101,
+    "ai32ScriptEmpty": 6,
+    "uniqueAi32ScriptPaths": 75
+  },
+  "nonemptyScriptCountsByLiteralAi": {
+    "32": 101,
+    "2": 1
+  },
+  "scope": "exact same-commit source fields only; no loaded runtime assertion",
+  "treeEvidence": "phase9-script-tree.json: fixed recursive tree absence only, not deployed archive absence",
+  "originalExecuted": false,
+  "fullOriginalTablePublished": false,
+  "unityJoinUnknown": true
+}
