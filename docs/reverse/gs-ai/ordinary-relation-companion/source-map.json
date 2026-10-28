@@ -1,0 +1,742 @@
+{
+  "status": "STATIC_ORDINARY_RELATION_COMPANION_PHASE16",
+  "originalRepo": "balbalbal-tech/gs",
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "derivedElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceSpans": [
+    {
+      "method": "Relation4C8DC8",
+      "status": "compiled control flow",
+      "start": "0x4c8dc8",
+      "endExclusive": "0x4c8f09",
+      "bytes": 321,
+      "fileOffset": "0xc8dc8",
+      "sha256": "c3d1a53efb1376152007a855db6c8dfcb74b6e59f3f50eeb1c2e077023f3cf52",
+      "asmFile": "evidence/4c8dc8.asm",
+      "asmSha256": "eec4e808e48c647709e7f4a7624b4d1b04ad91992d462da4c1103ef1af31d8b3"
+    },
+    {
+      "method": "ContextRelation96A358",
+      "status": "compiled control flow",
+      "start": "0x96a358",
+      "endExclusive": "0x96a490",
+      "bytes": 312,
+      "fileOffset": "0x56a358",
+      "sha256": "8658b70dd9175ce1389b8d934fc0f580f43ce98b79b56f1276c9d14975cfe999",
+      "asmFile": "evidence/96a358.asm",
+      "asmSha256": "6b9f8e550ee685e40f00f2d24d1dbd7ca164af901f7443616c0c85c65144dfa2"
+    },
+    {
+      "method": "PairKey96A6E6",
+      "status": "compiled control flow",
+      "start": "0x96a6e6",
+      "endExclusive": "0x96a73f",
+      "bytes": 89,
+      "fileOffset": "0x56a6e6",
+      "sha256": "4f804eeffbab61593084a128b7d09a9eb54f33d75386f653509451647aa5387d",
+      "asmFile": "evidence/96a6e6.asm",
+      "asmSha256": "bb6d043fcad5af742c46d850edea9f740d588d02a7f6e65ae64d7fd8de2023c4"
+    },
+    {
+      "method": "ContextIndex4B9EDC",
+      "status": "required adapter, known getter contract",
+      "start": "0x4b9edc",
+      "endExclusive": "0x4b9eed",
+      "bytes": 17,
+      "fileOffset": "0xb9edc",
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1",
+      "asmFile": "evidence/4b9edc.asm",
+      "asmSha256": "f7cc4d1e82661f32009eb94949399d624b6f41d32b62710dc2e832f982afb5e9"
+    },
+    {
+      "method": "Fallback95D242",
+      "status": "required adapter, known getter contract",
+      "start": "0x95d242",
+      "endExclusive": "0x95d253",
+      "bytes": 17,
+      "fileOffset": "0x55d242",
+      "sha256": "37690b08a1dff387952d4df479babfdd7cd64f9a9a88ac223d930b0b72247246",
+      "asmFile": "evidence/95d242.asm",
+      "asmSha256": "e090163d248aaca641914611d2f7f20afec414c73c86685d5f76ee362d0067b2"
+    },
+    {
+      "method": "IteratorEquals970528",
+      "status": "required adapter, known nonmutating leaf contract",
+      "start": "0x970528",
+      "endExclusive": "0x97054a",
+      "bytes": 34,
+      "fileOffset": "0x570528",
+      "sha256": "3b5adda77ff3a4362d1b05cc9a75e202c01d379e7fdf7ac9f8eb8141cf1e9e59",
+      "asmFile": "evidence/970528.asm",
+      "asmSha256": "21772fd38e1bbb4a40eec89b08f40943883432d25d8028ab4ffe50e7f8b9a79e"
+    },
+    {
+      "method": "Dereference97054A",
+      "status": "required adapter, known nonmutating leaf contract",
+      "start": "0x97054a",
+      "endExclusive": "0x97055f",
+      "bytes": 21,
+      "fileOffset": "0x57054a",
+      "sha256": "83736b72a7cd0643225bd87000f16b50a78de2e22734a805e7549664ccb44943",
+      "asmFile": "evidence/97054a.asm",
+      "asmSha256": "df745952bb5b5bc914ef26f1102f1a5f97c02121a204c6ad7c1265609f89eda0"
+    },
+    {
+      "method": "Find9704E8",
+      "status": "required adapter, bounded wrapper; inner tree unresolved",
+      "start": "0x9704e8",
+      "endExclusive": "0x97050d",
+      "bytes": 37,
+      "fileOffset": "0x5704e8",
+      "sha256": "bde920e3911189a739dec0bfe8cce48ac3975cb2e6ab1ce93e5d133877ba2465",
+      "asmFile": "evidence/9704e8.asm",
+      "asmSha256": "30edf2857e8649075068833a61ba55c3a34862a4f8a05807a54589dcdbf30b54"
+    },
+    {
+      "method": "End97050E",
+      "status": "required adapter, bounded wrapper; inner tree unresolved",
+      "start": "0x97050e",
+      "endExclusive": "0x970528",
+      "bytes": 26,
+      "fileOffset": "0x57050e",
+      "sha256": "399bb4890cca63d0b4d1376fa0ee56d00f017689be5449adf6f95554906ec3f1",
+      "asmFile": "evidence/97050e.asm",
+      "asmSha256": "cea1ceedbf330b663853674a97f41038d3ed66952f615046b4e1920c1c1c1b6d"
+    },
+    {
+      "method": "Erase970560",
+      "status": "required adapter, bounded wrapper; inner tree unresolved",
+      "start": "0x970560",
+      "endExclusive": "0x970585",
+      "bytes": 37,
+      "fileOffset": "0x570560",
+      "sha256": "d44c3354ae1b2b4ed3cb4a2c600e22f43e5056379dbfffa7163c98f4ddf04c96",
+      "asmFile": "evidence/970560.asm",
+      "asmSha256": "7488180246b52c401f1c74be447398bd7f7492c0e76d5beac27b67fe61456483"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x4c8de9",
+      "hex": "7535",
+      "instruction": "jne    4c8e20",
+      "fde": "0x4c8dc8",
+      "meaning": "First +15c !=7 skips one-level pool substitution",
+      "testReferences": [
+        "kind7-both-pool-replacements",
+        "kind7-null-pool-retains-original",
+        "kind7-single-level-only"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e16",
+      "hex": "7408",
+      "instruction": "je     4c8e20",
+      "fde": "0x4c8dc8",
+      "meaning": "Null first pool result retains original first actor",
+      "testReferences": [
+        "kind7-null-pool-retains-original"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e2d",
+      "hex": "7535",
+      "instruction": "jne    4c8e64",
+      "fde": "0x4c8dc8",
+      "meaning": "Second +15c !=7 skips second one-level pool substitution",
+      "testReferences": [
+        "kind7-both-pool-replacements"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e5a",
+      "hex": "7408",
+      "instruction": "je     4c8e64",
+      "fde": "0x4c8dc8",
+      "meaning": "Null second pool result retains original second actor",
+      "testReferences": [
+        "kind7-second-null-pool-retains-original"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e69",
+      "hex": "0f8493000000",
+      "instruction": "je     4c8f02",
+      "fde": "0x4c8dc8",
+      "meaning": "Late first-null returns1, after original entry dereferences; unreachable supported nonnull entry domain",
+      "testReferences": [],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e74",
+      "hex": "0f8488000000",
+      "instruction": "je     4c8f02",
+      "fde": "0x4c8dc8",
+      "meaning": "Late second-null returns1, after original entry dereferences; unreachable supported nonnull entry domain",
+      "testReferences": [],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e88",
+      "hex": "744a",
+      "instruction": "je     4c8ed4",
+      "fde": "0x4c8dc8",
+      "meaning": "First context check null skips second check and goes table",
+      "testReferences": [
+        "table-context-shortcircuit-0",
+        "table-context-shortcircuit-1"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8e98",
+      "hex": "743a",
+      "instruction": "je     4c8ed4",
+      "fde": "0x4c8dc8",
+      "meaning": "Second context check null goes table",
+      "testReferences": [
+        "table-context-shortcircuit-0",
+        "table-context-shortcircuit-1"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x4c8ecd",
+      "hex": "7405",
+      "instruction": "je     4c8ed4",
+      "fde": "0x4c8dc8",
+      "meaning": "Only override result1 falls back to table; other values returned untouched",
+      "testReferences": [
+        "wrapper-override-0",
+        "wrapper-override-1",
+        "wrapper-override--7",
+        "wrapper-override-8"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a378",
+      "hex": "0f840d010000",
+      "instruction": "je     96a48b",
+      "fde": "0x96a358",
+      "meaning": "Null first context returns0 without other operations",
+      "testReferences": [
+        "null-context-0",
+        "null-context-1",
+        "null-context-2"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a383",
+      "hex": "0f8402010000",
+      "instruction": "je     96a48b",
+      "fde": "0x96a358",
+      "meaning": "Null second context returns0 without key/map",
+      "testReferences": [
+        "null-context-0",
+        "null-context-1",
+        "null-context-2"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a391",
+      "hex": "750c",
+      "instruction": "jne    96a39f",
+      "fde": "0x96a358",
+      "meaning": "Same native context pointer returns4; equal IDs on distinct pointers do not",
+      "testReferences": [
+        "different-context-pointers-equal-identifiers",
+        "same-context-pointer"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a3fd",
+      "hex": "7411",
+      "instruction": "je     96a410",
+      "fde": "0x96a358",
+      "meaning": "Iterator equality AL!=0 is missing entry; first+78 fallback",
+      "testReferences": [
+        "missing-map-entry-first-fallback"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a423",
+      "hex": "741c",
+      "instruction": "je     96a441",
+      "fde": "0x96a358",
+      "meaning": "Only FIRST QWORD expiry read zero bypasses manager/current read",
+      "testReferences": [
+        "zero-threshold-no-manager-read"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a43f",
+      "hex": "7e07",
+      "instruction": "jle    96a448",
+      "fde": "0x96a358",
+      "meaning": "SECOND expiry <= manager+0 SIGNED64 expires; second zero is not special",
+      "testReferences": [
+        "threshold-future",
+        "threshold-equal",
+        "threshold-past",
+        "threshold-negative-expired",
+        "threshold-negative-valid",
+        "threshold-signed-min",
+        "threshold-signed-max",
+        "threshold-fresh-second-observation",
+        "threshold-second-zero-expires",
+        "threshold-second-zero-still-signed"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a44f",
+      "hex": "7414",
+      "instruction": "je     96a465",
+      "fde": "0x96a358",
+      "meaning": "Materialized validity selects fresh entry value or erase-before-fallback",
+      "testReferences": [
+        "threshold-future",
+        "threshold-equal",
+        "threshold-past",
+        "threshold-negative-expired",
+        "threshold-negative-valid",
+        "threshold-signed-min",
+        "threshold-signed-max",
+        "threshold-fresh-second-observation",
+        "threshold-second-zero-expires",
+        "threshold-second-zero-still-signed"
+      ],
+      "nativeExecuted": false
+    },
+    {
+      "pc": "0x96a71e",
+      "hex": "7d0e",
+      "instruction": "jge    96a72e",
+      "fde": "0x96a6e6",
+      "meaning": "Signed a>=b takes first-as-max; SHL16 plus ADD wraps32, no ushort mask",
+      "testReferences": [
+        "pair-key-1-2",
+        "pair-key-2-1",
+        "pair-key-7-7",
+        "pair-key--1-2",
+        "pair-key-2--1",
+        "pair-key--2147483648-0",
+        "pair-key-2147483647-2147483647"
+      ],
+      "nativeExecuted": false
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x4c8e08",
+      "hex": "e82126ffff",
+      "instruction": "call   4bb42e",
+      "fde": "0x4c8dc8"
+    },
+    {
+      "pc": "0x4c8e4c",
+      "hex": "e8dd25ffff",
+      "instruction": "call   4bb42e",
+      "fde": "0x4c8dc8"
+    },
+    {
+      "pc": "0x4c8ec1",
+      "hex": "e892144a00",
+      "instruction": "call   96a358",
+      "fde": "0x4c8dc8"
+    },
+    {
+      "pc": "0x96a3b1",
+      "hex": "e830030000",
+      "instruction": "call   96a6e6",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a3cb",
+      "hex": "e818610000",
+      "instruction": "call   9704e8",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a3df",
+      "hex": "e82a610000",
+      "instruction": "call   97050e",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a3f6",
+      "hex": "e82d610000",
+      "instruction": "call   970528",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a406",
+      "hex": "e8372effff",
+      "instruction": "call   95d242",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a417",
+      "hex": "e82e610000",
+      "instruction": "call   97054a",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a42c",
+      "hex": "e819610000",
+      "instruction": "call   97054a",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a458",
+      "hex": "e8ed600000",
+      "instruction": "call   97054a",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a477",
+      "hex": "e8e4600000",
+      "instruction": "call   970560",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a483",
+      "hex": "e8ba2dffff",
+      "instruction": "call   95d242",
+      "fde": "0x96a358"
+    },
+    {
+      "pc": "0x96a701",
+      "hex": "e8d6f7b4ff",
+      "instruction": "call   4b9edc",
+      "fde": "0x96a6e6"
+    },
+    {
+      "pc": "0x96a710",
+      "hex": "e8c7f7b4ff",
+      "instruction": "call   4b9edc",
+      "fde": "0x96a6e6"
+    },
+    {
+      "pc": "0x970506",
+      "hex": "e84d010000",
+      "instruction": "call   970658",
+      "fde": "0x9704e8"
+    },
+    {
+      "pc": "0x970521",
+      "hex": "e8e8010000",
+      "instruction": "call   97070e",
+      "fde": "0x97050e"
+    },
+    {
+      "pc": "0x97057e",
+      "hex": "e8b7010000",
+      "instruction": "call   97073a",
+      "fde": "0x970560"
+    }
+  ],
+  "criticalInstructions": [
+    {
+      "pc": "0x4c8de0",
+      "hex": "8b805c010000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x15c]"
+    },
+    {
+      "pc": "0x4c8def",
+      "hex": "8b90e8000000",
+      "instruction": "mov    edx,DWORD PTR [rax+0xe8]"
+    },
+    {
+      "pc": "0x4c8df5",
+      "hex": "488b05cc569c01",
+      "instruction": "mov    rax,QWORD PTR [rip+0x19c56cc]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x4c8dfc",
+      "hex": "488b80e8a91200",
+      "instruction": "mov    rax,QWORD PTR [rax+0x12a9e8]"
+    },
+    {
+      "pc": "0x4c8e24",
+      "hex": "8b805c010000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x15c]"
+    },
+    {
+      "pc": "0x4c8e33",
+      "hex": "8b90e8000000",
+      "instruction": "mov    edx,DWORD PTR [rax+0xe8]"
+    },
+    {
+      "pc": "0x4c8e39",
+      "hex": "488b0588569c01",
+      "instruction": "mov    rax,QWORD PTR [rip+0x19c5688]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x4c8e40",
+      "hex": "488b80e8a91200",
+      "instruction": "mov    rax,QWORD PTR [rax+0x12a9e8]"
+    },
+    {
+      "pc": "0x4c8e7e",
+      "hex": "488b80d8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xd8]"
+    },
+    {
+      "pc": "0x4c8e8e",
+      "hex": "488b80d8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xd8]"
+    },
+    {
+      "pc": "0x4c8e9e",
+      "hex": "488b90d8000000",
+      "instruction": "mov    rdx,QWORD PTR [rax+0xd8]"
+    },
+    {
+      "pc": "0x4c8ea9",
+      "hex": "488b80d8000000",
+      "instruction": "mov    rax,QWORD PTR [rax+0xd8]"
+    },
+    {
+      "pc": "0x4c8eb3",
+      "hex": "488b050e569c01",
+      "instruction": "mov    rax,QWORD PTR [rip+0x19c560e]        # 1e8e4c8"
+    },
+    {
+      "pc": "0x4c8eba",
+      "hex": "488db8b02f1a00",
+      "instruction": "lea    rdi,[rax+0x1a2fb0]"
+    },
+    {
+      "pc": "0x4c8ec9",
+      "hex": "837dfc01",
+      "instruction": "cmp    DWORD PTR [rbp-0x4],0x1"
+    },
+    {
+      "pc": "0x4c8ecd",
+      "hex": "7405",
+      "instruction": "je     4c8ed4"
+    },
+    {
+      "pc": "0x4c8ed8",
+      "hex": "8b885c010000",
+      "instruction": "mov    ecx,DWORD PTR [rax+0x15c]"
+    },
+    {
+      "pc": "0x4c8ee2",
+      "hex": "8b905c010000",
+      "instruction": "mov    edx,DWORD PTR [rax+0x15c]"
+    },
+    {
+      "pc": "0x4c8ee8",
+      "hex": "488b05c1109c01",
+      "instruction": "mov    rax,QWORD PTR [rip+0x19c10c1]        # 1e89fb0"
+    },
+    {
+      "pc": "0x4c8eef",
+      "hex": "4863d2",
+      "instruction": "movsxd rdx,edx"
+    },
+    {
+      "pc": "0x4c8ef2",
+      "hex": "4863c9",
+      "instruction": "movsxd rcx,ecx"
+    },
+    {
+      "pc": "0x4c8ef5",
+      "hex": "48c1e104",
+      "instruction": "shl    rcx,0x4"
+    },
+    {
+      "pc": "0x4c8efd",
+      "hex": "8b0490",
+      "instruction": "mov    eax,DWORD PTR [rax+rdx*4]"
+    },
+    {
+      "pc": "0x96a38d",
+      "hex": "483b45c8",
+      "instruction": "cmp    rax,QWORD PTR [rbp-0x38]"
+    },
+    {
+      "pc": "0x96a393",
+      "hex": "c745fc04000000",
+      "instruction": "mov    DWORD PTR [rbp-0x4],0x4"
+    },
+    {
+      "pc": "0x96a3bd",
+      "hex": "488d5008",
+      "instruction": "lea    rdx,[rax+0x8]"
+    },
+    {
+      "pc": "0x96a3d8",
+      "hex": "4883c008",
+      "instruction": "add    rax,0x8"
+    },
+    {
+      "pc": "0x96a3fb",
+      "hex": "84c0",
+      "instruction": "test   al,al"
+    },
+    {
+      "pc": "0x96a41c",
+      "hex": "488b4010",
+      "instruction": "mov    rax,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x96a431",
+      "hex": "488b5010",
+      "instruction": "mov    rdx,QWORD PTR [rax+0x10]"
+    },
+    {
+      "pc": "0x96a439",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x96a43c",
+      "hex": "4839c2",
+      "instruction": "cmp    rdx,rax"
+    },
+    {
+      "pc": "0x96a43f",
+      "hex": "7e07",
+      "instruction": "jle    96a448"
+    },
+    {
+      "pc": "0x96a458",
+      "hex": "e8ed600000",
+      "instruction": "call   97054a"
+    },
+    {
+      "pc": "0x96a45d",
+      "hex": "8b4008",
+      "instruction": "mov    eax,DWORD PTR [rax+0x8]"
+    },
+    {
+      "pc": "0x96a477",
+      "hex": "e8e4600000",
+      "instruction": "call   970560"
+    },
+    {
+      "pc": "0x96a483",
+      "hex": "e8ba2dffff",
+      "instruction": "call   95d242"
+    },
+    {
+      "pc": "0x96a71b",
+      "hex": "3b45fc",
+      "instruction": "cmp    eax,DWORD PTR [rbp-0x4]"
+    },
+    {
+      "pc": "0x96a71e",
+      "hex": "7d0e",
+      "instruction": "jge    96a72e"
+    },
+    {
+      "pc": "0x96a723",
+      "hex": "c1e010",
+      "instruction": "shl    eax,0x10"
+    },
+    {
+      "pc": "0x96a726",
+      "hex": "0345f8",
+      "instruction": "add    eax,DWORD PTR [rbp-0x8]"
+    },
+    {
+      "pc": "0x96a731",
+      "hex": "c1e010",
+      "instruction": "shl    eax,0x10"
+    },
+    {
+      "pc": "0x96a734",
+      "hex": "0345fc",
+      "instruction": "add    eax,DWORD PTR [rbp-0x4]"
+    },
+    {
+      "pc": "0x4b9ee8",
+      "hex": "8b400c",
+      "instruction": "mov    eax,DWORD PTR [rax+0xc]"
+    },
+    {
+      "pc": "0x95d24e",
+      "hex": "8b4078",
+      "instruction": "mov    eax,DWORD PTR [rax+0x78]"
+    },
+    {
+      "pc": "0x970538",
+      "hex": "488b10",
+      "instruction": "mov    rdx,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x97053f",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x970545",
+      "hex": "0f94c0",
+      "instruction": "sete   al"
+    },
+    {
+      "pc": "0x970556",
+      "hex": "488b00",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "pc": "0x970559",
+      "hex": "4883c020",
+      "instruction": "add    rax,0x20"
+    },
+    {
+      "pc": "0x970506",
+      "hex": "e84d010000",
+      "instruction": "call   970658"
+    },
+    {
+      "pc": "0x970521",
+      "hex": "e8e8010000",
+      "instruction": "call   97070e"
+    },
+    {
+      "pc": "0x97057e",
+      "hex": "e8b7010000",
+      "instruction": "call   97073a"
+    }
+  ],
+  "table": {
+    "relocation": "0000000001e89fb0  0000098600000006 R_X86_64_GLOB_DAT      0000000001e94e60 g_cNpcToOthersRelation + 0",
+    "symbol": "2438: 0000000001e94e60  1024 OBJECT  GLOBAL DEFAULT   32 g_cNpcToOthersRelation",
+    "contentsIncluded": false,
+    "requiredInjected": true,
+    "observedAddressFormula": "base + 4 * (signextend64(firstKind) * 16 + signextend64(secondKind))",
+    "objectBytes": 1024,
+    "ordinarySupportedKinds": "0..15 on each axis; no runtime clamp added"
+  },
+  "compiledSource": [
+    "src/RelationBoundaries.cs",
+    "src/OrdinaryRelationCore.cs"
+  ],
+  "testOnlySource": [
+    "tests/ScriptedRelation.cs",
+    "tests/Program.cs"
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "formalEquivalenceProven": false,
+  "globalRoot": {
+    "relocation": "0000000001e8e4c8  0000074300000006 R_X86_64_GLOB_DAT      0000000001f67ea0 g_GlobalVariable + 0",
+    "symbol": "1859: 0000000001f67ea0 0x1a3010 OBJECT  GLOBAL DEFAULT   35 g_GlobalVariable",
+    "contentsIncluded": false
+  }
+}

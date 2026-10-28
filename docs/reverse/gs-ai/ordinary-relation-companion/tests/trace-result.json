@@ -1,0 +1,541 @@
+{
+  "status": "PASS",
+  "scenarios": 39,
+  "assertions": 39,
+  "strictBoundaryOperations": 299,
+  "cases": [
+    {
+      "name": "pair-key-1-2",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key-2-1",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key-7-7",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key--1-2",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key-2--1",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key--2147483648-0",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "pair-key-2147483647-2147483647",
+      "strictOperations": 2,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y"
+      ]
+    },
+    {
+      "name": "null-context-0",
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "null-context-1",
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "null-context-2",
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "same-context-pointer",
+      "strictOperations": 0,
+      "exactTrace": []
+    },
+    {
+      "name": "different-context-pointers-equal-identifiers",
+      "strictOperations": 6,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:65537",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "missing-map-entry-first-fallback",
+      "strictOperations": 6,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "zero-threshold-no-manager-read",
+      "strictOperations": 9,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry32:E:8"
+      ]
+    },
+    {
+      "name": "threshold-future",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Deref:F",
+        "Entry32:E:8"
+      ]
+    },
+    {
+      "name": "threshold-equal",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-past",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-negative-expired",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-negative-valid",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Deref:F",
+        "Entry32:E:8"
+      ]
+    },
+    {
+      "name": "threshold-signed-min",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-signed-max",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Deref:F",
+        "Entry32:E:8"
+      ]
+    },
+    {
+      "name": "threshold-fresh-second-observation",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-second-zero-expires",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Erase:M:F",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "threshold-second-zero-still-signed",
+      "strictOperations": 12,
+      "exactTrace": [
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:F:END",
+        "Deref:F",
+        "Entry64:E:10",
+        "Deref:F",
+        "Entry64:E:10",
+        "Manager64:M:0",
+        "Deref:F",
+        "Entry32:E:8"
+      ]
+    },
+    {
+      "name": "table-context-shortcircuit-0",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:35"
+      ]
+    },
+    {
+      "name": "table-context-shortcircuit-1",
+      "strictOperations": 8,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:35"
+      ]
+    },
+    {
+      "name": "check-versus-reloaded-context-0",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot"
+      ]
+    },
+    {
+      "name": "check-versus-reloaded-context-1",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot"
+      ]
+    },
+    {
+      "name": "check-versus-reloaded-context-2",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot"
+      ]
+    },
+    {
+      "name": "wrapper-override-0",
+      "strictOperations": 13,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot",
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "wrapper-override-1",
+      "strictOperations": 17,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot",
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:69"
+      ]
+    },
+    {
+      "name": "wrapper-override--7",
+      "strictOperations": 13,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot",
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "wrapper-override-8",
+      "strictOperations": 13,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "ContextPtr:B",
+        "ContextPtr:B",
+        "ContextPtr:A",
+        "ManagerRoot",
+        "ContextIndex:X",
+        "ContextIndex:Y",
+        "Find:M:131073",
+        "End:M",
+        "Equals:END:END",
+        "Fallback:X"
+      ]
+    },
+    {
+      "name": "kind7-both-pool-replacements",
+      "strictOperations": 11,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:A:e8",
+        "Pool:9",
+        "Actor32:B:15c",
+        "Actor32:B:e8",
+        "Pool:10",
+        "ContextPtr:AA",
+        "Actor32:AA:15c",
+        "Actor32:BB:15c",
+        "TableRoot",
+        "Table32:T:69"
+      ]
+    },
+    {
+      "name": "kind7-null-pool-retains-original",
+      "strictOperations": 9,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:A:e8",
+        "Pool:0",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:115"
+      ]
+    },
+    {
+      "name": "kind7-single-level-only",
+      "strictOperations": 9,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:A:e8",
+        "Pool:9",
+        "Actor32:B:15c",
+        "ContextPtr:AA",
+        "Actor32:AA:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:115"
+      ]
+    },
+    {
+      "name": "kind7-second-null-pool-retains-original",
+      "strictOperations": 9,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "Actor32:B:e8",
+        "Pool:-1",
+        "ContextPtr:A",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:39"
+      ]
+    },
+    {
+      "name": "table-edge-0",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:0"
+      ]
+    },
+    {
+      "name": "table-edge-255",
+      "strictOperations": 7,
+      "exactTrace": [
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "ContextPtr:A",
+        "Actor32:A:15c",
+        "Actor32:B:15c",
+        "TableRoot",
+        "Table32:T:255"
+      ]
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "scope": "instruction-backed caller/key control flow with explicit hypothetical native/storage observations; no original relation table"
+}

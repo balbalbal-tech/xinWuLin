@@ -1,0 +1,107 @@
+{
+  "status": "FROZEN_SEARCH_INDEPENDENT_AUDIT_PHASE15",
+  "files": [
+    {
+      "path": "IndependentAudit.csproj",
+      "bytes": 1248,
+      "sha256": "a699fd93203671eddf294e394c940d05c09e3044354d76a23695d2f046f9358c",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "IndependentFixture.cs",
+      "bytes": 4579,
+      "sha256": "6f30e927b685dd5f7cd1bcdef8bd051807a1245c6f91c55dfd860f2a72ae3d61",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 13301,
+      "sha256": "660a95f3c8ac545af792611c4de01631e908222497dfbec5a82d6422b5b52dcb",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10710,
+      "sha256": "b62c2bb084ac31acc83e4863da332d13ecd9664c2761fb59eb0ade22d8adc273",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "audit_static.py",
+      "bytes": 8667,
+      "sha256": "d0e4bceaedd4c757dfcef789ef599f3c549ff14938897a54b73dda693bf07eb8",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "counterexamples.json",
+      "bytes": 19713,
+      "sha256": "e1dd77408bfc4a91fe9a0b5e6491d9283b61f0f86e41d4dcd47da84591b537db",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "failed-run-record.json",
+      "bytes": 655,
+      "sha256": "00a740cef485427e33d5f018e2ace0ef4c60addc26314d722c6bb9e5e05b8761",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "frozen-input/ActiveSearchCore.cs",
+      "bytes": 4833,
+      "sha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+      "originPath": "gs-ai-active-search-companion-20261028/src/ActiveSearchCore.cs",
+      "originSha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+      "sourceKind": "unchanged frozen library input"
+    },
+    {
+      "path": "frozen-input/SearchBoundaries.cs",
+      "bytes": 1965,
+      "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c",
+      "originPath": "gs-ai-active-search-companion-20261028/src/SearchBoundaries.cs",
+      "originSha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c",
+      "sourceKind": "unchanged frozen library input"
+    },
+    {
+      "path": "global.json",
+      "bytes": 110,
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "integrity-result.json",
+      "bytes": 2250,
+      "sha256": "6e9900d7abf39055bf707fe8e5678aed5e13142bf04b90a4bbec54273e5f0024",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "native-audit.json",
+      "bytes": 20931,
+      "sha256": "784b8a7fc51e9e408b729f6d8ffcc95868cdfe495ee4b20344d1d50219a9cff6",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "next-4c8dc8.asm",
+      "bytes": 4538,
+      "sha256": "eec4e808e48c647709e7f4a7624b4d1b04ad91992d462da4c1103ef1af31d8b3",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    },
+    {
+      "path": "next-96a358.asm",
+      "bytes": 4607,
+      "sha256": "6b9f8e550ee685e40f00f2d24d1dbd7ca164af901f7443616c0c85c65144dfa2",
+      "sourceKind": "new independent audit/test or supporting bounded evidence/configuration"
+    }
+  ],
+  "listedBytes": 98181,
+  "auditedSearchManifestSha256": "9a9ba9990892ec7af8e6a4a2a6b1adc2ff405b790d0387760e541554c188c69a",
+  "publicationMapping": "Copy only listed files plus this manifest; exclude bin/obj/cache. Frozen inputs are exact library source copies, not original executable code.",
+  "ordinaryDomainMismatchFound": false,
+  "formalEquivalenceProven": false,
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "authorTestsImported": false
+}

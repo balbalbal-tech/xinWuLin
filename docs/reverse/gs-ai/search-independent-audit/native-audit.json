@@ -1,0 +1,774 @@
+{
+  "status": "PASS",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "frozenSearchManifestSha256": "9a9ba9990892ec7af8e6a4a2a6b1adc2ff405b790d0387760e541554c188c69a",
+  "frozenSearchListedFilesUnchanged": 19,
+  "sourceSpans": [
+    {
+      "start": "0x641c32",
+      "endExclusive": "0x641c74",
+      "bytes": 66,
+      "fileOffset": "0x241c32",
+      "sha256": "32d0fcebb29ca966dce79b9300db6300d1ebc937d3a908b67658778a35cb6126"
+    },
+    {
+      "start": "0x641ab4",
+      "endExclusive": "0x641c31",
+      "bytes": 381,
+      "fileOffset": "0x241ab4",
+      "sha256": "ad6d23a2791fda5aae086366975c3551574aa4bfcda431d488eda3269df857e1"
+    },
+    {
+      "start": "0x6422fe",
+      "endExclusive": "0x64255e",
+      "bytes": 608,
+      "fileOffset": "0x2422fe",
+      "sha256": "f499e669aed9b478c48df59328bf0ce7c27e4a140c442947810fcbcfeb86202d"
+    },
+    {
+      "start": "0xe0a656",
+      "endExclusive": "0xe0a6d9",
+      "bytes": 131,
+      "fileOffset": "0xa0a656",
+      "sha256": "94285d9778879f1aacaac5341c81fe45a87652868e80154e74752aadbef62b88"
+    }
+  ],
+  "branches": [
+    {
+      "pc": "0x641b7e",
+      "hex": "0f888e000000",
+      "instruction": "js     641c12",
+      "fde": "0x641ab4",
+      "independentReview": "signed JS: negative first neighbor skips; zero is not negative",
+      "caseReferences": [
+        "neighbor-and-base-rereads-with-valid-positive-indices"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x641c00",
+      "hex": "7d11",
+      "instruction": "jge    641c13",
+      "fde": "0x641ab4",
+      "independentReview": "signed JGE: equal/worse list result retains earlier region",
+      "caseReferences": [
+        "independent-cross-region-tie"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x641c20",
+      "hex": "0f852cffffff",
+      "instruction": "jne    641b52",
+      "fde": "0x641ab4",
+      "independentReview": "slot loop permits0..7 and terminates after8",
+      "caseReferences": [
+        "neighbor-and-base-rereads-with-valid-positive-indices"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x64239a",
+      "hex": "0f8480010000",
+      "instruction": "je     642520",
+      "fde": "0x6422fe",
+      "independentReview": "pool null skips UID and every candidate gate",
+      "caseReferences": [
+        "independent-rejection-pool"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x6423b4",
+      "hex": "0f8569010000",
+      "instruction": "jne    642523",
+      "fde": "0x6422fe",
+      "independentReview": "UID bitwise equality with excludedUID skips kind and relation",
+      "caseReferences": [
+        "independent-rejection-uid"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x6423c7",
+      "hex": "7538",
+      "instruction": "jne    642401",
+      "fde": "0x6422fe",
+      "independentReview": "opaque actor+15c !=13 takes pointer relation, ==13 index relation",
+      "caseReferences": [
+        "out-of-domain-outBest-aliases-actor15c"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x642427",
+      "hex": "0f84f9000000",
+      "instruction": "je     642526",
+      "fde": "0x6422fe",
+      "independentReview": "relation-mask zero skips gate/action/attribute/position",
+      "caseReferences": [
+        "independent-rejection-relation"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x642431",
+      "hex": "7517",
+      "instruction": "jne    64244a",
+      "fde": "0x6422fe",
+      "independentReview": "nonzero allow parameter skips candidate gate call",
+      "caseReferences": [
+        "independent-nonzero-bypass-mask4"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x642441",
+      "hex": "7507",
+      "instruction": "jne    64244a",
+      "fde": "0x6422fe",
+      "independentReview": "nonzero candidate gate admits later checks",
+      "caseReferences": [
+        "independent-rejection-gate"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x642451",
+      "hex": "0f85d2000000",
+      "instruction": "jne    642529",
+      "fde": "0x6422fe",
+      "independentReview": "materialized rejection bool branches to common next",
+      "caseReferences": [
+        "independent-rejection-gate"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x64246f",
+      "hex": "0f85b7000000",
+      "instruction": "jne    64252c",
+      "fde": "0x6422fe",
+      "independentReview": "Action5 nonzero skips Action6 and remaining checks",
+      "caseReferences": [
+        "independent-rejection-action5"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x64248d",
+      "hex": "0f859c000000",
+      "instruction": "jne    64252f",
+      "fde": "0x6422fe",
+      "independentReview": "Action6 nonzero skips attr/position",
+      "caseReferences": [
+        "independent-rejection-action6"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x6424b5",
+      "hex": "757b",
+      "instruction": "jne    642532",
+      "fde": "0x6422fe",
+      "independentReview": "attributeC2 bit0 set rejects",
+      "caseReferences": [
+        "independent-rejection-attr"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x642500",
+      "hex": "7d31",
+      "instruction": "jge    642533",
+      "fde": "0x6422fe",
+      "independentReview": "signed32 JGE excludes distance==vision",
+      "caseReferences": [
+        "vision-equality-rejects"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x64250b",
+      "hex": "7e26",
+      "instruction": "jle    642533",
+      "fde": "0x6422fe",
+      "independentReview": "signed32 JLE excludes best<=distance, initial best DWORD65535",
+      "caseReferences": [
+        "65535-is-exclusive-signed-best"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0x64254d",
+      "hex": "0f851ffeffff",
+      "instruction": "jne    642372",
+      "fde": "0x6422fe",
+      "independentReview": "null link ends; nonnull processes next candidate",
+      "caseReferences": [
+        "next-not-prefetched-before-candidate"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0xe0a69e",
+      "hex": "741c",
+      "instruction": "je     e0a6bc",
+      "fde": "0xe0a656",
+      "independentReview": "null final winner skips flag getter",
+      "caseReferences": [
+        "independent-outer-empty-True"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0xe0a6b3",
+      "hex": "7507",
+      "instruction": "jne    e0a6bc",
+      "fde": "0xe0a656",
+      "independentReview": "nonzero winner mask80000 returns0, no retry edge",
+      "caseReferences": [
+        "final-winner-not-prefilter-or-retry"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    },
+    {
+      "pc": "0xe0a6c3",
+      "hex": "740f",
+      "instruction": "je     e0a6d4",
+      "fde": "0xe0a656",
+      "independentReview": "materialized winner validity guards Index getter",
+      "caseReferences": [
+        "independent-outer-empty-True",
+        "independent-outer-empty-False"
+      ],
+      "nativeBranchExecuted": false,
+      "coverageLimit": "selected hypothetical inputs, not all values/side effects/ABI shapes"
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x641c68",
+      "hex": "e847feffff",
+      "instruction": "call   641ab4",
+      "fde": "0x641c32"
+    },
+    {
+      "pc": "0x641b3d",
+      "hex": "e8bc070000",
+      "instruction": "call   6422fe",
+      "fde": "0x641ab4"
+    },
+    {
+      "pc": "0x641bef",
+      "hex": "e80a070000",
+      "instruction": "call   6422fe",
+      "fde": "0x641ab4"
+    },
+    {
+      "pc": "0x642358",
+      "hex": "e82dd9fbff",
+      "instruction": "call   5ffc8a",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x642364",
+      "hex": "e83f00ebff",
+      "instruction": "call   4f23a8",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x64238c",
+      "hex": "e89d90e7ff",
+      "instruction": "call   4bb42e",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6423a7",
+      "hex": "e81e7be7ff",
+      "instruction": "call   4b9eca",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6423d0",
+      "hex": "e8e724e9ff",
+      "instruction": "call   4d48bc",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6423de",
+      "hex": "e8d924e9ff",
+      "instruction": "call   4d48bc",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6423f7",
+      "hex": "e80e6be8ff",
+      "instruction": "call   4c8f0a",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x642417",
+      "hex": "e8ac69e8ff",
+      "instruction": "call   4c8dc8",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x64243a",
+      "hex": "e8c1e6f8ff",
+      "instruction": "call   5d0b00",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x642463",
+      "hex": "e89e24e9ff",
+      "instruction": "call   4d4906",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x642481",
+      "hex": "e88024e9ff",
+      "instruction": "call   4d4906",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6424a5",
+      "hex": "e89023e9ff",
+      "instruction": "call   4d483a",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x6424c9",
+      "hex": "e8bcd7fbff",
+      "instruction": "call   5ffc8a",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0x64253a",
+      "hex": "e8cdfdeaff",
+      "instruction": "call   4f230c",
+      "fde": "0x6422fe"
+    },
+    {
+      "pc": "0xe0a690",
+      "hex": "e89d7583ff",
+      "instruction": "call   641c32",
+      "fde": "0xe0a656"
+    },
+    {
+      "pc": "0xe0a6ac",
+      "hex": "e831a26cff",
+      "instruction": "call   4d48e2",
+      "fde": "0xe0a656"
+    },
+    {
+      "pc": "0xe0a6cc",
+      "hex": "e8eba16cff",
+      "instruction": "call   4d48bc",
+      "fde": "0xe0a656"
+    }
+  ],
+  "readOrder": {
+    "world_capture": [
+      {
+        "pc": "0x641ad3",
+        "hex": "488b058ec48401",
+        "instruction": "mov    rax,QWORD PTR [rip+0x184c48e]        # 1e8df68"
+      },
+      {
+        "pc": "0x641ada",
+        "hex": "488b10",
+        "instruction": "mov    rdx,QWORD PTR [rax]"
+      },
+      {
+        "pc": "0x641ae1",
+        "hex": "8b4074",
+        "instruction": "mov    eax,DWORD PTR [rax+0x74]"
+      },
+      {
+        "pc": "0x641ae6",
+        "hex": "4869c0700c0000",
+        "instruction": "imul   rax,rax,0xc70"
+      }
+    ],
+    "own_region": [
+      {
+        "pc": "0x641af9",
+        "hex": "488b5018",
+        "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+      },
+      {
+        "pc": "0x641b01",
+        "hex": "8b407c",
+        "instruction": "mov    eax,DWORD PTR [rax+0x7c]"
+      },
+      {
+        "pc": "0x641b06",
+        "hex": "4869c0881f0000",
+        "instruction": "imul   rax,rax,0x1f88"
+      },
+      {
+        "pc": "0x641b11",
+        "hex": "4c8d4008",
+        "instruction": "lea    r8,[rax+0x8]"
+      },
+      {
+        "pc": "0x641b3d",
+        "hex": "e8bc070000",
+        "instruction": "call   6422fe"
+      }
+    ],
+    "neighbor_guard": [
+      {
+        "pc": "0x641b56",
+        "hex": "488b5018",
+        "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+      },
+      {
+        "pc": "0x641b5e",
+        "hex": "8b407c",
+        "instruction": "mov    eax,DWORD PTR [rax+0x7c]"
+      },
+      {
+        "pc": "0x641b78",
+        "hex": "8b449008",
+        "instruction": "mov    eax,DWORD PTR [rax+rdx*4+0x8]"
+      },
+      {
+        "pc": "0x641b7e",
+        "hex": "0f888e000000",
+        "instruction": "js     641c12"
+      }
+    ],
+    "neighbor_second_read": [
+      {
+        "pc": "0x641b88",
+        "hex": "488b5018",
+        "instruction": "mov    rdx,QWORD PTR [rax+0x18]"
+      },
+      {
+        "pc": "0x641b90",
+        "hex": "488b4818",
+        "instruction": "mov    rcx,QWORD PTR [rax+0x18]"
+      },
+      {
+        "pc": "0x641b98",
+        "hex": "8b407c",
+        "instruction": "mov    eax,DWORD PTR [rax+0x7c]"
+      },
+      {
+        "pc": "0x641bb2",
+        "hex": "8b448808",
+        "instruction": "mov    eax,DWORD PTR [rax+rcx*4+0x8]"
+      },
+      {
+        "pc": "0x641bb8",
+        "hex": "4869c0881f0000",
+        "instruction": "imul   rax,rax,0x1f88"
+      },
+      {
+        "pc": "0x641bc3",
+        "hex": "4c8d4008",
+        "instruction": "lea    r8,[rax+0x8]"
+      },
+      {
+        "pc": "0x641bef",
+        "hex": "e80a070000",
+        "instruction": "call   6422fe"
+      }
+    ],
+    "list_start": [
+      {
+        "pc": "0x642340",
+        "hex": "c700ffff0000",
+        "instruction": "mov    DWORD PTR [rax],0xffff"
+      },
+      {
+        "pc": "0x642358",
+        "hex": "e82dd9fbff",
+        "instruction": "call   5ffc8a"
+      },
+      {
+        "pc": "0x642364",
+        "hex": "e83f00ebff",
+        "instruction": "call   4f23a8"
+      }
+    ],
+    "candidate_prefix": [
+      {
+        "pc": "0x642376",
+        "hex": "8b5018",
+        "instruction": "mov    edx,DWORD PTR [rax+0x18]"
+      },
+      {
+        "pc": "0x64238c",
+        "hex": "e89d90e7ff",
+        "instruction": "call   4bb42e"
+      },
+      {
+        "pc": "0x6423a7",
+        "hex": "e81e7be7ff",
+        "instruction": "call   4b9eca"
+      },
+      {
+        "pc": "0x6423be",
+        "hex": "8b805c010000",
+        "instruction": "mov    eax,DWORD PTR [rax+0x15c]"
+      }
+    ],
+    "special_relation": [
+      {
+        "pc": "0x6423d0",
+        "hex": "e8e724e9ff",
+        "instruction": "call   4d48bc"
+      },
+      {
+        "pc": "0x6423de",
+        "hex": "e8d924e9ff",
+        "instruction": "call   4d48bc"
+      },
+      {
+        "pc": "0x6423f7",
+        "hex": "e80e6be8ff",
+        "instruction": "call   4c8f0a"
+      }
+    ],
+    "pointer_relation": [
+      {
+        "pc": "0x642417",
+        "hex": "e8ac69e8ff",
+        "instruction": "call   4c8dc8"
+      }
+    ],
+    "ordered_gates": [
+      {
+        "pc": "0x64243a",
+        "hex": "e8c1e6f8ff",
+        "instruction": "call   5d0b00"
+      },
+      {
+        "pc": "0x642463",
+        "hex": "e89e24e9ff",
+        "instruction": "call   4d4906"
+      },
+      {
+        "pc": "0x642481",
+        "hex": "e88024e9ff",
+        "instruction": "call   4d4906"
+      },
+      {
+        "pc": "0x6424a5",
+        "hex": "e89023e9ff",
+        "instruction": "call   4d483a"
+      },
+      {
+        "pc": "0x6424c9",
+        "hex": "e8bcd7fbff",
+        "instruction": "call   5ffc8a"
+      }
+    ],
+    "distance_store_then_next": [
+      {
+        "pc": "0x6424ce",
+        "hex": "8b55c8",
+        "instruction": "mov    edx,DWORD PTR [rbp-0x38]"
+      },
+      {
+        "pc": "0x6424d4",
+        "hex": "29c2",
+        "instruction": "sub    edx,eax"
+      },
+      {
+        "pc": "0x6424e7",
+        "hex": "29c3",
+        "instruction": "sub    ebx,eax"
+      },
+      {
+        "pc": "0x6424f4",
+        "hex": "8d0402",
+        "instruction": "lea    eax,[rdx+rax*1]"
+      },
+      {
+        "pc": "0x642500",
+        "hex": "7d31",
+        "instruction": "jge    642533"
+      },
+      {
+        "pc": "0x64250b",
+        "hex": "7e26",
+        "instruction": "jle    642533"
+      },
+      {
+        "pc": "0x642514",
+        "hex": "8910",
+        "instruction": "mov    DWORD PTR [rax],edx"
+      },
+      {
+        "pc": "0x64251a",
+        "hex": "488945e0",
+        "instruction": "mov    QWORD PTR [rbp-0x20],rax"
+      },
+      {
+        "pc": "0x64253a",
+        "hex": "e8cdfdeaff",
+        "instruction": "call   4f230c"
+      }
+    ],
+    "final_winner": [
+      {
+        "pc": "0xe0a675",
+        "hex": "8b90100f0000",
+        "instruction": "mov    edx,DWORD PTR [rax+0xf10]"
+      },
+      {
+        "pc": "0xe0a690",
+        "hex": "e89d7583ff",
+        "instruction": "call   641c32"
+      },
+      {
+        "pc": "0xe0a6ac",
+        "hex": "e831a26cff",
+        "instruction": "call   4d48e2"
+      },
+      {
+        "pc": "0xe0a6cc",
+        "hex": "e8eba16cff",
+        "instruction": "call   4d48bc"
+      }
+    ]
+  },
+  "criticalWidthSignednessAndOutSlots": {
+    "0x642340": {
+      "hex": "c700ffff0000",
+      "instruction": "mov    DWORD PTR [rax],0xffff"
+    },
+    "0x6424fd": {
+      "hex": "3b459c",
+      "instruction": "cmp    eax,DWORD PTR [rbp-0x64]"
+    },
+    "0x642500": {
+      "hex": "7d31",
+      "instruction": "jge    642533"
+    },
+    "0x642508": {
+      "hex": "3b45e8",
+      "instruction": "cmp    eax,DWORD PTR [rbp-0x18]"
+    },
+    "0x64250b": {
+      "hex": "7e26",
+      "instruction": "jle    642533"
+    },
+    "0x641b15": {
+      "hex": "488d7dc8",
+      "instruction": "lea    rdi,[rbp-0x38]"
+    },
+    "0x641bc7": {
+      "hex": "488d7dcc",
+      "instruction": "lea    rdi,[rbp-0x34]"
+    }
+  },
+  "independentScenarios": 24,
+  "independentChecks": 75,
+  "authorTestsImported": false,
+  "ordinaryDomainMismatchFound": false,
+  "nextTargets": [
+    {
+      "start": "0x4c8dc8",
+      "endExclusive": "0x4c8f09",
+      "bytes": 321,
+      "sha256": "c3d1a53efb1376152007a855db6c8dfcb74b6e59f3f50eeb1c2e077023f3cf52",
+      "fileOffset": "0xc8dc8",
+      "asmFile": "next-4c8dc8.asm",
+      "asmSha256": "eec4e808e48c647709e7f4a7624b4d1b04ad91992d462da4c1103ef1af31d8b3",
+      "directCalls": [
+        {
+          "pc": "0x4c8e08",
+          "instruction": "call   4bb42e"
+        },
+        {
+          "pc": "0x4c8e4c",
+          "instruction": "call   4bb42e"
+        },
+        {
+          "pc": "0x4c8ec1",
+          "instruction": "call   96a358"
+        }
+      ]
+    },
+    {
+      "start": "0x96a358",
+      "endExclusive": "0x96a490",
+      "bytes": 312,
+      "sha256": "8658b70dd9175ce1389b8d934fc0f580f43ce98b79b56f1276c9d14975cfe999",
+      "fileOffset": "0x56a358",
+      "asmFile": "next-96a358.asm",
+      "asmSha256": "6b9f8e550ee685e40f00f2d24d1dbd7ca164af901f7443616c0c85c65144dfa2",
+      "directCalls": [
+        {
+          "pc": "0x96a3b1",
+          "instruction": "call   96a6e6"
+        },
+        {
+          "pc": "0x96a3cb",
+          "instruction": "call   9704e8"
+        },
+        {
+          "pc": "0x96a3df",
+          "instruction": "call   97050e"
+        },
+        {
+          "pc": "0x96a3f6",
+          "instruction": "call   970528"
+        },
+        {
+          "pc": "0x96a406",
+          "instruction": "call   95d242"
+        },
+        {
+          "pc": "0x96a417",
+          "instruction": "call   97054a"
+        },
+        {
+          "pc": "0x96a42c",
+          "instruction": "call   97054a"
+        },
+        {
+          "pc": "0x96a458",
+          "instruction": "call   97054a"
+        },
+        {
+          "pc": "0x96a477",
+          "instruction": "call   970560"
+        },
+        {
+          "pc": "0x96a483",
+          "instruction": "call   95d242"
+        }
+      ]
+    }
+  ],
+  "nextTableRelocation": "0000000001e89fb0  0000098600000006 R_X86_64_GLOB_DAT      0000000001e94e60 g_cNpcToOthersRelation + 0",
+  "nextTableSymbol": "2438: 0000000001e94e60  1024 OBJECT  GLOBAL DEFAULT   32 g_cNpcToOthersRelation",
+  "nextTargetScope": "Proposal pins only; original 1024-byte relation table not exported; no new recovered source implementation.",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "formalEquivalenceProven": false
+}

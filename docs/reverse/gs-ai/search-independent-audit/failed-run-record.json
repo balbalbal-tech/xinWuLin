@@ -1,0 +1,13 @@
+{
+  "status": "RESOLVED_TEST_HARNESS_FAILURE",
+  "firstProgramSha256": "4db430a1174066b89a14c0ba04b478ce7f4f4cebd4f89522250a9331512652d9",
+  "firstBuild": "PASS, 0 warnings/errors",
+  "firstPureRunExit": 134,
+  "exception": "System.OverflowException",
+  "cause": "The intentionally wrong unsigned-comparison countermodel cast negative int d to uint under CheckForOverflowUnderflow=true, before invoking the recovered core for that case.",
+  "before": "(uint)d<(uint)vision&&(uint)d<65535u",
+  "after": "unchecked((uint)d)<unchecked((uint)vision)&&unchecked((uint)d)<65535u",
+  "coreModified": false,
+  "coreMismatch": false,
+  "originalExecuted": false
+}

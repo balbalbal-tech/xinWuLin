@@ -1,0 +1,951 @@
+{
+  "status": "PASS",
+  "scenarios": 24,
+  "explicitChecks": 75,
+  "cases": [
+    {
+      "name": "not-a-ushort-distance",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null,
+        "distance": 65535
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "cast each distance to ushort before comparison",
+        "wrongWinner": "B"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "65535-is-exclusive-signed-best",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null,
+        "distance": 65535
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "replace strictly-smaller best with \u003C=",
+        "wrongWinner": "B"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "signed-overflow-not-unsigned-distance",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B",
+        "distance": -2
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "compare wrapped result as unsigned",
+        "wrongWinner": null
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "vision-equality-rejects",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null,
+        "distance": 65535
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "change distance\u003Cvision to \u003C=",
+        "wrongWinner": "B"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "subtract-wraps-before-absolute",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B",
+        "distance": 1
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "widen subtraction to Int64 before absolute",
+        "wrongWinner": null
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "abs-int-min-is-not-MathAbs",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B",
+        "Distance": -2147483648
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "Math.Abs(int)",
+        "throws": true
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "equal-node-distance-does-not-replace",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B",
+        "Distance": 7
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "\u003C= best",
+        "winner": "C"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "final-winner-not-prefilter-or-retry",
+      "ordinaryDomain": true,
+      "observed": {
+        "index": 0
+      },
+      "incorrectAlternative": {
+        "wrongPrefilter": 3,
+        "wrongRetry": 3,
+        "runnerUp": "C"
+      },
+      "trace": [
+        "A:A:f10",
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "List:r0:8",
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:144",
+        "Flags:B:80000"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "self-position-fresh-for-each-list",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "C",
+        "distance": 2
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "reuse entire-search self point",
+        "winner": "B"
+      },
+      "trace": [
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "List:r0:8",
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "W:W:18",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "RT:T:1",
+        "List:r1:8",
+        "Pos:A",
+        "First:L",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:144"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "self-position-not-reread-for-each-node",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "C",
+        "Distance": 3
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "reread self before each node",
+        "winner": "B"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "next-not-prefetched-before-candidate",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "D"
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "prefetch next before relation",
+        "winner": "C"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "Node:nD:18",
+        "Pool:4",
+        "Uid:D",
+        "A:A:15c",
+        "Rel:A:D",
+        "Gate:D",
+        "Action:D:5",
+        "Action:D:6",
+        "Attr:D:c2",
+        "Pos:D",
+        "Next:nD"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "neighbor-and-base-rereads-with-valid-positive-indices",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "C",
+        "bases": 11,
+        "regions": 10
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "reuse first neighbor1 instead of second3",
+        "winner": "D"
+      },
+      "trace": [
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:OWN:0",
+        "List:own:8",
+        "Pos:A",
+        "First:empty",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:1",
+        "R:guard1:128",
+        "W:W:18",
+        "W:W:18",
+        "A:A:7c",
+        "RT:INDEX:2",
+        "R:index:128",
+        "RT:DEST:3",
+        "List:correct:8",
+        "Pos:A",
+        "First:L",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:GUARD:2",
+        "R:guard2:144"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "out-of-domain-outBest-aliases-actor15c",
+      "ordinaryDomain": false,
+      "observed": {
+        "valueApiWinner": "B"
+      },
+      "incorrectAlternative": {
+        "outBestAliases": "actor\u002B15c",
+        "initialStore": 65535,
+        "winner": null
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-pool",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-uid",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-relation",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-gate",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-action5",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-action6",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-rejection-attr",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": null
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "continue into later callees after rejection"
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-nonzero-bypass-mask4",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B"
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "always invoke gate",
+        "winner": null
+      },
+      "trace": [
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-outer-empty-True",
+      "ordinaryDomain": true,
+      "observed": {
+        "index": 0
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "call flags on null or index before flags"
+      },
+      "trace": [
+        "A:A:f10",
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "List:r0:8",
+        "Pos:A",
+        "First:L",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:144"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-outer-empty-False",
+      "ordinaryDomain": true,
+      "observed": {
+        "index": 2
+      },
+      "incorrectAlternative": {
+        "invalidRewrite": "call flags on null or index before flags"
+      },
+      "trace": [
+        "A:A:f10",
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "List:r0:8",
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:144",
+        "Flags:B:80000",
+        "Index:B"
+      ],
+      "originalExecuted": false
+    },
+    {
+      "name": "independent-cross-region-tie",
+      "ordinaryDomain": true,
+      "observed": {
+        "winner": "B"
+      },
+      "incorrectAlternative": {
+        "wrongMeaning": "replace region best on \u003C=",
+        "winner": "C"
+      },
+      "trace": [
+        "Root",
+        "A:A:74",
+        "WT:0",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "List:r0:8",
+        "Pos:A",
+        "First:L",
+        "Node:nB:18",
+        "Pool:2",
+        "Uid:B",
+        "A:A:15c",
+        "Rel:A:B",
+        "Gate:B",
+        "Action:B:5",
+        "Action:B:6",
+        "Attr:B:c2",
+        "Pos:B",
+        "Next:nB",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "W:W:18",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:128",
+        "RT:T:1",
+        "List:r1:8",
+        "Pos:A",
+        "First:L",
+        "Node:nC:18",
+        "Pool:3",
+        "Uid:C",
+        "A:A:15c",
+        "Rel:A:C",
+        "Gate:C",
+        "Action:C:5",
+        "Action:C:6",
+        "Attr:C:c2",
+        "Pos:C",
+        "Next:nC",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:12c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:130",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:134",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:138",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:13c",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:140",
+        "W:W:18",
+        "A:A:7c",
+        "RT:T:0",
+        "R:r0:144"
+      ],
+      "originalExecuted": false
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "authorTestsImported": false,
+  "ordinaryDomainMismatchFound": false,
+  "formalEquivalenceProven": false,
+  "scope": "Independent hypothetical fixtures and deliberately incorrect rewrite countermodels; no native execution"
+}

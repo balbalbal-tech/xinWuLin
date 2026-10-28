@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "sdk": "8.0.415",
+  "configuration": "Release",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "scenarios": 39,
+  "resultAssertions": 39,
+  "strictBoundaryOperations": 299,
+  "exactCopiedSources": [
+    {
+      "path": "src/RelationBoundaries.cs",
+      "sha256": "5b2ff12baf17b3202c92a1b135fc4a29bfeaba5dda45949d09993b081d82b76a"
+    },
+    {
+      "path": "src/OrdinaryRelationCore.cs",
+      "sha256": "45405778a4be1876ec5a84646b8ceb9d028d201d9350a1684dee7a5dac082461"
+    },
+    {
+      "path": "tests/ScriptedRelation.cs",
+      "sha256": "8a09ae924e02cbb04f98d248ce41fc79e502148b6251e9282450c415404744cd"
+    },
+    {
+      "path": "tests/Program.cs",
+      "sha256": "3f3fbaf6c269cfe0e7b966bc47a9da9ef8d5e372f700a62fdf76abe139807edc"
+    },
+    {
+      "path": "OrdinaryRelation.Core.csproj",
+      "sha256": "786bc953aebd4e60a22687db4c709648a7704c8c6a0eb18e24174ecb1e0fdcb3"
+    },
+    {
+      "path": "tests/RelationTraceCheck.csproj",
+      "sha256": "066ae04a2e2c406a4371ef07359b07e584698ec35817e3b519955d880f76d3e6"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "global.json",
+      "sha256": "84aa96f48aa20d14456121b5ac5f18967f29f7da504c6f886218c701687f47fa"
+    }
+  ],
+  "isolation": {
+    "ancestorImportGuardsTested": [
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Directory.Packages.props"
+    ],
+    "poison": "Each ancestor contains a BeforeBuild target which raises an Error if imported",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildExitCode": 0,
+    "testExitCode": 0,
+    "traceMatchesOriginalBytes": true
+  },
+  "traceSha256": "797b220b9049e6d40ceeb84a7da82aecc86a3d55bc5b8960b69aa9048caa1476",
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false
+}

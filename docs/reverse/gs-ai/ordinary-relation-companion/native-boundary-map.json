@@ -1,0 +1,152 @@
+{
+  "scope": "10 required native/direct-root signatures plus6 storage signatures, no defaults; context marker identity is an additional invariant, not an operation",
+  "members": [
+    {
+      "interfaceMember": "IOrdinaryRelationNative.PoolLookup4BB42E",
+      "originalAddressOrPc": "4c8df5/4c8dfc/4c8e08;4c8e39/4c8e40/4c8e4c",
+      "observedContract": "At each invocation, fresh GlobalVariable root via GOT1e8e4c8, then QWORD root+12a9e8; call4bb42e with captured signed actor+e8. Only nonnull return replaces that local actor, once.",
+      "missingEvidenceOrAdapter": "Pool storage, indexing, root lifetime and callee; must not pre-reject0/negative index or recursively resolve kind7.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.ReadManager4C8EB3",
+      "originalAddressOrPc": "4c8eb3..4c8eba",
+      "observedContract": "Fresh relocated GlobalVariable pointer, then ADDRESS root+1a2fb0, not a load through that address.",
+      "missingEvidenceOrAdapter": "Actual manager image, relocation and lifetime.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.ReadDefaultTable4C8EE8",
+      "originalAddressOrPc": "4c8ee8",
+      "observedContract": "Load relocated pointer through GOT1e89fb0 to g_cNpcToOthersRelation, dynsymaddress1e94e60 size1024.",
+      "missingEvidenceOrAdapter": "Required same-build relation table backing; no table contents/default values included.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.ContextIndex4B9EDC",
+      "originalAddressOrPc": "4b9edc..4b9eed;calls96a701/96a710",
+      "observedContract": "Read signed DWORD context+C, first context before second; no stores/calls in leaf.",
+      "missingEvidenceOrAdapter": "Correct original pointer identity and storage; not a Unity/player/network identifier claim.",
+      "knownLeafContract": true,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.Find9704E8",
+      "originalAddressOrPc": "96a3cb;9704e8..97050d;innercall970506->970658",
+      "observedContract": "Receiver manager+8, address of local signed key; return QWORD iterator/node value.",
+      "missingEvidenceOrAdapter": "Inner tree970658 not recovered; entry creation, keys, synchronization and value lifetime unknown.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.End97050E",
+      "originalAddressOrPc": "96a3df;97050e..970528;innercall970521->97070e",
+      "observedContract": "Receiver manager+8; return end-iterator QWORD value after Find.",
+      "missingEvidenceOrAdapter": "Inner tree97070e and sentinel backing not recovered.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.IteratorEquals970528",
+      "originalAddressOrPc": "96a3f6;970528..97054a",
+      "observedContract": "Read first iterator-slot QWORD, then second slot QWORD, compare; SETE AL. No stores; no arbitrary mutations; caller tests only AL.",
+      "missingEvidenceOrAdapter": "Token reference identity must represent native QWORD pointer equality. Preserve nonmutating known leaf, not truthy object comparison.",
+      "knownLeafContract": true,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.Dereference97054A",
+      "originalAddressOrPc": "96a417/96a42c/96a458;97054a..97055f",
+      "observedContract": "Read iterator-slot QWORD; return address node+20. No stores or other call. Repeated stable token gives same entry identity.",
+      "missingEvidenceOrAdapter": "Valid node/entry memory and lifetime; no arbitrary iterator mutation or fabricated changing entry identities.",
+      "knownLeafContract": true,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.Erase970560",
+      "originalAddressOrPc": "96a477;970560..970585;innercall97057e->97073a",
+      "observedContract": "Receiver manager+8, iterator QWORD BY VALUE, not slot address. Caller ignores return. Must complete before fallback getter.",
+      "missingEvidenceOrAdapter": "Inner tree97073a, erasure effects/ownership unknown; no supplied tree implementation.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IOrdinaryRelationNative.Fallback95D242",
+      "originalAddressOrPc": "96a406/96a483;95d242..95d253",
+      "observedContract": "Read signed DWORD FIRST context+78. No writes/calls in leaf; not constant1/default success.",
+      "missingEvidenceOrAdapter": "Correct context storage and post-Erase observation; no guessed enum naming.",
+      "knownLeafContract": true,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationActorImage.ReadI32",
+      "originalAddressOrPc": "4c8de0/4c8def/4c8e24/4c8e33/4c8ed8/4c8ee2",
+      "observedContract": "DWORD+15c selector and DWORD+e8 pool index. Fresh table row and column reads after context relation returns1/missing-context branch.",
+      "missingEvidenceOrAdapter": "Original valid actor storage. Kind7 meaning unknown; no AI registry/Unity template mapping.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationActorImage.ReadContextD8",
+      "originalAddressOrPc": "4c8e7e/4c8e8e/4c8e9e/4c8ea9",
+      "observedContract": "QWORD context pointer+ D8. First check A, then B only if A nonnull, then reload B followed by A.",
+      "missingEvidenceOrAdapter": "Context facade reference identity must equal native pointer identity; checks are not cached for use.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationManagerImage.ReadI64",
+      "originalAddressOrPc": "96a439",
+      "observedContract": "Signed QWORD manager+0, read only after first entry+10 nonzero and after SECOND entry+10 read.",
+      "missingEvidenceOrAdapter": "Units/update source unknown; not assumed wall-clock, Unix time or frame counter.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationEntryImage.ReadI64",
+      "originalAddressOrPc": "96a41c/96a431",
+      "observedContract": "QWORD entry+10, first zero test then separate second read if first nonzero. Strict signed second>manager0 accepts.",
+      "missingEvidenceOrAdapter": "Raw original entry backing; differing scripted observations are hypothetical, not evidence of actual races.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationEntryImage.ReadI32",
+      "originalAddressOrPc": "96a45d",
+      "observedContract": "DWORD entry+8 returned uninterpreted after another fresh iterator-dereference call.",
+      "missingEvidenceOrAdapter": "Original entry value and persistence; no relation-enum default.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    },
+    {
+      "interfaceMember": "IRelationTableImage.ReadI32",
+      "originalAddressOrPc": "4c8eef..4c8efd",
+      "observedContract": "DWORD at elementIndex=((long)firstKind<<4)+(long)secondKind; both source operands signed extended.",
+      "missingEvidenceOrAdapter": "Required injected table, canonical kind domain0..15 per axis. No bounds fix or fabricated values; invalid source memory out of scope.",
+      "knownLeafContract": false,
+      "implementationProvided": false,
+      "defaultImplementationProvided": false
+    }
+  ],
+  "specialPath4C8F0ANotRecovered": true,
+  "productionAdapterProvided": false,
+  "originalExecuted": false
+}
