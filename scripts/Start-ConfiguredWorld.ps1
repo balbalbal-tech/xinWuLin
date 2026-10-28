@@ -28,7 +28,9 @@ param(
     [string]$FieldAiPolicy = '',
     [string]$FieldAiConfiguration = '',
     [switch]$PlayerHealth,
-    [string]$PlayerHealthConfiguration = ''
+    [string]$PlayerHealthConfiguration = '',
+    [switch]$FieldProactive,
+    [string]$FieldProactiveConfiguration = ''
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -256,6 +258,30 @@ if ($PlayerHealth) {
     $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
     $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
 }
+# NEW server-only proactive rule. These PowerShell options work through the existing two BATs.
+$ProactiveServerArguments = @()
+if ($PSBoundParameters.ContainsKey('FieldProactiveConfiguration') -and -not $FieldProactive) { throw '-FieldProactiveConfiguration requires -FieldProactive.' }
+if ($FieldProactive) {
+    if (-not $FieldAiV4 -or -not $PlayerHealth -or $GenericTalk1204 -or $GenericTalkFamily) { throw '-FieldProactive requires the distinct V4 field and trusted player-health mode; no generic Talk/Kill/ordinary mode combination.' }
+    if ([string]::IsNullOrWhiteSpace($SaveDirectory)) { throw '-FieldProactive requires the SAME explicit separate fresh -SaveDirectory on Server and Client. No old root is migrated.' }
+    if ([string]::IsNullOrWhiteSpace($FieldProactiveConfiguration)) { throw '-FieldProactive requires a separate enabled NEW JSON copy via -FieldProactiveConfiguration.' }
+    $timing = $healthConfig.PSObject.Properties['damageTiming']
+    if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-current-contact-impact') { throw '-FieldProactive requires the explicit map-owned windup health configuration.' }
+    if (-not [IO.Path]::IsPathRooted($FieldProactiveConfiguration)) { $FieldProactiveConfiguration = Join-Path $Root $FieldProactiveConfiguration }
+    $FieldProactiveConfiguration = [IO.Path]::GetFullPath($FieldProactiveConfiguration)
+    if (-not (Test-Path -LiteralPath $FieldProactiveConfiguration -PathType Leaf)) { throw "NEW proactive configuration missing: $FieldProactiveConfiguration" }
+    $proactiveFile = Get-Item -LiteralPath $FieldProactiveConfiguration
+    if (($proactiveFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $proactiveFile.Length -lt 1 -or $proactiveFile.Length -gt 4096) { throw 'NEW proactive configuration must be a regular JSON file, maximum4KiB, not a fixed length or digest pin.' }
+    $proactiveConfig = [IO.File]::ReadAllText($FieldProactiveConfiguration) | ConvertFrom-Json
+    $expectedKeys = @('enabled','intervalMilliseconds','mapId','profile','prototypeId','version','vision')
+    $actualKeys = @($proactiveConfig.PSObject.Properties.Name | Sort-Object)
+    if (($actualKeys -join ',') -cne ($expectedKeys -join ',')) { throw 'NEW proactive configuration has missing/unknown keys. Typed Host remains authoritative for duplicate/type validation.' }
+    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cne 'NEW-map93-owner-proactive-fresh-v1' -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    $vision = [double]$proactiveConfig.vision
+    $interval = [double]$proactiveConfig.intervalMilliseconds
+    if ([double]::IsNaN($vision) -or [double]::IsInfinity($vision) -or $vision -le 0 -or $vision -gt 6 -or [double]::IsNaN($interval) -or [double]::IsInfinity($interval) -or $interval -lt 1 -or $interval -gt 60000 -or [Math]::Floor($interval) -ne $interval) { throw 'Invalid NEW proactive vision/interval; no GS unit conversion is implied.' }
+    $ProactiveServerArguments = @('--configured-world-field-proactive',$FieldProactiveConfiguration)
+}
 # StartMap is used only for a new save; existing characters resume their stored position.
 if ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }
 if ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }
@@ -332,6 +358,7 @@ Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
 Write-Host "Separate local character save: $SaveDirectory"
+if ($FieldProactive) { Write-Host "NEW OWNER PROACTIVE (not original GS): map93/2009 only; map9/39 retain hit-only response. Explicit config: $FieldProactiveConfiguration" }
 if ($FieldAi) {
     if (-not $PlayerHealth) { Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.' }
     Write-Host 'Separate fresh-only field profile/token; old saves are never imported/reset/migrated. Reconnect keeps monster HP/life but resets runtime pose/aggro.11971/act is source presentation, not recovered GS skill level/formula.'
@@ -416,12 +443,24 @@ if ($Target -eq 'Server') {
     $arguments += $GenericServerArguments
     $arguments += $FieldAiServerArguments
     $arguments += $PlayerHealthServerArguments
+    $arguments += $ProactiveServerArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
 }
 $TokenName = if ($ManualLevel) { 'all31manuallevel.access-token' } elseif ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
 $token = Join-Path $SaveDirectory $TokenName
+if ($FieldProactive) {
+    $proactiveMarker = Join-Path $SaveDirectory 'all31manuallevel-world.profile.json'
+    if (-not (Test-Path -LiteralPath $proactiveMarker -PathType Leaf)) { throw 'Start the NEW proactive Server first, using the identical -SaveDirectory; Client never creates or changes this root.' }
+    $envelope = [IO.File]::ReadAllText($proactiveMarker) | ConvertFrom-Json
+    $envelopeProfile = $envelope.PSObject.Properties['profile']
+    $envelopeConfig = $envelope.PSObject.Properties['configuration']
+    if ($null -eq $envelopeProfile -or $envelopeProfile.Value -cne 'NEW-map93-owner-proactive-fresh-v1' -or $null -eq $envelopeConfig) { throw 'Client SaveDirectory is not the enabled NEW proactive root; use the same Server directory.' }
+    $ownedProactive = $envelopeConfig.Value | ConvertFrom-Json
+    if ($ownedProactive.vision -ne $vision -or $ownedProactive.intervalMilliseconds -ne $interval -or -not $ownedProactive.enabled -or $ownedProactive.mapId -ne 93 -or $ownedProactive.prototypeId -ne 2009) { throw 'Client configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
+}
+# No server-only proactive CLI is forwarded to Godot; existing V4/health RPCs remain unchanged.
 if (-not (Test-Path -LiteralPath $token -PathType Leaf)) { throw 'Start the matching NEW configured-world server first. Never point this at an old save.' }
 # Read only the existing Godot executable path. Never inherit old Maps,
 # NativeLibrary, SaveDirectory, profile or gameplay flags, and never rewrite JSON.

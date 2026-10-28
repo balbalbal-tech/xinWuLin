@@ -20,6 +20,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     internal NewGenericTalk1204SourceBinding? GenericTalkBinding{get;}
     internal NewTalkFamilyBinding? TalkFamilyBinding{get;}
     internal NewTalkKillStartup? TalkKill{get;}
+    internal NewFieldProactiveConfiguration? ProactiveConfiguration{get;}
     public bool IsFaulted=>Aggregate.IsFaulted;
     public bool IsRuntimeFieldProfile=>Aggregate.IsRuntimeFieldProfile;
     public bool IsRuntimePrototypeProfile=>Aggregate.RuntimePrototypePolicy is not null||Aggregate.RuntimeMapPolicies is not null;
@@ -38,12 +39,14 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,runtimeField,null,null){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldPrototypeStartup prototype):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,prototype,null){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldV3Startup fullRoster):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,fullRoster){}
-    internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewMapScopedFieldStartup mapScoped,NewFieldPlayerHealthConfiguration? mapHealth=null):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,null,mapScoped,null,mapHealth){}
+    internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewMapScopedFieldStartup mapScoped,NewFieldPlayerHealthConfiguration? mapHealth=null,NewFieldProactiveConfiguration? proactive=null):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,null,mapScoped,null,mapHealth,proactive:proactive){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewGenericTalk1204Startup generic):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,null,generic){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewTalkFamilyStartup family):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,family:family){}
     internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewTalkKillStartup composite):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,composite:composite){}
-    private NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField,NewFieldPrototypeStartup? prototype,NewFieldV3Startup? fullRoster,NewMapScopedFieldStartup? mapScoped=null,NewGenericTalk1204Startup? generic=null,NewFieldPlayerHealthConfiguration? mapHealth=null,NewTalkFamilyStartup? family=null,NewTalkKillStartup? composite=null)
+    private NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField,NewFieldPrototypeStartup? prototype,NewFieldV3Startup? fullRoster,NewMapScopedFieldStartup? mapScoped=null,NewGenericTalk1204Startup? generic=null,NewFieldPlayerHealthConfiguration? mapHealth=null,NewTalkFamilyStartup? family=null,NewTalkKillStartup? composite=null,NewFieldProactiveConfiguration? proactive=null)
     {
+        if(proactive?.Enabled==true&&(mapScoped is null||mapHealth is null||!mapHealth.Enabled||!mapHealth.IsMapOwned||!mapHealth.WindupImpactEnabled))throw new InvalidDataException("NEW_proactive_v4_owned_windup_health_required");
+        ProactiveConfiguration=proactive?.Enabled==true?proactive:null;
         if(mapHealth is not null&&(mapScoped is null||!mapHealth.IsMapOwned))throw new InvalidDataException("player_health_owned_bundle_constructor_required");
         if((prototype is not null?1:0)+(fullRoster is not null?1:0)+(mapScoped is not null?1:0)>1)throw new InvalidDataException("field_mode_mutually_exclusive");
         if(generic is not null){if(runtimeField||start!=1||prototype is not null||fullRoster is not null||mapScoped is not null)throw new InvalidDataException("generic1204_explicit_fresh_map1_nonfield_only");GenericTalkBinding=generic.Binding;}
@@ -55,7 +58,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         var actualMaps=catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().ToArray();
         if(!actualMaps.SequenceEqual(All31Registry.AllowedMaps))
             throw new InvalidDataException($"all31_exact_catalog_population_scope:catalogHistoricalId={All31Registry.MapConfigurationSha256};catalogContentIdentity={catalog.IdentitySha256};populationHistoricalId={All31Registry.PopulationSha256};populationContentIdentity={populationSha};mapIdsExpected=[{string.Join(",",All31Registry.AllowedMaps)}];mapIdsActual=[{string.Join(",",actualMaps)}];missingMapIds=[{string.Join(",",All31Registry.AllowedMaps.Except(actualMaps))}];extraMapIds=[{string.Join(",",actualMaps.Except(All31Registry.AllowedMaps))}]");
-        string root=Path.GetFullPath(directory);if(prototype is null&&fullRoster is null&&mapScoped is null)QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
+        string root=Path.GetFullPath(directory);NewFieldProactiveConfiguration.PreflightRoot(root,ProactiveConfiguration);if(prototype is null&&fullRoster is null&&mapScoped is null)QuestStoreDurability.EnsureSupportedRoot(root);this.catalog=catalog;
         Policy=PinnedPolicy.Load(ReadBytes(policyFile,65536));byte[] registryBytes=ReadBytes(registryFile,8*1024*1024);Registry=All31Registry.Load(registryBytes);
         PrototypeRuntimePolicy? domain=null;MapScopedRuntimePolicySet? domainSet=null;
         if(prototype is not null)
@@ -74,6 +77,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         {
             MapScopedFieldConfiguration=mapScoped.Bind(Registry);
             mapHealth?.BindBundle(MapScopedFieldConfiguration);
+            ProactiveConfiguration?.BindBundle(MapScopedFieldConfiguration,mapHealth!);
             _=MapScopedFieldConfiguration.RequireMap(start);domainSet=MapScopedFieldConfiguration.Domain;
             foreach(uint member in MapScopedFieldConfiguration.Maps.Keys)
                 if(catalog.RequirePlayable(member).ExperimentalNavigation is not null||!catalog.RequirePlayable(member).IsWild)
@@ -86,6 +90,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         if(generic is not null)identity=JsonSerializer.Serialize(new{version=1,profile=NewGenericTalk1204Protocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,genericBindingIdentity=generic.Binding.Identity})+"\n";
         if(family is not null)identity=JsonSerializer.Serialize(new{version=1,profile=family.Creation.SaveProfile,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=family.Binding.Identity,creationIdentity=family.Creation.Identity,createdCareer=family.Creation.CreatedCareer})+"\n";
         if(composite is not null)identity=JsonSerializer.Serialize(new{version=1,profile=composite.Creation.SaveProfile,mode=NewConfiguredKillTask.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=composite.Input.Identity,talkBindingIdentity=composite.TalkBinding.Identity,creationIdentity=composite.Creation.Identity,createdCareer=composite.Creation.CreatedCareer})+"\n";
+        if(ProactiveConfiguration is not null)identity=ProactiveConfiguration.WrapIdentity(identity);
         var allowed=new HashSet<string>{Marker,TokenFile,"all31manuallevel-world.lease","aggregate"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();
         if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException("all31manuallevel_foreign_save_no_import");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException("all31manuallevel_incomplete_no_reset");}
         QuestStoreDurability.PrepareNewDirectory(root);lease=QuestStoreDurability.OpenFile(Path.Combine(root,"all31manuallevel-world.lease"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);

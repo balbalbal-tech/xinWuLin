@@ -68,7 +68,9 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  // Optional explicitly negotiated NEW map-owned session health; absence remains cue-only.
  internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence=1)=>EnablePlayerHealth(policy,lifeSequence,0);
  internal void EnablePlayerHealth(NewFieldPlayerHealthConfiguration policy,long lifeSequence,long transferSequence)
- {lock(gate){Ready();if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");policy.RequireBundle(save.MapScopedFieldConfiguration!);playerHealth=new(gate,ai!,configuration,policy,lifeSequence,transferSequence);}}
+ {lock(gate){Ready();if(playerHealth is not null)throw new InvalidOperationException("player_health_enable_once");policy.RequireBundle(save.MapScopedFieldConfiguration!);playerHealth=new(gate,ai!,configuration,policy,lifeSequence,transferSequence);BindProactiveAfterHealth();}}
+ void BindProactiveAfterHealth()
+ {if(save.ProactiveConfiguration is {} config)ai!.ConfigureProactive(gate,configuration,config.ForMember(configuration));}
  internal NewPlayerHealthState? PlayerHealthSnapshot(){lock(gate){Ready();return playerHealth?.Snapshot();}}
  internal bool PlayerAlive{get{lock(gate)return playerHealth?.IsAlive??(save.PlayerHealthConfiguration is null);}}
  internal NewFieldPlayerContact[] DrainPlayerContacts(){lock(gate){Ready();var all=playerContacts.ToArray();playerContacts.Clear();return all;}}
@@ -99,7 +101,7 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
   lock(gate)
   {
    Ready();if(playerHealth is not null||save.PlayerHealthConfiguration is not{} policy||!ReferenceEquals(ticket.Bundle,save.MapScopedFieldConfiguration)||!ReferenceEquals(ticket.Lease,lease)||position()!=ticket.Proposal.After||save.Position!=ticket.Proposal.After)throw new InvalidOperationException("player_health_transfer_real_committed_target_required");
-   playerHealth=NewMapScopedPlayerHealthAuthority.AdoptTransfer(gate,ai!,configuration,policy,ticket,out var message);return message;
+   playerHealth=NewMapScopedPlayerHealthAuthority.AdoptTransfer(gate,ai!,configuration,policy,ticket,out var message);BindProactiveAfterHealth();return message;
   }
  }
  internal void RequirePreparedTravelEntry(object expectedGate,NewConfiguredManualLevelWorldSave expectedSave,NewConfiguredWorldPosition entry)

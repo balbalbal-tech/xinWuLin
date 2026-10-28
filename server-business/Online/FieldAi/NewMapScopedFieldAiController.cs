@@ -21,6 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
+        internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
     private readonly object gate,lease;
     private readonly WorldCombatCore core;
@@ -105,7 +106,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         }
         return new(instanceId,mapId,mapEpoch,actual.Identity.EntityId,actual.Generation,actual.Revision,1,actual.Identity.X,actual.Identity.Z);
     }
-    // Only a real successful Core call may acquire aggro. A serialized/fabricated AttackOutcome is never accepted.
+    // Only a real successful Core call may record PlayerHit aggro. A serialized/fabricated AttackOutcome is never accepted.
     internal AttackOutcome PlayerAttack(AttackIntent intent,long? expectedRuntimePoseRevision=null)
     {
         lock(gate)
@@ -124,7 +125,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(result.Code=="Committed")
             {
                 if(!Synchronize())return result;
-                if(slot.Target.Hp>0&&slot.Settings is not null){slot.LastHit=now;SetMode(slot,NewFieldAiMode.Chasing);}
+                if(slot.Target.Hp>0&&slot.Settings is not null){slot.LastHit=now;slot.AcquiredAt=now;slot.AggroSource=NewFieldAggroSource.PlayerHit;SetMode(slot,NewFieldAiMode.Chasing);}
             }
             return result;
         }
@@ -135,15 +136,17 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         lock(gate)
         {
             if(!Clock(out long now)||!TryOwner(false,out var frame)||!Synchronize())return 0;
-            ExpireWindups(now);long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
+            var initial=proactive.Enabled?slots.ToDictionary(x=>x.Key,x=>Pose(x.Value)):null;
+            ExpireWindups(now);_=TryAcquireProactive(now,frame);if(retired)return 0;long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
             foreach(var slot in slots.Values)
             {
                 if(windups.ContainsKey(slot.Target.Identity.EntityId))continue;
                 if(slot.Settings is not {} settings||slot.Mode is NewFieldAiMode.Dead or NewFieldAiMode.DisabledNoNavigation or NewFieldAiMode.Idle)continue;var before=Pose(slot);double homeX=slot.Target.Identity.X,homeZ=slot.Target.Identity.Z;
-                bool chase=frame.Alive&&slot.LastHit>=0&&now-slot.LastHit<settings.AggroMilliseconds&&
+                bool chase=frame.Alive&&HasAggro(slot,now)&&
                     Distance(frame.Position.X,frame.Position.Z,homeX,homeZ)<=settings.Leash&&
                     navigation.Contains(mapId,frame.Position.X,frame.Position.Z);
-                if(!chase){slot.LastHit=-1;SetMode(slot,NewFieldAiMode.Returning);}
+                if(retired)return 0;
+                if(!chase){ClearAggro(slot);SetMode(slot,NewFieldAiMode.Returning);}
                 if(chase&&Distance(slot.X,slot.Z,frame.Position.X,frame.Position.Z)<=settings.Range&&
                     navigation.ContainsSegment(mapId,slot.X,slot.Z,frame.Position.X,frame.Position.Z))
                 {SetMode(slot,NewFieldAiMode.Chasing);}
@@ -151,13 +154,13 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 {
                     double destinationX=chase?frame.Position.X:homeX,destinationZ=chase?frame.Position.Z:homeZ;
                     if(!TryMove(slot,destinationX,destinationZ,settings.Speed*elapsed/1000d))
-                    {slot.LastHit=-1;SetMode(slot,NewFieldAiMode.Blocked);}
+                    {ClearAggro(slot);SetMode(slot,NewFieldAiMode.Blocked);}
                     else if(slot.X==homeX&&slot.Z==homeZ&&!chase)SetMode(slot,NewFieldAiMode.Idle);
                     else SetMode(slot,chase?NewFieldAiMode.Chasing:NewFieldAiMode.Returning);
                 }
                 if(Pose(slot)!=before)changed++;
             }
-            return changed;
+            return initial is null?changed:slots.Count(x=>Pose(x.Value)!=initial[x.Key]);
         }
     }
     private bool TryMove(Slot slot,double tx,double tz,double budget)
@@ -227,7 +230,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
     private bool StrikeEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is not null&&!windups.ContainsKey(slot.Target.Identity.EntityId)&&
         (slot.LastStrike<0||now-slot.LastStrike>=slot.Settings!.StrikeCooldownMilliseconds)&&ContactEligible(slot,frame,now);
     private bool ContactEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is {} settings&&slot.Mode==NewFieldAiMode.Chasing&&slot.Target.Hp>0&&
-        slot.LastHit>=0&&now-slot.LastHit<settings.AggroMilliseconds&&
+        HasAggro(slot,now)&&
         Distance(slot.X,slot.Z,slot.Target.Identity.X,slot.Target.Identity.Z)<=settings.Leash&&
         Distance(frame.Position.X,frame.Position.Z,slot.Target.Identity.X,slot.Target.Identity.Z)<=settings.Leash&&
         Distance(slot.X,slot.Z,frame.Position.X,frame.Position.Z)<=settings.Range&&
@@ -248,7 +251,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(!core.UpdateOwner(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)&&
                 !core.RefreshOwnerPose(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)){Retire();return false;}
             lastWorldRevision=p.Revision;
-            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;s.LastHit=-1;if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
+            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;ClearAggro(s);if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
             return true;
         }
         catch{Retire();return false;}
@@ -266,10 +269,10 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;slot.LastHit=-1;slot.LastStrike=-1;
+                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
-                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);slot.LastHit=-1;SetMode(slot,NewFieldAiMode.Dead);}
+                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);SetMode(slot,NewFieldAiMode.Dead);}
                 if(t.Revision!=slot.Target.Revision)slot.Pending=null;slot.Target=t;
             }
             return true;
@@ -305,6 +308,6 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
     private static double Distance(double x,double z,double a,double b)=>Math.Sqrt((x-a)*(x-a)+(z-b)*(z-b));
     private static void Bump(Slot s){if(s.Settings is not null)s.PoseRevision=checked(s.PoseRevision+1);s.Pending=null;}
     private static void SetMode(Slot s,NewFieldAiMode mode){if(s.Mode!=mode){s.Mode=mode;Bump(s);}}
-    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.LastHit=-1;}}
+    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;ClearAggro(s);}}
     public void Dispose(){lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant_dispose");Retire();}}
 }
