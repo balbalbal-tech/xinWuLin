@@ -37,7 +37,7 @@ public partial class ConfiguredWorldMapView : Control
     private string _experimentalMapReason="";
     public void SetExperimentalMapLock(uint? allowedMap,string reason)
     {
-        if(allowedMap is not null&&allowedMap!=3)throw new InvalidDataException("world_map_experimental_scope");
+        if(allowedMap is not null&&allowedMap is not (3 or 93))throw new InvalidDataException("world_map_experimental_scope");
         if(reason.Length>256||allowedMap is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
         _experimentalMapLock=allowedMap;_experimentalMapReason=reason;
         if(IsOpen){if(allowedMap is uint selected&&_state.SelectedMapId!=selected){_state.Select(selected);_detail=false;}BuildWindow();}
@@ -116,7 +116,7 @@ public partial class ConfiguredWorldMapView : Control
             var art = new TextureRect { Texture = titleTexture, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore }; titleBand.AddChild(art); Ui.Fill(art);
         }
-        var header = new HBoxContainer(); titleBand.AddChild(header); Ui.Fill(header); header.AddChild(Ui.Label(_experimentalMapLock is null?"世界地图":"NEW map3实验 · 世界地图", 28, Ui.Gold));
+        var header = new HBoxContainer(); titleBand.AddChild(header); Ui.Fill(header); header.AddChild(Ui.Label(_experimentalMapLock is null?"世界地图":$"NEW map{_experimentalMapLock}实验 · 世界地图", 28, Ui.Gold));
         _location = Ui.Label("", 18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
         long generation = _state.ViewGeneration;
         header.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
