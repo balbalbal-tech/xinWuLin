@@ -371,7 +371,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     public override void _UnhandledInput(InputEvent input)
     {
-        if(InventoryOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})inventoryView!.Close();GetViewport().SetInputAsHandled();return;}
+        if(InventoryOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})inventoryView!.CloseTop();GetViewport().SetInputAsHandled();return;}
         if(!PlayerHealthAllowsAction||!TalkFamilyWorldAdmitted||!ready||position is null||camera is null||presentation is null)return;
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&npcClient.Pending is not null){CloseNpc();GetViewport().SetInputAsHandled();return;}
         if(questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.M}){CloseNpc();worldMap.Toggle();GetViewport().SetInputAsHandled();}else if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){CloseNpc();GetViewport().SetInputAsHandled();}return;}

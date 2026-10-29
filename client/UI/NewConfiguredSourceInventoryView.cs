@@ -20,7 +20,7 @@ public partial class NewConfiguredSourceInventoryView : Control
  private NewConfiguredInventoryReadClientState state=null!;
  private Func<NewInventoryClientOwner?> current=null!;
  private Action request=null!,close=null!;
- public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;VisibilityChanged+=()=>{if(!Visible)ReleaseIcons();};Hide();}
+ public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;VisibilityChanged+=()=>{if(!Visible){ReleaseIcons();ClearDetailRows();}};Hide();}
  public void Configure(NewConfiguredInventoryReadClientState state,Func<NewInventoryClientOwner?> current,Action request,Action close)
  {
   this.state=state;this.current=current;this.request=request;this.close=close;
@@ -40,7 +40,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   status=new Label{AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new Vector2(440,65),Text="库存未同步"};body.AddChild(status);
   status.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));status.AddThemeFontSizeOverride("font_size",22);
   var rowArea=new Control{Name="ConfirmedInventoryRows",CustomMinimumSize=new Vector2(440,320),MouseFilter=MouseFilterEnum.Ignore};body.AddChild(rowArea);
-  rows=new Label{Position=new Vector2(32,0),Size=new Vector2(408,320),ClipText=true,AutowrapMode=TextServer.AutowrapMode.Off};rowArea.AddChild(rows);
+  rows=new Label{MouseFilter=MouseFilterEnum.Ignore,Position=new Vector2(32,0),Size=new Vector2(408,320),ClipText=true,AutowrapMode=TextServer.AutowrapMode.Off};rowArea.AddChild(rows);
   for(int i=0;i<PageSize;i++){var icon=new NewConfiguredInventorySourceIcon{Name="SourceIcon"+i,Size=new Vector2(24,24),MouseFilter=MouseFilterEnum.Ignore};rowArea.AddChild(icon);icon.Hide();rowIcons.Add(icon);}
   rows.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));rows.AddThemeFontSizeOverride("font_size",20);
   var buttons=new HBoxContainer();body.AddChild(buttons);
@@ -50,16 +50,16 @@ public partial class NewConfiguredSourceInventoryView : Control
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
  public void Open(){page=0;Render();}
- public void Close(){state.Retire();Hide();ReleaseIcons();close();}
- public override void _ExitTree(){ReleaseIcons();}
+ public void Close(){ClearDetailRows();state.Retire();Hide();ReleaseIcons();close();}
+ public override void _ExitTree(){ExitDetails();ReleaseIcons();}
  public override void _Process(double delta){if(source is not null&&Visible){try{state.Tick(current());}finally{Render();}}}
  public void Render()
  {
   var owner=current();var snapshot=state.Display(owner);
-  Visible=state.IsOpen;if(!Visible){ReleaseIcons();return;}
+  Visible=state.IsOpen;if(!Visible){ReleaseIcons();ClearDetailRows();return;}
   refresh.Disabled=state.Loading;
   string progress=state.Status switch{"Loading"=>"同步中（完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
-  if(snapshot is null){ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
+  if(snapshot is null){PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
   int count=snapshot.Entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);
   var visibleRows=snapshot.Entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();
   int mapped=visibleRows.Count(e=>e.HasVerifiedDirectoryEntry);
@@ -68,6 +68,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   rows.Text=string.Join("\n",visibleRows.Select(e=>e.PlainLabel));
   rows.TooltipText=string.Join("\n",visibleRows.Select(e=>$"{e.PlainLabel}\n{e.SourceDescription}"));
   PresentIcons(owner!,visibleRows);
+  PresentDetailRows(owner,snapshot);
   previous.Disabled=page==0;next.Disabled=page+1>=pages;
  }
  private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;

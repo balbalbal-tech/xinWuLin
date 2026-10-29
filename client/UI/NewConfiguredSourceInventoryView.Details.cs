@@ -1,0 +1,83 @@
+using Godot;
+using Jianxia2.Client.Business.Inventory;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.UI;
+public partial class NewConfiguredSourceInventoryView
+{
+ private Control? detailRows;
+ private SourcePrefabView? detail;
+ private NewInventoryReadSnapshot? rowSnapshot,detailSnapshot;
+ private NewInventoryClientOwner? rowOwner,detailOwner;
+ private int rowPage=-1,detailPage=-1;
+ private long rowGeneration,detailGeneration;
+ public bool DetailOpen=>detail is not null;
+ private void ExitDetails()
+ {
+  // Children are owned by this node; let Godot tear them down without reparenting
+  // controls from inside its tree-exit traversal.
+  rowGeneration=checked(rowGeneration+1);detailGeneration=checked(detailGeneration+1);
+  detail=null;rowSnapshot=null;detailSnapshot=null;rowOwner=null;detailOwner=null;detailRows=null;
+ }
+ public void CloseTop(){if(DetailOpen)CloseDetail();else Close();}
+ private void CloseDetail()
+ {
+  detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
+  if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
+  if(source is not null&&GodotObject.IsInstanceValid(source))source.Show();
+ }
+ private void ClearDetailRows()
+ {
+  CloseDetail();rowGeneration=checked(rowGeneration+1);rowSnapshot=null;rowOwner=null;rowPage=-1;
+  if(detailRows is null)return;
+  foreach(var child in detailRows.GetChildren()){detailRows.RemoveChild(child);child.QueueFree();}
+ }
+ private void PresentDetailRows(NewInventoryClientOwner? owner,NewInventoryReadSnapshot? snapshot)
+ {
+  if(detail is not null&&(owner is null||detailOwner is null||!SameIconOwner(owner,detailOwner)||!ReferenceEquals(snapshot,detailSnapshot)||page!=detailPage||state.Status!="Confirmed"))CloseDetail();
+  if(owner is null||snapshot is null||state.Status!="Confirmed"){ClearDetailRows();return;}
+  if(ReferenceEquals(snapshot,rowSnapshot)&&rowOwner is not null&&SameIconOwner(owner,rowOwner)&&page==rowPage)return;
+  ClearDetailRows();rowSnapshot=snapshot;rowOwner=owner;rowPage=page;long lease=rowGeneration;int openedPage=page;
+  detailRows??=CreateDetailRows();float line=Mathf.Max(1,rows.GetLineHeight(-1));
+  for(int i=0;i<Math.Min(PageSize,snapshot.Entries.Length-page*PageSize);i++)
+  {
+   int index=page*PageSize+i;var entry=snapshot.Entries[index];float height=Mathf.Min(line,320-i*line);if(height<=0)break;
+   var button=new Button{Name="ReadonlyItemDetails"+i,Position=new(0,i*line),Size=new(440,height),Text="",FocusMode=FocusModeEnum.None,MouseFilter=MouseFilterEnum.Stop,TooltipText="查看这条已确认库存的只读来源详情"};
+   foreach(string style in new[]{"normal","hover","pressed","focus","disabled"})button.AddThemeStyleboxOverride(style,new StyleBoxEmpty());detailRows.AddChild(button);
+   button.Pressed+=()=>
+   {
+    var actual=current();var shown=state.Display(actual);
+    if(!IsVisibleInTree()||lease!=rowGeneration||actual is null||!SameIconOwner(owner,actual)||state.Status!="Confirmed"||!ReferenceEquals(shown,snapshot)||page!=openedPage||!state.IsOpen)return;
+    OpenDetail(actual,snapshot,entry.RawKey,entry.Quantity);
+   };
+  }
+ }
+ private Control CreateDetailRows()
+ {
+  var layer=new Control{Name="ConfirmedInventoryDetailButtons",Size=new(440,320),MouseFilter=MouseFilterEnum.Ignore};rows.GetParent().AddChild(layer);return layer;
+ }
+ private void OpenDetail(NewInventoryClientOwner owner,NewInventoryReadSnapshot snapshot,string key,int quantity)
+ {
+  CloseDetail();detailOwner=owner;detailSnapshot=snapshot;detailPage=page;long own=detailGeneration;
+  var row=NewConfiguredInventoryItemProjection.FromConfirmedRow(key,quantity);
+  detail=SourcePrefabView.Create(this,"LegacyItemTips",exclusiveTextureLifetime:true);detail.ShowRoot();detail.MouseFilter=MouseFilterEnum.Stop;
+  foreach(var label in SourcePrefabView.Descendants(detail).OfType<Label>())SourcePrefabView.SetSourceText(label,"");
+  foreach(var (_,button) in detail.Buttons()){button.Disabled=true;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;}
+  foreach(string name in new[]{"$btnGrid?","$itemIcon","$miJiAttr","$LinshiEquipInfo","$LinshiAttList","$priceObj"})detail.SetVisible(name,false);
+  detail.SetText("$itemName",row.DisplayName);detail.SetText("bagCount","已确认数量:");detail.SetText("$itemCount_Bag",row.Quantity.ToString());
+  if(detail.Component<Label>("$itemName") is{} title){title.ClipText=true;title.TooltipText=row.DisplayName;}
+  if(detail.Component<Label>("$itemCount_Bag") is{} count&&row.Quantity.ToString().Length>6)count.AddThemeFontSizeOverride("font_size",14);
+  detail.SetText("$itemFlagInfo","只读已确认快照；不是使用/装备权限");
+  if(detail.Component<Label>("$itemDes") is{} text)
+  {
+   var parent=(Control)text.GetParent();var at=text.Position;var content=new Control{Name="ReadonlyItemDetailText",Position=at,MouseFilter=MouseFilterEnum.Ignore};parent.AddChild(content);text.Reparent(content,false);text.Position=Vector2.Zero;text.AutowrapMode=TextServer.AutowrapMode.WordSmart;
+   SourcePrefabView.SetSourceText(text,$"{row.PlainLabel}\n{row.SourceDescription}\n未接入原物品描述/耐久/售价/装备属性，不推测。关闭返回背包。");
+   detail.MakeScroll(parent,new Rect2(at,new Vector2(text.Size.X,220)),content,"ReadonlyItemDetailScroll");
+  }
+  if(NewMobileItemDirectory.TryResolve(key,out var item)&&item is{SourcePrototypeAndIconJoinVerified:true,Metadata:{} metadata})
+  {detail.SetText("Class","源分类:");detail.SetText("$itemClass",$"{metadata.Class}/{metadata.SubClass}/{metadata.ThirdClass}");detail.SetText("Stack","源叠加:");detail.SetText("$itemStack",metadata.Stack.ToString());}
+  var closeButton=detail.Bind("$closeBg",()=>{if(own==detailGeneration&&detail is not null)CloseDetail();},"ReadonlyItemDetailsBack")??throw new InvalidDataException("source_item_details_close_missing");closeButton.Disabled=false;
+  // Hide only the bag presentation, not its admitted snapshot or outer modal.
+  // This also prevents the NEW bag rows (Z4090) drawing through the original tip.
+  source.Hide();
+ }
+}
