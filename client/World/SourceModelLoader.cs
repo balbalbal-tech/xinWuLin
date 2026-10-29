@@ -132,7 +132,10 @@ public sealed class SourceModelLoader : IDisposable
             using var document=new GltfDocument();using var state=new GltfState();
             var result=document.AppendFromBuffer(Encoding.UTF8.GetBytes(root.ToJsonString()),"",state);
             if(result!=Godot.Error.Ok)throw new InvalidDataException("gltf-import-failed:"+result);
-            var model=document.GenerateScene(state) as Node3D;
+            // Keep original constant TRS channels. Removing a constant rotation while
+            // retaining position can make AnimationMixer overwrite the Node3D rotation
+            // with identity (e.g. original wolf Bip001), turning a standing body sideways.
+            var model=document.GenerateScene(state, 30, false, false) as Node3D;
             if(model is null)throw new InvalidDataException("gltf-scene-missing");
             var packed=new PackedScene();
             try

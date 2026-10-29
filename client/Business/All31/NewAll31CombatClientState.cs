@@ -10,6 +10,7 @@ public sealed class NewAll31CombatClientState
  private NewConfiguredAll31HealthPage? first;private List<NewConfiguredAll31HealthRow>? partial;private int nextPage;
  private NewConfiguredAll31Attack? pending;private NewConfiguredAll31AttackResult? committed;private long sequence;
  private string publishedCheckpoint="";
+ public string PublishedCheckpoint=>publishedCheckpoint;
  public IReadOnlyDictionary<uint,NewConfiguredAll31HealthRow> Published{get;private set;}=Empty();
  public long PublishedRevision{get;private set;}=-1;
  public string InstanceId{get;private set;}="";

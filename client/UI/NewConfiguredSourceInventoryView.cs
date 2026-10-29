@@ -11,12 +11,16 @@ public partial class NewConfiguredSourceInventoryView : Control
  private SourcePrefabView source=null!;
  private Label status=null!,rows=null!;
  private Button refresh=null!,previous=null!,next=null!;
+ private readonly List<NewConfiguredInventorySourceIcon> rowIcons=[];
+ private readonly HashSet<string> unavailableIconAtlases=new(StringComparer.Ordinal);
+ private NewInventorySourceIconCache? iconCache;
+ private NewInventoryClientOwner? iconOwner;
  private int page;
  private const int PageSize=12;
  private NewConfiguredInventoryReadClientState state=null!;
  private Func<NewInventoryClientOwner?> current=null!;
  private Action request=null!,close=null!;
- public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;Hide();}
+ public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;VisibilityChanged+=()=>{if(!Visible)ReleaseIcons();};Hide();}
  public void Configure(NewConfiguredInventoryReadClientState state,Func<NewInventoryClientOwner?> current,Action request,Action close)
  {
   this.state=state;this.current=current;this.request=request;this.close=close;
@@ -35,7 +39,9 @@ public partial class NewConfiguredSourceInventoryView : Control
   var body=new VBoxContainer{Name="ReadonlyInventoryProjection",Position=new Vector2(-220,-220),Size=new Vector2(440,500),ZIndex=4090,ZAsRelative=false,MouseFilter=MouseFilterEnum.Stop};bag.AddChild(body);
   status=new Label{AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new Vector2(440,65),Text="库存未同步"};body.AddChild(status);
   status.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));status.AddThemeFontSizeOverride("font_size",22);
-  rows=new Label{CustomMinimumSize=new Vector2(440,320),ClipText=true,AutowrapMode=TextServer.AutowrapMode.Off};body.AddChild(rows);
+  var rowArea=new Control{Name="ConfirmedInventoryRows",CustomMinimumSize=new Vector2(440,320),MouseFilter=MouseFilterEnum.Ignore};body.AddChild(rowArea);
+  rows=new Label{Position=new Vector2(32,0),Size=new Vector2(408,320),ClipText=true,AutowrapMode=TextServer.AutowrapMode.Off};rowArea.AddChild(rows);
+  for(int i=0;i<PageSize;i++){var icon=new NewConfiguredInventorySourceIcon{Name="SourceIcon"+i,Size=new Vector2(24,24),MouseFilter=MouseFilterEnum.Ignore};rowArea.AddChild(icon);icon.Hide();rowIcons.Add(icon);}
   rows.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));rows.AddThemeFontSizeOverride("font_size",20);
   var buttons=new HBoxContainer();body.AddChild(buttons);
   previous=new Button{Text="上一页"};next=new Button{Text="下一页"};refresh=new Button{Text="刷新（只读）"};
@@ -44,15 +50,16 @@ public partial class NewConfiguredSourceInventoryView : Control
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
  public void Open(){page=0;Render();}
- public void Close(){state.Retire();Hide();close();}
+ public void Close(){state.Retire();Hide();ReleaseIcons();close();}
+ public override void _ExitTree(){ReleaseIcons();}
  public override void _Process(double delta){if(source is not null&&Visible){try{state.Tick(current());}finally{Render();}}}
  public void Render()
  {
   var owner=current();var snapshot=state.Display(owner);
-  Visible=state.IsOpen;if(!Visible)return;
+  Visible=state.IsOpen;if(!Visible){ReleaseIcons();return;}
   refresh.Disabled=state.Loading;
   string progress=state.Status switch{"Loading"=>"同步中（完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
-  if(snapshot is null){status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
+  if(snapshot is null){ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
   int count=snapshot.Entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);
   var visibleRows=snapshot.Entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();
   int mapped=visibleRows.Count(e=>e.HasVerifiedDirectoryEntry);
@@ -60,6 +67,40 @@ public partial class NewConfiguredSourceInventoryView : Control
   // Label.Text is deliberately not RichTextLabel/BBCode; raw keys are literal.
   rows.Text=string.Join("\n",visibleRows.Select(e=>e.PlainLabel));
   rows.TooltipText=string.Join("\n",visibleRows.Select(e=>$"{e.PlainLabel}\n{e.SourceDescription}"));
+  PresentIcons(owner!,visibleRows);
   previous.Disabled=page==0;next.Disabled=page+1>=pages;
  }
+ private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;
+ private void ReleaseIcons()
+ {
+  // Clear every native Control before retiring the textures it might draw.
+  foreach(var icon in rowIcons)if(GodotObject.IsInstanceValid(icon)){icon.Clear();icon.Hide();}
+  iconCache?.Dispose();iconCache=null;iconOwner=null;unavailableIconAtlases.Clear();
+ }
+ private void PresentIcons(NewInventoryClientOwner owner,NewInventoryItemPresentation[] visibleRows)
+ {
+  if(iconOwner is not null&&!SameIconOwner(iconOwner,owner))ReleaseIcons();
+  iconOwner=owner;float lineHeight=Mathf.Max(1,rows.GetLineHeight(-1)),side=Mathf.Min(24,lineHeight);int unavailable=0;
+  for(int i=0;i<rowIcons.Count;i++)
+  {
+   var icon=rowIcons[i];icon.Position=new Vector2(0,i*lineHeight+(lineHeight-side)*.5f);icon.Size=new Vector2(side,side);
+   if(i>=visibleRows.Length||!visibleRows[i].HasVerifiedDirectoryEntry){icon.Clear();icon.Hide();continue;}
+   var row=visibleRows[i];string atlas=row.Icon!.Texture;
+   if(unavailableIconAtlases.Contains(atlas)){icon.Clear();icon.Hide();unavailable++;continue;}
+   try
+   {
+    iconCache??=new NewInventorySourceIconCache();var value=iconCache.Resolve(row.RawKey);
+    if(value is null)throw new InvalidDataException("verified_inventory_icon_missing_directory_entry");
+    icon.SetSource(value);icon.Show();
+   }
+   catch(Exception e)when(e is IOException or InvalidDataException)
+   {
+    // Art failure is not an empty inventory or an action permission. Keep
+    // confirmed text/quantity, mark missing art, and do not retry every frame.
+    unavailableIconAtlases.Add(atlas);icon.Clear();icon.Hide();unavailable++;
+   }
+  }
+  if(unavailable>0)status.Text+=$"\n本页 {unavailable} 个来源图标资源不可用（名称与数量仍为已确认快照）";
+ }
+
 }

@@ -13,7 +13,7 @@ public partial class NewConfiguredSourceHudView : Control
  public void Configure(Action openMap,Action openUpgrade,Action? openBag=null)
  {
   source=SourcePrefabView.Create(this,"LegacyMainWindow",exclusiveTextureLifetime:true);
-  source.RetainOnlySubtrees("PlayerHud","$BasicBtn","$menuBtn","$menuGo","$WorldMapBtn","$Manuallevelup");
+  source.RetainOnlySubtrees("PlayerHud","$BasicBtn","$menuBtn","$menuGo","$WorldMapBtn","$Manuallevelup","$OtherPlayerHead?");
   foreach(var (_,button) in source.Buttons())
   {button.Disabled=true;button.MouseFilter=MouseFilterEnum.Stop;button.TooltipText="当前服务器模式尚未接入此功能";}
   foreach(string name in new[]{"$time","$myJlSlider","$myJYSlider","$WorldLevel"})source.SetVisible(name,false);
@@ -31,7 +31,7 @@ public partial class NewConfiguredSourceHudView : Control
   upgrade=Bind("$Manuallevelup",openUpgrade,"SourceHudManualUpgrade");
   bag=source.Component<Button>("$bagBtn")??throw new InvalidDataException("source_hud_bag_missing");
   if(openBag is not null){bag.Pressed+=openBag;bag.Name="SourceHudInventory";}
-  SetMenu(false);Present(false,null,null,false,false);
+  ConfigureTargetHud();SetMenu(false);Present(false,null,null,false,false);
  }
  private Button Bind(string member,Action action,string name)
  {

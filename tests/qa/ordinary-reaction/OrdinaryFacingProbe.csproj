@@ -1,0 +1,9 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>OrdinaryFacingProbe</AssemblyName><ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets><ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps></PropertyGroup>
+<Target Name="RequirePinnedProductBin" BeforeTargets="ResolveReferences"><Error Condition="'$(ProductBin)' == ''" Text="Actual new product DLL binding is required; never substitute old bfebb." /></Target>
+<ItemGroup>
+<Reference Include="Jianxia2.Client"><HintPath>$(ProductBin)/Jianxia2.Client.dll</HintPath><Private>true</Private></Reference>
+<Reference Include="Jianxia2.Shared"><HintPath>$(ProductBin)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+<Reference Include="MobileWorldProtocol"><HintPath>$(ProductBin)/MobileWorldProtocol.dll</HintPath><Private>true</Private></Reference>
+<Reference Include="MobileAttributeProtocol"><HintPath>$(ProductBin)/MobileAttributeProtocol.dll</HintPath><Private>true</Private></Reference>
+</ItemGroup></Project>

@@ -52,5 +52,5 @@ public partial class NewConfiguredWorldMain
   if(options?.All31CombatEnabled!=true)throw new InvalidDataException("all31_result_mode");
   if(all31Scope is null)return;if(all31Client.AcceptResult(all31Scope,value)){ObserveClickAttackResult(value);ObserveAll31MotionResult(value);status.Text="NEW全图战斗服务器："+value.Code+"；HP/击杀仅以完整权威快照为准";}
  }
- private void ClearAll31Map(){CancelClickAttack();ClearBasicAttackSelection();ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
+ private void ClearAll31Map(){ClearOrdinaryReaction();CancelClickAttack();ClearBasicAttackSelection();ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
 }

@@ -1,0 +1,7 @@
+# Actual ordinary-facing Main input probe
+
+Build Debug with `-p:ProductBin=<tested Client bin>`. External prerequisites: Godot Mono4.6.3/.NET8; complete original assets copied into private real files with independent inodes; actual default ordinary Host/dependencies and an independent fresh root; a transparent loopback proxy; authenticated token file passed through the normal client CLI. Supply CLICK_MAIN_OUTPUT and CLICK_MAIN_WIRE. This is source for reuse under a bounded supervised runner, not an asset-complete one-command project.
+
+The fixture calls real Business/Main and SubViewport.PushInput. It only reads private fields to observe state and picker results, never writes gameplay state or calls Attack/Move. The proxy is transparent for unrecognized binary frames; logs omit authentication material. Its audit independently recomputes authoritative target distance, complete roster ACK ordering, HP/life/checkpoint and the server direction. expected.json records20 client and47 wire checks.
+
+Only the relative ProductBin project wrapper is rewritten for portability; the probe/helper/scene/proxy/audit are byte-identical to the successful execution. The wrapper is not a second runtime run. Use fresh private output/ports/roots, dual runtime exclusion, per-process/time/output budgets and complete owned-group cleanup. Do not editor-import after copying source assets. No Windows/raster result is claimed.

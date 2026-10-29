@@ -44,11 +44,27 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
  }
  static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
  void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true))throw new InvalidOperationException("all31_owner_pose");}
+ NewConfiguredOrdinaryReaction? pendingReaction;
+ public NewConfiguredOrdinaryReaction? TakeOrdinaryReaction()
+ {
+  lock(gate){var r=pendingReaction;pendingReaction=null;if(r is null||IsFaulted)return null;var p=position();var s=core.Snapshot();
+   if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision||r.CombatInstanceId!=s.InstanceId||r.CombatRevision!=s.Revision||r.Checkpoint!=core.Checkpoint)return null;
+   return r;
+  }
+ }
  public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
  {
-  lock(gate){var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
+  lock(gate){pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
-   save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));return Result(outcome.Code);
+   save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));
+   // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
+   if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)&&NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var dx,out var dz))
+   {
+    var snapshot=core.Snapshot();
+    // This world owns exactly one authenticated character. No client chooses a target or supplies its coordinates.
+    pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
+   }
+   return Result(outcome.Code);
    NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
   }
  }

@@ -161,7 +161,7 @@ public partial class NewConfiguredWorldMain:Node
                 if((join.GuideMode??"")!=(options?.GuideEnabled==true?NewConfiguredGuide1203Protocol.Mode:"")||(join.GuidePolicyId??"")!=(options?.GuideEnabled==true?NewConfiguredGuide1203Protocol.PolicyId:"")||(options?.GuideEnabled==true?join.GuideConnectionGeneration is null or <=0:join.GuideConnectionGeneration is not null))throw new InvalidDataException("guide1203_join_scope");
                 if((join.ManualLevelMode??"")!=(options?.ManualLevelEnabled==true?NewConfiguredManualLevelProtocol.Mode:""))throw new InvalidDataException("manual_level_join_mode");
                 AdmitInventoryJoin(join);AdmitFieldAiJoin(join);AdmitPlayerHealthJoin(join);AdmitGenericTalk1204Join(join);
-                guideServerGeneration=join.GuideConnectionGeneration??0;
+                guideServerGeneration=join.GuideConnectionGeneration??0;AdmitOrdinaryReactionJoin(join);
                 npcStatusClient.Join(options?.NpcStatusEnabled==true,join.NpcStatusMode);
                 combatJoined=AnyCombat;questClient.ResetSession();quest1202.ResetSession();
                 if(options?.All31CombatEnabled==true){all31JoinInstance=join.All31CombatInstanceId??"";all31JoinSubset=join.All31MapSubsetSha256??"";all31JoinEpoch=join.Position.MapEpoch;if(all31JoinInstance.Length!=32||all31JoinSubset.Length!=64)throw new InvalidDataException("all31_join_identity_missing");guide1203.AuthenticateSession(generation,guideServerGeneration);}
@@ -177,6 +177,7 @@ public partial class NewConfiguredWorldMain:Node
                 if(GuideContext is null){if(options?.All31CombatEnabled==true)break;throw new InvalidDataException("guide1203_reply_without_admitted_mode");}guide1203.Receive(Decode<NewConfiguredGuide1203Reply>(packet));manualLevel.RequestRefresh();break;
             case NewConfiguredPlayerHealthProtocol.StateReply:AcceptPlayerHealth(MapOwnedPlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload):NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload));break;
             case NewConfiguredFieldAiProtocol.Frame:if(options?.FieldAiV4Enabled==true)AcceptFieldAiV4Part(packet.Payload);else if(options?.FieldAiV3Enabled==true)AcceptFieldAiV3Part(packet.Payload);else if(options?.FieldAiV2Enabled==true)AcceptFieldAiV2Part(NewConfiguredFieldPresentationV2.Decode(packet.Payload));else AcceptFieldAiFrame(NewConfiguredFieldAiProtocol.Decode<NewFieldAiFrame>(packet.Payload));break;
+            case NewConfiguredOrdinaryReactionProtocol.Facing:AcceptOrdinaryReaction(Decode<NewConfiguredOrdinaryReaction>(packet));break;
             case NewConfiguredAll31CombatProtocol.HealthPage:AcceptAll31Health(Decode<NewConfiguredAll31HealthPage>(packet));break;
             case NewConfiguredAll31CombatProtocol.Result:AcceptAll31Result(Decode<NewConfiguredAll31AttackResult>(packet));break;
             case NewConfiguredCombatProtocol.HealthPage:

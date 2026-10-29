@@ -49,6 +49,9 @@ public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,st
 }
 public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,string CatalogSha256,NewConfiguredWorldPosition? Position,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? QuestPolicySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatRegistrySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuideMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuidePolicyId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? GuideConnectionGeneration=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? All31CombatInstanceId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? All31MapSubsetSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ManualLevelMode=null)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionCharacterId { get; init; }
+
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NpcStatusMode { get; init; }

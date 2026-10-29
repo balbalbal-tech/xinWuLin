@@ -1,0 +1,6 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3"><PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><RootNamespace>ClickMainFixture</RootNamespace><ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets><ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Client"><HintPath>$(ProductBin)/Jianxia2.Client.dll</HintPath></Reference>
+<Reference Include="Jianxia2.Shared"><HintPath>$(ProductBin)/Jianxia2.Shared.dll</HintPath></Reference>
+<Reference Include="MobileWorldProtocol"><HintPath>$(ProductBin)/MobileWorldProtocol.dll</HintPath></Reference>
+<Reference Include="MobileAttributeProtocol"><HintPath>$(ProductBin)/MobileAttributeProtocol.dll</HintPath></Reference>
+</ItemGroup></Project>
