@@ -1,16 +1,21 @@
 {
-  "status": "PASS_ACTUAL_SAME_BACKING_ESCAPE_SWITCH_10_SCENARIOS_47_CHECKS",
-  "seconds": 5.222493055000086,
-  "outputBytes": 578320,
+  "status": "PASS_ACTUAL_EXPLICIT_INITIALIZED_REGISTRY_15_SCENARIOS_63_CHECKS",
+  "seconds": 3.854950380999071,
+  "outputBytes": 589959,
   "compileDiagnostics": {
     "warnings": 0,
     "errors": 0
   },
   "expected": {
-    "status": "PASS_SAME_BACKING_POSITION_ESCAPE_SWITCH_CONTROL_ONLY",
-    "scenarios": 10,
-    "checks": 47,
+    "status": "PASS_EXPLICIT_INITIALIZED_REGISTRY_DOMAIN_CONTROL_ONLY",
+    "scenarios": 15,
+    "checks": 63,
     "cases": [
+      "parameter rejects signed nonzero without object dereference",
+      "parameter zero writes exact DWORD8 and returns1",
+      "missing required write never becomes successful initialization",
+      "legacy constructor domain remains minus1 and rejects initialized bytes",
+      "new explicit initialized domain binds exact3 not any nonnegative id",
       "actual scheduler positions gate switch9 then stamp without FP",
       "elapsed equality does not escape and range stays required",
       "below count threshold does not escape",
@@ -23,10 +28,10 @@
       "next Escape strategy tick stays outside fixed constructor domain"
     ]
   },
-  "receiptSha256": "e484265091f868b4a0480666a7afe5951af757f4ed6b6f41d3cd2f94844dccf8",
+  "receiptSha256": "dce014871adc7b17ae2fbc7bec8e3ef86c276e648e18492333dd176924bfc4e1",
   "cleanupErrors": [],
-  "relativeProject": "35 Compile/data bytes equal actual tested closure; final relative XML statically reconciled, no duplicate layout run",
-  "scope": "test-only fixed original Tick Position/gate/switch/stamp; next Escape Tick remains rejected; FP/allocator/init and Consumer remain Required",
+  "relativeProject": "36 Compile/data bytes equal actual tested closure; final relative XML statically reconciled, no duplicate layout run",
+  "scope": "explicit initialized-registry3 test domain plus legacy -1 rejection; slot9 parameter9; original allocator/full initialization and next Escape tick remain Required",
   "dependencies": [
     {
       "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/CommandQueueCore.cs",
@@ -451,11 +456,11 @@
     },
     {
       "stage": "src/RetentionBridge.cs",
-      "sha256": "d3c19345eb22d7cbbd81ff00ab0febb8b972c0c8f896a4d34d7cd801843a74e6"
+      "sha256": "3dc4f90c248aa14f535795420353a92134e60374c45285adf7b2ab4d56f063b7"
     },
     {
       "stage": "tests/Program.cs",
-      "sha256": "db8b52fc78b9f6608dde7c630b99184689085521dba8f1447b20f4a7a783db68"
+      "sha256": "a5209c38107f75cf94825549f8d5d32b16cca3111e3fef2828da25e8c7dbfdb1"
     },
     {
       "stage": "src/OwnershipBackingAdapter.cs",
@@ -468,6 +473,11 @@
     {
       "stage": "ownership/OwnershipBoundaries.cs",
       "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217"
+    },
+    {
+      "stage": "src/RegistryParameterCore.cs",
+      "sha256": "545fe4f65fa57d54945970ff3c08be7d2f5c2e7143fce32369a916a7e29c9838"
     }
-  ]
+  ],
+  "increment": "Original parameter leaf added; test domain opt-in; old constructor domain defaults unchanged"
 }
