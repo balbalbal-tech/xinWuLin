@@ -1,0 +1,314 @@
+{
+  "scope": "STATIC_ORIGINAL_BYTES_ONLY_NO_RUNTIME_OR_PRODUCT_CHANGE",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "attack-selection-queue-tail",
+      "start": "0xe0a100",
+      "endExclusive": "0xe0a2dd",
+      "bytes": 477,
+      "originalBytesSha256": "60fec5e2a4dfcd326f2740af434ce102584c28b99f415549a2f72c066a3cc6b0",
+      "asmSha256": "e7da9769e948ab4dbbd4f48a7d7bbf1c9be63f8b712e92d618ce10e3446af1c8",
+      "includedAssembly": true
+    },
+    {
+      "name": "command-producer",
+      "start": "0x5aca52",
+      "endExclusive": "0x5acce2",
+      "bytes": 656,
+      "originalBytesSha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858",
+      "asmSha256": "4c47091d3846af3829854b4b83d78357f1cb3a39184345b40885c6d4e7080497",
+      "includedAssembly": true
+    },
+    {
+      "name": "consumer-entry",
+      "start": "0x5af3cc",
+      "endExclusive": "0x5af4a6",
+      "bytes": 218,
+      "originalBytesSha256": "cb446178a62e9901f17d6f5607a441fb8e9722898c1974887e4f3ac1a6ffe30b",
+      "asmSha256": "0dd9d59d2706596b973fdbb54972c9efd426e5026a41ceb96a36e8f3a9a06e6e",
+      "includedAssembly": true
+    },
+    {
+      "name": "command-dispatch-prefix",
+      "start": "0x5ae43e",
+      "endExclusive": "0x5ae523",
+      "bytes": 229,
+      "originalBytesSha256": "25fdcc30d834e89732b778ee48daddf5294ede42431423f77c813c9f58dabdb8",
+      "asmSha256": "151852b39dc41c7dbdaba896caf8b02af70d7171a725dd68446307b5fac8bb27",
+      "includedAssembly": true
+    },
+    {
+      "name": "skill-command-full",
+      "start": "0x5b880c",
+      "endExclusive": "0x5b9fb8",
+      "bytes": 6060,
+      "originalBytesSha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5",
+      "asmSha256": "62f04c7ff3b9f58f5591bdbe4cf2562c90a0128c208c14cbcdc9b82222e11bb3",
+      "includedAssembly": true
+    },
+    {
+      "name": "approach-request",
+      "start": "0xe0b4d0",
+      "endExclusive": "0xe0b728",
+      "bytes": 600,
+      "originalBytesSha256": "051026e538fc4b239dfac0531935056536c5751348292db450194b0882a622dd",
+      "asmSha256": "5af218dd381c6419e2499203effa2f19558dc6f2e898c918a8c59eaa929ee9ee",
+      "includedAssembly": true
+    },
+    {
+      "name": "command2-executor",
+      "start": "0x5b63e0",
+      "endExclusive": "0x5b69e0",
+      "bytes": 1536,
+      "originalBytesSha256": "12ceb073aa9b09b9c07f83cf7359ad51f1caa9e5f021b35728e0c44fa21a5bb4",
+      "asmSha256": "91fc6d7290e8ad9eab5d2cfeefa7ff545f63f69033dc428d4e357c105de46a92",
+      "includedAssembly": true
+    },
+    {
+      "name": "solver-entry-boundary",
+      "start": "0x5e9ea4",
+      "endExclusive": "0x5e9fc5",
+      "bytes": 289,
+      "originalBytesSha256": "1460183f264d77a1208a8509dbbeb485472ce1fab9b388243e9ce158a6771b0b",
+      "asmSha256": "b068102f9b49ddd8a5c953de334a7b4a4215e760fdf4d2c9f5765e0a19c5baca",
+      "includedAssembly": true
+    },
+    {
+      "name": "wrapped-square-threshold",
+      "start": "0x5ea5f0",
+      "endExclusive": "0x5ea652",
+      "bytes": 98,
+      "originalBytesSha256": "80976233bbf1c4aaeb3b097d44328e058a5f0a8d8ce02cbd6d3fc9c9773e6bd0",
+      "asmSha256": "a6d3444aa719c3169e1e564742570dc9e3f00c7b49b46a4eeacd2b93a3cf1ed8",
+      "includedAssembly": true
+    },
+    {
+      "name": "owner-init-call",
+      "start": "0x5ae414",
+      "endExclusive": "0x5ae42e",
+      "bytes": 26,
+      "originalBytesSha256": "f94997272129dc921906da5007e346566755a50783605876fa5d5eed33fd36c0",
+      "asmSha256": "ac1b8dc90efaa27bf981969bd5f1b54af7d41ac9daf2d4a3e0060a51624c4378",
+      "includedAssembly": true
+    },
+    {
+      "name": "solver-initialize",
+      "start": "0x5e9e48",
+      "endExclusive": "0x5e9ea3",
+      "bytes": 91,
+      "originalBytesSha256": "518c8901a64d65f0cb6312960bc9e7bc959f3650ef73a54f6acc59e868a836ac",
+      "asmSha256": "d64bfbdf671d050e2e4d2ac2aeb50bdf69208cffcfc008d0b1cf80405d4da97c",
+      "includedAssembly": true
+    },
+    {
+      "name": "solver-probe-adapter",
+      "start": "0x5ea652",
+      "endExclusive": "0x5ea6dd",
+      "bytes": 139,
+      "originalBytesSha256": "b65e31305c8ba34696a5a5f056a58c9ce5a7584864daa43086201f5b068e59f6",
+      "asmSha256": "f1341e7f7237fd06ed65eb769745f5eb6efeac8e4610c4a882dd15ca0d968abe",
+      "includedAssembly": true
+    },
+    {
+      "name": "existing-probe-body",
+      "start": "0x6da1f2",
+      "endExclusive": "0x6da482",
+      "bytes": 656,
+      "originalBytesSha256": "fab160c4508e01b873503cd66b24ee20004a10551451685d423a4a6fc644bf5e",
+      "asmSha256": "19e243ab33aa2a8e0e83a1e5d36e7ee8d4838b1196d5b91ec1d41d2870e1a566",
+      "includedAssembly": false,
+      "existingRecoveryRepositoryPath": "server/GS/MovementProbe/Recovered_MovementProbe.cs"
+    }
+  ],
+  "dispatchTable": {
+    "address": "0x1387714",
+    "bytes": 124,
+    "sha256": "0a7f5c81e069378f6c4be59a890cc9dd9d3334213773d62370ceb21825021247",
+    "rows": [
+      {
+        "command": 0,
+        "relative": -14520048,
+        "target": "0x5ae824"
+      },
+      {
+        "command": 1,
+        "relative": -14520924,
+        "target": "0x5ae4b8"
+      },
+      {
+        "command": 2,
+        "relative": -14520904,
+        "target": "0x5ae4cc"
+      },
+      {
+        "command": 3,
+        "relative": -14520884,
+        "target": "0x5ae4e0"
+      },
+      {
+        "command": 4,
+        "relative": -14520525,
+        "target": "0x5ae647"
+      },
+      {
+        "command": 5,
+        "relative": -14520505,
+        "target": "0x5ae65b"
+      },
+      {
+        "command": 6,
+        "relative": -14520383,
+        "target": "0x5ae6d5"
+      },
+      {
+        "command": 7,
+        "relative": -14520359,
+        "target": "0x5ae6ed"
+      },
+      {
+        "command": 8,
+        "relative": -14520481,
+        "target": "0x5ae673"
+      },
+      {
+        "command": 9,
+        "relative": -14520335,
+        "target": "0x5ae705"
+      },
+      {
+        "command": 10,
+        "relative": -14520318,
+        "target": "0x5ae716"
+      },
+      {
+        "command": 11,
+        "relative": -14520294,
+        "target": "0x5ae72e"
+      },
+      {
+        "command": 12,
+        "relative": -14520048,
+        "target": "0x5ae824"
+      },
+      {
+        "command": 13,
+        "relative": -14520048,
+        "target": "0x5ae824"
+      },
+      {
+        "command": 14,
+        "relative": -14520270,
+        "target": "0x5ae746"
+      },
+      {
+        "command": 15,
+        "relative": -14520250,
+        "target": "0x5ae75a"
+      },
+      {
+        "command": 16,
+        "relative": -14520048,
+        "target": "0x5ae824"
+      },
+      {
+        "command": 17,
+        "relative": -14520210,
+        "target": "0x5ae782"
+      },
+      {
+        "command": 18,
+        "relative": -14520904,
+        "target": "0x5ae4cc"
+      },
+      {
+        "command": 19,
+        "relative": -14520190,
+        "target": "0x5ae796"
+      },
+      {
+        "command": 20,
+        "relative": -14520170,
+        "target": "0x5ae7aa"
+      },
+      {
+        "command": 21,
+        "relative": -14520150,
+        "target": "0x5ae7be"
+      },
+      {
+        "command": 22,
+        "relative": -14520133,
+        "target": "0x5ae7cf"
+      },
+      {
+        "command": 23,
+        "relative": -14520116,
+        "target": "0x5ae7e0"
+      },
+      {
+        "command": 24,
+        "relative": -14520904,
+        "target": "0x5ae4cc"
+      },
+      {
+        "command": 25,
+        "relative": -14520884,
+        "target": "0x5ae4e0"
+      },
+      {
+        "command": 26,
+        "relative": -14520099,
+        "target": "0x5ae7f1"
+      },
+      {
+        "command": 27,
+        "relative": -14520065,
+        "target": "0x5ae813"
+      },
+      {
+        "command": 28,
+        "relative": -14520048,
+        "target": "0x5ae824"
+      },
+      {
+        "command": 29,
+        "relative": -14520230,
+        "target": "0x5ae76e"
+      },
+      {
+        "command": 30,
+        "relative": -14520082,
+        "target": "0x5ae802"
+      }
+    ]
+  },
+  "command2Jump": {
+    "table": "0x1387714",
+    "entry": 2,
+    "bytesHex": "b86d22ff",
+    "relativeSigned": -14520904,
+    "destination": "0x5ae4cc"
+  },
+  "existingMovementProbe": {
+    "repositoryPath": "server/GS/MovementProbe/Recovered_MovementProbe.cs",
+    "sourceSha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0",
+    "originalBytesSha256": "fab160c4508e01b873503cd66b24ee20004a10551451685d423a4a6fc644bf5e",
+    "implementationCopied": false,
+    "originalAsmCopied": false
+  },
+  "authorStaticArtifacts": [
+    {
+      "artifact": "gs-attack-consumer-facing-bridge-static-r1-20261029",
+      "manifestSha256": "7de7ecdeba1cf4a9f7e99e59fdb36c4c0514da4a4a05f6fb106f3ffa70c8113a"
+    },
+    {
+      "artifact": "gs-chase-direction-boundary-static-r2-20261029",
+      "manifestSha256": "5c80c5ee1ddd6b009041c7de6bd72e79a406c998a29821fe707dd18dc7ef4de9"
+    },
+    {
+      "artifact": "gs-chase-probe-binding-static-r1-20261029",
+      "manifestSha256": "4122d8836b091c1bfd92a460ee83854ce9a469d3ad92e80ed3e65bf343895527"
+    }
+  ]
+}
