@@ -1,0 +1,6 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3"><PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><RootNamespace>HudMapEntryFixture</RootNamespace></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Client"><HintPath>$(ActualClientDirectory)/Jianxia2.Client.dll</HintPath></Reference>
+<Reference Include="Jianxia2.Shared"><HintPath>$(ActualClientDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+<Reference Include="MobileWorldProtocol"><HintPath>$(ActualClientDirectory)/MobileWorldProtocol.dll</HintPath></Reference>
+<Reference Include="MobileAttributeProtocol"><HintPath>$(ActualClientDirectory)/MobileAttributeProtocol.dll</HintPath></Reference>
+</ItemGroup><Target Name="RequireActualClient" BeforeTargets="ResolveReferences"><Error Condition="'$(ActualClientDirectory)' == ''" Text="ActualClientDirectory must be the exact real four-DLL Client bundle." /></Target></Project>

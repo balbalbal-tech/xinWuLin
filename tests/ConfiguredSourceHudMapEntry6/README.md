@@ -1,0 +1,4 @@
+# Developer HUD map-entry smoke
+Normal users use the same two BAT entries. The six ordered checks and probe are byte-identical to the actual passing native test. This portable csproj substitutes ActualClientDirectory for private DLL paths and was not separately rerun. Supply independently inspected HUD_MAP_CLIENT_MVID/SHARED_MVID and private HUD_MAP_OUTPUT. Build/import only an empty copied fixture, then copy all exact assets.json files under app/res paths; no symlink/editor import of the production library. Require six labels in order, no ERROR logs, unchanged four DLLs and zero ctex.
+
+Actual source HUD button receives controlled canMap booleans; enabled native clicks invoke once, disabled/hidden do not, restored enabled works. No Main world/transport/teleport authority is supplied. Source/full graph separately proves only redundant header button removal; existing M shortcut and reconnect/quit byte-identical. Not Windows/raster/network evidence.

@@ -50,7 +50,7 @@ public partial class NewConfiguredWorldMain:Node
         // NEW source HUD occupies the original top-left; retain diagnostics on the right.
         header.AnchorLeft=.45f;header.OffsetLeft=12;
         var actions=new HFlowContainer{SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};header.AddChild(actions);
-        var mapButton=new Button{Text="世界地图 (M)"};actions.AddChild(mapButton);mapButton.Pressed+=()=>{if(ready&&PlayerHealthAllowsAction){CloseNpc();worldMap.Toggle();}};
+        // World-map access belongs to the original source HUD and the existing M shortcut.
         var reconnect=new Button{Text="重新连接"};actions.AddChild(reconnect);reconnect.Pressed+=Connect;
         var quit=new Button{Text="退出"};actions.AddChild(quit);quit.Pressed+=()=>GetTree().Quit();
         status=new HeaderStatusLabel{Text="NEW 独立测试世界 · 连接中…",AutowrapMode=TextServer.AutowrapMode.WordSmart,
