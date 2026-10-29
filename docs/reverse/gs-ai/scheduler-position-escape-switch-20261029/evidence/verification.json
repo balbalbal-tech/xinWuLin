@@ -1,0 +1,473 @@
+{
+  "status": "PASS_ACTUAL_SAME_BACKING_ESCAPE_SWITCH_10_SCENARIOS_47_CHECKS",
+  "seconds": 5.222493055000086,
+  "outputBytes": 578320,
+  "compileDiagnostics": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "expected": {
+    "status": "PASS_SAME_BACKING_POSITION_ESCAPE_SWITCH_CONTROL_ONLY",
+    "scenarios": 10,
+    "checks": 47,
+    "cases": [
+      "actual scheduler positions gate switch9 then stamp without FP",
+      "elapsed equality does not escape and range stays required",
+      "below count threshold does not escape",
+      "boss4000 short circuits escape condition",
+      "missing actual position bytes fails before clear or switch",
+      "missing registry slot preserves earlier original writes",
+      "fresh frame after successful switch is used by both stamps",
+      "default native switch remains required after earlier clears",
+      "native switch rejects foreign actor even with same address",
+      "next Escape strategy tick stays outside fixed constructor domain"
+    ]
+  },
+  "receiptSha256": "e484265091f868b4a0480666a7afe5951af757f4ed6b6f41d3cd2f94844dccf8",
+  "cleanupErrors": [],
+  "relativeProject": "35 Compile/data bytes equal actual tested closure; final relative XML statically reconciled, no duplicate layout run",
+  "scope": "test-only fixed original Tick Position/gate/switch/stamp; next Escape Tick remains rejected; FP/allocator/init and Consumer remain Required",
+  "dependencies": [
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/CommandQueueCore.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/CommandQueueCore.cs",
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+      "bytes": 902,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/1193a9117c49e1cd_CommandQueueCore.cs",
+      "gitBlobSha1": "33313af6ab057c91896a924a7d9e4eae0e70f826",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/navigation-probe-companion/reused/PositionCore.cs",
+      "repoPath": "docs/reverse/gs-ai/navigation-probe-companion/reused/PositionCore.cs",
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+      "bytes": 2574,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/124866d65a72df72_PositionCore.cs",
+      "gitBlobSha1": "514509b743351b566433eb4ebb44c1666e7c242d",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/GateBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/GateBoundaries.cs",
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c",
+      "bytes": 747,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/13964d6f017631ca_GateBoundaries.cs",
+      "gitBlobSha1": "a0136ca2ac901488ac610459dae7509a47306bf1",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/15b937158ac87c13_FrameRoots.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/15b937158ac87c13_FrameRoots.cs",
+      "sha256": "15b937158ac87c1368ff3a9bf94ae593b3760c396a626be10493bc9411ab4c67",
+      "bytes": 1032,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/15b937158ac87c13_FrameRoots.cs",
+      "gitBlobSha1": "25f861814af56124cff50974589558981b62e7de",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/16dcbab0b6e2c735_Fixture.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/16dcbab0b6e2c735_Fixture.cs",
+      "sha256": "16dcbab0b6e2c73528f75184a23801a82a65f342bd5cfb8c358681bf9264dee5",
+      "bytes": 9818,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/16dcbab0b6e2c735_Fixture.cs",
+      "gitBlobSha1": "e1a9e6cef59d814720b13af327bd52f67ea34bb2",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/RelatedObjectCore.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/RelatedObjectCore.cs",
+      "sha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e",
+      "bytes": 1124,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/176644f478af8b5a_RelatedObjectCore.cs",
+      "gitBlobSha1": "80df6447a3a0604f7ce32ea8526d7008ceeef584",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/RegionUidCore.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/RegionUidCore.cs",
+      "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206",
+      "bytes": 3716,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/32d69210239d45c0_RegionUidCore.cs",
+      "gitBlobSha1": "77d5b5ec6e3c2b4b0dd09aec3d81415ef752c91c",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/45405778a4be1876_OrdinaryRelationCore.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/45405778a4be1876_OrdinaryRelationCore.cs",
+      "sha256": "45405778a4be1876ec5a84646b8ceb9d028d201d9350a1684dee7a5dac082461",
+      "bytes": 3571,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/45405778a4be1876_OrdinaryRelationCore.cs",
+      "gitBlobSha1": "8a029d13b38f641750fbd5bc0cba07a04a802855",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/current-range-companion/reused/PredicateBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/current-range-companion/reused/PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "bytes": 675,
+      "oldRepoPath": "gs-work/current-range-slot20-composition-20261029/reused/PredicateBoundaries.cs",
+      "gitBlobSha1": "9f67fafa4d06483ceacbf0850ace262294551864",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5939696753dd9a3d_SearchBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5939696753dd9a3d_SearchBoundaries.cs",
+      "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c",
+      "bytes": 1965,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/5939696753dd9a3d_SearchBoundaries.cs",
+      "gitBlobSha1": "ac8e85781136e35d9666329c87756e1acb4c46f6",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5b2ff12baf17b320_RelationBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5b2ff12baf17b320_RelationBoundaries.cs",
+      "sha256": "5b2ff12baf17b3202c92a1b135fc4a29bfeaba5dda45949d09993b081d82b76a",
+      "bytes": 1681,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/5b2ff12baf17b320_RelationBoundaries.cs",
+      "gitBlobSha1": "93c9b8a21e67d280130d6f7b3e6d1b499f69147a",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/61e5c727744a8e77_SearchIndexLeaf.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/61e5c727744a8e77_SearchIndexLeaf.cs",
+      "sha256": "61e5c727744a8e77a5de86b388fdc7d6fe7d99d06ac04f8b1e3651c7e75d73ca",
+      "bytes": 188,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/61e5c727744a8e77_SearchIndexLeaf.cs",
+      "gitBlobSha1": "bebc2bdc306a9985250db513b7fb5b7243b01376",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/CandidateGateCore.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/CandidateGateCore.cs",
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+      "bytes": 2101,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/65cd5dfe46a6608c_CandidateGateCore.cs",
+      "gitBlobSha1": "d7df46c5ae9ce984c9b2f703a0b0eaec164a526c",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/UidBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/UidBoundaries.cs",
+      "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78",
+      "bytes": 927,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/663426f6c6eaaaa6_UidBoundaries.cs",
+      "gitBlobSha1": "9630215f1321eb18687390e9cc061de700da9100",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/current-range-companion/reused/RecursivePredicateCore.cs",
+      "repoPath": "docs/reverse/gs-ai/current-range-companion/reused/RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "bytes": 2749,
+      "oldRepoPath": "gs-work/current-range-slot20-composition-20261029/reused/RecursivePredicateCore.cs",
+      "gitBlobSha1": "c662496c9e591cfcf7aaa36bb0a9cc3c71fac8a0",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/driver-regions-portable-20261029/package/reused/NativeBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/NativeBoundaries.cs",
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+      "bytes": 3676,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/6c96d9d3e5c04f12_NativeBoundaries.cs",
+      "gitBlobSha1": "83cfcc8e8542d213d0e471348a53c266c364188e",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/849e068ba8264786_ContextReadMap.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/849e068ba8264786_ContextReadMap.cs",
+      "sha256": "849e068ba8264786acc109799f817ed6d61fcc8ba3fe1972f11781d590ca7cf3",
+      "bytes": 902,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/849e068ba8264786_ContextReadMap.cs",
+      "gitBlobSha1": "fa5bdc46ee98c7130a318a4d6c7e32e8b2b6d79c",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/88fb8d10cb931c82_Storage.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/88fb8d10cb931c82_Storage.cs",
+      "sha256": "88fb8d10cb931c826c9efa4f177fb518733770e02102be404f68fabd04ac09f7",
+      "bytes": 3486,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/88fb8d10cb931c82_Storage.cs",
+      "gitBlobSha1": "dc253e5e5a316c49f0fd47c50d658a7d504540dd",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/navigation-probe-companion/reused/RecoveredAiScalarLeaves.cs",
+      "repoPath": "docs/reverse/gs-ai/navigation-probe-companion/reused/RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "bytes": 2312,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/910e8e33562f3d34_RecoveredAiScalarLeaves.cs",
+      "gitBlobSha1": "6434ecf3f996229dc92f5fdaa5b8e2fdee66314b",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/navigation-probe-companion/reused/PositionBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/navigation-probe-companion/reused/PositionBoundaries.cs",
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4",
+      "bytes": 984,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/9482eb7a5be86d57_PositionBoundaries.cs",
+      "gitBlobSha1": "6b8a485a43fb18f3f8697ab21ab13b5a44bc2c36",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/driver-regions-portable-20261029/package/src/DriverRegions.cs",
+      "repoPath": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/src/DriverRegions.cs",
+      "sha256": "29f385465d24d79db8cf86d917f214cd8bfec32dd2d98e10cfbf112ba74eea28",
+      "bytes": 1314,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/DriverRegions.cs",
+      "gitBlobSha1": "4252a39be6f57c844bd48d658b17e29c862164ea",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/scheduler-tick-portable-20261029/package/src/Scheduler.cs",
+      "repoPath": "docs/reverse/gs-ai/scheduler-tick-portable-20261029/package/src/Scheduler.cs",
+      "sha256": "f8f18fc9e6e8a534d71f18d98fee5e027abbfc2f9ce852a3a9ac8f62a41b1212",
+      "bytes": 1166,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/Scheduler.cs",
+      "gitBlobSha1": "8a6688c62bdca91e1c0172f93858631f769ad78a",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/driver-supported-route-portable-20261029/package/src/SupportedRoute.cs",
+      "repoPath": "docs/reverse/gs-ai/driver-supported-route-portable-20261029/package/src/SupportedRoute.cs",
+      "sha256": "4b9b295da4afc36f6fe5d9d77db262027b70746760de2833ac17903c9f27697d",
+      "bytes": 1769,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/SupportedRoute.cs",
+      "gitBlobSha1": "1ac424a9aad63516de88e63e224a6bee659b535a",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/current-range-companion/reused/CommandBoundaries.cs",
+      "repoPath": "docs/reverse/gs-ai/current-range-companion/reused/CommandBoundaries.cs",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+      "bytes": 2012,
+      "oldRepoPath": "gs-work/current-range-slot20-composition-20261029/reused/CommandBoundaries.cs",
+      "gitBlobSha1": "2f74f6bad41e3bd3e5ba838c3b69f2e20570f4a3",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/driver-regions-portable-20261029/package/reused/RecoveredAiCategoryLeaves.cs",
+      "repoPath": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/RecoveredAiCategoryLeaves.cs",
+      "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf",
+      "bytes": 2190,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/aaac9373c29c073b_RecoveredAiCategoryLeaves.cs",
+      "gitBlobSha1": "ce2492c2e1a14779ef73225b4dd281d02dca9e19",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/sources/c743e7a949883e99_ActiveSearchCore.cs",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/c743e7a949883e99_ActiveSearchCore.cs",
+      "sha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+      "bytes": 4833,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/c743e7a949883e99_ActiveSearchCore.cs",
+      "gitBlobSha1": "55906183bdb79ffe33a2e90cd802bd1ca101abd0",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/TemplateLookup.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/TemplateLookup.cs",
+      "sha256": "c9d423a9dd0b9f1be4a713ab7b2e7e3d0f8af43fe467ecb26dcd6eed5aa7ec56",
+      "bytes": 2989,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/c9d423a9dd0b9f1b_TemplateLookup.cs",
+      "gitBlobSha1": "096245b8bcba115f7a3073b3914c8bdfa0a280dc",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/driver-regions-portable-20261029/package/reused/ActiveAttack2Core.cs",
+      "repoPath": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/ActiveAttack2Core.cs",
+      "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf",
+      "bytes": 10490,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/e710eef2024f6913_ActiveAttack2Core.cs",
+      "gitBlobSha1": "01cca377e2e6427a920f7537a86c70985bafd294",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/angle-navigation-composition/reused/CommandProducerCore.cs",
+      "repoPath": "docs/reverse/gs-ai/angle-navigation-composition/reused/CommandProducerCore.cs",
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "bytes": 4562,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/reused/ec5bdcf1d5bea4ff_CommandProducerCore.cs",
+      "gitBlobSha1": "e75fcd2c60c52f1c27541b800469d5879ecf6808",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "repoPath": "docs/reverse/gs-ai/scheduler-retention-ownership-20261029/src/OwnershipBackingAdapter.cs",
+      "sha256": "93a70ee17b2e8879a32dbf9135d0352ecbec7afe31108c52bb50f29c3b5fef86",
+      "bytes": 4026,
+      "publishedAtCommit": "697ae083fdeb78b5761ba91168f004a5ac01904f"
+    },
+    {
+      "repoPath": "docs/reverse/gs-ai/holder-c0-loop-companion/reused/ownership/OwnershipCore.cs",
+      "gitBlobSha1": "dedcc0f4f12ca9e5bfd98ff635bcebf0f8427d55",
+      "bytes": 2281,
+      "sha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378",
+      "verifiedAtCommit": "9417aca295c5c9b28114134881ab57fed7ddfc47"
+    },
+    {
+      "repoPath": "docs/reverse/gs-ai/holder-c0-loop-companion/reused/ownership/OwnershipBoundaries.cs",
+      "gitBlobSha1": "454fe233994ddc323b4ef5177e759d8792296a44",
+      "bytes": 1274,
+      "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217",
+      "verifiedAtCommit": "9417aca295c5c9b28114134881ab57fed7ddfc47"
+    },
+    {
+      "source": "recovered-main-9417-20261029/docs/reverse/gs-ai/mode0-frame-skill-portable/data/12be55938d8ecde3_initial-table.json",
+      "repoPath": "docs/reverse/gs-ai/mode0-frame-skill-portable/data/12be55938d8ecde3_initial-table.json",
+      "sha256": "12be55938d8ecde3bce5d95857b985231ac0e265d0f1f75647836712af801ef0",
+      "bytes": 2249,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/data/initial-table.json",
+      "gitBlobSha1": "5f2e54b3f8a27a0e17ef82ab0549ed6f7515c8cc",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/recovered-main-9417-20261029/gs-work/scheduler-tick-portable-20261029/package/evidence/source.json",
+      "repoPath": "docs/reverse/gs-ai/scheduler-tick-portable-20261029/package/evidence/source.json",
+      "sha256": "04c40603a62d6785249cebe7a2a50c7520161aaacc80b0864d263850ce4b13e6",
+      "bytes": 2467,
+      "oldRepoPath": "gs-work/scheduler-retention-canonical-20261029/evidence/table-and-scheduler-source.json",
+      "gitBlobSha1": "4718241194fbaf2867581348614e2b2e6a90a1a0",
+      "verifiedAtCommit": "7bc15f5c73b78eaed01f1576f8f46f016a97bc07"
+    }
+  ],
+  "actualSources": [
+    {
+      "stage": "reused/1193a9117c49e1cd_CommandQueueCore.cs",
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6"
+    },
+    {
+      "stage": "reused/124866d65a72df72_PositionCore.cs",
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1"
+    },
+    {
+      "stage": "reused/13964d6f017631ca_GateBoundaries.cs",
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c"
+    },
+    {
+      "stage": "reused/15b937158ac87c13_FrameRoots.cs",
+      "sha256": "15b937158ac87c1368ff3a9bf94ae593b3760c396a626be10493bc9411ab4c67"
+    },
+    {
+      "stage": "reused/16dcbab0b6e2c735_Fixture.cs",
+      "sha256": "16dcbab0b6e2c73528f75184a23801a82a65f342bd5cfb8c358681bf9264dee5"
+    },
+    {
+      "stage": "reused/176644f478af8b5a_RelatedObjectCore.cs",
+      "sha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e"
+    },
+    {
+      "stage": "reused/3067011610800a58_TickBridge.cs",
+      "sha256": "6ac7499eab42ca1e7c07f4675f853018406a9343389f9e972d654b07eb6c7263"
+    },
+    {
+      "stage": "reused/32d69210239d45c0_RegionUidCore.cs",
+      "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206"
+    },
+    {
+      "stage": "reused/45405778a4be1876_OrdinaryRelationCore.cs",
+      "sha256": "45405778a4be1876ec5a84646b8ceb9d028d201d9350a1684dee7a5dac082461"
+    },
+    {
+      "stage": "reused/4cf62717fa66f5b7_PredicateBoundaries.cs",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+    },
+    {
+      "stage": "reused/5939696753dd9a3d_SearchBoundaries.cs",
+      "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c"
+    },
+    {
+      "stage": "reused/5b2ff12baf17b320_RelationBoundaries.cs",
+      "sha256": "5b2ff12baf17b3202c92a1b135fc4a29bfeaba5dda45949d09993b081d82b76a"
+    },
+    {
+      "stage": "reused/61e5c727744a8e77_SearchIndexLeaf.cs",
+      "sha256": "61e5c727744a8e77a5de86b388fdc7d6fe7d99d06ac04f8b1e3651c7e75d73ca"
+    },
+    {
+      "stage": "reused/65cd5dfe46a6608c_CandidateGateCore.cs",
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda"
+    },
+    {
+      "stage": "reused/663426f6c6eaaaa6_UidBoundaries.cs",
+      "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78"
+    },
+    {
+      "stage": "reused/6b90ba87def2add3_RecursivePredicateCore.cs",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+    },
+    {
+      "stage": "reused/6c96d9d3e5c04f12_NativeBoundaries.cs",
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b"
+    },
+    {
+      "stage": "reused/849e068ba8264786_ContextReadMap.cs",
+      "sha256": "849e068ba8264786acc109799f817ed6d61fcc8ba3fe1972f11781d590ca7cf3"
+    },
+    {
+      "stage": "reused/88fb8d10cb931c82_Storage.cs",
+      "sha256": "88fb8d10cb931c826c9efa4f177fb518733770e02102be404f68fabd04ac09f7"
+    },
+    {
+      "stage": "reused/910e8e33562f3d34_RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+    },
+    {
+      "stage": "reused/9482eb7a5be86d57_PositionBoundaries.cs",
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4"
+    },
+    {
+      "stage": "reused/DriverRegions.cs",
+      "sha256": "29f385465d24d79db8cf86d917f214cd8bfec32dd2d98e10cfbf112ba74eea28"
+    },
+    {
+      "stage": "reused/Scheduler.cs",
+      "sha256": "f8f18fc9e6e8a534d71f18d98fee5e027abbfc2f9ce852a3a9ac8f62a41b1212"
+    },
+    {
+      "stage": "reused/SupportedRoute.cs",
+      "sha256": "4b9b295da4afc36f6fe5d9d77db262027b70746760de2833ac17903c9f27697d"
+    },
+    {
+      "stage": "reused/a8c368ceae9f31c5_CommandBoundaries.cs",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+    },
+    {
+      "stage": "reused/aaac9373c29c073b_RecoveredAiCategoryLeaves.cs",
+      "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf"
+    },
+    {
+      "stage": "reused/c743e7a949883e99_ActiveSearchCore.cs",
+      "sha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c"
+    },
+    {
+      "stage": "reused/c9d423a9dd0b9f1b_TemplateLookup.cs",
+      "sha256": "c9d423a9dd0b9f1be4a713ab7b2e7e3d0f8af43fe467ecb26dcd6eed5aa7ec56"
+    },
+    {
+      "stage": "reused/e710eef2024f6913_ActiveAttack2Core.cs",
+      "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf"
+    },
+    {
+      "stage": "reused/ec5bdcf1d5bea4ff_CommandProducerCore.cs",
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f"
+    },
+    {
+      "stage": "src/RetentionBridge.cs",
+      "sha256": "d3c19345eb22d7cbbd81ff00ab0febb8b972c0c8f896a4d34d7cd801843a74e6"
+    },
+    {
+      "stage": "tests/Program.cs",
+      "sha256": "db8b52fc78b9f6608dde7c630b99184689085521dba8f1447b20f4a7a783db68"
+    },
+    {
+      "stage": "src/OwnershipBackingAdapter.cs",
+      "sha256": "93a70ee17b2e8879a32dbf9135d0352ecbec7afe31108c52bb50f29c3b5fef86"
+    },
+    {
+      "stage": "ownership/OwnershipCore.cs",
+      "sha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378"
+    },
+    {
+      "stage": "ownership/OwnershipBoundaries.cs",
+      "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217"
+    }
+  ]
+}
