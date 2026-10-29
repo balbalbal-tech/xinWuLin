@@ -1,0 +1,69 @@
+[
+  {
+    "package": "driver-entry-call-regions-20261029",
+    "project": "package/tests/DriverRegionsCheck.csproj",
+    "originalFrozenManifestSha256": "a9ba02fa7375bfcb6b543afb83da1956dc66d9b0f8f62fb9edfd47f2a14ab9b4",
+    "compileInputs": [
+      {
+        "path": "package/src/DriverRegions.cs",
+        "sha256": "29f385465d24d79db8cf86d917f214cd8bfec32dd2d98e10cfbf112ba74eea28"
+      },
+      {
+        "path": "package/tests/Program.cs",
+        "sha256": "c91ca84b25458e36b7d1206201e521cce8c24e536c63c4d01ab52c3b976004ca"
+      },
+      {
+        "path": "package/reused/Fixture.cs",
+        "sha256": "324b0abaf113bf286c6b693945d67030f7334183d54c86a75934e533f4195c96"
+      },
+      {
+        "path": "package/reused/PredicateBoundaries.cs",
+        "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+      },
+      {
+        "path": "package/reused/Native.cs",
+        "sha256": "4c7c2d14bf13b957a130662672d52bd61bc1f4412482bf24c4bfb0354c53b3db"
+      },
+      {
+        "path": "package/reused/NativeBoundaries.cs",
+        "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b"
+      },
+      {
+        "path": "package/reused/RecoveredAiCategoryLeaves.cs",
+        "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf"
+      },
+      {
+        "path": "package/reused/Scheduler.cs",
+        "sha256": "f8f18fc9e6e8a534d71f18d98fee5e027abbfc2f9ce852a3a9ac8f62a41b1212"
+      },
+      {
+        "path": "package/reused/CommandQueueCore.cs",
+        "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6"
+      },
+      {
+        "path": "package/reused/ActiveAttack2Core.cs",
+        "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf"
+      },
+      {
+        "path": "package/reused/RecursivePredicateCore.cs",
+        "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+      },
+      {
+        "path": "package/reused/RecoveredAiScalarLeaves.cs",
+        "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521"
+      },
+      {
+        "path": "package/reused/CommandProducerCore.cs",
+        "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f"
+      },
+      {
+        "path": "package/reused/CommandBoundaries.cs",
+        "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685"
+      }
+    ],
+    "expectedResult": "author-evidence/DriverRegionsCheck-result.json",
+    "authorScenarios": 14,
+    "authorChecks": 87,
+    "independentRuntimeStatus": "PENDING"
+  }
+]

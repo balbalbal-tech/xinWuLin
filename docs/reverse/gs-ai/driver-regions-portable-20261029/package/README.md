@@ -1,0 +1,9 @@
+# Disjoint driver entry and scheduler-call regions — cold20261029
+
+Two independently exposed INTERNAL regions of3633B FDE5AA094..5AAEC5: entry86B5AA0A4..5AA0FA and callsite56B5AAA37..5AAA6F, plus full28B flags5D6EBE. This is NOT complete driver control flow. No method connects the regions across the unrecovered middle; entry outcomes explicitly say MiddleRequired. CallSiteAfterRequiredMiddle requires independently established original eligibility and cannot serve as a ready live actor tick.
+
+Entry reads actor18E8 before GlobalVariable/1C, equal returns region tail outcome without writes/kind; otherwise reads fresh root/frame again then stamps before kind11 guard and second fresh kind4 branch. Enum is projection control-flow, not invented original return value. Original driver has no normalized result here. Generic flags returns raw signed masked bits, not boolean.
+
+Callsite checks actual DWORD138 &2; zero calls actual recovered raw scheduler(actor+EF8); both normal paths then reach mandatory Consumer5AF3CC. Fixture consumer ALWAYS throws required, never fake success. Cases prove scheduler/Tick F08 clear/stamp effects occur before that required boundary, non-due still calls consumer, flags2 skips scheduler, and scheduler exceptions prevent consumer. Already-tested scheduler/Frame/Tick/canonical KNpc gate source reused unchanged. Success of these partial tests does NOT prove command execution or original actor-driver reachability.
+
+14 authored groups,12 exact source copies,14 Compile inputs. Unknown lifetime/class/clock units/native actor mapping unchanged. Middle path/consumer remain required; no production AI integration, original execution/emulation or cadence claim. Original scope evidence includes FDE hash, disjoint intervals, flags leaf and confirmed direct callsite; raw rel32 scan is not proof of all dynamic callsites.

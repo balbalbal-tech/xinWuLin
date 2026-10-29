@@ -1,0 +1,45 @@
+{
+  "status": "STATIC_SCOPE_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "containingDriverFde": {
+    "start": "0x5aa094",
+    "endExclusive": "0x5aaec5",
+    "bytes": 3633,
+    "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b"
+  },
+  "spans": [
+    {
+      "name": "entry-prefix",
+      "start": "0x5aa0a4",
+      "endExclusive": "0x5aa0fa",
+      "bytes": 86,
+      "sha256": "c95a48b9b40566ca36c5b1faa744526815ca586e34e352c155f4c105572201ac"
+    },
+    {
+      "name": "scheduler-consumer-site",
+      "start": "0x5aaa37",
+      "endExclusive": "0x5aaa6f",
+      "bytes": 56,
+      "sha256": "ce2598a92c3f50e667e00ac05b333c0e294981dfaa5fcd0824f6347d76fdfc9c"
+    },
+    {
+      "name": "flags138-mask",
+      "start": "0x5d6ebe",
+      "endExclusive": "0x5d6eda",
+      "bytes": 28,
+      "sha256": "6b7f2092b6de3586f1a847e3c2f72f8d7b167f7758b9698cb025c9b735786ea4"
+    },
+    {
+      "name": "driver-return",
+      "start": "0x5aae9f",
+      "endExclusive": "0x5aaec5",
+      "bytes": 38,
+      "sha256": "d730b85fbf621708e207cd321f6859fa72786a0c448928a19aa7087194dd7faf"
+    }
+  ],
+  "rawTextRel32CallCandidates": [
+    "0x5aaa5e"
+  ],
+  "callSiteIndependentlyDisassembled": "0x5aaa5e",
+  "indirectReachabilityNotProven": true
+}

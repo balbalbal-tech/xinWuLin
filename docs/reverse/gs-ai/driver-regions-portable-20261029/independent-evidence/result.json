@@ -1,0 +1,22 @@
+{
+  "status": "PASS_INDEPENDENT_FRESH_COPY_FULL_JSON",
+  "originalGsExecuted": false,
+  "rows": [
+    {
+      "project": "package/tests/DriverRegionsCheck.csproj",
+      "scenarios": 14,
+      "checks": 87,
+      "fullJsonEqual": true,
+      "resultSha256": "ac7e168b4baba267a89fea6532c6f01160247f52815e1c8d4ef8446284b05f3e"
+    }
+  ],
+  "ancestorPoisonIgnoredByExplicitProjectGuards": true,
+  "missingRequiredSourceRejected": "CS2001",
+  "frozenPayloadsUnchanged": true,
+  "seconds": 5.365151216001323,
+  "privateBytes": 486071,
+  "cleanupErrors": [],
+  "locksReleased": true,
+  "ownedChildEnded": true,
+  "scope": "Two disjoint driver regions only; middle eligibility and consumer remain required. No original GS execution or production AI."
+}
