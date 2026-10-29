@@ -14,6 +14,7 @@ public partial class NewConfiguredWorldMain
   if(basicAttackBar is not null){basicAttackBar.AnchorLeft=basicAttackBar.AnchorRight=1;basicAttackBar.OffsetLeft=-222;basicAttackBar.OffsetRight=-12;}
   sourceHud=new(){Name="ConfiguredOriginalSourceHud"};canvas.AddChild(sourceHud);
   sourceHud.Configure(()=>{if(SourceHudVisible&&PlayerHealthAllowsAction){CancelClickAttack();CloseNpc();worldMap.Toggle();}},()=>{if(SourceHudVisible)manualLevel.OpenFromSourceHud();},OpenInventory);
+  manualLevel.UseSourceHudEntry();
  }
  private void RefreshSourceHud()
  {

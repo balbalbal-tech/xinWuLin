@@ -6,6 +6,7 @@ public partial class NewConfiguredManualLevelClient:Control
 {
  private readonly NewConfiguredManualLevelClientState state=new();private NewManualLevelView view=null!;private Button entry=null!;private Label hud=null!,domain=null!;
  private Func<NewManualClientContext?>? context;private Func<NewManualLevelRequest,Task>? send;private Func<bool>? enabled,allowed;private Action? closeOther;private Action<string>? status,fatal;
+ private bool sourceHudEntry;
  private bool genericTalk1204,talkFamily;private Func<bool>? issueAllowed;
  private bool authenticated,refresh,suppress,focused=true;private NewManualClientContext? shown;
  public bool CanEnterWorld=>!state.ForegroundPending;
@@ -24,6 +25,7 @@ public partial class NewConfiguredManualLevelClient:Control
  public void AuthenticateTalkFamily(NewManualClientContext c){Invalidate();genericTalk1204=false;talkFamily=true;domain.Text=NewConfiguredTalkFamily.ManualLevelNotice;state.AuthenticateTalkFamily(c);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
  public void AuthenticateKillTask(NewManualClientContext c){Invalidate();genericTalk1204=false;talkFamily=true;domain.Text=NewConfiguredKillTaskTransport.ManualLevelNotice;state.AuthenticateKillTask(c);view.ResetAuthenticatedSession(c.LocalConnection);authenticated=true;refresh=false;}
  public NewManualLevelState? DisplayState=>authenticated&&context?.Invoke() is{} c?state.DisplayState(c):null;
+ public void UseSourceHudEntry(){sourceHudEntry=true;entry?.Hide();hud?.Hide();}
  public void OpenFromSourceHud()=>Open();
  public string? AuthenticatedCharacterId=>authenticated&&context?.Invoke() is{} c?state.AuthenticatedCharacterId(c):null;
  public void ReadAfterRoster(){if(authenticated){refresh=true;TryRead();}}
@@ -57,7 +59,7 @@ public partial class NewConfiguredManualLevelClient:Control
  private static string Reason(string code)=>code switch{"max_level_or_insufficient_balance"=>"已达上限或可用经验不足","world_or_owner"=>"位置/连接已变化","stale_capability" or "rejected_or_stale"=>"一次性能力过期或存档已变化",_=>code};
  public override void _Process(double delta)
  {
-  bool show=enabled?.Invoke()==true;entry.Visible=hud.Visible=show;if(!show||!authenticated)return;
+  bool show=enabled?.Invoke()==true;entry.Visible=hud.Visible=show&&!sourceHudEntry;if(!show||!authenticated)return;
   if(state.TimedOut()){CloseVisual();authenticated=false;hud.Text="升级提交超时：结果未知，请重新连接读取";fatal?.Invoke("manual_confirm_timeout_no_retry");return;}
   var c=context?.Invoke();if(c is null)return;
   if(shown is{} old&&old!=c){Cancel(true);refresh=true;}

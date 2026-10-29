@@ -38,6 +38,13 @@ public partial class NewConfiguredSourceHudView : Control
   var button=source.Bind(member,action,name)??throw new InvalidDataException("source_hud_button_missing:"+member);
   button.Disabled=false;button.TooltipText="";return button;
  }
+ // UI-first Escape closes only the visible expanded source menu. The caller
+ // consumes it before world intent/motion cancellation; all other input is unchanged.
+ public bool TryDismissMenu(InputEvent input)
+ {
+  if(!IsVisibleInTree()||!menuOpen||input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})return false;
+  SetMenu(false);return true;
+ }
  private void SetMenu(bool open)
  {menuOpen=open;source.SetVisible("$menuGo",open);source.SetVisible("$opened",open);source.SetVisible("$closed",!open);}
  private void SetGauge(string path,double? value)

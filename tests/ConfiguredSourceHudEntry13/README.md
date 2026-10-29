@@ -1,0 +1,7 @@
+# Developer key smoke (not a user launch command)
+
+The 13 expected labels and HudEntryProbe.cs are byte-identical to actual passing native fixture. Build this fixture with Godot .NET4.6.3/.NET8 and ActualClientDirectory pointing to one exact compiled four-DLL bundle. Its MVIDs must be independently read and supplied as HUD_ENTRY_CLIENT_MVID/SHARED_MVID, with HUD_ENTRY_OUTPUT an existing private output directory. Do not infer expected identity from the loaded object.
+
+Use a private copied project; import only the empty fixture, then copy the exact listed assets to their relative paths, including assets/fonts/simhei.ttf. Do not use symlinks or editor-import the production asset library. Run headless; zero ctex and no ERROR logs are mandatory. Expected JSON must equal all 13 labels in order. The portable csproj only replaces private input paths with the required property; this wrapper was not separately replayed.
+
+InputOnlyMain suppresses world startup/process/unhandled behavior but inherits actual product _Input. It attaches a test UI reference and uses a controlled internal pure click-intent object; no real server state, socket, receipt or roster is created. The preserved Committed flag is a test click-intent marker, not an animation receipt or network confirmation. Real native PushInput tests menu consumption and next-Escape cancellation. No Windows/raster/whole-network-Main claim. Normal users only use server.bat/client.bat.

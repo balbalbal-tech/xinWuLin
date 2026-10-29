@@ -41,9 +41,10 @@ public partial class NewConfiguredWorldMain
     private void ClearSourceMotion()
     {ClearAll31Motion();sourceMotion?.Clear();sourceMotionScope=null;}
     // _Input precedes GUI dispatch and _UnhandledInput: click/key interruption retires the previous
-    // receipt owner BEFORE any replacement GUI, NPC, movement or attack intent. It consumes nothing.
+    // receipt owner BEFORE replacement intents, except Escape consumed by the visible HUD menu.
     public override void _Input(InputEvent input)
     {
+        if(sourceHud?.TryDismissMenu(input)==true){GetViewport().SetInputAsHandled();return;}
         ObserveClickAttackInput(input);ObserveNpcApproachInput(input);
         if(options?.SourceMotionEnabled!=true&&options?.All31MotionEnabled!=true)return;
         if(input is InputEventMouseButton{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false}||
