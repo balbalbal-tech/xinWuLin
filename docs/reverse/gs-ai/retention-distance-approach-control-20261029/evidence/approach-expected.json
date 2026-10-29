@@ -1,0 +1,16 @@
+{
+  "status": "PASS_CONTROL_ORDER_ONLY_SCRIPTED_FP_NOT_NUMERIC_APPROACH",
+  "scenarios": 9,
+  "checks": 20,
+  "cases": [
+    "missing FP dependency never default numeric",
+    "zero standOff source default40 and strict above branch",
+    "nonzero negative standOff is not clamped",
+    "intMin abs remains wrapped for source conversion",
+    "Manhattan sum wraps before conversion",
+    "false branch exact SSE dependency order not numeric proof",
+    "FP failure before X store produces no fabricated point",
+    "FP failure after X store does not rollback source write",
+    "aliased native output projection retains X then Y order"
+  ]
+}

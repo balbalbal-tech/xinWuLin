@@ -1,0 +1,20 @@
+{
+  "status": "STATIC_ONLY_NOT_IMPLEMENTED",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "start": "0x4ca0a4",
+  "endExclusive": "0x4ca26c",
+  "bytes": 456,
+  "sha256": "cd8aae261add05fbc20359047f4244e6aba83af65d5b04616d9160d379e261f2",
+  "fde": "0000b988 0000000000000024 00006fdc FDE cie=000049b0 pc=00000000004ca0a4..00000000004ca26c",
+  "calls": [
+    "4bb42e twice (fresh global/pool before each)",
+    "5ffc8a twice only on different region",
+    "44b538 sqrt@plt on either distance branch"
+  ],
+  "unknown": [
+    "source pool/lifecycle preconditions",
+    "real SSE conversion domain/MXCSR",
+    "original libm sqrt semantics",
+    "real consumer and world joins"
+  ]
+}
