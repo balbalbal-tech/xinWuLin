@@ -1,0 +1,7 @@
+<Project>
+<PropertyGroup><ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets><ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps></PropertyGroup>
+<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk"/>
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><EnableDefaultCompileItems>false</EnableDefaultCompileItems><RestoreSources></RestoreSources><NuGetAudit>false</NuGetAudit></PropertyGroup>
+<ItemGroup><Compile Include="EscapeDisengageControl.cs"/><Compile Include="Program.cs"/><Compile Include="../mode0-frame-skill-portable/sources/6c96d9d3e5c04f12_NativeBoundaries.cs"/><Compile Include="../mode0-frame-skill-portable/sources/910e8e33562f3d34_RecoveredAiScalarLeaves.cs"/></ItemGroup>
+<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk"/>
+</Project>

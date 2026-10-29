@@ -1,0 +1,31 @@
+{
+  "status": "PASS_CONTROL_ONLY",
+  "cases": 16,
+  "checks": 33,
+  "seconds": 3.505601350996585,
+  "outputBytes": 280299,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "originalProgramExecuted": false,
+  "hostExecuted": false,
+  "ownedChildrenTerminal": true,
+  "locksReleased": true,
+  "cleanupErrors": [],
+  "verificationScope": "Actual source compilation and controlled tests in private stage. Repo-relative csproj paths statically reconciled, not a second runtime.",
+  "sourceHashes": {
+    "EscapeDisengageControl.cs": "03a3c47cdcf3828ed5d693ecc23d8fd8d8508a8ad0ed966dbe7f69d671c5f2cd",
+    "Program.cs": "69de59c80e4df0366be3840f893189f9a20d44a00040f56db95a5201b8154b22"
+  },
+  "requiredDependencies": [
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/6c96d9d3e5c04f12_NativeBoundaries.cs",
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+      "bytes": 3676
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/910e8e33562f3d34_RecoveredAiScalarLeaves.cs",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "bytes": 2312
+    }
+  ]
+}
