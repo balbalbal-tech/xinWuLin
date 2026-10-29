@@ -1,0 +1,141 @@
+[
+  {
+    "package": "timing-integer-20261029",
+    "project": "packages/timing-integer-20261029/tests/TimingIntegerCheck.csproj",
+    "originalFrozenManifestSha256": "91bbcdd731e856fa0e4005a476bffff6d63928867b89c2e3ebaf0dc6b91ef3c8",
+    "compileInputs": [
+      {
+        "path": "packages/timing-integer-20261029/src/TimingInteger.cs",
+        "sha256": "70b0380f610e8bb9df3cc9de4287c6a4efa49c5e4e472a8d4a205cbbd285e885"
+      },
+      {
+        "path": "packages/timing-integer-20261029/tests/Program.cs",
+        "sha256": "da44a7f62961ff180f5225761be82923d7716cb7caa96de52d1922a952cd4b64"
+      },
+      {
+        "path": "packages/timing-integer-20261029/reused/SkillTypeQuery.cs",
+        "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729"
+      },
+      {
+        "path": "packages/timing-integer-20261029/reused/SkillMapFind.cs",
+        "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88"
+      }
+    ],
+    "expectedResult": "author-evidence/timing-integer-20261029/result.json",
+    "authorScenarios": 16,
+    "authorChecks": 66146,
+    "independentRuntimeStatus": "PENDING"
+  },
+  {
+    "package": "timing-field-predicate-20261029",
+    "project": "packages/timing-field-predicate-20261029/tests/FieldPredicateCheck.csproj",
+    "originalFrozenManifestSha256": "ee425bb4352fd4ace36d73ded5057e73408cfc48bd2fa84fe5f1c9335759f249",
+    "compileInputs": [
+      {
+        "path": "packages/timing-field-predicate-20261029/src/FieldPredicate.cs",
+        "sha256": "55c77685343a34fc3cec70152b5ea38eca6a1ffa3979a0f8564b23478c4c3a87"
+      },
+      {
+        "path": "packages/timing-field-predicate-20261029/tests/Program.cs",
+        "sha256": "99e73218eb2cf824e71b8d2e066d0a88666c281065fbb291c018578bd92e6656"
+      }
+    ],
+    "expectedResult": "author-evidence/timing-field-predicate-20261029/result.json",
+    "authorScenarios": 15,
+    "authorChecks": 132625,
+    "independentRuntimeStatus": "PENDING"
+  },
+  {
+    "package": "timing-related-map-20261029",
+    "project": "packages/timing-related-map-20261029/tests/RelatedMapCheck.csproj",
+    "originalFrozenManifestSha256": "c6687bcc0ef2d6bf0fb3db3b93168ddf54e107fc162397fafa9486ec7bd7fca5",
+    "compileInputs": [
+      {
+        "path": "packages/timing-related-map-20261029/src/RelatedMap.cs",
+        "sha256": "d1bd22382e4ad1d97a69a17291fd11002fcf95c45b641e7b89ab1c52dc9dee4f"
+      },
+      {
+        "path": "packages/timing-related-map-20261029/tests/Program.cs",
+        "sha256": "8e754854b969fd99b201ab6dcad06e8c29e3c2e9ed0f6729fd20a64fcb202911"
+      },
+      {
+        "path": "packages/timing-related-map-20261029/reused/SkillTypeQuery.cs",
+        "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729"
+      },
+      {
+        "path": "packages/timing-related-map-20261029/reused/SkillMapFind.cs",
+        "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88"
+      }
+    ],
+    "expectedResult": "author-evidence/timing-related-map-20261029/result.json",
+    "authorScenarios": 15,
+    "authorChecks": 64,
+    "independentRuntimeStatus": "PENDING"
+  },
+  {
+    "package": "timing-dual-pool-fragment-20261029",
+    "project": "packages/timing-dual-pool-fragment-20261029/tests/DualPoolFragmentCheck.csproj",
+    "originalFrozenManifestSha256": "3e66dc5bdeb5734a31696b2d1d10ef559cb419ca0bab24057b500eeee6f7708b",
+    "compileInputs": [
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/src/DualPoolFragment.cs",
+        "sha256": "4933020b552985555d0f16321d5c6b4c309b31c5e93b2bc4aabf797972144e69"
+      },
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/tests/Program.cs",
+        "sha256": "92e056af9cc9b8ee206c4dc464bd7fd621a2a9ebb63b211b7d1f0a06ffee9e50"
+      },
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/reused/FieldPredicate.cs",
+        "sha256": "55c77685343a34fc3cec70152b5ea38eca6a1ffa3979a0f8564b23478c4c3a87"
+      },
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/reused/PredicateBoundaries.cs",
+        "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54"
+      },
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/reused/RecursivePredicateCore.cs",
+        "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46"
+      },
+      {
+        "path": "packages/timing-dual-pool-fragment-20261029/reused/RelatedObjectCore.cs",
+        "sha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e"
+      }
+    ],
+    "expectedResult": "author-evidence/timing-dual-pool-fragment-20261029/result.json",
+    "authorScenarios": 17,
+    "authorChecks": 91,
+    "independentRuntimeStatus": "PENDING"
+  },
+  {
+    "package": "slot20-reconstructed-20261029",
+    "project": "packages/slot20-reconstructed-20261029/tests/Slot20Check.csproj",
+    "originalFrozenManifestSha256": "0db87b705274631dd36514d6217c30651871ae408cebd359d3461353a8a892b6",
+    "compileInputs": [
+      {
+        "path": "packages/slot20-reconstructed-20261029/src/Slot20.cs",
+        "sha256": "4a715940afea87d1dd7b29c5df99aa34633d79c53f4c1567ff794c49881302d5"
+      },
+      {
+        "path": "packages/slot20-reconstructed-20261029/tests/Program.cs",
+        "sha256": "7713b26217ef9344b0e174ba5bae97705e0c353ebf8bebe8daee99cb6ccbfc6e"
+      },
+      {
+        "path": "packages/slot20-reconstructed-20261029/reused/KSkillLeaves.cs",
+        "sha256": "7f12cbe9112ab8d79b3555c1bcdfd16a7603015a40d3fe5ab69483b0a0301695"
+      },
+      {
+        "path": "packages/slot20-reconstructed-20261029/reused/SkillTypeQuery.cs",
+        "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729"
+      },
+      {
+        "path": "packages/slot20-reconstructed-20261029/reused/SkillMapFind.cs",
+        "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88"
+      }
+    ],
+    "expectedResult": "author-evidence/slot20-reconstructed-20261029/result.json",
+    "authorScenarios": 20,
+    "authorChecks": 250,
+    "independentRuntimeStatus": "PENDING"
+  }
+]

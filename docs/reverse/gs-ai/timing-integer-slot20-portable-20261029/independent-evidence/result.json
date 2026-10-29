@@ -1,0 +1,54 @@
+{
+  "status": "PASS_INDEPENDENT_FRESH_COPY_FULL_JSON",
+  "originalGsExecuted": false,
+  "rows": [
+    {
+      "project": "packages/timing-integer-20261029/tests/TimingIntegerCheck.csproj",
+      "scenarios": 16,
+      "checks": 66146,
+      "fullJsonEqual": true,
+      "resultSha256": "e47d8c26f3602806079a9ba3b1bdfdfbe10a01484563b8542cd3becf2619c7a1"
+    },
+    {
+      "project": "packages/timing-field-predicate-20261029/tests/FieldPredicateCheck.csproj",
+      "scenarios": 15,
+      "checks": 132625,
+      "fullJsonEqual": true,
+      "resultSha256": "f737918d56ff978fff8f6370de7cd778e27014ac8a6be47102c3cb390c8db786"
+    },
+    {
+      "project": "packages/timing-related-map-20261029/tests/RelatedMapCheck.csproj",
+      "scenarios": 15,
+      "checks": 64,
+      "fullJsonEqual": true,
+      "resultSha256": "94eb755e176c21f4f2f9b570d455f8c2acddcf819ef2e9e87c4560fcc95b3319"
+    },
+    {
+      "project": "packages/timing-dual-pool-fragment-20261029/tests/DualPoolFragmentCheck.csproj",
+      "scenarios": 17,
+      "checks": 91,
+      "fullJsonEqual": true,
+      "resultSha256": "f3244556314e0207876dccec381f2e32ff91f9c95d27c776ac451e3a756b9a64"
+    },
+    {
+      "project": "packages/slot20-reconstructed-20261029/tests/Slot20Check.csproj",
+      "scenarios": 20,
+      "checks": 250,
+      "fullJsonEqual": true,
+      "resultSha256": "3792923af53a9135ebe154241edd2acba22e92634d713762257928fb23e5e51e"
+    }
+  ],
+  "ancestorPoisonIgnoredByExplicitProjectGuards": true,
+  "missingRequiredSourceRejected": "CS2001",
+  "frozenPayloadsUnchanged": true,
+  "seconds": 17.210155027998553,
+  "privateBytes": 1462341,
+  "cleanupErrors": [],
+  "locksReleased": true,
+  "ownedChildEnded": true,
+  "frozenPackageManifestSha256": "93569d3e62b7df1594cd7f02508fe5968f5bd9428e05d7a4c9c1159803d8eb71",
+  "scope": "Independent pure C# frozen model tests only. Not original GS execution, not production AI integration or gameplay.",
+  "staticVerifierBoundary": "Historical verify_source/map scripts retain original ELF/upstream layout dependencies; portable C# builds do not require those scripts.",
+  "partialBoundary": "Dual-pool recovery is a bounded internal fragment with distinct fallback/unchanged/linked outcomes, not a full function or full AI.",
+  "historicalManifestStatus": "Original frozen package manifest retains independent-runtime-pending wording; this separate receipt records subsequent independent completion."
+}

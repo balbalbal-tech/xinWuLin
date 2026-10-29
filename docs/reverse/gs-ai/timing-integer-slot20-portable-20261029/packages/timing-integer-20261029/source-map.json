@@ -1,0 +1,51 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elfBytes": 26589960,
+  "spans": [
+    {
+      "start": 7017868,
+      "endExclusive": 7017889,
+      "bytes": 21,
+      "sha256": "039bd2a80a9e5b141c89f0f9349773ef01e0cac7f7020d9b219a0ccf8ffbb8fd",
+      "asmFile": "evidence/6b158c.asm"
+    },
+    {
+      "start": 7017928,
+      "endExclusive": 7017950,
+      "bytes": 22,
+      "sha256": "03fd173fa992614225668e54c3dc81628ab62517009448fbd5653b3481d7d537",
+      "asmFile": "evidence/6b15c8.asm"
+    },
+    {
+      "start": 6124558,
+      "endExclusive": 6124662,
+      "bytes": 104,
+      "sha256": "6aad4ed13e61b5fb8834168365033cb29cb353526f4059db683c95093b1a7aad",
+      "asmFile": "evidence/5d740e.asm"
+    },
+    {
+      "start": 6124206,
+      "endExclusive": 6124348,
+      "bytes": 142,
+      "sha256": "b147b515f234088dc656f6b0d6a7849c53d4c7f4a0af8b4314b5cd370d5f970f",
+      "asmFile": "evidence/5d72ae.asm"
+    }
+  ],
+  "callerFragment": {
+    "start": 6990548,
+    "endExclusive": 6990566,
+    "sha256": "47e2a933a8877c997e4f189ef35f21deb070a959dec7fa3a28cb9977a49f3988"
+  },
+  "exactPublishedReuse": [
+    {
+      "local": "reused/SkillMapFind.cs",
+      "published": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/a5f3305317a6f65a_SkillMapFind.cs",
+      "sha256": "a5f3305317a6f65a4141abde5b3a55267213799913aec88a1cccf53eb005cc88"
+    },
+    {
+      "local": "reused/SkillTypeQuery.cs",
+      "published": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/44b2e23050b63d27_SkillTypeQuery.cs",
+      "sha256": "44b2e23050b63d2740b636ad2ecdd227e96b8727aa213d55cc150a2afba53729"
+    }
+  ]
+}

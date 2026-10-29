@@ -1,0 +1,7 @@
+# NEW 20261029 integer / field / related / dual-pool / slot20 portable test closure
+
+Five self-contained net8.0 projects, no external NuGet packages, no original GS execution. All frozen payloads, projects and assertions are byte-identical to actual author-tested generations; frozen manifests retain their historical pre-run wording. `author-evidence` records later real runs, NOT independent review. `project-graph.json` identifies exact relative Compile closures and expected full JSON. Build each listed project with .NET SDK 8.0.415; run its net8.0 DLL. Runtime independent reproduction is pending.
+
+The contained historical `verify_source.py` / map scripts are source-provenance tools, NOT required by C# tests. Several deliberately retain recovery-generation relative upstream/ELF paths and are not claimed portable standalone; rerunning native provenance requires the exact SHA-verified original ELF and cited published upstream artifacts in their recorded layout. Their frozen bytes are preserved, not silently rewritten. The separate portable closure checker verifies every copied pin and every local Compile input without an ELF.
+
+Limits: dual-pool is a 437-byte INTERNAL fragment, not full Timing. Native FP/timebase remains unresolved. Marker is marked/skip-loader only, not successful initialization. Related local lifetime, unknown function targets, cache miss/init, real actor/manager/pool identities remain explicit boundaries. No production AI is enabled. No original GS binary is included.
