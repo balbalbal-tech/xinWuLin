@@ -216,10 +216,10 @@ public partial class ActorView
                 !mesh.Node.Transform.IsEqualApprox(mesh.Transform)) return false;
         return true;
     }
-    internal bool HasConfiguredRetainedBody() => HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body() || HasConfiguredRetained2006Body() || HasConfiguredRetained2007Body();
+    internal bool HasConfiguredRetainedBody() => HasConfiguredRabbitBody() || HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body() || HasConfiguredRetained2006Body() || HasConfiguredRetained2007Body();
     private bool HasConfiguredRetainedBodyRole(string role)
     {
-        var owner = HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
+        var owner = HasConfiguredRabbitBody() ? _configuredRabbit : HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
             HasConfiguredRetained1185Body() ? _configuredRetained1185 :
             HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner :
             HasConfiguredRetained2008Body() ? _configuredRetained2008!.BodyOwner :

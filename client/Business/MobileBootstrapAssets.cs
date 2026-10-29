@@ -203,7 +203,7 @@ internal static partial class MobileBootstrapAssets
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
         if (verifiedSource is not null && verifiedSource.Scene != model) throw new InvalidDataException("source_model_descriptor_path");
-        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel or Retained1184Model or Retained1185Model or Retained1184Prop or Retained2009Model or Retained2009Prop or Retained2008Model or Retained2008LeftProp or Retained2008RightProp or Retained2006Model or Retained2006Prop or Retained2007Model)) throw new InvalidDataException("mobile_model_path");
+        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && !NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel or Retained1184Model or Retained1185Model or Retained1184Prop or Retained2009Model or Retained2009Prop or Retained2008Model or Retained2008LeftProp or Retained2008RightProp or Retained2006Model or Retained2006Prop or Retained2007Model)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);
@@ -216,7 +216,7 @@ internal static partial class MobileBootstrapAssets
              !source.TryGetProperty("nodes", out var nodes) || nodes.ValueKind != JsonValueKind.Array ||
              nodes.EnumerateArray().Any(node => node.TryGetProperty("skin", out _))))
             throw new InvalidDataException("configured_static_model_animation_or_skin");
-        if (model is Retained1184Model or Retained1185Model or Retained2009Model or Retained2008Model or Retained2006Model or Retained2007Model)
+        if (NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) || model is Retained1184Model or Retained1185Model or Retained2009Model or Retained2008Model or Retained2006Model or Retained2007Model)
         {
             if (!source.TryGetProperty("skins", out var bodySkins) || bodySkins.ValueKind != JsonValueKind.Array || bodySkins.GetArrayLength() != 1 ||
                 !source.TryGetProperty("animations", out var bodyAnimations) || bodyAnimations.ValueKind != JsonValueKind.Array)

@@ -66,6 +66,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
                         if (NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredStaticWoodstake(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(row))
+                            closure = MobileBootstrapAssets.VerifyConfiguredRabbit(project, row.PrototypeId, CancellationToken.None);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.Retained1184ModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredRetained1184(project, CancellationToken.None);
@@ -171,6 +173,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 4410,
                     ResourceName = "wea_npc_10202_hammer", ModelPath = NewConfiguredPresentationPolicy.Retained2006RightProp });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(row))
+                actor.BindConfiguredRabbitBody(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
                 actor.BindConfiguredRetained1184Body(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1185(row))

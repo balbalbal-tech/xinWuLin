@@ -89,8 +89,9 @@ public static class NewConfiguredPresentationPolicy
         (row.EntityId is >= 100035665 and <= 100035667 or >= 100035674 and <= 100035677 or >= 100035689 and <= 100035694) &&
         row.SourceId == row.EntityId - 100_000_000u;
     internal static bool IsConfiguredRetainedBody(NewConfiguredEntityPresentation row) =>
-        IsConfiguredRetained1184(row) || IsConfiguredRetained1185(row) || IsConfiguredRetained2009(row) || IsConfiguredRetained2008(row) || IsConfiguredRetained2006(row) || IsConfiguredRetained2007(row);
+        IsConfiguredRetainedRabbit(row) || IsConfiguredRetained1184(row) || IsConfiguredRetained1185(row) || IsConfiguredRetained2009(row) || IsConfiguredRetained2008(row) || IsConfiguredRetained2006(row) || IsConfiguredRetained2007(row);
     internal static string? ConfiguredRetainedBodyPath(NewConfiguredEntityPresentation row) =>
+        IsConfiguredRetainedRabbit(row) ? RabbitModelPath(row.PrototypeId) :
         IsConfiguredRetained1184(row) ? Retained1184ModelPath :
         IsConfiguredRetained1185(row) ? Retained1185ModelPath :
         IsConfiguredRetained2009(row) ? Retained2009ModelPath :
@@ -117,7 +118,7 @@ public static class NewConfiguredPresentationPolicy
         (Retained2006ModelPath, "death") => "die_115",
         (Retained2007ModelPath, "idle") => "stand_358", (Retained2007ModelPath, "run") => "walk_168",
         (Retained2007ModelPath, "attack") => "act_122", (Retained2007ModelPath, "hurt") => "hit_69",
-        (Retained2007ModelPath, "death") => "die_114", _ => null
+        (Retained2007ModelPath, "death") => "die_114", _ => RabbitRoleSource(modelPath, role)
     };
 
     public const string OriginalPortalEffectStatus = "unresolved-playScript16-or373-resource-binding";
@@ -128,6 +129,7 @@ public static class NewConfiguredPresentationPolicy
     private static readonly IReadOnlyDictionary<(uint, uint), string> Known =
         new Dictionary<(uint, uint), string>
         {
+            [(1180, 4099)] = "monster_10025", [(1181, 4100)] = "monster_10026",
             [(1116, 4075)] = "npc_10045", [(1797, 4300)] = "npc_10170",
             [(1166, 4152)] = "npc_10107", [(1449, 4134)] = "npc_10088",
             [(1438, 4115)] = "npc_10069", [(WulaiPrototypeId, WulaiModelId)] = WulaiResource,
@@ -148,6 +150,10 @@ public static class NewConfiguredPresentationPolicy
             return Fallback("unknown_original_binding:unmapped_prototype_model");
         if (!string.Equals(row.ResourceName, expected, StringComparison.Ordinal))
             return Fallback("wrong_or_missing_model_resource");
+        if (expected is "monster_10025" or "monster_10026")
+            return IsConfiguredRetainedRabbit(row)
+                ? new(expected, RabbitModelPath(row.PrototypeId), false, "retained_mobile_rabbit_body:NEW_visual_only")
+                : Fallback("rabbit_outside_verified_source_scope");
         if (expected == Retained1184Resource)
             return IsConfiguredRetained1184(row)
                 ? new(expected, Retained1184ModelPath, false, "retained_converted_body_and_default3027:NEW_motion_presentation")
@@ -207,4 +213,61 @@ public static class NewConfiguredPresentationPolicy
     private static bool Text(string? value, int max) => value is { Length: > 0 } &&
         value.Length <= max && !value.Any(char.IsControl);
     private static bool Point(params double[] value) => value.All(v => double.IsFinite(v) && Math.Abs(v) <= 1_000_000);
+
+    // Mobile-internal proven bindings. GS semantic pairing remains NEW in the
+    // existing source-monster-visual-adapter-v1.json; its global activation stays false.
+    internal static bool IsConfiguredRabbitModelPath(string? model) =>
+        model is "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10026.gltf";
+    internal static string RabbitModelPath(uint prototype) => prototype switch
+    {
+        1180 => "res://assets/characters/monster_10025.gltf",
+        1181 => "res://assets/characters/monster_10026.gltf",
+        _ => throw new InvalidDataException("rabbit_prototype_not_admitted")
+    };
+    private static readonly Lazy<HashSet<(uint Map, uint Prototype, uint Source)>> RabbitSources = new(LoadRabbitSources);
+    private static HashSet<(uint Map, uint Prototype, uint Source)> LoadRabbitSources()
+    {
+        using var stream = typeof(NewConfiguredPresentationPolicy).Assembly.GetManifestResourceStream(
+            "Jianxia2.Client.RabbitPresentationSources.v1.json") ??
+            throw new InvalidDataException("rabbit_source_configuration_missing");
+        using var document = System.Text.Json.JsonDocument.Parse(stream);
+        var root = document.RootElement;
+        if (root.GetProperty("schemaVersion").GetInt32() != 1 ||
+            root.GetProperty("classification").GetString() != "NEW-retained-mobile-source-visual-only")
+            throw new InvalidDataException("rabbit_source_configuration_schema");
+        var rows = root.GetProperty("sources");
+        if (rows.ValueKind != System.Text.Json.JsonValueKind.Array || rows.GetArrayLength() is < 1 or > 10000)
+            throw new InvalidDataException("rabbit_source_configuration_size");
+        var result = new HashSet<(uint Map, uint Prototype, uint Source)>();
+        foreach (var row in rows.EnumerateArray())
+        {
+            if (row.ValueKind != System.Text.Json.JsonValueKind.Array || row.GetArrayLength() != 3)
+                throw new InvalidDataException("rabbit_source_configuration_row");
+            uint map = row[0].GetUInt32(), prototype = row[1].GetUInt32(), source = row[2].GetUInt32();
+            if (map is not (3 or 8 or 14 or 39) || prototype is not (1180 or 1181) ||
+                source is 0 or > 10000000 || !result.Add((map, prototype, source)))
+                throw new InvalidDataException("rabbit_source_configuration_identity");
+        }
+        return result;
+    }
+    internal static bool IsConfiguredRetainedRabbit(NewConfiguredEntityPresentation row) =>
+        row.Role == "Monster" && row.ModelBindingVerified &&
+        ((row.PrototypeId == 1180 && row.ModelId == 4099 && row.ResourceName == "monster_10025") ||
+         (row.PrototypeId == 1181 && row.ModelId == 4100 && row.ResourceName == "monster_10026")) &&
+        row.EntityId == 100_000_000u + row.SourceId &&
+        RabbitSources.Value.Contains((row.ClientMapId, row.PrototypeId, row.SourceId));
+    private static string? RabbitRoleSource(string model, string role) => (model, role) switch
+    {
+        ("res://assets/characters/monster_10025.gltf", "idle") => "stand_509",
+        ("res://assets/characters/monster_10025.gltf", "run") => "walk_315",
+        ("res://assets/characters/monster_10025.gltf", "attack") => "act_268",
+        ("res://assets/characters/monster_10025.gltf", "hurt") => "hit_176",
+        ("res://assets/characters/monster_10025.gltf", "death") => "die_261",
+        ("res://assets/characters/monster_10026.gltf", "idle") => "stand_508",
+        ("res://assets/characters/monster_10026.gltf", "run") => "walk_314",
+        ("res://assets/characters/monster_10026.gltf", "attack") => "act_267",
+        ("res://assets/characters/monster_10026.gltf", "hurt") => "hit_175",
+        ("res://assets/characters/monster_10026.gltf", "death") => "die_260",
+        _ => null
+    };
 }

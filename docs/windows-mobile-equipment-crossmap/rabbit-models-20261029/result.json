@@ -1,0 +1,132 @@
+{
+  "classification": "NEW-rabbit-visual-only",
+  "mobileBindings": [
+    {
+      "prototype": 1180,
+      "model": 4099,
+      "resource": "monster_10025",
+      "sourceEntities": 207
+    },
+    {
+      "prototype": 1181,
+      "model": 4100,
+      "resource": "monster_10026",
+      "sourceEntities": 215
+    }
+  ],
+  "configuredMaps": [
+    3,
+    8,
+    14,
+    39
+  ],
+  "gsSemanticAssociation": "NEW small-white-rabbit -> mobile wild-rabbit; NEW small-grey-rabbit -> mobile grey-rabbit; no proven historical common foreign key",
+  "gsGlobalAdapterActivation": false,
+  "policyActual": {
+    "status": "PASS",
+    "sourceRows": 422,
+    "white": 207,
+    "grey": 215,
+    "checks": 7189,
+    "scope": "mobile-rabbit-visual-only"
+  },
+  "fullActual": {
+    "status": "PASS",
+    "exit": 0,
+    "failure": null,
+    "cleanupErrors": [],
+    "seconds": 110.17227114200068,
+    "totalBytes": 101720370,
+    "locksReleased": true,
+    "ownedChildTerminal": true,
+    "engineRun": false,
+    "hostRun": false,
+    "perPidPeakRss": {
+      "5": 208371712,
+      "33": 676962304,
+      "86": 209362944,
+      "115": 146673664,
+      "144": 4037312512
+    },
+    "peakProcessGroupRss": 4244344832,
+    "minimumSystemAvailable": 4616470528,
+    "rssTrigger": null
+  },
+  "actualCompileGraphs": {
+    "Jianxia2.Client": {
+      "compile": 1247,
+      "refs": 167,
+      "resources": 8,
+      "analyzers": 9,
+      "compileSame": true,
+      "dllSha256": "3600e8cafacc29e85038f00d5d5cada8079fe718962b6633e37bd63e4d172006"
+    },
+    "Jianxia2.Shared": {
+      "compile": 213,
+      "refs": 163,
+      "resources": 9,
+      "analyzers": 8,
+      "compileSame": true,
+      "dllSha256": "71e4a85a9d8d1525f7015773e8d44101e43c0af67e0803675b34a347d91d7207"
+    }
+  },
+  "godotActual": {
+    "status": "PASS",
+    "failure": null,
+    "rows": [
+      {
+        "buildExit": 0
+      },
+      {
+        "engineExit": 0
+      },
+      {
+        "status": "PASS",
+        "probe": "rabbit_owned_models",
+        "models": 2,
+        "checks": 64
+      }
+    ],
+    "seconds": 5.143058704998111,
+    "totalBytes": 58535079,
+    "locksReleased": true,
+    "ownedChildrenTerminal": true,
+    "cleanupErrors": [],
+    "rasterVisualVerified": false,
+    "originalGSExecuted": false
+  },
+  "godotLog": "Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org\n\n{\"status\":\"PASS\",\"probe\":\"rabbit_owned_models\",\"models\":2,\"checks\":64}\n",
+  "godotPostreview": {
+    "copiedProductDllsExact": [
+      {
+        "name": "Jianxia2.Client.dll",
+        "sha256": "3600e8cafacc29e85038f00d5d5cada8079fe718962b6633e37bd63e4d172006"
+      },
+      {
+        "name": "Jianxia2.Shared.dll",
+        "sha256": "71e4a85a9d8d1525f7015773e8d44101e43c0af67e0803675b34a347d91d7207"
+      },
+      {
+        "name": "MobileWorldProtocol.dll",
+        "sha256": "90cf0d994f7cb2255bda9f4bf40302dcaddb4f354e4e12b2f2ce48a0e05e553c"
+      },
+      {
+        "name": "MobileAttributeProtocol.dll",
+        "sha256": "79cce42538df44242252ea82775f9f9de3ffefaa6e9ea6a48e9793102e95ece0"
+      }
+    ],
+    "errors": [],
+    "noImportedTextureCache": true,
+    "rasterVerified": false
+  },
+  "limits": [
+    "headless: no raster screenshot or Windows verification",
+    "not original GS AI/numeric/quest/drop mapping",
+    "422 current retained mobile rows only; not all NPC/models mapped"
+  ],
+  "priorFailures": [
+    "engine r2: private XDG data directory missing; zero model tests",
+    "engine r3: real ReadModelClosure whitelist omitted rabbits; zero complete models; fixed by exact two-path admission in r5"
+  ],
+  "review": "Independent cold review and post-run evidence inspection; reviewer did not independently rerun engine."
+}
