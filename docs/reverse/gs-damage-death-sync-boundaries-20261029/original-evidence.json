@@ -1,0 +1,182 @@
+{
+  "status": "STATIC_BYTES_INDEPENDENTLY_VERIFIED_SEMANTICS_PARTIAL",
+  "packages": [
+    {
+      "scope": "STATIC ONLY; original ELF never executed",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "spans": [
+        {
+          "name": "command-notify-builder",
+          "start": "0x64935a",
+          "endExclusive": "0x6494af",
+          "bytes": 341,
+          "sha256": "746a93c6d9b0abec0ef7729b2f4ebb0c03bf0a6e90db5b41259b0a91c1932bbf",
+          "asmSha256": "81252b4a7aeb6ce64962d4e5e4ce083aea6b77e9e430b88d3c42108d626801cd"
+        },
+        {
+          "name": "region-broadcast",
+          "start": "0x64844a",
+          "endExclusive": "0x64863a",
+          "bytes": 496,
+          "sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038",
+          "asmSha256": "9e8b749b3b10b82a10aca39aaa7e0e8ccfb8c951034ac8d68c89e29e53cdadda"
+        },
+        {
+          "name": "recipient-send",
+          "start": "0x6d1478",
+          "endExclusive": "0x6d16a4",
+          "bytes": 556,
+          "sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5",
+          "asmSha256": "bdbf44b33fad3a33b8046c5fb13d75859cb6c7806063bcf76a9a4c489abb920a"
+        },
+        {
+          "name": "modifier-constructor",
+          "start": "0x6483e4",
+          "endExclusive": "0x64844a",
+          "bytes": 102,
+          "sha256": "0f80b9f39188a5eb01dd99cf4981d30362d80a2a57d9df565d3c107ec87e273d",
+          "asmSha256": "42f9da63b4a1c112ec3afeac589d1ee44d8010ad324185c7efb6fb507dba7f8f"
+        },
+        {
+          "name": "modifier-dispatch",
+          "start": "0x650380",
+          "endExclusive": "0x650457",
+          "bytes": 215,
+          "sha256": "bacf01b4bca889fbfea3aa9c68c798bb0ea7ef01fbde6d2fa7d63f0988af98e6",
+          "asmSha256": "cf5155185f11cbbc5e9e09843c63dfcd06f0f4b151620a83f5f1c1a60278046a"
+        },
+        {
+          "name": "consumer-notification-tail",
+          "start": "0x5af96c",
+          "endExclusive": "0x5afb1a",
+          "bytes": 430,
+          "sha256": "496c08d1e376726850e62e7def1e4bf98163a33d2a0b7777dc46fb7061401dc4",
+          "asmSha256": "912efc1ffb6fad2ab5576617a4b44a12574549ea699455520f42fd4d8783e783"
+        },
+        {
+          "name": "death-action5-callback",
+          "start": "0x5bf086",
+          "endExclusive": "0x5bf1e6",
+          "bytes": 352,
+          "sha256": "d5809a1d64c01c8da4dc4397e7f4c14c844d70dd4d7bb0ab4dbc52b790786a27",
+          "asmSha256": "6e31b27991288a859b6484244d130f61e5d3aa9325eec0be78ffa02a60752011"
+        }
+      ],
+      "reusedSourceReferences": [
+        {
+          "path": "recovered-main-9417-20261029/server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+          "bytes": 13082,
+          "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+          "bytes": 18087,
+          "sha256": "7d7711511aa7fda8922451bb451c4043af9801d80f04f77e246141ab65e5de28"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+          "bytes": 12849,
+          "sha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd"
+        }
+      ]
+    },
+    {
+      "scope": "STATIC ONLY; original ELF never executed",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "spans": [
+        {
+          "name": "damage-life-directly",
+          "start": "0x7297b4",
+          "endExclusive": "0x729988",
+          "bytes": 468,
+          "sha256": "0aad8d9d504384d13ca5e8839a556e1a0e21f30a4772abac7a5c0136404c7261",
+          "asmSha256": "948eaef0dac9bc4bdd90729775fa987d8c049741964eae0db646ef3fc12b40ff"
+        },
+        {
+          "name": "native-index-getter",
+          "start": "0x4d48bc",
+          "endExclusive": "0x4d48cd",
+          "bytes": 17,
+          "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1",
+          "asmSha256": "f39c58ff2f1df535143c11dc8bf9ef9eb86f14082a2049d125fdb66f285f6360"
+        }
+      ],
+      "reusedSourceReferences": [
+        {
+          "path": "recovered-main-9417-20261029/server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+          "bytes": 13082,
+          "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+          "bytes": 18087,
+          "sha256": "7d7711511aa7fda8922451bb451c4043af9801d80f04f77e246141ab65e5de28"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+          "bytes": 12849,
+          "sha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd"
+        }
+      ]
+    },
+    {
+      "scope": "STATIC ONLY; original ELF never executed",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "spans": [
+        {
+          "name": "registration-pair",
+          "start": "0x70ecea",
+          "endExclusive": "0x70ed0b",
+          "bytes": 33,
+          "sha256": "46293755b8a4d8718eb9916270a454377b6b92cb194b4a5dbb6ee837f29e51d0",
+          "asmSha256": "69f0a9e833829ab50c4cc5f7dd729afdf01ddcccd91464a3661e8936bc099443"
+        },
+        {
+          "name": "source-reference-write",
+          "start": "0x70ff0a",
+          "endExclusive": "0x710010",
+          "bytes": 262,
+          "sha256": "c9f89431c2d5c4130bb0d77b70796a2745b850d55587911fdb4113cd11a8563f",
+          "asmSha256": "21f7672368faa977529629f90d87f7b53e5198ce2e2019e47bc01c3cafabca96"
+        },
+        {
+          "name": "typed-member-dispatch",
+          "start": "0x71076e",
+          "endExclusive": "0x7108b8",
+          "bytes": 330,
+          "sha256": "b9548bdc59b90a845d9940ee3d7fc51c22f8edf02d2af6437eeb3bb841d4567e",
+          "asmSha256": "978d44423cf89e255ed3b36f6a6bb28a8d2c7d90b17499e098702547343ff581"
+        }
+      ],
+      "reusedSourceReferences": [
+        {
+          "path": "recovered-main-9417-20261029/server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+          "bytes": 13082,
+          "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+          "bytes": 18087,
+          "sha256": "7d7711511aa7fda8922451bb451c4043af9801d80f04f77e246141ab65e5de28"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+          "bytes": 12849,
+          "sha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd"
+        }
+      ]
+    }
+  ]
+}
