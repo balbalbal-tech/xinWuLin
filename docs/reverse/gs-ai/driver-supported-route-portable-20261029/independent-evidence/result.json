@@ -1,0 +1,22 @@
+{
+  "status": "PASS_INDEPENDENT_FRESH_COPY_FULL_JSON",
+  "originalGsExecuted": false,
+  "rows": [
+    {
+      "project": "package/tests/SupportedRouteCheck.csproj",
+      "scenarios": 16,
+      "checks": 59,
+      "fullJsonEqual": true,
+      "resultSha256": "0765e5f5e99b105b5d67d89294257ea89926855a8dee29a3ce4757cad2f0a2b6"
+    }
+  ],
+  "ancestorPoisonIgnoredByExplicitProjectGuards": true,
+  "missingRequiredSourceRejected": "CS2001",
+  "frozenPayloadsUnchanged": true,
+  "seconds": 4.609906659999979,
+  "privateBytes": 490532,
+  "cleanupErrors": [],
+  "locksReleased": true,
+  "ownedChildEnded": true,
+  "scope": "Bounded original middle route only; other branches and consumer remain required, no complete driver/production AI."
+}

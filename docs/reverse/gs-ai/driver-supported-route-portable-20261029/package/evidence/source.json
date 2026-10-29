@@ -1,0 +1,32 @@
+{
+  "status": "STATIC_CANDIDATE_NOT_IMPLEMENTED",
+  "spans": [
+    {
+      "name": "kind14-branch",
+      "start": "0x5aa78e",
+      "endExclusive": "0x5aa7a1",
+      "bytes": 19,
+      "sha256": "e3b3ce85141bddad57ae0f38ce4b4d3955edc962ee20866773d12e36fbebd3f4"
+    },
+    {
+      "name": "index-flags-gates",
+      "start": "0x5aa8af",
+      "endExclusive": "0x5aa8e8",
+      "bytes": 57,
+      "sha256": "831a94dbc56c0e6726405355885fa0a6390c632cebac30fefa4e5ae90761bda7"
+    },
+    {
+      "name": "counter-attribute-branch",
+      "start": "0x5aa957",
+      "endExclusive": "0x5aa992",
+      "bytes": 59,
+      "sha256": "ee66e52df4cff98f6b32e24589a46b053f0cccf4cdc045c520ca8ab2306cbaf5"
+    }
+  ],
+  "totalInstructionBytes": 135,
+  "completeFunctions": 0,
+  "containingFde": [
+    "0x5aa094",
+    "0x5aaec5"
+  ]
+}

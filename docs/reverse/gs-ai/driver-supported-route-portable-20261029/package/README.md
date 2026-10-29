@@ -1,0 +1,9 @@
+# Bounded source-proven driver path to scheduler — cold20261029
+
+This is NOT automatic concatenation of independently tested regions. Three actual original blocks135B explicitly bridge the existing OtherKindMiddleRequired branch to callsite5AAA37: third fresh kind15C!=14, index0C>0, first flags1448 without200, second fresh flags without10000000, wrap32 counter18B0+1, actual Attribute4D483A(actor,2)>0. Original JNE/JE/JG edges are recorded. Only these observations admit the connection.
+
+Entry sameframe/kind11 exits retain original region outcomes; entrykind4 remains required. Thirdkind14, specialflags and nonpositiveAttr2 branch remain RequiredDriverBranch. Index<=0 and flag200 are original return-tail paths. Attr2 failure preserves prior stamp/counter writes. No original native return value is invented: RouteOutcome is a region-flow description only. No default fields, health values, zeroflags, framefrequency or Unity identity are provided by source.
+
+The callback after the proved middle uses exact tested scheduler/Frame/canonicalTick source. Fixture Consumer ALWAYS throws required; no command execution/success is claimed. Successfully reached local Tick covers initialKNpc gate/F08 clear only. Other Tick branches stay required. Explicit positiveAttr2/flags/index are TEST initial data, not recovered game configuration.
+
+16 authored groups cover fresh thirdkind/secondflags, stamp and counter ordering/wrap, rejected middle branches, actual scheduler before required consumer, flags138 skipping scheduler and missing backing.13 exact reused sources/15 Compile inputs. Original3633B driver broader kind4/kind14/action/command8 paths, later continuation and real object identity/lifecycle remain unimplemented. No production integration, original GS execution/emulation or complete AI claim.
