@@ -3,13 +3,23 @@ using XinWuLin.All31Combat;
 using XinWuLin.All31ManualLevel.Persistence;
 using XinWuLin.All31SourceMonsters;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
-public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession
+public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession,INewConfiguredInventoryReaderFactory
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly Func<NewConfiguredWorldPosition> position;
  readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;readonly MapJournal journal;long lastRequest;
  // Internal exact owned journal, not a client-supplied authorization DTO.
  internal MapJournal TalkFamilyOwnedJournal
  {get{lock(gate){var s=save.Aggregate.Read();if(save.OwnerLease is null||!save.Aggregate.IsCurrentMapOwner(save.OwnerLease,journal,s.CharacterId,save.ConnectionGeneration,(uint)s.Position.MapId,s.Position.MapEpoch))throw new InvalidOperationException("talk_family_actual_map_owner_required");return journal;}}}
+
+ // NEW readonly inventory factory. Never exposes the owned journal/lease or item writer.
+ NewConfiguredInventoryReadAdapter INewConfiguredInventoryReaderFactory.CreateInventoryReader(object expectedHostGate,Func<NewConfiguredInventoryOwner> currentOwner)
+ {
+  lock(gate)
+  {
+   if(!ReferenceEquals(gate,expectedHostGate)||IsFaulted)throw new InvalidOperationException("inventory_actual_combat_owner_required");
+   return new NewConfiguredInventoryReadAdapter(gate,save.Aggregate,save.OwnerLease??throw new InvalidOperationException("inventory_actual_owner_lease_required"),journal,currentOwner);
+  }
+ }
  public bool IsFaulted=>core.IsFaulted||save.IsFaulted;
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)

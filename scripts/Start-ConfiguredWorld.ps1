@@ -13,6 +13,7 @@ param(
     [switch]$All31Combat,
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
+    [switch]$InventoryRead,
     [switch]$NpcStatus,
     [switch]$GenericTalk1204,
     [switch]$GenericTalkFamily,
@@ -36,6 +37,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
+if ($InventoryRead -and -not $ManualLevel) { throw '-InventoryRead requires explicit -ManualLevel; read-only same-root inventory only.' }
 if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit schema5 -ManualLevel; no profile or save migration.' }
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
 # Explicit source1204 fresh-character test, never selected by the ordinary two BAT defaults.
@@ -325,6 +327,7 @@ if ($All31Combat) {
 }
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 $QuestArguments += $GenericArguments
+if ($InventoryRead) { $QuestArguments += @('--configured-world-inventory-read','NEW-configured-root-inventory-readonly-v1') }
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)

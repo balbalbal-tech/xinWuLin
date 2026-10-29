@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // Constructed by Serve ONLY after actual access-token authorization, and only for explicit NEW save profile.
 // Session has no client-created authority fields. Roster completion is called after every real ACK.
-internal sealed class NewConfiguredFullRosterFieldCombatSession:INewConfiguredFieldRuntimeSession
+internal sealed class NewConfiguredFullRosterFieldCombatSession:INewConfiguredFieldRuntimeSession,INewConfiguredInventoryReaderFactory
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;
  readonly Func<NewConfiguredWorldPosition> position;readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;
@@ -20,6 +20,16 @@ internal sealed class NewConfiguredFullRosterFieldCombatSession:INewConfiguredFi
  sealed record PublishedPose(long Generation,long TargetRevision,long PoseRevision,long Timestamp);
  readonly Dictionary<uint,List<PublishedPose>> published=new();
  long lastRequest,lastPoll,frameSequence,cueSequence,lastPublicationTimestamp;bool disposed;
+
+ // NEW readonly inventory factory. Never exposes the owned journal/lease or item writer.
+ NewConfiguredInventoryReadAdapter INewConfiguredInventoryReaderFactory.CreateInventoryReader(object expectedHostGate,Func<NewConfiguredInventoryOwner> currentOwner)
+ {
+  lock(gate)
+  {
+   if(!ReferenceEquals(gate,expectedHostGate)||IsFaulted||!CurrentOwner()||!RosterReady)throw new InvalidOperationException("inventory_actual_combat_owner_required");
+   return new NewConfiguredInventoryReadAdapter(gate,save.Aggregate,lease,journal,currentOwner);
+  }
+ }
  public bool IsFaulted=>core.IsFaulted||save.IsFaulted||ai?.IsRetired==true||playerHealth?.IsRetired==true;
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  internal bool RosterReady=>acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&ai is not null&&!disposed;
