@@ -238,6 +238,9 @@ public static class NewConfiguredPresentationPolicy
         IReadOnlyDictionary<string, string> Roles, int SkinnedMeshCount = 0, int RigidMeshCount = 0, float SourceScale = 1f, uint LeftPropModelId = 0, uint RightPropModelId = 0, int SourceSkinCount = 1)
     {
         internal string ModelPath => "res://assets/characters/" + ResourceName + ".gltf";
+        internal string? LeftPropPath { get; init; }
+        internal string? RightPropPath { get; init; }
+        internal IReadOnlyDictionary<string, bool>? SourceRoleLoops { get; init; }
     }
     private sealed class ConfiguredSourceModelCatalog
     {
@@ -245,6 +248,7 @@ public static class NewConfiguredPresentationPolicy
         internal readonly Dictionary<(uint Prototype, uint Model), string> SourceStatus = new();
         internal readonly Dictionary<(uint Prototype, uint Model), ConfiguredSourceModelBinding> NpcPairs = new();
         internal readonly HashSet<string> NpcPaths = new(StringComparer.Ordinal);
+        internal readonly HashSet<string> PropPaths = new(StringComparer.Ordinal);
         internal readonly Dictionary<(uint Prototype, uint Model), ConfiguredSourceModelBinding> Pairs = new();
         internal readonly Dictionary<string, ConfiguredSourceModelBinding> Paths = new(StringComparer.Ordinal);
         internal ConfiguredSourceModelBinding? Match(NewConfiguredEntityPresentation row)
@@ -282,6 +286,21 @@ public static class NewConfiguredPresentationPolicy
         var manifests = new Dictionary<string, System.Text.Json.JsonElement>(StringComparer.Ordinal);
         foreach (var row in exportDocument.RootElement.GetProperty("models").EnumerateArray())
             if (!manifests.TryAdd(row.GetProperty("id").GetString() ?? "", row)) throw new InvalidDataException("original_export_duplicate");
+        string? OriginalStaticPropPath(uint resourceId)
+        {
+            if (resourceId == 0 || !resources.TryGetValue(resourceId, out var prop)) return null;
+            string name = prop.GetProperty("strFile").GetString() ?? "";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^[A-Za-z0-9_-]{1,128}$") ||
+                prop.GetProperty("combination").ValueKind != System.Text.Json.JsonValueKind.Null ||
+                prop.GetProperty("defaultSfx").ValueKind != System.Text.Json.JsonValueKind.Null ||
+                prop.GetProperty("modelColour").GetUInt32() != 0 || prop.GetProperty("funcParam").GetInt32() != 0 ||
+                prop.GetProperty("frames").ValueKind != System.Text.Json.JsonValueKind.Null ||
+                !manifests.TryGetValue(name, out var exported) || exported.GetProperty("kind").GetString() != "weapon" ||
+                exported.GetProperty("skin_count").GetInt32() != 0 || exported.GetProperty("animations").EnumerateObject().Any() ||
+                exported.GetProperty("warnings").GetArrayLength() != 0 ||
+                exported.GetProperty("scene").GetString() != "res://assets/characters/" + name + ".gltf") return null;
+            return "res://assets/characters/" + name + ".gltf";
+        }
         var catalog = new ConfiguredSourceModelCatalog();
         var identities = new HashSet<uint>();
         foreach (var prototype in root.GetProperty("prototypes").EnumerateArray())
@@ -342,17 +361,19 @@ public static class NewConfiguredPresentationPolicy
                 if (manifest.GetProperty("warnings").GetArrayLength() != 0 ||
                     clips.EnumerateObject().Any(clip => clip.Value.GetProperty("unmatched_paths").GetArrayLength() != 0) || left != 0 || right != 0) continue;
                 if (fiveRoles) contract = "body-only-five-role";
-                else if (hasIdle) contract = "npc-body-idle";
+                else if (hasIdle) contract = "body-available-roles";
                 else continue;
             }
-            if (isStatic ? roles.Count != 0 : contract == "npc-body-idle" ? !hasIdle : !fiveRoles) continue;
+            if (isStatic ? roles.Count != 0 : contract is "npc-body-idle" or "body-available-roles" ? !hasIdle : !fiveRoles) continue;
             uint expectedLeft = contract == "existing-body-props-2008" ? 3083u : 0u;
             uint expectedRight = contract switch { "existing-body-prop-1184" => 3027u, "existing-body-prop-2009" => 4369u,
                 "existing-body-props-2008" => 3082u, "existing-body-prop-2006" => 4410u, _ => 0u };
             if (left != expectedLeft || right != expectedRight) continue;
             if (contract == "body-only-five-role" && clips.EnumerateObject().Any(clip =>
                 (clip.Name is "idle" or "run" or "attack" or "hurt" or "death") && clip.Value.GetProperty("loop").GetBoolean() != (clip.Name is "idle" or "run"))) continue;
-            bool passiveIdle = hasIdle && left == 0 && right == 0 && clips.GetProperty("idle").GetProperty("loop").GetBoolean() &&
+            string? leftPath = OriginalStaticPropPath(left), rightPath = OriginalStaticPropPath(right);
+            bool passiveIdle = hasIdle && (left == 0 || leftPath is not null) && (right == 0 || rightPath is not null) &&
+                clips.GetProperty("idle").GetProperty("loop").GetBoolean() &&
                 resource.GetProperty("modelColour").GetUInt32() == 0 && resource.GetProperty("funcParam").GetInt32() == 0 &&
                 resource.GetProperty("frames").ValueKind == System.Text.Json.JsonValueKind.Null;
             if (prototype.GetProperty("charFlags").GetProperty("isClientInvisible").GetBoolean())
@@ -360,7 +381,9 @@ public static class NewConfiguredPresentationPolicy
             if (contract == "npc-body-idle" && !passiveIdle) continue;
             var binding = new ConfiguredSourceModelBinding(model, name, contract,
                 new System.Collections.ObjectModel.ReadOnlyDictionary<string, string>(roles),
-                contract == "npc-body-idle" ? -1 : 0, contract == "npc-body-idle" ? -1 : 0, scale, left, right, sourceSkinCount);
+                contract == "npc-body-idle" ? -1 : 0, contract == "npc-body-idle" ? -1 : 0, scale, left, right, sourceSkinCount)
+                { LeftPropPath = leftPath, RightPropPath = rightPath, SourceRoleLoops = new System.Collections.ObjectModel.ReadOnlyDictionary<string, bool>(
+                    roles.Keys.ToDictionary(role => role, role => clips.GetProperty(role).GetProperty("loop").GetBoolean(), StringComparer.Ordinal)) };
             // Shared asset paths can have multiple original prototype scales; scale is not path identity.
             if (catalog.Paths.TryGetValue(binding.ModelPath, out var previous) &&
                 (previous.SourceSkinCount != binding.SourceSkinCount || previous.Contract != binding.Contract || previous.Roles.Count != roles.Count || previous.Roles.Any(role => !roles.TryGetValue(role.Key, out var value) || value != role.Value)))
@@ -371,6 +394,8 @@ public static class NewConfiguredPresentationPolicy
             {
                 catalog.NpcPairs.Add((id, model), binding with { Contract = "npc-body-idle", SkinnedMeshCount = -1, RigidMeshCount = -1 });
                 catalog.NpcPaths.Add(binding.ModelPath);
+                if (leftPath is not null) catalog.PropPaths.Add(leftPath);
+                if (rightPath is not null) catalog.PropPaths.Add(rightPath);
             }
             catalog.SourceStatus[(id, model)] = "supported_original_visual_structure";
         }
@@ -381,12 +406,14 @@ public static class NewConfiguredPresentationPolicy
     internal static ConfiguredSourceModelBinding? ConfiguredCatalogBinding(NewConfiguredEntityPresentation row) => ConfiguredModels.Value.Match(row);
     internal static int ConfiguredOriginalSkinCount(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
         ? binding.SourceSkinCount : throw new InvalidDataException("original_skin_contract_missing");
-    internal static bool IsConfiguredCatalogBody(NewConfiguredEntityPresentation row) => ConfiguredCatalogBinding(row)?.Contract == "body-only-five-role";
+    internal static bool IsConfiguredCatalogBody(NewConfiguredEntityPresentation row) => ConfiguredCatalogBinding(row)?.Contract is "body-only-five-role" or "body-available-roles";
     private static bool IsConfiguredContractScope(NewConfiguredEntityPresentation row, string contract) => ConfiguredCatalogBinding(row)?.Contract == contract;
     private static bool DeclaresConfiguredCatalogBody(uint prototype, uint model) =>
-        ConfiguredModels.Value.Pairs.TryGetValue((prototype, model), out var binding) && binding.Contract == "body-only-five-role";
+        ConfiguredModels.Value.Pairs.TryGetValue((prototype, model), out var binding) && binding.Contract is "body-only-five-role" or "body-available-roles";
     internal static bool IsConfiguredCatalogBodyPath(string? path) => path is not null &&
-        ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Contract == "body-only-five-role";
+        ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Contract is "body-only-five-role" or "body-available-roles";
+    internal static IReadOnlyList<string> ConfiguredOriginalRoleNames(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
+        ? binding.Roles.Keys.ToArray() : throw new InvalidDataException("original_role_contract_missing");
     private static string? ConfiguredCatalogRoleSource(string path, string role) =>
         ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Contract != "npc-body-idle" && binding.Roles.TryGetValue(role, out var value) ? value : null;
     internal static int ConfiguredOriginalAnimationCount(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
@@ -399,6 +426,7 @@ public static class NewConfiguredPresentationPolicy
     internal static bool IsConfiguredNpcIdle(NewConfiguredEntityPresentation row) => ConfiguredCatalogBinding(row)?.Contract == "npc-body-idle";
     private static bool DeclaresConfiguredNpcIdle(uint prototype, uint model) =>
         ConfiguredModels.Value.NpcPairs.ContainsKey((prototype, model));
+    internal static bool IsConfiguredNpcPropPath(string? path) => path is not null && ConfiguredModels.Value.PropPaths.Contains(path);
     internal static bool IsConfiguredNpcIdlePath(string? path) => path is not null &&
         ConfiguredModels.Value.NpcPaths.Contains(path);
 

@@ -164,6 +164,11 @@ public partial class ActorView : Node3D
     private static IEnumerable<Skeleton3D> DescendantSkeletons(Node node)
     {if(node is Skeleton3D skeleton)yield return skeleton;foreach(Node child in node.GetChildren())foreach(var found in DescendantSkeletons(child))yield return found;}
     public void SetSourceProps(NativeModelState? left,NativeModelState? right)
+        => SetSourcePropsCore(left,right,preserveSourceRootScale:false);
+    // Separate name preserves the established two-argument/reflection API.
+    public void SetSourcePropsPreservingRootScale(NativeModelState? left,NativeModelState? right)
+        => SetSourcePropsCore(left,right,preserveSourceRootScale:true);
+    private void SetSourcePropsCore(NativeModelState? left,NativeModelState? right,bool preserveSourceRootScale)
     {
         foreach(var (socket,prop) in new[]{("$zuoshou",left),("$youshou",right)})
         {
@@ -177,7 +182,10 @@ public partial class ActorView : Node3D
             if(prop is null)continue;
             var anchor=ResolveSourceSocket(socket)??throw new InvalidDataException("Missing exact NPC socket "+socket);
             var model=SourceModelLoader.Instantiate(path)??throw new InvalidDataException("Original NPC prop load failed: "+SourceModelLoader.LastError);
-            anchor.AddChild(model);model.Transform=Transform3D.Identity;RegisterSourceModel(model);_nativeProps[socket]=(path,model);
+            anchor.AddChild(model);
+            if(preserveSourceRootScale){model.Position=Vector3.Zero;model.Rotation=Vector3.Zero;}
+            else model.Transform=Transform3D.Identity;
+            RegisterSourceModel(model);_nativeProps[socket]=(path,model);
         }
     }
     public void SetMounted(bool mounted)

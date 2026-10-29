@@ -172,7 +172,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
                 RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 2,
                 Modulate = color, Position = ActorOverheadHealthBar.NameAnchor });
-            if (!choice.IsFallback && OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId)?.RightProp is { } prop)
+            if (!choice.IsFallback && !NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row) && OrdinaryNpcPresentations.Find(row.PrototypeId, row.ModelId)?.RightProp is { } prop)
                 actor.SetSourceProps(null, new NativeModelState { ModelId = prop.ModelId, ResourceName = prop.ResourceName, ModelPath = prop.ModelPath });
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 3027,
@@ -188,6 +188,14 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2006(row))
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 4410,
                     ResourceName = "wea_npc_10202_hammer", ModelPath = NewConfiguredPresentationPolicy.Retained2006RightProp });
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
+            {
+                var npcBinding = NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row)!;
+                static NativeModelState? SourceProp(uint id, string? path) => path is null ? null :
+                    new NativeModelState { ModelId = id, ResourceName = System.IO.Path.GetFileNameWithoutExtension(path), ModelPath = path };
+                actor.SetSourcePropsPreservingRootScale(SourceProp(npcBinding.LeftPropModelId, npcBinding.LeftPropPath),
+                    SourceProp(npcBinding.RightPropModelId, npcBinding.RightPropPath));
+            }
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
             {

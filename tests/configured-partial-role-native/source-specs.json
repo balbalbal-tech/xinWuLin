@@ -1,0 +1,107 @@
+[
+  {
+    "prototypeId": 1079,
+    "modelId": 4038,
+    "sourceId": 13517,
+    "entityId": 100013517,
+    "mapId": 1,
+    "runtimeMapId": 1000001,
+    "resourceName": "boss_10006",
+    "sourceScale": 1.0,
+    "sourceJoinCombat": true,
+    "sourceUndead": true,
+    "roles": [
+      {
+        "name": "idle",
+        "source": "Assets/Resources/stand_535.anim",
+        "loop": true,
+        "duration": 1.0
+      },
+      {
+        "name": "attack",
+        "source": "Assets/Resources/act_293.anim",
+        "loop": false,
+        "duration": 1.0
+      }
+    ],
+    "gltfSha256": "8e4b2a6c082cf14b727742ed72435d1c71eaf5db6085e190159b46557ed40a28",
+    "sourceCoordinates": [
+      -32.117401123046875,
+      0.0,
+      10.876399993896484
+    ],
+    "sourceHeading": 180.0
+  },
+  {
+    "prototypeId": 1303,
+    "modelId": 4088,
+    "sourceId": 15379,
+    "entityId": 100015379,
+    "mapId": 5,
+    "runtimeMapId": 1000005,
+    "resourceName": "monster_10024",
+    "sourceScale": 1.0,
+    "sourceJoinCombat": true,
+    "sourceUndead": false,
+    "roles": [
+      {
+        "name": "attack",
+        "source": "Assets/Resources/act_269.anim",
+        "loop": false,
+        "duration": 1.0
+      },
+      {
+        "name": "death",
+        "source": "Assets/Resources/die_262.anim",
+        "loop": false,
+        "duration": 1.0
+      },
+      {
+        "name": "run",
+        "source": "Assets/Resources/walk_316.anim",
+        "loop": true,
+        "duration": 1.0
+      },
+      {
+        "name": "idle",
+        "source": "Assets/Resources/stand_510.anim",
+        "loop": true,
+        "duration": 1.0
+      }
+    ],
+    "gltfSha256": "154ac6499982e8153345549f7fd22e62297b69ee532c2ec421ca4fa9eb0c2bec",
+    "sourceCoordinates": [
+      23.668899536132812,
+      0.0,
+      15.239899635314941
+    ],
+    "sourceHeading": 270.0
+  },
+  {
+    "prototypeId": 1958,
+    "modelId": 1709,
+    "sourceId": 28762,
+    "entityId": 100028762,
+    "mapId": 8,
+    "runtimeMapId": 1000008,
+    "resourceName": "monster_10337",
+    "sourceScale": 1.0,
+    "sourceJoinCombat": true,
+    "sourceUndead": false,
+    "roles": [
+      {
+        "name": "idle",
+        "source": "Assets/Resources/stand_259.anim",
+        "loop": true,
+        "duration": 1.0
+      }
+    ],
+    "gltfSha256": "00bb8dab34bc9a6459568c66c8f8ab21f63bb9e273579130304e7fba88258ef8",
+    "sourceCoordinates": [
+      10.309700012207031,
+      0.0,
+      37.43429946899414
+    ],
+    "sourceHeading": 270.0
+  }
+]

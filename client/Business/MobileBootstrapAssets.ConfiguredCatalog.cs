@@ -5,7 +5,7 @@ namespace Jianxia2.Client.Business;
 internal static partial class MobileBootstrapAssets
 {
     internal static IReadOnlyList<ModelClosure> VerifyConfiguredCatalogBody(string project, NewConfiguredEntityPresentation row, CancellationToken stop)
-        => VerifyConfiguredCatalogModel(project, row, "body-only-five-role", stop);
+        => VerifyConfiguredCatalogModel(project, row, NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row)?.Contract == "body-available-roles" ? "body-available-roles" : "body-only-five-role", stop);
     internal static IReadOnlyList<ModelClosure> VerifyConfiguredNpcIdle(string project, NewConfiguredEntityPresentation row, CancellationToken stop)
         => VerifyConfiguredCatalogModel(project, row, "npc-body-idle", stop);
     private static IReadOnlyList<ModelClosure> VerifyConfiguredCatalogModel(string project, NewConfiguredEntityPresentation row, string contract, CancellationToken stop)
@@ -22,7 +22,13 @@ internal static partial class MobileBootstrapAssets
         foreach (var role in binding.Roles)
             if (!clips.TryGetProperty(role.Key, out var clip) || clip.GetProperty("source").GetString() != "Assets/Resources/" + role.Value + ".anim")
                 throw new InvalidDataException("configured_catalog_body_manifest_role_source");
-        var closure = VerifyModels(root, [model], stop, false);
+        var propPaths = new List<(string Hand, string Path)>();
+        if (contract == "npc-body-idle")
+        {
+            if (binding.LeftPropPath is { } left) propPaths.Add(("$zuoshou", left));
+            if (binding.RightPropPath is { } right) propPaths.Add(("$youshou", right));
+        }
+        var closure = VerifyModels(root, new[] { model }.Concat(propPaths.Select(p => p.Path)).ToArray(), stop, false).ToArray();
         using var scene = JsonDocument.Parse(AssetFile.Read(root, model[6..], stop, 8 * 1024 * 1024));
         var animations = scene.RootElement.GetProperty("animations").EnumerateArray().ToArray();
         foreach (var role in binding.Roles)
@@ -39,6 +45,8 @@ internal static partial class MobileBootstrapAssets
             if (skinned < 1 || binding.SkinnedMeshCount >= 0 && (skinned != binding.SkinnedMeshCount || rigid != binding.RigidMeshCount))
                 throw new InvalidDataException("configured_npc_idle_original_topology");
         }
+        if (contract == "npc-body-idle")
+            closure[0] = closure[0] with { NpcPropSockets = ReadNpcPropSockets(scene.RootElement, propPaths) };
         return closure;
     }
 }

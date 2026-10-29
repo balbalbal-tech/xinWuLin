@@ -146,13 +146,13 @@ public partial class ActorView
         float.IsFinite(binding.SourceScale) && binding.SourceScale > 0 &&
         SourceModelScale == binding.SourceScale && _facing.Scale == Vector3.One * binding.SourceScale;
 
-    private RetainedBodyOwner CaptureConfiguredRetainedBody(MeshInstance3D[] bodyMeshes)
+    private RetainedBodyOwner CaptureConfiguredRetainedBody(MeshInstance3D[] bodyMeshes, IEnumerable<string>? sourceRoles = null)
     {
         var body = _model!; var player = _anim!; var root = player.GetNodeOrNull<Node>(player.RootNode);
         if (root is null || root != body && !body.IsAncestorOf(root) ||
             bodyMeshes.Length == 0 || !bodyMeshes.Any(m => m.Skin is not null))
             throw new InvalidDataException("configured_retained_body_structure");
-        var roles = new[] { "idle", "run", "attack", "hurt", "death" }.Select(role =>
+        var roles = (sourceRoles ?? new[] { "idle", "run", "attack", "hurt", "death" }).Select(role =>
         {
             if (NewConfiguredPresentationPolicy.RetainedRoleSource(ModelPath, role) is null)
                 throw new InvalidDataException("configured_retained_role_contract");
@@ -233,7 +233,10 @@ public partial class ActorView
             HasConfiguredRetained2007Body() ? _configuredRetained2007 : null;
         if (owner is null) return false;
         foreach (var value in owner.Roles)
-            if (value.Name == role) return RetainedRoleValid(owner.Body, owner.Root, value.Animation) &&
+            if (value.Name == role) return
+                // These receipt/cue consumers are one-shots; do not rewrite a source looping clip to fit them.
+                (role is not ("attack" or "hurt" or "death") || value.Animation.LoopMode == Animation.LoopModeEnum.None) &&
+                RetainedRoleValid(owner.Body, owner.Root, value.Animation) &&
                 (_configuredRetained2009 is null || Retained2009SocketTracks(owner, value.Animation, _configuredRetained2009.Socket)) &&
                 (_configuredRetained2008 is null || Retained2008SocketTracks(_configuredRetained2008, value));
         return false;

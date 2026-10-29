@@ -6,7 +6,7 @@ public partial class ActorView
 {
     private sealed record ConfiguredNpcIdleOwner(NewConfiguredEntityPresentation Source, long Epoch, Func<bool> EpochCurrent,
         string ModelPath, Node3D Body, AnimationPlayer Player, Node AnimationRoot, string Clip, Animation Idle,
-        Retained1184Mesh[] Meshes, int SkinnedCount, int RigidCount, float SourceScale, IReadOnlyDictionary<string, Animation> OriginalClips);
+        Retained1184Mesh[] Meshes, int SkinnedCount, int RigidCount, float SourceScale, IReadOnlyDictionary<string, Animation> OriginalClips, ConfiguredNpcPropOwner[] Props);
     private ConfiguredNpcIdleOwner? _configuredNpcIdleOwner;
     private bool _configuredNpcIdleWasBound, _configuredNpcIdleRetired, _configuredNpcIdleBinding, _configuredNpcIdleReleasing;
     internal void BindConfiguredNpcIdleBody(NewConfiguredEntityPresentation source,
@@ -22,19 +22,20 @@ public partial class ActorView
             if (_configuredNpcIdleWasBound || _configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
                 source.Generation <= 0 || epoch <= 0 || !ObserveConfiguredNpcEpoch(epochCurrent) || _configuredNpcIdleRetired || _configuredNpcIdleWasBound || _configuredNpcIdleOwner is not null || binding is null || binding.Contract != "npc-body-idle" || ModelPath != binding.ModelPath ||
                 SourceModelScale != binding.SourceScale || _facing.Scale != Vector3.One * binding.SourceScale ||
-                !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) || _nativeProps.Count != 0 ||
-                closure.Count != 1 || closure[0].Path != ModelPath ||
+                !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
+                closure.Count < 1 || closure[0].Path != ModelPath ||
                 !SourceModelLoader.HasExactLoadedSource(_model, closure[0].Path, closure[0].Files))
                 throw new InvalidDataException("configured_npc_idle_owner");
             MobileBootstrapAssets.VerifyLoaded(this, closure); RequireConfiguredBodyStructure();
-            RequireOriginalLoadedTopology(_model!, closure[0], binding.SourceSkinCount);
+            var props = CaptureConfiguredNpcProps(closure, binding.LeftPropPath, binding.RightPropPath);
+            RequireConfiguredNpcBodyTopology(_model!, closure[0], binding.SourceSkinCount, props);
             var player = _anim!; var body = _model!; var root = player.GetNodeOrNull<Node>(player.RootNode);
             var clips = player.GetAnimationList().Where(x => x == "idle" || x.EndsWith("/idle", StringComparison.Ordinal)).ToArray();
             if (root is null || clips.Length != 1 || player.GetAnimationList().Length != binding.Roles.Count ||
-                RetainedNodes(body).OfType<AnimationPlayer>().Count() != 1)
+                ConfiguredNpcBodyNodes(body, props).OfType<AnimationPlayer>().Count() != 1)
                 throw new InvalidDataException("configured_npc_idle_unique_role");
             var idle = player.GetAnimation(clips[0]);
-            var meshes = RetainedNodes(body).OfType<MeshInstance3D>().ToArray();
+            var meshes = ConfiguredNpcBodyNodes(body, props).OfType<MeshInstance3D>().ToArray();
             if (!RetainedRoleValid(body, root, idle) || idle.LoopMode != Animation.LoopModeEnum.Linear ||
                 meshes.Count(x => x.Skin is not null) < 1 ||
                 binding.SkinnedMeshCount >= 0 && (meshes.Count(x => x.Skin is not null) != binding.SkinnedMeshCount ||
@@ -42,7 +43,7 @@ public partial class ActorView
                 throw new InvalidDataException("configured_npc_idle_source_structure");
             _configuredNpcIdleOwner = new(source, epoch, epochCurrent, binding.ModelPath, body, player, root, clips[0], idle,
                 meshes.Select(CaptureRetainedMesh).ToArray(), meshes.Count(x => x.Skin is not null), meshes.Count(x => x.Skin is null), binding.SourceScale,
-                player.GetAnimationList().ToDictionary(name => name, name => player.GetAnimation(name), StringComparer.Ordinal));
+                player.GetAnimationList().ToDictionary(name => name, name => player.GetAnimation(name), StringComparer.Ordinal), props);
             _configuredNpcIdleWasBound = true;
             if (!HasConfiguredNpcIdleBody()) throw new InvalidDataException("configured_npc_idle_owner_changed");
             _playing = ""; Play("idle");
@@ -63,7 +64,7 @@ public partial class ActorView
         NativePresentation && IsInsideTree() && RetainedLive(this) && owner.Epoch > 0 && ObserveConfiguredNpcEpoch(owner.EpochCurrent) &&
         !_configuredNpcIdleRetired && ReferenceEquals(_configuredNpcIdleOwner, owner) &&
         EntityId == owner.Source.EntityId && ModelPath == owner.ModelPath && SourceModelScale == owner.SourceScale &&
-        _facing.Scale == Vector3.One * owner.SourceScale && _nativeProps.Count == 0 &&
+        _facing.Scale == Vector3.One * owner.SourceScale && _nativeProps.Count == owner.Props.Length && owner.Props.All(p => ConfiguredNpcPropCurrent(p, false)) &&
         ReferenceEquals(_model, owner.Body) && ReferenceEquals(_anim, owner.Player) &&
         RetainedLive(owner.Body) && RetainedLive(owner.Player) && RetainedLive(owner.AnimationRoot) &&
         IsAncestorOf(owner.Body) && owner.Body.IsAncestorOf(owner.Player) &&
@@ -78,7 +79,7 @@ public partial class ActorView
             !ObserveConfiguredNpcEpoch(owner.EpochCurrent) || _configuredNpcIdleRetired || !ReferenceEquals(_configuredNpcIdleOwner, owner) || owner.Epoch <= 0 || EntityId != owner.Source.EntityId ||
             !NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(owner.Source) ||
             ModelPath != NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(owner.Source)!.ModelPath ||
-            SourceModelScale != owner.SourceScale || _facing.Scale != Vector3.One * owner.SourceScale || _nativeProps.Count != 0 ||
+            SourceModelScale != owner.SourceScale || _facing.Scale != Vector3.One * owner.SourceScale || (_nativeProps.Count != owner.Props.Length || owner.Props.Any(p => !ConfiguredNpcPropCurrent(p, true))) ||
             !ReferenceEquals(_model, owner.Body) || !ReferenceEquals(_anim, owner.Player) ||
             !RetainedLive(owner.Body) || !RetainedLive(owner.Player) || !RetainedLive(owner.AnimationRoot) ||
             !IsAncestorOf(owner.Body) || !owner.Body.IsAncestorOf(owner.Player) ||
@@ -90,8 +91,8 @@ public partial class ActorView
         foreach (var clip in owner.OriginalClips)
             if (!GodotObject.IsInstanceValid(clip.Value) || !owner.Player.HasAnimation(clip.Key) ||
                 !ReferenceEquals(owner.Player.GetAnimation(clip.Key), clip.Value)) return false;
-        var currentMeshes = RetainedNodes(owner.Body).OfType<MeshInstance3D>().ToArray();
-        var currentPlayers = RetainedNodes(owner.Body).OfType<AnimationPlayer>().ToArray();
+        var currentMeshes = ConfiguredNpcBodyNodes(owner.Body, owner.Props).OfType<MeshInstance3D>().ToArray();
+        var currentPlayers = ConfiguredNpcBodyNodes(owner.Body, owner.Props).OfType<AnimationPlayer>().ToArray();
         if (currentMeshes.Length != owner.Meshes.Length ||
             currentMeshes.Any(mesh => !RetainedLive(mesh) || !owner.Meshes.Any(saved => ReferenceEquals(saved.Node, mesh))) ||
             currentPlayers.Length != 1 || !ReferenceEquals(currentPlayers[0], owner.Player)) return false;

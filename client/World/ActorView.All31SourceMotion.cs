@@ -16,7 +16,17 @@ public partial class ActorView
   bool retainedBody=HasConfiguredRetainedBody();
   if(!NativePresentation||!retainedBody&&!AllowsConfiguredWulaiFallback()||EntityId!=cue.EntityId||_newConfiguredCombatLife!=cue.Generation||Dead!=cue.Death||_model is null||_anim is null||!IsInsideTree())
   {All31SourceMotionDiagnostic="fallback_target_source_or_life_unavailable";return false;}
-  string clip=cue.Death?"death":"hurt",actual=TrainingClip(clip);var animation=_anim.GetAnimation(actual);
+  string clip=cue.Death?"death":"hurt";
+  if(retainedBody&&!HasConfiguredRetainedBodyRole(clip))
+  {
+   // Missing source role does not replace the body or fabricate a foreign clip.
+   // Authoritative HP/death was already applied; hero receipt remains independent.
+   CancelAll31SourceMotion(); // Retire any prior receipt callback before the missing-role fallback.
+   if(cue.Death)Visible=false;
+   SetMeta("new_world_motion_optional_role_missing",clip);
+   All31SourceMotionDiagnostic="original_body_kept_optional_"+clip+"_unavailable";return false;
+  }
+  string actual=TrainingClip(clip);var animation=_anim.GetAnimation(actual);
   var tracks=Enumerable.Range(0,animation.GetTrackCount()).Select(i=>new NewWorldImportedMotionContract.Track((int)animation.TrackGetType(i),animation.TrackGetPath(i).ToString(),animation.TrackGetKeyCount(i))).ToArray();
   var times=Enumerable.Range(0,animation.GetTrackCount()).Select(i=>Enumerable.Range(0,animation.TrackGetKeyCount(i)).Select(k=>animation.TrackGetKeyTime(i,k)).ToArray()).ToArray();
   if(retainedBody?!HasConfiguredRetainedBodyRole(clip):!NewWorldImportedMotionContract.Validate(clip,animation.Length,tracks,times)){All31SourceMotionDiagnostic="fallback_exact_import_contract";return false;}
