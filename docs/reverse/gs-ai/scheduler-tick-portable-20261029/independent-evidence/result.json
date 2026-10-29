@@ -1,0 +1,22 @@
+{
+  "status": "PASS_INDEPENDENT_FRESH_COPY_FULL_JSON",
+  "originalGsExecuted": false,
+  "rows": [
+    {
+      "project": "package/tests/SchedulerTickCheck.csproj",
+      "scenarios": 20,
+      "checks": 55,
+      "fullJsonEqual": true,
+      "resultSha256": "de9fa1a182f65b52eac6604128c22d6e5b99455a49d2cfc9cbe5bd7407c4ad52"
+    }
+  ],
+  "ancestorPoisonIgnoredByExplicitProjectGuards": true,
+  "missingRequiredSourceRejected": "CS2001",
+  "frozenPayloadsUnchanged": true,
+  "seconds": 4.308976776999771,
+  "privateBytes": 496576,
+  "cleanupErrors": [],
+  "locksReleased": true,
+  "ownedChildEnded": true,
+  "scope": "Successful path proves only initial Tick gate then F08/F04 cleanup on canonical fixture backing. Not complete member construction or production AI."
+}

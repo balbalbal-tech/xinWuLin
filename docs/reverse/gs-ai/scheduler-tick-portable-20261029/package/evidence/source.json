@@ -1,0 +1,101 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "scheduler",
+      "start": "0x58b392",
+      "endExclusive": "0x58b442",
+      "bytes": 176,
+      "fullFde": true,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "name": "knpc-slot10",
+      "start": "0x5d74e8",
+      "endExclusive": "0x5d74f7",
+      "bytes": 15,
+      "fullFde": true,
+      "sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28"
+    },
+    {
+      "name": "ai-constructor",
+      "start": "0xdfcec0",
+      "endExclusive": "0xdfcfac",
+      "bytes": 236,
+      "fullFde": true,
+      "sha256": "9acd82f32c8b99f74d0708329e81b7c601ae15c27a7cab61e9ed25f065732633"
+    },
+    {
+      "name": "tick-first-dispatch",
+      "start": "0xe09052",
+      "endExclusive": "0xe0908b",
+      "bytes": 57,
+      "fullFde": false,
+      "sha256": "66dd96d577c445352f2220f406581ca729b8e54f16c65408011d720a28e8ddcd"
+    }
+  ],
+  "tables": [
+    {
+      "name": "KActiveAttack2AI",
+      "symbolAddress": "0x1c25ac0",
+      "addressPoint": "0x1c25ad0",
+      "bytes": 264,
+      "sha256": "1216852d9567074810582c682cdfb41ea2a12646fb46e8abef34eb0a840ccdb0",
+      "words": [
+        "0x0",
+        "0x1c25bd0",
+        "0xe08c04",
+        "0xe08d96",
+        "0xe09052",
+        "0xe0b932",
+        "0xe0b96c",
+        "0x55ada6",
+        "0x55adb6",
+        "0xe09b42",
+        "0xe09bd4",
+        "0xe09c58",
+        "0xe09d92",
+        "0xe09e1c",
+        "0xe0a2de",
+        "0xe0a4c2",
+        "0xe0a5c6",
+        "0xe0a656",
+        "0xe0a6da",
+        "0xe0a97e",
+        "0xe0a9c6",
+        "0xe0aa0e",
+        "0xe0aa56",
+        "0xe0ab1a",
+        "0xe0abf4",
+        "0xe0af2e",
+        "0xe0b0fa",
+        "0xe0b1e8",
+        "0xe0b27a",
+        "0xe0b2c6",
+        "0xe0b4d0",
+        "0xe0b728",
+        "0x566a56"
+      ],
+      "slot10Address": "0x1c25ae0",
+      "slot10Function": "0xe09052"
+    },
+    {
+      "name": "KNpc",
+      "symbolAddress": "0x1c22560",
+      "addressPoint": "0x1c22570",
+      "bytes": 48,
+      "sha256": "3a6e3ef8fca3346af73ea143d3b212967b07f51b52fc86801aeb65847e286318",
+      "words": [
+        "0x0",
+        "0x1c22590",
+        "0x4b9e8a",
+        "0x4b9e9a",
+        "0x5d74e8",
+        "0x4b9eba"
+      ],
+      "slot10Address": "0x1c22580",
+      "slot10Function": "0x5d74e8"
+    }
+  ],
+  "nativeExecuted": false
+}

@@ -1,0 +1,11 @@
+# Shortest scheduler-to-restored-Tick gap — source scope only
+
+Existing published holder-C0 composition explicitly stops at required DispatchAiVirtual10 and does not invoke Tick; its opaque callback cannot prove native mutable-vtable timing. Existing Frame-retention package closes actual Frame4D4A8A, but its TickBridge still requires the two virtual bindings. Do not reimplement C0/ownership/Frame or generic allocator.
+
+Original full Schedule58B392176B captures current->vptr->slot10 BEFORE later fresh owner+B8/current+A8 reads. It ignores dispatch result and writes a second fresh frame only on normal return, including due/null cases. The existing managed Schedule domain is narrower stable opaque dispatch; do not silently expand it. A separately named raw-memory projection can preserve these reads then route only exact supported identity to existing Tick.
+
+Original constructor DFCEC0236B loads GLOB_DAT1E8C8C0=_ZTV16KActiveAttack2AI1C25AC0 and stores +16 addresspoint. Exact table264B has slot10=E09052. Original KNpc table48B at1C22560/addresspoint1C22570 has slot10=5D74E8. Original 15B full FDE5D74E8..5D74F7 really returns1 without external reads; this is not permission to default arbitrary actor virtuals to1. Existing NativeBoundaries already annotates this target; new work must bind/prove it, not claim a newly discovered AI algorithm.
+
+Next useful bounded composition: exact raw scheduler load order -> captured known AI function with canonical strategy/actor backing -> already-restored Tick; actor virtual load must capture exact KNpc table/function then known15Bleaf. Test unknownfunction/table, changed current/owner after capturedfunction, same-address foreign wrapper, missing storage, frame wrap/non-due, and actual Tick early-return/F08 branch before any wider skill/region decision. Restore/search/range/command paths not supplied must remain throwing required boundaries.
+
+This only closes local scheduling dispatch, not real game integration. Actual driver reachability, holder alias initialization/lifetime, dynamic classes/strategy factory, source identity join, clock cadence/units and all encountered actor/global fields remain required. No default values, fake allocation/init or native execution/emulation. Existing NEW AI stays unchanged.

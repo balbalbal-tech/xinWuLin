@@ -1,0 +1,7 @@
+# Scheduler to canonical Tick portable partial composition
+
+Single self-contained net8.0 project, exact original frozen source/project/assertions. Author actual20 groups/55 checks PASS is recorded with full JSON. Independent runtime replay pending. Build package/tests/SchedulerTickCheck.csproj then run its Release/net8.0 DLL; no NuGet packages or native ELF required. Project graph pins all13 Compile inputs. Root verify_portable.py validates local pins/closure.
+
+Local scheduler source preserves captured fn before fresh owner/current and second frame stamp. Canonical original KActiveAttack2AI table/function dispatches the existing recovered Tick. KNpc table/function restricted15B leaf returns1 by original source evidence, not an arbitrary default for subclasses. Successfully composed paths cover Tick initial gate and F08/F04 clear only, NOT full member-token constructor domain, all Tick decisions, live game scheduler or original AI replacement. Unknown class/lifetime/search/restore rejects. Clock cadence/units and Unity/native identity remain required.
+
+Frozen package/verify_source.py is historical native-provenance tooling requiring --elf with exact original SHA and recorded relative upstream comparison layout. It is not a portable C# test prerequisite or claimed standalone without those external artifacts. Original source bytes are preserved. No original binary, credentials or absolute private paths are shipped. Original GS was not executed/emulated. Production unchanged.
