@@ -88,6 +88,7 @@
     <ProjectReference Include="../ManualLevelLedger/core/ManualLevelLedger.csproj" />
     <ProjectReference Include="../GenericQuestCore/core/GenericQuestCore.csproj" />
   </ItemGroup>
-  <ItemGroup><EmbeddedResource Include="OrdinaryReaction/source-reaction-capabilities.v1.json" LogicalName="Jianxia2.OrdinaryReaction.Source" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="OrdinaryReaction/source-reaction-capabilities.v1.json" LogicalName="Jianxia2.OrdinaryReaction.Source" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="OrdinaryReaction/ordinary-retaliation-policy.v1.json" LogicalName="Jianxia2.OrdinaryRetaliation.Policy" /></ItemGroup>
 </Project>
 

@@ -6,6 +6,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession,INewConfiguredInventoryReaderFactory
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly Func<NewConfiguredWorldPosition> position;
+ readonly NewConfiguredWorldCatalog catalog;
  readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;readonly MapJournal journal;long lastRequest;
  // Internal exact owned journal, not a client-supplied authorization DTO.
  internal MapJournal TalkFamilyOwnedJournal
@@ -26,7 +27,7 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)
  {
-  this.gate=gate;this.save=save;this.position=position;bool entering=true;
+  this.gate=gate;this.catalog=catalog;this.save=save;this.position=position;bool entering=true;
   NewConfiguredWorldPosition Current()=>entering?entry:position();
   var previous=save.Aggregate.Read();var scoped=CombatMapRegistry.ForMap(save.Registry,entry.ClientMapId);
   var geometry=new Geometry(catalog,Current);
@@ -47,6 +48,27 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
  static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
  void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive))throw new InvalidOperationException("all31_owner_pose");}
  NewConfiguredOrdinaryReaction? pendingReaction;
+ (uint EntityId,long Generation,long PlayerLife,long NextAt)? retaliator;
+ internal NewOrdinaryPlayerLifeMessage? TryOrdinaryRetaliation(NewConfiguredOrdinaryPlayerLifeSession life,long monotonicMilliseconds)
+ {
+  lock(gate)
+  {
+   if(IsFaulted||retaliator is not{} selected)return null;
+   var root=save.Aggregate.Read();var player=root.PlayerLife;var p=position();var snapshot=core.Snapshot();
+   if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife||snapshot.MapId!=p.ClientMapId||snapshot.MapEpoch!=p.MapEpoch){retaliator=null;return null;}
+   var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
+   if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){retaliator=null;return null;}
+   if(monotonicMilliseconds<selected.NextAt)return null;
+   var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=target.Identity.X-p.X,dz=target.Identity.Z-p.Z;
+   if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,target.Identity.X,target.Identity.Z,p.X,p.Z))return null;
+   // The original current journal, root and actual live target remain required; no client damage input.
+   _=TalkFamilyOwnedJournal;save.Commit(p);
+   var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage);
+   var message=life.Damage(permit);
+   retaliator=message.State.Hp==0?null:(selected.EntityId,selected.Generation,selected.PlayerLife,checked(monotonicMilliseconds+policy.CooldownMilliseconds));return message;
+  }
+ }
+
  public NewConfiguredOrdinaryReaction? TakeOrdinaryReaction()
  {
   lock(gate){var r=pendingReaction;pendingReaction=null;if(r is null||IsFaulted)return null;var p=position();var s=core.Snapshot();
@@ -61,11 +83,14 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
    if(!OwnerAlive)return Result("Rejected:player_dead");
    save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));
    // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
-   if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)&&NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var dx,out var dz))
+   if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
    {
+    var player=save.Aggregate.Read().PlayerLife;
+    if(player is {Hp:>0}&&(retaliator is not{} existing||existing.EntityId!=target.Identity.EntityId||existing.Generation!=target.Generation||existing.PlayerLife!=player.LifeSequence))
+     retaliator=(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(Environment.TickCount64+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds));
     var snapshot=core.Snapshot();
     // This world owns exactly one authenticated character. No client chooses a target or supplies its coordinates.
-    pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
+    if(NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var dx,out var dz))pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
    }
    return Result(outcome.Code);
    NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
@@ -87,7 +112,7 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
    if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("all31_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);
   }).ToArray();if(seen!=targets.Count)throw new InvalidDataException("all31_roster_missing");return result;}
  }
- public void Dispose(){lock(gate){core.Dispose();journal.Dispose();}}
+ public void Dispose(){lock(gate){retaliator=null;core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
  {
   public bool Admits(HitSegment s){var p=position();if(p.ClientMapId!=s.MapId||p.RuntimeMapId!=1_000_000+s.MapId||p.MapEpoch!=s.MapEpoch||p.X!=s.OwnerX||p.Z!=s.OwnerZ)return false;return catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}

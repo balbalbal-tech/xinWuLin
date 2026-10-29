@@ -1,0 +1,20 @@
+# Default ordinary close retaliation — NEW gameplay increment
+
+Automatically active on the normal server/client BAT ordinary schema10 profile. No new user command, mode switch, map or spawn allowlist. Previous persistent player-life, old-profile rejection, real entry/revival and readonly inventory behavior remain.
+
+An actual server-committed positive, nonlethal attack arms the most recently hit eligible living Monster for this authenticated session. Original source identity/combat flags, non-undead/non-static body, positive run speed and unlocked direction are required, as in the prior ordinary reaction source contract. NPCs, collection/static bodies and other unsupported sources are not made hostile. Repeated hits on the same life do not postpone its deadline. This single-retaliator rule is explicitly NEW, not the original GS weighted hit-record selector.
+
+`server-business/Online/OrdinaryReaction/ordinary-retaliation-policy.v1.json` is the actual embedded configuration: initial delay1000ms, cooldown1000ms, damage25, maximum XZ range1.5. Each server attempt checks the current target generation/HP, player life, actual owned map journal, current position, range and navigation segment. Outside range there is no damage or pursuit. Death/generation change, player death or replacing the map/session retires temporary retaliation; reconnect does not heal persistent HP.
+
+The same-root Store Damage CAS commits current player position and health before the server sends `Damaged` on63056. The message has exact Previous, actual HP deduction, continuous health revision, same scope/life and a session-monotonic event sequence plus attacker entity/generation/target revision. Travel/revival do not reset that sequence. Ordinary Snapshot cannot independently alter HP. All operation capabilities are invalidated on damage; death immediately clears movement before the proof is sent. Client pending Travel must still consume legitimate current-scope damage, while a genuinely new epoch rejects stale events.
+
+## Actual evidence
+
+- Client authority57 passed (original37 plus20 damage checks). One full Client/Shared build passed128.773s; actual Shared SHA b6d59f3ef1e57aa47d6769fff82be8d58d2bf01c9b523f674906f3b328493ad2.
+- Store capability13 passed8.421s, including real earned XP, persistent dead capability rejection, dead monster respawn and later real entry/revive/level purchase. Separate one-file Store increment and its QA are published alongside this change.
+- Full Host789/248references/60resources/8analyzers passed20.155s, zero warnings/errors. Host SHA8bf876acb2c1499f71cc7376a9b1ca916e0ad14a9cced4247bdeb8f2d253e8b2, Store SHA2fb2951bb520a77005a1ffabe636c216e0aa7e64e10ef16c4c936236e029d50a.
+- One real default Main headless input/TCP smoke passed83.788s:24 client checks and139 wire checks. One legal target click caused actual movement into authoritative range and one committed player hit. ESC stopped repeated player attacks. Four PRODUCTION server retaliation events changed playerHP100→75→50→25→0; the existing HUD followed every step, actual hero/actions became dead, and the original free-revive button sent one real63055 request. Actual new entry/roster/health admission and revival proof restoredHP100 at life2/healthRevision6; a real second connection preserved it. All Host/engine/proxy processes exited0 and owned process groups/locks were released.
+
+Unlike the earlier life foundation smoke, this Main test used no offline damage seed or JSON edits. It proves the tested real gameplay path, not every map, all source monsters, Windows input or raster appearance. Input events were injected into actual headless Main; no OS mouse claim. UI owns the exact fixture/wire audit package. Source code here is byte-identical to the actual compiled Host/Shared inputs; no extra wrapper build is claimed.
+
+Not delivered by this increment: monster attack-animation cues, chasing, original GS AI/aggro/damage formulas, loot/death penalties, or new hero hurt animation. Those are separate follow-ups; the server currently deals validated nearby damage without claiming a recovered original attack sequence.

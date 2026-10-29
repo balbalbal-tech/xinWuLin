@@ -553,6 +553,21 @@ public static class NewConfiguredWorldHost
                 if(changed)await State();
                 // Never invoke source population lifecycle timers as a second combat authority.
                 if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
+                if(ordinaryLife is not null&&field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryCounter)
+                {
+                    NewOrdinaryPlayerLifeMessage? damage;
+                    lock(hostGate)
+                    {
+                        damage=ordinaryCounter.TryOrdinaryRetaliation(ordinaryLife,Environment.TickCount64);
+                        if(damage is not null)
+                        {
+                            // Damage commits revoke durable capability roots; immediately retire visible operation grants too.
+                            npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();
+                            if(damage.State.Hp==0)path.Clear();
+                        }
+                    }
+                    if(damage is not null)await OrdinaryLifeMessage(damage);
+                }
                 if(field is not null)
                 {
                     NewFieldPlayerContact[] contacts=[];

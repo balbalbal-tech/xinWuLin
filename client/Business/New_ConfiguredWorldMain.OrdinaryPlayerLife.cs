@@ -63,10 +63,21 @@ public partial class NewConfiguredWorldMain
  private void AcceptOrdinaryPlayerLife(NewOrdinaryPlayerLifeMessage message)
  {
   if(!OrdinaryLifeOwnerCurrent)return;var lease=connection.CaptureReceiveLease();bool wasDead=ordinaryLife.IsDead;
-  var update=ordinaryLife.Accept(generation,connection,lease.Generation,message);if(update is null)return;
+  var update=ordinaryLife.Accept(generation,connection,lease.Generation,message,CurrentOrdinaryDamageAttacker(message));if(update is null)return;
   if(update.State.Hp==0&&!wasDead){CancelClickAttack();RetireInventory();RetirePlayerGameplayForDeath();}
+  if(update.Damaged&&message.Damage is{} proof){SetMeta("ordinary_player_damage_sequence",proof.EventSequence);SetMeta("ordinary_player_damage_attacker",proof.AttackerEntityId);}
   if(update.Revived)ordinaryLifeWaitAt=FieldAiNow;
   ObserveOrdinaryPlayerLifeWorld();ApplyOrdinaryPlayerLifeVisual();RefreshOrdinaryPlayerLifeView();
+ }
+ private NewConfiguredAll31HealthRow? CurrentOrdinaryDamageAttacker(NewOrdinaryPlayerLifeMessage message)
+ {
+  if(message.Code!="Damaged"||message.Damage is not{} proof||!OrdinaryLifeOwnerCurrent||options?.FieldAiEnabled==true||
+   !ready||position is not{} p||mountedEpoch!=p.MapEpoch||all31Scope?.ConnectionGeneration!=generation||all31Scope.MapEpoch!=p.MapEpoch||
+   !all31Client.HasPublished||all31MapRegistry is null||all31MapRegistry.MapId!=p.ClientMapId||
+   message.State.Scope.MapId!=p.ClientMapId||message.State.Scope.MapEpoch!=p.MapEpoch||message.State.Scope.InstanceId!=all31Client.InstanceId||
+   !all31MapRegistry.Candidates.TryGetValue(proof.AttackerEntityId,out var source)||source.Role!="Monster"||source.SourceTable!="creature_spawn"||
+   !source.SourceJoinCombat||source.SourceUndead||!all31Client.Published.TryGetValue(proof.AttackerEntityId,out var health))return null;
+  return health;
  }
  private bool BeginOrdinaryPlayerLifeTravel(NewConfiguredPortal portal)
  {

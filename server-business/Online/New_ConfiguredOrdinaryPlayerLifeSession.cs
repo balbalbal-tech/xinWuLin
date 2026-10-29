@@ -7,7 +7,7 @@ internal sealed class NewConfiguredOrdinaryPlayerLifeSession:IDisposable
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly AggregateLease lease;
  readonly string character;readonly long connection;readonly Func<NewConfiguredWorldPosition> position;
- readonly Func<string> instance,checkpoint;readonly Func<bool> active;long lastRequest;bool retired,observing;NewOrdinaryPlayerLifeRevive? pending;NewOrdinaryPlayerLifeState? pendingPrevious;
+ readonly Func<string> instance,checkpoint;readonly Func<bool> active;long lastRequest,damageSequence;bool retired,observing;NewOrdinaryPlayerLifeRevive? pending;NewOrdinaryPlayerLifeState? pendingPrevious;
  internal NewConfiguredOrdinaryPlayerLifeSession(object gate,NewConfiguredManualLevelWorldSave save,Func<NewConfiguredWorldPosition> position,Func<string> instance,Func<string> checkpoint,Func<bool> active)
  {
   this.gate=gate;this.save=save;this.position=position;this.instance=instance;this.checkpoint=checkpoint;this.active=active;
@@ -49,6 +49,18 @@ internal sealed class NewConfiguredOrdinaryPlayerLifeSession:IDisposable
    // The real dead map entry has already committed. A failure here leaves a dead root.
    save.Aggregate.ReviveOrdinaryPlayer(lease,root,previous.LifeSequence,previous.HealthRevision,previous.DeathNonce,NewConfiguredQuest1201Save.Stored(entry));
    var result=new NewOrdinaryPlayerLifeMessage(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,request.RequestId,true,"Revived",Snapshot(),previous);NewConfiguredOrdinaryPlayerLifeProtocol.Validate(result);return result;
+  }
+ }
+ internal NewOrdinaryPlayerLifeMessage Damage(NewOrdinaryRetaliationPermit permit)
+ {
+  lock(gate)
+  {
+   var before=Snapshot();var root=save.Aggregate.Read();
+   if(before.Hp<=0||pending is not null||permit.MapId!=before.Scope.MapId||permit.MapEpoch!=before.Scope.MapEpoch||permit.WorldRevision!=before.WorldRevision||permit.InstanceId!=before.Scope.InstanceId||permit.LifeSequence!=before.LifeSequence||permit.EntityId==0||permit.Generation<1||permit.TargetRevision<1||permit.Damage<1||root.StoreRevision!=before.StoreRevision||root.AggregateSha256!=before.AggregateSha256||damageSequence==long.MaxValue)throw new InvalidOperationException("ordinary_life_damage_owner");
+   RequireCurrent();if(!ReferenceEquals(save.Aggregate.Read(),root))throw new InvalidOperationException("ordinary_life_damage_root_changed");
+   save.Aggregate.DamageOrdinaryPlayer(lease,root,before.LifeSequence,before.HealthRevision,permit.Damage);
+   var after=Snapshot();var proof=new NewOrdinaryPlayerDamageProof(++damageSequence,permit.EntityId,permit.Generation,permit.TargetRevision,before.Hp-after.Hp);
+   var message=new NewOrdinaryPlayerLifeMessage(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,0,true,"Damaged",after,before,proof);NewConfiguredOrdinaryPlayerLifeProtocol.Validate(message);return message;
   }
  }
  public void Dispose(){lock(gate){retired=true;pending=null;pendingPrevious=null;}}

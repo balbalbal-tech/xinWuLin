@@ -1,7 +1,7 @@
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 
-internal sealed record NewOrdinaryPlayerLifeUpdate(NewOrdinaryPlayerLifeState State,bool Revived);
+internal sealed record NewOrdinaryPlayerLifeUpdate(NewOrdinaryPlayerLifeState State,bool Revived,bool Damaged=false);
 // Admission only: never creates health, healing, a world entry or a damage event.
 internal sealed class NewOrdinaryPlayerLifeClientState
 {
@@ -13,7 +13,7 @@ internal sealed class NewOrdinaryPlayerLifeClientState
  private NewOrdinaryPlayerLifeRevive? revivePending;
  private NewOrdinaryPlayerLifeState? reviveBefore;
  private (NewOrdinaryPlayerLifeScope From,long Revision,uint Target)? travel;
- private double requestAt;
+ private double requestAt;private long damageSequence;
  internal NewOrdinaryPlayerLifeState? State{get;private set;}
  internal bool Active=>scope is not null;
  internal bool WorldAdmitted=>State is{} s&&complete&&observed==s.Scope&&observedRevision>=s.WorldRevision&&travel is null;
@@ -71,10 +71,24 @@ internal sealed class NewOrdinaryPlayerLifeClientState
   if(!Matches(own,connection,reader)||travel is not{} t||epoch!=t.From.MapEpoch||revision<t.Revision)return;
   travel=null; // Only subsequent current world observation can re-admit input.
  }
- internal NewOrdinaryPlayerLifeUpdate? Accept(long own,object connection,long reader,NewOrdinaryPlayerLifeMessage message)
+ internal NewOrdinaryPlayerLifeUpdate? Accept(long own,object connection,long reader,NewOrdinaryPlayerLifeMessage message,NewConfiguredAll31HealthRow? attacker=null)
  {
   if(!Matches(own,connection,reader))return null;NewConfiguredOrdinaryPlayerLifeProtocol.Validate(message);
   var next=message.State;if(!SameSession(next.Scope))return null;
+  if(message.Code=="Damaged")
+  {
+   if(State is not{Hp:>0} current||message.Previous is not{} previous||message.Damage is not{} proof||
+    next.Scope!=scope||observed!=scope||next.HealthRevision<=current.HealthRevision||proof.EventSequence<=damageSequence)return null;
+   if(previous.Scope!=current.Scope||previous.WorldRevision!=observedRevision||previous.WorldRevision<current.WorldRevision||
+    !SameHealth(current,previous)||!RootNotOlder(current,previous)||
+    attacker is null||attacker.EntityId!=proof.AttackerEntityId||attacker.Generation!=proof.AttackerGeneration||
+    attacker.TargetRevision!=proof.AttackerRevision||attacker.Hp<=0||attacker.LifeId!=$"{current.Scope.InstanceId}:{attacker.EntityId}:{attacker.Generation}")return null;
+   // Complete health proof was checked by the shared protocol; attacker is supplied
+   // only from Main's current full registry/health publication, never from this packet.
+   damageSequence=proof.EventSequence;State=next;readPending=null;
+   if(next.Hp==0)travel=null;
+   return new(next,false,true);
+  }
   if(message.Code=="Revived")
   {
    if(revivePending is not{} request||reviveBefore is not{} held||message.RequestId!=request.RequestId||message.Previous is not{} previous||State is not{Hp:0} current)return null;
@@ -114,5 +128,5 @@ internal sealed class NewOrdinaryPlayerLifeClientState
   State=next;if(readReply)readPending=null;return new(next,false);
  }
  internal void Invalidate()
- {transport=null;local=receive=0;scope=observed=null;entryWorldRevision=observedRevision=0;complete=reviveEntry=false;State=null;readPending=null;revivePending=null;reviveBefore=null;travel=null;requestAt=0;}
+ {transport=null;local=receive=0;scope=observed=null;entryWorldRevision=observedRevision=0;complete=reviveEntry=false;State=null;readPending=null;revivePending=null;reviveBefore=null;travel=null;requestAt=0;damageSequence=0;}
 }
