@@ -13,4 +13,4 @@ internal sealed record NewConfiguredOrdinaryRetaliationPolicy(int Damage,int Fir
   if(p.Damage is <1 or >100||p.FirstDelayMilliseconds is <1 or >600000||p.CooldownMilliseconds is <1 or >600000||!double.IsFinite(p.MaximumRange)||p.MaximumRange is <=0 or >100)throw new InvalidDataException("ordinary_retaliation_policy_values");return p;
  }
 }
-internal sealed record NewOrdinaryRetaliationPermit(uint MapId,long MapEpoch,long WorldRevision,string InstanceId,long LifeSequence,uint EntityId,long Generation,long TargetRevision,int Damage);
+internal sealed record NewOrdinaryRetaliationPermit(uint MapId,long MapEpoch,long WorldRevision,string InstanceId,long LifeSequence,uint EntityId,long Generation,long TargetRevision,int Damage,double? DirectionX,double? DirectionZ);

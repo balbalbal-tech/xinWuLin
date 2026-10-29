@@ -63,7 +63,9 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
    if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,target.Identity.X,target.Identity.Z,p.X,p.Z))return null;
    // The original current journal, root and actual live target remain required; no client damage input.
    _=TalkFamilyOwnedJournal;save.Commit(p);
-   var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage);
+   double? directionX=null,directionZ=null;
+   if(NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
+   var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage,directionX,directionZ);
    var message=life.Damage(permit);
    retaliator=message.State.Hp==0?null:(selected.EntityId,selected.Generation,selected.PlayerLife,checked(monotonicMilliseconds+policy.CooldownMilliseconds));return message;
   }

@@ -101,6 +101,13 @@ var liveAgain=oldDead with{Scope=newScope,WorldRevision=2,StoreRevision=oldDead.
 damageClient.ObserveWorld(1,dc,1,newScope,2,true);
 Check(damageClient.Accept(1,dc,1,new(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,rr.RequestId,true,"Revived",liveAgain,oldDead))?.Revived==true&&damageClient.CanAct,"real_damage_death_revives_only_with_original_pending_proof");
 Check(damageClient.Accept(1,dc,1,lethal,attacker) is null&&damageClient.State==liveAgain,"old_epoch_damage_cannot_kill_revived_life");
+var dp=new NewOrdinaryPlayerDamageProof(1,100013186,1,2,25);
+Check(!Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp)),"cue_legacy_null_direction_valid");
+Check(!Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp with{DirectionX=0.6,DirectionZ=0.8})),"cue_authoritative_unit_direction_valid");
+Check(Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp with{DirectionX=1})),"cue_partial_direction_rejected");
+Check(Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp with{DirectionX=0,DirectionZ=0})),"cue_zero_direction_rejected");
+Check(Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp with{DirectionX=double.NaN,DirectionZ=0})),"cue_nonfinite_direction_rejected");
+Check(Bad(()=>NewConfiguredOrdinaryPlayerLifeProtocol.Validate(dp with{DirectionX=2,DirectionZ=0})),"cue_nonunit_direction_rejected");
 var expected=JsonSerializer.Deserialize<string[]>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"expected.json")))!;
 if(!checks.SequenceEqual(expected))throw new InvalidDataException("ordinary_life_exact_client_checks");
 Console.WriteLine(JsonSerializer.Serialize(new{status="PASS",checks}));

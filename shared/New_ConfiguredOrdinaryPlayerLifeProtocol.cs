@@ -22,6 +22,12 @@ public static class NewConfiguredOrdinaryPlayerLifeProtocol
  {if(r is null)throw Bad("read_null");Validate(r.Scope);if(r.Version!=Version||r.Mode!=Mode||r.RequestId<1||r.WorldRevision<1)throw Bad("read");}
  public static void Validate(NewOrdinaryPlayerLifeRevive r)
  {if(r is null)throw Bad("revive_null");Validate(r.Scope);if(r.Version!=Version||r.Mode!=Mode||r.RequestId<1||r.WorldRevision<1||r.LifeSequence<1||r.HealthRevision<1||!Hex(r.DeathNonce,64))throw Bad("revive");}
+ public static void Validate(NewOrdinaryPlayerDamageProof p)
+ {
+  if(p is null||p.EventSequence<1||p.AttackerEntityId==0||p.AttackerGeneration<1||p.AttackerRevision<1||p.Damage<1||p.DirectionX.HasValue!=p.DirectionZ.HasValue)throw Bad("damage_source");
+  if(p.DirectionX is{} x&&p.DirectionZ is{} z)
+  {double n=x*x+z*z;if(!double.IsFinite(x)||!double.IsFinite(z)||!double.IsFinite(n)||Math.Abs(n-1)>1e-6)throw Bad("damage_direction");}
+ }
  public static void Validate(NewOrdinaryPlayerLifeMessage m)
  {
   if(m is null||m.Version!=Version||m.Mode!=Mode||m.RequestId<0||m.Code is not{Length:>0 and <=96})throw Bad("message");Validate(m.State);
@@ -29,7 +35,7 @@ public static class NewConfiguredOrdinaryPlayerLifeProtocol
   if(m.Code=="Snapshot"){if(m.Previous is not null||m.Damage is not null)throw Bad("snapshot");return;}
   if(m.Code=="Damaged")
   {
-   if(m.RequestId!=0||m.Previous is not{} before||m.Damage is not{} proof)throw Bad("damage_transition");Validate(before);var after=m.State;
+   if(m.RequestId!=0||m.Previous is not{} before||m.Damage is not{} proof)throw Bad("damage_transition");Validate(before);Validate(proof);var after=m.State;
    if(before.Hp<=0||before.HealthRevision==long.MaxValue||after.Scope!=before.Scope||after.WorldRevision!=before.WorldRevision||after.LifeSequence!=before.LifeSequence||after.HealthRevision!=before.HealthRevision+1||after.MaxHp!=before.MaxHp||after.StoreRevision<=before.StoreRevision||proof.EventSequence<1||proof.AttackerEntityId==0||proof.AttackerGeneration<1||proof.AttackerRevision<1||proof.Damage<1||proof.Damage>before.Hp||after.Hp!=before.Hp-proof.Damage)throw Bad("damage_proof");return;
   }
   if(m.Damage is not null)throw Bad("unexpected_damage");
@@ -51,4 +57,4 @@ public sealed record NewOrdinaryPlayerLifeState(NewOrdinaryPlayerLifeScope Scope
 public sealed record NewOrdinaryPlayerLifeRead(int Version,string Mode,long RequestId,NewOrdinaryPlayerLifeScope Scope,long WorldRevision);
 public sealed record NewOrdinaryPlayerLifeRevive(int Version,string Mode,long RequestId,NewOrdinaryPlayerLifeScope Scope,long WorldRevision,long LifeSequence,long HealthRevision,string DeathNonce);
 public sealed record NewOrdinaryPlayerLifeMessage(int Version,string Mode,long RequestId,bool Accepted,string Code,NewOrdinaryPlayerLifeState State,NewOrdinaryPlayerLifeState? Previous=null,NewOrdinaryPlayerDamageProof? Damage=null);
-public sealed record NewOrdinaryPlayerDamageProof(long EventSequence,uint AttackerEntityId,long AttackerGeneration,long AttackerRevision,int Damage);
+public sealed record NewOrdinaryPlayerDamageProof(long EventSequence,uint AttackerEntityId,long AttackerGeneration,long AttackerRevision,int Damage,double? DirectionX=null,double? DirectionZ=null);

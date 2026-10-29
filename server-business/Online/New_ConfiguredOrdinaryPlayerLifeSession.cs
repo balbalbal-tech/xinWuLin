@@ -58,8 +58,10 @@ internal sealed class NewConfiguredOrdinaryPlayerLifeSession:IDisposable
    var before=Snapshot();var root=save.Aggregate.Read();
    if(before.Hp<=0||pending is not null||permit.MapId!=before.Scope.MapId||permit.MapEpoch!=before.Scope.MapEpoch||permit.WorldRevision!=before.WorldRevision||permit.InstanceId!=before.Scope.InstanceId||permit.LifeSequence!=before.LifeSequence||permit.EntityId==0||permit.Generation<1||permit.TargetRevision<1||permit.Damage<1||root.StoreRevision!=before.StoreRevision||root.AggregateSha256!=before.AggregateSha256||damageSequence==long.MaxValue)throw new InvalidOperationException("ordinary_life_damage_owner");
    RequireCurrent();if(!ReferenceEquals(save.Aggregate.Read(),root))throw new InvalidOperationException("ordinary_life_damage_root_changed");
+   // NEW result-presentation direction is server-derived at this actual strike. Coincident points carry no direction.
+   var proof=new NewOrdinaryPlayerDamageProof(checked(damageSequence+1),permit.EntityId,permit.Generation,permit.TargetRevision,Math.Min(before.Hp,permit.Damage),permit.DirectionX,permit.DirectionZ);NewConfiguredOrdinaryPlayerLifeProtocol.Validate(proof);
    save.Aggregate.DamageOrdinaryPlayer(lease,root,before.LifeSequence,before.HealthRevision,permit.Damage);
-   var after=Snapshot();var proof=new NewOrdinaryPlayerDamageProof(++damageSequence,permit.EntityId,permit.Generation,permit.TargetRevision,before.Hp-after.Hp);
+   var after=Snapshot();damageSequence=proof.EventSequence;
    var message=new NewOrdinaryPlayerLifeMessage(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,0,true,"Damaged",after,before,proof);NewConfiguredOrdinaryPlayerLifeProtocol.Validate(message);return message;
   }
  }

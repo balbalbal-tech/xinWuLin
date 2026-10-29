@@ -65,7 +65,14 @@ public partial class NewConfiguredWorldMain
   if(!OrdinaryLifeOwnerCurrent)return;var lease=connection.CaptureReceiveLease();bool wasDead=ordinaryLife.IsDead;
   var update=ordinaryLife.Accept(generation,connection,lease.Generation,message,CurrentOrdinaryDamageAttacker(message));if(update is null)return;
   if(update.State.Hp==0&&!wasDead){CancelClickAttack();RetireInventory();RetirePlayerGameplayForDeath();}
-  if(update.Damaged&&message.Damage is{} proof){SetMeta("ordinary_player_damage_sequence",proof.EventSequence);SetMeta("ordinary_player_damage_attacker",proof.AttackerEntityId);}
+  if(update.Damaged&&message.Damage is{} proof)
+  {
+   SetMeta("ordinary_player_damage_sequence",proof.EventSequence);SetMeta("ordinary_player_damage_attacker",proof.AttackerEntityId);
+   // Admission already consumed the authoritative event. Player death does not revoke
+   // this last attacker's visual receipt; no CanAct gate and no inferred local heading.
+   bool displayed=presentation?.ApplyOrdinaryAttackCue(generation,update.State,proof)==true;
+   SetMeta("ordinary_attack_cue_applied",displayed);
+  }
   if(update.Revived)ordinaryLifeWaitAt=FieldAiNow;
   ObserveOrdinaryPlayerLifeWorld();ApplyOrdinaryPlayerLifeVisual();RefreshOrdinaryPlayerLifeView();
  }
