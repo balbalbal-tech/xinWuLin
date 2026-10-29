@@ -1,0 +1,50 @@
+{
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "framedBlocks": 197,
+  "scope": "Full original tables decoded; only25 rows retained here for presentation; not grant authority",
+  "tables": [
+    {
+      "name": "item_prototype",
+      "offset": 597266,
+      "storedBytes": 145233,
+      "storedSha256": "80b1017aa137a8deee7ee7358b22fc7bb49db7f4e0ef4e1c373aea243068d8fd",
+      "compression": "deflate",
+      "decodedBytes": 2387266,
+      "decodedSha256": "e8eb6cc7363560d062fdef463dc07c5c998c532e1f5616038d220d9aeb08632b",
+      "declaredRows": 14802,
+      "decodedRows": 14802,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_resource_texture",
+      "offset": 787713,
+      "storedBytes": 17430,
+      "storedSha256": "f3ec8cba0c71e6d1c01eb8118c977ec1184c05fd4a82760899e214895f39b896",
+      "compression": "deflate",
+      "decodedBytes": 53912,
+      "decodedSha256": "141704fcc6e4abfffffd7c679dd1bbd3c41c732ac0041faff33bbd6904c7daf3",
+      "declaredRows": 3476,
+      "decodedRows": 3476,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "string_text_list",
+      "sourceSha256": "815334dffafdd50aeaa3c9b26f7c9e632336f9040f58ff223f32d0abadd48d79",
+      "offset": 912636,
+      "storedBytes": 2179586,
+      "storedSha256": "2b8ec7a82304fbb67e681912b8dec00bd6bef89aba3498439d08dc8e7d7f94a8",
+      "compression": "deflate",
+      "decodedBytes": 11525512,
+      "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+      "declaredRows": 130767,
+      "decodedRows": 130767,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ],
+  "worlddbBytes": 3607550,
+  "upstreamCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "nameKey": "((ulong)STRING_TEXT_TYPE.ITEM_NAME << 32) + itemTypeID; ITEM_NAME=23"
+}

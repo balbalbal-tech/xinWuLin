@@ -1,0 +1,1007 @@
+{
+  "format": 1,
+  "rule": "NEW-mobile-item-v1",
+  "scope": "readonly presentation; no grant/use/equip authority",
+  "entries": [
+    {
+      "key": "NEW-mobile-item-v1:1001",
+      "itemTypeID": 1001,
+      "prototype": {
+        "name": "戒刀",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 4,
+        "sourceItemCatalog": [
+          0,
+          3,
+          53
+        ]
+      },
+      "icon": {
+        "id": 10001,
+        "bindingKey": "UI_Item:wea_bla_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1523,
+          2,
+          104,
+          112
+        ],
+        "padding": [
+          9,
+          4,
+          7,
+          4
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1002",
+      "itemTypeID": 1002,
+      "prototype": {
+        "name": "柳叶双刀",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 8,
+        "sourceItemCatalog": [
+          0,
+          7,
+          1
+        ]
+      },
+      "icon": {
+        "id": 10002,
+        "bindingKey": "UI_Item:wea_ddao_001a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          2,
+          612,
+          120,
+          120
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1003",
+      "itemTypeID": 1003,
+      "prototype": {
+        "name": "灵蛇剑",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 3,
+        "sourceItemCatalog": [
+          0,
+          2,
+          16
+        ]
+      },
+      "icon": {
+        "id": 10003,
+        "bindingKey": "UI_Item_1:wea_swd_003a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          1646,
+          243,
+          110,
+          112
+        ],
+        "padding": [
+          7,
+          4,
+          3,
+          4
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1004",
+      "itemTypeID": 1004,
+      "prototype": {
+        "name": "白羽",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 14,
+        "sourceItemCatalog": [
+          0,
+          13,
+          1
+        ]
+      },
+      "icon": {
+        "id": 10004,
+        "bindingKey": "UI_Item_1:Wea_lingzhi_001a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          246,
+          734,
+          118,
+          120
+        ],
+        "padding": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1005",
+      "itemTypeID": 1005,
+      "prototype": {
+        "name": "飞鱼手",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 1,
+        "sourceItemCatalog": [
+          0,
+          0,
+          3
+        ]
+      },
+      "icon": {
+        "id": 10005,
+        "bindingKey": "UI_Item:wea_han_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1931,
+          2,
+          90,
+          94
+        ],
+        "padding": [
+          17,
+          17,
+          13,
+          9
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1006",
+      "itemTypeID": 1006,
+      "prototype": {
+        "name": "铁枪",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 7,
+        "sourceItemCatalog": [
+          0,
+          6,
+          97
+        ]
+      },
+      "icon": {
+        "id": 10006,
+        "bindingKey": "UI_Item_1:wea_qan_001a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          766,
+          1182,
+          112,
+          108
+        ],
+        "padding": [
+          8,
+          12,
+          0,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1007",
+      "itemTypeID": 1007,
+      "prototype": {
+        "name": "柳叶刀",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 2,
+        "sourceItemCatalog": [
+          0,
+          1,
+          42
+        ]
+      },
+      "icon": {
+        "id": 10007,
+        "bindingKey": "UI_Item:wea_dar_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          2,
+          856,
+          120,
+          120
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1008",
+      "itemTypeID": 1008,
+      "prototype": {
+        "name": "竹木弓",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 5,
+        "sourceItemCatalog": [
+          0,
+          4,
+          108
+        ]
+      },
+      "icon": {
+        "id": 30619,
+        "bindingKey": "UI_Item:wea_gon_001a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1494,
+          980,
+          88,
+          94
+        ],
+        "padding": [
+          14,
+          14,
+          18,
+          12
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1009",
+      "itemTypeID": 1009,
+      "prototype": {
+        "name": "水火棍",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 6,
+        "sourceItemCatalog": [
+          0,
+          5,
+          29
+        ]
+      },
+      "icon": {
+        "id": 30649,
+        "bindingKey": "UI_Item_1:wea_sta_003a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          1425,
+          354,
+          110,
+          116
+        ],
+        "padding": [
+          7,
+          1,
+          3,
+          3
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1010",
+      "itemTypeID": 1010,
+      "prototype": {
+        "name": "锡杖",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 9,
+        "sourceItemCatalog": [
+          0,
+          8,
+          86
+        ]
+      },
+      "icon": {
+        "id": 30597,
+        "bindingKey": "UI_Item:wea_can_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          364,
+          363,
+          118,
+          118
+        ],
+        "padding": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1011",
+      "itemTypeID": 1011,
+      "prototype": {
+        "name": "判官笔",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 10,
+        "sourceItemCatalog": [
+          0,
+          9,
+          75
+        ]
+      },
+      "icon": {
+        "id": 30591,
+        "bindingKey": "UI_Item:wea_bru_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          246,
+          485,
+          116,
+          120
+        ],
+        "padding": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1012",
+      "itemTypeID": 1012,
+      "prototype": {
+        "name": "玉韵琴",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 11,
+        "sourceItemCatalog": [
+          0,
+          10,
+          64
+        ]
+      },
+      "icon": {
+        "id": 30641,
+        "bindingKey": "UI_Item_1:wea_qin_003a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          541,
+          844,
+          120,
+          108
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          12
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1013",
+      "itemTypeID": 1013,
+      "prototype": {
+        "name": "黑铁爪",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 12,
+        "sourceItemCatalog": [
+          0,
+          11,
+          1
+        ]
+      },
+      "icon": {
+        "id": 30663,
+        "bindingKey": "UI_Item_1:wea_zhua_001a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          309,
+          1619,
+          80,
+          86
+        ],
+        "padding": [
+          18,
+          19,
+          22,
+          15
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1014",
+      "itemTypeID": 1014,
+      "prototype": {
+        "name": "短笛",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 13,
+        "sourceItemCatalog": [
+          0,
+          12,
+          10013
+        ]
+      },
+      "icon": {
+        "id": 30617,
+        "bindingKey": "UI_Item:Wea_di_001a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1629,
+          226,
+          98,
+          88
+        ],
+        "padding": [
+          14,
+          20,
+          8,
+          12
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1015",
+      "itemTypeID": 1015,
+      "prototype": {
+        "name": "新手匕首",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 15,
+        "sourceItemCatalog": [
+          0,
+          14,
+          10016
+        ]
+      },
+      "icon": {
+        "id": 30672,
+        "bindingKey": "UI_Item:wea_dagger_01aa0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          124,
+          124,
+          120,
+          118
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:1084",
+      "itemTypeID": 1084,
+      "prototype": {
+        "name": "判官笔",
+        "stack": 1,
+        "class": 1,
+        "subClass": 1,
+        "thirdClass": 10,
+        "sourceItemCatalog": [
+          0,
+          9,
+          75
+        ]
+      },
+      "icon": {
+        "id": 30591,
+        "bindingKey": "UI_Item:wea_bru_003a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          246,
+          485,
+          116,
+          120
+        ],
+        "padding": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:21001",
+      "itemTypeID": 21001,
+      "prototype": {
+        "name": "杨门初级战马",
+        "stack": 1,
+        "class": 1,
+        "subClass": 14,
+        "thirdClass": 0,
+        "sourceItemCatalog": [
+          0,
+          105,
+          10
+        ]
+      },
+      "icon": {
+        "id": 31284,
+        "bindingKey": "UI_Item_1:horse_07a0",
+        "texture": "res://assets/ui/source/UI_Item_1_48766e6738.png",
+        "rect": [
+          659,
+          1062,
+          114,
+          112
+        ],
+        "padding": [
+          3,
+          7,
+          3,
+          1
+        ],
+        "logicalSize": [
+          120,
+          120
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_1.prefab",
+        "sourceTextureSha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:31509",
+      "itemTypeID": 31509,
+      "prototype": {
+        "name": "兔尾",
+        "stack": 999,
+        "class": 3,
+        "subClass": 3,
+        "thirdClass": 0,
+        "sourceItemCatalog": [
+          2,
+          1,
+          2
+        ]
+      },
+      "icon": {
+        "id": 30003,
+        "bindingKey": "UI_Item:coll_002a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          460,
+          1876,
+          76,
+          76
+        ],
+        "padding": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:31570",
+      "itemTypeID": 31570,
+      "prototype": {
+        "name": "暗器",
+        "stack": 9999,
+        "class": 4,
+        "subClass": 3,
+        "thirdClass": 0,
+        "sourceItemCatalog": [
+          2,
+          11,
+          0
+        ]
+      },
+      "icon": {
+        "id": 30584,
+        "bindingKey": "UI_Item:skius_005a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1745,
+          1132,
+          80,
+          79
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "logicalSize": [
+          80,
+          79
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:31827",
+      "itemTypeID": 31827,
+      "prototype": {
+        "name": "箭簇",
+        "stack": 9999,
+        "class": 4,
+        "subClass": 3,
+        "thirdClass": 1,
+        "sourceItemCatalog": [
+          2,
+          15,
+          10
+        ]
+      },
+      "icon": {
+        "id": 31243,
+        "bindingKey": "UI_Item:wea_jian_001a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          993,
+          1802,
+          72,
+          76
+        ],
+        "padding": [
+          4,
+          3,
+          4,
+          1
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:32056",
+      "itemTypeID": 32056,
+      "prototype": {
+        "name": "机关",
+        "stack": 9999,
+        "class": 3,
+        "subClass": 1,
+        "thirdClass": 0,
+        "sourceItemCatalog": [
+          2,
+          3,
+          6
+        ]
+      },
+      "icon": {
+        "id": 32242,
+        "bindingKey": "UI_Item_3:skius_006a0",
+        "texture": "res://assets/ui/source/UI_Item_3_b3c11bbe84.png",
+        "rect": [
+          627,
+          1894,
+          80,
+          80
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_3.prefab",
+        "sourceTextureSha256": "b3c11bbe8483735944a54cd3020569d38ed65d28e845d715ad237978dcc594f7"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:34546",
+      "itemTypeID": 34546,
+      "prototype": {
+        "name": "窝头",
+        "stack": 999,
+        "class": 4,
+        "subClass": 0,
+        "thirdClass": 5,
+        "sourceItemCatalog": [
+          1,
+          1,
+          1
+        ]
+      },
+      "icon": {
+        "id": 30405,
+        "bindingKey": "UI_Item:food_001a0",
+        "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+        "rect": [
+          1316,
+          1798,
+          70,
+          76
+        ],
+        "padding": [
+          0,
+          0,
+          10,
+          4
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+        "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:34801",
+      "itemTypeID": 34801,
+      "prototype": {
+        "name": "蛊",
+        "stack": 20000,
+        "class": 4,
+        "subClass": 3,
+        "thirdClass": 2,
+        "sourceItemCatalog": [
+          2,
+          17,
+          1
+        ]
+      },
+      "icon": {
+        "id": 31935,
+        "bindingKey": "UI_Item_2:prop_0561",
+        "texture": "res://assets/ui/source/UI_Item_2_d95c5f0aa4.png",
+        "rect": [
+          368,
+          832,
+          70,
+          56
+        ],
+        "padding": [
+          8,
+          15,
+          2,
+          9
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_2.prefab",
+        "sourceTextureSha256": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:34901",
+      "itemTypeID": 34901,
+      "prototype": {
+        "name": "白貂",
+        "stack": 0,
+        "class": 4,
+        "subClass": 3,
+        "thirdClass": 3,
+        "sourceItemCatalog": [
+          2,
+          20,
+          1
+        ]
+      },
+      "icon": {
+        "id": 31440,
+        "bindingKey": "UI_Item_2:prop_0397",
+        "texture": "res://assets/ui/source/UI_Item_2_d95c5f0aa4.png",
+        "rect": [
+          838,
+          1653,
+          80,
+          76
+        ],
+        "padding": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_2.prefab",
+        "sourceTextureSha256": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    },
+    {
+      "key": "NEW-mobile-item-v1:34925",
+      "itemTypeID": 34925,
+      "prototype": {
+        "name": "灵剑",
+        "stack": 0,
+        "class": 4,
+        "subClass": 3,
+        "thirdClass": 5,
+        "sourceItemCatalog": [
+          2,
+          20,
+          100
+        ]
+      },
+      "icon": {
+        "id": 32588,
+        "bindingKey": "UI_Item_4:wea_hugesword_01a0",
+        "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+        "rect": [
+          1506,
+          1702,
+          76,
+          80
+        ],
+        "padding": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "logicalSize": [
+          80,
+          80
+        ],
+        "sourceAtlas": "Assets/Resources/UI_Item_4.prefab",
+        "sourceTextureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e"
+      },
+      "sourcePrototypeAndIconJoinVerified": true
+    }
+  ]
+}
