@@ -51,6 +51,9 @@ public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,stri
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionCharacterId { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryPlayerLifeMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryPlayerLifeCharacterId { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? OrdinaryPlayerLifeConnectionGeneration { get; init; }
 
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }

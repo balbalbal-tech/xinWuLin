@@ -20,7 +20,9 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
    return new NewConfiguredInventoryReadAdapter(gate,save.Aggregate,save.OwnerLease??throw new InvalidOperationException("inventory_actual_owner_lease_required"),journal,currentOwner);
   }
  }
+ bool OwnerAlive=>save.Aggregate.Read().PlayerLife is not {Hp:0};
  public bool IsFaulted=>core.IsFaulted||save.IsFaulted;
+ internal string OrdinaryLifeCheckpoint{get{lock(gate)return core.Checkpoint;}}
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)
  {
@@ -28,7 +30,7 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
   NewConfiguredWorldPosition Current()=>entering?entry:position();
   var previous=save.Aggregate.Read();var scoped=CombatMapRegistry.ForMap(save.Registry,entry.ClientMapId);
   var geometry=new Geometry(catalog,Current);
-  journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,previous,()=>new(previous.CharacterId,save.ConnectionGeneration,NewConfiguredQuest1201Save.Stored(Current()),true),geometry);
+  journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,previous,()=>new(previous.CharacterId,save.ConnectionGeneration,NewConfiguredQuest1201Save.Stored(Current()),OwnerAlive),geometry);
   try{
    if(previous.Maps.ContainsKey(entry.ClientMapId))core=WorldCombatCore.RestoreCommitted(scoped,previous.CharacterId,entry.MapEpoch,journal,geometry);
    else{
@@ -38,12 +40,12 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
     }).ToArray();
     core=WorldCombatCore.CreateFresh(scoped,roster,entry.MapEpoch,previous.CharacterId,journal,geometry);
    }
-   owner=core.BindAuthenticatedOwner(previous.CharacterId);if(!core.UpdateOwner(owner,entry.ClientMapId,entry.MapEpoch,entry.Revision,entry.X,entry.Z,true))throw new InvalidDataException("all31_initial_pose");
+   owner=core.BindAuthenticatedOwner(previous.CharacterId);if(!core.UpdateOwner(owner,entry.ClientMapId,entry.MapEpoch,entry.Revision,entry.X,entry.Z,OwnerAlive))throw new InvalidDataException("all31_initial_pose");
    entering=false;
   }catch{journal.Dispose();throw;}
  }
  static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
- void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,true))throw new InvalidOperationException("all31_owner_pose");}
+ void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive))throw new InvalidOperationException("all31_owner_pose");}
  NewConfiguredOrdinaryReaction? pendingReaction;
  public NewConfiguredOrdinaryReaction? TakeOrdinaryReaction()
  {
@@ -56,6 +58,7 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
  {
   lock(gate){pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
+   if(!OwnerAlive)return Result("Rejected:player_dead");
    save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));
    // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
    if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)&&NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var dx,out var dz))

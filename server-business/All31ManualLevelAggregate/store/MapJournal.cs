@@ -24,7 +24,7 @@ public sealed partial class FreshCombatQuestStore
  public MapJournal PrepareRuntimeFieldMapEntry(AggregateLease owner,CombatQuestSnapshot expected,Func<TrustedCombatContext> context,IServerHitGeometry geometry,IServerRuntimeTargetPose poses)
  {ArgumentNullException.ThrowIfNull(poses);return PrepareMapEntryCore(owner,expected,context,geometry,poses);}
  private MapJournal PrepareMapEntryCore(AggregateLease owner,CombatQuestSnapshot expected,Func<TrustedCombatContext> context,IServerHitGeometry geometry,IServerRuntimeTargetPose? poses)
- {lock(gate){if(HasRuntimeTargetPoses!=(poses is not null))throw Conflict("field_pose_profile_binding");RequireLease(owner);CheckExpected(expected);ArgumentNullException.ThrowIfNull(context);ArgumentNullException.ThrowIfNull(geometry);var c=context();ValidateContext(c);if(leaseConnectionGeneration==0?c.ConnectionGeneration<=current.ConnectionGeneration:c.ConnectionGeneration!=leaseConnectionGeneration)throw Conflict("connection_generation_must_advance_on_rebind");if(c.Position.Revision<=current.Position.Revision||c.Position.MapEpoch<=current.Position.MapEpoch)throw Conflict("entry_requires_new_world_revision_epoch");RequireFieldMap(c.Position.MapId,HasRuntimeTargetPoses,prototypePolicy,mapPolicies);return new(this,owner,expected,context,geometry,c,poses,PolicyForMap((uint)c.Position.MapId));}}
+ {lock(gate){if(HasRuntimeTargetPoses!=(poses is not null))throw Conflict("field_pose_profile_binding");RequireLease(owner);CheckExpected(expected);ArgumentNullException.ThrowIfNull(context);ArgumentNullException.ThrowIfNull(geometry);var c=context();ValidateContext(c);if(leaseConnectionGeneration==0?c.ConnectionGeneration<=current.ConnectionGeneration:c.ConnectionGeneration!=leaseConnectionGeneration)throw Conflict("connection_generation_must_advance_on_rebind");if(c.Position.Revision<=current.Position.Revision||c.Position.MapEpoch<=current.Position.MapEpoch)throw Conflict("entry_requires_new_world_revision_epoch");if(current.PlayerLife?.Hp==0&&c.Position.MapId!=current.Position.MapId)throw Conflict("dead_entry_same_map_only");RequireFieldMap(c.Position.MapId,HasRuntimeTargetPoses,prototypePolicy,mapPolicies);return new(this,owner,expected,context,geometry,c,poses,PolicyForMap((uint)c.Position.MapId));}}
  internal void BindRuntimeCore(MapJournal journal,WorldCombatCore owner)
  {
   lock(gate)
@@ -45,7 +45,7 @@ public sealed partial class FreshCombatQuestStore
      current.Position.MapId==mapId&&current.Position.MapEpoch==epoch&&journal.Entry.Position.MapId==mapId&&journal.Entry.Position.MapEpoch==epoch;
   }
  }
- private void ValidateContext(TrustedCombatContext c){if(c is null||c.CharacterId!=current.CharacterId||c.ConnectionGeneration<1||!c.Alive)throw Conflict("context_owner_alive");ValidatePosition(c.Position);}
+ private void ValidateContext(TrustedCombatContext c){if(c is null||c.CharacterId!=current.CharacterId||c.ConnectionGeneration<1||(current.PlayerLife is null?!c.Alive:c.Alive!=(current.PlayerLife.Hp>0)))throw Conflict("context_owner_alive");ValidatePosition(c.Position);}
  internal void RetireMap(MapJournal j){lock(gate){j.Retired=true;if(ReferenceEquals(j,activeMapJournal))activeMapJournal=null;}}
  internal CombatMutation ReadMap(MapJournal j){lock(gate){RequireLease(j.Owner);if(j.Retired||j.Entered&&!ReferenceEquals(j,activeMapJournal))throw Conflict("retired_map_session");var c=j.Context();ValidateContext(c);if(c.ConnectionGeneration!=j.Entry.ConnectionGeneration||c.Position.MapId!=j.Entry.Position.MapId||c.Position.MapEpoch!=j.Entry.Position.MapEpoch)throw Conflict("map_context_changed");if(!j.Entered){CheckExpected(j.Expected);if(c!=j.Entry)throw Conflict("entry_context_changed");}else if(c.Position!=current.Position)throw Conflict("active_world_changed");return current.Maps.GetValueOrDefault((uint)c.Position.MapId)??throw Conflict("map_has_no_committed_genesis");}}
  internal JournalAcknowledgement CommitMap(MapJournal j,CombatMutation p)
@@ -59,6 +59,7 @@ public sealed partial class FreshCombatQuestStore
   var before=current.Maps.GetValueOrDefault(p.After.MapId);ValidateCombatState(p.After,registry,current.CharacterId,context.Position,IsRuntimeFieldProfile,j.OwnedPrototypePolicy);ValidateDelta(before?.After,p,before?.ObservedAtMilliseconds??0);
   if(p.Kind=="Damage")
   {
+   if(current.PlayerLife?.Hp==0||!context.Alive)throw Conflict("ordinary_player_dead_attack");
    var target=p.After.Targets.Single(x=>x.Identity.EntityId==p.EntityId);var expected=current;double tx=target.Identity.X,tz=target.Identity.Z;
    RuntimeTargetPoseQuery? query=null;
    if(HasRuntimeTargetPoses)
@@ -79,7 +80,7 @@ public sealed partial class FreshCombatQuestStore
    var t=p.After.Targets.Single(x=>x.Identity.EntityId==p.EntityId);if(progress.Deaths.Any(x=>x.DeathId==p.DeathId))throw Conflict("death_replay");bool eligible=p.After.MapId==1&&t.Identity.PrototypeId==1087&&progress.Phase==KillQuestPhase.Active&&progress.Count<3&&progress.AcceptedAtStoreRevision is long accepted&&accepted<=current.StoreRevision&&current.Quest.Phase==QuestPhase.Completed;
    var d=new ConsumedDeath(p.DeathId,p.After.MapId,p.After.InstanceId,t.Identity.EntityId,t.Identity.SpawnId,t.Generation,t.Identity.BinarySpawnRowSha256,t.Identity.CanonicalDecodedSpawnSha256,p.MutationSha256,p.After.Revision,current.StoreRevision+1,eligible,eligible?progress.AcceptedAtStoreRevision!.Value:-1);int count=progress.Count+(eligible?1:0);progress=progress with{Deaths=progress.Deaths.Add(d),Count=count,Phase=eligible&&count==3?KillQuestPhase.Ready:progress.Phase};
   }
-  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration);leaseConnectionGeneration=context.ConnectionGeneration;
+  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration,allowDead:p.Kind is "Genesis" or "Resume" or "Respawn");leaseConnectionGeneration=context.ConnectionGeneration;
   if(activeMapJournal is not null&&!ReferenceEquals(activeMapJournal,j))activeMapJournal.Retired=true;activeMapJournal=j;j.Entered=true;
   return new(JournalStatus.Committed,p.MutationSha256,p.AfterCheckpoint);
  }

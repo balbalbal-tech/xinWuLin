@@ -9,7 +9,7 @@ public partial class NewConfiguredWorldMain
  private readonly NewPlayerHealthClientState playerHealth=new();private NewPlayerHealthView? playerHealthView;private double playerHealthJoinedAt,playerHealthEntryWaitAt;private bool playerHealthAwaitingReviveEntry;
  private readonly NewPlayerHealthRosterAcknowledgement playerHealthRosterAck=new();
  private bool HasPlayerHealthRosterAck=>position is{} p&&playerHealthRosterAck.Matches(generation,connection,p.MapEpoch);
- private void BeginPlayerHealthRosterEntry(){if(PlayerHealthEnabled&&playerHealth.Active&&position is{} p)playerHealthRosterAck.Bind(generation,connection,p.MapEpoch);}
+ private void BeginPlayerHealthRosterEntry(){BeginOrdinaryLifeRosterEntry();if(PlayerHealthEnabled&&playerHealth.Active&&position is{} p)playerHealthRosterAck.Bind(generation,connection,p.MapEpoch);}
  private void CompletePlayerHealthRosterAck(int own,object transport,long epoch){if(PlayerHealthEnabled&&playerHealthRosterAck.Complete(own,transport,epoch))ObservePlayerHealthWorld();}
  private bool PlayerHealthEnabled=>options?.PlayerHealthEnabled==true;
  private bool playerHealthTransferNegotiated;
@@ -17,15 +17,16 @@ public partial class NewConfiguredWorldMain
  private bool PlayerHealthTransferEnabled=>PlayerHealthTransferRequested&&playerHealthTransferNegotiated;
  private bool MapOwnedPlayerHealthEnabled=>PlayerHealthEnabled&&options?.FieldAiV4Enabled==true;
  private string ExpectedPlayerHealthMode=>MapOwnedPlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;
- private bool PlayerHealthAllowsAction=>!PlayerHealthEnabled||HasPlayerHealthRosterAck&&playerHealth.CanAct&&playerHealth.State is{} s&&position is{} p&&s.Scope.MapEpoch==p.MapEpoch&&s.Scope.MapId==p.ClientMapId&&s.WorldRevision<=p.Revision&&all31Scope?.MapEpoch==p.MapEpoch&&s.Scope.InstanceId==all31Client.InstanceId;
- private bool PlayerHealthHeroDead=>PlayerHealthEnabled&&(playerHealth.IsDead||playerHealthAwaitingReviveEntry);
+ private bool PlayerHealthAllowsAction=>OrdinaryPlayerLifeAllowsAction&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck&&playerHealth.CanAct&&playerHealth.State is{} s&&position is{} p&&s.Scope.MapEpoch==p.MapEpoch&&s.Scope.MapId==p.ClientMapId&&s.WorldRevision<=p.Revision&&all31Scope?.MapEpoch==p.MapEpoch&&s.Scope.InstanceId==all31Client.InstanceId);
+ private bool PlayerHealthHeroDead=>OrdinaryPlayerLifeHeroDead||PlayerHealthEnabled&&(playerHealth.IsDead||playerHealthAwaitingReviveEntry);
  private string FieldMapRestrictionNotice=>PlayerHealthEnabled?"NEW map3实验：会话生命100 / 接触伤害10；跨图已禁用":"NEW map3实验：跨图已禁用；当前测试未启用受伤";
  private void CreatePlayerHealthView(CanvasLayer canvas,Theme? theme)
- {playerHealthView=new();canvas.AddChild(playerHealthView);playerHealthView.Configure(theme,RequestPlayerRevive);}
+ {CreateOrdinaryPlayerLifeView(canvas,theme);playerHealthView=new();canvas.AddChild(playerHealthView);playerHealthView.Configure(theme,RequestPlayerRevive);}
  private void RetirePlayerHealthSession()
- {playerHealthTransferNegotiated=false;playerHealthRosterAck.Clear();playerHealth.Invalidate();playerHealthAwaitingReviveEntry=false;playerHealthView?.Present(false,null,false,false,false);}
+ {RetireOrdinaryPlayerLifeSession();playerHealthTransferNegotiated=false;playerHealthRosterAck.Clear();playerHealth.Invalidate();playerHealthAwaitingReviveEntry=false;playerHealthView?.Present(false,null,false,false,false);}
  private void AdmitPlayerHealthJoin(NewConfiguredWorldJoinResult joined)
  {
+  AdmitOrdinaryPlayerLifeJoin(joined);
   bool wanted=PlayerHealthEnabled;
   if((joined.PlayerHealthMode??"")!=(wanted?ExpectedPlayerHealthMode:""))throw new InvalidDataException("player_health_join_not_mutually_negotiated");
   if(joined.PlayerHealthTransferEnabled!=(PlayerHealthTransferRequested?(bool?)true:null))throw new InvalidDataException("player_health_transfer_join_not_mutual");
@@ -36,6 +37,7 @@ public partial class NewConfiguredWorldMain
  }
  private void ObservePlayerHealthWorld()
  {
+  ObserveOrdinaryPlayerLifeWorld();
   if(!PlayerHealthEnabled||!playerHealth.Active||position is null||all31Scope is null||all31Scope.MapEpoch!=position.MapEpoch||!all31Client.HasPublished)return;
   var current=new NewPlayerHealthScope(fieldAiServerGeneration,position.ClientMapId,position.RuntimeMapId,position.MapEpoch,all31Client.InstanceId);
   // A positive revive proof can arrive before the matching real entry; do not re-feed the old mounted world as a new admission.
@@ -72,6 +74,7 @@ public partial class NewConfiguredWorldMain
  }
  private bool BeginPlayerHealthTravel(NewConfiguredPortal portal)
  {
+  if(OrdinaryPlayerLifeEnabled)return BeginOrdinaryPlayerLifeTravel(portal);
   if(!PlayerHealthTransferEnabled)return BeginFieldManualTravel();
   if(position is null||fieldAiV4Bundle is null||!fieldAiV4Bundle.Maps.TryGetValue(portal.TargetClientMapId,out var target)||!playerHealth.CanBeginTransfer(generation,connection,position.Revision,portal,target))return false;
   if(!BeginFieldManualTravel())return false;
@@ -82,6 +85,7 @@ public partial class NewConfiguredWorldMain
  {if(PlayerHealthTransferEnabled)playerHealth.ObserveTransferPosition(generation,connection,value);}
  private void ObservePlayerHealthTravelRejection(NewConfiguredWorldRejected value)
  {
+  RejectOrdinaryPlayerLifeTravel(value);
   if(!PlayerHealthTransferEnabled||value.NpcRequestId is not null||playerHealth.State is not{} state||value.MapEpoch!=state.Scope.MapEpoch)return;
   playerHealth.RejectTransfer(generation,connection,state.Scope,value.Revision,value.Code);
  }
@@ -96,6 +100,7 @@ public partial class NewConfiguredWorldMain
  {playerHealthView?.Present(PlayerHealthEnabled,playerHealth.State,playerHealth.WorldAdmitted&&HasPlayerHealthRosterAck,playerHealth.RevivePending,playerHealth.RevivePending&&playerHealth.ReviveUnconfirmed(FieldAiNow),PlayerHealthTransferEnabled);}
  private void TickPlayerHealth()
  {
+  TickOrdinaryPlayerLife();
   if(!PlayerHealthEnabled)return;
   if(PlayerHealthEnabled&&playerHealth.Active&&playerHealth.State is null&&FieldAiNow-playerHealthJoinedAt>30000){Fail("NEW会话生命初始状态未确认；没有解锁行动，请显式重连");return;}
   if(playerHealth.Active&&playerHealth.State is{Hp:>0}&&!playerHealth.WorldAdmitted&&FieldAiNow-playerHealthEntryWaitAt>30000){Fail("NEW生命状态已收到，但真实地图/实体/健康快照未完成；未解锁行动，请显式重连");return;}

@@ -25,6 +25,7 @@ public partial class NewConfiguredWorldMain
    h.Scope.ConnectionGeneration==fieldAiServerGeneration&&h.Scope.MapId==at.ClientMapId&&h.Scope.MapEpoch==at.MapEpoch&&
    h.Scope.InstanceId==all31Client.InstanceId&&h.WorldRevision<=at.Revision)hp=h;
   sourceHud.Present(visible,hp,visible?manualLevel.DisplayState:null,visible&&PlayerHealthAllowsAction,visible&&ManualOpenAllowed(),visible&&InventoryOwner is not null);
+  if(OrdinaryPlayerLifeEnabled)sourceHud.PresentOrdinaryHealth(visible?CurrentOrdinaryPlayerLifeDisplay:null);
   sourceHud.PresentTarget(CurrentTargetHud(visible));
  }
 }

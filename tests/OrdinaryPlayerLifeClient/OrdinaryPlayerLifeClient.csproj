@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+ <ItemGroup>
+  <Compile Include="Program.cs"/>
+  <Compile Include="../../client/Business/NewOrdinaryPlayerLifeClientState.cs" Link="NewOrdinaryPlayerLifeClientState.cs"/>
+  <ProjectReference Include="../../shared/Jianxia2.Shared.csproj"/>
+  <None Include="expected.json" CopyToOutputDirectory="PreserveNewest"/>
+ </ItemGroup>
+</Project>

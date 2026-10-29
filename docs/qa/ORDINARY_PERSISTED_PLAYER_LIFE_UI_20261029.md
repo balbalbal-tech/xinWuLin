@@ -1,0 +1,11 @@
+# 普通持久玩家生命：原HUD与复活界面
+
+四源窄接线：原HUD HP标签/填充使用普通服务端已确认Hp/MaxHp，不假套Field连接身份；未知时显示未同步并隐藏填充。新增原RelifeForm适配与Main UI partial，原收费分支隐藏，只有明确确认按钮向Main请求。界面不扣血、不Heal、不改存档，不造MP/头像/技能。普通最大HP从持久状态读取；初始100属于服务端NEW规则，不是界面或原版公式。
+
+按钮重新读取Main已验投影，并核实际transport对象、local generation、完整scope、life和death nonce；窗口generation隔离旧排队按钮。pending/unconfirmed双拒绝，未知结果不自动重发。新owner/生命或alive状态清理旧死亡窗。Field路径保留，普通Main必须完整入场后才提供投影，UI不是报文权限验证器。
+
+完整组合实际Client编译PASS，0警告0错误：1269 Compile/167 references/10 resources/9 analyzers，Shared215/163/9/8；Client SHA256 c1f63f088136485b51c6c650b53d80a55c04e4a111ab4a953ad94997afb896ab，Shared3092f4d0b275434edbd85a04bdb6917e36d425557462603bf5510e4e1f4d680b。本图同时包含Movement五源与新Shared212，UI提交图只含四产品源，不重复其发布。
+
+原生11项实际通过：两个程序集身份、未知HP无假值、125/200真实比例、原死亡界面、一次点击及pending禁重发、unconfirmed防重发、下一Render前旧transport按钮拒绝、新alive退役、owner退休清空。输入是受控已确认display snapshot，不是服务器授予。三日志无错误、四DLL/输入哈希与零ctex通过。首个冷fixture death nonce32与最终64hex合同不一致，被执行前审查挡住，未运行；修正只影响fixture。
+
+明确未完成范围：当前首期没有生产敌→玩家Damage调用者，不能说怪物反击/死亡玩法完整接通；英雄实际死亡动画及真实Main死档到复活按钮整链未由此UI测试证明。服务端持久/重连/nonce/复活TCP与客户端纯37分别记录，不合并冒称一个全链成绩。Windows/栅格截图/收费复活/MP/头像/技能均不在本轮范围。默认schema10与旧存档隔离由服务端启动配置负责，界面不迁移旧Field/generic或显式目录。

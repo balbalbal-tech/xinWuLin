@@ -128,7 +128,7 @@ public partial class NewConfiguredWorldMain:Node
         RefreshInventory();TickPlayerHealth();TickNpcApproach();TickFieldAi();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
-        if(PlayerHealthEnabled&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
+        if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
         if(options?.All31CombatEnabled==true&&(all31Client.WaitingForHealth||all31Client.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW全图战斗响应超时；不自动重试，请显式重连");return;}
         if(options?.CombatEnabled==true&&(combatClient.WaitingForHealth||combatClient.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW战斗响应超时；不自动重试攻击，请显式重连核对状态");return;}
         if(npcClient.Expire()){CloseNpc();status.Text="NEW NPC 来源菜单已过期，请重新点击NPC";}
@@ -177,6 +177,7 @@ public partial class NewConfiguredWorldMain:Node
                 if(GuideContext is null){if(options?.All31CombatEnabled==true)break;throw new InvalidDataException("guide1203_reply_without_admitted_mode");}guide1203.Receive(Decode<NewConfiguredGuide1203Reply>(packet));manualLevel.RequestRefresh();break;
             case NewConfiguredPlayerHealthProtocol.StateReply:AcceptPlayerHealth(MapOwnedPlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload):NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload));break;
             case NewConfiguredFieldAiProtocol.Frame:if(options?.FieldAiV4Enabled==true)AcceptFieldAiV4Part(packet.Payload);else if(options?.FieldAiV3Enabled==true)AcceptFieldAiV3Part(packet.Payload);else if(options?.FieldAiV2Enabled==true)AcceptFieldAiV2Part(NewConfiguredFieldPresentationV2.Decode(packet.Payload));else AcceptFieldAiFrame(NewConfiguredFieldAiProtocol.Decode<NewFieldAiFrame>(packet.Payload));break;
+            case NewConfiguredOrdinaryPlayerLifeProtocol.State:AcceptOrdinaryPlayerLife(NewConfiguredOrdinaryPlayerLifeProtocol.Decode<NewOrdinaryPlayerLifeMessage>(packet.Payload));break;
             case NewConfiguredOrdinaryReactionProtocol.Facing:AcceptOrdinaryReaction(Decode<NewConfiguredOrdinaryReaction>(packet));break;
             case NewConfiguredAll31CombatProtocol.HealthPage:AcceptAll31Health(Decode<NewConfiguredAll31HealthPage>(packet));break;
             case NewConfiguredAll31CombatProtocol.Result:AcceptAll31Result(Decode<NewConfiguredAll31AttackResult>(packet));break;
@@ -254,7 +255,7 @@ public partial class NewConfiguredWorldMain:Node
     private async Task AcknowledgeRoster(NewConfiguredWorldRosterPage page)
     {
         int own=generation;var transport=connection;
-        bool healthEntry=PlayerHealthEnabled;bool familyEntry=SourceTalkFamilyEnabled;bool observedEntry=healthEntry||options?.FieldAiV4Enabled==true||familyEntry;int writtenReceiveGeneration=-1;
+        bool healthEntry=PlayerHealthEnabled||OrdinaryPlayerLifeEnabled;bool familyEntry=SourceTalkFamilyEnabled;bool observedEntry=healthEntry||options?.FieldAiV4Enabled==true||familyEntry;int writtenReceiveGeneration=-1;
         try
         {
             var ack=new NewConfiguredWorldRosterAck(page.MapEpoch,page.Page);
@@ -272,6 +273,7 @@ public partial class NewConfiguredWorldMain:Node
         }
         catch(Exception e)when(observedEntry&&NewConfiguredWorldClientInputs.IsRecoverable(e))
         {if(!exiting&&own==generation&&ReferenceEquals(transport,connection))Fail("NEW入场ACK未确认；未解锁当前范围，请显式重连："+e.Message);return;}
+        if(!exiting&&own==generation&&ReferenceEquals(transport,connection))CompleteOrdinaryLifeRosterPage(own,transport,writtenReceiveGeneration,page);
         if(!exiting&&own==generation&&ReferenceEquals(transport,connection)&&page.Page==page.Pages-1&&nextPage==pages&&ready&&position?.MapEpoch==page.MapEpoch)
         {if(familyEntry)CompleteTalkFamilyRosterAck(own,transport,page.MapEpoch,writtenReceiveGeneration);AcknowledgeFieldManualEntry();CompletePlayerHealthRosterAck(own,transport,page.MapEpoch);if(GuideContext is not null)guide1203.ReadAfterRoster();if(ManualContext is not null)manualLevel.ReadAfterRoster();}
     }

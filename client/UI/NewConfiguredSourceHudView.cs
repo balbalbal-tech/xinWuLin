@@ -63,4 +63,10 @@ public partial class NewConfiguredSourceHudView : Control
   bag.Disabled=!canBag;bag.TooltipText=canBag?"读取当前服务器库存（只读）":"库存读取未启用或等待真实角色同步";
   map.Disabled=!canMap;upgrade.Disabled=ledger is null||!canUpgrade;
  }
+ // Ordinary life is admitted by its own Main state, never disguised as Field health.
+ public void PresentOrdinaryHealth(NewOrdinaryPlayerLifeState? hp)
+ {
+  source.SetText("$hpLbl",hp is null?"未同步":$"{hp.Hp}/{hp.MaxHp}");
+  SetGauge("$myHpSlider/fg",hp is null?null:(double)hp.Hp/hp.MaxHp);
+ }
 }
