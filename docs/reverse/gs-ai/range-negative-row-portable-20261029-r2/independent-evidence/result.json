@@ -1,0 +1,29 @@
+{
+  "status": "PASS_INDEPENDENT_FRESH_COPY_FULL_JSON",
+  "originalGsExecuted": false,
+  "rows": [
+    {
+      "project": "packages/current-range-slot20-composition-20261029/tests/RangeSlot20Check.csproj",
+      "scenarios": 16,
+      "checks": 31,
+      "fullJsonEqual": true,
+      "resultSha256": "2ec73607545ffd8c2603e333f2368ac30228f56075ba0728ac30ad8632c37af8"
+    },
+    {
+      "project": "packages/timing-negative-row-fragment-20261029/tests/NegativeRowCheck.csproj",
+      "scenarios": 15,
+      "checks": 59,
+      "fullJsonEqual": true,
+      "resultSha256": "8a3326de6bc454b763799c9c99caec9df537f1342d5f57b5611a227306a81a6d"
+    }
+  ],
+  "ancestorPoisonIgnoredByExplicitProjectGuards": true,
+  "missingRequiredSourceRejected": "CS2001",
+  "frozenPayloadsUnchanged": true,
+  "seconds": 7.408877341998959,
+  "privateBytes": 682136,
+  "cleanupErrors": [],
+  "locksReleased": true,
+  "ownedChildEnded": true,
+  "scope": "Pure C# models; no original GS execution, FP timing equivalence, production AI or gameplay."
+}

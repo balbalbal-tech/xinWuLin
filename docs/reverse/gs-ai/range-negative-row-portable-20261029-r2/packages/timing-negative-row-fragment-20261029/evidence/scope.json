@@ -1,0 +1,39 @@
+{
+  "status": "STATIC_SCOPE_ONLY_NOT_IMPLEMENTED",
+  "containingFde": [
+    "0x6aa83c",
+    "0x6ab103"
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "spans": [
+    {
+      "name": "entry-selector",
+      "start": "0x6aab01",
+      "endExclusive": "0x6aab85",
+      "bytes": 132,
+      "sha256": "eae400a6f7841c2d94a28a80a0c5a41dc16d6f58e7fa5a3a7974519c926dde13"
+    },
+    {
+      "name": "integer-fragment",
+      "start": "0x6aaeda",
+      "endExclusive": "0x6aafbf",
+      "bytes": 229,
+      "sha256": "5dbc37ef1bdb3fc2896b1820b8bcd245a7d3480e6b3fd4c991c6310107233fff"
+    },
+    {
+      "name": "fp-boundary",
+      "start": "0x6aafbf",
+      "endExclusive": "0x6aafd4",
+      "bytes": 21,
+      "sha256": "5681d08bcd5405ad44702c467718521d15032d36d5bdd1e54cdaaea16d0f93aa"
+    },
+    {
+      "name": "already-recovered-type",
+      "start": "0x5d7250",
+      "endExclusive": "0x5d72ae",
+      "bytes": 94,
+      "sha256": "0eb55919878e4a3004c2c72668208b418fa1a927deba28ec0e21f37852fb3ca2"
+    }
+  ],
+  "newCompleteFunctions": 0
+}
