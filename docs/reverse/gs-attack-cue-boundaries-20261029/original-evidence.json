@@ -1,0 +1,289 @@
+[
+  {
+    "package": "gs-attack-action-cue-timing-static-r1-20261029",
+    "evidence": {
+      "scope": "STATIC ONLY; original ELF never executed",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "spans": [
+        {
+          "name": "action-install-pair",
+          "start": "0x5ab0c7",
+          "endExclusive": "0x5ab103",
+          "bytes": 60,
+          "sha256": "7c72f600f83980ef305999eeb14013260ffae4a1950efde79a4570d7fe6e39d3",
+          "asmSha256": "04e24a88f8787e18434bdc9b7f8891adb2ef9c952057b5d2d1fa799ee401ef83"
+        },
+        {
+          "name": "duration-predicate",
+          "start": "0x5b55b6",
+          "endExclusive": "0x5b55e4",
+          "bytes": 46,
+          "sha256": "b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca",
+          "asmSha256": "62c73999cae82e6d93c285a0f4041f3da42073ff964dc19145b54749eab0a308"
+        },
+        {
+          "name": "skill-action7-callback",
+          "start": "0x5bea98",
+          "endExclusive": "0x5bf055",
+          "bytes": 1469,
+          "sha256": "691cbb02472edf107c3a62623e9503217aaa84e02ed09947cb20c0fa157048c7",
+          "asmSha256": "0f15f3b52102c0eeca8e5423a8115305d0922cfa8fc8d462b5fa81bdceef1e54"
+        },
+        {
+          "name": "skill-action8-enter",
+          "start": "0x5b9fb8",
+          "endExclusive": "0x5ba0df",
+          "bytes": 295,
+          "sha256": "24ab0d313d77d6d4ba8b82641ba36023dce9e22fadc6f63401f5faf190eeb808",
+          "asmSha256": "94bd80b20edd02ec2f1b650214bd4250b457acadf2f3d5bcf780bbb4494fa760"
+        }
+      ],
+      "reusedSourceReferences": [
+        {
+          "path": "recovered-main-9417-20261029/server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+          "bytes": 13082,
+          "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+          "bytes": 18087,
+          "sha256": "7d7711511aa7fda8922451bb451c4043af9801d80f04f77e246141ab65e5de28"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+          "bytes": 12849,
+          "sha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd"
+        }
+      ],
+      "action7Pair": {
+        "address": "0x1c22630",
+        "hex": "98ea5b00000000000000000000000000",
+        "sha256": "3f9b90863b498e2bb76f44206af5b537a82ae15b6098893f92c3d999b9503002",
+        "token": "0x5bea98",
+        "adjustment": 0
+      },
+      "alreadyPublishedBody": {
+        "path": "gs-attack-consumer-facing-bridge-static-r1-20261029/skill-command-full.asm",
+        "sha256": "62f04c7ff3b9f58f5591bdbe4cf2562c90a0128c208c14cbcdc9b82222e11bb3",
+        "repoEvidence": "docs/reverse/gs-attack-chase-facing-bridge-20261029/original.asm"
+      }
+    }
+  },
+  {
+    "package": "gs-skill-target-normalization-static-r1-20261029",
+    "evidence": {
+      "scope": "STATIC ONLY; original ELF never executed",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "spans": [
+        {
+          "name": "target-mode-admission-prefix",
+          "start": "0x6a0776",
+          "endExclusive": "0x6a09ac",
+          "bytes": 566,
+          "sha256": "99b4afe0753c3cc2c2c93c73cfdb00e19611a7d50ec87a8b05a0cce120b8c94a",
+          "asmSha256": "a96d9b3263ab350c7a1b4cd1759611d348bb10da33a832751ae6b1b067a6e161"
+        },
+        {
+          "name": "type11-self-rewrite",
+          "start": "0x6a0afa",
+          "endExclusive": "0x6a0b91",
+          "bytes": 151,
+          "sha256": "21bb43365efe3cb3962d3f3910de0f13c5bb7ea885439b85f1469ad3dd70e220",
+          "asmSha256": "dbfbc2e795dabab2727071c82c6db63fd546a8bf986862a71ba5b5103ee499d8"
+        }
+      ],
+      "reusedSourceReferences": [
+        {
+          "path": "recovered-main-9417-20261029/server/GS/WalkStep/FiniteOrdinaryDeath.cs",
+          "bytes": 13082,
+          "sha256": "9b14730d6b72325d20fb73cddaa1d2a10c25f2d6789dc115ab7185bdbe54ab7d"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+          "bytes": 18087,
+          "sha256": "7d7711511aa7fda8922451bb451c4043af9801d80f04f77e246141ab65e5de28"
+        },
+        {
+          "path": "recovered-main-9417-20261029/server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+          "bytes": 12849,
+          "sha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd"
+        }
+      ],
+      "jumpTable": {
+        "address": "0x13b400c",
+        "rawHex": "d1d22eff30d42eff30d42eff30d42eff30d42eff30d42eff36cb2eff08ce2eff30d42eff30d42effcfd32effcfd32eff30d42eff30d42eff30d42eff30d42effd6d12eff30d42eff30d42eff0fd02eff30d42eff30d42efff6d32eff30d42eff30d42eff30d42effe4d02eff",
+        "sha256": "b08ff2ef7bd5e4ab662c4833590fbe6bb6229827f390cf3c0a56463bc81ab333",
+        "targets": [
+          {
+            "typeField18": 5,
+            "target": "0x6a12dd"
+          },
+          {
+            "typeField18": 6,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 7,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 8,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 9,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 10,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 11,
+            "target": "0x6a0b42"
+          },
+          {
+            "typeField18": 12,
+            "target": "0x6a0e14"
+          },
+          {
+            "typeField18": 13,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 14,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 15,
+            "target": "0x6a13db"
+          },
+          {
+            "typeField18": 16,
+            "target": "0x6a13db"
+          },
+          {
+            "typeField18": 17,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 18,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 19,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 20,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 21,
+            "target": "0x6a11e2"
+          },
+          {
+            "typeField18": 22,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 23,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 24,
+            "target": "0x6a101b"
+          },
+          {
+            "typeField18": 25,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 26,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 27,
+            "target": "0x6a1402"
+          },
+          {
+            "typeField18": 28,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 29,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 30,
+            "target": "0x6a143c"
+          },
+          {
+            "typeField18": 31,
+            "target": "0x6a10f0"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "package": "gs-skill-phase-script-boundary-static-r2-20261029",
+    "evidence": {
+      "scope": "STATIC ONLY; no original execution or emulation",
+      "original": {
+        "path": "recovered-main-9417-20261029/toolchain/original-gs/derived.data",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      },
+      "span": {
+        "start": "0x6c124a",
+        "endExclusive": "0x6c1886",
+        "bytes": 1596,
+        "sha256": "cc3f84ab4bedcfdf0663508ca49c74e91f780ea41f712e6fb7f684679837133e",
+        "asmSha256": "e8d29f5041b887e0a034cabddb27a50b0694e2550c85f5731b165f00314a3a0f"
+      },
+      "data": [
+        {
+          "name": "phase-display-names",
+          "address": "0x13c1c20",
+          "bytes": 64,
+          "sha256": "c38f7dc953951c5cc3c89e5468d6168410f5c5057118ecd49ea30c0b17ff5ec1",
+          "hex": "6275727374000000000000000000000065666665637400000000000000000000616e6b796c6f7365000000000000000066696e69736800000000000000000000",
+          "ascii": "burst\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000effect\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ankylose\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000finish\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+        },
+        {
+          "name": "phase-function-names",
+          "address": "0x13c1c60",
+          "bytes": 128,
+          "sha256": "000efb178c1855aa0d9ccd8de71b2aadfbf175523392c1e993bda4f1c04ede5d",
+          "hex": "646f5f736b696c6c5f6275727374000000000000000000000000000000000000646f5f736b696c6c5f6566666563740000000000000000000000000000000000646f5f736b696c6c5f616e6b796c6f7365000000000000000000000000000000646f5f736b696c6c5f66696e6973680000000000000000000000000000000000",
+          "ascii": "do_skill_burst\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000do_skill_effect\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000do_skill_ankylose\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000do_skill_finish\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+        },
+        {
+          "name": "script-path",
+          "address": "0x13c1fd8",
+          "bytes": 44,
+          "sha256": "834877a5c96f3dc6a1bccfba91a17faa69baa72504fd2fd4ccd5383e50d1011a",
+          "hex": "5c7363726970745c676c6f62616c5c736b696c6c5f70726f636573735f63616c6c6261636b5f732e6c756100",
+          "ascii": "\\script\\global\\skill_process_callback_s.lua\u0000"
+        },
+        {
+          "name": "lua-argument-names",
+          "address": "0x13c20c2",
+          "bytes": 25,
+          "sha256": "d5c44253009e44d24158ec767c4b92ce4d73e52c48e01afb88c2685b3c019dc7",
+          "hex": "506c61796572496e64657800646464006f6e5f736b696c6c00",
+          "ascii": "PlayerIndex\u0000ddd\u0000on_skill\u0000"
+        }
+      ]
+    }
+  }
+]
