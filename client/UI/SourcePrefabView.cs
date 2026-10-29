@@ -112,9 +112,23 @@ public partial class SourcePrefabView : Control
     }
     private Texture2D? Texture(string path)
     {
-        if(path=="")return null;if(_textures.TryGetValue(path,out var t))return t;
-        if(ResourceLoader.Exists(path))t=GD.Load<Texture2D>(path);else if(Godot.FileAccess.FileExists(path)){using var image=Image.LoadFromFile(ProjectSettings.GlobalizePath(path));t=image==null?null:ImageTexture.CreateFromImage(image);if(_exclusiveTextureLifetime&&t is ImageTexture owned)_ownedFallbackTextures.Add(owned);}
-        if(t!=null)_textures[path]=t;return t;
+        if(path=="")return null;if(_textures.TryGetValue(path,out var cached))return cached;
+        SourceUiPngInput.RequirePath(path);
+        // The normal launcher deliberately does not import the complete asset
+        // library. A tracked .import sidecar is NOT proof its .ctex cache exists.
+        // Load the original PNG directly, without ResourceLoader/GD.Load/remaps.
+        using var file=Godot.FileAccess.Open(path,Godot.FileAccess.ModeFlags.Read);
+        if(file is null)throw new InvalidDataException("source_ui_png_missing:"+path);
+        ulong length=file.GetLength();if(length<33||length>SourceUiPngInput.MaximumBytes)throw new InvalidDataException("source_ui_png_byte_budget:"+path);
+        byte[] bytes=file.GetBuffer((long)length);
+        if((ulong)bytes.Length!=length||file.GetLength()!=length)throw new InvalidDataException("source_ui_png_changed_during_read:"+path);
+        var dimensions=SourceUiPngInput.RequireHeader(bytes);
+        using var image=new Image();
+        if(image.LoadPngFromBuffer(bytes)!=Error.Ok||image.IsEmpty()||image.GetWidth()!=dimensions.Width||image.GetHeight()!=dimensions.Height)
+            throw new InvalidDataException("source_ui_png_decode:"+path);
+        var texture=ImageTexture.CreateFromImage(image)??throw new InvalidDataException("source_ui_png_texture_creation:"+path);
+        if(_exclusiveTextureLifetime)_ownedFallbackTextures.Add(texture);
+        _textures.Add(path,texture);return texture;
     }
     private void AddVisual(Control parent,JsonElement e)
     {
