@@ -249,6 +249,7 @@ public static class NewConfiguredPresentationPolicy
         internal readonly Dictionary<(uint Prototype, uint Model), ConfiguredSourceModelBinding> NpcPairs = new();
         internal readonly HashSet<string> NpcPaths = new(StringComparer.Ordinal);
         internal readonly HashSet<string> PropPaths = new(StringComparer.Ordinal);
+        internal readonly HashSet<string> CatalogBodyPaths = new(StringComparer.Ordinal);
         internal readonly Dictionary<(uint Prototype, uint Model), ConfiguredSourceModelBinding> Pairs = new();
         internal readonly Dictionary<string, ConfiguredSourceModelBinding> Paths = new(StringComparer.Ordinal);
         internal ConfiguredSourceModelBinding? Match(NewConfiguredEntityPresentation row)
@@ -356,22 +357,28 @@ public static class NewConfiguredPresentationPolicy
             var keys = roles.Keys.ToHashSet(StringComparer.Ordinal);
             bool fiveRoles = keys.IsSupersetOf(new[] { "idle", "run", "attack", "hurt", "death" });
             bool hasIdle = keys.Contains("idle");
+            string? leftPath = OriginalStaticPropPath(left), rightPath = OriginalStaticPropPath(right);
             if (contract is null)
             {
                 if (manifest.GetProperty("warnings").GetArrayLength() != 0 ||
-                    clips.EnumerateObject().Any(clip => clip.Value.GetProperty("unmatched_paths").GetArrayLength() != 0) || left != 0 || right != 0) continue;
-                if (fiveRoles) contract = "body-only-five-role";
+                    clips.EnumerateObject().Any(clip => clip.Value.GetProperty("unmatched_paths").GetArrayLength() != 0)) continue;
+                if (left != 0 || right != 0)
+                {
+                    if (!hasIdle || left != 0 && leftPath is null || right != 0 && rightPath is null)
+                    { catalog.SourceStatus[(id, model)] = "original_source_props_structure_not_supported"; continue; }
+                    contract = "body-source-props";
+                }
+                else if (fiveRoles) contract = "body-only-five-role";
                 else if (hasIdle) contract = "body-available-roles";
                 else continue;
             }
-            if (isStatic ? roles.Count != 0 : contract is "npc-body-idle" or "body-available-roles" ? !hasIdle : !fiveRoles) continue;
+            if (isStatic ? roles.Count != 0 : contract is "npc-body-idle" or "body-available-roles" or "body-source-props" ? !hasIdle : !fiveRoles) continue;
             uint expectedLeft = contract == "existing-body-props-2008" ? 3083u : 0u;
             uint expectedRight = contract switch { "existing-body-prop-1184" => 3027u, "existing-body-prop-2009" => 4369u,
                 "existing-body-props-2008" => 3082u, "existing-body-prop-2006" => 4410u, _ => 0u };
-            if (left != expectedLeft || right != expectedRight) continue;
+            if (contract != "body-source-props" && (left != expectedLeft || right != expectedRight)) continue;
             if (contract == "body-only-five-role" && clips.EnumerateObject().Any(clip =>
                 (clip.Name is "idle" or "run" or "attack" or "hurt" or "death") && clip.Value.GetProperty("loop").GetBoolean() != (clip.Name is "idle" or "run"))) continue;
-            string? leftPath = OriginalStaticPropPath(left), rightPath = OriginalStaticPropPath(right);
             bool passiveIdle = hasIdle && (left == 0 || leftPath is not null) && (right == 0 || rightPath is not null) &&
                 clips.GetProperty("idle").GetProperty("loop").GetBoolean() &&
                 resource.GetProperty("modelColour").GetUInt32() == 0 && resource.GetProperty("funcParam").GetInt32() == 0 &&
@@ -386,16 +393,17 @@ public static class NewConfiguredPresentationPolicy
                     roles.Keys.ToDictionary(role => role, role => clips.GetProperty(role).GetProperty("loop").GetBoolean(), StringComparer.Ordinal)) };
             // Shared asset paths can have multiple original prototype scales; scale is not path identity.
             if (catalog.Paths.TryGetValue(binding.ModelPath, out var previous) &&
-                (previous.SourceSkinCount != binding.SourceSkinCount || previous.Contract != binding.Contract || previous.Roles.Count != roles.Count || previous.Roles.Any(role => !roles.TryGetValue(role.Key, out var value) || value != role.Value)))
+                (previous.SourceSkinCount != binding.SourceSkinCount || previous.Roles.Count != roles.Count || previous.Roles.Any(role => !roles.TryGetValue(role.Key, out var value) || value != role.Value)))
                 throw new InvalidDataException("original_shared_resource_contract_conflict");
             catalog.Paths[binding.ModelPath] = binding;
             catalog.Pairs.Add((id, model), binding);
+            if (contract is "body-only-five-role" or "body-available-roles" or "body-source-props") catalog.CatalogBodyPaths.Add(binding.ModelPath);
+            if (leftPath is not null) catalog.PropPaths.Add(leftPath);
+            if (rightPath is not null) catalog.PropPaths.Add(rightPath);
             if (passiveIdle)
             {
                 catalog.NpcPairs.Add((id, model), binding with { Contract = "npc-body-idle", SkinnedMeshCount = -1, RigidMeshCount = -1 });
                 catalog.NpcPaths.Add(binding.ModelPath);
-                if (leftPath is not null) catalog.PropPaths.Add(leftPath);
-                if (rightPath is not null) catalog.PropPaths.Add(rightPath);
             }
             catalog.SourceStatus[(id, model)] = "supported_original_visual_structure";
         }
@@ -406,16 +414,16 @@ public static class NewConfiguredPresentationPolicy
     internal static ConfiguredSourceModelBinding? ConfiguredCatalogBinding(NewConfiguredEntityPresentation row) => ConfiguredModels.Value.Match(row);
     internal static int ConfiguredOriginalSkinCount(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
         ? binding.SourceSkinCount : throw new InvalidDataException("original_skin_contract_missing");
-    internal static bool IsConfiguredCatalogBody(NewConfiguredEntityPresentation row) => ConfiguredCatalogBinding(row)?.Contract is "body-only-five-role" or "body-available-roles";
+    internal static bool IsConfiguredCatalogBody(NewConfiguredEntityPresentation row) => ConfiguredCatalogBinding(row)?.Contract is "body-only-five-role" or "body-available-roles" or "body-source-props";
     private static bool IsConfiguredContractScope(NewConfiguredEntityPresentation row, string contract) => ConfiguredCatalogBinding(row)?.Contract == contract;
     private static bool DeclaresConfiguredCatalogBody(uint prototype, uint model) =>
-        ConfiguredModels.Value.Pairs.TryGetValue((prototype, model), out var binding) && binding.Contract is "body-only-five-role" or "body-available-roles";
+        ConfiguredModels.Value.Pairs.TryGetValue((prototype, model), out var binding) && binding.Contract is "body-only-five-role" or "body-available-roles" or "body-source-props";
     internal static bool IsConfiguredCatalogBodyPath(string? path) => path is not null &&
-        ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Contract is "body-only-five-role" or "body-available-roles";
+        ConfiguredModels.Value.CatalogBodyPaths.Contains(path);
     internal static IReadOnlyList<string> ConfiguredOriginalRoleNames(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
         ? binding.Roles.Keys.ToArray() : throw new InvalidDataException("original_role_contract_missing");
     private static string? ConfiguredCatalogRoleSource(string path, string role) =>
-        ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Contract != "npc-body-idle" && binding.Roles.TryGetValue(role, out var value) ? value : null;
+        ConfiguredModels.Value.CatalogBodyPaths.Contains(path) && ConfiguredModels.Value.Paths.TryGetValue(path, out var binding) && binding.Roles.TryGetValue(role, out var value) ? value : null;
     internal static int ConfiguredOriginalAnimationCount(string path) => ConfiguredModels.Value.Paths.TryGetValue(path, out var binding)
         ? binding.Roles.Count : throw new InvalidDataException("original_animation_contract_missing");
     internal static string OriginalVisualStatus(uint prototype, uint model) => ConfiguredModels.Value.SourceStatus.TryGetValue((prototype, model), out var reason)

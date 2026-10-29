@@ -66,8 +66,10 @@ public partial class ConfiguredWorldMapView : Control
     public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
+        bool wasOpen = IsOpen;
         _state.SetCatalog(catalog);
-        if (IsOpen) BuildWindow();
+        if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
+        else if (IsOpen) BuildWindow();
     }
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {

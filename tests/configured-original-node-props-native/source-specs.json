@@ -1,0 +1,142 @@
+[
+  {
+    "source": {
+      "entityId": 100029839,
+      "spawnId": 29839,
+      "mapId": 36,
+      "sourceMapType": 1,
+      "runtimeMapId": 1000036,
+      "prototypeId": 1947,
+      "modelId": 4298,
+      "role": "Monster",
+      "sourceTable": "creature_spawn",
+      "binarySpawnRowSha256": "2e3699aac2b03865ef867ab9b53b59df7ba898b59da3236e0952fa7d87c83c09",
+      "canonicalDecodedSpawnSha256": "8ab4161f6f751a58416baa74d8128fc0ba30aa31628308f5ed8b8bc7fa44ccd7",
+      "binaryPrototypeRowSha256": "1519a8bb31f76647d72d2195e8ecd2611fac5ed58ad59c6c98cfb8764234d683",
+      "canonicalDecodedPrototypeSha256": "9654565d493abb874e0ee42cf626b62b4671536e2fe6c8fa123f395a6c8eaf2b",
+      "x": 139.7530059814453,
+      "y": 0.0,
+      "z": 67.76180267333984,
+      "heading": 90.0,
+      "respawn": true,
+      "placeholder": false,
+      "sourceLevel": 0,
+      "sourceRound": 0,
+      "sourceStageIndex": 0,
+      "sourceTrait": 0,
+      "sourceIdleType": 0,
+      "sourceWayPointId": 0,
+      "sourceCharRace": 2,
+      "sourceCharElite": 6,
+      "sourceJoinCombat": true,
+      "sourceUndead": false,
+      "sourceLossless": false,
+      "sourceActivity": false,
+      "sourceClientInvisible": false,
+      "sourceOutCombatRevive": true
+    },
+    "resourceName": "monster_10079",
+    "sourceScale": 1.0,
+    "right": {
+      "modelId": 4313,
+      "resourceName": "wea_monster_10079_sword"
+    },
+    "roles": [
+      {
+        "name": "attack",
+        "loop": false,
+        "source": "Assets/Resources/act_224.anim"
+      },
+      {
+        "name": "death",
+        "loop": false,
+        "source": "Assets/Resources/die_216.anim"
+      },
+      {
+        "name": "hurt",
+        "loop": false,
+        "source": "Assets/Resources/hit_142.anim"
+      },
+      {
+        "name": "run",
+        "loop": true,
+        "source": "Assets/Resources/walk_271.anim"
+      },
+      {
+        "name": "idle",
+        "loop": true,
+        "source": "Assets/Resources/stand_464.anim"
+      }
+    ]
+  },
+  {
+    "source": {
+      "entityId": 100029783,
+      "spawnId": 29783,
+      "mapId": 36,
+      "sourceMapType": 1,
+      "runtimeMapId": 1000036,
+      "prototypeId": 1948,
+      "modelId": 4299,
+      "role": "Monster",
+      "sourceTable": "creature_spawn",
+      "binarySpawnRowSha256": "52559743184651e4aa59d1ad162c0add125aa265047be0ea2e6f0bf4b23a84f8",
+      "canonicalDecodedSpawnSha256": "7e8170cbd68b0d2ad598eaa59bac38dd542be19a8d444e487e9248545e5d65b5",
+      "binaryPrototypeRowSha256": "25cca75ffffd4a0c41616bace10c703d8342a7c976dac7b7d0a3c8abdb219c20",
+      "canonicalDecodedPrototypeSha256": "b118c23b88007727a7898e657f974655d08608ff70a7b0e498e06222e23ad36e",
+      "x": 95.19000244140625,
+      "y": 0.0,
+      "z": 63.869998931884766,
+      "heading": 90.0,
+      "respawn": true,
+      "placeholder": false,
+      "sourceLevel": 0,
+      "sourceRound": 0,
+      "sourceStageIndex": 0,
+      "sourceTrait": 0,
+      "sourceIdleType": 0,
+      "sourceWayPointId": 0,
+      "sourceCharRace": 2,
+      "sourceCharElite": 6,
+      "sourceJoinCombat": true,
+      "sourceUndead": false,
+      "sourceLossless": false,
+      "sourceActivity": false,
+      "sourceClientInvisible": false,
+      "sourceOutCombatRevive": true
+    },
+    "resourceName": "monster_10080",
+    "sourceScale": 1.0,
+    "right": {
+      "modelId": 4314,
+      "resourceName": "wea_monster_10080_knife2"
+    },
+    "roles": [
+      {
+        "name": "attack",
+        "loop": false,
+        "source": "Assets/Resources/act_223.anim"
+      },
+      {
+        "name": "death",
+        "loop": false,
+        "source": "Assets/Resources/die_215.anim"
+      },
+      {
+        "name": "hurt",
+        "loop": false,
+        "source": "Assets/Resources/hit_141.anim"
+      },
+      {
+        "name": "run",
+        "loop": true,
+        "source": "Assets/Resources/walk_270.anim"
+      },
+      {
+        "name": "idle",
+        "loop": true,
+        "source": "Assets/Resources/stand_463.anim"
+      }
+    ]
+  }
+]

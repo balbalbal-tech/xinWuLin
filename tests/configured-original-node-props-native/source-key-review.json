@@ -1,0 +1,1237 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "channels": [
+    {
+      "resource": "monster_10079",
+      "role": "attack",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.19463610649108887,
+            -0.0006743725971318781,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.37892815470695496,
+            -0.5478250980377197,
+            -0.3442479968070984,
+            0.661660373210907
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.19463615119457245,
+            -0.000674353854265064,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "attack",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.4079705774784088,
+            0.1005299836397171,
+            -0.23834705352783203
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "attack",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "death",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.19463606178760529,
+            0.0006743315025232732,
+            0.544126033782959,
+            -0.8161147236824036
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.5871123671531677,
+            -0.00939761009067297,
+            0.2549656629562378,
+            -0.7682468891143799
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.7774407863616943,
+            0.07338710874319077,
+            0.6235886812210083,
+            0.03656927868723869
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "death",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634383782744408
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.17715902626514435,
+            -0.2710892856121063,
+            -0.22417907416820526
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.33868667483329773,
+            -0.12460602819919586,
+            -0.4235752820968628
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "death",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            1.0
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            1.0
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "hurt",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.19463610649108887,
+            -0.0006743725971318781,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.30169686675071716,
+            0.0687674805521965,
+            -0.30206063389778137,
+            0.9016703367233276
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.19463610649108887,
+            -0.0006743725971318781,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "hurt",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.2138204276561737,
+            -0.2569497525691986,
+            -0.04289940744638443
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "hurt",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "run",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.033422041684389114,
+            0.36113545298576355,
+            0.5609259009361267,
+            0.7441950440406799
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.030783098191022873,
+            0.321420282125473,
+            0.3912404477596283,
+            0.8617843985557556
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.033422041684389114,
+            0.36113545298576355,
+            0.5609259009361267,
+            0.7441950440406799
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "run",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.18240158259868622,
+            -0.1506718248128891,
+            -0.026450499892234802
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.14512737095355988,
+            -0.17914612591266632,
+            -0.021031217649579048
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.18240158259868622,
+            -0.1506718248128891,
+            -0.026450499892234802
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "run",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            1.0000001192092896,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            1.0000001192092896,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            1.0000001192092896,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "idle",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.19463610649108887,
+            -0.0006743725971318781,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        },
+        {
+          "index": 18,
+          "time": 0.6000000238418579,
+          "value": [
+            0.21474036574363708,
+            0.129887193441391,
+            -0.4810853898525238,
+            0.8399837613105774
+          ]
+        },
+        {
+          "index": 36,
+          "time": 1.2000000476837158,
+          "value": [
+            0.19463610649108887,
+            -0.0006743725971318781,
+            -0.544126033782959,
+            0.8161146640777588
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "idle",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        },
+        {
+          "index": 18,
+          "time": 0.6000000238418579,
+          "value": [
+            -0.24444757401943207,
+            -0.19670090079307556,
+            0.004890824668109417
+          ]
+        },
+        {
+          "index": 36,
+          "time": 1.2000000476837158,
+          "value": [
+            -0.28440603613853455,
+            -0.15262183547019958,
+            -0.0025634765625
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10079",
+      "role": "idle",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 18,
+          "time": 0.6000000238418579,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 36,
+          "time": 1.2000000476837158,
+          "value": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999999403953552
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "attack",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        },
+        {
+          "index": 16,
+          "time": 0.5166667103767395,
+          "value": [
+            -0.5523382425308228,
+            0.17072248458862305,
+            -0.10092545300722122,
+            -0.8096853494644165
+          ]
+        },
+        {
+          "index": 32,
+          "time": 1.033333420753479,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "attack",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        },
+        {
+          "index": 16,
+          "time": 0.5333333015441895,
+          "value": [
+            -0.08281076699495316,
+            -0.4500387907028198,
+            -0.25762686133384705
+          ]
+        },
+        {
+          "index": 31,
+          "time": 1.0333333015441895,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "attack",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 16,
+          "time": 0.5166667103767395,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 32,
+          "time": 1.033333420753479,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "death",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.8879753351211548,
+            -0.3705589771270752,
+            -0.2526685893535614,
+            0.10170762240886688
+          ]
+        },
+        {
+          "index": 19,
+          "time": 0.6333333253860474,
+          "value": [
+            0.3071112632751465,
+            0.045308616012334824,
+            -0.4339733123779297,
+            0.8457522988319397
+          ]
+        },
+        {
+          "index": 37,
+          "time": 1.2333333492279053,
+          "value": [
+            0.31037241220474243,
+            0.5491864681243896,
+            -0.4537053406238556,
+            0.6294558048248291
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "death",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        },
+        {
+          "index": 19,
+          "time": 0.6333333253860474,
+          "value": [
+            -0.024502301588654518,
+            -0.4159236550331116,
+            -0.10118911415338516
+          ]
+        },
+        {
+          "index": 37,
+          "time": 1.2333333492279053,
+          "value": [
+            0.03503720462322235,
+            -0.42484283447265625,
+            -0.11553096771240234
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "death",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 19,
+          "time": 0.6333333253860474,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 37,
+          "time": 1.2333333492279053,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "hurt",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.21654415130615234,
+            -0.17686587572097778,
+            0.2279219925403595,
+            -0.9326728582382202
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "hurt",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.09421663731336594,
+            -0.22870029509067535,
+            -0.0939960852265358
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "hurt",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "run",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.2196308672428131,
+            -0.08645327389240265,
+            -0.032733459025621414,
+            0.9711934328079224
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.1096486747264862,
+            -0.46841925382614136,
+            -0.06965986639261246,
+            0.8739039301872253
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.2196308672428131,
+            -0.08645327389240265,
+            -0.032733459025621414,
+            0.9711934328079224
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "run",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": true,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.006029608193784952,
+            -0.23436634242534637,
+            0.03957637771964073
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            -0.17207396030426025,
+            -0.18541556596755981,
+            -0.013152058236300945
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.0035167811438441277,
+            -0.23459266126155853,
+            0.039406318217515945
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "run",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            0.9999999403953552,
+            1.0000001192092896,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 15,
+          "time": 0.5,
+          "value": [
+            0.9999999403953552,
+            1.0000001192092896,
+            0.9999999403953552
+          ]
+        },
+        {
+          "index": 30,
+          "time": 1.0,
+          "value": [
+            0.9999999403953552,
+            1.0000001192092896,
+            0.9999999403953552
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "idle",
+      "path": "rotation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        },
+        {
+          "index": 33,
+          "time": 1.0830769538879395,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        },
+        {
+          "index": 65,
+          "time": 2.133333444595337,
+          "value": [
+            -0.8879753351211548,
+            0.3705589771270752,
+            0.2526685893535614,
+            -0.10170762240886688
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "idle",
+      "path": "translation",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        },
+        {
+          "index": 33,
+          "time": 1.0830769538879395,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        },
+        {
+          "index": 65,
+          "time": 2.133333444595337,
+          "value": [
+            -0.03781331330537796,
+            -0.29735270142555237,
+            -0.42759138345718384
+          ]
+        }
+      ]
+    },
+    {
+      "resource": "monster_10080",
+      "role": "idle",
+      "path": "scale",
+      "handNode": 3,
+      "parentNode": 2,
+      "parentName": "Bip001",
+      "joint": false,
+      "parentJoint": false,
+      "varying": false,
+      "exactKeySamples": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 33,
+          "time": 1.0830769538879395,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        },
+        {
+          "index": 65,
+          "time": 2.133333444595337,
+          "value": [
+            1.0,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        }
+      ]
+    }
+  ],
+  "previous30Exact": true,
+  "runtime": "PENDING_NEW_GENERIC_PRODUCT"
+}

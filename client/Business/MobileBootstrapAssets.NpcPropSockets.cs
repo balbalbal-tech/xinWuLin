@@ -26,9 +26,10 @@ internal static partial class MobileBootstrapAssets
                 nodes[i].TryGetProperty("name", out var name) && name.GetString() == prop.Hand).ToArray();
             if (matches.Length != 1 || !parents.TryGetValue(matches[0], out int parent) ||
                 !nodes[parent].TryGetProperty("name", out var parentName) || string.IsNullOrEmpty(parentName.GetString()) ||
-                !joints.Contains(parent))
+                nodes.Count(n => n.TryGetProperty("name", out var pn) && pn.GetString() == parentName.GetString()) != 1 ||
+                joints.Contains(matches[0]) && !joints.Contains(parent))
                 throw new InvalidDataException("npc_prop_original_socket_structure_unsupported");
-            result.Add(new(prop.Hand, prop.Path, joints.Contains(matches[0]), parentName.GetString()!, true));
+            result.Add(new(prop.Hand, prop.Path, joints.Contains(matches[0]), parentName.GetString()!, joints.Contains(parent)));
         }
         return result.AsReadOnly();
     }

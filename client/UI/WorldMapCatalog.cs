@@ -65,6 +65,9 @@ public sealed class WorldMapWindowState
     public void SetCatalog(WorldMapCatalog catalog)
     {
         Catalog = catalog; ViewGeneration++;
+        // A replacement directory cannot keep an open window for a removed current map.
+        // Retire queued callbacks before selecting any read-only fallback entry.
+        if (IsOpen && catalog.Find(CurrentMapId) is null) Close();
         if (catalog.Find(SelectedMapId) is null) SelectedMapId = catalog.Find(CurrentMapId) is null ? catalog.Maps[0].Id : CurrentMapId;
     }
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)

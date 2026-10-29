@@ -188,7 +188,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained2006(row))
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 4410,
                     ResourceName = "wea_npc_10202_hammer", ModelPath = NewConfiguredPresentationPolicy.Retained2006RightProp });
-            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
+            if (!choice.IsFallback && (NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row) || NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row)?.Contract == "body-source-props"))
             {
                 var npcBinding = NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row)!;
                 static NativeModelState? SourceProp(uint id, string? path) => path is null ? null :
