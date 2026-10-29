@@ -36,7 +36,8 @@ internal static partial class MobileBootstrapAssets
     private const string CharacterRoot = "assets/characters/";
     private const int MapBudget = 80 * 1024 * 1024;
     private static readonly Regex TexturePath = new("^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant);
-    internal sealed record ModelClosure(string Path, IReadOnlyList<(string Name, int Bytes, string Hash)> Files);
+    internal sealed record OriginalModelTopology(int SkinCount, int SkinnedMeshNodes, int RigidMeshNodes, int AnimationCount);
+    internal sealed record ModelClosure(string Path, IReadOnlyList<(string Name, int Bytes, string Hash)> Files, OriginalModelTopology? Topology = null);
 
     internal static string VerifyGeometry(string project, CancellationToken stop, MobileMapDefinition? definition = null)
     {
@@ -203,7 +204,7 @@ internal static partial class MobileBootstrapAssets
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
         if (verifiedSource is not null && verifiedSource.Scene != model) throw new InvalidDataException("source_model_descriptor_path");
-        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && !NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel or Retained1184Model or Retained1185Model or Retained1184Prop or Retained2009Model or Retained2009Prop or Retained2008Model or Retained2008LeftProp or Retained2008RightProp or Retained2006Model or Retained2006Prop or Retained2007Model)) throw new InvalidDataException("mobile_model_path");
+        if (verifiedSource is null && !OrdinaryNpcPresentations.IsResourcePath(model) && !NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) && !NewConfiguredPresentationPolicy.IsConfiguredCatalogBodyPath(model) && !NewConfiguredPresentationPolicy.IsConfiguredNpcIdlePath(model) && model is not (TrainingAssets.Model or MobileBootstrapPresentation.FemaleHeroModelPath or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or CombatHumanoidModel or SpearModel or ConfiguredStaticWoodstakeModel or Retained1184Model or Retained1185Model or Retained1184Prop or Retained2009Model or Retained2009Prop or Retained2008Model or Retained2008LeftProp or Retained2008RightProp or Retained2006Model or Retained2006Prop or Retained2007Model)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);
@@ -216,9 +217,17 @@ internal static partial class MobileBootstrapAssets
              !source.TryGetProperty("nodes", out var nodes) || nodes.ValueKind != JsonValueKind.Array ||
              nodes.EnumerateArray().Any(node => node.TryGetProperty("skin", out _))))
             throw new InvalidDataException("configured_static_model_animation_or_skin");
-        if (NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) || model is Retained1184Model or Retained1185Model or Retained2009Model or Retained2008Model or Retained2006Model or Retained2007Model)
+        if (NewConfiguredPresentationPolicy.IsConfiguredNpcIdlePath(model))
         {
-            if (!source.TryGetProperty("skins", out var bodySkins) || bodySkins.ValueKind != JsonValueKind.Array || bodySkins.GetArrayLength() != 1 ||
+            if (!source.TryGetProperty("skins", out var npcSkins) || npcSkins.ValueKind != JsonValueKind.Array || npcSkins.GetArrayLength() != NewConfiguredPresentationPolicy.ConfiguredOriginalSkinCount(model) ||
+                !source.TryGetProperty("animations", out var npcAnimations) || npcAnimations.ValueKind != JsonValueKind.Array ||
+                npcAnimations.GetArrayLength() != NewConfiguredPresentationPolicy.ConfiguredOriginalAnimationCount(model) ||
+                npcAnimations.EnumerateArray().Count(animation => animation.GetProperty("name").GetString() == "idle") != 1)
+                throw new InvalidDataException("configured_npc_idle_skin_and_role");
+        }
+        if (NewConfiguredPresentationPolicy.IsConfiguredCatalogBodyPath(model) || NewConfiguredPresentationPolicy.IsConfiguredRabbitModelPath(model) || model is Retained1184Model or Retained1185Model or Retained2009Model or Retained2008Model or Retained2006Model or Retained2007Model)
+        {
+            if (!source.TryGetProperty("skins", out var bodySkins) || bodySkins.ValueKind != JsonValueKind.Array || bodySkins.GetArrayLength() != NewConfiguredPresentationPolicy.ConfiguredOriginalSkinCount(model) ||
                 !source.TryGetProperty("animations", out var bodyAnimations) || bodyAnimations.ValueKind != JsonValueKind.Array)
                 throw new InvalidDataException("configured_retained1184_skin_and_roles");
             foreach (string role in new[] { "idle", "run", "attack", "hurt", "death" })
@@ -282,7 +291,24 @@ internal static partial class MobileBootstrapAssets
         if (total > SourceModelLoader.MaximumCachedPayloadBytes) throw new InvalidDataException("mobile_model_resource_budget");
         // The legacy loader API takes Bytes/Hash fields but checks only path
         // identity and nonempty actual loaded payloads. No digest is invented.
-        return new(model, files.AsReadOnly());
+        var topologyNodes = source.GetProperty("nodes").EnumerateArray().ToArray();
+        var topologySkins = source.TryGetProperty("skins", out var sourceSkins) ? sourceSkins.EnumerateArray().ToArray() : Array.Empty<JsonElement>();
+        foreach (var node in topologyNodes)
+            if (node.TryGetProperty("skin", out var skinIndex) &&
+                (skinIndex.GetInt32() < 0 || skinIndex.GetInt32() >= topologySkins.Length || !node.TryGetProperty("mesh", out _)))
+                throw new InvalidDataException("original_mesh_skin_reference");
+        foreach (var skin in topologySkins)
+        {
+            var joints = skin.GetProperty("joints");
+            if (joints.ValueKind != JsonValueKind.Array || joints.GetArrayLength() == 0 ||
+                joints.EnumerateArray().Any(joint => joint.GetInt32() < 0 || joint.GetInt32() >= topologyNodes.Length))
+                throw new InvalidDataException("original_skin_joint_reference");
+        }
+        var topology = new OriginalModelTopology(topologySkins.Length,
+            topologyNodes.Count(node => node.TryGetProperty("mesh", out _) && node.TryGetProperty("skin", out _)),
+            topologyNodes.Count(node => node.TryGetProperty("mesh", out _) && !node.TryGetProperty("skin", out _)),
+            source.TryGetProperty("animations", out var sourceAnimations) ? sourceAnimations.GetArrayLength() : 0);
+        return new(model, files.AsReadOnly(), topology);
     }
 
     internal static void VerifyLoaded(ActorView actor, IReadOnlyList<ModelClosure> closure)

@@ -22,6 +22,7 @@ public partial class ActorView
         RequireConfiguredBodyStructure();
         _configuredStaticWoodstakeBody = _model;
         _configuredStaticWoodstakeEntity = source.EntityId;
+        CaptureStaticFieldOwner(source);
     }
     // Authoritative configured-health display only; no local damage or life grant.
     internal bool ApplyNewConfiguredCombatHealth(long generation, long targetRevision, int hp, int maxHp)

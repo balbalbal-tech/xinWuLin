@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="StaticCompositionProbe"
+run/main_scene="res://StaticCompositionProbe.tscn"
+config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
+[dotnet]
+project/assembly_name="StaticCompositionProbe"
+[rendering]
+renderer/rendering_method="gl_compatibility"

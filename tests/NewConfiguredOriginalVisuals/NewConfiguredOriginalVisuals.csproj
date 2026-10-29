@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+<ItemGroup>
+<Compile Include="Program.cs"/>
+<Compile Include="../../client/Business/ConfiguredWorld/NewConfiguredPresentationPolicy.cs"/>
+<EmbeddedResource Include="../../client/Business/Data/OriginalPrototypeVisuals.v1.json" LogicalName="Jianxia2.Client.OriginalPrototypeVisuals.v1.json"/>
+<EmbeddedResource Include="../../config/source-map-resource-chain/catalog.v1.json.gz" LogicalName="Jianxia2.Client.OriginalResourceChain.v1.json.gz"/>
+<EmbeddedResource Include="../../client/assets/characters/manifest.json" LogicalName="Jianxia2.Client.OriginalCharacterManifest.json"/>
+<None Include="expected-bindings.json" CopyToOutputDirectory="PreserveNewest"/>
+</ItemGroup></Project>

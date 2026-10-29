@@ -50,8 +50,11 @@ public partial class NewConfiguredWorldMain
   var batch=fieldAiV3.Accept(generation,scope,position.Revision,raw,FieldAiNow);if(batch is null)return; // no actor movement before all six parts / 164 source identities close
   foreach(var pose in batch.Poses)
   {
-   var actor=presentation.ResolveAll31MotionTarget(scope.MapEpoch,pose.EntityId);var source=presentation.CurrentEntity(pose.EntityId);
-   if(actor is null||source is null||!fieldAiV3Policy.Actors.TryGetValue(pose.EntityId,out var selection)||!GodotObject.IsInstanceValid(actor)||actor.IsQueuedForDeletion())continue;
+   if(!fieldAiV3Policy.Actors.TryGetValue(pose.EntityId,out var selection))continue;
+   var actor=selection.Presentation.MotionKind=="Static"&&selection.Presentation.Attack is null
+    ?presentation.ResolveStaticFieldTarget(scope.MapEpoch,pose.EntityId)??presentation.ResolveAll31MotionTarget(scope.MapEpoch,pose.EntityId)
+    :presentation.ResolveAll31MotionTarget(scope.MapEpoch,pose.EntityId);var source=presentation.CurrentEntity(pose.EntityId);
+   if(actor is null||source is null||!GodotObject.IsInstanceValid(actor)||actor.IsQueuedForDeletion())continue;
    if(fieldAiV3Actors.TryGetValue(pose.EntityId,out var previous)&&previous!=actor&&GodotObject.IsInstanceValid(previous))previous.CancelNewFieldAiV3Presentation();
    try{if(actor.ApplyNewFieldAiV3Pose(scope,selection.Presentation,source,pose,map.RenderConfiguredActorPosition(pose.X,pose.Z)))fieldAiV3Actors[pose.EntityId]=actor;}
    catch(Exception e)when(e is InvalidDataException or InvalidOperationException){actor.CancelNewFieldAiV3Presentation();SetMeta("field_v3_visual_fallback",e.GetType().Name);}

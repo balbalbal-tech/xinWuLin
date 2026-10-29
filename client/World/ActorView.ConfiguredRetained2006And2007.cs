@@ -16,7 +16,7 @@ public partial class ActorView
     internal void BindConfiguredRetained2006Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained2006(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained2006ModelPath ||
             !RetainedLive(this) || !RetainedLive(_model) || !RetainedLive(_anim) ||
@@ -88,7 +88,7 @@ public partial class ActorView
     internal void BindConfiguredRetained2007Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained2007(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained2007ModelPath ||
             !RetainedLive(this) || !RetainedLive(_model) || !RetainedLive(_anim) ||

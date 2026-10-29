@@ -8,7 +8,7 @@ public partial class ActorView
     internal void BindConfiguredRabbitBody(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(source) ||
             ModelPath != NewConfiguredPresentationPolicy.RabbitModelPath(source.PrototypeId) ||
             !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||

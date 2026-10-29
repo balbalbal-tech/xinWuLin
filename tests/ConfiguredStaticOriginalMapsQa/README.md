@@ -1,0 +1,7 @@
+# Original static sources — next native coverage increment 
+
+Five separate scene probes, final8cc/efac product, each49 owner checks across four actual Model4052 source instances plus20 ordinary hero hurt/death receipt checks on one selected original target. Each map uses its original full registry roster and real Mount/Admit/owner resolver; projection-only map, no terrain, no Host/TCP/Windows proof. Fixed test source choices are not product allowlists.
+
+Build Debug with explicit -p:ProductBin=<actual product output directory>, official Godot Mono4.6.3 SDK packages/.NET8 required. Exact assets must be copied from original repository paths per asset-inputs.json into private distinct-inode trees; no original asset modification, no editor import after copying. Private HOME/XDG_DATA_HOME/runtime/tmp required. Supervisor must enforce original128MiB/100s(60build30engine)/512MiB start256reserve/2GiB each3GiB group and double locks/all-owned-PG cleanup/full posthash. No DLL/assets/tokens supplied. Relative project is packaging adaptation not independently compiled; actual C#/expected bytes preserved.
+
+All five actual69 cases PASS. Combined with preceding Static223 and V4map9/map39, actual source resolver sets match all35 current31-registry Model4052 instances exactly, independently reviewed. This does not mean all189 configured maps are playable or all global Model4052 instances are runtime-tested.

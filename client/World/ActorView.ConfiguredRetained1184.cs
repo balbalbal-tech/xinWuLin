@@ -10,7 +10,7 @@ public partial class ActorView
     private sealed record Retained1184Role(string Name, string Clip, Animation Animation);
     private sealed record Retained1184Mesh(MeshInstance3D Node, Mesh Mesh, Skin? Skin, Skeleton3D? Skeleton, Transform3D Transform);
     private sealed record RetainedBodyOwner(uint Entity, string ModelPath, Node3D Body,
-        AnimationPlayer Player, Node Root, Retained1184Mesh[] BodyMeshes, Retained1184Role[] Roles);
+        AnimationPlayer Player, Node Root, Retained1184Mesh[] BodyMeshes, Retained1184Role[] Roles, float SourceScale, Vector3 FacingScale);
     private sealed record Retained1184Owner(RetainedBodyOwner BodyOwner, Skeleton3D Skeleton,
         int RightBone, BoneAttachment3D Socket, Node3D Prop, Retained1184Mesh[] PropMeshes);
     private sealed record Retained2009Owner(RetainedBodyOwner BodyOwner, Node3D Socket,
@@ -24,7 +24,7 @@ public partial class ActorView
     internal void BindConfiguredRetained1184Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained1184(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained1184ModelPath ||
             !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
@@ -69,7 +69,7 @@ public partial class ActorView
     internal void BindConfiguredRetained1185Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained1185(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained1185ModelPath ||
             !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
@@ -88,7 +88,7 @@ public partial class ActorView
     internal void BindConfiguredRetained2009Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained2009(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained2009ModelPath ||
             !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
@@ -141,6 +141,11 @@ public partial class ActorView
         mesh.Mesh ?? throw new InvalidDataException("configured_retained_mesh_missing"), mesh.Skin,
         mesh.Skin is null ? null : mesh.GetNodeOrNull<Skeleton3D>(mesh.Skeleton), mesh.Transform);
 
+    private bool ConfiguredOriginalScaleMatches(NewConfiguredEntityPresentation source) =>
+        NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(source) is { } binding &&
+        float.IsFinite(binding.SourceScale) && binding.SourceScale > 0 &&
+        SourceModelScale == binding.SourceScale && _facing.Scale == Vector3.One * binding.SourceScale;
+
     private RetainedBodyOwner CaptureConfiguredRetainedBody(MeshInstance3D[] bodyMeshes)
     {
         var body = _model!; var player = _anim!; var root = player.GetNodeOrNull<Node>(player.RootNode);
@@ -157,12 +162,13 @@ public partial class ActorView
             if (!RetainedRoleValid(body, root, animation)) throw new InvalidDataException("configured_retained_role_structure");
             return new Retained1184Role(role, names[0], animation);
         }).ToArray();
-        return new(EntityId, ModelPath, body, player, root, bodyMeshes.Select(CaptureRetainedMesh).ToArray(), roles);
+        return new(EntityId, ModelPath, body, player, root, bodyMeshes.Select(CaptureRetainedMesh).ToArray(), roles, SourceModelScale, _facing.Scale);
     }
 
     private bool RetainedBodyCurrent(RetainedBodyOwner owner)
     {
         if (!NativePresentation || EntityId != owner.Entity || ModelPath != owner.ModelPath || !RetainedLive(this) ||
+            SourceModelScale != owner.SourceScale || _facing.Scale != owner.FacingScale ||
             !ReferenceEquals(_model, owner.Body) || !ReferenceEquals(_anim, owner.Player) ||
             !RetainedLive(owner.Body) || !RetainedLive(owner.Player) || !RetainedLive(owner.Root) ||
             !IsAncestorOf(owner.Body) || !owner.Body.IsAncestorOf(owner.Player) ||
@@ -216,10 +222,10 @@ public partial class ActorView
                 !mesh.Node.Transform.IsEqualApprox(mesh.Transform)) return false;
         return true;
     }
-    internal bool HasConfiguredRetainedBody() => HasConfiguredRabbitBody() || HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body() || HasConfiguredRetained2006Body() || HasConfiguredRetained2007Body();
+    internal bool HasConfiguredRetainedBody() => HasConfiguredCatalogBody() || HasConfiguredRabbitBody() || HasConfiguredRetained1184Body() || HasConfiguredRetained1185Body() || HasConfiguredRetained2009Body() || HasConfiguredRetained2008Body() || HasConfiguredRetained2006Body() || HasConfiguredRetained2007Body();
     private bool HasConfiguredRetainedBodyRole(string role)
     {
-        var owner = HasConfiguredRabbitBody() ? _configuredRabbit : HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
+        var owner = HasConfiguredCatalogBody() ? _configuredCatalogBody : HasConfiguredRabbitBody() ? _configuredRabbit : HasConfiguredRetained1184Body() ? _configuredRetained1184!.BodyOwner :
             HasConfiguredRetained1185Body() ? _configuredRetained1185 :
             HasConfiguredRetained2009Body() ? _configuredRetained2009!.BodyOwner :
             HasConfiguredRetained2008Body() ? _configuredRetained2008!.BodyOwner :

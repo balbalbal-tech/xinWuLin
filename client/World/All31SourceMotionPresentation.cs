@@ -23,9 +23,13 @@ internal sealed partial class All31SourceMotionPresentation:Node
   var target=resolve?.Invoke(cue.EntityId);if(!Valid(target)){Diagnostic="fallback_verified_target_absent";return;}
   try
   {
+   bool staticTarget=target!.HasConfiguredStaticSourceBody();
+   if(staticTarget&&!target.AcceptConfiguredStaticReceipt(s,cue,snapshot.Rows.Single(r=>r.EntityId==cue.EntityId)))
+   {Diagnostic="fallback_static_receipt_scope_or_life";return;}
    var oldCue=new NewWorldCombatMotionCue(new(s.ConnectionGeneration,s.MapEpoch,s.InstanceId),cue.RequestSequence,cue.CombatRevision,cue.EntityId,cue.Generation,snapshot.Rows.Single(r=>r.EntityId==cue.EntityId).TargetRevision,cue.ServerHp,cue.Death?NewWorldCombatTargetMotion.Death:NewWorldCombatTargetMotion.Hurt);
    if(Valid(hero)&&unarmed is not null)
    {if(hero!.GetParent() is Node3D parent)hero.FacePoint(parent.ToLocal(target!.GlobalPosition));hero.PlayNewWorldUnarmedReceipt(unarmed,oldCue);hero.RecordAll31SourceMotionScope(cue);}
+   if(staticTarget){Diagnostic=(hero?.NewWorldSourceMotionDiagnostic??"fallback_hero_absent")+"; "+target!.All31SourceMotionDiagnostic;return;}
    if(target!.PlayAll31TargetReceipt(cue))active[cue.EntityId]=(target,cue.Generation);
    Diagnostic=(hero?.NewWorldSourceMotionDiagnostic??"fallback_hero_absent")+"; "+target.All31SourceMotionDiagnostic;
   }catch(Exception e){Diagnostic="fallback_source_playback_"+e.GetType().Name;Cancel();}

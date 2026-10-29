@@ -1,0 +1,149 @@
+{
+  "status": "ACTUAL_POLICY_FULL_AND_NATIVE_VALIDATION_WITH_EXPLICIT_LIMITS",
+  "sourceManifestSha256": "7cf11b3b3abe505cf9546906883541c4998543b1a943faf0efabc7a74f33134c",
+  "pure": {
+    "checks": 41110,
+    "seconds": 3.7755902589997277,
+    "status": "PASS",
+    "receiptSha256": "deb604c2dc22c578b7d2684ba525601b93b1d3346b512cfe1a7671497743e8f1",
+    "scope": "production Policy and original source tables, not renderer"
+  },
+  "full": {
+    "status": "PASS",
+    "seconds": 109.71966428200176,
+    "warnings": 0,
+    "errors": 0,
+    "clientSha256": "8cc560f0eac74504c2c201caec250195f057104c5c85390245fc06f92aea5880",
+    "clientMvid": "97ba5b81-0745-4c2a-9913-4ec207cc4c4c",
+    "sharedSha256": "efac76749a5218320980f9007ca5a548fb97944bf1c21136f8110957331349df",
+    "receiptSha256": "028792dab57ae1a6a14d8bad4bef36733fc25dcf6f16f15366f444967fec5c33",
+    "extraUnregisteredCompilation": "UI/NewConfiguredInventorySourceIcon.cs compiled in validation only; no outside production references, not included or claimed enabled by this publication",
+    "actualCompilerGraphs": [
+      {
+        "name": "Jianxia2.Client",
+        "counts": {
+          "compile": 1256,
+          "refs": 167,
+          "resources": 10,
+          "analyzers": 9
+        },
+        "graphSha256": "24411110113c94d69a85cc038fae518916a2a83e7d5b76ab315e6c8424d7d52f"
+      },
+      {
+        "name": "Jianxia2.Shared",
+        "counts": {
+          "compile": 213,
+          "refs": 163,
+          "resources": 9,
+          "analyzers": 8
+        },
+        "graphSha256": "1ceeda681a85efd08781e682b9cef5837c8948fef944fa1b2496e18bece66f70"
+      }
+    ],
+    "authorPostreviewSha256": "11c1ef19307bbfbc666574cad256aded09ea64e6b6859c3ee55e973b1ff38cd2"
+  },
+  "pending": [],
+  "limits": [
+    "no Windows/raster validation",
+    "not all source-capability models recovered or loaded",
+    "no original GS AI execution or production logic recovery claim",
+    "no artificial map or spawn admission list"
+  ],
+  "relativePurePackaging": {
+    "status": "PASS",
+    "checks": 41110,
+    "seconds": 4.906503078000242,
+    "receiptSha256": "7740a1a249688f3ab395d17370519df22ad19fe7e285532bfad82be5fd2bc2bb",
+    "independentPrivateSourceCopy": true,
+    "independentReviewerExecution": false
+  },
+  "nativeNpcAndNoBody": {
+    "status": "PASS",
+    "checks": {
+      "npcOwner": 633,
+      "freshNoBody": 15
+    },
+    "receiptSha256": "0cc055be28142c033e89f7c54a5c7d6ec8265b8e61baab190ed647ff9e2ab1ff",
+    "scope": "headless actual loaded client; full original owner negatives and fresh projection-only Mount, no Windows/raster/GS claims",
+    "detachedPlayerStopDiagnostics": "none reported by actual strict runner; prior failing generation retained"
+  },
+  "nativeStatic": [
+    {
+      "variant": "Static223",
+      "status": "PASS",
+      "checksFirst": 203,
+      "checksSecond": 20,
+      "firstMeaning": "poseOwner",
+      "secondMeaning": "heroReceipt",
+      "seconds": 6.770158627998171,
+      "receiptSha256": "0d3b917109e338a254492a3179f8873bf7f4329ec40aa720d98181c7f00e1cef",
+      "engineLogSha256": "a343777578b5ded7a077b1c45beb4cdf04738c137c5123694f822c0259b5ff9c",
+      "actualClientSha256": "8cc560f0eac74504c2c201caec250195f057104c5c85390245fc06f92aea5880",
+      "actualSharedSha256": "efac76749a5218320980f9007ca5a548fb97944bf1c21136f8110957331349df",
+      "checksExactOrdered": true,
+      "allOwnedGroupsTerminated": true,
+      "locksReleased": true,
+      "cleanupErrors": [],
+      "originalGSExecuted": false,
+      "windowsOrRasterVerified": false
+    },
+    {
+      "variant": "StaticV4Map9",
+      "status": "PASS",
+      "checksFirst": 49,
+      "checksSecond": 48,
+      "firstMeaning": "owner",
+      "secondMeaning": "V4StaticPose",
+      "seconds": 8.763746328004345,
+      "receiptSha256": "737b65bb400b936760c0cda9049274c1143f3d7cfcc3c7861813cfc678256341",
+      "engineLogSha256": "f5d299e62d9230ff0466a65173a07dcfc30256eb73a81cfd2d66fbd9c6093507",
+      "actualClientSha256": "8cc560f0eac74504c2c201caec250195f057104c5c85390245fc06f92aea5880",
+      "actualSharedSha256": "efac76749a5218320980f9007ca5a548fb97944bf1c21136f8110957331349df",
+      "checksExactOrdered": true,
+      "allOwnedGroupsTerminated": true,
+      "locksReleased": true,
+      "cleanupErrors": [],
+      "originalGSExecuted": false,
+      "windowsOrRasterVerified": false
+    },
+    {
+      "variant": "StaticV4Map39",
+      "status": "PASS",
+      "checksFirst": 37,
+      "checksSecond": 36,
+      "firstMeaning": "owner",
+      "secondMeaning": "V4StaticPose",
+      "seconds": 7.366528054997616,
+      "receiptSha256": "c24fc38a63e0a94ea1e011e77d639a76911391f7f121985c552628f2c0c8f98c",
+      "engineLogSha256": "465cd1106f16146c4ce0f28687801aa092f566c8b59875b0769a22beee0638de",
+      "actualClientSha256": "8cc560f0eac74504c2c201caec250195f057104c5c85390245fc06f92aea5880",
+      "actualSharedSha256": "efac76749a5218320980f9007ca5a548fb97944bf1c21136f8110957331349df",
+      "checksExactOrdered": true,
+      "allOwnedGroupsTerminated": true,
+      "locksReleased": true,
+      "cleanupErrors": [],
+      "originalGSExecuted": false,
+      "windowsOrRasterVerified": false
+    }
+  ],
+  "updatedRabbitRegression": {
+    "status": "PASS",
+    "checks": 7189,
+    "seconds": 3.461554649999016,
+    "receiptSha256": "7e7c312523a45a4dea565d6c65e8821f570c2975b1e1ce609aa3139a9d78e99c",
+    "semantics": "Not historical scope oracle: other valid maps/passive Npc original body now positive, full original lookup1187 known; genuine identity/resource/path negatives retained"
+  },
+  "nativeMultiSkin": {
+    "status": "PASS",
+    "seconds": 8.114553470004466,
+    "rawActorChecks": 125,
+    "ownerChecks": 99,
+    "ownerCases": 9,
+    "monsterCases": 3,
+    "npcCases": 6,
+    "engineDiagnostics": [],
+    "independentPostreadSha256": "013ce6fb7fb64362106ab61654ab06572369ab7f7d82d1a5bf86d3ca291e8006",
+    "scope": "Original multi-skin topology and full clip library; actual production Verify/Bind/Has. Owner9 cases use source scale1; raw125 separately tests source scale variants. Not Host/navigation/Windows/raster."
+  },
+  "packagingLimit": "Native parameterized publication projects were source-reviewed but not separately rebuilt; their probe source matches actual validated execution. Relative pure project was actually rebuilt and run."
+}

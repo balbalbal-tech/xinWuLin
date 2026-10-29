@@ -1,0 +1,25 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>ConfiguredSourceNpcNativeQa</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="QA/NpcIdleOwnerProbe.cs" />
+    <Compile Include="QA/NoBodyPresentationProbe.cs" />
+    <Compile Include="QA/MultiSkinActorProbe.cs" />
+    <Compile Include="QA/MultiSkinOwnerProbe.cs" />
+    <Reference Include="Jianxia2.Client"><HintPath>$(ClientDllDirectory)/Jianxia2.Client.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(ClientDllDirectory)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="MobileWorldProtocol"><HintPath>$(ClientDllDirectory)/MobileWorldProtocol.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="MobileAttributeProtocol"><HintPath>$(ClientDllDirectory)/MobileAttributeProtocol.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequireActualClientAssemblies" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(ClientDllDirectory)' == ''" Text="Pass -p:ClientDllDirectory with the full path to the actual built Client and its exact Shared/protocol DLLs. Product source must not be compiled into this probe." />
+    <Error Condition="!Exists('$(ClientDllDirectory)/Jianxia2.Client.dll') Or !Exists('$(ClientDllDirectory)/Jianxia2.Shared.dll') Or !Exists('$(ClientDllDirectory)/MobileWorldProtocol.dll') Or !Exists('$(ClientDllDirectory)/MobileAttributeProtocol.dll')" Text="The explicit actual Client DLL directory must contain all four exact product dependencies." />
+  </Target>
+</Project>

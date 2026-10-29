@@ -282,6 +282,7 @@ public partial class ActorView : Node3D
     }
     private void Play(string name)
     {
+        if (TryPlayConfiguredNpcIdle(name)) return;
         if (name != "idle") WakeConfiguredIdleAnimation();
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
         float speed=SourceAnimationSpeed(name);

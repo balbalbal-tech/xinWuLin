@@ -59,6 +59,16 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 if (!epochCurrent(epoch)) { Clear(); return; }
                 var choice = NewConfiguredPresentationPolicy.Resolve(row);
                 ActorView? actor = null;
+                if (!choice.IsFallback && choice.ModelPath.Length == 0 && NewConfiguredPresentationPolicy.IsOriginalNonRenderable(row))
+                {
+                    actor = new ActorView(); AddChild(actor);
+                    actor.InitializeConfiguredMissingBody(row.EntityId, "");
+                    actor.SetMeta("original_nonrenderable_source", choice.Reason);
+                    actor.UpdateState(map.RenderActorPosition(new Vec3((float)row.X, (float)row.Y, (float)row.Z)), false, !row.Alive, true);
+                    actor.Visible = false;
+                    _actors.Add(row.EntityId, (row, actor, choice));
+                    continue;
+                }
                 try
                 {
                     if (!checkedModels.TryGetValue(choice.ModelPath, out var closure))
@@ -66,6 +76,10 @@ public partial class NewConfiguredWorldPresentation : Node3D
                         if (NewConfiguredPresentationPolicy.IsConfiguredStaticWoodstake(row) &&
                             choice.ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredStaticWoodstake(project, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
+                            closure = MobileBootstrapAssets.VerifyConfiguredNpcIdle(project, row, CancellationToken.None);
+                        else if (NewConfiguredPresentationPolicy.IsConfiguredCatalogBody(row))
+                            closure = MobileBootstrapAssets.VerifyConfiguredCatalogBody(project, row, CancellationToken.None);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(row))
                             closure = MobileBootstrapAssets.VerifyConfiguredRabbit(project, row.PrototypeId, CancellationToken.None);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row) &&
@@ -150,6 +164,8 @@ public partial class NewConfiguredWorldPresentation : Node3D
             var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");
             actor.Initialize(row.EntityId, row.Name, choice.ModelPath, color, nativePresentation: true);
             ValidateConfiguredBody(actor, choice);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row) is { } sourceBinding)
+                actor.SetSourceScale(sourceBinding.SourceScale);
             // Deliberately no health/target/combat changes from the fallback model.
             actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = row.Name,
                 Font = font, FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
@@ -173,6 +189,14 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 actor.SetSourceProps(null, new NativeModelState { ModelId = 4410,
                     ResourceName = "wea_npc_10202_hammer", ModelPath = NewConfiguredPresentationPolicy.Retained2006RightProp });
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
+            {
+                long ownerEpoch = Epoch;
+                actor.BindConfiguredNpcIdleBody(row, closure, ownerEpoch,
+                    () => Epoch == ownerEpoch && _ownerCurrent?.Invoke(ownerEpoch) == true);
+            }
+            if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredCatalogBody(row))
+                actor.BindConfiguredCatalogBody(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(row))
                 actor.BindConfiguredRabbitBody(row, closure);
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row))
@@ -242,6 +266,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
         float meshDistance=float.PositiveInfinity,labelDistance=float.PositiveInfinity;uint labelId=0;
         foreach(var (id,value) in _actors)
         {
+            if(!value.Mesh.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(value.Row) && !value.Actor.HasConfiguredNpcIdleBody())continue;
             if(value.Row.Role!="Npc"||!value.Row.Alive||!value.Actor.IsVisibleInTree()||value.Actor.Dead||camera.IsPositionBehind(value.Actor.GlobalPosition))continue;
             if(value.Actor.TrySourceMeshHit(camera.ProjectRayOrigin(screen),camera.ProjectRayNormal(screen),float.MaxValue,out float hit)&&hit<meshDistance){meshDistance=hit;entityId=id;}
             foreach(var label in value.Actor.GetChildren().OfType<Label3D>().Where(x=>x.Name=="SourceIdentityName"&&x.IsVisibleInTree()))
@@ -264,6 +289,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
     private static void Release(Node node)
     {
         if (!GodotObject.IsInstanceValid(node)) return;
+        if (node is ActorView actor) actor.ReleaseConfiguredNpcIdleBody();
         if (node is Node3D display) display.Visible = false;
         node.GetParent()?.RemoveChild(node); node.QueueFree();
     }

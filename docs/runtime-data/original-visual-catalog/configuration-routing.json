@@ -1,0 +1,42 @@
+{
+  "status": "PASS_STATIC_CONFIGURATION_ROUTING_NOT_ASSET_LOAD",
+  "all148": {
+    "maps": 148,
+    "bodyInstances": 29882,
+    "originalModelRoutable": 12684,
+    "fallback": 17198,
+    "noBody": 0,
+    "originalModelIds": 226,
+    "fallbackReasons": {
+      "original_visual_structure_not_supported": 14752,
+      "original_sfx_or_combined_structure_not_supported": 1,
+      "configured_npc_idle_original_visual_identity_mismatch": 2440,
+      "retained2006_original_visual_identity_mismatch": 3,
+      "retained2008_original_visual_identity_mismatch": 2
+    }
+  },
+  "complete31": {
+    "bodyInstances": 6845,
+    "originalModelRoutable": 4853,
+    "fallback": 1992,
+    "noBody": 0,
+    "originalModelIds": 153,
+    "fallbackReasons": {
+      "original_visual_structure_not_supported": 1810,
+      "original_sfx_or_combined_structure_not_supported": 1,
+      "configured_npc_idle_original_visual_identity_mismatch": 179,
+      "retained2006_original_visual_identity_mismatch": 1,
+      "retained2008_original_visual_identity_mismatch": 1
+    },
+    "configuredMapCount": 31,
+    "mapsWithBodyInstances": 29
+  },
+  "groups": 1419,
+  "sourceInstances": 29882,
+  "scope": "actual final production Policy on original-matched population identities; not assets loaded, scenes playable, Windows or raster",
+  "fallbackReasonNotes": {
+    "configured_npc_idle_original_visual_identity_mismatch": "179 current31 original Monster instances have supported source body but incomplete five-role animation contract; not missing original mapping",
+    "retained2006_original_visual_identity_mismatch": "one current31 NPC original body+prop lacks passive NPC prop-owner contract",
+    "retained2008_original_visual_identity_mismatch": "one current31 NPC original body+props lacks passive NPC prop-owner contract"
+  }
+}

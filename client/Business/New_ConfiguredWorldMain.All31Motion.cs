@@ -12,7 +12,7 @@ public partial class NewConfiguredWorldMain
  {
   if(CurrentAll31MotionScope is not{} scope||hero is null||presentation is null||all31MapRegistry is null)return;
   if(all31Motion is null){all31Motion=new(){Name="All31SourceMotionPresentation"};AddChild(all31Motion);}
-  if(all31MotionScope!=scope){all31Motion.Clear();all31MotionScope=scope;all31Motion.Bind(scope,all31MapRegistry,hero,id=>presentation?.ResolveAll31MotionTarget(scope.MapEpoch,id));}
+  if(all31MotionScope!=scope){all31Motion.Clear();all31MotionScope=scope;all31Motion.Bind(scope,all31MapRegistry,hero,id=>presentation?.ResolveAll31ReceiptTarget(scope.MapEpoch,id));}
   all31Motion.AcceptedHealth(scope,snapshot);SetMeta("all31_source_motion",all31Motion.Diagnostic);
  }
  private void ObserveAll31MotionIssued(NewConfiguredAll31Attack request)

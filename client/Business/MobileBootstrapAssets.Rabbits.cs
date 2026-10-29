@@ -10,7 +10,7 @@ internal static partial class MobileBootstrapAssets
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
         using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + "manifest.json", stop, 16 * 1024 * 1024));
         var rows = manifest.RootElement.GetProperty("models").EnumerateArray().Where(x => x.GetProperty("scene").GetString() == model).ToArray();
-        string id = prototype == 1180 ? "monster_10025" : "monster_10026";
+        string id = Path.GetFileNameWithoutExtension(model);
         if (rows.Length != 1 || rows[0].GetProperty("id").GetString() != id ||
             rows[0].GetProperty("kind").GetString() != "skinned_prefab" || rows[0].GetProperty("skin_count").GetInt32() != 1)
             throw new InvalidDataException("rabbit_manifest_identity");

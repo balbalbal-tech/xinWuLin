@@ -18,7 +18,7 @@ public partial class ActorView
     internal void BindConfiguredRetained2008Body(NewConfiguredEntityPresentation source,
         IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
     {
-        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId ||
+        if (_configuredRetainedBodyWasBound || !NativePresentation || EntityId != source.EntityId || !ConfiguredOriginalScaleMatches(source) ||
             !NewConfiguredPresentationPolicy.IsConfiguredRetained2008(source) ||
             ModelPath != NewConfiguredPresentationPolicy.Retained2008ModelPath ||
             !RetainedLive(_model) || !RetainedLive(_anim) || !_model!.IsAncestorOf(_anim!) ||
