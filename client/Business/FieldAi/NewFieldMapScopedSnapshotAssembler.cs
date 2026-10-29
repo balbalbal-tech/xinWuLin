@@ -55,5 +55,7 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
  }
  internal bool TryPose(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out long revision)
  {revision=0;if(generation!=local||scope!=value||!Clock(now)||!current.TryGetValue(entity,out var p)||!times.TryGetValue(entity,out var at)||now-at>500||p.Generation!=life||p.TargetRevision!=targetRevision||!lives.TryGetValue(entity,out var h)||!h.Alive)return false;revision=p.PoseRevision;return true;}
+ internal bool TryPosition(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out double x,out double z)
+ {x=z=0;if(!TryPose(generation,value,entity,life,targetRevision,now,out _))return false;var p=current[entity];x=p.X;z=p.Z;return true;}
  internal void Clear(){scope=null;RetirePending();actors.Clear();lives.Clear();current.Clear();times.Clear();lastTime=-1;sentAt=0;}
 }

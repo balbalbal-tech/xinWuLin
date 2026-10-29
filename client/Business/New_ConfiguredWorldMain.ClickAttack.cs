@@ -1,0 +1,65 @@
+using Godot;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public partial class NewConfiguredWorldMain
+{
+ private readonly NewConfiguredClickAttackIntent clickAttack=new();private (double X,double Z)? clickAttackGoal;private long clickAttackNextAt;
+ private long ClickAttackNow=>System.Environment.TickCount64;
+ private NewClickAttackOwner? ClickAttackOwner
+ {get{var lease=connection.CaptureReceiveLease();return lease.CanDrain&&position is{} p&&all31Client.InstanceId.Length==32?new(connection,generation,lease.Generation,p.ClientMapId,p.MapEpoch,all31Client.InstanceId):null;}}
+ private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;}
+ private void ObserveClickAttackInput(InputEvent input)
+ {
+  if(!clickAttack.Active)return;
+  if(input is InputEventMouseButton{Pressed:true}||input is InputEventScreenTouch{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false})CancelClickAttack();
+ }
+ private bool ClickAttackAdmitted=>!exiting&&connection.Connected&&ready&&TalkFamilyWorldAdmitted&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&position is not null&&map is not null&&mountedEpoch==position.MapEpoch&&options?.All31CombatEnabled==true&&all31MapRegistry is not null&&all31Client.HasPublished&&!travelSent&&pendingPortal is null&&!BasicAttackModalOpen&&!BasicAttackTextFocused&&npcClient.Pending is null;
+ private void RequestClickAttack(uint entity)
+ {
+  CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();pendingPortal=null;
+  if(all31MapRegistry?.ReadOnly.ContainsKey(entity)==true){CloseNpc();status.Text=all31MapRegistry.ReadOnlyReason(entity);return;}
+  if(!ClickAttackAdmitted||presentation is null||ClickAttackOwner is not{} owner||!all31MapRegistry!.Candidates.ContainsKey(entity)||!all31Client.Published.TryGetValue(entity,out var life)||life.Hp<=0)return;
+  CloseNpc();pendingPortal=null;clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
+  status.Text="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";TickClickAttack();
+ }
+ private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)
+ {
+  x=z=0;if(!FieldAiAttackPose(entity,out long? revision))return false;
+  if(revision is null){if(all31MapRegistry is null||!all31MapRegistry.Candidates.TryGetValue(entity,out var source))return false;x=source.X;z=source.Z;return true;}
+  if(options?.FieldAiV4Enabled==true&&CurrentFieldAiV4Scope is{} v4)return fieldAiV4.TryPosition(generation,v4,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
+  if(options?.FieldAiV3Enabled==true&&CurrentFieldAiV3Scope is{} v3)return fieldAiV3.TryPosition(generation,v3,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
+  if(options?.FieldAiV2Enabled==true&&CurrentFieldAiV2Scope is{} v2)return fieldAiV2.TryPosition(generation,v2,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
+  return CurrentFieldAiScope is{} v1&&fieldAi.TryPosition(v1,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
+ }
+ private void TickClickAttack()
+ {
+  if(!clickAttack.Active)return;
+  if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow)){CancelClickAttack();return;}
+  if(clickAttack.AwaitingCompleteHealth(life.TargetRevision,all31Client.Ready)||!all31Client.Ready)return;
+  if(clickAttackGoal is{} goal)
+  {
+   double gx=position!.X-goal.X,gz=position.Z-goal.Z;
+   // Move acceptance increments revision BEFORE path traversal. Never attack just because ACK arrived.
+   if(commandRevision is not null||queuedMove is not null||gx*gx+gz*gz>.08*.08)return;
+   clickAttackGoal=null;
+  }
+  if(commandRevision is not null||queuedMove is not null)return;
+  if(!ClickAttackTargetPosition(clickAttack.EntityId,life,out double tx,out double tz))return; // only fresh complete-frame pose, no visual transform fallback
+  double dx=position!.X-tx,dz=position.Z-tz;
+  if(dx*dx+dz*dz<=1.5*1.5)
+  {
+   if(ClickAttackNow<clickAttackNextAt)return;
+   AttackAll31Monster(clickAttack.EntityId);return;
+  }
+  if(!clickAttack.AddLeg()||!map!.TryConfiguredClickAttackPath(position,tx,tz,out double x,out double z)){CancelClickAttack();status.Text="当前原导航没有合法普攻接近路线；未发送超距攻击。请换位置后重试。";return;}
+  clickAttackGoal=(x,z);queuedMove=(x,z);FlushMove();
+  if(queuedMove is not null||commandEpoch!=position.MapEpoch||commandRevision!=position.Revision){CancelClickAttack();status.Text="接近指令未被当前移动队列接纳；未发送攻击。";}
+ }
+ private void ObserveClickAttackIssued(NewConfiguredAll31Attack request)
+ {
+  clickAttackNextAt=checked(ClickAttackNow+NewConfiguredClickAttackIntent.RepeatIntervalMilliseconds);
+  if(clickAttack.Active&&request.EntityId==clickAttack.EntityId&&request.Generation==clickAttack.LifeGeneration)clickAttack.Issued(request.RequestSequence,request.TargetRevision);
+ }
+ private void ObserveClickAttackResult(NewConfiguredAll31AttackResult result)
+ {if(!clickAttack.Active)return;clickAttack.Result(result.RequestSequence,result.Code=="Committed");if(!clickAttack.Active)clickAttackGoal=null;}
+}

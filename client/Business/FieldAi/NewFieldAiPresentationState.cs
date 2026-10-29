@@ -88,6 +88,8 @@ internal sealed class NewFieldAiPresentationState
         return new(current,accepted.ToArray(),acceptedCues.ToArray());
     }
     internal bool IsPilot(uint entityId)=>allowed.Contains(entityId);
+    internal bool TryPosition(NewFieldAiClientScope value,uint entity,long life,long targetRevision,double now,out double x,out double z)
+    {x=z=0;if(!TryCurrentPoseRevision(value,entity,life,targetRevision,now,out _))return false;var p=poses[entity];x=p.X;z=p.Z;return true;}
     internal bool TryCurrentPoseRevision(NewFieldAiClientScope current,uint entityId,long generation,long targetRevision,double nowMilliseconds,out long revision)
     {
         revision=0;

@@ -122,7 +122,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        TickPlayerHealth();TickNpcApproach();TickFieldAi();RefreshBasicAttackBar();
+        TickPlayerHealth();TickNpcApproach();TickFieldAi();TickClickAttack();RefreshBasicAttackBar();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if(PlayerHealthEnabled&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
@@ -200,7 +200,7 @@ public partial class NewConfiguredWorldMain:Node
                 ObservePlayerHealthTravelRejection(rejected);
                 bool retireTravel=ObserveFieldManualRejection(rejected);
                 if(position is not null&&rejected.MapEpoch==position.MapEpoch)
-                {commandRevision=null;if(queuedMove is null)pendingPortal=null;if(retireTravel)travelSent=false;status.Text="操作未完成："+rejected.Code+FieldManualRecoveryNotice;}
+                {CancelClickAttack();commandRevision=null;if(queuedMove is null)pendingPortal=null;if(retireTravel)travelSent=false;status.Text="操作未完成："+rejected.Code+FieldManualRecoveryNotice;}
                 break;
             default:throw new InvalidDataException("configured_world_unexpected_opcode");
         }
@@ -350,6 +350,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Move(double x,double z,bool preservePortal=false)
     {
+        CancelClickAttack();
         if(!PlayerHealthAllowsAction)return;
         CloseNpc();
         if(!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;
@@ -381,7 +382,7 @@ public partial class NewConfiguredWorldMain:Node
             else SelectPortal(new(key,p.SourceClientMapId,p.SpawnId,position.MapEpoch));
         }
         else if(npcSource is not null&&presentation.TryPickNpc(camera,click.Position,out uint npcId))RequestNpcInteraction(npcId);
-        else if(options?.All31CombatEnabled==true&&presentation.TryPickAll31Monster(camera,click.Position,out uint all31Monster))AttackAll31Monster(all31Monster);
+        else if(options?.All31CombatEnabled==true&&presentation.TryPickAll31Monster(camera,click.Position,out uint all31Monster))RequestClickAttack(all31Monster);
         else if(options?.CombatEnabled==true&&presentation.TryPickCombatMonster(camera,click.Position,out uint monsterId))AttackMonster(monsterId);
         else
         {
@@ -464,6 +465,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void ClearWorld()
     {
+        CancelClickAttack();
         ClearFieldManualEntry();ClearTalkFamilyEntry();ClearKillTaskContact(false);
         playerHealthRosterAck.Clear();
         ClearSourceMotion();CloseNpc();combatClient.Reset();ClearAll31Map();

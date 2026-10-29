@@ -1,0 +1,20 @@
+using Jianxia2.Client.Business;
+int count=0;void Check(bool yes,string name){if(!yes)throw new Exception(name);Console.WriteLine("PASS "+name);count++;}
+object transport=new();var owner=new NewClickAttackOwner(transport,1,1,1,1,new string('a',32));var s=new NewConfiguredClickAttackIntent();
+void Begin()=>s.Begin(owner,17,1,100);
+Begin();Check(s.Validate(owner,1,true,101),"same owner");s.Issued(1,2);Check(s.AwaitingCompleteHealth(2,true),"held ACK cannot repeat");s.Result(2,true);Check(s.AwaitingCompleteHealth(3,true),"wrong ACK cannot release");s.Result(1,true);Check(s.AwaitingCompleteHealth(3,false),"complete health required");Check(s.AwaitingCompleteHealth(2,true),"target revision must advance");Check(!s.AwaitingCompleteHealth(3,true)&&s.PendingSequence==0,"commit and complete newer health release");
+s.Issued(2,3);s.Result(2,false);Check(!s.Active,"rejected stops no retry");
+Begin();Check(!s.Validate(owner with{Transport=new object()},1,true,101),"old transport retires");
+Begin();Check(!s.Validate(owner with{ReceiveGeneration=2},1,true,101),"old receive generation retires");
+Begin();Check(!s.Validate(owner with{LocalGeneration=2},1,true,101),"local owner retires");
+Begin();Check(!s.Validate(owner with{MapEpoch=2},1,true,101),"map epoch retires");
+Begin();Check(!s.Validate(owner with{MapId=2},1,true,101),"map change retires");
+Begin();Check(!s.Validate(owner with{InstanceId=new string('b',32)},1,true,101),"instance retires");
+Begin();Check(!s.Validate(owner,2,true,101),"respawn not chased");
+Begin();Check(!s.Validate(owner,1,false,101),"death retires");
+Begin();Check(!s.Validate(owner,1,true,99),"clock rollback retires");
+Begin();Check(!s.Validate(owner,1,true,30101),"bounded lifetime");
+Begin();for(int i=0;i<16;i++)Check(s.AddLeg(),"bounded leg "+i);Check(!s.AddLeg()&&!s.Active,"leg budget stops");
+Begin();s.Issued(1,1);bool rejected=false;try{s.Issued(2,1);}catch(InvalidOperationException){rejected=true;}Check(rejected&&s.PendingSequence==1,"duplicate issued blocked");
+s.Cancel();Check(!s.Active,"explicit ground modal input cancel");Begin();s.Issued(1,1);s.Begin(owner,18,1,102);s.Result(1,true);Check(s.EntityId==18&&s.PendingSequence==0&&!s.Committed,"new click cannot consume previous ACK");
+Console.WriteLine($"PASS_TOTAL={count}");
