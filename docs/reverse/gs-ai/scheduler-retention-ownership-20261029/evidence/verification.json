@@ -1,15 +1,15 @@
 {
-  "status": "PASS_ACTUAL_SAME_BACKING_14_SCENARIOS_45_CHECKS",
-  "seconds": 4.297800464002648,
-  "outputBytes": 576898,
+  "status": "PASS_ACTUAL_SAME_BACKING_23_SCENARIOS_68_CHECKS",
+  "seconds": 4.162678584005334,
+  "outputBytes": 593005,
   "compileDiagnostics": {
     "warnings": 0,
     "errors": 0
   },
   "expected": {
-    "status": "PASS_SAME_BACKING_OWNERSHIP_RESTORE_CONTROL_ONLY",
-    "scenarios": 14,
-    "checks": 45,
+    "status": "PASS_SAME_BACKING_OWNERSHIP_REGISTRY_CONTROL_ONLY",
+    "scenarios": 23,
+    "checks": 68,
     "cases": [
       "same current baseline still invokes original no-op",
       "null baseline writes current null after callback",
@@ -24,12 +24,21 @@
       "actual scheduler timeout restores then clears then stamps consumer required",
       "actual scheduler strict timeout equality does not restore",
       "actual scheduler restore null leaves null rather than recreates strategy",
-      "default unbound restore remains required before target clear"
+      "default unbound restore remains required before target clear",
+      "slot9 same backing switch preserves baseline then original restore",
+      "negative registry index returns before any source read",
+      "index24 returns before any source read",
+      "null current returns without requiring global bytes",
+      "missing registry slot does not allocate or supply strategy",
+      "dead registered strategy cannot be revived by switch",
+      "explicit null registry entry remains null not fallback",
+      "new switch observes fresh global registry root",
+      "lookup captures slot before callback side mutation"
     ]
   },
-  "receiptSha256": "ae402f85c8053f13f3edd4036bf0ae77737dbd94e073b51ab3d588a3d9a7a5fd",
+  "receiptSha256": "80a593d54f1e4237120a944926610fd20d94a99e7839aa5bd75fb263dba07e7c",
   "cleanupErrors": [],
-  "scope": "test-only canonical held strategy; original setter reused unchanged; unknown callback/consumer required; no runtime GS/Host/productionAI",
+  "scope": "test-only canonical held-strategy restore plus direct registry Switch projection; actual Tick Switch, allocation and full init remain Required",
   "relativeProject": "Compile/data sources byte-equal to actual tested closure; final relative project statically reconciled, not separately executed",
   "priorFailure": "r1 CS9124 primary constructor double capture; preserved; r2 only uses saved fields",
   "originalCallback": {
@@ -469,11 +478,11 @@
     },
     {
       "stage": "tests/Program.cs",
-      "sha256": "6ff607bb3ec9042a903e4a422b00b976f9f55bb09eaf121a2f4ac4d172f7e515"
+      "sha256": "26c07035eb9b2a3549a4b877a41d6bb4cab89211a7e9002480f3473ad7498a20"
     },
     {
       "stage": "src/OwnershipBackingAdapter.cs",
-      "sha256": "dc4a755144e0537d14ca73b5b744f27069cc4e09d6aff516498e345db30c8416"
+      "sha256": "93a70ee17b2e8879a32dbf9135d0352ecbec7afe31108c52bb50f29c3b5fef86"
     },
     {
       "stage": "ownership/OwnershipCore.cs",
@@ -483,5 +492,6 @@
       "stage": "ownership/OwnershipBoundaries.cs",
       "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217"
     }
-  ]
+  ],
+  "increment": "OwnershipCore/project unchanged; adapter roots/LEA/registry added, old14/45 plus9/23"
 }

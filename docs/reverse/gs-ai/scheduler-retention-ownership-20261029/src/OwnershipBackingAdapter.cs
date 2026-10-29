@@ -1,7 +1,7 @@
 using Own = GsAiStaticRecovery.Ownership;
 // TEST-ONLY canonical object admission. Actual holder/strategy words are all in
 // the existing Fixture Backing. This does not implement allocation or lifetime.
-sealed class OwnershipBackingAdapter : Own.IOwnershipHolder {
+sealed class OwnershipBackingAdapter : Own.IOwnershipHolder, Own.IOwnershipRoots {
  readonly Backing memory; readonly Actor actor;
  readonly Dictionary<ulong, View> views = new();
  public int NoOpCalls { get; private set; }
@@ -15,6 +15,16 @@ sealed class OwnershipBackingAdapter : Own.IOwnershipHolder {
  public void WriteCurrentA8(Own.IOwnershipStrategy? value){CheckActor();memory.U(unchecked(actor.Address+0xef8+0xa8),Address(value));}
  public void WriteBaselineB0(Own.IOwnershipStrategy? value){CheckActor();memory.U(unchecked(actor.Address+0xef8+0xb0),Address(value));}
  public void Restore()=>Own.OwnershipCore.RestoreBaseline58B2A4(this);
+ public void Switch(int index)=>Own.OwnershipCore.SwitchCurrent58B248(this,index,this);
+ public Own.IOwnershipGlobalAddress ReadGlobal58B278(){CheckActor();return new Global(this,memory.ReadU64(0x1e8e4c8));}
+ sealed class Global(OwnershipBackingAdapter owner,ulong address):Own.IOwnershipGlobalAddress {
+  // The original instruction is LEA; do NOT dereference global+1308E8.
+  public Own.IOwnershipRegistry RegistryAddressAt(long offset)=>new Registry(owner,unchecked(address+(ulong)offset));
+ }
+ sealed class Registry(OwnershipBackingAdapter owner,ulong address):Own.IOwnershipRegistry {
+  public Own.IOwnershipStrategy? ReadStrategyAtByteOffset(long offset){owner.CheckActor();return owner.Resolve(owner.memory.ReadU64(unchecked(address+(ulong)offset)));}
+ }
+
  sealed class View(OwnershipBackingAdapter owner,Strategy strategy):Own.IOwnershipStrategy {
   public readonly OwnershipBackingAdapter Owner=owner;public readonly Strategy Strategy=strategy;
   public Own.IOwnershipVTable ReadVtable00(){Owner.Check(Strategy);return new Table(Owner,Owner.memory.ReadU64(Strategy.Address));}
