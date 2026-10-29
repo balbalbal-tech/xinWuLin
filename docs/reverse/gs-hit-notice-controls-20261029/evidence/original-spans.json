@@ -1,0 +1,57 @@
+{
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalElfBytes": 26589960,
+  "originalExecuted": false,
+  "spans": [
+    {
+      "name": "weighted-three-slot-selection",
+      "start": "0x5e1f5c",
+      "endExclusive": "0x5e2021",
+      "length": 197,
+      "originalBytesSha256": "5b50ca787de007f546eca2063bc20f042e6ed0b6187ffa269fae561d925abc08",
+      "asmSha256": "f25a48dc06c4cdd9f8b4c19a3e59c9bdf20055245b41efb87aaa484247bd2c31",
+      "component": "selector",
+      "assemblyPath": "evidence/selector.asm"
+    },
+    {
+      "name": "retirement",
+      "start": "0x5e1db8",
+      "endExclusive": "0x5e1f5c",
+      "length": 420,
+      "originalBytesSha256": "17075e1c677e1b3bf97bcd5bbc938c4cd56c7260ad445fa9f14b7d68c0b45208",
+      "asmSha256": "5f7a96e50a5d192c7fe957ac6e2644c46e5373e43460e712f412f7a9e56a01f0",
+      "component": "retirement",
+      "assemblyPath": "evidence/retirement.asm"
+    },
+    {
+      "name": "target-update",
+      "start": "0xe09c58",
+      "endExclusive": "0xe09d92",
+      "length": 314,
+      "originalBytesSha256": "1078d3660844b6a0c6891d96a407e54a9d34ffb10defd17bb06d5e748dbb1892",
+      "asmSha256": "736111317011db781210fb2cdd67615afa2cc2076dd5e074677f9a4043952014",
+      "component": "handler",
+      "assemblyPath": "evidence/handler.asm"
+    },
+    {
+      "name": "ai-skill-notification",
+      "start": "0x58ba7e",
+      "endExclusive": "0x58bcae",
+      "length": 560,
+      "originalBytesSha256": "73de5f02ae962e971bbdb9d9868d609dc9cee1b069b6d5cd120b8909e846c2e1",
+      "asmSha256": "cc5149cc6e10b5d7dd1311f2585aa5699ade1ca8c1e1d47871c093e754d11996",
+      "component": "notice",
+      "assemblyPath": "evidence/notice.asm"
+    },
+    {
+      "name": "ai-slot8-router",
+      "start": "0xe08d96",
+      "endExclusive": "0xe09052",
+      "length": 700,
+      "originalBytesSha256": "6d1d512c2a4deb9eeba327c0dd8b343763e00f0f1993d008e8fef28bd424a5eb",
+      "asmSha256": "8c45d796433ca1b87852cefc7bd0c2a054fd9da0353b4dacb215ba3d8dca53e9",
+      "component": "router",
+      "assemblyPath": "evidence/router.asm"
+    }
+  ]
+}

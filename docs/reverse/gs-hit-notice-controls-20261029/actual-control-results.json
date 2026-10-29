@@ -1,0 +1,157 @@
+{
+  "scope": "Five separately executed recovered controls, not one composed gameplay chain",
+  "projectLayout": "Repo-relative projects prepared by link-path-only conversion, not rerun for packaging; C# source and Program bytes exactly match actual successful compilations",
+  "results": [
+    {
+      "component": "selector",
+      "actual": {
+        "status": "PASS_SOURCE_WEIGHTED_THREE_SLOT_INTEGER_READ_ORDER_ONLY",
+        "scenarios": 20,
+        "checks": 25,
+        "cases": [
+          "empty slots return zero without final index read",
+          "one positive slot",
+          "greatest weighted score not latest slot",
+          "equal scores retain earlier slot",
+          "nonpositive indexes do not qualify",
+          "positive index zero score does not qualify",
+          "positive index negative score does not qualify",
+          "modifier minus100 zeros score",
+          "negative base and below-minus100 modifier",
+          "signed short minimum not unsigned",
+          "signed short maximum",
+          "int32 product wraps before division",
+          "intMin product with100 wraps to zero",
+          "negative fractional quotient truncates toward zero",
+          "positive fractional quotient truncates to zero",
+          "selected index is reread after complete scan",
+          "missing base is required even when index zero",
+          "missing modifier read before index",
+          "missing index follows score reads",
+          "NEW null managed boundary"
+        ]
+      },
+      "seconds": 3.036508593999315,
+      "buildExit": 0,
+      "testExit": 0,
+      "sourcePath": "src/WeightedTargetSelector.cs",
+      "sourceSha256": "587cb13f28ca23d57403354fb5ac0e73fc5e082bd598428282c9be51b4edc73f",
+      "testPath": "tests/selector/Program.cs",
+      "testSha256": "cf834ba04f508470b0affc22c869a18c7ee8961d56eadc817431bca6da88d5c8",
+      "actualReceiptSha256": "541911b32bcf0697b57f564afd6629a84607af70f7b2836c63fad3f30f552995",
+      "exactCompiledSourceAndTests": true,
+      "newProjectLayoutExecuted": false,
+      "hostExecuted": false,
+      "originalProgramExecuted": false
+    },
+    {
+      "component": "retirement",
+      "actual": {
+        "status": "PASS_CONTROL_ORDER_ONLY",
+        "caseCount": 15,
+        "checks": 20,
+        "cases": [
+          "empty-no-global-access",
+          "negative-index-no-clear",
+          "missing-pool-entry-clear-order",
+          "world-short-circuit",
+          "action5-short-circuit",
+          "action6-short-circuit",
+          "inclusive270-and800",
+          "age271-skips-distance",
+          "signed-frame-wrap",
+          "distance801-clears",
+          "distance-negative-clears",
+          "distance-required-no-default",
+          "score-write-exception-no-rollback",
+          "fresh-owner-and-index-before-distance",
+          "first-index-admission-does-not-capture-second"
+        ]
+      },
+      "seconds": 3.4129900800035102,
+      "buildExit": 0,
+      "testExit": 0,
+      "sourcePath": "src/WeightedTargetRetirement.cs",
+      "sourceSha256": "17fe4e99fba45e98a3b69e34a3afdcfa2451acac6205691675b22de25fd4f554",
+      "testPath": "tests/retirement/Program.cs",
+      "testSha256": "bd121e472af836cd1dfac7de66cfc32a51f86f846d358ca568c16732e39f2660",
+      "actualReceiptSha256": "fab4919ce0da296286692bff509ebc1520eb424b7c3d94775a69ceb910333b5a",
+      "exactCompiledSourceAndTests": true,
+      "newProjectLayoutExecuted": false,
+      "hostExecuted": false,
+      "originalProgramExecuted": false
+    },
+    {
+      "component": "handler",
+      "actual": {
+        "status": "PASS",
+        "cases": 12,
+        "checks": 24,
+        "scope": "ORIGINAL_FIXED_HANDLER_CONTROL_ONLY_NO_FACING_NO_HOST"
+      },
+      "seconds": 3.579382234995137,
+      "buildExit": 0,
+      "testExit": 0,
+      "sourcePath": "src/HitTargetHandler.cs",
+      "sourceSha256": "d1f848f1fcaf83cbce55c1a88ba1cece69b2562f84b36c5583d8e5d206833dba",
+      "testPath": "tests/handler/Program.cs",
+      "testSha256": "3895cbb347558c68995831d9c86ab05d0ee95e405904803b5cd782e8de2e876a",
+      "actualReceiptSha256": "78ab757a72b0e77a8224972bb786162a777d1f884acb7478c75cfe3981a8d6ff",
+      "exactCompiledSourceAndTests": true,
+      "newProjectLayoutExecuted": false,
+      "hostExecuted": false,
+      "originalProgramExecuted": false
+    },
+    {
+      "component": "notice",
+      "actual": {
+        "status": "PASS",
+        "cases": 14,
+        "checks": 23,
+        "scope": "ORIGINAL_NOTICE_GATE_CONTROL_ONLY_REQUIRED_SLOT8_NO_HOST"
+      },
+      "seconds": 3.2670781910055666,
+      "buildExit": 0,
+      "testExit": 0,
+      "sourcePath": "src/AttackNoticeGate.cs",
+      "sourceSha256": "4939e339b14cbd967061ef6bfc5bef2d4c025121ffd5699d5afe35cdfc308c1a",
+      "testPath": "tests/notice/Program.cs",
+      "testSha256": "0e037ed986ba6d6cbac8c94beb7b06e00c5fbad30098f9a31974944f8a01dbd3",
+      "actualReceiptSha256": "01d1824d3e6c817d96116ee2dd9c65d47fc18e298dafd27f2d3763715ef61806",
+      "exactCompiledSourceAndTests": true,
+      "newProjectLayoutExecuted": false,
+      "hostExecuted": false,
+      "originalProgramExecuted": false
+    },
+    {
+      "component": "router",
+      "actual": {
+        "status": "PASS",
+        "cases": 13,
+        "checks": 26,
+        "scope": "ORIGINAL_SLOT8_ROUTER_CONTROL_REQUIRED_MEMBER_NO_HOST"
+      },
+      "seconds": 3.119920044999162,
+      "buildExit": 0,
+      "testExit": 0,
+      "sourcePath": "src/AiEventRouter.cs",
+      "sourceSha256": "5d4db2585f4bfe627fff4a57d0870185d0fb3643a4438422c19df4cacd5a01c2",
+      "testPath": "tests/router/Program.cs",
+      "testSha256": "acb6ca79ae8a229bf9ef811cb498915f2e0651c101d9b747797782cdadf781e2",
+      "actualReceiptSha256": "efc76a8815fecf9ea71d8205d79b6568637608b3d2984b4401d54aca0651e1a0",
+      "exactCompiledSourceAndTests": true,
+      "newProjectLayoutExecuted": false,
+      "hostExecuted": false,
+      "originalProgramExecuted": false
+    }
+  ],
+  "failuresPreserved": [
+    {
+      "component": "handler",
+      "generation": "run-preparation-r1",
+      "result": "compile FAIL CS0266/CS1662 test UID lambda int literal",
+      "fix": "Only test8\u21928u; actual success is r2",
+      "productCodeChanged": false
+    }
+  ]
+}
