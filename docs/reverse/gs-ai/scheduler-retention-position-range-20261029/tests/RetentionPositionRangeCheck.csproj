@@ -1,0 +1,67 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/RetentionBridge.cs" />
+    <Compile Include="../src/TickBridge.PositionComposition.cs" />
+    <Compile Include="../src/RetainedRangeBridge.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CommandQueueCore.cs" Link="Recovered/1193a9117c49e1cd_CommandQueueCore.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/PositionCore.cs" Link="Recovered/124866d65a72df72_PositionCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/GateBoundaries.cs" Link="Recovered/13964d6f017631ca_GateBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/15b937158ac87c13_FrameRoots.cs" Link="Recovered/15b937158ac87c13_FrameRoots.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/16dcbab0b6e2c735_Fixture.cs" Link="Recovered/16dcbab0b6e2c735_Fixture.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/RelatedObjectCore.cs" Link="Recovered/176644f478af8b5a_RelatedObjectCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/RegionUidCore.cs" Link="Recovered/32d69210239d45c0_RegionUidCore.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/3acf143edd8657eb_Mode0Lookup.cs" Link="Recovered/3acf143edd8657eb_Mode0Lookup.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/45405778a4be1876_OrdinaryRelationCore.cs" Link="Recovered/45405778a4be1876_OrdinaryRelationCore.cs" />
+    <Compile Include="../../current-range-companion/reused/PredicateBoundaries.cs" Link="Recovered/PredicateBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/5939696753dd9a3d_SearchBoundaries.cs" Link="Recovered/5939696753dd9a3d_SearchBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/5b2ff12baf17b320_RelationBoundaries.cs" Link="Recovered/5b2ff12baf17b320_RelationBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/61e5c727744a8e77_SearchIndexLeaf.cs" Link="Recovered/61e5c727744a8e77_SearchIndexLeaf.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CandidateGateCore.cs" Link="Recovered/65cd5dfe46a6608c_CandidateGateCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/UidBoundaries.cs" Link="Recovered/663426f6c6eaaaa6_UidBoundaries.cs" />
+    <Compile Include="../../current-range-companion/reused/RecursivePredicateCore.cs" Link="Recovered/RecursivePredicateCore.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/NativeBoundaries.cs" Link="Recovered/6c96d9d3e5c04f12_NativeBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/849e068ba8264786_ContextReadMap.cs" Link="Recovered/849e068ba8264786_ContextReadMap.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/88fb8d10cb931c82_Storage.cs" Link="Recovered/88fb8d10cb931c82_Storage.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/RecoveredAiScalarLeaves.cs" Link="Recovered/910e8e33562f3d34_RecoveredAiScalarLeaves.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/PositionBoundaries.cs" Link="Recovered/9482eb7a5be86d57_PositionBoundaries.cs" />
+    <Compile Include="../../current-range-companion/src/CurrentRangeCore.cs" Link="Recovered/CurrentRangeCore.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/src/DriverRegions.cs" Link="Recovered/DriverRegions.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/7f12cbe9112ab8d7_KSkillLeaves.cs" Link="Recovered/KSkillLeaves.cs" />
+    <Compile Include="../../current-range-companion/src/RangeBoundaries.cs" Link="Recovered/RangeBoundaries.cs" />
+    <Compile Include="../../current-range-companion/reused/RecoveredEffectDispatchLeaves.cs" Link="Recovered/RecoveredEffectDispatchLeaves.cs" />
+    <Compile Include="../../scheduler-tick-portable-20261029/package/src/Scheduler.cs" Link="Recovered/Scheduler.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/SkillMapFind.cs" Link="Recovered/SkillMapFind.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/SkillTypeQuery.cs" Link="Recovered/SkillTypeQuery.cs" />
+    <Compile Include="../../timing-integer-slot20-portable-20261029/packages/slot20-reconstructed-20261029/src/Slot20.cs" Link="Recovered/Slot20.cs" />
+    <Compile Include="../../driver-supported-route-portable-20261029/package/src/SupportedRoute.cs" Link="Recovered/SupportedRoute.cs" />
+    <Compile Include="../../current-range-companion/reused/CommandBoundaries.cs" Link="Recovered/CommandBoundaries.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/RecoveredAiCategoryLeaves.cs" Link="Recovered/aaac9373c29c073b_RecoveredAiCategoryLeaves.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/c743e7a949883e99_ActiveSearchCore.cs" Link="Recovered/c743e7a949883e99_ActiveSearchCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/TemplateLookup.cs" Link="Recovered/c9d423a9dd0b9f1b_TemplateLookup.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/ActiveAttack2Core.cs" Link="Recovered/e710eef2024f6913_ActiveAttack2Core.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CommandProducerCore.cs" Link="Recovered/ec5bdcf1d5bea4ff_CommandProducerCore.cs" />
+    <None Include="../../mode0-frame-skill-portable/data/12be55938d8ecde3_initial-table.json" Link="initial-table.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scheduler-tick-portable-20261029/package/evidence/source.json" Link="native-tables.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
