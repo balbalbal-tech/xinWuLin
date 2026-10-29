@@ -47,6 +47,8 @@ public partial class NewConfiguredWorldMain:Node
         // Keep recovery controls reachable independently of an arbitrarily long diagnostic.
         var header=new VBoxContainer{Theme=Ui.MakeTheme()};canvas.AddChild(header);
         header.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopWide);header.OffsetLeft=12;header.OffsetRight=-12;header.OffsetTop=12;
+        // NEW source HUD occupies the original top-left; retain diagnostics on the right.
+        header.AnchorLeft=.45f;header.OffsetLeft=12;
         var actions=new HFlowContainer{SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};header.AddChild(actions);
         var mapButton=new Button{Text="世界地图 (M)"};actions.AddChild(mapButton);mapButton.Pressed+=()=>{if(ready&&PlayerHealthAllowsAction){CloseNpc();worldMap.Toggle();}};
         var reconnect=new Button{Text="重新连接"};actions.AddChild(reconnect);reconnect.Pressed+=Connect;
@@ -62,6 +64,7 @@ public partial class NewConfiguredWorldMain:Node
         manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail,()=>FieldManualEntryAllowsIssue&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck)&&(!SourceTalkFamilyEnabled||HasTalkFamilyRosterAck));
         CreateGenericTalk1204(canvas);CreateTalkFamily(canvas);CreateKillTask(canvas);
         CreateFieldAiNotice(canvas,header.Theme);CreatePlayerHealthView(canvas,header.Theme);CreateBasicAttackBar(canvas,header.Theme);
+        CreateSourceHud(canvas);
         Connect();
     }
     private static byte[] ReadBounded(string path,int maximum)
@@ -122,7 +125,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        TickPlayerHealth();TickNpcApproach();TickFieldAi();TickClickAttack();RefreshBasicAttackBar();
+        TickPlayerHealth();TickNpcApproach();TickFieldAi();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if(PlayerHealthEnabled&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}

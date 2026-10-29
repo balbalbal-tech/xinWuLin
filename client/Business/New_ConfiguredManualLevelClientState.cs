@@ -21,6 +21,11 @@ public sealed class NewConfiguredManualLevelClientState
  private string ExpectedProfile=>talkFamily?NewConfiguredTalkFamily.Mode:genericTalk1204?NewGenericTalk1204Protocol.Mode:NewConfiguredManualLevelProtocol.StorageProfile;
  private string ExpectedNotice=>killTask?NewConfiguredKillTaskTransport.ManualLevelNotice:talkFamily?NewConfiguredTalkFamily.ManualLevelNotice:genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice;
  // Never source this owner from HUD metadata or an unvalidated reply. A new position requires a new current-scope Read.
+ // Presentation only: a same-owner accepted ledger may predate the current movement revision.
+ // It never grants Open/Confirm authority; callers label it as last server-confirmed.
+ public NewManualLevelState? DisplayState(NewManualClientContext c)=>Current(c)&&Last is{} s&&
+  s.Scope.CharacterId==character&&s.Scope.Connection==c.ServerConnection&&s.Scope.MapId==c.MapId&&
+  s.Scope.MapEpoch==c.MapEpoch&&s.Scope.WorldRevision<=c.WorldRevision?s:null;
  public string? AuthenticatedCharacterId(NewManualClientContext c)=>Current(c)&&Last is{} s&&s.Scope.Connection==c.ServerConnection&&s.Scope.MapId==c.MapId&&s.Scope.MapEpoch==c.MapEpoch&&s.Scope.WorldRevision==c.WorldRevision?s.Scope.CharacterId:null;
  // Entry changes retire only reads; written Open/Confirm outcomes retain normal reconciliation.
  // The bounded association is scoped to this authenticated connection, not an arbitrary stale ID grant.

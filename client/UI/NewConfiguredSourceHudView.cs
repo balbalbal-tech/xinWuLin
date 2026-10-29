@@ -1,0 +1,56 @@
+using Godot;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.UI;
+
+// Original NGUI MainWindow hierarchy/artwork; NEW bindings to this profile's
+// accepted state only. This is not the later Unity UGUI placeholder MainWindow.
+public partial class NewConfiguredSourceHudView : Control
+{
+ private SourcePrefabView source=null!;
+ private bool menuOpen;
+ private Button upgrade=null!,map=null!;
+ public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
+ public void Configure(Action openMap,Action openUpgrade)
+ {
+  source=SourcePrefabView.Create(this,"LegacyMainWindow",exclusiveTextureLifetime:true);
+  source.RetainOnlySubtrees("PlayerHud","$BasicBtn","$menuBtn","$menuGo","$WorldMapBtn","$Manuallevelup");
+  foreach(var (_,button) in source.Buttons())
+  {button.Disabled=true;button.MouseFilter=MouseFilterEnum.Stop;button.TooltipText="当前服务器模式尚未接入此功能";}
+  foreach(string name in new[]{"$time","$myJlSlider","$myJYSlider","$WorldLevel"})source.SetVisible(name,false);
+  var portrait=source.Object("PlayerHud") is{} player?SourcePrefabView.ChildNamed(player,"head"):null;if(portrait is not null)portrait.Hide();
+  source.SetText("$playerName","角色 · 服务端数据");
+  source.SetText("$mpLbl","未接入");SetGauge("$myMpSlider/fg",null);
+  // The original exp bar represents level-table experience. NEW manual spendable
+  // experience is not that quantity, so do not fabricate a percentage from it.
+  SetGauge("$expSlider/Foreground",null);
+  // This retained menu is inactive in the serialized prefab and overlaps the
+  // active map control. NEW adapter activation places it 110 design pixels below.
+  source.Object("$menuBtn")!.Position+=new Vector2(0,110);
+  Bind("$menuBtn",()=>SetMenu(!menuOpen),"SourceHudMenu");
+  map=Bind("$WorldMapBtn",openMap,"SourceHudWorldMap");
+  upgrade=Bind("$Manuallevelup",openUpgrade,"SourceHudManualUpgrade");
+  SetMenu(false);Present(false,null,null,false,false);
+ }
+ private Button Bind(string member,Action action,string name)
+ {
+  var button=source.Bind(member,action,name)??throw new InvalidDataException("source_hud_button_missing:"+member);
+  button.Disabled=false;button.TooltipText="";return button;
+ }
+ private void SetMenu(bool open)
+ {menuOpen=open;source.SetVisible("$menuGo",open);source.SetVisible("$opened",open);source.SetVisible("$closed",!open);}
+ private void SetGauge(string path,double? value)
+ {
+  var image=source.At<SourcePrefabImage>(path)??throw new InvalidDataException("source_hud_gauge_missing:"+path);
+  image.Visible=value.HasValue;if(value is{} fraction)source.SetFill(path,fraction);
+ }
+ public void Present(bool admitted,NewPlayerHealthState? hp,NewManualLevelState? ledger,bool canMap,bool canUpgrade)
+ {
+  Visible=admitted;if(!admitted){SetMenu(false);return;}
+  source.SetText("$hpLbl",hp is null?"未同步":$"{hp.Hp}/{hp.MaxHp}");
+  SetGauge("$myHpSlider/fg",hp is null?null:(double)hp.Hp/hp.MaxHp);
+  source.SetText("$HeroLevel",ledger is null?"—":ledger.DerivedLevel.ToString());
+  source.SetText("$lblexp",ledger is null?"经验未同步":$"可用 {ledger.Available}");
+  var exp=source.Object("exp_bar");if(exp is not null)exp.TooltipText=ledger is null?"尚未收到服务端存档":$"上次服务端确认：累计 {ledger.Earned}，已花费 {ledger.Spent}，可用 {ledger.Available}。NEW 手动升级成本：{ledger.NextCost?.ToString()??"已达上限"}；不是原版自动升级经验百分比。";
+  map.Disabled=!canMap;upgrade.Disabled=ledger is null||!canUpgrade;
+ }
+}
