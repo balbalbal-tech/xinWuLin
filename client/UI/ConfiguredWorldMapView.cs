@@ -12,6 +12,8 @@ namespace Jianxia2.Client.UI;
 public partial class ConfiguredWorldMapView : Control
 {
     public event Action<WorldMapPortalSelection>? PortalWalkRequested;
+    public event Action<WorldMapNpcWalkSelection>? NpcWalkRequested;
+    public bool CurrentNpcRequest(WorldMapNpcWalkSelection request)=>_state.CurrentNpcRequest(request);
     public event Action<bool>? OpenChanged;
     public bool IsOpen => _state.IsOpen;
     private readonly WorldMapWindowState _state = new();
@@ -64,7 +66,7 @@ public partial class ConfiguredWorldMapView : Control
             Callable.From(() => { if (Current(generation) && IsInsideTree()) BuildWindow(); }).CallDeferred();
         };
     }
-    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
         bool wasOpen = IsOpen;
@@ -244,11 +246,28 @@ public partial class ConfiguredWorldMapView : Control
         var next = Ui.Button("下一页", () => { if (!Current(generation)) return; _npcPage++; BuildWindow(); }); next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
         var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
         _content.AddChild(npcList);
-        foreach (var npc in npcs.Skip(_npcPage * NpcPageSize).Take(NpcPageSize))
+        var visibleNpcs=npcs.Skip(_npcPage * NpcPageSize).Take(NpcPageSize).ToArray();
+        foreach (var npc in visibleNpcs)
         {
             int item = npcList.AddItem($"{(npc.Monster ? "怪" : "NPC")} · {npc.Name}  [{npc.SpawnId}]   X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
-            npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + "\n原始配置坐标，不代表怪物当前存活位置。此列表不会自动寻路或发起攻击。");
+            npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + (npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
         }
+        var npcNotice=Ui.Wrap("NEW：左键本图NPC可走近；跨图仅查看配置。不会自动接取、提交或攻击。",15,Ui.Muted);npcNotice.Name="WorldMapNpcActionNotice";_content.AddChild(npcNotice);
+        // ItemClicked is explicit pointer input. ItemSelected/Select() during refresh
+        // deliberately do not become movement intents.
+        npcList.ItemClicked+=(index,at,button)=>
+        {
+            if(button!=(long)MouseButton.Left||!Current(generation)||index<0||index>=visibleNpcs.Length)return;
+            var row=visibleNpcs[(int)index];
+            if(row.MapId!=_state.CurrentMapId){npcNotice.Text="跨图NPC寻路尚未实现；请先通过传送入口到达该地图。";return;}
+            if(!row.SourceNpc||row.Monster){npcNotice.Text="该项不是来源NPC交互入口；怪物不自动攻击，传送点请使用上方入口。";return;}
+            if(_state.RequestNpc(row,generation) is{} request)
+            {
+                // The receiver may close this window synchronously. Consume the
+                // originating pointer first so it cannot also become a ground click.
+                npcList.AcceptEvent();NpcWalkRequested?.Invoke(request);
+            }
+        };
         if (npcs.Length == 0) npcList.AddItem("此地图暂无已导入NPC / 怪物配置；不代表原版地图没有实体。");
     }
     private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)

@@ -1,0 +1,14 @@
+# World-map NPC list: actual Main and Host verification
+
+## Result
+The unchanged normal Business scene authenticated the real named-character directory, selected existing Career 2 QingHeEr through original controls, and joined the character's persisted map 1. A real remote source NPC row gave the unsupported cross-map message without movement. A queued callback from the genuine closed local list could not issue movement. A new genuine local NPC 13154 row click started the ordinary authoritative approach and opened the existing source readonly menu. Escape dismissed it. No direct Move or NPC action invocation, fake roster/server reply, camera adjustment, teleport or range expansion was used.
+
+Run 3 passed 46 checks (32 unique) in 31.545 seconds; wrapper 43.39 seconds. Host and engine exited normally; engine log contains zero ERROR lines. Client SHA256 64e881b9e852df5c93088f22dad4a3af46d165b1d2bbea42088378b69d433c5f, Host 1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c. Final authoritative position (-22.194777332112377,-28.13236764246026) is within the unchanged 1.5 m task contact bound of source NPC 13154 (-23.374500274658203,-28.06679916381836). HP 100, no attack requests. This proves this one real route and the tested UI retirement boundaries, not every NPC route or Windows/GPU appearance.
+
+## Failure and narrow fix
+Run 1 failed after the original 40-second menu wait: closing the ItemList receiver let the same pointer continue to ground handling, replacing the intended NPC goal. The fix consumes the ItemList event before invoking the closing receiver. The final full Client rebuild passed in 110.53 seconds with 0 warnings/errors; an additional native component test verifies synchronous-close does not produce an unhandled ground press (18 checks). Failed run 1 proof is kept in a separate evidence package. Run 2 never created a run folder or started Host/engine because the disk floor failed. Exact canonical duplicate cleanup made room; no budget was relaxed. The fixture's previously omitted existing source icon atlas was added with verified bytes before run 3.
+
+## Inputs and portability
+The replay receives the source root, actual built Client and Host, canonical maps/UI assets and a terminal character-directory save explicitly. Source save is the legitimate directory creation/travel episode, copied byte-for-byte, not a legacy migration or fabricated character. The client includes corrected settled-arrival GoTo/budget and the five world-map NPC files; selection-retirement changes are excluded. The supplied probe/replay.py supports the original command in budget.json and preflight-only mode. It enforces independent resource copies and disk/runtime budgets.
+
+Generated menu capability fields are redacted from the published JSON, with raw digest and exact redaction paths retained. Raw source, outputs, logs and saves remain in the terminal run for local independent auditing.

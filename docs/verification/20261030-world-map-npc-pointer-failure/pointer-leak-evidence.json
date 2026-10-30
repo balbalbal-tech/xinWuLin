@@ -1,0 +1,328 @@
+{
+  "passed": false,
+  "client": "6e11e77ac3c5f944acf9e4f17d341c155c261fc4a4b26a04ca74dda43a6bb6eb",
+  "events": [
+    {
+      "at": 14.96,
+      "kind": "world-map-npc-before-click",
+      "value": {
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 6,
+          "Revision": 10,
+          "X": 63.86667251586914,
+          "Z": -40.53333282470703
+        },
+        "row": {
+          "MapId": 1,
+          "SpawnId": 13154,
+          "Name": "\u5c11\u6797\u65b9\u4e08\u7384\u6148",
+          "X": -23.374500274658203,
+          "Z": -28.06679916381836,
+          "Monster": false,
+          "Presentation": "\u6a21\u578b\u672a\u786e\u8ba4\u65f6\u7528\u65e0\u8d56\u5360\u4f4d",
+          "SourceNpc": true,
+          "EntityId": 100013154,
+          "PrototypeId": 1001,
+          "SourceRecordSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17"
+        },
+        "sourceIndex": 0,
+        "revision": 10
+      }
+    },
+    {
+      "at": 14.988,
+      "kind": "input-state",
+      "value": {
+        "label": "exact source NPC13154 row before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(833.00006, 565.49994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel/@MarginContainer@1219/@VBoxContainer@1220/@HBoxContainer@1226/@VBoxContainer@1233/WorldMapNpcList",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(296, 549), (1102, 260)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel/@MarginContainer@1219/@VBoxContainer@1220/@HBoxContainer@1226/@VBoxContainer@1233",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 102), (1102, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel/@MarginContainer@1219/@VBoxContainer@1220/@HBoxContainer@1226",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 102), (1356, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel/@MarginContainer@1219/@VBoxContainer@1220",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel/@MarginContainer@1219",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@1218",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 15.124,
+      "kind": "input-state",
+      "value": {
+        "label": "exact source NPC13154 row after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(833.00006, 565.49994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 10,
+        "queuedMove": "(64.74555969238281, -41.43166732788086)",
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.204,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 215,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 3,
+          "CommandSequence": 1,
+          "Phase": 1,
+          "X": 63.28626371588198,
+          "Z": -40.21112581105996
+        },
+        "clip": "idle",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.272,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 216,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 6,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 63.659235678571626,
+          "Z": -40.52307607502523
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.304,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 217,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 8,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 63.990917978021905,
+          "Z": -40.80049205053173
+        },
+        "clip": "run",
+        "pending": 5,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.34,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 218,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 9,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 64.15255164357272,
+          "Z": -40.93568093784283
+        },
+        "clip": "run",
+        "pending": 6,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.376,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 219,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 10,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 64.39663117057754,
+          "Z": -41.13982677317208
+        },
+        "clip": "run",
+        "pending": 5,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.44,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 221,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 11,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 64.62965082197948,
+          "Z": -41.334722231907726
+        },
+        "clip": "run",
+        "pending": 5,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.512,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 223,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 4,
+            "MapId": 1,
+            "MapEpoch": 6
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 13,
+          "CommandSequence": 2,
+          "Phase": 2,
+          "X": 64.74555969238281,
+          "Z": -41.43166732788086
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    }
+  ],
+  "note": "Original UI pointer closes list; same click later creates ground goal64.7456,-41.4317 rather than configured NPC-23.3745,-28.0668. Raw engine/save retained; source icon absent in first QA closure is separate."
+}

@@ -1,0 +1,22 @@
+PASS 1 open exact current map
+PASS 2 same-map original catalog row becomes local intent
+PASS 3 captured and actual authoritative roster exact match accepted
+PASS 4 monster and portal not inferred NPC from !Monster
+PASS 5 same-valued fabricated row not original catalog reference
+PASS 6 replaced spawn generation rejected
+PASS 7 dead actual NPC rejected
+PASS 8 retired connection/world or unadmitted life rejects
+PASS 9 map epoch and map identity both strict
+PASS 10 exact source mismatch Portal/101/来源NPC
+PASS 11 exact source mismatch Monster/101/来源NPC
+PASS 12 exact source mismatch Npc/999/来源NPC
+PASS 13 exact source mismatch Npc/101/来源NPC
+PASS 14 exact source mismatch Npc/101/另名
+PASS 15 exact source mismatch Npc/101/来源NPC
+PASS 16 exact source mismatch Npc/101/来源NPC
+PASS 17 programmatic render refresh retires old callback generation
+PASS 18 close retires pending list intent
+PASS 19 catalog replacement retires old view even same rows
+PASS 20 remote map never creates local walk intent
+PASS 21 new epoch closes and retires world map
+WORLD_MAP_NPC_PURE 21 PASS; no movement or network executed

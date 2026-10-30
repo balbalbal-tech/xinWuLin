@@ -1,0 +1,22 @@
+{
+  "commit": "7dfc795233f76ef95c57837eb7ddc7b65eb482b7",
+  "existing": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha": "11e73a192505c5326f94cbd64a75d513148bf3ca"
+    },
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "sha": "729c430aec4ce975702d2a6d2053460169c62fd3"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "sha": "90325899e5a469f12b1f37f4b6804a3152a9879f"
+    }
+  ],
+  "newPathsAbsent": [
+    "client/Business/New_ConfiguredWorldMain.WorldMapNpc.cs",
+    "client/Business/New_WorldMapNpcAdmission.cs"
+  ],
+  "verification": "Existing remote blob SHAs match corrected-settled local baseline; new file absence verified against fixed-ref Business directory listing."
+}

@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual original world texture preserved
+PASS 2 actual NPC/portal/monster rows populated
+PASS 3 programmatic select/selection signal never issues walk
+PASS 4 right pointer does not issue walk
+PASS 5 portal row is not treated as NPC
+PASS 6 monster row never issues attack or NPC walk intent
+PASS 7 real left pointer emits only exact NPC/view/epoch local identity
+PASS 8 old closed-list callback cannot repeat action
+PASS 9 remote row gives explicit unsupported cross-map message with no intent
+PASS 10 same catalog refresh retires old callback generation
+PASS 11 map epoch transition closes list and rejects late callback
+PASS 12 fresh epoch requires fresh visible row click
+PASS 13 Escape closes input surface
+PASS 14 first NPC page has bounded60 rows
+PASS 15 real next-page click retires queued old ItemClicked before disposal
+PASS 16 second page contains exact remaining source row
+PASS 17 fresh second-page actual pointer maps exact source ID not prior index
+PASS 18 same valid pointer consumed before synchronous receiver close, no unhandled ground press
+WORLD_MAP_NPC_NATIVE 18 PASS; view-only actual pointer no network or movement

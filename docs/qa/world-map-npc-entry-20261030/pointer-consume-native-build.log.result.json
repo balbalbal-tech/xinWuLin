@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 331312,
+  "peak_process_rss_kib": 184440,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/ui-world-map-npc/overlay/tests/WorldMapNpcInputReview/WorldMapNpcHarness.csproj",
+    "-t:Rebuild",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-world-map-npc/stage/client/.godot/mono/temp/bin/Debug",
+    "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+    "--nologo"
+  ]
+}

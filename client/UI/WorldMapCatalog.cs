@@ -6,7 +6,9 @@ public sealed record WorldMapCatalogMap(uint Id, string Name, uint ResourceMapId
 public sealed record WorldMapCatalogPortal(string Key, uint SourceMapId, uint SpawnId, string Name,
     double X, double Z, uint TargetMapId, string Provenance = "原版传送点", bool Available = true, string AvailabilityCode = "");
 public sealed record WorldMapCatalogNpc(uint MapId, uint SpawnId, string Name, double X, double Z,
-    bool Monster = false, string Presentation = "");
+    bool Monster = false, string Presentation = "", bool SourceNpc = false, uint EntityId = 0, uint PrototypeId = 0, string SourceRecordSha256 = "");
+// Local view intent only, never a wire capability or caller-selected destination.
+public sealed record WorldMapNpcWalkSelection(WorldMapCatalog Catalog,WorldMapCatalogNpc Npc,long OwnerEpoch,long ViewGeneration);
 public sealed record WorldMapPortalSelection(string Key, uint SourceMapId, uint SpawnId, long OwnerEpoch);
 public sealed record WorldMapRegion(uint MapId, double X, double Y, double Width, double Height);
 
@@ -33,7 +35,8 @@ public sealed class WorldMapCatalog
             portalRows.Select(x => x.Key).Distinct(StringComparer.Ordinal).Count() != portalRows.Length)
             throw new ArgumentException("world_map_portals");
         if (npcRows.Any(x => !ids.Contains(x.MapId) || x.SpawnId == 0 || string.IsNullOrWhiteSpace(x.Name) || !Finite(x.X, x.Z)) ||
-            npcRows.Select(x => (x.MapId, x.SpawnId)).Distinct().Count() != npcRows.Length)
+            npcRows.Select(x => (x.MapId, x.SpawnId)).Distinct().Count() != npcRows.Length ||
+            npcRows.Any(x=>x.SourceNpc&&(x.Monster||x.EntityId==0||x.PrototypeId==0||x.SourceRecordSha256 is not{Length:64}||!x.SourceRecordSha256.All(char.IsAsciiHexDigit))))
             throw new ArgumentException("world_map_npcs");
         Revision = revision; Maps = Array.AsReadOnly(mapRows); Portals = Array.AsReadOnly(portalRows); Npcs = Array.AsReadOnly(npcRows);
         _maps = new System.Collections.ObjectModel.ReadOnlyDictionary<uint, WorldMapCatalogMap>(mapRows.ToDictionary(x => x.Id));
@@ -89,6 +92,15 @@ public sealed class WorldMapWindowState
         if (!IsOpen || Catalog?.Find(mapId) is null) return false;
         SelectedMapId = mapId; ViewGeneration++; return true;
     }
+    public WorldMapNpcWalkSelection? RequestNpc(WorldMapCatalogNpc row,long viewGeneration)
+    {
+        if(!IsOpen||viewGeneration!=ViewGeneration||Catalog is null||SelectedMapId!=CurrentMapId||
+            row.MapId!=CurrentMapId||!row.SourceNpc||row.Monster||!Catalog.Npcs.Any(x=>ReferenceEquals(x,row)))return null;
+        return new(Catalog,row,OwnerEpoch,ViewGeneration);
+    }
+    public bool CurrentNpcRequest(WorldMapNpcWalkSelection request)=>IsOpen&&request.ViewGeneration==ViewGeneration&&
+        request.OwnerEpoch==OwnerEpoch&&ReferenceEquals(request.Catalog,Catalog)&&
+        RequestNpc(request.Npc,request.ViewGeneration) is not null;
     public WorldMapPortalSelection? RequestPortal(string key, uint sourceMapId, uint spawnId, long viewGeneration)
     {
         if (!IsOpen || viewGeneration != ViewGeneration || sourceMapId != SelectedMapId) return null;
