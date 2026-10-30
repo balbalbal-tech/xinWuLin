@@ -1,0 +1,47 @@
+{
+  "readyLogObserved": true,
+  "loopbackConnected": true,
+  "exitCode": 0,
+  "elapsedSeconds": 7.179528115000721,
+  "all31AssetPreflightPassed": true,
+  "mapUnavailableLines": [],
+  "scope": "Actual BusinessEntry/NewConfiguredWorldEntry Linux CLI; Windows BAT not run; no client Main, no gameplay session",
+  "noticeCorrect": true,
+  "schemaVersion": 11,
+  "initialMap": 25,
+  "saveProfile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+  "HostSha256": "9a14d7c479c1c41b4d32308fe30329f82dfb6e6022478d50340c2ea3e1c1ba34",
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 157.77,
+    "peak_group_rss_kib": 1809888,
+    "peak_process_rss_kib": 1376304,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/startup-notice/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "--disable-build-servers",
+      "-m:1"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 7.28,
+    "peak_group_rss_kib": 1216408,
+    "peak_process_rss_kib": 1189268,
+    "command": [
+      "python",
+      "recovery-2350/server/startup-notice/run_entry.py"
+    ]
+  },
+  "sourceDifference": {
+    "comparedSourceFiles": 2850,
+    "changed": [
+      "shared/New_ConfiguredManualLevelProtocol.cs"
+    ],
+    "onlyChange": "Notice human-readable sentence; no mode/profile/schema validation/compatibility change"
+  },
+  "noticeChange": "Only manual-level human-facing Notice: selected profile fresh-save requirement, ordinary mode schema11; mode/profile/save identity and compatibility checks unchanged."
+}

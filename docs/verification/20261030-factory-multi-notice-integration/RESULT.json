@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "scope": "Clean source-only same-tree full Client and Host Rebuild integration, not gameplay/Main/TCP/Windows acceptance",
+  "sourceInputCount": 3261,
+  "sourceInputBytes": 66716967,
+  "stageBytesAfterBuild": 259393331,
+  "copiedMaps": false,
+  "copiedOldBuildOutputs": false,
+  "baselineSelection": "client/components from ui-prefab-factory/full-client; server-business/server/runtime/shared/config from server/multi-retaliator/stage; exact Notice source overlay; four project-linked external source files supplemented from same server baseline",
+  "sourceConflicts": 18,
+  "receipts": {
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 107.22,
+      "peak_group_rss_kib": 3523868,
+      "peak_process_rss_kib": 3337328,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-factory-multi-notice/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 158.52,
+      "peak_group_rss_kib": 1858352,
+      "peak_process_rss_kib": 1426912,
+      "command": [
+        "dotnet",
+        "build",
+        "recovery-2350/integration-factory-multi-notice/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    }
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "40d9b6c12c2a9b3e4c9cc989ad8b3545b69fe189613c90789055aada52c9b047",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "4e65cb9dc44681e66ecdeb3a9d9dddf00f32550b0245213ee3b74fef128456e6",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "805468f791279c496bd1d54b0fe79368ad7e775261fc3fe45ef20d18dc342d23",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "805468f791279c496bd1d54b0fe79368ad7e775261fc3fe45ef20d18dc342d23"
+  },
+  "sharedDllByteIdentical": true,
+  "preservedFailures": [
+    "initial-launch-failure.txt",
+    "host-build-initial-missing-inputs.log",
+    "missing-inputs-supplement.json"
+  ],
+  "productionCodeModifiedByIntegration": false
+}

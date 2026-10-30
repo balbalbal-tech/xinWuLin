@@ -1,0 +1,45 @@
+{
+  "readyLogObserved": true,
+  "loopbackConnected": true,
+  "exitCode": 0,
+  "elapsedSeconds": 6.375638056000753,
+  "all31AssetPreflightPassed": true,
+  "mapUnavailableLines": [],
+  "scope": "Actual BusinessEntry/NewConfiguredWorldEntry Linux CLI; Windows BAT not run; no client Main, no gameplay session",
+  "schemaVersion": 11,
+  "saveProfile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+  "initialPosition": {
+    "mapId": 25,
+    "mapEpoch": 1,
+    "revision": 1,
+    "x": 70.40000534057617,
+    "y": 0,
+    "z": 78.9333381652832,
+    "point": {
+      "x": 70.40000534057617,
+      "y": 0,
+      "z": 78.9333381652832,
+      "isFinite": true
+    }
+  },
+  "startupNoticeCaveat": "Legacy informational line still says schema5; actual fresh aggregate profile/state verified schema11. No notice changed.",
+  "verifiedMain": "23090157f3443cfcb576f0897f9762fcf97c7865",
+  "HostSha256": "a1b390f9b4e516fbe0bdc96e50ab453975a94004221941cc069065cc3494e848",
+  "watchdog": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 6.52,
+    "peak_group_rss_kib": 1415220,
+    "peak_process_rss_kib": 1388068,
+    "command": [
+      "python",
+      "recovery-2350/server/default-entry-audit/run_entry.py"
+    ]
+  },
+  "evidenceLimitations": [
+    "Windows BAT/PowerShell not executed",
+    "Already built Debug DLL instead of launcher Release build",
+    "No authenticated gameplay session",
+    "No asset or ownership gate disabled"
+  ]
+}

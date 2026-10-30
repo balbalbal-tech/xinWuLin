@@ -1,0 +1,230 @@
+# Positive control
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual original NPC resource opens before fault injection
+PASS 2 factory propagates original malformed-components exception
+System.Exception: FAIL failed factory removes only failed root, not existing sibling
+   at FactoryFailureHarness.Check(Boolean ok, String m) in /workspace/scratch/82170c2f696a/recovery-2350/ui-prefab-factory/tests/SourcePrefabFailureReview/FactoryFailureHarness.cs:line 28
+   at FactoryFailureHarness._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/ui-prefab-factory/tests/SourcePrefabFailureReview/FactoryFailureHarness.cs:line 19
+WARNING: 15 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2692)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+
+
+# Final factory
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual original NPC resource opens before fault injection
+PASS 2 components/False: original InvalidOperationException propagates without cleanup failure
+PASS 3 components/False: failed owned root removed, successful sibling untouched
+PASS 4 components/False: sibling texture and shared font remain usable
+PASS 5 border/False: original IndexOutOfRangeException propagates without cleanup failure
+PASS 6 border/False: failed owned root removed, successful sibling untouched
+PASS 7 border/False: sibling texture and shared font remain usable
+PASS 8 color/False: original IndexOutOfRangeException propagates without cleanup failure
+PASS 9 color/False: failed owned root removed, successful sibling untouched
+PASS 10 color/False: sibling texture and shared font remain usable
+PASS 11 font/False: original InvalidDataException propagates without cleanup failure
+PASS 12 font/False: failed owned root removed, successful sibling untouched
+PASS 13 font/False: sibling texture and shared font remain usable
+PASS 14 png/False: original InvalidDataException propagates without cleanup failure
+PASS 15 png/False: failed owned root removed, successful sibling untouched
+PASS 16 png/False: sibling texture and shared font remain usable
+PASS 17 input-font/False: original InvalidDataException propagates without cleanup failure
+PASS 18 input-font/False: failed owned root removed, successful sibling untouched
+PASS 19 input-font/False: sibling texture and shared font remain usable
+JSON parser failure type: System.Text.Json.JsonReaderException
+PASS 20 json/False: original JsonException propagates without cleanup failure
+PASS 21 json/False: failed owned root removed, successful sibling untouched
+PASS 22 json/False: sibling texture and shared font remain usable
+PASS 23 components/True: original InvalidOperationException propagates without cleanup failure
+PASS 24 components/True: failed owned root removed, successful sibling untouched
+PASS 25 components/True: sibling texture and shared font remain usable
+PASS 26 border/True: original IndexOutOfRangeException propagates without cleanup failure
+PASS 27 border/True: failed owned root removed, successful sibling untouched
+PASS 28 border/True: sibling texture and shared font remain usable
+PASS 29 color/True: original IndexOutOfRangeException propagates without cleanup failure
+PASS 30 color/True: failed owned root removed, successful sibling untouched
+PASS 31 color/True: sibling texture and shared font remain usable
+PASS 32 font/True: original InvalidDataException propagates without cleanup failure
+PASS 33 font/True: failed owned root removed, successful sibling untouched
+PASS 34 font/True: sibling texture and shared font remain usable
+PASS 35 png/True: original InvalidDataException propagates without cleanup failure
+PASS 36 png/True: failed owned root removed, successful sibling untouched
+PASS 37 png/True: sibling texture and shared font remain usable
+PASS 38 input-font/True: original InvalidDataException propagates without cleanup failure
+PASS 39 input-font/True: failed owned root removed, successful sibling untouched
+PASS 40 input-font/True: sibling texture and shared font remain usable
+JSON parser failure type: System.Text.Json.JsonReaderException
+PASS 41 json/True: original JsonException propagates without cleanup failure
+PASS 42 json/True: failed owned root removed, successful sibling untouched
+PASS 43 json/True: sibling texture and shared font remain usable
+PASS 44 valid original view still constructs after repeated failures
+PASS 45 successful views retain normal teardown without orphan roots
+PASS TOTAL 45 SOURCE_PREFAB_FACTORY_FAILURE
+
+
+# Final task
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS original TaskForm BeginTalk button enabled by server cap
+PASS BeginTalk belongs to authored TaskForm, not screen overlay
+PASS coordinator has no detached debug button
+PASS authored label describes BeginTalk, not premature completion
+PASS overlapping accept slot hidden during Active
+PASS real GUI click emits one BeginTalk opcode
+PASS BeginTalk preserves exact cap and owner/epoch/checkpoint
+PASS BeginTalk closes TaskForm and waits for correlated dialogue
+PASS opening dialogue does not acknowledge or complete
+PASS correlated original DialogueForm waits for visible frame then explicit confirmation
+PASS explicit dialogue confirmation emits only ACK
+PASS repeat dialogue click cannot ACK twice
+PASS NewQuest1201Close retires owner and cancels
+PASS NewQuest1201Close stale detached action cannot reopen
+PASS NewQuest1201Back retires owner and cancels
+PASS NewQuest1201Back stale detached action cannot reopen
+PASS Escape closes and cancels without BeginTalk
+PASS focus loss retires BeginTalk
+PASS new map epoch cancels source action
+PASS switch NPC cannot use prior TaskForm action
+PASS switch NPC performs new authority inspection only
+PASS Active phase without capability remains disabled
+PASS disabled BeginTalk signal does not send
+PASS short server capability expires in original slot
+PASS expired cap cannot send
+PASS Ready retains original Submit action only
+PASS Ready preserves original completion label
+PASS Submit still uses Execute, not BeginTalk
+PASS publisher Accept slot unchanged
+PASS Accept still uses Execute
+PASS late PageIssued after close cannot reopen or ack
+PASS send failure closes, never retries or marks progress
+PASS 32 Godot TaskForm/Client lifecycle checks; isolated source classes and exact Git assets, synthetic server responses, no live TCP/server/Windows/GPU assertion.
+
+
+# Final dialogue
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS closed dialogue does not block header
+PASS positive control header GUI click before any pending request
+PASS pending invisible dialogue allows explicit reconnect click
+PASS pending logical modal remains open with no source panel
+PASS reconnect availability never acknowledges source page
+PASS explicit recovery close retires pending owner
+PASS late page after recovery close cannot reopen
+PASS header remains reachable after closed late reply
+PASS replacement retires earlier pending view only
+PASS replaced old page cannot take over new request
+PASS replaced pending request still leaves header accessible
+PASS only matching server page mounts source DialogueForm
+PASS mounted source page retains original modal input behavior
+PASS mounted page still requires visible frame before confirmation
+PASS visible original dialogue is not made click-through by pending fix
+PASS original backdrop dismissal permits a fresh correlated page
+PASS real source confirmation sends one ACK and locks
+PASS original close releases visible and pending-ACK overlay
+PASS explicit reconnect reachable after source close
+PASS malformed page is rejected without entering visual modal
+PASS malformed reply does not install invisible mouse blocker
+PASS late reply after unavailable/failure stays retired
+PASS Escape during wait retires late delivery
+PASS focus loss during wait retires late delivery
+PASS scope change closes pending wait
+PASS scope-retired reply cannot reopen
+PASS expired pending request cannot revive old panel
+PASS all retirement paths leave explicit recovery reachable, no extra ACK
+PASS 28 original DialogueForm pending-recovery engine checks; synthetic authority pages, no live TCP/Windows/GPU claim.
+
+
+# Final quest-resources
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS missing-task-texture must not escape to Main packet rejection/ClearWorld: 
+PASS missing-task-texture retires local UI and mouse blockers
+PASS missing-task-texture sends cancellation only
+PASS missing-task-texture late snapshot cannot reopen
+PASS missing-task-texture reconnect remains pointer reachable
+PASS missing-task-texture explicit fresh interaction works after asset restored
+PASS malformed-task-json must not escape to Main packet rejection/ClearWorld: 
+PASS malformed-task-json retires local UI and mouse blockers
+PASS malformed-task-json sends cancellation only
+PASS malformed-task-json late snapshot cannot reopen
+PASS malformed-task-json reconnect remains pointer reachable
+PASS malformed-task-json explicit fresh interaction works after asset restored
+PASS missing-task-control must not escape to Main packet rejection/ClearWorld: 
+PASS missing-task-control retires local UI and mouse blockers
+PASS missing-task-control sends cancellation only
+PASS missing-task-control late snapshot cannot reopen
+PASS missing-task-control reconnect remains pointer reachable
+PASS missing-task-control explicit fresh interaction works after asset restored
+PASS real authored button issues pending BeginTalk before resource failure
+PASS missing dialogue must not escape to Main world failure
+PASS missing dialogue closes and invalidates capability
+PASS resource failures never ACK execute or grant progress
+PASS late page remains retired
+PASS invalid server profile still escapes fail closed
+PASS wrong server entity still escapes fail closed
+PASS invalid server capability still escapes fail closed
+PASS fresh unique capability issues second BeginTalk for invalid-page test
+PASS invalid server dialogue source still escapes fail closed
+PASS missing asset cannot hide invalid server checkpoint
+PASS missing asset cannot hide invalid server receipt
+PASS resource failure reports repairable local UI status
+PASS 31 local quest resource boundary checks; original widgets and private fixture faults, synthetic server DTOs, no TCP/Main/GPU claim.
+
+
+# Final npc
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual original NPC form mounts
+PASS 2 components-not-array remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 3 components-not-array removes any partial original panel and model
+PASS 4 components-not-array root never blocks reconnect
+PASS 5 components-not-array explicit retry mounts restored resource
+PASS 6 node-not-object remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 7 node-not-object removes any partial original panel and model
+PASS 8 node-not-object root never blocks reconnect
+PASS 9 node-not-object explicit retry mounts restored resource
+PASS 10 short-sprite-border remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 11 short-sprite-border removes any partial original panel and model
+PASS 12 short-sprite-border root never blocks reconnect
+PASS 13 short-sprite-border explicit retry mounts restored resource
+PASS 14 malformed-json remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 15 malformed-json removes any partial original panel and model
+PASS 16 malformed-json root never blocks reconnect
+PASS 17 malformed-json explicit retry mounts restored resource
+PASS 18 missing-close-control remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 19 missing-close-control removes any partial original panel and model
+PASS 20 missing-close-control root never blocks reconnect
+PASS 21 missing-close-control explicit retry mounts restored resource
+PASS 22 missing resource plus invalid execution contract still fails admission
+PASS 23 missing resource plus duplicate choice remains protocol failure
+PASS 24 valid result with missing texture closes admitted model locally
+PASS 25 ordinary close remains available
+PASS 26 failed render never sends read or gameplay request
+PASS TOTAL 26 ORIGINAL_NPC_RESOURCE
+
+
+# Final bag
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 original bag shows confirmed unknown-key rows without invented item identity
+PASS 2 actual original bag subtree mounted
+PASS 3 missing detail JSON does not leave an untracked original-form root
+PASS 4 local detail failure preserves admitted inventory and visible bag
+PASS 5 detail resource failure remains visible after render frames
+PASS 6 repeated missing-resource clicks allocate no orphan roots
+PASS 7 syntactically broken detail JSON remains local before native allocation
+PASS 8 same-session resource restore allows actual item-row click to open original tips
+PASS 9 original tips retains explicit read-only unknown item provenance
+PASS 10 original close returns to same confirmed bag without obsolete error
+PASS 11 actual next-page control still works
+PASS 12 second page item opens original details
+PASS 13 owner replacement retires bag and detail rather than retaining data
+PASS 14 changed-owner click plus missing resource cannot allocate or show old inventory
+PASS 15 invalid server owner plus missing local resource still rejects and retires model
+PASS 16 new admitted session does not inherit prior detail resource notice
+PASS 17 original bag close retires modal and confirmed model
+PASS 18 detail and paging issue no read request or gameplay action
+PASS TOTAL 18 ORIGINAL_INVENTORY_DETAILS

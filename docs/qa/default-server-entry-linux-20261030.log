@@ -1,0 +1,6 @@
+NEW SOURCE ROAD ISOLATED TEST: radius=0 point agent; NOT original NavMesh/radius/height/dynamic-obstacle recovery. Use a separate NEW save directory. Existing native29/ordinary/Blade saves are not migrated, deleted or reset.
+NEW测试规则：使用同一存档内真实任务回执获得的经验手动逐级扣除；原GS扣经验规则未知。派生等级不改变创建等级1、HP、属性、职业成长或技能。仅新schema5存档，不导入旧存档。
+NEW ALL31 COMBAT: 6088 source-gated candidates, 9 readonly, 11 never respawn; map-local logical time pauses offline/inactive; stationary HP100 damage25 range1.5 cooldown750ms; source true respawn30s; explicit temporary Guide2, same aggregate rewards70+200+650; not original GS/AI/balance.
+NEW configured world: 189 configured, 29 native-navigation, 31 complete local asset bundles; start 25. NOT original GS pairing. Old saves are never imported.
+NEW configured world listening 127.0.0.1:19975; local access-token file required; no legacy account or save migration.
+CONFIGURED_WORLD_SESSION_CLOSED InvalidDataException:configured_world_join_required

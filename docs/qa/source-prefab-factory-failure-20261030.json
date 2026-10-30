@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "scope": "Direct original NPC SourcePrefabView factories plus original Task/Dialogue/NPC/Bag widgets; controlled DTO/fault injection, not Main/TCP/Windows/GPU",
+  "productionFiles": [
+    {
+      "path": "client/UI/SourcePrefabView.Construction.cs",
+      "sha256": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+      "git_blob": "a5cf15ba7318d049a66fba10c9dde78853385c0a"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+      "git_blob": "3b2a7dce47c611e0862291c92b90563c3f936f33"
+    }
+  ],
+  "baseSourcePrefabGitBlob": "2489f0fa443e3e9a932406d423bb1a14e766811c",
+  "fullBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 102.88,
+    "peak_group_rss_kib": 3504028,
+    "peak_process_rss_kib": 3318460
+  },
+  "fullBuildWarnings": 0,
+  "fullBuildErrors": 0,
+  "clientDllSha256": "7af1e94581b75b34b3457f3d02454c631332e13a2c43ef178c35b7ad877197df",
+  "sourceDelta": {
+    "base": "ui-inventory/full-client",
+    "changed": [
+      "client/UI/SourcePrefabView.Construction.cs",
+      "client/UI/SourcePrefabView.cs"
+    ]
+  },
+  "runs": {
+    "factory": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 339724,
+        "peak_process_rss_kib": 192092
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.25,
+        "peak_group_rss_kib": 312380,
+        "peak_process_rss_kib": 312380
+      },
+      "checks": 45,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    },
+    "task": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.52,
+        "peak_group_rss_kib": 348028,
+        "peak_process_rss_kib": 193268
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 4.26,
+        "peak_group_rss_kib": 370212,
+        "peak_process_rss_kib": 370212
+      },
+      "checks": 32,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    },
+    "dialogue": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 339792,
+        "peak_process_rss_kib": 185024
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.0,
+        "peak_group_rss_kib": 299748,
+        "peak_process_rss_kib": 299748
+      },
+      "checks": 28,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    },
+    "quest-resources": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 337776,
+        "peak_process_rss_kib": 183064
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.01,
+        "peak_group_rss_kib": 354152,
+        "peak_process_rss_kib": 354152
+      },
+      "checks": 31,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    },
+    "npc": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.27,
+        "peak_group_rss_kib": 336696,
+        "peak_process_rss_kib": 181996
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.5,
+        "peak_group_rss_kib": 305224,
+        "peak_process_rss_kib": 305224
+      },
+      "checks": 26,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    },
+    "bag": {
+      "build": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 339132,
+        "peak_process_rss_kib": 183888
+      },
+      "native": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.75,
+        "peak_group_rss_kib": 374908,
+        "peak_process_rss_kib": 374908
+      },
+      "checks": 18,
+      "clientDllMatchesFull": true,
+      "nativeErrorWarningLeakCount": 0
+    }
+  },
+  "positiveControl": {
+    "baseline": "direct malformed components factory retains failed root, exit1 and15 leaked CanvasItems",
+    "harnessInitialFailures": [
+      "input-font fault fixture missing serialized; KeyNotFoundException before intended missing font. Fixed fixture, production unchanged.",
+      "JSON parser throws internal JsonReaderException subtype. JsonException family assertion now explicit; all other fault exact types unchanged."
+    ]
+  },
+  "ownership": "Track only new factory nodes/ImageTexture/AtlasTexture/ButtonGroup; detach own texture references, free attached and unattached owned roots, dispose owned resources, rethrow original. Never dispose SourceFonts cache or existing parent/sibling. Success lifetime unchanged.",
+  "limits": [
+    "CloneSubtree and post-construction layout outside transaction",
+    "No claim all malformed resources accepted or UI fallback provided",
+    "Missing image tested, not corrupt PNG decoder recovery",
+    "No original Lua/APK/GS execution",
+    "No server owner/scope/protocol changes"
+  ]
+}

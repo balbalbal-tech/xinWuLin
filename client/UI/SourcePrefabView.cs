@@ -25,10 +25,10 @@ public partial class SourcePrefabView : Control
     public string SourcePath {get;private set;}="";
     public int SourceNodeCount=>_objects.Count;
     public static SourcePrefabView Create(Node parent,string form,bool exclusiveTextureLifetime=false)
-    {var view=new SourcePrefabView{Name="Unity"+form,_exclusiveTextureLifetime=exclusiveTextureLifetime};parent.AddChild(view);Ui.Fill(view);view.Load(form);return view;}
+    =>CreateCore(parent,form,null,exclusiveTextureLifetime);
     // NPC-only retained text already bounded/parsed; existing generic Create ABI/behavior is unchanged.
     internal static SourcePrefabView CreateFromJson(Node parent,string form,string json,bool exclusiveTextureLifetime=false)
-    {var view=new SourcePrefabView{Name="Unity"+form,_exclusiveTextureLifetime=exclusiveTextureLifetime};parent.AddChild(view);Ui.Fill(view);view.Load(form,json);return view;}
+    =>CreateCore(parent,form,json,exclusiveTextureLifetime);
     public override void _Ready(){MouseFilter=MouseFilterEnum.Ignore;Resized+=ResizeCanvas;}
     public override void _ExitTree(){foreach(var button in HitButtons)if(GodotObject.IsInstanceValid(button))button.SourceView=null;HitButtons.Clear();_document?.Dispose();_document=null;ReleaseExclusiveTextureReferences();}
     public override void _Notification(int what)
@@ -59,10 +59,10 @@ public partial class SourcePrefabView : Control
     private void Load(string form,string? suppliedJson=null)
     {
         _document=JsonDocument.Parse(suppliedJson??SourceUiResourceAssets.ReadJson("res://assets/ui/source/"+form+".json"));var root=_document.RootElement;_legacy=S(root,"runtime")!="UGUI";SourcePath=S(root,"source");
-        _canvas=new Control{Name="SourceCanvas",MouseFilter=MouseFilterEnum.Ignore};AddChild(_canvas);ResizeCanvas();
+        _canvas=ConstructionNode(new Control());_canvas.Name="SourceCanvas";_canvas.MouseFilter=MouseFilterEnum.Ignore;AddChild(_canvas);ResizeCanvas();
         foreach(var n in root.GetProperty("nodes").EnumerateArray())
         {
-            string id=S(n,"id"),name=S(n,"name");var c=new Control{Name=name,Visible=B(n,"active",true),MouseFilter=MouseFilterEnum.Ignore};c.SetMeta("unity_file_id",id);c.SetMeta("unity_name",name);c.SetMeta("unity_source_line",I(n,"line"));
+            string id=S(n,"id"),name=S(n,"name");var c=ConstructionNode(new Control());c.Name=name;c.Visible=B(n,"active",true);c.MouseFilter=MouseFilterEnum.Ignore;c.SetMeta("unity_file_id",id);c.SetMeta("unity_name",name);c.SetMeta("unity_source_line",I(n,"line"));
             _objects[id]=c;_data[id]=n;_byTransform[S(n.GetProperty("transform"),"_fileId")]=n;if(!_names.ContainsKey(name))_names[name]=[];_names[name].Add(c);
         }
         void Attach(string id)
@@ -126,7 +126,7 @@ public partial class SourcePrefabView : Control
         using var image=new Image();
         if(image.LoadPngFromBuffer(bytes)!=Error.Ok||image.IsEmpty()||image.GetWidth()!=dimensions.Width||image.GetHeight()!=dimensions.Height)
             throw new InvalidDataException("source_ui_png_decode:"+path);
-        var texture=ImageTexture.CreateFromImage(image)??throw new InvalidDataException("source_ui_png_texture_creation:"+path);
+        var texture=ConstructionResource(ImageTexture.CreateFromImage(image)??throw new InvalidDataException("source_ui_png_texture_creation:"+path));
         if(_exclusiveTextureLifetime)_ownedFallbackTextures.Add(texture);
         _textures.Add(path,texture);return texture;
     }
@@ -135,16 +135,16 @@ public partial class SourcePrefabView : Control
         Control? visual=null;string kind=S(e,"kind");
         if(kind is "image" or "rawImage")
         {
-            var image=new SourcePrefabImage{Name="Graphic",Tint=ColorOf(J(e,"color")),ImageType=I(e,"imageType"),Fill=F(e,"fill",1),FillMethod=I(e,"fillMethod"),FillOrigin=I(e,"fillOrigin"),PreserveAspect=B(e,"preserveAspect"),DrawWhiteWithoutSprite=kind=="image"&&!_legacy,Flip=I(e,"flip")};var sprite=J(e,"sprite");
+            var image=ConstructionNode(new SourcePrefabImage());image.Name="Graphic";image.Tint=ColorOf(J(e,"color"));image.ImageType=I(e,"imageType");image.Fill=F(e,"fill",1);image.FillMethod=I(e,"fillMethod");image.FillOrigin=I(e,"fillOrigin");image.PreserveAspect=B(e,"preserveAspect");image.DrawWhiteWithoutSprite=kind=="image"&&!_legacy;image.Flip=I(e,"flip");var sprite=J(e,"sprite");
             if(sprite.ValueKind==JsonValueKind.Object)
-            {var r=sprite.GetProperty("rect");var ownedAtlas=new AtlasTexture{Atlas=Texture(S(sprite,"texture")),Region=new Rect2(r[0].GetSingle(),r[1].GetSingle(),r[2].GetSingle(),r[3].GetSingle()),FilterClip=true};image.Texture=ownedAtlas;if(_exclusiveTextureLifetime)_ownedAtlasTextures.Add(ownedAtlas);var b=sprite.GetProperty("border");image.Borders=new Vector4(b[0].GetSingle(),b[1].GetSingle(),b[2].GetSingle(),b[3].GetSingle());}
+            {var r=sprite.GetProperty("rect");var ownedAtlas=ConstructionResource(new AtlasTexture());ownedAtlas.Atlas=Texture(S(sprite,"texture"));ownedAtlas.Region=new Rect2(r[0].GetSingle(),r[1].GetSingle(),r[2].GetSingle(),r[3].GetSingle());ownedAtlas.FilterClip=true;image.Texture=ownedAtlas;if(_exclusiveTextureLifetime)_ownedAtlasTextures.Add(ownedAtlas);var b=sprite.GetProperty("border");image.Borders=new Vector4(b[0].GetSingle(),b[1].GetSingle(),b[2].GetSingle(),b[3].GetSingle());}
             else image.Texture=Texture(S(e,"texture"));
             if(_exclusiveTextureLifetime)_ownedTextureGraphics.Add(image);
             visual=image;
         }
         else if(kind=="text")
         {
-            var label=new Label{Name="Text",Text=S(e,"text"),HorizontalAlignment=I(e,"align")==2?HorizontalAlignment.Center:I(e,"align")==4?HorizontalAlignment.Right:HorizontalAlignment.Left,VerticalAlignment=I(e,"vertical")==256?VerticalAlignment.Top:I(e,"vertical")==1024?VerticalAlignment.Bottom:VerticalAlignment.Center,AutowrapMode=B(e,"wrap")?TextServer.AutowrapMode.WordSmart:TextServer.AutowrapMode.Off,ClipText=I(e,"overflow")!=0};
+            var label=ConstructionNode(new Label());label.Name="Text";label.Text=S(e,"text");label.HorizontalAlignment=I(e,"align")==2?HorizontalAlignment.Center:I(e,"align")==4?HorizontalAlignment.Right:HorizontalAlignment.Left;label.VerticalAlignment=I(e,"vertical")==256?VerticalAlignment.Top:I(e,"vertical")==1024?VerticalAlignment.Bottom:VerticalAlignment.Center;label.AutowrapMode=B(e,"wrap")?TextServer.AutowrapMode.WordSmart:TextServer.AutowrapMode.Off;label.ClipText=I(e,"overflow")!=0;
             label.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));label.AddThemeColorOverride("font_color",ColorOf(J(e,"color")));label.AddThemeColorOverride("font_shadow_color",Colors.Transparent);label.AddThemeConstantOverride("outline_size",0);
             if(S(e,"font") is string path&&path!=""){var font=SourceFonts.Load(path);label.AddThemeFontOverride("font",font);}visual=label;
         }
@@ -176,11 +176,11 @@ public partial class SourcePrefabView : Control
         if(kind is "button" or "toggle")
         {
             var button=_legacy?parent.GetChildren().OfType<Button>().FirstOrDefault():null;
-            if(button==null){button=new SourceDepthButton{SourceView=_legacy?this:null,Name="Button",Flat=true,MouseFilter=_legacy?MouseFilterEnum.Ignore:MouseFilterEnum.Stop,FocusMode=FocusModeEnum.None,MouseDefaultCursorShape=CursorShape.PointingHand,Disabled=!B(e,"interactable",true)};EmptyStyle(button);parent.AddChild(button);if(button is SourceDepthButton hit&&_legacy)HitButtons.Add(hit);if(_legacy)ApplyLegacyWidget(button,e);else Ui.Fill(button);}
+            if(button==null){var ownedButton=ConstructionNode(new SourceDepthButton());ownedButton.SourceView=_legacy?this:null;ownedButton.Name="Button";ownedButton.Flat=true;ownedButton.MouseFilter=_legacy?MouseFilterEnum.Ignore:MouseFilterEnum.Stop;ownedButton.FocusMode=FocusModeEnum.None;ownedButton.MouseDefaultCursorShape=CursorShape.PointingHand;ownedButton.Disabled=!B(e,"interactable",true);button=ownedButton;EmptyStyle(button);parent.AddChild(button);if(button is SourceDepthButton hit&&_legacy)HitButtons.Add(hit);if(_legacy)ApplyLegacyWidget(button,e);else Ui.Fill(button);}
             _components[S(e,"id")]=button;
             if(kind=="toggle")
             {
-                button.ToggleMode=true;button.ButtonPressed=B(e,"isOn");int group=I(e,"group");if(_legacy&&group>0){if(!_toggleGroups.TryGetValue(group,out var buttons)){buttons=new ButtonGroup();_toggleGroups[group]=buttons;}button.ButtonGroup=buttons;}
+                button.ToggleMode=true;button.ButtonPressed=B(e,"isOn");int group=I(e,"group");if(_legacy&&group>0){if(!_toggleGroups.TryGetValue(group,out var buttons)){buttons=ConstructionResource(new ButtonGroup());_toggleGroups[group]=buttons;}button.ButtonGroup=buttons;}
                 if(_components.TryGetValue(S(e,"graphic"),out var graphic)){graphic.Visible=button.ButtonPressed;button.Toggled+=v=>graphic.Visible=v;}
                 if(_components.TryGetValue(S(e,"hideGraphic"),out var hidden)){hidden.Visible=!button.ButtonPressed;button.Toggled+=v=>hidden.Visible=!v;}
             }
@@ -194,7 +194,7 @@ public partial class SourcePrefabView : Control
         }
         else if(kind=="input")
         {
-            var input=new LineEdit{Name="Input",PlaceholderText=S(e,"placeholder"),Secret=B(e,"secret"),MaxLength=I(e,"maxLength",128),ExpandToTextLength=false};
+            var input=ConstructionNode(new LineEdit());input.Name="Input";input.PlaceholderText=S(e,"placeholder");input.Secret=B(e,"secret");input.MaxLength=I(e,"maxLength",128);input.ExpandToTextLength=false;
             foreach(string state in new[]{"normal","focus","read_only"}){using var style=new StyleBoxEmpty();input.AddThemeStyleboxOverride(state,style);}input.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));input.AddThemeColorOverride("font_color",Colors.White);input.AddThemeColorOverride("font_placeholder_color",new Color(1,1,1,.4f));if(S(e,"font") is string font&&font!="")input.AddThemeFontOverride("font",SourceFonts.Load(font));parent.AddChild(input);
             if(_legacy)
             {
