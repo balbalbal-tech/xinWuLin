@@ -1,0 +1,152 @@
+
+## final-build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+  MobileWorldProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll
+  MobileAttributeProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll
+  Jianxia2.Client -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:41.27
+
+## final-pure-build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NormalGenericCoordinatorReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/tests/NormalGenericCoordinatorReview/bin/Debug/net8.0/NormalGenericCoordinatorReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.79
+
+## final-pure-engine
+PASS 1 initial Inspect is read-only loading, not unknown execution
+PASS 2 wrong UI action cannot replace granted Accept or forge no-send proof
+PASS 3 Accept consumes server cap and emits exact request once
+PASS 4 old snapshot repeated request sends nothing and cannot settle issued request
+PASS 5 matched durable Accept settles both exact display references
+PASS 6 source page is explicit dialogue, not local progress or reward
+PASS 7 ACK retains exact server page nonce and waits
+PASS 8 duplicate page ACK cannot be issued
+PASS 9 last-page commit offers only explicit Inspect, never automatic Submit
+PASS 10 Ready explicit inspection issues read only, not old root capability
+PASS 11 only matching Submit receipt displays earned70
+PASS 12 committed old Submit cannot replay
+PASS 13 read send failure offers explicit retry without mutating unknown
+PASS 14 explicit read retry remains possible but stays unproved until read terminal
+PASS 15 exact failed readonly request settles its own display only
+PASS 16 Close pending Execute retains unknown across NPC reopen and sends no Cancel
+PASS 17 socket send outcome failure cannot be retried by reopening
+PASS 18 timed-out Execute and late reply do not silently unlock
+PASS 19 map epoch change retires pending mutation without releasing uncertainty
+PASS 20 dead/unACKed owner cannot Inspect or create capability
+PASS 21 invalid server owner is rejected before presentation
+PASS 22 unacknowledged commit cannot settle an issued request
+PASS 23 cap expiry proven before request creation is exact no-send, never uncertain socket outcome
+PASS 24 known-no-send permits new explicit inspection, not old capability reuse
+PASS 25 readonly timeout retains explicit retry at same live contact
+PASS 26 closing exact pending Inspect settles read, not a mutation
+PASS 27 settled old read and retry callback cannot clear newer unknown Execute
+PASS 28 retry panel retires on owner epoch change and blocks old callback
+PASS 29 server unknown lock on Inspect is not treated as safe retry
+PASS 30 old Inspect failure and late reply cannot settle subsequent Execute
+PASS 31 late pending-read reply after Close cannot reopen or mint local action
+PASS 32 same NPC id with changed live generation retires retry and old callback
+PASS TOTAL 32 NORMAL_GENERIC_CLIENT_COORDINATOR; exact production sources, canonical bindings, synthetic server replies; no TCP/Main/graphics claim
+
+## final-native-build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NormalGenericHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/tests/NormalGenericNativeReview/.godot/mono/temp/bin/Debug/NormalGenericHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+
+## final-native-engine
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 opening original task only inspects, never accepts
+PASS 2 normal adapter uses retained original TaskForm and actual canonical title
+PASS 3 missing QUEST_DESC is explicit, not synthesized
+PASS 4 actual authored Accept click issues only one granted capability and locks
+PASS 5 disabled pending action callback cannot duplicate Accept
+PASS 6 confirmed Accept offers explicit readonly reinspection, not a new mutating capability
+PASS 7 short original caption fits authored width and full tooltip states readonly intent
+PASS 8 original authored action forwards explicit granted BeginTalk
+PASS 9 actual original DialogueForm shows exact admitted source text
+PASS 10 rendering and waiting frames never automatically ACK
+PASS 11 visible original confirm sends exact page nonce once
+PASS 12 disabled waiting dialogue callback cannot duplicate ACK
+PASS 13 last-page Ready offers explicit original reinspection control, never automatic Submit
+PASS 14 failed readonly reinspection keeps original retry control enabled without mutating lock
+PASS 15 second explicit read retry is a new request, not automatic replay
+PASS 16 new server capability after read retry is not blocked by old read display latch
+PASS 17 Submit receipt displays earned and available separately without local grant
+PASS 18 Close and NPC reopen cannot unlock uncertain Execute
+PASS 19 local missing original TaskForm closes presentation and reports resource failure without killing owner view
+PASS 20 restored original resource can reopen and accept newly admitted capability
+PASS 21 invalid protocol owner plus missing art still throws, never becomes local resource notice
+PASS 22 missing original DialogueForm sends no page ACK or Submit and clears only presentation
+PASS TOTAL 22 NORMAL_GENERIC_ORIGINAL_CONTROLS; synthetic admitted source replies, not TCP/Main
+
+## final-task-build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SourceTaskFormHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/regressions/task/.godot/mono/temp/bin/Debug/SourceTaskFormHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.86
+
+## final-task-engine
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 admitted family-neutral snapshot opens original TaskForm
+PASS 2 actual original TaskForm source retained without fixed1201 identity
+PASS 3 dynamic title and explicit missing original description, no invented prose
+PASS 4 unknown item rewards and unavailable help remain nonexecuting
+PASS 5 no action or capability remains display-only
+PASS 6 actual authored accept button forwards exact admitted snapshot and action once
+PASS 7 same snapshot duplicate callback locked before sender returns
+PASS 8 direct Show new ready cannot bypass issued request before a Waiting display exists
+PASS 9 original back dismisses presentation, never completes a quest
+PASS 10 close and reopen same snapshot cannot unlock duplicate submission
+PASS 11 closing pending execution cannot unlock same authenticated owner with a new display revision
+PASS 12 direct Show replacement preserves old Waiting without Close or Process
+PASS 13 ExitTree and remount do not reset unresolved owner
+PASS 14 different admitted family displays its supplied source description without fixed task constants
+PASS 15 original action stays pointer-reachable after resize (1280, 720)
+PASS 16 original action stays pointer-reachable after resize (1920, 1080)
+PASS 17 original action stays pointer-reachable after resize (2560, 1440)
+PASS 18 authored finish slot forwards controller-selected Submit, not derived phase
+PASS 19 same owner next action awaits exact prior request settlement, not new display ready
+PASS 20 controller exact old-request definitive result permits newly admitted capability
+PASS 21 detached old callback cannot execute after owner replacement
+PASS 22 authored finish slot forwards explicit BeginTalk without completing or acknowledging dialogue
+PASS 23 unknown outcome persists across close and false-ready same-owner replacement
+PASS 24 lost current coordinator owner retires panel and blocks stale callback
+PASS 25 Escape dismisses only presentation
+PASS 26 focus loss retires original task view
+PASS 27 invalid admitted presentation plus missing resource rejects shape before asset handling
+PASS 28 missing original resource propagates locally with no orphan panel or unlocked action
+PASS 29 same session restored original resource opens valid admitted display
+PASS 30 normal retained resource teardown leaves no child root
+PASS 31 no extra implicit Inspect/ACK/reward or replay actions
+PASS 32 new capability display alone cannot prove previous rejected outcome
+PASS 33 matched definitive controller outcome allows exact new snapshot action, not old request replay
+PASS 34 older settled receipt cannot clear a newer unknown request on same owner
+PASS 35 all exact unresolved request presentations must be definitively reconciled before next action
+PASS 36 new adapter cannot prove old adapter request outcome by claiming same snapshot settled
+PASS 37 only original adapter exact settlement permits replacement controller current action
+PASS 38 stale close retires locally without sending old owner cancellation intent
+PASS TOTAL 38 FAMILY_NEUTRAL_ORIGINAL_TASKFORM

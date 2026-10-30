@@ -20,17 +20,18 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  private NewConfiguredEntityState? target;
  private object displayOwner=new();private long displayRevision;
  private NewTalkFamilyPage? retainedPage;
+ private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
  internal event Action? Changed;
  public NewSourceTaskFormSnapshot? Current{get;private set;}
  internal NewDefaultGenericDialogueDisplay? Dialogue{get;private set;}
- internal bool IsOpen=>state.IsOpen;
+ internal bool IsOpen=>state.IsOpen||readRetry is not null;
  internal bool OutcomeUnknown{get;private set;}
  internal string Notice{get;private set;}="";
  internal NewDefaultGenericClientCoordinator(Func<NewTalkFamilyClientContext?> context,Func<uint,NewConfiguredEntityState?> getActor,Action<NewTalkFamilyRequest> sender,Func<long>? monotonicMilliseconds=null)
  {current=context;actor=getActor;send=sender;state=new(context,getActor,monotonicMilliseconds);}
  // Main calls only when loading a genuinely new connection's owned source closure.
  internal void Bind(NewTalkFamilyBindingInput? source)
- {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;Dialogue=null;retainedPage=null;Changed?.Invoke();}
+ {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;Dialogue=null;retainedPage=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
  internal void Activate(uint questId,NewConfiguredEntityState selected)
  {
   if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
@@ -41,15 +42,26 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  }
  public bool IsCurrent(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(Current,snapshot)&&CurrentOwner();
  public bool HasDefinitiveOutcome(NewSourceTaskFormSnapshot snapshot)=>displayRequests.TryGetValue(snapshot,out var issued)?definitive.Contains(issued.RequestId):definitelyNotSent.TryGetValue(snapshot,out _);
- private bool CurrentOwner()
+ private bool CurrentOwner()=>IsOpen&&ContactCurrent();
+ private bool ContactCurrent()
  {
-  if(!state.IsOpen||OutcomeUnknown||opened is not{} before||target is not{} source||current() is not{} now||!now.CanInteract||
+  if(OutcomeUnknown||opened is not{} before||target is not{} source||current() is not{} now||!now.CanInteract||
    !ReferenceEquals(now.Transport,before.Transport)||now.TransportGeneration!=before.TransportGeneration||now.CharacterId!=before.CharacterId||now.ConnectionGeneration!=before.ConnectionGeneration||now.Position!=before.Position)return false;
   return actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
  }
  public void Request(NewSourceTaskFormSnapshot snapshot,NewSourceTaskFormAction action)
  {
-  if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null)return;
+  if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null||snapshot.Action!=action)return;
+  if(action==NewSourceTaskFormAction.Inspect)
+  {
+   // A readonly retry is a new explicit server inspection, never an execution
+   // inferred from the old phase or a replacement for an unresolved mutation.
+   var selected=target;if(selected is null)return;inspectOrigin=snapshot;readRetry=null;
+   var inspect=state.Inspect(snapshot.QuestId,selected);
+   if(inspect is null){KnownNotSent(snapshot);Close(false);return;}
+   definitelyNotSent.Remove(snapshot);displayRequests.Add(snapshot,new(inspect.RequestId));
+   Notice="正在重新核验当前NPC；不自动接取、确认对白、提交或发奖。";Refresh();Send(inspect);return;
+  }
   string expected=action switch{NewSourceTaskFormAction.Accept=>"Accept",NewSourceTaskFormAction.Submit=>"Submit",NewSourceTaskFormAction.BeginTalk=>"Talk",_=>""};
   if(state.Capability?.Action!=expected)return;
   var request=state.Execute();if(request is null){KnownNotSent(snapshot);Close(false);return;}
@@ -74,37 +86,51 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   bool mutation=Mutating(issued);
   try
   {
-   if(!state.Receive(reply)){if(mutation)LockUnknown("任务回复已过期，操作结果未确认；请重连核对。 ");Refresh();return;}
+   if(!state.Receive(reply)){if(mutation)LockUnknown("任务回复已过期，操作结果未确认；请重连核对。 ");else ReadTerminated(issued,"读取回复已过期；可显式重新核验当前NPC。");Refresh();return;}
    bool uncertain=reply.Status=="Rejected"&&(reply.Code.Contains("unknown",StringComparison.OrdinalIgnoreCase)||reply.Code.Contains("locked",StringComparison.OrdinalIgnoreCase));
-   if(mutation&&uncertain)LockUnknown("任务操作结果未确认；不能自动重试，请显式重连核对。");
+   if(uncertain)LockUnknown("任务操作结果未确认；不能自动重试，请显式重连核对。");
    else
    {
     // Source/scope/operation/root CAS/receipt/page validation above succeeded.
     definitive.Add(issued.RequestId);
     Notice=reply.Status=="Rejected"?"任务条件未获准："+reply.Code:reply.Status=="Committed"?"服务端已确认持久化；下一操作仍需主动核验当前NPC。":"来源任务已由服务端核验；按钮仍仅代表当前能力。";
    }
+   if(!mutation&&!uncertain&&!state.IsOpen)ReadTerminated(issued,"任务读取未获准："+reply.Code+"；可显式重新核验，不执行任务。");
+   else {readRetry=null;inspectOrigin=null;}
    retainedPage=reply.Page;Refresh();
   }
-  catch{if(mutation)LockUnknown("任务回复校验失败，操作结果未知。");Current=null;Dialogue=null;throw;}
+  catch{if(mutation)LockUnknown("任务回复校验失败，操作结果未知。");Current=null;Dialogue=null;readRetry=inspectOrigin=null;throw;}
  }
  internal void SendFailed(long requestId)
  {
   if(state.Pending is not{} issued||issued.RequestId!=requestId)return;
   if(Mutating(issued))LockUnknown("任务发送结果未确认；请显式重连核对，不自动重试。");
-  state.SendFailed(requestId);Notice=OutcomeUnknown?Notice:"任务读取发送失败；可重新点击NPC核验。";Refresh();
+  state.SendFailed(requestId);if(!Mutating(issued))ReadTerminated(issued,"任务读取发送失败；可显式重新核验当前NPC。");Refresh();
  }
  internal void Tick()
  {
+  if(readRetry is not null){if(!ContactCurrent()){readRetry=null;Refresh();}return;}
   if(!state.IsOpen)return;var before=state.Pending;state.Tick();
   if(state.IsOpen&&CurrentOwner())return;
   if(before is not null&&Mutating(before))LockUnknown("角色/地图范围变化或任务超时，执行结果未确认；请重连核对。");
-  state.Retire();Refresh();
+  state.Retire();if(before is not null&&!Mutating(before))ReadTerminated(before,"读取范围变化或超时；当前NPC仍有效时可显式重新核验。");Refresh();
  }
  internal void Close(bool notifyServer=true)
  {
-  var pending=state.Pending;
+  var pending=state.Pending;readRetry=null;inspectOrigin=null;
+  if(pending is{Operation:NewTalkFamilyOperation.Inspect})definitive.Add(pending.RequestId);
   if(pending is not null&&Mutating(pending)){LockUnknown("已关闭任务窗口，之前操作结果仍未确认；请重连核对。");state.Retire();Refresh();return;}
   var cancel=notifyServer?state.Close():null;if(!notifyServer)state.Retire();retainedPage=null;Refresh();if(cancel is not null)Send(cancel);
+ }
+ private void ReadTerminated(NewTalkFamilyRequest request,string message)
+ {
+  // This proof is valid only for this exact readonly request. It cannot settle
+  // any Execute/ACK display or erase OutcomeUnknown carried by the owner.
+  if(request.Operation!=NewTalkFamilyOperation.Inspect)throw new InvalidOperationException("normal_reinspect_not_readonly");
+  definitive.Add(request.RequestId);Notice=message;
+  if(!OutcomeUnknown&&ContactCurrent()&&inspectOrigin is{} source)
+   readRetry=source with{DisplayRevision=++displayRevision,ConditionText=message+"\n上次读取已退休；当前任务资格和进度须由新回复确认。",KnownRewardText="重新核验仅发送读取；不接取、不确认对白、不提交、不发奖。",Action=NewSourceTaskFormAction.Inspect,CanExecute=true,Waiting=false,OutcomeUnknown=false};
+  else readRetry=null;
  }
  private void LockUnknown(string message){OutcomeUnknown=true;Notice=message;}
  private static bool Mutating(NewTalkFamilyRequest r)=>r.Operation is NewTalkFamilyOperation.Execute or NewTalkFamilyOperation.Acknowledge;
@@ -113,6 +139,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  private void Refresh()
  {
   Current=null;Dialogue=null;
+  if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
   if(state.Page is{} page)
   {retainedPage=page;Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,page,false);Changed?.Invoke();return;}
@@ -123,7 +150,10 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};
   string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源条件对白：{d.Pages.Length}页；资格仍由服务端核验。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
   string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
-  Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,presentation.CanExecute&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
+  bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();
+  if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}
+  Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,(inspect||presentation.CanExecute)&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
+  if(state.Pending is{Operation:NewTalkFamilyOperation.Inspect}&&inspectOrigin is null)inspectOrigin=Current;
   if(waiting&&state.Pending is{} request)displayRequests.Add(Current,new(request.RequestId));Changed?.Invoke();
  }
 }

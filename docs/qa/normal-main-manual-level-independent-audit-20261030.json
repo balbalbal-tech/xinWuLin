@@ -1,0 +1,77 @@
+{
+  "main-normal-manual-run1": {
+    "passed": true,
+    "checks": 15,
+    "roots": 77,
+    "sourceIdenticalFiles": 148,
+    "manualReceiptRoot": 75,
+    "genericEvents": [
+      [
+        2,
+        "Genesis"
+      ],
+      [
+        69,
+        "Accept"
+      ],
+      [
+        71,
+        "Talk"
+      ],
+      [
+        72,
+        "Submit"
+      ],
+      [
+        74,
+        "RootResume"
+      ]
+    ],
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "derivedLevel": 2,
+    "hp": 100,
+    "finalRoot": "d0064015daeef007dd2b4573f184d7c4c3f2a627974d433ea6d6588cb060497a"
+  },
+  "main-normal-manual-reconnect-run1": {
+    "passed": true,
+    "checks": 13,
+    "roots": 80,
+    "sourceIdenticalFiles": 157,
+    "manualReceiptRoot": 75,
+    "genericEvents": [
+      [
+        2,
+        "Genesis"
+      ],
+      [
+        69,
+        "Accept"
+      ],
+      [
+        71,
+        "Talk"
+      ],
+      [
+        72,
+        "Submit"
+      ],
+      [
+        74,
+        "RootResume"
+      ],
+      [
+        78,
+        "RootResume"
+      ]
+    ],
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "derivedLevel": 2,
+    "hp": 100,
+    "finalRoot": "f85d7307541af33105b8b39b326f6ad1c5e3277083e2825ef98869516a14eddd"
+  },
+  "scope": "Actual Main UI two stages15+13, schema12 legal Career2 QA friend creation from previous1204. Immutable production prefix checked, no token/lease read. No new confirmation during reconnect; independent root audit does not re-run GUI. Internal receipt canonical hashes not recalculated."
+}

@@ -1,0 +1,637 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 11.392,
+  "classification": "actual-Main-normal-schema12-manual-original-HUD-confirm-or-reconnect-headless",
+  "checks": [
+    "actual fresh map1/life100/source pose1 admitted",
+    "actual Main selects original male1011",
+    "normal source binding mutually negotiated without old generic mode",
+    "same-schema real1204 reward retained, no seeded XP",
+    "on-screen actual input: SourceHudManualUpgrade",
+    "window event transforms back to intended viewport point",
+    "authority earned70 spent10 available60 level2",
+    "on-screen actual input: NewManualLevelClose",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: real movement after manual close",
+    "on-screen actual input: real movement after manual close",
+    "window event transforms back to intended viewport point",
+    "manual upgrade preserves world HP and movement with no attacks"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 10.08,
+      "kind": "check",
+      "value": "actual fresh map1/life100/source pose1 admitted"
+    },
+    {
+      "at": 10.084,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013154,
+        "ModelPath": "res://assets/characters/monster_10019.gltf",
+        "SourceMeshCount": 1
+      }
+    },
+    {
+      "at": 10.084,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 10.088,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 4,
+        "instance": "c20e77379db34959b2ed8546fe8f2e4e"
+      }
+    },
+    {
+      "at": 10.088,
+      "kind": "check",
+      "value": "normal source binding mutually negotiated without old generic mode"
+    },
+    {
+      "at": 10.136,
+      "kind": "manual-initial",
+      "value": {
+        "Scope": {
+          "CharacterId": "2862eb4d33ac4d36b2d1916a42d6366a",
+          "Connection": 3,
+          "MapId": 1,
+          "MapEpoch": 4,
+          "WorldRevision": 72,
+          "StoreRevision": 78,
+          "AggregateSha256": "e73240de893466782616e02869d63282bf8a543251442114e541e2d249bfaaa1"
+        },
+        "StorageSchemaVersion": 12,
+        "StorageProfile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "UiContractId": "NEW-ordinary-generic-manual-level-ledger-v1",
+        "Policy": "NEW-explicit-single-level-deduction-v1-20261026",
+        "TableSha256": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+        "CreationSeedLevel": 1,
+        "DerivedLevel": 2,
+        "Earned": 70,
+        "Spent": 10,
+        "Available": 60,
+        "NextCost": 20
+      }
+    },
+    {
+      "at": 10.14,
+      "kind": "check",
+      "value": "same-schema real1204 reward retained, no seeded XP"
+    },
+    {
+      "at": 10.288,
+      "kind": "check",
+      "value": "on-screen actual input: SourceHudManualUpgrade"
+    },
+    {
+      "at": 10.288,
+      "kind": "input",
+      "value": {
+        "label": "SourceHudManualUpgrade",
+        "x": 618.525,
+        "y": 721.89,
+        "windowX": 27.490002,
+        "windowY": 44.084,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.324,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "SourceHudManualUpgrade",
+        "x": 618.525,
+        "y": 721.89
+      }
+    },
+    {
+      "at": 10.328,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceHudManualUpgrade before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(618.525, 721.89)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn/$Manuallevelup/SourceHudManualUpgrade",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(600.525, 703.89), (36, 36)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn/$Manuallevelup",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(618.525, 721.89), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(501.52502, 791.64), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 855), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.336,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.336,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 618.525,
+        "y": 721.89
+      }
+    },
+    {
+      "at": 10.364,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceHudManualUpgrade after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(618.525, 721.89)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn/$Manuallevelup/SourceHudManualUpgrade",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(600.525, 703.89), (36, 36)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn/$Manuallevelup",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(618.525, 721.89), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom/$BasicBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(501.52502, 791.64), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow/Bootom",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 855), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas/MainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud/UnityLegacyMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredOriginalSourceHud",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.384,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 618.525,
+        "y": 721.89
+      }
+    },
+    {
+      "at": 10.388,
+      "kind": "manual-final",
+      "value": {
+        "Scope": {
+          "CharacterId": "2862eb4d33ac4d36b2d1916a42d6366a",
+          "Connection": 3,
+          "MapId": 1,
+          "MapEpoch": 4,
+          "WorldRevision": 72,
+          "StoreRevision": 78,
+          "AggregateSha256": "e73240de893466782616e02869d63282bf8a543251442114e541e2d249bfaaa1"
+        },
+        "StorageSchemaVersion": 12,
+        "StorageProfile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "UiContractId": "NEW-ordinary-generic-manual-level-ledger-v1",
+        "Policy": "NEW-explicit-single-level-deduction-v1-20261026",
+        "TableSha256": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+        "CreationSeedLevel": 1,
+        "DerivedLevel": 2,
+        "Earned": 70,
+        "Spent": 10,
+        "Available": 60,
+        "NextCost": 20
+      }
+    },
+    {
+      "at": 10.388,
+      "kind": "check",
+      "value": "authority earned70 spent10 available60 level2"
+    },
+    {
+      "at": 10.748,
+      "kind": "check",
+      "value": "on-screen actual input: NewManualLevelClose"
+    },
+    {
+      "at": 10.748,
+      "kind": "input",
+      "value": {
+        "label": "NewManualLevelClose",
+        "x": 720,
+        "y": 450,
+        "windowX": 32,
+        "windowY": 32,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.776,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "NewManualLevelClose",
+        "x": 720,
+        "y": 450
+      }
+    },
+    {
+      "at": 10.776,
+      "kind": "input-state",
+      "value": {
+        "label": "NewManualLevelClose before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(720, 450)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": true,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg/$closePanleBtn/NewManualLevelClose",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(-405, -675), (2250, 2250)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg/$closePanleBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 600), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.776,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.776,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 720,
+        "y": 450
+      }
+    },
+    {
+      "at": 10.812,
+      "kind": "input-state",
+      "value": {
+        "label": "NewManualLevelClose after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(720, 450)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": true,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg/$closePanleBtn/NewManualLevelClose",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(-405, -675), (2250, 2250)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg/$closePanleBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm/bg",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 600), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas/ManuallevelupForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19/NewManualLevelSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18/@Control@19",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@18",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.832,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 720,
+        "y": 450
+      }
+    },
+    {
+      "at": 10.912,
+      "kind": "check",
+      "value": "ground input does not hit another product target: real movement after manual close"
+    },
+    {
+      "at": 10.912,
+      "kind": "ground-goal",
+      "value": {
+        "label": "real movement after manual close",
+        "x": -20.66395149230957,
+        "z": -27.147993087768555,
+        "before": 72
+      }
+    },
+    {
+      "at": 10.916,
+      "kind": "check",
+      "value": "on-screen actual input: real movement after manual close"
+    },
+    {
+      "at": 10.916,
+      "kind": "input",
+      "value": {
+        "label": "real movement after manual close",
+        "x": 899.99994,
+        "y": 449.9999,
+        "windowX": 40,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.952,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "real movement after manual close",
+        "x": 899.99994,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 10.952,
+      "kind": "input-state",
+      "value": {
+        "label": "real movement after manual close before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.952,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.952,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.032,
+      "kind": "input-state",
+      "value": {
+        "label": "real movement after manual close after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 72,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.108,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.108,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.392,
+      "kind": "check",
+      "value": "manual upgrade preserves world HP and movement with no attacks"
+    }
+  ]
+}

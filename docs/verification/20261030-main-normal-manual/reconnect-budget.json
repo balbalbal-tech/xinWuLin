@@ -1,0 +1,30 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 25.6,
+  "peak_group_rss_kib": 2387252,
+  "peak_process_rss_kib": 1764424,
+  "command": [
+    "python",
+    "recovery-2350/client/main-normal-manual-probe/replay.py",
+    "--verify-only",
+    "--repo",
+    "recovery-2350/ui-normal-quest/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-npc-resource/client",
+    "--manual-resources",
+    "recovery-2350/client/manual-ui-resource-closure",
+    "--host-dll-directory",
+    "recovery-2350/server/normal-manual-ledger/stage/server-business/Online/bin/Debug/net8.0",
+    "--resume-save",
+    "recovery-2350/client/main-normal-manual-run1/save",
+    "--work",
+    "recovery-2350/client/main-normal-manual-reconnect-run1",
+    "--port",
+    "19092"
+  ]
+}

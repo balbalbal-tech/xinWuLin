@@ -1,0 +1,176 @@
+{
+  "scope": "3 production source follow-up to normal31: explicit original TaskForm readonly Inspect; component tested, not new real Main claim",
+  "prerequisite_manifest": "recovery-2350/ui-normal-quest/PUBLICATION_MANIFEST.json",
+  "base_client_dll_sha256": "bbc1b6f83072376682542e5aa5a7e63fcc6d32ce44dd2d7d671f0ba2aff48985",
+  "client_dll_sha256": "aca480dd929389f49e19414de73bf371ab29afb533e025647fb050729bed60e5",
+  "dll_closure": [
+    {
+      "path": "recovery-2350/ui-normal-reinspect/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "aca480dd929389f49e19414de73bf371ab29afb533e025647fb050729bed60e5"
+    },
+    {
+      "path": "recovery-2350/ui-normal-reinspect/tests/NormalGenericCoordinatorReview/bin/Debug/net8.0/Jianxia2.Client.dll",
+      "sha256": "aca480dd929389f49e19414de73bf371ab29afb533e025647fb050729bed60e5"
+    },
+    {
+      "path": "recovery-2350/ui-normal-reinspect/tests/NormalGenericNativeReview/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "aca480dd929389f49e19414de73bf371ab29afb533e025647fb050729bed60e5"
+    },
+    {
+      "path": "recovery-2350/ui-normal-reinspect/regressions/task/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "aca480dd929389f49e19414de73bf371ab29afb533e025647fb050729bed60e5"
+    }
+  ],
+  "source_delta": [
+    {
+      "path": "client/Business/New_DefaultGenericClientCoordinator.cs",
+      "base_sha256": "32511e81244ab3b8a4c10a1466f406cfc819acc962d452cb96c85405cca000d2",
+      "sha256": "c627bc31baad4a4cb20a9dca44ef0d2b710ae51ca055027db0c5724c9efa7e23",
+      "bytes": 12380,
+      "git_blob": "a23776f18d6367d444e390bdb24255f60cb01158"
+    },
+    {
+      "path": "client/UI/NewSourceTaskFormContract.cs",
+      "base_sha256": "6ee15b9f262dd4c9547b7746a732c88ef1fa81c4bd35db7eb9dfb77523afca1f",
+      "sha256": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "bytes": 1700,
+      "git_blob": "90c1ff41b06360b3f17931af9c3f8e52b9831ac4"
+    },
+    {
+      "path": "client/UI/NewSourceTaskFormView.cs",
+      "base_sha256": "1497be98b5986a23627cc80ca81b0699e6a1fb4100dc7edc0968c27ab9ff987d",
+      "sha256": "d3c279f522537c8f53d8cdbcdca22f8d1b77ae5165272e392bd0806386a1541e",
+      "bytes": 9283,
+      "git_blob": "828a1b4d9057ce9cc548da5462b6b80305160230"
+    }
+  ],
+  "tests": {
+    "final-build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 101.64,
+      "peak_group_rss_kib": 3365380,
+      "peak_process_rss_kib": 3186108,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ],
+      "log_sha256": "6444a5ef07221b14985918e7e50d6bcf51e1eebb50b096b7577086f34b5850f1"
+    },
+    "final-pure-build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.02,
+      "peak_group_rss_kib": 342344,
+      "peak_process_rss_kib": 193964,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/tests/NormalGenericCoordinatorReview/NormalGenericCoordinatorReview.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ProductionClientDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/client",
+        "--nologo"
+      ],
+      "log_sha256": "1bd8d03104acb5991e6b9779841c853277cd4f47d081b1a057fa31257a690f34"
+    },
+    "final-pure-engine": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.0,
+      "peak_group_rss_kib": 153296,
+      "peak_process_rss_kib": 153296,
+      "command": [
+        "dotnet",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/tests/NormalGenericCoordinatorReview/bin/Debug/net8.0/NormalGenericCoordinatorReview.dll",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/config/new-configured-world"
+      ],
+      "log_sha256": "82cf00fd94f0a3abc2e8cb9066602a5763fb58635f642704233ee8d12a857a3b"
+    },
+    "final-native-build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 340720,
+      "peak_process_rss_kib": 193404,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/tests/NormalGenericNativeReview/NormalGenericHarness.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/client/.godot/mono/temp/bin/Debug",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ],
+      "log_sha256": "2fb4e52e3790c785a68d0223d4e11cf8f26e0157f996c2483f3acd8d1cb01fe3"
+    },
+    "final-native-engine": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.77,
+      "peak_group_rss_kib": 587316,
+      "peak_process_rss_kib": 587316,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--path",
+        "."
+      ],
+      "log_sha256": "66611bcd60bf984ff63e39908df8250733c34a15719971224761cb03f384c5c6"
+    },
+    "final-task-build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 333304,
+      "peak_process_rss_kib": 185620,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/regressions/task/SourceTaskFormHarness.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-normal-reinspect/stage/client/.godot/mono/temp/bin/Debug",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ],
+      "log_sha256": "c21930b3d3ffcf7dfb40d29675e76e128cdb27a96896c681e37aa3496dececd4"
+    },
+    "final-task-engine": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 6.52,
+      "peak_group_rss_kib": 378620,
+      "peak_process_rss_kib": 378620,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--path",
+        "."
+      ],
+      "log_sha256": "60a92001cca568f69467b1d2fdebba62814db85d2149c078660a34bc4faab549"
+    }
+  },
+  "assertion_counts": {
+    "pure": 32,
+    "native_original_controls": 22,
+    "neutral_owner_lifecycle_regression": 38
+  },
+  "neutral_harness_sha256": "b5ca96559fbf81a14cad8966c6523bfc052663e8245d7f35ff9f060e457395f6",
+  "source_assets": "unchanged normal31 source UI closure; no assets published",
+  "real_main": "old BBC1/B948 Main298 and Store73 roots belong to base version, not this explicit reinspection follow-up"
+}
