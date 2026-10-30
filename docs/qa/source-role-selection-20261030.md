@@ -1,0 +1,24 @@
+# Original RoleSelector component review
+
+This is an independent read-only directory presentation plus an explicit selection callback. It is **not public login, not an authenticated server directory, not actual root selection**. No Main/Host/schema/wire is modified. Empty directory displays a message, not an invented character or hidden factory action.
+
+## Original source
+- `balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8`, RoleSelectorForm.cs (blob f00f093ecb4c810e4d0a74404f7eee85821cd65c): server CharacterHandler.Characters supplies rows; Enter sends selected character GUID; AddNewRole opens RoleCreatorForm. RoleSelectItemSlot.cs (blob 0c6f17cb94457d87a8a62a93cf23edec3455fc7a) binds actual nickname/appearance/level/create time and selection marker.
+- `balbalbal-tech/xinWuLin@8927943`, client/assets/ui/source/LegacyRoleSelectorForm.json (blob 62a41440eab47b855bd1a78e855dbab90fe5e904), references original Unity `10997606fbcb870f23762487239e6a5fa9f7db72` Assets/Resources/RoleSelectorForm.prefab.
+- NEW descriptor retains22 original serialized nodes unchanged, exact selected subtree/ancestors. Runtime adapter adjusts placement, hides unprovided level/create-time, uses original rows/name/career labels, selection marker, clipped scroll panel and enter/back buttons. It does not claim original model/appearance or complete selector actions (delete/rename/recover/create are not included).
+
+## Local contract / public integration boundary
+ImmutableArray rows carry only opaque ID, real directory Name, supported NEW Career1/2. UI selection only returns the opaque ID through a controller callback and requires that exact snapshot/owner plus CanSelect. Names are display data, never lookup keys, paths or role indices. No filesystem path, bearer token, generated character ID, capability or stored-name editing is exposed by this view. Name is displayed unchanged (including supplemental Unicode); creation name validation belongs to the actual Store NamePolicyId contract, not this selector.
+
+Server lane's planned trusted directory supplies DirectoryRevision/opaque handle and actual names/careers. A future typed controller must bind DisplayOwner to that authenticated handle/account transport lease, retain actual issued Select request, and prove exact reply or definitely-never-sent. UI owner/revision is not a credential. Select unknown may already have changed the selected root: directory refresh/new view owner/Close/socket failure cannot settle it or authorize a new selection. Global lobby Create/Select mutual admission and old gameplay/life/task/tracker retirement are not implemented here. Final integration must enforce them server-side and in shared controller admission.
+
+This component's CWT guards exact owner/reference and old adapter+snapshot, including Waiting/OutcomeUnknown snapshots retired without a local click. New directory revision does not clear unresolved selection. It keeps no permanent strong owner dictionary. 64 rows is a presentation input budget, not a declared account slot limit; server capacity remains its contract.
+
+## Portable tests
+After the complete Client contains the two classes, default ClientAssemblyDirectory is `../../client/.godot/mono/temp/bin/Debug`; do not set CompileSelectorSources. Copy descriptor+five original resource dependencies from the QA receipt into this project assets/ui/source.
+For the actual component-first run use `-p:CompileSelectorSources=true -p:SelectorSourceDirectory=<overlay/client/UI> -p:ClientAssemblyDirectory=<frozen Client bin>`. Dependency SHA is `3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9`. Then Godot4.6.3 Mono `--headless --path <harness>`.
+No full new Client build/default-reference combined test/true server flow has run for this new component.
+
+27 native checks cover source identity, no auto enter, opaque IDs absent from labels,1280/1920/2560 enter/back bounds, real original row+enter callbacks for same-name distinct IDs, duplicate/Close/new-revision unknown lock, exact proof, old callback retirement, controller denial, list refresh losing selected stale row, Waiting replacement, owner invalidation/nonresurrection, six-row real wheel scroll+last row enter, duplicate opaque ID model rejection, empty directory, unsupported career before missing local asset, typed resource failure/recovery, tree exit.
+
+Historical native2 and three diagnostic runs failed the synthetic wheel episode at check21. Cause was QA injecting only WheelDown pressed events without releases; hover/_HasPoint/visible row were correct. Adding paired wheel press/release made the **unchanged production view** pass. No assertion was weakened and the final test still physically scrolls and clicks the last row; no direct callback/signal substitutes the positive case. These are QA failures, not a claimed product fix. Final27 exits0 with no native ERROR/WARNING/leaked.

@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "run": "main-character-lobby-create1-run2",
+  "checks": 31,
+  "unchangedSourceJsonFiles": 21,
+  "manualCharacterAtEntry": null,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 7,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 3,
+            "revision": 5,
+            "x": 74.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 74.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "青禾一",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Actual original role UI keyboard Chinese name 青禾一/Career1, same directory retains original QingHeEr/Career2 untouched. Exact 21 safe production JSON prefix; old role seven roots unchanged and no new root files; new distinct character/combat instance has four roots genesis/entry/GenericGenesis/Move. Five directory snapshots append one intent+receipt only. Selected actual character matches named Genesis/map25/HP100 XP0. Manual read identity null at entry snapshot, no claim reply arrived. No token/credential/ready/lease reads."
+}

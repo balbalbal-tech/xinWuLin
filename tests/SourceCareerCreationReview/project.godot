@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Original Career Creator Component QA"
+run/main_scene="res://CareerCreationHarness.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="CareerCreationHarness"
+[rendering]
+renderer/rendering_method="gl_compatibility"

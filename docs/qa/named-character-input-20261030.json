@@ -1,0 +1,303 @@
+{
+  "scope": "Named original UI feedback aligned with actual Store; component-only no account/root creation or full Client",
+  "checks": 72,
+  "source": [
+    {
+      "source": "recovery-2350/ui-named-lobby/overlay/client/UI/New_NamedCharacterNamePolicy.cs",
+      "bytes": 2422,
+      "sha256": "6dea60d26cec75bc04fde2db899557b6572a924388fa2c14ec2c8954b9c28ded",
+      "git_blob": "87edd127a8cc2a85ec9ab6be2e6c31b05282b3d7"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/overlay/client/UI/New_SourceCareerCreationContract.cs",
+      "bytes": 1054,
+      "sha256": "6996aa5cf0a65f1884112c813beb77f4fbc7b08fa41e037a97a7c9f80a875a66",
+      "git_blob": "9b2bfb361d16e912eced64a2982a7b1235728314"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/overlay/client/UI/New_SourceCareerCreationView.cs",
+      "bytes": 6971,
+      "sha256": "d6c893c10b832a55573057e12a149f769bcaca9f45979d98d4ceec4e5a17bc1f",
+      "git_blob": "081dfc3099221742d5507a086ecbd176c8be170b"
+    }
+  ],
+  "storeValidatorSource": {
+    "source": "recovery-2350/store/named-character/overlay/server-business/Quest1201/model/QuestModel.cs",
+    "bytes": 32975,
+    "sha256": "942ebec18de35a97c244569193607ce7039c69b8f5b6b67651ed69ff4d09f6f9",
+    "git_blob": "98695769b1d9b3aeb948a575b8ea04bfea62fb68"
+  },
+  "descriptor": {
+    "source": "recovery-2350/ui-named-lobby/test/assets/ui/source/LegacySupportedCareerCreator.json",
+    "bytes": 45002,
+    "sha256": "ba6bb2f174d550b6533c9e635dc439493376469bdac04020da414384dd548916",
+    "git_blob": "ea6ba4073bf9b2a674551b336281f278eb293e00"
+  },
+  "resourceClosure": {
+    "sourceGitBlob": "f2951d2df333ccdd467cf1872694c7f3123d6e7b",
+    "retainedIds": [
+      "1049462517977083",
+      "1136738555218251",
+      "1161176775513778",
+      "1187287818024086",
+      "1286316175122852",
+      "1305797573818306",
+      "1481648859159648",
+      "1520048581239968",
+      "1541626783612436",
+      "1627120466319799",
+      "1646767047918558",
+      "1647849185008511",
+      "1661087402479341",
+      "1720936036074378",
+      "1796131715516251",
+      "1834618432068481",
+      "1933499607113424",
+      "1935290946639090"
+    ],
+    "nodesUnchanged": true,
+    "resources": [
+      {
+        "path": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Login_73fd9578ab.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Login_73fd9578ab.png",
+        "bytes": 778233,
+        "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030"
+      },
+      {
+        "path": "res://assets/ui/source/UTM CAFETA_72_04d2424978.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      {
+        "path": "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+      }
+    ]
+  },
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-named-lobby/test/.godot/mono/temp/bin/Debug/NamedCareerHarness.dll",
+      "bytes": 49664,
+      "sha256": "53d48e0dee10ba4820344fdd2e116484f13832b653bbe7a12206ad8de192ba27",
+      "git_blob": "3535dc108627ae16af01f7719ae0676cf4d867d1"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/test/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/test/.godot/mono/temp/bin/Debug/Quest1201FrozenModel.dll",
+      "bytes": 60416,
+      "sha256": "f14aa91c282bde121063fe27d1a9573ba3735690637552880f499eea01e580df",
+      "git_blob": "05edac2cd59c08943620f3a7bac8a226fea8fae6"
+    },
+    {
+      "source": "recovery-2350/store/named-character/Boundary/bin/Debug/net8.0/Quest1201FrozenModel.dll",
+      "bytes": 60416,
+      "sha256": "f14aa91c282bde121063fe27d1a9573ba3735690637552880f499eea01e580df",
+      "git_blob": "05edac2cd59c08943620f3a7bac8a226fea8fae6"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/test-compat/.godot/mono/temp/bin/Debug/CareerCreationHarness.dll",
+      "bytes": 49664,
+      "sha256": "34c5e7577b353580c54766ff6283b15871ad0fdb4438450d28c34d779ab183c1",
+      "git_blob": "fdc72e390bb69f4d26830ad425456a44454d8e48"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/test-compat/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/test-compat/.godot/mono/temp/bin/Debug/Quest1201FrozenModel.dll",
+      "bytes": 60416,
+      "sha256": "f14aa91c282bde121063fe27d1a9573ba3735690637552880f499eea01e580df",
+      "git_blob": "05edac2cd59c08943620f3a7bac8a226fea8fae6"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-named-lobby/portable-build.log",
+      "bytes": 296,
+      "sha256": "0794e640242267b5ff9c7ad9b14564e6586cdb70e8aa883e18c6d232aa7ef970",
+      "git_blob": "751b94103ad5f40e6a47a569d09b4a68220b926d"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/portable-build.log.result.json",
+      "bytes": 950,
+      "sha256": "a7f97d8fe12439ca2c3ff353ba96f1915ef32e4dce8419fb6c321bce6c29e134",
+      "git_blob": "432da7776e775bdf47d3046ec226e3463bda54d8"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/portable-native.log",
+      "bytes": 5954,
+      "sha256": "e49b689b9841265bc7d039092752120d24a1a3c95d1e76934bafc5740c0aa73c",
+      "git_blob": "55971e72c1aeb71b072e7b9ddc7224151f540836"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/portable-native.log.result.json",
+      "bytes": 379,
+      "sha256": "0388e55ef3ca02dbe76a52d53314f0b6af154f084580ed8ac9aa526b2c643bae",
+      "git_blob": "94d092b2b3972d5f522fa181d40f635f5f37f6b9"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/native1.log",
+      "bytes": 5673,
+      "sha256": "158497894ff99be4a47454b36bb87b4d967027281421d7bb45539fa4df77baf9",
+      "git_blob": "904635acc8f18d52a07f3cdaa086495fe4565aca"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/native2.log",
+      "bytes": 5954,
+      "sha256": "e49b689b9841265bc7d039092752120d24a1a3c95d1e76934bafc5740c0aa73c",
+      "git_blob": "55971e72c1aeb71b072e7b9ddc7224151f540836"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/compat-build.log",
+      "bytes": 392,
+      "sha256": "8b51b4e4094e39bb769a718a989d69ecba1c9a51044c9b570debc24fac18990a",
+      "git_blob": "795ea5fcc25aaea054ea618094bc26cca574c6cb"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/compat-build.log.result.json",
+      "bytes": 960,
+      "sha256": "61b005f16a8902bb48bbe0b2ef15e07094d9a74baa540aa22d6705274c08dffd",
+      "git_blob": "e423f389e9e73b7f0ac0c38d511c7a55379960bc"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/compat-native.log",
+      "bytes": 5954,
+      "sha256": "e49b689b9841265bc7d039092752120d24a1a3c95d1e76934bafc5740c0aa73c",
+      "git_blob": "55971e72c1aeb71b072e7b9ddc7224151f540836"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/compat-native.log.result.json",
+      "bytes": 386,
+      "sha256": "1747db5279a31b8a361b86d4b8b1d7269ec764878600a4047cd9da08589b3b63",
+      "git_blob": "f325ed466a78559e7707ba6f57b062c9b3a84c33"
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.26,
+    "peak_group_rss_kib": 345232,
+    "peak_process_rss_kib": 197552,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/ui-named-lobby/test/NamedCareerHarness.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:CompileNamedSources=true",
+      "-p:NamedSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-named-lobby/overlay/client/UI",
+      "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+      "-p:StoreModelAssemblyPath=/workspace/scratch/82170c2f696a/recovery-2350/store/named-character/Boundary/bin/Debug/net8.0/Quest1201FrozenModel.dll",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "native": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 336388,
+    "peak_process_rss_kib": 336388,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "recovery-2350/ui-named-lobby/test"
+    ]
+  },
+  "compatibilityMigration": {
+    "scope": "five old SourceCareerCreationReview paths replaced with actual tested Named72 counterpart, not old30 unchanged",
+    "build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 358284,
+      "peak_process_rss_kib": 204100,
+      "command": [
+        "dotnet",
+        "build",
+        "recovery-2350/ui-named-lobby/test-compat/CareerCreationHarness.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:CompileNamedSources=true",
+        "-p:NamedSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-named-lobby/overlay/client/UI",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+        "-p:StoreModelAssemblyPath=/workspace/scratch/82170c2f696a/recovery-2350/store/named-character/Boundary/bin/Debug/net8.0/Quest1201FrozenModel.dll",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "native": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 336272,
+      "peak_process_rss_kib": 336272,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--path",
+        "recovery-2350/ui-named-lobby/test-compat"
+      ]
+    },
+    "files": [
+      {
+        "source": "recovery-2350/ui-named-lobby/test-compat/CareerCreationHarness.cs",
+        "bytes": 10418,
+        "sha256": "ff3e50b6500110d0e5982d5ec75bef0cee284237e3e243c0416e62dfbb17ac77",
+        "git_blob": "9c28968b148c4c2bc40efcd0f64471d606edaf74"
+      },
+      {
+        "source": "recovery-2350/ui-named-lobby/test-compat/CareerCreationHarness.csproj",
+        "bytes": 1195,
+        "sha256": "e8933342e33afd795ee881cc5e0f73660ddff3d430bf741effb118bc24b457f2",
+        "git_blob": "8cbb798d25d083d6172ea0cc295ffcd171c1e059"
+      },
+      {
+        "source": "recovery-2350/ui-named-lobby/test-compat/CareerCreationHarness.tscn",
+        "bytes": 181,
+        "sha256": "3a7cc478a443bbc683e76e7e8323390e481772c6a071adf44d2095651761c25d",
+        "git_blob": "548c5e02106d52af516f6cbff0fe62a70095638f"
+      },
+      {
+        "source": "recovery-2350/ui-named-lobby/test-compat/project.godot",
+        "bytes": 318,
+        "sha256": "45226459199e05a08853deaaf7fd7d1d8b8da73495897330160c72bfd3e70714",
+        "git_blob": "342ea9d1022c0f5a78c724f048c2fafb7496a656"
+      },
+      {
+        "source": "recovery-2350/ui-named-lobby/test-compat/README.md",
+        "bytes": 3485,
+        "sha256": "505c4468d7e4172b9f01232abb46cc3389a9144bfc1f7c431dab3d842f12796b",
+        "git_blob": "1d49ea96ec58e4fc9feeb6e488977a11f11d0e39"
+      }
+    ]
+  }
+}

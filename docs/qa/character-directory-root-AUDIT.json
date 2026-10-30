@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "run": "live4",
+  "checks": 93,
+  "directories": {
+    "fault-AfterIntent": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "故障侠客",
+      "career": 1,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "075de927888c7ac4a1e8a929e9df5a2bd3c07c54ffb65892102618a47b46742c",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "fault-AfterReceipt": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "故障侠客",
+      "career": 1,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "fa899398b2adafa109cbd459910e812ee3c2df4d12003cb5b8094e6de6def10a",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "fault-AfterRootBeforeReceipt": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "故障侠客",
+      "career": 1,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "b61910a089885dd94bd8355076363e7da71d0112388a246f88ed917168db84c9",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "fault-AfterSnapshotRename": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "故障侠客",
+      "career": 1,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "6224bb057ff0dd2835026ef0d8fdc5dce2f511ced19c4522db4b06f9e18421f3",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "fault-ReceiptRenameBeforeSync": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "故障侠客",
+      "career": 1,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "74a78c63a8d9ab84bbcf1e420d60181a106f3263c3babd5952d94d5a003916d6",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "normal": {
+      "snapshots": 3,
+      "receiptRevision": 2,
+      "oneGameplayRoot": true,
+      "gameplayCommits": 1,
+      "name": "张三",
+      "career": 2,
+      "namedPolicy": "NEW-ordinary-named-character-v1",
+      "genesisSha256": "b6c6d551f873136561a29030d5a19b34141ef08ee7c2745fb2bbc9f577e916d7",
+      "hp": 100,
+      "level": 1,
+      "xp": 0,
+      "emptyInventory": true
+    },
+    "partial": {
+      "snapshots": 2,
+      "pendingOnly": true,
+      "committedReceipt": false,
+      "partialSentinelPreserved": true
+    }
+  },
+  "scope": "Independent readonly directory history hashes, exact Pending->Committed binding, named wrapper/schema12 Genesis and one actual commit per child. No credential/token/lease file read or credential-hash publication. Same existing root byte preservation during fault recovery is fixture assertion backed by actual factory Inspect; initial pre-recovery bytes are not separately preserved by this audit. Exceptions inject process-crash boundaries, not real OS kill or Windows power-loss testing. Partial sentinel is controlled incomplete input, not interrupted WorldSave execution. No RPC/default startup/multiplayer claim."
+}

@@ -1,0 +1,221 @@
+{
+  "scope": "Independent original UI directory selector only; no new fullClient build or Main/server selection",
+  "checks": 27,
+  "source": [
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionContract.cs",
+      "bytes": 1203,
+      "sha256": "700ee06e5e4b8f04cfe6164201c9700cbfb71d4d8ef6eb1961bb2052c1912a18",
+      "git_blob": "04eb34e2fbbb13801c0e8bc07b50c48ef7cf009d"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionView.cs",
+      "bytes": 6975,
+      "sha256": "e4fc2a70b995973c7e84ab9dc15ebd3776718a48675f2264d016b5bed5e405e1",
+      "git_blob": "20582508dc3fb52bc25ce423ae70f82b5915ed9d"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/assets/ui/source/LegacySupportedRoleSelector.json",
+      "bytes": 57297,
+      "sha256": "318172a85d35c5f67f56b2aafa58bb9df232a64c2062a0bc0d79b54628108392",
+      "git_blob": "074a6e00b0ee64f6f13a49a1f548a8edb806b0b4"
+    }
+  ],
+  "original": [
+    {
+      "source": "recovery-2350/ui-career-creation/original/LegacyRoleSelectorForm.json",
+      "bytes": 214533,
+      "sha256": "b7043889002574142088c9f13db7f13e2c9d40e7aecc2f7cac51774eaebdf7fd",
+      "git_blob": "62a41440eab47b855bd1a78e855dbab90fe5e904"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/original/RoleSelectItemSlot.cs",
+      "bytes": 1349,
+      "sha256": "07de1ab822724163e5eab151fd47a54c5ca716671eb684f3c27f3250ecbf5e1b",
+      "git_blob": "0c6f17cb94457d87a8a62a93cf23edec3455fc7a"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/original/RoleSelectorForm.cs",
+      "bytes": 6252,
+      "sha256": "b14ce5ac4f3e1cf9ea5ecbde4a6879bb75da4110062c3ab20a597ba83b31b820",
+      "git_blob": "f00f093ecb4c810e4d0a74404f7eee85821cd65c"
+    }
+  ],
+  "extraction": {
+    "source": "recovery-2350/ui-career-creation/original/LegacyRoleSelectorForm.json",
+    "sourceGitBlob": "62a41440eab47b855bd1a78e855dbab90fe5e904",
+    "retainedIds": [
+      "1041053390444504",
+      "1053452762028503",
+      "1114882586303849",
+      "1124551448008533",
+      "1201948215883371",
+      "1249149006647489",
+      "1250256454216206",
+      "1257559333792484",
+      "1337336032403322",
+      "1359071289819425",
+      "1467827646462722",
+      "1480379415232705",
+      "1504616816708485",
+      "1544836138281095",
+      "1553552184393752",
+      "1587442453499112",
+      "1591757902527508",
+      "1592841680547978",
+      "1634400307812106",
+      "1657453654669700",
+      "1775261761134078",
+      "1928803510302126"
+    ],
+    "nodesUnchanged": true,
+    "resources": [
+      {
+        "path": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "bytes": 140580,
+        "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Login_73fd9578ab.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Login_73fd9578ab.png",
+        "bytes": 778233,
+        "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030"
+      },
+      {
+        "path": "res://assets/ui/source/UTM CAFETA_70_04d2424978.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      {
+        "path": "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+      }
+    ]
+  },
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-role-selection/test/.godot/mono/temp/bin/Debug/RoleSelectionHarness.dll",
+      "bytes": 47104,
+      "sha256": "61a906c367c87dfbd5d526d3f1853b7194cce322f8e96543c0db9b8a7486c9d7",
+      "git_blob": "b714297a9bb6cf325deff6d6cc62c67ac7fe9433"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/test/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-role-selection/final-build.log",
+      "bytes": 303,
+      "sha256": "2993a8da65c9945a199399a8bb728d68004c21641359d8869b0fce38186f1e1c",
+      "git_blob": "c9cad6cd7af33de8bbf4bf8406d7dac7a84b447a"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/final-build.log.result.json",
+      "bytes": 812,
+      "sha256": "b7cc51d5dee5fcc8095af456263e6518392e1ca4223ec6986cc8706c42d2b407",
+      "git_blob": "766b4e789fe5aff049b9788b3b7656a3dcedb621"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/final-native.log",
+      "bytes": 1703,
+      "sha256": "db484fbc44df20ad5190f0a8a2f15a75d2af2d134a226a66a97b44cf9c89e545",
+      "git_blob": "d4e1667683e5044b861c4789caa5d5ca504f55a4"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/final-native.log.result.json",
+      "bytes": 382,
+      "sha256": "53297d2a70c7f03a9217833eb009057d5a74a0d959f09c0eb29c8c733ceae00d",
+      "git_blob": "85c7547a6ce4ddb5972c3be57e844154c58ef46d"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/native1.log",
+      "bytes": 1496,
+      "sha256": "48a60cda68569870ae920bd918f34ba6ca90641b57bc473ef0750df66e19e12e",
+      "git_blob": "b0bff1b7757ef6a3d4f4c374c05e8e1db7473f64"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/native2.log",
+      "bytes": 1583,
+      "sha256": "688e91b36b3800c4aee798a0878f9a76f423f41347000eb8fe9bce6e22fee50a",
+      "git_blob": "56a492c07ecd9481ca5902db60f0a26156fd2908"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/diagnostic-native.log",
+      "bytes": 1780,
+      "sha256": "c25ee1af7a57b00ddb7e06ef8ced1c14f4b68837e83ab6b6250915a8dc189401",
+      "git_blob": "4afdd4f1daf870145b66110775f2e1723b1fcfcf"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/diagnostic2-native.log",
+      "bytes": 1826,
+      "sha256": "7873c87451320eb6131db4322cd24ada0bb427358e19fa311aa281ae72a2eb64",
+      "git_blob": "cfb24e28f7f1df2eaa95b6406b83dc84ce7040c1"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/diagnostic3-native.log",
+      "bytes": 2036,
+      "sha256": "0639c3aa6329bea119f4a4ee5f032c798f857b933d7273883b39f2c9fbb76736",
+      "git_blob": "57e84b03ec57583bbd945df5512d62a2b8cdced2"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/wheelrelease-native.log",
+      "bytes": 2168,
+      "sha256": "80c7bee543756d67b97e82106d9d5efe5ba3a3018b25312698654a8508ce3c84",
+      "git_blob": "abb5d016f9b2963e076bd205e8b59225f2bc716f"
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.26,
+    "peak_group_rss_kib": 354336,
+    "peak_process_rss_kib": 207104,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/ui-role-selection/test/RoleSelectionHarness.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:CompileSelectorSources=true",
+      "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+      "-p:SelectorSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-role-selection/overlay/client/UI",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "native": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.26,
+    "peak_group_rss_kib": 329280,
+    "peak_process_rss_kib": 329280,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "recovery-2350/ui-role-selection/test"
+    ]
+  }
+}

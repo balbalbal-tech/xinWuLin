@@ -1,0 +1,270 @@
+{
+  "scope": "Standalone state+original windows; fixes issued Career2 marker; no Main/wire/root mutation/Select success/full Client",
+  "supersedes": {
+    "source": "recovery-2350/ui-lobby-state/PUBLICATION_MANIFEST.json",
+    "bytes": 4695,
+    "sha256": "7677ec22c4d87297e55677db19feb308b475332bcc429875a3d15d7fbfb93b80",
+    "git_blob": "eee167f499cc1b7dace3f79916fe971efd0634c1"
+  },
+  "checks": {
+    "pure": 50,
+    "originalViews": 18,
+    "unchangedNamedSuiteOnLatestCreator": 72,
+    "negativeOldCandidate": "PASS1 then FAIL2 pending Career2 marker"
+  },
+  "mutationStateUnchangedExceptIssuedCareerPresentationAssignment": true,
+  "inputs": [
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/overlay/client/Business/New_NamedLobbyClientState.cs",
+      "bytes": 12892,
+      "sha256": "4b670937357f0f0c8c52a488c003ebcde7d36fefc48beb0b2aae2f83040accbd",
+      "git_blob": "d652f48a68ac191fc070ea832838a97596911b59"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/overlay/client/UI/New_SourceCareerCreationContract.cs",
+      "bytes": 1213,
+      "sha256": "0731e1b4b8c01db7e57f925223b06ba1d553a662783e37115b8d0f2da9a9ff01",
+      "git_blob": "2580b68cef6b640dcc220082c985b7dc371c8b93"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/overlay/client/UI/New_SourceCareerCreationView.cs",
+      "bytes": 7182,
+      "sha256": "173d04a3999dc16ba48c311febe8dcfb45740e6ca83e8cc3290876778c9432c1",
+      "git_blob": "7c2417016143c2abcc33cc374cb6e56acb4da369"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/overlay/client/UI/New_NamedCharacterNamePolicy.cs",
+      "bytes": 2422,
+      "sha256": "6dea60d26cec75bc04fde2db899557b6572a924388fa2c14ec2c8954b9c28ded",
+      "git_blob": "87edd127a8cc2a85ec9ab6be2e6c31b05282b3d7"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionContract.cs",
+      "bytes": 1203,
+      "sha256": "700ee06e5e4b8f04cfe6164201c9700cbfb71d4d8ef6eb1961bb2052c1912a18",
+      "git_blob": "04eb34e2fbbb13801c0e8bc07b50c48ef7cf009d"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionView.cs",
+      "bytes": 6975,
+      "sha256": "e4fc2a70b995973c7e84ab9dc15ebd3776718a48675f2264d016b5bed5e405e1",
+      "git_blob": "20582508dc3fb52bc25ce423ae70f82b5915ed9d"
+    },
+    {
+      "source": "recovery-2350/server/character-directory/overlay/shared/New_OrdinaryCharacterDirectoryContract.cs",
+      "bytes": 1550,
+      "sha256": "82fdf8a9e25f762fb9fb78dadeac82c6719def39424a21529a61c7aec496e060",
+      "git_blob": "9abf453ca2b27e4fdea23cdfbe38af0d9f8a9c7d"
+    }
+  ],
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/test/bin/Debug/net8.0/LobbyStateReview.dll",
+      "bytes": 48128,
+      "sha256": "6ba8f9d128a31d9692d66024ebef05266c163037a8d482758dd9a6c3be333bf3",
+      "git_blob": "1bd0e21ae403adc8db68c50ae85bc4b80f5cdbcd"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll",
+      "bytes": 79872,
+      "sha256": "e6d568f47bc400a73026f57a214089658260a3375d7530347188bdf1c2b0872d",
+      "git_blob": "9694349998e5ce4d6d1cd43102f7aef6c9e085aa"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression/.godot/mono/temp/bin/Debug/NamedCareerHarness.dll",
+      "bytes": 50688,
+      "sha256": "2ac133efb84be22c7ebf673a7b3fdb91bf4a11f3f76633fc7e73ad409f60f731",
+      "git_blob": "06263c094bd86c6afbfc4f4a479ebe3132a943a6"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression/.godot/mono/temp/bin/Debug/Quest1201FrozenModel.dll",
+      "bytes": 60416,
+      "sha256": "f14aa91c282bde121063fe27d1a9573ba3735690637552880f499eea01e580df",
+      "git_blob": "05edac2cd59c08943620f3a7bac8a226fea8fae6"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/negative-bin/LobbyViewsHarness.dll",
+      "bytes": 78336,
+      "sha256": "3763ec23778afb916f9c177e7763189d9849b44007cd7232fa016861e19cf149",
+      "git_blob": "63d7081268b43d55997fceffff9288d7c525a91b"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/final-pure-build.log",
+      "bytes": 370,
+      "sha256": "dc93fc23fe4bcb796a3038a909c20e5d7d02102b8a77279f8a54c0d7547e044e",
+      "git_blob": "94a87f9614918b739c1f87b9cb699088592a82a4"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/final-pure-build.log.result.json",
+      "bytes": 980,
+      "sha256": "efa50242cf67dfb07b3e57df3b7fc7308097f7345b3792ba0bcbb37b68b1c6c6",
+      "git_blob": "794182121fdea3c3b763501f37ac847527f0f154"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/final-pure.log",
+      "bytes": 3323,
+      "sha256": "2fc88e72a35afd877cf159fc03c36397db96b243faf99818e3e20277ebbfaf51",
+      "git_blob": "1bc8b7b465f059c8e274d7e54a9f470fee89d316"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/final-pure.log.result.json",
+      "bytes": 250,
+      "sha256": "4d19451d5633feebdd8e0b9e4a435fa1cc6c54fd5cbf910471b26bc8a7f41bbb",
+      "git_blob": "9d9684ee63cc4765af7d8d9d0932983044dbd163"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/pair-model-build.log",
+      "bytes": 305,
+      "sha256": "2a1d7d829eae512910cc482e7587d0a884643dafaead500561b776f08d76e66c",
+      "git_blob": "3811847c5ae82f296172ce0f7ac6fd9bf762e402"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/pair-model-build.log.result.json",
+      "bytes": 1160,
+      "sha256": "1962c8657fa0b69d2b4714d1ae9569aff1878f37f29d8a9fe8182ef5bc71bcf1",
+      "git_blob": "72ca1a900d9336cfad4980a01d7968358e3b9fde"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/pair-model-native.log",
+      "bytes": 1456,
+      "sha256": "e4c5718817d27f40aca1b49069da6d348d60e13ecd59a104d39dbd75c3298034",
+      "git_blob": "d93003c3a89e738d2f480ef40ac2c3bc0887674f"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/pair-model-native.log.result.json",
+      "bytes": 390,
+      "sha256": "681e7938b73007f6dac4477ebec770410732b05520f31e4eba645abb5a789d39",
+      "git_blob": "46fc4080b6273a5b43efe537f02aa29be7cf6020"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression-build.log",
+      "bytes": 411,
+      "sha256": "aa8c32cbeb16e4ac18547cc6cb0183ebbf6171f59f6113dd4ecffea52d926957",
+      "git_blob": "e8b75a3be0907fd281412ac253dcefea1a6807a6"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression-build.log.result.json",
+      "bytes": 980,
+      "sha256": "d8589d045a5dec11473794c56a42a51b7878c17508c21bc70bf1c038e509349f",
+      "git_blob": "48f587abb39e7b3dc59667ffbca2bdb0d8631eac"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression-native.log",
+      "bytes": 5954,
+      "sha256": "e49b689b9841265bc7d039092752120d24a1a3c95d1e76934bafc5740c0aa73c",
+      "git_blob": "55971e72c1aeb71b072e7b9ddc7224151f540836"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/named-regression-native.log.result.json",
+      "bytes": 400,
+      "sha256": "97bf5cee8a78c47e0e15d20633ce4b33e9514d80d831b6d6f390d6bee38151ac",
+      "git_blob": "b8cc0055422e74127d8dcf6298d345411348596e"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/negative-build.log",
+      "bytes": 388,
+      "sha256": "68738afa55cb9262c971687f4efa33acb6c806dd3898f3ff1deb4f50891d367a",
+      "git_blob": "4113029f425df600ea1c8078806387c939cc6875"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/negative-build.log.result.json",
+      "bytes": 1151,
+      "sha256": "4cb22019043b1dfb8bb1f9897a5251bc2e2ff2c6620dfb226408156ca4f837c0",
+      "git_blob": "42dcd4d279db6a5cc1ef6e1a96273169fa97c839"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/negative-native.log",
+      "bytes": 548,
+      "sha256": "14886900350cf48d6a756b5fb6bc03a2204a7dd8405acc1264f114b239a086f7",
+      "git_blob": "8ffd981560fe1797040b1014fae46f6578568266"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/negative-native.log.result.json",
+      "bytes": 389,
+      "sha256": "25bc41e90e93bca85365024a5838c05d22941c75b62c2e05f8e5d5f2bd7ea508",
+      "git_blob": "6ec9b70ac545e0c02255619fc0f786d7ce8a6dec"
+    }
+  ],
+  "resources": [
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/LegacySupportedCareerCreator.json",
+      "bytes": 45002,
+      "sha256": "ba6bb2f174d550b6533c9e635dc439493376469bdac04020da414384dd548916",
+      "git_blob": "ea6ba4073bf9b2a674551b336281f278eb293e00"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/LegacySupportedRoleSelector.json",
+      "bytes": 57297,
+      "sha256": "318172a85d35c5f67f56b2aafa58bb9df232a64c2062a0bc0d79b54628108392",
+      "git_blob": "074a6e00b0ee64f6f13a49a1f548a8edb806b0b4"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "git_blob": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "bytes": 140580,
+      "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+      "git_blob": "0ab8be9bdcd5b1f46d6efa036a214e76b43634ab"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "bytes": 2308429,
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "git_blob": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UI_Login_73fd9578ab.png",
+      "bytes": 778233,
+      "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030",
+      "git_blob": "0d0d70795321298eda23352f8399c250d832ac29"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UTM CAFETA_70_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/UTM CAFETA_72_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/native/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "git_blob": "5bd4687e7212775e23bea569f08fdd1cd7395dc3"
+    }
+  ],
+  "regressionTest": {
+    "source": "recovery-2350/ui-lobby-state-draftfix/named-regression/NamedCareerHarness.cs",
+    "bytes": 10415,
+    "sha256": "58832ff4251cae502153d47db151307174c697d6195b39fbc6ae20b9f6987060",
+    "git_blob": "1cc85fdefe92582b24a7d906632c0eeb21848593"
+  },
+  "negativeProbe": {
+    "source": "recovery-2350/ui-lobby-state-draftfix/negative-bin/LobbyViewsHarness.cs",
+    "bytes": 6609,
+    "sha256": "7f2a79e33073f330b36d9268d6ecb354ee614fc3be9125acc6b348b1a5312a88",
+    "git_blob": "2de5e3fa896ee1d4abae66683b6e2bbf49395107"
+  }
+}

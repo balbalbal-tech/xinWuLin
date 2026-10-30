@@ -1,0 +1,239 @@
+=== build2.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  LobbyWireReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/test/bin/Debug/net8.0/LobbyWireReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.94
+
+=== run2.log ===
+PASS 1 authentication begins exact stream sequence1
+PASS 2 strict authenticated directory admitted
+PASS 3 exact raw create packet omits management credential after auth
+PASS 4 exact authoritative preConfirm rejection settles only current fresh mutation
+PASS 5 corrected creation receives independent monotonic request
+PASS 6 late first rejection cannot settle later create
+PASS 7 uncertain Confirm keeps mutation and retires stream
+PASS 8 fresh authenticated stream resumes same directory
+PASS 9 new transport/list does not unlock old create
+PASS 10 old transport commit not admitted into new owner
+PASS 11 unknown create only queries exact original operation
+PASS 12 NotFound is not never-sent proof
+PASS 13 Pending does not unlock create
+PASS 14 exact committed receipt reconciles once and demands actual refreshed listing
+PASS 15 duplicate receipt cannot execute twice
+PASS 16 read fresh append-only directory after commit
+PASS 17 selection submits exact opaque slot not name/path
+PASS 18 selected reply is awaiting gameplay not entered or unlocked
+PASS 19 prepared handoff prevents sending further lobby commands on gameplay stream
+PASS 20 different transport cannot consume selected handoff
+PASS 21 management credential cannot become gameplay token
+PASS 22 one-use same-stream join uses selection id and empty access token
+PASS 23 handoff cannot emit second join
+PASS 24 old transport cannot report entry
+PASS 25 wrong actual character cannot complete selection
+PASS 26 already gameplay-admitted exact character retires lobby once
+PASS 27 duplicate gameplay admission cannot reenter
+PASS 28 disconnect clears entered flag and stale join cannot restore it
+PASS 29 new authenticated transport never inherits previous entered state
+PASS 30 authentication begins exact stream sequence1
+PASS 31 strict authenticated directory admitted
+PASS 32 wrong rejection code/action faults transport not mutation success
+PASS 33 authentication begins exact stream sequence1
+PASS 34 strict authenticated directory admitted
+PASS 35 wrong session rejection cannot settle create
+PASS 36 authentication begins exact stream sequence1
+PASS 37 strict authenticated directory admitted
+PASS 38 exact preJoin selection rejection permits new lobby choice
+PASS 39 selected payload cannot replace actual listed character
+PASS 40 authentication begins exact stream sequence1
+PASS 41 strict authenticated directory admitted
+PASS 42 late readonly listing cannot settle following mutation
+PASS 43 authentication begins exact stream sequence1
+PASS 44 strict authenticated directory admitted
+PASS 45 conservative unknown mutation not reset by preConfirm reply classification
+LOBBY_WIRE_CLIENT 45 PASS; actual shared codec, synthetic transport, not Main/TCP/root selection
+
+=== regression-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/regression/LobbyStateRegression.csproj (in 74 ms).
+  LobbyStateRegression -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/regression/bin/Debug/net8.0/LobbyStateRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.62
+
+=== regression-run.log ===
+PASS 1 shared creator admission supports exact1/2 and valid supplementary name
+PASS 2 invalid raw names do not dispatch
+PASS 3 exact raw named operation with one stable nonce
+PASS 4 issued create enters waiting before transport result
+PASS 5 creator-to-selector shares mutation lock
+PASS 6 close/reopen cannot submit second create
+PASS 7 ambiguous send leaves unknown create
+PASS 8 observed accepted send cannot be reclassified never-sent
+PASS 9 successful readonly list does not settle mutation
+PASS 10 same-nonce NotFound cannot prove in-flight create will never arrive
+PASS 11 Pending outcome remains locked
+PASS 12 wrong-operation receipt rejected without retiring pending state
+PASS 13 readonly timeout retires only read, not create
+PASS 14 disconnect retires display but retains unresolved operation
+PASS 15 old disconnected request cannot admit a result
+PASS 16 cannot abandon unresolved operation by switching directory
+PASS 17 new transport lease does not clear old directory mutation
+PASS 18 new authenticated outcome query keeps original nonce and monotonic request identity
+PASS 19 exact durable creation receipt settles only create and requires fresh listing
+PASS 20 both windows receive proof for their exact old mutation-backed snapshots
+PASS 21 duplicate settled outcome ignored
+PASS 22 creation receipt alone does not invent a usable directory row
+PASS 23 fresh list must match known creation receipt exact row
+PASS 24 actual matching directory listing admits created role
+PASS 25 Select carries exact shared directory/revision/opaque slot intent only
+PASS 26 Select unknown blocks creator; no fake create outcome query for selection
+PASS 27 creation receipt cannot settle a Select
+PASS 28 sent Select cannot reset through local never-sent path
+PASS 29 exact proven-not-queued Select can retire safely
+PASS 30 late old never-sent proof cannot clear a new mutation
+PASS 31 repeated stale callback cannot mark an existing sent mapping never-sent
+PASS 32 late readonly list cannot settle a subsequent create
+PASS 33 duplicate server directory slot rejected
+PASS 34 unimplemented career3 rejected in typed directory
+PASS 35 wrong named policy rejected
+PASS 36 mutable DTO arrays copied before view snapshot publication
+PASS 37 incoming listing Version2 rejected rather than hidden by a constant getter
+PASS 38 incoming outcome Version2 cannot settle unknown creation
+PASS 39 same-directory authenticated revision rollback rejected
+PASS 40 shared directory and actual client named policy agree
+PASS 41 selector directory revision is actual server CAS not display counter
+PASS 42 same directory revision cannot alter slot/name/career
+PASS 43 same directory revision cannot alter slot/name/career
+PASS 44 same directory revision cannot alter slot/name/career
+PASS 45 append-only directory refresh cannot remove existing role
+PASS 46 Select unknown does not invent a Create name
+PASS 47 Create pending presentation preserves exact locally issued name
+PASS 48 direct Create commit retires old readonly flight before required fresh List
+PASS 49 late precommit List ignored and new listing can be requested immediately
+PASS 50 exact never-sent proof retires only its obsolete outcome read without stuck admission
+PASS TOTAL 50 NAMED_LOBBY_PURE_STATE; shared local DTO/admitted adapter only, no wire or Select success
+
+=== native-build1.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/native/LobbyViewsHarness.csproj (in 186 ms).
+  LobbyViewsHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/native/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.92
+
+=== native-run1.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual selector consumes strictly decoded authenticated listing
+PASS 2 real raw input/career2 creates actual shared wire request and retains waiting draft
+PASS 3 exact preConfirm rejection unlocks real original create control
+PASS 4 uncertain server result retires transport and original windows without cancelling create
+PASS 5 new authenticated owner preserves exact unknown draft in original input
+PASS 6 original selector cannot bypass creator unknown
+PASS 7 decoded NotFound cannot enable original Enter
+PASS 8 committed creation alone is not selected or entered
+PASS 9 actual listing restores exact named role and directory revision
+PASS 10 actual row admits Enter without selecting server root yet
+PASS 11 real Enter emits exactly one opaque-slot select packet
+PASS 12 prepared selection stays waiting in original UI pending actual gameplay join
+PASS 13 exited original selector cannot reuse stale callback
+PASS TOTAL 13 ORIGINAL_LOBBY_WIRE_VIEWS; actual codec/synthetic transport, not Main/TCP/root
+
+=== portable-pure-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireReview/NamedLobbyWireReview.csproj (in 75 ms).
+  NamedLobbyWireReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireReview/bin/Debug/net8.0/NamedLobbyWireReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.82
+
+=== portable-pure-run.log ===
+PASS 1 authentication begins exact stream sequence1
+PASS 2 strict authenticated directory admitted
+PASS 3 exact raw create packet omits management credential after auth
+PASS 4 exact authoritative preConfirm rejection settles only current fresh mutation
+PASS 5 corrected creation receives independent monotonic request
+PASS 6 late first rejection cannot settle later create
+PASS 7 uncertain Confirm keeps mutation and retires stream
+PASS 8 fresh authenticated stream resumes same directory
+PASS 9 new transport/list does not unlock old create
+PASS 10 old transport commit not admitted into new owner
+PASS 11 unknown create only queries exact original operation
+PASS 12 NotFound is not never-sent proof
+PASS 13 Pending does not unlock create
+PASS 14 exact committed receipt reconciles once and demands actual refreshed listing
+PASS 15 duplicate receipt cannot execute twice
+PASS 16 read fresh append-only directory after commit
+PASS 17 selection submits exact opaque slot not name/path
+PASS 18 selected reply is awaiting gameplay not entered or unlocked
+PASS 19 prepared handoff prevents sending further lobby commands on gameplay stream
+PASS 20 different transport cannot consume selected handoff
+PASS 21 management credential cannot become gameplay token
+PASS 22 one-use same-stream join uses selection id and empty access token
+PASS 23 handoff cannot emit second join
+PASS 24 old transport cannot report entry
+PASS 25 wrong actual character cannot complete selection
+PASS 26 already gameplay-admitted exact character retires lobby once
+PASS 27 duplicate gameplay admission cannot reenter
+PASS 28 disconnect clears entered flag and stale join cannot restore it
+PASS 29 new authenticated transport never inherits previous entered state
+PASS 30 authentication begins exact stream sequence1
+PASS 31 strict authenticated directory admitted
+PASS 32 wrong rejection code/action faults transport not mutation success
+PASS 33 authentication begins exact stream sequence1
+PASS 34 strict authenticated directory admitted
+PASS 35 wrong session rejection cannot settle create
+PASS 36 authentication begins exact stream sequence1
+PASS 37 strict authenticated directory admitted
+PASS 38 exact preJoin selection rejection permits new lobby choice
+PASS 39 selected payload cannot replace actual listed character
+PASS 40 authentication begins exact stream sequence1
+PASS 41 strict authenticated directory admitted
+PASS 42 late readonly listing cannot settle following mutation
+PASS 43 authentication begins exact stream sequence1
+PASS 44 strict authenticated directory admitted
+PASS 45 conservative unknown mutation not reset by preConfirm reply classification
+LOBBY_WIRE_CLIENT 45 PASS; actual shared codec, synthetic transport, not Main/TCP/root selection
+
+=== portable-native-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireViewsReview/LobbyViewsHarness.csproj (in 190 ms).
+  LobbyViewsHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireViewsReview/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.95
+
+=== portable-native-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual selector consumes strictly decoded authenticated listing
+PASS 2 real raw input/career2 creates actual shared wire request and retains waiting draft
+PASS 3 exact preConfirm rejection unlocks real original create control
+PASS 4 uncertain server result retires transport and original windows without cancelling create
+PASS 5 new authenticated owner preserves exact unknown draft in original input
+PASS 6 original selector cannot bypass creator unknown
+PASS 7 decoded NotFound cannot enable original Enter
+PASS 8 committed creation alone is not selected or entered
+PASS 9 actual listing restores exact named role and directory revision
+PASS 10 actual row admits Enter without selecting server root yet
+PASS 11 real Enter emits exactly one opaque-slot select packet
+PASS 12 prepared selection stays waiting in original UI pending actual gameplay join
+PASS 13 exited original selector cannot reuse stale callback
+PASS TOTAL 13 ORIGINAL_LOBBY_WIRE_VIEWS; actual codec/synthetic transport, not Main/TCP/root

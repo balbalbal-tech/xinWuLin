@@ -95,7 +95,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         if(generic is not null)identity=JsonSerializer.Serialize(new{version=1,profile=NewGenericTalk1204Protocol.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,genericBindingIdentity=generic.Binding.Identity})+"\n";
         if(family is not null)identity=JsonSerializer.Serialize(new{version=1,profile=family.Creation.SaveProfile,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=family.Binding.Identity,creationIdentity=family.Creation.Identity,createdCareer=family.Creation.CreatedCareer})+"\n";
         if(composite is not null)identity=JsonSerializer.Serialize(new{version=1,profile=composite.Creation.SaveProfile,mode=NewConfiguredKillTask.Mode,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=composite.Input.Identity,talkBindingIdentity=composite.TalkBinding.Identity,creationIdentity=composite.Creation.Identity,createdCareer=composite.Creation.CreatedCareer})+"\n";
-        if(normal is not null)identity=JsonSerializer.Serialize(new{version=2,schemaVersion=12,profile=FreshCombatQuestStore.OrdinaryPlayerLifeProfile,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=normal.Identity,creation=normalCreation})+"\n";
+        if(normal is not null)identity=JsonSerializer.Serialize(new{version=normalCreation!.Named?3:2,schemaVersion=12,profile=FreshCombatQuestStore.OrdinaryPlayerLifeProfile,durabilityContract=QuestStoreDurability.ContractId,policySha256=Policy.Sha256,registryIdentity=NewConfiguredJsonInput.SemanticIdentity(registryBytes,32),catalogIdentity=catalog.IdentitySha256,populationIdentity=populationSha,npcSourceIdentity=npcSha,genericBindingIdentity=normal.Identity,creation=normalCreation!.Named?(object)new{normalCreation.Career,normalCreation.Name,normalCreation.NamePolicyId}:new{normalCreation.Career}})+"\n";
         if(ProactiveConfiguration is not null)identity=ProactiveConfiguration.WrapIdentity(identity);
         var allowed=new HashSet<string>{Marker,TokenFile,"all31manuallevel-world.lease","aggregate"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();
         if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException("all31manuallevel_foreign_save_no_import");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException("all31manuallevel_incomplete_no_reset");}
@@ -118,8 +118,13 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     public bool Authorize(string value)
     {
         bool ok=value is not null&&value.Length==token.Length&&CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(value),Encoding.ASCII.GetBytes(token));
-        if(ok){var state=Aggregate.Read();OwnerLease=Aggregate.BindAuthenticatedOwner(state.CharacterId);ConnectionGeneration=checked(state.ConnectionGeneration+1);}return ok;
+        if(ok)BindAuthorizedOwner();return ok;
     }
+    internal bool AuthorizeDirectorySelection(NewOrdinaryCharacterSelectionAuthorization authorization,Stream transport,string? selectionId,string accessToken)
+    {
+        if(!authorization.Consume(this,transport,selectionId,accessToken))return false;BindAuthorizedOwner();return true;
+    }
+    private void BindAuthorizedOwner(){var state=Aggregate.Read();OwnerLease=Aggregate.BindAuthenticatedOwner(state.CharacterId);ConnectionGeneration=checked(state.ConnectionGeneration+1);}
     public void Commit(NewConfiguredWorldPosition position)
     {
         if(OwnerLease is null)throw new InvalidOperationException("all31manuallevel_authenticated_owner_required");NewConfiguredWorldContract.Validate(position);

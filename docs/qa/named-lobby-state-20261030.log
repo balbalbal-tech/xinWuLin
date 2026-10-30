@@ -1,0 +1,179 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/test/LobbyStateReview.csproj (in 89 ms).
+  LobbyStateReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/test/bin/Debug/net8.0/LobbyStateReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.68
+
+PASS 1 shared creator admission supports exact1/2 and valid supplementary name
+PASS 2 invalid raw names do not dispatch
+PASS 3 exact raw named operation with one stable nonce
+PASS 4 issued create enters waiting before transport result
+PASS 5 creator-to-selector shares mutation lock
+PASS 6 close/reopen cannot submit second create
+PASS 7 ambiguous send leaves unknown create
+PASS 8 observed accepted send cannot be reclassified never-sent
+PASS 9 successful readonly list does not settle mutation
+PASS 10 same-nonce NotFound cannot prove in-flight create will never arrive
+PASS 11 Pending outcome remains locked
+PASS 12 wrong-operation receipt rejected without retiring pending state
+PASS 13 readonly timeout retires only read, not create
+PASS 14 disconnect retires display but retains unresolved operation
+PASS 15 old disconnected request cannot admit a result
+PASS 16 cannot abandon unresolved operation by switching directory
+PASS 17 new transport lease does not clear old directory mutation
+PASS 18 new authenticated outcome query keeps original nonce and monotonic request identity
+PASS 19 exact durable creation receipt settles only create and requires fresh listing
+PASS 20 both windows receive proof for their exact old mutation-backed snapshots
+PASS 21 duplicate settled outcome ignored
+PASS 22 creation receipt alone does not invent a usable directory row
+PASS 23 fresh list must match known creation receipt exact row
+PASS 24 actual matching directory listing admits created role
+PASS 25 Select carries exact shared directory/revision/opaque slot intent only
+PASS 26 Select unknown blocks creator; no fake create outcome query for selection
+PASS 27 creation receipt cannot settle a Select
+PASS 28 sent Select cannot reset through local never-sent path
+PASS 29 exact proven-not-queued Select can retire safely
+PASS 30 late old never-sent proof cannot clear a new mutation
+PASS 31 repeated stale callback cannot mark an existing sent mapping never-sent
+PASS 32 late readonly list cannot settle a subsequent create
+PASS 33 duplicate server directory slot rejected
+PASS 34 unimplemented career3 rejected in typed directory
+PASS 35 wrong named policy rejected
+PASS 36 mutable DTO arrays copied before view snapshot publication
+PASS 37 incoming listing Version2 rejected rather than hidden by a constant getter
+PASS 38 incoming outcome Version2 cannot settle unknown creation
+PASS 39 same-directory authenticated revision rollback rejected
+PASS 40 shared directory and actual client named policy agree
+PASS 41 selector directory revision is actual server CAS not display counter
+PASS 42 same directory revision cannot alter slot/name/career
+PASS 43 same directory revision cannot alter slot/name/career
+PASS 44 same directory revision cannot alter slot/name/career
+PASS 45 append-only directory refresh cannot remove existing role
+PASS 46 Select unknown does not invent a Create name
+PASS 47 Create pending presentation preserves exact locally issued name
+PASS 48 direct Create commit retires old readonly flight before required fresh List
+PASS 49 late precommit List ignored and new listing can be requested immediately
+PASS 50 exact never-sent proof retires only its obsolete outcome read without stuck admission
+PASS TOTAL 50 NAMED_LOBBY_PURE_STATE; shared local DTO/admitted adapter only, no wire or Select success
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  LobbyViewsHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/native/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.89
+
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual creator source driven by actual lobby state adapter
+PASS 2 invalid/unpaired issued career rejected as model before resource catch
+PASS 3 invalid/unpaired issued career rejected as model before resource catch
+PASS 4 real create retains exact issued name AND career2 in waiting original input
+PASS 5 same controller switches to original selector and retires creator widgets
+PASS 6 cross-window physical selection cannot bypass pending Create
+PASS 7 unknown create shows actual issued draft and remains blocked
+PASS 8 real Back closes presentation without cancelling mutation
+PASS 9 unknown create after Back/reopen preserves exact career2/name without resend
+PASS 10 NotFound readonly outcome does not enable original Enter
+PASS 11 committed Create alone does not invent selected root or auto-enter
+PASS 12 actual latest typed directory shows precise committed name and revision
+PASS 13 real row only changes presentation, no new request yet
+PASS 14 real Enter issues one exact shared SelectionIntent, no fabricated success
+PASS 15 Select unknown locks creator after window switch
+PASS 16 disconnect retires both original windows
+PASS 17 new authenticated owner cannot erase unresolved Select
+PASS 18 tree exit leaves no old selection callback
+PASS TOTAL 18 ORIGINAL_LOBBY_SHARED_STATE_VIEWS; synthetic admitted DTOs only, no public RPC/root mutation/Select success
+
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/named-regression/NamedCareerHarness.csproj (in 212 ms).
+  NamedCareerHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/named-regression/.godot/mono/temp/bin/Debug/NamedCareerHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.54
+
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 client named identity matches actual frozen Store policy
+PASS 2 actual Store validator exact acceptance/raw/error-order differential B065A04FA25B
+PASS 3 actual Store validator exact acceptance/raw/error-order differential 4100
+PASS 4 actual Store validator exact acceptance/raw/error-order differential 3000
+PASS 5 actual Store validator exact acceptance/raw/error-order differential 410020003100
+PASS 6 actual Store validator exact acceptance/raw/error-order differential E900
+PASS 7 actual Store validator exact acceptance/raw/error-order differential 01D800DCA04FA25B3200
+PASS 8 actual Store validator exact acceptance/raw/error-order differential 01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC
+PASS 9 actual Store validator exact acceptance/raw/error-order differential 3275327532753275327532753275327532753275327532753275327532753275
+PASS 10 actual Store validator exact acceptance/raw/error-order differential 
+PASS 11 actual Store validator exact acceptance/raw/error-order differential 2000
+PASS 12 actual Store validator exact acceptance/raw/error-order differential 200020004100
+PASS 13 actual Store validator exact acceptance/raw/error-order differential 41002000
+PASS 14 actual Store validator exact acceptance/raw/error-order differential 4100200020004200
+PASS 15 actual Store validator exact acceptance/raw/error-order differential 410009004200
+PASS 16 actual Store validator exact acceptance/raw/error-order differential 41000A004200
+PASS 17 actual Store validator exact acceptance/raw/error-order differential 410000004200
+PASS 18 actual Store validator exact acceptance/raw/error-order differential 61000103
+PASS 19 actual Store validator exact acceptance/raw/error-order differential 0103
+PASS 20 actual Store validator exact acceptance/raw/error-order differential 3DD800DE
+PASS 21 actual Store validator exact acceptance/raw/error-order differential 41002D004200
+PASS 22 actual Store validator exact acceptance/raw/error-order differential 41005F004200
+PASS 23 actual Store validator exact acceptance/raw/error-order differential 41000D204200
+PASS 24 actual Store validator exact acceptance/raw/error-order differential 41000B204200
+PASS 25 actual Store validator exact acceptance/raw/error-order differential 4100A0004200
+PASS 26 actual Store validator exact acceptance/raw/error-order differential 4100FDFF
+PASS 27 actual Store validator exact acceptance/raw/error-order differential FDFF4100
+PASS 28 actual Store validator exact acceptance/raw/error-order differential 01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC01D800DC
+PASS 29 actual Store validator exact acceptance/raw/error-order differential 32753275327532753275327532753275327532753275327532753275327532753275
+PASS 30 actual Store validator exact acceptance/raw/error-order differential 32753275327532753275327532753275327532753275327532753275327532752100
+PASS 31 actual Store validator exact acceptance/raw/error-order differential 210032753275327532753275327532753275327532753275327532753275327532753275
+PASS 32 actual Store validator exact acceptance/raw/error-order differential 41000E204200
+PASS 33 actual Store validator exact acceptance/raw/error-order differential 11FF12FF13FF
+PASS 34 actual Store validator exact acceptance/raw/error-order differential 35D8E0DF
+PASS 35 actual Store validator exact acceptance/raw/error-order differential 01D828DC
+PASS 36 actual Store validator exact acceptance/raw/error-order differential 3275594E2000194E014E
+PASS 37 original retained RoleCreatorForm controls
+PASS 38 only explicit supported careers1/2, no hidden all-career action
+PASS 39 create/back visible at (1280, 720)
+PASS 40 create/back visible at (1920, 1080)
+PASS 41 create/back visible at (2560, 1440)
+PASS 42 show/resize never creates or joins
+PASS 43 original input preserves raw spaces and shows precise error without Trim
+PASS 44 original input shows NFC rejection without silently normalizing
+PASS 45 sixteen supplementary scalars accepted despite32 UTF16 units
+PASS 46 seventeen scalars rejected explicitly without old32unit truncation
+PASS 47 emoji rejected with exact policy error in original label
+PASS 48 original input accepts supplementary-plane letter through real key events
+PASS 49 real original create passes exact valid raw Unicode name
+PASS 50 duplicate create blocked
+PASS 51 same issued snapshot cannot retry after close
+PASS 52 new ready snapshot cannot erase old unknown creation
+PASS 53 exact old definitive receipt permits fresh controller admission
+PASS 54 old presentation callback retired before queued free
+PASS 55 blank name blocked locally
+PASS 56 valid name restores readiness without request
+PASS 57 controller denial cannot be overridden by view
+PASS 58 server waiting snapshot disables edits and execution
+PASS 59 direct waiting-to-ready replacement preserves unresolved request
+PASS 60 exact waiting result confirmed before ready usable
+PASS 61 original back cancels presentation only
+PASS 62 account/connection retirement clears creation window
+PASS 63 restored local state cannot resurrect retired callback
+PASS 64 invalid owner model rejected before missing local resource
+PASS 65 missing asset typed local failure leaves no source nodes
+PASS 66 restored original resources usable after local failure
+PASS 67 real default career1 creation callback remains supported
+PASS 68 back after sent creation does not cancel or unlock its unknown result
+PASS 69 first opaque lease owns an unresolved creation
+PASS 70 equal-value but distinct opaque lease is not old owner identity
+PASS 71 returning to exact old lease still preserves its unresolved request
+PASS 72 exit retires callback before queued free
+PASS TOTAL 72 ORIGINAL_NAMED_CAREER_COMPONENT_ONLY; no public RPC/root creation

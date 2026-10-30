@@ -27,6 +27,7 @@ public partial class NewConfiguredWorldMain
    h.Scope.InstanceId==all31Client.InstanceId&&h.WorldRevision<=at.Revision)hp=h;
   sourceHud.Present(visible,hp,visible?manualLevel.DisplayState:null,visible&&PlayerHealthAllowsAction,visible&&ManualOpenAllowed(),visible&&InventoryOwner is not null,visible&&CurrentCharacterSnapshot is not null);
   if(OrdinaryPlayerLifeEnabled)sourceHud.PresentOrdinaryHealth(visible?CurrentOrdinaryPlayerLifeDisplay:null);
+  sourceHud.PresentConfirmedName(visible?CurrentLobbyCharacterName:null);
   sourceHud.PresentTarget(CurrentTargetHud(visible));
  }
 }

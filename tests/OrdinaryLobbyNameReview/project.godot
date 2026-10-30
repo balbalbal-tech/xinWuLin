@@ -1,0 +1,10 @@
+[application]
+config/name="Lobby Named Hero Projection"
+run/main_scene="res://LobbyNameHarness.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="LobbyNameHarness"
+[rendering]
+renderer/rendering_method="gl_compatibility"

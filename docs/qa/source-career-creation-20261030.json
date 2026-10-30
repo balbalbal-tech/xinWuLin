@@ -1,0 +1,234 @@
+{
+  "scope": "Standalone original-control UI component only; no full new Client build, Main integration, public RPC or root creation",
+  "checks": 30,
+  "source": [
+    {
+      "source": "recovery-2350/ui-career-creation/overlay/client/UI/New_SourceCareerCreationView.cs",
+      "bytes": 6563,
+      "sha256": "2941af67dda0da87bf7bc2bf6ac8295d262e085cc4dcfc49a7750e662e751997",
+      "git_blob": "61dff078276b17fd32a04f87cfe4e00e5bee84f0"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/overlay/client/UI/New_SourceCareerCreationContract.cs",
+      "bytes": 1034,
+      "sha256": "9d8aacadea05e0a2aecb56f3c3de1ecfd12c4d00a0c3e5d681b8f391ff2d6344",
+      "git_blob": "ba2b80554dbc3c610fa3b83afc7ca3c2fb69f95c"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/overlay/client/assets/ui/source/LegacySupportedCareerCreator.json",
+      "bytes": 45002,
+      "sha256": "ba6bb2f174d550b6533c9e635dc439493376469bdac04020da414384dd548916",
+      "git_blob": "ea6ba4073bf9b2a674551b336281f278eb293e00"
+    }
+  ],
+  "original": [
+    {
+      "path": "recovery-2350/ui-career-creation/original/PlayerCareer.cs",
+      "bytes": 402,
+      "sha256": "b954b1f19c788a66f65e15af3b818df0b976997b7f4abb977c833316e63e6a39",
+      "gitBlob": "ebd9e9086f0bf58a1fcd554b0e6709146fa642ce"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/RoleCreatorForm.cs",
+      "bytes": 9219,
+      "sha256": "22937ee064d552abe0c8bd63c2ce040e072974fc7b6d85bc3d6867703fdd1c07",
+      "gitBlob": "cf9cafc6e8e4b7e50f0375026d81760d21b5f94d"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/RoleSelectorForm.cs",
+      "bytes": 6252,
+      "sha256": "b14ce5ac4f3e1cf9ea5ecbde4a6879bb75da4110062c3ab20a597ba83b31b820",
+      "gitBlob": "f00f093ecb4c810e4d0a74404f7eee85821cd65c"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/RoleCreateItemSlot.cs",
+      "bytes": 1240,
+      "sha256": "79345392ab55524edb639a40f5016e23e2686bddbd6a1552a4a773b2a0ce28e9",
+      "gitBlob": "a5980742ad1bffe148ba44a0647350cebce4cf71"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/LegacyRoleCreatorForm.json",
+      "bytes": 282895,
+      "sha256": "502ea97500b680d99bf92be7132ada16359e739b1364ee9c82b03a4de52246c7",
+      "gitBlob": "f2951d2df333ccdd467cf1872694c7f3123d6e7b"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/RoleCreatorForm.prefab",
+      "bytes": 302218,
+      "sha256": "19a35165dc420f01b7f8880a9e790defa10033358ce7ad2bc57bee7700e55540",
+      "gitBlob": "62a74d88d6519d4aff024be2b8b782387a7d60a4"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/JX_Create_role.cs",
+      "bytes": 3435,
+      "sha256": "06f63402517799332ce52c401b8250337b9598a48ce211f61a3c194bced9b224",
+      "gitBlob": "4c721cf15b77847c593cf5e5acca10c51821988b"
+    },
+    {
+      "path": "recovery-2350/ui-career-creation/original/LegacyRoleSelectorForm.json",
+      "bytes": 214533,
+      "sha256": "b7043889002574142088c9f13db7f13e2c9d40e7aecc2f7cac51774eaebdf7fd",
+      "gitBlob": "62a41440eab47b855bd1a78e855dbab90fe5e904"
+    }
+  ],
+  "extraction": {
+    "sourceGitBlob": "f2951d2df333ccdd467cf1872694c7f3123d6e7b",
+    "retainedIds": [
+      "1049462517977083",
+      "1136738555218251",
+      "1161176775513778",
+      "1187287818024086",
+      "1286316175122852",
+      "1305797573818306",
+      "1481648859159648",
+      "1520048581239968",
+      "1541626783612436",
+      "1627120466319799",
+      "1646767047918558",
+      "1647849185008511",
+      "1661087402479341",
+      "1720936036074378",
+      "1796131715516251",
+      "1834618432068481",
+      "1933499607113424",
+      "1935290946639090"
+    ],
+    "nodesUnchanged": true,
+    "resources": [
+      {
+        "path": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+      },
+      {
+        "path": "res://assets/ui/source/UI_Login_73fd9578ab.png",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UI_Login_73fd9578ab.png",
+        "bytes": 778233,
+        "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030"
+      },
+      {
+        "path": "res://assets/ui/source/UTM CAFETA_72_04d2424978.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      {
+        "path": "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+        "source": "recovery-2350/ui-character/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+      }
+    ]
+  },
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-career-creation/test/.godot/mono/temp/bin/Debug/CareerCreationHarness.dll",
+      "bytes": 43008,
+      "sha256": "b3ab1397f840ed28cc26cee0a3449e20012197bcc972db09612500dcaf79512d",
+      "git_blob": "73a8a79ead42cb66019bc6005ba80f7159b87ca9"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/test/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    },
+    {
+      "source": "recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-career-creation/weakowner-build.log",
+      "bytes": 306,
+      "sha256": "deff9a074948e598d313dd4162f70a36651153769d39e41498629d42dce27abd",
+      "git_blob": "912e0d9254e1b09dab989b545964771241536384"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/weakowner-build.log.result.json",
+      "bytes": 811,
+      "sha256": "431d3bae2d36683c062455efd249278665b49e6c59010a4b71d269dc150d4ec0",
+      "git_blob": "bdb6799528c787e47d03c502632effe43f7a176a"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/weakowner-native.log",
+      "bytes": 1895,
+      "sha256": "d82f5bb9dc231e2d861e9b931bde7d39cf353764630fc8ace05b006b4bede348",
+      "git_blob": "2cdd558470cb6bd471c88c0fe927f22653e1a8c5"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/weakowner-native.log.result.json",
+      "bytes": 383,
+      "sha256": "f6f5464de366fef19a905546a10f7b9cbda75a10718122cf6cfcd9c0c31dcdaf",
+      "git_blob": "3f552af6dc474387d215b380aca61af15358a597"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/native1.log",
+      "bytes": 759,
+      "sha256": "e8b85b8c7f503579fac0309bfe8e08d9f19568f052953d10d3448224621cf7de",
+      "git_blob": "2b085e60d074a999fc691e9773dd476b5117ee0b"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/native2.log",
+      "bytes": 894,
+      "sha256": "656abb92d402b2b27cf6bb6372a7e2c514e688853b1f794bfa98c81aa83af92d",
+      "git_blob": "eaad95b49f13e2290d5f0810217d5823b5bd35f8"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/native3.log",
+      "bytes": 1354,
+      "sha256": "f702fd3a7a28e2b9acbe73be48d8b3a41f12746b284b55924314cee845f4af1d",
+      "git_blob": "61346682d1ddbf44187477816e2fceccaf89c026"
+    },
+    {
+      "source": "recovery-2350/ui-career-creation/portable-native.log",
+      "bytes": 1692,
+      "sha256": "7ab1c8b722c0b3360f5e180f5a1501f07c0c1ecd341b0a6ffcc6ca0cd7467e1e",
+      "git_blob": "73203e95625adbb8461c630ce5ca97a1515a192d"
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 346168,
+    "peak_process_rss_kib": 199012,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/ui-career-creation/test/CareerCreationHarness.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:CompileCareerSources=true",
+      "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+      "-p:CareerSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-career-creation/overlay/client/UI",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "native": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 336136,
+    "peak_process_rss_kib": 336136,
+    "command": [
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "recovery-2350/ui-career-creation/test"
+    ]
+  }
+}

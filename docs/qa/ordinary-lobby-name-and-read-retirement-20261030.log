@@ -1,0 +1,221 @@
+=== full3.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+  MobileWorldProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll
+  MobileAttributeProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll
+  Jianxia2.Client -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:49.90
+
+=== final-native-build.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  LobbyNameHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/native/.godot/mono/temp/bin/Debug/LobbyNameHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.97
+
+=== final-native-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 real current transport lease for isolated projection fixture
+PASS 2 prepared selection alone cannot replace fallback hero name
+PASS 3 local Join name is not used as authoritative projection
+PASS 4 isolated already-admitted Join hook captures exact selected row not local alias
+PASS 5 actual original playerName control preserves exact Unicode name with bounded display/full tooltip
+PASS 6 actual original hero name Label3D uses the admitted name
+PASS 7 different real life identity cannot borrow selected name
+PASS 8 readonly HUD clears old name when identity no longer matches
+PASS 9 old connection generation cannot keep name
+PASS 10 direct-root path retains old fallback name
+PASS 11 HUD rejects invalid/noncanonical label input rather than silently normalizing
+PASS 12 retirement clears selected-name cache and entered state
+LOBBY_NAME 12 PASS; original HUD/hero controls with isolated admitted-hook fixture, full Main TCP tested separately
+
+=== final-read-native-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-native/LobbyReadRetirementHarness.csproj (in 202 ms).
+  LobbyReadRetirementHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-native/.godot/mono/temp/bin/Debug/LobbyReadRetirementHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+
+=== final-read-native-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 real transport lease for retired readonly fixture
+PASS 2 actual Main removes exactly state-retired Outcome timeout without waiting for any late packet
+PASS 3 postcommit new List timeout is retained separately
+PASS 4 expired retired read is not a live timeout even if no reply ever arrives
+PASS 5 ordinary Main refresh does not falsely disconnect or unlock new Select
+PASS 6 fully matched late retired read cannot settle new Select or its own distinct timer
+PASS 7 duplicate ignored retired packet cannot consume current Select timer
+PASS 8 arbitrary ignored request id cannot clear a different pending timer
+PASS 9 real transport lease for retired readonly fixture
+PASS 10 actual Main removes exactly state-retired List timeout without waiting for any late packet
+PASS 11 postcommit new List timeout is retained separately
+PASS 12 expired retired read is not a live timeout even if no reply ever arrives
+PASS 13 ordinary Main refresh does not falsely disconnect or unlock new Select
+PASS 14 fully matched late retired read cannot settle new Select or its own distinct timer
+PASS 15 duplicate ignored retired packet cannot consume current Select timer
+PASS 16 arbitrary ignored request id cannot clear a different pending timer
+LOBBY_MAIN_READ_RETIREMENT 16 PASS; actual Main readonly-flight timers with synthetic shared replies/real lease, no root mutation
+
+=== final-regression-wire-build.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  LobbyViewsHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/regression-wire/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.10
+
+=== final-regression-wire-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual selector consumes strictly decoded authenticated listing
+PASS 2 real raw input/career2 creates actual shared wire request and retains waiting draft
+PASS 3 exact preConfirm rejection unlocks real original create control
+PASS 4 uncertain server result retires transport and original windows without cancelling create
+PASS 5 new authenticated owner preserves exact unknown draft in original input
+PASS 6 original selector cannot bypass creator unknown
+PASS 7 decoded NotFound cannot enable original Enter
+PASS 8 committed creation alone is not selected or entered
+PASS 9 actual listing restores exact named role and directory revision
+PASS 10 actual row admits Enter without selecting server root yet
+PASS 11 real Enter emits exactly one opaque-slot select packet
+PASS 12 prepared selection stays waiting in original UI pending actual gameplay join
+PASS 13 exited original selector cannot reuse stale callback
+PASS TOTAL 13 ORIGINAL_LOBBY_WIRE_VIEWS; actual codec/synthetic transport, not Main/TCP/root
+
+=== final-regression-admission-build.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  MainLobbyAdmissionHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/regression-admission/.godot/mono/temp/bin/Debug/MainLobbyAdmissionHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.89
+
+=== final-regression-admission-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual owned transport lease established without gameplay claims
+PASS 2 actual Main performs full map admission before completing selection: configured_world_unknown_map
+PASS 3 failed map admission cannot settle or replace selected request
+PASS 4 normal lobby retirement keeps failed-entry selection unresolved
+PASS 5 actual owned transport lease established without gameplay claims
+PASS 6 actual Main performs full map admission before completing selection: configured_world_navigation_runtime_unavailable
+PASS 7 failed map admission cannot settle or replace selected request
+PASS 8 normal lobby retirement keeps failed-entry selection unresolved
+LOBBY_MAIN_ADMISSION 8 PASS; actual Main Receive with synthetic minimal mode/selection and real transport lease, not full normal gameplay acceptance
+
+=== final-protocol-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/protocol-test/ProtocolReview.csproj (in 87 ms).
+  ProtocolReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/protocol-test/bin/Debug/net8.0/ProtocolReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.99
+
+=== final-protocol-run.log ===
+PASS 1 authentication begins exact stream sequence1
+PASS 2 strict authenticated directory admitted
+PASS 3 exact raw create packet omits management credential after auth
+PASS 4 exact authoritative preConfirm rejection settles only current fresh mutation
+PASS 5 corrected creation receives independent monotonic request
+PASS 6 late first rejection cannot settle later create
+PASS 7 uncertain Confirm keeps mutation and retires stream
+PASS 8 fresh authenticated stream resumes same directory
+PASS 9 new transport/list does not unlock old create
+PASS 10 old transport commit not admitted into new owner
+PASS 11 unknown create only queries exact original operation
+PASS 12 NotFound is not never-sent proof
+PASS 13 Pending does not unlock create
+PASS 14 exact committed receipt reconciles once and demands actual refreshed listing
+PASS 15 duplicate receipt cannot execute twice
+PASS 16 read fresh append-only directory after commit
+PASS 17 selection submits exact opaque slot not name/path
+PASS 18 selected reply is awaiting gameplay not entered or unlocked
+PASS 19 prepared handoff prevents sending further lobby commands on gameplay stream
+PASS 20 different transport cannot consume selected handoff
+PASS 21 management credential cannot become gameplay token
+PASS 22 one-use same-stream join uses selection id and empty access token
+PASS 23 handoff cannot emit second join
+PASS 24 old transport cannot report entry
+PASS 25 wrong actual character cannot complete selection
+PASS 26 already gameplay-admitted exact character retires lobby once
+PASS 27 duplicate gameplay admission cannot reenter
+PASS 28 disconnect clears entered flag and stale join cannot restore it
+PASS 29 new authenticated transport never inherits previous entered state
+PASS 30 authentication begins exact stream sequence1
+PASS 31 strict authenticated directory admitted
+PASS 32 wrong rejection code/action faults transport not mutation success
+PASS 33 authentication begins exact stream sequence1
+PASS 34 strict authenticated directory admitted
+PASS 35 wrong session rejection cannot settle create
+PASS 36 authentication begins exact stream sequence1
+PASS 37 strict authenticated directory admitted
+PASS 38 exact preJoin selection rejection permits new lobby choice
+PASS 39 selected payload cannot replace actual listed character
+PASS 40 authentication begins exact stream sequence1
+PASS 41 strict authenticated directory admitted
+PASS 42 late readonly listing cannot settle following mutation
+PASS 43 authentication begins exact stream sequence1
+PASS 44 strict authenticated directory admitted
+PASS 45 conservative unknown mutation not reset by preConfirm reply classification
+PASS 46 authentication begins exact stream sequence1
+PASS 47 strict authenticated directory admitted
+PASS 48 actual matched Create receipt explicitly retires its prior read
+PASS 49 different transport cannot drain exact local retirement bookkeeping
+PASS 50 exact retired Outcome timeout notified once before any late reply
+PASS 51 late exact Outcome has explicit readonly disposition and leaves new Select unresolved
+PASS 52 duplicate retired read is ignored, not repeated timeout proof
+PASS 53 authentication begins exact stream sequence1
+PASS 54 strict authenticated directory admitted
+PASS 55 exact preConfirm rejection also explicitly retires its own read timer
+PASS 56 late NotFound for definitively rejected old creation cannot clear next creation
+PASS 57 authentication begins exact stream sequence1
+PASS 58 strict authenticated directory admitted
+PASS 59 arbitrary state Admit false is NOT transport retirement proof
+PASS 60 authentication begins exact stream sequence1
+PASS 61 strict authenticated directory admitted
+PASS 62 retired-read session mismatch faults without settling new Select
+PASS 63 disconnect clears retired bookkeeping without a new owner proof
+PASS 64 authentication begins exact stream sequence1
+PASS 65 strict authenticated directory admitted
+PASS 66 retired-read operation mismatch faults without settling new Select
+PASS 67 disconnect clears retired bookkeeping without a new owner proof
+PASS 68 authentication begins exact stream sequence1
+PASS 69 strict authenticated directory admitted
+PASS 70 retired-read directory mismatch faults without settling new Select
+PASS 71 disconnect clears retired bookkeeping without a new owner proof
+LOBBY_WIRE_CLIENT 71 PASS; actual shared codec, synthetic transport, not Main/TCP/root selection
+
+=== read-negative-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 real transport lease for retired readonly fixture
+System.Exception: FAIL actual Main removes exactly state-retired Outcome timeout without waiting for any late packet
+   at LobbyReadRetirementHarness.Check(Boolean ok, String message) in /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-negative/LobbyReadRetirementHarness.cs:line 16
+   at LobbyReadRetirementHarness.Case(Boolean outcome) in /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-negative/LobbyReadRetirementHarness.cs:line 38
+   at LobbyReadRetirementHarness.Case(Boolean outcome) in /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-negative/LobbyReadRetirementHarness.cs:line 49
+   at LobbyReadRetirementHarness._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/read-negative/LobbyReadRetirementHarness.cs:line 19

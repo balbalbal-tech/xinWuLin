@@ -1,0 +1,33 @@
+{
+  "exit": 1,
+  "bounded_failure": null,
+  "elapsed_seconds": 0.5,
+  "peak_group_rss_kib": 23584,
+  "peak_process_rss_kib": 23584,
+  "command": [
+    "python",
+    "recovery-2350/client/main-character-lobby-name-probe/replay.py",
+    "--repo",
+    "recovery-2350/integration-character-lobby/stage",
+    "--config-repo",
+    "recovery-2350/integration-character-lobby/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-lobby-name/resources",
+    "--lobby-resources",
+    "recovery-2350/ui-lobby-wire/native",
+    "--host-dll-directory",
+    "recovery-2350/integration-character-lobby/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-character-lobby-integrated-run1",
+    "--port",
+    "19100",
+    "--episode",
+    "resume2",
+    "--resume-save",
+    "recovery-2350/client/main-character-lobby-create1-run2/save"
+  ]
+}

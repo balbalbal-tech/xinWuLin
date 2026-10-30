@@ -1,0 +1,360 @@
+{
+  "passed": false,
+  "error": "System.Exception: real keyboard entered exact legal name without text assignment\n   at MainMap1Probe.Check(Boolean ok, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-character-lobby-create2-run1/client/MainMap1Probe.cs:line 39\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-character-lobby-create2-run1/client/MainMap1Probe.cs:line 318",
+  "seconds": 4.12,
+  "classification": "actual-original-Business-original-Creator-Selector-real-keyboard-lobby-same-stream-Quanzhou-Move-headless",
+  "checks": [
+    "fresh or exact-resume directory has expected original role count",
+    "no gameplay entry before real row selection",
+    "on-screen actual input: OrdinaryLobbyShowCreate",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: focus original Creator name field",
+    "window event transforms back to intended viewport point",
+    "real pointer focuses original name input"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 3.868,
+      "kind": "lobby-initial-list",
+      "value": {
+        "episode": "create2",
+        "DirectoryRevision": 0,
+        "Rows": []
+      }
+    },
+    {
+      "at": 3.872,
+      "kind": "check",
+      "value": "fresh or exact-resume directory has expected original role count"
+    },
+    {
+      "at": 3.88,
+      "kind": "check",
+      "value": "no gameplay entry before real row selection"
+    },
+    {
+      "at": 3.9,
+      "kind": "check",
+      "value": "on-screen actual input: OrdinaryLobbyShowCreate"
+    },
+    {
+      "at": 3.9,
+      "kind": "input",
+      "value": {
+        "label": "OrdinaryLobbyShowCreate",
+        "x": 76,
+        "y": 77.5,
+        "windowX": 3.3777778,
+        "windowY": 15.444445,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 3.908,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "OrdinaryLobbyShowCreate",
+        "x": 76,
+        "y": 77.5
+      }
+    },
+    {
+      "at": 3.912,
+      "kind": "input-state",
+      "value": {
+        "label": "OrdinaryLobbyShowCreate before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(76, 77.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyActions/OrdinaryLobbyShowCreate",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(12, 57), (128, 41)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyActions",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(12, 12), (148, 176)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3.92,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 3.92,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 76,
+        "y": 77.5
+      }
+    },
+    {
+      "at": 3.924,
+      "kind": "input-state",
+      "value": {
+        "label": "OrdinaryLobbyShowCreate after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(76, 77.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyActions/OrdinaryLobbyShowCreate",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(12, 57), (128, 41)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyActions",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(12, 12), (148, 176)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3.932,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 76,
+        "y": 77.5
+      }
+    },
+    {
+      "at": 4.052,
+      "kind": "check",
+      "value": "on-screen actual input: focus original Creator name field"
+    },
+    {
+      "at": 4.052,
+      "kind": "input",
+      "value": {
+        "label": "focus original Creator name field",
+        "x": 708.75,
+        "y": 382.5,
+        "windowX": 31.5,
+        "windowY": 29,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 4.056,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "focus original Creator name field",
+        "x": 708.75,
+        "y": 382.5
+      }
+    },
+    {
+      "at": 4.056,
+      "kind": "input-state",
+      "value": {
+        "label": "focus original Creator name field before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(708.75, 382.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput/$inputLbl/Input",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(579, 368.25), (259.5, 28.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput/$inputLbl",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(579, 382.5), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(645, 381.75), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 494.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.056,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 4.056,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 708.75,
+        "y": 382.5
+      }
+    },
+    {
+      "at": 4.056,
+      "kind": "input-state",
+      "value": {
+        "label": "focus original Creator name field after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(708.75, 382.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput/$inputLbl/Input",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(579, 368.25), (259.5, 28.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput/$inputLbl",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(579, 382.5), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg/nameInput",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(645, 381.75), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm/Bg",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 494.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas/RoleCreatorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator/UnityLegacySupportedCareerCreator",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/OrdinaryLobbyCreator",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.056,
+      "kind": "check",
+      "value": "real pointer focuses original name input"
+    },
+    {
+      "at": 4.06,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 708.75,
+        "y": 382.5
+      }
+    }
+  ]
+}

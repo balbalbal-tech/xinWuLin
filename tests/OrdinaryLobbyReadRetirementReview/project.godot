@@ -1,0 +1,10 @@
+[application]
+config/name="Lobby Read Retirement"
+run/main_scene="res://LobbyReadRetirementHarness.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="LobbyReadRetirementHarness"
+[rendering]
+renderer/rendering_method="gl_compatibility"

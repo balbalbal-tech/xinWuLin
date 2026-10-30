@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "run": "main-character-lobby-create2-run2",
+  "checks": 31,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 3,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Actual original role UI keyboard QingHeEr/Career2, initially empty directory, sole durable creation, opaque slot selection and same-stream authoritative map25 Join, actual Move. Four roots genesis/entry/GenericGenesis/move, HP100 XP0, actual manual/life character identity matches named Genesis. No credential/ready/lease reads, no precreated character fixture. Root audit does not replace input/render observation evidence."
+}

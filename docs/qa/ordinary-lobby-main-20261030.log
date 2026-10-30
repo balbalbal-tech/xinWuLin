@@ -1,0 +1,90 @@
+=== full4.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+  MobileWorldProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/stage/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll
+  MobileAttributeProtocol -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/stage/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll
+  Jianxia2.Client -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:42.22
+
+=== options-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/options-test/OptionsReview.csproj (in 63 ms).
+  OptionsReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/options-test/bin/Debug/net8.0/OptionsReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.44
+
+=== options-run.log ===
+PASS 1 old root token path unchanged and lobby disabled by default
+PASS 2 directory credential has separate option and never fills root TokenFile
+PASS 3 lobby requires dedicated credential path
+PASS 4 ambiguous root+directory credentials rejected
+PASS 5 dedicated credential cannot silently enable lobby
+PASS 6 unknown directory mode rejected
+PASS 7 directory token must be local absolute file
+PASS 8 lobby cannot attach non-normal nonmanual world
+PASS 9 duplicate lobby option rejected
+PASS 10 legacy direct mode still requires root token
+LOBBY_OPTIONS 10 PASS; no file/token contents or Main side effects
+
+=== native-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/native/LobbyViewsHarness.csproj (in 211 ms).
+  LobbyViewsHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/native/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.25
+
+=== native-run.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual selector consumes strictly decoded authenticated listing
+PASS 2 real raw input/career2 creates actual shared wire request and retains waiting draft
+PASS 3 exact preConfirm rejection unlocks real original create control
+PASS 4 uncertain server result retires transport and original windows without cancelling create
+PASS 5 new authenticated owner preserves exact unknown draft in original input
+PASS 6 original selector cannot bypass creator unknown
+PASS 7 decoded NotFound cannot enable original Enter
+PASS 8 committed creation alone is not selected or entered
+PASS 9 actual listing restores exact named role and directory revision
+PASS 10 actual row admits Enter without selecting server root yet
+PASS 11 real Enter emits exactly one opaque-slot select packet
+PASS 12 prepared selection stays waiting in original UI pending actual gameplay join
+PASS 13 exited original selector cannot reuse stale callback
+PASS TOTAL 13 ORIGINAL_LOBBY_WIRE_VIEWS; actual codec/synthetic transport, not Main/TCP/root
+
+=== admission-build1.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/admission-native/MainLobbyAdmissionHarness.csproj (in 187 ms).
+  MainLobbyAdmissionHarness -> /workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-main/admission-native/.godot/mono/temp/bin/Debug/MainLobbyAdmissionHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.16
+
+=== admission-run1.log ===
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual owned transport lease established without gameplay claims
+PASS 2 actual Main performs full map admission before completing selection: configured_world_unknown_map
+PASS 3 failed map admission cannot settle or replace selected request
+PASS 4 normal lobby retirement keeps failed-entry selection unresolved
+PASS 5 actual owned transport lease established without gameplay claims
+PASS 6 actual Main performs full map admission before completing selection: configured_world_navigation_runtime_unavailable
+PASS 7 failed map admission cannot settle or replace selected request
+PASS 8 normal lobby retirement keeps failed-entry selection unresolved
+LOBBY_MAIN_ADMISSION 8 PASS; actual Main Receive with synthetic minimal mode/selection and real transport lease, not full normal gameplay acceptance

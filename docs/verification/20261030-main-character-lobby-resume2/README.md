@@ -1,0 +1,9 @@
+# Actual original Creator/Selector lobby — resume2
+
+PASS21; wrapper21.32s / actualMain9.824s. OriginalBusiness Client54259c70c57ec14a8c5b766050e4511969cba65993506fffc326abc761b8160e + Hostf980a65810a73611c95089c37b501fc3fcede47f76a64d6ba213a21ef5cb1adf. Actual directoryHostOnly API, not a claim that Windows twoBAT default is switched. Server wrapper only creates EMPTY directory or opens exact closed-directory clone, neverCreateNamed/precreatedcharacter. ActualUI itself sends managementcreate/select; realRoot tokens are never supplied to client.
+
+Final selectedname QingHeEr, Career2, opaqueSlot matches actual directory CharacterId, sameGameConnection normalJoin, authenticatedlife owner (the per-event manualCharacter value is preserved, including resume entry null before its read); map25 Quanzhou realoriginalnativeMove andHP100. Creator/Selector andGenesis name are tested; legacyhero-headlabel is NOT claimed to showtrueName in this54259c build (separate UI change follows). No private UI methods/signals, directCreate/Select/Move RPC, forgedHP/XP or postcreated save edits.
+
+Starts from immutable previous actualUI directory, entireproductiontree bytewise copied; only staleQAhost.stop/host-ready controls excluded and recreated. OriginalSelector picks existingQingHeEr, noCreatebutton used, State.LastCreated staysnull, directoryrowcount stays1; newepoch3 normalJoin andMove. Sourceprefixmanifest excludes private managementcredential data; no migration/relabel/reset.
+
+Read-only preMain observer publishes sanitized Result fields/selectedCharacter only, omits managementcredential/SessionId/SelectionId; no tokens or directory files are included. Full canonical DLL closure matched executionphysicalfiles, original1659resource/input preflight verifiedoffline only. Engine90s/wrapper300s/RSS6GiB/4GiB/disk8.5e9 unchanged. Cleanexit/HostStopped/noERROR-WARNING-leak; no Windows pixel/FPS claim. IndependentStore directory/root audit separate.

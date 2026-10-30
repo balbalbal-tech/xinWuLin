@@ -1,0 +1,681 @@
+{
+  "scope": "Name projection and exact readonly-flight retirement; old542 live tests are not new-candidate Main results",
+  "production": [
+    {
+      "source": "recovery-2350/ui-lobby-name/overlay/client/Business/New_ConfiguredWorldMain.Lobby.cs",
+      "bytes": 11136,
+      "sha256": "aa7a2d65bc4dfe66113041ee07b8810bf30a387f1891fe69d40dcaf36f704ceb",
+      "git_blob": "277a8f9ca5553e579fd1ae219c43d8a995d0fcee"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/overlay/client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+      "bytes": 2207,
+      "sha256": "e92a7a4353056598ad2c6caf293ea3468406e207987a24863ef0f6cbf4112d61",
+      "git_blob": "b2ef8876b9fab859f63ab9d3a384a8554bcde66c"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 55270,
+      "sha256": "42361b6540d4df970acc3eda849dd07eaafd4bb57a3bb29b0dfa28ccf330020f",
+      "git_blob": "11e73a192505c5326f94cbd64a75d513148bf3ca"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/overlay/client/Business/New_NamedLobbyWireClient.cs",
+      "bytes": 11394,
+      "sha256": "019b5cc3445240cb8d5af67c68b26832925c29be643e02d6fedb49c0711c013a",
+      "git_blob": "2c04d393994d62c4775c608e5847e4d50de3f853"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/overlay/client/UI/NewConfiguredSourceHudView.cs",
+      "bytes": 5685,
+      "sha256": "9a5b43cf5237f93465453f9163b33335c49bd2a28e7be39b051938f1db1db948",
+      "git_blob": "4ce1683bdfae24f37855d54972d228a4cf6582a3"
+    }
+  ],
+  "buildInputs": {
+    "source": "recovery-2350/ui-lobby-name/FINAL_BUILD_INPUTS.json",
+    "bytes": 1188173,
+    "sha256": "3eb334ff1c49a9bb25124a04bcd703c524f6018533f822e99eed2ce46d76422b",
+    "git_blob": "ffc3af9645dc6155bd60ffc99bb9d355fe611893"
+  },
+  "results": {
+    "full_build_seconds": 110.3,
+    "original_name_hud_hero": 12,
+    "actual_Main_retired_read_timer": 16,
+    "original_wire_views": 13,
+    "actual_Main_map_admission": 8,
+    "wire_protocol": 71
+  },
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18437120,
+      "sha256": "781a0bb4f28af58ca80fa9979bacff1710f876aede2825a971a88b31ccec40b4",
+      "git_blob": "26deb5d78fb7c25cedf9eccb5a6b8c9267bc30b4"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3217408,
+      "sha256": "eb9315c6abafd91b479083b4da644f70dc7bbf40ebee8d31593ee7b3bf7edef8",
+      "git_blob": "fd578256a902c73c96e9a20d2a8d1c51cb515627"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/native/.godot/mono/temp/bin/Debug/LobbyNameHarness.dll",
+      "bytes": 23552,
+      "sha256": "cb82888b5900907f428b0774f5c76f42667426abd3aaa78d0aafef5ea7713ee2",
+      "git_blob": "040bf79ac3e10c635cb3d304a3ebb82d20685500"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/read-native/.godot/mono/temp/bin/Debug/LobbyReadRetirementHarness.dll",
+      "bytes": 21504,
+      "sha256": "0ac432a31c78527cfd5d9304de47c4877a3be2d54904916192c7f95e7f377df1",
+      "git_blob": "d66d0ffe383ce59d25b78d2b8ef84a3f1bf6aff9"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/regression-wire/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll",
+      "bytes": 28672,
+      "sha256": "cf0187bf333132176799b0353c09e990919e6630e9d88376a99859bc65293041",
+      "git_blob": "7d7ccc95ee70c15e0a44eebc5e839403e72824e3"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/regression-admission/.godot/mono/temp/bin/Debug/MainLobbyAdmissionHarness.dll",
+      "bytes": 19968,
+      "sha256": "415f5ec18a6c5f70037c0d8b403677c07b6a334e177f81e4e173afd676d7fcfb",
+      "git_blob": "29ba6b9cfa205bd96b3ee039e6c2df7d1468ce44"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/protocol-test/bin/Debug/net8.0/ProtocolReview.dll",
+      "bytes": 23040,
+      "sha256": "7fb557330070e3448dd9268b4e4b10b001e5b3aa4f78f2c32d08cce1b79d59dc",
+      "git_blob": "4f9827ba049317a0d8e201754cfe5426dbeb88ed"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-lobby-name/full3.log",
+      "bytes": 758,
+      "sha256": "fa66248aed49ea8163851e6dc8c9fa996cf434e3e45815ab4f684ad31269ffec",
+      "git_blob": "bb2ed100ff21b96c96eb8e39bd47ec90045fffb7",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 110.3,
+        "peak_group_rss_kib": 3427188,
+        "peak_process_rss_kib": 3246700,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/stage/client/Jianxia2.Client.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-native-build.log",
+      "bytes": 293,
+      "sha256": "5dcd66d7f0c99ce459e137741279744e96d1d8ff8c7d9f4b9fc1800d1eca8a49",
+      "git_blob": "03ac5b56a04cc68925ffebbf7fd37db157a13a2f",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 338572,
+        "peak_process_rss_kib": 191300,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/native/LobbyNameHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-native-run.log",
+      "bytes": 1030,
+      "sha256": "8518b84d4ba709f662cf0ad89a93644e9a01a3a84d48a40f7a53479fbf4ff0c3",
+      "git_blob": "7bd5ed44ebd99bcc6cff6e0c929263abeef0f189",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.76,
+        "peak_group_rss_kib": 516196,
+        "peak_process_rss_kib": 516196,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-name/native"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-read-native-build.log",
+      "bytes": 405,
+      "sha256": "8b553223575d7124f00825ac654ffd7789b3967d6659c0ec1b1944559efbcc3e",
+      "git_blob": "5e5c753a800b69226e6fa553fdebdd7e348ea0e2",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 341664,
+        "peak_process_rss_kib": 187464,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/read-native/LobbyReadRetirementHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-read-native-run.log",
+      "bytes": 1442,
+      "sha256": "f6e46aa30c132023b494f375a2119e33af128cda4625527a9824e8bf8bb2dc19",
+      "git_blob": "398d9059e27eaf05c6abf077f3ef1a10c0ad988f",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.51,
+        "peak_group_rss_kib": 362820,
+        "peak_process_rss_kib": 362820,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-name/read-native"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-regression-wire-build.log",
+      "bytes": 304,
+      "sha256": "0a24038c0117aa4e9b6f80080c5518133497a134fb67498239b64618a8977dea",
+      "git_blob": "dc8bc871afb3239b10175629d3b9e0106803b595",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.51,
+        "peak_group_rss_kib": 333908,
+        "peak_process_rss_kib": 186488,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/regression-wire/LobbyViewsHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-regression-wire-run.log",
+      "bytes": 1092,
+      "sha256": "b1ea3060983f2cc11e3fd1f26269c3a06716e41214be6674bdc32af39ee39530",
+      "git_blob": "15e73bd16124a9e5b0b8cbedf410c7d2fd7c93df",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.51,
+        "peak_group_rss_kib": 360164,
+        "peak_process_rss_kib": 360164,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-name/regression-wire"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-regression-admission-build.log",
+      "bytes": 325,
+      "sha256": "aa81be3f4e1d2b71fb6c7ca115f244a28cbc5b1aeb0682313a1778d82eab8daa",
+      "git_blob": "b3875caf7f8635d8fcc19f578f2a005140d1e37a",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 329820,
+        "peak_process_rss_kib": 182880,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/regression-admission/MainLobbyAdmissionHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-regression-admission-run.log",
+      "bytes": 882,
+      "sha256": "9a82bf7b38ec87cef4c5ff82ffb9e6ed1be9f369059d1a847b7a590f1b676fe3",
+      "git_blob": "57c666f6ed726b7188f79cd34df68de9312cbd67",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.75,
+        "peak_group_rss_kib": 216684,
+        "peak_process_rss_kib": 216684,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-name/regression-admission"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-protocol-build.log",
+      "bytes": 362,
+      "sha256": "265d82a89a79521520d916b3e293b8129524acdad4c13fc4955cd61257db6339",
+      "git_blob": "7a841421cb7f9d277ccf47e4bdb61bf1c2be7bc0",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 333880,
+        "peak_process_rss_kib": 184024,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-name/protocol-test/ProtocolReview.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-name/final-protocol-run.log",
+      "bytes": 4408,
+      "sha256": "da0803335c3a2a39912e41fe3e928f988b51c17fa50b2bb47be887292e38732b",
+      "git_blob": "83026538aef290827f1506c3f60812230a14f88b",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 92,
+        "peak_process_rss_kib": 92,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-lobby-name/protocol-test/bin/Debug/net8.0/ProtocolReview.dll"
+        ]
+      }
+    }
+  ],
+  "negative_control": {
+    "oldClient": {
+      "source": "recovery-2350/ui-lobby-main/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18433536,
+      "sha256": "54259c70c57ec14a8c5b766050e4511969cba65993506fffc326abc761b8160e",
+      "git_blob": "2e842749d4662247825b5fc8abd0eab24eb8e265"
+    },
+    "log": {
+      "source": "recovery-2350/ui-lobby-name/read-negative-run.log",
+      "bytes": 931,
+      "sha256": "51c2c4421179308c2372aa94741a7b13b693d3dca721100167e3748eb3be20ae",
+      "git_blob": "aff790f8c3b1a3a8332ba23297fadb11dc09c43f"
+    },
+    "result": {
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.25,
+      "peak_group_rss_kib": 340096,
+      "peak_process_rss_kib": 340096,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--path",
+        "recovery-2350/ui-lobby-name/read-negative"
+      ]
+    },
+    "harness": {
+      "source": "recovery-2350/ui-lobby-name/read-negative/.godot/mono/temp/bin/Debug/LobbyReadRetirementHarness.dll",
+      "bytes": 21504,
+      "sha256": "0e53f29727069923191010dfd2afdc51f6870da1035ea121684ec247a7dbcd96",
+      "git_blob": "dd58b079a4a7ffa5c49e11326814547875a20dcd"
+    },
+    "sameProbeAsFinal": true
+  },
+  "resources": [
+    {
+      "path": "characters/manifest.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "git_blob": "048f41359d6f356e250687a5ec260afea2e28e82"
+    },
+    {
+      "path": "characters/monster_10001.bin",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/monster_10001.bin",
+      "bytes": 406716,
+      "sha256": "aab3139890675e133d9fa625d5950c4492fa6d6523462e4401b84e2d431ea64e",
+      "git_blob": "c464e16522ce583f11eab87fe5985e6ad8c51a9b"
+    },
+    {
+      "path": "characters/monster_10001.gltf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/monster_10001.gltf",
+      "bytes": 250223,
+      "sha256": "a799441ed061f973b86a2d0f72f9cce736b118b49051ea40cb793e66c572cf9b",
+      "git_blob": "789bf35935220001d0ba12da83ca8de11140d0ed"
+    },
+    {
+      "path": "characters/monster_10019.bin",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/monster_10019.bin",
+      "bytes": 301512,
+      "sha256": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820",
+      "git_blob": "29a2408245d1da02d75f1bb3d48f85a4e0403b18"
+    },
+    {
+      "path": "characters/monster_10019.gltf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/monster_10019.gltf",
+      "bytes": 190395,
+      "sha256": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac",
+      "git_blob": "2bd09ade9fa181e6cef96ebe289116dc10545b10"
+    },
+    {
+      "path": "characters/player_unity_1011.bin",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/player_unity_1011.bin",
+      "bytes": 1460480,
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9",
+      "git_blob": "9b1860b5301e1ed6beb0543c1b947c9ea1bd68c3"
+    },
+    {
+      "path": "characters/player_unity_1011.gltf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/player_unity_1011.gltf",
+      "bytes": 736301,
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "git_blob": "e0d45a6df3641526eceddb525e9d51e01da0a9e7"
+    },
+    {
+      "path": "characters/textures/071819809122d16a.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/071819809122d16a.png",
+      "bytes": 19910,
+      "sha256": "071819809122d16adbe6aa48a1b02b55ef7e72150247f109357d4242c931723a",
+      "git_blob": "bdfeec8473f3d0980e87a395e099f6bf888c7508"
+    },
+    {
+      "path": "characters/textures/3ed8a31e4e6956c4.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "bytes": 23511,
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "git_blob": "48b0a58e9a37b506fe0391d11ff3a20f54233902"
+    },
+    {
+      "path": "characters/textures/4b84bbe1fba37b93.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/4b84bbe1fba37b93.png",
+      "bytes": 34050,
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "git_blob": "15c2d3f3e12b9b87cf98da49b2010d3f94ee3b04"
+    },
+    {
+      "path": "characters/textures/4f4ab5e83064641f.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/4f4ab5e83064641f.png",
+      "bytes": 10499,
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "git_blob": "56c1da50a75308a422663f7ec08309231f180bff"
+    },
+    {
+      "path": "characters/textures/83b5327cebe5817c.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/83b5327cebe5817c.png",
+      "bytes": 55526,
+      "sha256": "83b5327cebe5817cd96448e6908dbc015a4fd55f40b5c3ff18553704c850db36",
+      "git_blob": "daa35cc9ab232d8ce28ec6ddd4b7df4dba5d1de2"
+    },
+    {
+      "path": "characters/textures/8de1104bbce1fa20.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/8de1104bbce1fa20.png",
+      "bytes": 17560,
+      "sha256": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8",
+      "git_blob": "aae8d2c894284c75989a7bbc9ca8f125c8d0cd6f"
+    },
+    {
+      "path": "characters/textures/af1faf2ca7b9174e.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/characters/textures/af1faf2ca7b9174e.png",
+      "bytes": 8323,
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "git_blob": "f804d3eadf55a398c89534fd117cbb0115fbc798"
+    },
+    {
+      "path": "fonts/simhei.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/fonts/simhei.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "git_blob": "5bd4687e7212775e23bea569f08fdd1cd7395dc3"
+    },
+    {
+      "path": "ui/source/LegacyDialogueForm.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacyDialogueForm.json",
+      "bytes": 22162,
+      "sha256": "5b2b7e78301639bc203cf478f1450c552f927e57a3f6f4a311df9107248b5e11",
+      "git_blob": "13a5c62586358d8c6954e077b40485a03772e0d7"
+    },
+    {
+      "path": "ui/source/LegacyMainWindow.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacyMainWindow.json",
+      "bytes": 2458056,
+      "sha256": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2",
+      "git_blob": "8cc2d99dd50e79697ba3edfe5b61e04d352442ce"
+    },
+    {
+      "path": "ui/source/LegacyNpcMainWindow.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacyNpcMainWindow.json",
+      "bytes": 38656,
+      "sha256": "9c1d56efce1af9751a255bec3fe368ba67c8d1a6a44005b445759cf78ee91f83",
+      "git_blob": "9550dd1c76cc4d0591f76573b683da878bab234c"
+    },
+    {
+      "path": "ui/source/LegacyRelifeForm.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacyRelifeForm.json",
+      "bytes": 32677,
+      "sha256": "bb92918f08dce1fe89c57b7819c0f2a6ddfd6c48b59c5a7f8104dd0aa694395b",
+      "git_blob": "d317e7719606d8d6369d9abe9e00132cfdd97d45"
+    },
+    {
+      "path": "ui/source/LegacySupportedCareerCreator.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacySupportedCareerCreator.json",
+      "bytes": 45002,
+      "sha256": "ba6bb2f174d550b6533c9e635dc439493376469bdac04020da414384dd548916",
+      "git_blob": "ea6ba4073bf9b2a674551b336281f278eb293e00"
+    },
+    {
+      "path": "ui/source/LegacySupportedRoleSelector.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacySupportedRoleSelector.json",
+      "bytes": 57297,
+      "sha256": "318172a85d35c5f67f56b2aafa58bb9df232a64c2062a0bc0d79b54628108392",
+      "git_blob": "074a6e00b0ee64f6f13a49a1f548a8edb806b0b4"
+    },
+    {
+      "path": "ui/source/LegacyTaskForm.json",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/LegacyTaskForm.json",
+      "bytes": 77813,
+      "sha256": "5f9de0d814ba29b93001746efd3b60a35a0ef635ea13e39576651b90bd09e097",
+      "git_blob": "eef3240dde90b72141a7ed406b823e4328f926ec"
+    },
+    {
+      "path": "ui/source/NPCduihua_bg02_f7a14d2dce.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+      "bytes": 335508,
+      "sha256": "f7a14d2dce131c14eac519a012fb919dac7988703128851a46d2a7ca853bb828",
+      "git_blob": "a240ef534f285e4bbed7dcf3224148234ece228a"
+    },
+    {
+      "path": "ui/source/UI_BG_1_389440ff29.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_BG_1_389440ff29.png",
+      "bytes": 209472,
+      "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+      "git_blob": "faa2ba10f4de1cd5122676633e7d3aeff6a6c714"
+    },
+    {
+      "path": "ui/source/UI_BG_2_75b384c0e0.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "bytes": 1605098,
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e",
+      "git_blob": "57e75fb7d933ca0088869e916221fbd05a03d5ac"
+    },
+    {
+      "path": "ui/source/UI_BG_5_18edb99587.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_BG_5_18edb99587.png",
+      "bytes": 2331191,
+      "sha256": "18edb99587929c89019428409606e5e447f51daa7f9cad90d3360016ebfc8673",
+      "git_blob": "117f987ecd4df2951a6ab35063543a88c010e10c"
+    },
+    {
+      "path": "ui/source/UI_BG_9edae7ec1a.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "git_blob": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8"
+    },
+    {
+      "path": "ui/source/UI_Button_f88be553bf.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_Button_f88be553bf.png",
+      "bytes": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "git_blob": "04364f62927807b2fc49a61f6bb00d537df924aa"
+    },
+    {
+      "path": "ui/source/UI_CardBook_5177e895ee.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_CardBook_5177e895ee.png",
+      "bytes": 960688,
+      "sha256": "5177e895ee9134f6d4597e9678404c0bf3d0e7e4ab5fd0143ada4c04a2d0aa08",
+      "git_blob": "69835221231e70d09cf5eecefb4b39c316608fc2"
+    },
+    {
+      "path": "ui/source/UI_Common_ad1d1c5a29.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "bytes": 140580,
+      "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+      "git_blob": "0ab8be9bdcd5b1f46d6efa036a214e76b43634ab"
+    },
+    {
+      "path": "ui/source/UI_Icon_0329f7e3ca.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "bytes": 2308429,
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "git_blob": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+    },
+    {
+      "path": "ui/source/UI_Item_d6c2b728b1.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "git_blob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838"
+    },
+    {
+      "path": "ui/source/UI_Login_73fd9578ab.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_Login_73fd9578ab.png",
+      "bytes": 778233,
+      "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030",
+      "git_blob": "0d0d70795321298eda23352f8399c250d832ac29"
+    },
+    {
+      "path": "ui/source/UI_PKMode_0c4358206c.png",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UI_PKMode_0c4358206c.png",
+      "bytes": 50891,
+      "sha256": "0c4358206c15d8a8b76281378b69959d5a723149ffdbf82a9e8ade2f240531fc",
+      "git_blob": "138bfcf9153be6d88003488e8e37b0ba90f01739"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_115_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_115_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_63_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_63_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_70_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_70_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_72_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_72_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_77_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_77_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_85_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_85_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/UTM CAFETA_98_04d2424978.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "git_blob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+    },
+    {
+      "path": "ui/source/simhei_aa4560dd8f.ttf",
+      "source": "recovery-2350/ui-lobby-name/resources/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "git_blob": "5bd4687e7212775e23bea569f08fdd1cd7395dc3"
+    }
+  ],
+  "limits": [
+    "full Main new-candidate name/wait test pending",
+    "readonly Main fixture uses synthetic exact replies and real transport lease; no wall-clock 30-second wait claimed",
+    "RetiredReadonly late packet allowance is before successful Select handoff/Join; no blanket post-Join out-of-order Lobby acceptance",
+    "unknown Select reconnect remains locked; directory refresh cannot erase mutation",
+    "server-owned roots/protocol/default BAT unchanged"
+  ],
+  "prerequisites": [
+    "ui-lobby-main15, all its approved UI/shared dependencies",
+    "main8a29f34 reaction3 included; later tracker-navigation5 not included and must be explicitly merged"
+  ]
+}

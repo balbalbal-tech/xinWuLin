@@ -66,6 +66,15 @@ public partial class NewConfiguredSourceHudView : Control
   bag.Disabled=!canBag;bag.TooltipText=canBag?"读取当前服务器库存（只读）":"库存读取未启用或等待真实角色同步";
   map.Disabled=!canMap;upgrade.Disabled=ledger is null||!canUpgrade;
  }
+ // Name is a read-only projection of Main's fully admitted directory selection.
+ // This is not a request identity, editable local alias or authorization capability.
+ public void PresentConfirmedName(string? admittedName)
+ {
+  if(admittedName is not null)NewNamedCharacterNamePolicy.Validate(admittedName);
+  source.SetText("$playerName",admittedName??"角色 · 服务端数据");
+  var label=source.Component<Label>("$playerName");
+  if(label is not null){label.ClipText=true;label.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;label.TooltipText=admittedName??"尚无已核验的目录姓名";}
+ }
  // Ordinary life is admitted by its own Main state, never disguised as Field health.
  public void PresentOrdinaryHealth(NewOrdinaryPlayerLifeState? hp)
  {

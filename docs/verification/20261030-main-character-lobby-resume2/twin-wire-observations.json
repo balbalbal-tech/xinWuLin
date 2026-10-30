@@ -1,0 +1,72 @@
+[
+  {
+    "order": 1,
+    "at": 4.172,
+    "processFrame": 8,
+    "Opcode": 63060,
+    "summary": {
+      "kind": "lobbyResult",
+      "RequestId": 1,
+      "Operation": 1,
+      "Accepted": true,
+      "Code": "authenticated",
+      "listing": {
+        "DirectoryId": "df8024c113ec42548cba7ef7dcbfe45d",
+        "Revision": 2,
+        "Rows": [
+          {
+            "SlotId": "6994554a54504692972be5d67d81b81e",
+            "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+            "Name": "QingHeEr",
+            "Career": 2,
+            "NamePolicyId": "NEW-ordinary-named-character-v1"
+          }
+        ],
+        "Version": 1
+      },
+      "creation": null,
+      "selectedCharacter": null
+    }
+  },
+  {
+    "order": 2,
+    "at": 5.232,
+    "processFrame": 121,
+    "Opcode": 63060,
+    "summary": {
+      "kind": "lobbyResult",
+      "RequestId": 2,
+      "Operation": 5,
+      "Accepted": true,
+      "Code": "selected_awaiting_gameplay_join",
+      "listing": null,
+      "creation": null,
+      "selectedCharacter": {
+        "SlotId": "6994554a54504692972be5d67d81b81e",
+        "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+        "Name": "QingHeEr",
+        "Career": 2,
+        "NamePolicyId": "NEW-ordinary-named-character-v1"
+      }
+    }
+  },
+  {
+    "order": 3,
+    "at": 5.404,
+    "processFrame": 133,
+    "Opcode": 63001,
+    "summary": {
+      "kind": "gameplayJoinResult",
+      "Accepted": true,
+      "Position": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 3,
+        "Revision": 4,
+        "X": 72.40000915527344,
+        "Z": 78.93333435058594
+      },
+      "OrdinaryPlayerLifeCharacterId": "7ed568e5107c4caeb91e4e6377f8024c"
+    }
+  }
+]

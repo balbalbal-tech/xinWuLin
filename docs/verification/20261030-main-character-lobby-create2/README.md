@@ -1,0 +1,9 @@
+# Actual original Creator/Selector lobby — create2
+
+PASS31; wrapper27.59s / actualMain9.641s. OriginalBusiness Client54259c70c57ec14a8c5b766050e4511969cba65993506fffc326abc761b8160e + Hostf980a65810a73611c95089c37b501fc3fcede47f76a64d6ba213a21ef5cb1adf. Actual directoryHostOnly API, not a claim that Windows twoBAT default is switched. Server wrapper only creates EMPTY directory or opens exact closed-directory clone, neverCreateNamed/precreatedcharacter. ActualUI itself sends managementcreate/select; realRoot tokens are never supplied to client.
+
+Final selectedname QingHeEr, Career2, opaqueSlot matches actual directory CharacterId, sameGameConnection normalJoin, authenticatedlife owner (the per-event manualCharacter value is preserved, including resume entry null before its read); map25 Quanzhou realoriginalnativeMove andHP100. Creator/Selector andGenesis name are tested; legacyhero-headlabel is NOT claimed to showtrueName in this54259c build (separate UI change follows). No private UI methods/signals, directCreate/Select/Move RPC, forgedHP/XP or postcreated save edits.
+
+Fresh empty directory→realheaderCreator→pointerfocus→actualCtrlA/Backspace removes originaldefault“新侠客”→realUnicode key events enterQingHeEr→originalCareer2button→originalCreateonce→originalSelector row/Enter. One named root, not just aconsolecreate. Earlier run1 lacked CtrlA and failed beforeCreate; exactFalse/source retained.
+
+Read-only preMain observer publishes sanitized Result fields/selectedCharacter only, omits managementcredential/SessionId/SelectionId; no tokens or directory files are included. Full canonical DLL closure matched executionphysicalfiles, original1659resource/input preflight verifiedoffline only. Engine90s/wrapper300s/RSS6GiB/4GiB/disk8.5e9 unchanged. Cleanexit/HostStopped/noERROR-WARNING-leak; no Windows pixel/FPS claim. IndependentStore directory/root audit separate.

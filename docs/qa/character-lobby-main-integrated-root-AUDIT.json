@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "run": "main-character-lobby-integrated-run2",
+  "checks": 25,
+  "unchangedSourceJsonFiles": 34,
+  "manualCharacterAtEntry": null,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 10,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ],
+            [
+              8,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            6,
+            7
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 4,
+            "revision": 7,
+            "x": 76.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 76.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "青禾一",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nameObservation": {
+    "admitted": "QingHeEr",
+    "display": "QingHeEr",
+    "hero": "QingHeEr",
+    "hud": "QingHeEr",
+    "tooltip": "QingHeEr",
+    "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c"
+  },
+  "idleObservation": {
+    "elapsed": 31,
+    "rows": 2,
+    "IsAuthenticated": true
+  },
+  "scope": "Final same-tree fbd866 Client/1bcfb Host original two-role selector, actual 31s idle then reselect OLD QingHeEr/Career2, no creation. Exact 34 safe production JSON prefix unchanged; directory five snapshots unchanged; selected role seven->ten roots adds entry/RootResume/Move only; other 青禾一 role four roots and complete JSON file set unchanged. Real Name/CharacterId matches Genesis and actual HUD/tooltip/hero observation; HP100 XP0. Never reads token/credential/ready/lease. Input/render assertions are observation evidence, not inferred from roots."
+}

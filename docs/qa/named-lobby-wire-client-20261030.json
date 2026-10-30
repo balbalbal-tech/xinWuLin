@@ -1,0 +1,326 @@
+{
+  "scope": "Actual shared codec with synthetic transport and original UI; no Main/default entry/TCP/durable root creation/full client build claimed",
+  "results": {
+    "wire_pure": 45,
+    "unchanged_state_regression": 50,
+    "original_ui": 13
+  },
+  "production": [
+    {
+      "source": "recovery-2350/ui-lobby-wire/overlay/client/Business/New_NamedLobbyClientState.cs",
+      "bytes": 14113,
+      "sha256": "91b6af2704d258d12b23ecc216d14c89d0c813d18736fe3ca73eba5b9e4fae26",
+      "git_blob": "109e2eb424ee01d00c00bc7f770ab13dc0ef1263"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/overlay/client/Business/New_NamedLobbyWireClient.cs",
+      "bytes": 8172,
+      "sha256": "e3407a4244c41e14e71807ca27b55707e890e0dacb3c365a9e0b92d76276e16d",
+      "git_blob": "99ed3520105a16298a9e2d976b70f7505894c116"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/overlay/client/UI/New_SourceCareerCreationContract.cs",
+      "bytes": 1213,
+      "sha256": "0731e1b4b8c01db7e57f925223b06ba1d553a662783e37115b8d0f2da9a9ff01",
+      "git_blob": "2580b68cef6b640dcc220082c985b7dc371c8b93"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-state-draftfix/overlay/client/UI/New_SourceCareerCreationView.cs",
+      "bytes": 7182,
+      "sha256": "173d04a3999dc16ba48c311febe8dcfb45740e6ca83e8cc3290876778c9432c1",
+      "git_blob": "7c2417016143c2abcc33cc374cb6e56acb4da369"
+    },
+    {
+      "source": "recovery-2350/ui-named-lobby/overlay/client/UI/New_NamedCharacterNamePolicy.cs",
+      "bytes": 2422,
+      "sha256": "6dea60d26cec75bc04fde2db899557b6572a924388fa2c14ec2c8954b9c28ded",
+      "git_blob": "87edd127a8cc2a85ec9ab6be2e6c31b05282b3d7"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionContract.cs",
+      "bytes": 1203,
+      "sha256": "700ee06e5e4b8f04cfe6164201c9700cbfb71d4d8ef6eb1961bb2052c1912a18",
+      "git_blob": "04eb34e2fbbb13801c0e8bc07b50c48ef7cf009d"
+    },
+    {
+      "source": "recovery-2350/ui-role-selection/overlay/client/UI/New_SourceRoleSelectionView.cs",
+      "bytes": 6975,
+      "sha256": "e4fc2a70b995973c7e84ab9dc15ebd3776718a48675f2264d016b5bed5e405e1",
+      "git_blob": "20582508dc3fb52bc25ce423ae70f82b5915ed9d"
+    },
+    {
+      "source": "recovery-2350/server/character-lobby-wire/stage/shared/New_OrdinaryCharacterLobbyProtocol.cs",
+      "bytes": 7993,
+      "sha256": "6d30f977713c99cc0c03257a9672f73615d60b8cb36d74fa595830f9a9f0cc02",
+      "git_blob": "90a538235c3674ce84b7d6b14ce766ed8f159f40"
+    },
+    {
+      "source": "recovery-2350/server/character-lobby-wire/stage/shared/New_ConfiguredWorldContract.cs",
+      "bytes": 8631,
+      "sha256": "6aa4c803ec9697061d79bfbe8384e9e156c490063989ba4883818bb512547dd0",
+      "git_blob": "ea30adce8ba8d04642213669bc7f7a5bf26b640d"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/test/deps/Jianxia2.Shared.dll",
+      "bytes": 3216384,
+      "sha256": "6ac92be64b61a7a9e5d7b8ed9a7f63808bbc6a92d8d627c6a7ad1b0fe84af076",
+      "git_blob": "9c63b208b13e95ad59b3424bfb02897e8269ff45"
+    },
+    {
+      "source": "recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9",
+      "git_blob": "4d5378a7e08a4f3be4aea98ec9c68b415601cb87"
+    }
+  ],
+  "dlls": [
+    {
+      "source": "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireReview/bin/Debug/net8.0/NamedLobbyWireReview.dll",
+      "bytes": 47616,
+      "sha256": "aa05b39a9f6fc34694945c281e6343b099f8646dbfce7761e84a4d29546e2d34",
+      "git_blob": "83a5b4b8203a00dee0e14739e5972c48f4f3db51"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireViewsReview/.godot/mono/temp/bin/Debug/LobbyViewsHarness.dll",
+      "bytes": 79872,
+      "sha256": "10f01f71c1fa722cf2f9fb99644acbbbb1722f5c3b86d4dda3c10e1507e2bb02",
+      "git_blob": "2f0cc1675699bb4c00b5a832cd9459f23ef74bb2"
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/regression/bin/Debug/net8.0/LobbyStateRegression.dll",
+      "bytes": 49152,
+      "sha256": "c8865e05c4d4b02921f1d3300c457dd6a42956dd5d8942b40bf16706922c500d",
+      "git_blob": "71bbc79381e56aa390bc92ad08e3f59347b2b331"
+    }
+  ],
+  "logs": [
+    {
+      "source": "recovery-2350/ui-lobby-wire/build2.log",
+      "bytes": 279,
+      "sha256": "5b1b4cf7e593440fcc1502df3af98510fcd0621fe19456d9ac48671926fd00e4",
+      "git_blob": "f5311e3f43d45de1afe1a29f4416fe8d0aca6a8e",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 319984,
+        "peak_process_rss_kib": 172008,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-wire/test/LobbyWireReview.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/run2.log",
+      "bytes": 2741,
+      "sha256": "c0171fe4ed86858b431a898c99fead09ced2beb23a55276c842d02c95bde7d40",
+      "git_blob": "fed1f3e87bbb37e4fa468610d4b2ae0c83dc2183",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 256,
+        "peak_process_rss_kib": 256,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-lobby-wire/test/bin/Debug/net8.0/LobbyWireReview.dll"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/regression-build.log",
+      "bytes": 374,
+      "sha256": "aae18224afd303d3cb777e0eb46787d193dc44ddc983eab762fa21f170f5b1ee",
+      "git_blob": "3c63c8bef738835a442070d75a5ccd11752d5013",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.01,
+        "peak_group_rss_kib": 306780,
+        "peak_process_rss_kib": 156824,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-wire/regression/LobbyStateRegression.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/regression-run.log",
+      "bytes": 3323,
+      "sha256": "2fc88e72a35afd877cf159fc03c36397db96b243faf99818e3e20277ebbfaf51",
+      "git_blob": "1bc8b7b465f059c8e274d7e54a9f470fee89d316",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 320,
+        "peak_process_rss_kib": 320,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-lobby-wire/regression/bin/Debug/net8.0/LobbyStateRegression.dll"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/native-build1.log",
+      "bytes": 368,
+      "sha256": "8634f0c18fe84493117b298294d474f7b06b82aaf0a7f580dc1cd8180f84253e",
+      "git_blob": "e46d53a30b8b72e619cdb637d31cab65d7c00793",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 353836,
+        "peak_process_rss_kib": 199120,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-wire/native/LobbyViewsHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/native-run1.log",
+      "bytes": 1092,
+      "sha256": "b1ea3060983f2cc11e3fd1f26269c3a06716e41214be6674bdc32af39ee39530",
+      "git_blob": "15e73bd16124a9e5b0b8cbedf410c7d2fd7c93df",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.51,
+        "peak_group_rss_kib": 345952,
+        "peak_process_rss_kib": 345952,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-wire/native"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/portable-pure-build.log",
+      "bytes": 422,
+      "sha256": "178cc12be0ea7f743510598a3939cb0c9b57be29dba3571b977970fb5daa693a",
+      "git_blob": "2357dfd7ae1493bd37b848f0b13b0c67db4b47af",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.01,
+        "peak_group_rss_kib": 317000,
+        "peak_process_rss_kib": 169076,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireReview/NamedLobbyWireReview.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:ClientSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/client",
+          "-p:CreatorSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/overlay/client/UI",
+          "-p:NamedSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-named-lobby/overlay/client/UI",
+          "-p:SelectorSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-role-selection/overlay/client/UI",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/test/deps",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/portable-pure-run.log",
+      "bytes": 2741,
+      "sha256": "c0171fe4ed86858b431a898c99fead09ced2beb23a55276c842d02c95bde7d40",
+      "git_blob": "fed1f3e87bbb37e4fa468610d4b2ae0c83dc2183",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 196,
+        "peak_process_rss_kib": 196,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireReview/bin/Debug/net8.0/NamedLobbyWireReview.dll"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/portable-native-build.log",
+      "bytes": 434,
+      "sha256": "55cca0ae9b895fbd4d50e4cad1d7eecf9adcfff8105da64c1155c65fa3968e6c",
+      "git_blob": "5a8feb45730fc8d2b64998160bc91c3ac4fe9d59",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.26,
+        "peak_group_rss_kib": 382032,
+        "peak_process_rss_kib": 226456,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireViewsReview/LobbyViewsHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug",
+          "-p:CompileLobbyWireSources=true",
+          "-p:ClientSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/overlay/client",
+          "-p:CreatorSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-state-draftfix/overlay/client/UI",
+          "-p:NamedSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-named-lobby/overlay/client/UI",
+          "-p:SelectorSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-role-selection/overlay/client/UI",
+          "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/test/deps",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "source": "recovery-2350/ui-lobby-wire/portable-native-run.log",
+      "bytes": 1092,
+      "sha256": "b1ea3060983f2cc11e3fd1f26269c3a06716e41214be6674bdc32af39ee39530",
+      "git_blob": "15e73bd16124a9e5b0b8cbedf410c7d2fd7c93df",
+      "result": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.51,
+        "peak_group_rss_kib": 354532,
+        "peak_process_rss_kib": 354532,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "recovery-2350/ui-lobby-wire/overlay/tests/NamedLobbyWireViewsReview"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "unknown Select has no cross-transport reconciliation; keep locked, never clear by List/newowner",
+    "ObserveAdmittedGameplayJoin requires existing full normal gameplay Join admission first; it only adds lobby identity/lease checks",
+    "original source roles not mapped to NEWcareer1/2; no unsupportedCareer3",
+    "normal user twoBAT entry still not enabled"
+  ],
+  "state_regression_exact_source": true
+}

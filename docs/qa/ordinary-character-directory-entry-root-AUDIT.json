@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "run": "live2/cli-directory",
+  "checks": 26,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 3,
+      "characters": [
+        {
+          "name": "入口侠客",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 5,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              4,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 3,
+            "revision": 3,
+            "x": 70.40000534057617,
+            "y": 0,
+            "z": 78.9333381652832,
+            "point": {
+              "x": 70.40000534057617,
+              "y": 0,
+              "z": 78.9333381652832,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Actual production CLI bootstrap initially empty then named Career2 Create/selected world map25 Join, process termination/cold CLI reopen and reconnect. Five actual roots (genesis, entry, GenericGenesis, entry, RootResume), zero XP/HP100/empty inventory and exact coordinates retained. Envelope ready identity/factory/durability agrees durable directory. Negative bootstrap assertions belong runtime suite, not reconstructed from final CLI roots. No token/credential/lease reads, no real power-loss claim."
+}

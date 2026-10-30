@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "Clean source-only original-project full Client and Host Rebuild of named character directory, lobby wire/Entry and final name/readonly-retirement UI, preserving published normal quests, default player/monster motion and local reaction. Not new Main gameplay or Windows acceptance.",
+  "sourceInputCount": 3567,
+  "sourceInputBytes": 69206657,
+  "stageBytesAfterBuild": 263190087,
+  "targetUnder350MiB": true,
+  "copiedMaps": false,
+  "copiedOldBuildOutputs": false,
+  "sourceConflicts": 30,
+  "productionCount": 87,
+  "receipts": {
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 108.51,
+      "peak_group_rss_kib": 3527624,
+      "peak_process_rss_kib": 3341836,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-character-lobby/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 162.82,
+      "peak_group_rss_kib": 1886964,
+      "peak_process_rss_kib": 1453240,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-character-lobby/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    }
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "fbd866bd19c3bd099bdf39673884af334cefc97ecddfc33b3f709475bd2a20d8",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "de225a684bafc471527c56e2ad2fe7a5c6f0ca83d24d233b29b12e8c6aacc8e5",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "de225a684bafc471527c56e2ad2fe7a5c6f0ca83d24d233b29b12e8c6aacc8e5"
+  },
+  "baseChoice": "Published monster integration baseline plus published local reaction; frozen Named Store, directory, lobby wire and Entry, UI creator/selector/name policy/draftfix/wire/Main and final name+read retirement overlays. No private 84-DLL project substitution; no GoTo or BAT default switch.",
+  "readmeSha256": "60a9272d603679fd9077f63810282402a2e4ceec0c6a68a90392094ac5d4b58c"
+}

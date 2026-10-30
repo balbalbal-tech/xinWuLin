@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.77,
+  "peak_group_rss_kib": 333524,
+  "peak_process_rss_kib": 191820,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/character-directory/stage/tests/NewNamedCharacterStoreSmoke/NewNamedCharacterStoreSmoke.csproj",
+    "--nologo",
+    "-v:q",
+    "-m:1",
+    "-p:UseSharedCompilation=false"
+  ]
+}

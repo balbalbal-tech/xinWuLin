@@ -1,0 +1,1 @@
+Build the complete Client first, then run this project. Directory opt-in/token paths are internal launcher inputs; this is not a new user command-line workflow. Ten assertions preserve legacy direct token behavior and separate management credential routing. No token contents/files are created or inspected.

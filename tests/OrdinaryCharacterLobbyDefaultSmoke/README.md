@@ -1,0 +1,7 @@
+# Default two-BAT lobby equivalent Entry smoke
+
+Run with the same absolute repository/new test directory/actual client assets arguments as OrdinaryCharacterLobbyEntrySmoke. This suite deliberately enables ordinary inventory read, leaves optional NPC status disabled, omits start-map so the actual Entry selects map25, and uses the new empty named directory mode. Real authenticated creation, selected same-stream Join, complete ACK/Life and cold process restart are verified. No character is precreated by bootstrap.
+
+This Linux test invokes BusinessHost directly with the effective default arguments. It does NOT execute Windows BAT/PowerShell. The two BAT changes only add `-CharacterDirectory` to their existing launcher invocation. The launcher retains explicit SaveDirectory, chooses runtime/characters-ordinary-named-v1 only when absent, and uses a separate management token-file argument. It never migrates/deletes/relabels old saves. An explicitly supplied old character root will be rejected as a directory envelope, not converted.
+
+The retained console line "two BAT defaults unchanged" refers to the existing unpublished defaults at test time, not a claim the proposed two-file diff does nothing. Publish this two-file default change only with the complete approved Entry/client combination and actual Main creation/selection evidence. No third BAT or additional user mode picker is introduced. Windows execution NOT_RUN. Private incremental build is not the formal integrated source-tree build.

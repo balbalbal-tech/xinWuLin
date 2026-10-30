@@ -3,6 +3,11 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 public sealed record NewConfiguredWorldClientOptions(string Configuration,string Population,string TokenFile,int Port,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,bool CombatEnabled=false,string? CombatRegistry=null,bool GuideEnabled=false,bool SourceMotionEnabled=false,bool All31CombatEnabled=false,string? All31CombatRegistry=null,bool All31MotionEnabled=false,bool ManualLevelEnabled=false)
 {
+    // Internal rollout switch; normal BAT remains unchanged until end-to-end acceptance.
+    public bool OrdinaryLobbyEnabled { get; init; }
+    public string? DirectoryTokenFile { get; init; }
+    public const string OrdinaryLobbyOption=NewOrdinaryCharacterDirectoryLaunch.Option;
+    public const string DirectoryTokenFileOption=NewOrdinaryCharacterDirectoryLaunch.TokenFileOption;
     public bool InventoryReadEnabled { get; init; }
     public string? KillSource { get; init; }
     public bool KillTaskEnabled=>GenericDeployment is not null&&GenericTalkMode==NewConfiguredKillTask.Mode;
@@ -25,14 +30,17 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
     public static NewConfiguredWorldClientOptions Parse(string[] args)
     {
-        var allowed=new HashSet<string>(StringComparer.Ordinal){NewConfiguredInventoryRead.Option,NewConfiguredKillTaskTransport.SourceOption,NewGenericTalk1204Protocol.ModeOption,NewGenericTalk1204Protocol.DeploymentOption,NewGenericTalk1204Protocol.DialogueOption,NewConfiguredFieldPresentationV2.PolicyOption,NewConfiguredPlayerHealthProtocol.ModeOption,NewNpcQuestStatusProtocol.Option,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
+        var allowed=new HashSet<string>(StringComparer.Ordinal){OrdinaryLobbyOption,DirectoryTokenFileOption,NewConfiguredInventoryRead.Option,NewConfiguredKillTaskTransport.SourceOption,NewGenericTalk1204Protocol.ModeOption,NewGenericTalk1204Protocol.DeploymentOption,NewGenericTalk1204Protocol.DialogueOption,NewConfiguredFieldPresentationV2.PolicyOption,NewConfiguredPlayerHealthProtocol.ModeOption,NewNpcQuestStatusProtocol.Option,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
             if(!allowed.Contains(args[i])||i+1>=args.Length||string.IsNullOrWhiteSpace(args[i+1])||args[i+1].StartsWith("--",StringComparison.Ordinal)||!values.TryAdd(args[i],args[i+1]))throw new InvalidDataException("configured_world_client_option");
         string Required(string key)=>values.GetValueOrDefault(key)??throw new InvalidDataException("configured_world_client_required:"+key);
         if(Required("--configured-world-profile")!=NewConfiguredWorldContract.Profile)throw new InvalidDataException("configured_world_client_profile");
-        string config=Required("--configured-world-config"),population=Required("--configured-world-population"),token=Required("--configured-world-token-file");
-        if(!Path.IsPathFullyQualified(config)||!Path.IsPathFullyQualified(population)||!Path.IsPathFullyQualified(token))throw new InvalidDataException("configured_world_client_absolute");
+        bool lobby=values.ContainsKey(OrdinaryLobbyOption);
+        string? directoryToken=values.GetValueOrDefault(DirectoryTokenFileOption);
+        if(lobby?(directoryToken is null||!Path.IsPathFullyQualified(directoryToken)||values.ContainsKey("--configured-world-token-file")):directoryToken is not null)throw new InvalidDataException("ordinary_lobby_dedicated_token_required");
+        string config=Required("--configured-world-config"),population=Required("--configured-world-population"),token=lobby?"":Required("--configured-world-token-file");
+        if(!Path.IsPathFullyQualified(config)||!Path.IsPathFullyQualified(population)||!lobby&&!Path.IsPathFullyQualified(token))throw new InvalidDataException("configured_world_client_absolute");
         if(!int.TryParse(values.GetValueOrDefault("--port","9007"),NumberStyles.None,CultureInfo.InvariantCulture,out int port)||port is <1024 or >65535)throw new InvalidDataException("configured_world_client_port");
         bool execution=values.ContainsKey(NewConfiguredQuest1201Protocol.ModeOption)||values.ContainsKey(NewConfiguredQuest1201Protocol.PolicyOption);
         string? policy=null;
@@ -67,6 +75,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         string? killSource=values.GetValueOrDefault(NewConfiguredKillTaskTransport.SourceOption);
         if(genericMode==NewConfiguredKillTask.Mode){if(killSource is null||!Path.IsPathFullyQualified(killSource))throw new InvalidDataException("kill_task_absolute_source_required");}
         else if(killSource is not null)throw new InvalidDataException("kill_task_source_requires_explicit_mode");
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
+        if(lobby&&(!manual||!all31||generic||Required(OrdinaryLobbyOption)!=NewOrdinaryCharacterLobbyProtocol.Mode))throw new InvalidDataException("ordinary_lobby_normal_all31_required");
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){DirectoryTokenFile=directoryToken,OrdinaryLobbyEnabled=lobby,InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
     }
 }

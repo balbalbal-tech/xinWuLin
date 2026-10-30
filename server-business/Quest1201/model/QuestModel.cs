@@ -1,3 +1,4 @@
+using System.Text;
 using System.Collections.Immutable;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -211,6 +212,30 @@ public static class QuestModel
     {
         if(career is not(1 or 2))throw new InvalidDataException("fresh_character_career");
         return CreateSeed(policy,new("新侠客",1,career,0,0,ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal)));
+    }
+
+    // NEW named-character policy, not a recovered original naming rule. Never normalize silently.
+    public const string FreshNamedCharacterPolicyId="NEW-ordinary-named-character-v1";
+    public static string ValidateFreshCharacterName(string name)
+    {
+        if(string.IsNullOrEmpty(name)||!Codec.IsWellFormedText(name))throw new InvalidDataException("fresh_character_name_text");
+        if(!name.IsNormalized(System.Text.NormalizationForm.FormC))throw new InvalidDataException("fresh_character_name_requires_nfc_no_automatic_rename");
+        if(name[0]==' '||name[^1]==' '||name.Contains("  ",StringComparison.Ordinal))throw new InvalidDataException("fresh_character_name_whitespace");
+        int count=0;
+        foreach(var rune in name.EnumerateRunes())
+        {
+            if(++count>16)throw new InvalidDataException("fresh_character_name_scalar_length_1_16");
+            var category=System.Text.Rune.GetUnicodeCategory(rune);
+            if(rune.Value!=32&&category is not(System.Globalization.UnicodeCategory.UppercaseLetter or System.Globalization.UnicodeCategory.LowercaseLetter or System.Globalization.UnicodeCategory.TitlecaseLetter or System.Globalization.UnicodeCategory.ModifierLetter or System.Globalization.UnicodeCategory.OtherLetter or System.Globalization.UnicodeCategory.DecimalDigitNumber))
+                throw new InvalidDataException("fresh_character_name_letters_digits_internal_space_only");
+        }
+        return name;
+    }
+    public static QuestState CreateFreshNamedCharacterSeed(PinnedPolicy policy,string name,int career=1)
+    {
+        ValidateFreshCharacterName(name);
+        if(career is not(1 or 2))throw new InvalidDataException("fresh_character_career");
+        return CreateSeed(policy,new(name,1,career,0,0,ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal)));
     }
 
     // Test/recovery genesis only: never imports or upgrades a configured-world save.

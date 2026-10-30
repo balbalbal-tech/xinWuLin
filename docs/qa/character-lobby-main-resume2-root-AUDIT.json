@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "run": "main-character-lobby-resume2-run1",
+  "checks": 21,
+  "manualCharacterAtEntry": null,
+  "unchangedSourceJsonFiles": 14,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 3,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 7,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 3,
+            "revision": 5,
+            "x": 74.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 74.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Actual original selector resumes same opaque role with no Create, exact 14 safe production JSON prefix from create2. Directory three snapshots unchanged; role seven roots adds entry/RootResume/Move only, same real Name/Career/CharacterId and HP100 XP0. Source token/lease files excluded from independent audit; never read credential/ready/lease. Manual read identity was null at entry snapshot (not wrong identity); no claim manual reply already arrived. Rendering/input claims remain client observation."
+}

@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "run": "live3",
+  "checks": 40,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "甲侠客",
+          "career": 1,
+          "receiptRevision": 2,
+          "gameplayRoots": 8,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ],
+            [
+              7,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5,
+            5
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 4,
+            "revision": 5,
+            "x": 69.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 69.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "乙侠客",
+          "career": 2,
+          "receiptRevision": 4,
+          "gameplayRoots": 3,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2
+          ],
+          "connections": [
+            0,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 2,
+            "x": 70.40000534057617,
+            "y": 0,
+            "z": 78.9333381652832,
+            "point": {
+              "x": 70.40000534057617,
+              "y": 0,
+              "z": 78.9333381652832,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    },
+    "uncertain": {
+      "directorySnapshots": 3,
+      "characters": [
+        {
+          "name": "恢复侠客",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 1,
+          "genericEvents": [],
+          "positionRevisions": [
+            1
+          ],
+          "connections": [
+            0
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 1,
+            "revision": 1,
+            "x": 70.40000534057617,
+            "y": 0,
+            "z": 78.9333381652832,
+            "point": {
+              "x": 70.40000534057617,
+              "y": 0,
+              "z": 78.9333381652832,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "40-check mixed suite: actual explicit local TCP directory create/select -> original gameplay Host on selected actual Save. Five bridge identity/expiry assertions use actual root plus MemoryStream and real 15.1-second wait, two shape assertions are pure DTO validation (not TCP). Independent directory history/receipt/Name/Career and root content hashes; zero XP/combat side effects, distinct per-character combat instances, characterA Move/reconnect and legacy direct Join preserved. Bad-request no-write and dropped-response assertions are verified wire fixture assertions, not reconstructed from final roots alone. No management credential/token/lease file reads or credentialHash publication. No shared monster world, public UI/default-main enable, actual power-loss or all-request fuzz claim."
+}
