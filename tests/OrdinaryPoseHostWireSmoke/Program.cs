@@ -80,6 +80,30 @@ static class Program
    Check(wire.Poses[monster.EntityId].X==monster.X&&wire.Poses[monster.EntityId].Z==monster.Z&&!wire.Poses[monster.EntityId].Moving,"reconnect resets source idle no offline pursuit");
    Check(wire.Health.TryGetValue(monster.EntityId,out var target50)&&target50.Hp==50&&wire.Health[monster.EntityId].Generation==generation,"reconnect does not heal monster or invent generation");
    Check(wire.Life!.Hp==hp,"reconnect preserves player HP");
+   // Independent live follow-on: death, dead-action rejection, and explicit revival.
+   await wire.Move(chosen.X,chosen.Z,cancel.Token);
+   await Task.Delay(800,cancel.Token); // Authoritative 750ms combat cooldown pauses offline; reconnect must not bypass it.
+   await wire.Attack(1,monster.EntityId,wire.PoseRevision,cancel.Token);
+   Check(wire.Results[1].Code=="Committed","post-reconnect current pose attack arms retaliation");
+   await wire.Until(()=>wire.Life!.Hp==25,cancel.Token);
+   await wire.Move(chosen.FleeX,chosen.FleeZ,cancel.Token);
+   await wire.Until(()=>wire.Poses[monster.EntityId].Moving,cancel.Token);
+   Check(wire.Life!.Hp==25,"owner retreats alive at HP25 before lethal pursuit");
+   await wire.Until(()=>wire.Life!.Hp==0,cancel.Token);
+   Check(wire.Poses[monster.EntityId].Moving,"last authoritative pose before lethal life frame was moving");
+   Console.WriteLine($"LETHAL_MOVING pose={wire.PoseRevision} world={wire.PoseWorldRevision} target=({wire.Poses[monster.EntityId].X},{wire.Poses[monster.EntityId].Z}) owner=({wire.Position!.X},{wire.Position.Z})");
+   Check(wire.Life!.Phase=="Dead"&&wire.Life.DeathNonce.Length==64,"actual retaliation reaches durable player death");
+   var deadRoot=save.Aggregate.Read();var deadTarget=deadRoot.Combat!.Targets.Single(t=>t.Identity.EntityId==monster.EntityId);
+   var frozen=save.Aggregate.ReadOrdinaryPose(deadRoot,deadTarget);
+   Check(!frozen.Moving&&deadTarget.Hp==25,"dead owner derived idle does not heal target");
+   await wire.RejectedMove(chosen.FleeX,chosen.FleeZ,cancel.Token);
+   Check(wire.Rejections.Last()=="ordinary_player_dead_actions_disabled","actual dead move request rejected");
+   await Task.Delay(250,cancel.Token);var still=save.Aggregate.Read();var stillPose=save.Aggregate.ReadOrdinaryPose(still,still.Combat!.Targets.Single(t=>t.Identity.EntityId==monster.EntityId));
+   Check(stillPose==frozen,"dead chase remains frozen without pose mutation");
+   long deadEpoch=wire.Position!.MapEpoch,deadLife=wire.Life.LifeSequence;
+   await wire.Revive(cancel.Token);
+   Check(wire.Position!.MapEpoch==deadEpoch+1&&wire.PoseRevision==1&&wire.Life!.LifeSequence==deadLife+1&&wire.Life.Hp==100,"explicit revive advances epoch and life exactly once");
+   Check(wire.Health[monster.EntityId].Hp==25&&!wire.Poses[monster.EntityId].Moving&&wire.Poses[monster.EntityId].X==monster.X&&wire.Poses[monster.EntityId].Z==monster.Z,"revive resets source idle without monster heal");
    Console.WriteLine($"PASS TOTAL {checks} REAL_HOST_WIRE");return 0;
   }
   finally{wire?.Dispose();cancel.Cancel();await host;}
@@ -90,7 +114,7 @@ static class Program
   public NewConfiguredWorldJoinResult? Join;public NewConfiguredWorldPosition? Position;public NewOrdinaryPlayerLifeState? Life;public NewOrdinaryPlayerDamageProof? LastDamage;
   public Dictionary<uint,NewConfiguredAll31HealthRow> Health=new();public Dictionary<uint,NewOrdinaryMonsterPoseRow> Poses=new();public Dictionary<long,NewConfiguredAll31AttackResult> Results=new();
   public long PoseRevision,PoseWorldRevision,PoseCombatRevision,CombatRevision;public int Deltas;public double MaxStep;
-  bool fullPose;long healthEpoch;
+  bool fullPose,expectRejected;long healthEpoch;public List<string> Rejections=new();
   Wire(TcpClient c){client=c;stream=c.GetStream();}
   public static async Task<Wire> Connect(int port,string token,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredNpcSourceCatalog npcs,string policy,CancellationToken ct)
   {
@@ -121,7 +145,7 @@ static class Program
      case NewConfiguredAll31CombatProtocol.Result:var result=Read<NewConfiguredAll31AttackResult>(p);Results[result.RequestSequence]=result;Console.WriteLine($"ATTACK {result.RequestSequence} {result.Code}");break;
      case NewConfiguredOrdinaryPlayerLifeProtocol.State:
       var life=Read<NewOrdinaryPlayerLifeMessage>(p);NewConfiguredOrdinaryPlayerLifeProtocol.Validate(life);Life=life.State;if(life.Damage is not null)LastDamage=life.Damage;break;
-     case NewConfiguredWorldContract.Rejected:throw new Exception("wire rejected:"+Read<NewConfiguredWorldRejected>(p).Code);
+     case NewConfiguredWorldContract.Rejected:var rejected=Read<NewConfiguredWorldRejected>(p).Code;Rejections.Add(rejected);if(!expectRejected)throw new Exception("wire rejected:"+rejected);break;
     }
    }
   }
@@ -129,6 +153,10 @@ static class Program
   {var p=Position!;await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(p.MapEpoch,p.Revision,x,z),ct);await Until(()=>Position!.Revision>p.Revision&&Math.Abs(Position.X-x)<.01&&Math.Abs(Position.Z-z)<.01&&PoseWorldRevision==Position.Revision,ct);}
   public async Task Attack(long request,uint id,long poseRevision,CancellationToken ct)
   {var p=Position!;var target=Health[id];await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.Attack,new NewConfiguredAll31Attack(1,request,p.ClientMapId,p.MapEpoch,p.Revision,id,target.Generation,target.TargetRevision){RuntimePoseRevision=poseRevision},ct);await Until(()=>Results.ContainsKey(request),ct);}
+  public async Task RejectedMove(double x,double z,CancellationToken ct)
+  {var p=Position!;int before=Rejections.Count;expectRejected=true;try{await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(p.MapEpoch,p.Revision,x,z),ct);await Until(()=>Rejections.Count>before,ct);}finally{expectRejected=false;}}
+  public async Task Revive(CancellationToken ct)
+  {var before=Life!;await FrameCodec.WriteJsonAsync(stream,NewConfiguredOrdinaryPlayerLifeProtocol.Revive,new NewOrdinaryPlayerLifeRevive(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,1,before.Scope,Position!.Revision,before.LifeSequence,before.HealthRevision,before.DeathNonce),ct);await Until(()=>Life!.LifeSequence>before.LifeSequence&&Life.Hp==100&&Position!.MapEpoch>before.Scope.MapEpoch,ct);}
   public void Dispose(){client.Dispose();}
  }
 }

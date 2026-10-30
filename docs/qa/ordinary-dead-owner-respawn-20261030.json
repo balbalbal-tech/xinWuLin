@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "pure Store/Core compound fixture; not TCP/native geometry/Main/Windows",
+  "productionChanges": 0,
+  "checks": 26,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 19.06,
+    "peak_group_rss_kib": 386236,
+    "peak_process_rss_kib": 197216
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.25,
+    "peak_group_rss_kib": 98788,
+    "peak_process_rss_kib": 98788
+  },
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 12,
+    "lastCommit": {
+      "sequence": 11,
+      "commitSha256": "b5ba79fc079c1f47c96300ddd0493905f9cfda77d82a0d3e7694f4551a895ba9",
+      "aggregateSha256": "482fed6117052c44fd8a64582cd9d5cba7d91ad9ed08733e70098d736779fe5d",
+      "rootBytes": 2505
+    },
+    "events": {
+      "poseOnlyCommits": 1,
+      "changedPoseRows": 1,
+      "damage": 5,
+      "respawn": 1,
+      "entryReset": 2,
+      "playerDeath": 1,
+      "playerRevive": 1
+    },
+    "uniqueHealthPayloads": 8,
+    "largestHealthPayloadBytes": 217466,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "testSourceSha256": "6c192b921a7c1d4ccf6db5e134de8ebbce8abef0467d2e76e9670ac4bb92f0df",
+  "projectSourceSha256": "cd33163919685a7dc4998e6c6b0646825e995209ad5a0ab6f6e7d05a12e6c4d9",
+  "names": [
+    "fresh isolated compound fixture",
+    "server owner initialized",
+    "kill setup hit 1",
+    "kill setup hit 2",
+    "kill setup hit 3",
+    "kill setup hit 4",
+    "both owner and moved target dead",
+    "one millisecond before due does not mutate",
+    "due monster respawns while owner remains dead",
+    "respawn preserves exact dead life and world",
+    "respawn removes old-generation pose and bumps fence",
+    "respawn does not add kill credit inventory or XP",
+    "old generation remains rejected while owner dead",
+    "stale server alive cannot hit respawn as dead owner",
+    "dead owner cannot move respawned target",
+    "rejected post-respawn actions preserve exact root",
+    "compound history validates before close",
+    "cold reopen exact dead owner and respawned generation",
+    "cold respawn does not authorize revive without entry",
+    "dead resume preserves respawned monster and dead owner",
+    "explicit revive advances only player life after dead entry",
+    "revived current owner initialized",
+    "revive cannot revive old monster generation request",
+    "new generation attack after revive commits normally",
+    "full compound lifecycle history validates",
+    "second cold reopen preserves revived player and generation2 HP75"
+  ]
+}
