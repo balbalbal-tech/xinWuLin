@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "actual proposed route helper plus native map1 navigation; fixture owner and target, no Host",
+  "checks": 140,
+  "routeSha256": "cb4be4c46eafaf084bd2905ea2b22eb09985fde6df0694d1d00da479b5a05445",
+  "policySha256": "63e96e9916da67638d67e1e4537a7a96a8057da25418f9612ae37ea3bc984438",
+  "sourceHashesUnchangedBeforeAfter": true,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 327240,
+    "peak_process_rss_kib": 181932
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.76,
+    "peak_group_rss_kib": 146364,
+    "peak_process_rss_kib": 146364
+  },
+  "candidates": [
+    {
+      "entity": 100013155,
+      "ticks": 23,
+      "plans": 1,
+      "finalDistance": 1.2000000000000006,
+      "visible": true,
+      "maximumStep": 0.4000000000000029
+    },
+    {
+      "entity": 100013200,
+      "ticks": 3,
+      "plans": 1,
+      "finalDistance": 0.11886043845286938,
+      "visible": true,
+      "maximumStep": 0.40000000000000074
+    }
+  ],
+  "notValidated": [
+    "Host TCP",
+    "Main animation",
+    "Windows BAT",
+    "original GS behavior",
+    "new repository-relative ProjectReference wrapper build"
+  ]
+}

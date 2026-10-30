@@ -1,0 +1,115 @@
+{
+  "scope": "NEW bounded ordinary point-agent detour, two gameplay source files",
+  "hostRebuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 160.56,
+    "peak_group_rss_kib": 1866312,
+    "peak_process_rss_kib": 1422424
+  },
+  "purePolicy": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 310576,
+    "peak_process_rss_kib": 162808
+  },
+  "pureChecks": 76,
+  "portablePolicy": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 299484,
+    "peak_process_rss_kib": 150400
+  },
+  "portableHostProjectBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 15.3,
+    "peak_group_rss_kib": 608616,
+    "peak_process_rss_kib": 449460
+  },
+  "farWire": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 30.09,
+    "peak_group_rss_kib": 564980,
+    "peak_process_rss_kib": 403040
+  },
+  "farChecks": 19,
+  "stableLifecycle": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 14.04,
+    "peak_group_rss_kib": 577316,
+    "peak_process_rss_kib": 401916
+  },
+  "lifecycleChecks": 28,
+  "retainedFailures": {
+    "initialPureContactResidual": {
+      "exit": 134,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 309256,
+      "peak_process_rss_kib": 160744
+    },
+    "nearExploratorySampling": {
+      "exit": 134,
+      "bounded_failure": null,
+      "elapsed_seconds": 16.31,
+      "peak_group_rss_kib": 581188,
+      "peak_process_rss_kib": 405696
+    }
+  },
+  "oldHostControl": {
+    "sameWireProgramSha256": "214169f3fce10a22e4a9ab5f8ab6850c00400945940882dbc21802f7949bc862",
+    "matchedOldDependencies": 86,
+    "lastRoot": 19,
+    "ownerPosition": {
+      "mapId": 1,
+      "mapEpoch": 2,
+      "revision": 4,
+      "x": -40.242801666259766,
+      "y": 0,
+      "z": -16.93659782409668,
+      "point": {
+        "x": -40.242801666259766,
+        "y": 0,
+        "z": -16.93659782409668,
+        "isFinite": true
+      }
+    },
+    "lastTargetPose": {
+      "entityId": 100013155,
+      "generation": 1,
+      "x": -39.948339216659456,
+      "y": 0,
+      "z": -18.642946088405917,
+      "heading": -9.791030920077278,
+      "moving": false
+    },
+    "ownerDistance": 1.7315693844994384,
+    "oldControlExit": 134,
+    "reason": "same post-escape20s reach condition expired; old target stopped outside visible contact",
+    "newFarExit": 0,
+    "newFarChecks": 19,
+    "onlyGameplaySourceDifference": [
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "server-business/Online/New_ConfiguredOrdinaryChaseRoute.cs"
+    ],
+    "matchingConfigFiles": 118,
+    "binaryCaveat": "Both source snapshots were independently rebuilt in separate directories; DLLs differ due to independent debug/build identities. Each executed dependency set matches its respective build byte for byte."
+  },
+  "oldHostControlReceipt": {
+    "exit": 134,
+    "bounded_failure": null,
+    "elapsed_seconds": 46.38,
+    "peak_group_rss_kib": 628132,
+    "peak_process_rss_kib": 452808
+  },
+  "limitations": [
+    "NEW point agent, not original GS/collision radius recovery",
+    "No full Main or Windows run with this Host",
+    "Near-wall within stop circle may first regain visibility closer than1.2m"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "closed real Host far detour roots plus independent native catalog segment re-execution",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 35,
+    "lastCommit": {
+      "sequence": 34,
+      "commitSha256": "82337ececabf0a4828ce23b9bb8d1a621c91daa7434785b68cdc7965c4b776cd",
+      "aggregateSha256": "50c26d903c258c50369fc7a83a5e4bd476b4c5f7e6d95e81618ca4ddb35e1d21",
+      "rootBytes": 1888
+    },
+    "events": {
+      "poseOnlyCommits": 23,
+      "changedPoseRows": 23,
+      "damage": 1,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 2,
+    "largestHealthPayloadBytes": 217397,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "entity": 100013155,
+  "goal": {
+    "mapId": 1,
+    "mapEpoch": 2,
+    "revision": 4,
+    "x": -40.242801666259766,
+    "y": 0,
+    "z": -16.93659782409668,
+    "point": {
+      "x": -40.242801666259766,
+      "y": 0,
+      "z": -16.93659782409668,
+      "isFinite": true
+    }
+  },
+  "healthPath": [
+    100,
+    75
+  ],
+  "poseChanges": 23,
+  "maximumStep": 0.40000000000000213,
+  "maximumLeash": 4.655202120110732,
+  "finalDistance": 1.1999999999999982,
+  "noncollinear": true,
+  "wireSamplesMatched": 24,
+  "routeCacheNotInAggregate": true,
+  "nativeGeometryReexecution": {
+    "status": "PASS",
+    "scope": "independent re-execution of native catalog geometry against persisted far-detour segments, read-only",
+    "segments": 23,
+    "sourceToFinalBlocked": true,
+    "finalToOwnerVisible": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "mode": "independent read-only root and local log inspection; no Store Open/lease/token",
+  "scope": "detour stable lifecycle28 on new Host; previous runs preserved",
+  "rootChainReceipt": "actual-tcp-detour-lifecycle-root-chain.json",
+  "rootChainReceiptSha256": "81b15775ad6ab4a61670b5211ad3692a531ab7899861e468bfd9d7145598d546",
+  "committedRoots": 31,
+  "deathSequence": 28,
+  "deadEntrySequence": 29,
+  "reviveSequence": 30,
+  "playerHpPath": [
+    100,
+    75,
+    50,
+    25,
+    0,
+    100
+  ],
+  "deathLifeSequence": 1,
+  "revivedLifeSequence": 2,
+  "deathEpoch": 3,
+  "revivedEpoch": 4,
+  "finalTargetHp": 25,
+  "finalTargetGeneration": 1,
+  "deadPoseSameAsPredeath": true,
+  "entryAndReviveSourceIdle": true,
+  "noAdditionalCommitBetweenDeathAndExplicitDeadEntry": true,
+  "wireDeadMoveRejection": {
+    "source": "server/chase-route/lifecycle-run1.log",
+    "sha256": "241afced5b88f7d86d70d0e2754e6fe5a123d25aae15b1863d9d0009dc200689",
+    "pass": 25,
+    "expectedCodeFromHarness": "ordinary_player_dead_actions_disabled"
+  },
+  "wireRunReceipt": {
+    "path": "server/chase-route/lifecycle-run1.log.result.json",
+    "sha256": "3bc70b5be16c21915f01d81189a4403d54347e51c4c2e27cd3c26ee19072eab6",
+    "exit": 0,
+    "elapsedSeconds": 14.04
+  },
+  "limitations": [
+    "Saved roots do not record rejected packets; wire Move rejection and 250ms freeze observation come from actual detour stable lifecycle harness/log, not inferred from no commits",
+    "This stable lifecycle run does not require Moving=true immediately before death; separate earlier Host moving-death30 does not prove the same timing on this new Host",
+    "No monster death or respawn occurs in this run",
+    "No original Main GUI execution claimed",
+    "Root auditor does not re-execute navigation or recompute C# logical mutation hashes"
+  ]
+}

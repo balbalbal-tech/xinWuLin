@@ -8,6 +8,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
  // Explicit NEW temporary rules, not original GS pathfinding/aggro. No wall-clock catch-up.
  internal const int OrdinaryChaseTickMilliseconds=NewConfiguredOrdinaryChasePolicy.TickMilliseconds;
  internal const double OrdinaryChaseSpeed=NewConfiguredOrdinaryChasePolicy.Speed,OrdinaryChaseStopRange=NewConfiguredOrdinaryChasePolicy.StopRange,OrdinaryChaseLeash=NewConfiguredOrdinaryChasePolicy.Leash;
+ readonly NewConfiguredOrdinaryChaseRoute ordinaryChaseRoute=new();
  long nextOrdinaryChaseAt;
  internal bool HasOrdinaryPose{get{lock(gate)return save.Aggregate.Read().OrdinaryPoses is not null;}}
  OrdinaryTargetPose OrdinaryPose(TargetState target)=>save.Aggregate.ReadOrdinaryPose(save.Aggregate.Read(),target);
@@ -50,16 +51,16 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    var t=core.Snapshot().Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId&&t.Generation==selected.Generation);
    if(t is not null){var pose=OrdinaryPose(t);if(pose.Moving)CommitOrdinaryPose(t,pose with{Moving=false});}
   }
-  retaliator=null;nextOrdinaryChaseAt=0;
+  ordinaryChaseRoute.Reset();retaliator=null;nextOrdinaryChaseAt=0;
  }
 
  // Called only under the authenticated host gate after roster ACKs. A blocked/leashed target
- // stops in place without healing, teleporting home, retrying an alternate route or entering Field AI.
+ // uses only bounded authoritative detours; no healing, teleporting home or Field AI transition.
  internal NewOrdinaryMonsterPosePage[] TickOrdinaryChase(long monotonicMilliseconds)
  {
   lock(gate)
   {
-   if(IsFaulted||!HasOrdinaryPose||retaliator is not{} selected)return [];
+   if(IsFaulted||!HasOrdinaryPose||retaliator is not{} selected){ordinaryChaseRoute.Reset();return [];}
    var root=save.Aggregate.Read();var partition=root.OrdinaryPoses!;var player=root.PlayerLife;
    var p=position();var s=core.Snapshot();var target=s.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
    if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife||s.MapId!=p.ClientMapId||s.MapEpoch!=p.MapEpoch||target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
@@ -69,14 +70,17 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    if(monotonicMilliseconds<nextOrdinaryChaseAt)return [];
    nextOrdinaryChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
    var pose=OrdinaryPose(target);
-   var step=NewConfiguredOrdinaryChasePolicy.Next(pose.X,pose.Z,pose.Heading,p.X,p.Z,target.Identity.X,target.Identity.Z);
+   var step=ordinaryChaseRoute.Next(new(p.ClientMapId,p.MapEpoch,s.InstanceId,target.Identity.EntityId,target.Generation,player.LifeSequence),monotonicMilliseconds,
+    pose.X,pose.Z,pose.Heading,p.X,p.Z,target.Identity.X,target.Identity.Z,
+    (x,z,tx,tz)=>catalog.ContainsSegment(p.ClientMapId,x,z,tx,tz),
+    (x,z,tx,tz)=>catalog.FindAuthoritativePath(p.ClientMapId,x,z,tx,tz)?.Select(q=>new NewConfiguredOrdinaryChaseRoute.Point(q.X,q.Z)).ToArray());
    OrdinaryTargetPose next;bool retire=step.Retire;
    if(!step.NeedsNavigation)next=pose with{Heading=step.Heading,Moving=false};
    else if(!catalog.TryResolveMovementStep(p.ClientMapId,pose.X,pose.Z,step.X,step.Z,out var resolved))
    {next=pose with{Moving=false};retire=true;}
    else next=pose with{X=resolved.X,Y=catalog.RequirePlayable(p.ClientMapId).ExperimentalNavigation is null?pose.Y:resolved.Y,Z=resolved.Z,Heading=step.Heading,Moving=step.Moving};
    long baseRevision=partition.PoseRevision;bool changed=CommitOrdinaryPose(target,next);
-   if(retire){retaliator=null;nextOrdinaryChaseAt=0;}
+   if(retire){ordinaryChaseRoute.Reset();retaliator=null;nextOrdinaryChaseAt=0;}
    return changed?OrdinaryPoses(baseRevision,target.Identity.EntityId):[];
   }
  }

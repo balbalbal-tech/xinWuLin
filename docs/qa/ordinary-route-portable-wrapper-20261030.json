@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Repository-relative ProjectReference wrapper actually built and run against independently copied, already-built reconstructed Host; no Host TCP/Main",
+  "checks": 163,
+  "nativeChecks": 140,
+  "policyChecks": 23,
+  "buildProjectReferences": false,
+  "explanation": "Dependencies were already built and byte-verified; this command built the real wrapper project, not another full Host rebuild.",
+  "programSha256": "d744640057d81b2feca7a5f2a032ac3782a3337bf501da8955c26876e269fe31",
+  "projectSha256": "1d627dd57875fce5dec3b1167e76ad0cc5b5120de1c89a64af80d3a2e6e14fb1",
+  "routeSha256": "cb4be4c46eafaf084bd2905ea2b22eb09985fde6df0694d1d00da479b5a05445",
+  "policySha256": "63e96e9916da67638d67e1e4537a7a96a8057da25418f9612ae37ea3bc984438",
+  "executedDllSha256": "c0369b27b6aac0042e533b1ef75f5c742107a112f3b064ea32a109fdfa8ec316",
+  "matchedHostDependencyCount": 86,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 9.52,
+    "peak_group_rss_kib": 440636,
+    "peak_process_rss_kib": 291348
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.01,
+    "peak_group_rss_kib": 159980,
+    "peak_process_rss_kib": 159980
+  },
+  "additionalCoverage": [
+    "Map, Epoch, Instance, Entity, Generation, PlayerLife individually invalidate cache and query timer",
+    "Unexpected position invalidates old route without snapping; replan deadline retained",
+    "Coincident leading corners skip without division by zero",
+    "Helper return flags, finite values and exact position preservation"
+  ],
+  "notValidated": [
+    "Host TCP",
+    "Main animation",
+    "Windows BAT",
+    "original GS behavior"
+  ]
+}
