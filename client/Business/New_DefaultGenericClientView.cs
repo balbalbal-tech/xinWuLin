@@ -9,6 +9,7 @@ internal sealed partial class NewDefaultGenericClientView:Control
  private Func<NewTalkFamilyRequest,Task>? send;private Action<string>? status;
  private bool rendering;
  internal bool IsOpen=>coordinator?.IsOpen==true;
+ internal bool OutcomeUnknown=>coordinator?.OutcomeUnknown==true;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;ZIndex=1300;task=new();AddChild(task);dialogue=new();AddChild(dialogue);}
  internal void Configure(Func<NewTalkFamilyRequest,Task> sender,Func<NewTalkFamilyClientContext?> context,Func<uint,NewConfiguredEntityState?> actor,Action<string> notice)
  {send=sender;status=notice;coordinator=new(context,actor,r=>_=Send(r));coordinator.Changed+=Render;}

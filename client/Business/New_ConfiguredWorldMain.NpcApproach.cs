@@ -28,6 +28,11 @@ public partial class NewConfiguredWorldMain
         if(!cancel)return;CancelNpcApproach();
         if(input is InputEventKey{Keycode:Key.Escape or Key.Space})status.Text="已取消NPC靠近意图；已发送的步行仍由服务器处理，不会自动打开对话";
     }
+    // Use the exact negotiated source NPC identities for the existing server's
+    // 1.5 task contact boundary; ordinary unrelated NPCs retain their old limit.
+    private double NpcInteractionContactLimit(NewConfiguredEntityState target)=>NewKillTaskClientAdmission.ContactLimit(
+        defaultGenericNegotiated||options?.KillTaskEnabled==true,defaultGenericNegotiated?defaultComposite?.Kill:killTaskInput?.Kill,target,
+        NewConfiguredTalkFamilyApproachContact.Limit(defaultGenericNegotiated||SourceTalkFamilyEnabled,defaultGenericNegotiated?defaultGenericBinding:talkFamilyBinding,target));
     private void RequestNpcInteraction(uint entityId)
     {
         CancelNpcApproach();
@@ -35,7 +40,7 @@ public partial class NewConfiguredWorldMain
         var target=roster.SingleOrDefault(x=>x.Entity.EntityId==entityId&&x.Entity.IsNpc&&x.Alive);if(target is null)return;
         if(commandRevision is not null||queuedMove is not null)
         {status.Text="NEW NPC：上次行走请求尚未确认；已取消旧靠近意图，请稍后重新点击";return;}
-        double contactLimit=NewKillTaskClientAdmission.ContactLimit(options?.KillTaskEnabled==true,killTaskInput?.Kill,target,NewConfiguredTalkFamilyApproachContact.Limit(SourceTalkFamilyEnabled,talkFamilyBinding,target));
+        double contactLimit=NpcInteractionContactLimit(target);
         double dx=position.X-target.Entity.X,dz=position.Z-target.Entity.Z;
         if(dx*dx+dz*dz<=contactLimit*contactLimit)
         {OpenNpc(entityId);return;}

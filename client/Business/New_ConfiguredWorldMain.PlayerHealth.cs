@@ -53,7 +53,7 @@ public partial class NewConfiguredWorldMain
  }
  private void RetirePlayerGameplayForDeath()
  {
-  defaultGenericView?.Invalidate(false);
+  defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);
   CancelNpcApproach();
   ClearBasicAttackSelection();
   pendingPortal=null;queuedMove=null;commandRevision=null;travelSent=false;worldMap?.Close();CloseReadOnlyNpc();

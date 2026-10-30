@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "Clean source-only same-tree full Client and Host Rebuild of 51 merged normal composite production files; not new gameplay, Windows or renderer acceptance",
+  "sourceInputCount": 3391,
+  "sourceInputBytes": 68106121,
+  "stageBytesAfterBuild": 261169591,
+  "targetUnder350MiB": true,
+  "copiedMaps": false,
+  "copiedOldBuildOutputs": false,
+  "sourceConflicts": 22,
+  "productionCount": 51,
+  "receipts": {
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 105.96,
+      "peak_group_rss_kib": 3381652,
+      "peak_process_rss_kib": 3200428,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-normal-composite/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 165.83,
+      "peak_group_rss_kib": 1882772,
+      "peak_process_rss_kib": 1446352,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-normal-composite/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    }
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "37f64730faf4150edb84cc76e8745473b449c1b28c43f0c5be6dfe13640936a1",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "3fe7aec1ffabc199eaa1443e7761876051b7c8ca1b5fa27c09d0fd2bf411d200",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "0bd7457f1d522842724a125d6780c6f1757e1dd78f2fee3fce286a981d4c4312",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "0bd7457f1d522842724a125d6780c6f1757e1dd78f2fee3fce286a981d4c4312"
+  },
+  "baseChoice": "Verified normal-schema12 same-tree sources; main reinspect3; Store RootDeathHistory1; frozen serverKill and UI11; main motion5 default inactive; no server motion authority/Host hooks",
+  "readmeSha256": "60a9272d603679fd9077f63810282402a2e4ceec0c6a68a90392094ac5d4b58c"
+}

@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 50.42,
+  "peak_group_rss_kib": 2896472,
+  "peak_process_rss_kib": 1979184,
+  "command": [
+    "python",
+    "recovery-2350/client/main-normal-kill1205-remaining-probe/replay.py",
+    "--repo",
+    "recovery-2350/ui-normal-kill/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-npc-resource/client",
+    "--host-dll-directory",
+    "recovery-2350/server/normal-kill-integration/stage/server-business/Online/bin/Debug/net8.0",
+    "--resume-save",
+    "recovery-2350/client/main-normal-kill1205-first-run1/save",
+    "--work",
+    "recovery-2350/client/main-normal-kill1205-remaining-run3",
+    "--port",
+    "19092"
+  ]
+}

@@ -21,11 +21,24 @@ public sealed partial class FreshCombatQuestStore
    var saved=ReadAt(receipt.RecordedAtStoreRevision);var previous=ReadAt(receipt.RecordedAtStoreRevision-1);var m=Map(saved);var before=Map(previous);var target=m.After.Targets.SingleOrDefault(t=>t.Identity.EntityId==receipt.EntityId);
    if(!saved.KillQuest.Deaths.Contains(receipt)||previous.KillQuest.Deaths.Any(d=>d.DeathId==receipt.DeathId)||m.Kind!="Damage"||m.DeathId!=receipt.DeathId||m.KillerCharacterId!=character||m.After.CharacterId!=character||m.MutationSha256!=receipt.MutationSha256||m.After.InstanceId!=receipt.CombatInstanceId||m.After.Revision!=receipt.CombatRevision||m.After.MapId!=receipt.MapId||m.After.MapEpoch!=saved.Position.MapEpoch||saved.Position.MapId!=receipt.MapId||target is null||target.Hp!=0||target.Generation!=receipt.Generation||target.Identity.SpawnId!=receipt.SpawnId||target.Identity.BinarySpawnRowSha256!=receipt.BinarySpawnRowSha256||target.Identity.CanonicalDecodedSpawnSha256!=receipt.CanonicalDecodedSpawnSha256||!CombatMapRegistry.ForMap(registry,receipt.MapId).Monsters.TryGetValue(receipt.EntityId,out var source)||source!=target.Identity)throw Conflict("generic_death_history_source");
    var old=before.After;var after=m.After;
-   if(m.RuntimeHit is not null||m.BeforeCheckpoint!=NewCombatPolicy.Hash(old)||m.BeforeRevision!=old.Revision||after.Revision!=old.Revision+1||after.InstanceId!=old.InstanceId||after.MapEpoch!=old.MapEpoch||after.CharacterId!=old.CharacterId||after.MapId!=old.MapId||after.RuntimeMapId!=old.RuntimeMapId||after.RegistrySha256!=old.RegistrySha256||after.MapSubsetSha256!=old.MapSubsetSha256||after.PolicyId!=old.PolicyId||after.Targets.Length!=old.Targets.Length||m.ObservedAtMilliseconds<before.ObservedAtMilliseconds||m.ObservedAtMilliseconds<Math.Max(0,old.LastAcceptedAttackAtMilliseconds))throw Conflict("generic_death_history_before_cas");
+   if(m.BeforeCheckpoint!=NewCombatPolicy.Hash(old)||m.BeforeRevision!=old.Revision||after.Revision!=old.Revision+1||after.InstanceId!=old.InstanceId||after.MapEpoch!=old.MapEpoch||after.CharacterId!=old.CharacterId||after.MapId!=old.MapId||after.RuntimeMapId!=old.RuntimeMapId||after.RegistrySha256!=old.RegistrySha256||after.MapSubsetSha256!=old.MapSubsetSha256||after.PolicyId!=old.PolicyId||after.Targets.Length!=old.Targets.Length||m.ObservedAtMilliseconds<before.ObservedAtMilliseconds||m.ObservedAtMilliseconds<Math.Max(0,old.LastAcceptedAttackAtMilliseconds))throw Conflict("generic_death_history_before_cas");
    var changed=Enumerable.Range(0,after.Targets.Length).Where(i=>after.Targets[i]!=old.Targets[i]).ToArray();if(changed.Length!=1||after.Targets[changed[0]].Identity.EntityId!=receipt.EntityId)throw Conflict("generic_death_history_target_delta");
    var was=old.Targets[changed[0]];int damage=Math.Min(was.Hp,NewCombatPolicy.Damage);
    if(was.Hp<=0||was.Hp>NewCombatPolicy.Damage||m.Damage!=damage||target!=was with{Hp=0,Revision=was.Revision+1,DiedAtMilliseconds=m.ObservedAtMilliseconds}||after.LastAcceptedAttackAtMilliseconds!=m.ObservedAtMilliseconds||old.LastAcceptedAttackAtMilliseconds>=0&&m.ObservedAtMilliseconds-old.LastAcceptedAttackAtMilliseconds<750||previous.Position!=saved.Position)throw Conflict("generic_death_history_zero_crossing");
-   double dx=previous.Position.X-was.Identity.X,dz=previous.Position.Z-was.Identity.Z;if(dx*dx+dz*dz>2.25)throw Conflict("generic_death_history_range");ValidateReceiptShape(m,false);
+   if(saved.Profile==OrdinaryPlayerLifeProfile)
+   {
+    // Ordinary kills are validated against the exact historical owner/target pose root,
+    // never the target source position or a current-epoch visual observation.
+    if(previous.Profile!=OrdinaryPlayerLifeProfile||previous.SchemaVersion!=12||saved.SchemaVersion!=12)throw Conflict("generic_ordinary_death_history_profile");
+    ValidateOrdinaryPoseShape(previous.OrdinaryPoses??throw Conflict("generic_ordinary_death_history_pose"),previous.Profile,old);
+    ValidateOrdinaryHitHistory(directory,previous,saved);
+    ValidateReceiptShape(m,false,ordinary:true);
+   }
+   else
+   {
+    if(m.RuntimeHit is not null)throw Conflict("generic_death_history_before_cas");
+    double dx=previous.Position.X-was.Identity.X,dz=previous.Position.Z-was.Identity.Z;if(dx*dx+dz*dz>2.25)throw Conflict("generic_death_history_range");ValidateReceiptShape(m,false);
+   }
    list.Add(new(receipt.DeathId,character,receipt.MapId,m.After.MapEpoch,receipt.RecordedAtStoreRevision,new(target.Identity.EntityId,target.Identity.SpawnId,target.Identity.PrototypeId,receipt.MapId,target.Identity.CanonicalDecodedSpawnSha256)));
   }
   if(list.Select(d=>d.DeathId).Distinct(StringComparer.Ordinal).Count()!=list.Count||list.Select(d=>d.ServerSequence).Distinct().Count()!=list.Count)throw Conflict("generic_death_duplicate_history");return new(list.ToImmutable());

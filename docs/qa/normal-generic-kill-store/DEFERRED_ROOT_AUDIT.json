@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "PURE actual Store/coordinator same-connection delayed RootDeath. Direct StoreDamage100/fake clock/permissive geometry; NOT natural TCP combat. No token/lease.",
+  "roots": 21,
+  "events": [
+    [
+      2,
+      "Genesis"
+    ],
+    [
+      4,
+      "Accept"
+    ],
+    [
+      6,
+      "Talk"
+    ],
+    [
+      8,
+      "Submit"
+    ],
+    [
+      10,
+      "Accept"
+    ],
+    [
+      20,
+      "RootDeath"
+    ]
+  ],
+  "deathRoot": 16,
+  "ownerDeadRoot": 17,
+  "deadEntryRoot": 18,
+  "reviveRoot": 19,
+  "creditRoot": 20,
+  "connection": 1,
+  "oldDeathEpoch": 2,
+  "creditEpoch": 3,
+  "progress": 1,
+  "xp": 70,
+  "finalRoot": "d4bf2113182efb29286f863ac67b8a5645892ec78a75c9f0ab7216a8821cfbc4"
+}

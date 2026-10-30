@@ -8,6 +8,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
     NewConfiguredWorldConfiguration Configuration,NewConfiguredWorldPopulationInfo Population,string CatalogSha256,NewConfiguredNpcSourceCatalog? NpcSource=null)
 {
     public NewTalkFamilyBindingInput? DefaultGenericBinding{get;init;}
+    public NewKillTaskBindingInput? DefaultGenericComposite{get;init;}
     public NewKillTaskBindingInput? KillTaskBinding{get;init;}
     public NewGenericTalk1204BindingInput? GenericTalkBinding{get;init;}
     public NewTalkFamilyBindingInput? TalkFamilyBinding{get;init;}
@@ -33,11 +34,11 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         var killBinding=options.KillTaskEnabled?NewKillTaskBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("kill_task_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024),ReadOwned(options.KillSource!,512*1024)):null;
         var genericBinding=options.GenericTalkEnabled?NewGenericTalk1204BindingInput.Compile(ReadOwned(options.GenericDeployment!,32768),npcBytes??throw new InvalidDataException("generic1204_npc_source_required"),ReadOwned(options.GenericDialogue!,32768)):null;
         var familyBinding=killBinding?.TalkInput??(options.TalkFamilyEnabled?NewTalkFamilyBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("talk_family_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024)):null);
-        NewTalkFamilyBindingInput? normalBinding=null;
+        NewKillTaskBindingInput? normalComposite=null;
         if(options.All31CombatEnabled&&options.ManualLevelEnabled&&!options.FieldAiEnabled&&!options.PlayerHealthEnabled&&options.GenericDeployment is null&&options.NpcSource is{} npcPath)
         {
             string directory=Path.GetDirectoryName(Path.GetFullPath(npcPath))!;
-            normalBinding=NewTalkFamilyBindingInput.Compile(ReadOwned(Path.Combine(directory,"talk-family-source-deployment.v1.json"),256*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024));
+            normalComposite=NewKillTaskBindingInput.Compile(ReadOwned(Path.Combine(directory,"talk-kill-source-deployment.v1.json"),256*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024),ReadOwned(Path.Combine(directory,"talk-kill-source-dialogue.v1.json"),512*1024));
         }
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
         if(options.QuestPolicy is not null)
@@ -65,7 +66,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
             }
         }
         return new(options,configuration,population,options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
-        {DefaultGenericBinding=normalBinding,KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
+        {DefaultGenericBinding=normalComposite?.TalkInput,DefaultGenericComposite=normalComposite,KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
     }
     private static byte[] ReadOwned(string path,int maximum)
     {using var file=File.OpenRead(path);if(file.Length<1||file.Length>maximum)throw new InvalidDataException("configured_world_owned_input_budget");var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("configured_world_owned_input_changed");return bytes;}

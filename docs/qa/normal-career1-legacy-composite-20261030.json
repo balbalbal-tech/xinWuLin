@@ -1,0 +1,52 @@
+{
+  "scope": "Independent compatibility regression only; zero production changes",
+  "checks": 33,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 14.8,
+    "peak_group_rss_kib": 596744,
+    "peak_process_rss_kib": 437560,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/normal-kill-integration/stage/tests/NormalCareer1LegacyCompositeSmoke/NormalCareer1LegacyCompositeSmoke.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.76,
+    "peak_group_rss_kib": 260864,
+    "peak_process_rss_kib": 260864,
+    "command": [
+      "dotnet",
+      "recovery-2350/server/normal-kill-integration/stage/tests/NormalCareer1LegacyCompositeSmoke/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/normal-kill-integration/stage",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/normal-career1-legacy/live2"
+    ]
+  },
+  "hostSha256": "746115c28c48f6a12053fe86a33b42984924a84b34adf0b18a880b186193de59",
+  "matchingHostDlls": 86,
+  "proof": [
+    "exact canonical normal composite startup deployment",
+    "fresh default Career1 source1204 remains ineligible",
+    "Generic Core attached with zero rewards alongside legacy authority",
+    "actual legacy1201/1202/1203 source receipts total920",
+    "twelve actual ordinary runtime attacks, three legacy credits, no unaccepted generic credit",
+    "normal exactschema12/profile/UI Read/Open/Confirm grade2 spent10 available910",
+    "all legacy/generic/life/inventory preserved; duplicatecap rejected",
+    "cold fullComposite reopen and RootResume preserve grade2 and earned920 with GenericEarned0"
+  ],
+  "limits": [
+    "permissive geometry/fake combat clock; not TCP or Main",
+    "source1201 Talk executed through actual trusted QuestModel, not UI dialogue/page ACK",
+    "map1 fixture for quest chain does not change or verify default start25"
+  ],
+  "retainedFailure": "run1 relative registry path rejected by absolute-path guard; run2 passes absolute checkout path with identical compiled source"
+}

@@ -11,6 +11,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // it cannot credit deaths, receive death IDs, or manufacture progress from UI.
 internal sealed record NewKillTaskObservation(G.WorldContext World,G.Aggregate Generic,long RootRevision,string RootSha256,long RootExperience,bool OwnerCurrent,bool CompleteRosterAcknowledged);
 internal sealed record NewKillTaskCommit(string Status,NewKillTaskObservation? Acknowledged,string? ReceiptId,bool PersistenceAcknowledged);
+internal interface INewKillTaskCommittedMapView{bool AdmitsPriorCommittedScope(NewKillTaskObservation observed);}
 internal interface INewKillTaskBackend
 {
  NewKillTaskObservation Read();
@@ -117,7 +118,7 @@ internal sealed class NewKillTaskSession:IDisposable
  private NewKillTaskReply Rejected(NewKillTaskRequest r,string code)=>new(1,NewConfiguredKillTask.Mode,binding.Identity,r.QuestId,r.RequestId,"Rejected",code.Length>160?code[..160]:code);
  private NewKillTaskObservation Current(){try{var o=backend.Read();ValidateObservation(o);if(o.World.CharacterId!=character||o.World.Connection!=connection||o.World.MapId!=map||o.World.Epoch!=epoch)throw Bad("entry_owner_retired");return o;}catch{Retire();throw;}}
  private void ValidateObservation(NewKillTaskObservation o)
- {if(o is null||o.World is null||o.Generic is null||!o.OwnerCurrent||!o.CompleteRosterAcknowledged||!o.World.Alive||o.RootRevision<0||!NewConfiguredKillTask.Hex(o.RootSha256,64)||o.RootExperience<0||o.Generic.CharacterId!=o.World.CharacterId||o.Generic.DeploymentSha256!=binding.Deployment.Sha256||o.Generic.World.Connection!=o.World.Connection||o.Generic.World.MapId!=o.World.MapId||o.Generic.World.Epoch!=o.World.Epoch||o.Generic.World.PoseRevision>o.World.PoseRevision)throw Bad("unacknowledged_or_dead_owner");G.RecoveryRules.World(o.World);}
+ {if(o is null||o.World is null||o.Generic is null||!o.OwnerCurrent||!o.CompleteRosterAcknowledged||!o.World.Alive||o.RootRevision<0||!NewConfiguredKillTask.Hex(o.RootSha256,64)||o.RootExperience<0||o.Generic.CharacterId!=o.World.CharacterId||o.Generic.DeploymentSha256!=binding.Deployment.Sha256||o.Generic.World.Connection!=o.World.Connection||!((o.Generic.World.MapId==o.World.MapId&&o.Generic.World.Epoch==o.World.Epoch&&o.Generic.World.PoseRevision<=o.World.PoseRevision)||(backend is INewKillTaskCommittedMapView proof&&proof.AdmitsPriorCommittedScope(o))))throw Bad("unacknowledged_or_dead_owner");G.RecoveryRules.World(o.World);}
  private void RequireScope(NewKillTaskScope s,NewKillTaskObservation o,NewKillTaskNpc npc,bool captureRoot=false)
  {var expected=Scope(s.QuestId,o,npc,s.Generation);var compared=captureRoot&&s.RootRevision==-1&&s.RootSha256==""?s with{RootRevision=o.RootRevision,RootSha256=o.RootSha256}:s;if(compared!=expected||!backend.IsCurrentNpcContact(o,npc,s.Generation))throw Bad("current_source_contact_scope");}
  private static NewKillTaskScope Scope(uint id,NewKillTaskObservation o,NewKillTaskNpc n,long generation)=>new(id,o.World.CharacterId,o.World.Connection,o.World.MapId,o.World.Epoch,o.World.PoseRevision,checked((uint)n.Identity.EntityId),n.Identity.SpawnId,n.Identity.PrototypeId,generation,n.Identity.SourceSha256,o.RootRevision,o.RootSha256);
@@ -125,6 +126,8 @@ internal sealed class NewKillTaskSession:IDisposable
  private static string Token()=>Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
  private static InvalidOperationException Bad(string code)=>new("kill_task_"+code);
  private void Retire(){pending=null;backend.CancelContact();}
+ // Only after another typed session successfully replaced the shared core contact.
+ internal void RetirePresentationOnly(){lock(gate){if(busy)throw Bad("reentrant");pending=null;}}
  internal void Invalidate(){lock(gate){if(busy)throw Bad("reentrant");Retire();}}
  public void Dispose(){lock(gate){if(disposed)return;if(busy)throw Bad("reentrant");Retire();disposed=true;}}
 }

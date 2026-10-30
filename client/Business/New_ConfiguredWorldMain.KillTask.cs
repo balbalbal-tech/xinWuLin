@@ -31,6 +31,7 @@ public partial class NewConfiguredWorldMain
  private void ReceiveKillTaskOrOrdinary(NewKillTaskInboundLease captured,Packet packet)
  {
   if(packet.Opcode!=NewConfiguredKillTaskTransport.Reply){Receive(packet);return;}
+  if(defaultGenericNegotiated){ReceiveDefaultKill(captured,packet);return;}
   if(options?.KillTaskEnabled!=true)throw new InvalidDataException("kill_task_not_negotiated");
   if(KillTaskOwner is not{} current||!killTaskView.IsOpen)return;
   var lease=connection.CaptureReceiveLease();

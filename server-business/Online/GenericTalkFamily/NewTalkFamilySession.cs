@@ -135,6 +135,8 @@ internal sealed class NewTalkFamilySession:IDisposable
  private static string Token()=>Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
  private static InvalidOperationException Bad(string code)=>new("talk_family_"+code);
  private void Retire(){pending=null;delivery=null;backend.CancelContact();}
+ // Only after another typed session successfully replaced the shared core contact.
+ internal void RetirePresentationOnly(){lock(gate){if(busy)throw Bad("reentrant");pending=null;delivery=null;}}
  internal void Invalidate(){lock(gate){if(busy)throw Bad("reentrant");Retire();}}
  public void Dispose(){lock(gate){if(disposed)return;if(busy)throw Bad("reentrant");Retire();disposed=true;}}
 }

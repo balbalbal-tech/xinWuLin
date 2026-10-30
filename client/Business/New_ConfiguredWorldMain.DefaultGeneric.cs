@@ -8,7 +8,7 @@ public partial class NewConfiguredWorldMain
  private NewTalkFamilyBindingInput? defaultGenericBinding;
  private bool defaultGenericNegotiated;
  private IReadOnlySet<uint>? DefaultGenericInspectionIds=>defaultGenericNegotiated&&defaultGenericBinding is{} binding
-  ?binding.Definitions.Where(d=>d.QuestId is not(1201 or 1202 or 1203)).Select(d=>d.QuestId).ToHashSet():null;
+  ?binding.Definitions.Where(d=>d.QuestId is not(1201 or 1202 or 1203)).Select(d=>d.QuestId).Concat(defaultComposite?.Kill.Definitions.Select(d=>d.QuestId)??Enumerable.Empty<uint>()).ToHashSet():null;
  private NewTalkFamilyClientContext? DefaultGenericContext
  {
   get
@@ -16,7 +16,7 @@ public partial class NewConfiguredWorldMain
    if(!defaultGenericNegotiated||defaultGenericBinding is null||!connection.Connected||!combatJoined||guideServerGeneration<=0||position is not{} p||
     !OrdinaryLifeWorldCurrent||ordinaryLife.State is not{} life||manualLevel.AuthenticatedCharacterId is not{} character||character!=life.Scope.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration)return null;
    var lease=connection.CaptureReceiveLease();
-   bool allowed=lease.CanDrain&&ready&&mountedEpoch==p.MapEpoch&&!travelSent&&ordinaryLife.CanAct&&all31Client.HasPublished&&all31Client.Ready&&
+   bool allowed=!DefaultGenericMutationUnknown&&lease.CanDrain&&ready&&mountedEpoch==p.MapEpoch&&!travelSent&&ordinaryLife.CanAct&&all31Client.HasPublished&&all31Client.Ready&&
     all31Scope?.ConnectionGeneration==generation&&all31Scope.MapId==p.ClientMapId&&all31Scope.MapEpoch==p.MapEpoch&&commandRevision is null&&queuedMove is null&&
     !CharacterOpen&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&
     genericTalk?.IsOpen!=true&&talkFamilyView?.IsOpen!=true&&killTaskView?.IsOpen!=true;
@@ -26,13 +26,13 @@ public partial class NewConfiguredWorldMain
  private void CreateDefaultGeneric(CanvasLayer canvas)
  {
   defaultGenericView=new();canvas.AddChild(defaultGenericView);
-  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);
+  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);
  }
- private void BindDefaultGeneric(NewTalkFamilyBindingInput? binding)
- {defaultGenericNegotiated=false;defaultGenericBinding=binding;defaultGenericView.Bind(binding);}
+ private void BindDefaultGeneric(NewKillTaskBindingInput? input)
+ {defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
  private void AdmitDefaultGenericJoin(NewConfiguredWorldJoinResult join)
  {
-  string expected=defaultGenericBinding?.Identity??"";
+  string expected=defaultComposite?.Composite.Identity??"";
   if((join.DefaultGenericBindingIdentity??"")!=expected||expected.Length>0&&(join.GenericTalkMode is not null||join.GenericTalkBindingIdentity is not null||options?.FieldAiEnabled==true||options?.PlayerHealthEnabled==true))throw new InvalidDataException("normal_generic_join_binding");
   defaultGenericNegotiated=expected.Length>0;
  }
@@ -47,10 +47,12 @@ public partial class NewConfiguredWorldMain
  private bool TryOpenDefaultGenericChoice(string key)
  {
   if(!defaultGenericNegotiated||defaultGenericBinding is null||npcClient.Menu is not{} menu)return false;
+  if(TryOpenDefaultKillChoice(key,menu))return true;
   foreach(var definition in defaultGenericBinding.Definitions)
   {
    if(definition.QuestId is 1201 or 1202 or 1203)continue; // Existing typed authorities/rewards remain unique.
    bool publisher=key==$"quest:{definition.QuestId}:publisher";if(!publisher&&key!=$"quest:{definition.QuestId}:verifier")continue;
+   if(BlockDefaultGenericUnknown())return true;
    var source=publisher?definition.Publisher:definition.Verifier;
    var target=roster.SingleOrDefault(x=>x.Entity.EntityId==menu.EntityId&&x.Alive&&x.Entity.IsNpc);
    if(target is null||target.Entity.EntityId!=source.EntityId){status.Text="来源任务/NPC不匹配；未发送任务请求。";return true;}

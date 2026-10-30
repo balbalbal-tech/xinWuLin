@@ -1,4 +1,6 @@
 using Jianxia2.Shared.ConfiguredWorld;
+using System.Text.Json;
+using G=XinWuLin.GenericNewQuest;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // Normal-server source closure, not a separate mode/profile. Compile uses parsed
@@ -6,12 +8,14 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 internal sealed class NewDefaultGenericQuestStartup
 {
  internal NewTalkFamilyBinding Binding{get;}
+ internal NewKillTaskBinding KillBinding{get;}
+ internal string Identity{get;}
  internal NewConfiguredNpcSourceCatalog NpcSource=>Binding.NpcSource;
- private NewDefaultGenericQuestStartup(NewTalkFamilyBinding binding){Binding=binding;}
+ private NewDefaultGenericQuestStartup(NewKillTaskBindingInput input){using var doc=JsonDocument.Parse(input.DeploymentJson);var full=G.Deployment.Load(input.DeploymentJson.ToArray(),input.DeploymentIdentity,doc.RootElement.GetProperty("registrySha256").GetString()!);Binding=NewTalkFamilyBinding.CompileComposite(input,full);KillBinding=NewKillTaskBinding.CompileComposite(input,full);Identity=input.Identity;}
  internal static NewDefaultGenericQuestStartup Load(string configurationDirectory,string npcSourcePath)
  {
   if(!Path.IsPathFullyQualified(configurationDirectory))throw new InvalidDataException("default_generic_absolute_configuration");
-  return new(NewTalkFamilyBinding.Compile(Read(Path.Combine(configurationDirectory,"talk-family-source-deployment.v1.json"),256*1024),Read(npcSourcePath,1024*1024),Read(Path.Combine(configurationDirectory,"talk-family-source-dialogue.v1.json"),512*1024)));
+  return new(NewKillTaskBindingInput.Compile(Read(Path.Combine(configurationDirectory,"talk-kill-source-deployment.v1.json"),256*1024),Read(npcSourcePath,1024*1024),Read(Path.Combine(configurationDirectory,"talk-family-source-dialogue.v1.json"),512*1024),Read(Path.Combine(configurationDirectory,"talk-kill-source-dialogue.v1.json"),512*1024)));
  }
  private static byte[] Read(string path,int maximum)
  {

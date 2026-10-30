@@ -1,0 +1,94 @@
+{
+  "scope": "test only; synthetic context and replies, actual original nodes/pointer, not live Main/TCP/RootDeath/ACK",
+  "assertions": 34,
+  "additional_assertions": 12,
+  "production_changed": false,
+  "client": [
+    {
+      "path": "recovery-2350/ui-normal-kill/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18315264,
+      "sha256": "d6459d616fd159d706a99650d18ff35d2c1f3e9774dfad6cf85192b8462d88e1"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18315264,
+      "sha256": "d6459d616fd159d706a99650d18ff35d2c1f3e9774dfad6cf85192b8462d88e1"
+    }
+  ],
+  "logs": [
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/build.log",
+      "bytes": 392,
+      "sha256": "46171ea3d157ab64447f9e40b8c76810026286aa954982e1f7b696e335868755"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/build.log.result.json",
+      "bytes": 690,
+      "sha256": "f7de74fd9aeae01c5969c78c347375d825a234a3d575875d2edbbf943ae65b79"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native.log",
+      "bytes": 2763,
+      "sha256": "5170c1e053f1ea154a2ad7d1639bf149606b24132406728cd53cb30f959ad6e0"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native.log.result.json",
+      "bytes": 347,
+      "sha256": "17935608011923ebca141f5e8b9c04e939d03c3f64e036b750163bcea712e11d"
+    }
+  ],
+  "assets": [
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/LegacyTaskForm.json",
+      "bytes": 77813,
+      "sha256": "5f9de0d814ba29b93001746efd3b60a35a0ef635ea13e39576651b90bd09e097"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/UI_Button_f88be553bf.png",
+      "bytes": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/UTM CAFETA_63_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill-boundaries/native/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    }
+  ],
+  "config": [
+    {
+      "path": "recovery-2350/ui-normal-kill/stage/config/new-configured-world/talk-kill-source-deployment.v1.json",
+      "bytes": 75935,
+      "sha256": "d809a8a6b4c4d9583cace377285d5efc88294ecbf66bfae7794725abb5d1a7c4"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill/stage/config/new-configured-world/npc-readonly-source.v1.json.gz",
+      "bytes": 940912,
+      "sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill/stage/config/new-configured-world/talk-family-source-dialogue.v1.json",
+      "bytes": 8387,
+      "sha256": "548e00ab08f359d8721ef805db09803a176175ae4e5d442192914d10543c1fc4"
+    },
+    {
+      "path": "recovery-2350/ui-normal-kill/stage/config/new-configured-world/talk-kill-source-dialogue.v1.json",
+      "bytes": 14159,
+      "sha256": "bd3d7bfa5ee898e1cbdc23198572fdee0f7eae88ff046d0947bd2d50810ebc10"
+    }
+  ]
+}
