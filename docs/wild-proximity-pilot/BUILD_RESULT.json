@@ -1,0 +1,559 @@
+{
+  "defaultEnabled": false,
+  "internalOptIn": "NewConfiguredOrdinaryProximityPolicy.Pilot",
+  "profile": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+  "factoryIdentityIncludesPilot": false,
+  "rootSchemaChanged": false,
+  "clientOrProtocolChanged": false,
+  "productionSources": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "sha256": "455edbfca0f32e23189385a0f84b7120bfe10c0af85d43c09962ffbffe2e3c86",
+      "beforeSha256": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "1aef26b703143273bad575bd951dedc55469e242edc50a4d5d32eb0640673017",
+      "beforeSha256": "a4df5c6f0a6e65d10a26efd51258c906da0f825c45ccfe3ed825094085688a93"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "b97c27905d392c17837838941501646a4af6176e3236e9a6ee44214795d75ec6",
+      "beforeSha256": "8989ad6037aae15e426a5985295f1fcd5002bde15ef71b500cff445a59658742"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "sha256": "d7bfe89a547379708c9183facce67c9a2a81d3fda3afece16a1e5a412743b970",
+      "beforeSha256": "ac561da6589ab3e8535303fab719133de9eecbe6c70fc1ba16dc400e30b707a4"
+    },
+    {
+      "path": "server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs",
+      "sha256": "1f85a91e3af89a7619a791fc72c6fa1c5917e68e18406b8166a15796967595fd",
+      "beforeSha256": null
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "source": "recovery-2350/server/wild-proximity-pilot/overlay/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "sha256": "72ac5f0bbccce16b9517b779b5cfa61969e8a263ad8109c92a7ead7fcf64d911",
+      "beforeSha256": "ca8c82d35bf0d31b548551344d9c2173cf27cebb0b882980525297698359628d"
+    }
+  ],
+  "hostBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 175.68,
+    "peak_group_rss_kib": 1899980,
+    "peak_process_rss_kib": 1465212,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/wild-proximity-pilot/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "--nologo"
+    ]
+  },
+  "testResults": {
+    "policy-test1": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 300,
+      "peak_process_rss_kib": 300,
+      "command": [
+        "dotnet",
+        "recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityPolicy/bin/Debug/net8.0/OrdinaryProximityPolicy.dll"
+      ]
+    },
+    "off2": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 15.8,
+      "peak_group_rss_kib": 419112,
+      "peak_process_rss_kib": 419112,
+      "command": [
+        "dotnet",
+        "recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "recovery-2350/server/wild-proximity-pilot/stage",
+        "recovery-2350/server/wild-proximity-pilot/run-off2",
+        "recovery-2350/assets-restore/client/assets/maps",
+        "off"
+      ]
+    },
+    "on1": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 31.59,
+      "peak_group_rss_kib": 433524,
+      "peak_process_rss_kib": 433524,
+      "command": [
+        "dotnet",
+        "recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "recovery-2350/server/wild-proximity-pilot/stage",
+        "recovery-2350/server/wild-proximity-pilot/run-on1",
+        "recovery-2350/assets-restore/client/assets/maps",
+        "on"
+      ]
+    },
+    "manual1": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 10.29,
+      "peak_group_rss_kib": 427280,
+      "peak_process_rss_kib": 427280,
+      "command": [
+        "dotnet",
+        "recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "recovery-2350/server/wild-proximity-pilot/stage",
+        "recovery-2350/server/wild-proximity-pilot/run-manual1",
+        "recovery-2350/assets-restore/client/assets/maps",
+        "manual"
+      ]
+    }
+  },
+  "hostChecks": {
+    "off": 10,
+    "on": 17,
+    "manual": 11
+  },
+  "pureChecks": 34,
+  "actualMainValidation": "pending separate actual Main opt-in evidence",
+  "testedHostClosure": [
+    {
+      "name": "Admission1228.dll",
+      "sha256": "20f27b995d1a3ab55dbb117596fe1dc4bc9013f1f3542dab6b89923414f55135",
+      "bytes": 40448
+    },
+    {
+      "name": "All31Combat.dll",
+      "sha256": "6b832b1b7883691799c01ec2a1aaa772b14c5c13903a5e1abbb59b83ffde1e8c",
+      "bytes": 93696
+    },
+    {
+      "name": "All31CombatAggregate.dll",
+      "sha256": "a46213685fbffb503aaceddde88226dfb12e7bb1e9b6b446352c12a3f5659d4e",
+      "bytes": 119808
+    },
+    {
+      "name": "All31ManualLevelAggregate.dll",
+      "sha256": "74a629469d69365be11c1dde3bb067ff534a788c69d1cdfffb2cf633c8f21871",
+      "bytes": 237568
+    },
+    {
+      "name": "All31MonsterRegistry.dll",
+      "sha256": "c6f0bed83baa5a6219a358538c7e5fc9a1d05ec3c78d1050c8eda3e9ffbf29ec",
+      "bytes": 38400
+    },
+    {
+      "name": "CombatHealthReplication.dll",
+      "sha256": "621657f0840b0691317b8a2739109f045e8a2825538f41c41fa64eea4725a399",
+      "bytes": 16384
+    },
+    {
+      "name": "CombatQuestAggregate.dll",
+      "sha256": "228ec583c316beb9d92d41be8677d56026e5e839195fc0db377fa0536cd9804e",
+      "bytes": 81920
+    },
+    {
+      "name": "CombatQuestAggregate1203.dll",
+      "sha256": "15816c298389346bb58332d6fb63f5ed59778192ccb05a12177c9d2501a022ec",
+      "bytes": 101376
+    },
+    {
+      "name": "GenericNewQuestCore.dll",
+      "sha256": "3618b7da4059305c8a53e2dc110d34f6342d9bbef16a48424de84bd014a37efa",
+      "bytes": 110592
+    },
+    {
+      "name": "GsFoundation.ActiveAiOwnership.dll",
+      "sha256": "6be1240a0729464167b25957d7d1c28d4a52354222308b80dadc0b874dd39ac8",
+      "bytes": 46080
+    },
+    {
+      "name": "GsFoundation.ActiveEnemySearch.dll",
+      "sha256": "847c8a74b75808a202fdf8c2e10330c8629119d9c2f30302da387648bb7e9c94",
+      "bytes": 39424
+    },
+    {
+      "name": "GsFoundation.ActorCommands.dll",
+      "sha256": "4daa76d4916cf8bc246a88ff3f9d1931351076c111d156b6405865efd8bd2e67",
+      "bytes": 12800
+    },
+    {
+      "name": "GsFoundation.ActorInitialization.dll",
+      "sha256": "e230d3a01ef6509691d89279a50db79e8d3e42bbec9f2dfbfd3cc89f24a82506",
+      "bytes": 13824
+    },
+    {
+      "name": "GsFoundation.ActorSubobjects.dll",
+      "sha256": "28f5016c5cb573d9e8219add460c8bc965526ef33410b19856c1c3dc7bf9b64c",
+      "bytes": 12800
+    },
+    {
+      "name": "GsFoundation.AllocationArithmetic.dll",
+      "sha256": "8def5eac5f4fca49389af9f700bfe3642fc726b5b7b8d07f0f7e0dbb2c3f9c41",
+      "bytes": 5120
+    },
+    {
+      "name": "GsFoundation.AttributeConstruction.dll",
+      "sha256": "9462b016ab2db172989c77e59ac41516f8326bfc145efe9eb3cc56529943f17a",
+      "bytes": 15360
+    },
+    {
+      "name": "GsFoundation.AttributeFreshReset.dll",
+      "sha256": "0846a44ef7129b0ec0c3672871fa17025edbdb5374429da326942dfb12edfd11",
+      "bytes": 13824
+    },
+    {
+      "name": "GsFoundation.AttributePackets.dll",
+      "sha256": "f351507685739df68f59fe86094722f060c04cbfee7a5d2d636139cab23c2532",
+      "bytes": 9728
+    },
+    {
+      "name": "GsFoundation.CharacterConstruction.dll",
+      "sha256": "734ad32a62a6c7af0f54d0f74bade7b7fe2395b7b2bd42a489ca03cdfde4d2ae",
+      "bytes": 10240
+    },
+    {
+      "name": "GsFoundation.CheckerComposition.dll",
+      "sha256": "63b0a9741f738b470d32f1c9ce714095e67df661f55c90afab842c313c033fc7",
+      "bytes": 8704
+    },
+    {
+      "name": "GsFoundation.CheckerDrain.dll",
+      "sha256": "b24f5ad3f2db6bb27a2f82be2f13a7ba39f2d71b00f52c157bf4280fc7cf099f",
+      "bytes": 7680
+    },
+    {
+      "name": "GsFoundation.CheckerRouting.dll",
+      "sha256": "fc6bc75cfb671ffc14d14e90f00095c33d7b507d8f88cbb34cfc437bccdd7809",
+      "bytes": 14336
+    },
+    {
+      "name": "GsFoundation.Ef8ManagedStorage.dll",
+      "sha256": "81591a43ba225862587975c914a9b40ef7e193c83e684b8fca11f508be7fb399",
+      "bytes": 27648
+    },
+    {
+      "name": "GsFoundation.EquipmentAttackSource.dll",
+      "sha256": "eda1f1aee171bcbbd6fb7a9970b1bd67766747bacdb61ee5a3267c2f24e95025",
+      "bytes": 26112
+    },
+    {
+      "name": "GsFoundation.EventCenterStatistics.dll",
+      "sha256": "401bfeac352f9e1bd101e8e059fd79f0ed3799d2c9613f86fca294922b4e8137",
+      "bytes": 8192
+    },
+    {
+      "name": "GsFoundation.HeartbeatMaintenance.dll",
+      "sha256": "4fb5135b45cfd77ecf111d7ac68c80f6f834e63e4d8e9b711fd78c4812fa3990",
+      "bytes": 49664
+    },
+    {
+      "name": "GsFoundation.IndexedAttributeHelpers.dll",
+      "sha256": "9ac77a49a29990f0c1af90cb11d89bb64a91ed815c6a53c38f82c7c26f218c66",
+      "bytes": 6656
+    },
+    {
+      "name": "GsFoundation.InplaceAttributeCallers.dll",
+      "sha256": "d1f7be8b9571c3a3874005674b7b34c9775102497cff67300b1c44cc53dcfe63",
+      "bytes": 14336
+    },
+    {
+      "name": "GsFoundation.IntrusiveLists.dll",
+      "sha256": "bde63c1603ef66a5a02846aa0567b0f8f8bd24325174f26226311dd6f9df9fa3",
+      "bytes": 8704
+    },
+    {
+      "name": "GsFoundation.Lifecycle.dll",
+      "sha256": "9e7194a6498526cdd16f72989836a09d2492a9279ef0a02ec153b20269235133",
+      "bytes": 42496
+    },
+    {
+      "name": "GsFoundation.MobileRegionSampling.dll",
+      "sha256": "598e52b4c9842dc9d2d633722f46a41cec35da2724f7d48761bec0af6ec0cb64",
+      "bytes": 29184
+    },
+    {
+      "name": "GsFoundation.MovementOccupancy.dll",
+      "sha256": "6652014ad94d499abbcc8ca6310bd832db31b1278bfbf2f3d09f51e6010561e8",
+      "bytes": 11264
+    },
+    {
+      "name": "GsFoundation.MovementProbe.dll",
+      "sha256": "bb46e13c500c0ecfc7de44905bad85332aa13e762250745413210baf07471a52",
+      "bytes": 17408
+    },
+    {
+      "name": "GsFoundation.NativeSkill701.dll",
+      "sha256": "7e2675281ff796e0e4534cc9aaa1c799416f8f48aaa62aa1fbdf67bf64d4817f",
+      "bytes": 723968
+    },
+    {
+      "name": "GsFoundation.NpcChild1240.dll",
+      "sha256": "39b776a6ce35d97c8972529bf79f8ab33ef20fabeb15fa8f823c0fcaf627e0b3",
+      "bytes": 13312
+    },
+    {
+      "name": "GsFoundation.NpcChild1388.dll",
+      "sha256": "1bd3562efe1eacc4bdcc132936952933d87abca3799c7c8fb4cbc322c9abc59b",
+      "bytes": 9728
+    },
+    {
+      "name": "GsFoundation.NpcChild14d8.dll",
+      "sha256": "1d939eaf24144b15ceab4ccf8135d45ab3828bfc94c0c5fd0970b3a3b0993882",
+      "bytes": 31232
+    },
+    {
+      "name": "GsFoundation.NpcConstructionPrerequisites.dll",
+      "sha256": "6a725a9b0e255f343556c62d999c42c41deaf17266a2d91cf776d478db632d24",
+      "bytes": 6656
+    },
+    {
+      "name": "GsFoundation.NpcFreshConstruction.dll",
+      "sha256": "a57f926f1eccc4c79c124e7d75123db085e0bfcb1d04d541e9150036f2290ffc",
+      "bytes": 163328
+    },
+    {
+      "name": "GsFoundation.NpcLateChildren.dll",
+      "sha256": "d52841a3453990dc03654cfd6f19b0c70b368e28d231dfa7bfb3b8d6a5bbab2a",
+      "bytes": 10752
+    },
+    {
+      "name": "GsFoundation.PassiveRegeneration1228.dll",
+      "sha256": "9d6fb004f0b1e84b1806c7e3142420fee5ec52d3c2e3e09ce97250329de962da",
+      "bytes": 44032
+    },
+    {
+      "name": "GsFoundation.PlayerBaseAttributes.dll",
+      "sha256": "ad622279ae8ad06ec50a2c968ece7abf52f5eb38e13a3ff9e1d37868d8f1d753",
+      "bytes": 17408
+    },
+    {
+      "name": "GsFoundation.PlayerBaseRecordSource.dll",
+      "sha256": "86c0389f74c3a50b434c14954e878d9c62cdbaced85baad408a88bb5cdf94d68",
+      "bytes": 14336
+    },
+    {
+      "name": "GsFoundation.PlayerCallbackBinding.dll",
+      "sha256": "4688bca2f6f891ad8914a831257e23447fc75e6e85333dfc144650bda4b32462",
+      "bytes": 8704
+    },
+    {
+      "name": "GsFoundation.PlayerLocalQueueConsumer.dll",
+      "sha256": "17f8be1c3c8de92250bf9c31cec7a58415bec23ba15138725b2c6d401cbb4898",
+      "bytes": 11264
+    },
+    {
+      "name": "GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sha256": "74d3dccec05cbf56fdd8ed20185f6f3659a15bbcad707ad214bf9b52d6539d7f",
+      "bytes": 8704
+    },
+    {
+      "name": "GsFoundation.PlayerPreCheckerLeaves.dll",
+      "sha256": "f42517b1d95572e4247b9d935e293de9ad5e1089a076da962e50cba8d4e61cd9",
+      "bytes": 6144
+    },
+    {
+      "name": "GsFoundation.PlayerTaskSetter.dll",
+      "sha256": "b550bc6448d1698820e97acbda8553784fe6860d803a192030383901ccb4048d",
+      "bytes": 8704
+    },
+    {
+      "name": "GsFoundation.PlayerTaskStateBinding.dll",
+      "sha256": "0b0d8c346529020b4f999f13ae8b1f7d0466f8a35c69ef384b0f4d13d6ff1ac4",
+      "bytes": 157184
+    },
+    {
+      "name": "GsFoundation.PlayerZeroAttackSource.dll",
+      "sha256": "95687cf01bcfc5b6fcc141943ab223671b8bb9a451fed27a14b2eac92e196dec",
+      "bytes": 14336
+    },
+    {
+      "name": "GsFoundation.RegionReceivers.dll",
+      "sha256": "d53de415bc896ac19895d8d6deea7ac99a3c29e07f6b32a51b1bd36c4b5e1b97",
+      "bytes": 7168
+    },
+    {
+      "name": "GsFoundation.RegionTopology.dll",
+      "sha256": "39b8c9a5d1c0a95d92c623b43b64647be1ddc7539addb6f2dbfbe2e7d0fd533c",
+      "bytes": 12800
+    },
+    {
+      "name": "GsFoundation.RelationVectorBinding.dll",
+      "sha256": "ab61b2887be94cdd086e5a9f502ddedeb3a31f99056cc227e5ea4a19f8d8d03d",
+      "bytes": 25600
+    },
+    {
+      "name": "GsFoundation.ScalarPairAttributeHelpers.dll",
+      "sha256": "15ece88f81ef0824a95e96d4a0aeb2808a6899c30557ab8997f55895789187cc",
+      "bytes": 14336
+    },
+    {
+      "name": "GsFoundation.SendBuffer.dll",
+      "sha256": "a44478870a2ba5dcfa8087d0be948b5c19c233ea1645eaeb28a8e6d86c6c2feb",
+      "bytes": 24576
+    },
+    {
+      "name": "GsFoundation.Slot0AttributeCaller.dll",
+      "sha256": "5adbf2050cceda47db8b6555f24b4805fd859c87696c97ffaf0aa9c3b6e601b7",
+      "bytes": 9728
+    },
+    {
+      "name": "GsFoundation.Slot9AttributeCaller.dll",
+      "sha256": "737a4ea7274424a000abc90c05cb0acb5401f6b52d998db2c16b614111e6f287",
+      "bytes": 6144
+    },
+    {
+      "name": "GsFoundation.SourceFrameClock.dll",
+      "sha256": "0bcf384d13060fdfb9db4af0e85e3524facf4fc502671546e55cc27aaadaa7ec",
+      "bytes": 12288
+    },
+    {
+      "name": "GsFoundation.SourceLoop.dll",
+      "sha256": "2395067a12aa48a43c819506db6e89bb82abe21c3e8e4e6e1380d916a4679f84",
+      "bytes": 15360
+    },
+    {
+      "name": "GsFoundation.WalkDispatch.dll",
+      "sha256": "818bace4d171364bdcb75294f66c22e4634b74a1e5855146a330e55a880a06d5",
+      "bytes": 51200
+    },
+    {
+      "name": "GsFoundation.WalkStep.dll",
+      "sha256": "906763779caf9e4be1c8a22d18889f9d134273607ff7e887719de69a7f1f228a",
+      "bytes": 1398272
+    },
+    {
+      "name": "GsFoundation.WorldSetTime24.dll",
+      "sha256": "ebf8033853416621d7915ae0170e692e8b9ca1c00f96d9abe6d0c000bd1bbb41",
+      "bytes": 7168
+    },
+    {
+      "name": "GuideAuthority1203.dll",
+      "sha256": "58aa10e0d8038655bca12c5042f32010a4d50e2fb138c00e9b71bdeb5b996f75",
+      "bytes": 36352
+    },
+    {
+      "name": "Jianxia2.BusinessHost.dll",
+      "sha256": "6addbb686cafdbb7b2bb7a176579a338c4524a99117cdb4adcd7707c021415df",
+      "bytes": 16904704
+    },
+    {
+      "name": "Jianxia2.BusinessScripts.dll",
+      "sha256": "2e4183fe92f0071d51fe80f54e4b3c4de9d082503eaa93a1d41ddc93e0d878eb",
+      "bytes": 683008
+    },
+    {
+      "name": "Jianxia2.MobileMetric.dll",
+      "sha256": "2009563bd9f4935628455e08de12a732e3526f80aca4be5bc9197f9f34b05010",
+      "bytes": 26112
+    },
+    {
+      "name": "Jianxia2.MobileSourceMovementOrder.dll",
+      "sha256": "162519a7ba4db9eac119c41b4d9cd5e8a85b84624d80d7e3e5f43cf7eef1606e",
+      "bytes": 18944
+    },
+    {
+      "name": "Jianxia2.MobileWorldRegions.dll",
+      "sha256": "e75db1e9f5c9f3a2a588dda5784aa39b6b03f41e0c844096293a280cdf55b966",
+      "bytes": 28672
+    },
+    {
+      "name": "Jianxia2.Shared.dll",
+      "sha256": "0961c20fde7a0d7d22588587705273e51f105a35b2c992ec0308c69892529ae4",
+      "bytes": 3270144
+    },
+    {
+      "name": "Jianxia2.SourceMapDefinitions.dll",
+      "sha256": "1269b1a28fefb46cd7c4c2a1141b9212b938a31555f88dcd9e3d75f24836e974",
+      "bytes": 40448
+    },
+    {
+      "name": "MobileAttributeProtocol.dll",
+      "sha256": "4c8f252f82c2c61c57223016b2135c69771c06f44b9c534a0f845cb60b8cf786",
+      "bytes": 19456
+    },
+    {
+      "name": "MobileWorldProtocol.dll",
+      "sha256": "de8c33b80bd91db8ab2195fac74037a7fced4d460fcb7dd452490a799ee8a29b",
+      "bytes": 246784
+    },
+    {
+      "name": "New.GsSourceSpawnCatalog.dll",
+      "sha256": "4cfd149a80239f884112e52dcf005c492b916d35a80de2587cc102b72dac8c92",
+      "bytes": 43008
+    },
+    {
+      "name": "NewManualLevelLedger.dll",
+      "sha256": "fae16fdfa139efb9189639c245eb7ecc5c4916a69a340298769cf95a249767c0",
+      "bytes": 37376
+    },
+    {
+      "name": "Quest1201FrozenModel.dll",
+      "sha256": "6e7ff84bbc0e27b8b53306f62d041312d449bad06b47d93c9248c2f03b54577f",
+      "bytes": 60416
+    },
+    {
+      "name": "QuestAuthority.dll",
+      "sha256": "d33401a412b03a2a6694a0b46a767190a67525e32f45ea947158ca81d3dd1949",
+      "bytes": 57344
+    },
+    {
+      "name": "QuestStore.dll",
+      "sha256": "501d9139ade633871d60bd0145fa2bb5be65cfd761672d41d8a04d6c3073f028",
+      "bytes": 41472
+    },
+    {
+      "name": "QuestStoreDurability.dll",
+      "sha256": "6deef4be7ffb6c29fc86bc9a21e06f6e417c97ff81f92e4563e131ffa201aeb0",
+      "bytes": 11264
+    },
+    {
+      "name": "Recovered.GsConfiguration.dll",
+      "sha256": "03eaf028877aaf0c25de0dbd0560171de8ee6921276bae03521dcad39547519b",
+      "bytes": 64512
+    },
+    {
+      "name": "Recovered.GsFiles.dll",
+      "sha256": "9124e05230e3fc082a8f8ec8cb93e296ddfc3639321da2a4101153ff802bc058",
+      "bytes": 16384
+    },
+    {
+      "name": "Recovered.GsMaps.dll",
+      "sha256": "5bbcc05821c3eb58a540ac3f6679977a2867dbf68410887b857185d6421ad082",
+      "bytes": 25088
+    },
+    {
+      "name": "Recovered.GsPak.dll",
+      "sha256": "b217a5ff4875b96e46110063a8d194458c0ae9df7668a406c5f1ea033a0e5d46",
+      "bytes": 17408
+    },
+    {
+      "name": "Recovered.GsRegionGrid.dll",
+      "sha256": "cbcf37a92505b3a83b16f2b39ded0a0a1d8f7c88de4633994474ea93630cea35",
+      "bytes": 16384
+    },
+    {
+      "name": "Recovered.GsWorldSlotAllocation.dll",
+      "sha256": "4b6bedbcba3ca2a60381aff16424221b90a8756f9c54925c55d8b01feefc7968",
+      "bytes": 16384
+    },
+    {
+      "name": "Recovered.SystemTimeTask.dll",
+      "sha256": "7bf7ee90b16a49ae24d3b45cf049e590cf07d7557a603ae8a32556ea6d7af014",
+      "bytes": 9728
+    },
+    {
+      "name": "WorldCombatCore.dll",
+      "sha256": "9c658473cf85a6e2bf031847fbe4311c33d1156dab4312130ac1c18df40b7c70",
+      "bytes": 54272
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 26.59,
+  "peak_group_rss_kib": 2616200,
+  "peak_process_rss_kib": 2061444,
+  "command": [
+    "python",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/main-wild-ai-baseline-probes/01-create/replay.py",
+    "--repo",
+    "/workspace/scratch/82170c2f696a/recovery-2350/integration-guide-destination/stage",
+    "--config-repo",
+    "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage",
+    "--host-dll-directory",
+    "/workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/stage/server-business/Online/bin/Debug/net8.0",
+    "--client-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/resources",
+    "--lobby-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/native",
+    "--work",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/wild-ai-baseline-run1/01-create",
+    "--port",
+    "19860",
+    "--episode",
+    "create2"
+  ]
+}

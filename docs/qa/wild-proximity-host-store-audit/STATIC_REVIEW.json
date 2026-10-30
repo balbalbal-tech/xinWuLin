@@ -1,0 +1,37 @@
+{
+  "status": "STATIC_PASS_HOST38_AND_PURE34_REVIEWED_ACTUAL_PILOT_MAIN_PENDING",
+  "files": {
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": "455edbfca0f32e23189385a0f84b7120bfe10c0af85d43c09962ffbffe2e3c86",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "1aef26b703143273bad575bd951dedc55469e242edc50a4d5d32eb0640673017",
+    "server-business/Online/New_ConfiguredManualLevelWorldSave.cs": "b97c27905d392c17837838941501646a4af6176e3236e9a6ee44214795d75ec6",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": "d7bfe89a547379708c9183facce67c9a2a81d3fda3afece16a1e5a412743b970",
+    "server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs": "1f85a91e3af89a7619a791fc72c6fa1c5917e68e18406b8166a15796967595fd",
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": "72ac5f0bbccce16b9517b779b5cfa61969e8a263ad8109c92a7ead7fcf64d911"
+  },
+  "findings": [
+    "Only6Host composition/session/policy sources; no Store/root profile/schema modifications.",
+    "Policy null default across original constructors; only internal trusted factory/save optional argument activates. Directory factory identity intentionally unchanged so run provenance must explicitly identify opt-in policy.",
+    "Select uses actual owned combat snapshot source rows+runtime poses, source eligible/map3/prototype1183/model4058, player/home6m and nativeLOS; actual journal/live position/root/snapshot rechecked before insertion.",
+    "Only empty retaliators can acquire one; original manual positive-hit pathway unchanged and can retain multiple. Existing entries are never reset by scan.",
+    "Retire only proximity entries records entity/generation/life2s backoff; scope clear resets selector, appropriate for death/newentry/Dispose.",
+    "Core Snapshot returns state directly; same snapshot recheck does not allocate a logically unrelated fresh snapshot.",
+    "Host only TickOrdinaryChase call is post full Roster await mainloop; Travel/Revive await new Roster before returning loop. No acquisition added to handshake.",
+    "Transient acquisition mutates no durable state. Chase pose and life Damage still use original owned same-root CAS, immutable population and original damage policy.",
+    "Final policy additionally fail-closes retirement dictionary above40 distinct source entities; existing entry updates allowed. No persistence or source admission widening."
+  ],
+  "requiredRuntime": [
+    "defaultoff remains passive",
+    "optin no-client-Attack acquires only permitted source and produces original25HP damage,0XP",
+    "entryACK/death/revive/travel/disconnect/targetgeneration retirement",
+    "no repeated acquire resettingcooldown, no blocked/leash reacquire before2s",
+    "fresh legitimate source saveprefix exact and nonlife rootpreservation per enemyhit",
+    "sameHost fixture manualcounter/multiretaliation unchanged"
+  ],
+  "runtimeReferences": {
+    "off2": 10,
+    "on1": 17,
+    "manual1": 11,
+    "pure": 34,
+    "off1": "retained helper failure"
+  }
+}

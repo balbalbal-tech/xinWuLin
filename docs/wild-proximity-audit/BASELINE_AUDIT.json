@@ -1,0 +1,111 @@
+{
+  "phase": "read-only baseline audit; pilot not implemented or enabled",
+  "sourceStage": "recovery-2350/server/guide-goal-host/stage",
+  "sources": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "a4df5c6f0a6e65d10a26efd51258c906da0f825c45ccfe3ed825094085688a93"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "sha256": "ac561da6589ab3e8535303fab719133de9eecbe6c70fc1ba16dc400e30b707a4"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredOrdinaryChasePolicy.cs",
+      "sha256": "63e96e9916da67638d67e1e4537a7a96a8057da25418f9612ae37ea3bc984438"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredOrdinaryChaseRoute.cs",
+      "sha256": "cb4be4c46eafaf084bd2905ea2b22eb09985fde6df0694d1d00da479b5a05445"
+    },
+    {
+      "path": "server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryReactionSource.cs",
+      "sha256": "c7754e93dabe0d1eb9faf1278f442bd09be359bd5c3f1f2fe618fd7d548741d4"
+    },
+    {
+      "path": "server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryRetaliationPolicy.cs",
+      "sha256": "453443f15dc55dfd191bf7eb598ff342c12b020522b3a8ebb29700e8d379c778"
+    },
+    {
+      "path": "server-business/Online/OrdinaryReaction/ordinary-retaliation-policy.v1.json",
+      "sha256": "e2c5638b03579b5244de344d618f3968f772064a87ba2956d0c171f55cf57ce1"
+    },
+    {
+      "path": "server-business/Online/OrdinaryReaction/source-reaction-capabilities.v1.json",
+      "sha256": "f1a48678df5f7a5ee586d558969d93cb21942eb09b00dcdd4fa0c6ff266a3a15"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs",
+      "sha256": "366b81877faf9094490402bc107b4dd6c95520e10393e4a7b0ef610574f092ca"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs",
+      "sha256": "0627e564e6712e5dc1e28006acc80b5e737909729565852466a8e94773af6638"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldMonsterSkillConfiguration.cs",
+      "sha256": "1651422463e0cef9c873d1e73943c2c9900e40f6f711dcd010dbfa0a07e99c25"
+    },
+    {
+      "path": "server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+      "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe"
+    },
+    {
+      "path": "config/new-configured-world/all31-monster-registry.v1.json",
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+    }
+  ],
+  "ordinaryTrigger": "Attack Committed positive damage on eligible living target inserts transient retaliator; proximity alone has no acquisition path",
+  "ordinaryPolicy": {
+    "damage": 25,
+    "firstDelayMilliseconds": 1000,
+    "cooldownMilliseconds": 1000,
+    "damageRange": 1.5,
+    "requiresNativeSegment": true,
+    "chaseTickMilliseconds": 200,
+    "chaseSpeed": 2,
+    "chaseStopRange": 1.2,
+    "chaseHomeLeash": 12,
+    "batchBudget": 16,
+    "routeMaximumCorners": 64,
+    "routeMaximumLength": 48,
+    "routeReplanMilliseconds": 1000
+  },
+  "sourceAdmission": [
+    "Monster/creature_spawn exact registry identity/model",
+    "sourceJoinCombat=true,sourceUndead=false",
+    "retained prototype JoinCombat=true,Undead=false,KeepDirection=false,StaticBody=false,RunSpeed>0"
+  ],
+  "notHostilityEvidence": [
+    "sourceCharRace (wooden dummy and animals overlap)",
+    "JoinCombat/movable capabilities",
+    "source skill cover row or act animation mapping"
+  ],
+  "separateExistingProactive": {
+    "map": 93,
+    "prototype": 2009,
+    "model": 4343,
+    "defaultOrdinaryEnabled": false,
+    "sourceComment": "isSensePlayer=true,senseRadius6,combatRadius12",
+    "profile": "NEW-map93-owner-proactive-fresh-v1"
+  },
+  "retainedSkillBoundary": "1183/4058 display spell11971 level-record11989 effect1832 act274 is presentation relationship only; source reader explicitly does not prove original AI choice, damage, MP, or skill level",
+  "gsTemplateReader": "SourceMonsterBehaviorReader lexical only; RuntimeEnabled=false, native_ai_and_script_execution_not_bound; no source script executed",
+  "proposedPilotPendingAlignment": {
+    "newTemporaryNotOriginalAI": true,
+    "defaultEnabled": false,
+    "map": 3,
+    "prototype": 1183,
+    "model": 4058,
+    "retainedInstances": 40,
+    "detectionRadius": 6,
+    "scanMilliseconds": 500,
+    "maximumNewPerScan": 2,
+    "maximumProactiveTargets": 4,
+    "preserveExistingDamageNavigationQuestAndSourceDistribution": true,
+    "noNewSkillNoWander": true,
+    "existingEntryNeverReset": true,
+    "blockedRetireRequiresBackoff": true,
+    "deathMapConnectionGenerationRetireAll": true
+  }
+}

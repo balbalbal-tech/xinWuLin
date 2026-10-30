@@ -1,0 +1,116 @@
+{
+  "rootAuditPassed": true,
+  "run": "recovery-2350/server/wild-proximity-pilot/run-on1",
+  "freshName": "AiPilot",
+  "career": 2,
+  "character": "9f682a72845e4a4ab1ca16ec72bfed3e",
+  "roots": 38,
+  "finalHp": 100,
+  "xp": 0,
+  "mapTransactions": [
+    {
+      "root": 1,
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "kind": "Resume"
+    },
+    {
+      "root": 34,
+      "kind": "Resume"
+    },
+    {
+      "root": 36,
+      "kind": "Genesis"
+    },
+    {
+      "root": 37,
+      "kind": "Resume"
+    }
+  ],
+  "playerLifeChanges": [
+    {
+      "root": 15,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 31,
+      "beforeHp": 75,
+      "afterHp": 50,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 32,
+      "beforeHp": 50,
+      "afterHp": 25,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 33,
+      "beforeHp": 25,
+      "afterHp": 0,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 35,
+      "beforeHp": 0,
+      "afterHp": 100,
+      "lifeSequence": 2,
+      "nonLifeFieldsPreserved": true
+    }
+  ],
+  "scope": "Fresh legitimate Host WorldSave created by test helper, not directory/Main; read-only authoritative commit/state/map chain. Test outcome tracked separately, no runtime PASS inferred.",
+  "target100013634Hp100EveryRoot": true,
+  "noPlayerMapDamage": true,
+  "mapEpochTransitions": [
+    {
+      "root": 0,
+      "map": 3,
+      "epoch": 1,
+      "hp": 100,
+      "life": 1
+    },
+    {
+      "root": 1,
+      "map": 3,
+      "epoch": 2,
+      "hp": 100,
+      "life": 1
+    },
+    {
+      "root": 4,
+      "map": 3,
+      "epoch": 3,
+      "hp": 100,
+      "life": 1
+    },
+    {
+      "root": 34,
+      "map": 3,
+      "epoch": 4,
+      "hp": 0,
+      "life": 1
+    },
+    {
+      "root": 36,
+      "map": 25,
+      "epoch": 5,
+      "hp": 100,
+      "life": 2
+    },
+    {
+      "root": 37,
+      "map": 3,
+      "epoch": 6,
+      "hp": 100,
+      "life": 2
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_MAIN_OPT_IN_PASS_INDEPENDENT_AUDITS_SEPARATE",
+  "checks": 145,
+  "mainSeconds": 28.913,
+  "wrapperSeconds": 43.02,
+  "inputs": {
+    "client": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+    "host": "6addbb686cafdbb7b2bb7a176579a338c4524a99117cdb4adcd7707c021415df",
+    "resources": 853,
+    "trustedHostPolicy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "factoryIdentityDoesNotCapturePolicy": true,
+    "hostOnlySha256": "97448757784b0b61f0ade57e4d57f99f6b243d2e114fd00b333dabd0b0e8abbb"
+  },
+  "inputSave": "client/wild-ai-baseline-run1/02-field-travel-retry4/save bytewise cloned, no marker or root changes",
+  "baselineManifest": "recovery-2350/client/wild-ai-baseline-run1/baseline-evidence/PUBLICATION_MANIFEST.json",
+  "baselineManifestSha256": "8545a8bfcd97d1865d6af948e537a9a888a2820eca91a68467d8906e03df3c92",
+  "transparentRelay": {
+    "complete": true,
+    "totalOutgoingPlayerAttack": 0
+  },
+  "actualAttacker": 100013634,
+  "sourceRunObserved": true,
+  "sourceRunAligned": true,
+  "firstDamage": {
+    "at": 19.524,
+    "playerHp": 75,
+    "monsterHp": 100
+  },
+  "escape": {
+    "at": 25.888,
+    "sourceHomeDistance": 21.309439760755268,
+    "playerHp": 75,
+    "observedAfterSeconds": 3.012999999999998,
+    "finalHp": 75
+  },
+  "scope": "One actual original1183 entity100013634, explicit trusted HostOnly factory Pilot only; default Entry unchanged/off. Factory identity unchanged by design so explicit policy Profile and HostOnly source hash recorded. Input.ParseInputEvent through unchanged real UI/pickers, no direct Move/Attack APIs, actor/camera/HP/save/quest manipulation. Successful ordinary ground escape, no uncontrolled death. Not original GS equivalence or universal hostile AI."
+}

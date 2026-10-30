@@ -1,0 +1,49 @@
+{
+  "rootAuditPassed": true,
+  "run": "recovery-2350/server/wild-proximity-pilot/run-manual1",
+  "freshName": "AiPilot",
+  "career": 2,
+  "character": "3ccd42d32b3b48eaa14f09fbf9f06dd2",
+  "roots": 22,
+  "finalHp": 50,
+  "xp": 0,
+  "mapTransactions": [
+    {
+      "root": 1,
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "kind": "Damage",
+      "entity": 100046274,
+      "damage": 25,
+      "targetHp": 75,
+      "generation": 1
+    },
+    {
+      "root": 12,
+      "kind": "Damage",
+      "entity": 100046272,
+      "damage": 25,
+      "targetHp": 75,
+      "generation": 1
+    }
+  ],
+  "playerLifeChanges": [
+    {
+      "root": 18,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 21,
+      "beforeHp": 75,
+      "afterHp": 50,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    }
+  ],
+  "scope": "Fresh legitimate Host WorldSave created by test helper, not directory/Main; read-only authoritative commit/state/map chain. Test outcome tracked separately, no runtime PASS inferred."
+}

@@ -1,0 +1,35 @@
+PASS 1 NEW profile explicit immutable pilot
+PASS 2 one eligible source prototype within six metres
+PASS 3 six metre boundary included
+PASS 4 outside six metres excluded
+PASS 5 native LOS required
+PASS 6 source home bound independent from live pose
+PASS 7 dead source target excluded
+PASS 8 noneligible mobile flags excluded
+PASS 9 other prototype including rabbit excluded
+PASS 10 wrong model excluded
+PASS 11 wrong source map excluded
+PASS 12 wrong owner map excluded
+PASS 13 wrong target life excluded
+PASS 14 zero generation excluded
+PASS 15 nonfinite actor excluded
+PASS 16 nonfinite player excluded
+PASS 17 any existing manual retaliator prevents even candidate scan
+PASS 18 existing table is not consumed or replaced by gate
+PASS 19 empty table can acquire without altering manual cooldown
+PASS 20 scan not repeated before500ms
+PASS 21 scan admitted at500ms interval
+PASS 22 one nearest candidate with deterministic entity tie
+PASS 23 blocked or leash retirement backoff suppresses same target
+PASS 24 retirement backoff not shortened by repeated scan
+PASS 25 retirement expires at2000ms
+PASS 26 new spawn generation does not inherit old target timer
+PASS 27 new owner life clears old targeting timers
+PASS 28 new epoch clears old target ownership
+PASS 29 new connection does not resume old aggro timer
+PASS 30 backward clock fails closed
+PASS 31 over40 source candidates fails closed
+PASS 32 duplicate entity candidates fail closed
+PASS 33 retirement memory bounded to40 source entities
+PASS 34 policy leaves existing combat constants external unchanged
+PASS TOTAL 34 PURE_NEW_PROXIMITY_GATE_NOT_HOST_OR_SOURCE_AI_PROOF

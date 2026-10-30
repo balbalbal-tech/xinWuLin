@@ -1,0 +1,64 @@
+{
+  "status": "PREIMPLEMENTATION_STATIC_REQUIREMENTS_NOT_PILOT_PASS",
+  "baselineStage": "recovery-2350/server/guide-goal-host/stage",
+  "sourceSha256": {
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "a4df5c6f0a6e65d10a26efd51258c906da0f825c45ccfe3ed825094085688a93",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": "ac561da6589ab3e8535303fab719133de9eecbe6c70fc1ba16dc400e30b707a4",
+    "server-business/Online/New_ConfiguredOrdinaryPlayerLifeSession.cs": "1fb2667364170df19b3b971cd256f14aac7bcf0e6463b71b0661c9c4dba60e7f",
+    "server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryReactionSource.cs": "c7754e93dabe0d1eb9faf1278f442bd09be359bd5c3f1f2fe618fd7d548741d4",
+    "server-business/Online/OrdinaryReaction/ordinary-retaliation-policy.v1.json": "e2c5638b03579b5244de344d618f3968f772064a87ba2956d0c171f55cf57ce1",
+    "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": "646307cfbce8ebb018c6a2b44fe0b8472c668a532f239ea00ff46dd868ea55ad"
+  },
+  "baselineFacts": [
+    "Retaliator entries created only after Committed positive nonlethal player Attack against eligible source monster. No current proximity acquisition.",
+    "Ordinary retaliation policy25 damage, first delay1000ms,cooldown1000ms,maxrange1.5; source eligibility is Monster creature_spawn,exact prototype/model,combat-enabled,nonUndead,movable,nonStatic,nonKeepDirection. Eligibility is not proof original GS aggro rules.",
+    "Retaliator/route/cooldown are session memory. Full scope connection,map,epoch,combat instance,player life; target generation also checked. Dispose/dead/scopechange clears.",
+    "Each strike re-reads root/target before original life Damage CAS. LifePreservedHash excludes only storeRevision/playerLife; all other root content must be unchanged.",
+    "Ordinary pose persists in same aggregate; Genesis/Resume resets source idle new epoch without healing. Death derives idle. Runtime targeting must not become new parallel persistent authority."
+  ],
+  "requiredEvidence": {
+    "baseline": [
+      "Exact source final save hash manifest, client/Host DLL set, source population/registry identity",
+      "Actual Main without Attack near eligible target remains unhurt/un-chased under passive baseline, then actual positive Attack confirms existing retaliation/chase; explicitly distinguish no attack observed from packet capture",
+      "HP/life/mapepoch/target generation/pose+health revisions over monotonic time; safe root prefix preserved"
+    ],
+    "pilot": [
+      "Explicit NEW bounded proximity admission radius/tick/budget/selection order and scope; no false original-source AI claim",
+      "No targeting before complete current roster/life admission; no client-selected monster aggro input; same-map finite authoritative positions/navigation",
+      "Preserve attackrange1.5/damage25/cooldown/source NPC+monster population; proximity acquisition never itself deals damage or changes XP",
+      "If target already in retaliation scheduler, do not duplicate/reset first-delay/cooldown each scan; bound entries/batch and deterministic fairness",
+      "Chase leash/path blocking still retires; avoid immediate reacquire loop at leash boundary or across blocked nav",
+      "Enemy hits preserve every non-life root field incl XP/quest/deaths/rewards; live monster own HP only player attack, legitimate lethal kill credits still exactly once",
+      "Death clears targeting/path, no repeated damage on dead; revive increments life+epoch and requires fullACK before new acquisition; old target references never reused",
+      "Monster death/respawn changes generation; no stale hit/chase reused, no phantom kill credit; new generation may acquire only by fresh scan",
+      "Travel/disconnect/character change clears oldscope; reconnect may freshly acquire under new scope but must not resume prior clocks/route or heal HP",
+      "Ground/Escape cancel local player intent does not promise monster deaggro; distinguish retreat/leash retirement from client cancel",
+      "No new serialized target/cooldown/route fields, no sidecar/migration; pose/health commits use existing owned same-root CAS, corruption/deleted/foreign-root checks retained"
+    ]
+  },
+  "execution": "No duplicate engine or product edits. Await server plan and QA baseline.",
+  "serverPlanCurrent": {
+    "default": "null/off",
+    "explicitPilot": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "sourceMap": 3,
+    "prototype": 1183,
+    "model": 4058,
+    "originalSpawnBudget": 40,
+    "detectionMeters": 6,
+    "homePlayerRadiusMeters": 6,
+    "nativeLOS": true,
+    "scanMs": 500,
+    "acquireOnlyWhenRetaliatorsEmpty": true,
+    "newAcquisitionsPerScan": 1,
+    "existingManualRetaliatorsNotCapped": true,
+    "blockedLeashBackoffMs": 2000,
+    "attackPolicyUnchanged": {
+      "damage": 25,
+      "firstDelayMs": 1000,
+      "cooldownMs": 1000,
+      "range": 1.5
+    },
+    "storeChanges": false,
+    "targetPersistent": false
+  }
+}

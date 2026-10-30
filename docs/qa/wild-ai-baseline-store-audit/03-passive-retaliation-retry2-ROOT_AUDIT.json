@@ -1,0 +1,59 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": true,
+  "episode": "03-passive-retaliation-retry2",
+  "source": "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry4/save",
+  "prefixExactJsonCount": 26,
+  "character": "61db97a3870d43b18f3e2a97a267a8fe",
+  "name": "QingHeEr",
+  "career": 2,
+  "roots": 33,
+  "finalMap": 3,
+  "hp": 75,
+  "xp": 0,
+  "playerLifeChanges": [
+    {
+      "root": 32,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    }
+  ],
+  "combatTransactions": [
+    {
+      "root": 1,
+      "map": "25",
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "map": "25",
+      "kind": "Resume"
+    },
+    {
+      "root": 7,
+      "map": "3",
+      "kind": "Genesis"
+    },
+    {
+      "root": 9,
+      "map": "3",
+      "kind": "Resume"
+    },
+    {
+      "root": 29,
+      "map": "3",
+      "kind": "Damage",
+      "entity": 100013634,
+      "generation": 1,
+      "damage": 25,
+      "hp": 75
+    }
+  ],
+  "observerComplete": true,
+  "outgoingAttackFrames": 1,
+  "mainChecks": 100,
+  "mainResultSha256": "b7eb9423c569184879fd7fd0b2b37f132fa4aa0adfe9a793970e3747cebc5a8c",
+  "scope": "Actual fresh ordinary directory Main; source/prefix/commit/state/map hashes checked read-only; no secret files read."
+}

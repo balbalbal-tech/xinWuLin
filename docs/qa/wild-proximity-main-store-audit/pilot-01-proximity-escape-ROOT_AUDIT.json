@@ -1,0 +1,50 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": true,
+  "episode": "01-proximity-escape",
+  "source": "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry4/save",
+  "prefixExactJsonCount": 26,
+  "character": "61db97a3870d43b18f3e2a97a267a8fe",
+  "name": "QingHeEr",
+  "career": 2,
+  "roots": 69,
+  "finalMap": 3,
+  "hp": 75,
+  "xp": 0,
+  "playerLifeChanges": [
+    {
+      "root": 37,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    }
+  ],
+  "combatTransactions": [
+    {
+      "root": 1,
+      "map": "25",
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "map": "25",
+      "kind": "Resume"
+    },
+    {
+      "root": 7,
+      "map": "3",
+      "kind": "Genesis"
+    },
+    {
+      "root": 9,
+      "map": "3",
+      "kind": "Resume"
+    }
+  ],
+  "observerComplete": true,
+  "outgoingAttackFrames": 0,
+  "mainChecks": 145,
+  "mainResultSha256": "ffa420af5c59607751eacb44b6c72bfd5217383e11350337a9b142ab92a39d3c",
+  "scope": "Actual fresh ordinary directory Main; source/prefix/commit/state/map hashes checked read-only; no secret files read."
+}

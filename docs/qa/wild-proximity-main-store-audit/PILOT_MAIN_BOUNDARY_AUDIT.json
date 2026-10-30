@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "run": "recovery-2350/client/wild-ai-pilot-run1/01-proximity-escape",
+  "mainChecks": 145,
+  "observerComplete": true,
+  "outgoingAttackFrames": 0,
+  "trustedHostPolicy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+  "binaryInputs": {
+    "client": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+    "host": "6addbb686cafdbb7b2bb7a176579a338c4524a99117cdb4adcd7707c021415df",
+    "resources": 853,
+    "trustedHostPolicy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "factoryIdentityDoesNotCapturePolicy": true,
+    "hostOnlySha256": "97448757784b0b61f0ade57e4d57f99f6b243d2e114fd00b333dabd0b0e8abbb"
+  },
+  "sourceTarget": {
+    "EntityId": 100013634,
+    "SourceId": 13634,
+    "PrototypeId": 1183,
+    "X": 42.24829864501953,
+    "Z": 43.90729904174805,
+    "SourceRecordSha256": "047b83423e6f6223c625fc48ddf18f641768c256133830f97a055e4a16c88697"
+  },
+  "onlyPersistedMap3PoseEntity": 100013634,
+  "targetHpEveryRoot": 100,
+  "firstEnemyHitAt": 19.524,
+  "firstEnemyHitPlayerHp": 75,
+  "escapedAt": 25.888,
+  "escapeHomeDistance": 21.309439760755268,
+  "postEscapeSeconds": 3.013,
+  "postEscapeHp": 75,
+  "xp": 0,
+  "scope": "Actual input-injected original Main UI/picker, not hardware/human input. Policy explicit HostOnly opt-in, not default activation. Full relay zeroAttack and authoritative life/pose/store audit; no actual Main death/revive/respawn claim."
+}

@@ -1,0 +1,92 @@
+{
+  "status": "ACTUAL_MAIN_BASELINE_PASS_AWAIT_INDEPENDENT_AUDIT",
+  "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+  "hostSha": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+  "successfulChecks": [
+    31,
+    38,
+    100
+  ],
+  "successfulMainSeconds": [
+    10.108,
+    14.584,
+    36.221
+  ],
+  "allActualAttempts": [
+    {
+      "run": "01-create",
+      "passed": true,
+      "checks": 31,
+      "mainSeconds": 10.108
+    },
+    {
+      "run": "02-field-travel-retry1",
+      "passed": false,
+      "checks": 30,
+      "mainSeconds": 12.629
+    },
+    {
+      "run": "02-field-travel-retry3",
+      "passed": false,
+      "checks": 30,
+      "mainSeconds": 35.876
+    },
+    {
+      "run": "02-field-travel-retry4",
+      "passed": true,
+      "checks": 38,
+      "mainSeconds": 14.584
+    },
+    {
+      "run": "03-passive-retaliation",
+      "passed": false,
+      "checks": 98,
+      "mainSeconds": 34.82
+    },
+    {
+      "run": "03-passive-retaliation-retry2",
+      "passed": true,
+      "checks": 100,
+      "mainSeconds": 36.221
+    }
+  ],
+  "precopyFailures": 3,
+  "freshCharacter": "61db97a3870d43b18f3e2a97a267a8fe",
+  "sourcePilot": {
+    "map": 3,
+    "entity": 100013634,
+    "prototype": 1183,
+    "model": 4058
+  },
+  "passive": {
+    "fiveMetreSamples": 32,
+    "contactSamples": 32,
+    "actualRanges": [
+      1.3499998061773142,
+      5.000000738464532
+    ],
+    "allNativeSegmentsClear": true,
+    "allPlayerAndTargetHp100": true,
+    "allIdle": true,
+    "outgoingAttackBeforeExplicitPointer": 0,
+    "relayComplete": true
+  },
+  "explicitContrast": {
+    "totalOutgoingAttack": 1,
+    "targetHpAfter": 75,
+    "playerHpAfterRetaliation": 75,
+    "syntheticAuthority": false,
+    "inputMethod": "QA Input.ParseInputEvent through unchanged original UI/picker; not hardware/manual-human input"
+  },
+  "scope": "Existing published NEW hit-triggered retaliation only. Observed specific same-owner source instance at verified range/native segment, not proof all AI absent or original GS equivalence. Player made one explicit original monster pointer click after two passive windows; all approach ground inputs checked against live product pickers. Actual Create/Select and existing guide25->3 only, no progress/save/actor/camera manipulation. No new proximity-pilot Host used.",
+  "failures": "Two floor failures before02, one before03; actual02 oldQA null-transition wait then missing texture closure; actual03 inherited motion-idle assertion incorrectly covered attack animation. All retained, no product changes or timeout/floor weakening.",
+  "sourceManifests": [
+    "recovery-2350/client/wild-ai-baseline-run1/01-create-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry1-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry3-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry4-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/03-passive-retaliation-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/03-passive-retaliation-retry2-evidence/PUBLICATION_MANIFEST.json",
+    "recovery-2350/client/wild-ai-baseline-run1/precopy-failures-evidence/PUBLICATION_MANIFEST.json"
+  ]
+}

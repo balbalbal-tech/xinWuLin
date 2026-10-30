@@ -1,0 +1,5 @@
+# Actual Main wild-monster baseline
+
+PASS31 +38 +100 on published Client3e55/Host6d99. Fresh realUI character travels via existing NEW guide25→3. Original eligible1183 entity100013634 at real5m and1.35m/native-clear each~8s staysidle/HP100 with complete transparent relay proving zero outgoingAttack. One subsequent explicit original monster click damages target25; server retaliation damages player25. This is specific current NEW hit-triggered behavior, not originalGS or universalAI claim.
+
+Historical QA/floor failures are retained in aggregate. Each episode bundle has exact pair hashes, bounded command, executed QA and resource closure. Place traffic_observer.py beside the probe folder, preserve canonical resource inputs, replace workspace-prefix paths only when replaying. Start empty directory for01, then use only successful prior unmodified save for02/03. No Host/engine retries are automatic. Runtime lock, engine90/QA85/admission30 and disk floor remain unchanged. Raw local saves/results retained; publication results have capability fields redacted. Independent Store and cue audits supplied separately.

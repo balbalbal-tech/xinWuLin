@@ -1,0 +1,33 @@
+{
+  "passiveBoundaryAuditPassed": true,
+  "mainPassed": true,
+  "run": "recovery-2350/client/wild-ai-baseline-run1/03-passive-retaliation-retry2",
+  "observerComplete": true,
+  "windows": [
+    {
+      "label": "five-metre",
+      "elapsedMilliseconds": 8002,
+      "engineSeconds": 8.0,
+      "samples": 32,
+      "actualDistance": 5.000000738464532,
+      "target": 100013634,
+      "generation": 1,
+      "hp100AndIdle": true,
+      "outgoingAttackFrames": 0
+    },
+    {
+      "label": "near-contact",
+      "elapsedMilliseconds": 7999,
+      "engineSeconds": 8.0,
+      "samples": 32,
+      "actualDistance": 1.3499998061773142,
+      "target": 100013634,
+      "generation": 1,
+      "hp100AndIdle": true,
+      "outgoingAttackFrames": 0
+    }
+  ],
+  "attackFramesBeforeExplicitBoundary": 0,
+  "attackFramesAfterExplicitBoundary": 1,
+  "scope": "Full completed transparent relay observation plus UTC Main passive windows; failed overall Main attempt remains failed. This proves passive baseline only for tested source target/positions/durations."
+}

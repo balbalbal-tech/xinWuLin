@@ -1,0 +1,1 @@
+Three preserved pre-copy floor failures. No Host or engine started and no save mutated. Original 8.5GB post-copy floor unchanged. Later scopes retain every actually used map dependency; no canonical asset removal.

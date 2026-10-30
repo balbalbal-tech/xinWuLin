@@ -1,0 +1,51 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": false,
+  "episode": "03-passive-retaliation",
+  "source": "recovery-2350/client/wild-ai-baseline-run1/02-field-travel-retry4/save",
+  "prefixExactJsonCount": 26,
+  "character": "61db97a3870d43b18f3e2a97a267a8fe",
+  "name": "QingHeEr",
+  "career": 2,
+  "roots": 30,
+  "finalMap": 3,
+  "hp": 100,
+  "xp": 0,
+  "playerLifeChanges": [],
+  "combatTransactions": [
+    {
+      "root": 1,
+      "map": "25",
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "map": "25",
+      "kind": "Resume"
+    },
+    {
+      "root": 7,
+      "map": "3",
+      "kind": "Genesis"
+    },
+    {
+      "root": 9,
+      "map": "3",
+      "kind": "Resume"
+    },
+    {
+      "root": 29,
+      "map": "3",
+      "kind": "Damage",
+      "entity": 100013634,
+      "generation": 1,
+      "damage": 25,
+      "hp": 75
+    }
+  ],
+  "observerComplete": true,
+  "outgoingAttackFrames": 1,
+  "mainChecks": 98,
+  "mainResultSha256": "cbfa56badcb9ca91c1937daa8cf5792ab0709d51a711e1bba79daa7426cf306f",
+  "scope": "Actual fresh ordinary directory Main; source/prefix/commit/state/map hashes checked read-only; no secret files read."
+}

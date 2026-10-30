@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 342856,
+  "peak_process_rss_kib": 194148,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/OrdinaryProximityHost.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

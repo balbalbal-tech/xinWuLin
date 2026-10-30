@@ -38,11 +38,12 @@ public sealed partial class NewConfiguredManualLevelCombatSession
  {
   lock(gate)
   {
-   if(IsFaulted||!HasOrdinaryPose||!ValidateOrdinaryScope()||retaliators.Count==0)return [];
-   if(monotonicMilliseconds<nextOrdinaryBatchAt)return [];
-   nextOrdinaryBatchAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
+   if(IsFaulted||!HasOrdinaryPose||!ValidateOrdinaryScope())return [];
    try
    {
+    TryAcquireOrdinaryProximity(monotonicMilliseconds);
+    if(retaliators.Count==0||monotonicMilliseconds<nextOrdinaryBatchAt)return [];
+    nextOrdinaryBatchAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
     var root=save.Aggregate.Read();var partition=root.OrdinaryPoses!;var player=root.PlayerLife!;
     var p=position();var s=core.Snapshot();var targets=s.Targets.ToDictionary(t=>t.Identity.EntityId);
     var updates=new List<OrdinaryTargetPose>();
@@ -50,7 +51,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
     foreach(var selected in retaliators.Values.OrderBy(x=>x.NextChaseAt).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
     {
      if(!targets.TryGetValue(selected.EntityId,out var target)||target.Hp<=0||target.Generation!=selected.Generation||selected.PlayerLife!=player.LifeSequence||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
-     {RetireOrdinary(selected.EntityId);continue;}
+     {RetireOrdinary(selected.EntityId,monotonicMilliseconds);continue;}
      if(monotonicMilliseconds<selected.NextChaseAt)continue;
      selected.NextChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
      var pose=save.Aggregate.ReadOrdinaryPose(root,target);
@@ -64,7 +65,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
      {next=pose with{Moving=false};retire=true;}
      else next=pose with{X=resolved.X,Y=catalog.RequirePlayable(p.ClientMapId).ExperimentalNavigation is null?pose.Y:resolved.Y,Z=resolved.Z,Heading=step.Heading,Moving=step.Moving};
      if(next!=pose)updates.Add(next);
-     if(retire)RetireOrdinary(selected.EntityId);
+     if(retire)RetireOrdinary(selected.EntityId,monotonicMilliseconds);
     }
     if(updates.Count==0)return [];
     _=TalkFamilyOwnedJournal;save.Commit(p);root=save.Aggregate.Read();partition=root.OrdinaryPoses!;

@@ -1,0 +1,443 @@
+{
+  "classification": "transparent-localhost-byte-relay-observation-not-server-admission",
+  "complete": true,
+  "connections": 1,
+  "events": [
+    {
+      "at": 5.226838536997093,
+      "unixMs": 1793375090332,
+      "kind": "connection",
+      "connection": 1
+    },
+    {
+      "at": 5.347388743997726,
+      "unixMs": 1793375090453,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63059,
+      "bytes": 166
+    },
+    {
+      "at": 5.395540904995869,
+      "unixMs": 1793375090501,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63060,
+      "bytes": 440
+    },
+    {
+      "at": 5.785990760996356,
+      "unixMs": 1793375090891,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63059,
+      "bytes": 248
+    },
+    {
+      "at": 6.519960056997661,
+      "unixMs": 1793375091625,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63060,
+      "bytes": 509
+    },
+    {
+      "at": 6.545277859993803,
+      "unixMs": 1793375091651,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63000,
+      "bytes": 983
+    },
+    {
+      "at": 6.670147787997848,
+      "unixMs": 1793375091775,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63001,
+      "bytes": 1487
+    },
+    {
+      "at": 6.690221623997786,
+      "unixMs": 1793375091795,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 28409
+    },
+    {
+      "at": 6.7497820609933115,
+      "unixMs": 1793375091855,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 6.7719544249994215,
+      "unixMs": 1793375091877,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 22383
+    },
+    {
+      "at": 6.779549144994235,
+      "unixMs": 1793375091885,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 6.781603717994585,
+      "unixMs": 1793375091887,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 15832
+    },
+    {
+      "at": 10.553089053995791,
+      "unixMs": 1793375095658,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 10.57186530999752,
+      "unixMs": 1793375095677,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63031,
+      "bytes": 139
+    },
+    {
+      "at": 10.597147112996026,
+      "unixMs": 1793375095702,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63029,
+      "bytes": 531
+    },
+    {
+      "at": 10.603023593997932,
+      "unixMs": 1793375095708,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63057,
+      "bytes": 430
+    },
+    {
+      "at": 10.609665674994176,
+      "unixMs": 1793375095715,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63021,
+      "bytes": 722
+    },
+    {
+      "at": 10.611877358998754,
+      "unixMs": 1793375095717,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63003,
+      "bytes": 128
+    },
+    {
+      "at": 10.617524088993378,
+      "unixMs": 1793375095723,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63056,
+      "bytes": 541
+    },
+    {
+      "at": 10.634900380995532,
+      "unixMs": 1793375095740,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63033,
+      "bytes": 687
+    },
+    {
+      "at": 10.755804469998111,
+      "unixMs": 1793375095861,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63031,
+      "bytes": 139
+    },
+    {
+      "at": 10.755955556996923,
+      "unixMs": 1793375095861,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63033,
+      "bytes": 687
+    },
+    {
+      "at": 12.490393584994308,
+      "unixMs": 1793375097596,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63002,
+      "bytes": 86
+    },
+    {
+      "at": 12.50409158399998,
+      "unixMs": 1793375097609,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63003,
+      "bytes": 128
+    },
+    {
+      "at": 12.507771592994686,
+      "unixMs": 1793375097613,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63029,
+      "bytes": 531
+    },
+    {
+      "at": 12.50777991599898,
+      "unixMs": 1793375097613,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63057,
+      "bytes": 430
+    },
+    {
+      "at": 12.507783440996718,
+      "unixMs": 1793375097613,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63003,
+      "bytes": 128
+    },
+    {
+      "at": 12.511415939996368,
+      "unixMs": 1793375097617,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63058,
+      "bytes": 175
+    },
+    {
+      "at": 12.511458142995252,
+      "unixMs": 1793375097617,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63058,
+      "bytes": 175
+    },
+    {
+      "at": 12.560844839994388,
+      "unixMs": 1793375097666,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63003,
+      "bytes": 128
+    },
+    {
+      "at": 12.560936958994716,
+      "unixMs": 1793375097666,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63058,
+      "bytes": 175
+    },
+    {
+      "at": 12.587812335994386,
+      "unixMs": 1793375097693,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63004,
+      "bytes": 60
+    },
+    {
+      "at": 12.634192268000334,
+      "unixMs": 1793375097739,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63003,
+      "bytes": 127
+    },
+    {
+      "at": 12.63529885099706,
+      "unixMs": 1793375097741,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 28106
+    },
+    {
+      "at": 12.727380762000394,
+      "unixMs": 1793375097833,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.728320023998094,
+      "unixMs": 1793375097834,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 22550
+    },
+    {
+      "at": 12.739146993997565,
+      "unixMs": 1793375097844,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.739655287994538,
+      "unixMs": 1793375097845,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 18724
+    },
+    {
+      "at": 12.753653974999906,
+      "unixMs": 1793375097859,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.754349334994913,
+      "unixMs": 1793375097860,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 18766
+    },
+    {
+      "at": 12.767021423998813,
+      "unixMs": 1793375097872,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.767576753998583,
+      "unixMs": 1793375097873,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 18627
+    },
+    {
+      "at": 12.780981812000391,
+      "unixMs": 1793375097886,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.781053393999173,
+      "unixMs": 1793375097886,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 18651
+    },
+    {
+      "at": 12.794578967994312,
+      "unixMs": 1793375097900,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.79713985199487,
+      "unixMs": 1793375097902,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 18594
+    },
+    {
+      "at": 12.808479740997427,
+      "unixMs": 1793375097914,
+      "connection": 1,
+      "direction": "client-to-host",
+      "kind": "frame_forwarded",
+      "opcode": 63007,
+      "bytes": 27
+    },
+    {
+      "at": 12.80887953099591,
+      "unixMs": 1793375097914,
+      "connection": 1,
+      "direction": "host-to-client",
+      "kind": "frame_forwarded",
+      "opcode": 63006,
+      "bytes": 4139
+    },
+    {
+      "at": 13.338107362993469,
+      "unixMs": 1793375098443,
+      "kind": "marker",
+      "label": "driver-terminal"
+    }
+  ],
+  "outgoingAttackFrames": 0
+}

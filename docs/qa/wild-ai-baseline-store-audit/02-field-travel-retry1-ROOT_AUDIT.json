@@ -1,0 +1,37 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": false,
+  "episode": "02-field-travel-retry1",
+  "source": "recovery-2350/client/wild-ai-baseline-run1/01-create/save",
+  "prefixExactJsonCount": 14,
+  "character": "61db97a3870d43b18f3e2a97a267a8fe",
+  "name": "QingHeEr",
+  "career": 2,
+  "roots": 8,
+  "finalMap": 3,
+  "hp": 100,
+  "xp": 0,
+  "playerLifeChanges": [],
+  "combatTransactions": [
+    {
+      "root": 1,
+      "map": "25",
+      "kind": "Genesis"
+    },
+    {
+      "root": 4,
+      "map": "25",
+      "kind": "Resume"
+    },
+    {
+      "root": 7,
+      "map": "3",
+      "kind": "Genesis"
+    }
+  ],
+  "observerComplete": true,
+  "outgoingAttackFrames": 0,
+  "mainChecks": 30,
+  "mainResultSha256": "cdc348cfc3872161e1fdfff108e63976e602510464635601284585906ba471ad",
+  "scope": "Actual fresh ordinary directory Main; source/prefix/commit/state/map hashes checked read-only; no secret files read."
+}

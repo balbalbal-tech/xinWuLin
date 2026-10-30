@@ -50,9 +50,9 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  NewConfiguredOrdinaryReaction? pendingReaction;
  // NEW ordinary scheduling, not recovered GS multi-aggro rules. No identity whitelist.
  const int OrdinaryBatchBudget=16;
- sealed class OrdinaryRetaliator(uint entity,long generation,long playerLife,long nextAttack,long nextChase)
+ sealed class OrdinaryRetaliator(uint entity,long generation,long playerLife,long nextAttack,long nextChase,bool proximity=false)
  {
-  internal readonly uint EntityId=entity;internal readonly long Generation=generation,PlayerLife=playerLife;
+  internal readonly bool Proximity=proximity;internal readonly uint EntityId=entity;internal readonly long Generation=generation,PlayerLife=playerLife;
   internal long NextAt=nextAttack,NextChaseAt=nextChase,LastAttackCheckOrder;
   internal readonly NewConfiguredOrdinaryChaseRoute Route=new();
  }
@@ -60,8 +60,8 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  readonly Dictionary<uint,OrdinaryRetaliator> retaliators=new();
  long nextOrdinaryBatchAt,ordinaryAttackCheckOrder;
  OrdinaryScope? ordinaryScope;bool ordinarySchedulerFaulted,ordinaryDispatching;
- void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;}
- void RetireOrdinary(uint entity){if(retaliators.Remove(entity,out var entry))entry.Route.Reset();}
+ void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;ordinaryProximity.Reset();}
+ void RetireOrdinary(uint entity,long? now=null){if(retaliators.Remove(entity,out var entry)){entry.Route.Reset();if(entry.Proximity)ordinaryProximity.Retire(entity,entry.Generation,entry.PlayerLife,now??Environment.TickCount64);}}
  bool ValidateOrdinaryScope()
  {
   var player=save.Aggregate.Read().PlayerLife;var p=position();var s=core.Snapshot();
@@ -86,7 +86,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
      var root=save.Aggregate.Read();var player=root.PlayerLife;var p=position();var snapshot=core.Snapshot();
      if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife){ClearOrdinaryRetaliators();break;}
      var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
-     if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){RetireOrdinary(selected.EntityId);continue;}
+     if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){RetireOrdinary(selected.EntityId,monotonicMilliseconds);continue;}
      if(monotonicMilliseconds<selected.NextAt)continue;
      var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
      var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=pose.X-p.X,dz=pose.Z-p.Z;

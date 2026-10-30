@@ -1,0 +1,56 @@
+[
+  {
+    "episode": "02-field-travel",
+    "excludedUnusedMap1Graphics": [
+      {
+        "path": "client/assets/maps/10001_wulingmeng/ground.json.gz",
+        "kind": "map1-source-bundle",
+        "bytes": 9540,
+        "sha256": "fe3d75582ebdb9d98ef11d6394bf16c30ac406473abdaca808f07611a0d3d7f9",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      },
+      {
+        "path": "client/assets/maps/10001_wulingmeng/map.json",
+        "kind": "map1-source-bundle",
+        "bytes": 29065808,
+        "sha256": "3d0bc8cbd8f62c3aee4dd6707bb68b0b56e92747b4654d2ca1ad4a626581d8f9",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      },
+      {
+        "path": "client/assets/maps/10001_wulingmeng/rendering.json.gz",
+        "kind": "map1-source-bundle",
+        "bytes": 2112425,
+        "sha256": "3d0bb150441f2d49eaec96c5f538dbb5a3197a03b29fc4b47c37974813e36c13",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      }
+    ],
+    "reason": "Actual path map25->3 only; all31 navigation and all used map25/map3 resources unchanged. Canonical files untouched; no disk floor adjustment."
+  },
+  {
+    "episode": "03-passive-retaliation",
+    "excludedUnusedMap1Graphics": [
+      {
+        "path": "client/assets/maps/10001_wulingmeng/ground.json.gz",
+        "kind": "map1-source-bundle",
+        "bytes": 9540,
+        "sha256": "fe3d75582ebdb9d98ef11d6394bf16c30ac406473abdaca808f07611a0d3d7f9",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      },
+      {
+        "path": "client/assets/maps/10001_wulingmeng/map.json",
+        "kind": "map1-source-bundle",
+        "bytes": 29065808,
+        "sha256": "3d0bc8cbd8f62c3aee4dd6707bb68b0b56e92747b4654d2ca1ad4a626581d8f9",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      },
+      {
+        "path": "client/assets/maps/10001_wulingmeng/rendering.json.gz",
+        "kind": "map1-source-bundle",
+        "bytes": 2112425,
+        "sha256": "3d0bb150441f2d49eaec96c5f538dbb5a3197a03b29fc4b47c37974813e36c13",
+        "evidence": "fixed-ref map1 bundle restored by root"
+      }
+    ],
+    "reason": "Actual path map25->3 only; all31 navigation and all used map25/map3 resources unchanged. Canonical files untouched; no disk floor adjustment."
+  }
+]

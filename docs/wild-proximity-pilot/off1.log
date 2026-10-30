@@ -1,0 +1,19 @@
+PASS 1 fresh independent character root
+PASS 2 explicit bounded mode
+PASS 3 policy is explicit server optin, null is unchanged default
+POLICY null/default-hit-only
+NEW configured world listening 127.0.0.1:46703; local access-token file required; no legacy account or save migration.
+PASS 4 retained exact source target634 admitted and native approach
+PASS 5 fresh entry outside pilot source detection does not hurt
+PASS 6 defaultoff proximity5m alone does not acquire move or damage
+PASS 7 defaultoff close1.35m alone remains passive
+ATTACK 1 Committed
+PASS 8 actual nonlethal player Attack committed
+Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key '100013634' was not present in the dictionary.
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at Program.Wire.<>c__DisplayClass41_0.<AttackOnce>b__2() in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/Program.cs:line 88
+   at Program.Wire.Until(Func`1 done, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/Program.cs:line 62
+   at Program.Wire.AttackOnce(UInt32 id, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/Program.cs:line 88
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/Program.cs:line 31
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-proximity-pilot/overlay/tests/OrdinaryProximityHost/Program.cs:line 43
+   at Program.<Main>(String[] args)
