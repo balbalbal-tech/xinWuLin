@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 310600,
+  "peak_process_rss_kib": 161608,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/wild-return-peer-review/tests/Return.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

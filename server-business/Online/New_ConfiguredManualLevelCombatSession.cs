@@ -52,7 +52,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  const int OrdinaryBatchBudget=16;
  sealed class OrdinaryRetaliator(uint entity,long generation,long playerLife,long nextAttack,long nextChase,bool proximity=false)
  {
-  internal readonly bool Proximity=proximity;internal readonly uint EntityId=entity;internal readonly long Generation=generation,PlayerLife=playerLife;
+  internal readonly bool Proximity=proximity;internal bool ReturnEligible=proximity;internal readonly uint EntityId=entity;internal readonly long Generation=generation,PlayerLife=playerLife;
   internal long NextAt=nextAttack,NextChaseAt=nextChase,LastAttackCheckOrder;
   internal readonly NewConfiguredOrdinaryChaseRoute Route=new();
  }
@@ -60,7 +60,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  readonly Dictionary<uint,OrdinaryRetaliator> retaliators=new();
  long nextOrdinaryBatchAt,ordinaryAttackCheckOrder;
  OrdinaryScope? ordinaryScope;bool ordinarySchedulerFaulted,ordinaryDispatching;
- void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;ordinaryProximity.Reset();}
+ void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;ordinaryProximity.Reset();ordinaryReturn=null;ordinaryReturnStop=null;}
  void RetireOrdinary(uint entity,long? now=null){if(retaliators.Remove(entity,out var entry)){entry.Route.Reset();if(entry.Proximity)ordinaryProximity.Retire(entity,entry.Generation,entry.PlayerLife,now??Environment.TickCount64);}}
  bool ValidateOrdinaryScope()
  {
@@ -122,6 +122,12 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
    if(HasOrdinaryPose&&r.RuntimePoseRevision is not >0)return Result("Rejected:ordinary_pose_required");
    save.Commit(p);Refresh();var intent=new AttackIntent(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision);
    var outcome=HasOrdinaryPose?core.AttackAtRuntimePose(owner,intent,r.RuntimePoseRevision!.Value):core.Attack(owner,intent);
+   // Manual positive damage owns intent priority without resetting an existing retaliation cooldown.
+   if(outcome.Code=="Committed"&&outcome.Damage>0)
+   {
+    CancelOrdinaryReturn(Environment.TickCount64,stop:true);
+    if(retaliators.TryGetValue(r.EntityId,out var manuallyHit)&&manuallyHit.Generation==r.Generation)manuallyHit.ReturnEligible=false;
+   }
    // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
    if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
    {

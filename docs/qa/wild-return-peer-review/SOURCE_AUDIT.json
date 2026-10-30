@@ -1,0 +1,64 @@
+{
+  "result": "PASS_STATIC_FINAL4",
+  "baseline": "published entry stage plus exact published death Client4; no old HOLD sources",
+  "changes": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "sha256": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "4939642e8d16bc8601fc0142fd133ed44257cb35b8a9df47ff4ca358acd69fbc"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredOrdinaryReturnRoute.cs",
+      "sha256": "39f85bef81cc86a2e9ae2b946e1b5dc97bb9fce473a9afa5b77ecfc8772374dd"
+    }
+  ],
+  "unchangedFiles": 3633,
+  "pure39ActualHelperUnchanged": true,
+  "runtimeExecuted": false,
+  "finalEvidenceReferences": [
+    {
+      "manifest": "recovery-2350/client/wild-return-home-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "e4094d0434f99306332ac0a84cdce19f8a2c006e432f9ac8958090318a55ed18",
+      "verifiedPayloads": 26
+    },
+    {
+      "manifest": "recovery-2350/store/wild-return-home-audit/MAIN_PUBLICATION_MANIFEST.json",
+      "sha256": "b37592988442cbfa886319f13625828062cb7384febf4350f5a803b7e7327e36",
+      "verifiedPayloads": 7
+    },
+    {
+      "manifest": "recovery-2350/store/wild-return-home-audit/HOST_PUBLICATION_MANIFEST.json",
+      "sha256": "76753660dad41eeb4525873ee98fe0f0098bd8044cb98093300371007609b0b4",
+      "verifiedPayloads": 9
+    },
+    {
+      "log": "recovery-2350/server/wild-return-home/host-other3.log",
+      "sha256": "e63c2c36d1c9ec1b1f7e7064b0ece4f7cbe70890fa42a0ba7baa35589802fb2c",
+      "checks": 9
+    },
+    {
+      "log": "recovery-2350/server/wild-return-home/host-same2.log",
+      "sha256": "1fa7016047ced2bfb1c0327d4f541dd5182db4b49f98f9a1afd1bc8478d1501a",
+      "checks": 7
+    },
+    {
+      "log": "recovery-2350/server/wild-return-home/host-reconnect1.log",
+      "sha256": "6a440185261c720a663abfd7862f1c2530885291c498bfa3d6f24cba92aa3cf3",
+      "checks": 7
+    }
+  ],
+  "acceptedScope": "Actual Main152 return; Host other9/pre-return same7/reconnect7; no new engine executed by reviewer",
+  "notCovered": [
+    "active-return same-target manual interception (return-same1 geometry precondition failed)",
+    "active-return map transition (scope1 portal contact rejected)",
+    "death/new target generation during return",
+    "blocked native route integration"
+  ]
+}

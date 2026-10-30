@@ -1,0 +1,36 @@
+{
+  "confirmed": true,
+  "sourceContract": "OrdinaryTargetPoses.PosesAfterCombat Genesis/Resume returns empty entries,poseRevision1; PoseFor missing entry derives immutable SourcePose; no healing.",
+  "actualOldRootExample": "recovery-2350/server/wild-proximity-pilot/run-on1/aggregate",
+  "states": [
+    {
+      "root": 33,
+      "aggregateSha256": "38629991f97a061e558e11f9011563c5cccca9bd96347d649e10fdc4af9c9fe9",
+      "mapKind": "Resume",
+      "epoch": 3,
+      "playerHp": 0,
+      "poseRevision": 17,
+      "entries": [
+        {
+          "entityId": 100013634,
+          "generation": 1,
+          "x": 46.37889267105008,
+          "y": 0,
+          "z": 47.68859418919697,
+          "heading": -132.47214106784426,
+          "moving": false
+        }
+      ]
+    },
+    {
+      "root": 34,
+      "aggregateSha256": "d0cf50dac65c116ff86ee475931a26d07c9569246adcbcf714514cf9edaacc37",
+      "mapKind": "Resume",
+      "epoch": 4,
+      "playerHp": 0,
+      "poseRevision": 1,
+      "entries": []
+    }
+  ],
+  "scope": "Actual old dead-map-entry Resume34 demonstrates existing reset, not new return success or reconnect trajectory. Reconnect uses same Resume source branch; no assertion a newly added reset is needed. New return intent must never restore old route on rejoin."
+}

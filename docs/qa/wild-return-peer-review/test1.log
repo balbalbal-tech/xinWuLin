@@ -1,0 +1,40 @@
+PASS 1 first exact .4m source-home step
+PASS 2 no movement before200ms
+PASS 3 long pause never catch-up
+PASS 4 bounded each terminal-route step
+PASS 5 bounded each terminal-route step
+PASS 6 bounded each terminal-route step
+PASS 7 arrives sourcehome no1.2 contact stop
+PASS 8 terminal cannot restart implicitly
+PASS 9 changed scope rejects old route
+PASS 10 old scope return does not revive retired intent
+PASS 11 changed scope rejects old route
+PASS 12 old scope return does not revive retired intent
+PASS 13 changed scope rejects old route
+PASS 14 old scope return does not revive retired intent
+PASS 15 changed scope rejects old route
+PASS 16 old scope return does not revive retired intent
+PASS 17 changed scope rejects old route
+PASS 18 old scope return does not revive retired intent
+PASS 19 changed scope rejects old route
+PASS 20 old scope return does not revive retired intent
+PASS 21 changed scope rejects old route
+PASS 22 old scope return does not revive retired intent
+PASS 23 strict predeadline may progress
+PASS 24 absolute30s not extended by last progress
+PASS 25 backward clock failclosed
+PASS 26 nonfinite current position rejected
+PASS 27 nonfinite sourcehome rejected
+PASS 28 outside source leash not snapped
+PASS 29 unowned pose drift rejects cached route
+PASS 30 finish current corner without spending spare distance past wall
+PASS 31 missing native path rejected
+PASS 32 64 vs65 path corner bound
+PASS 33 64 vs65 path corner bound
+PASS 34 cumulative48m cap even all points insideleash
+PASS 35 path must end at originalhome
+PASS 36 nonfinite native path rejected
+PASS 37 terminaltime backoff before2s rejects
+PASS 38 terminaltime exact2s permits normal acquire
+PASS 39 outside12 static player cannot6m reacquire
+PASS TOTAL 39 ACTUAL_RETURN_HELPER_AND_PROXIMITY_GATE_NO_HOST_NO_ENGINE

@@ -1,0 +1,256 @@
+{
+  "passed": true,
+  "checks": 152,
+  "seconds": 28.725,
+  "wrapperSeconds": 40.9,
+  "clientSha256": "74f5b13ae87b32eff1050e807f7383a8d051a24100d5b05708c1a2d5cac25e95",
+  "hostSha256": "358fc414f370c52812683786204f96cc94133ddc7b5060dfca9a1b110d1d5689",
+  "realProductionEntry": true,
+  "proximity": "on explicit fixed profile",
+  "input": "recovery-2350/client/wild-ai-production-run1/02-field-travel/save",
+  "outgoingAttackFrames": 0,
+  "relayComplete": true,
+  "engineErrors": 0,
+  "rawEngineLogSha256": "d65311a137a1fc9568aef8d4d42e866f5f63bf53593fa90b68aab95936cf69c2",
+  "events": [
+    {
+      "at": 19.652,
+      "kind": "pilot-first-damage",
+      "value": {
+        "utc": 1793380918579,
+        "attacker": 100013634,
+        "planned": 100013634,
+        "Position": {
+          "ClientMapId": 3,
+          "RuntimeMapId": 1000003,
+          "MapEpoch": 5,
+          "Revision": 25,
+          "X": 46.094295501708984,
+          "Z": 47.10234451293945
+        },
+        "Life": {
+          "Scope": {
+            "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+            "ConnectionGeneration": 3,
+            "MapId": 3,
+            "RuntimeMapId": 1000003,
+            "MapEpoch": 5,
+            "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+          },
+          "WorldRevision": 25,
+          "StoreRevision": 37,
+          "AggregateSha256": "06a1199b0cf9e6aa50abb4d9f9994d11581fa98306ab1b5eec5373f9288e0def",
+          "LifeSequence": 1,
+          "HealthRevision": 2,
+          "Hp": 75,
+          "MaxHp": 100,
+          "Phase": "Alive",
+          "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+        },
+        "Pose": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "X": 45.017415972856924,
+          "Y": 0,
+          "Z": 46.20773144124829,
+          "Heading": 50.2820372532889,
+          "Moving": true
+        },
+        "Hp": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "Hp": 100,
+          "MaxHp": 100
+        },
+        "sourceRun": true,
+        "sourceRunAligned": true
+      }
+    },
+    {
+      "at": 19.656,
+      "kind": "pilot-verified-acquired-source",
+      "value": {
+        "EntityId": 100013634,
+        "SourceId": 13634,
+        "PrototypeId": 1183,
+        "X": 42.24829864501953,
+        "Z": 43.90729904174805,
+        "SourceRecordSha256": "047b83423e6f6223c625fc48ddf18f641768c256133830f97a055e4a16c88697"
+      }
+    },
+    {
+      "at": 25.36,
+      "kind": "pilot-escaped",
+      "value": {
+        "utc": 1793380924286,
+        "Position": {
+          "ClientMapId": 3,
+          "RuntimeMapId": 1000003,
+          "MapEpoch": 5,
+          "Revision": 37,
+          "X": 58.639503479003906,
+          "Z": 57.52422332763672
+        },
+        "Life": {
+          "Scope": {
+            "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+            "ConnectionGeneration": 3,
+            "MapId": 3,
+            "RuntimeMapId": 1000003,
+            "MapEpoch": 5,
+            "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+          },
+          "WorldRevision": 25,
+          "StoreRevision": 37,
+          "AggregateSha256": "06a1199b0cf9e6aa50abb4d9f9994d11581fa98306ab1b5eec5373f9288e0def",
+          "LifeSequence": 1,
+          "HealthRevision": 2,
+          "Hp": 75,
+          "MaxHp": 100,
+          "Phase": "Alive",
+          "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+        },
+        "Pose": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "X": 44.044042440824185,
+          "Y": 0,
+          "Z": 45.37440136965827,
+          "Heading": -129.24843303886806,
+          "Moving": true
+        },
+        "Hp": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "Hp": 100,
+          "MaxHp": 100
+        },
+        "homeX": 42.24829864501953,
+        "homeZ": 43.90729904174805,
+        "homeDistance": 21.309439760755268
+      }
+    },
+    {
+      "at": 26.504,
+      "kind": "return-home-arrived",
+      "value": {
+        "Position": {
+          "ClientMapId": 3,
+          "RuntimeMapId": 1000003,
+          "MapEpoch": 5,
+          "Revision": 37,
+          "X": 58.639503479003906,
+          "Z": 57.52422332763672
+        },
+        "Life": {
+          "Scope": {
+            "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+            "ConnectionGeneration": 3,
+            "MapId": 3,
+            "RuntimeMapId": 1000003,
+            "MapEpoch": 5,
+            "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+          },
+          "WorldRevision": 25,
+          "StoreRevision": 37,
+          "AggregateSha256": "06a1199b0cf9e6aa50abb4d9f9994d11581fa98306ab1b5eec5373f9288e0def",
+          "LifeSequence": 1,
+          "HealthRevision": 2,
+          "Hp": 75,
+          "MaxHp": 100,
+          "Phase": "Alive",
+          "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+        },
+        "Hp": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "Hp": 100,
+          "MaxHp": 100
+        },
+        "Pose": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "X": 42.24829864501953,
+          "Y": 0,
+          "Z": 43.90729904174805,
+          "Heading": -129.24843303886755,
+          "Moving": false
+        },
+        "homeX": 42.24829864501953,
+        "homeZ": 43.90729904174805
+      }
+    },
+    {
+      "at": 28.717,
+      "kind": "pilot-terminal",
+      "value": {
+        "utc": 1793380927643,
+        "Position": {
+          "ClientMapId": 3,
+          "RuntimeMapId": 1000003,
+          "MapEpoch": 5,
+          "Revision": 37,
+          "X": 58.639503479003906,
+          "Z": 57.52422332763672
+        },
+        "Life": {
+          "Scope": {
+            "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+            "ConnectionGeneration": 3,
+            "MapId": 3,
+            "RuntimeMapId": 1000003,
+            "MapEpoch": 5,
+            "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+          },
+          "WorldRevision": 25,
+          "StoreRevision": 37,
+          "AggregateSha256": "06a1199b0cf9e6aa50abb4d9f9994d11581fa98306ab1b5eec5373f9288e0def",
+          "LifeSequence": 1,
+          "HealthRevision": 2,
+          "Hp": 75,
+          "MaxHp": 100,
+          "Phase": "Alive",
+          "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+        },
+        "Pose": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "X": 42.24829864501953,
+          "Y": 0,
+          "Z": 43.90729904174805,
+          "Heading": -129.24843303886755,
+          "Moving": false
+        },
+        "Hp": {
+          "EntityId": 100013634,
+          "Generation": 1,
+          "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+          "TargetRevision": 1,
+          "Hp": 100,
+          "MaxHp": 100
+        },
+        "requests": 0
+      }
+    }
+  ],
+  "limits": [
+    "Only real zero-Attack autonomous return primary Main branch. Manual positive-hit takeover and lifecycle retirement are separate Host evidence, not claimed by this Main.",
+    "2.213s stationary observation after home does not alone verify internal re-acquisition cooldown.",
+    "Client snapshots may coalesce; per-tick route cap and corner validation require source/pure/Store evidence.",
+    "NEW pilot rule, not original GS reconstruction; no Windows execution."
+  ]
+}

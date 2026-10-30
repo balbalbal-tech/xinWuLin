@@ -1,0 +1,38 @@
+{
+  "status": "STATIC_REVIEW_PENDING_REAL_ROOTS",
+  "at": "2026-10-30T17:22:49.292244+00:00",
+  "sources": [
+    {
+      "path": "recovery-2350/server/wild-return-home/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "4939642e8d16bc8601fc0142fd133ed44257cb35b8a9df47ff4ca358acd69fbc"
+    },
+    {
+      "path": "recovery-2350/server/wild-return-home/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+    },
+    {
+      "path": "recovery-2350/server/wild-return-home/overlay/server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "sha256": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0"
+    },
+    {
+      "path": "recovery-2350/server/wild-return-home/overlay/server-business/Online/New_ConfiguredOrdinaryReturnRoute.cs",
+      "sha256": "39f85bef81cc86a2e9ae2b946e1b5dc97bb9fce473a9afa5b77ecfc8772374dd"
+    }
+  ],
+  "findings": [
+    "Return intent is session-local, no Store/schema change; exact connection/map/epoch/instance/entity/generation/playerlife gates precede pose writes.",
+    "Pending same-scope stop is consumed before normal chase in one atomic pose batch; target already in retaliation table suppresses obsolete stop.",
+    "Positive Committed damage cancels return; existing matching retaliator only loses ReturnEligible and keeps NextAt. Rejected/zero damage does not cancel. Lethal damage may cancel but cannot create alive retaliation.",
+    "Native return step is bounded to .400001m, exact proposed/resolved endpoint within .0001m, source-home arrival within .0001m; no arbitrary sparse-partition deletion.",
+    "Source Resume reset to empty sparse poses predates feature and is not proof of completed return."
+  ],
+  "coverageBoundary": [
+    "Static review is not runtime success or native path proof.",
+    "Same-target hit after entry already retired into return creates a new manual retaliation entry with original first-delay; do not claim preservation of a retired cooldown.",
+    "Pure pose invariance will be checked for every actual root; interleaved enemy hits/player moves are separate commits."
+  ],
+  "await": [
+    "Host other/same/scope branch raw saves and command provenance",
+    "Main real return path and explicit manual takeover evidence"
+  ]
+}

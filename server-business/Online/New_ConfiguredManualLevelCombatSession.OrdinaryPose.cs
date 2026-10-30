@@ -42,16 +42,18 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    try
    {
     TryAcquireOrdinaryProximity(monotonicMilliseconds);
-    if(retaliators.Count==0||monotonicMilliseconds<nextOrdinaryBatchAt)return [];
+    if((retaliators.Count==0&&ordinaryReturn is null&&ordinaryReturnStop is null)||monotonicMilliseconds<nextOrdinaryBatchAt)return [];
     nextOrdinaryBatchAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
     var root=save.Aggregate.Read();var partition=root.OrdinaryPoses!;var player=root.PlayerLife!;
     var p=position();var s=core.Snapshot();var targets=s.Targets.ToDictionary(t=>t.Identity.EntityId);
     var updates=new List<OrdinaryTargetPose>();
+    AppendOrdinaryReturnStop(root,updates);
     // Earliest due first ensures deferred entries run before already serviced entries.
-    foreach(var selected in retaliators.Values.OrderBy(x=>x.NextChaseAt).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
+    foreach(var selected in retaliators.Values.OrderBy(x=>x.NextChaseAt).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget-updates.Count).ToArray())
     {
      if(!targets.TryGetValue(selected.EntityId,out var target)||target.Hp<=0||target.Generation!=selected.Generation||selected.PlayerLife!=player.LifeSequence||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
      {RetireOrdinary(selected.EntityId,monotonicMilliseconds);continue;}
+     if(TryBeginOrdinaryReturn(selected,target,monotonicMilliseconds,p.X,p.Z))continue;
      if(monotonicMilliseconds<selected.NextChaseAt)continue;
      selected.NextChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
      var pose=save.Aggregate.ReadOrdinaryPose(root,target);
@@ -67,6 +69,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
      if(next!=pose)updates.Add(next);
      if(retire)RetireOrdinary(selected.EntityId,monotonicMilliseconds);
     }
+    AppendOrdinaryReturnPose(monotonicMilliseconds,root,updates);
     if(updates.Count==0)return [];
     _=TalkFamilyOwnedJournal;save.Commit(p);root=save.Aggregate.Read();partition=root.OrdinaryPoses!;
     long baseRevision=partition.PoseRevision;

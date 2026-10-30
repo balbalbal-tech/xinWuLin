@@ -1,0 +1,11 @@
+PASS 1 fresh real root
+PASS 2 bounded branch
+NEW configured world listening 127.0.0.1:44971; local access-token file required; no legacy account or save migration.
+PASS 3 zero player attack genuine automatic first damage
+ATTACK 1 Rejected:runtime_pose
+Unhandled exception. System.Exception: actual nonlethal player Attack committed
+   at Program.Check(String n, Boolean b) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 10
+   at Program.Wire.AttackOnce(UInt32 id, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 107
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 29
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 55
+   at Program.<Main>(String[] args)

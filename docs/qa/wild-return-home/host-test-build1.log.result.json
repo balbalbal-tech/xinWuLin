@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 338716,
+  "peak_process_rss_kib": 186824,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/wild-return-home/tests/ReturnHost/ReturnHost.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "READ_ONLY_DESIGN_NO_NEW_STAGE_OR_EXECUTION",
+  "storeSource": "recovery-2350/server/wild-proximity-entry/stage/server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs",
+  "storeSourceSha256": "c3bb3f6d13bd13ac4f7fa3abcd92a09a264c361aa3e696b5b7bf2f656026f9a0",
+  "serialization": "Return route/state remains session-local; use original CommitOrdinaryPoses, no parallel persistent target or schema/marker change.",
+  "invariants": [
+    "For pure monsterpose commit, every aggregate field except storeRevision and ordinaryPoses is byte/semantic identical (existing PosePreservedHash); this includes player position, HP/life,XP,quests,inventory,mapHashes/source roster. Interleaved player Move and enemyhit are separate commits, not silently included in returnpose commit.",
+    "Allowed pose entry x/y/z/heading/Moving changes only via original geometry validated bounded same-root CAS; same instance/map/epoch/target generation, living player and target required.",
+    "Source home is immutable combat.Identity spawn coordinate/heading, not last chase position/client target. Reaching exact SourcePose may remove sparse override only by validated final native step; do not delete override to teleport home.",
+    "MonsterHP does not heal during return; HP100 may appear only original real respawn newgeneration. No XP/task/backpack reward on target acquisition,return,retire.",
+    "Manual positive Committed hit disarms return eligibility and preserves NextAt/cooldown of an existing live retaliation entry. A target whose automatic entry has already retired into return instead receives the original new-manual-entry first delay; do not mislabel it as preserved retired cooldown. Rejected/zero/lethal hits must not fabricate an alive manual entry.",
+    "Dead target/player, generationchange, mapepoch/instance/connection/character changes retire routes; oldroute cannot move fresh generation or apply fake home arrival. Existing genuine Resume/Respawn pose reset is documented entry behavior, not evidence returnpath completed.",
+    "Failed/blocked native path stops Moving and retires/backoff; no offmesh snap,straightwall traversal or unbounded reacquire loop.",
+    "Atomic root expected snapshot/pose revision and journal lease must stay exact; native geometry callback cannot reenter to mutate root then publish stale step."
+  ],
+  "retainEvidence": [
+    "Exact input prefix JSON manifest plus production argv/binary/policy identities; independent scenario branches, no HP/time setters",
+    "All intermediate return pose roots (not just final) to prove bounded path, correct generation, unchanged HP/XP/quests/inventory/source identities",
+    "Actual no-input / escape ground / manual takeover windows with complete traffic relay Attack counts and real hit/runtimeHit proof",
+    "Target death→natural respawn root timing/generation, player death/revive and reconnect/newentry roots; distinguish true source-reset from returncompletion",
+    "Native route collision/blocked/leash outputs, oldowner callback negatives and sameOpen rootCAS results, independently scoped",
+    "Final release excludes runtimecredential/nonce/capabilities and retains failed attempts honestly"
+  ]
+}

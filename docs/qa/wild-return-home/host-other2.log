@@ -1,0 +1,15 @@
+PASS 1 fresh real root
+PASS 2 bounded branch
+NEW configured world listening 127.0.0.1:38617; local access-token file required; no legacy account or save migration.
+PASS 3 zero player attack genuine automatic first damage
+PASS 4 original B beyond A leash and not pilot
+PASS 5 A genuinely returning while player outside12
+ATTACK 1 Committed
+PASS 6 actual nonlethal player Attack committed
+Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key '100013634' was not present in the dictionary.
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at Program.<>c__DisplayClass3_0.<Main>b__6() in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 42
+   at Program.Wire.Until(Func`1 done, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 75
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 42
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/wild-return-home/tests/ReturnHost/Program.cs:line 55
+   at Program.<Main>(String[] args)

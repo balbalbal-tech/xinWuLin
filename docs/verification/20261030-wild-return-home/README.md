@@ -1,0 +1,7 @@
+# Actual Main NEW automatic return-home
+
+PASS152 in28.725s (wrapper40.90s), actual frozen Client74f5 with production Program/Entry Host358f and explicit fixed proximity profile. Independent byte-clone of the lawful production02 map3 save; no HP, source spawn, marker, clock or progress changes.
+
+Original634 truly acquires and chases, deals one25 hit, then player uses original ground input to flee beyond12m source-home leash. Complete transparent relay proves zero outgoing playerAttack. Authority poses progressively return to exact original home (42.24829864501953,43.90729904174805), stopped within0.0001m, samegeneration/life and HP100. Player remains75; after2.213s at home there is no further damage. Actual displayed native movement is run with correct heading, then drained queue/idle. Ground revision advances37, not swallowed.
+
+No client product change in this slice. No invented healing, reward or quest action. Independent Store audit verifies every persisted pose/nonpose invariant; UI independently distinguishes return samples from outbound chase. This single Main does not prove manual hit takeover, death/reconnect retirement, internal cooldown or every per-tick route cap; those require separate Host/pure evidence. Original85/90/30/300s limits and memory/disk floors retained. Exact executed command, source/resources, safe observer and pair closures are in episode22. Raw logs/saves remain; publication copies omit secrets.
