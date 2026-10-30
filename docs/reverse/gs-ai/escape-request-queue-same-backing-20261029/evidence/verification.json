@@ -1,0 +1,319 @@
+{
+  "status": "PASS_CONTROLLED_SAME_BACKING_ESCAPE_REQUEST_ONLY",
+  "verifiedAtUtc": "2026-10-30T00:01:26.907759+00:00",
+  "sourceRef": "ff8e5df0cc2e0532917d6a4703a1d9063bb6ff54",
+  "sdk": "8.0.415",
+  "scenarios": 14,
+  "checks": 78,
+  "tracedOperations": 407,
+  "build": {
+    "exit_code": 0,
+    "wall_seconds": 2.705067228999951,
+    "max_rss_kib": 177944
+  },
+  "warnings": 0,
+  "errors": 0,
+  "executionExitCode": 0,
+  "originalGsExecuted": false,
+  "originalElfAvailable": false,
+  "newOriginalByteVerification": false,
+  "productionWiringChanged": false,
+  "registryDomainChanged": false,
+  "sourceAlgorithmsModified": false,
+  "unknownSkillsRemainRequired": true,
+  "stableAction23EffectRemainsRequired": true,
+  "queueSuccessWitness": "Test-only fresh-read action23 then0 mutation, not native runtime reachability proof",
+  "limits": {
+    "runtimeLock": "shared RUNTIME_LOCK",
+    "ownedCommandTimeoutSeconds": 120,
+    "killAfterSeconds": 5,
+    "dotnetGcHeapHardLimitBytes": 805306368,
+    "dotnetProcessorCount": 2,
+    "sharedCompilation": false,
+    "nodeReuse": false
+  },
+  "projectSha256": "463ffd489770b404329f7a272dd63f52968e6c372b87536621b43fbdc6a3f61d",
+  "inputs": [
+    {
+      "path": "docs/reverse/gs-ai/escape-request-queue-same-backing-20261029/src/EscapeRequestBackingAdapter.cs",
+      "kind": "Compile",
+      "sha256": "77f2d5f8a8de7c6188e436e3028cfe0ef3c7f66c4268adbeeb39f1e1f7e236f4",
+      "bytes": 7173,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/escape-disengage-controls/EscapeDisengageControl.cs",
+      "kind": "Compile",
+      "sha256": "03a3c47cdcf3828ed5d693ecc23d8fd8d8508a8ad0ed966dbe7f69d671c5f2cd",
+      "bytes": 2509,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/escape-request-queue-same-backing-20261029/tests/Program.cs",
+      "kind": "Compile",
+      "sha256": "5334b2d4a5d750d182f863e6fda0fe61243e9dbdd739aaa57687e3c20bca377f",
+      "bytes": 7537,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/command-validation-companion/src/ValidationBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "e63463ee81054a2b89d9b3db13b9b54f9b2a230917e19549f482e0175b9df3e9",
+      "bytes": 2216,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/command-validation-companion/src/ValidationCore.cs",
+      "kind": "Compile",
+      "sha256": "5d3949bef1d67b350d23364f359b56d57971e1ff2cf4b4c0ce1c725bb8f898d2",
+      "bytes": 6788,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/CommandQueueCore.cs",
+      "kind": "Compile",
+      "sha256": "1193a9117c49e1cda45e3dc7f454a3c6d675b5e13f487fb1236af89b109fa7d6",
+      "bytes": 902,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/navigation-probe-companion/reused/PositionCore.cs",
+      "kind": "Compile",
+      "sha256": "124866d65a72df722fb354ba0a38e40b3543dd9cc04df5ab467e776334c257d1",
+      "bytes": 2574,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/GateBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "13964d6f017631cade1bd8b35f82b067772e1ea5017127fcbaf36d6f04a7cc0c",
+      "bytes": 747,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/15b937158ac87c13_FrameRoots.cs",
+      "kind": "Compile",
+      "sha256": "15b937158ac87c1368ff3a9bf94ae593b3760c396a626be10493bc9411ab4c67",
+      "bytes": 1032,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/16dcbab0b6e2c735_Fixture.cs",
+      "kind": "Compile",
+      "sha256": "16dcbab0b6e2c73528f75184a23801a82a65f342bd5cfb8c358681bf9264dee5",
+      "bytes": 9818,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/RelatedObjectCore.cs",
+      "kind": "Compile",
+      "sha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e",
+      "bytes": 1124,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/RegionUidCore.cs",
+      "kind": "Compile",
+      "sha256": "32d69210239d45c093148016b51e1a4efdc48f746fce3a4598383df1cbd64206",
+      "bytes": 3716,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/45405778a4be1876_OrdinaryRelationCore.cs",
+      "kind": "Compile",
+      "sha256": "45405778a4be1876ec5a84646b8ceb9d028d201d9350a1684dee7a5dac082461",
+      "bytes": 3571,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/current-range-companion/reused/PredicateBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "4cf62717fa66f5b7283a89923bf177ee81bbdb3f5ffca13b3c415126c36a4e54",
+      "bytes": 675,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5939696753dd9a3d_SearchBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "5939696753dd9a3d59047b0f607235eb6a52a48dec4506a04dcc3707d50f0d3c",
+      "bytes": 1965,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/5b2ff12baf17b320_RelationBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "5b2ff12baf17b3202c92a1b135fc4a29bfeaba5dda45949d09993b081d82b76a",
+      "bytes": 1681,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/61e5c727744a8e77_SearchIndexLeaf.cs",
+      "kind": "Compile",
+      "sha256": "61e5c727744a8e77a5de86b388fdc7d6fe7d99d06ac04f8b1e3651c7e75d73ca",
+      "bytes": 188,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/CandidateGateCore.cs",
+      "kind": "Compile",
+      "sha256": "65cd5dfe46a6608c3b64d714e8e2b64a818052bb9f1b0f6891a508a4542f9cda",
+      "bytes": 2101,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/UidBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "663426f6c6eaaaa68e5f7a25093b1769a48c66c311b2042bee6d48266a72ee78",
+      "bytes": 927,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/current-range-companion/reused/RecursivePredicateCore.cs",
+      "kind": "Compile",
+      "sha256": "6b90ba87def2add318e9c8327bad55c02937fba8d577b90ed0a83e01c77dbc46",
+      "bytes": 2749,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/NativeBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "6c96d9d3e5c04f12f57e6d1fa826c978ffd3aec1251c8f43c6bc64a4d053f85b",
+      "bytes": 3676,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/849e068ba8264786_ContextReadMap.cs",
+      "kind": "Compile",
+      "sha256": "849e068ba8264786acc109799f817ed6d61fcc8ba3fe1972f11781d590ca7cf3",
+      "bytes": 902,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/88fb8d10cb931c82_Storage.cs",
+      "kind": "Compile",
+      "sha256": "88fb8d10cb931c826c9efa4f177fb518733770e02102be404f68fabd04ac09f7",
+      "bytes": 3486,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/navigation-probe-companion/reused/RecoveredAiScalarLeaves.cs",
+      "kind": "Compile",
+      "sha256": "910e8e33562f3d344e3a8ebf30ffd2cb3916e5ace8b57fda058ef022e69a9521",
+      "bytes": 2312,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/navigation-probe-companion/reused/PositionBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "9482eb7a5be86d57007b9e771b5e173dbf6b3b9d97a4fdd1f5b3d702dcad51a4",
+      "bytes": 984,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/src/DriverRegions.cs",
+      "kind": "Compile",
+      "sha256": "29f385465d24d79db8cf86d917f214cd8bfec32dd2d98e10cfbf112ba74eea28",
+      "bytes": 1314,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/scheduler-tick-portable-20261029/package/src/Scheduler.cs",
+      "kind": "Compile",
+      "sha256": "f8f18fc9e6e8a534d71f18d98fee5e027abbfc2f9ce852a3a9ac8f62a41b1212",
+      "bytes": 1166,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/driver-supported-route-portable-20261029/package/src/SupportedRoute.cs",
+      "kind": "Compile",
+      "sha256": "4b9b295da4afc36f6fe5d9d77db262027b70746760de2833ac17903c9f27697d",
+      "bytes": 1769,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/current-range-companion/reused/CommandBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "a8c368ceae9f31c56e8dc3ef46a1c28985473f94ad87923b2132b1fd4362c685",
+      "bytes": 2012,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/RecoveredAiCategoryLeaves.cs",
+      "kind": "Compile",
+      "sha256": "aaac9373c29c073bc9282ee50c5995f7dcdb2a7ea809b3653c57995b263e6cbf",
+      "bytes": 2190,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/sources/c743e7a949883e99_ActiveSearchCore.cs",
+      "kind": "Compile",
+      "sha256": "c743e7a949883e995eff7fbae19b058151aad24de29ba871b3ee191f4aa96e6c",
+      "bytes": 4833,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/TemplateLookup.cs",
+      "kind": "Compile",
+      "sha256": "c9d423a9dd0b9f1be4a713ab7b2e7e3d0f8af43fe467ecb26dcd6eed5aa7ec56",
+      "bytes": 2989,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/driver-regions-portable-20261029/package/reused/ActiveAttack2Core.cs",
+      "kind": "Compile",
+      "sha256": "e710eef2024f6913daa2f9cd1bb67fba99ce2424e06064459fab321d04f0ccdf",
+      "bytes": 10490,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/angle-navigation-composition/reused/CommandProducerCore.cs",
+      "kind": "Compile",
+      "sha256": "ec5bdcf1d5bea4ff0b05796b8eac4eed016c0654a0633f5a2823093c12cf1f1f",
+      "bytes": 4562,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/scheduler-retention-ownership-20261029/src/OwnershipBackingAdapter.cs",
+      "kind": "Compile",
+      "sha256": "93a70ee17b2e8879a32dbf9135d0352ecbec7afe31108c52bb50f29c3b5fef86",
+      "bytes": 4026,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/holder-c0-loop-companion/reused/ownership/OwnershipCore.cs",
+      "kind": "Compile",
+      "sha256": "89037c4cfd8164c29091adade8ff3e2bdc8639c370312064ed743559f3d15378",
+      "bytes": 2281,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/holder-c0-loop-companion/reused/ownership/OwnershipBoundaries.cs",
+      "kind": "Compile",
+      "sha256": "541026c64da28fde439a8675a6d7cc8f162c32c7265e3f1320156474632e7217",
+      "bytes": 1274,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/mode0-frame-skill-portable/data/12be55938d8ecde3_initial-table.json",
+      "kind": "None",
+      "sha256": "12be55938d8ecde3bce5d95857b985231ac0e265d0f1f75647836712af801ef0",
+      "bytes": 2249,
+      "matchesActuallyBuiltStage": true
+    },
+    {
+      "path": "docs/reverse/gs-ai/scheduler-tick-portable-20261029/package/evidence/source.json",
+      "kind": "None",
+      "sha256": "04c40603a62d6785249cebe7a2a50c7520161aaacc80b0864d263850ce4b13e6",
+      "bytes": 2467,
+      "matchesActuallyBuiltStage": true
+    }
+  ],
+  "resultSha256": "1909a13344329745f7cade40ee6b458eff7a85d959918b52b05f6e7746202470",
+  "stillRequired": [
+    "full Escape-current Tick/strategy binding",
+    "original allocator/initialization/lifetime",
+    "unknown skill queries/effects",
+    "FP/navigation",
+    "command consumer/live runtime authority"
+  ]
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../client/UI/NewQuest1201*.cs" />
+    <Compile Include="../../../client/UI/SourcePrefabView*.cs" />
+    <Compile Include="../../../client/UI/SourceScrollRegion.ButtonDrag.cs" />
+    <Compile Include="../../../client/UI/SourceUiResourceAssets.cs" />
+    <Compile Include="../../../client/UI/SourceUiPngInput.cs" />
+    <Compile Include="../../../client/UI/SourceFonts.cs" />
+    <Compile Include="../../../client/UI/SourceIcons.cs" />
+    <Compile Include="../../../client/UI/Ui.cs" />
+    <Compile Include="../../../client/World/AssetFile.cs" />
+    <Compile Include="../../../client/Business/New_ConfiguredQuest1201Client.cs" />
+    <Compile Include="../../../shared/New_ConfiguredQuest1201Protocol.cs" />
+    <Compile Include="../../../shared/New_ConfiguredPopulationContract.cs" />
+    <Compile Include="Quest1201Harness*.cs" />
+    <SourceAsset Include="../../../client/assets/ui/source/LegacyTaskForm.json;../../../client/assets/ui/source/LegacyDialogueForm.json;../../../client/assets/ui/source/UI_BG_9edae7ec1a.png;../../../client/assets/ui/source/UI_Button_f88be553bf.png;../../../client/assets/ui/source/UI_Item_d6c2b728b1.png;../../../client/assets/ui/source/UTM CAFETA_63_04d2424978.ttf;../../../client/assets/ui/source/simhei_aa4560dd8f.ttf;../../../client/assets/ui/source/NPCduihua_bg02_f7a14d2dce.png;../../../client/assets/ui/source/UI_BG_2_75b384c0e0.png;../../../client/assets/ui/source/UTM CAFETA_115_04d2424978.ttf" />
+  </ItemGroup>
+  <Target Name="CopySourceAssets" BeforeTargets="BeforeBuild">
+    <MakeDir Directories="assets/ui/source" />
+    <Copy SourceFiles="@(SourceAsset)" DestinationFolder="assets/ui/source" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

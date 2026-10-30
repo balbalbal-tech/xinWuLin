@@ -79,5 +79,51 @@ Reject(()=>m2.Show(snapshot with{Mode=(NewQuest1201ViewMode)9},true),"unknown mo
 Reject(()=>m2.Show(snapshot with{ServerConditionProgress=2},true),"invalid server condition range");
 var literal=snapshot with{AcceptAllowed=false,AcceptDisabledReason="[url=cmd]grant XP[/url] <script>do()</script>"};m2.Show(literal,true);
 Check(m2.BlockReason(NewQuest1201ViewAction.Accept)==literal.AcceptDisabledReason,"server reason retained as inert text");
+// The existing TaskForm completion slot now opens the already issued condition capability.
+var talkScope=Scope(true) with{QuestRevision=1};
+var talkSnapshot=Snapshot(true) with{Scope=talkScope,Phase=NewQuest1201ViewPhase.Active,ServerConditionProgress=0,
+    SubmitAllowed=false,SubmitCapability=null,BeginTalkAllowed=true,
+    BeginTalkCapability=Cap(talkScope,NewQuest1201ViewAction.BeginTalk,Hash('8'))};
+var talkClock=new FakeClock();var talkModel=new NewQuest1201ViewModel(talkClock);
+void TalkBlocked(NewQuest1201ViewSnapshot value,string label)
+{var m=new NewQuest1201ViewModel(new FakeClock());m.Show(value,true);Check(!m.CanBeginTalk&&!m.CanAccept&&!m.CanSubmit,label);}
+TalkBlocked(talkSnapshot with{Mode=NewQuest1201ViewMode.SourceReadOnly},"readonly blocks BeginTalk");
+TalkBlocked(talkSnapshot with{ServerStateConfirmed=false},"unconfirmed BeginTalk blocked");
+TalkBlocked(talkSnapshot with{BeginTalkAllowed=false},"BeginTalk cap alone cannot authorize");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=null},"BeginTalk flag alone cannot authorize");
+TalkBlocked(talkSnapshot with{Phase=NewQuest1201ViewPhase.Ready},"BeginTalk requires Active phase");
+TalkBlocked(talkSnapshot with{Phase=NewQuest1201ViewPhase.Completed},"completed cannot BeginTalk");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Action=NewQuest1201ViewAction.Submit}},"BeginTalk must match exact action");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Scope=talkScope with{MapEpoch=11}}},"BeginTalk stale epoch blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Scope=talkScope with{ConnectionGeneration=2}}},"BeginTalk stale connection blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Scope=talkScope with{EntityGeneration=2}}},"BeginTalk stale NPC life blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Scope=talkScope with{QuestRevision=2}}},"BeginTalk stale quest revision blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{Scope=talkScope with{CheckpointSha256=Hash('b')}}},"BeginTalk wrong checkpoint blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{PolicySha256=Hash('b')}},"BeginTalk wrong policy blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{OpaqueToken="x"}},"BeginTalk malformed token blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{ExpiresAfterSeconds=0}},"BeginTalk zero TTL blocked");
+TalkBlocked(talkSnapshot with{BeginTalkCapability=talkSnapshot.BeginTalkCapability! with{ExpiresAfterSeconds=31}},"BeginTalk too long TTL blocked");
+var publisher=Scope();TalkBlocked(talkSnapshot with{Scope=publisher,BeginTalkCapability=Cap(publisher,NewQuest1201ViewAction.BeginTalk)},"BeginTalk cannot use publisher instead of verifier");
+var foreignTalk=talkScope with{MapId=25};TalkBlocked(talkSnapshot with{Scope=foreignTalk,BeginTalkCapability=Cap(foreignTalk,NewQuest1201ViewAction.BeginTalk)},"BeginTalk cannot use foreign map");
+talkModel.Show(talkSnapshot,false);Check(!talkModel.CanBeginTalk,"BeginTalk requires callback");
+talkModel.Show(talkSnapshot,true);long talkGeneration=talkModel.Generation;
+Check(talkModel.CanBeginTalk&&!talkModel.CanAccept&&!talkModel.CanSubmit,"BeginTalk enables only its exact original slot action");
+Check(!talkModel.TryIntent(talkGeneration-1,NewQuest1201ViewAction.BeginTalk,out _),"BeginTalk old view callback blocked");
+Check(!talkModel.TryIntent(talkGeneration,NewQuest1201ViewAction.Talk,out _),"BeginTalk does not grant direct Talk acknowledgment");
+Check(talkModel.TryIntent(talkGeneration,NewQuest1201ViewAction.BeginTalk,out var talkIntent)&&talkIntent!.Action==NewQuest1201ViewAction.BeginTalk&&talkIntent.Scope==talkScope&&talkIntent.OpaqueCapabilityToken==Hash('8'),"BeginTalk intent carries unchanged server cap and scope");
+Check(talkModel.Pending&&!talkModel.CanBeginTalk,"BeginTalk pending locks immediately");
+Check(!talkModel.TryIntent(talkGeneration,NewQuest1201ViewAction.BeginTalk,out _),"BeginTalk double click blocked");
+Check(talkModel.Snapshot!.Phase==NewQuest1201ViewPhase.Active&&talkModel.Snapshot.ServerConditionProgress==0&&talkModel.Snapshot.ServerExperience==0,"BeginTalk never changes progress or XP");
+talkModel.SetPending(false);Check(!talkModel.CanBeginTalk,"BeginTalk failure cannot rearm cap");
+talkModel.Close();Check(!talkModel.TryIntent(talkGeneration,NewQuest1201ViewAction.BeginTalk,out _),"BeginTalk Close/Back retires callback");
+talkModel.Show(talkSnapshot,true);Check(!talkModel.CanBeginTalk,"BeginTalk redraw retains spent token");
+var shorter=talkSnapshot with{BeginTalkCapability=Cap(talkScope,NewQuest1201ViewAction.BeginTalk,Hash('9'),5)};
+talkModel.Show(shorter,true);talkClock.Advance(4);Check(talkModel.CanBeginTalk,"BeginTalk shorter lease live");
+talkModel.Show(shorter with{BeginTalkCapability=shorter.BeginTalkCapability! with{ExpiresAfterSeconds=30}},true);
+talkClock.Advance(1);Check(!talkModel.CanBeginTalk,"BeginTalk redraw cannot extend lease");
+talkModel.Show(Snapshot(),true);Check(!talkModel.TryIntent(talkGeneration,NewQuest1201ViewAction.BeginTalk,out _),"switch NPC retires old BeginTalk callback");
+Reject(()=>talkModel.Show(talkSnapshot with{SubmitAllowed=true},true),"BeginTalk and Submit cannot both authorize");
+Reject(()=>talkModel.Show(talkSnapshot with{AcceptAllowed=true},true),"BeginTalk and Accept cannot both authorize");
+talkModel.ResetSession();talkModel.Show(talkSnapshot,true);Check(talkModel.CanBeginTalk,"only authenticated reset retires BeginTalk spent history");
 Console.WriteLine($"PASS {checks} pure quest1201 presentation checks; no host, engine, eligibility calculation, quest transition or XP mutation.");
 sealed class FakeClock:TimeProvider{private long now;public override long TimestampFrequency=>1000;public override long GetTimestamp()=>now;public void Advance(int seconds)=>now+=seconds*1000L;}

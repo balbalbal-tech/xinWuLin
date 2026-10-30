@@ -1,0 +1,76 @@
+[
+  {
+    "name": "escape-switch",
+    "result": {
+      "status": "PASS_EXPLICIT_INITIALIZED_REGISTRY_DOMAIN_CONTROL_ONLY",
+      "scenarios": 15,
+      "checks": 63,
+      "cases": [
+        "parameter rejects signed nonzero without object dereference",
+        "parameter zero writes exact DWORD8 and returns1",
+        "missing required write never becomes successful initialization",
+        "legacy constructor domain remains minus1 and rejects initialized bytes",
+        "new explicit initialized domain binds exact3 not any nonnegative id",
+        "actual scheduler positions gate switch9 then stamp without FP",
+        "elapsed equality does not escape and range stays required",
+        "below count threshold does not escape",
+        "boss4000 short circuits escape condition",
+        "missing actual position bytes fails before clear or switch",
+        "missing registry slot preserves earlier original writes",
+        "fresh frame after successful switch is used by both stamps",
+        "default native switch remains required after earlier clears",
+        "native switch rejects foreign actor even with same address",
+        "next Escape strategy tick stays outside fixed constructor domain"
+      ]
+    },
+    "build": {
+      "exit_code": 0,
+      "wall_seconds": 3.030410329999995,
+      "max_rss_kib": 176932
+    },
+    "warnings": 0,
+    "errors": 0,
+    "freshRecoveryRerun": true
+  },
+  {
+    "name": "ownership",
+    "result": {
+      "status": "PASS_SAME_BACKING_OWNERSHIP_REGISTRY_CONTROL_ONLY",
+      "scenarios": 23,
+      "checks": 68,
+      "cases": [
+        "same current baseline still invokes original no-op",
+        "null baseline writes current null after callback",
+        "null current skips callback and restores actual other canonical strategy",
+        "baseline captured once even if callback lookup changes baseline",
+        "third current read nullable receiver is not repaired",
+        "unknown callback stays required without current write",
+        "missing baseline bytes do not become null",
+        "dead strategy rejected not resurrected",
+        "same address foreign actor rejected",
+        "foreign adapter view cannot enter current holder",
+        "actual scheduler timeout restores then clears then stamps consumer required",
+        "actual scheduler strict timeout equality does not restore",
+        "actual scheduler restore null leaves null rather than recreates strategy",
+        "default unbound restore remains required before target clear",
+        "slot9 same backing switch preserves baseline then original restore",
+        "negative registry index returns before any source read",
+        "index24 returns before any source read",
+        "null current returns without requiring global bytes",
+        "missing registry slot does not allocate or supply strategy",
+        "dead registered strategy cannot be revived by switch",
+        "explicit null registry entry remains null not fallback",
+        "new switch observes fresh global registry root",
+        "lookup captures slot before callback side mutation"
+      ]
+    },
+    "build": {
+      "exit_code": 0,
+      "wall_seconds": 2.792320027999949,
+      "max_rss_kib": 176144
+    },
+    "warnings": 0,
+    "errors": 0,
+    "freshRecoveryRerun": true
+  }
+]

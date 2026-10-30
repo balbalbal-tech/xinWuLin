@@ -3,7 +3,7 @@ namespace Jianxia2.Client.UI;
 // Presentation contracts only, NOT wire authorization or the pure model's ApplyResult.
 public enum NewQuest1201ViewMode { SourceReadOnly, NewExecutionCandidate }
 public enum NewQuest1201ViewPhase { NotAccepted, Active, Ready, Completed }
-public enum NewQuest1201ViewAction { Unknown, Accept, Talk, Submit }
+public enum NewQuest1201ViewAction { Unknown, Accept, Talk, Submit, BeginTalk }
 public sealed record NewQuest1201ViewScope(long ConnectionGeneration, int MapId, long MapEpoch,
     long EntityId, uint SpawnId, uint PrototypeId, long EntityGeneration, string SourceNpcRecordSha256,
     long QuestRevision, string CheckpointSha256);
@@ -17,7 +17,8 @@ public sealed record NewQuest1201ViewSnapshot(NewQuest1201ViewMode Mode, string 
     NewQuest1201ViewPhase Phase, int? ServerConditionProgress, long? ServerExperience,
     bool AcceptAllowed, bool SubmitAllowed, string AcceptDisabledReason, string SubmitDisabledReason,
     NewQuest1201ViewCapability? AcceptCapability = null, NewQuest1201ViewCapability? SubmitCapability = null,
-    NewQuest1201ViewReceipt? Receipt = null);
+    NewQuest1201ViewReceipt? Receipt = null, bool BeginTalkAllowed = false,
+    NewQuest1201ViewCapability? BeginTalkCapability = null);
 public sealed record NewQuest1201ViewIntent(uint QuestId, NewQuest1201ViewAction Action,
     string PolicySha256, NewQuest1201ViewScope Scope, string OpaqueCapabilityToken);
 
@@ -54,6 +55,7 @@ public sealed class NewQuest1201ViewModel
     public NewQuest1201ViewSnapshot? Snapshot => _snapshot;
     public bool CanAccept => BlockReason(NewQuest1201ViewAction.Accept) == "";
     public bool CanSubmit => BlockReason(NewQuest1201ViewAction.Submit) == "";
+    public bool CanBeginTalk => BlockReason(NewQuest1201ViewAction.BeginTalk) == "";
     public string TargetText { get; private set; } = "";
     public string DescriptionText { get; private set; } = "";
     public string RewardText { get; private set; } = "";
@@ -61,7 +63,7 @@ public sealed class NewQuest1201ViewModel
     public void Show(NewQuest1201ViewSnapshot value, bool hasIntentSink)
     {
         Validate(value);
-        foreach (var cap in new[] { value.AcceptCapability, value.SubmitCapability })
+        foreach (var cap in new[] { value.AcceptCapability, value.SubmitCapability, value.BeginTalkCapability })
             if (cap is not null && TokenShape(cap.OpaqueToken) && !_leases.ContainsKey(cap.OpaqueToken))
             {
                 if (_leases.Count >= 256) throw new InvalidDataException("NEW quest UI capability history budget reached; reopen session.");
@@ -93,15 +95,18 @@ public sealed class NewQuest1201ViewModel
     public string BlockReason(NewQuest1201ViewAction action)
     {
         if (_snapshot is not { } value) return "界面已关闭";
-        if (action is not (NewQuest1201ViewAction.Accept or NewQuest1201ViewAction.Submit)) return "此界面不支持该动作";
+        if (action is not (NewQuest1201ViewAction.Accept or NewQuest1201ViewAction.Submit or NewQuest1201ViewAction.BeginTalk)) return "此界面不支持该动作";
         if (value.Mode != NewQuest1201ViewMode.NewExecutionCandidate) return "只读模式：执行始终禁用";
         if (!value.ServerStateConfirmed) return "未收到服务器已提交状态；提案不授权";
         if (!_hasIntentSink) return "执行接口未接入";
         if (Pending) return "等待服务器确认；不可重复点击";
-        bool allowed = action == NewQuest1201ViewAction.Accept ? value.AcceptAllowed : value.SubmitAllowed;
-        string reason = action == NewQuest1201ViewAction.Accept ? value.AcceptDisabledReason : value.SubmitDisabledReason;
+        bool allowed = action == NewQuest1201ViewAction.Accept ? value.AcceptAllowed :
+            action == NewQuest1201ViewAction.BeginTalk ? value.BeginTalkAllowed : value.SubmitAllowed;
+        string reason = action == NewQuest1201ViewAction.Accept ? value.AcceptDisabledReason :
+            action == NewQuest1201ViewAction.BeginTalk ? "服务器未授予条件对白能力" : value.SubmitDisabledReason;
         if (!allowed) return string.IsNullOrEmpty(reason) ? "服务器未授权此动作" : reason;
-        var cap = action == NewQuest1201ViewAction.Accept ? value.AcceptCapability : value.SubmitCapability;
+        if (action == NewQuest1201ViewAction.BeginTalk && value.Phase != NewQuest1201ViewPhase.Active) return "当前服务器阶段不能开始条件对白";
+        var cap = Capability(value, action);
         if (cap is null) return "缺少显式服务器能力";
         if (cap.Action != action || cap.PolicySha256 != value.PolicySha256 || cap.Scope != value.Scope || !TokenShape(cap.OpaqueToken) ||
             cap.ExpiresAfterSeconds is < 1 or > 30 || !Hash(value.Scope.CheckpointSha256) || !TargetScope(action, value.Scope))
@@ -117,7 +122,7 @@ public sealed class NewQuest1201ViewModel
     {
         intent = null;
         if (generation != Generation || BlockReason(action) != "" || _snapshot is not { } value) return false;
-        var cap = action == NewQuest1201ViewAction.Accept ? value.AcceptCapability! : value.SubmitCapability!;
+        var cap = Capability(value, action)!;
         _spent.Add(cap.OpaqueToken); Pending = true;
         intent = new(1201, action, value.PolicySha256, value.Scope, cap.OpaqueToken); return true;
     }
@@ -130,6 +135,13 @@ public sealed class NewQuest1201ViewModel
     // Only the coordinator may call this after a newly authenticated connection.
     public void ResetSession() { Close(); _leases.Clear(); _spent.Clear(); }
     public bool MatchesScope(NewQuest1201ViewScope scope) => _snapshot is { } value && value.Scope == scope;
+    private static NewQuest1201ViewCapability? Capability(NewQuest1201ViewSnapshot value, NewQuest1201ViewAction action) => action switch
+    {
+        NewQuest1201ViewAction.Accept => value.AcceptCapability,
+        NewQuest1201ViewAction.Submit => value.SubmitCapability,
+        NewQuest1201ViewAction.BeginTalk => value.BeginTalkCapability,
+        _ => null
+    };
     private static bool TokenShape(string? token) => token is { Length: >= 32 and <= 128 } && token.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
     private static bool Hash(string? text) => text is { Length: 64 } && text.All(char.IsAsciiHexDigit);
     private static bool TargetScope(NewQuest1201ViewAction action, NewQuest1201ViewScope scope) => scope.MapId == 1 &&
@@ -145,7 +157,7 @@ public sealed class NewQuest1201ViewModel
             scope.EntityId < 1 || scope.SpawnId == 0 || scope.PrototypeId == 0 || !Hash(scope.SourceNpcRecordSha256) ||
             value.ServerStateConfirmed && !Hash(scope.CheckpointSha256) || value.ServerConditionProgress is < 0 or > 1 || value.ServerExperience < 0 ||
             value.AcceptDisabledReason is null || value.SubmitDisabledReason is null || value.AcceptDisabledReason.Length > 2048 || value.SubmitDisabledReason.Length > 2048 ||
-            value.AcceptAllowed && value.SubmitAllowed)
+            (value.AcceptAllowed ? 1 : 0) + (value.SubmitAllowed ? 1 : 0) + (value.BeginTalkAllowed ? 1 : 0) > 1)
             throw new InvalidDataException("NEW quest1201 presentation snapshot is invalid.");
         if (value.Receipt is { PersistenceAcknowledged: true } receipt && (!value.ServerStateConfirmed ||
             !Hash(receipt.ReceiptSha256) || receipt.QuestRevision != scope.QuestRevision || receipt.CheckpointSha256 != scope.CheckpointSha256 ||

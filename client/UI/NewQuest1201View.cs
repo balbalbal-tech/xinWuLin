@@ -7,6 +7,7 @@ public partial class NewQuest1201View : Control
 {
     private readonly NewQuest1201ViewModel _model = new();
     private Button? _accept, _submit;
+    private NewQuest1201ViewAction _completionAction = NewQuest1201ViewAction.Submit;
     public bool IsOpen => _model.IsOpen;
     public event Action? Closed;
     public override void _Ready() { Ui.Fill(this); MouseFilter = MouseFilterEnum.Ignore; }
@@ -48,7 +49,17 @@ public partial class NewQuest1201View : Control
                 if (panel.Bind(closeName, () => { if (IsOpen && _model.Generation == generation) Close(); },
                     closeName == "$closeBtn" ? "NewQuest1201Close" : "NewQuest1201Back") is null) throw Missing(closeName);
             _accept = BindAction(panel, "$taskInBtn", "NewQuest1201Accept", NewQuest1201ViewAction.Accept, generation, intentSink);
-            _submit = BindAction(panel, "$FinishBtn", "NewQuest1201Submit", NewQuest1201ViewAction.Submit, generation, intentSink);
+            // The existing authored action slot also opens the server-issued condition page.
+            // Phase selects presentation, never authority: the same scoped capability guard handles both actions.
+            _completionAction = snapshot.Phase == NewQuest1201ViewPhase.Active
+                ? NewQuest1201ViewAction.BeginTalk : NewQuest1201ViewAction.Submit;
+            _submit = BindAction(panel, "$FinishBtn", _completionAction == NewQuest1201ViewAction.BeginTalk
+                ? "NewQuest1201BeginTalk" : "NewQuest1201Submit", _completionAction, generation, intentSink);
+            if (_completionAction == NewQuest1201ViewAction.BeginTalk)
+            {
+                var label = panel.At<Label>("$FinishBtn/Label") ?? throw Missing("condition_action_label");
+                label.Text = "开始对白";
+            }
             // These two original buttons occupy the same authored position. Visibility is presentation only;
             // phase NEVER grants action authority (the model requires an explicit scoped server capability).
             bool showSubmit = snapshot.ServerStateConfirmed && snapshot.Phase != NewQuest1201ViewPhase.NotAccepted;
@@ -91,7 +102,7 @@ public partial class NewQuest1201View : Control
     }
     private void RefreshActions()
     {
-        foreach (var pair in new[] { (_accept, NewQuest1201ViewAction.Accept), (_submit, NewQuest1201ViewAction.Submit) })
+        foreach (var pair in new[] { (_accept, NewQuest1201ViewAction.Accept), (_submit, _completionAction) })
             if (pair.Item1 is { } button && GodotObject.IsInstanceValid(button))
             {
                 string blocked = _model.BlockReason(pair.Item2);

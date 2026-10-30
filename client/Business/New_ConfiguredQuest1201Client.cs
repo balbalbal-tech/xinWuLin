@@ -6,7 +6,7 @@ namespace Jianxia2.Client.Business;
 /// <summary>Honest-client correlation and original UI adapter. All authorization and reward writes stay on server.</summary>
 public partial class NewConfiguredQuest1201Client:Control
 {
-    private NewQuest1201View task=null!;private NewQuest1201ConditionDialogueView dialogue=null!;private Button talk=null!;
+    private NewQuest1201View task=null!;private NewQuest1201ConditionDialogueView dialogue=null!;
     private Func<ushort,NewConfiguredQuest1201Request,Task>? send;private Func<NewConfiguredWorldPosition?>? current;
     private Action<string>? status;private readonly TimeProvider clock=TimeProvider.System;
     private ushort pendingOpcode;private NewConfiguredQuest1201Request? pending,lastIssued;private NewConfiguredQuest1201Scope? scope;
@@ -17,7 +17,6 @@ public partial class NewConfiguredQuest1201Client:Control
         Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;
         task=new();AddChild(task);task.Closed+=()=>{if(!suppress)Invalidate();};
         dialogue=new();AddChild(dialogue);dialogue.Closed+=_=>{if(!suppress)Invalidate();};
-        talk=new Button{Name="NewQuest1201BeginTalk",Text="NEW 开始条件对白 1201200",Position=new Vector2(16,64),ZIndex=1200,Visible=false,Theme=Ui.MakeTheme()};AddChild(talk);talk.Pressed+=BeginTalk;
     }
     public void Configure(Func<ushort,NewConfiguredQuest1201Request,Task> sender,Func<NewConfiguredWorldPosition?> position,Action<string> message)
     {Invalidate();send=sender;current=position;status=message;}
@@ -67,27 +66,28 @@ public partial class NewConfiguredQuest1201Client:Control
         }
         scope=s;snapshot=snap;capabilityAt=clock.GetTimestamp();
         suppress=true;try{dialogue.Close();}finally{suppress=false;}
-        NewQuest1201ViewCapability? accept=null,submit=null;
+        NewQuest1201ViewCapability? accept=null,submit=null,beginTalk=null;
         if(snap.Capability is{} cap)
         {
             if(cap.Action is not("Accept" or "Submit" or "BeginTalk")||cap.ExpiresAfterSeconds is <1 or >30||cap.OpaqueToken.Length!=64||cap.OpaqueToken.Any(c=>!char.IsAsciiHexDigit(c)))throw Bad("capability_shape");
             if(cap.Action=="Accept")accept=new(NewQuest1201ViewAction.Accept,cap.OpaqueToken,ViewScope(s),cap.ExpiresAfterSeconds,value.PolicySha256);
             if(cap.Action=="Submit")submit=new(NewQuest1201ViewAction.Submit,cap.OpaqueToken,ViewScope(s),cap.ExpiresAfterSeconds,value.PolicySha256);
+            if(cap.Action=="BeginTalk")beginTalk=new(NewQuest1201ViewAction.BeginTalk,cap.OpaqueToken,ViewScope(s),cap.ExpiresAfterSeconds,value.PolicySha256);
         }
         NewQuest1201ViewReceipt? receipt=snap.Receipt is{} rec?new(rec.PersistenceAcknowledged,rec.QuestRevision,rec.CheckpointSha256,rec.ReceiptSha256,Enum.Parse<NewQuest1201ViewAction>(rec.Action),rec.ExperienceDelta,rec.ExperienceAfter):null;
-        task.Show(new(NewQuest1201ViewMode.NewExecutionCandidate,value.PolicySha256,NewConfiguredQuest1201Protocol.QuestRowSha256,ViewScope(s),true,phase,snap.ConditionProgress,snap.Experience,accept is not null,submit is not null,"服务器未授予接取能力","服务器未授予提交能力",accept,submit,receipt),Execute);
-        talk.Visible=snap.Capability?.Action=="BeginTalk";talk.Disabled=false;
+        task.Show(new(NewQuest1201ViewMode.NewExecutionCandidate,value.PolicySha256,NewConfiguredQuest1201Protocol.QuestRowSha256,ViewScope(s),true,phase,snap.ConditionProgress,snap.Experience,accept is not null,submit is not null,"服务器未授予接取能力","服务器未授予提交能力",accept,submit,receipt,beginTalk is not null,beginTalk),Execute);
         status?.Invoke($"NEW 1201 · 服务端状态 {snap.Phase} · 该1201任务凭证记载经验 {snap.Experience}（仅此隔离profile）");
     }
     private void Execute(NewQuest1201ViewIntent intent)
     {
-        if(!ScopeCurrent()||scope is null||snapshot?.Capability is not{} cap||pending is not null||intent.Scope!=ViewScope(scope)||intent.OpaqueCapabilityToken!=cap.OpaqueToken||intent.Action.ToString()!=cap.Action)return;
-        var r=Request(cap.Action,cap.OpaqueToken);snapshot=snapshot with{Capability=null};talk.Visible=false;Issue(NewConfiguredQuest1201Protocol.Execute,r);
+        if(!task.IsOpen||!ScopeCurrent()||scope is null||snapshot?.Capability is not{} cap||pending is not null||intent.QuestId!=1201||intent.PolicySha256!=NewConfiguredQuest1201Protocol.PolicySha256||intent.Scope!=ViewScope(scope)||intent.OpaqueCapabilityToken!=cap.OpaqueToken||intent.Action.ToString()!=cap.Action)return;
+        if(intent.Action==NewQuest1201ViewAction.BeginTalk){BeginTalk();return;}
+        var r=Request(cap.Action,cap.OpaqueToken);snapshot=snapshot with{Capability=null};Issue(NewConfiguredQuest1201Protocol.Execute,r);
     }
     private void BeginTalk()
     {
-        if(!talk.IsVisibleInTree()||talk.Disabled||!ScopeCurrent()||scope is null||snapshot is not{Phase:"Active",Capability:{Action:"BeginTalk"} cap}||pending is not null)return;
-        capabilityAt=clock.GetTimestamp();var r=Request("BeginTalk",cap.OpaqueToken);snapshot=snapshot with{Capability=null};talk.Visible=false;
+        if(!task.IsOpen||!ScopeCurrent()||scope is null||snapshot is not{Phase:"Active",Capability:{Action:"BeginTalk"} cap}||pending is not null)return;
+        capabilityAt=clock.GetTimestamp();var r=Request("BeginTalk",cap.OpaqueToken);snapshot=snapshot with{Capability=null};
         suppress=true;try{task.Close();}finally{suppress=false;}
         dialogue.ExpectPage(new(r.RequestId,scope.CharacterId,ViewScope(scope),NewQuest1201ViewMode.NewExecutionCandidate,true,true),Acknowledge,_=>{if(!suppress)Invalidate();});
         Issue(NewConfiguredQuest1201Protocol.BeginTalk,r);
@@ -115,7 +115,7 @@ public partial class NewConfiguredQuest1201Client:Control
     public void Invalidate(bool notifyServer=true)
     {
         var old=lastIssued;pending=null;lastIssued=null;scope=null;snapshot=null;
-        suppress=true;try{task?.Close();dialogue?.Close();if(talk is not null)talk.Visible=false;}finally{suppress=false;}
+        suppress=true;try{task?.Close();dialogue?.Close();}finally{suppress=false;}
         if(notifyServer&&old is not null&&send is not null)
         {var cancel=old with{RequestId=Next(),ExpectedQuestRevision=-1,ExpectedCheckpoint="",Action="",Capability="",DeliveryId="",PageIndex=0,CompletionNonce="",CancelThroughRequestId=old.RequestId};_=Send(NewConfiguredQuest1201Protocol.Cancel,cancel);}
     }

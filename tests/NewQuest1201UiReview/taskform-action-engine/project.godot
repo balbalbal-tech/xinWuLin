@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Quest1201 original TaskForm isolated harness"
+run/main_scene="res://Quest1201Harness.tscn"
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+[dotnet]
+project/assembly_name="Quest1201Harness"
+[rendering]
+renderer/rendering_method="gl_compatibility"
