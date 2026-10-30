@@ -28,7 +28,8 @@ client.bat -GenericTalkFamily -GenericDeployment config/new-configured-world/tal
 项目根目录只保留 `server.bat` 和 `client.bat` 两个启动入口：先双击 `server.bat`，等待监听成功，再双击 `client.bat`。不再选择菜单；默认就是原菜单 **28** 的当前测试模式：31 图配置＋战斗＋源动作＋手动升级。仍需 Windows x64、.NET 8 SDK 和 Godot 4.6.3 **.NET 版**；首次启动会构建。
 
 - 两端直接调用原 `scripts/Start-ConfiguredWorld.ps1`，固定传入 `-All31Combat -All31SourceMotion -ManualLevel`；没有切到其他开发候选。
-- 仍用默认端口 **9007**、`runtime/saves-new-world-all31-manual-motion-schema5-v1` 和 `all31manuallevel.access-token`；已有同模式存档继续使用，不改名、不清空、不迁移其他旧档。首次角色默认从泉州（地图 25）开始。
+- 默认端口仍为 **9007**，保存目录改为 `runtime/saves-new-world-ordinary-pose-schema11-v1`，令牌文件仍是 `all31manuallevel.access-token`。本版只使用 **schema11 新人物**，不导入、迁移、重置或删除 schema10/更早旧档。首次角色默认从泉州（地图 25）开始。
+- 普通怪受有效非致死攻击后可按 **NEW 临时规则**追击：2 米/秒、每 200 毫秒直线导航步、1.2 米停步、12 米来源出生点范围；堵路或越界停止，不回血、不传送回家。HP/伤害/命中位置由同一存档根维护；重连/切图的新地图轮次重置怪物位置和追击，但不恢复玩家或怪物血量。详见[普通动态位置与追击边界](docs/NEW-ordinary-durable-pose-chase.md)。 编译、组件测试及一个原生地图的真实 TCP 追击/反击/重连测试已通过；场景动画/Windows 实机仍未验证，见[本轮验收范围](docs/qa/ordinary-durable-pose-chase-20261030.md)。
 - 31 图是当前配置范围，不是新增的全图联合验收：该组合此前的实际联合验收只覆盖地图 1/2；临时战斗/手动升级规则不是原 GS 成长与数值恢复。
 - 不要同时启动占用 9007 的旧模式。底层 PowerShell、内部构建/测试助手和历史资料保留；历史文档里已删除的 `Start-*.bat` 仅是旧入口说明，不再是当前启动指引。
 

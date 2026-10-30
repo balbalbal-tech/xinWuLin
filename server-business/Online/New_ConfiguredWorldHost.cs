@@ -265,7 +265,8 @@ public static class NewConfiguredWorldHost
             // Rebind only after every actual roster ACK and concrete combat owner is ready.
             BindInventory();
         }
-        async Task Health(){if(all31 is not null)foreach(var page in all31.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.HealthPage,page,stop);if(combat is not null)foreach(var page in combat.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.HealthPage,page,stop);}
+        async Task OrdinaryPosePages(NewOrdinaryMonsterPosePage[] pages){foreach(var page in pages){NewConfiguredOrdinaryPoseProtocol.Validate(page);await FrameCodec.WriteJsonAsync(stream,NewConfiguredOrdinaryPoseProtocol.State,page,stop);}}
+        async Task Health(){if(all31 is not null)foreach(var page in all31.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.HealthPage,page,stop);if(combat is not null)foreach(var page in combat.Health())await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.HealthPage,page,stop);if(field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryPose){NewOrdinaryMonsterPosePage[] pages;lock(hostGate)pages=ordinaryPose.OrdinaryPoses();await OrdinaryPosePages(pages);}}
         async Task Progress(){if(killQuest is not null)await FrameCodec.WriteJsonAsync(stream,NewConfiguredCombatProtocol.Quest1202Result,killQuest.Progress(),stop);}
         async Task State()=>await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.State,new NewConfiguredWorldState(current),stop);
         async Task PlayerHealthMessage(NewPlayerHealthMessage message){if(mapScopedEnabled)NewConfiguredMapOwnedPlayerHealthProtocol.Validate(message);else NewConfiguredPlayerHealthProtocol.Validate(message);await FrameCodec.WriteJsonAsync(stream,NewConfiguredPlayerHealthProtocol.StateReply,message,stop);}
@@ -275,7 +276,7 @@ public static class NewConfiguredWorldHost
         async Task Reject(string code)=>await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.Rejected,new NewConfiguredWorldRejected(code,current.MapEpoch,current.Revision),stop);
         try
         {
-            await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(true,"",catalog.IdentitySha256,current,npcSource?.IdentitySha256,(save as INewConfiguredQuestPersistence)?.Policy.Sha256,combatMode,registrySha,guide is null?null:NewConfiguredGuide1203Protocol.Mode,guide is null?null:NewConfiguredGuide1203Protocol.PolicyId,guide is null?null:manualSave?.ConnectionGeneration??all31Save?.ConnectionGeneration??current.MapEpoch,all31?.InstanceId,all31?.MapSubsetSha256,manualSave is null?null:NewConfiguredManualLevelProtocol.Mode){OrdinaryReactionMode=manualSave is not null&&!fieldEnabled?NewConfiguredOrdinaryReactionProtocol.Mode:null,OrdinaryReactionCharacterId=manualSave is not null&&!fieldEnabled?manualSave.Aggregate.Read().CharacterId:null,OrdinaryPlayerLifeMode=ordinaryLife is null?null:NewConfiguredOrdinaryPlayerLifeProtocol.Mode,OrdinaryPlayerLifeCharacterId=ordinaryLife is null?null:manualSave!.Aggregate.Read().CharacterId,OrdinaryPlayerLifeConnectionGeneration=ordinaryLife is null?null:manualSave!.ConnectionGeneration,InventoryReadMode=inventoryNegotiated?NewConfiguredInventoryRead.Mode:null,GenericTalkMode=genericMode,GenericTalkBindingIdentity=genericIdentity,PlayerHealthMode=playerHealthEnabled?playerHealthMode:null,PlayerHealthTransferEnabled=playerHealthTransfer?true:null,NpcStatusMode=npcStatusNegotiated?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=fieldMode,FieldAiPolicyIdentity=fieldPolicyIdentity,FieldAiConnectionGeneration=fieldEnabled?manualSave!.ConnectionGeneration:null},stop);
+            await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(true,"",catalog.IdentitySha256,current,npcSource?.IdentitySha256,(save as INewConfiguredQuestPersistence)?.Policy.Sha256,combatMode,registrySha,guide is null?null:NewConfiguredGuide1203Protocol.Mode,guide is null?null:NewConfiguredGuide1203Protocol.PolicyId,guide is null?null:manualSave?.ConnectionGeneration??all31Save?.ConnectionGeneration??current.MapEpoch,all31?.InstanceId,all31?.MapSubsetSha256,manualSave is null?null:NewConfiguredManualLevelProtocol.Mode){OrdinaryPoseMode=ordinaryLife is not null?NewConfiguredOrdinaryPoseProtocol.Mode:null,OrdinaryReactionMode=manualSave is not null&&!fieldEnabled?NewConfiguredOrdinaryReactionProtocol.Mode:null,OrdinaryReactionCharacterId=manualSave is not null&&!fieldEnabled?manualSave.Aggregate.Read().CharacterId:null,OrdinaryPlayerLifeMode=ordinaryLife is null?null:NewConfiguredOrdinaryPlayerLifeProtocol.Mode,OrdinaryPlayerLifeCharacterId=ordinaryLife is null?null:manualSave!.Aggregate.Read().CharacterId,OrdinaryPlayerLifeConnectionGeneration=ordinaryLife is null?null:manualSave!.ConnectionGeneration,InventoryReadMode=inventoryNegotiated?NewConfiguredInventoryRead.Mode:null,GenericTalkMode=genericMode,GenericTalkBindingIdentity=genericIdentity,PlayerHealthMode=playerHealthEnabled?playerHealthMode:null,PlayerHealthTransferEnabled=playerHealthTransfer?true:null,NpcStatusMode=npcStatusNegotiated?NewNpcQuestStatusProtocol.Profile:null,FieldAiMode=fieldMode,FieldAiPolicyIdentity=fieldPolicyIdentity,FieldAiConnectionGeneration=fieldEnabled?manualSave!.ConnectionGeneration:null},stop);
             await Roster();await Health();await Progress();await State();await PlayerHealthSnapshot();await OrdinaryLifeSnapshot();pending=FrameCodec.ReadAsync(stream,lifetime.Token);
             while(!stop.IsCancellationRequested)
             {
@@ -362,7 +363,7 @@ public static class NewConfiguredWorldHost
                             var move=Read<NewConfiguredWorldMoveRequest>(packet);
                             if(move.MapEpoch!=current.MapEpoch||move.Revision!=current.Revision)throw new InvalidOperationException("configured_world_stale_scope");
                             var route=catalog.FindAuthoritativePath(current.ClientMapId,current.X,current.Z,move.TargetX,move.TargetZ)??throw new InvalidOperationException("configured_world_no_path");
-                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();path.Clear();foreach(var point in route)path.Enqueue(point);current=current with{Revision=checked(current.Revision+1)};}await State();
+                            lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();path.Clear();foreach(var point in route)path.Enqueue(point);current=current with{Revision=checked(current.Revision+1)};}await State();if(ordinaryLife is not null)await Health();
                         }
                         else if(packet.Opcode==NewConfiguredWorldContract.TravelRequest)
                         {
@@ -555,10 +556,12 @@ public static class NewConfiguredWorldHost
                 if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
                 if(ordinaryLife is not null&&field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryCounter)
                 {
-                    NewOrdinaryPlayerLifeMessage? damage;
+                    NewOrdinaryPlayerLifeMessage? damage;NewOrdinaryMonsterPosePage[] poses;
                     lock(hostGate)
                     {
-                        damage=ordinaryCounter.TryOrdinaryRetaliation(ordinaryLife,Environment.TickCount64);
+                        long tick=Environment.TickCount64;poses=ordinaryCounter.TickOrdinaryChase(tick);
+                        if(poses.Length>0){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}
+                        damage=ordinaryCounter.TryOrdinaryRetaliation(ordinaryLife,tick);
                         if(damage is not null)
                         {
                             // Damage commits revoke durable capability roots; immediately retire visible operation grants too.
@@ -566,6 +569,7 @@ public static class NewConfiguredWorldHost
                             if(damage.State.Hp==0)path.Clear();
                         }
                     }
+                    await OrdinaryPosePages(poses);
                     if(damage is not null)await OrdinaryLifeMessage(damage);
                 }
                 if(field is not null)

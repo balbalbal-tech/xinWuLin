@@ -1,0 +1,89 @@
+{
+  "status": "PASS_FRESH_STATIC_CONTROL_BYTES",
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "companions": {
+    "command-producer-companion": {
+      "status": "PASS",
+      "newCompiledWrapperFdes": 9,
+      "newCompiledWrapperSourceBytes": 1093,
+      "identityAliasFdes": 1,
+      "identityAliasBytes": 61,
+      "exactReusedHelperFdes": 2,
+      "exactReusedHelperBytes": 97,
+      "totalFdes": 12,
+      "totalSourceBytes": 1251,
+      "conditionalBranches": 30,
+      "callSites": 15,
+      "criticalInstructions": 86,
+      "callerSlices": 2,
+      "callerBytes": 22,
+      "unexpandedRequiredFdes": 3,
+      "unexpandedRequiredBytes": 3363,
+      "pool61ByteIdentity": true,
+      "rejectedGateEaxOneInstructionsPinned": true,
+      "requiredBoundarySignatures": 25,
+      "reusedSourceFiles": 3,
+      "rootRelocationsVerified": true,
+      "nativeSuccessReturnAsserted": false,
+      "actualConsumptionOrSkillExecutionAsserted": false,
+      "originalExecuted": false,
+      "originalEmulated": false,
+      "productionAdapterProvided": false
+    },
+    "command-validation-companion": {
+      "status": "PASS",
+      "newCompiledWrapperFdes": 4,
+      "newCompiledWrapperSourceBytes": 1882,
+      "exactReusedHelperFdes": 8,
+      "exactReusedHelperBytes": 543,
+      "totalFdes": 12,
+      "totalSourceBytes": 2425,
+      "conditionalBranches": 71,
+      "callSites": 36,
+      "criticalInstructions": 64,
+      "callerSlices": 1,
+      "callerBytes": 48,
+      "unexpandedRequiredFdes": 11,
+      "unexpandedRequiredBytes": 5239,
+      "requiredBoundarySignatures": 35,
+      "reusedSourceFiles": 10,
+      "rootRelocationsVerified": 6,
+      "opaqueFixedAddressTokenPinned": true,
+      "gateCanonicalZeroOneReturnProjection": true,
+      "producerSuccessReturnAsserted": false,
+      "actualMovementOrSkillExecutionAsserted": false,
+      "originalExecuted": false,
+      "originalEmulated": false,
+      "productionAdapterProvided": false
+    }
+  },
+  "additionalCodeSpans": 11,
+  "additionalCodeBytes": 2882,
+  "additionalAsmBytesCompared": 2882,
+  "dataTables": 2,
+  "dataBytes": 496,
+  "initializedRegistryIdentityAndEscapeRequestIncluded": true,
+  "verifiedInputs": [
+    {
+      "path": "gs-ai/command-producer-companion/verify_source.py",
+      "sha256": "b85443f119bdca5ebbcfa742706d76cf12b50491a181bc0f60f5b95f0f4bbe12"
+    },
+    {
+      "path": "gs-ai/command-validation-companion/verify_source.py",
+      "sha256": "07732ca3eb9c00e460777a316df03c5bb10d60e168e44594a4585e6e793f6486"
+    },
+    {
+      "path": "gs-ai/scheduler-position-escape-switch-20261029/evidence/initialized-original.asm",
+      "sha256": "c131fccabe388b5cdc2ae860a8dbd2af32a4694bee4a1ef9ce4e324fa1a527b5"
+    },
+    {
+      "path": "gs-chase-disengage-boundaries-20261029/original.asm",
+      "sha256": "3e0ece4edafbd0dcd3ae8c3d2aee3735be3e1cb3720c841de5c9c1c88cc43705"
+    }
+  ],
+  "originalExecuted": false,
+  "originalEmulated": false,
+  "productionAdapterProvided": false,
+  "nativeRuntimeReachabilityProved": false,
+  "fullEscapeTickImplemented": false
+}

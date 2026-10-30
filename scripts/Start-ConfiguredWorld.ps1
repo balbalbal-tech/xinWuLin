@@ -307,7 +307,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map-bundle-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map-bundle-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-ordinary-player-life-schema10-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map-bundle-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map-bundle-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-ordinary-pose-schema11-v1' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -335,25 +335,25 @@ if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-sour
 if (-not $SaveDirectory) { $SaveDirectory = Join-Path $Root $DefaultSave }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 if ($FieldAiV2) {
-    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1')) {
+    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-ordinary-pose-schema11-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1')) {
         $oldSavePath = [IO.Path]::GetFullPath((Join-Path $Root $oldDefault))
         if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$oldSavePath.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field v2 cannot use a prior ordinary/v1 default save. Select a new policy-bound directory; no migration or reset.' }
     }
 }
 if ($FieldAiV3) {
-    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1','runtime/saves-new-world-map3-prototype-field-v2-schema5','runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5')) {
+    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-ordinary-pose-schema11-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1','runtime/saves-new-world-map3-prototype-field-v2-schema5','runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5')) {
         $oldSavePath = [IO.Path]::GetFullPath((Join-Path $Root $oldDefault))
         if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$oldSavePath.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field v3 cannot use a prior ordinary/v1/v2 default save. Select a new policy-bound directory; no migration or reset.' }
     }
 }
 if ($FieldAiV4) {
-    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1','runtime/saves-new-world-map3-prototype-field-v2-schema5','runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5','runtime/saves-new-world-map3-full-roster-v3-schema5','runtime/saves-new-world-map3-full-roster-v3-player-health-schema5')) {
+    foreach ($oldDefault in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-ordinary-pose-schema11-v1','runtime/saves-new-world-map3-field-runtime-schema5-v1','runtime/saves-new-world-map3-player-health-schema5-v1','runtime/saves-new-world-map3-prototype-field-v2-schema5','runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5','runtime/saves-new-world-map3-full-roster-v3-schema5','runtime/saves-new-world-map3-full-roster-v3-player-health-schema5')) {
         $oldSavePath = [IO.Path]::GetFullPath((Join-Path $Root $oldDefault))
         if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$oldSavePath.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field v4 cannot use a prior ordinary/v1/v2/v3 default save. Select a new policy-bound directory; no migration or reset.' }
     }
 }
 if ($FieldAi) {
-    foreach ($ordinaryRelative in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1')) {
+    foreach ($ordinaryRelative in @('runtime/saves-new-world-all31-manual-motion-schema5-v1','runtime/saves-new-world-ordinary-player-life-schema10-v1','runtime/saves-new-world-ordinary-pose-schema11-v1')) {
         $ordinaryManualSave = [IO.Path]::GetFullPath((Join-Path $Root $ordinaryRelative))
         if ([string]::Equals($SaveDirectory.TrimEnd([char[]]'\/'),$ordinaryManualSave.TrimEnd([char[]]'\/'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Field AI cannot use an ordinary default manual-level save directory. Select a separate field directory; no migration or reset is performed.' }
     }
@@ -420,7 +420,7 @@ if ($KillTask) {
     Write-Host "Kill packet: $KillSource"
 }
 if ($ManualLevel) {
-    if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $KillTask -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW ordinary player life: fresh schema10 durable HP/life with source motion; reconnect preserves health. Existing saves are not imported, migrated or reset.' }
+    if (-not $GenericTalk1204 -and -not $GenericTalkFamily -and -not $KillTask -and -not $FieldAi -and -not $FieldAiV2 -and -not $FieldAiV3 -and -not $FieldAiV4) { Write-Host 'NEW ordinary pose/chase: fresh schema11 durable HP/life/pose, 2m/s direct-navstep, 1.2m stop, 12m leash, blocked stop/no heal; reconnect preserves health. Existing saves are not imported, migrated or reset.' }
     Write-Host 'Temporary explicit per-level XP deduction, NOT original GS XP-growth recovery. Derived level does not change creation level1, HP, attributes, class growth, skills or existing combat balance.'
 }
 if ($Quest1201) {

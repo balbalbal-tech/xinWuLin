@@ -39,7 +39,9 @@ public partial class NewQuest1201ConditionDialogueView : Control
     {
         if (IsOpen) Dismiss(NewQuest1201DialogueDismissal.Replaced);
         model.Expect(request, acknowledge is not null, cancel is not null);
-        ackSink = acknowledge; cancelSink = cancel; MouseFilter = MouseFilterEnum.Stop;
+        // No source panel exists while waiting: do not leave an invisible full-screen mouse blocker
+        // over explicit reconnect/quit. IsOpen still makes Main reject world actions until resolved.
+        ackSink = acknowledge; cancelSink = cancel; MouseFilter = MouseFilterEnum.Ignore;
     }
     public bool Show(NewQuest1201TalkEnvelope envelope, NewQuest1201ViewScope current)
     {
@@ -48,6 +50,7 @@ public partial class NewQuest1201ConditionDialogueView : Control
         try
         {
             NewQuest1201ConditionAssets.Ensure(); ClearPanel();
+            MouseFilter = MouseFilterEnum.Stop;
             var panel = SourcePrefabView.Create(this, "LegacyDialogueForm", true);
             panel.Name = "NewQuest1201ConditionSourcePanel"; panel.ShowRoot(); panel.SetLegacyLayerOffset(1100);
             panel.SetMeta("new_condition_dialogue", true);

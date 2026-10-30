@@ -1,0 +1,28 @@
+--- ../escape-request-queue-same-backing-20261029/src/EscapeRequestBackingAdapter.cs
++++ src/EscapeRequestBackingAdapter.cs
+@@ -11,12 +11,14 @@
+     ICommandRoots, IValidationRoots, IValidationNative, IValidationMemory
+ {
+     readonly Fixture f;
++    readonly bool recoveredSkillType;
+     readonly CommandProducerCore producer;
+     readonly ValidationCore validation;
+     readonly Dictionary<Actor, ActorView> views = new();
+-    public EscapeRequestBackingAdapter(Fixture fixture)
++    public EscapeRequestBackingAdapter(Fixture fixture,bool recoveredSkillType=false)
+     {
+         f=fixture;
++        this.recoveredSkillType=recoveredSkillType;
+         validation=new(this,this,this,f);
+         producer=new(this,this);
+     }
+@@ -97,7 +99,8 @@
+     public object? ReadWorldSetRootAddress()=>f.M.ReadU64(0x1e8df68);
+     ICommandSkillManager ICommandRoots.ReadSkillManager()=>throw Required("CommandSkillManager");
+     IValidationSkillManager IValidationRoots.ReadSkillManager()
+-    { _=f.M.ReadU64(0x1e8d920);return new RequiredSkillManager(); }
++    { ulong manager=f.M.ReadU64(0x1e8d920);return recoveredSkillType
++        ? new SameBackingSkillTypeManager(f.M,manager) : new RequiredSkillManager(); }
+     sealed class RequiredSkillManager:IValidationSkillManager
+     { public int Query5D7250(int id)=>throw Required($"Query5D7250({id})"); }
+     public IPredicatePoolImage? ReadActorPool12A9E8()=>f.Uid.ReadActorPool641938();

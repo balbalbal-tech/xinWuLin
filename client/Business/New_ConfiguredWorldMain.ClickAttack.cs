@@ -24,7 +24,8 @@ public partial class NewConfiguredWorldMain
  }
  private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)
  {
-  x=z=0;if(!FieldAiAttackPose(entity,out long? revision))return false;
+  x=z=0;if(ordinaryPoseNegotiated)return OrdinaryClickAttackPosition(entity,life,out x,out z);
+  if(!RuntimeAttackPose(entity,out long? revision))return false;
   if(revision is null){if(all31MapRegistry is null||!all31MapRegistry.Candidates.TryGetValue(entity,out var source))return false;x=source.X;z=source.Z;return true;}
   if(options?.FieldAiV4Enabled==true&&CurrentFieldAiV4Scope is{} v4)return fieldAiV4.TryPosition(generation,v4,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
   if(options?.FieldAiV3Enabled==true&&CurrentFieldAiV3Scope is{} v3)return fieldAiV3.TryPosition(generation,v3,entity,life.Generation,life.TargetRevision,FieldAiNow,out x,out z);
@@ -63,3 +64,4 @@ public partial class NewConfiguredWorldMain
  private void ObserveClickAttackResult(NewConfiguredAll31AttackResult result)
  {if(!clickAttack.Active)return;clickAttack.Result(result.RequestSequence,result.Code=="Committed");if(!clickAttack.Active)clickAttackGoal=null;}
 }
+

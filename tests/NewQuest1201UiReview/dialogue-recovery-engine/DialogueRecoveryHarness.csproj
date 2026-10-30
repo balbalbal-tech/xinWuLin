@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><SourceRoot Condition="'$(SourceRoot)' == ''">../../..</SourceRoot><ReferenceRoot Condition="'$(ReferenceRoot)' == ''">$(SourceRoot)</ReferenceRoot><AssetRoot Condition="'$(AssetRoot)' == ''">$(SourceRoot)/client/assets/ui/source</AssetRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)/client/UI/NewQuest1201ConditionDialogueView.cs" />
+    <Compile Include="$(ReferenceRoot)/client/UI/NewQuest1201ConditionModel.cs;$(ReferenceRoot)/client/UI/NewQuest1201ViewModel.cs;$(ReferenceRoot)/client/UI/NewQuest1201ConditionAssets.cs" />
+    <Compile Include="$(ReferenceRoot)/client/UI/SourcePrefabView*.cs;$(ReferenceRoot)/client/UI/SourceScrollRegion.ButtonDrag.cs;$(ReferenceRoot)/client/UI/SourceUiResourceAssets.cs;$(ReferenceRoot)/client/UI/SourceUiPngInput.cs;$(ReferenceRoot)/client/UI/SourceFonts.cs;$(ReferenceRoot)/client/UI/SourceIcons.cs;$(ReferenceRoot)/client/UI/Ui.cs;$(ReferenceRoot)/client/World/AssetFile.cs" />
+    <Compile Include="DialogueRecoveryHarness.cs" />
+    <SourceAsset Include="$(AssetRoot)/LegacyDialogueForm.json;$(AssetRoot)/NPCduihua_bg02_f7a14d2dce.png;$(AssetRoot)/UI_BG_2_75b384c0e0.png;$(AssetRoot)/UTM CAFETA_115_04d2424978.ttf;$(AssetRoot)/simhei_aa4560dd8f.ttf" />
+  </ItemGroup>
+  <Target Name="CopySourceAssets" BeforeTargets="BeforeBuild"><MakeDir Directories="assets/ui/source" /><Copy SourceFiles="@(SourceAsset)" DestinationFolder="assets/ui/source" SkipUnchangedFiles="true" /></Target>
+</Project>

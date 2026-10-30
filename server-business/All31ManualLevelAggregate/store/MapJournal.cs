@@ -6,10 +6,13 @@ using XinWuLin.NewQuest1201.Persistence;
 namespace XinWuLin.All31ManualLevel.Persistence;
 public sealed record TrustedCombatContext(string CharacterId,long ConnectionGeneration,QuestWorldPosition Position,bool Alive);
 /// <summary>Server-only owned context. Construct via PrepareMapEntry; never deserialize.</summary>
-public sealed class MapJournal:IRuntimePoseCombatJournal,IDisposable
+public sealed class MapJournal:IRuntimePoseCombatJournal,IOrdinaryPoseCombatJournal,IDisposable
 {
  internal readonly FreshCombatQuestStore Store;internal readonly AggregateLease Owner;internal readonly CombatQuestSnapshot Expected;internal readonly Func<TrustedCombatContext> Context;internal readonly IServerHitGeometry Geometry;internal readonly TrustedCombatContext Entry;internal bool Entered,Retired;
  public IServerRuntimeTargetPose? RuntimePoseSource{get;}
+ public bool UsesOrdinaryTargetPoses=>Store.UsesOrdinaryTargetPoses;
+ public void BindOrdinaryCore(WorldCombatCore owner)=>Store.BindOrdinaryCore(this,owner);
+ public RuntimeTargetPoseObservation CaptureOrdinaryPose(RuntimeTargetPoseQuery query)=>Store.CaptureOrdinaryPose(this,query);
  internal WorldCombatCore? RuntimeCore;internal readonly PrototypeRuntimePolicy? OwnedPrototypePolicy;
  public void BindRuntimeCore(WorldCombatCore owner)=>Store.BindRuntimeCore(this,owner);
  internal MapJournal(FreshCombatQuestStore s,AggregateLease owner,CombatQuestSnapshot expected,Func<TrustedCombatContext> context,IServerHitGeometry geometry,TrustedCombatContext entry,IServerRuntimeTargetPose? poses=null,PrototypeRuntimePolicy? prototypePolicy=null){OwnedPrototypePolicy=prototypePolicy;RuntimePoseSource=poses;Store=s;Owner=owner;Expected=expected;Context=context;Geometry=geometry;Entry=entry;}
@@ -62,6 +65,13 @@ public sealed partial class FreshCombatQuestStore
    if(current.PlayerLife?.Hp==0||!context.Alive)throw Conflict("ordinary_player_dead_attack");
    var target=p.After.Targets.Single(x=>x.Identity.EntityId==p.EntityId);var expected=current;double tx=target.Identity.X,tz=target.Identity.Z;
    RuntimeTargetPoseQuery? query=null;
+   if(UsesOrdinaryTargetPoses)
+   {
+    query=new(j.RuntimeCore??throw Conflict("ordinary_core_binding_missing"),p.After.InstanceId,p.After.MapId,p.After.MapEpoch,current.Combat!.Targets.Single(t=>t.Identity.EntityId==target.Identity.EntityId));
+    var observed=CaptureOrdinaryPose(j,query);
+    if(p.RuntimeHit is null||observed!=p.RuntimeHit.Target||p.RuntimeHit.OwnerWorldRevision!=context.Position.Revision||p.RuntimeHit.OwnerX!=context.Position.X||p.RuntimeHit.OwnerZ!=context.Position.Z)throw Conflict("ordinary_hit_pose_changed");
+    tx=observed.X;tz=observed.Z;
+   }
    if(HasRuntimeTargetPoses)
    {
     if(j.RuntimePoseSource is null||p.RuntimeHit is null)throw Conflict("runtime_hit_accessor_required");
@@ -70,7 +80,7 @@ public sealed partial class FreshCombatQuestStore
     if(!(j.OwnedPrototypePolicy?.PoseValid(query,observed)??FieldRuntimeCombatPolicy.PoseValid(query,observed))||observed!=p.RuntimeHit.Target)throw Conflict("runtime_hit_pose_changed");tx=observed.X;tz=observed.Z;
    }
    bool admitted=j.Geometry.Admits(new(p.After.MapId,p.After.MapEpoch,context.Position.X,context.Position.Z,tx,tz));
-   if(query is not null&&j.RuntimePoseSource!.Capture(query)!=p.RuntimeHit!.Target)throw Conflict("runtime_hit_pose_changed_after_geometry");
+   if(query is not null&&(UsesOrdinaryTargetPoses?CaptureOrdinaryPose(j,query):j.RuntimePoseSource!.Capture(query))!=p.RuntimeHit!.Target)throw Conflict("runtime_hit_pose_changed_after_geometry");
    RequireLease(j.Owner);
    if(!admitted||j.Context()!=context||current!=expected||j.Retired||!ReferenceEquals(j,activeMapJournal))throw Conflict("geometry_or_context_changed");
   }
@@ -80,13 +90,13 @@ public sealed partial class FreshCombatQuestStore
    var t=p.After.Targets.Single(x=>x.Identity.EntityId==p.EntityId);if(progress.Deaths.Any(x=>x.DeathId==p.DeathId))throw Conflict("death_replay");bool eligible=p.After.MapId==1&&t.Identity.PrototypeId==1087&&progress.Phase==KillQuestPhase.Active&&progress.Count<3&&progress.AcceptedAtStoreRevision is long accepted&&accepted<=current.StoreRevision&&current.Quest.Phase==QuestPhase.Completed;
    var d=new ConsumedDeath(p.DeathId,p.After.MapId,p.After.InstanceId,t.Identity.EntityId,t.Identity.SpawnId,t.Generation,t.Identity.BinarySpawnRowSha256,t.Identity.CanonicalDecodedSpawnSha256,p.MutationSha256,p.After.Revision,current.StoreRevision+1,eligible,eligible?progress.AcceptedAtStoreRevision!.Value:-1);int count=progress.Count+(eligible?1:0);progress=progress with{Deaths=progress.Deaths.Add(d),Count=count,Phase=eligible&&count==3?KillQuestPhase.Ready:progress.Phase};
   }
-  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration,allowDead:p.Kind is "Genesis" or "Resume" or "Respawn");leaseConnectionGeneration=context.ConnectionGeneration;
+  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration,allowDead:p.Kind is "Genesis" or "Resume" or "Respawn",ordinaryPoses:OrdinaryPosesAfterCombat(p));leaseConnectionGeneration=context.ConnectionGeneration;
   if(activeMapJournal is not null&&!ReferenceEquals(activeMapJournal,j))activeMapJournal.Retired=true;activeMapJournal=j;j.Entered=true;
   return new(JournalStatus.Committed,p.MutationSha256,p.AfterCheckpoint);
  }
- private static void ValidateReceiptShape(CombatMutation p,bool field,PrototypeRuntimePolicy? prototypePolicy=null)
+ private static void ValidateReceiptShape(CombatMutation p,bool field,PrototypeRuntimePolicy? prototypePolicy=null,bool ordinary=false)
  {
-  var a=p.After;if(!(prototypePolicy?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,field)))throw Conflict("saved_runtime_hit_shape");
+  var a=p.After;if(!(ordinary?OrdinaryRuntimeCombatPolicy.HitShapeValid(p):(prototypePolicy?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,field))))throw Conflict("saved_runtime_hit_shape");
   if(p.Kind=="Genesis"){if(p.BeforeCheckpoint!=""||p.BeforeRevision!=0||a.Revision!=0||p.ObservedAtMilliseconds!=0)throw Conflict("saved_genesis_shape");}
   else if(!Hash(p.BeforeCheckpoint)||p.BeforeRevision!=a.Revision-1||p.BeforeRevision<0)throw Conflict("saved_before_shape");
   if(p.Kind=="Damage")
@@ -97,10 +107,10 @@ public sealed partial class FreshCombatQuestStore
   else if(p.EntityId is not null||p.Damage!=0||p.KillerCharacterId is not null||p.DeathId is not null)throw Conflict("saved_non_damage_shape");
   if(p.Kind=="Respawn"&&!a.Targets.Any(t=>t.Generation>1&&t.Hp==100))throw Conflict("saved_respawn_shape");
  }
- private static void ValidatePartitions(ImmutableSortedDictionary<uint,CombatMutation> maps,CombatSnapshot? active,QuestWorldPosition position,All31Registry registry,string character,ImmutableSortedDictionary<uint,CombatMutation>? previous=null,bool field=false,PrototypeRuntimePolicy? prototypePolicy=null,MapScopedRuntimePolicySet? mapPolicies=null)
+ private static void ValidatePartitions(ImmutableSortedDictionary<uint,CombatMutation> maps,CombatSnapshot? active,QuestWorldPosition position,All31Registry registry,string character,ImmutableSortedDictionary<uint,CombatMutation>? previous=null,bool field=false,PrototypeRuntimePolicy? prototypePolicy=null,MapScopedRuntimePolicySet? mapPolicies=null,bool ordinary=false)
  {
   if(maps is null||maps.Count>31||maps.Values.Select(x=>x.After.MapEpoch).Distinct().Count()!=maps.Count||maps.Values.Select(x=>x.After.InstanceId).Distinct(StringComparer.Ordinal).Count()!=maps.Count)throw Conflict("map_partition_shape");
-  foreach(var pair in maps){var selectedPolicy=SelectMapPolicy(pair.Key,prototypePolicy,mapPolicies);var p=pair.Value;if(previous is not null&&previous.TryGetValue(pair.Key,out var old)&&ReferenceEquals(p,old))continue;if(p is null||p.After.MapId!=pair.Key||p.ObservedAtMilliseconds<Math.Max(0,p.After.LastAcceptedAttackAtMilliseconds)||p.ObservedAtMilliseconds>NewCombatPolicy.MaximumLogicalMilliseconds||p.AfterCheckpoint!=NewCombatPolicy.Hash(p.After)||p.MutationSha256!=NewCombatPolicy.Hash(p with{MutationSha256=""})||!Id(p.TransactionId)||p.Kind is not ("Genesis" or "Resume" or "Damage" or "Respawn"))throw Conflict("map_partition_receipt");ValidateCombatState(p.After,registry,character,position,field,selectedPolicy);ValidateReceiptShape(p,field,selectedPolicy);}
+  foreach(var pair in maps){var selectedPolicy=SelectMapPolicy(pair.Key,prototypePolicy,mapPolicies);var p=pair.Value;if(previous is not null&&previous.TryGetValue(pair.Key,out var old)&&ReferenceEquals(p,old))continue;if(p is null||p.After.MapId!=pair.Key||p.ObservedAtMilliseconds<Math.Max(0,p.After.LastAcceptedAttackAtMilliseconds)||p.ObservedAtMilliseconds>NewCombatPolicy.MaximumLogicalMilliseconds||p.AfterCheckpoint!=NewCombatPolicy.Hash(p.After)||p.MutationSha256!=NewCombatPolicy.Hash(p with{MutationSha256=""})||!Id(p.TransactionId)||p.Kind is not ("Genesis" or "Resume" or "Damage" or "Respawn"))throw Conflict("map_partition_receipt");ValidateCombatState(p.After,registry,character,position,field,selectedPolicy);ValidateReceiptShape(p,field,selectedPolicy,ordinary);}
   if(active is null?maps.Count!=0:!maps.TryGetValue((uint)position.MapId,out var saved)||active.MapEpoch!=position.MapEpoch||!ReferenceEquals(active,saved.After))throw Conflict("active_map_projection");
  }
 }

@@ -27,7 +27,7 @@ public partial class NewConfiguredWorldMain
         bool world=BasicAttackOwner is not null&&all31MapRegistry is not null&&presentation is not null;
         return new NewConfiguredBasicAttackGate(options?.All31CombatEnabled==true,connection.Connected,ready,PlayerHealthAllowsAction,world,
             all31MapRegistry?.Candidates.ContainsKey(entity)==true,all31Client.Ready,BasicAttackTextFocused,travelSent||commandRevision is not null||queuedMove is not null,
-            BasicAttackModalOpen,npcClient.Pending is not null,world&&FieldAiAttackPose(entity,out _)).Allows;
+            BasicAttackModalOpen,npcClient.Pending is not null,world&&RuntimeAttackPose(entity,out _)).Allows;
     }
     private void RefreshBasicAttackBar()
     {
@@ -50,3 +50,4 @@ public partial class NewConfiguredWorldMain
         AttackSelectedBasicTarget();GetViewport().SetInputAsHandled();return true;
     }
 }
+

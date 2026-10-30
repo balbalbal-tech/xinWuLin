@@ -3,7 +3,7 @@ using XinWuLin.All31Combat;
 using XinWuLin.All31ManualLevel.Persistence;
 using XinWuLin.All31SourceMonsters;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
-public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession,INewConfiguredInventoryReaderFactory
+public sealed partial class NewConfiguredManualLevelCombatSession:INewConfiguredAll31CombatSession,INewConfiguredInventoryReaderFactory
 {
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly Func<NewConfiguredWorldPosition> position;
  readonly NewConfiguredWorldCatalog catalog;
@@ -59,12 +59,13 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
    var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
    if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){retaliator=null;return null;}
    if(monotonicMilliseconds<selected.NextAt)return null;
-   var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=target.Identity.X-p.X,dz=target.Identity.Z-p.Z;
-   if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,target.Identity.X,target.Identity.Z,p.X,p.Z))return null;
+   var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
+   var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=pose.X-p.X,dz=pose.Z-p.Z;
+   if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,pose.X,pose.Z,p.X,p.Z))return null;
    // The original current journal, root and actual live target remain required; no client damage input.
    _=TalkFamilyOwnedJournal;save.Commit(p);
    double? directionX=null,directionZ=null;
-   if(NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
+   if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
    var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage,directionX,directionZ);
    var message=life.Damage(permit);
    retaliator=message.State.Hp==0?null:(selected.EntityId,selected.Generation,selected.PlayerLife,checked(monotonicMilliseconds+policy.CooldownMilliseconds));return message;
@@ -83,16 +84,23 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
   lock(gate){pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
    if(!OwnerAlive)return Result("Rejected:player_dead");
-   save.Commit(p);Refresh();var outcome=core.Attack(owner,new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision));
+   if(HasOrdinaryPose&&r.RuntimePoseRevision is not >0)return Result("Rejected:ordinary_pose_required");
+   save.Commit(p);Refresh();var intent=new AttackIntent(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision);
+   var outcome=HasOrdinaryPose?core.AttackAtRuntimePose(owner,intent,r.RuntimePoseRevision!.Value):core.Attack(owner,intent);
    // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
    if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
    {
     var player=save.Aggregate.Read().PlayerLife;
     if(player is {Hp:>0}&&(retaliator is not{} existing||existing.EntityId!=target.Identity.EntityId||existing.Generation!=target.Generation||existing.PlayerLife!=player.LifeSequence))
-     retaliator=(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(Environment.TickCount64+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds));
+    {
+     StopOrdinaryChase();
+     long now=Environment.TickCount64;retaliator=(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds));
+     nextOrdinaryChaseAt=checked(now+OrdinaryChaseTickMilliseconds);
+    }
     var snapshot=core.Snapshot();
     // This world owns exactly one authenticated character. No client chooses a target or supplies its coordinates.
-    if(NewConfiguredOrdinaryReactionSource.TryDirection(target.Identity.X,target.Identity.Z,p.X,p.Z,out var dx,out var dz))pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
+    var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
+    if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var dx,out var dz))pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
    }
    return Result(outcome.Code);
    NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
@@ -115,8 +123,9 @@ public sealed class NewConfiguredManualLevelCombatSession:INewConfiguredAll31Com
   }).ToArray();if(seen!=targets.Count)throw new InvalidDataException("all31_roster_missing");return result;}
  }
  public void Dispose(){lock(gate){retaliator=null;core.Dispose();journal.Dispose();}}
- sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
+ sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
  {
+  public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}
   public bool Admits(HitSegment s){var p=position();if(p.ClientMapId!=s.MapId||p.RuntimeMapId!=1_000_000+s.MapId||p.MapEpoch!=s.MapEpoch||p.X!=s.OwnerX||p.Z!=s.OwnerZ)return false;return catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}
  }
 }

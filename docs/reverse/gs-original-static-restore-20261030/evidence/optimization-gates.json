@@ -1,0 +1,34 @@
+[
+  {
+    "script": "restore_pinned_elf.py",
+    "mode": "-O",
+    "exitCode": 1,
+    "stdoutEmpty": true,
+    "expectedGateObserved": true,
+    "outputNotCreated": true
+  },
+  {
+    "script": "restore_pinned_elf.py",
+    "mode": "PYTHONOPTIMIZE=1",
+    "exitCode": 1,
+    "stdoutEmpty": true,
+    "expectedGateObserved": true,
+    "outputNotCreated": true
+  },
+  {
+    "script": "verify_restored_controls.py",
+    "mode": "-O",
+    "exitCode": 1,
+    "stdoutEmpty": true,
+    "expectedGateObserved": true,
+    "outputNotCreated": true
+  },
+  {
+    "script": "verify_restored_controls.py",
+    "mode": "PYTHONOPTIMIZE=1",
+    "exitCode": 1,
+    "stdoutEmpty": true,
+    "expectedGateObserved": true,
+    "outputNotCreated": true
+  }
+]

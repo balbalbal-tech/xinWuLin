@@ -22,6 +22,7 @@ public sealed record CombatSnapshot(string PolicyId,string InstanceId,uint MapId
 public sealed record AttackIntent(long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,uint EntityId,long Generation,long TargetRevision);
 public sealed record HitSegment(uint MapId,long MapEpoch,double OwnerX,double OwnerZ,double TargetX,double TargetZ);
 public interface IServerHitGeometry { bool Admits(HitSegment serverDerivedSegment); }
+public interface IServerOrdinaryMovementGeometry { bool AdmitsOrdinaryStep(HitSegment serverDerivedStep); }
 public enum JournalStatus { Committed,Rejected,OutcomeUnknown }
 public sealed record JournalAcknowledgement(JournalStatus Status,string MutationSha256,string Checkpoint);
 public sealed record CombatMutation(string Kind,string TransactionId,string BeforeCheckpoint,long BeforeRevision,
@@ -40,6 +41,32 @@ public sealed record RuntimeTargetPoseObservation(string InstanceId,uint MapId,l
 public sealed record RuntimeHitObservation(string PolicyId,long OwnerWorldRevision,double OwnerX,double OwnerZ,RuntimeTargetPoseObservation Target);
 // Trusted server-owned live pose source, never constructed from packet coordinates.
 public interface IServerRuntimeTargetPose { RuntimeTargetPoseObservation Capture(RuntimeTargetPoseQuery query); }
+// Implemented by the schema11 ordinary aggregate, not an external Field pose provider.
+public interface IOrdinaryPoseCombatJournal:ICombatJournalRecovery
+{
+ bool UsesOrdinaryTargetPoses {get;}
+ void BindOrdinaryCore(WorldCombatCore owner);
+ RuntimeTargetPoseObservation CaptureOrdinaryPose(RuntimeTargetPoseQuery query);
+}
+public static class OrdinaryRuntimeCombatPolicy
+{
+ public const string Id="NEW-all31-ordinary-owned-pose-hit-v1";
+ public const double MaximumLeash=12,MaximumStep=0.75;
+ public const int MaximumOverrides=960,MaximumBatch=16;
+ public static bool PoseValid(RuntimeTargetPoseQuery q,RuntimeTargetPoseObservation? p)
+ {
+  var t=q.Target;var r=t.Identity;
+  if(p is null||q.MapId!=r.MapId||p.InstanceId!=q.InstanceId||p.MapId!=q.MapId||p.MapEpoch!=q.MapEpoch||p.EntityId!=r.EntityId||p.Generation!=t.Generation||p.TargetRevision!=t.Revision||p.PoseRevision<1||!FieldRuntimeCombatPolicy.Finite(p.X)||!FieldRuntimeCombatPolicy.Finite(p.Z))return false;
+  double dx=p.X-r.X,dz=p.Z-r.Z;return dx*dx+dz*dz<=MaximumLeash*MaximumLeash;
+ }
+ public static bool HitShapeValid(CombatMutation p)
+ {
+  if(p.Kind!="Damage")return p.RuntimeHit is null;
+  var h=p.RuntimeHit;if(h is null||h.PolicyId!=Id||h.OwnerWorldRevision<1||!FieldRuntimeCombatPolicy.Finite(h.OwnerX)||!FieldRuntimeCombatPolicy.Finite(h.OwnerZ)||p.EntityId is not uint id)return false;
+  var t=p.After.Targets.SingleOrDefault(t=>t.Identity.EntityId==id);if(t is null||!PoseValid(new(null!,p.After.InstanceId,p.After.MapId,p.After.MapEpoch,t with{Revision=t.Revision-1}),h.Target))return false;
+  double dx=h.OwnerX-h.Target.X,dz=h.OwnerZ-h.Target.Z;return dx*dx+dz*dz<=NewCombatPolicy.Range*NewCombatPolicy.Range;
+ }
+}
 public interface IRuntimePoseCombatJournal:ICombatJournalRecovery { IServerRuntimeTargetPose? RuntimePoseSource {get;} void BindRuntimeCore(WorldCombatCore owner); }
 public static class FieldRuntimeCombatPolicy
 {

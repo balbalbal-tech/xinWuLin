@@ -1,0 +1,11 @@
+# Pending original DialogueForm recovery
+
+This isolated Godot 4.6.3 .NET project links the actual DialogueForm view, condition and TaskForm contracts, source renderer and local asset reader. No product implementation is replaced with a stub. MSBuild copies five existing source resources from the checkout. Build with the repository's Godot SDK/package source, then run this directory headlessly. This is internal QA, not a new player launcher or gameplay mode.
+
+The harness sets the root Window to **1920×1080**: Godot headless otherwise starts with a 64×64 viewport, regardless of the project's requested viewport dimensions. A positive-control actual header button click must pass before the pending-state test. The correct-size baseline then reproduces an invisible full-screen `MouseFilter.Stop` with zero panel children, preventing the explicit reconnect control from receiving the click. Escape still provided a workaround; this was not an irreversible lockout.
+
+The patch leaves the logical waiting state open, so the existing Main/HUD action gates still see `IsOpen`. It ignores GUI pointer input only before a source page exists, restoring `Stop` after a verified server page is admitted and before the original panel is created. The existing backdrop close and confirmation semantics stay unchanged.
+
+28 engine checks cover the header positive control, pending recovery, stale/replaced/closed deliveries, visible-page modal behavior, original close, actual explicit ACK click, invalid nonce, Escape, focus loss, changed scope and timeout. Responses are synthetic authority fixtures. This does not claim live TCP/server persistence, a Windows launch, actual GPU pixels, or whole-world movement QA. Main's existing `questClient.IsOpen`/HUD gates were inspected separately, not replaced with test logic.
+
+`baseline-expected-failure.log` contains the positive-control baseline failure; `verified-engine.log` contains the final successful 28 checks. The test's expiry clock is advanced by a reflection-only fixture; product timeouts are unchanged. The full actual Client was subsequently rebuilt from an independent copy of the previously passing 40-file combined candidate plus only this one source change: 0 warnings/errors, 107.21 seconds, peak group RSS 3,379,276 KiB. The original integration stage was not modified.

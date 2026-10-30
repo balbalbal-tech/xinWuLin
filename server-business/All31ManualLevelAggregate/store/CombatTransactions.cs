@@ -45,7 +45,7 @@ public sealed partial class FreshCombatQuestStore
  private void ValidateDelta(CombatSnapshot? before,CombatMutation p,long priorObserved)
  {
   var a=p.After;
-  if(!(PolicyForMap(p.After.MapId)?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile)))throw Conflict("runtime_hit_shape");
+  if(!(UsesOrdinaryTargetPoses?OrdinaryRuntimeCombatPolicy.HitShapeValid(p):(PolicyForMap(p.After.MapId)?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile))))throw Conflict("runtime_hit_shape");
   if(before is null)
   {
    if(p.Kind!="Genesis"||p.BeforeCheckpoint!=""||p.BeforeRevision!=0||a.Revision!=0||a.LastAcceptedAttackAtMilliseconds!=-1||p.Damage!=0||p.EntityId is not null||p.KillerCharacterId is not null||p.DeathId is not null||p.ObservedAtMilliseconds!=0||a.Targets.Any(t=>t.Generation!=1||t.Revision!=1||t.Hp!=100||t.DiedAtMilliseconds is not null))throw Conflict("combat_fresh_genesis_only");return;
@@ -63,7 +63,7 @@ public sealed partial class FreshCombatQuestStore
    int damage=Math.Min(old.Hp,NewCombatPolicy.Damage);int hp=old.Hp-damage;
    if(old.Hp<=0||p.Damage!=damage||next!=old with{Hp=hp,Revision=old.Revision+1,DiedAtMilliseconds=hp==0?p.ObservedAtMilliseconds:null}||a.LastAcceptedAttackAtMilliseconds!=p.ObservedAtMilliseconds||before.LastAcceptedAttackAtMilliseconds>=0&&p.ObservedAtMilliseconds-before.LastAcceptedAttackAtMilliseconds<750)throw Conflict("combat_damage_delta_or_cooldown");
    double tx=old.Identity.X,tz=old.Identity.Z;
-   if(HasRuntimeTargetPoses){var h=p.RuntimeHit!;if(h.OwnerWorldRevision!=current.Position.Revision||h.OwnerX!=current.Position.X||h.OwnerZ!=current.Position.Z)throw Conflict("runtime_owner_not_durable_pose");tx=h.Target.X;tz=h.Target.Z;}
+   if(HasRuntimeTargetPoses||UsesOrdinaryTargetPoses){var h=p.RuntimeHit!;if(h.OwnerWorldRevision!=current.Position.Revision||h.OwnerX!=current.Position.X||h.OwnerZ!=current.Position.Z)throw Conflict("runtime_owner_not_durable_pose");tx=h.Target.X;tz=h.Target.Z;}
    double dx=current.Position.X-tx,dz=current.Position.Z-tz;if(dx*dx+dz*dz>2.25)throw Conflict("combat_stored_range");
    string? death=hp==0?$"{before.InstanceId}:{old.Identity.EntityId}:{old.Generation}":null;
    if(p.DeathId!=death||p.KillerCharacterId!=(hp==0?current.CharacterId:null))throw Conflict("combat_death_zero_crossing");
