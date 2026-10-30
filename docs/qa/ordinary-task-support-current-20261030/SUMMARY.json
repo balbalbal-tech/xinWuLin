@@ -1,0 +1,101 @@
+{
+  "fixedMain": "b05d6e446d4f4f734e71e29b688130de483109fb",
+  "verifiedRemoteInputFiles": 12,
+  "publicFreshCareers": [
+    1,
+    2
+  ],
+  "ordinaryGenericRoutes": [
+    {
+      "quest": 1204,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "sourceCareerMask": 4,
+      "allowedPublicFreshCareers": [
+        2
+      ],
+      "prerequisites": [],
+      "conditionType": 1,
+      "xp": 70,
+      "scope": "Current deployment route and eligibility only; no new runtime replay in this audit"
+    },
+    {
+      "quest": 1205,
+      "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+      "sourceCareerMask": 4,
+      "allowedPublicFreshCareers": [
+        2
+      ],
+      "prerequisites": [
+        1204
+      ],
+      "conditionType": 2,
+      "xp": 200,
+      "scope": "Current deployment route and eligibility only; no new runtime replay in this audit"
+    },
+    {
+      "quest": 1207,
+      "sourceSha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+      "sourceCareerMask": 8,
+      "allowedPublicFreshCareers": [],
+      "prerequisites": [],
+      "conditionType": 1,
+      "xp": 70,
+      "scope": "Current deployment route and eligibility only; no new runtime replay in this audit"
+    },
+    {
+      "quest": 1208,
+      "sourceSha256": "b729a7cbdf28aa741a34073428ca08cc6b429dedd8b8bee99c138c52188412d4",
+      "sourceCareerMask": 8,
+      "allowedPublicFreshCareers": [],
+      "prerequisites": [
+        1207
+      ],
+      "conditionType": 2,
+      "xp": 200,
+      "scope": "Current deployment route and eligibility only; no new runtime replay in this audit"
+    }
+  ],
+  "unintegratedGuideCandidates": [
+    {
+      "quest": 1206,
+      "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+      "sourceCareerMask": 4,
+      "prerequisites": [
+        1205
+      ],
+      "guideTarget": {
+        "LandmarkId": 2,
+        "MapId": 1,
+        "MapType": 1,
+        "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+        "X": -34.79999923706055,
+        "Y": 0.0,
+        "Z": -10.699999809265137
+      },
+      "xp": 650,
+      "currentHostIntegrated": false
+    },
+    {
+      "quest": 1209,
+      "sourceSha256": "d52ceef62f08534ed9461e85b65efb075a338b2b6ff79bdc10fe48a9bda3fced",
+      "sourceCareerMask": 8,
+      "prerequisites": [
+        1208
+      ],
+      "guideTarget": {
+        "LandmarkId": 2,
+        "MapId": 1,
+        "MapType": 1,
+        "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+        "X": -34.79999923706055,
+        "Y": 0.0,
+        "Z": -10.699999809265137
+      },
+      "xp": 650,
+      "currentHostIntegrated": false
+    }
+  ],
+  "legacyCareer1": "1201/1202/1203 retained; existing normal-career1-legacy-composite-20261030.json is historical component proof, not rerun here",
+  "zeroProductionChanges": true,
+  "runtimeTestsThisAudit": 0
+}

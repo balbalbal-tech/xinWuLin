@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "run": "recovery-2350/client/main-monster-active-click-current-run1",
+  "immutableRoots": 47,
+  "damageCommits": [
+    {
+      "root": 14,
+      "mapSha256": "fe48c69231891efc95c75113010d49f8ce86d8289ed505cd2cb79c128ccad9c1",
+      "combatRevision": 1,
+      "checkpoint": "61870a1521d527f23fa27777d0eafa6eabf2a12b0fa83e193fc32717d3f68842",
+      "entityId": 100013186,
+      "damage": 25,
+      "proof": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 13,
+        "ownerX": 60.70897322688856,
+        "ownerZ": -26.346943891339006,
+        "target": {
+          "instanceId": "c737a60fa4854e39a576c2dadd957362",
+          "mapId": 1,
+          "mapEpoch": 2,
+          "entityId": 100013186,
+          "generation": 1,
+          "targetRevision": 1,
+          "poseRevision": 1,
+          "x": 60.6067008972168,
+          "z": -25.093700408935547
+        }
+      }
+    },
+    {
+      "root": 23,
+      "mapSha256": "94cb4159c4094e080222a58efeec13cd4965cd1ff3405155eb02a107d922c665",
+      "combatRevision": 2,
+      "checkpoint": "32f9c29255dde43e0d3f4cdcd9eea3518fc90cb645c962cae19691b7d69124c4",
+      "entityId": 100013187,
+      "damage": 25,
+      "proof": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 14,
+        "ownerX": 57.17757797241211,
+        "ownerZ": -24.988370895385742,
+        "target": {
+          "instanceId": "c737a60fa4854e39a576c2dadd957362",
+          "mapId": 1,
+          "mapEpoch": 2,
+          "entityId": 100013187,
+          "generation": 1,
+          "targetRevision": 1,
+          "poseRevision": 5,
+          "x": 56.05759811401367,
+          "z": -24.5575008392334
+        }
+      }
+    },
+    {
+      "root": 33,
+      "mapSha256": "5e0a9433830d75d526ddb01f4af218c6b611f786afabfc3e7bbe077254e271d8",
+      "combatRevision": 3,
+      "checkpoint": "2522a226913892aeedcd2d6cc12a4cfd0d6d15264084ff977ad3ca776f8fd0f9",
+      "entityId": 100013186,
+      "damage": 25,
+      "proof": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 15,
+        "ownerX": 59.84313565978704,
+        "ownerZ": -26.01384337411996,
+        "target": {
+          "instanceId": "c737a60fa4854e39a576c2dadd957362",
+          "mapId": 1,
+          "mapEpoch": 2,
+          "entityId": 100013186,
+          "generation": 1,
+          "targetRevision": 2,
+          "poseRevision": 9,
+          "x": 59.028740515591906,
+          "z": -25.163956443857504
+        }
+      }
+    }
+  ],
+  "finalDamagedTargets": [
+    {
+      "entityId": 100013186,
+      "hp": 50
+    },
+    {
+      "entityId": 100013187,
+      "hp": 75
+    }
+  ],
+  "finalPlayerHp": 100,
+  "xp": 0,
+  "scope": "Read-only immutable root/map hash chain proves three actual Damage commits, third exact reported checkpoint at actual pose9/world15. No original older failed run root-cause claim. No access token/lease/ready read."
+}

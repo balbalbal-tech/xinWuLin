@@ -1,0 +1,110 @@
+{
+  "scope": "Read-only historical finding and minimal current-published-source reproduction plan; no product edits.",
+  "oldRun": {
+    "path": "recovery-2350/client/main-monster-multi-queue-run1/main-result.json",
+    "sha256": "6cfc0c8bf79325bf87a3c8f9158f7d1208683de43b3bf5f92fe0fa8494e6b216",
+    "request3": {
+      "at": 18.152,
+      "kind": "actual-main-issued-request",
+      "value": {
+        "RequestSequence": 3,
+        "EntityId": 100013186,
+        "RuntimePoseRevision": 8,
+        "TargetRevision": 2,
+        "WorldRevision": 15,
+        "PoseRevision": 8,
+        "Player": {
+          "X": 59.929207990903826,
+          "Z": -26.00077934625897
+        },
+        "Target": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "6743caa6504f495c88e23d173fe605b0:100013186:1",
+          "TargetRevision": 2,
+          "X": 59.01910684199599,
+          "Y": 0,
+          "Z": -25.15201235326605,
+          "Heading": -159.24956232995692,
+          "Moving": false
+        }
+      }
+    },
+    "resultCapture": "Absent: no wire observations file; engine.log records issued request and next pose but not response Code. Cannot identify original rejection."
+  },
+  "counterEvidence": {
+    "path": "recovery-2350/client/main-monster-active-click-diagnostic-evidence/diagnostic-finding.json",
+    "sha256": "0f6882d8691d6373b48778463d547ee0694b11b5e41151c2f19309ab7c9a0d13",
+    "finding": {
+      "request": {
+        "at": 18.292,
+        "kind": "actual-main-issued-request",
+        "value": {
+          "RequestSequence": 3,
+          "EntityId": 100013186,
+          "RuntimePoseRevision": 9,
+          "TargetRevision": 2,
+          "WorldRevision": 15,
+          "playerMotion": {
+            "WorldRevision": 15,
+            "CommandSequence": 13,
+            "RouteActive": true,
+            "Terminal": false
+          },
+          "PoseRevision": 9,
+          "Player": {
+            "X": 59.87045146162078,
+            "Z": -25.978877620036155
+          },
+          "Target": {
+            "EntityId": 100013186,
+            "Generation": 1,
+            "LifeId": "49881175bb0b4bd49af698dc8d0e6a09:100013186:1",
+            "TargetRevision": 2,
+            "X": 59.02432195073478,
+            "Y": 0,
+            "Z": -25.126984520310714,
+            "Heading": 144.6163117104458,
+            "Moving": false
+          }
+        }
+      },
+      "response": {
+        "order": 237,
+        "at": 18.312,
+        "processFrame": 238,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "attackResult",
+          "packet": {
+            "Version": 1,
+            "RequestSequence": 3,
+            "MapId": 1,
+            "MapEpoch": 2,
+            "WorldRevision": 15,
+            "Code": "Committed",
+            "CombatInstanceId": "49881175bb0b4bd49af698dc8d0e6a09",
+            "CombatRevision": 3,
+            "Checkpoint": "680227fa313b4a6e284f0321e3f033af8582d5419a498ac52ebb4341900e4120"
+          }
+        }
+      },
+      "entireRunPassed": false,
+      "scope": "Negative evidence against Active-always-rejected hypothesis. Original earlier rejection still unknown."
+    },
+    "conclusion": "Active route by itself does not prohibit attacks. Existing current Host clears path on matching world scope before attack evaluation; strict runtime pose equality, life revision, range, cooldown and geometry checks remain."
+  },
+  "reproduction": {
+    "probe": "client/main-monster-active-click-current-probe",
+    "difference": "Only append read-only intent transitions Active/PendingSequence/Committed/IssuedTargetRevision/status; existing assertions and all click/move/death/revive steps unchanged. Priority-100 pre-Main wire observer captures AttackResult.",
+    "productPair": "Client844a1b6c / Hostacaeb02ac (published correctedGoTo+selection+worldmap union, no1206)",
+    "preflight": {
+      "resources": 764,
+      "result": "PASS",
+      "runtime": "NOT_RUN"
+    },
+    "limits": "Shared runtime.lock; outer300s/6144MiB/4096MiB, engine90s, existing8.5GBaftercopyfloor and unchanged gameplay waits. Run one slot coordinated at1206 episode boundary.",
+    "classification": "A matching actual AttackResult classifies commit or rejection; whole episode assertion failure remains failure. New observed cause never retroactively proves oldrun cause.",
+    "noSpeculativeFix": "No terminal requirement, CAS widening, automatic retry or transport delay authorized in this pass."
+  }
+}

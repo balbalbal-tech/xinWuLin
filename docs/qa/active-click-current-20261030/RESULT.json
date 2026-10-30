@@ -1,0 +1,114 @@
+{
+  "result": "PASS75 existing complete replay; original failure cause still unknown",
+  "request3": {
+    "at": 18.448,
+    "kind": "actual-main-issued-request",
+    "value": {
+      "RequestSequence": 3,
+      "EntityId": 100013186,
+      "RuntimePoseRevision": 9,
+      "TargetRevision": 2,
+      "WorldRevision": 15,
+      "playerMotion": {
+        "WorldRevision": 15,
+        "CommandSequence": 13,
+        "RouteActive": true,
+        "Terminal": false
+      },
+      "PoseRevision": 9,
+      "Player": {
+        "X": 59.84313565978704,
+        "Z": -26.01384337411996
+      },
+      "Target": {
+        "EntityId": 100013186,
+        "Generation": 1,
+        "LifeId": "c737a60fa4854e39a576c2dadd957362:100013186:1",
+        "TargetRevision": 2,
+        "X": 59.028740515591906,
+        "Y": 0,
+        "Z": -25.163956443857504,
+        "Heading": 146.58001574029177,
+        "Moving": false
+      }
+    }
+  },
+  "reply3": {
+    "order": 237,
+    "at": 18.464,
+    "processFrame": 223,
+    "Opcode": 63030,
+    "summary": {
+      "kind": "attackResult",
+      "packet": {
+        "Version": 1,
+        "RequestSequence": 3,
+        "MapId": 1,
+        "MapEpoch": 2,
+        "WorldRevision": 15,
+        "Code": "Committed",
+        "CombatInstanceId": "c737a60fa4854e39a576c2dadd957362",
+        "CombatRevision": 3,
+        "Checkpoint": "2522a226913892aeedcd2d6cc12a4cfd0d6d15264084ff977ad3ca776f8fd0f9"
+      }
+    }
+  },
+  "engineSeconds": 26.656,
+  "wrapperReceipt": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 38.13,
+    "peak_group_rss_kib": 2512652,
+    "peak_process_rss_kib": 2116036,
+    "command": [
+      "python",
+      "recovery-2350/client/main-monster-active-click-current-probe/replay.py",
+      "--repo",
+      "recovery-2350/integration-selection-worldmap/stage",
+      "--config-repo",
+      "recovery-2350/integration-selection-worldmap/stage",
+      "--client-resources",
+      "recovery-2350/client/main-npc-resources",
+      "--map-resources",
+      "recovery-2350/assets-restore/client",
+      "--quest-resources",
+      "recovery-2350/ui-lobby-name/resources",
+      "--host-dll-directory",
+      "recovery-2350/integration-selection-worldmap/stage/server-business/Online/bin/Debug/net8.0",
+      "--work",
+      "recovery-2350/client/main-monster-active-click-current-run1",
+      "--port",
+      "19106"
+    ]
+  },
+  "inputHashes": {
+    "client": "844a1b6c94300a0f96fedd7398a528879e3e8a3adb7535f9ef3f9b4e19af72bb",
+    "host": "acaeb02ac5001cccd796c1f117a56ecd94d91c1d54d7acea0a5e59179c444d31",
+    "resources": 764
+  },
+  "testDifference": "Only read-only intent observation inserted; exact stripping restores original probe source. No original assertions removed or weakened.",
+  "productChanges": 0,
+  "historicalRootCause": "Unresolved: original run has no AttackResult capture; present successful Active case is not a repair claim.",
+  "independentStoreAudit": {
+    "result": "PASS",
+    "immutableRoots": 47,
+    "damageRoots": [
+      14,
+      23,
+      33
+    ],
+    "combatRevisions": [
+      1,
+      2,
+      3
+    ],
+    "thirdCheckpoint": "2522a226913892aeedcd2d6cc12a4cfd0d6d15264084ff977ad3ca776f8fd0f9",
+    "proofOwnerWorldRevision": 15,
+    "targetPoseRevision": 9,
+    "finalAHP": 50,
+    "finalBHP": 75,
+    "playerHP": 100,
+    "XP": 0,
+    "auditSha256": "3cf3a40fa6f453426a9ad994ed8b2f3407ab5ee0532aba6d92bdc5928afc65ad"
+  }
+}
