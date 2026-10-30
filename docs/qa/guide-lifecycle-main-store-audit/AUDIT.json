@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "run": "main-guide1206-transition-travel-run2",
+      "auditPassed": true,
+      "mainPassed": true,
+      "mainChecks": 44,
+      "mainResultSha256": "e932ba730ce7c17757b2a21e32b19f067bdde007940f22a59cd2262e38246227",
+      "source": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept",
+      "prefixExactJsonFiles": 551,
+      "productionBinaryInputs": {
+        "client": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+        "host": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+        "resources": 1664
+      },
+      "newDamage": [],
+      "sourceRoots": 261,
+      "finalRoots": 266,
+      "newGenericEvents": [
+        {
+          "root": 262,
+          "kind": "RootResume",
+          "xp": 270
+        }
+      ],
+      "mapTransitions": [
+        {
+          "root": 261,
+          "mapId": 1,
+          "epoch": 11,
+          "connection": 8
+        },
+        {
+          "root": 264,
+          "mapId": 25,
+          "epoch": 12,
+          "connection": 8
+        },
+        {
+          "root": 265,
+          "mapId": 1,
+          "epoch": 13,
+          "connection": 8
+        }
+      ],
+      "lifeChanges": [],
+      "finalPosition": {
+        "mapId": 1,
+        "mapEpoch": 13,
+        "revision": 222,
+        "x": 61.86667251586914,
+        "y": 0,
+        "z": -40.533334732055664,
+        "point": {
+          "x": 61.86667251586914,
+          "y": 0,
+          "z": -40.533334732055664,
+          "isFinite": true
+        }
+      },
+      "finalHp": 50,
+      "xp": 270,
+      "guidePhase": "Active",
+      "guideProgress": 0,
+      "guideVisits": 0,
+      "newRewardCount": 0
+    },
+    {
+      "run": "main-guide1206-transition-revive-run2",
+      "auditPassed": true,
+      "mainPassed": true,
+      "mainChecks": 62,
+      "mainResultSha256": "cd2d722702939e4caf04d4d7c31e7cdcb1b1bfc3ff32efbf1de54e92708c17c9",
+      "source": "recovery-2350/client/main-guide1206-transition-travel-run2",
+      "prefixExactJsonFiles": 564,
+      "productionBinaryInputs": {
+        "client": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+        "host": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+        "resources": 770
+      },
+      "newDamage": [
+        {
+          "root": 279,
+          "entityId": 100013186,
+          "generation": 2,
+          "hpAfter": 75,
+          "damage": 25,
+          "worldRevision": 234
+        }
+      ],
+      "sourceRoots": 266,
+      "finalRoots": 285,
+      "newGenericEvents": [
+        {
+          "root": 267,
+          "kind": "RootResume",
+          "xp": 270
+        }
+      ],
+      "mapTransitions": [
+        {
+          "root": 266,
+          "mapId": 1,
+          "epoch": 14,
+          "connection": 9
+        },
+        {
+          "root": 283,
+          "mapId": 1,
+          "epoch": 15,
+          "connection": 9
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 281,
+          "oldHp": 50,
+          "hp": 25,
+          "lifeSequence": 2
+        },
+        {
+          "root": 282,
+          "oldHp": 25,
+          "hp": 0,
+          "lifeSequence": 2
+        },
+        {
+          "root": 284,
+          "oldHp": 0,
+          "hp": 100,
+          "lifeSequence": 3
+        }
+      ],
+      "finalPosition": {
+        "mapId": 1,
+        "mapEpoch": 15,
+        "revision": 235,
+        "x": 61.86667251586914,
+        "y": 0,
+        "z": -40.533334732055664,
+        "point": {
+          "x": 61.86667251586914,
+          "y": 0,
+          "z": -40.533334732055664,
+          "isFinite": true
+        }
+      },
+      "finalHp": 100,
+      "xp": 270,
+      "guidePhase": "Active",
+      "guideProgress": 0,
+      "guideVisits": 0,
+      "newRewardCount": 0
+    }
+  ],
+  "scope": "Actual Main directory-created same character. Read-only full safeJSON prefix and commit/state/map hash audit; no access-token/lease/ready read. Active Guide stays unchanged across actual travel and/or natural death/original revive; no synthetic reward or Guide visit. Separate from future Guidegoal UI."
+}

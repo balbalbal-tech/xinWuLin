@@ -1,0 +1,21 @@
+{
+  "candidatePath": "recovery-2350/server/guide-goal-host/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+  "candidateSha256": "b4295258a38e19730cd196e230a3d916597ce9146c73f6432fa275d172ed4725",
+  "reviewPassedStatic": true,
+  "runtimeAcceptancePending": true,
+  "review": [
+    "Two BeginRoster insertions after successful map journal/current replacement or CompleteRevive, before first State",
+    "Failed Travel Prepare/Validate occurs earlier and does not prematurely retire readiness",
+    "BeginRoster sets Host readyfalse and retires presentations; coordinator zeroes acknowledgedEpoch, nulls journal, advances viewGeneration",
+    "CancelContact touches Store only if old journal still current; safely skips retired owner after map replacement",
+    "Subsequent Roster invokes BeginRoster again without publishing gameplay roots; complete matching roster ACK alone restores ready",
+    "Store exact root/source/instance/live-owner proofs and radius unchanged"
+  ],
+  "requiredRuntime": [
+    "Actual activeGuide ordinary travel1->25->1 no retired-owner failure",
+    "Actual death then originalRevive whileActive with no premature Visit/XP",
+    "Old presentation/request after map/life transition rejected until new complete rosterACK",
+    "Only actual stopped sourcegoal gives ReadyVisit0XP once; no autoSubmit"
+  ],
+  "scope": "Independent static review only; not proof of successful new native/Host run. Published final504 untouched."
+}

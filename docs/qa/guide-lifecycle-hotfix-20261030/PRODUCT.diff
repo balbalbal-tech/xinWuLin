@@ -1,0 +1,20 @@
+--- published79618/server-business/Online/New_ConfiguredWorldHost.cs
++++ hotfix/server-business/Online/New_ConfiguredWorldHost.cs
+@@ -348,7 +348,7 @@
+                                         ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();
+                                         var entry=catalog.Entry(current.ClientMapId,checked(current.MapEpoch+1),checked(current.Revision+1));
+                                         fieldEntryUncertain=true;var next=CreateAll31(entry)??throw new InvalidOperationException("ordinary_life_new_entry_required");
+-                                        current=entry;all31=next;revived=ordinaryLife.CompleteRevive(request,before,entry);fieldEntryUncertain=false;
++                                        current=entry;all31=next;revived=ordinaryLife.CompleteRevive(request,before,entry);fieldEntryUncertain=false;normalGeneric?.BeginRoster();
+                                     }
+                                     await State();await Roster(inventoryRetiredPosition:beforePosition,retiredOrdinaryLife:before);await Health();await Progress();await State();await OrdinaryLifeMessage(revived);
+                                 }
+@@ -440,7 +440,7 @@
+                             else
+                             {
+                             lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();if(all31Enabled){
+-                                    save.Commit(current);var next=CreateAll31(proposal.After);var old=all31;current=proposal.After;all31=next;old?.Dispose();quest?.Dispose();quest=current.ClientMapId==1?new NewConfiguredQuest1201Session((INewConfiguredQuestPersistence)save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest_roster"),npcSource!):null;
++                                    save.Commit(current);var next=CreateAll31(proposal.After);var old=all31;current=proposal.After;all31=next;old?.Dispose();normalGeneric?.BeginRoster();quest?.Dispose();quest=current.ClientMapId==1?new NewConfiguredQuest1201Session((INewConfiguredQuestPersistence)save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest_roster"),npcSource!):null;
+                                 }else{save.Commit(proposal.After);current=proposal.After;}ClearPath();}
+                             await State();await Roster(inventoryRetiredPosition:proposal.Before);await Health();await Progress();await State();await OrdinaryLifeSnapshot();
+                             }

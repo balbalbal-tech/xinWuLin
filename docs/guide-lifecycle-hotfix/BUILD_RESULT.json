@@ -1,0 +1,28 @@
+{
+  "sourceChanges": 2,
+  "productionFiles": 1,
+  "clientUnchanged": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+  "hostBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 175.68,
+    "peak_group_rss_kib": 1860688,
+    "peak_process_rss_kib": 1425632,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/guide-goal-host/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "--nologo"
+    ]
+  },
+  "dllSha256": {
+    "Jianxia2.BusinessHost.dll": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+    "Jianxia2.Shared.dll": "65637f9ced013a3d02b8c4d77105b8c45b16e29c7a027314d3e9660e55d99e36",
+    "All31ManualLevelAggregate.dll": "488853da4bb867541e236f63e8591665b9a55162fd574b3427e89ffd9873ede1"
+  },
+  "mainValidation": "pending separate actual Main proof",
+  "sourceFrozen": true
+}

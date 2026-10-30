@@ -1,0 +1,11 @@
+# 普通1206地图所有权热修复 — 实际Main与独立存档验收通过
+
+基线为父线程已发布79618（最终41源）。本次只更改其中一个已有Host文件，两处插入；其余40份配对产品源精确保持。整个隔离stage仅该Host源不同，其他3320份非构建/测试/文档输入一致。客户端保持9fb3d85b，不包含暂停的“前往地点”7源或UI2源。
+
+原问题：Active1206成功转图或自然死亡复活后，首State早于Roster；旧normalGeneric会话仍ready，自动GuideVisit引用已退休map journal。修复在成功替换owner/CompleteRevive后、首State前调用BeginRoster。失败Travel的校验在此之前，不因无效尝试退当前ready；真实新Roster全部ACK才恢复任务准入。没有新协议、自动任务动作、奖励或Store校验放宽。
+
+Host完整编译175.68秒，实际Host travel15／naturalDeathRevive14／completedTravelReconnect3共32通过。该TCP证据不是Selector/Main回放。新的Host6d996d90与保留Client9fb3d85b组合实际Main转图44项／51.113秒、自然死亡及原Revive62项／37.405秒通过；独立Store审计通过。两端Shared来自不同路径构建，不声称DLL相同；完整来源一致及真实配对通过分别记录。
+
+转图551份存档前缀精确保留；死亡复活564份前缀精确保留，真实Attack、死亡、dead entry、Revive依次落盘，最终HP100／life3；任务保持Active1206、XP270、无GuideVisit或奖励。两次QA前置失败与成功回放均保留，未当作产品失败或隐藏重试。79文件发布副本经nonce/token/capability扫描无实际凭据，原raw/save不改。
+
+历史失败日志保留，测试工程引用本地绝对DLL路径，复现条件见组件README；不声称随仓库即可运行。Windows BAT/PowerShell与GPU像素未跑，不发布DLL或运行凭据。既有v2新人物目录、Guide300秒只读租期、Core10秒变更凭据、Open内缓存范围及30秒入场限制全部不变。

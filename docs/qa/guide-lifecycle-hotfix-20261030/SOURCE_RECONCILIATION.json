@@ -1,0 +1,47 @@
+{
+  "status": "PASS exact single-source hotfix, actual Host32/Main44+62, independent Store audits",
+  "publishedBaselineReportedByParent": "79618",
+  "baselineProductManifestSha256": "4c3e6d48327d8526374789c841da9d07febb151ff22112719fa0b479424bd3ee",
+  "productChanges": [
+    "server-business/Online/New_ConfiguredWorldHost.cs"
+  ],
+  "exactSuccessfulTransitionInsertions": 2,
+  "wholeStage": {
+    "changed": [
+      "server-business/Online/New_ConfiguredWorldHost.cs"
+    ],
+    "new": [],
+    "unchanged": 3320
+  },
+  "otherFinal41ProductsExact": 40,
+  "clientUnchangedSha256": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+  "stage": "recovery-2350/server/guide-goal-host/stage",
+  "sourceOrder": [
+    "server-business/Online/New_ConfiguredWorldHost.cs"
+  ],
+  "scope": "Retire old normalGeneric readiness before first successful-transition State; normal complete roster ACK rebinds. No Guidegoal source/UI, no Store validation relaxation.",
+  "staticReview": "BeginRoster clears ready, disposes old sessions and clears acknowledgedEpoch/journal. Repeated call inside Roster is safe. CancelContact checks old journal currentness before Store cancellation. Invalid Travel Prepare/Validate precedes retirement.",
+  "pending": null,
+  "finalAcceptance": {
+    "mainPass": true,
+    "storeAuditPass": true,
+    "secretScanPass": true,
+    "mainResults": {
+      "travel": {
+        "checks": 44,
+        "seconds": 51.113
+      },
+      "naturalDeathRevive": {
+        "checks": 62,
+        "seconds": 37.405
+      }
+    },
+    "binaryPair": "Client9fb3/Host6d99; Shared separate builds, not same binary claim",
+    "secretScanMainManifest": "ac9509dce70248a2c3bff88dbc6b188ba69cb770140c83669e0216afeb84857c",
+    "manifests": [
+      "recovery-2350/store/guide-goal-arrival-audit/PUBLICATION_MANIFEST.json",
+      "recovery-2350/client/main-guide1206-transition-evidence/PUBLICATION_MANIFEST.json",
+      "recovery-2350/store/guide-lifecycle-main-audit/PUBLICATION_MANIFEST.json"
+    ]
+  }
+}

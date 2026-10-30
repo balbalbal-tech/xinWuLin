@@ -1,0 +1,90 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Text.Json;
+using Jianxia2.BusinessHost.ConfiguredWorld;
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31ManualLevel.Persistence;
+static class Program
+{
+ static int checks;static void Check(string n,bool b){if(!b)throw new Exception(n);Console.WriteLine($"PASS {++checks} {n}");}
+ static async Task Main(string[] args)
+ {
+ string stage=Path.GetFullPath(args[0]),dir=Path.GetFullPath(args[1]),maps=Path.GetFullPath(args[2]);string config=Path.Combine(stage,"config/new-configured-world");
+ var startup=NewDefaultGenericQuestStartup.LoadGuide1206(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+ var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(stage,"config/configured-world/maps.NEW168-170.v1.json"),maps,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+ var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);var npcs=startup.NpcSource;
+ var portals=population.AllEntities.Where(e=>e.IsPortal).Select(e=>new NewConfiguredPortal("NEW-source-portal:"+e.ClientMapId+":"+e.SourceId,e.ClientMapId,e.SourceId,e.PrototypeId,e.Name,e.X,e.Z,e.DestinationMapId??0,e.ArrivalPointId??0,e.ArrivalX??0,e.ArrivalZ??0,"NEW-worlddb-retained-portal-link-v1",e.SourceMapType,e.DestinationMapType??1));
+ var travel=new NewConfiguredWorldTravel(catalog,portals,true);
+ using var save=new NewConfiguredManualLevelWorldSave(dir,catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,npcs.IdentitySha256,startup,OrdinaryGenericFreshCreationPolicy.CreateNamed("QingHeEr",2));
+ void Active(string label){var s=save.Aggregate.Read();Check(label,s.GenericRoot!.Transaction.After.Quests.Single(q=>q.QuestId==1206).Phase==XinWuLin.GenericNewQuest.QuestPhase.Active&&s.GenericRoot.Transaction.After.GuideVisits.Length==0&&s.TotalExperience==270);}
+ Active("legitimate Main07 source clone is Active with270 XP and no visit");
+ using var cancel=new CancellationTokenSource(TimeSpan.FromSeconds(160));var reserve=new TcpListener(IPAddress.Loopback,0);reserve.Start();int port=((IPEndPoint)reserve.LocalEndpoint).Port;reserve.Stop();var host=NewConfiguredWorldHost.RunAsync(port,catalog,population,travel,save,cancel.Token,npcs,false,false);
+ try{
+ using var wire=await Wire.Connect(port,File.ReadAllText(Path.Combine(dir,NewConfiguredManualLevelWorldSave.TokenFile)).Trim(),catalog,npcs,save.Policy.Sha256,startup.Binding.Identity,startup.Identity,cancel.Token);
+ var g=startup.GuideBinding!.Get(1206);var goal=g.Quest.Guide!;
+ await wire.BeginMove(goal.X,goal.Z,cancel.Token);Active("ordinary goal command itself grants no visit");
+ var stop=wire.Position!;await wire.BeginMove(stop.X,stop.Z,cancel.Token);await wire.Settled(cancel.Token);Active("ordinary current-position replacement cancels route without credit");
+ await wire.BeginMove(goal.X,goal.Z,cancel.Token);await wire.Move(g.Publisher.X,g.Publisher.Z,cancel.Token);Active("new ordinary target replaces landmark route without credit");
+ var entry=catalog.Entry(1);await wire.Move(entry.X,entry.Z,cancel.Token);Active("ordinary travel contact route remains Active");await wire.Travel(25,cancel.Token);Active("actual map25 entry has no landmark credit");await wire.Travel(1,cancel.Token);Active("actual return map1 alone has no landmark credit");
+ await wire.Move(goal.X,goal.Z,cancel.Token);var ready=save.Aggregate.Read();Check("actual validated source goal creates one zeroXP visit",ready.GenericRoot!.Transaction.After.Quests.Single(q=>q.QuestId==1206).Phase==XinWuLin.GenericNewQuest.QuestPhase.Ready&&ready.GenericRoot.Transaction.After.GuideVisits.Length==1&&ready.TotalExperience==270);
+ await wire.Move(g.Publisher.X,g.Publisher.Z,cancel.Token);await wire.Move(goal.X,goal.Z,cancel.Token);Check("repeat actual arrival retains exactly one visit and no reward",save.Aggregate.Read().GenericRoot!.Transaction.After.GuideVisits.Length==1&&save.Aggregate.Read().TotalExperience==270);
+ }finally{cancel.Cancel();try{await host;}catch(OperationCanceledException){}}
+ Console.WriteLine($"PASS TOTAL {checks} REAL_HOST_ORDINARY_MOVE_FROM_LEGITIMATE_MAIN_ACTIVE_CHAIN_NOT_UI");
+ }
+ sealed class Wire:IDisposable
+ {
+  Task<Packet?>? pendingRead;long nextAttackAt;NewConfiguredWorldCatalog nav=null!;long reviveSequence;long attackSequence,poseRevision,poseCombat,combatRevision;readonly Dictionary<uint,NewConfiguredAll31HealthRow> health=[];readonly Dictionary<long,NewConfiguredAll31AttackResult> attacks=[];readonly Dictionary<long,NewKillTaskReply> kills=[];readonly Dictionary<long,NewGuide1206Reply> guideReplies=[];
+  readonly TcpClient client;readonly NetworkStream stream;readonly string binding;long sequence,manualSequence;readonly Dictionary<long,NewManualLevelReply> manualReplies=[];long poseWorld=-1;bool fullPose;public bool HasDefaultBindingField;public NewConfiguredWorldJoinResult? Join;public NewConfiguredWorldPosition? Position;public NewOrdinaryPlayerLifeState? Life;readonly Dictionary<uint,NewConfiguredEntityState> entities=[];readonly Dictionary<long,NewTalkFamilyReply> replies=[];
+  Wire(TcpClient c,string b){client=c;stream=c.GetStream();binding=b;}
+  public static async Task<Wire> Connect(int port,string token,NewConfiguredWorldCatalog catalog,NewConfiguredNpcSourceCatalog npc,string policy,string binding,string normalIdentity,CancellationToken ct,bool negotiate=true)
+  {
+   var client=new TcpClient(){NoDelay=true};await client.ConnectAsync(IPAddress.Loopback,port,ct);var w=new Wire(client,binding);w.nav=catalog;
+   await FrameCodec.WriteJsonAsync(w.stream,NewConfiguredWorldContract.JoinRequest,new NewConfiguredWorldJoinRequest(1,NewConfiguredWorldContract.Profile,"normal-quest","normal-quest",catalog.IdentitySha256,token,npc.IdentitySha256,policy,NewConfiguredAll31CombatProtocol.Mode,NewConfiguredAll31CombatProtocol.RegistrySha256,NewConfiguredGuide1203Protocol.Mode,NewConfiguredGuide1203Protocol.PolicyId,NewConfiguredManualLevelProtocol.Mode){DefaultGenericBindingIdentity=negotiate?normalIdentity:null},ct);
+   await w.Until(()=>w.Join?.Accepted==true&&w.Life is not null&&w.fullPose,ct);return w;
+  }
+  static T Read<T>(Packet p)=>JsonSerializer.Deserialize<T>(p.Payload,NewConfiguredWorldContract.Json)??throw new Exception("empty");
+  public async Task Until(Func<bool> done,CancellationToken ct)
+  {
+   while(!done())
+   {
+    ct.ThrowIfCancellationRequested();pendingRead??=FrameCodec.ReadAsync(stream,ct);if(await Task.WhenAny(pendingRead,Task.Delay(25,ct))!=pendingRead)continue;var p=await pendingRead??throw new Exception("closed");pendingRead=null;switch(p.Opcode)
+    {
+     case NewConfiguredWorldContract.JoinResult:using(var doc=JsonDocument.Parse(p.Payload))HasDefaultBindingField=doc.RootElement.TryGetProperty("defaultGenericBindingIdentity",out _);Join=Read<NewConfiguredWorldJoinResult>(p);if(!Join.Accepted)throw new Exception(Join.Code);Position=Join.Position;break;
+     case NewConfiguredWorldContract.Roster:var r=Read<NewConfiguredWorldRosterPage>(p);if(r.Page==0)entities.Clear();foreach(var e in r.Entities)entities[e.Entity.EntityId]=e;await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldEntryProtocol.RosterAck,new NewConfiguredWorldRosterAck(r.MapEpoch,r.Page),ct);break;
+     case NewConfiguredWorldContract.State:Position=Read<NewConfiguredWorldState>(p).Position;break;
+     case NewConfiguredOrdinaryPoseProtocol.State:var pose=Read<NewOrdinaryMonsterPosePage>(p);if(pose.Page==pose.Pages-1){poseWorld=pose.WorldRevision;poseRevision=pose.PoseRevision;poseCombat=pose.CombatRevision;fullPose=true;}break;
+     case NewConfiguredAll31CombatProtocol.HealthPage:var hp=Read<NewConfiguredAll31HealthPage>(p);if(hp.Page==0)health.Clear();foreach(var h in hp.Rows)health[h.EntityId]=h;combatRevision=hp.CombatRevision;break;
+     case NewConfiguredAll31CombatProtocol.Result:var ar=Read<NewConfiguredAll31AttackResult>(p);attacks[ar.RequestSequence]=ar;Console.WriteLine($"ATTACK {ar.RequestSequence} {ar.Code}");break;
+     case NewConfiguredGuide1206.Reply:var gr=NewConfiguredGuide1206.DecodeReply(p.Payload);guideReplies[gr.RequestId]=gr;Console.WriteLine($"GUIDE {gr.RequestId} {gr.Status} {gr.Code}");break;
+     case NewConfiguredKillTaskTransport.Reply:var kr=NewConfiguredKillTask.DecodeReply(p.Payload);kills[kr.RequestId]=kr;Console.WriteLine($"KILL {kr.RequestId} {kr.Status} {kr.Code}");break;
+     case NewConfiguredOrdinaryPlayerLifeProtocol.State:Life=Read<NewOrdinaryPlayerLifeMessage>(p).State;break;
+     case NewConfiguredManualLevelProtocol.State:
+     case NewConfiguredManualLevelProtocol.Reply:var manual=Read<NewManualLevelReply>(p);manualReplies[manual.RequestId]=manual;Console.WriteLine($"MANUAL {manual.RequestId} {manual.Accepted} {manual.Code}");break;
+     case NewConfiguredTalkFamily.Reply:var reply=NewConfiguredTalkFamily.DecodeReply(p.Payload);replies[reply.RequestId]=reply;Console.WriteLine($"QUEST {reply.RequestId} {reply.Status} {reply.Code}");break;
+     case NewConfiguredWorldContract.Rejected:throw new Exception("host reject:"+Read<NewConfiguredWorldRejected>(p).Code);
+    }
+   }
+  }
+  public Task Settled(CancellationToken ct)=>Until(()=>poseWorld==Position!.Revision,ct);
+  public async Task BeginMove(double x,double z,CancellationToken ct){var p=Position!;await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(p.MapEpoch,p.Revision,x,z),ct);await Until(()=>Position!.Revision>p.Revision,ct);}
+  public async Task Move(double x,double z,CancellationToken ct){var p=Position!;var route=nav.FindAuthoritativePath(p.ClientMapId,p.X,p.Z,x,z)??throw new Exception("fixture native path missing");var goal=route[^1];if(p.X==goal.X&&p.Z==goal.Z)return;await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(p.MapEpoch,p.Revision,x,z),ct);await Until(()=>Position!.Revision>p.Revision&&Position.X==goal.X&&Position.Z==goal.Z&&poseWorld==Position.Revision,ct);}
+  public async Task<NewManualLevelReply> Manual(NewManualLevelOperation operation,CancellationToken ct,Guid capability=default){var p=Position!;long id=++manualSequence;await FrameCodec.WriteJsonAsync(stream,NewConfiguredManualLevelProtocol.Action,new NewManualLevelRequest(1,id,p.ClientMapId,p.MapEpoch,p.Revision,operation,capability),ct);await Until(()=>manualReplies.ContainsKey(id),ct);return manualReplies[id];}
+  public async Task Travel(uint target,CancellationToken ct){var p=Position!;fullPose=false;await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.TravelRequest,new NewConfiguredWorldTravelRequest(p.MapEpoch,p.Revision,$"NEW-guide:{p.ClientMapId}:{target}"),ct);await Until(()=>Position!.ClientMapId==target&&Position.MapEpoch>p.MapEpoch&&fullPose&&Life!.Scope.MapEpoch==Position.MapEpoch,ct);}
+  async Task<NewTalkFamilyReply> Send(NewTalkFamilyRequest request,CancellationToken ct){replies.Remove(request.RequestId);await FrameCodec.WriteJsonAsync(stream,NewConfiguredTalkFamily.Request,request,ct);await Until(()=>replies.ContainsKey(request.RequestId),ct);return replies[request.RequestId];}
+  public Task<NewTalkFamilyReply> Inspect(NewTalkFamilyNpc n,CancellationToken ct){var p=Position!;var id=n.Identity;var e=entities[(uint)id.EntityId];return Send(new(1,NewConfiguredTalkFamily.Mode,binding,1204,++sequence,NewTalkFamilyOperation.Inspect,new(1204,Life!.Scope.CharacterId,Life.Scope.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,(uint)id.EntityId,id.SpawnId,id.PrototypeId,e.Generation,id.SourceSha256,-1,"")),ct);}
+  public Task<NewTalkFamilyReply> Execute(NewTalkFamilyReply reply,CancellationToken ct)=>Send(new(1,NewConfiguredTalkFamily.Mode,binding,1204,++sequence,NewTalkFamilyOperation.Execute,reply.Scope!,reply.Capability!.Action,reply.Capability.Token),ct);
+  public Task<NewTalkFamilyReply> Acknowledge(NewTalkFamilyReply reply,CancellationToken ct){var p=reply.Page!;return Send(new(1,NewConfiguredTalkFamily.Mode,binding,1204,++sequence,NewTalkFamilyOperation.Acknowledge,reply.Scope!,"Talk",DeliveryId:p.DeliveryId,ConditionIndex:p.ConditionIndex,GroupId:p.GroupId,DialogueId:p.DialogueId,PageIndex:p.Index,CompletionNonce:p.CompletionNonce),ct);}
+  async Task<NewGuide1206Reply> SendGuide(NewGuide1206Request r,CancellationToken ct){await FrameCodec.WriteJsonAsync(stream,NewConfiguredGuide1206.Request,r,ct);await Until(()=>guideReplies.ContainsKey(r.RequestId),ct);return guideReplies[r.RequestId];}
+  public Task<NewGuide1206Reply> InspectGuide(NewTalkFamilyNpc n,string identity,CancellationToken ct){var p=Position!;var id=n.Identity;var e=entities[(uint)id.EntityId];return SendGuide(new(1,NewConfiguredGuide1206.Mode,identity,1206,++sequence,NewGuide1206Operation.Inspect,new(1206,Life!.Scope.CharacterId,Life.Scope.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,(uint)id.EntityId,id.SpawnId,id.PrototypeId,e.Generation,id.SourceSha256,-1,"")),ct);}
+  public Task<NewGuide1206Reply> ExecuteGuide(NewGuide1206Reply r,string identity,CancellationToken ct)=>SendGuide(new(1,NewConfiguredGuide1206.Mode,identity,1206,++sequence,NewGuide1206Operation.Execute,r.Scope!,r.Capability!.Action,r.Capability.Token),ct);
+  public Task<NewGuide1206Reply> AckGuide(NewGuide1206Reply r,string identity,CancellationToken ct,bool bad=false){var p=r.Page!;return SendGuide(new(1,NewConfiguredGuide1206.Mode,identity,1206,++sequence,NewGuide1206Operation.Acknowledge,r.Scope!,"Accept",DeliveryId:p.DeliveryId,ConditionIndex:p.ConditionIndex,GroupId:p.GroupId,DialogueId:p.DialogueId,PageIndex:p.Index,CompletionNonce:bad?new string('0',64):p.CompletionNonce),ct);}
+  async Task<NewKillTaskReply> SendKill(NewKillTaskRequest r,CancellationToken ct){await FrameCodec.WriteJsonAsync(stream,NewConfiguredKillTaskTransport.Request,r,ct);await Until(()=>kills.ContainsKey(r.RequestId),ct);return kills[r.RequestId];}
+  public Task<NewKillTaskReply> InspectKill(NewKillTaskNpc n,string identity,CancellationToken ct){var p=Position!;var id=n.Identity;var e=entities[(uint)id.EntityId];return SendKill(new(1,NewConfiguredKillTask.Mode,identity,1205,++sequence,NewKillTaskOperation.Inspect,new(1205,Life!.Scope.CharacterId,Life.Scope.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,(uint)id.EntityId,id.SpawnId,id.PrototypeId,e.Generation,id.SourceSha256,-1,"")),ct);}
+  public Task<NewKillTaskReply> ExecuteKill(NewKillTaskReply r,string identity,CancellationToken ct)=>SendKill(new(1,NewConfiguredKillTask.Mode,identity,1205,++sequence,NewKillTaskOperation.Execute,r.Scope!,r.Capability!.Action,r.Capability.Token),ct);
+  public async Task InvalidTalkInspectsPreserveKill(NewKillTaskReply valid,NewTalkFamilyNpc n,CancellationToken ct){var p=Position!;var id=n.Identity;var row=entities[(uint)id.EntityId];var scope=new NewTalkFamilyScope(1204,Life!.Scope.CharacterId,Life.Scope.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,(uint)id.EntityId,id.SpawnId,id.PrototypeId,row.Generation,id.SourceSha256,valid.Scope!.RootRevision,valid.Scope.RootSha256);var cases=new[]{scope with{QuestId=999999},scope with{RootRevision=scope.RootRevision-1},scope with{SpawnId=scope.SpawnId+1},scope with{Generation=scope.Generation+1}};foreach(var wrong in cases){var r=await Send(new(1,NewConfiguredTalkFamily.Mode,binding,wrong.QuestId,++sequence,NewTalkFamilyOperation.Inspect,wrong),ct);Check("invalid same-owner Talk Inspect rejected while Kill cap held",r.Status=="Rejected");}var replay=await Send(new(1,NewConfiguredTalkFamily.Mode,binding,1204,1,NewTalkFamilyOperation.Inspect,scope),ct);Check("replayed Talk Inspect rejected while Kill cap held",replay.Status=="Rejected");}
+  async Task Revive(double x,double z,CancellationToken ct){var before=Life!;Check("natural death before real revive",before.Hp==0);fullPose=false;await FrameCodec.WriteJsonAsync(stream,NewConfiguredOrdinaryPlayerLifeProtocol.Revive,new NewOrdinaryPlayerLifeRevive(1,NewConfiguredOrdinaryPlayerLifeProtocol.Mode,++reviveSequence,before.Scope,Position!.Revision,before.LifeSequence,before.HealthRevision,before.DeathNonce),ct);await Until(()=>Life!.LifeSequence>before.LifeSequence&&Life.Hp==100&&Position!.MapEpoch>before.Scope.MapEpoch&&fullPose&&poseWorld==Position.Revision,ct);Check("actual revive entry complete and alive",Life!.Hp==100);await Move(x,z,ct);}
+  public async Task Kill(uint id,double x,double z,CancellationToken ct){while(true){await Until(()=>Life!.Hp==0||Environment.TickCount64>=nextAttackAt,ct);if(Life!.Hp==0)await Revive(x,z,ct);await Until(()=>health.ContainsKey(id)&&poseWorld==Position!.Revision&&poseCombat==combatRevision,ct);var target=health[id];if(target.Hp==0)return;var p=Position!;long request=++attackSequence;await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.Attack,new NewConfiguredAll31Attack(1,request,p.ClientMapId,p.MapEpoch,p.Revision,id,target.Generation,target.TargetRevision){RuntimePoseRevision=poseRevision},ct);await Until(()=>attacks.ContainsKey(request),ct);Check("actual attack committed",attacks[request].Code=="Committed");nextAttackAt=Environment.TickCount64+800;await Until(()=>health.TryGetValue(id,out var row)&&row.Hp==target.Hp-25&&poseCombat==combatRevision,ct);if(health[id].Hp==0)return;}}
+  public void Dispose()=>client.Dispose();
+ }
+}

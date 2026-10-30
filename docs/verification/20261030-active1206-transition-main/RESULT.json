@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_MAIN_TRAVEL_AND_REVIVE_PASS; independentStoreAudit separate",
+  "clientSha": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+  "hostSha": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+  "clientSharedSha": "63f5682f4a77ad5d6e94e7a4018b32288b8c8014b15d6add02cdf59465ae5612",
+  "hostSharedSha": "65637f9ced013a3d02b8c4d77105b8c45b16e29c7a027314d3e9660e55d99e36",
+  "sourceAnchor": "ordinary1206-final-chain-run1/07-guide1206-accept/save, genuine Active1206/270 after original complete prerequisite chain and original seven pages",
+  "travel": "Original M world map source guide UI, real approach and guide1->25->1, same live transport, HP50/life2, no quest mutation inputs",
+  "revive": "Successful travel save copied unchanged; one real attack on actual alive source1087 monster13186 ->HP75; natural retaliations takeplayer50->0; original revivebutton ->HP100/life3/epoch15, same live transport, no quest mutation inputs",
+  "limits": "No product/position/HP edits. No synthetic death or authority. Headless actual Main, notWindows visual acceptance. Goal button not integrated. Different Shared DLL builds are not falsely claimed binary-identical. Active/270/noVisit/reward persistence is checked separately by independent Store audit.",
+  "runs": [
+    {
+      "run": "main-guide1206-transition-travel-run1",
+      "passed": false,
+      "checks": 17,
+      "mainSeconds": 26.42,
+      "wrapperSeconds": 43.67,
+      "error": "System.InvalidOperationException: Sequence contains no matching element\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\n   at MainMap1Probe.OpenQuest(String role) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-transition-travel-run1/client/MainMap1Probe.cs:line 194\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-transition-travel-run1/client/MainMap1Probe.cs:line 332"
+    },
+    {
+      "run": "main-guide1206-transition-travel-run2",
+      "passed": true,
+      "checks": 44,
+      "mainSeconds": 51.113,
+      "wrapperSeconds": 63.22,
+      "error": ""
+    },
+    {
+      "run": "main-guide1206-transition-revive-run1",
+      "passed": false,
+      "checks": 50,
+      "mainSeconds": 27.972,
+      "wrapperSeconds": 40.13,
+      "error": "System.Exception: actual firstmonster not pickable\n   at MainMap1Probe.MonsterClick() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-transition-revive-run1/client/MainMap1Probe.cs:line 139\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-transition-revive-run1/client/MainMap1Probe.cs:line 234"
+    },
+    {
+      "run": "main-guide1206-transition-revive-run2",
+      "passed": true,
+      "checks": 62,
+      "mainSeconds": 37.405,
+      "wrapperSeconds": 49.91,
+      "error": ""
+    }
+  ],
+  "failedRuns": "Travelrun1 QAold1204 publisherkey mismatch beforetaskInspect/Travel; Reviverun1 QAmonster offscreen because originalNPC stoppingdistance too far, beforeattack. Both preserved. Retry changed only QA exact1206key / original closer ground waypoints, no camera/timeouts/product changes."
+}

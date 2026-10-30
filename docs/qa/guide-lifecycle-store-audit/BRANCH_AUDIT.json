@@ -1,0 +1,284 @@
+{
+  "passed": true,
+  "branches": [
+    {
+      "branch": "travel",
+      "auditPassed": true,
+      "source": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept/save/directory/characters/8b9747c69ea54b6289ecf72196f51d2a",
+      "run": "/workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/run-travel",
+      "prefixExactJsonFiles": 548,
+      "sourceRoots": 261,
+      "finalRoots": 273,
+      "newGenericEvents": [
+        {
+          "root": 262,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 268,
+          "kind": "GuideVisit",
+          "xp": 270
+        },
+        {
+          "root": 272,
+          "kind": "RootResume",
+          "xp": 270
+        }
+      ],
+      "mapChanges": [
+        {
+          "root": 261,
+          "map": 1,
+          "epoch": 11
+        },
+        {
+          "root": 265,
+          "map": 25,
+          "epoch": 12
+        },
+        {
+          "root": 266,
+          "map": 1,
+          "epoch": 13
+        },
+        {
+          "root": 271,
+          "map": 1,
+          "epoch": 14
+        }
+      ],
+      "lifeChanges": [],
+      "hp": 50,
+      "xp": 270,
+      "visitCount": 1,
+      "newVisitCount": 1,
+      "newRewards": 0,
+      "guideVisit": {
+        "questId": 1206,
+        "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+        "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+        "target": {
+          "landmarkId": 2,
+          "mapId": 1,
+          "mapType": 1,
+          "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "observation": {
+          "world": {
+            "characterId": "3634c2b4f60e402e95a646170439ceab",
+            "connection": 8,
+            "mapId": 1,
+            "epoch": 13,
+            "poseRevision": 227,
+            "level": 1,
+            "career": 2,
+            "sect": 0,
+            "gender": 0,
+            "camp": 0,
+            "alive": true
+          },
+          "storeRevision": 267,
+          "aggregateSha256": "3c95c400eebdb54408a2345c6a965ad6895274c6bd163ddffefad769297c71c0",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "receiptId": "9808b2df1a2ec1bc11f0cdf4a958b5eb4b603ae3e812b006458578bd897ecefa"
+      },
+      "scope": "Actual Host direct-token test from legitimate named Main role root clone, not directory/nativeUI goal-button acceptance. Immutable source/targetprefix exact and each state/map content hash checked; no runtime credential reads or copied capabilities."
+    },
+    {
+      "branch": "death",
+      "auditPassed": true,
+      "source": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept/save/directory/characters/8b9747c69ea54b6289ecf72196f51d2a",
+      "run": "/workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/run-death",
+      "prefixExactJsonFiles": 548,
+      "sourceRoots": 261,
+      "finalRoots": 278,
+      "newGenericEvents": [
+        {
+          "root": 262,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 273,
+          "kind": "GuideVisit",
+          "xp": 270
+        },
+        {
+          "root": 277,
+          "kind": "RootResume",
+          "xp": 270
+        }
+      ],
+      "mapChanges": [
+        {
+          "root": 261,
+          "map": 1,
+          "epoch": 11
+        },
+        {
+          "root": 269,
+          "map": 1,
+          "epoch": 12
+        },
+        {
+          "root": 276,
+          "map": 1,
+          "epoch": 13
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 266,
+          "oldHp": 50,
+          "hp": 25,
+          "lifeSequence": 2
+        },
+        {
+          "root": 268,
+          "oldHp": 25,
+          "hp": 0,
+          "lifeSequence": 2
+        },
+        {
+          "root": 270,
+          "oldHp": 0,
+          "hp": 100,
+          "lifeSequence": 3
+        }
+      ],
+      "hp": 100,
+      "xp": 270,
+      "visitCount": 1,
+      "newVisitCount": 1,
+      "newRewards": 0,
+      "guideVisit": {
+        "questId": 1206,
+        "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+        "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+        "target": {
+          "landmarkId": 2,
+          "mapId": 1,
+          "mapType": 1,
+          "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "observation": {
+          "world": {
+            "characterId": "3634c2b4f60e402e95a646170439ceab",
+            "connection": 8,
+            "mapId": 1,
+            "epoch": 12,
+            "poseRevision": 223,
+            "level": 1,
+            "career": 2,
+            "sect": 0,
+            "gender": 0,
+            "camp": 0,
+            "alive": true
+          },
+          "storeRevision": 272,
+          "aggregateSha256": "40999779b2ec3f44a067b5f7793bd69bb041c37a71fa85477d46c9d405218cde",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "receiptId": "393440401f15d17e20d85d09d05663af37e6071139589724a86c739238f921bd"
+      },
+      "scope": "Actual Host direct-token test from legitimate named Main role root clone, not directory/nativeUI goal-button acceptance. Immutable source/targetprefix exact and each state/map content hash checked; no runtime credential reads or copied capabilities."
+    },
+    {
+      "branch": "completed",
+      "auditPassed": true,
+      "source": "recovery-2350/client/ordinary1206-final-chain-run1/09-guide1206-reconnect/save/directory/characters/8b9747c69ea54b6289ecf72196f51d2a",
+      "run": "/workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/run-completed",
+      "prefixExactJsonFiles": 628,
+      "sourceRoots": 300,
+      "finalRoots": 308,
+      "newGenericEvents": [
+        {
+          "root": 301,
+          "kind": "RootResume",
+          "xp": 920
+        },
+        {
+          "root": 307,
+          "kind": "RootResume",
+          "xp": 920
+        }
+      ],
+      "mapChanges": [
+        {
+          "root": 300,
+          "map": 1,
+          "epoch": 13
+        },
+        {
+          "root": 303,
+          "map": 25,
+          "epoch": 14
+        },
+        {
+          "root": 304,
+          "map": 1,
+          "epoch": 15
+        },
+        {
+          "root": 306,
+          "map": 1,
+          "epoch": 16
+        }
+      ],
+      "lifeChanges": [],
+      "hp": 50,
+      "xp": 920,
+      "visitCount": 1,
+      "newVisitCount": 0,
+      "newRewards": 0,
+      "guideVisit": {
+        "questId": 1206,
+        "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+        "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+        "target": {
+          "landmarkId": 2,
+          "mapId": 1,
+          "mapType": 1,
+          "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "observation": {
+          "world": {
+            "characterId": "3634c2b4f60e402e95a646170439ceab",
+            "connection": 8,
+            "mapId": 1,
+            "epoch": 11,
+            "poseRevision": 243,
+            "level": 1,
+            "career": 2,
+            "sect": 0,
+            "gender": 0,
+            "camp": 0,
+            "alive": true
+          },
+          "storeRevision": 286,
+          "aggregateSha256": "25a72d2aa0083d957a687323d8c6878264c6d6c207b5ebe7b495b768df699a7f",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.300000190734863
+        },
+        "receiptId": "087f7e637b74c06925ba9525860dd94b1b8654cb470c25a448c6b3874147ff98"
+      },
+      "scope": "Actual Host direct-token test from legitimate named Main role root clone, not directory/nativeUI goal-button acceptance. Immutable source/targetprefix exact and each state/map content hash checked; no runtime credential reads or copied capabilities."
+    }
+  ]
+}

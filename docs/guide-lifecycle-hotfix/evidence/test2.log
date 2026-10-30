@@ -1,0 +1,13 @@
+PASS 1 legitimate Main07 source clone is Active with270 XP and no visit
+NEW configured world listening 127.0.0.1:46879; local access-token file required; no legacy account or save migration.
+PASS 2 ordinary goal command itself grants no visit
+PASS 3 ordinary current-position replacement cancels route without credit
+PASS 4 new ordinary target replaces landmark route without credit
+PASS 5 ordinary travel contact route remains Active
+CONFIGURED_WORLD_SESSION_CLOSED InvalidOperationException:default_generic_store_actual_store_map_owner_retired
+Unhandled exception. System.Exception: host reject:default_generic_store_actual_store_map_owner_retired
+   at Program.Wire.Until(Func`1 done, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/overlay/tests/GuideGoalHost/Program.cs:line 65
+   at Program.Wire.Travel(UInt32 target, CancellationToken ct) in /workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/overlay/tests/GuideGoalHost/Program.cs:line 73
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/overlay/tests/GuideGoalHost/Program.cs:line 29
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/server/guide-goal-host/overlay/tests/GuideGoalHost/Program.cs:line 32
+   at Program.<Main>(String[] args)

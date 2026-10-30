@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 341800,
+  "peak_process_rss_kib": 193388,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/guide-goal-host/overlay/tests/GuideGoalHost/GuideGoalHost.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}
