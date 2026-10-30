@@ -1,0 +1,72 @@
+{
+  "repository": "balbalbal-tech/xinWuLin",
+  "ref": "b05d6e446d4f4f734e71e29b688130de483109fb",
+  "upstreamSourceFiles": [
+    {
+      "path": "config/new-configured-world/talk-kill-source-deployment.v1.json",
+      "gitBlob": "98f6100a352fa5b676b72d8e15558470f2355ae3",
+      "sha256": "d809a8a6b4c4d9583cace377285d5efc88294ecbf66bfae7794725abb5d1a7c4",
+      "bytes": 75935
+    },
+    {
+      "path": "config/new-configured-world/guide-six-source-deployment.new.v3.json",
+      "gitBlob": "abc908265187da78f42c100eabcad094e425d93a",
+      "sha256": "87d3d638fb9aac589473a10f2864d74e7ce5eb0c634d2bdc6caa6580958658cd",
+      "bytes": 88138
+    },
+    {
+      "path": "server-business/GuideSixQuestCore/core/GuideVisitEngine.cs",
+      "gitBlob": "b6658048f6d2e57ef935bc07919ddb8c4f54a523",
+      "sha256": "465f0597fe0a4a00f9bbf931d7d72aa4ed63ec669b5f202996001f9e24b11fff",
+      "bytes": 2794
+    },
+    {
+      "path": "server-business/GuideSixQuestCore/core/Contracts.cs",
+      "gitBlob": "ee79910c336827d5ca2d34f0519b923648b55c1d",
+      "sha256": "8c816da204758d7da172fa702a43b52142883450a9e86116dc5b3a5e7b45871f",
+      "bytes": 3837
+    },
+    {
+      "path": "server-business/GuideSixQuestCore/core/GuideRootProof.cs",
+      "gitBlob": "75916f765f1d3442de8e37c0ff0c99e53cd751d5",
+      "sha256": "f0913abf1c8340e4cf76d387371f2af78df54b9b587dbae69d230879f165291c",
+      "bytes": 5516
+    },
+    {
+      "path": "server-business/GuideSixQuestCore/core/GuideRootRecovery.cs",
+      "gitBlob": "6ccb1491bb5ca47b323d918ba107b557cd6ce004",
+      "sha256": "c712e2ad5e8a22b75757fd0dc1ae4d06625d382934dcf4c1e30eae3dc761ced1",
+      "bytes": 9374
+    }
+  ],
+  "embeddedQuestSources": [
+    {
+      "questId": 1204,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "sourceJsonUnchanged": true
+    },
+    {
+      "questId": 1205,
+      "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+      "sourceJsonUnchanged": true
+    },
+    {
+      "questId": 1206,
+      "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+      "sourceJsonUnchanged": true
+    },
+    {
+      "questId": 1207,
+      "sourceSha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+      "sourceJsonUnchanged": true
+    },
+    {
+      "questId": 1208,
+      "sourceSha256": "b729a7cbdf28aa741a34073428ca08cc6b429dedd8b8bee99c138c52188412d4",
+      "sourceJsonUnchanged": true
+    }
+  ],
+  "deploymentPolicy": "NEW-generic-TalkKillGuide1206-fresh-v1-20261030",
+  "genericStoreMarker": "NEW-generic-root-guide1206-fresh-v2-20261030",
+  "originalGSExecuted": false
+}

@@ -1,0 +1,27 @@
+PASS 1 short mutation/pending10s distinct from absolute reading300s
+PASS 2 Execute cancels short Core cap and starts readonly first page
+PASS 3 page0 ACK after12s is readonly and does not renew deadline
+PASS 4 six source ACKs still no mutation or extra Prepare
+PASS 5 final explicit ACK after36s accepts once with zeroXP
+PASS 6 fresh short cap uses exact original immutable Before, not refreshed root
+PASS 7 old last page cannot accept twice
+PASS 8 final exact ACK strictly before300s accepted
+PASS 9 final ACK exactly300s rejected without fresh Prepare
+PASS 10 late earlier page has only remaining1s, not a new300s
+PASS 11 next page cannot renew expired reading deadline
+PASS 12 initial mutation capability still expires exactly10s
+PASS 13 wrong nonce cannot create fresh mutation capability
+PASS 14 wrong original dialogue ID rejected
+PASS 15 Cancel invalidates readonly delivery and old ACK
+PASS 16 new delivery cannot reuse prior delivery ID or nonce
+PASS 17 same pose but different root SHA/revision rejected before fresh Prepare
+PASS 18 backend receives original Before and refuses changed non-scope observation
+PASS 19 moved world revision retires original page
+PASS 20 contact or NPC generation loss refuses page
+PASS 21 dead owner cannot finish reading
+PASS 22 new connection cannot reuse old delivery
+PASS 23 uncertain final mutation remains locked
+PASS 24 Page300s valid on paired wire
+PASS 25 Page over300s rejected by wire
+PASS 26 capability over10s still rejected by wire
+PASS TOTAL 26 ACTUAL_HOST_GUIDE_SESSION_SYNTHETIC_BACKEND_CLOCK_NOT_STORE_OR_MAIN

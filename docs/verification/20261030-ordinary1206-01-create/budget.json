@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 23.33,
+  "peak_group_rss_kib": 2624148,
+  "peak_process_rss_kib": 2064400,
+  "command": [
+    "python",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-fresh-chain/01-create/replay.py",
+    "--repo",
+    "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage",
+    "--config-repo",
+    "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage",
+    "--client-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/resources",
+    "--lobby-resources",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-wire/native",
+    "--host-dll-directory",
+    "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/01-create",
+    "--port",
+    "19130",
+    "--episode",
+    "create2"
+  ]
+}

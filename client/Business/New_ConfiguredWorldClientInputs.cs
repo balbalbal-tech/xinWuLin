@@ -9,6 +9,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
 {
     public NewTalkFamilyBindingInput? DefaultGenericBinding{get;init;}
     public NewKillTaskBindingInput? DefaultGenericComposite{get;init;}
+    public NewGuide1206BindingInput? DefaultGuide1206{get;init;}
     public NewKillTaskBindingInput? KillTaskBinding{get;init;}
     public NewGenericTalk1204BindingInput? GenericTalkBinding{get;init;}
     public NewTalkFamilyBindingInput? TalkFamilyBinding{get;init;}
@@ -34,11 +35,12 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         var killBinding=options.KillTaskEnabled?NewKillTaskBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("kill_task_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024),ReadOwned(options.KillSource!,512*1024)):null;
         var genericBinding=options.GenericTalkEnabled?NewGenericTalk1204BindingInput.Compile(ReadOwned(options.GenericDeployment!,32768),npcBytes??throw new InvalidDataException("generic1204_npc_source_required"),ReadOwned(options.GenericDialogue!,32768)):null;
         var familyBinding=killBinding?.TalkInput??(options.TalkFamilyEnabled?NewTalkFamilyBindingInput.Compile(ReadOwned(options.GenericDeployment!,256*1024),npcBytes??throw new InvalidDataException("talk_family_npc_source_required"),ReadOwned(options.GenericDialogue!,512*1024)):null);
-        NewKillTaskBindingInput? normalComposite=null;
+        NewKillTaskBindingInput? normalComposite=null;NewGuide1206BindingInput? normalGuide=null;
         if(options.All31CombatEnabled&&options.ManualLevelEnabled&&!options.FieldAiEnabled&&!options.PlayerHealthEnabled&&options.GenericDeployment is null&&options.NpcSource is{} npcPath)
         {
             string directory=Path.GetDirectoryName(Path.GetFullPath(npcPath))!;
-            normalComposite=NewKillTaskBindingInput.Compile(ReadOwned(Path.Combine(directory,"talk-kill-source-deployment.v1.json"),256*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024),ReadOwned(Path.Combine(directory,"talk-kill-source-dialogue.v1.json"),512*1024));
+            normalGuide=NewGuide1206BindingInput.Compile(ReadOwned(Path.Combine(directory,"ordinary-guide1206-source-deployment.v1.json"),384*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024),ReadOwned(Path.Combine(directory,"talk-kill-source-dialogue.v1.json"),512*1024));
+            normalComposite=normalGuide.FourTaskPresentation;
         }
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);
         if(options.QuestPolicy is not null)
@@ -66,7 +68,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
             }
         }
         return new(options,configuration,population,options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
-        {DefaultGenericBinding=normalComposite?.TalkInput,DefaultGenericComposite=normalComposite,KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
+        {DefaultGuide1206=normalGuide,DefaultGenericBinding=normalComposite?.TalkInput,DefaultGenericComposite=normalComposite,KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
     }
     private static byte[] ReadOwned(string path,int maximum)
     {using var file=File.OpenRead(path);if(file.Length<1||file.Length>maximum)throw new InvalidDataException("configured_world_owned_input_budget");var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("configured_world_owned_input_changed");return bytes;}

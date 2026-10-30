@@ -1,0 +1,114 @@
+{
+  "status": "BENCHMARK AND INDEPENDENT COMPONENTS PASS; HOLD final original Host/Main",
+  "old": {
+    "result": "PASS",
+    "storeDllSha256": "37e430727066debe2c36a25ddaf69f89bedf34b93c708048da0d36cfa6447d83",
+    "safeJsonFiles": 622,
+    "rounds": [
+      {
+        "round": 1,
+        "elapsedSeconds": 14.3990949,
+        "StoreRevision": 297,
+        "AggregateSha256": "3a2fc0153d391ed8cb451b8ab1b95ac5db16f1ba153cd106c14ec0f44ca94182",
+        "TotalExperience": 920,
+        "hp": 50,
+        "visits": 1
+      },
+      {
+        "round": 2,
+        "elapsedSeconds": 14.6862147,
+        "StoreRevision": 297,
+        "AggregateSha256": "3a2fc0153d391ed8cb451b8ab1b95ac5db16f1ba153cd106c14ec0f44ca94182",
+        "TotalExperience": 920,
+        "hp": 50,
+        "visits": 1
+      }
+    ],
+    "scope": "two separate Open calls; no persistent memo, no state mutation"
+  },
+  "candidate": {
+    "result": "PASS",
+    "storeDllSha256": "f017300bc21fea917bae722da1e9e6f4cf815dbde68e79533e556bfbb4a0fca3",
+    "safeJsonFiles": 622,
+    "rounds": [
+      {
+        "round": 1,
+        "elapsedSeconds": 8.9461864,
+        "StoreRevision": 297,
+        "AggregateSha256": "3a2fc0153d391ed8cb451b8ab1b95ac5db16f1ba153cd106c14ec0f44ca94182",
+        "TotalExperience": 920,
+        "hp": 50,
+        "visits": 1
+      },
+      {
+        "round": 2,
+        "elapsedSeconds": 7.5197196,
+        "StoreRevision": 297,
+        "AggregateSha256": "3a2fc0153d391ed8cb451b8ab1b95ac5db16f1ba153cd106c14ec0f44ca94182",
+        "TotalExperience": 920,
+        "hp": 50,
+        "visits": 1
+      }
+    ],
+    "scope": "two separate Open calls; no persistent memo, no state mutation"
+  },
+  "oldMean": 14.542654800000001,
+  "newMean": 8.232953,
+  "newOriginalAggregateBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 5.52,
+    "peak_group_rss_kib": 393816,
+    "peak_process_rss_kib": 208112,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/store/guide-recovery-memo/stage/server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "--nologo"
+    ]
+  },
+  "oldWrapper": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 30.6,
+    "peak_group_rss_kib": 204080,
+    "peak_process_rss_kib": 204080,
+    "command": [
+      "dotnet",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-recovery-memo/benchmark/bin/Debug/net8.0/Benchmark.dll",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/config/new-configured-world",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-open-profile/clone-2",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-recovery-memo/benchmark-old-root"
+    ]
+  },
+  "newWrapper": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 18.05,
+    "peak_group_rss_kib": 246448,
+    "peak_process_rss_kib": 246448,
+    "command": [
+      "dotnet",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-recovery-memo/benchmark-new/Benchmark.dll",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/config/new-configured-world",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-open-profile/clone-2",
+      "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-recovery-memo/benchmark-new-root"
+    ]
+  },
+  "noDirectoryOrTimeoutChanges": true,
+  "oldRawClosurePreserved": "BASELINE_PRESERVATION.json",
+  "profileGate": "ordinaryLife && Guide1206 && prototypePolicy/mapPolicies/family null",
+  "cacheScope": "local invocation, maximum512, successful full decode only",
+  "key": "normalized directory+aggregate path, expectedaggregateSHA, SHA canonical full parsed commit record; input raw SHA checked before everylookup",
+  "remaining": "original final Host+Client build and actual Main09 same30s",
+  "independentTests": {
+    "crossOpenNegativeChecks": 11,
+    "crossOpenSeconds": 17.3,
+    "sameOriginalStoreChecks": 74,
+    "sameOriginalStoreSeconds": 20.06,
+    "manifest": "recovery-2350/store/guide-open-cache-negatives/PUBLICATION_MANIFEST.json"
+  }
+}

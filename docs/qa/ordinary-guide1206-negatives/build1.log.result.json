@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.77,
+  "peak_group_rss_kib": 349628,
+  "peak_process_rss_kib": 200748,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/store/ordinary-guide1206/stage/tests/OrdinaryGuide1206NegativesSmoke/OrdinaryGuide1206NegativesSmoke.csproj",
+    "--source",
+    "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "--nologo",
+    "-v:q"
+  ]
+}

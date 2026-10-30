@@ -43,7 +43,7 @@ public sealed partial class FreshCombatQuestStore {
   if(spent>earned||earned<0)throw Conflict("level_negative_available");
  }
  private static string PreservedStateHash(Aggregate a){var node=System.Text.Json.JsonSerializer.SerializeToNode(a,Json)!.AsObject();node.Remove("storeRevision");node.Remove("levelProgress");return Codec.Hash(System.Text.Encoding.UTF8.GetBytes(node.ToJsonString(Json)));}
- private static void ValidateLevelHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? genericDeployment=null,MapScopedRuntimePolicySet? mapPolicies=null) {
+ private static void ValidateLevelHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? genericDeployment=null,MapScopedRuntimePolicySet? mapPolicies=null,Func<byte[],CommitRecord,CombatQuestSnapshot>? decodeRecovered=null) {
   // Validate every committed aggregate, including ordinary movement revisions. Receipt-only
   // validation misses profile/source drift and a latest ledger shortened to a valid prefix.
   var previous=LevelProgress.Fresh;
@@ -51,7 +51,7 @@ public sealed partial class FreshCombatQuestStore {
    var record=Parse<CommitRecord>(ReadFile(directory,CommitName(i),4096));
    var raw=ReadFile(directory,record.AggregateFile,MaximumAggregateBytes);
    if(Codec.Hash(raw)!=record.AggregateSha256)throw Conflict("history_payload_hash");
-   var snapshot=DecodeAggregate(raw,marker,record,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);
+   var snapshot=(decodeRecovered is null?DecodeAggregate(raw,marker,record,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(raw,record));
    var progress=snapshot.LevelProgress;
    if(progress.Receipts.Length==previous.Receipts.Length) {
     if(NewCombatPolicy.Hash(progress)!=NewCombatPolicy.Hash(previous))throw Conflict("level_history_rewrite");
@@ -66,7 +66,7 @@ public sealed partial class FreshCombatQuestStore {
   foreach(var r in latest.LevelProgress.Receipts){var beforeRecord=Parse<CommitRecord>(ReadFile(directory,CommitName(r.CommittedAtStoreRevision-1),4096));var afterRecord=Parse<CommitRecord>(ReadFile(directory,CommitName(r.CommittedAtStoreRevision),4096));
    var beforeBytes=ReadFile(directory,beforeRecord.AggregateFile,MaximumAggregateBytes);var afterBytes=ReadFile(directory,afterRecord.AggregateFile,MaximumAggregateBytes);
    if(Codec.Hash(beforeBytes)!=r.BeforeAggregateSha256||beforeRecord.AggregateSha256!=r.BeforeAggregateSha256||Codec.Hash(afterBytes)!=afterRecord.AggregateSha256)throw Conflict("level_historical_state_hash");
-   var before=DecodeAggregate(beforeBytes,marker,beforeRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);var after=DecodeAggregate(afterBytes,marker,afterRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);
+   var before=(decodeRecovered is null?DecodeAggregate(beforeBytes,marker,beforeRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(beforeBytes,beforeRecord));var after=(decodeRecovered is null?DecodeAggregate(afterBytes,marker,afterRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(afterBytes,afterRecord));
    if(before.DerivedLevel!=r.FromLevel||after.DerivedLevel!=r.ToLevel||before.TotalExperience!=r.EarnedBefore||before.SpentExperience!=r.SpentBefore||RewardLedgerHash(before,genericDeployment is not null)!=r.RewardLedgerSha256||before.Position!=r.World.Position||before.ConnectionGeneration!=r.World.ConnectionGeneration||NewCombatPolicy.Hash(after.LevelProgress.Receipts)!=NewCombatPolicy.Hash(before.LevelProgress.Receipts.Add(r))||PreservedStateHash(Parse<Aggregate>(beforeBytes))!=PreservedStateHash(Parse<Aggregate>(afterBytes)))throw Conflict("level_requires_actual_single_cas_history");
   }
  }

@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.01,
+  "peak_group_rss_kib": 379340,
+  "peak_process_rss_kib": 226120,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/client/ordinary1206-fresh-chain/08-guide1206-arrive-submit/MainMap1Probe.csproj",
+    "-v:q",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/client/.godot/mono/temp/bin/Debug",
+    "-p:ClientAssembly=/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll"
+  ]
+}

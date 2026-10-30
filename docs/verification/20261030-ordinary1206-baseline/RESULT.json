@@ -1,0 +1,125 @@
+{
+  "releaseStatus": "HOLD; NOT FINAL RELEASE",
+  "pair": {
+    "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+    "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+  },
+  "freshPrerequisite": "01 actual original Creator QingHeEr Career2, no migrated/synthetic roots; 1204 reward70 then real1205 three kills/natural death/explicit revive and200 reward",
+  "baselineResult": "1206 seven original ACKs, actual landmark arrival and original verifier650 once cumulative920 PASS; completed reconnect NOT passed",
+  "blockers": [
+    "Guide visible page expires during ordinary12s reading; actual slow repro failure retained",
+    "Completed root admission exceeds unchanged30s fixture boundary; entered at37.549s, life/combat not yet admitted; no bypass"
+  ],
+  "historicalFailure": "First08 ground pointer intercepted by visible HUD Stop label; QA-only actual hover candidate exclusion fixed without camera/timeouts/source1.5m change; same07 original save replayed",
+  "runs": [
+    {
+      "run": "01-create",
+      "passed": true,
+      "checks": 31,
+      "seconds": 10.324,
+      "wrapperSeconds": 23.33,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/01-create-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "02-travel",
+      "passed": true,
+      "checks": 38,
+      "seconds": 15.432,
+      "wrapperSeconds": 28.1,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/02-travel-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "03-talk1204",
+      "passed": true,
+      "checks": 309,
+      "seconds": 60.389,
+      "wrapperSeconds": 72.5,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/03-talk1204-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "04-kill1205-first",
+      "passed": true,
+      "checks": 269,
+      "seconds": 56.721,
+      "wrapperSeconds": 68.49,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/04-kill1205-first-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "05-kill1205-remaining",
+      "passed": true,
+      "checks": 80,
+      "seconds": 34.888,
+      "wrapperSeconds": 46.66,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/05-kill1205-remaining-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "06-kill1205-submit",
+      "passed": true,
+      "checks": 257,
+      "seconds": 58.197,
+      "wrapperSeconds": 74.26,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/06-kill1205-submit-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "07-guide1206-accept",
+      "passed": true,
+      "checks": 100,
+      "seconds": 39.772,
+      "wrapperSeconds": 51.69,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/07-guide1206-accept-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "07-guide1206-accept-slowrepro",
+      "passed": false,
+      "checks": 45,
+      "seconds": 43.837,
+      "wrapperSeconds": 56.44,
+      "error": "System.Exception: visible source page expired, changed, auto-ACKed or became unknown during ordinary12s reading\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/07-guide1206-accept-slowrepro/client/MainMap1Probe.cs:line 274",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/07-guide1206-accept-slowrepro-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "08-guide1206-arrive-submit",
+      "passed": false,
+      "checks": 110,
+      "seconds": 52.445,
+      "wrapperSeconds": 64.2,
+      "error": "System.Exception: bounded wait: actual source landmark2 arrival through real ground pointer authoritative arrival; status=NEW1203\u670d\u52a1\u5668\u72b6\u6001\uff1aNotAccepted \u00b7 \u5f53\u524d\u603b\u7ecf\u9a8c 270\uff08\u670d\u52a1\u5668\u5b58\u6863\uff1b\u975e\u672c\u6b21\u53d1\u5956\u51ed\u8bc1\uff09\uff1b\u5230\u8fbe\u6216\u5f00\u7a97\u4e0d\u5b8c\u6210\u4efb\u52a1\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/08-guide1206-arrive-submit/client/MainMap1Probe.cs:line 69\n   at MainMap1Probe.Ground(Double x, Double z, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/08-guide1206-arrive-submit/client/MainMap1Probe.cs:line 105\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/08-guide1206-arrive-submit/client/MainMap1Probe.cs:line 273",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/08-guide1206-arrive-submit-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "08-guide1206-arrive-submit-retry1",
+      "passed": true,
+      "checks": 162,
+      "seconds": 54.805,
+      "wrapperSeconds": 66.5,
+      "error": "",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/08-guide1206-arrive-submit-retry1-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "09-guide1206-reconnect",
+      "passed": false,
+      "checks": 8,
+      "seconds": 38.785,
+      "wrapperSeconds": 50.68,
+      "error": "System.Exception: bounded wait: actual normal directory Select Join and full world admission; status=NEW\u771f\u5b9eschema5\u624b\u52a8\u5347\u7ea7\uff1b\u53ea\u540c\u5b58\u6863\u56de\u6267\u4f59\u989d\uff0c\u5f53\u524d\u7b49\u7ea7\u8bfb\u6d3e\u751f\u8d26\u672c\uff1b\u4e0d\u6539HP/\u6210\u957f \u00b7 NEW\u5168\u56fe\u6765\u6e90\u52a8\u4f5c\u5019\u9009\uff1b\u771f\u5b9e\u5b8c\u6210\u4fe1\u53f7\u7ed3\u675f\u5c38\u4f53\uff1b\u975e\u539f\u6218\u6597\u65f6\u5e8f \u00b7 NEW\u516831\u6e90\u6807\u8bb0\u4fdd\u5b88\u6218\u6597\uff1b\u56fa\u5b9aHP100/\u6bcf\u51fb25/750ms\uff0c9\u53ea\u8bfb\u5b9e\u4f53\u65e0HP\uff0c\u7981\u6b62\u590d\u6d3b\u9075\u5faa\u6765\u6e90 \u00b7 \u65b0\u624b\u6751\u6b66\u6797\u76df \u00b7 NEW \u4e16\u754c\uff1a\u5df2\u63a5\u516531\u56fe\uff1b\u914d\u7f6e\u76ee\u5f55189\u6761\uff08\u975e\u5b9e\u88c5\u603b\u6570\uff09 \u00b7 \u70b9\u51fb\u884c\u8d70 / \u4f20\u9001NPC / M\u4e16\u754c\u5730\u56fe\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect/client/MainMap1Probe.cs:line 69\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect/client/MainMap1Probe.cs:line 222",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect-evidence/PUBLICATION_MANIFEST.json"
+    },
+    {
+      "run": "09-guide1206-reconnect-diagnostic1",
+      "passed": false,
+      "checks": 8,
+      "seconds": 37.561,
+      "wrapperSeconds": 49.16,
+      "error": "System.Exception: bounded wait: actual normal directory Select Join and full world admission; status=NEW\u771f\u5b9eschema5\u624b\u52a8\u5347\u7ea7\uff1b\u53ea\u540c\u5b58\u6863\u56de\u6267\u4f59\u989d\uff0c\u5f53\u524d\u7b49\u7ea7\u8bfb\u6d3e\u751f\u8d26\u672c\uff1b\u4e0d\u6539HP/\u6210\u957f \u00b7 NEW\u5168\u56fe\u6765\u6e90\u52a8\u4f5c\u5019\u9009\uff1b\u771f\u5b9e\u5b8c\u6210\u4fe1\u53f7\u7ed3\u675f\u5c38\u4f53\uff1b\u975e\u539f\u6218\u6597\u65f6\u5e8f \u00b7 NEW\u516831\u6e90\u6807\u8bb0\u4fdd\u5b88\u6218\u6597\uff1b\u56fa\u5b9aHP100/\u6bcf\u51fb25/750ms\uff0c9\u53ea\u8bfb\u5b9e\u4f53\u65e0HP\uff0c\u7981\u6b62\u590d\u6d3b\u9075\u5faa\u6765\u6e90 \u00b7 \u65b0\u624b\u6751\u6b66\u6797\u76df \u00b7 NEW \u4e16\u754c\uff1a\u5df2\u63a5\u516531\u56fe\uff1b\u914d\u7f6e\u76ee\u5f55189\u6761\uff08\u975e\u5b9e\u88c5\u603b\u6570\uff09 \u00b7 \u70b9\u51fb\u884c\u8d70 / \u4f20\u9001NPC / M\u4e16\u754c\u5730\u56fe\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect-diagnostic1/client/MainMap1Probe.cs:line 69\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect-diagnostic1/client/MainMap1Probe.cs:line 223",
+      "manifest": "recovery-2350/client/ordinary1206-chain-run1/09-guide1206-reconnect-diagnostic1-evidence/PUBLICATION_MANIFEST.json"
+    }
+  ],
+  "preserved": "all raw failures/logs/saves; exact canonical asset/build duplicates reclaimed with per-run receipts. Old pair full DLL closure retained in07-guide1206-accept-slowrepro."
+}

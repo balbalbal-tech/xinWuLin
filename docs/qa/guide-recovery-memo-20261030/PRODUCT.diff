@@ -1,0 +1,77 @@
+--- baseline/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs
++++ candidate/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs
+@@ -124,8 +124,26 @@
+             }
+             byte[] bytes=ReadFile(root,last!.AggregateFile,MaximumAggregateBytes);
+             if(Codec.Hash(bytes)!=last.AggregateSha256)throw new InvalidDataException("quest_store_aggregate_hash");
+-            var snapshot=DecodeAggregate(bytes,marker,last,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies);
+-            ValidatePlayerLifeHistory(root,marker);ValidateLevelHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,mapPolicies);if(deployment is not null)ValidateGenericHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment);
++            // Invocation-local memo of successfully decoded, content-addressed roots.
++            // Every history walk still reads and hashes its own commit/root bytes and
++            // performs all transition checks. No cached object survives this Open.
++            // Bounded independently of the durable store quota; larger roots merely
++            // fall back to the complete original decode instead of growing memory.
++            const int recoveryMemoLimit=512;
++            var recoveryMemo=new Dictionary<(string Path,string Expected,string Record),CombatQuestSnapshot>();
++            CombatQuestSnapshot DecodeRecovered(byte[] raw,CommitRecord record)
++            {
++                if(Codec.Hash(raw)!=record.AggregateSha256)throw Conflict("recovery_memo_payload_hash");
++                var key=(Path.GetFullPath(Path.Combine(root,record.AggregateFile)),record.AggregateSha256,Codec.Hash(Bytes(record)));
++                if(recoveryMemo.TryGetValue(key,out var validated))return validated;
++                var decoded=DecodeAggregate(raw,marker,record,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies);
++                if(recoveryMemo.Count<recoveryMemoLimit)recoveryMemo.Add(key,decoded);
++                return decoded;
++            }
++            // Other profile decoders keep their original argument semantics.
++            Func<byte[],CommitRecord,CombatQuestSnapshot>? decodeRecovery=ordinaryLife&&prototypePolicy is null&&mapPolicies is null&&family is null&&deployment is not null&&deployment.QuestIds.Contains(1206)&&deployment.Get(1206).Primitive=="Guide"?DecodeRecovered:null;
++            var snapshot=decodeRecovery is null?DecodeAggregate(bytes,marker,last,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies):decodeRecovery(bytes,last);
++            ValidatePlayerLifeHistory(root,marker);ValidateLevelHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,mapPolicies,decodeRecovery);if(deployment is not null)ValidateGenericHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,decodeRecovery);
+             // A process may have died after rename but before its directory sync. Make the surviving
+             // canonical publication synced under the selected contract before exposing recovery.
+             // Windows explicitly promises process-crash recovery only; directory sync is a no-op.
+--- baseline/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs
++++ candidate/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs
+@@ -43,7 +43,7 @@
+   if(spent>earned||earned<0)throw Conflict("level_negative_available");
+  }
+  private static string PreservedStateHash(Aggregate a){var node=System.Text.Json.JsonSerializer.SerializeToNode(a,Json)!.AsObject();node.Remove("storeRevision");node.Remove("levelProgress");return Codec.Hash(System.Text.Encoding.UTF8.GetBytes(node.ToJsonString(Json)));}
+- private static void ValidateLevelHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? genericDeployment=null,MapScopedRuntimePolicySet? mapPolicies=null) {
++ private static void ValidateLevelHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy=null,G.Deployment? genericDeployment=null,MapScopedRuntimePolicySet? mapPolicies=null,Func<byte[],CommitRecord,CombatQuestSnapshot>? decodeRecovered=null) {
+   // Validate every committed aggregate, including ordinary movement revisions. Receipt-only
+   // validation misses profile/source drift and a latest ledger shortened to a valid prefix.
+   var previous=LevelProgress.Fresh;
+@@ -51,7 +51,7 @@
+    var record=Parse<CommitRecord>(ReadFile(directory,CommitName(i),4096));
+    var raw=ReadFile(directory,record.AggregateFile,MaximumAggregateBytes);
+    if(Codec.Hash(raw)!=record.AggregateSha256)throw Conflict("history_payload_hash");
+-   var snapshot=DecodeAggregate(raw,marker,record,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);
++   var snapshot=(decodeRecovered is null?DecodeAggregate(raw,marker,record,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(raw,record));
+    var progress=snapshot.LevelProgress;
+    if(progress.Receipts.Length==previous.Receipts.Length) {
+     if(NewCombatPolicy.Hash(progress)!=NewCombatPolicy.Hash(previous))throw Conflict("level_history_rewrite");
+@@ -66,7 +66,7 @@
+   foreach(var r in latest.LevelProgress.Receipts){var beforeRecord=Parse<CommitRecord>(ReadFile(directory,CommitName(r.CommittedAtStoreRevision-1),4096));var afterRecord=Parse<CommitRecord>(ReadFile(directory,CommitName(r.CommittedAtStoreRevision),4096));
+    var beforeBytes=ReadFile(directory,beforeRecord.AggregateFile,MaximumAggregateBytes);var afterBytes=ReadFile(directory,afterRecord.AggregateFile,MaximumAggregateBytes);
+    if(Codec.Hash(beforeBytes)!=r.BeforeAggregateSha256||beforeRecord.AggregateSha256!=r.BeforeAggregateSha256||Codec.Hash(afterBytes)!=afterRecord.AggregateSha256)throw Conflict("level_historical_state_hash");
+-   var before=DecodeAggregate(beforeBytes,marker,beforeRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);var after=DecodeAggregate(afterBytes,marker,afterRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies);
++   var before=(decodeRecovered is null?DecodeAggregate(beforeBytes,marker,beforeRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(beforeBytes,beforeRecord));var after=(decodeRecovered is null?DecodeAggregate(afterBytes,marker,afterRecord,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:genericDeployment,mapPolicies:mapPolicies):decodeRecovered(afterBytes,afterRecord));
+    if(before.DerivedLevel!=r.FromLevel||after.DerivedLevel!=r.ToLevel||before.TotalExperience!=r.EarnedBefore||before.SpentExperience!=r.SpentBefore||RewardLedgerHash(before,genericDeployment is not null)!=r.RewardLedgerSha256||before.Position!=r.World.Position||before.ConnectionGeneration!=r.World.ConnectionGeneration||NewCombatPolicy.Hash(after.LevelProgress.Receipts)!=NewCombatPolicy.Hash(before.LevelProgress.Receipts.Add(r))||PreservedStateHash(Parse<Aggregate>(beforeBytes))!=PreservedStateHash(Parse<Aggregate>(afterBytes)))throw Conflict("level_requires_actual_single_cas_history");
+   }
+  }
+--- baseline/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs
++++ candidate/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs
+@@ -90,12 +90,12 @@
+   if(deployment.QuestIds.Any(id=>deployment.Get(id).Primitive=="Guide"))G.GuideRootRecovery.Snapshot(deployment,tx.After,history);else if(deployment.QuestIds.Any(id=>deployment.Get(id).Primitive=="Kill"))G.KillRootRecoveryRules.Snapshot(deployment,tx.After,history);else G.RecoveryRules.Snapshot(deployment,tx.After);
+  }
+  private static string GenericPreservedHash(Aggregate a){var n=JsonSerializer.SerializeToNode(a,Json)!.AsObject();n.Remove("storeRevision");n.Remove("genericRoot");return Codec.Hash(System.Text.Encoding.UTF8.GetBytes(n.ToJsonString(Json)));}
+- private static void ValidateGenericHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy,G.Deployment deployment)
++ private static void ValidateGenericHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,CombatQuestSnapshot latest,PrototypeRuntimePolicy? prototypePolicy,G.Deployment deployment,Func<byte[],CommitRecord,CombatQuestSnapshot>? decodeRecovered=null)
+  {
+   CombatQuestSnapshot? previous=null;Aggregate? previousWire=null;
+   for(long i=0;i<=latest.StoreRevision;i++){
+    var r=Parse<CommitRecord>(ReadFile(directory,CommitName(i),4096));var raw=ReadFile(directory,r.AggregateFile,MaximumAggregateBytes);if(Codec.Hash(raw)!=r.AggregateSha256)throw Conflict("generic_root_history_hash");
+-   var a=Parse<Aggregate>(raw);var now=DecodeAggregate(raw,marker,r,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:deployment);var g=now.GenericRoot;
++   var a=Parse<Aggregate>(raw);var now=(decodeRecovered is null?DecodeAggregate(raw,marker,r,policy,registry,directory,prototypePolicy:prototypePolicy,genericDeployment:deployment):decodeRecovered(raw,r));var g=now.GenericRoot;
+    if(previous is null){if(g is not null)throw Conflict("generic_root_genesis_must_be_empty");}
+    else if(G.Policy.Hash(g)!=G.Policy.Hash(previous.GenericRoot)){
+     if(g is null||g.RootRevision!=i||g.BeforeRootSha256!=previous.AggregateSha256||GenericPreservedHash(a)!=GenericPreservedHash(previousWire!))throw Conflict("generic_requires_single_root_cas");

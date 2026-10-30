@@ -1,0 +1,55 @@
+{
+  "baseline": "3c18c8e652360c2d0ac0af3f581741beca24b2cd",
+  "stage": "/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage",
+  "hostBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 33.92,
+    "peak_group_rss_kib": 1781528,
+    "peak_process_rss_kib": 1357436,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/ordinary-guide1206-paired/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "--nologo"
+    ]
+  },
+  "clientBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 102.4,
+    "peak_group_rss_kib": 3411220,
+    "peak_process_rss_kib": 3241480,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/ordinary-guide1206-paired/stage/client/Jianxia2.Client.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "efc4814fb173e0b6b819f6104d8ddedd1841822a9560cfa35e6736d90e5e09fb",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "63f5682f4a77ad5d6e94e7a4018b32288b8c8014b15d6add02cdf59465ae5612",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "63f5682f4a77ad5d6e94e7a4018b32288b8c8014b15d6add02cdf59465ae5612",
+    "server-business/Online/bin/Debug/net8.0/QuestStore.dll": "af8bafb1d4011b1eefa1ed6cbbf4b407cc8ff1684a4dfd2ac0c8fbef912cf3f6",
+    "server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll": "0c80ee188ca94641118cd9df018a79e52e63f121e0ab6f6297be47f564d394d5"
+  },
+  "productSourceCount": 41,
+  "productInputs": "PRODUCT_INPUTS_FINAL41.json",
+  "actualMainValidation": "pending final slow07 / real08 / cold09; prior failures retained",
+  "readingLeaseMilliseconds": 300000,
+  "mutationLifetimeMilliseconds": 10000,
+  "genericMarker": "NEW-generic-root-guide1206-fresh-v2-20261030",
+  "defaultDirectory": "runtime/characters-ordinary-guide1206-named-v2",
+  "oldDirectoriesModified": false,
+  "sourceFrozen": true,
+  "memoAssembly": "server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll"
+}

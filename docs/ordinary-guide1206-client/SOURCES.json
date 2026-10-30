@@ -1,0 +1,34 @@
+{
+  "baselineDescription": "Exact retained integration-selection-corrected source bytes; not a claim of a newly published remote ref",
+  "baselineFiles": [
+    {
+      "path": "client/Business/New_TalkFamilyClientState.cs",
+      "bytes": 12260,
+      "sha256": "b28c7a95f0170b93e62619c55abfe463b51f2faae6d249e7cd6bc369228dd3dd",
+      "gitBlob": "86f36882689ea672b9dc5a28ffb218fa8d88fe75"
+    },
+    {
+      "path": "client/Business/New_DefaultGenericClientCoordinator.cs",
+      "bytes": 13609,
+      "sha256": "6f56458be2ae52d25ec97ca959994d66b10b03a1ee063776c47664c5f7e0cdb9",
+      "gitBlob": "54e32674c036138e440a217783fc4a62913de48a"
+    },
+    {
+      "path": "client/UI/NewSourceTaskFormContract.cs",
+      "bytes": 1700,
+      "sha256": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "gitBlob": "90c1ff41b06360b3f17931af9c3f8e52b9831ac4"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerContract.cs",
+      "bytes": 1051,
+      "sha256": "b745616d6002c5135cb02507377ea6ffe7493294e8fc1729b3da96c35cd3ac02",
+      "gitBlob": "bb55959c3c0ad24db376f4ceb1944cd5d10b7002"
+    }
+  ],
+  "protocolDependency": "shared/New_ConfiguredGuide1206Protocol.cs",
+  "bindingDependency": "shared/New_Guide1206BindingInput.cs",
+  "serverFoundationRequired": true,
+  "newSharedProtocolChanges": false,
+  "MainOrDefaultHooksChanged": false
+}

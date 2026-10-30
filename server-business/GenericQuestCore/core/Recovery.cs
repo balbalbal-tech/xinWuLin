@@ -11,7 +11,7 @@ public interface IRecoverableQuestJournal : IQuestJournal
 public sealed partial class QuestEngine
 {
     private QuestEngine(Deployment d,ITrustedWorld w,IConfirmedDeathReader deathReader,IMonotonicClock time,IQuestJournal j,Aggregate recovered)
-    {deployment=d;world=w;deaths=deathReader;clock=time;journal=j;state=recovered;}
+    {deployment=d;world=w;deaths=deathReader;clock=time;journal=j;state=recovered;InitializeGuideProof();}
 
     // Does not replay an uncertain command. Rebind is a separate, zero-XP transaction.
     // The old faulted owner stays faulted, and no pending capability is imported.
@@ -67,7 +67,7 @@ public static class RecoveryRules
     public static void Snapshot(Deployment d,Aggregate a)
     {
         RequireTalkDeployment(d);
-        if(a is null||a.Revision<0||a.CharacterId!=a.World.CharacterId||a.DeploymentSha256!=d.Sha256||a.Quests.IsDefault||a.Deaths.IsDefault||a.Rewards.IsDefault||a.Quests.Length>16||a.Deaths.Length!=0||a.Rewards.Length>16)throw new InvalidDataException("recovery_snapshot_shape");
+        if(a is null||a.GuideVisits.IsDefault||!a.GuideVisits.IsEmpty||a.Revision<0||a.CharacterId!=a.World.CharacterId||a.DeploymentSha256!=d.Sha256||a.Quests.IsDefault||a.Deaths.IsDefault||a.Rewards.IsDefault||a.Quests.Length>16||a.Deaths.Length!=0||a.Rewards.Length>16)throw new InvalidDataException("recovery_snapshot_shape");
         World(a.World);
         if(a.Quests.Select(q=>q.QuestId).Distinct().Count()!=a.Quests.Length||a.Quests.Select(q=>q.InstanceId).Distinct().Count()!=a.Quests.Length||a.Rewards.Select(r=>r.QuestId).Distinct().Count()!=a.Rewards.Length)throw new InvalidDataException("recovery_duplicate_identity");
         foreach(var q in a.Quests)

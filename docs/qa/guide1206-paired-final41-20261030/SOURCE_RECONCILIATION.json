@@ -1,0 +1,155 @@
+{
+  "status": "PASS final41 source, full builds, final Main and independent Store audits",
+  "baselineProductCommit": "3c18c8e652360c2d0ac0af3f581741beca24b2cd",
+  "stage": "recovery-2350/server/ordinary-guide1206-paired/stage",
+  "uniqueProductCount": 41,
+  "sourceFrozen": true,
+  "wholeStageDiff": {
+    "changed": 27,
+    "new": 14,
+    "exact41NoUnexpectedProduct": true
+  },
+  "unchangedBaselineNonTestFiles": 3288,
+  "orderedReplacements": [
+    {
+      "path": "server-business/Online/OrdinaryGuide1206/NewGuide1206Session.cs",
+      "oldSha256": "a2009d836732d2fe961b228d4b8c6327d796a9338a48c9d9346432b4ab40e99a",
+      "newSha256": "3698dd6ef185001836d5ca5beed330db922fd12231202e52a97894a0d08bd2bb",
+      "package": "server/ordinary-guide1206-reading-lease"
+    },
+    {
+      "path": "shared/New_ConfiguredGuide1206Protocol.cs",
+      "oldSha256": "bb6cc13342a24c193dee171a8d3391b3896cf75d7c43dd9c455a40b2d078ab62",
+      "newSha256": "a288b437c7f0b58c8a4b24b5837c1642afea6f6445dc34a76c457c1d5815840f",
+      "package": "server/ordinary-guide1206-reading-lease"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "oldSha256": "6e16eb094b203154981dae881611e5278dd8a0b2001586cc7eb55ce45785ff06",
+      "newSha256": "4c38595d3078478efd46a3887351fcb74ca2ae99d9a2a19151f8064144c52e28",
+      "package": "store/guide-recovery-memo"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "oldSha256": "879cf824e3e7f39aebe1196a4955d9680c888326ebae98b1c4f643e39d455b9d",
+      "newSha256": "7e34303b279163a17a3f9de835ba6599d4c93ca2c927df8e8b23a56d1e3ac465",
+      "package": "store/guide-recovery-memo"
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientCoordinator.cs",
+      "oldSha256": "091572ab7b0a1e0eae44559b667d0c153d23af68ccc48abc340d0467a28d08b2",
+      "newSha256": "24d3c2d28ceb5a000d503b95135c7c4e8974e078049bc3ff1670902f48692a5f",
+      "package": "ui-guide1206/guidance-compact"
+    }
+  ],
+  "newlyTouchedByMemo": "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs",
+  "sourceOrder": [
+    {
+      "group": "shared/config3",
+      "files": [
+        "config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+        "shared/New_ConfiguredGuide1206Protocol.cs",
+        "shared/New_Guide1206BindingInput.cs"
+      ]
+    },
+    {
+      "group": "GenericCore9",
+      "files": [
+        "server-business/GenericQuestCore/core/Contracts.cs",
+        "server-business/GenericQuestCore/core/Deployment.cs",
+        "server-business/GenericQuestCore/core/GuideRootProof.cs",
+        "server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+        "server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+        "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+        "server-business/GenericQuestCore/core/QuestEngine.cs",
+        "server-business/GenericQuestCore/core/Recovery.cs",
+        "server-business/GenericQuestCore/core/RootRecovery.cs"
+      ]
+    },
+    {
+      "group": "Store5",
+      "files": [
+        "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+        "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+        "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+        "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+        "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs"
+      ]
+    },
+    {
+      "group": "Host foundation9",
+      "files": [
+        "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+        "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+        "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+        "server-business/Online/GenericKillTask/NewKillTaskBinding.cs",
+        "server-business/Online/GenericTalkFamily/NewTalkFamilyBinding.cs",
+        "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+        "server-business/Online/New_ConfiguredWorldHost.cs",
+        "server-business/Online/OrdinaryGuide1206/NewGuide1206Binding.cs",
+        "server-business/Online/OrdinaryGuide1206/NewGuide1206Session.cs"
+      ]
+    },
+    {
+      "group": "client adapter2",
+      "files": [
+        "client/Business/New_Guide1206ClientCoordinator.cs",
+        "client/Business/New_Guide1206ClientState.cs"
+      ]
+    },
+    {
+      "group": "original UI2",
+      "files": [
+        "client/Business/New_Guide1206ClientView.cs",
+        "client/UI/NewGuide1206DialogueView.cs"
+      ]
+    },
+    {
+      "group": "paired default/Main/launcher11",
+      "files": [
+        "client/Business/New_ConfiguredWorldClientInputs.cs",
+        "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+        "client/Business/New_ConfiguredWorldMain.DefaultKill.cs",
+        "client/Business/New_ConfiguredWorldMain.GenericTalk1204.cs",
+        "client/Business/New_ConfiguredWorldMain.Guide1206.cs",
+        "client/Business/New_ConfiguredWorldMain.Lobby.cs",
+        "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+        "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+        "client/Business/New_ConfiguredWorldMain.cs",
+        "scripts/Start-ConfiguredWorld.ps1",
+        "server-business/Online/New_ConfiguredWorldEntry.cs"
+      ]
+    }
+  ],
+  "compactGuidanceIncluded": true,
+  "originalGuidance64ceExcluded": true,
+  "noGitWrites": true,
+  "validationBoundary": "Original40 8195/53fa failures preserved as negative controls. Final41 9fb3/efc4 slow07=102, submit08=162, cold09=28 all PASS. Admission21.420s < unchanged30s. Actual final memo0c80 Store74 PASS; perf f017 is separate build of same3 sources.",
+  "readingLease": "Guide-only absolute 300s final ACK admission; fresh Core mutation cap remains10s; no renewal/autoACK",
+  "memoBoundary": "Open-local successful content-validated snapshots only, narrow ordinary Guide configuration, 512 max; laterOpen rereads; sameOpen duplicate dependencies not reread.",
+  "defaultDirectory": "runtime/characters-ordinary-guide1206-named-v2",
+  "freshMarker": "NEW-generic-root-guide1206-fresh-v2-20261030",
+  "oldDataMigration": false,
+  "finalAcceptance": {
+    "mainPass": true,
+    "storeAuditPass": true,
+    "sourceCount": 41,
+    "mainResults": {
+      "slow07": 102,
+      "submit08": 162,
+      "cold09": 28,
+      "coldAdmissionSeconds": 21.42,
+      "unchangedAdmissionBudgetSeconds": 30
+    },
+    "binaryBoundary": "01\u201306 original fresh chain8195/53fa; final07\u201309 exact9fb3/efc4 continues original06 with542JSON unchanged. Not nine episodes on the new DLL.",
+    "storeResults": {
+      "finalStore74": 74,
+      "finalMainChainAudit": "PASS; final09 prefix626exact; onlyEntry+Resume; XP920/visit1/threeCompleted match08"
+    },
+    "manifests": [
+      "recovery-2350/client/ordinary1206-final-chain-run1/final-evidence/PUBLICATION_MANIFEST.json",
+      "recovery-2350/store/ordinary-guide1206-final41-store74/PUBLICATION_MANIFEST.json",
+      "recovery-2350/store/ordinary1206-final-main-chain-audit/PUBLICATION_MANIFEST.json"
+    ]
+  }
+}

@@ -124,8 +124,26 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
             }
             byte[] bytes=ReadFile(root,last!.AggregateFile,MaximumAggregateBytes);
             if(Codec.Hash(bytes)!=last.AggregateSha256)throw new InvalidDataException("quest_store_aggregate_hash");
-            var snapshot=DecodeAggregate(bytes,marker,last,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies);
-            ValidatePlayerLifeHistory(root,marker);ValidateLevelHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,mapPolicies);if(deployment is not null)ValidateGenericHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment);
+            // Invocation-local memo of successfully decoded, content-addressed roots.
+            // Every history walk still reads and hashes its own commit/root bytes and
+            // performs all transition checks. No cached object survives this Open.
+            // Bounded independently of the durable store quota; larger roots merely
+            // fall back to the complete original decode instead of growing memory.
+            const int recoveryMemoLimit=512;
+            var recoveryMemo=new Dictionary<(string Path,string Expected,string Record),CombatQuestSnapshot>();
+            CombatQuestSnapshot DecodeRecovered(byte[] raw,CommitRecord record)
+            {
+                if(Codec.Hash(raw)!=record.AggregateSha256)throw Conflict("recovery_memo_payload_hash");
+                var key=(Path.GetFullPath(Path.Combine(root,record.AggregateFile)),record.AggregateSha256,Codec.Hash(Bytes(record)));
+                if(recoveryMemo.TryGetValue(key,out var validated))return validated;
+                var decoded=DecodeAggregate(raw,marker,record,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies);
+                if(recoveryMemo.Count<recoveryMemoLimit)recoveryMemo.Add(key,decoded);
+                return decoded;
+            }
+            // Other profile decoders keep their original argument semantics.
+            Func<byte[],CommitRecord,CombatQuestSnapshot>? decodeRecovery=ordinaryLife&&prototypePolicy is null&&mapPolicies is null&&family is null&&deployment is not null&&deployment.QuestIds.Contains(1206)&&deployment.Get(1206).Primitive=="Guide"?DecodeRecovered:null;
+            var snapshot=decodeRecovery is null?DecodeAggregate(bytes,marker,last,policy,registry,root,prototypePolicy:prototypePolicy,genericDeployment:deployment,mapPolicies:mapPolicies):decodeRecovery(bytes,last);
+            ValidatePlayerLifeHistory(root,marker);ValidateLevelHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,mapPolicies,decodeRecovery);if(deployment is not null)ValidateGenericHistory(root,marker,policy,registry,snapshot,prototypePolicy,deployment,decodeRecovery);
             // A process may have died after rename but before its directory sync. Make the surviving
             // canonical publication synced under the selected contract before exposing recovery.
             // Windows explicitly promises process-crash recovery only; directory sync is a no-op.
@@ -194,7 +212,7 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
             foreach(var payload in payloads)WriteMapPayload(root,payload.Hash,payload.Bytes,faults);
             WriteSnapshot(root,aggregateHash,bytes,faults);faults?.Hit(QuestStoreFaultPoint.AfterSnapshotDurable);
             PublishCommit(root,next,commitBytes,faults);
-            current=nextState;currentBytes=bytes;currentMapHashes=mapHashes;commitHash=Codec.Hash(commitBytes);submitAuthorization=null;guideAuthorization=null;levelAuthorization=null;genericCapability=null;return current;
+            current=nextState;currentBytes=bytes;currentMapHashes=mapHashes;commitHash=Codec.Hash(commitBytes);submitAuthorization=null;guideAuthorization=null;levelAuthorization=null;genericCapability=null;genericGuideCapability=null;return current;
         }
         catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidOperationException)
         {IsFaulted=true;throw new QuestStoreFaultedException("quest_store_commit_outcome_unknown_reopen_required_no_success_ack",e);}

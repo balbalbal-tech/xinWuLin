@@ -1,0 +1,51 @@
+using Godot;
+using Jianxia2.Client.Business;
+namespace Jianxia2.Client.UI;
+
+// Retained original DialogueForm only; the normal controller validates every
+// source page/nonce/scope before this presentation receives it.
+internal sealed partial class NewGuide1206DialogueView:Control
+{
+ private NewGuide1206DialogueDisplay? display;
+ private NewGuide1206ClientCoordinator? owner;
+ private Button? confirm;private RichTextLabel? body;private ulong mounted;private long generation;
+ internal bool IsOpen=>display is not null;
+ public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
+ internal void Show(NewGuide1206DialogueDisplay? value,NewGuide1206ClientCoordinator controller)
+ {
+  Retire();if(value is null)return;
+  // Admission is queried before the resource catch; an invalid owner is not art failure.
+  if(!controller.IsDialogueCurrent(value))return;
+  if(value.QuestId==0||value.Revision<=0||value.Owner is null||value.Page.QuestId!=value.QuestId||string.IsNullOrWhiteSpace(value.Title))throw new InvalidDataException("guide1206_dialogue_display_shape");
+  display=value;owner=controller;long own=++generation;
+  try
+  {
+   NewQuest1201ConditionAssets.Ensure();var panel=SourcePrefabView.Create(this,"LegacyDialogueForm",true);panel.Name="NewGuide1206Dialogue";panel.ShowRoot();panel.SetLegacyLayerOffset(1000);MouseFilter=MouseFilterEnum.Stop;
+   body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName")??throw Missing("text");body.Name="NewGuide1206DialogueText";
+   if(panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewGuide1206DialogueClose") is null)throw Missing("close");
+   confirm=panel.Component<Button>("$clicksBtn")??throw Missing("confirm");confirm.Name="NewGuide1206DialogueAcknowledge";confirm.MouseFilter=MouseFilterEnum.Stop;confirm.TooltipText="逐页确认原来源对白；只有第七页获服务端确认后才接取，不会直接发奖。";
+   var original=new Rect2(confirm.Position,confirm.Size);confirm.Position=original.End-new Vector2(460,58);confirm.Size=new(440,50);
+   var label=new Label{Name="NewGuide1206DialogueConfirmLabel",Text="确认本页（七页后接取）",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);confirm.AddChild(label);Ui.Fill(label);
+   confirm.Pressed+=()=>
+   {
+    if(own!=generation||display is not{} shown||owner is not{} coordinator||shown.Waiting||confirm?.Disabled!=false||!IsVisibleInTree()||!confirm.IsVisibleInTree()||Engine.GetProcessFrames()<=mounted||!coordinator.IsDialogueCurrent(shown))return;
+    confirm.Disabled=true;coordinator.Acknowledge(shown);
+   };
+   mounted=Engine.GetProcessFrames();confirm.Disabled=true;
+  }
+  catch(Exception error){Retire();if(NewSourceTaskFormResourceException.IsLocalResource(error))throw new NewSourceTaskFormResourceException("DialogueForm",error);throw;}
+ }
+ internal void Retire()
+ {generation++;display=null;owner=null;confirm=null;body=null;MouseFilter=MouseFilterEnum.Ignore;foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}}
+ private void Close(){var controller=owner;Retire();controller?.Close();}
+ public override void _Process(double delta)
+ {
+  if(display is not{} page||owner is not{} controller)return;
+  if(!controller.IsDialogueCurrent(page)){Retire();return;}
+  if(confirm is not null)confirm.Disabled=page.Waiting||Engine.GetProcessFrames()<=mounted||body?.IsVisibleInTree()!=true;
+ }
+ public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&IsOpen)Close();}
+ public override void _UnhandledKeyInput(InputEvent e){if(IsOpen&&e is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();}}
+ public override void _ExitTree()=>Retire();
+ private static InvalidDataException Missing(string key)=>new("guide1206_dialogue_original_control:"+key);
+}

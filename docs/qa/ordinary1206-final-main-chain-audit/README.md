@@ -1,0 +1,9 @@
+# Final ordinary1206 Main fresh-chain independent save audit
+
+Nine actual bounded Main episodes pass, one directory-created QingHeEr Career2 character3634c2b4f60e402e95a646170439ceab.01–06 are the preserved original fresh chain (no old legacy save import); final07–09 use final41 Client9fb3d85b/Hostefc4814f with same source deployment identity26e2a1f5 and fresh-v2 marker. Per-episode exact binary inputs and main-result digests recorded. Every resume's input safeJSON prefix byte-exact, root/state/map hash chain verified. Root counts4→9→82→155→192→257→261→298→300. The unsuccessful old attempts and final08precheck typo remain separate baseline/budget evidence, not counted as final Main passes.
+
+1204 sourceAccept/Talk/Submit exactly once70XP;1205 real runtime lethal roots153/178/190 with same accepted instance afterfloor83, actual death/revive documented, sourceSubmit200 total270. No fabricated prerequisites. Final07 sourcepages1206100..106: page0 and6 each ordinary12s visible wait, stillNotAccepted270 and no automatic ACK/reward; last explicitACK yields uniqueAccept260. Original first-pagecancel also leaves no instance.
+
+Final08 exact before-root286 SHA25a72d2a… and fullowner/3Dpose correspond to source landmark2within0.4m, Active accepted1206 instance; GuideVisit287 zeroXP270→270. Original source verifierSubmit297 gives unique650 total920;1204/5/6 allCompleted with three distinct single receipts,GuideVisits1.
+
+Final09 preserves input626safeJSON, adds onlyentry298+RootResume299. HP50/life2 unchanged, no Move/attack/Submit/reward. Main reads exact persisted1206 receipt and920; repeatInspect does not change root/receipt. Original role Enter4.536s→full admission25.956s =21.420s, below unchanged30s bound. No engine timeout expansion, source1.5m boundary weakening, synthetichealth, external GS/Lua/APK/Windows execution, or token/credential/lease/ready reading. Native headless Main evidence, not screenshot or Windows acceptance.

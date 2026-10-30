@@ -28,6 +28,7 @@ public partial class NewConfiguredWorldMain
   taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect};
   defaultGenericView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
   defaultKillView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,true),RetireTrackedQuest,RetryTaskTrackerRead);
+  defaultGuide1206View.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
  }
  private void AdmitTaskTracker(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill)
  {
@@ -46,7 +47,7 @@ public partial class NewConfiguredWorldMain
  private bool TaskTrackerCanRequest()
  {
   if(taskTrackerAdapter?.Current is not{} row||taskTrackerAdapter.Npc is not{} previous||DefaultGenericContext is not{CanInteract:true} context||
-   defaultGenericView.IsOpen||defaultKillView.IsOpen||InventoryOpen||DefaultGenericMutationUnknown)return false;
+   defaultGenericView.IsOpen||defaultKillView.IsOpen||defaultGuide1206View.IsOpen||InventoryOpen||DefaultGenericMutationUnknown)return false;
   var npc=roster.SingleOrDefault(x=>x.Entity.EntityId==previous.Entity.EntityId&&x.Entity.IsNpc);
   if(npc is null||!npc.Alive||npc.Generation!=previous.Generation||npc.Entity!=previous.Entity||npc.Entity.ClientMapId!=context.Position.ClientMapId)return false;
   return true;
@@ -59,7 +60,8 @@ public partial class NewConfiguredWorldMain
  private void OpenTaskTrackerInspect(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill)
  {
   if(taskTrackerAdapter is null||!taskTrackerAdapter.IsCurrent(row)||!TaskTrackerCanInspect())return;
-  if(kill){defaultKillOpenedOwner=KillTaskOwner;defaultKillView.Activate(row.QuestId,npc);if(!defaultKillView.IsOpen)defaultKillOpenedOwner=null;}
+  if(row.QuestId==1206){AdmitDefaultGuide1206Owner();defaultGuide1206View.Activate(row.QuestId,npc);}
+  else if(kill){defaultKillOpenedOwner=KillTaskOwner;defaultKillView.Activate(row.QuestId,npc);if(!defaultKillView.IsOpen)defaultKillOpenedOwner=null;}
   else defaultGenericView.Activate(row.QuestId,npc);
  }
  private void RequestTaskTrackerInspect()

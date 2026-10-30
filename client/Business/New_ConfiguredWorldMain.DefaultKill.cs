@@ -10,7 +10,7 @@ public partial class NewConfiguredWorldMain
  private NewKillTaskAdmissionOwner? defaultKillOpenedOwner;
  // Same authenticated normal owner: switching typed windows cannot evade an
  // uncertain mutation in either reducer. Only Bind on a new connection resets it.
- private bool DefaultGenericMutationUnknown=>defaultGenericView?.OutcomeUnknown==true||defaultKillView?.OutcomeUnknown==true;
+ private bool DefaultGenericMutationUnknown=>defaultGenericView?.OutcomeUnknown==true||defaultKillView?.OutcomeUnknown==true||defaultGuide1206View?.OutcomeUnknown==true;
  private bool BlockDefaultGenericUnknown()
  {if(!DefaultGenericMutationUnknown)return false;status.Text="同一角色的任务操作结果未确认；不能切换任务类型绕过，请显式重连核对。";return true;}
  private NewKillTaskClientContext? DefaultKillContext=>DefaultGenericContext is{} c?new(c.Transport,c.TransportGeneration,c.CharacterId,c.ConnectionGeneration,c.Position,c.CanInteract):null;

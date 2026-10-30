@@ -8,13 +8,13 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // final roster receipt come from Host; actual Store/map lease is checked here too.
 internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.ITrustedWorld,IDisposable
 {
- private readonly object gate;private readonly FreshCombatQuestStore store;private readonly AggregateLease owner;private MapJournal? journal;private readonly NewTalkFamilyBinding binding;private readonly NewKillTaskBinding killBinding;
+ private readonly object gate;private readonly FreshCombatQuestStore store;private readonly AggregateLease owner;private MapJournal? journal;private readonly NewTalkFamilyBinding binding;private readonly NewKillTaskBinding killBinding;private readonly NewGuide1206Binding? guideBinding;
  private readonly Func<NewTalkFamilyLiveWorld> live;private readonly Func<uint,double,double,bool> nativeContains;private readonly G.IMonotonicClock clock;
  private readonly string character;private readonly long connection;private long epoch,viewGeneration;private uint map;
  private CombatQuestSnapshot? held;private bool attached,disposed,inStoreCall;private long acknowledgedEpoch;private GenericRootCapability? capability;private NewTalkFamilyNpc? preparedNpc;private long preparedGeneration;
- internal NewDefaultGenericQuestCoordinator(object hostGate,FreshCombatQuestStore actualStore,AggregateLease actualLease,NewTalkFamilyBinding source,NewKillTaskBinding killSource,Func<NewTalkFamilyLiveWorld> trustedWorld,Func<uint,double,double,bool> trustedNativeContains,G.IMonotonicClock time)
+ internal NewDefaultGenericQuestCoordinator(object hostGate,FreshCombatQuestStore actualStore,AggregateLease actualLease,NewTalkFamilyBinding source,NewKillTaskBinding killSource,Func<NewTalkFamilyLiveWorld> trustedWorld,Func<uint,double,double,bool> trustedNativeContains,G.IMonotonicClock time,NewGuide1206Binding? guideSource=null)
  {
-  gate=hostGate;store=actualStore;owner=actualLease;binding=source;killBinding=killSource;if(!ReferenceEquals(binding.Deployment,killBinding.Deployment))throw Bad("one_composite_deployment");live=trustedWorld;nativeContains=trustedNativeContains;clock=time;
+  gate=hostGate;store=actualStore;owner=actualLease;binding=source;killBinding=killSource;guideBinding=guideSource;if(!ReferenceEquals(binding.Deployment,killBinding.Deployment))throw Bad("one_composite_deployment");live=trustedWorld;nativeContains=trustedNativeContains;clock=time;
   lock(gate){held=store.Read();character=held.CharacterId;connection=held.ConnectionGeneration;}
  }
  // The Core belongs to this connection, not a map. Only this method may
@@ -43,6 +43,21 @@ internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.
  // client kill notification or from Inspect. Generic Core consumes root history.
  internal void ReconcileCommittedDeaths()
  {lock(gate){CheckOutside();if(!attached||acknowledgedEpoch==0)return;held=store.Read();if(held.PlayerLife is not {Hp:>0}){CancelContact();return;}RequireActualMapOwner();_=HeldWorld();try{inStoreCall=true;store.ReconcileGenericCommittedDeaths(owner,held);}finally{inStoreCall=false;}}}
+ internal bool TryCommittedGuideVisit()
+ {
+  lock(gate)
+  {
+   CheckOutside();if(guideBinding is null||!attached||acknowledgedEpoch==0)return false;
+   held=store.Read();if(held.PlayerLife is not {Hp:>0})return false;
+   var active=held.GenericRoot?.Transaction.After.Quests.SingleOrDefault(x=>x.QuestId==1206);
+   if(active is not {Phase:G.QuestPhase.Active,Progress:0})return false;
+   RequireActualMapOwner();_=HeldWorld();var target=guideBinding.Get(1206).Quest.Guide!;var p=held.Position;
+   double dx=p.X-target.X,dy=p.Y-target.Y,dz=p.Z-target.Z;if(p.MapId!=target.MapId||dx*dx+dy*dy+dz*dz>2.25)return false;
+   G.OperationResult result;try{inStoreCall=true;var cap=store.PrepareGenericGuideVisit(owner,held,1206);result=store.ConfirmGenericGuideVisit(owner,held,cap);}finally{inStoreCall=false;}
+   if(result.Status!="Applied"||store.IsFaulted)throw Bad("guide_visit_not_acknowledged");
+   held=store.Read();if(held.GenericRoot?.Transaction.After.Quests.Single(x=>x.QuestId==1206).Phase!=G.QuestPhase.Ready)throw Bad("guide_visit_readback");return true;
+  }
+ }
  private sealed class View(NewDefaultGenericQuestCoordinator owner,long generation):INewTalkFamilyBackend,INewTalkFamilyCommittedMapView,INewKillTaskBackend,INewKillTaskCommittedMapView
  {
   private void Current(){if(owner.disposed||generation!=owner.viewGeneration||owner.acknowledgedEpoch==0)throw Bad("retired_map_view");}
@@ -80,7 +95,7 @@ internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.
  {
   lock(gate)
   {
-   return PrepareBound(observed,questId,action,binding.RequireSourceNpc(questId,npc));
+   return PrepareBound(observed,questId,action,questId==1206&&guideBinding is not null?guideBinding.RequireSourceNpc(questId,npc):binding.RequireSourceNpc(questId,npc));
   }
  }
  private object PrepareKill(NewTalkFamilyObservation observed,uint questId,G.ActionKind action,G.NpcIdentity npc)

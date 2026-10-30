@@ -21,6 +21,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
     internal NewTalkFamilyBinding? TalkFamilyBinding{get;}
     internal NewTalkFamilyBinding? DefaultGenericBinding{get;}
     internal NewKillTaskBinding? DefaultGenericKillBinding{get;}
+    internal NewGuide1206Binding? DefaultGenericGuideBinding{get;}
     internal string? DefaultGenericIdentity{get;}
     internal NewTalkKillStartup? TalkKill{get;}
     internal NewFieldProactiveConfiguration? ProactiveConfiguration{get;}
@@ -56,7 +57,7 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
         if(generic is not null){if(runtimeField||start!=1||prototype is not null||fullRoster is not null||mapScoped is not null)throw new InvalidDataException("generic1204_explicit_fresh_map1_nonfield_only");GenericTalkBinding=generic.Binding;}
         if(composite is not null){if(runtimeField||start!=1||prototype is not null||fullRoster is not null||mapScoped is not null||generic is not null||family is not null||mapHealth is not null)throw new InvalidDataException("talk_kill_fresh_map1_ordinary_only");TalkKill=composite;}
         if(family is not null){if(runtimeField||start!=1||prototype is not null||fullRoster is not null||mapScoped is not null||generic is not null)throw new InvalidDataException("talk_family_fresh_map1_nonfield_only");TalkFamilyBinding=family.Binding;}
-        if(normal is not null){if(runtimeField||prototype is not null||fullRoster is not null||mapScoped is not null||generic is not null||family is not null||composite is not null||mapHealth is not null)throw new InvalidDataException("default_generic_ordinary_root_only");DefaultGenericBinding=normal.Binding;DefaultGenericKillBinding=normal.KillBinding;DefaultGenericIdentity=normal.Identity;normalCreation??=OrdinaryGenericFreshCreationPolicy.Create();}
+        if(normal is not null){if(runtimeField||prototype is not null||fullRoster is not null||mapScoped is not null||generic is not null||family is not null||composite is not null||mapHealth is not null)throw new InvalidDataException("default_generic_ordinary_root_only");DefaultGenericBinding=normal.Binding;DefaultGenericKillBinding=normal.KillBinding;DefaultGenericIdentity=normal.Identity;DefaultGenericGuideBinding=normal.GuideBinding;normalCreation??=OrdinaryGenericFreshCreationPolicy.Create();}
         uint fieldMap=mapScoped is null?3u:start;
         if(runtimeField&&(start!=fieldMap||catalog.RequirePlayable(fieldMap).ExperimentalNavigation is not null||mapScoped is not null&&!catalog.RequirePlayable(fieldMap).IsWild))throw new InvalidDataException(mapScoped is null?"field_profile_native_map3_only":"field_profile_native_map93_only");
         if(!Path.IsPathFullyQualified(directory)||!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("all31manuallevel_map1_absolute_profile");

@@ -1,0 +1,22 @@
+DEPLOYMENT 26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a
+PASS 1 initial successfulOpen920 no safeJSON write
+REFUSAL nextOpen corrupt current map rejected QuestStoreConflictException
+PASS 2 nextOpen corrupt current map rejected
+REFUSAL nextOpen delete current map rejected FileNotFoundException
+PASS 3 nextOpen delete current map rejected
+REFUSAL nextOpen corrupt historical lethal proof map rejected QuestStoreConflictException
+PASS 4 nextOpen corrupt historical lethal proof map rejected
+REFUSAL nextOpen delete historical lethal proof map rejected FileNotFoundException
+PASS 5 nextOpen delete historical lethal proof map rejected
+REFUSAL nextOpen corrupt latest root rejected InvalidDataException
+PASS 6 nextOpen corrupt latest root rejected
+REFUSAL nextOpen delete historical aggregate rejected InvalidDataException
+PASS 7 nextOpen delete historical aggregate rejected
+REFUSAL nextOpen corrupt commit rejected InvalidDataException
+PASS 8 nextOpen corrupt commit rejected
+REFUSAL nextOpen corrupt profile marker rejected InvalidDataException
+PASS 9 nextOpen corrupt profile marker rejected
+REFUSAL nextOpen foreign character payload at expected hash rejected InvalidDataException
+PASS 10 nextOpen foreign character payload at expected hash rejected
+PASS 11 restored source opens920 and original safeJSON unchanged
+PASS TOTAL 11 SAME_PROCESS_CROSS_OPEN_CORRUPTION_NO_PRODUCT_EDIT

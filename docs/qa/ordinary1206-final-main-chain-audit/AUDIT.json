@@ -1,0 +1,1681 @@
+{
+  "passed": true,
+  "episodes": [
+    {
+      "episode": "01-create",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 31,
+      "mainResultSha256": "5e6cae422efab40debd7f4b1b62b77a672f3882cce97578055b71066a76d371d",
+      "sourcePrefixExactJsonFiles": 0,
+      "immutableRoots": 4,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 100,
+      "legacyQuestXp": 0,
+      "genericXp": 0,
+      "position": {
+        "mapId": 25,
+        "mapEpoch": 2,
+        "revision": 3,
+        "x": 72.40000915527344,
+        "y": 0,
+        "z": 78.93333435058594,
+        "point": {
+          "x": 72.40000915527344,
+          "y": 0,
+          "z": 78.93333435058594,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        }
+      ],
+      "quests": [],
+      "rewards": [],
+      "guideVisits": [],
+      "actualDeaths": [],
+      "lifeChanges": [],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "02-travel",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 38,
+      "mainResultSha256": "43bd43f1e6da33bd4cf647a0ac7a166d34b4953c62a71cbee256f4ca53883903",
+      "sourcePrefixExactJsonFiles": 14,
+      "immutableRoots": 9,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 100,
+      "legacyQuestXp": 0,
+      "genericXp": 0,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 4,
+        "revision": 7,
+        "x": 63.86667251586914,
+        "y": 0,
+        "z": -40.53333282470703,
+        "point": {
+          "x": 63.86667251586914,
+          "y": 0,
+          "z": -40.53333282470703,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        }
+      ],
+      "quests": [],
+      "rewards": [],
+      "guideVisits": [],
+      "actualDeaths": [],
+      "lifeChanges": [],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "03-talk1204",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 309,
+      "mainResultSha256": "53b6307a8a339b1183980c1adf59aeb8c7a78b9f775ac778abcdc2c2800ba668",
+      "sourcePrefixExactJsonFiles": 26,
+      "immutableRoots": 82,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 100,
+      "legacyQuestXp": 0,
+      "genericXp": 70,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 5,
+        "revision": 76,
+        "x": -23.50543785095215,
+        "y": 0,
+        "z": -27.11505699157715,
+        "point": {
+          "x": -23.50543785095215,
+          "y": 0,
+          "z": -27.11505699157715,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        }
+      ],
+      "guideVisits": [],
+      "actualDeaths": [],
+      "lifeChanges": [],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "04-kill1205-first",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 269,
+      "mainResultSha256": "7027b1d2d6dfb203ad7040fe878309c13a865b9ebd4f5b37d6082051eb0ff38f",
+      "sourcePrefixExactJsonFiles": 173,
+      "immutableRoots": 155,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 70,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 6,
+        "revision": 138,
+        "x": 59.407344818115234,
+        "y": 0,
+        "z": -25.054359436035156,
+        "point": {
+          "x": 59.407344818115234,
+          "y": 0,
+          "z": -25.054359436035156,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 0,
+          "progress": 1,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        }
+      ],
+      "guideVisits": [],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        }
+      ],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "05-kill1205-remaining",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 80,
+      "mainResultSha256": "dafd74cbdc10a4c1872fc0399f6a068019e063ac1676dc8d9e83f7d1d88b3865",
+      "sourcePrefixExactJsonFiles": 324,
+      "immutableRoots": 192,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 70,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 8,
+        "revision": 156,
+        "x": 53.33147430419922,
+        "y": 0,
+        "z": -22.92786979675293,
+        "point": {
+          "x": 53.33147430419922,
+          "y": 0,
+          "z": -22.92786979675293,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 156,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 179,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 191,
+          "kind": "RootDeath",
+          "xp": 70
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 1,
+          "progress": 3,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        }
+      ],
+      "guideVisits": [],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        },
+        {
+          "root": 178,
+          "deathId": "36b7786484d5413c811761a871883199:100013187:1",
+          "entityId": 100013187,
+          "generation": 1,
+          "combatRevision": 12
+        },
+        {
+          "root": 190,
+          "deathId": "36b7786484d5413c811761a871883199:100013188:1",
+          "entityId": 100013188,
+          "generation": 1,
+          "combatRevision": 16
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        },
+        {
+          "root": 161,
+          "fromHp": 50,
+          "hp": 25,
+          "lifeSequence": 1
+        },
+        {
+          "root": 163,
+          "fromHp": 25,
+          "hp": 0,
+          "lifeSequence": 1
+        },
+        {
+          "root": 165,
+          "fromHp": 0,
+          "hp": 100,
+          "lifeSequence": 2
+        },
+        {
+          "root": 187,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 2
+        },
+        {
+          "root": 189,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 2
+        }
+      ],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "06-kill1205-submit",
+      "binaryInputs": {
+        "client": "8195eeee989dd011b1f27280c0afdc68dc45f5f4250cb6ce25076635147e8fa9",
+        "host": "53faacf76925589b9c4e12b9d130b00194da94c04cddcf9ab836714e32df473f"
+      },
+      "mainPassed": true,
+      "mainChecks": 257,
+      "mainResultSha256": "f114bc8e8629143a3bdddc304177069d47b25df67ed0e54c589b42fe11fd4681",
+      "sourcePrefixExactJsonFiles": 408,
+      "immutableRoots": 257,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 270,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 9,
+        "revision": 216,
+        "x": -21.907211303710938,
+        "y": 0,
+        "z": -26.876829147338867,
+        "point": {
+          "x": -21.907211303710938,
+          "y": 0,
+          "z": -26.876829147338867,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 156,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 179,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 191,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 193,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 255,
+          "kind": "Submit",
+          "xp": 270
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 2,
+          "progress": 3,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        },
+        {
+          "questId": 1205,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "experience": 200,
+          "receiptId": "7959d37e71266cf1f3756c5109fbc7b5501cac6f4b32e91eaa25c1034f6d39cb"
+        }
+      ],
+      "guideVisits": [],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        },
+        {
+          "root": 178,
+          "deathId": "36b7786484d5413c811761a871883199:100013187:1",
+          "entityId": 100013187,
+          "generation": 1,
+          "combatRevision": 12
+        },
+        {
+          "root": 190,
+          "deathId": "36b7786484d5413c811761a871883199:100013188:1",
+          "entityId": 100013188,
+          "generation": 1,
+          "combatRevision": 16
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        },
+        {
+          "root": 161,
+          "fromHp": 50,
+          "hp": 25,
+          "lifeSequence": 1
+        },
+        {
+          "root": 163,
+          "fromHp": 25,
+          "hp": 0,
+          "lifeSequence": 1
+        },
+        {
+          "root": 165,
+          "fromHp": 0,
+          "hp": 100,
+          "lifeSequence": 2
+        },
+        {
+          "root": 187,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 2
+        },
+        {
+          "root": 189,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 2
+        }
+      ],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "07-guide1206-accept",
+      "binaryInputs": {
+        "client": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+        "host": "efc4814fb173e0b6b819f6104d8ddedd1841822a9560cfa35e6736d90e5e09fb"
+      },
+      "mainPassed": true,
+      "mainChecks": 102,
+      "mainResultSha256": "b9f1fd9ab6358b981e41c333cab0f44e57000130c3d68cb1ab23150b3946df97",
+      "sourcePrefixExactJsonFiles": 542,
+      "immutableRoots": 261,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 270,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 10,
+        "revision": 218,
+        "x": -23.27648162841797,
+        "y": 0,
+        "z": -26.615549087524414,
+        "point": {
+          "x": -23.27648162841797,
+          "y": 0,
+          "z": -26.615549087524414,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 156,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 179,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 191,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 193,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 255,
+          "kind": "Submit",
+          "xp": 270
+        },
+        {
+          "root": 258,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 260,
+          "kind": "Accept",
+          "xp": 270
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 2,
+          "progress": 3,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        },
+        {
+          "questId": 1206,
+          "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "phase": 0,
+          "progress": 0,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "acceptedDeathFloor": 259
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        },
+        {
+          "questId": 1205,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "experience": 200,
+          "receiptId": "7959d37e71266cf1f3756c5109fbc7b5501cac6f4b32e91eaa25c1034f6d39cb"
+        }
+      ],
+      "guideVisits": [],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        },
+        {
+          "root": 178,
+          "deathId": "36b7786484d5413c811761a871883199:100013187:1",
+          "entityId": 100013187,
+          "generation": 1,
+          "combatRevision": 12
+        },
+        {
+          "root": 190,
+          "deathId": "36b7786484d5413c811761a871883199:100013188:1",
+          "entityId": 100013188,
+          "generation": 1,
+          "combatRevision": 16
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        },
+        {
+          "root": 161,
+          "fromHp": 50,
+          "hp": 25,
+          "lifeSequence": 1
+        },
+        {
+          "root": 163,
+          "fromHp": 25,
+          "hp": 0,
+          "lifeSequence": 1
+        },
+        {
+          "root": 165,
+          "fromHp": 0,
+          "hp": 100,
+          "lifeSequence": 2
+        },
+        {
+          "root": 187,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 2
+        },
+        {
+          "root": 189,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 2
+        }
+      ],
+      "sourcePages": [
+        {
+          "QuestId": 1206,
+          "Index": 0,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206100,
+          "TextSha256": "4016757058dd689fa5ab461d1f10d783f211641af5646859a83c38da7cfb5d78",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 1,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206101,
+          "TextSha256": "d9ae0912268894780c12549ef27aa377eb8e9371b654ba753ba65fb033c8a996",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 2,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206102,
+          "TextSha256": "5d8a2d7ae9e7160fcc740797b433df36932df5fb4a597b3a7d6f6321755cedc1",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 3,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206103,
+          "TextSha256": "05ed3c1ea6e5c96e4241c51520259f99277a587572c82961a5694af6a412c0ae",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 4,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206104,
+          "TextSha256": "ec622a416c731621d1e0aa2e997888ab1dde355c41630828d3706bfee7527791",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 5,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206105,
+          "TextSha256": "aaafce37b4f61c9eff5f9a1dff094e62b5b632a20db83c51e771daf2a2d91292",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "QuestId": 1206,
+          "Index": 6,
+          "Count": 7,
+          "GroupId": 1206100,
+          "DialogueId": 1206106,
+          "TextSha256": "3ad6c192d78c4c450d67b6b37139a7db5d2fc265d362a4815a8c5c326e3ccc08",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        }
+      ],
+      "slowReading": [
+        {
+          "seconds": 12.012999999999998,
+          "page": 0,
+          "requestId": 5,
+          "TextSha256": "4016757058dd689fa5ab461d1f10d783f211641af5646859a83c38da7cfb5d78",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        },
+        {
+          "seconds": 12.012,
+          "page": 6,
+          "requestId": 11,
+          "TextSha256": "3ad6c192d78c4c450d67b6b37139a7db5d2fc265d362a4815a8c5c326e3ccc08",
+          "Snapshot": {
+            "QuestId": 1206,
+            "Phase": "NotAccepted",
+            "Progress": 0,
+            "GenericExperience": 270,
+            "RootExperience": 270,
+            "Level": 1,
+            "Career": 2,
+            "RewardReceiptId": ""
+          }
+        }
+      ],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "08-guide1206-arrive-submit-inputfix1",
+      "binaryInputs": {
+        "client": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+        "host": "efc4814fb173e0b6b819f6104d8ddedd1841822a9560cfa35e6736d90e5e09fb"
+      },
+      "mainPassed": true,
+      "mainChecks": 162,
+      "mainResultSha256": "5972610a54a2def18ea2005835cc198be724010916bbd4e93a680a2f75d9f962",
+      "sourcePrefixExactJsonFiles": 551,
+      "immutableRoots": 298,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 920,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 11,
+        "revision": 252,
+        "x": -27.82284734312751,
+        "y": 0,
+        "z": -0.5949391515881577,
+        "point": {
+          "x": -27.82284734312751,
+          "y": 0,
+          "z": -0.5949391515881577,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 156,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 179,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 191,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 193,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 255,
+          "kind": "Submit",
+          "xp": 270
+        },
+        {
+          "root": 258,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 260,
+          "kind": "Accept",
+          "xp": 270
+        },
+        {
+          "root": 262,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 287,
+          "kind": "GuideVisit",
+          "xp": 270
+        },
+        {
+          "root": 297,
+          "kind": "Submit",
+          "xp": 920
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 2,
+          "progress": 3,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        },
+        {
+          "questId": 1206,
+          "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "acceptedDeathFloor": 259
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        },
+        {
+          "questId": 1205,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "experience": 200,
+          "receiptId": "7959d37e71266cf1f3756c5109fbc7b5501cac6f4b32e91eaa25c1034f6d39cb"
+        },
+        {
+          "questId": 1206,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "experience": 650,
+          "receiptId": "dbdf3ac8205a881e512fc1973958801cf9c3130bb3e06d1829ff1c85936148eb"
+        }
+      ],
+      "guideVisits": [
+        {
+          "questId": 1206,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "target": {
+            "landmarkId": 2,
+            "mapId": 1,
+            "mapType": 1,
+            "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+            "x": -34.79999923706055,
+            "y": 0,
+            "z": -10.699999809265137
+          },
+          "observation": {
+            "world": {
+              "characterId": "3634c2b4f60e402e95a646170439ceab",
+              "connection": 8,
+              "mapId": 1,
+              "epoch": 11,
+              "poseRevision": 243,
+              "level": 1,
+              "career": 2,
+              "sect": 0,
+              "gender": 0,
+              "camp": 0,
+              "alive": true
+            },
+            "storeRevision": 286,
+            "aggregateSha256": "25a72d2aa0083d957a687323d8c6878264c6d6c207b5ebe7b495b768df699a7f",
+            "x": -34.79999923706055,
+            "y": 0,
+            "z": -10.300000190734863
+          },
+          "receiptId": "087f7e637b74c06925ba9525860dd94b1b8654cb470c25a448c6b3874147ff98"
+        }
+      ],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        },
+        {
+          "root": 178,
+          "deathId": "36b7786484d5413c811761a871883199:100013187:1",
+          "entityId": 100013187,
+          "generation": 1,
+          "combatRevision": 12
+        },
+        {
+          "root": 190,
+          "deathId": "36b7786484d5413c811761a871883199:100013188:1",
+          "entityId": 100013188,
+          "generation": 1,
+          "combatRevision": 16
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        },
+        {
+          "root": 161,
+          "fromHp": 50,
+          "hp": 25,
+          "lifeSequence": 1
+        },
+        {
+          "root": 163,
+          "fromHp": 25,
+          "hp": 0,
+          "lifeSequence": 1
+        },
+        {
+          "root": 165,
+          "fromHp": 0,
+          "hp": 100,
+          "lifeSequence": 2
+        },
+        {
+          "root": 187,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 2
+        },
+        {
+          "root": 189,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 2
+        }
+      ],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": null
+    },
+    {
+      "episode": "09-guide1206-reconnect",
+      "binaryInputs": {
+        "client": "9fb3d85b1234b13cff629ec96a7d920f4d17a74cef1fdd1e36e626dffaf1d0ba",
+        "host": "efc4814fb173e0b6b819f6104d8ddedd1841822a9560cfa35e6736d90e5e09fb"
+      },
+      "mainPassed": true,
+      "mainChecks": 28,
+      "mainResultSha256": "a6954d68e565a101c6baf0c11ec627595de1fb701f59f8583403810a4417f426",
+      "sourcePrefixExactJsonFiles": 626,
+      "immutableRoots": 300,
+      "characterId": "3634c2b4f60e402e95a646170439ceab",
+      "deploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+      "hp": 50,
+      "legacyQuestXp": 0,
+      "genericXp": 920,
+      "position": {
+        "mapId": 1,
+        "mapEpoch": 12,
+        "revision": 253,
+        "x": -27.82284734312751,
+        "y": 0,
+        "z": -0.5949391515881577,
+        "point": {
+          "x": -27.82284734312751,
+          "y": 0,
+          "z": -0.5949391515881577,
+          "isFinite": true
+        }
+      },
+      "genericEvents": [
+        {
+          "root": 2,
+          "kind": "Genesis",
+          "xp": 0
+        },
+        {
+          "root": 5,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 10,
+          "kind": "RootResume",
+          "xp": 0
+        },
+        {
+          "root": 78,
+          "kind": "Accept",
+          "xp": 0
+        },
+        {
+          "root": 80,
+          "kind": "Talk",
+          "xp": 0
+        },
+        {
+          "root": 81,
+          "kind": "Submit",
+          "xp": 70
+        },
+        {
+          "root": 83,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 84,
+          "kind": "Accept",
+          "xp": 70
+        },
+        {
+          "root": 154,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 156,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 179,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 191,
+          "kind": "RootDeath",
+          "xp": 70
+        },
+        {
+          "root": 193,
+          "kind": "RootResume",
+          "xp": 70
+        },
+        {
+          "root": 255,
+          "kind": "Submit",
+          "xp": 270
+        },
+        {
+          "root": 258,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 260,
+          "kind": "Accept",
+          "xp": 270
+        },
+        {
+          "root": 262,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 287,
+          "kind": "GuideVisit",
+          "xp": 270
+        },
+        {
+          "root": 297,
+          "kind": "Submit",
+          "xp": 920
+        },
+        {
+          "root": 299,
+          "kind": "RootResume",
+          "xp": 920
+        }
+      ],
+      "quests": [
+        {
+          "questId": 1204,
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "acceptedDeathFloor": 77
+        },
+        {
+          "questId": 1205,
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "phase": 2,
+          "progress": 3,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "acceptedDeathFloor": 83
+        },
+        {
+          "questId": 1206,
+          "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "phase": 2,
+          "progress": 1,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "acceptedDeathFloor": 259
+        }
+      ],
+      "rewards": [
+        {
+          "questId": 1204,
+          "instanceId": "982261cabd6c49fab8ed36add6b61ad4",
+          "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+          "experience": 70,
+          "receiptId": "017cd159f5c71f45f4a2e5a49f69e5e0c404aca361a06dba45abbc5b6065d87f"
+        },
+        {
+          "questId": 1205,
+          "instanceId": "1436db6e092d402dbe4f97c238fdc93b",
+          "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+          "experience": 200,
+          "receiptId": "7959d37e71266cf1f3756c5109fbc7b5501cac6f4b32e91eaa25c1034f6d39cb"
+        },
+        {
+          "questId": 1206,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "sourceSha256": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "experience": 650,
+          "receiptId": "dbdf3ac8205a881e512fc1973958801cf9c3130bb3e06d1829ff1c85936148eb"
+        }
+      ],
+      "guideVisits": [
+        {
+          "questId": 1206,
+          "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+          "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+          "target": {
+            "landmarkId": 2,
+            "mapId": 1,
+            "mapType": 1,
+            "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+            "x": -34.79999923706055,
+            "y": 0,
+            "z": -10.699999809265137
+          },
+          "observation": {
+            "world": {
+              "characterId": "3634c2b4f60e402e95a646170439ceab",
+              "connection": 8,
+              "mapId": 1,
+              "epoch": 11,
+              "poseRevision": 243,
+              "level": 1,
+              "career": 2,
+              "sect": 0,
+              "gender": 0,
+              "camp": 0,
+              "alive": true
+            },
+            "storeRevision": 286,
+            "aggregateSha256": "25a72d2aa0083d957a687323d8c6878264c6d6c207b5ebe7b495b768df699a7f",
+            "x": -34.79999923706055,
+            "y": 0,
+            "z": -10.300000190734863
+          },
+          "receiptId": "087f7e637b74c06925ba9525860dd94b1b8654cb470c25a448c6b3874147ff98"
+        }
+      ],
+      "actualDeaths": [
+        {
+          "root": 153,
+          "deathId": "36b7786484d5413c811761a871883199:100013186:1",
+          "entityId": 100013186,
+          "generation": 1,
+          "combatRevision": 6
+        },
+        {
+          "root": 178,
+          "deathId": "36b7786484d5413c811761a871883199:100013187:1",
+          "entityId": 100013187,
+          "generation": 1,
+          "combatRevision": 12
+        },
+        {
+          "root": 190,
+          "deathId": "36b7786484d5413c811761a871883199:100013188:1",
+          "entityId": 100013188,
+          "generation": 1,
+          "combatRevision": 16
+        }
+      ],
+      "lifeChanges": [
+        {
+          "root": 150,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 1
+        },
+        {
+          "root": 152,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 1
+        },
+        {
+          "root": 161,
+          "fromHp": 50,
+          "hp": 25,
+          "lifeSequence": 1
+        },
+        {
+          "root": 163,
+          "fromHp": 25,
+          "hp": 0,
+          "lifeSequence": 1
+        },
+        {
+          "root": 165,
+          "fromHp": 0,
+          "hp": 100,
+          "lifeSequence": 2
+        },
+        {
+          "root": 187,
+          "fromHp": 100,
+          "hp": 75,
+          "lifeSequence": 2
+        },
+        {
+          "root": 189,
+          "fromHp": 75,
+          "hp": 50,
+          "lifeSequence": 2
+        }
+      ],
+      "sourcePages": [],
+      "slowReading": [],
+      "fullAdmissionSeconds": 21.42
+    }
+  ],
+  "scope": "Incremental read-only actual fresh paired Main directory chain. Creation command has no resume-save; empty directory genesis then Pending/Committed named Career2 entry, explicit five-task fresh root marker. Every episode source safeJSON prefix exact; immutable commit/state/map hash chains verified. No credential/token/lease/ready reads. Controlled pure Store tests not counted here."
+}

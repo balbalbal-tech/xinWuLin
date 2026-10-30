@@ -5,7 +5,7 @@ public partial class NewConfiguredWorldMain
 {
  private NewGenericTalk1204Client genericTalk=null!;
  private NewGenericTalk1204BindingInput? genericTalkBinding;
- private bool GenericTalkOpen=>defaultGenericView?.IsOpen==true||defaultKillView?.IsOpen==true||genericTalk?.IsOpen==true||talkFamilyView?.IsOpen==true||killTaskView?.IsOpen==true;
+ private bool GenericTalkOpen=>defaultGuide1206View?.IsOpen==true||defaultGenericView?.IsOpen==true||defaultKillView?.IsOpen==true||genericTalk?.IsOpen==true||talkFamilyView?.IsOpen==true||killTaskView?.IsOpen==true;
  private NewGenericTalk1204ClientContext? GenericTalkContext=>options?.GenericTalkEnabled==true&&connection.Connected&&combatJoined&&guideServerGeneration>0&&ready&&!travelSent&&position is not null?new(generation,guideServerGeneration,position):null;
  private bool GenericTalkAllowed()=>GenericTalkContext is not null&&PlayerHealthAllowsAction&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen;
  private void CreateGenericTalk1204(CanvasLayer canvas)

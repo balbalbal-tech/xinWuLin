@@ -46,6 +46,8 @@ internal sealed class NewKillTaskBinding
   if(!result.definitions.Keys.Order().SequenceEqual(input.KillDefinitions.Select(d=>d.QuestId)))throw new InvalidDataException("kill_binding_composite_closure");
   result.Identity=input.Identity;return result;
  }
+ internal NewKillTaskBinding WithGuide1206(G.Deployment full)
+ {NewGuide1206Binding.RequireExtension(Deployment,full);var result=new NewKillTaskBinding(full,definitions.Values.SelectMany(x=>new[]{x.Publisher,x.Verifier}).Distinct().ToDictionary(x=>x.Identity));result.Identity=Identity;return result;}
  internal NewKillTaskDefinition Get(uint id) => definitions.TryGetValue(id, out var d) ? d : throw new InvalidDataException("kill_binding_quest_not_configured");
  internal NewKillTaskNpc RequireSourceNpc(uint id, G.NpcIdentity identity)
  { var d = Get(id); return identity == d.Publisher.Identity ? d.Publisher : identity == d.Verifier.Identity ? d.Verifier : throw new InvalidDataException("kill_binding_foreign_npc"); }

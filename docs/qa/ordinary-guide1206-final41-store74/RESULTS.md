@@ -1,0 +1,5 @@
+# Exact final41 closed-production Store74
+
+PASS74 on the actual final41 production DLL closure copied from paired Host bin, no product rebuild. Existing unchanged portable test binary/deps/runtimeconfig added. All87 production DLL hashes recorded and exact-matched source before execution. Memo target is All31ManualLevelAggregate.dll SHA0c80ee188ca94641118cd9df018a79e52e63f121e0ab6f6297be47f564d394d5; QuestStore.dll SHAaf8bafb1d4011b1eefa1ed6cbbf4b407cc8ff1684a4dfd2ac0c8fbef912cf3f6 is a separate base persistence dependency, not the memo target. Same memo3sources as independently tested f017 candidate; actual assembly now directly tested, not inferred.
+
+Bounded run19.05s peak122788KiB exit0, runtime lock released before final Main08.74 repeated actual Store checks retain source1204/1205/1206/CAS/death/Guide/history/reading-boundary assertions; not additional independent count versus earlier74. Fake contact/geometry/clock, not native Main acceptance. Final slow07/08/09 actual Main evidence separate. No product source edits.

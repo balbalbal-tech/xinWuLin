@@ -85,6 +85,8 @@ internal sealed class NewTalkFamilyBinding
   if(!result.Keys.Order().SequenceEqual(new uint[]{1204,1207}))throw Bad("composite_talk_projection");
   return new(fullDeployment,input.NpcSource,result.ToImmutable(),input.TalkInput.Identity);
  }
+ internal NewTalkFamilyBinding WithGuide1206(G.Deployment full)
+ {NewGuide1206Binding.RequireExtension(Deployment,full);var result=new NewTalkFamilyBinding(full,NpcSource,definitions.ToImmutableDictionary(x=>x.Key,x=>x.Value with{Quest=full.Get(x.Key)}),Identity);return result;}
  internal NewTalkFamilyNpc RequireSourceNpc(uint questId,G.NpcIdentity identity)
  {var d=Get(questId);return d.Publisher.Identity==identity?d.Publisher:d.Verifier.Identity==identity?d.Verifier:throw Bad("foreign_quest_npc");}
  private static NewTalkFamilyNpc BindNpc(JsonElement root,G.NpcIdentity identity,uint id,string role,string quest)

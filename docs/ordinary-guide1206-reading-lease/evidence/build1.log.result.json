@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 44.47,
+  "peak_group_rss_kib": 1752440,
+  "peak_process_rss_kib": 1319060,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/ordinary-guide1206-paired/stage/tests/OrdinaryGuide1206ReadingLease/OrdinaryGuide1206ReadingLease.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

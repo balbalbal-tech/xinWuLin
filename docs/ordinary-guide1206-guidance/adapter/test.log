@@ -1,0 +1,50 @@
+PASS 1 default disabled feature gate sends no Inspect
+PASS 2 wrong paired identity remains disabled
+PASS 3 canonical original7 pages and650 exact NPC bindings
+PASS 4 explicit readonly Inspect never accepts
+PASS 5 wrong Submit action cannot replace granted Accept
+PASS 6 Accept capability sends once
+PASS 7 source accept page0 display has no local progress
+PASS 8 explicit source ACK0
+PASS 9 duplicate ACK0 does not resend
+PASS 10 source accept page1 display has no local progress
+PASS 11 explicit source ACK1
+PASS 12 duplicate ACK1 does not resend
+PASS 13 source accept page2 display has no local progress
+PASS 14 explicit source ACK2
+PASS 15 duplicate ACK2 does not resend
+PASS 16 source accept page3 display has no local progress
+PASS 17 explicit source ACK3
+PASS 18 duplicate ACK3 does not resend
+PASS 19 source accept page4 display has no local progress
+PASS 20 explicit source ACK4
+PASS 21 duplicate ACK4 does not resend
+PASS 22 source accept page5 display has no local progress
+PASS 23 explicit source ACK5
+PASS 24 duplicate ACK5 does not resend
+PASS 25 source accept page6 display has no local progress
+PASS 26 explicit source ACK6
+PASS 27 duplicate ACK6 does not resend
+PASS 28 only seventh ACK accepts with zeroXP
+PASS 29 client never sends Visit or automatic Submit
+PASS 30 original verifier650 delta acknowledged once
+PASS 31 retired Submit display cannot replay
+PASS 32 immediate Accept commit without7pages rejected
+PASS 33 malformed mutation result remains unknown
+PASS 34 skipped first page rejected
+PASS 35 foreign source text rejected
+PASS 36 early page ACK cannot accept
+PASS 37 close completed page retires old ACK without guessing progress
+PASS 38 close pending Execute keeps unknown across reopen
+PASS 39 send outcome unknown cannot retry
+PASS 40 same-owner rebind cannot erase uncertain mutation
+PASS 41 expired mutation and late page cannot unlock
+PASS 42 dead or unACKed context cannot Inspect
+PASS 43 publisher cannot issue verifier Submit role
+PASS 44 649 reward delta rejected instead of650
+PASS 45 unchanged root CAS cannot settle reward
+PASS 46 transport replacement retires pending mutation
+PASS 47 changed NPC generation cannot execute stale capability
+PASS 48 pre-authentication bind later captures actual owner before uncertain mutation
+PASS 49 missing context on Bind is not proof of a new authenticated owner
+PASS TOTAL 49 ACTUAL_GUIDE1206_CLIENT_ADAPTER_SYNTHETIC_SERVER_REPLIES_NOT_TCP_OR_MAIN

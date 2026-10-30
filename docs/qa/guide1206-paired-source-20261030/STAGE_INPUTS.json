@@ -1,0 +1,358 @@
+{
+  "baseline": "3c18c8e652360c2d0ac0af3f581741beca24b2cd / integration-selection-worldmap/stage",
+  "baseFiles": 3586,
+  "baseBytes": 69324110,
+  "copiedBinaryOrMaps": false,
+  "overlays": [
+    {
+      "path": "shared/New_Guide1206BindingInput.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/shared/New_Guide1206BindingInput.cs",
+      "sha256": "85789284965de5a9cbd01158ca28f109afcc85a80ddac3381bf5e0247f439009"
+    },
+    {
+      "path": "shared/New_ConfiguredGuide1206Protocol.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/shared/New_ConfiguredGuide1206Protocol.cs",
+      "sha256": "bb6cc13342a24c193dee171a8d3391b3896cf75d7c43dd9c455a40b2d078ab62"
+    },
+    {
+      "path": "docs/ordinary-guide1206/SOURCES.json",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/docs/ordinary-guide1206/SOURCES.json",
+      "sha256": "e8b49384b0a0ac483ca3ef7bff39c9bdeda7f9936c6accfc38c8c3d2b217f5b1"
+    },
+    {
+      "path": "docs/ordinary-guide1206/VALIDATION.md",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/docs/ordinary-guide1206/VALIDATION.md",
+      "sha256": "458813b32d69b473496f20fb8b131e22f8a6f859b99917cf95563b25aa1acbbd"
+    },
+    {
+      "path": "docs/ordinary-guide1206/README.md",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/docs/ordinary-guide1206/README.md",
+      "sha256": "472a405269ae949ee515472bff00634bf23838ec17f7e5ccad5bddf2b010a890"
+    },
+    {
+      "path": "config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+      "sha256": "f7d3a47faee39bfee06a11523318d870ea31801a69bd7205c6e85b4fc6e814e0"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206WireSmoke/Program.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/tests/OrdinaryGuide1206WireSmoke/Program.cs",
+      "sha256": "2ffdabe43b82cee8eecf91e05a5b6d9de5c54ae6d1e49c41ce2fd406ca5dad8a"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206WireSmoke/OrdinaryGuide1206WireSmoke.csproj",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/tests/OrdinaryGuide1206WireSmoke/OrdinaryGuide1206WireSmoke.csproj",
+      "sha256": "efc055ff95ed36e80307ef1cd91537c6f37720c24477cf242d951255e733f17c"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "2cd845e35b6cc45686be06b5b466b9bd3e0f6e5bb7621c9c7fb0483accad37d4"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "8989ad6037aae15e426a5985295f1fcd5002bde15ef71b500cff445a59658742"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGuide1206/NewGuide1206Session.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/OrdinaryGuide1206/NewGuide1206Session.cs",
+      "sha256": "a2009d836732d2fe961b228d4b8c6327d796a9338a48c9d9346432b4ab40e99a"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGuide1206/NewGuide1206Binding.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/OrdinaryGuide1206/NewGuide1206Binding.cs",
+      "sha256": "ab961ae7e2637c2472fe13a0d51fe54b0511532a540bf5d213505a2ba98fa620"
+    },
+    {
+      "path": "server-business/Online/GenericTalkFamily/NewTalkFamilyBinding.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/GenericTalkFamily/NewTalkFamilyBinding.cs",
+      "sha256": "a67e56e08385fff885bfbd1f3214c686d30ca671496a9406a91fdd633e564a3c"
+    },
+    {
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+      "sha256": "082fb9d824aaf6ddbee81fb1aec87d612f815a08f9deda8172928a7715a1bd74"
+    },
+    {
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+      "sha256": "e2a6ce60086437586739c7b5ca98cdf8d8fee1c9c648e5b9edd6c987a6d46eb8"
+    },
+    {
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+      "sha256": "aae8dcf598bbfc66693c631b45373734702eeb012b3e101ef05978dcbbfd03fe"
+    },
+    {
+      "path": "server-business/Online/GenericKillTask/NewKillTaskBinding.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/Online/GenericKillTask/NewKillTaskBinding.cs",
+      "sha256": "1d9690bc775243f1eaa279b66f1b61750d25adc5cb60bc1d782e40c34c57495a"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Contracts.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/Contracts.cs",
+      "sha256": "8ce4a69dedcb94e9ca737033aabc2db13ba85abe83ab3de5451e1928c841564f"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootProof.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/GuideRootProof.cs",
+      "sha256": "3e3f794edf34cd6c28bb18f8d9285276838f524a266f55bd14f98bf7309c491b"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+      "sha256": "bbab47d9ae3a86f85de77082c07a5c18fa61daed0418067e432ebf013e29cecd"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Deployment.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/Deployment.cs",
+      "sha256": "234b3eae402dccf9eb01ff5328007b35829176ea0831642c610118842d58e7ab"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/QuestEngine.cs",
+      "sha256": "35925d811067a894535432416d72745473029d50a4bd28c1b33f2310bc2385d2"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Recovery.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/Recovery.cs",
+      "sha256": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+      "sha256": "315d388673e502673154d0bf3be0a0b839918c38b8d5be166e7f0b6ad5b400ae"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+      "sha256": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/RootRecovery.cs",
+      "source": "recovery-2350/server/ordinary-guide1206/overlay/server-business/GenericQuestCore/core/RootRecovery.cs",
+      "sha256": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test-build3.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test-build3.log",
+      "sha256": "9deda5b4b581bbf0145bbbb5381d21c68d560064d7c28a50ce134a69c4ef0ef7"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot-build2.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot-build2.log",
+      "sha256": "8a3287dd97f7db119b5af2dd88a1d677c6593314ea43a1cb5c34d6908f277514"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot-build1.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot-build1.log.result.json",
+      "sha256": "144953c67f3dbabe3abad74299847ac0c7094af8f69e3d9e987a6c1c759b2546"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/RESULTS.md",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/RESULTS.md",
+      "sha256": "fdea277c18e85a78de47fcb9ccfb056d038a434dca8ec1f3091fee1160d43366"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test3.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test3.log",
+      "sha256": "3a5fbb1263e4a33d41a706ed0c8afed70c2363d2d3ec4c968936dd99bd259265"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/DESIGN.md",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/DESIGN.md",
+      "sha256": "8f76b6a6423a066b72a4730dd55e4f0945c4faef708bcc14ecdf6440497ab9c7"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test2.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test2.log.result.json",
+      "sha256": "68acbaab825f1589d18593724e4ee3306117efed4e4e513e7fabb2e5099ac784"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot2.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot2.log.result.json",
+      "sha256": "920165a533212e7b9a102819d666b95e325991359e5f779a0137d04eef9fccb7"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot-build2.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot-build2.log.result.json",
+      "sha256": "70edb505431bb610b350b05a806e8f605ec15da363724a4c817b8f891d8ea0ed"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test-build3.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test-build3.log.result.json",
+      "sha256": "fc53cee6ac617342d2e8c717c4fcfc01b63a24488c3191e4c8f3413dc496bb76"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test2.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test2.log",
+      "sha256": "d2fc7ba3875abe63b9634e146716d7036ae8ac3cb67faacfdc49987558326645"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test1.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test1.log.result.json",
+      "sha256": "0136f5f37d7c75d5a6e64ef92e50bd0e638d9248a6040d4929d1e9cb8852e2d9"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/test3.log.result.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/test3.log.result.json",
+      "sha256": "006f655cc7fec2e9ad564ebcc7dc246fc8ad0a12dc8bea4b9669f40b6e43852d"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/INPUTS.json",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/INPUTS.json",
+      "sha256": "f7e6c2737a2c5ec9a437ecbc0fd4f00a9815323e6767c6786ba6631afc18f823"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot2.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot2.log",
+      "sha256": "b691349ec66e89ed99cb7bda51a0ed428a98804bfaba29245f40d61f2d09c507"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1206-store/oldroot-build1.log",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/docs/qa/ordinary-guide1206-store/oldroot-build1.log",
+      "sha256": "4c71bbffb777a1f0d4febe9a29ae256608319bc30716a9c2f14fdb3199765d26"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206StoreSmoke/Program.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/tests/OrdinaryGuide1206StoreSmoke/Program.cs",
+      "sha256": "f69fa5dc32bc0e8912f06eb885d61a1fa26a60c813c15180a218d89fe5369931"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206StoreSmoke/OrdinaryGuide1206StoreSmoke.csproj",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/tests/OrdinaryGuide1206StoreSmoke/OrdinaryGuide1206StoreSmoke.csproj",
+      "sha256": "6a4d971772f5f17b5c5d51dcf968e526debd522f77bda1000940d18d64796929"
+    },
+    {
+      "path": "tests/GuideOldRootRejectionSmoke/GuideOldRootRejectionSmoke.csproj",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/tests/GuideOldRootRejectionSmoke/GuideOldRootRejectionSmoke.csproj",
+      "sha256": "6a4d971772f5f17b5c5d51dcf968e526debd522f77bda1000940d18d64796929"
+    },
+    {
+      "path": "tests/GuideOldRootRejectionSmoke/Program.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/tests/GuideOldRootRejectionSmoke/Program.cs",
+      "sha256": "9800a2e8145a55ff8f8bb3a10747d7cff1cb67eb20fc1ea6fb5fc6fcc31fc523"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "6e16eb094b203154981dae881611e5278dd8a0b2001586cc7eb55ce45785ff06"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "sha256": "9f50c2ab5f0ff6fa1179f1f7aa3e797857bbeff02c4a3932d6f40d8a287fbc83"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "sha256": "879cf824e3e7f39aebe1196a4955d9680c888326ebae98b1c4f643e39d455b9d"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+      "source": "recovery-2350/store/ordinary-guide1206/overlay/server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+      "sha256": "97007be8aa6b86b18908195e25c8ea6f9b68d240c0de3051a8f6c386b10453ef"
+    },
+    {
+      "path": "docs/ordinary-guide1206-client/SOURCES.json",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/docs/ordinary-guide1206-client/SOURCES.json",
+      "sha256": "95f4f9c4e65854e9cfa0873dcf1b6650a6e27334696998e8b7ed052395ef3e34"
+    },
+    {
+      "path": "docs/ordinary-guide1206-client/INTEGRATION.md",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/docs/ordinary-guide1206-client/INTEGRATION.md",
+      "sha256": "018cbb28ad0901b3d31f2da6472d1ebbd902603c10d248cfc201303c7b64dbba"
+    },
+    {
+      "path": "docs/ordinary-guide1206-client/VALIDATION.md",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/docs/ordinary-guide1206-client/VALIDATION.md",
+      "sha256": "b9773bba58809aa817a9a004c1c0720212b1b614b647beb35b6afe93acd4e6e1"
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientState.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/client/Business/New_Guide1206ClientState.cs",
+      "sha256": "671ff3dc3cf9a4334f6c5ed0585fed7ec61c95da3e02f1444ad3baf10376439d"
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientCoordinator.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/client/Business/New_Guide1206ClientCoordinator.cs",
+      "sha256": "091572ab7b0a1e0eae44559b667d0c153d23af68ccc48abc340d0467a28d08b2"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206ClientAdapter/OrdinaryGuide1206ClientAdapter.csproj",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/tests/OrdinaryGuide1206ClientAdapter/OrdinaryGuide1206ClientAdapter.csproj",
+      "sha256": "67fcaa9f8ae4791fc274cddbf09e5ef7e6936d420504f91b49ba10203f62dbfb"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206ClientAdapter/Program.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/tests/OrdinaryGuide1206ClientAdapter/Program.cs",
+      "sha256": "2e10d68de115d69544c47b3f782f851368117d7a663e070f6693f9f0c674769b"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206ClientTcp/Program.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/tests/OrdinaryGuide1206ClientTcp/Program.cs",
+      "sha256": "58e9eeba0cb33b156bed00281281a14b956642c2f29e3ae66f01c23c4161485b"
+    },
+    {
+      "path": "tests/OrdinaryGuide1206ClientTcp/OrdinaryGuide1206ClientTcp.csproj",
+      "source": "recovery-2350/server/ordinary-guide1206-client/overlay/tests/OrdinaryGuide1206ClientTcp/OrdinaryGuide1206ClientTcp.csproj",
+      "sha256": "eabd7da6fdd26672d16751bc0929032359ee68431fcba348f15d8b2e447cd6d3"
+    },
+    {
+      "path": "client/UI/NewGuide1206DialogueView.cs",
+      "source": "recovery-2350/ui-guide1206/overlay/client/UI/NewGuide1206DialogueView.cs",
+      "sha256": "7ee1d458d27356faa2b4fd2ba407db80b93dcd91aed8a28c3d4696d3418775a4"
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientView.cs",
+      "source": "recovery-2350/ui-guide1206/overlay/client/Business/New_Guide1206ClientView.cs",
+      "sha256": "159684b2e058f39ec9f5564a8aee4fd63cf786be4558c1daf119e6b5d2dc7e9d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "sha256": "38e9aa8d397b6480a2b58847949fa3b448c121daac189be12fa94d23078b04e7"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.GenericTalk1204.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.GenericTalk1204.cs",
+      "sha256": "838d24fbdc273413aa24f0d7ac4faa39ba663ada2e06eb1953d144128f1e8620"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "6b5270732143e3da482780e62f232cbb0f4b8830e778f47f56662deb9de7e983"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "sha256": "24d7fcd26d19b0463c5e432a9202cd8810e7ba9b47a7b269e571a494ad77457b"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.DefaultKill.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.DefaultKill.cs",
+      "sha256": "effc38fae56ed68928f2b25d0cbf59cc431f3818ff0650256173e40084afe476"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "sha256": "97c6752c50f056d4c4323da4afbde9f227935ab19ec11e52b40ba9e52f065822"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Guide1206.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldMain.Guide1206.cs",
+      "sha256": "2be2a3117b165ae366308b0a8013b8f5a128689110e476fc02fc690c3acb6b7d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/client/Business/New_ConfiguredWorldClientInputs.cs",
+      "sha256": "1aaef98770a02ea318dc723ffd29abf204c4093f147fa0d85e6c388c4847372b"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "source": "recovery-2350/server/ordinary-guide1206-paired/overlay/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "d8ea2b8f8055324b8f238e059d652838e55ad3674d4ba46db9e30ee700a8976f"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 340516,
+  "peak_process_rss_kib": 194424,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/guidance-native/GuidanceHarness.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+    "-p:RepositoryRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/stage",
+    "-p:CoordinatorSource=/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/guidance-compact/overlay/client/Business/New_Guide1206ClientCoordinator.cs",
+    "--nologo"
+  ]
+}

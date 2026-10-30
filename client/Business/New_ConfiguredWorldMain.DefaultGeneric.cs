@@ -8,7 +8,7 @@ public partial class NewConfiguredWorldMain
  private NewTalkFamilyBindingInput? defaultGenericBinding;
  private bool defaultGenericNegotiated;
  private IReadOnlySet<uint>? DefaultGenericInspectionIds=>defaultGenericNegotiated&&defaultGenericBinding is{} binding
-  ?binding.Definitions.Where(d=>d.QuestId is not(1201 or 1202 or 1203)).Select(d=>d.QuestId).Concat(defaultComposite?.Kill.Definitions.Select(d=>d.QuestId)??Enumerable.Empty<uint>()).ToHashSet():null;
+  ?binding.Definitions.Where(d=>d.QuestId is not(1201 or 1202 or 1203)).Select(d=>d.QuestId).Concat(defaultComposite?.Kill.Definitions.Select(d=>d.QuestId)??Enumerable.Empty<uint>()).Concat(defaultGuide1206Binding?.GuideDefinitions.Select(d=>d.QuestId)??Enumerable.Empty<uint>()).ToHashSet():null;
  private NewTalkFamilyClientContext? DefaultGenericContext
  {
   get
@@ -26,13 +26,13 @@ public partial class NewConfiguredWorldMain
  private void CreateDefaultGeneric(CanvasLayer canvas)
  {
   defaultGenericView=new();canvas.AddChild(defaultGenericView);
-  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateTaskTracker(canvas);
+  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateDefaultGuide1206(canvas);CreateTaskTracker(canvas);
  }
- private void BindDefaultGeneric(NewKillTaskBindingInput? input)
- {RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
+ private void BindDefaultGeneric(NewKillTaskBindingInput? input,NewGuide1206BindingInput? guideInput)
+ {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
  private void AdmitDefaultGenericJoin(NewConfiguredWorldJoinResult join)
  {
-  string expected=defaultComposite?.Composite.Identity??"";
+  string expected=DefaultGenericOwnedIdentity??"";
   if((join.DefaultGenericBindingIdentity??"")!=expected||expected.Length>0&&(join.GenericTalkMode is not null||join.GenericTalkBindingIdentity is not null||options?.FieldAiEnabled==true||options?.PlayerHealthEnabled==true))throw new InvalidDataException("normal_generic_join_binding");
   defaultGenericNegotiated=expected.Length>0;
  }
@@ -47,7 +47,7 @@ public partial class NewConfiguredWorldMain
  private bool TryOpenDefaultGenericChoice(string key)
  {
   if(!defaultGenericNegotiated||defaultGenericBinding is null||npcClient.Menu is not{} menu)return false;
-  if(TryOpenDefaultKillChoice(key,menu))return true;
+  if(TryOpenDefaultGuide1206Choice(key,menu)||TryOpenDefaultKillChoice(key,menu))return true;
   foreach(var definition in defaultGenericBinding.Definitions)
   {
    if(definition.QuestId is 1201 or 1202 or 1203)continue; // Existing typed authorities/rewards remain unique.

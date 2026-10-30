@@ -11,7 +11,7 @@ public sealed partial class QuestEngine
     public static QuestEngine RestoreFromRoot(Deployment d,ITrustedWorld w,IConfirmedDeathReader deaths,IMonotonicClock time,IRootBoundQuestJournal journal)
     {
         ArgumentNullException.ThrowIfNull(d);ArgumentNullException.ThrowIfNull(w);ArgumentNullException.ThrowIfNull(deaths);ArgumentNullException.ThrowIfNull(time);ArgumentNullException.ThrowIfNull(journal);
-        var recovered=journal.ReadRecovered(d.Sha256);if(d.QuestIds.Any(id=>d.Get(id).Primitive=="Kill"))KillRootRecoveryRules.Snapshot(d,recovered,journal as IRootDeathHistory??throw new InvalidDataException("root_death_history_required"));else RecoveryRules.Snapshot(d,recovered);
+        var recovered=journal.ReadRecovered(d.Sha256);if(d.QuestIds.Any(id=>d.Get(id).Primitive=="Guide")){_=journal as IGuideRootProofAuthority??throw new InvalidDataException("guide_root_authority_required");GuideRootRecovery.Snapshot(d,recovered,journal as IRootDeathHistory??throw new InvalidDataException("root_death_history_required"));}else if(d.QuestIds.Any(id=>d.Get(id).Primitive=="Kill"))KillRootRecoveryRules.Snapshot(d,recovered,journal as IRootDeathHistory??throw new InvalidDataException("root_death_history_required"));else RecoveryRules.Snapshot(d,recovered);
         var current=w.Read();RootRecoveryRules.ResumeScope(recovered.World,current);journal.ValidateRootResume(recovered,current);
         long sequence=deaths.LatestSequence;if(sequence<0||recovered.Quests.Any(q=>q.AcceptedDeathFloor>sequence))throw new InvalidDataException("root_recovery_death_sequence_regression");
         var core=new QuestEngine(d,w,deaths,time,journal,recovered){busy=true,lastDeathSequence=sequence};
@@ -22,15 +22,17 @@ public sealed partial class QuestEngine
 }
 public static class RootRecoveryRules
 {
-    public const string Version="NEW-generic-talk-root-cas-reconcile-v1-20261027";
+    public const string Version="NEW-generic-root-guide1206-fresh-v2-20261030";
     public static void ResumeScope(WorldContext before,WorldContext after)
     {
         RecoveryRules.ResumeScope(before,after with{Level=before.Level});
         if(after.Level<before.Level)throw new InvalidDataException("root_recovery_level_regression");
     }
     public static void Transition(Deployment d,Aggregate? before,QuestTransaction tx,WorldContext rootWorld)=>Transition(d,before,tx,rootWorld,null);
-    public static void Transition(Deployment d,Aggregate? before,QuestTransaction tx,WorldContext rootWorld,IRootDeathHistory? deaths)
+    public static void Transition(Deployment d,Aggregate? before,QuestTransaction tx,WorldContext rootWorld,IRootDeathHistory? deaths)=>Transition(d,before,tx,rootWorld,deaths,null);
+    public static void Transition(Deployment d,Aggregate? before,QuestTransaction tx,WorldContext rootWorld,IRootDeathHistory? deaths,IGuideRootProofAuthority? guideAuthority)
     {
+        if(d.QuestIds.Any(id=>d.Get(id).Primitive=="Guide")){GuideRootRecovery.Transition(d,before,tx,rootWorld,deaths??throw new InvalidDataException("root_death_history_required"),guideAuthority??throw new InvalidDataException("guide_root_authority_required"));return;}
         bool kill=d.QuestIds.Any(id=>d.Get(id).Primitive=="Kill");
         if(kill&&deaths is null)throw new InvalidDataException("root_death_history_required");
         if(tx.After.World!=rootWorld)throw new InvalidDataException("root_generic_authority_projection");

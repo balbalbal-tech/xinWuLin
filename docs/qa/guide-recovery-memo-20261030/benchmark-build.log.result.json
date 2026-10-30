@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.02,
+  "peak_group_rss_kib": 323208,
+  "peak_process_rss_kib": 170080,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/store/guide-recovery-memo/benchmark/Benchmark.csproj",
+    "-p:BaselineAssemblyDirectory=/workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-chain-run1/07-guide1206-accept-slowrepro/HostOnly/bin/Debug/net8.0",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

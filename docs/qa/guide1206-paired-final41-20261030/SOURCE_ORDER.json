@@ -1,0 +1,78 @@
+[
+  {
+    "group": "shared/config3",
+    "files": [
+      "config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+      "shared/New_ConfiguredGuide1206Protocol.cs",
+      "shared/New_Guide1206BindingInput.cs"
+    ]
+  },
+  {
+    "group": "GenericCore9",
+    "files": [
+      "server-business/GenericQuestCore/core/Contracts.cs",
+      "server-business/GenericQuestCore/core/Deployment.cs",
+      "server-business/GenericQuestCore/core/GuideRootProof.cs",
+      "server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+      "server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+      "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+      "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "server-business/GenericQuestCore/core/Recovery.cs",
+      "server-business/GenericQuestCore/core/RootRecovery.cs"
+    ]
+  },
+  {
+    "group": "Store5",
+    "files": [
+      "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+      "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs"
+    ]
+  },
+  {
+    "group": "Host foundation9",
+    "files": [
+      "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+      "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+      "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+      "server-business/Online/GenericKillTask/NewKillTaskBinding.cs",
+      "server-business/Online/GenericTalkFamily/NewTalkFamilyBinding.cs",
+      "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "server-business/Online/New_ConfiguredWorldHost.cs",
+      "server-business/Online/OrdinaryGuide1206/NewGuide1206Binding.cs",
+      "server-business/Online/OrdinaryGuide1206/NewGuide1206Session.cs"
+    ]
+  },
+  {
+    "group": "client adapter2",
+    "files": [
+      "client/Business/New_Guide1206ClientCoordinator.cs",
+      "client/Business/New_Guide1206ClientState.cs"
+    ]
+  },
+  {
+    "group": "original UI2",
+    "files": [
+      "client/Business/New_Guide1206ClientView.cs",
+      "client/UI/NewGuide1206DialogueView.cs"
+    ]
+  },
+  {
+    "group": "paired default/Main/launcher11",
+    "files": [
+      "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "client/Business/New_ConfiguredWorldMain.DefaultKill.cs",
+      "client/Business/New_ConfiguredWorldMain.GenericTalk1204.cs",
+      "client/Business/New_ConfiguredWorldMain.Guide1206.cs",
+      "client/Business/New_ConfiguredWorldMain.Lobby.cs",
+      "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "client/Business/New_ConfiguredWorldMain.cs",
+      "scripts/Start-ConfiguredWorld.ps1",
+      "server-business/Online/New_ConfiguredWorldEntry.cs"
+    ]
+  }
+]

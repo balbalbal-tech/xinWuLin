@@ -38,7 +38,7 @@ public static class KillRootRecoveryRules
     public static void Snapshot(Deployment d,Aggregate a,IRootDeathHistory history)
     {
         ArgumentNullException.ThrowIfNull(history);RequireDeployment(d);
-        if(a is null||a.Revision<0||a.CharacterId!=a.World.CharacterId||a.DeploymentSha256!=d.Sha256||a.Quests.IsDefault||a.Deaths.IsDefault||a.Rewards.IsDefault||a.Quests.Length>16||a.Deaths.Length>4096||a.Rewards.Length>16)throw new InvalidDataException("recovery_snapshot_shape");
+        if(a is null||a.GuideVisits.IsDefault||!a.GuideVisits.IsEmpty||a.Revision<0||a.CharacterId!=a.World.CharacterId||a.DeploymentSha256!=d.Sha256||a.Quests.IsDefault||a.Deaths.IsDefault||a.Rewards.IsDefault||a.Quests.Length>16||a.Deaths.Length>4096||a.Rewards.Length>16)throw new InvalidDataException("recovery_snapshot_shape");
         World(a.World);
         if(a.Deaths.Any(x=>x is null||x.Evidence is null))throw new InvalidDataException("kill_recovery_null_death");
         if(a.Quests.Select(q=>q.QuestId).Distinct().Count()!=a.Quests.Length||a.Quests.Select(q=>q.InstanceId).Distinct().Count()!=a.Quests.Length||a.Rewards.Select(r=>r.QuestId).Distinct().Count()!=a.Rewards.Length)throw new InvalidDataException("recovery_duplicate_identity");

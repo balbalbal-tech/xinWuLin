@@ -1,0 +1,20 @@
+{
+  "exit": 143,
+  "bounded_failure": "group_rss_limit",
+  "elapsed_seconds": 1.21,
+  "peak_group_rss_kib": 2622696,
+  "peak_process_rss_kib": 108252,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "recovery-2350/store/ordinary-guide1206/stage/tests/OrdinaryGuide1206StoreSmoke/OrdinaryGuide1206StoreSmoke.csproj",
+    "--no-launch-profile",
+    "-p:UseSharedCompilation=false",
+    "--",
+    "recovery-2350/integration-character-lobby/stage/config/new-configured-world",
+    "recovery-2350/store/ordinary-guide1206/run1",
+    "recovery-2350/server/ordinary-guide1206/overlay/config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+    "recovery-2350/integration-character-lobby/stage/config/new-configured-world/talk-kill-source-deployment.v1.json"
+  ]
+}

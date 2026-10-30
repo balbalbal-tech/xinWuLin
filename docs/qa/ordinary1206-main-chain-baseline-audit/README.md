@@ -1,0 +1,5 @@
+# Independent old-pair baseline audit — RELEASE HOLD
+
+Same new directory-created QingHeEr Career2 character through source1204/1205/1206. Eight successful Main episodes, four failed attempts retained. Read-only chain auditor verifies directory genesis, exact per-episode safeJSON prefixes, commit/state/map hashes, original instance prerequisites,3actual lethal runtime proofs, sourceGuide exact directprevious root within3D1.5m, zeroXPVisit and single650Submit(total920). Original08HUD-stop failure remainedActive270; old07slow reading refused10s withoutAccept;09two admission failures retained920,only entry/resume,HP50 alive.
+
+This is baseline evidence, NOT final release acceptance. Old pair8195/53fa remains held for300s absolute Guide readinglease plus full-validation Store recovery performance fix. No Main timeout or source range weakened. Each attempt mainPassed is distinct from auditPassed. audit.py accepts explicit successful/failure branches and writes selected output; original run safeJSON only read, no credential/lease/token/ready read.

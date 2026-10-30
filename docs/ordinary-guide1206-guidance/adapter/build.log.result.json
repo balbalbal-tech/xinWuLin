@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 318156,
+  "peak_process_rss_kib": 170632,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/guidance-compact/tests/Guide1206Guidance.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:RepositoryRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/stage",
+    "-p:CoordinatorSource=/workspace/scratch/82170c2f696a/recovery-2350/ui-guide1206/guidance-compact/overlay/client/Business/New_Guide1206ClientCoordinator.cs",
+    "--nologo"
+  ]
+}

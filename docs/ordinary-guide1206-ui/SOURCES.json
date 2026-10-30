@@ -1,0 +1,50 @@
+{
+  "baseline": "recovery-2350/integration-selection-worldmap/stage (frozen union corrected9 + selection5 + worldmap5)",
+  "scope": "2 new UI sources + 2 frozen adapter + 2 shared Guide sources + 1 source deployment; no existing product path edits",
+  "changedInputs": [
+    {
+      "path": "client/UI/NewGuide1206DialogueView.cs",
+      "sha256": "7ee1d458d27356faa2b4fd2ba407db80b93dcd91aed8a28c3d4696d3418775a4",
+      "bytes": 4157,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientState.cs",
+      "sha256": "671ff3dc3cf9a4334f6c5ed0585fed7ec61c95da3e02f1444ad3baf10376439d",
+      "bytes": 12289,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientView.cs",
+      "sha256": "159684b2e058f39ec9f5564a8aee4fd63cf786be4558c1daf119e6b5d2dc7e9d",
+      "bytes": 3336,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/Business/New_Guide1206ClientCoordinator.cs",
+      "sha256": "091572ab7b0a1e0eae44559b667d0c153d23af68ccc48abc340d0467a28d08b2",
+      "bytes": 14160,
+      "baselineSha256": null
+    },
+    {
+      "path": "shared/New_Guide1206BindingInput.cs",
+      "sha256": "85789284965de5a9cbd01158ca28f109afcc85a80ddac3381bf5e0247f439009",
+      "bytes": 13994,
+      "baselineSha256": null
+    },
+    {
+      "path": "shared/New_ConfiguredGuide1206Protocol.cs",
+      "sha256": "bb6cc13342a24c193dee171a8d3391b3896cf75d7c43dd9c455a40b2d078ab62",
+      "bytes": 7434,
+      "baselineSha256": null
+    },
+    {
+      "path": "config/new-configured-world/ordinary-guide1206-source-deployment.v1.json",
+      "sha256": "f7d3a47faee39bfee06a11523318d870ea31801a69bd7205c6e85b4fc6e814e0",
+      "bytes": 79302,
+      "baselineSha256": null
+    }
+  ],
+  "clientAssemblySha256": "714b18f4be2242520a7e8563402607ab4fa9c7867017cf073360c37f4b2edf4f",
+  "coordinatorManifest": "recovery-2350/server/ordinary-guide1206-client/PUBLICATION_MANIFEST.json"
+}

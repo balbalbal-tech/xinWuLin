@@ -7,7 +7,7 @@ public sealed partial class QuestEngine {
  public Aggregate ReadAcknowledged(){lock(gate){using var operation=Enter();Check();return state;}}
  public QuestEngine(Deployment deployment,ITrustedWorld world,IConfirmedDeathReader deaths,IMonotonicClock clock,IQuestJournal journal) {
   this.deployment=deployment;this.world=world;this.deaths=deaths;this.clock=clock;this.journal=journal;
-  var c=world.Read();if(string.IsNullOrWhiteSpace(c.CharacterId)||c.Connection<=0||c.MapId==0||c.Epoch<=0||c.PoseRevision<0)throw new InvalidOperationException("invalid_context");
+  InitializeGuideProof();var c=world.Read();if(string.IsNullOrWhiteSpace(c.CharacterId)||c.Connection<=0||c.MapId==0||c.Epoch<=0||c.PoseRevision<0)throw new InvalidOperationException("invalid_context");
   state=new(c.CharacterId,deployment.Sha256,-1,c,ImmutableArray<QuestState>.Empty,ImmutableArray<DeathConsumption>.Empty,ImmutableArray<RewardReceipt>.Empty);
   var result=Commit("Genesis",state with {Revision=0},c);if(result.Status!="Applied")throw new InvalidOperationException("genesis_not_acknowledged");
  }
@@ -18,14 +18,14 @@ public sealed partial class QuestEngine {
  private long Sequence(){long s=deaths.LatestSequence;if(s<lastDeathSequence||s<0)throw new InvalidOperationException("death_sequence_regression");lastDeathSequence=s;return s;}
  private WorldContext Current(){var c=world.Read();if(c.CharacterId!=state.CharacterId||c.Connection!=state.World.Connection||!c.Alive||c.Epoch<state.World.Epoch||(c.Epoch==state.World.Epoch&&(c.MapId!=state.World.MapId||c.PoseRevision<state.World.PoseRevision)))throw new InvalidOperationException("owner_retired_or_dead");return c;}
  private void Eligible(QuestDefinition q,WorldContext c) => RecoveryRules.Eligible(q,c,state);
- public ContactEvidence Prepare(uint questId,ActionKind action,NpcIdentity npc) {lock(gate){using var operation=Enter();Check();var c=Current();var q=deployment.Get(questId);Eligible(q,c);var existing=state.Quests.SingleOrDefault(x=>x.QuestId==questId);
+ public ContactEvidence Prepare(uint questId,ActionKind action,NpcIdentity npc) {lock(gate){using var operation=Enter();Check();CancelGuideProof();var c=Current();var q=deployment.Get(questId);Eligible(q,c);var existing=state.Quests.SingleOrDefault(x=>x.QuestId==questId);
   var targets=action switch {ActionKind.Accept=>q.Publishers,ActionKind.Submit=>q.Verifiers,ActionKind.Talk when q.Primitive=="Talk"=>q.TalkTargets,_=>throw new InvalidOperationException("action_kind")};
   if(action==ActionKind.Accept?existing is not null:existing is null||existing.Phase!=(action==ActionKind.Submit?QuestPhase.Ready:QuestPhase.Active))throw new InvalidOperationException("quest_phase");
   if(!targets.Contains(npc)||npc.MapId!=c.MapId||!world.IsContact(npc))throw new InvalidOperationException("npc_contact");
   if(pending is not null)pending.Used=true;pending=new(owner,action,questId,c,npc,checked(Now()+10000),state.Revision);return pending;
  }}
- public void CancelContact(){lock(gate){using var operation=Enter();if(pending is not null)pending.Used=true;pending=null;}}
- public OperationResult Confirm(ContactEvidence evidence) {lock(gate){using var operation=Enter();Check();var c=Current();if(evidence is null||evidence.Owner!=owner||evidence.Used||!ReferenceEquals(evidence,pending))throw new InvalidOperationException("contact_capability");
+ public void CancelContact(){lock(gate){using var operation=Enter();CancelGuideProof();if(pending is not null)pending.Used=true;pending=null;}}
+ public OperationResult Confirm(ContactEvidence evidence) {lock(gate){using var operation=Enter();Check();CancelGuideProof();var c=Current();if(evidence is null||evidence.Owner!=owner||evidence.Used||!ReferenceEquals(evidence,pending))throw new InvalidOperationException("contact_capability");
   if(evidence.Context!=c||evidence.Revision!=state.Revision||Now()>=evidence.Expires||!world.IsContact(evidence.Npc))throw new InvalidOperationException("contact_fence");
   evidence.Used=true;pending=null;var q=deployment.Get(evidence.QuestId);Eligible(q,c);var quests=state.Quests;var rewards=state.Rewards;string? receipt=null;
   if(evidence.Action==ActionKind.Accept){if(quests.Any(x=>x.QuestId==q.Id))throw new InvalidOperationException("already_accepted");quests=quests.Add(new(q.Id,q.SourceSha256,QuestPhase.Active,0,Guid.NewGuid().ToString("N"),Sequence()));}

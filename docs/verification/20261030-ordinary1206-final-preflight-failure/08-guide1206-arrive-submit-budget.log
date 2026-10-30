@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/recovery-2350/client/ordinary1206-fresh-chain/08-guide1206-arrive-submit/replay.py", line 40, in <module>
+    content = source.read_bytes()
+              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/82170c2f696a/recovery-2356/server/ordinary-guide1206-paired/stage/config/configured-world/maps.NEW168-170.v1.json'

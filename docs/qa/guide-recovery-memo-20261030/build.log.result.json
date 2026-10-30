@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 18.31,
+  "peak_group_rss_kib": 397208,
+  "peak_process_rss_kib": 205084,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/store/guide-recovery-memo/stage/server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}
