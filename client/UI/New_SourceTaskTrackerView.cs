@@ -31,7 +31,7 @@ public partial class NewSourceTaskTrackerView:Control
    var title=source.Component<Label>("Label")??throw new InvalidDataException("source_tracker_title");title.Size=new(480,36);title.ClipText=true;title.Text=next.Title;
    var body=source.Component<Label>("MainTaskInfo")??throw new InvalidDataException("source_tracker_objective");body.Size=new(520,132);body.ClipText=true;body.VerticalAlignment=VerticalAlignment.Top;body.Text="上次核验 · 非实时进度\n"+next.ConfirmedObjective;body.TooltipText=next.ConfirmedObjective;
    var background=source.Component<SourcePrefabImage>("$bg")??throw new InvalidDataException("source_tracker_background");background.Size=new(520,202);
-   inspect=source.Bind("template",()=>Request(value,next,own),"SourceTaskTrackerInspect")??throw new InvalidDataException("source_tracker_button");inspect.Position=new(-142,-35);inspect.Size=new(520,202);inspect.TooltipText="仅重新读取来源 NPC 的任务进度；不会自动寻路、接取或提交。离开来源 NPC、生命/地图未准入、已有未确认操作时不可读取。";
+   inspect=source.Bind("template",()=>Request(value,next,own),"SourceTaskTrackerInspect")??throw new InvalidDataException("source_tracker_button");inspect.Position=new(-142,-35);inspect.Size=new(520,202);inspect.TooltipText="前往同地图来源 NPC，真实到达 1.5 范围并完成准入后仅核验任务进度；不会自动接取、提交或发奖。新点击/Esc取消；未知操作仍禁用。";
   }
   catch(Exception error)when(error is IOException or InvalidDataException or System.Text.Json.JsonException)
   {Clear();throw new NewSourceTaskTrackerResourceException("source_tracker_local_resource",error);}

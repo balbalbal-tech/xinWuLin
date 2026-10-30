@@ -7,7 +7,7 @@ public partial class NewConfiguredWorldMain
 {
     private readonly NewConfiguredNpcApproachIntent npcApproach=new();private uint npcApproachEntityId;
     // Shared with future multi-map Travel: this retires automatic dialogue, not an accepted server path.
-    private void CancelNpcApproach(){npcApproach.Cancel();npcApproachEntityId=0;}
+    private void CancelNpcApproach(){npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
     private bool NpcApproachModalOpen=>CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
     private bool NpcApproachAdmitted=>!exiting&&connection.Connected&&ready&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&
         position is not null&&world is not null&&map is not null&&mountedEpoch==position.MapEpoch&&nextPage==pages&&pages>0&&
@@ -55,16 +55,29 @@ public partial class NewConfiguredWorldMain
         {npcApproach.CancelIfCurrent(issued.IntentId,NewConfiguredNpcApproachEnd.Unavailable);return;}
         status.Text=$"NEW 正在靠近 {target.Entity.Name}；真实到达后仅打开来源菜单。Esc/空格/新点击取消，不会自动接取或提交任务";
     }
+    private bool TaskTrackerApproachSettled()
+    {
+        if(position is not{} p||!npcApproach.HasExactDestination(p))return false;
+        // Legacy/no-negotiation still requires the exact native destination, never a cleared ACK alone.
+        if(!ordinaryMotionWire.Negotiated)return true;
+        return ordinaryMotionWire.Matches(MotionReceiveLease())&&ordinaryMotionWire.Owner is{} owner&&
+            ReferenceEquals(ordinaryMotionActor,hero)&&ordinaryMotionActor is not null&&
+            GodotObject.IsInstanceValid(ordinaryMotionActor)&&ordinaryMotionActor.AuthoritativeMotionArrivedAt(owner,p.Revision,p.X,p.Z);
+    }
     private void TickNpcApproach()
     {
-        if(!npcApproach.HasPending){npcApproachEntityId=0;return;}
+        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();return;}
+        bool tracked=trackerApproach.Current is not null;
+        if(tracked&&!TaskTrackerApproachCurrent()){CancelNpcApproach();return;}
         if(position is null||CurrentNpcApproachOwner() is not{} owner){CancelNpcApproach();return;}
+        if(tracked&&trackerApproach.TryRequestRead(position.Revision,TaskTrackerApproachCurrent(),
+            commandRevision is null&&queuedMove is null,manualLevel.AuthenticatedCharacterId is null))manualLevel.RequestRefresh();
         var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcApproachEntityId);
         if(npcApproach.TryTakeOpen(owner,position,target,NpcApproachAdmitted,
-            travelSent||pendingPortal is not null||NpcApproachModalOpen||npcClient.Pending is not null,
-            commandRevision is not null||queuedMove is not null,out var open)&&open is not null)
-            OpenNpc(open.Target.Entity.EntityId); // Intent already retired. Existing server-authoritative Open remains unchanged.
-        if(!npcApproach.HasPending)npcApproachEntityId=0;
+            travelSent||pendingPortal is not null||NpcApproachModalOpen||npcClient.Pending is not null||tracked&&InventoryOpen,
+            commandRevision is not null||queuedMove is not null||tracked&&(!TaskTrackerCanInspect()||!TaskTrackerApproachSettled()),out var open)&&open is not null)
+        {if(tracked)CompleteTaskTrackerApproach(open);else OpenNpc(open.Target.Entity.EntityId);} // Intent already retired; tracker may issue only readonly Inspect.
+        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();}
     }
 }
 

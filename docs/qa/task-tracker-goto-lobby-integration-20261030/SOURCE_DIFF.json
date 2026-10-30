@@ -1,0 +1,39 @@
+{
+  "base": "integration-character-lobby/stage",
+  "production": [
+    {
+      "path": "client/Business/NewTaskTrackerApproachContinuation.cs",
+      "before": null,
+      "after": "f916afb8d47505aa93b3a83329996aa1d5aed7e0867b62b81916a35119df486c"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "before": "9ebe309f721af9bc11327970c1b8c62c6084413da78002da15910740f6a8af3b",
+      "after": "5265805aa77133259a4f3e9e28c09d0dee54886d44e10171c5aff11351154caa"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "before": "54fe89e2cde2a5d93109e974133fe13e34bd995e30f37e77e399327b31d974a7",
+      "after": "ef859cf6baa21cd75ab647a036e3b3660a0c6299404fd7f8720c110e52017f7a"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerContract.cs",
+      "before": "648ac920f1acc773c24e1009cf08bc0f6c2a8dee145b8f8ae24a8b3b47a70cf0",
+      "after": "b745616d6002c5135cb02507377ea6ffe7493294e8fc1729b3da96c35cd3ac02"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "before": "ab57ee7f1b174d2905704e5363540116c7e0ae9262e2e8e2fb96b5139dc4ff22",
+      "after": "023812a0c8c39a4d265845e2c7cd3b3ce95760c4c8f53c6cac444dac79b4b58d"
+    }
+  ],
+  "allChangedCs": [
+    "client/UI/New_SourceTaskTrackerView.cs",
+    "client/UI/New_SourceTaskTrackerContract.cs",
+    "client/Business/NewTaskTrackerApproachContinuation.cs",
+    "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+    "client/Business/New_ConfiguredWorldMain.TaskTracker.cs"
+  ],
+  "mainAndReactionBytePreserved": true,
+  "hostChanged": false
+}

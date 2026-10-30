@@ -1,0 +1,108 @@
+{
+  "result": "PASS",
+  "scope": "Full original Client project build of latest Lobby plus exactly five final GoTo source overlays; no Host changes; actual integrated Main pending",
+  "base": "integration-character-lobby/stage",
+  "baseFileClosureVerified": 3567,
+  "productDeltaCount": 5,
+  "mainLobbyNameReadonlyReactionPreserved": true,
+  "hostReused": "1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c",
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 103.93,
+    "peak_group_rss_kib": 4036076,
+    "peak_process_rss_kib": 3851920,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/integration-task-tracker-goto/stage/client/Jianxia2.Client.csproj",
+      "--source",
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "--nologo",
+      "-v:q"
+    ]
+  },
+  "clientAssemblies": [
+    {
+      "path": "GodotSharp.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/GodotSharp.dll",
+      "bytes": 5769216,
+      "sha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+      "git_blob": "3e7c1c09628707d9f2df84811f303b25ed9ea9c4"
+    },
+    {
+      "path": "GodotSharpEditor.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll",
+      "bytes": 287744,
+      "sha256": "77c61b007a70309cada2180c90ecc93c5ca559760be3c7e381b2e1f2f34cd4e9",
+      "git_blob": "c1c6bfd3a013752034875424d44494bfebf45e12"
+    },
+    {
+      "path": "Jianxia2.Client.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18442752,
+      "sha256": "14ffc08377d5c5e4a52f869779dbb60b61011ab8de43e1c57b66aa54229dcde6",
+      "git_blob": "c9c9a96ebb0124a4902fa372620c24dc892ffdae"
+    },
+    {
+      "path": "Jianxia2.Shared.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3217408,
+      "sha256": "aa97339656baf8858d49a5a6725113fd53411239c33b4d3f7de6e58f5c4eb171",
+      "git_blob": "daa48bee066ce470946876bc278318509c167731"
+    },
+    {
+      "path": "MobileAttributeProtocol.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "456b91d69f9f825d5f0e1e33d39976560bc87f9e4ad82350e84650c20d0e0f8a",
+      "git_blob": "773d967c8ffcfb711e64bc9f419493a87dbd2e5c"
+    },
+    {
+      "path": "MobileWorldProtocol.dll",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "bytes": 246784,
+      "sha256": "faf0cdb50de098abbfaf05c060ba5dd3c91a5a0bb00a22645052e548821d4ab1",
+      "git_blob": "7480033bae28b5a6c03a8c9e243efadf11ec768f"
+    }
+  ],
+  "production": [
+    {
+      "path": "client/Business/NewTaskTrackerApproachContinuation.cs",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/Business/NewTaskTrackerApproachContinuation.cs",
+      "bytes": 2081,
+      "sha256": "f916afb8d47505aa93b3a83329996aa1d5aed7e0867b62b81916a35119df486c",
+      "git_blob": "d8eafd5eee57c55b7ce1b6b6d2b912e8950a5752"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "bytes": 7280,
+      "sha256": "5265805aa77133259a4f3e9e28c09d0dee54886d44e10171c5aff11351154caa",
+      "git_blob": "8348a20ac24ba34bab67642cddb6a9717079fddf"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "bytes": 7727,
+      "sha256": "ef859cf6baa21cd75ab647a036e3b3660a0c6299404fd7f8720c110e52017f7a",
+      "git_blob": "47a01a985b0c0e877b83551c2cb85f0215003b3f"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerContract.cs",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/UI/New_SourceTaskTrackerContract.cs",
+      "bytes": 1051,
+      "sha256": "b745616d6002c5135cb02507377ea6ffe7493294e8fc1729b3da96c35cd3ac02",
+      "git_blob": "bb55959c3c0ad24db376f4ceb1944cd5d10b7002"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "source": "recovery-2350/integration-task-tracker-goto/stage/client/UI/New_SourceTaskTrackerView.cs",
+      "bytes": 4361,
+      "sha256": "023812a0c8c39a4d265845e2c7cd3b3ce95760c4c8f53c6cac444dac79b4b58d",
+      "git_blob": "527af9180730de007b5993104970336922deb7b6"
+    }
+  ]
+}

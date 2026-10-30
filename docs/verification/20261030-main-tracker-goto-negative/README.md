@@ -1,0 +1,5 @@
+# Actual tracker remote GoTo failure (preserved negative)
+
+Client eca529d69f4da95107d98bc634ceb99b8b63667fceef046224a8eedb8d679144 / ordinary Host aa6a817b70fbffb6c7aebbc89330acb5d08c5b4110fc10583771f5849fa7d6cb. Original Business scene, actual Active1 legitimate source save, real NPC Inspect and original HUD pointer. Wrapper77.49s, Main63.981s, exit1 without budget breach.
+
+First remote HUD creates original native approach; genuine Escape cancels its continuation, new real ground Move does not reopen task or send Inspect. Second explicit HUD click actually reaches source NPC1.15m (world198, motion Arrived command66), but eight-second bounded wait for original TaskForm/Inspect fails. Preserved per-frame observation shows manual scope197 lags actual world198, authenticated manual identity remains temporarily null. This is evidence of a product admission/refresh gap, not a reason to relax contact/CAS guards. Owner is investigating exact dependency. No Accept/Submit/ACK, forged HP/XP/pose, direct RPC, or production edits in probe. No success claim.

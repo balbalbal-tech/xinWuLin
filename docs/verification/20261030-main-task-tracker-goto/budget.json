@@ -1,0 +1,32 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 69.72,
+  "peak_group_rss_kib": 3002120,
+  "peak_process_rss_kib": 2136280,
+  "command": [
+    "python",
+    "recovery-2350/client/main-task-tracker-goto-probe/replay.py",
+    "--resume-save",
+    "recovery-2350/client/main-normal-kill1205-first-run1/save",
+    "--active-observation",
+    "--repo",
+    "recovery-2350/client/task-tracker-approach-refresh/stage",
+    "--config-repo",
+    "recovery-2350/integration-task-tracker-owner/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--quest-resources",
+    "recovery-2350/ui-lobby-name/resources",
+    "--tracker-resources",
+    "recovery-2350/ui-task-tracker-owner/stage/client",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--host-dll-directory",
+    "recovery-2350/integration-task-tracker-owner/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-task-tracker-goto-run2",
+    "--port",
+    "19098"
+  ]
+}

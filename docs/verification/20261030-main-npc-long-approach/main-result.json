@@ -1,0 +1,499 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 36.137,
+  "classification": "actual-Main-native-NPC-approach-over128-QA-camera-expanded-then-restored-real-pointer-readonly-menu",
+  "checks": [
+    "actual fresh map1/life100/source pose1 admitted",
+    "actual Main selects original male1011",
+    "unchanged actual map1 fresh entry before any input",
+    "actual unchanged source-native route exceeds old128 but fits shared256 bound",
+    "actual original target is pickable inside clear viewport",
+    "on-screen actual input: actual far source NPC pointer from unchanged entry with QA-only expanded camera",
+    "window event transforms back to intended viewport point",
+    "public QA camera size restored immediately after genuine mouse click",
+    "actual pointer starts product NPC approach without private invocation",
+    "actual product-issued endpoint path itself exceeds128 and fits256",
+    "one original NPC approach reaches actual source contact from unchanged entry",
+    "real source menu is authenticated readonly without task execution",
+    "opening NPC keeps current world and full entity presentation",
+    "actual retained NPC body contains source identity",
+    "source NPC has actual readonly choices; none are executed",
+    "NPC close leaves live world and admitted connection intact",
+    "ground input does not hit another product target: after-npc-close-ground",
+    "on-screen actual input: after-npc-close-ground",
+    "window event transforms back to intended viewport point",
+    "NPC close restores real movement with no damage or attack"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 10.1,
+      "kind": "check",
+      "value": "actual fresh map1/life100/source pose1 admitted"
+    },
+    {
+      "at": 10.104,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013440,
+        "ModelPath": "res://assets/characters/monster_10019.gltf",
+        "SourceMeshCount": 1
+      }
+    },
+    {
+      "at": 10.104,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 10.108,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 2,
+        "instance": "5f774ad668864ff9bc7763de621bc8e4"
+      }
+    },
+    {
+      "at": 10.108,
+      "kind": "check",
+      "value": "unchanged actual map1 fresh entry before any input"
+    },
+    {
+      "at": 10.128,
+      "kind": "check",
+      "value": "actual unchanged source-native route exceeds old128 but fits shared256 bound"
+    },
+    {
+      "at": 10.128,
+      "kind": "qa-camera-scope",
+      "value": {
+        "defaultSize": 7,
+        "qaOnlySize": 400,
+        "entry": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 2,
+          "Revision": 2,
+          "X": 61.86667251586914,
+          "Z": -40.533334732055664
+        },
+        "target": {
+          "Target": 100013440,
+          "sx": -45.47999954223633,
+          "sz": 28.989999771118164
+        },
+        "pathLength": 152.22633347596573,
+        "path": [
+          {
+            "X": 46.108334,
+            "Y": 0,
+            "Z": -30.675003
+          },
+          {
+            "X": -0.0333333,
+            "Y": 0,
+            "Z": -19.941668
+          },
+          {
+            "X": -34.133335,
+            "Y": 0,
+            "Z": -2.4916668
+          },
+          {
+            "X": -50.233337,
+            "Y": 0,
+            "Z": 8.166667
+          },
+          {
+            "X": -38.566666,
+            "Y": 0,
+            "Z": 21.808334
+          },
+          {
+            "X": -38.583336,
+            "Y": 0,
+            "Z": 23.991667
+          },
+          {
+            "X": -45.48,
+            "Y": 0,
+            "Z": 28.99
+          }
+        ],
+        "note": "QA observation/input visibility only; no default-camera reachability assertion"
+      }
+    },
+    {
+      "at": 10.208,
+      "kind": "npc-pick-candidates",
+      "value": [
+        {
+          "X": 478.46997,
+          "Y": 290.89502
+        },
+        {
+          "X": 478.49075,
+          "Y": 291.44742
+        },
+        {
+          "X": 478.46997,
+          "Y": 293.5725
+        },
+        {
+          "X": 463.46997,
+          "Y": 308.5725
+        },
+        {
+          "X": 493.46997,
+          "Y": 308.5725
+        },
+        {
+          "X": 443.46997,
+          "Y": 313.5725
+        },
+        {
+          "X": 478.46997,
+          "Y": 313.5725
+        },
+        {
+          "X": 478.46997,
+          "Y": 273.5725
+        }
+      ]
+    },
+    {
+      "at": 10.228,
+      "kind": "bounded-source-pick",
+      "value": {
+        "label": "actual far source NPC pointer from unchanged entry with QA-only expanded camera",
+        "attempts": 1,
+        "seconds": 0.019999999999999574
+      }
+    },
+    {
+      "at": 10.228,
+      "kind": "check",
+      "value": "actual original target is pickable inside clear viewport"
+    },
+    {
+      "at": 10.228,
+      "kind": "check",
+      "value": "on-screen actual input: actual far source NPC pointer from unchanged entry with QA-only expanded camera"
+    },
+    {
+      "at": 10.228,
+      "kind": "input",
+      "value": {
+        "label": "actual far source NPC pointer from unchanged entry with QA-only expanded camera",
+        "x": 478.46997,
+        "y": 290.89502,
+        "windowX": 21.265333,
+        "windowY": 24.928669,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.264,
+      "kind": "input-state",
+      "value": {
+        "label": "actual far source NPC pointer from unchanged entry with QA-only expanded camera before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(478.47, 290.89508)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.268,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.272,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 478.47,
+        "y": 290.89508
+      }
+    },
+    {
+      "at": 10.336,
+      "kind": "input-state",
+      "value": {
+        "label": "actual far source NPC pointer from unchanged entry with QA-only expanded camera after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(478.47, 290.89508)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.34,
+      "kind": "check",
+      "value": "public QA camera size restored immediately after genuine mouse click"
+    },
+    {
+      "at": 10.34,
+      "kind": "check",
+      "value": "actual pointer starts product NPC approach without private invocation"
+    },
+    {
+      "at": 10.34,
+      "kind": "check",
+      "value": "actual product-issued endpoint path itself exceeds128 and fits256"
+    },
+    {
+      "at": 10.34,
+      "kind": "actual-issued-long-plan",
+      "value": {
+        "distance": 151.07633270532585,
+        "corners": 7,
+        "fromX": 61.86667251586914,
+        "fromZ": -40.533334732055664,
+        "x": -44.54883575439453,
+        "z": 28.315141677856445,
+        "contact": 1.8
+      }
+    },
+    {
+      "at": 10.368,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 478.47,
+        "y": 290.89508
+      }
+    },
+    {
+      "at": 10.368,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 478.47,
+        "y": 290.89508
+      }
+    },
+    {
+      "at": 35.677,
+      "kind": "check",
+      "value": "one original NPC approach reaches actual source contact from unchanged entry"
+    },
+    {
+      "at": 35.677,
+      "kind": "check",
+      "value": "real source menu is authenticated readonly without task execution"
+    },
+    {
+      "at": 35.677,
+      "kind": "long-npc-approach-arrived",
+      "value": {
+        "elapsed": 25.537,
+        "pathLength": 152.22633347596573,
+        "position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 2,
+          "Revision": 3,
+          "X": -44.54883575439453,
+          "Z": 28.315141677856445
+        },
+        "menu": {
+          "EntityId": 100013440,
+          "NpcName": "\u4E10\u5E2E\u5E2E\u4E3B\u9F99\u5728\u5929",
+          "Kind": "Menu",
+          "ExecutionEnabled": false,
+          "ExecutionStatus": "unsupported-read-only",
+          "Choices": [
+            {
+              "Key": "quest:1228:publisher",
+              "Label": "\u53D1\u5E03\u8005 \u00B7 \u4E0D\u5E73\u9759\u7684\u6C5F\u6E56\uFF08\u67E5\u770B\uFF09",
+              "Kind": "Quest"
+            },
+            {
+              "Key": "quest:1231:publisher",
+              "Label": "\u53D1\u5E03\u8005 \u00B7 \u4E0D\u5E73\u9759\u7684\u6C5F\u6E56\uFF08\u67E5\u770B\uFF09",
+              "Kind": "Quest"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": 35.681,
+      "kind": "check",
+      "value": "opening NPC keeps current world and full entity presentation"
+    },
+    {
+      "at": 35.681,
+      "kind": "check",
+      "value": "actual retained NPC body contains source identity"
+    },
+    {
+      "at": 35.681,
+      "kind": "check",
+      "value": "source NPC has actual readonly choices; none are executed"
+    },
+    {
+      "at": 35.717,
+      "kind": "check",
+      "value": "NPC close leaves live world and admitted connection intact"
+    },
+    {
+      "at": 35.785,
+      "kind": "check",
+      "value": "ground input does not hit another product target: after-npc-close-ground"
+    },
+    {
+      "at": 35.789,
+      "kind": "ground-goal",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": -43.94883575439453,
+        "z": 28.315141677856445,
+        "before": 3
+      }
+    },
+    {
+      "at": 35.789,
+      "kind": "check",
+      "value": "on-screen actual input: after-npc-close-ground"
+    },
+    {
+      "at": 35.789,
+      "kind": "input",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": 797.14264,
+        "y": 449.9999,
+        "windowX": 35.428562,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 35.821,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": 797.14264,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 35.821,
+      "kind": "input-state",
+      "value": {
+        "label": "after-npc-close-ground before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(797.14264, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 35.821,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 35.821,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 797.14264,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 35.901,
+      "kind": "input-state",
+      "value": {
+        "label": "after-npc-close-ground after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(797.14264, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 3,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 35.945,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 797.14264,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 35.945,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 797.14264,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 36.137,
+      "kind": "check",
+      "value": "NPC close restores real movement with no damage or attack"
+    }
+  ]
+}

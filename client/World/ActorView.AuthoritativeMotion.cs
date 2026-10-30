@@ -5,6 +5,8 @@ public partial class ActorView
 {
  private NewAuthoritativeMotionState? _authoritativeMotion;
  private long _authoritativeCommand;
+ internal bool AuthoritativeMotionArrivedAt(NewConfiguredMotionOwner owner,long revision,double x,double z)
+ =>_authoritativeMotion?.HasArrivedAt(owner,revision,x,z)==true;
  internal void ConfigureAuthoritativeMotion(NewConfiguredMotionOwner owner,long revision,double x,double z,float speed)
  {
   if(_predictedMotion is not null)throw new InvalidOperationException("motion_prediction_exclusive");

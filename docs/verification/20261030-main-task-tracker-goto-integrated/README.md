@@ -1,0 +1,9 @@
+# Actual original HUD remote NPC approach and explicit cancellation
+
+PASS283; wrapper69.96s/Main56.933s. Client14ffc08377d5c5e4a52f869779dbb60b61011ab8de43e1c57b66aa54229dcde6/Host1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c, original Business scene. Final GoTo overlay on complete character-lobby production source tree; this episode deliberately uses actual ordinary-root saved character, not a new Lobby selection. Lobby behavior was independently tested before this narrow5-source overlay.
+
+Byte-exact clone of actual first-kill Active1/XP70/HP50 save, no fabricated progress. Real native walk to source NPC→original TaskForm Inspect→original HUD near Inspect→walk out of1.5contact→HUD starts normal NPC approach→real Escape cancels continuation→new user ground Move cannot reopen old task→second explicit remote HUD walks to actual1.5contact and obtains current manual Read before only Inspect. Actual phase Active/credit1/XP70/HP50 remains; no attack/Accept/Submit/ACK. Original8s completion wait and all native/contact/CAS gates unchanged. Only readonly manualRefresh/ReadPending/sequence diagnostics added after original failure.
+
+Old eca529 run1 FAIL preserved separately: real world198/manual197 did not refresh, so automatic Inspect stalled. New continuation schedules at most one existing readonly manual refresh per intent/revision, does not clear ReadPending or bypass accepted reply. Source changes separately audited; this live result proves actual UI wiring rather than pure32 alone.
+
+Original765resource/input offline preflight and full executing DLL byte matches; no production hash gate. Runtime300s/engine90s/RSS6GiB/4GiB/disk8.5e9 unchanged; clean HostStopped and engine/noERROR-WARNING-leak. Actual headless controls/animation state, not pixels or Windows FPS. Original rawsave/log/source retained; public source metadata omits token/lease entries. Root no-write audit separate.

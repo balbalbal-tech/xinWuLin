@@ -1,0 +1,181 @@
+{
+  "baselineCommit": "b05d6e446d4f4f734e71e29b688130de483109fb",
+  "remoteExistingProductionBaselineMatched": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "gitBlob": "233922a8aead9f8d7cf2082b8b3e0e8cb94f0722"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "gitBlob": "04e53c611db2f7f5c7f0339cebd6671900952ec3"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerContract.cs",
+      "gitBlob": "4d1f7e4d4553fb41f09b3bcb0ebd04a8b5fd068f"
+    },
+    {
+      "path": "client/World/New_ConfiguredNpcApproachPlan.cs",
+      "gitBlob": "93e9ef5b3962e5651dd211a1f988b175792752fb"
+    },
+    {
+      "path": "client/World/ActorView.AuthoritativeMotion.cs",
+      "gitBlob": "b1d5ab424c6832269a94c50c8c2436b74d5a8421"
+    },
+    {
+      "path": "client/World/NewAuthoritativeMotionState.cs",
+      "gitBlob": "e7814a7b6c414470e29e350e3c1c17ede76e9d5c"
+    },
+    {
+      "path": "client/Business/New_ConfiguredNpcApproachIntent.cs",
+      "gitBlob": "cf263d5329dda5e5748498a73c281ea76ba1c347"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "gitBlob": "24712b09676993c4db06abd5468293e99e7f12e1"
+    }
+  ],
+  "baselineStageFilesCompared": 3567,
+  "changedExistingProduction": [
+    "client/UI/New_SourceTaskTrackerView.cs",
+    "client/UI/New_SourceTaskTrackerContract.cs",
+    "client/World/New_ConfiguredNpcApproachPlan.cs",
+    "client/World/ActorView.AuthoritativeMotion.cs",
+    "client/World/NewAuthoritativeMotionState.cs",
+    "client/Business/New_ConfiguredNpcApproachIntent.cs",
+    "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+    "client/Business/New_ConfiguredWorldMain.TaskTracker.cs"
+  ],
+  "newProduction": [
+    "client/Business/NewTaskTrackerApproachContinuation.cs"
+  ],
+  "productionAllMatchTestCandidate": true,
+  "candidateClientSha256": "8eeeaf3de31ffc3ffbb2375c542b5cdad583ef358ae58b92059cd9f3c00cb907",
+  "intentionalReplacement": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "old": "5265805aa77133259a4f3e9e28c09d0dee54886d44e10171c5aff11351154caa",
+      "new": "38287fb6a295d00e857c3bd650f376a20f409635a474d8bd035dc12c6b64b3f6",
+      "reason": "Settled exact endpoint and current Arrived guard supersedes premature proximity-only tracker continuation."
+    }
+  ],
+  "sourceOrder": [
+    {
+      "manifest": "recovery-2350/task-tracker-goto-release/FINAL_MANIFEST.json",
+      "sha256": "68f048833b3b2225cea3b17315e4008384e677230c5bd8fab3280b71ada8a4eb",
+      "count": 50
+    },
+    {
+      "manifest": "recovery-2350/npc-approach-budget-release/BASE_MANIFEST.json",
+      "sha256": "4a2c68a5589f70e74086fec38e727462fc2ee46bfd076b2fa01bb39e478e10da",
+      "count": 27
+    },
+    {
+      "manifest": "recovery-2350/client/task-tracker-settled/PUBLICATION_MANIFEST.json",
+      "sha256": "d0cae19e327c6ae9cb6b11cc05d4531aa9e1504675fa1072a4b61363534337c5",
+      "count": 9
+    },
+    {
+      "manifest": "recovery-2350/client/main-lobby-quest-travel-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "129acb07d3f25370026585db3ab270f82fa270ef89f4de94a2f628c7839f3a62",
+      "count": 13
+    },
+    {
+      "manifest": "recovery-2350/store/character-lobby-quest-travel-audit/PUBLICATION_MANIFEST.json",
+      "sha256": "b89d22427bff222a335d737d1b7877d24a7ae107801666d72857cb6b3b794c7e",
+      "count": 2
+    },
+    {
+      "manifest": "recovery-2350/client/main-lobby-quest-accept-goto-failure-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "194e6cd50f422ccaa3cfa74c8029a9ebafe43662247bc5956e4da900a75923aa",
+      "count": 6
+    },
+    {
+      "manifest": "recovery-2350/store/character-lobby-quest-partial-audit/PUBLICATION_MANIFEST.json",
+      "sha256": "f894b72370958475b270b9aa153df5c3be5b827bed1cce61c777120ea5c7337b",
+      "count": 2
+    },
+    {
+      "manifest": "recovery-2350/client/main-lobby-quest-settled-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "e38f61864c30abdc48e848f0f68f9c5fe13c61741aa25695cb0f620b30e8796a",
+      "count": 15
+    },
+    {
+      "manifest": "recovery-2350/store/character-lobby-quest-settled-audit/PUBLICATION_MANIFEST.json",
+      "sha256": "68417701053c0434815ddf3a467e48b80c3e5e3b21b0f33978058ce05afca48d",
+      "count": 2
+    }
+  ],
+  "portableScriptScan": [
+    {
+      "path": "tests/TaskTrackerApproachSmoke/TaskTrackerApproachSmoke.csproj",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/task-tracker-goto-failure-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-task-tracker-goto/replay.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/task-tracker-goto-main-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-task-tracker-goto-integrated/replay.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/task-tracker-goto-integrated-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-npc-long-approach/replay.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/npc-long-main-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "tests/TaskTrackerSettledSmoke/TaskTrackerSettledSmoke.csproj",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-lobby-quest-travel/replay.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/character-lobby-quest-travel-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/character-lobby-quest-partial-root-audit.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-lobby-quest-settled/probe/HostOnly/MainHostOnly.csproj",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-lobby-quest-settled/probe/MainMap1Probe.csproj",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-lobby-quest-settled/probe/replay.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/verification/20261030-main-lobby-quest-settled/probe/run_bounded.py",
+      "absoluteWorkspacePaths": false
+    },
+    {
+      "path": "docs/qa/character-lobby-quest-settled-root-audit.py",
+      "absoluteWorkspacePaths": false
+    }
+  ],
+  "status": "Actual directory Talk Main PASS321 and independent Store audit (86/4 character roots); ready for parent publication review. Old direct-root evidence remains historical compatibility proof, not substituted for the directory replay.",
+  "fileCount": 126,
+  "productionCount": 9
+}

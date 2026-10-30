@@ -1,0 +1,17 @@
+{
+  "production": "client/World/New_ConfiguredNpcApproachPlan.cs",
+  "sha256": "05492e48752d7ecc33364d18a617cdc5800ccdf85be5dcabaec88e281e4854be",
+  "change": "MaximumPathDistance128to256 only",
+  "diagnosticClassRenameOnlyMatchesProduction": true,
+  "differentialManifest": "recovery-2350/ui-npc-geometry/BUDGET_MANIFEST.json",
+  "differentialManifestSha256": "faee07528f2e1e2a123434c159e71ad7d856f4077b16cfe4c597a25c83ef3bd9",
+  "controlledCases": 43,
+  "allOriginalFalseCandidateTrue": true,
+  "maxDiagnosticPathDistance": 162.90581967818287,
+  "hostMaximumPathLength": 256,
+  "hostSpeed": 6,
+  "npcApproachTimeoutSeconds": 45,
+  "offNavNpcChange": false,
+  "originalGsClaim": false,
+  "actualMain": "pending"
+}

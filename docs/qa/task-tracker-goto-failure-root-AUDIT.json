@@ -1,0 +1,35 @@
+{
+  "active": {
+    "mainPassed": false,
+    "checks": 277,
+    "sourceRoots": 145,
+    "roots": 214,
+    "identicalSourceFiles": 297,
+    "newGenericEvents": [
+      [
+        146,
+        "RootResume"
+      ]
+    ],
+    "progress": 1,
+    "xp": 70,
+    "hp": 50,
+    "lastPosition": {
+      "mapId": 1,
+      "mapEpoch": 4,
+      "revision": 198,
+      "x": -23.351137161254883,
+      "y": 0,
+      "z": -26.857769012451172,
+      "point": {
+        "x": -23.351137161254883,
+        "y": 0,
+        "z": -26.857769012451172,
+        "isFinite": true
+      }
+    },
+    "error": "System.Exception: bounded wait: second explicit remote HUD automatically approaches and only then performs real Inspect; status=\u6b63\u5728\u8d70\u8fd1\u540c\u5730\u56fe\u4efb\u52a1NPC\uff1b\u771f\u5b9e\u5230\u8fbe\u5e76\u5b8c\u6210\u51c6\u5165\u540e\u4ec5\u6838\u9a8c\u8fdb\u5ea6\uff0c\u4e0d\u4f1a\u81ea\u52a8\u63a5\u53d6\u6216\u63d0\u4ea4\u3002\u65b0\u70b9\u51fb/Esc\u53d6\u6d88\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-goto-run1/client/MainMap1Probe.cs:line 77\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-goto-run1/client/MainMap1Probe.cs:line 275",
+    "taskMutationScopeVerified": true
+  },
+  "scope": "FAILED actual Main GoTo run1, readonly task-side audit only. Source145 roots exact; only legitimate Generic RootResume, no quest Execute/Submit/progress/XP change. Move and natural monster respawn roots allowed. Reaching NPC without refreshed manual identity did not complete second Inspect. No runtime PASS claim or token/lease reads."
+}

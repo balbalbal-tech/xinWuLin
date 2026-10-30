@@ -6,7 +6,7 @@ namespace Jianxia2.Client.World;
 internal sealed class NewConfiguredNpcApproachPlan
 {
     internal const int MaximumCandidates=16,MaximumCorners=4096;
-    internal const double StopDistance=1.15,MaximumPathDistance=128,LocalContactLimit=1.8,ArrivalTolerance=.08;
+    internal const double StopDistance=1.15,MaximumPathDistance=256,LocalContactLimit=1.8,ArrivalTolerance=.08;
     private readonly NavigationMesh navigation;
     internal NewConfiguredEntityState Target {get;}
     internal double FromX {get;} internal double FromZ {get;}

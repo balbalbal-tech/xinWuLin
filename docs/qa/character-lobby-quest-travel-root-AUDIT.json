@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "run": "main-lobby-quest-travel-run2",
+  "checks": 38,
+  "unchangedSourceJsonFiles": 34,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 12,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ],
+            [
+              8,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            6,
+            7,
+            8,
+            9
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 1,
+            "mapEpoch": 5,
+            "revision": 9,
+            "x": 63.86667251586914,
+            "y": 0,
+            "z": -40.53333282470703,
+            "point": {
+              "x": 63.86667251586914,
+              "y": 0,
+              "z": -40.53333282470703,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "青禾一",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nameObservation": {
+    "admitted": "QingHeEr",
+    "display": "QingHeEr",
+    "hero": "QingHeEr",
+    "hud": "QingHeEr",
+    "tooltip": "QingHeEr",
+    "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c"
+  },
+  "scope": "Actual named directory role QingHeEr selected via original UI; existing NEWguide travel25->1 (not original portal), then real Move. Source34 safe JSON files unchanged; directory5 snapshots no Create; selected7->12roots entry/Resume/Move/Travel/Move, other 青禾一 four roots untouched. Actual name/character matches Genesis, HP100 XP0 empty tasks/inventory. No direct-root fixture migration, no credential/lease/ready reads."
+}

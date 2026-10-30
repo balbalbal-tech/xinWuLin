@@ -1,0 +1,11 @@
+# Actual Main source NPC path over old128-unit client limit
+
+PASS20; wrapper47.66s / Main36.137s. Client1eaca528fc050c6d29fb153eafa89fa216396dafb8ea3205cf71178bfbd0ce63 + Host1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c; all92DLL exact. Normal originalBusiness direct-root QA freshCareer1 map1 entry, not directory-created character task proof.
+
+Actual original NPC100013440 丐帮帮主龙在天, source13440, unchanged source coordinate(-45.47999954223633,28.989999771118164). No approach/Move RPC or privateRequestNpcInteraction invocation. Player remains exact originalentry(61.86667251586914,-40.533334732055664) until genuine pointer presses the existing NPC picker. Product-issued plan length151.07633270532585m, 7 nativecorners, contact1.8; endpoint(-44.54883575439453,28.315141677856445). This actual endpoint route exceeds128 and fits256, not merely a source-center approximation. Real menu opens after25.537s, within original45s intent. Server accepted menu with2readonly sourcechoices, no execution or attack. RealEscape closes and realgroundMove resumes;HP100.
+
+IMPORTANT CAMERA SCOPE: none of the43 known long-route menu candidates are reachable on screen from default7-unit map camera (nearest straight-line candidate58.893m). Existing world-map NPC list is readonly, not a navigation interaction. Root authorized QA-only public Camera3D.Size=400 to expose the actual target to the unchanged real mouse picker; finally restores original7 immediately after click, before long walk. No player/target coordinate, originalnavigation, speed, range/contact, timeout or helper runtime field modified. NOT default-camera out-of-screen clicking, NOT a new user zoomfeature, and NOT pixel/WindowsFPS proof.
+
+Production slice changes only client helper128→256 to match existingHost256; original45s/4096points/contact/serverauthority remain. Original43 offline controlled differential is separate evidence, not all43Main tests. This is one true151m NPC approach.
+
+Original764resource/input offline preflight, original scene+fullproductionDLL; headless engine clean/HostStopped/noERROR-WARNING-leak. Wrapper300s/engine90s/RSS6GiB/4GiB/disk8.5e9 unchanged. Menutoken omitted from public event; private rootcredentials/ready/save excluded. Full actual budget receipt and executedsource retained.

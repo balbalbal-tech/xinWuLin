@@ -6,6 +6,7 @@ public partial class NewConfiguredWorldMain
 {
  private NewSourceTaskTrackerView? taskTracker;
  private DefaultTaskTrackerAdapter? taskTrackerAdapter;
+ private readonly NewTaskTrackerApproachContinuation trackerApproach=new();
  private sealed class DefaultTaskTrackerAdapter:INewSourceTaskTrackerAdapter
  {
   internal NewConfiguredEntityState? Npc;internal bool Kill;
@@ -24,7 +25,7 @@ public partial class NewConfiguredWorldMain
  }
  private void CreateTaskTracker(CanvasLayer canvas)
  {
-  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanInspect,Inspect=RequestTaskTrackerInspect};
+  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect};
   defaultGenericView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
   defaultKillView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,true),RetireTrackedQuest,RetryTaskTrackerRead);
  }
@@ -42,25 +43,55 @@ public partial class NewConfiguredWorldMain
  // read lag must disable Inspect, not permanently delete the last observation.
  private static bool TaskTrackerLifeIdentityCurrent(NewOrdinaryPlayerLifeState? current,NewOrdinaryPlayerLifeScope owner,long lifeSequence)
  =>current is{Hp:>0}&&current.Scope==owner&&current.LifeSequence==lifeSequence;
- private bool TaskTrackerCanInspect()
+ private bool TaskTrackerCanRequest()
  {
   if(taskTrackerAdapter?.Current is not{} row||taskTrackerAdapter.Npc is not{} previous||DefaultGenericContext is not{CanInteract:true} context||
-   defaultGenericView.IsOpen||defaultKillView.IsOpen||DefaultGenericMutationUnknown)return false;
+   defaultGenericView.IsOpen||defaultKillView.IsOpen||InventoryOpen||DefaultGenericMutationUnknown)return false;
   var npc=roster.SingleOrDefault(x=>x.Entity.EntityId==previous.Entity.EntityId&&x.Entity.IsNpc);
   if(npc is null||!npc.Alive||npc.Generation!=previous.Generation||npc.Entity!=previous.Entity||npc.Entity.ClientMapId!=context.Position.ClientMapId)return false;
-  double dx=context.Position.X-npc.Entity.X,dz=context.Position.Z-npc.Entity.Z;
-  return dx*dx+dz*dz<=1.5*1.5;
+  return true;
+ }
+ private bool TaskTrackerCanInspect()
+ {
+  if(!TaskTrackerCanRequest()||position is not{} p||taskTrackerAdapter?.Npc is not{} npc)return false;
+  double dx=p.X-npc.Entity.X,dz=p.Z-npc.Entity.Z;return dx*dx+dz*dz<=1.5*1.5;
+ }
+ private void OpenTaskTrackerInspect(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill)
+ {
+  if(taskTrackerAdapter is null||!taskTrackerAdapter.IsCurrent(row)||!TaskTrackerCanInspect())return;
+  if(kill){defaultKillOpenedOwner=KillTaskOwner;defaultKillView.Activate(row.QuestId,npc);if(!defaultKillView.IsOpen)defaultKillOpenedOwner=null;}
+  else defaultGenericView.Activate(row.QuestId,npc);
  }
  private void RequestTaskTrackerInspect()
  {
-  if(taskTrackerAdapter?.Current is not{} row||taskTrackerAdapter.Npc is not{} npc||!TaskTrackerCanInspect())
-  {status.Text="请先接近原任务NPC（1.5范围），等待生命和地图准入；仅可只读核验。";return;}
-  if(taskTrackerAdapter.Kill){defaultKillOpenedOwner=KillTaskOwner;defaultKillView.Activate(row.QuestId,npc);if(!defaultKillView.IsOpen)defaultKillOpenedOwner=null;}
-  else defaultGenericView.Activate(row.QuestId,npc);
+  if(taskTrackerAdapter?.Current is not{} row||taskTrackerAdapter.Npc is not{} npc||!TaskTrackerCanRequest())return;
+  if(TaskTrackerCanInspect()){OpenTaskTrackerInspect(row,npc,taskTrackerAdapter.Kill);return;}
+  bool kill=taskTrackerAdapter.Kill;
+  CancelNpcApproach();CancelClickAttack();pendingPortal=null;
+  if(!NpcApproachAdmitted||position is null||map is null||!TaskTrackerCanRequest()||
+   !map.TryConfiguredNpcApproachWithinContact(position,npc,1.5,out var plan)||CurrentNpcApproachOwner() is not{} owner)
+  {RetryTaskTrackerRead(row.QuestId);status.Text="任务NPC没有当前同地图合法靠近路线；未发送任务请求。";return;}
+  var issued=npcApproach.Begin(owner,position,npc,plan);if(issued is null){RetryTaskTrackerRead(row.QuestId);return;}
+  npcApproachEntityId=npc.Entity.EntityId;trackerApproach.Bind(issued.IntentId,row,npc,kill);
+  queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();
+  if(commandEpoch!=issued.Request.MapEpoch||commandRevision!=issued.Request.Revision||queuedMove is not null){CancelNpcApproach();return;}
+  status.Text="正在走近同地图任务NPC；真实到达并完成准入后仅核验进度，不会自动接取或提交。新点击/Esc取消。";
+ }
+ private bool TaskTrackerApproachCurrent()=>trackerApproach.Current is{} c&&taskTrackerAdapter is not null&&
+  trackerApproach.Matches(taskTrackerAdapter.Current,roster.SingleOrDefault(x=>x.Entity.EntityId==c.Npc.Entity.EntityId),taskTrackerAdapter.IsCurrent(c.Row),DefaultGenericMutationUnknown);
+ private void CancelTaskTrackerApproach()
+ {
+  var old=trackerApproach.Cancel();if(old is not null&&taskTrackerAdapter?.IsCurrent(old.Row)==true)RetryTaskTrackerRead(old.Row.QuestId);
+ }
+ private void CompleteTaskTrackerApproach(NewConfiguredNpcApproachOpen open)
+ {
+  if(trackerApproach.TryTake(open.IntentId,open.Target,TaskTrackerApproachCurrent(),TaskTrackerCanInspect(),out var selected)&&selected is not null)
+   OpenTaskTrackerInspect(selected.Row,selected.Npc,selected.Kill);
+  else CancelTaskTrackerApproach();
  }
  private void RetryTaskTrackerRead(uint quest){taskTrackerAdapter?.ReadRetired(quest);PresentTaskTracker();}
  private void RetireTrackedQuest(uint quest){taskTrackerAdapter?.Completed(quest);PresentTaskTracker();}
- private void RetireTaskTracker(){taskTrackerAdapter?.Retire();taskTracker?.Clear();}
+ private void RetireTaskTracker(){if(trackerApproach.Current is not null){trackerApproach.Cancel();npcApproach.Cancel();npcApproachEntityId=0;}taskTrackerAdapter?.Retire();taskTracker?.Clear();}
  private void PresentTaskTracker()
  {
   if(exiting||taskTracker is null||!taskTracker.IsInsideTree()||taskTrackerAdapter is null)

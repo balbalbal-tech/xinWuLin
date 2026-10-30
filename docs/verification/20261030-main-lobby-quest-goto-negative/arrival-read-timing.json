@@ -1,0 +1,206 @@
+{
+  "activeAtContinuationRetirement": {
+    "at": 62.905,
+    "kind": "actual-admitted-motion",
+    "value": {
+      "processFrame": 1065,
+      "frame": {
+        "Owner": {
+          "ConnectionGeneration": 4,
+          "MapId": 1,
+          "MapEpoch": 6
+        },
+        "WorldRevision": 81,
+        "MotionSequence": 586,
+        "CommandSequence": 71,
+        "Phase": 1,
+        "X": -22.33080158841368,
+        "Z": -27.450324623722796
+      },
+      "clip": "run",
+      "pending": 4,
+      "isMoving": true,
+      "RouteActive": true,
+      "HoldRun": true,
+      "Terminal": false,
+      "Invalidated": false
+    }
+  },
+  "subsequentArrived": {
+    "at": 63.065,
+    "kind": "actual-admitted-motion",
+    "value": {
+      "processFrame": 1066,
+      "frame": {
+        "Owner": {
+          "ConnectionGeneration": 4,
+          "MapId": 1,
+          "MapEpoch": 6
+        },
+        "WorldRevision": 81,
+        "MotionSequence": 588,
+        "CommandSequence": 71,
+        "Phase": 2,
+        "X": -22.384328842163086,
+        "Z": -27.48194122314453
+      },
+      "clip": "run",
+      "pending": 2,
+      "isMoving": true,
+      "RouteActive": false,
+      "HoldRun": false,
+      "Terminal": true,
+      "Invalidated": false
+    }
+  },
+  "authorityGap": 0.06216732464042175,
+  "originalArrivalTolerance": 0.08,
+  "trackerObservations": [
+    {
+      "at": 62.509,
+      "kind": "tracker-owner-observation",
+      "value": {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": false,
+        "worldRevision": 81,
+        "manualScope": {
+          "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+          "Connection": 4,
+          "MapId": 1,
+          "MapEpoch": 6,
+          "WorldRevision": 80,
+          "StoreRevision": 83,
+          "AggregateSha256": "2e7667d7fa074d36bb1b2de50e05e48750eccf22198cdf8696ced828dd6f1bae"
+        },
+        "manualRefresh": false,
+        "manualReadPending": true,
+        "manualRequestSequence": 79,
+        "trackerIntent": 3,
+        "npcPending": true,
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "at": 62.597,
+      "kind": "tracker-owner-observation",
+      "value": {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 81,
+        "manualScope": {
+          "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+          "Connection": 4,
+          "MapId": 1,
+          "MapEpoch": 6,
+          "WorldRevision": 81,
+          "StoreRevision": 84,
+          "AggregateSha256": "861150935059ffd10162796538b1e1c37cc1d37aec695ade56103e1392e5c522"
+        },
+        "manualRefresh": false,
+        "manualReadPending": false,
+        "manualRequestSequence": 79,
+        "trackerIntent": 3,
+        "npcPending": true,
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "at": 62.905,
+      "kind": "tracker-owner-observation",
+      "value": {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 81,
+        "manualScope": {
+          "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+          "Connection": 4,
+          "MapId": 1,
+          "MapEpoch": 6,
+          "WorldRevision": 81,
+          "StoreRevision": 84,
+          "AggregateSha256": "861150935059ffd10162796538b1e1c37cc1d37aec695ade56103e1392e5c522"
+        },
+        "manualRefresh": false,
+        "manualReadPending": false,
+        "manualRequestSequence": 79,
+        "trackerIntent": null,
+        "npcPending": false,
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "at": 63.065,
+      "kind": "tracker-owner-observation",
+      "value": {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 81,
+        "manualScope": {
+          "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+          "Connection": 4,
+          "MapId": 1,
+          "MapEpoch": 6,
+          "WorldRevision": 81,
+          "StoreRevision": 84,
+          "AggregateSha256": "861150935059ffd10162796538b1e1c37cc1d37aec695ade56103e1392e5c522"
+        },
+        "manualRefresh": false,
+        "manualReadPending": true,
+        "manualRequestSequence": 80,
+        "trackerIntent": null,
+        "npcPending": false,
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "at": 63.153,
+      "kind": "tracker-owner-observation",
+      "value": {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 81,
+        "manualScope": {
+          "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c",
+          "Connection": 4,
+          "MapId": 1,
+          "MapEpoch": 6,
+          "WorldRevision": 81,
+          "StoreRevision": 85,
+          "AggregateSha256": "8067b007aa189a18952733a5d5db8cb0028588a5253ac63a386a2efc80fd27ec"
+        },
+        "manualRefresh": false,
+        "manualReadPending": false,
+        "manualRequestSequence": 80,
+        "trackerIntent": null,
+        "npcPending": false,
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": false
+          }
+        ]
+      }
+    }
+  ],
+  "inference": "Continuation retired inside .08 tolerance while route still Active; strict Talk exactPosition comparison may reject reply after final sameRevision movement. Await owner fix validation; do not weaken CAS."
+}

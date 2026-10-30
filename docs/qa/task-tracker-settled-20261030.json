@@ -1,0 +1,86 @@
+{
+  "scope": "UI sequencing only, no Main claim yet",
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 102.78,
+    "peak_group_rss_kib": 4036884,
+    "peak_process_rss_kib": 3854968,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/client/task-tracker-settled/stage/client/Jianxia2.Client.csproj",
+      "--source",
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "--nologo",
+      "-v:q"
+    ]
+  },
+  "component": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 7.53,
+    "peak_group_rss_kib": 663280,
+    "peak_process_rss_kib": 508352,
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "recovery-2350/client/task-tracker-settled/stage/tests/TaskTrackerSettledSmoke/TaskTrackerSettledSmoke.csproj",
+      "--no-launch-profile",
+      "-p:UseSharedCompilation=false",
+      "--",
+      "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps/10001_wulingmeng/navigation.json.gz"
+    ]
+  },
+  "pureChecks": 40,
+  "legacyFallback": "Exact owned native endpoint; never .08 proximity or cleared command ACK",
+  "authorityGate": "Current Owner/world revision and received Arrived exactly matching current authority position; not visual arrival",
+  "previousFailure": "client/main-lobby-quest-accept-goto-run2; unchanged",
+  "assemblies": [
+    {
+      "path": "GodotSharp.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/GodotSharp.dll",
+      "bytes": 5769216,
+      "sha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+      "git_blob": "3e7c1c09628707d9f2df84811f303b25ed9ea9c4"
+    },
+    {
+      "path": "GodotSharpEditor.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll",
+      "bytes": 287744,
+      "sha256": "77c61b007a70309cada2180c90ecc93c5ca559760be3c7e381b2e1f2f34cd4e9",
+      "git_blob": "c1c6bfd3a013752034875424d44494bfebf45e12"
+    },
+    {
+      "path": "Jianxia2.Client.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18443776,
+      "sha256": "8eeeaf3de31ffc3ffbb2375c542b5cdad583ef358ae58b92059cd9f3c00cb907",
+      "git_blob": "3ba3d207d89a2c2612df2a57cd6e7b78fdda1e33"
+    },
+    {
+      "path": "Jianxia2.Shared.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3217408,
+      "sha256": "64858a86dc18c956d260bb7dc066435d26f4389b92a13a3d101a84ae7fa984a5",
+      "git_blob": "853e01b12375be4b5d00e5edcf1a904b5c9a3104"
+    },
+    {
+      "path": "MobileAttributeProtocol.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "2b453579ae820d4937387342a7126fedc6b1e84bc34fe9b10f18b62a5973d3be",
+      "git_blob": "0e8dfb870d0e05d1f6b55bf6cb07b542ec2dfe93"
+    },
+    {
+      "path": "MobileWorldProtocol.dll",
+      "source": "recovery-2350/client/task-tracker-settled/stage/client/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "bytes": 246784,
+      "sha256": "8a72dbe8e79ad254e6ce1aa89776ae7f8c3abbf4ba3ff8c9294855c0cff87ecd",
+      "git_blob": "fa73ab82609832894a4d48a8000ad4e0d2a77a8a"
+    }
+  ]
+}

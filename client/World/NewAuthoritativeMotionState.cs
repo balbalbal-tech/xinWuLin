@@ -12,6 +12,10 @@ public sealed class NewAuthoritativeMotionState
  public bool RouteActive => !Invalidated&&revisionCurrent&&last is not null&&(last.Phase==NewConfiguredMotionPhase.Active||terminalPending);
  public bool HoldRun => RouteActive&&age<=MaximumActiveSilenceSeconds;
  public bool Terminal => !Invalidated&&revisionCurrent&&last is not null&&last.Phase!=NewConfiguredMotionPhase.Active&&!terminalPending;
+ // Read-only UI sequencing evidence, never a gameplay/capability grant.
+ public bool HasArrivedAt(NewConfiguredMotionOwner owner,long revision,double px,double pz)
+ =>owner==Owner&&revision==WorldRevision&&Terminal&&last is{Phase:NewConfiguredMotionPhase.Arrived}&&
+   last.X==px&&last.Z==pz&&x==px&&z==pz;
  private NewConfiguredMotionLifecycle? last;
  private long sequence;private double x,z,age;private bool revisionCurrent,terminalPending,closedCommand;
  public NewAuthoritativeMotionState(NewConfiguredMotionOwner owner,long revision,double initialX,double initialZ)

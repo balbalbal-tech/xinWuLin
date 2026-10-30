@@ -10,7 +10,7 @@ public interface INewSourceTaskTrackerAdapter
  bool IsCurrent(NewSourceTaskTrackerSnapshot snapshot);
  bool CanInspect(NewSourceTaskTrackerSnapshot snapshot);
  // Must recheck current source NPC contact/alive/world/owner and pending mutation.
- // This callback may issue only a new readonly Inspect. No auto-travel/Execute/ACK.
+ // This callback may approach the same-map source NPC, then issue readonly Inspect. No task Execute/ACK.
  void RequestInspect(NewSourceTaskTrackerSnapshot snapshot);
 }
 

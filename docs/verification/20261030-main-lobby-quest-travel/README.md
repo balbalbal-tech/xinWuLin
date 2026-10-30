@@ -1,0 +1,9 @@
+# Actual named-directory character travels to source-task map
+
+PASS38; wrapper30.87s / Main18.54s. Exact Client1eaca528fc050c6d29fb153eafa89fa216396dafb8ea3205cf71178bfbd0ce63 + Host1bcfb4e7898167a73d6c06632006aefe59f9c9fbe0741fb17759af5cd31aa18c, all92executing DLLs verified.
+
+Starts from byte-identical actualUI-created two-role directory (create1-run2). Original Selector chooses existing QingHeEr/Career2, no new creation/friendpreseed/rootmigration. Same-stream Join enters durable Quanzhou25. Actual NEW四海传送使 carrier pointer opens existing world-map menu; real current-map detail and destinationbutton click select source map1. Explicitly NEW guide25→1, not originalportal proof or directTravel/RPC. Server-approved arrival advances epoch4→5, replaces world/roster and retains selected durable CharacterId/trueheroName. Real map1groundMove ends revision9 X63.86667251586914/Z-40.53333282470703, HP100. No tasks accepted in this first episode; next episode will clone this actual closed directory unchanged. Other Chinese-name character remains unselected; independentStore bytes audit follows.
+
+run1 failed beforeTravel because the QA driver enumerated portal detail children before deferred UI rebuild disposal; run2 waits two actual processframes as previous proven guide driver did. Target/map/permission assertions unchanged, no production edit; rawFalse/source/budget preserved separately.
+
+1663originalresource/input offline preflight includes4originalworldmapimages; no downloadedAPK executable or productionhash gate. Full budget receipt, originalBusinessscene and executedprobe/HostOnly source included. Tokens/lease metadata stripped from publicclone manifest; actual root credential never sent toLobbyclient. Sharedlock/engine90s/wrapper300s/RSS6+4GiB/disk8.5e9 unchanged, cleanengine/noerrorwarningleak/HostStopped. Actualheadless controls, not screenshot/Windows certification.

@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 47.66,
+  "peak_group_rss_kib": 2280888,
+  "peak_process_rss_kib": 1790388,
+  "command": [
+    "python",
+    "recovery-2350/client/main-npc-long-approach-probe/replay.py",
+    "--repo",
+    "recovery-2350/client/npc-approach-budget/stage",
+    "--config-repo",
+    "recovery-2350/integration-character-lobby/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--quest-resources",
+    "recovery-2350/ui-lobby-name/resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--host-dll-directory",
+    "recovery-2350/integration-character-lobby/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-npc-long-approach-run1",
+    "--port",
+    "19102"
+  ]
+}

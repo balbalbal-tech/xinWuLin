@@ -17,6 +17,10 @@ internal sealed class NewConfiguredNpcApproachIntent
     private Pending? pending;
     internal bool HasPending=>pending is not null;
     internal long? CurrentId=>pending?.Id;
+    // Exact endpoint of this owned native plan, not the ordinary .08 proximity tolerance.
+    internal bool HasExactDestination(NewConfiguredWorldPosition position)
+    =>pending is{} p&&position.ClientMapId==p.Start.ClientMapId&&position.RuntimeMapId==p.Start.RuntimeMapId&&
+      position.MapEpoch==p.Start.MapEpoch&&position.Revision==p.ExpectedRevision&&position.X==p.Plan.X&&position.Z==p.Plan.Z;
     internal NewConfiguredNpcApproachEnd LastEnd {get;private set;}
     internal NewConfiguredNpcApproachIntent(TimeProvider? clock=null){this.clock=clock??TimeProvider.System;}
     internal void Cancel(NewConfiguredNpcApproachEnd reason=NewConfiguredNpcApproachEnd.Superseded){pending=null;LastEnd=reason;}
