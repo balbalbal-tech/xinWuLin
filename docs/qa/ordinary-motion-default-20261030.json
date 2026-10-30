@@ -1,0 +1,32 @@
+{
+  "production": [
+    {
+      "path": "client/Business/NewOrdinaryMotionWireClient.cs",
+      "sha256": "b948e6d1e7d82b0731a356cad419097a95fde9e7943b45b900a64008cfc654d0",
+      "stageEqual": true
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.OrdinaryMotion.cs",
+      "sha256": "e7d20c5be945219187e07aba79f7b7645b094f7bb32817556879f8280388eb3a",
+      "stageEqual": true
+    }
+  ],
+  "fullBuildAndPortableSmoke": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 102.93,
+    "peak_group_rss_kib": 3416492,
+    "peak_process_rss_kib": 3231884,
+    "command": [
+      "bash",
+      "-c",
+      "dotnet build recovery-2350/client/motion-default/stage/client/Jianxia2.Client.csproj --source \"$GODOT_NUGET_SOURCE\" -m:1 -p:UseSharedCompilation=false --nologo -v:q && dotnet build recovery-2350/client/motion-default/stage/tests/ConfiguredOrdinaryMotionDefaultSmoke/ConfiguredOrdinaryMotionDefaultSmoke.csproj --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet recovery-2350/client/motion-default/stage/tests/ConfiguredOrdinaryMotionDefaultSmoke/bin/Debug/net8.0/ConfiguredOrdinaryMotionDefaultSmoke.dll"
+    ]
+  },
+  "checks": 135,
+  "actualDefaultMain": "pending",
+  "dlls": {
+    "Jianxia2.Client.dll": "e8e8844ee607e6ffa5317a6edbcd33116f25476fac6039cfa8cf1111adee1496",
+    "Jianxia2.Shared.dll": "770fbf17e084e959e7fbe158de5cd5aaa748af5f97b57e8847c772639971139f"
+  }
+}

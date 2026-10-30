@@ -1,0 +1,15 @@
+# NEW ordinary motion lifecycle wire integration
+
+Requires the normal full-composite Talk/Kill default foundation, the server motion authority component, and the exact shared lifecycle DTO plus `New_ConfiguredOrdinaryMotionTransport` from the paired client motion slice. No older save migration, alternative BAT or gameplay profile is added.
+
+Build this project with its real Host project reference. Run `dotnet <test-output>/Jianxia2.BusinessHost.Tests.dll <absolute-repository> <fresh-directory> <absolute-client/assets/maps>` using the existing source configurations/assets. The fixture creates legal default Career1 schema12 and uses real loopback TCP/native navigation. Never point it at a user's existing save.
+
+Join `OrdinaryMotionMode` is optional and omitted when null. Only the exact `NEW-ordinary-motion-lifecycle-v1` opt-in on an ordinary life server gets the exact echo and frame63058. Old clients sending no field get no new frames. This does NOT promise that an upgraded opt-in client can talk to an old strict server. The paired client remains opt-in until its Main validation is complete.
+
+All entries await every roster ACK. Motion is emitted only when the catalog says original native navigation is admitted; source-road maps keep their existing presentation and emit no new motion frame. The connection counters survive travel/revival. Position State remains the sole position authority: Active frames can include intermediate corners after the final tick State and are phase/lease facts, never additional movement instructions.
+
+Arrived requires the actual final native corner and successful `save.Commit(current)`. Blocked is a separate path-resolution failure, not arrival. Contact/attack interactions stop as Cancelled, replacement Move opens a newer command without sending a stale terminal, and actual lethal retaliation sends its Life message before Died. No HP, damage, speed, navigation radius or root-CAS rule is changed. This is NEW presentation lifecycle behavior, not recovered original GS movement.
+
+The final real TCP run has 24 assertions: old omission/zero-frame, exact echo, same-position command termination, root-committed arrival, read-only continuation, replacement, contact cancellation, active native cross-map transition, actual blocked-direct multi-corner native route, natural player death while moving, real revive with exactly one subsequent command, and active transition to road168 with zero new frames. All terminal coordinates match previously received raw State. A native map is immutable in this run, so a mid-route Blocked event is covered by the separate authority component test, NOT falsely claimed as a TCP obstacle-mutation test. No actual Main/Actor rendering claim is made here.
+
+Preserved diagnostics: first build used a wrong project filename and failed without compiling; wire run2 reached genuine moving death/revive but its reused fixture helper issued an extra quantized-entry Move. The exact command+1 assertion correctly failed. Run3 uses a revive-only helper and retains the same exact assertion. Run1's original 13 assertions and run2 source/log remain separate evidence.

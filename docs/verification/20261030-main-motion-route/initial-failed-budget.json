@@ -1,0 +1,27 @@
+{
+  "exit": 1,
+  "bounded_failure": null,
+  "elapsed_seconds": 24.62,
+  "peak_group_rss_kib": 2478508,
+  "peak_process_rss_kib": 2011608,
+  "command": [
+    "python",
+    "recovery-2350/client/main-motion-route-probe/replay.py",
+    "--repo",
+    "recovery-2350/client/motion-wire/stage",
+    "--config-repo",
+    "recovery-2350/ui-normal-kill/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-npc-resource/client",
+    "--host-dll-directory",
+    "recovery-2350/server/motion-authority/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-motion-route-run1",
+    "--port",
+    "19092"
+  ]
+}

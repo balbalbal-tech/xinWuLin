@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 107.2,
+  "peak_group_rss_kib": 3349084,
+  "peak_process_rss_kib": 3167564,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/integration-ordinary-motion/stage/client/Jianxia2.Client.csproj",
+    "-t:Rebuild",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+    "--nologo"
+  ]
+}

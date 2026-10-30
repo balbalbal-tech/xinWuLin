@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "path": "client/Business/NewOrdinaryMotionWireClient.cs",
+      "sha256": "e6e6fb178fe981dcba234a65b846ee61bad1c5e795ff46364c35914b51278894",
+      "stageEqual": true
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.OrdinaryMotion.cs",
+      "sha256": "ea2c8ee64e89663ea7fd25b687ca8a3c37ad7ab67ada67ed7a2dd86e03924ca5",
+      "stageEqual": true
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "6de96fa63432e7d337090eeb2034e5167893500fb178698d113c7d50f2f2094e",
+      "stageEqual": true
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryMotionTransport.cs",
+      "sha256": "513bbf6bd27657b0fa6d94ad38244564de17c37ae8c65f85e41cee16972bb2c1",
+      "stageEqual": true
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 109.04,
+    "peak_group_rss_kib": 2748432,
+    "peak_process_rss_kib": 2561712,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/client/motion-wire/stage/client/Jianxia2.Client.csproj",
+      "--source",
+      "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "--nologo",
+      "-v:q"
+    ]
+  },
+  "portableSmoke": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 306712,
+    "peak_process_rss_kib": 164588,
+    "command": [
+      "bash",
+      "-c",
+      "dotnet build recovery-2350/client/motion-wire/stage/tests/ConfiguredOrdinaryMotionWireSmoke/ConfiguredOrdinaryMotionWireSmoke.csproj --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet recovery-2350/client/motion-wire/stage/tests/ConfiguredOrdinaryMotionWireSmoke/bin/Debug/net8.0/ConfiguredOrdinaryMotionWireSmoke.dll"
+    ]
+  },
+  "portableChecks": 39,
+  "actualMain": "pending",
+  "dlls": {
+    "Jianxia2.Client.dll": "5234d72164c459edcb4532dcba969ccfd9c1a64175fb34e56d6a68ce23968609",
+    "Jianxia2.Shared.dll": "3f65bbcca25ab538c830d8d994b937e066140f6a391ae36f015474a62d1e8584"
+  }
+}

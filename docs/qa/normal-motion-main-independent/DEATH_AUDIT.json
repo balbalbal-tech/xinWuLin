@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "scope": "Actual Main natural retaliation/death/original Revive. Actor life retirement may precede/drop Died frame; no claim that Died necessarily enters Actor. Only admitted samples, not exhaustive raw socket log. Outer roots/maps verified, no secret/token/lease access.",
+  "checks": 62,
+  "roots": 26,
+  "onePlayerAttackRoot": 14,
+  "lifeTransitions": [
+    [
+      16,
+      100,
+      75,
+      1
+    ],
+    [
+      17,
+      75,
+      50,
+      1
+    ],
+    [
+      18,
+      50,
+      25,
+      1
+    ],
+    [
+      22,
+      25,
+      0,
+      1
+    ],
+    [
+      24,
+      0,
+      100,
+      2
+    ]
+  ],
+  "deathRoot": 22,
+  "deathPosition": [
+    61.13045461314247,
+    -25.770458478213385
+  ],
+  "deadEntryRoot": 23,
+  "reviveRoot": 24,
+  "postReviveMoveRoot": 25,
+  "actorDeath": {
+    "lifeSequence": 1,
+    "hp": 0,
+    "MapEpoch": 2,
+    "Owner": {
+      "ConnectionGeneration": 1,
+      "MapId": 1,
+      "MapEpoch": 2
+    },
+    "Invalidated": true,
+    "CommandSequence": 12,
+    "previousCommand": 11,
+    "lastAliveRouteActive": true,
+    "clip": "death",
+    "pending": 0
+  },
+  "actorRevive": {
+    "Owner": {
+      "ConnectionGeneration": 1,
+      "MapId": 1,
+      "MapEpoch": 3
+    },
+    "lifeSequence": 2,
+    "hp": 100,
+    "oldInvalid": true
+  },
+  "observedDiedFrames": 0,
+  "arrivals": [
+    [
+      1,
+      [
+        3
+      ]
+    ],
+    [
+      2,
+      [
+        4
+      ]
+    ],
+    [
+      3,
+      [
+        5
+      ]
+    ],
+    [
+      4,
+      [
+        6
+      ]
+    ],
+    [
+      5,
+      [
+        7
+      ]
+    ],
+    [
+      6,
+      [
+        8
+      ]
+    ],
+    [
+      7,
+      [
+        9
+      ]
+    ],
+    [
+      8,
+      [
+        10
+      ]
+    ],
+    [
+      9,
+      [
+        11
+      ]
+    ],
+    [
+      10,
+      [
+        12
+      ]
+    ],
+    [
+      11,
+      [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    ],
+    [
+      13,
+      [
+        25
+      ]
+    ]
+  ],
+  "finalMonsterHP": 75,
+  "finalPlayerHP": 100,
+  "xp": 0
+}

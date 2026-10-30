@@ -1,0 +1,48 @@
+{
+  "scope": "Standalone server lifecycle component, not default Host integration",
+  "checks": 56,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 158.56,
+    "peak_group_rss_kib": 1781340,
+    "peak_process_rss_kib": 1343304,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionLifecycleAuthoritySmoke/OrdinaryMotionLifecycleAuthoritySmoke.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.75,
+    "peak_group_rss_kib": 126964,
+    "peak_process_rss_kib": 126964,
+    "command": [
+      "dotnet",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionLifecycleAuthoritySmoke/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/motion-authority/stage",
+      "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "hostSha256": "dbfe7459a1e1f6588155b6bd892863eb24d1c08fbd9ecd59f0f72e7fad1b08e1",
+  "requiredSharedDto": {
+    "path": "shared/New_ConfiguredMotionLifecycleProtocol.cs",
+    "source": "recovery-2350/motion-lifecycle/overlay/shared/New_ConfiguredMotionLifecycleProtocol.cs",
+    "sha256": "6fdccefaf9423f2012d73c1f5335b194dc0e2cf80bfcd9cbfb14415f659fb306"
+  },
+  "nativeProof": "actual catalog map1 source(-38.242801666259766,-20.400699615478516) to goal(-40.242801666259766,-16.936598000340762), direct blocked,3corners/21steps real TryResolveMovementStep <=0.4",
+  "scopeLimits": [
+    "No opcode/Join/Host/Main hook installed.",
+    "Commit acknowledgement is explicit trusted caller input in component tests, not an actual durable root commit.",
+    "No client HP/position authority and no relaxed task root fence."
+  ],
+  "sequence": "motion and command counters retained across map entries on one authenticated connection, never wrap",
+  "budget": "route point count uses existing NewConfiguredWorldContract.MaximumPathPoints, not map/model allowlist"
+}

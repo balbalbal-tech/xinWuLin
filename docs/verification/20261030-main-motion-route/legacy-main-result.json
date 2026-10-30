@@ -1,0 +1,577 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 13.196,
+  "classification": "actual-product-Main-paired-ordinary-motion-public-export-route-control-headless",
+  "checks": [
+    "actual fresh map1/life100/source pose1 admitted",
+    "actual Main selects original male1011",
+    "normal source binding mutually negotiated without old generic mode",
+    "exact requested/default mode negotiation",
+    "ground input does not hit another product target: ordinary original ground route",
+    "on-screen actual input: ordinary original ground route",
+    "window event transforms back to intended viewport point",
+    "first route no trailing run or position drift",
+    "on-screen actual input: first rapidly replaced destination",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: actual second destination click",
+    "window event transforms back to intended viewport point",
+    "replaced route no trailing run or position drift",
+    "ground input does not hit another product target: ordinary following route after terminal",
+    "on-screen actual input: ordinary following route after terminal",
+    "window event transforms back to intended viewport point",
+    "last route no trailing run or position drift",
+    "real negotiated lifecycle versus unchanged default legacy mode",
+    "ordinary route test no combat or health changes"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 10.172,
+      "kind": "check",
+      "value": "actual fresh map1/life100/source pose1 admitted"
+    },
+    {
+      "at": 10.176,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013154,
+        "ModelPath": "res://assets/characters/monster_10019.gltf",
+        "SourceMeshCount": 1
+      }
+    },
+    {
+      "at": 10.176,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 10.18,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 2,
+        "instance": "3bbadb90d15c4b0093ff3d1d4c389cac"
+      }
+    },
+    {
+      "at": 10.18,
+      "kind": "check",
+      "value": "normal source binding mutually negotiated without old generic mode"
+    },
+    {
+      "at": 10.18,
+      "kind": "normal-full-composite",
+      "value": {
+        "identity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1",
+        "talkIdentity": "034e6423e17dd06eb3f044d09b91c8acdadef73108f8c99ac96265014fcd7b65",
+        "killIdentity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1"
+      }
+    },
+    {
+      "at": 10.18,
+      "kind": "check",
+      "value": "exact requested/default mode negotiation"
+    },
+    {
+      "at": 10.36,
+      "kind": "check",
+      "value": "ground input does not hit another product target: ordinary original ground route"
+    },
+    {
+      "at": 10.364,
+      "kind": "ground-goal",
+      "value": {
+        "label": "ordinary original ground route",
+        "x": 65.36667251586914,
+        "z": -40.533334732055664,
+        "before": 2
+      }
+    },
+    {
+      "at": 10.364,
+      "kind": "check",
+      "value": "on-screen actual input: ordinary original ground route"
+    },
+    {
+      "at": 10.364,
+      "kind": "input",
+      "value": {
+        "label": "ordinary original ground route",
+        "x": 1169.9995,
+        "y": 449.9999,
+        "windowX": 51.99998,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.432,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "ordinary original ground route",
+        "x": 1169.9995,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 10.436,
+      "kind": "input-state",
+      "value": {
+        "label": "ordinary original ground route before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1169.9995, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.44,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.444,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1169.9995,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 10.528,
+      "kind": "input-state",
+      "value": {
+        "label": "ordinary original ground route after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1169.9995, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.592,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1169.9995,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 10.592,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1169.9995,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.348,
+      "kind": "check",
+      "value": "first route no trailing run or position drift"
+    },
+    {
+      "at": 11.472,
+      "kind": "check",
+      "value": "on-screen actual input: first rapidly replaced destination"
+    },
+    {
+      "at": 11.476,
+      "kind": "input",
+      "value": {
+        "label": "first rapidly replaced destination",
+        "x": 7.292862,
+        "y": 154.78696,
+        "windowX": 0.3241272,
+        "windowY": 18.879421,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.5,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "first rapidly replaced destination",
+        "x": 7.292862,
+        "y": 154.78696
+      }
+    },
+    {
+      "at": 11.5,
+      "kind": "input-state",
+      "value": {
+        "label": "first rapidly replaced destination before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(7.292862, 154.78699)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.5,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.5,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 7.292862,
+        "y": 154.78699
+      }
+    },
+    {
+      "at": 11.604,
+      "kind": "input-state",
+      "value": {
+        "label": "first rapidly replaced destination after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(7.292862, 154.78699)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 3,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.648,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 7.292862,
+        "y": 154.78699
+      }
+    },
+    {
+      "at": 11.648,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 7.292862,
+        "y": 154.78699
+      }
+    },
+    {
+      "at": 11.796,
+      "kind": "check",
+      "value": "on-screen actual input: actual second destination click"
+    },
+    {
+      "at": 11.796,
+      "kind": "input",
+      "value": {
+        "label": "actual second destination click",
+        "x": 386.69443,
+        "y": 152.17232,
+        "windowX": 17.186419,
+        "windowY": 18.763214,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.816,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "actual second destination click",
+        "x": 386.69443,
+        "y": 152.17232
+      }
+    },
+    {
+      "at": 11.816,
+      "kind": "input-state",
+      "value": {
+        "label": "actual second destination click before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(386.69443, 152.1723)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.816,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.816,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 386.69443,
+        "y": 152.1723
+      }
+    },
+    {
+      "at": 11.9,
+      "kind": "input-state",
+      "value": {
+        "label": "actual second destination click after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(386.69443, 152.1723)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 4,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.932,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 386.69443,
+        "y": 152.1723
+      }
+    },
+    {
+      "at": 11.932,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 386.69443,
+        "y": 152.1723
+      }
+    },
+    {
+      "at": 12.408,
+      "kind": "check",
+      "value": "replaced route no trailing run or position drift"
+    },
+    {
+      "at": 12.556,
+      "kind": "check",
+      "value": "ground input does not hit another product target: ordinary following route after terminal"
+    },
+    {
+      "at": 12.556,
+      "kind": "ground-goal",
+      "value": {
+        "label": "ordinary following route after terminal",
+        "x": 64.7742919921875,
+        "z": -38.216896057128906,
+        "before": 5
+      }
+    },
+    {
+      "at": 12.556,
+      "kind": "check",
+      "value": "on-screen actual input: ordinary following route after terminal"
+    },
+    {
+      "at": 12.556,
+      "kind": "input",
+      "value": {
+        "label": "ordinary following route after terminal",
+        "x": 977.1429,
+        "y": 449.9999,
+        "windowX": 43.428574,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 12.576,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "ordinary following route after terminal",
+        "x": 977.1429,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 12.576,
+      "kind": "input-state",
+      "value": {
+        "label": "ordinary following route after terminal before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(977.1429, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.576,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 12.576,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 977.1429,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 12.648,
+      "kind": "input-state",
+      "value": {
+        "label": "ordinary following route after terminal after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(977.1429, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 5,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.684,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 977.1429,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 12.684,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 977.1429,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 13.192,
+      "kind": "check",
+      "value": "last route no trailing run or position drift"
+    },
+    {
+      "at": 13.192,
+      "kind": "check",
+      "value": "real negotiated lifecycle versus unchanged default legacy mode"
+    },
+    {
+      "at": 13.192,
+      "kind": "motion-summary",
+      "value": {
+        "requestMotion": false,
+        "commands": [],
+        "activeMotionFrames": 0,
+        "activeIdleFrames": 0,
+        "position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 2,
+          "Revision": 6,
+          "X": 64.7742919921875,
+          "Z": -38.216896057128906
+        },
+        "heroClip": "idle"
+      }
+    },
+    {
+      "at": 13.192,
+      "kind": "check",
+      "value": "ordinary route test no combat or health changes"
+    }
+  ]
+}

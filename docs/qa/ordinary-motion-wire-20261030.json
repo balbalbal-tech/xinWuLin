@@ -1,0 +1,51 @@
+{
+  "scope": "Actual loopback Host TCP; not actual Main/Actor; opt-in paired client required",
+  "productionFiles": 2,
+  "hostSha256": "557c97180faee897f6275c645d2e49cc5177bd640ad4b91388aeea4ad8192bd1",
+  "matchingDllCount": 86,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 27.86,
+    "peak_group_rss_kib": 1868612,
+    "peak_process_rss_kib": 1447064,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionWireSmoke/OrdinaryMotionWireSmoke.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "wire": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 46.38,
+    "peak_group_rss_kib": 422532,
+    "peak_process_rss_kib": 422532,
+    "command": [
+      "dotnet",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionWireSmoke/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "recovery-2350/server/motion-authority/stage",
+      "recovery-2350/server/motion-wire/live3",
+      "recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "assertions": 24,
+  "sourceInputSha256": "b21b2f3c3f717ff6efeb38e110ca652b17f5bd595c1068e336ddec871cf5db9b",
+  "limits": [
+    "Mid-route immutable-native Blocked covered only by authority component",
+    "Default client opt-in not enabled by this server slice",
+    "Road maps keep existing presentation; no new frame",
+    "No recovered original GS radius/dynamic avoidance claim",
+    "Main animation effects await paired client validation"
+  ],
+  "preservedFailures": [
+    "build1 wrong csproj filename",
+    "wire-run2 fixture issued extra quantized entry Move; exact command+1 assertion retained and fixture corrected"
+  ],
+  "rootAudit": "Independent Store audit pending; not included in claimed 24 TCP assertions"
+}

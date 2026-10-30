@@ -1,0 +1,41 @@
+{
+  "scope": "Actual TCP rejection, no production changes",
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 15.04,
+    "peak_group_rss_kib": 581600,
+    "peak_process_rss_kib": 429444,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionNegotiationSmoke/OrdinaryMotionNegotiationSmoke.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.76,
+    "peak_group_rss_kib": 401540,
+    "peak_process_rss_kib": 401540,
+    "command": [
+      "dotnet",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMotionNegotiationSmoke/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "recovery-2350/server/motion-authority/stage",
+      "recovery-2350/server/motion-negotiation-boundary/live2",
+      "recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "assertions": 13,
+  "hostSha256": "557c97180faee897f6275c645d2e49cc5177bd640ad4b91388aeea4ad8192bd1",
+  "matchedDllCount": 86,
+  "persistentCommitFiles": [
+    "commit-0000000000000000.json"
+  ],
+  "sharedSourcePairCheck": "Server motion authority stage and paired client motion-wire stage all non-generated shared/*.cs recursively SHA-identical; DLL identities may differ by build context"
+}

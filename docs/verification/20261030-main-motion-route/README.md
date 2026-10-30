@@ -1,0 +1,11 @@
+# Actual product Main: optional authoritative motion versus default legacy
+
+Frozen Client5234d72164c459edcb4532dcba969ccfd9c1a64175fb34e56d6a68ce23968609, Host557c97180faee897f6275c645d2e49cc5177bd640ad4b91388aeea4ad8192bd1. This is the opt-in candidate, not later default-enabled code.
+
+- false control: PASS19,24.84s total/13.196s observer. No negotiated motion/Actor authoritative owner; actual routes, moving destination replacement, final idle/no drift pass.
+- true candidate run2: PASS22,23.57s total. Actual four commands including replacement only after position changed and original male1011 running. Observed52HoldRun frames, later/midroute idle0. Three initial Active-receipt-frame idle samples retained, because product Actor priority-1 already ran before Main0 received Active; next actual processed frame is running. Terminal+drained queue must idle by next processed frame, three stops stable/no drifting.
+- initial true run1 FAIL preserved: assertion incorrectly demanded new Active already alter an Actor that processed earlier that same frame. Product unchanged; new observer records initial one-frame latency separately and still rejects any later HoldRun idle or trailing terminal run. All raw failed receipt/probe retained; not counted as PASS.
+
+QA bootstrap directly constructs actual NewConfiguredWorldMain and sets its public Export RequestOrdinaryMotion before AddChild. Only Business scene profile-selection shell is bypassed; unchanged actual Main/transport/Actor/render/input/server execute. No private writes/RPC/DTO injection; reflected fields read only. No user CLI/BAT added. Fresh legitimateCareer1/schema12/fullComposite factory, defaultcharacter unchanged. Actual mouse ground clicks only; no attack/HP/XP mutations. No network jitter injected, no Windows/pixel/smoothness guarantee; candidate remains optional until separately accepted default version.
+
+Runtime.lock/300s total/90s engine/6GiBgroup/4GiBprocess/8.5e9 pre-copy guard unchanged. All three runs build0W0E/engine0WARN0ERROR/HostStopped, source86HostDLL+Client individually byte-identical. Original male model/real Main headless controls, not component-only10768 proof. Source-only motion stage reads separate original fullComposite canonical config; identities verified. Store root audit separately checks actual Move persistence.

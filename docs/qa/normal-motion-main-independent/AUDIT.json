@@ -1,0 +1,91 @@
+{
+  "main-motion-legacy-run1": {
+    "checks": 19,
+    "roots": 6,
+    "committedMoveWorldRevisions": [
+      3,
+      5,
+      6
+    ],
+    "interruptedWorldRevision4NotClaimedDurable": true,
+    "arrivals": [],
+    "summary": {
+      "requestMotion": false,
+      "commands": [],
+      "activeMotionFrames": 0,
+      "activeIdleFrames": 0,
+      "position": {
+        "ClientMapId": 1,
+        "RuntimeMapId": 1000001,
+        "MapEpoch": 2,
+        "Revision": 6,
+        "X": 64.7742919921875,
+        "Z": -38.216896057128906
+      },
+      "heroClip": "idle"
+    },
+    "observedActorLifecycleSamples": 0,
+    "hp": 100,
+    "xp": 0
+  },
+  "main-motion-route-run2": {
+    "checks": 22,
+    "roots": 6,
+    "committedMoveWorldRevisions": [
+      3,
+      5,
+      6
+    ],
+    "interruptedWorldRevision4NotClaimedDurable": true,
+    "arrivals": [
+      [
+        1,
+        15,
+        [
+          3
+        ]
+      ],
+      [
+        3,
+        32,
+        [
+          4
+        ]
+      ],
+      [
+        4,
+        42,
+        [
+          5
+        ]
+      ]
+    ],
+    "summary": {
+      "requestMotion": true,
+      "commands": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "activeMotionFrames": 52,
+      "activeIdleFrames": 0,
+      "startupIdleFrames": 3,
+      "actorProcessPriority": -1,
+      "mainProcessPriority": 0,
+      "position": {
+        "ClientMapId": 1,
+        "RuntimeMapId": 1000001,
+        "MapEpoch": 2,
+        "Revision": 6,
+        "X": 64.81008911132812,
+        "Z": -38.231719970703125
+      },
+      "heroClip": "idle"
+    },
+    "observedActorLifecycleSamples": 31,
+    "hp": 100,
+    "xp": 0
+  },
+  "scope": "Actual Main paired candidate on/off. Actor admitted lifecycle samples (not exhaustive raw socket frames) mapped to exact durable terminal coordinates. On case reports52 active observed process frames,0 mid-active idle,3 startup idle frames; do not claim zero idle from very first Active. Raw transient revision4 movement need not create durable root. No token/lease access."
+}

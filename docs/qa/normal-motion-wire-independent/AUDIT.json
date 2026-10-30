@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "scope": "Actual TCP motion run3. Every Arrived frame exact committed owner/map/epoch/revision/coordinate matched; Died matches committed lethal root. Ordering life-before-Died is separate wire assertion, not inferred from persisted roots. No token/lease access, no XP edits.",
+  "roots": 31,
+  "playerDamageAndRevive": [
+    [
+      19,
+      100,
+      75,
+      1
+    ],
+    [
+      20,
+      75,
+      50,
+      1
+    ],
+    [
+      21,
+      50,
+      25,
+      1
+    ],
+    [
+      23,
+      25,
+      0,
+      1
+    ],
+    [
+      25,
+      0,
+      100,
+      2
+    ]
+  ],
+  "onlyPlayerAttackRoot": 18,
+  "motionFrames": 782,
+  "arrivals": [
+    {
+      "sequence": 3,
+      "command": 1,
+      "matchingRoots": [
+        6
+      ]
+    },
+    {
+      "sequence": 9,
+      "command": 2,
+      "matchingRoots": [
+        7
+      ]
+    },
+    {
+      "sequence": 19,
+      "command": 5,
+      "matchingRoots": [
+        9
+      ]
+    },
+    {
+      "sequence": 29,
+      "command": 7,
+      "matchingRoots": [
+        12
+      ]
+    },
+    {
+      "sequence": 36,
+      "command": 8,
+      "matchingRoots": [
+        13
+      ]
+    },
+    {
+      "sequence": 398,
+      "command": 9,
+      "matchingRoots": [
+        15
+      ]
+    },
+    {
+      "sequence": 428,
+      "command": 10,
+      "matchingRoots": [
+        16
+      ]
+    },
+    {
+      "sequence": 762,
+      "command": 11,
+      "matchingRoots": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "sequence": 774,
+      "command": 13,
+      "matchingRoots": [
+        26
+      ]
+    },
+    {
+      "sequence": 781,
+      "command": 14,
+      "matchingRoots": [
+        27
+      ]
+    }
+  ],
+  "diedSequence": 767,
+  "deathRoot": 23,
+  "reviveRoot": 25,
+  "road168NewMotionFrames": 0,
+  "xp": 0
+}

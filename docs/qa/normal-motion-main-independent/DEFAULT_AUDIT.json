@@ -1,0 +1,62 @@
+{
+  "main-motion-default-run1": {
+    "checks": 22,
+    "roots": 6,
+    "committedMoveWorldRevisions": [
+      3,
+      5,
+      6
+    ],
+    "interruptedWorldRevision4NotClaimedDurable": true,
+    "arrivals": [
+      [
+        1,
+        14,
+        [
+          3
+        ]
+      ],
+      [
+        3,
+        31,
+        [
+          4
+        ]
+      ],
+      [
+        4,
+        41,
+        [
+          5
+        ]
+      ]
+    ],
+    "summary": {
+      "requestMotion": true,
+      "commands": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "activeMotionFrames": 43,
+      "activeIdleFrames": 0,
+      "startupIdleFrames": 3,
+      "actorProcessPriority": -1,
+      "mainProcessPriority": 0,
+      "position": {
+        "ClientMapId": 1,
+        "RuntimeMapId": 1000001,
+        "MapEpoch": 2,
+        "Revision": 6,
+        "X": 64.92489624023438,
+        "Z": -38.27927780151367
+      },
+      "heroClip": "idle"
+    },
+    "observedActorLifecycleSamples": 30,
+    "hp": 100,
+    "xp": 0
+  },
+  "scope": "Actual original Business.tscn default Main e8e884 Client/557c Host, no product Export assigned by probe. Actor admitted lifecycle samples (not exhaustive raw socket frames) mapped to exact durable terminal coordinates. On case reports43 active observed process frames,0 mid-active idle,3 startup idle frames; do not claim zero idle from very first Active. Raw transient revision4 movement need not create durable root. No token/lease access."
+}
