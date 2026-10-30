@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 9.808,
+  "classification": "actual-Business-scene-Main-real-Host-real-input-original-map1-assets-headless-no-BAT-Windows-all31-visual-claim",
+  "checks": [
+    "actual fresh map25 and authoritative HP100 admitted",
+    "actual retained map25 roster has65 actors plus3 source portals and1 existing NEW guide",
+    "actual Main uses original male1011",
+    "retained Quanzhou NPC Yang Zongbao has visible mesh",
+    "NPC contains actually visible mesh child",
+    "near-entry NPC is in actual camera viewport",
+    "ground input does not hit another product target: quanzhou-native-entry-polygon-move",
+    "on-screen actual input: quanzhou-native-entry-polygon-move",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: quanzhou-native-entry-second-move",
+    "on-screen actual input: quanzhou-native-entry-second-move",
+    "window event transforms back to intended viewport point",
+    "world65 actors and4 portal carriers remain after moves",
+    "NPC remains rendered after moves",
+    "no travel or combat mutation in spawn/movement proof"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 6.836,
+      "kind": "check",
+      "value": "actual fresh map25 and authoritative HP100 admitted"
+    },
+    {
+      "at": 6.84,
+      "kind": "actual-counts",
+      "value": {
+        "EntityCount": 65,
+        "PortalCount": 4,
+        "PortalOptionCount": 33
+      }
+    },
+    {
+      "at": 6.84,
+      "kind": "check",
+      "value": "actual retained map25 roster has65 actors plus3 source portals and1 existing NEW guide"
+    },
+    {
+      "at": 6.84,
+      "kind": "check",
+      "value": "actual Main uses original male1011"
+    },
+    {
+      "at": 6.84,
+      "kind": "check",
+      "value": "retained Quanzhou NPC Yang Zongbao has visible mesh"
+    },
+    {
+      "at": 6.84,
+      "kind": "check",
+      "value": "NPC contains actually visible mesh child"
+    },
+    {
+      "at": 6.844,
+      "kind": "check",
+      "value": "near-entry NPC is in actual camera viewport"
+    },
+    {
+      "at": 6.844,
+      "kind": "quanzhou-mounted",
+      "value": {
+        "ClientMapId": 25,
+        "X": 70.40000534057617,
+        "Z": 78.9333381652832,
+        "epoch": 2,
+        "instance": "14ed29dd373d4e19aa900c8dda3b4c08",
+        "entities": 65,
+        "portals": 4,
+        "fallbacks": 65,
+        "npcId": 100024845,
+        "npcModel": "res://assets/characters/monster_10019.gltf",
+        "npcMeshes": 1
+      }
+    },
+    {
+      "at": 6.864,
+      "kind": "check",
+      "value": "ground input does not hit another product target: quanzhou-native-entry-polygon-move"
+    },
+    {
+      "at": 6.864,
+      "kind": "ground-goal",
+      "value": {
+        "label": "quanzhou-native-entry-polygon-move",
+        "x": 71.7,
+        "z": 77.7,
+        "before": 2
+      }
+    },
+    {
+      "at": 6.868,
+      "kind": "check",
+      "value": "on-screen actual input: quanzhou-native-entry-polygon-move"
+    },
+    {
+      "at": 6.868,
+      "kind": "input",
+      "value": {
+        "label": "quanzhou-native-entry-polygon-move",
+        "x": 887.1413,
+        "y": 608.5719,
+        "windowX": 39.4285,
+        "windowY": 39.047638,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 6.888,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "quanzhou-native-entry-polygon-move",
+        "x": 887.1413,
+        "y": 608.5719
+      }
+    },
+    {
+      "at": 6.888,
+      "kind": "input-state",
+      "value": {
+        "label": "quanzhou-native-entry-polygon-move before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(887.1413, 608.57184)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 6.892,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 6.896,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 887.1413,
+        "y": 608.57184
+      }
+    },
+    {
+      "at": 6.916,
+      "kind": "input-state",
+      "value": {
+        "label": "quanzhou-native-entry-polygon-move after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(887.1413, 608.57184)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 6.924,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 887.1413,
+        "y": 608.57184
+      }
+    },
+    {
+      "at": 6.924,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 887.1413,
+        "y": 608.57184
+      }
+    },
+    {
+      "at": 7.34,
+      "kind": "check",
+      "value": "ground input does not hit another product target: quanzhou-native-entry-second-move"
+    },
+    {
+      "at": 7.34,
+      "kind": "ground-goal",
+      "value": {
+        "label": "quanzhou-native-entry-second-move",
+        "x": 69.3,
+        "z": 77.7,
+        "before": 3
+      }
+    },
+    {
+      "at": 7.34,
+      "kind": "check",
+      "value": "on-screen actual input: quanzhou-native-entry-second-move"
+    },
+    {
+      "at": 7.34,
+      "kind": "input",
+      "value": {
+        "label": "quanzhou-native-entry-second-move",
+        "x": 416.3575,
+        "y": 454.675,
+        "windowX": 18.504778,
+        "windowY": 32.20778,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 7.356,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "quanzhou-native-entry-second-move",
+        "x": 411.42935,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 7.356,
+      "kind": "input-state",
+      "value": {
+        "label": "quanzhou-native-entry-second-move before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(411.42935, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 7.356,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 7.356,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 411.42935,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 7.376,
+      "kind": "input-state",
+      "value": {
+        "label": "quanzhou-native-entry-second-move after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(411.42935, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 3,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 7.388,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 411.42935,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 7.388,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 411.42935,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 9.808,
+      "kind": "check",
+      "value": "world65 actors and4 portal carriers remain after moves"
+    },
+    {
+      "at": 9.808,
+      "kind": "check",
+      "value": "NPC remains rendered after moves"
+    },
+    {
+      "at": 9.808,
+      "kind": "check",
+      "value": "no travel or combat mutation in spawn/movement proof"
+    }
+  ]
+}

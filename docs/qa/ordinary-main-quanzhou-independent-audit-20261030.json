@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "scope": "Actual Main Quanzhou QA start25 and two moves independent root audit; not default-start configuration change, original NPC model recovery or all-map acceptance",
+  "mainChecks": 15,
+  "rootCount": 4,
+  "entryRoots": 1,
+  "moveOnlyRoots": 2,
+  "positions": [
+    {
+      "mapId": 25,
+      "mapEpoch": 2,
+      "revision": 2,
+      "x": 70.40000534057617,
+      "y": 0,
+      "z": 78.9333381652832,
+      "point": {
+        "x": 70.40000534057617,
+        "y": 0,
+        "z": 78.9333381652832,
+        "isFinite": true
+      }
+    },
+    {
+      "mapId": 25,
+      "mapEpoch": 2,
+      "revision": 3,
+      "x": 71.69999694824219,
+      "y": 0,
+      "z": 77.69999694824219,
+      "point": {
+        "x": 71.69999694824219,
+        "y": 0,
+        "z": 77.69999694824219,
+        "isFinite": true
+      }
+    },
+    {
+      "mapId": 25,
+      "mapEpoch": 2,
+      "revision": 4,
+      "x": 69.30000305175781,
+      "y": 0,
+      "z": 77.69999694824219,
+      "point": {
+        "x": 69.30000305175781,
+        "y": 0,
+        "z": 77.69999694824219,
+        "isFinite": true
+      }
+    }
+  ],
+  "hp": 100,
+  "level": 1,
+  "questRevision": 0,
+  "experience": 0,
+  "attackRequests": 0,
+  "allNonpositionFieldsUnchangedAfterEntry": true,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 4,
+    "lastCommit": {
+      "sequence": 3,
+      "commitSha256": "b774bd8d672906fb5eb1159d54a5956f4a764bd6d4ffe473cb4bcd3532548589",
+      "aggregateSha256": "5282722cd69b3b801ea8adc046cba369ac2099cff54528ccf691e0cb3dcb5d06",
+      "rootBytes": 1716
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 1,
+    "largestHealthPayloadBytes": 812,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "mainResultSha256": "97587b9095b8015b63ebe73da2b5ba39b5c3f1581e1097865804b427567db10e"
+}

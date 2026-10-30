@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "scope": "Actual headless Main source portal283 click/approach/travel25to8 with real Host, independent durable root audit; not all portals or original portal FX recovery",
+  "mainChecks": 84,
+  "rootCount": 21,
+  "travelRoot": 19,
+  "mapChange": [
+    25,
+    8
+  ],
+  "epochChange": [
+    2,
+    3
+  ],
+  "newCombatInstance": true,
+  "newPoseRevision": 1,
+  "newSparseEntries": [],
+  "oldMapHealthPayloadPreserved": true,
+  "hpAllRoots": 100,
+  "inventoryEmpty": true,
+  "questAndLevelUnchanged": true,
+  "combatTransactionLedgerAppendsNewMapGenesisOnly": true,
+  "attackRequests": 0,
+  "arrival": {
+    "mapId": 8,
+    "mapEpoch": 3,
+    "revision": 20,
+    "x": 67.41000366210938,
+    "y": 0,
+    "z": 7.599999904632568,
+    "point": {
+      "x": 67.41000366210938,
+      "y": 0,
+      "z": 7.599999904632568,
+      "isFinite": true
+    }
+  },
+  "postArrival": {
+    "mapId": 8,
+    "mapEpoch": 3,
+    "revision": 21,
+    "x": 69.21000671386719,
+    "y": 0,
+    "z": 7.599999904632568,
+    "point": {
+      "x": 69.21000671386719,
+      "y": 0,
+      "z": 7.599999904632568,
+      "isFinite": true
+    }
+  },
+  "mainObservedOldWorldTreeRetired": true,
+  "limitations": [
+    "Root proves active epoch/instance replacement, not a direct stale old-journal invocation negative test",
+    "Portal pulse is provisional NEW; original effect binding unresolved",
+    "Main actor rendering observations come from executed harness, not Store contents"
+  ],
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 21,
+    "lastCommit": {
+      "sequence": 20,
+      "commitSha256": "7a54d007ad69b88b6791346ac08ff0e1a1ce7659d87f91913e2f9e6debacc2e9",
+      "aggregateSha256": "61643c8cc89eb420f764d72d20224925f63834346c92c629061d52ddb2dc7e79",
+      "rootBytes": 1822
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 2,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 2,
+    "largestHealthPayloadBytes": 257220,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "mainResultSha256": "5f69bc461109907fc54407fa68860ace510defbfb575d361e417a835cdeaf615"
+}
