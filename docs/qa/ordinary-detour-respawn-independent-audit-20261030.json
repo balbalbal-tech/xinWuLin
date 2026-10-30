@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "scope": "Actual TCP four legal attacks, lethal current moving pose, natural respawn and stale-route cancellation; no actual Main/Windows claim",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 38,
+    "lastCommit": {
+      "sequence": 37,
+      "commitSha256": "bcbed542c92e008170fd32ee90a4b74f595661f1cb826c4db8bf55ca83d0bfde",
+      "aggregateSha256": "9f998eabb3b568189326d4fb51d7ecf0ba4816a82101471adea342ab49a2dd2f",
+      "rootBytes": 2434
+    },
+    "events": {
+      "poseOnlyCommits": 20,
+      "changedPoseRows": 20,
+      "damage": 4,
+      "respawn": 1,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 6,
+    "largestHealthPayloadBytes": 217467,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "actualChecks": 21,
+  "damageTransactions": 4,
+  "monsterHpSequence": [
+    100,
+    75,
+    50,
+    25,
+    0,
+    100
+  ],
+  "lethalRoot": 36,
+  "lethalRuntimePoseRevision": 21,
+  "lethalPose": {
+    "entityId": 100013155,
+    "generation": 1,
+    "x": -41.52667838178675,
+    "y": 0,
+    "z": -17.5075332902816,
+    "heading": 4.540398950444684,
+    "moving": true
+  },
+  "deathPositionFrozen": true,
+  "deathRawMovingFlag": true,
+  "deathEffectiveMoving": false,
+  "deathMovingExplanation": "Raw sparse pose is retained without rewriting; production PoseFor derives Moving=false for HP0 and actual wire independently checks idle. Do not claim raw field was set false.",
+  "respawnRoot": 37,
+  "respawnGeneration": 2,
+  "respawnSourceIdleSparseEntries": [],
+  "playerHpBeforeDeathThroughRespawn": 25,
+  "naturalRespawnObservedWaitMs": 30032,
+  "postRespawnObservationMs": 1400,
+  "matchedDependencyDlls": 86,
+  "programSha256": "59a5b65afabf8027cfb2d96dd3ddfed8a73251754d06a4dd36348c2055118043",
+  "limitations": [
+    "Timed wait and seven-tick observation supported by executed harness/log; journal alone is not elapsed-time proof",
+    "run1 exited134 due stale runtime pose and is not counted as passing",
+    "NEW fixed damage/respawn rules, not original GS restoration"
+  ]
+}

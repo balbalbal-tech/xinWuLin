@@ -1,0 +1,43 @@
+{
+  "scope": "actual public Host TCP moving-detour lethal attack and natural respawn",
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 62.67,
+    "peak_group_rss_kib": 531292,
+    "peak_process_rss_kib": 368972
+  },
+  "checks": 21,
+  "portableBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 16.3,
+    "peak_group_rss_kib": 602008,
+    "peak_process_rss_kib": 443120
+  },
+  "actualAttacks": 4,
+  "preparationHitDamage": 25,
+  "lethalRuntimePoseRevision": 21,
+  "lethalWasMoving": true,
+  "naturalRespawnWaitMilliseconds": 30032,
+  "oldGeneration": 1,
+  "newGeneration": 2,
+  "postRespawnObservationMilliseconds": 1400,
+  "finalRootRevision": 37,
+  "matchedHostDependencies": 86,
+  "hostSha256": "a1b390f9b4e516fbe0bdc96e50ab453975a94004221941cc069065cc3494e848",
+  "initialStalePoseFixtureFailure": {
+    "exit": 134,
+    "bounded_failure": null,
+    "elapsed_seconds": 25.82,
+    "peak_group_rss_kib": 577996,
+    "peak_process_rss_kib": 402224
+  },
+  "fixtureCorrection": "Read actual wire frames during cooldown rather than sleeping without consuming pose updates; production revision validation unchanged",
+  "noProductionChanges": true,
+  "limitations": [
+    "No HP/pose/clock editing; existing NEW configured30s timer was awaited",
+    "Actual Main/Windows visual acceptance is separate",
+    "Independent Store audit supplied separately"
+  ]
+}

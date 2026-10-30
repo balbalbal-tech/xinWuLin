@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "scope": "Independent persisted-root audit of actual headless Main and real Host with controlled private NPC PNG removal/restoration; not Windows/all31 or executable quest acceptance",
+  "mainChecks": 78,
+  "rootCount": 22,
+  "entryRoots": 1,
+  "subsequentMoveOnlyRoots": 20,
+  "attackRequests": 0,
+  "hp": 100,
+  "level": 1,
+  "questRevision": 0,
+  "questExperience": 0,
+  "allNonPositionFieldsAfterEntryUnchanged": true,
+  "actualReadOnlyReplies": [
+    {
+      "RequestId": 1,
+      "EntityId": 100013423,
+      "Kind": "Menu",
+      "ChoiceKey": "",
+      "ExecutionEnabled": false,
+      "ExecutionStatus": "unsupported-read-only"
+    },
+    {
+      "RequestId": 2,
+      "EntityId": 100013423,
+      "Kind": "Menu",
+      "ChoiceKey": "",
+      "ExecutionEnabled": false,
+      "ExecutionStatus": "unsupported-read-only"
+    },
+    {
+      "RequestId": 3,
+      "EntityId": 100013423,
+      "Kind": "SourcePreview",
+      "ChoiceKey": "quest:1217:publisher",
+      "ExecutionEnabled": false,
+      "ExecutionStatus": "unsupported-read-only"
+    }
+  ],
+  "controlledFault": {
+    "resource": "NPCduihua_bg02_f7a14d2dce.png",
+    "status": "NPC界面资源未就绪（世界连接保留；修复资源后可重试）：NPC UI source unavailable: res://assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+    "worldPresent": true,
+    "entities": 275,
+    "playerHp": 100
+  },
+  "recoveryEvidence": "Actual Main checks report movement before restoration, byte-for-byte private PNG restoration in finally, then same-session Menu2/SourcePreview3 and post-close movement; independent roots show no nonmovement mutation. Missing PNG is deliberate QA fault, not claimed original resource corruption.",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 22,
+    "lastCommit": {
+      "sequence": 21,
+      "commitSha256": "620e8e0ed7c10c973eca370300258a42fac601d9886d58b8ddc69e493683ab13",
+      "aggregateSha256": "5962e4c78df02c7e1bb85f034f9f68361dbef72cead32bb0919f2954e7407c04",
+      "rootBytes": 1719
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 1,
+    "largestHealthPayloadBytes": 216975,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "clientResultSha256": "4c9926168229bf232cec53e5bdcc31b5f6c4d1f1428c487cf3e2d98096594e40"
+}

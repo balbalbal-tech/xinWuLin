@@ -1,0 +1,2941 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 18.588,
+  "classification": "actual-Business-scene-Main-real-Host-real-input-original-map1-assets-headless-no-BAT-Windows-all31-visual-claim",
+  "checks": [
+    "actual fresh map1/life100/source pose1 admitted",
+    "actual Main selects original male1011",
+    "ground input does not hit another product target: npc-view-ground-1",
+    "on-screen actual input: npc-view-ground-1",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-2",
+    "on-screen actual input: npc-view-ground-2",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-3",
+    "on-screen actual input: npc-view-ground-3",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-4",
+    "on-screen actual input: npc-view-ground-4",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-5",
+    "on-screen actual input: npc-view-ground-5",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-6",
+    "on-screen actual input: npc-view-ground-6",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-7",
+    "on-screen actual input: npc-view-ground-7",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-8",
+    "on-screen actual input: npc-view-ground-8",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-9",
+    "on-screen actual input: npc-view-ground-9",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-10",
+    "on-screen actual input: npc-view-ground-10",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-11",
+    "on-screen actual input: npc-view-ground-11",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-12",
+    "on-screen actual input: npc-view-ground-12",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-13",
+    "on-screen actual input: npc-view-ground-13",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-14",
+    "on-screen actual input: npc-view-ground-14",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-15",
+    "on-screen actual input: npc-view-ground-15",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: npc-view-ground-16",
+    "on-screen actual input: npc-view-ground-16",
+    "window event transforms back to intended viewport point",
+    "actual NPC click starts outside server contact radius",
+    "private QA backup absent before injection",
+    "actual original target is pickable inside clear viewport",
+    "on-screen actual input: actual-npc-missing-private-art",
+    "window event transforms back to intended viewport point",
+    "missing local PNG does not clear live world",
+    "failed local NPC panel and menu capability retired",
+    "local resource failure notice was observable in an actual Main frame",
+    "ground input does not hit another product target: after-resource-fault-ground",
+    "on-screen actual input: after-resource-fault-ground",
+    "window event transforms back to intended viewport point",
+    "real movement resumes even before resource is restored",
+    "private original PNG restored byte-for-byte in finally",
+    "actual original target is pickable inside clear viewport",
+    "on-screen actual input: actual-npc-after-local-resource-restored",
+    "window event transforms back to intended viewport point",
+    "actual NPC click issued approach and reached admitted contact",
+    "real selected NPC source menu remains explicitly read only",
+    "opening NPC keeps current world and full entity presentation",
+    "actual retained NPC body contains source identity",
+    "on-screen actual input: real-readonly-npc-choice",
+    "window event transforms back to intended viewport point",
+    "reading quest1217 does not execute task or attack",
+    "NPC close leaves live world and admitted connection intact",
+    "ground input does not hit another product target: after-npc-close-ground",
+    "on-screen actual input: after-npc-close-ground",
+    "window event transforms back to intended viewport point",
+    "NPC close restores real movement with no damage or attack"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 8.932,
+      "kind": "check",
+      "value": "actual fresh map1/life100/source pose1 admitted"
+    },
+    {
+      "at": 8.936,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013423,
+        "ModelPath": "res://assets/characters/monster_10019.gltf",
+        "SourceMeshCount": 1
+      }
+    },
+    {
+      "at": 8.936,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 8.936,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 2,
+        "instance": "ecd4ee49704b43f8823aaa6f412a9fb6"
+      }
+    },
+    {
+      "at": 9.008,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-1"
+    },
+    {
+      "at": 9.008,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-1",
+        "x": 60.309786725809346,
+        "z": -39.62994852632199,
+        "before": 2
+      }
+    },
+    {
+      "at": 9.012,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-1"
+    },
+    {
+      "at": 9.012,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-1",
+        "x": 519.8291,
+        "y": 333.8504,
+        "windowX": 23.103516,
+        "windowY": 26.837795,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 9.068,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-1",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.072,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-1 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.076,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 9.076,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.164,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-1 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.236,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.236,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.66,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-2"
+    },
+    {
+      "at": 9.66,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-2",
+        "x": 58.75290191267939,
+        "z": -38.72656153848936,
+        "before": 3
+      }
+    },
+    {
+      "at": 9.66,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-2"
+    },
+    {
+      "at": 9.66,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-2",
+        "x": 510.33817,
+        "y": 328.3435,
+        "windowX": 22.681696,
+        "windowY": 26.593044,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 9.688,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-2",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.692,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-2 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.692,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 9.692,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.776,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-2 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 3,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.812,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 9.812,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.144,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-3"
+    },
+    {
+      "at": 10.144,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-3",
+        "x": 57.19601715901072,
+        "z": -37.82317635553043,
+        "before": 4
+      }
+    },
+    {
+      "at": 10.144,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-3"
+    },
+    {
+      "at": 10.144,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-3",
+        "x": 507.33557,
+        "y": 326.60138,
+        "windowX": 22.548248,
+        "windowY": 26.515617,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.172,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-3",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.172,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-3 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.172,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.172,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.248,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-3 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 4,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.284,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.284,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.62,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-4"
+    },
+    {
+      "at": 10.62,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-4",
+        "x": 55.639132407453225,
+        "z": -36.91979116893313,
+        "before": 5
+      }
+    },
+    {
+      "at": 10.62,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-4"
+    },
+    {
+      "at": 10.62,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-4",
+        "x": 516.98785,
+        "y": 332.20197,
+        "windowX": 22.977238,
+        "windowY": 26.764532,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.64,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-4",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.64,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-4 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.64,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.64,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.716,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-4 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 5,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.752,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 10.752,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.1,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-5"
+    },
+    {
+      "at": 11.1,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-5",
+        "x": 54.08224765862022,
+        "z": -36.01640597764048,
+        "before": 6
+      }
+    },
+    {
+      "at": 11.1,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-5"
+    },
+    {
+      "at": 11.1,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-5",
+        "x": 519.8291,
+        "y": 333.8504,
+        "windowX": 23.103516,
+        "windowY": 26.837795,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.12,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-5",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.12,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-5 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.12,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.12,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.196,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-5 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 6,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.224,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.224,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.552,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-6"
+    },
+    {
+      "at": 11.552,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-6",
+        "x": 52.52536291338805,
+        "z": -35.113020780142186,
+        "before": 7
+      }
+    },
+    {
+      "at": 11.552,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-6"
+    },
+    {
+      "at": 11.552,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-6",
+        "x": 507.26593,
+        "y": 326.56067,
+        "windowX": 22.545153,
+        "windowY": 26.51381,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.576,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-6",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.576,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-6 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.576,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.576,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.652,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-6 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 7,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.696,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 11.696,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.036,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-7"
+    },
+    {
+      "at": 12.036,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-7",
+        "x": 50.96847817305406,
+        "z": -34.20963557420243,
+        "before": 8
+      }
+    },
+    {
+      "at": 12.036,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-7"
+    },
+    {
+      "at": 12.036,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-7",
+        "x": 517.36993,
+        "y": 332.42365,
+        "windowX": 22.99422,
+        "windowY": 26.774384,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 12.064,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-7",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.064,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-7 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.064,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 12.064,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.144,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-7 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 8,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.18,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.18,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.52,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-8"
+    },
+    {
+      "at": 12.52,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-8",
+        "x": 49.41159343962384,
+        "z": -33.306250356364785,
+        "before": 9
+      }
+    },
+    {
+      "at": 12.52,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-8"
+    },
+    {
+      "at": 12.52,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-8",
+        "x": 517.7515,
+        "y": 332.64484,
+        "windowX": 23.011179,
+        "windowY": 26.784214,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 12.54,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-8",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-8 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 12.544,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.62,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-8 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 9,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.652,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 12.652,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 13.004,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-9"
+    },
+    {
+      "at": 13.004,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-9",
+        "x": 47.85470871637106,
+        "z": -32.402865120987485,
+        "before": 10
+      }
+    },
+    {
+      "at": 13.008,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-9"
+    },
+    {
+      "at": 13.008,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-9",
+        "x": 519.8291,
+        "y": 333.8504,
+        "windowX": 23.103516,
+        "windowY": 26.837795,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 13.024,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-9",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 13.024,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-9 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.028,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 13.028,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 13.1,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-9 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 10,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.148,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 13.148,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 13.516,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-10"
+    },
+    {
+      "at": 13.516,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-10",
+        "x": 46.29782400902761,
+        "z": -31.499479858192235,
+        "before": 11
+      }
+    },
+    {
+      "at": 13.516,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-10"
+    },
+    {
+      "at": 13.516,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-10",
+        "x": 516.0275,
+        "y": 331.64456,
+        "windowX": 22.934557,
+        "windowY": 26.739758,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 13.536,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-10",
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 13.536,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-10 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.85016)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.536,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 13.536,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 13.616,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-10 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.85016)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 11,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.652,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 13.652,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 13.984,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-11"
+    },
+    {
+      "at": 13.984,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-11",
+        "x": 44.7937493898415,
+        "z": -30.626736269239082,
+        "before": 12
+      }
+    },
+    {
+      "at": 13.984,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-11"
+    },
+    {
+      "at": 13.984,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-11",
+        "x": 508.65295,
+        "y": 327.36502,
+        "windowX": 22.606798,
+        "windowY": 26.549557,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 14.008,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-11",
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 14.008,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-11 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.85016)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.008,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 14.008,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 14.092,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-11 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.85016)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 12,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.124,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 14.124,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.85016
+      }
+    },
+    {
+      "at": 14.452,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-12"
+    },
+    {
+      "at": 14.452,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-12",
+        "x": 43.23686486688854,
+        "z": -29.723349664186127,
+        "before": 13
+      }
+    },
+    {
+      "at": 14.452,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-12"
+    },
+    {
+      "at": 14.452,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-12",
+        "x": 515.902,
+        "y": 331.57172,
+        "windowX": 22.928978,
+        "windowY": 26.73652,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 14.476,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-12",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 14.476,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-12 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.476,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 14.476,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 14.548,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-12 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 13,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.588,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 14.588,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 14.928,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-13"
+    },
+    {
+      "at": 14.928,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-13",
+        "x": 41.68792670291646,
+        "z": -28.824575445495555,
+        "before": 14
+      }
+    },
+    {
+      "at": 14.928,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-13"
+    },
+    {
+      "at": 14.928,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-13",
+        "x": 508.52838,
+        "y": 327.29318,
+        "windowX": 22.601261,
+        "windowY": 26.546364,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 14.956,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-13",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 14.956,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-13 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.956,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 14.956,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.036,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-13 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 14,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.076,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.076,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.404,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-14"
+    },
+    {
+      "at": 15.404,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-14",
+        "x": 40.13104128047782,
+        "z": -27.921189521012234,
+        "before": 15
+      }
+    },
+    {
+      "at": 15.404,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-14"
+    },
+    {
+      "at": 15.404,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-14",
+        "x": 513.43787,
+        "y": 330.14178,
+        "windowX": 22.819462,
+        "windowY": 26.67297,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 15.428,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-14",
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.428,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-14 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.428,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 15.428,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.508,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-14 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(519.8291, 333.8504)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 15,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.544,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.544,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 519.8291,
+        "y": 333.8504
+      }
+    },
+    {
+      "at": 15.872,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-15"
+    },
+    {
+      "at": 15.872,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-15",
+        "x": 39.56163639117036,
+        "z": -27.590791302026545,
+        "before": 16
+      }
+    },
+    {
+      "at": 15.872,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-15"
+    },
+    {
+      "at": 15.872,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-15",
+        "x": 634.3007,
+        "y": 400.2728,
+        "windowX": 28.191143,
+        "windowY": 29.789902,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 15.896,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-15",
+        "x": 646.79083,
+        "y": 407.5201
+      }
+    },
+    {
+      "at": 15.896,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-15 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(646.79083, 407.52014)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.896,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 15.896,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 646.79083,
+        "y": 407.52014
+      }
+    },
+    {
+      "at": 15.976,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-15 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(646.79083, 407.52014)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 16,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.012,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 646.79083,
+        "y": 407.52014
+      }
+    },
+    {
+      "at": 16.012,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 646.79083,
+        "y": 407.52014
+      }
+    },
+    {
+      "at": 16.132,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc-view-ground-16"
+    },
+    {
+      "at": 16.132,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc-view-ground-16",
+        "x": 39.56163639117036,
+        "z": -27.590791302026545,
+        "before": 17
+      }
+    },
+    {
+      "at": 16.132,
+      "kind": "check",
+      "value": "on-screen actual input: npc-view-ground-16"
+    },
+    {
+      "at": 16.132,
+      "kind": "input",
+      "value": {
+        "label": "npc-view-ground-16",
+        "x": 696.9625,
+        "y": 436.63266,
+        "windowX": 30.976112,
+        "windowY": 31.405897,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 16.156,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc-view-ground-16",
+        "x": 710.15497,
+        "y": 444.28726
+      }
+    },
+    {
+      "at": 16.156,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-16 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(710.155, 444.2873)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.156,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 16.156,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 710.155,
+        "y": 444.2873
+      }
+    },
+    {
+      "at": 16.228,
+      "kind": "input-state",
+      "value": {
+        "label": "npc-view-ground-16 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(710.155, 444.2873)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 17,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.264,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 710.155,
+        "y": 444.2873
+      }
+    },
+    {
+      "at": 16.264,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 710.155,
+        "y": 444.2873
+      }
+    },
+    {
+      "at": 16.264,
+      "kind": "check",
+      "value": "actual NPC click starts outside server contact radius"
+    },
+    {
+      "at": 16.264,
+      "kind": "check",
+      "value": "private QA backup absent before injection"
+    },
+    {
+      "at": 16.268,
+      "kind": "npc-pick-candidates",
+      "value": [
+        {
+          "X": 430.8639,
+          "Y": 129.22806
+        },
+        {
+          "X": 432.05176,
+          "Y": 162.46687
+        },
+        {
+          "X": 430.8639,
+          "Y": 282.22815
+        },
+        {
+          "X": 415.8639,
+          "Y": 297.22815
+        },
+        {
+          "X": 445.8639,
+          "Y": 297.22815
+        },
+        {
+          "X": 395.8639,
+          "Y": 302.22815
+        },
+        {
+          "X": 430.8639,
+          "Y": 302.22815
+        },
+        {
+          "X": 430.8639,
+          "Y": 262.22815
+        }
+      ]
+    },
+    {
+      "at": 16.316,
+      "kind": "bounded-source-pick",
+      "value": {
+        "label": "actual-npc-missing-private-art",
+        "attempts": 2,
+        "seconds": 0.04400000000000048
+      }
+    },
+    {
+      "at": 16.32,
+      "kind": "check",
+      "value": "actual original target is pickable inside clear viewport"
+    },
+    {
+      "at": 16.32,
+      "kind": "check",
+      "value": "on-screen actual input: actual-npc-missing-private-art"
+    },
+    {
+      "at": 16.32,
+      "kind": "input",
+      "value": {
+        "label": "actual-npc-missing-private-art",
+        "x": 432.05176,
+        "y": 162.46687,
+        "windowX": 19.202301,
+        "windowY": 19.22075,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 16.34,
+      "kind": "input-state",
+      "value": {
+        "label": "actual-npc-missing-private-art before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(432.05176, 162.46689)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.34,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 16.34,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 432.05176,
+        "y": 162.46689
+      }
+    },
+    {
+      "at": 16.388,
+      "kind": "input-state",
+      "value": {
+        "label": "actual-npc-missing-private-art after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(432.05176, 162.46689)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 18,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.42,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 432.05176,
+        "y": 162.46689
+      }
+    },
+    {
+      "at": 16.42,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 432.05176,
+        "y": 162.46689
+      }
+    },
+    {
+      "at": 16.624,
+      "kind": "readonly-observed-real-npc-reply",
+      "value": {
+        "RequestId": 1,
+        "EntityId": 100013423,
+        "Kind": "Menu",
+        "ChoiceKey": "",
+        "ExecutionEnabled": false,
+        "ExecutionStatus": "unsupported-read-only"
+      }
+    },
+    {
+      "at": 16.656,
+      "kind": "check",
+      "value": "missing local PNG does not clear live world"
+    },
+    {
+      "at": 16.656,
+      "kind": "check",
+      "value": "failed local NPC panel and menu capability retired"
+    },
+    {
+      "at": 16.656,
+      "kind": "controlled-local-npc-fault",
+      "value": {
+        "resource": "NPCduihua_bg02_f7a14d2dce.png",
+        "status": "NPC\u754C\u9762\u8D44\u6E90\u672A\u5C31\u7EEA\uFF08\u4E16\u754C\u8FDE\u63A5\u4FDD\u7559\uFF1B\u4FEE\u590D\u8D44\u6E90\u540E\u53EF\u91CD\u8BD5\uFF09\uFF1ANPC UI source unavailable: res://assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+        "worldPresent": true,
+        "entities": 275,
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 16.656,
+      "kind": "fault-notice-observation",
+      "value": {
+        "resourceFailureObserved": true,
+        "currentStatus": "NPC\u754C\u9762\u8D44\u6E90\u672A\u5C31\u7EEA\uFF08\u4E16\u754C\u8FDE\u63A5\u4FDD\u7559\uFF1B\u4FEE\u590D\u8D44\u6E90\u540E\u53EF\u91CD\u8BD5\uFF09\uFF1ANPC UI source unavailable: res://assets/ui/source/NPCduihua_bg02_f7a14d2dce.png"
+      }
+    },
+    {
+      "at": 16.66,
+      "kind": "check",
+      "value": "local resource failure notice was observable in an actual Main frame"
+    },
+    {
+      "at": 16.712,
+      "kind": "check",
+      "value": "ground input does not hit another product target: after-resource-fault-ground"
+    },
+    {
+      "at": 16.712,
+      "kind": "ground-goal",
+      "value": {
+        "label": "after-resource-fault-ground",
+        "x": 39.86436564845823,
+        "z": -27.76645001798953,
+        "before": 19
+      }
+    },
+    {
+      "at": 16.712,
+      "kind": "check",
+      "value": "on-screen actual input: after-resource-fault-ground"
+    },
+    {
+      "at": 16.712,
+      "kind": "input",
+      "value": {
+        "label": "after-resource-fault-ground",
+        "x": 853.95325,
+        "y": 527.72675,
+        "windowX": 37.95348,
+        "windowY": 35.45452,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 16.732,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "after-resource-fault-ground",
+        "x": 870.12866,
+        "y": 537.1124
+      }
+    },
+    {
+      "at": 16.736,
+      "kind": "input-state",
+      "value": {
+        "label": "after-resource-fault-ground before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(870.12866, 537.1125)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.736,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 16.736,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 870.12866,
+        "y": 537.1125
+      }
+    },
+    {
+      "at": 16.812,
+      "kind": "input-state",
+      "value": {
+        "label": "after-resource-fault-ground after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(870.12866, 537.1125)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 19,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.848,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 870.12866,
+        "y": 537.1125
+      }
+    },
+    {
+      "at": 16.848,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 870.12866,
+        "y": 537.1125
+      }
+    },
+    {
+      "at": 17.232,
+      "kind": "check",
+      "value": "real movement resumes even before resource is restored"
+    },
+    {
+      "at": 17.232,
+      "kind": "check",
+      "value": "private original PNG restored byte-for-byte in finally"
+    },
+    {
+      "at": 17.232,
+      "kind": "npc-pick-candidates",
+      "value": [
+        {
+          "X": 396.1402,
+          "Y": 109.07967
+        },
+        {
+          "X": 397.32812,
+          "Y": 142.24025
+        },
+        {
+          "X": 396.1402,
+          "Y": 262.07974
+        },
+        {
+          "X": 381.1402,
+          "Y": 277.07974
+        },
+        {
+          "X": 411.1402,
+          "Y": 277.07974
+        },
+        {
+          "X": 361.1402,
+          "Y": 282.07974
+        },
+        {
+          "X": 396.1402,
+          "Y": 282.07974
+        },
+        {
+          "X": 396.1402,
+          "Y": 242.07974
+        }
+      ]
+    },
+    {
+      "at": 17.24,
+      "kind": "bounded-source-pick",
+      "value": {
+        "label": "actual-npc-after-local-resource-restored",
+        "attempts": 1,
+        "seconds": 0.007999999999999119
+      }
+    },
+    {
+      "at": 17.24,
+      "kind": "check",
+      "value": "actual original target is pickable inside clear viewport"
+    },
+    {
+      "at": 17.24,
+      "kind": "check",
+      "value": "on-screen actual input: actual-npc-after-local-resource-restored"
+    },
+    {
+      "at": 17.24,
+      "kind": "input",
+      "value": {
+        "label": "actual-npc-after-local-resource-restored",
+        "x": 397.32812,
+        "y": 142.24025,
+        "windowX": 17.659029,
+        "windowY": 18.321789,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 17.26,
+      "kind": "input-state",
+      "value": {
+        "label": "actual-npc-after-local-resource-restored before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(397.32816, 142.24023)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 17.26,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 17.26,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 397.32816,
+        "y": 142.24023
+      }
+    },
+    {
+      "at": 17.288,
+      "kind": "input-state",
+      "value": {
+        "label": "actual-npc-after-local-resource-restored after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(397.32816, 142.24023)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 20,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 17.32,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 397.32816,
+        "y": 142.24023
+      }
+    },
+    {
+      "at": 17.32,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 397.32816,
+        "y": 142.24023
+      }
+    },
+    {
+      "at": 17.632,
+      "kind": "readonly-observed-real-npc-reply",
+      "value": {
+        "RequestId": 2,
+        "EntityId": 100013423,
+        "Kind": "Menu",
+        "ChoiceKey": "",
+        "ExecutionEnabled": false,
+        "ExecutionStatus": "unsupported-read-only"
+      }
+    },
+    {
+      "at": 17.772,
+      "kind": "check",
+      "value": "actual NPC click issued approach and reached admitted contact"
+    },
+    {
+      "at": 17.772,
+      "kind": "check",
+      "value": "real selected NPC source menu remains explicitly read only"
+    },
+    {
+      "at": 17.772,
+      "kind": "check",
+      "value": "opening NPC keeps current world and full entity presentation"
+    },
+    {
+      "at": 17.776,
+      "kind": "check",
+      "value": "actual retained NPC body contains source identity"
+    },
+    {
+      "at": 17.776,
+      "kind": "check",
+      "value": "on-screen actual input: real-readonly-npc-choice"
+    },
+    {
+      "at": 17.776,
+      "kind": "input",
+      "value": {
+        "label": "real-readonly-npc-choice",
+        "x": 712.5,
+        "y": 735.75146,
+        "windowX": 31.666668,
+        "windowY": 44.700066,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 17.8,
+      "kind": "input-state",
+      "value": {
+        "label": "real-readonly-npc-choice before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(712.5, 735.75146)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": true,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@905/NewNpcReadChoice_0",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(333, 709.87646), (759, 51.75)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@905",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 735.75146), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(327.75, 708.7507), (775.5, 52.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 17.8,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 17.8,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 17.82,
+      "kind": "input-state",
+      "value": {
+        "label": "real-readonly-npc-choice after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(712.5, 735.75146)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": true,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@905/NewNpcReadChoice_0",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(333, 709.87646), (759, 51.75)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@905",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 735.75146), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(327.75, 708.7507), (775.5, 52.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 17.836,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 17.86,
+      "kind": "readonly-observed-real-npc-reply",
+      "value": {
+        "RequestId": 3,
+        "EntityId": 100013423,
+        "Kind": "SourcePreview",
+        "ChoiceKey": "quest:1217:publisher",
+        "ExecutionEnabled": false,
+        "ExecutionStatus": "unsupported-read-only"
+      }
+    },
+    {
+      "at": 17.976,
+      "kind": "check",
+      "value": "reading quest1217 does not execute task or attack"
+    },
+    {
+      "at": 17.976,
+      "kind": "actual-npc-source-preview",
+      "value": {
+        "EntityId": 100013423,
+        "NpcName": "\u5510\u95E8\u9996\u5EA7\u5510\u5929\u5578",
+        "Kind": "SourcePreview",
+        "ChoiceKey": "quest:1217:publisher",
+        "Page": 0,
+        "Pages": 3,
+        "ExecutionEnabled": false,
+        "lines": [
+          "NEW \u6765\u6E90\u9884\u89C8\uFF1B\u4E0D\u662F\u5F53\u524D\u53EF\u63A5\u53D6/\u63D0\u4EA4\u7684\u4EFB\u52A1\u3002\u6761\u4EF6\u672A\u8BA1\u7B97\uFF0C\u63A5\u53D6\u3001\u5B8C\u6210\u3001\u5956\u52B1\u3001\u811A\u672C\u548C\u529F\u80FD\u6267\u884C\u5747\u672A\u5B9E\u73B0\u3002",
+          "Quest #1217 \u00B7 publisher \u00B7 quest:1217:publisher",
+          "\u539F\u6587\u6765\u81EA string_text_list.stringCN\uFF1B\u5360\u4F4D\u7B26\u6309\u6765\u6E90\u4FDD\u7559\u3002\u5176\u4ED6\u8BED\u8A00\u3001\u539F\u5267\u60C5\u64AD\u653E\u884C\u4E3A\u672A\u6062\u590D\u3002",
+          "\u539F\u8981\u6C42\uFF08\u5C1A\u672A\u6C42\u503C\uFF09\uFF1A\u7B49\u7EA7 1..0\uFF1B\u95E8\u6D3E 0\uFF1B\u804C\u4E1A 524288\uFF1B\u6027\u522B 0\uFF1B\u6240\u6709\u5176\u4ED6\u6E90\u6761\u4EF6\u540C\u6837\u672A\u6388\u6743\u3002",
+          "\u539F\u6761\u4EF6\uFF08\u53EA\u8BFB\uFF09\uFF1A[{\u0022conditionArgs\u0022:[4],\u0022conditionFlags\u0022:[false,false],\u0022conditionIds\u0022:[1087],\u0022conditionNum\u0022:3,\u0022conditionType\u0022:2,\u0022forNavInfo\u0022:{\u0022objID\u0022:0,\u0022objType\u0022:0}}]",
+          "\u6765\u6E90\u5BF9\u8BDD before[0] Accept / group 1217100 / PRESENT\uFF08\u4EC5\u9884\u89C8\uFF0C\u4E0D\u89E6\u53D1\u9636\u6BB5\uFF09",
+          "[source dialogue 1217100; type=0; who=0; param=0]\n[00fc00]PlayerName[-]\uFF1A\u5E08\u5085\uFF0C\u6211\u5DF2\u51C6\u5907\u59A5\u5F53\u4E86\u3002",
+          "[source dialogue 1217101; type=0; who=0; param=0]\n[00fc00]NpcName[-]\uFF1A\u4E0D\u9519\u4E0D\u9519\uFF0C\u6211\u73B0\u5728\u5C31\u6559\u4F60\u4F7F\u7528\u672C\u95E8\u6D3E\u7684\u6B66\u529F\u3002"
+        ]
+      }
+    },
+    {
+      "at": 18.008,
+      "kind": "check",
+      "value": "NPC close leaves live world and admitted connection intact"
+    },
+    {
+      "at": 18.056,
+      "kind": "check",
+      "value": "ground input does not hit another product target: after-npc-close-ground"
+    },
+    {
+      "at": 18.056,
+      "kind": "ground-goal",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": 39.86436564845823,
+        "z": -27.76645001798953,
+        "before": 21
+      }
+    },
+    {
+      "at": 18.056,
+      "kind": "check",
+      "value": "on-screen actual input: after-npc-close-ground"
+    },
+    {
+      "at": 18.056,
+      "kind": "input",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": 920.1709,
+        "y": 566.1497,
+        "windowX": 40.896484,
+        "windowY": 37.16221,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 18.08,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "after-npc-close-ground",
+        "x": 920.1709,
+        "y": 566.1497
+      }
+    },
+    {
+      "at": 18.08,
+      "kind": "input-state",
+      "value": {
+        "label": "after-npc-close-ground before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(920.1709, 566.1497)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 18.08,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 18.08,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 920.1709,
+        "y": 566.1497
+      }
+    },
+    {
+      "at": 18.152,
+      "kind": "input-state",
+      "value": {
+        "label": "after-npc-close-ground after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(920.1709, 566.1497)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 21,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 18.184,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 920.1709,
+        "y": 566.1497
+      }
+    },
+    {
+      "at": 18.184,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 920.1709,
+        "y": 566.1497
+      }
+    },
+    {
+      "at": 18.588,
+      "kind": "check",
+      "value": "NPC close restores real movement with no damage or attack"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "Scope": "bounded read-only route helper plus recovered navigation; no Host, rendering or all-map gameplay acceptance",
+  "CatalogMaps": 31,
+  "NativeMaps": 29,
+  "Seconds": 1.8690343,
+  "Budgets": {
+    "SourcesPerMap": 8,
+    "TargetsPerMap": 192,
+    "PathQueriesPerMap": 4,
+    "BlockedAttemptsPerMap": 3,
+    "StepsPerCandidate": 180,
+    "WholeSoftSeconds": 80
+  },
+  "Results": [
+    {
+      "Map": 8,
+      "Kind": "native polygon",
+      "Status": "bounded sample completed",
+      "RegistryMonsterCount": 250,
+      "EligibleCount": 207,
+      "SampledSourceIds": [
+        100028732,
+        100028761,
+        100028799,
+        100028835,
+        100028876,
+        100028906,
+        100028943,
+        100028981
+      ],
+      "SampledOutsideNavigation": 0,
+      "TargetsTested": 22,
+      "PathQueries": 3,
+      "BlockedAttempts": 3,
+      "Direct": {
+        "Entity": 100028732,
+        "GoalX": 37.099998474121094,
+        "GoalZ": 52.29999923706055,
+        "SourceToGoalBlocked": false,
+        "Status": "visible contact reached",
+        "Steps": 5,
+        "Plans": 0,
+        "MaxStep": 0.3999999999999986,
+        "FinalDistance": 1.2000000000000028,
+        "CallerY": 0,
+        "ResolverShiftedXZ": false,
+        "Planning": []
+      },
+      "Detour": null,
+      "Blocked": [
+        {
+          "Entity": 100028732,
+          "GoalX": 34.099998474121094,
+          "GoalZ": 46.29999923706055,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 4,
+          "Plans": 1,
+          "MaxStep": 0.3999999999999986,
+          "FinalDistance": 4.400000000000006,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 34.099998474121094,
+              "FromZ": 50.69999923706055,
+              "ToX": 34.099998474121094,
+              "ToZ": 46.29999923706055,
+              "NoPath": false,
+              "Corners": 5,
+              "Length": 38.54774409015468,
+              "MaximumSourceRadius": 17.46012037686065,
+              "SegmentsValid": true
+            }
+          ]
+        },
+        {
+          "Entity": 100028732,
+          "GoalX": 44.099998474121094,
+          "GoalZ": 52.29999923706055,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 14,
+          "Plans": 1,
+          "MaxStep": 0.3999999999999986,
+          "FinalDistance": 4.40000000000002,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 39.699998474121074,
+              "FromZ": 52.29999923706055,
+              "ToX": 44.099998474121094,
+              "ToZ": 52.29999923706055,
+              "NoPath": false,
+              "Corners": 5,
+              "Length": 55.91025010235131,
+              "MaximumSourceRadius": 17.46012037686065,
+              "SegmentsValid": true
+            }
+          ]
+        },
+        {
+          "Entity": 100028732,
+          "GoalX": 27.02893066225562,
+          "GoalZ": 45.22893142519507,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 6,
+          "Plans": 1,
+          "MaxStep": 0.3999999999999992,
+          "FinalDistance": 7.600000000000005,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 32.40294219927338,
+              "FromZ": 50.602942962212836,
+              "ToX": 27.02893066225562,
+              "ToZ": 45.22893142519507,
+              "NoPath": false,
+              "Corners": 5,
+              "Length": 27.997162014880583,
+              "MaximumSourceRadius": 17.46012037686065,
+              "SegmentsValid": true
+            }
+          ]
+        }
+      ],
+      "Seconds": 0.0416174
+    },
+    {
+      "Map": 86,
+      "Kind": "native polygon",
+      "Status": "bounded sample completed",
+      "RegistryMonsterCount": 176,
+      "EligibleCount": 176,
+      "SampledSourceIds": [
+        100034286,
+        100034311,
+        100034336,
+        100034361,
+        100034386,
+        100034411,
+        100034436,
+        100034461
+      ],
+      "SampledOutsideNavigation": 0,
+      "TargetsTested": 21,
+      "PathQueries": 3,
+      "BlockedAttempts": 3,
+      "Direct": {
+        "Entity": 100034286,
+        "GoalX": 88.45449829101562,
+        "GoalZ": 67.01170349121094,
+        "SourceToGoalBlocked": false,
+        "Status": "visible contact reached",
+        "Steps": 5,
+        "Plans": 0,
+        "MaxStep": 0.4000000000000057,
+        "FinalDistance": 1.2000000000000028,
+        "CallerY": 0,
+        "ResolverShiftedXZ": false,
+        "Planning": []
+      },
+      "Detour": null,
+      "Blocked": [
+        {
+          "Entity": 100034286,
+          "GoalX": 81.21185760389633,
+          "GoalZ": 71.25434417833023,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 6,
+          "Plans": 1,
+          "MaxStep": 0.3999999999999992,
+          "FinalDistance": 3.600000000000013,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 83.75744201616791,
+              "FromZ": 68.70875976605865,
+              "ToX": 81.21185760389633,
+              "ToZ": 71.25434417833023,
+              "NoPath": false,
+              "Corners": 7,
+              "Length": 72.46427310475592,
+              "MaximumSourceRadius": 27.7369665680229,
+              "SegmentsValid": true
+            }
+          ]
+        },
+        {
+          "Entity": 100034286,
+          "GoalX": 78.38343047915015,
+          "GoalZ": 74.08277130307641,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 6,
+          "Plans": 1,
+          "MaxStep": 0.3999999999999992,
+          "FinalDistance": 7.600000000000005,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 83.75744201616791,
+              "FromZ": 68.70875976605865,
+              "ToX": 78.38343047915015,
+              "ToZ": 74.08277130307641,
+              "NoPath": false,
+              "Corners": 7,
+              "Length": 73.1666398007992,
+              "MaximumSourceRadius": 27.7369665680229,
+              "SegmentsValid": true
+            }
+          ]
+        },
+        {
+          "Entity": 100034286,
+          "GoalX": 75.45449829101562,
+          "GoalZ": 67.01170349121094,
+          "SourceToGoalBlocked": true,
+          "Status": "safe retirement: no admissible bounded route",
+          "Steps": 8,
+          "Plans": 1,
+          "MaxStep": 0.4000000000000057,
+          "FinalDistance": 6.7999999999999545,
+          "CallerY": 0,
+          "ResolverShiftedXZ": false,
+          "Planning": [
+            {
+              "FromX": 82.25449829101558,
+              "FromZ": 67.01170349121094,
+              "ToX": 75.45449829101562,
+              "ToZ": 67.01170349121094,
+              "NoPath": false,
+              "Corners": 7,
+              "Length": 65.02963236920831,
+              "MaximumSourceRadius": 27.7369665680229,
+              "SegmentsValid": true
+            }
+          ]
+        }
+      ],
+      "Seconds": 0.0550224
+    }
+  ]
+}
